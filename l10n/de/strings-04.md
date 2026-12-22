@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Microphone is unavailable or already in use | Das Mikrofon ist nicht verfügbar oder wird bereits verwendet | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Microphone permission denied | Mikrofonzugriff verweigert | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Microphone warning: open voice preferences | Mikrofonwarnung: Spracheinstellungen öffnen | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Minor | Kleinigkeit |  | `src/bb-0.50-09.json` |
+| Missed its run time. Edit to reschedule. | Ausführungszeit verpasst. Bearbeite sie, um sie neu zu planen. | plugin automations (disabledReason, text) | `src/bb-0.50-28.json` |
+| Missing | Fehlt | ToolsView (label) | `src/bb-0.50-03.json` |
+| Missing from models.json | Fehlt in models.json |  | `src/bb-0.50-09.json` |
+| Missing from models.json. | Fehlt in models.json. |  | `src/bb-0.50-10.json` |
+| missing — assignee, label | fehlt – assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| Mixed | Gemischt | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.50-05.json` |
 | Mobile | Mobil | index (label) | `src/bb-0.50-19.json` |
 | Mobile app | Mobile App |  | `src/bb-0.50-10.json` |
 | Mobile app downloads | Downloads der mobilen App | SettingsView (aria-label) | `src/bb-0.50-20.json` |
@@ -1003,14 +1013,5 @@
 | Provider usage | Anbieter-Nutzung | marketplace, plugin plugin-api-docs, plugin provider-usage (aria-label, displayName, firstParty +2) | `src/bb-0.50-27.json` |
 | Provider usage (Pro) | Anbieter-Nutzung (Pro) |  | `src/bb-0.50-11.json` |
 | Provider usage (Pro) settings | Einstellungen von Provider usage (Pro) |  | `src/bb-0.50-11.json` |
-| Provider usage could not be loaded. | Die Nutzung des Anbieters konnte nicht geladen werden. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Provider usage refresh failed | Aktualisieren der Anbieternutzung fehlgeschlagen | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Provider, model and reasoning | Anbieter, Modell und Denkaufwand | thread-and-compose (text) | `src/bb-0.50-17.json` |
-| Provider, model and reasoning (Ctrl + Shift + M) | Anbieter, Modell und Denkaufwand (Ctrl + Shift + M) |  | `src/bb-0.50-11.json` |
-| Provider, model and reasoning (⇧ ⌘ M) | Anbieter, Modell und Denkaufwand (⇧ ⌘ M) |  | `src/bb-0.50-11.json` |
-| Provider, model, and reasoning | Anbieter, Modell und Denkaufwand | plugin tasks (label) | `src/bb-0.50-34.json` |
-| Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | Anbieterunabhängige dauerhafte Erinnerungen für Agents. Wir empfehlen, die anbietereigene Erinnerungsfunktion zu deaktivieren, wenn du dieses Plugin verwendest. | marketplace, plugin memory (description, manifest.description) | `src/bb-0.50-27.json` |
-| Providers | Anbieter | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.50-22.json` |
-| Providers settings | Anbieter-Einstellungen |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

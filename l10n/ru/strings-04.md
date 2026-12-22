@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mark read / unread | Отметить прочитанным / непрочитанным | index (title) | `src/bb-0.50.json` |
+| Mark read and Pin can be bound to keyboard shortcuts. | Действия «Отметить прочитанным» и «Закрепить» можно назначить на горячие клавиши. |  | `src/wave5.json` |
+| Mark ready | Пометить готовым | plugin github-pr-status (text) | `src/wave2-09.json` |
+| Mark ready for review | Отметить готовым к ревью | plugin github-pr-status (text, textValue) | `src/bb-0.50-plugins.json` |
+| Mark the environment's draft pull request ready for review. | Отметить черновой пул-реквест окружения как готовый к ревью. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50.json` |
+| Mark the focused thread read or unread. | Отметить выбранный тред прочитанным или непрочитанным. | app-command-metadata (text) | `src/wave5.json` |
+| Mark thread read or unread | Отметить тред прочитанным или непрочитанным | app-command-metadata (text) | `src/wave5.json` |
+| Mark unread | Пометить непрочитанным | index (label) | `src/wave2-09.json` |
+| Markdown formatting in prompt box | Форматирование Markdown в поле ввода |  | `src/wave2-03.json` |
 | Markdown view mode | Режим просмотра Markdown | FilePreview (text) | `src/wave2-09.json` |
 | Marketplace | Маркетплейс | ToolsView (label) | `src/bb-0.50.json` |
 | Marketplace link copied | Ссылка на маркетплейс скопирована | ToolsView (successMessage) | `src/bb-0.50.json` |
@@ -1006,14 +1015,5 @@
 | Presets | Пресеты | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Presets available when dispatching a task to an agent. | Пресеты, доступные при отправке задачи агенту. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Presets pick the provider, model, and guardrails for dispatched threads. | Пресеты задают провайдера, модель и ограничения для отправляемых тредов. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Press a non-modifier key. | Нажми клавишу, не являющуюся модификатором. | SettingsView (text) | `src/wave3.json` |
-| Press keys | Нажми клавиши | SettingsView (text) | `src/wave2-06.json` |
-| Press the question card's Cancel button. | Нажать кнопку «Отмена» на карточке вопроса. | app-command-metadata (text) | `src/wave5.json` |
-| Press the question card's Next or Submit button. | Нажать кнопку «Далее» или «Отправить» на карточке вопроса. | app-command-metadata (text) | `src/wave5.json` |
-| Press ⌘C | Нажми ⌘C | plugin connect (text) | `src/wave2-10.json` |
-| Prevent Codex from starting native subagents so agents use bb for delegation. | Не давать Codex запускать встроенных субагентов, чтобы агенты делегировали через bb. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
-| Prevent idle sleep | Не давать засыпать при простое | plugin keep-awake (title) | `src/bb-0.50-plugins.json` |
-| Preview | Предпросмотр | FilePreview, plugin theme-preview (text, mock) | `src/batch3.json` |
-| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | Проверяй темы bb на типичных экранах приложения, компонентах, оверлеях, токенах стилей и контрасте. | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

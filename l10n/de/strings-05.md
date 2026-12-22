@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider usage could not be loaded. | Die Nutzung des Anbieters konnte nicht geladen werden. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
+| Provider usage refresh failed | Aktualisieren der Anbieternutzung fehlgeschlagen | plugin provider-usage (text) | `src/bb-0.50-32.json` |
+| Provider, model and reasoning | Anbieter, Modell und Denkaufwand | thread-and-compose (text) | `src/bb-0.50-17.json` |
+| Provider, model and reasoning (Ctrl + Shift + M) | Anbieter, Modell und Denkaufwand (Ctrl + Shift + M) |  | `src/bb-0.50-11.json` |
+| Provider, model and reasoning (⇧ ⌘ M) | Anbieter, Modell und Denkaufwand (⇧ ⌘ M) |  | `src/bb-0.50-11.json` |
+| Provider, model, and reasoning | Anbieter, Modell und Denkaufwand | plugin tasks (label) | `src/bb-0.50-34.json` |
+| Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | Anbieterunabhängige dauerhafte Erinnerungen für Agents. Wir empfehlen, die anbietereigene Erinnerungsfunktion zu deaktivieren, wenn du dieses Plugin verwendest. | marketplace, plugin memory (description, manifest.description) | `src/bb-0.50-27.json` |
+| Providers | Anbieter | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.50-22.json` |
+| Providers settings | Anbieter-Einstellungen |  | `src/bb-0.50-11.json` |
 | Provisioned thread | Bereitgestellter Thread |  | `src/bb-0.50-11.json` |
 | Provisioning | Bereitstellung | plugin-frontend (compactLabel, label, text) | `src/bb-0.50-17.json` |
 | Provisioning thread | Thread wird bereitgestellt |  | `src/bb-0.50-11.json` |
@@ -998,14 +1007,5 @@
 | Signed in · a tool needs more access | Angemeldet · ein Tool braucht mehr Zugriff | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | Angemeldet · erneuert sich selbst | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in, but this provider offers no models for that kind of sign-in | Angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | Angemeldet. Fernzugriff wird gestartet… | plugin connect (text) | `src/bb-0.50-29.json` |
-| Signed in. Turning on bb connect… | Angemeldet. bb connect wird eingeschaltet… | plugin connect (text) | `src/bb-0.50-29.json` |
-| Signed-in devices | Angemeldete Geräte | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | Anmeldung läuft… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | Wird abgemeldet… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.50-28.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Meldet dieses bb bei deinem getbb.app-Konto an und verwahrt seine Server-Zugangsdaten für Fernzugriff und gehostete Dienste. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.50-26.json` |
-| Singleton context-management group has no message | Die Singleton-Gruppe der Kontextverwaltung hat keine Nachricht |  | `src/bb-0.50-13.json` |
-| Size | Größe | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Size preset | Größenvoreinstellung | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

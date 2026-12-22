@@ -391,8 +391,9 @@ describe.each(REGISTRY)("an agent's words outside its cards in %s (#179)", (loca
 });
 
 describe("the short label in the answer field's hint", () => {
-  // No language translates "{name} answer" yet (#353): with a template that does,
-  // the agent's short label stays as written, also where "<label> answer"
+  // The languages give "{name} answer" as a name hint of the answer field
+  // (#353, thread-places.test.ts); with a plain template that reads it, the
+  // agent's short label stays as written too, also where "<label> answer"
   // is a label of bb's ("Submit answer"); bb's own "Question 2" is bb's.
   const templates = compilePatterns("ru", [
     { en: "{name} answer", text: "Ответ: {name}" },

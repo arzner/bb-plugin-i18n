@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| More plugin actions | 更多插件操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| More plugins | 更多插件 | index (label) | `src/bb-0.51-06.json` |
+| More sidebar navigation | 更多侧边栏导航 |  | `src/bb-0.51-03.json` |
+| More terminal keys | 更多终端按键 | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
+| More update options | 更多更新选项 | SettingsView (triggerLabel) | `src/bb-0.51-12.json` |
+| Most first | 最多的在前 | ToolsView (desc) | `src/bb-0.51-14.json` |
+| Mount only nearby rows in long timelines and expanded timeline details. | 在长时间线和展开的时间线详情中只挂载附近的行。 |  | `src/bb-0.51-03.json` |
+| Move | 移动 | workspace-route (text) | `src/bb-0.51-15.json` |
+| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | 在智能体和机器之间双向迁移会话 — 将 bb 对话交接给其他提供商（也可以交接到另一台已注册的机器，并带上未提交的工作），或将外部的 Claude Code / Codex / Gemini CLI / OpenCode 会话（本地或远程）接管为 bb 对话。 |  | `src/bb-0.51-03.json` |
 | Move an archived thread to cold storage: write it to a file and remove it from bb's database | 将已归档的对话移入冷存储：写入文件并从 bb 的数据库中删除 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
 | Move archived threads to cold storage | 将已归档的对话移入冷存储 | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51-10.json` |
 | Move bottom | 移到底部 | workspace-route (label) | `src/bb-0.51-15.json` |
@@ -1003,14 +1012,5 @@
 | Ran | 已运行 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran ... | 已运行 … |  | `src/bb-0.51-04.json` |
 | Ran 12 tests | 已运行 12 个测试 |  | `src/bb-0.51-04.json` |
-| Ran 48 tests | 已运行 48 个测试 |  | `src/bb-0.51-04.json` |
-| Ran advisor\_review | 已运行 advisor\_review |  | `src/bb-0.51-04.json` |
-| Ran an automation | 已运行一个自动化 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran background agent: | 已运行后台智能体： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran background command: | 已运行后台命令： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran command | 已运行命令 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
-| Ran headroom\_status | 已运行 headroom\_status |  | `src/bb-0.51-04.json` |
-| Ran JavaScript | 已运行 JavaScript | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Ran progressive\_skill\_used | 已运行 progressive\_skill\_used |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

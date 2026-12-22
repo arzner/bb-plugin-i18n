@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
+| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
+| Interface | Interfaz | SettingsView (title) | `src/bb-0.51-03.json` |
+| Interrupt (Control C) | Interrumpir (Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | interrumpido<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
+| Interrupted fetch: | Obtención interrumpida: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted image generation | Generación de imagen interrumpida | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted subagent: | Subagente interrumpido: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted tool: | Herramienta interrumpida: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | Búsqueda web interrumpida: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted while creating | Interrumpido al crear |  | `core.json` |
 | Interrupted while deleting | Interrumpido al eliminar |  | `core.json` |
@@ -126,6 +135,7 @@
 | List the connections of this project, each on or off there | Listar las conexiones de este proyecto, cada una activada o desactivada en él | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | Listar las conexiones de este hilo, cada una activada o desactivada en él | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | Listar los nombres de encabezado que aún le faltan a una conexión importada (sin escanear) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | Enumera los servidores MCP conectados a bb (sus conexiones MCP) que este hilo puede ver: nombre corto, nombre, dirección y si cada uno está activado para este hilo. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | Listar los servidores MCP conectados a bb, o cuáles están activados en un proyecto o hilo | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | Lista los hilos después de este ID de hilo, el último de la página anterior | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | List the tools agents can call | Listar las herramientas que pueden llamar los agentes | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1006,14 +1016,5 @@
 | Plugin cache is already clean | La caché de plugins ya está limpia | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | Categorías de plugins | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin commands | Comandos de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
-| Plugin details | Detalles del plugin | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
-| Plugin Development | Desarrollo de plugins | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Plugin dispatch hook failed | Falló el hook de despacho del plugin | index (title) | `src/bb-0.51-05.json` |
-| Plugin examples | Ejemplos de plugins | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
-| Plugin files are missing. | Faltan archivos del plugin. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin Guide is unavailable in the catalog. | Plugin Guide no está disponible en el catálogo. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin install cancelled | Instalación del plugin cancelada | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation failed | Falló la instalación del plugin | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation queued | Instalación del plugin en cola | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

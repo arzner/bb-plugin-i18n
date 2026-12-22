@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6103 |
+| translated | 6114 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 386 |
-| hints with the name their place shows | 85 |
+| templates | 390 |
+| hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 98 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collect untranslated strings |
-| [2](strings-02.md) | collects logs, recent deploys, and faili… | Failed to update merge base |
-| [3](strings-03.md) | Failed to update merge base branch | Move a session between agents and machin… |
-| [4](strings-04.md) | Move an archived thread to cold storage:… | Ran progressive\_skill\_used |
-| [5](strings-05.md) | Ran script | Squash merge queued |
-| [6](strings-06.md) | Squash merge requires a local target bra… | Work with shells and command-line progra… |
-| [7](strings-07.md) | Work › Q3 | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse thread is archived |
+| [2](strings-02.md) | Collapse Threads section | Failed to update appearance. |
+| [3](strings-03.md) | Failed to update environment. | More pages |
+| [4](strings-04.md) | More plugin actions | Ran 12 tests |
+| [5](strings-05.md) | Ran 48 tests | Split right |
+| [6](strings-06.md) | Split sizes must match its child count | Windows network paths are not supported.… |
+| [7](strings-07.md) | Wire up the tasks CLI | 🧠 Extended |
 
 ## Templates
 
@@ -164,6 +164,10 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Running `{n}` background agent<br>Running `{n}` background agents | 正在运行 `{n}` 个后台智能体 |
 | Running `{n}` background command<br>Running `{n}` background commands | 正在运行 `{n}` 条后台命令 |
 | Running `{n}` background activities | 正在运行 `{n}` 项后台活动 |
+| Running `{n}` background script: `{name}`<br>Running `{n}` background scripts: `{name}` | 正在运行 `{n}` 个后台脚本：`{name}` |
+| Running `{n}` background agent: `{name}`<br>Running `{n}` background agents: `{name}` | 正在运行 `{n}` 个后台智能体：`{name}` |
+| Running `{n}` background command: `{name}`<br>Running `{n}` background commands: `{name}` | 正在运行 `{n}` 条后台命令：`{name}` |
+| Running `{n}` background activities: `{name}` | 正在运行 `{n}` 项后台活动：`{name}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | 发送到 `{n}` 个对话（Enter） |
 | Sign in to `{name}` | 登录 `{name}` |
 | Sign in as `{name}`. | 以 `{name}` 身份登录。 |
@@ -574,6 +578,14 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 关闭插件“`{name}`” |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 已添加插件市场“`{name}`” |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 要移除插件市场“`{name}`”吗？ |
+| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | 关闭“`{name}`”标签页 |
+| Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | 收起“`{name}`” |
+| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 来自 `{name}` |
+| `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | 问题“`{name}`”的回答 |
+| Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 在 `{name}` 中打开 |
+| Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 用 `{name}` 打开 |
+| Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 切换到 `{name}` |
+| `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 已断开连接 |
 
 ## The sidebar's usage panel
 

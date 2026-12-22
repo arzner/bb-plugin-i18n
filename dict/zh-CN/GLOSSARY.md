@@ -842,6 +842,8 @@ full-width colon above
 | Google AI Ultra plan (a model provider) | Google AI Ultra 套餐 |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT 订阅）, Kimi Code（订阅）: 订阅 as in 已通过订阅登录, full-width parentheses as in Claude（通过 Account Pooler）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 仅代码模式、代码模式和直接调用、仅直接调用 |
+| an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is 智能体, "the person" 用户, an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| card (what bb shows the person to approve: a connection, a sign-in) | 卡片；登录卡片，向用户显示一张卡片 |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
 
@@ -852,3 +854,6 @@ full-width colon above
 | queued message &lt;n&gt; | 排队消息 2：“删除排队消息 2” |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | “将于今天 17:30 发送”、“将于明天 ……”、“将于 Dec 5 …… 发送” |
 | Split left, right, top, bottom (drop zones, next to "Move left": 移到左侧) | 向左拆分、向右拆分、向上拆分、向下拆分 |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | 关闭“README.md”标签页，收起“计划” |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 来自 Fix the login，问题“Database”的回答 |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac 已断开连接 |

@@ -926,6 +926,8 @@ full-width colon above
 | Google AI Ultra plan (a model provider) | Google AI Ultra プラン |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT サブスクリプション）, Kimi Code（サブスクリプション）: サブスクリプション as in サブスクリプションでサインイン済み, full-width parentheses as in Claude（Account Pooler 経由）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | コードモードのみ、コードと直接呼び出し、直接呼び出しのみ |
+| an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is エージェント, "the person" ユーザー, an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| card (what bb shows the person to approve: a connection, a sign-in) | カード；サインインカード、カードを表示します |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
 
@@ -936,3 +938,6 @@ full-width colon above
 | queued message &lt;n&gt; | キュー内のメッセージ2：「キュー内のメッセージ2を削除」 |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | 「送信予定：今日 17:30」(the dialog), 「今日 17:30 に送信します」(the toast) |
 | Split left, right, top, bottom (drop zones, next to "Move left": 左へ移動) | 左に分割、右に分割、上に分割、下に分割 |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | タブ「README.md」を閉じる、「プラン」を折りたたむ |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 送信元：Fix the login、質問「Database」への回答 |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac が切断されました |

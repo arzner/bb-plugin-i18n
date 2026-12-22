@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4822 |
+| translated | 4833 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 385 |
-| hints with the name their place shows | 85 |
+| templates | 389 |
+| hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 28 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load more from skills.sh. |
-| [2](strings-02.md) | Couldn't load plugin. | Interrupted subagent: |
-| [3](strings-03.md) | Interrupted tool: | Plugin installation failed |
-| [4](strings-04.md) | Plugin installation queued | Starting terminal |
-| [5](strings-05.md) | Starting terminal… | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load agent |
+| [2](strings-02.md) | Couldn't load agents | Installs when bb restarts |
+| [3](strings-03.md) | Instructions | Plugin categories |
+| [4](strings-04.md) | Plugin commands | Start writing… |
+| [5](strings-05.md) | Started | ⚡ agent |
 
 ## Templates
 
@@ -163,6 +163,10 @@ examples of the numbers it is used for.
 | Running `{n}` background agent<br>Running `{n}` background agents | Виконуються фонові агенти: `{n}` |
 | Running `{n}` background command<br>Running `{n}` background commands | Виконуються фонові команди: `{n}` |
 | Running `{n}` background activities | Виконуються фонові дії: `{n}` |
+| Running `{n}` background script: `{name}`<br>Running `{n}` background scripts: `{name}` | Виконуються фонові скрипти (`{n}`): `{name}` |
+| Running `{n}` background agent: `{name}`<br>Running `{n}` background agents: `{name}` | Виконуються фонові агенти (`{n}`): `{name}` |
+| Running `{n}` background command: `{name}`<br>Running `{n}` background commands: `{name}` | Виконуються фонові команди (`{n}`): `{name}` |
+| Running `{n}` background activities: `{name}` | Виконуються фонові дії (`{n}`): `{name}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | Надіслати в треди: `{n}` (Enter) |
 | Sign in to `{name}` | Увійти в `{name}` |
 | Sign in as `{name}`. | Увійди як `{name}`. |
@@ -574,6 +578,14 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Вимкнути плагін «`{name}`» |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Маркетплейс «`{name}`» додано |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Прибрати маркетплейс «`{name}`»? |
+| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | Закрити вкладку «`{name}`» |
+| Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | Згорнути «`{name}`» |
+| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | Відправник: `{name}` |
+| `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Відповідь на запитання «`{name}`» |
+| Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Відкрити в `{name}` |
+| Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Відкрити за допомогою `{name}` |
+| Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Перемкнутися на `{name}` |
+| `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | Машину «`{name}`» від’єднано |
 
 ## The sidebar's usage panel
 

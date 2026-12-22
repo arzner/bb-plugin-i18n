@@ -120,9 +120,45 @@
  *   `{name}` is the provider's display name, read from the title, which
  *   the notice's description repeats ("Install <provider> before starting
  *   a thread.").
+ * - `panel-tab`: the close button of a tab in a thread's panel (#353,
+ *   bb 0.52 tab-pill, `[data-tab-pill-close]`, "Close <label>"); `{name}`
+ *   is the tab's label beside it, shown as the tab shows it: bb's own tab
+ *   ("Terminal") in the language's words, a file's name as written. A file
+ *   named like another template's end ("README (empty)", "disconnected")
+ *   or like a label ("search") stays the tab's name.
+ * - `queued-sender`: the sender of a queued message (#353, bb 0.52
+ *   QueuedMessagesList, `[data-queued-message-sender]`, its `title` "From
+ *   <sender>"); `{name}` is the thread that sent it, as its mention shows
+ *   it, or bb's own "Agent" in the language's words.
+ * - `answer-field`: the answer field of an agent's question (#353, bb 0.52
+ *   thread-detail, the question card's `textarea`, "<short label>
+ *   answer"); `{name}` is the question's short label, the agent's, as
+ *   written. bb's own "Question 2" there keeps its template ("Question {n}
+ *   answer").
+ * - `card`: the button that folds a card's body (#353, bb 0.52
+ *   plugin-frontend `m3`, the last button of a `section[role="region"]`
+ *   whose toggle names it, "Collapse <title>"); `{name}` is the card's
+ *   title as its toggle shows it. bb's own cards fold with their title
+ *   lowercased ("Collapse background commands"), which is no such reading:
+ *   they keep their exact entries.
+
+ * - `host-notice`: the notice at the end of a thread's timeline while its
+ *   machine is disconnected (#353, bb 0.52 thread-detail `m$`, a text, not
+ *   a hint: "<machine> disconnected"); `{name}` is the machine's name, read
+ *   from the notice itself, which only bb writes. bb's own "Host
+ *   disconnected" for a thread without a machine keeps its exact entry.
+ * - `menu-item`: the label of a menu's item or of a palette's option that
+ *   names an app, a viewer or a server (#353, a text: "Open in <app>" in a
+ *   file's open menu, "Open with <viewer>", the command palette's "Switch
+ *   to <server>"); `{name}` is read from the label itself. Only an item's
+ *   whole label is read; one an exact entry knows keeps it ("Open with
+ *   built-in preview"), and the same words anywhere else (an agent's
+ *   description of a command, "Switch to the main branch") are no such
+ *   label.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
- * automation, a CSV table, a marketplace, a provider's notice, a terminal,
+ * automation, a CSV table, a marketplace, a provider's notice, a panel's
+ * tab, a queued message's sender, a terminal,
  * the warm worktrees and the usage panel's machine, every hint the translator reads holds the
  * name: one that no entry of the place gives stays English.
  *
@@ -161,6 +197,12 @@ export const NAME_PLACES = [
   "sortable",
   "provider-notice",
   "machine-token",
+  "panel-tab",
+  "queued-sender",
+  "answer-field",
+  "card",
+  "host-notice",
+  "menu-item",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -186,6 +228,12 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   sortable: 1,
   "provider-notice": 1,
   "machine-token": 1,
+  "panel-tab": 1,
+  "queued-sender": 1,
+  "answer-field": 1,
+  "card": 1,
+  "host-notice": 1,
+  "menu-item": 1,
 };
 
 /**
@@ -340,6 +388,18 @@ export function describePlace(place: NamePlace): string {
       return "the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name)";
     case "machine-token":
       return "the Rotate button of a machine's row in the Account Pooler's \"Machine tokens\" list (the machine's name)";
+    case "panel-tab":
+      return "the close button of a tab in a thread's panel (the tab's label as the tab shows it)";
+    case "queued-sender":
+      return "the sender of a queued message, its hint (the thread that sent it, or bb's \"Agent\")";
+    case "answer-field":
+      return "the answer field of an agent's question (the question's short label, the agent's)";
+    case "card":
+      return "the button that folds a card's body (the card's title as its toggle shows it)";
+    case "host-notice":
+      return "the notice at the end of a thread's timeline while its machine is disconnected (the machine's name)";
+    case "menu-item":
+      return "the label of a menu's item or a palette's option that names an app, a viewer or a server";
   }
 }
 

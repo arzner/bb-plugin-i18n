@@ -1026,6 +1026,8 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (assinatura do ChatGPT)», «Kimi Code (assinatura)»: «assinatura» as in «Conectado com assinatura», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Só modo código», «Código e direto», «Só direto» |
 | API key (the placeholder of bb harness's API key form, in its lists "Model providers" and "Signed in"; `context.json`, #336) | «Chave»: the general «Chave de API» (102 px) does not fit the field on a 390 px phone, which «Salvar» and «Cancelar» leave 86 px; the form's button «Usar uma chave de API» and its note name the key |
+| an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is «o agente», "the person" «o usuário», an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| card (what bb shows the person to approve: a connection, a sign-in) | cartão; «cartão de login», «mostra a ele um cartão» |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
 
@@ -1036,3 +1038,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | queued message &lt;n&gt; | «a mensagem 2 da fila»: «Excluir a mensagem 2 da fila» |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Será enviada hoje às 17:30», «… em Dec 5 às …» |
 | Split left, right, top, bottom (drop zones, next to "Move left": «Mover para a esquerda») | «Dividir à esquerda», «… à direita», «Dividir acima», «Dividir abaixo» |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | «Fechar a aba “README.md”», «Recolher “Plano”» |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «De Fix the login», «Resposta à pergunta “Database”» |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | «studio-mac desconectado», as bb's own «Host desconectado» |

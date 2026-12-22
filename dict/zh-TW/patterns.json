@@ -79,6 +79,10 @@
   { "en": "Running {n} background agent|Running {n} background agents", "zh-TW": "正在執行 {n} 個背景代理程式" },
   { "en": "Running {n} background command|Running {n} background commands", "zh-TW": "正在執行 {n} 個背景命令" },
   { "en": "Running {n} background activities", "zh-TW": "正在執行 {n} 項背景活動" },
+  { "en": "Running {n} background script: {name}|Running {n} background scripts: {name}", "zh-TW": "正在執行 {n} 個背景指令碼：{name}" },
+  { "en": "Running {n} background agent: {name}|Running {n} background agents: {name}", "zh-TW": "正在執行 {n} 個背景代理程式：{name}" },
+  { "en": "Running {n} background command: {name}|Running {n} background commands: {name}", "zh-TW": "正在執行 {n} 個背景命令：{name}" },
+  { "en": "Running {n} background activities: {name}", "zh-TW": "正在執行 {n} 項背景活動：{name}" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "zh-TW": "傳送到 {n} 個對話（Enter）" },
   { "en": "Sign in to {name}", "zh-TW": "登入 {name}" },
   { "en": "Sign in as {name}.", "zh-TW": "以 {name} 身分登入。" },
@@ -480,5 +484,13 @@
   { "en": "{name} tab actions", "zh-TW": "「{name}」分頁的動作" },
   { "en": "Thread details: {name}", "zh-TW": "對話詳細資訊：{name}" },
   { "en": "Thread: {name}", "zh-TW": "對話：{name}" },
-  { "en": "{n}+ results", "zh-TW": "{n}+ 個結果" }
+  { "en": "{n}+ results", "zh-TW": "{n}+ 個結果" },
+  { "en": "Close {name}", "zh-TW": "關閉「{name}」分頁", "place": "panel-tab" },
+  { "en": "Collapse {name}", "zh-TW": "收合「{name}」", "place": "card" },
+  { "en": "From {name}", "zh-TW": "來自 {name}", "place": "queued-sender" },
+  { "en": "{name} answer", "zh-TW": "問題「{name}」的回答", "place": "answer-field" },
+  { "en": "Open in {name}", "zh-TW": "在 {name} 中開啟", "place": "menu-item" },
+  { "en": "Open with {name}", "zh-TW": "用 {name} 開啟", "place": "menu-item" },
+  { "en": "Switch to {name}", "zh-TW": "切換到 {name}", "place": "menu-item" },
+  { "en": "{name} disconnected", "zh-TW": "{name} 已中斷連線", "place": "host-notice" }
 ]

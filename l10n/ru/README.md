@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6169 |
+| translated | 6180 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 385 |
-| hints with the name their place shows | 85 |
+| templates | 389 |
+| hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 29 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code expired |
-| [2](strings-02.md) | Code expired, start again. | Failed to load file diff |
-| [3](strings-03.md) | Failed to load git diff | Markdown formatting in prompt box |
-| [4](strings-04.md) | Markdown view mode | Preview and validate bb themes across re… |
-| [5](strings-05.md) | Preview PDF files with the browser's bui… | Show again |
-| [6](strings-06.md) | Show all | Update or reinstall bb. |
-| [7](strings-07.md) | Update outside the version range | 🧠 Extended |
+| [1](strings-01.md) | % left | Cloud |
+| [2](strings-02.md) | Cloud (detected) | Failed to load |
+| [3](strings-03.md) | Failed to load commands | Mark read |
+| [4](strings-04.md) | Mark read / unread | Presets pick the provider, model, and gu… |
+| [5](strings-05.md) | Press a non-modifier key. | shouldStartComposingFromLocationState(lo… |
+| [6](strings-06.md) | Show | Update completed without a job; this BB… |
+| [7](strings-07.md) | Update didn't finish | 🧠 Extended |
 
 ## Templates
 
@@ -165,6 +165,10 @@ examples of the numbers it is used for.
 | Running `{n}` background agent<br>Running `{n}` background agents | Выполняются фоновые агенты: `{n}` |
 | Running `{n}` background command<br>Running `{n}` background commands | Выполняются фоновые команды: `{n}` |
 | Running `{n}` background activities | Выполняются фоновые действия: `{n}` |
+| Running `{n}` background script: `{name}`<br>Running `{n}` background scripts: `{name}` | Выполняются фоновые скрипты (`{n}`): `{name}` |
+| Running `{n}` background agent: `{name}`<br>Running `{n}` background agents: `{name}` | Выполняются фоновые агенты (`{n}`): `{name}` |
+| Running `{n}` background command: `{name}`<br>Running `{n}` background commands: `{name}` | Выполняются фоновые команды (`{n}`): `{name}` |
+| Running `{n}` background activities: `{name}` | Выполняются фоновые действия (`{n}`): `{name}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | Отправить в треды: `{n}` (Enter) |
 | Sign in to `{name}` | Войти в `{name}` |
 | Sign in as `{name}`. | Войди как `{name}`. |
@@ -576,6 +580,14 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Выключить плагин «`{name}`» |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Маркетплейс «`{name}`» добавлен |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Убрать маркетплейс «`{name}`»? |
+| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | Закрыть вкладку «`{name}`» |
+| Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | Свернуть «`{name}`» |
+| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | Отправитель: `{name}` |
+| `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Ответ на вопрос «`{name}`» |
+| Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть в `{name}` |
+| Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть с помощью `{name}` |
+| Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Переключиться на `{name}` |
+| `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | Машина «`{name}`» отключена |
 
 ## The sidebar's usage panel
 

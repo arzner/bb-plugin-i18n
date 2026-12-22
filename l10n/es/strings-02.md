@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load agents | No se pudieron cargar los agentes | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load automations. | No se pudieron cargar las automatizaciones. | plugin automations (message) | `src/bb-0.52-04.json` |
+| Couldn't load bb connect: | No se pudo cargar bb connect: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Couldn't load folders. | No se pudieron cargar las carpetas. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't load more from skills.sh. | No se pudo cargar más de skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load plugin. | No se pudo cargar el plugin. | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load plugins. | No se pudieron cargar los plugins. | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load projects. | No se pudieron cargar los proyectos. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
@@ -429,6 +434,7 @@
 | Examples | Ejemplos | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-02.json` |
 | Exchanging authorization code for an API key... | Intercambiando el código de autorización por una clave de API... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | Intercambiando el código de autorización por tokens... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Ejecuta un script de flujo de trabajo que orquesta varios subagentes de forma determinista. Los flujos de trabajo se ejecutan en segundo plano: esta herramienta devuelve de inmediato un ID de ejecución y un `previewDirective`. Tras una llamada correcta, el agente emite esa directiva exactamente una vez en su propia línea (no en un bloque de código) para que BB muestre el progreso en directo en el chat. Se envía una notificación de finalización al hilo de origen. `bb workflows status <run-id>` da un resumen compacto. Para el historial detallado, una página JSONL acotada de `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` se redirige a un archivo en una máquina elegida (los hilos sin host no tienen `$BB_THREAD_STORAGE`), y luego el archivo se examina con las herramientas habituales del sistema de archivos.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Entorno de ejecución | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Cambiaron los ajustes de ejecución; se reconstruyó la sesión de Claude para aplicarlos. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Prueba e inspecciona las superficies de la API de plugins de bb durante el desarrollo. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
@@ -692,6 +698,8 @@
 | Find in page | Buscar en la página | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | Buscar en la terminal | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
 | Find in window | Buscar en la ventana | app-command-metadata (text) | `src/bb-0.51-03.json` |
+| Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you. | Busca los servidores MCP que otros agentes (Claude Code, Codex, OpenCode, Gemini, .mcp.json) han configurado en una máquina, o pide al usuario que importe algunos a bb. Un hilo sin entorno debe pasar machine (y, opcionalmente, projectPath). Sin names solo enumera lo que encontró. Con names, bb muestra al usuario una tarjeta con exactamente esos servidores y los importa si lo aprueba; el resultado llega luego como un mensaje. Por defecto, las conexiones valen para todos los hilos de todos los proyectos; en la tarjeta, el usuario puede limitarlas a este proyecto o a este hilo antes de aprobar. Los valores a los que remiten las configuraciones (claves) los introduce el usuario; el agente nunca los copia. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb\_mcp\_call\_tool. | Busca herramientas que ofrecen las conexiones MCP de bb. Devuelve el nombre completo, la descripción y el esquema de entrada de cada herramienta. Sin query enumera todas las herramientas. Una herramienta encontrada se llama con bb\_mcp\_call\_tool. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Find, identify, organize, or archive threads. | Busca, identifica, organiza o archiva hilos. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Finding files | Buscando archivos | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Finish | Terminar | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1003,14 +1011,5 @@
 | Installs itself when you're idle | Se instala cuando estés inactivo | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Installs when bb restarts | Se instala cuando bb se reinicie | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | Instrucciones | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
-| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
-| Interface | Interfaz | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interrupt (Control C) | Interrumpir (Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
-| interrupted | interrumpido<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
-| Interrupted fetch: | Obtención interrumpida: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted image generation | Generación de imagen interrumpida | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted subagent: | Subagente interrumpido: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted tool: | Herramienta interrumpida: | thread-detail (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

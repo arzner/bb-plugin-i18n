@@ -168,6 +168,14 @@ const NON_TEXT_PROPS = new Set([
 export const MAX_LENGTH = 600;
 
 /**
+ * The longest agent tool's description read (`isToolDescriptionText`,
+ * #342). Only that rule reads past `MAX_LENGTH`: bb 0.52's longest is
+ * ask-user-question's (1328 characters with its line breaks), then
+ * workflows' `bb_workflow_run` (694).
+ */
+export const MAX_TOOL_DESCRIPTION_LENGTH = 1400;
+
+/**
  * SVG path data, an icon drawn in code (bb 0.52's marks of a machine's
  * operating system, "M0 0h11.377v11.372H0zM12.623 0H24…", #355): a moveto
  * and a number first, then nothing but path commands and numbers, every
@@ -691,6 +699,71 @@ export function isProviderName(node) {
   );
 }
 
+/** What an agent tool's description is recorded as (`agentToolDescription`). */
+export const AGENT_TOOL_DESCRIPTION = "registerTool.description";
+
+/**
+ * The text of an agent tool's description that a plugin's server registers
+ * with bb's plugin SDK, `agents.registerTool({ name, description, … })`, or
+ * `null` for any other node (#342). bb 0.52 shows it to the person, not only
+ * to the agent: a plugin's page lists its agent tools under Capabilities,
+ * each with its description (`capabilitySummary` of bb's server, "Show full
+ * description" past 180 characters). `node` is the `description` itself or
+ * a branch of it (`heldBy`), in the object that is the call's first
+ * argument, and one of:
+ *
+ * - a string literal (`description: "List the MCP servers connected to bb…"`);
+ * - a template literal whose every slot names one of `constants`
+ *   (`stringConstants`), spelled out: mcp-gateway's `bb_mcp_add_connection`
+ *   and `bb_mcp_import_connections` share a sentence, `` `Ask the person to
+ *   connect… ${vw} If the server needs…` ``;
+ * - a name of one of `constants` (ask-user-question's `description: S`),
+ *   also as a shorthand (`{ name, description }`).
+ *
+ * A template with any other slot is a template (`templateOf`), read as
+ * before. Only a plugin's server is read so (`extractFrom`): the SDK gives
+ * `agents.registerTool` to the server, not to a host daemon. The MCP SDK's `server.registerTool(name, { description })` of the
+ * mcp plugin registers a tool of bb's own MCP server for an outside agent,
+ * which no plugin page lists: its callee is no `agents.registerTool`.
+ */
+export function agentToolDescription(node, constants) {
+  if (!ts.isStringLiteralLike(node) && !ts.isTemplateExpression(node) && !ts.isIdentifier(node)) return null;
+  // `{ name, description }`: the shorthand's name is the constant's.
+  const shorthand = ts.isIdentifier(node) && node.parent !== undefined && ts.isShorthandPropertyAssignment(node.parent) && node.parent.name === node;
+  const held = shorthand ? { name: node.text, object: node.parent.parent } : heldBy(node);
+  if (held === null || held.name !== "description") return null;
+  const call = held.object.parent;
+  if (call === undefined || !ts.isCallExpression(call) || call.arguments[0] !== held.object) return null;
+  const callee = call.expression;
+  if (!ts.isPropertyAccessExpression(callee) || callee.name.text !== "registerTool") return null;
+  const agents = callee.expression;
+  if (!(ts.isPropertyAccessExpression(agents) && agents.name.text === "agents") && !(ts.isIdentifier(agents) && agents.text === "agents"))
+    return null;
+  if (ts.isStringLiteralLike(node)) return node.text;
+  if (ts.isIdentifier(node)) return constants?.get(node.text) ?? null;
+  // Spelled out slot by slot: a literal "{}" in the text (an example of
+  // JSON) or a constant's value is text, not a slot.
+  let text = node.head.text;
+  for (const span of node.templateSpans) {
+    if (!ts.isIdentifier(span.expression) || !constants?.has(span.expression.text)) return null;
+    text += constants.get(span.expression.text) + span.literal.text;
+  }
+  return text;
+}
+
+/**
+ * Whether an agent tool's description (`agentToolDescription`) is read:
+ * up to `MAX_TOOL_DESCRIPTION_LENGTH` characters, with two Latin letters.
+ * None of the other filters of `looksLikeText` applies. The place is exact,
+ * and such a description is prose that names code and placeholders as it
+ * goes: `<connection>__<tool>` of `bb_mcp_call_tool` and `{"value": ...}`
+ * of `bb_workflow_result` would fail the markup filter, and the paragraphs
+ * and lists of ask-user-question's description the paragraph rule.
+ */
+export function isToolDescriptionText(raw) {
+  return raw.length >= 2 && raw.length <= MAX_TOOL_DESCRIPTION_LENGTH && /[A-Za-z]{2}/.test(raw);
+}
+
 /**
  * Climbs from an expression to the value it is part of: through parentheses,
  * the branches of `a ? "x" : "y"` (never its condition), a fallback (`a ??
@@ -730,15 +803,11 @@ function valueOf(node) {
  * - `constants`: the string constants a template may hold
  *   (`` `${NEEDS_RECOVERY_PREFIX} ${sentence}` ``, `var
  *   NEEDS_RECOVERY_PREFIX = "Needs recovery:"`), so the template's shape
- *   reads "Needs recovery: {} {}" and not "{} {}", which the filters drop.
- *   Only a name the bundle declares once, at the top level, with a string
- *   literal, and never assigns again: esbuild renames every other binding
- *   of the same name, so it cannot stand for anything else.
+ *   reads "Needs recovery: {} {}" and not "{} {}", which the filters drop
+ *   (`stringConstants`).
  */
 export function serverLifecycle(file) {
   const writers = new Set();
-  const declared = new Map();
-  const constants = new Map();
   const visit = (node) => {
     // The call must be the value (a branch of it), never its condition:
     // `mode() ? message(x) : fallback` writes what `message` returns.
@@ -753,31 +822,64 @@ export function serverLifecycle(file) {
       )
         writers.add(node.expression.text);
     }
-    // A name assigned after its declaration (`=`, `+=`, …, also inside a
-    // destructuring target, `({ prefix: PREFIX } = config)`) is no constant.
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+
+  return { writers, constants: stringConstants(file) };
+}
+
+/**
+ * The string constants of a bundle, by name: what a template's `${NAME}`
+ * or a property's `NAME` stands for (`serverLifecycle`, `agentToolDescription`).
+ * Only a name the bundle declares once, at the top level, with a string
+ * literal (`"…"` or a template literal without substitutions, as a
+ * minified plugin bundle writes it), and never assigns again: esbuild
+ * renames every other binding of the same name in bb's server, and where a
+ * minified bundle reuses a short name for a binding of its own (a
+ * parameter, a variable, a function or a class, also one declared inside
+ * a function), the name is no constant.
+ */
+export function stringConstants(file) {
+  const declared = new Map();
+  const constants = new Map();
+  // A name assigned after its declaration is no constant: the target of
+  // `=`, `+=`, …, also inside a destructuring target (`({ prefix: PREFIX }
+  // = config)`), of a loop that declares nothing (`for (d of list)`, `for
+  // ([d] in object)`) and of `++` or `--`.
+  const assigned = (target) => {
+    if (ts.isIdentifier(target)) declared.set(target.text, (declared.get(target.text) ?? 0) + 1);
+    else if (ts.isParenthesizedExpression(target)) assigned(target.expression);
+    else if (ts.isArrayLiteralExpression(target)) target.elements.forEach(assigned);
+    else if (ts.isSpreadElement(target) || ts.isSpreadAssignment(target)) assigned(target.expression);
+    else if (ts.isObjectLiteralExpression(target))
+      for (const property of target.properties) {
+        if (ts.isPropertyAssignment(property)) assigned(property.initializer);
+        else if (ts.isShorthandPropertyAssignment(property)) assigned(property.name);
+        else if (ts.isSpreadAssignment(property)) assigned(property.expression);
+      }
+    else if (ts.isBinaryExpression(target) && target.operatorToken.kind === ts.SyntaxKind.EqualsToken)
+      assigned(target.left);
+  };
+  const STEPS = [ts.SyntaxKind.PlusPlusToken, ts.SyntaxKind.MinusMinusToken];
+  const visit = (node) => {
     if (
       ts.isBinaryExpression(node) &&
       node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
       node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
-    ) {
-      const assigned = (target) => {
-        if (ts.isIdentifier(target)) declared.set(target.text, (declared.get(target.text) ?? 0) + 1);
-        else if (ts.isParenthesizedExpression(target)) assigned(target.expression);
-        else if (ts.isArrayLiteralExpression(target)) target.elements.forEach(assigned);
-        else if (ts.isSpreadElement(target) || ts.isSpreadAssignment(target)) assigned(target.expression);
-        else if (ts.isObjectLiteralExpression(target))
-          for (const property of target.properties) {
-            if (ts.isPropertyAssignment(property)) assigned(property.initializer);
-            else if (ts.isShorthandPropertyAssignment(property)) assigned(property.name);
-            else if (ts.isSpreadAssignment(property)) assigned(property.expression);
-          }
-        else if (ts.isBinaryExpression(target) && target.operatorToken.kind === ts.SyntaxKind.EqualsToken)
-          assigned(target.left);
-      };
+    )
       assigned(node.left);
-    }
+    else if ((ts.isForOfStatement(node) || ts.isForInStatement(node)) && !ts.isVariableDeclarationList(node.initializer))
+      assigned(node.initializer);
+    else if ((ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node)) && STEPS.includes(node.operator))
+      assigned(node.operand);
     if (
-      (ts.isVariableDeclaration(node) || ts.isParameter(node) || ts.isFunctionDeclaration(node) || ts.isBindingElement(node)) &&
+      (ts.isVariableDeclaration(node) ||
+        ts.isParameter(node) ||
+        ts.isFunctionDeclaration(node) ||
+        ts.isFunctionExpression(node) ||
+        ts.isClassLike(node) ||
+        ts.isBindingElement(node)) &&
       node.name &&
       ts.isIdentifier(node.name)
     ) {
@@ -786,7 +888,7 @@ export function serverLifecycle(file) {
       if (
         ts.isVariableDeclaration(node) &&
         node.initializer &&
-        ts.isStringLiteral(node.initializer) &&
+        ts.isStringLiteralLike(node.initializer) &&
         ts.isVariableStatement(node.parent.parent) &&
         ts.isSourceFile(node.parent.parent.parent)
       ) {
@@ -797,8 +899,7 @@ export function serverLifecycle(file) {
   };
   visit(file);
   for (const name of [...constants.keys()]) if (declared.get(name) !== 1) constants.delete(name);
-
-  return { writers, constants };
+  return constants;
 }
 
 /**
@@ -944,7 +1045,22 @@ function extractFrom(bundle, found, templates) {
   // template in dict/<lang>/patterns.json (the Links hint of #79, "Delete 3
   // threads?"), and the list of shapes shows what a release added (#198).
   const lifecycle = kind === "server" ? serverLifecycle(file) : null;
+  // A plugin's server (its entry and the chunks it imports) registers its
+  // agent tools; a host daemon or a worker has no `agents.registerTool`.
+  // The server's string constants are read for those descriptions only:
+  // its other templates keep their slots.
+  const pluginServer = kind === "backend" && bundle.where.endsWith("/server");
+  const constants = pluginServer ? stringConstants(file) : null;
   const visit = (node) => {
+    // An agent tool's description, filed as `registerTool.description`
+    // (#342), not under the property's name: a test requires it in every
+    // language.
+    const tool = pluginServer ? agentToolDescription(node, constants) : null;
+    if (tool !== null) {
+      if (isToolDescriptionText(tool)) record(found, tool, bundle.where, AGENT_TOOL_DESCRIPTION);
+      ts.forEachChild(node, visit);
+      return;
+    }
     const literal = literalText(node);
     const template = literal === null ? templateOf(node, lifecycle?.constants) : null;
     // A template whose every slot is a constant is a string.

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse Threads section | 收起“对话”分区 |  | `core.json` |
+| Collapse to-do list | 收起待办清单 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
+| Collapsed thread list | 已折叠的对话列表 |  | `src/bb-0.51-01.json` |
+| Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | 在服务器以 --perf-diagnostics 启动期间收集 CPU 性能分析和详细的性能日志。关闭后停止收集；已保存的分析会保留。 | SettingsView (description) | `src/bb-0.51-12.json` |
+| Collect untranslated strings | 收集未翻译的字符串 |  | `src/bb-0.51-01.json` |
 | collects logs, recent deploys, and failing checks before proposing the smallest fix | 先收集日志、最近的部署和失败的检查，再提出最小的修复方案 | plugin skills (description) | `src/bb-0.51-14.json` |
 | Color | 颜色 | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.51-11.json` |
 | comma, separated | work, test | plugin memory (placeholder) | `src/bb-0.51-09.json` |
@@ -797,6 +802,7 @@
 | Examples | 示例 | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-14.json` |
 | Exchanging authorization code for an API key... | 正在用授权码换取 API 密钥… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | 正在用授权码换取令牌… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``执行一个以确定性方式编排多个子智能体的工作流脚本。工作流在后台运行——此工具会立即返回运行 ID 和 `previewDirective`。调用成功后，智能体会将该指令块单独成行输出恰好一次（不放在代码块中），让 BB 在聊天中实时显示进度。完成通知会发送到发起工作流的对话。`bb workflows status <run-id>` 提供简要摘要。如需详细历史，将 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` 的一页有限的 JSONL 重定向到所选机器上的文件（没有主机的对话没有 `$BB_THREAD_STORAGE`），然后用常规文件系统工具查看该文件。`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | 执行环境 | plugin tasks (aria-label, label) | `src/bb-0.51-11.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 执行设置已更改；已重建 Claude 会话以应用这些设置。 | plugin provider-claude-code (reason) | `src/bb-0.51-10.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 在开发期间试用和检查 bb 插件 API 接口。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-07.json` |
@@ -1004,11 +1010,5 @@
 | Failed to unpin thread. | 无法取消置顶对话。 | index, plugin thread-list (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to unpin threads. | 无法取消置顶对话。 | index (text) | `src/bb-0.51-06.json` |
 | Failed to update appearance. | 无法更新外观。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update environment. | 无法更新环境。 |  | `src/bb-0.51-02.json` |
-| Failed to update experiments. | 无法更新实验功能。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update general settings. | 无法更新常规设置。 | sortable-settings-rows (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update keyboard shortcuts. | 无法更新键盘快捷键。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update local source. | 无法更新本地源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update merge base | 无法更新合并基准 | index, plugin git (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

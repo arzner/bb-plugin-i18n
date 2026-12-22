@@ -11,9 +11,11 @@ import {
   importsOf,
   isSvgPath,
   looksLikePhrase,
+  isToolDescriptionText,
   looksLikeText,
   main,
   MAX_LENGTH,
+  MAX_TOOL_DESCRIPTION_LENGTH,
   templateOf,
 } from "./extract-strings.mjs";
 import { tierOf } from "./snapshot.mjs";
@@ -37,6 +39,17 @@ describe("looksLikeText", () => {
     "M1 EC2",
   ])("keeps %j", (value) => {
     expect(looksLikeText(value)).toBe(true);
+  });
+
+  it("reads an agent tool's description up to MAX_TOOL_DESCRIPTION_LENGTH, markup and paragraphs included (#342)", () => {
+    expect(MAX_TOOL_DESCRIPTION_LENGTH).toBe(1400);
+    expect(isToolDescriptionText(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH))).toBe(true);
+    expect(isToolDescriptionText(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH + 1))).toBe(false);
+    expect(isToolDescriptionText('Return {"value": ...} once.')).toBe(true);
+    expect(isToolDescriptionText("Use it when blocked.\n\nUsage notes:\n- Users can pick one")).toBe(true);
+    // Without two Latin letters it is no description.
+    expect(isToolDescriptionText("—")).toBe(false);
+    expect(isToolDescriptionText("1 2")).toBe(false);
   });
 
   it("reads strings up to MAX_LENGTH characters (#338)", () => {
@@ -140,6 +153,9 @@ describe("importsOf", () => {
     expect(importsOf(source, "/p/dist")).toEqual(["/p/dist/chunks/chunk-AWAIT001.js"]);
   });
 });
+
+/** An agent tool's description of exactly `length` characters, with a placeholder (#342). */
+const TOOL_TEXT = (length) => "Call <connection>__<tool> by its full name. ".repeat(40).slice(0, length - 1) + ".";
 
 /** bb harness's description of "Compact a resting thread above this many tokens" (bb 0.52.0). */
 const IDLE_COMPACTION =
@@ -357,6 +373,64 @@ describe("extract", () => {
         'function z(a){a.step("Not a report step");}',
       ].join("\n"),
     );
+    // The agent tools a plugin's server registers: a plugin's page lists them
+    // under Capabilities with their descriptions (#342).
+    file(
+      "server/dist/builtin-plugins/mcp-gateway/dist/server.js",
+      [
+        'var vw="By default it is for every thread in every project.";',
+        'var vx="Shadowed sentence.";function sh(vx){return vx}',
+        'var vy="Reassigned sentence.";vy="Other sentence.";',
+        'var vz="Class sentence.";function k(){class vz{}return vz}',
+        'var vf="Function sentence.";var g=function vf(){};',
+        'var vq="OK",vb="{}";',
+        'var vd="Looped sentence.";var ve="Destructured loop sentence.";var vi="Counted sentence.";var vj="Counted down sentence.";',
+        'const description="Shorthand tool description.";',
+        "function register(e){",
+        // A literal "{}" in the text, or a constant's value, is text, not a slot.
+        "e.agents.registerTool({name:`bb_x_json`,description:`Send {} then ${vq}.`});",
+        "e.agents.registerTool({name:`bb_x_brace`,description:`Pass ${vb} for none.`});",
+        "e.agents.registerTool({name:`bb_x_mixed`,description:`Send {} with ${vq} and ${n}.`});",
+        // A name a loop or `++` assigns again is no constant.
+        'for(vd of list)e.agents.registerTool({name:"bb_x_loop",description:vd});',
+        "for([ve] in table);e.agents.registerTool({name:`bb_x_in`,description:`Before ${ve} after.`});",
+        'vi++;e.agents.registerTool({name:"bb_x_count",description:vi});',
+        '--vj;e.agents.registerTool({name:"bb_x_count_down",description:vj});',
+        // The shorthand of a constant named `description`.
+        'e.agents.registerTool({name:"bb_x_shorthand",description});',
+        "e.agents.registerTool({name:`bb_x_add`,description:`Ask the person to add a server. ${vw} The result arrives later as a message.`,parameters:p});",
+        'e.agents.registerTool({name:"bb_x_call",description:"Call a tool by its full name (<connection>__<tool>)."});',
+        "e.agents.registerTool({name:`bb_x_result`,description:'Return your response with {\"value\": ...} once.'});",
+        'e.agents.registerTool({name:"bb_x_branch",description:wide?"Wide tool description.":("Narrow tool description.")});',
+        `e.agents.registerTool({name:"bb_x_long",description:${JSON.stringify(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH))}});`,
+        `e.agents.registerTool({name:"bb_x_too_long",description:${JSON.stringify(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH + 1))}});`,
+        'agents.registerTool({name:"bb_x_bare",description:"Bare agents tool description."});',
+        // A slot that is a value, or a name bound or assigned elsewhere: a template.
+        "e.agents.registerTool({name:`bb_x_run`,description:`Run ${n} tools at once`});",
+        "e.agents.registerTool({name:`bb_x_shadow`,description:`Before the constant. ${vx} After the constant.`});",
+        "e.agents.registerTool({name:`bb_x_reassigned`,description:`Before it. ${vy} After it.`});",
+        "e.agents.registerTool({name:`bb_x_class`,description:`Before a class. ${vz} After a class.`});",
+        "e.agents.registerTool({name:`bb_x_fn`,description:`Before a function. ${vf} After a function.`});",
+        'e.agents.registerTool({name:"bb_x_unknown",description:D});',
+        // Not an agent tool of bb's plugin SDK: another argument, another
+        // registry, the MCP SDK's tool of bb's own MCP server (the mcp plugin).
+        'e.agents.registerTool(other,{description:"Second argument description."});',
+        'e.tools.registerTool({name:"bb_x_other",description:"Other registry description."});',
+        't.registerTool("run",{title:"Control bb",description:"Run a JavaScript snippet on the bb server."});',
+        "}",
+      ].join("\n"),
+    );
+    // A host daemon has no `agents.registerTool`: a plain description there.
+    file(
+      "server/dist/builtin-plugins/mcp-gateway/dist/host.js",
+      'var vh="Host constant.";e.agents.registerTool({name:"bb_x_host",description:"Host tool description."});' +
+        "e.agents.registerTool({name:`bb_x_host_json`,description:`Host sends {} then ${vh}.`});",
+    );
+    file(
+      "server/dist/builtin-plugins/ask-user-question/dist/server.js",
+      'var j="AskUserQuestion",S=`Use this tool only when you are blocked.\n\nUsage notes:\n- Users can always select "Other"`;' +
+        "function r(e){e.agents.registerTool({name:j,description:S,parameters:O})}",
+    );
     // bb's own server: only the lifecycle messages it writes into a machine's row
     // and its built-in commands' descriptions.
     file(
@@ -557,6 +631,69 @@ describe("extract", () => {
     const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
     expect(IDLE_COMPACTION.length).toBe(437);
     expect(byText.get(IDLE_COMPACTION)).toEqual({ en: IDLE_COMPACTION, where: ["plugin:bb-harness/server"], as: ["description"] });
+  });
+
+  it("reads the descriptions of the agent tools a plugin's server registers (#342)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    const TOOL = ["registerTool.description"];
+    for (const text of [
+      // A string constant in a slot is spelled out.
+      "Ask the person to add a server. By default it is for every thread in every project. The result arrives later as a message.",
+      // Placeholders and code that the markup filter of other strings drops.
+      "Call a tool by its full name (<connection>__<tool>).",
+      'Return your response with {"value": ...} once.',
+      "Wide tool description.",
+      "Narrow tool description.",
+      "Bare agents tool description.",
+      "Send {} then OK.",
+      "Pass {} for none.",
+      "Shorthand tool description.",
+      TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH),
+    ]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["plugin:mcp-gateway/server"], as: TOOL });
+      expect(tierOf(byText.get(text)), text).toBe(3);
+    }
+    // A string constant named as the description, with its paragraphs and list.
+    const ask = 'Use this tool only when you are blocked. Usage notes: - Users can always select "Other"';
+    expect(byText.get(ask)).toEqual({ en: ask, where: ["plugin:ask-user-question/server"], as: TOOL });
+    expect(byText.has(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH + 1))).toBe(false);
+    // The constant itself is no description; a name that is no constant
+    // (bound again, or assigned by a loop or `++`) reads nothing.
+    for (const absent of [
+      "By default it is for every thread in every project.",
+      "Shadowed sentence.",
+      "Class sentence.",
+      "Function sentence.",
+      "Looped sentence.",
+      "Counted sentence.",
+      "Counted down sentence.",
+      "Host sends {} then Host constant.",
+    ]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    expect([...byText.keys()].some((text) => text.startsWith("Send {} with"))).toBe(false);
+    // A host daemon's description is a plain one, read by the filters of other strings.
+    expect(byText.get("Host tool description.")).toEqual({ en: "Host tool description.", where: ["plugin:mcp-gateway/host"], as: ["description"] });
+    // Another argument, another registry, the MCP SDK's tool: a plain description.
+    for (const text of ["Second argument description.", "Other registry description.", "Run a JavaScript snippet on the bb server."]) {
+      expect(byText.get(text)?.as, text).toEqual(["description"]);
+    }
+    // A slot that is a value, a name bound by a parameter, a class or a
+    // function of the same name, or assigned again: a template, as before.
+    const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
+    for (const shape of [
+      "Run {} tools at once",
+      "Before the constant. {} After the constant.",
+      "Before it. {} After it.",
+      "Before a class. {} After a class.",
+      "Before a function. {} After a function.",
+      "Before {} after.",
+    ]) {
+      expect(shapes.get(shape), shape).toEqual({ shape, where: ["plugin:mcp-gateway/server"], as: ["description"] });
+    }
+    expect([...shapes.keys()].some((shape) => shape.startsWith("Ask the person to add a server."))).toBe(false);
+    // Spelled out, a constant "{}" is no slot of a template.
+    expect([...shapes.keys()].some((shape) => shape.startsWith("Pass {} for none") || shape.startsWith("Send {}"))).toBe(false);
   });
 
   it("skips class names, comparisons, templates, vendors and backend noise", () => {
@@ -801,8 +938,11 @@ describe("extract", () => {
     ]) {
       expect(shapes, absent).not.toContain(absent);
     }
-    // Never among the strings, never a string among them.
-    const strings = extract(dir).map((entry) => entry.en);
+    // Never among the strings, never a string among them. An agent tool's
+    // description may hold a literal "{}" (#342): it is spelled out, no slot.
+    const strings = extract(dir)
+      .filter((entry) => !entry.as.includes("registerTool.description"))
+      .map((entry) => entry.en);
     expect(strings.filter((text) => text.includes("{}") || /processors|ready/.test(text))).toEqual([]);
     expect(shapes.every((shape) => shape.includes("{}"))).toBe(true);
     expect(shapes).toEqual([...shapes].sort());

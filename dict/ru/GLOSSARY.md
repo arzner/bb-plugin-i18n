@@ -856,6 +856,8 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (подписка ChatGPT)», «Kimi Code (подписка)»: «подписка» as in «Вход по подписке», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Только режим кода», «Код и напрямую», «Только напрямую» |
 | API key (the placeholder of bb harness's API key form, in its lists "Model providers" and "Signed in"; `context.json`, #336) | «Ключ»: the general «Ключ API» (73 px) does not fit the field on a 390 px phone, which «Сохранить» and «Отмена» leave 58 px; the form's button «Использовать ключ API» and its note («Ключ хранится…») name it |
+| an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is «агент», "the person" «пользователь», an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| card (what bb shows the person to approve: a connection, a sign-in) | карточка; «карточка входа», «показывает ему карточку» |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
 
@@ -867,3 +869,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; (a send time; the time in the browser's format) | «Отправится сегодня в 17:30», «… завтра в …», «… Dec 5 в …» |
 | Split left, right, top, bottom (a dragged tab's drop zones, next to "Move left": «Влево») | «Разделить: слева», «Разделить: справа», «Разделить: сверху», «Разделить: снизу» |
 | Question &lt;n&gt; answer (bb's short label of the n-th question, when the agent gave none) | «Ответ на вопрос 2» |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | «Закрыть вкладку «README.md»», «Свернуть «План»» |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «Отправитель: Fix the login», «Ответ на вопрос «Database»»: the name as written, like bb's «Ответ на вопрос 2» |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | «Машина «studio-mac» отключена»; bb's own «Хост отключён» stays for a thread without a machine |

@@ -38,7 +38,7 @@ import {
   type PluginIdentity,
   type PluginNameRules,
 } from "./plugin-names.js";
-import { isAgentRowPiece, isBbChildPrompt, rowHoldsAgentWords, type ChildCardKind } from "./agent-words.js";
+import { isAgentRowPiece, isBbChildPrompt, isBbChildPromptOfAnyKind, rowHoldsAgentWords, type ChildCardKind } from "./agent-words.js";
 import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
@@ -594,6 +594,10 @@ const CONNECTION_NAME = ":scope > span:nth-child(2) > span:first-child";
 const AUTOMATION_ROW_NAME = ":scope > span:nth-child(2) > button:first-child > span > span:first-child";
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
 const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
+/** The developer plugins (#160): their pages and panels, by the plugin bb names on their root. */
+const DEVELOPER_PLUGIN_SURFACE = ["plugin-api-docs", "plugin-api-tester", "theme-preview"]
+  .map((id) => `[data-bb-plugin="${id}"]`)
+  .join(",");
 /**
  * The places whose hints all hold the place's name: a hint there that no
  * entry of the place gives with that name stays English, no other entry
@@ -612,6 +616,8 @@ const ONLY_NAME_HINTS: ReadonlySet<NamePlace> = new Set<NamePlace>([
   "marketplace",
   "provider-notice",
   "machine-token",
+  "panel-tab",
+  "queued-sender",
 ]);
 /**
  * bb 0.52's notice in the compose area about a provider whose CLI it cannot
@@ -710,6 +716,76 @@ const ACCOUNT_LAST_USED_TIME = /^(?:just now|\d+ min ago|\d+h ago|\d+d ago)(?= Â
 const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
 /** After the short label in the answer field's `aria-label`. */
 const ANSWER_SUFFIX = " answer";
+/**
+ * A tab of a thread's panel (bb 0.52 tab-pill, #353): the button that
+ * selects it, its label in a span (`truncate`, or `sr-only` for a tab shown
+ * as an icon), and the button that closes it, its `aria-label` "Close
+ * <label>" (ThreadSecondaryPanel).
+ */
+const PANEL_TAB_CLOSE = "[data-tab-pill] > button[data-tab-pill-close]";
+const PANEL_TAB_LABEL = ':scope > button:not([data-tab-pill-close]) > span:is([class~="truncate"], [class~="sr-only"])';
+/** bb's words before a tab's label in its close button's hint, and before a card's title in its fold button's. */
+const CLOSE_LEAD = "Close ";
+const COLLAPSE_LEAD = "Collapse ";
+/**
+ * The sender of a queued message (bb 0.52 QueuedMessagesList, #353): bb's
+ * "From", then the thread that sent it as a mention, or bb's own "Agent"
+ * in a span; its `title` "From <sender>".
+ */
+const QUEUED_SENDER = "[data-queued-message-sender]";
+const QUEUED_SENDER_LEAD = "From ";
+/**
+ * The body of a card that folds (bb 0.52 plugin-frontend `p3`, #353): a
+ * region named by its toggle, the button that folds it at its end (`m3`,
+ * `n3`); the toggle shows the card's title in a span of its own (`n6`).
+ */
+const CARD_BODY = 'section[role="region"][id][aria-labelledby]';
+const CARD_FOLD = 'div[class~="pb-1"] > button[aria-expanded="true"][aria-controls]:only-child';
+const CARD_TITLE = ':scope > span[class~="truncate"]';
+/**
+ * The notice at the end of a thread's timeline while its machine is
+ * disconnected (bb 0.52 thread-detail `yG` with `m$`, #353): bb's muted
+ * text in red, "<machine> disconnected".
+ */
+const HOST_NOTICE = 'div[class~="text-destructive"][class~="mt-4"][class~="px-2"]';
+const HOST_DISCONNECTED = " disconnected";
+/** What bb writes in the notice for a thread without a machine: "Host disconnected", bb's own label. */
+const HOST_FALLBACK = "Host";
+/**
+ * bb's words before an app's, a viewer's or a server's name in a label
+ * (#353), each with where the label is the place's: a menu's item (a
+ * file's open menu, "Open in <app>", "Open with <viewer>"), the command
+ * palette's action (CommandPaletteBody `le`, "Switch to <server>"; a
+ * plugin's picker of threads, also a `role="option"`, is none).
+ */
+const MENU_ITEM_LEADS: readonly (readonly [string, string])[] = [
+  ["Open in ", '[role="menuitem"]'],
+  ["Open with ", '[role="menuitem"]'],
+  ["Switch to ", '[role="option"][data-palette-action-kind]'],
+];
+/**
+ * The background work's card (bb 0.52 thread-detail `cZ`, #353): its single
+ * row, its toggle and the row that holds it, a task's row in its list and a
+ * script's details below it, the Stop button after a task, and the
+ * description a row shows (`BACKGROUND_TASK_SELECTOR`).
+ */
+const BACKGROUND_TASK_ROW = 'div[class~="min-h-8"][class~="cursor-default"][aria-label]';
+const BACKGROUND_TOGGLE = "#thread-background-commands-card-toggle";
+const BACKGROUND_TOGGLE_ROW = `div:has(> ${BACKGROUND_TOGGLE})`;
+const BACKGROUND_LIST_ROW = '#thread-background-commands-card-body div[class~="gap-1.5"]:has(> span[class~="flex-1"][title])';
+const BACKGROUND_DETAILS = '#thread-background-commands-card-body div[class~="ml-5"][aria-label]';
+const BACKGROUND_STOP = 'span[class~="whitespace-nowrap"] > button[aria-label]';
+const BACKGROUND_DESCRIPTION = 'span[class~="truncate"][title], span[class~="flex-1"][title]';
+/**
+ * A message's preview in the thread's outline (ThreadOutline `C`), and what
+ * bb writes there itself for a message without text (`y`, `v`): bb's
+ * labels, translated as such; a message that reads exactly like one is
+ * taken for bb's.
+ */
+const OUTLINE_PREVIEW = '[data-thread-toc] li span[class~="line-clamp-2"]';
+const OUTLINE_PREVIEW_FALLBACK = /^(?:Message|Image attachment|File attachment|\d+ attachments)$/;
+/** The thread that sent a message, in the thread's outline (ThreadOutline `S`): its `title` "Thread: <title>". */
+const OUTLINE_SENDER = '[data-thread-toc] li span[title]:has(> span[class~="truncate"]:last-child)';
 /** bb's OptionDisplay and the composer's project button, whose hints may hold a person's project's name (`projectHintName`). */
 const PROJECT_DISPLAY = "[data-option-display]";
 const PROJECT_CONTROL = "[data-promptbox-project-control]";
@@ -753,6 +829,15 @@ const TERMINAL_HOST_DISPLAY = `${TERMINAL_HOST_SELECTOR} > [data-option-display]
 const QUESTION_LEGEND = "fieldset > legend";
 /** A child thread's card that a parent thread shows in line. */
 const INLINE_CARD = 'section[data-presentation="inline"]';
+/**
+ * The prompt of a child thread that waits for an answer, beside its title
+ * where bb shows it without its card (bb 0.52 thread-detail `mY`, #353): in
+ * the child threads card's toggle and in the child's row in its list, the
+ * title, bb's ": ", then the prompt in a span with its `title`: the
+ * agent's question, the provider's reason, a command, or bb's own words
+ * for a card without one (`isBbChildPromptOfAnyKind`).
+ */
+const CHILD_QUESTION = 'span[class~="items-baseline"] > span[class~="whitespace-pre"] + span[title][class~="flex-1"]:last-child';
 /** The prompt beside it, from the panel around both (`CHILD_PROMPT_SELECTOR`). */
 const CHILD_PROMPT_IN_PANEL = ":scope > div:first-child > p > a + span:last-child";
 /** The pieces of a timeline row read to tell a question's row: the lead, the question, the answer. */
@@ -1211,6 +1296,17 @@ export function translationOff(element: Element | null): boolean {
     current = current.parentElement?.closest("[translate]") ?? null;
   }
   return false;
+}
+
+/**
+ * Whether `element` is (or is inside) a developer plugin's own surface
+ * (#160, #350): bb's root of a plugin's page or panel names the plugin
+ * (`data-bb-plugin`). Their words stay English in every language; a label
+ * they share with bb has its exact entry there too, but no template reads
+ * a label of theirs ("Running & reacting" as "Running <tool>").
+ */
+function developerPlugin(element: Element | null): boolean {
+  return element?.closest(DEVELOPER_PLUGIN_SURFACE) != null;
 }
 
 /**
@@ -2254,7 +2350,12 @@ export class Translator {
       !this.placedTexts.has(node) &&
       !this.listTimeTexts.has(node) &&
       !this.usageNote(node.parentElement) &&
-      !this.lastUsedValue(node.parentElement)
+      !this.lastUsedValue(node.parentElement) &&
+      // A label of ours that bb moved into a developer plugin's surface is
+      // read there by exact entries only (#350); one that may be a label of
+      // a place around a name is read for where it is now (`namedText`).
+      !developerPlugin(node.parentElement) &&
+      !this.mayBeNamedText(english)
     ) {
       return;
     }
@@ -2298,6 +2399,9 @@ export class Translator {
     if (placed === undefined) placed = this.providerNotice(node, english);
     if (placed === undefined) placed = this.skillText(node, english);
     if (placed === undefined) placed = this.marketplaceText(node, english);
+    // The timeline's notice of a disconnected machine and an item of a
+    // menu or a palette that names an app or a server (#353).
+    if (placed === undefined) placed = this.namedText(node, english);
     // bb's Tasks provider's item's subtitle in the mention menu: the
     // tracker project as written, the status by its entry (#312).
     if (placed === undefined) placed = this.mentionTaskSubtitle(node, english);
@@ -2380,7 +2484,10 @@ export class Translator {
     // only an entry of the whole note reads it, never a template nor the
     // entry of its words without the last mark (#219).
     const note = this.usageNote(parent);
-    const resolution = resolveValue(this.dictionary, english, note ? null : this.templates, this.contextAt(node, parent));
+    // A developer plugin's own words stay English (#160, #350): only an
+    // exact entry, a label it shares with bb, reads them there.
+    const templates = note || developerPlugin(parent) ? null : this.templates;
+    const resolution = resolveValue(this.dictionary, english, templates, this.contextAt(node, parent));
     if (note && !((resolution.via === "exact" || resolution.via === "context") && resolution.entry === resolution.key)) {
       return { output: null, known: false };
     }
@@ -2459,7 +2566,8 @@ export class Translator {
         // which label is a name, and bb may turn it in place.
         !element.matches(MENTION_ROW) &&
         this.usageHinted.get(element)?.has(attribute) !== true &&
-        !this.inUsageWindow(element, attribute)
+        !this.inUsageWindow(element, attribute) &&
+        !developerPlugin(element)
       ) {
         continue;
       }
@@ -2480,7 +2588,7 @@ export class Translator {
         let resolution = resolveValue(
           this.dictionary,
           english,
-          this.templates,
+          developerPlugin(element) ? null : this.templates,
           this.contextAt(element, element),
         );
         // In the header of a group a person named (a section, a project, a
@@ -2593,7 +2701,7 @@ export class Translator {
    * `undefined`, so it goes the usual way (#191).
    */
   private nameHint(element: Element, attribute: string, english: string): string | null | undefined {
-    if (this.userLabel(element, element, english)) return undefined;
+    if (this.userLabel(element, element, english) || developerPlugin(element)) return undefined;
     if (element.matches(THREAD_LINK)) {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title) ?? null);
@@ -2877,6 +2985,20 @@ export class Translator {
    * hint with several, in order.
    */
   private namePlace(element: Element, attribute: string, english: string): NamedPlace | null {
+    // The close button of a panel's tab, the fold button of a card, the
+    // answer field of a question and a queued message's sender (#353):
+    // their hints hold the name their place shows beside them.
+    if (attribute === "aria-label") {
+      const tab = this.panelTabLabel(element, english);
+      if (tab !== null) return { place: "panel-tab", names: [tab.name], shown: (name) => this.shownLabel(name, tab.label) };
+      const card = this.cardTitle(element, english);
+      if (card !== null) return { place: "card", names: [card.name], shown: (name) => this.shownLabel(name, card.label) };
+      const answer = this.answerFieldLabel(element, english);
+      if (answer !== null) return { place: "answer-field", names: [answer] };
+    } else if (attribute === "title") {
+      const sender = this.queuedSender(element, english);
+      if (sender !== null) return { place: "queued-sender", names: [sender.name], shown: sender.shown };
+    }
     // A provider's notice in the compose area: the section bb names by the
     // notice's title, "<provider> not installed".
     if (attribute === "aria-label" && element.localName === "section") {
@@ -2949,6 +3071,161 @@ export class Translator {
       return { place: "sortable", names: [sortable.name], shown: (name) => this.shownLabel(name, sortable.label) };
     }
     return null;
+  }
+
+  /**
+   * The translation of `english`, a text bb writes around a name in one
+   * place (#353), by the place's name hints only, the name read from the
+   * text itself (`namedTextPlace`): the notice at the end of a thread's
+   * timeline while its machine is disconnected (`host-notice`), and the
+   * whole label of a menu's item that opens something in an app or a
+   * viewer, or of the command palette's action that switches to a server
+   * (`menu-item`). `null` (English) where no entry gives it; `undefined`
+   * for any other text, and for one the user's own entries translate as a
+   * whole.
+   */
+  private namedText(node: Text, english: string): string | null | undefined {
+    const parent = node.parentElement;
+    if (parent === null || this.nameHints === null || !this.nameHints.fits(english) || developerPlugin(parent)) return undefined;
+    const found = this.namedTextPlace(node, parent, english);
+    if (found === null || this.userLabel(node, parent, english)) return undefined;
+    return this.nameHints.translate(found.place, english, found.name);
+  }
+
+  /** Whether `english` has the words of a text place's label (`namedTextPlace`), whatever the place. */
+  private mayBeNamedText(english: string): boolean {
+    if (this.nameHints === null) return false;
+    if (!english.endsWith(HOST_DISCONNECTED) && !MENU_ITEM_LEADS.some(([word]) => english.startsWith(word))) return false;
+    return this.nameHints.fits(english);
+  }
+
+  /**
+   * Which place's name hints read the text `node` (`english` as bb wrote
+   * it) in `parent`, and the name it holds (`namedText`):
+   *
+   * - `host-notice`: the notice of a disconnected machine
+   *   (`HOST_NOTICE`), "<machine> disconnected"; the machine's name there
+   *   wins over any entry of the whole text (a machine named "Terminal" is
+   *   no "Terminal disconnected" of bb's), but bb's own "Host
+   *   disconnected" for a thread without a machine.
+   * - `menu-item`: the whole label of a menu's item after "Open in " or
+   *   "Open with " (an app's or a viewer's name), or of a command palette's
+   *   action after "Switch to " (a server's name), read from the item's
+   *   English. An exact entry of the label is bb's own wording there ("Open
+   *   with built-in preview"), and so is a template of a label of bb's
+   *   that begins with the same words ("Open in editor ({name})").
+   *
+   * `null` for any other text.
+   */
+  private namedTextPlace(node: Text, parent: Element, english: string): { readonly place: NamePlace; readonly name: string } | null {
+    if (english.endsWith(HOST_DISCONNECTED) && parent.childNodes.length === 1 && parent.matches(HOST_NOTICE)) {
+      const name = english.slice(0, -HOST_DISCONNECTED.length);
+      return name.trim().length === 0 || name === HOST_FALLBACK ? null : { place: "host-notice", name };
+    }
+    const lead = MENU_ITEM_LEADS.find(([word]) => english.startsWith(word));
+    if (lead === undefined) return null;
+    const item = parent.closest(lead[1]);
+    if (item === null || normalizeKey(this.englishTextOf(item, true, NAME_TEXT_LENGTH)) !== normalizeKey(english)) return null;
+    const name = english.slice(lead[0].length);
+    if (name.trim().length === 0) return null;
+    const own = resolveValue(this.dictionary, english, this.templates);
+    if (own.via === "exact" || own.via === "context") return null;
+    if (own.via !== undefined && own.template?.split("|").some((spelling) => spelling.startsWith(lead[0]))) return null;
+    return { place: "menu-item", name };
+  }
+
+  /**
+   * The description of the background task that `element` names in its
+   * `aria-label` (bb 0.52 thread-detail, #353): the card's single row
+   * ("Background command: <description>"), its toggle beside the count
+   * ("Running 1 background command: <description>"), a task's Stop button
+   * ("Stop background command: <description>") and a script's details
+   * ("What <description> is doing"), read from the description the card
+   * shows beside it (`BACKGROUND_TASK_SELECTOR`), exactly as written;
+   * `null` for any other element.
+   */
+  private backgroundTaskName(element: Element): string | null {
+    let description: Element | null = null;
+    if (element.matches(BACKGROUND_TASK_ROW) || element.matches(BACKGROUND_TOGGLE)) {
+      description = element.querySelector(BACKGROUND_DESCRIPTION);
+    } else if (element.matches(BACKGROUND_DETAILS)) {
+      description = element.previousElementSibling?.querySelector(BACKGROUND_DESCRIPTION) ?? null;
+    } else if (element.matches(BACKGROUND_STOP)) {
+      const row = element.closest(`${BACKGROUND_TASK_ROW}, ${BACKGROUND_LIST_ROW}`);
+      description =
+        row !== null
+          ? row.querySelector(BACKGROUND_DESCRIPTION)
+          : (element.closest(BACKGROUND_TOGGLE_ROW)?.querySelector(`${BACKGROUND_TOGGLE} ${BACKGROUND_DESCRIPTION}`) ?? null);
+    }
+    if (description === null) return null;
+    const name = this.englishTextOf(description, true, NAME_TEXT_LENGTH);
+    return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * The label of the panel's tab whose close button is `element` (#353),
+   * when its hint `english` is bb's "Close <label>" around it, exactly as
+   * bb wrote it, and the span that shows it; `null` for any other element
+   * and hint.
+   */
+  private panelTabLabel(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
+    if (!english.startsWith(CLOSE_LEAD) || !element.matches(PANEL_TAB_CLOSE)) return null;
+    const label = element.parentElement!.querySelector(PANEL_TAB_LABEL);
+    if (label === null) return null;
+    const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    return name.trim().length === 0 || english !== `${CLOSE_LEAD}${name}` ? null : { name, label };
+  }
+
+  /**
+   * The title of the card whose body `element` folds (#353), when its hint
+   * `english` is bb's "Collapse <title>" around the title the card's toggle
+   * shows, exactly as bb wrote it, and the span that shows it; `null` for
+   * any other element and hint, and for bb's own cards, whose fold button
+   * says their title lowercased or a count.
+   */
+  private cardTitle(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
+    if (!english.startsWith(COLLAPSE_LEAD) || !element.matches(CARD_FOLD)) return null;
+    const body = element.closest(CARD_BODY);
+    if (body === null || body.id !== element.getAttribute("aria-controls")) return null;
+    const toggle = (this.root.ownerDocument ?? document).getElementById(body.getAttribute("aria-labelledby")!);
+    const label = toggle?.getAttribute("aria-controls") === body.id ? toggle.querySelector(CARD_TITLE) : null;
+    if (label == null) return null;
+    const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    return name.trim().length === 0 || english !== `${COLLAPSE_LEAD}${name}` ? null : { name, label };
+  }
+
+  /**
+   * The short label of the question whose answer field is `element`
+   * (#353), when its hint `english` is "<short label> answer" and the label
+   * is the agent's, exactly as written; `null` for any other element and
+   * hint, and for bb's own "Question 2" when the agent gave none
+   * (`questionTabFallback`), which its template reads.
+   */
+  private answerFieldLabel(element: Element, english: string): string | null {
+    if (!english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
+    const label = english.slice(0, -ANSWER_SUFFIX.length);
+    return label.trim().length === 0 || label === questionTabFallback(questionPosition(element)) ? null : label;
+  }
+
+  /**
+   * The sender of the queued message whose sender's line is `element`
+   * (#353), when its `title` `english` is bb's "From <sender>" around what
+   * the line shows: the thread that sent it as its mention shows it,
+   * exactly as bb wrote it, or bb's own "Agent" (a span of its own, for an
+   * agent without a thread), shown in the language's words. `null` for any
+   * other element and hint.
+   */
+  private queuedSender(
+    element: Element,
+    english: string,
+  ): { readonly name: string; readonly shown?: (name: string) => string } | null {
+    if (!english.startsWith(QUEUED_SENDER_LEAD) || !element.matches(QUEUED_SENDER)) return null;
+    const name = english.slice(QUEUED_SENDER_LEAD.length);
+    const last = element.lastElementChild;
+    if (name.trim().length === 0 || last === null || last === element.firstElementChild) return null;
+    if (normalizeKey(last.textContent ?? "") !== normalizeKey(name)) return null;
+    if (last.querySelector(MENTION) !== null) return { name };
+    return { name, shown: (value) => resolveValue(this.dictionary, value, null).output ?? value };
   }
 
   /**
@@ -4015,7 +4292,8 @@ export class Translator {
    * may complete it.
    */
   private translateRow(node: Text, english: string): boolean {
-    if (this.rows === null) return false;
+    // A developer plugin's words are read by exact entries only (#350).
+    if (this.rows === null || developerPlugin(node.parentElement)) return false;
     if (!this.rowWord(english) || this.rowMisses.has(node)) return false;
     const { row, searched } = this.searchRow(node);
     if (row !== null) {
@@ -4706,7 +4984,9 @@ export class Translator {
     if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
       return true;
     }
-    if (this.keptAsWritten(parent) || isMarketplaceTitle(text)) return true;
+    // A developer plugin's words: no row reads them, also one that starts
+    // outside its surface (#350).
+    if (this.keptAsWritten(parent) || isMarketplaceTitle(text) || developerPlugin(parent)) return true;
     const english = this.englishOf(text);
     if (this.approvalLine(parent) || this.providerTitle(parent, english) || this.agentWords(parent, english)) return true;
     const sentence = this.sentenceOf(text);
@@ -4786,6 +5066,7 @@ export class Translator {
    */
   private namedByBb(element: Element): boolean {
     if (element.matches(MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
+    if (element.matches(OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
     if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
       const control = element.closest(PROJECT_CONTROL);
       return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
@@ -4838,6 +5119,7 @@ export class Translator {
    * exactly as written.
    */
   private agentWords(element: Element, english: string): boolean {
+    if (element.matches(CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english);
     if (element.matches(CHILD_PROMPT_SELECTOR)) {
       const card = childCard(element);
       const kind = card === null ? null : childCardKind(card);
@@ -4935,7 +5217,11 @@ export class Translator {
    * composer holds it as its `title` ("Project: <name>") or whose button on
    * the new thread screen as its `aria-label` (`projectHintName`, #279),
    * the name a row of the composer's mention menu shows, which its `title`
-   * holds after bb's words (`mentionHintName`, #291, #295).
+   * holds after bb's words (`mentionHintName`, #291, #295); the
+   * description of the background task whose card's row, toggle, Stop
+   * button or details hold it ("Stop background command: <description>",
+   * `backgroundTaskName`, #353); the title of the thread that sent a
+   * message, in the thread's outline ("Thread: <title>", #353).
    * `null` elsewhere, and where the name is bb's own ("Unknown machine",
    * "Question 2" on the second question, "No project", Personal).
    */
@@ -4946,6 +5232,12 @@ export class Translator {
     if (project !== null) return project;
     const title = threadToggleTitle(element);
     if (title !== null) return title;
+    const task = attribute === "aria-label" ? this.backgroundTaskName(element) : null;
+    if (task !== null) return task;
+    if (attribute === "title" && element.matches(OUTLINE_SENDER)) {
+      const sender = this.englishTextOf(element.querySelector(":scope > span:last-child")!, true, NAME_TEXT_LENGTH);
+      return sender.trim().length === 0 ? null : sender;
+    }
     if (attribute !== "aria-label" || !english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
     const label = english.slice(0, -ANSWER_SUFFIX.length);
     return label.trim().length === 0 || label === questionTabFallback(questionPosition(element)) ? null : label;
@@ -5674,6 +5966,7 @@ export class Translator {
     if (attribute !== "title") return false;
     if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) return true;
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
+    if (element.matches(CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english);
     if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
     if (element.matches(FILE_PATH_TITLE_SELECTOR)) return true;
     if (this.commitOrCell(element)) return true;
