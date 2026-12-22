@@ -798,6 +798,9 @@ export const SUMMARY_TONE_SELECTOR = '[class~="text-subtle-foreground"]';
  */
 export const NOTICE_ROW_ID = /:(?:op:(?:warning|deprecation)|error):\d+$/;
 
+/** The id's end of an error's or a reconnect's row among them (`NOTICE_ROW_ID`). */
+export const ERROR_ROW_ID = /:error:\d+$/;
+
 /**
  * bb's status in a row of a thread's timeline (bb 0.52 thread-detail `yL`,
  * `mL`): the last span of a decoration right in the row's title, mono and

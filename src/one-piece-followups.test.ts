@@ -352,6 +352,13 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       }
     });
 
+    it("reads a warning by a warning's entry only, a file named like an error's sentence too", () => {
+      const message = "Prompt blocked by a UserPromptSubmit hook: demo.png was not shown to the model";
+      start(row("w", message, { rowId: WARNING, icon: "AlertTriangle", tone: "warning" }) + row("r", "Reconnecting... 2/5", { rowId: DEPRECATION, icon: "AlertTriangle", tone: "warning" }));
+      expect(byId("w").textContent).toBe(notice(message, ["Prompt blocked by a UserPromptSubmit hook: demo.png"]));
+      expect(byId("r").textContent).toBe("Reconnecting... 2/5");
+    });
+
     it("keeps a fallback whose models split more than one way", () => {
       const twice = "Model fallback: a \u2192 b \u2192 c";
       start(row("w", twice, { rowId: WARNING, icon: "AlertTriangle", tone: "warning" }));
@@ -510,6 +517,17 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       expect(byId("title").textContent).toBe("Running mcp__notes");
       expect(byId("title").getAttribute("title")).toBe("Running mcp__notes");
       expect(byId("prompt").textContent).toBe("Running mcp__notes");
+    });
+
+    it("reads the title again when bb puts another ask in the card", async () => {
+      start(card(toolAsk(null, "mcp__notes"), "Running mcp__notes"));
+      expect(byId("title").textContent).toBe(toolLabel("Running mcp__notes", "mcp__notes"));
+      const ask = document.querySelector('[data-testid="tool-use-ask"]')!;
+      ask.insertAdjacentHTML("afterend", toolAsk("Search the notes", "mcp__other"));
+      ask.remove();
+      await settle();
+      expect(byId("title").textContent).toBe("Running mcp__notes");
+      expect(byId("title").getAttribute("title")).toBe("Running mcp__notes");
     });
 
     it("keeps the label English in a card of another kind", () => {

@@ -15,7 +15,7 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
-import { readNotice, type NameHintEntry, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
+import { readNotice, type NameHintEntry, type NoticeRow, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
@@ -98,6 +98,7 @@ import {
   MENTION_PLUGIN_LABEL_SELECTOR,
   MENTION_PLUGIN_SUBTITLE_SELECTOR,
   NOTICE_ROW_ID,
+  ERROR_ROW_ID,
   ONGOING_TITLE_SELECTOR,
   PATH_LABEL_SELECTOR,
   PATH_MARK,
@@ -1024,11 +1025,12 @@ function timelineRowId(element: Element): string | null {
  *   `SUMMARY_TONE_SELECTOR`) keeps its templates, and so does an inactive
  *   bundle's verb in the same subtle colour (`accent: "subtle"`): "Worked"
  *   is bb's either way;
- * - `notice`: a warning's or an error's row (`NOTICE_ROW_ID`), its one
- *   piece bb's words, a provider plugin's or the provider's own message,
- *   also read by the entries of `notice-row` (`noticeText`).
+ * - `warning`, `error`: a warning's or an error's row (`NOTICE_ROW_ID`,
+ *   `ERROR_ROW_ID`), its one piece bb's words, a provider plugin's or the
+ *   provider's own message, also read by the entries of `notice-row` for
+ *   that row (`noticeText`).
  */
-type OnePieceRow = "icon" | "summary" | "notice";
+type OnePieceRow = "icon" | "summary" | NoticeRow;
 
 /** Which kind of a row of one piece `row`, a span with a `title`, is the title of (`OnePieceRow`), or `null`. */
 function onePieceRowOf(row: Element): OnePieceRow | null {
@@ -1038,7 +1040,7 @@ function onePieceRowOf(row: Element): OnePieceRow | null {
   if (!row.matches(ROW_HEADER_TITLE_SELECTOR) || !onlyPiece(row, piece)) return null;
   const id = timelineRowId(row);
   if (id === null) return null;
-  if (NOTICE_ROW_ID.test(id)) return "notice";
+  if (NOTICE_ROW_ID.test(id)) return ERROR_ROW_ID.test(id) ? "error" : "warning";
   return id.includes(WORK_SUMMARY_ROW_ID) && row.previousElementSibling === null && !piece.matches(SUMMARY_TONE_SELECTOR)
     ? "summary"
     : null;
@@ -1907,6 +1909,10 @@ export class Translator {
           if (places !== null) this.queueProviderNotice(added, true);
           // A timeline row's leading icon bb added beside its title (#358).
           if (added.nodeType === Node.ELEMENT_NODE) this.queueIconRow(added as Element);
+          // A tool card's ask bb put in place of another (#379).
+          if (places !== null && added.nodeType === Node.ELEMENT_NODE && (added as Element).matches(APPROVAL_TOOL_SELECTOR)) {
+            this.queueToolCard(added);
+          }
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
@@ -3309,10 +3315,11 @@ export class Translator {
     // A warning's or an error's message (#380): by an entry of
     // `notice-row`, the values read from the message, where no exact entry
     // reads it whole (the user's own included).
-    if (this.onePiece(parent) === "notice") {
+    const notice = this.onePiece(parent);
+    if (notice === "warning" || notice === "error") {
       if (this.userLabel(node, parent, english)) return undefined;
       if (resolveValue(this.dictionary, english, null, this.contextAt(node, parent)).via !== undefined) return undefined;
-      return this.noticeText(english) ?? undefined;
+      return this.noticeText(english, notice) ?? undefined;
     }
     if (!this.nameHints.fits(english)) return undefined;
     const found = this.namedTextPlace(node, parent, english);
@@ -3431,7 +3438,7 @@ export class Translator {
         if (after.length === 0 || english !== `${label} (${after})`) return undefined;
       } else {
         // bb's status after a warning's or an error's message (`Ap`).
-        const split = kind === "notice" ? splitSummaryStatus(english) : null;
+        const split = kind === "warning" || kind === "error" ? splitSummaryStatus(english) : null;
         if (split === null || !split.single || split.summary !== label) return undefined;
         const word = this.rowStatusWord(decoration, split.status, split.duration);
         if (word === null) return undefined;
@@ -3457,8 +3464,9 @@ export class Translator {
     const tool = name === null ? null : (this.nameHints?.translate("tool-row", english, name) ?? null);
     if (tool !== null) return tool;
     const exact = resolveValue(this.dictionary, english, null, this.contextAt(piece.firstChild ?? piece, piece));
-    if (exact.via !== undefined || this.onePiece(piece) !== "notice") return exact.output;
-    return this.noticeText(english);
+    const notice = this.onePiece(piece);
+    if (exact.via !== undefined || (notice !== "warning" && notice !== "error")) return exact.output;
+    return this.noticeText(english, notice);
   }
 
   /**
@@ -3484,18 +3492,18 @@ export class Translator {
 
   /**
    * The translation of `english`, a warning's or an error's message in its
-   * row (#380, `OnePieceRow` `notice`), by an entry of `notice-row`: one of bb's
+   * row `row` (#380), by an entry of `notice-row` for that row: one of bb's
    * sentences around a provider's values ("Model fallback: <model> →
    * <model>", "<tool> was denied automatically"), the values read from the
    * message itself, as bb wrote them (`readNotice`: one way to split it, the
    * entry with the most words of its own, a reconnect's counts digits
    * only). `null` where none reads it.
    */
-  private noticeText(english: string): string | null {
+  private noticeText(english: string, row: NoticeRow): string | null {
     const hints = this.nameHints;
     if (hints === null) return null;
     this.noticeEntries ??= hints.entries().filter((entry) => entry.place === "notice-row");
-    const reading = readNotice(this.noticeEntries, english);
+    const reading = readNotice(this.noticeEntries, english, row);
     return reading === null ? null : hints.translate("notice-row", reading.hint, reading.names);
   }
 

@@ -677,6 +677,38 @@ export function readingsIn(en: string, hint: string): readonly (readonly string[
 const RECONNECT_PROGRESS = /^Reconnecting\.\.\.\s+(\d+)\/(\d+)$/u;
 export const RECONNECT_ENTRY = "Reconnecting... {name}/{name2}";
 
+/**
+ * The entries of `notice-row` by the row bb shows their sentence in (#380):
+ * an error's (`ERROR_NOTICES`: the server's reconnect progress, Claude
+ * Code's errors) or a warning's (`WARNING_NOTICES`: the server's model
+ * fallback, the provider plugins' warnings). An entry in neither reads
+ * both. So a warning's file named like an error's sentence ("Prompt
+ * blocked by a UserPromptSubmit hook: demo.png was not shown to the
+ * model") is read by the warning's entry.
+ */
+const ERROR_NOTICES: ReadonlySet<string> = new Set([
+  RECONNECT_ENTRY,
+  "Prompt blocked by a UserPromptSubmit hook: {name}",
+  "Failed to leave Plan mode: {name}",
+]);
+const WARNING_NOTICES: ReadonlySet<string> = new Set([
+  "Model fallback: {name} \u2192 {name2}",
+  "{name} was denied automatically",
+  'MCP server "{name}" needs you to sign in again',
+  "The agent did not apply {name}",
+  "{name} could not restore the previous session; continuing in a fresh session without in-agent history.",
+  "{name} was not shown to the model",
+]);
+
+/** The row a warning's or an error's message stands in (`readNotice`). */
+export type NoticeRow = "warning" | "error";
+
+/** Whether the entry `en` of `notice-row` reads a message in `row` (`ERROR_NOTICES`, `WARNING_NOTICES`); any row without one. */
+function readsIn(en: string, row: NoticeRow | undefined): boolean {
+  if (row === undefined) return true;
+  return row === "error" ? !WARNING_NOTICES.has(en) : !ERROR_NOTICES.has(en);
+}
+
 /** A message as the entries of `notice-row` read it (`readNotice`). */
 export interface NoticeReading {
   /** The entry's English. */
@@ -697,11 +729,13 @@ export interface NoticeReading {
  * ("Prompt blocked by a UserPromptSubmit hook: {name}" before "{name} was
  * denied automatically" in "Prompt blocked by a UserPromptSubmit hook:
  * Bash was denied automatically": the hook's reason is the provider's).
- * `null` where none reads it, or two read it with as many words.
+ * `row`, where the page tells it, leaves out the entries of the other row
+ * (`ERROR_NOTICES`, `WARNING_NOTICES`). `null` where none reads it, or two
+ * read it with as many words.
  */
-export function readNotice(entries: readonly NameHintEntry[], message: string): NoticeReading | null {
+export function readNotice(entries: readonly NameHintEntry[], message: string, row?: NoticeRow): NoticeReading | null {
   const progress = RECONNECT_PROGRESS.exec(message);
-  if (progress !== null) {
+  if (progress !== null && readsIn(RECONNECT_ENTRY, row)) {
     const names = [progress[1]!, progress[2]!];
     return entries.some((entry) => entry.place === "notice-row" && entry.en === RECONNECT_ENTRY)
       ? { en: RECONNECT_ENTRY, hint: `Reconnecting... ${names[0]}/${names[1]}`, names }
@@ -711,7 +745,7 @@ export function readNotice(entries: readonly NameHintEntry[], message: string): 
   let bestWords = -1;
   let tied = false;
   for (const entry of entries) {
-    if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY) continue;
+    if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY || !readsIn(entry.en, row)) continue;
     const readings = readingsIn(entry.en, message);
     if (readings.length !== 1) continue;
     const words = entry.en.replace(PLACEHOLDER, "").length;
