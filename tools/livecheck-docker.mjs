@@ -43,7 +43,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { BUILD_PREFIX, sweep } from "./livecheck-cleanup.mjs";
+import { BUILD_PREFIX, sweep, writeMarker } from "./livecheck-cleanup.mjs";
 
 export const IMAGE = "bb-plugin-i18n-livecheck";
 
@@ -194,6 +194,7 @@ export async function buildImage(planned) {
   await sweep({ prefix: BUILD_PREFIX, log });
   log(`image ${planned.tag}${planned.rebuild ? " (rebuilt from scratch)" : ""}`);
   const scratch = mkdtempSync(join(tmpdir(), BUILD_PREFIX));
+  writeMarker(scratch, { pid: process.pid, started: new Date().toISOString() });
   try {
     const iidfile = join(scratch, "image-id");
     docker([

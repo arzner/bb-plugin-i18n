@@ -41,12 +41,16 @@
  *                        prints how to stop the bb and remove the directory
  *
  * Without --keep the throwaway bb's directory (`bb-livecheck-XXXXXX` in the
- * temp directory) goes at the end of every run: after a success, a failure
- * or a signal (SIGINT, SIGTERM, SIGHUP). First, every run removes what
- * earlier runs left there, the ones that were killed or kept: a directory
- * unchanged for a day that no process uses and whose bb no longer answers
- * (tools/livecheck-cleanup.mjs). With --base the demo repository of the
- * agent threads stays: that bb's project "demo" points there.
+ * temp directory) goes at the end of the run: after a success, a failure or
+ * a signal (SIGINT, SIGTERM, SIGHUP), once bb and what is left of this run's
+ * processes are stopped. It stays, with the reason in the log, while a
+ * process that is not this run's uses it (an editor, a shell) or bb does not
+ * stop. On a signal --keep still stops bb and keeps the directory. First,
+ * every run removes what earlier runs left there, the ones that were killed
+ * or kept: a directory the live check made, unchanged for a day, that no
+ * process uses and whose bb no longer answers (tools/livecheck-cleanup.mjs).
+ * With --base the demo repository of the agent threads stays: that bb's
+ * project "demo" points there.
  *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
@@ -56,6 +60,8 @@
  * be checked (a screen did not load, translation did not start, the
  * first-run guide or a dialog covered a screen, a thread failed); the report
  * is still written and lists the problems. A covered screen is not scored.
+ * 1 also when the report itself cannot be written (a full disk): the log
+ * says so. 130, 143 or 129 after SIGINT, SIGTERM or SIGHUP.
  *
  * Needs `playwright-core` (a dev dependency), Google Chrome (or CHROME_PATH),
  * npm for downloading bb-app, and for the threads: Claude Code and Codex
@@ -79,7 +85,18 @@ import { parseArgs } from "node:util";
 
 import { chromium } from "playwright-core";
 
-import { WORK_PREFIX, alive, removeDir, stopUsers, sweep, writeMarker } from "./livecheck-cleanup.mjs";
+import {
+  RUN_ENV,
+  WORK_PREFIX,
+  familyOf,
+  groupAlive,
+  listProcesses,
+  removeDir,
+  shellQuote,
+  stopRun,
+  sweep,
+  writeMarker,
+} from "./livecheck-cleanup.mjs";
 import {
   buildReport,
   coverage,
@@ -140,6 +157,8 @@ const { values, positionals } = parseArgs({
 
 const target = resolveTarget(values);
 const { port } = target;
+/** --base: the bb is not this run's, and the demo repository it gets stays its. */
+const external = Boolean(target.base);
 let { base } = target;
 
 const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION, TRANSLATE_NO, TRANSLATE_YES, USER_CONTENT_SELECTOR } = await import(
@@ -289,7 +308,8 @@ const bbJson = (args) => JSON.parse(bbCli([...args, "--json"]));
 
 async function answers(url) {
   try {
-    await fetch(url, { signal: AbortSignal.timeout(2000) });
+    // Any answer will do; a redirect is never followed (it could lead to the bb you work in).
+    await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(2000) });
     return true;
   } catch {
     return false;
@@ -322,12 +342,18 @@ async function startBb() {
       "--no-in-app-updates",
       "--bundled",
     ],
-    { stdio: ["ignore", logFile, logFile], detached: true, env: testEnv() },
+    // RUN_ENV: every process of this bb inherits it, so the end of the run
+    // knows its own processes (tools/livecheck-cleanup.mjs stopRun).
+    { stdio: ["ignore", logFile, logFile], detached: true, env: { ...testEnv(), [RUN_ENV]: work } },
   );
   bb = { app, dataDir, pid: child.pid, exited: null };
   writeMarker(work, { pid: process.pid, bbPid: child.pid, base, started });
   child.on("exit", (code) => {
     bb.exited = code ?? "signal";
+  });
+  // A spawn that fails (EAGAIN) ends the start below, not the whole process.
+  child.on("error", (error) => {
+    bb.exited ??= `not started: ${error.code ?? error.message}`;
   });
   child.unref();
   log(`bb ${bbVersion} starting on ${base} (data in ${dataDir})`);
@@ -343,13 +369,20 @@ async function startBb() {
 }
 
 let stopping = null;
+/** This run's bb's process tree, taken before it is stopped (`familyOf`). */
+let family = new Set();
 /**
  * Stops the throwaway bb, once: a second call (a signal during the end of
- * the run) waits for the first. Resolves with whether bb is gone.
+ * the run) waits for the first. Its launcher leads a process group of its
+ * own (bb's server and daemon); that group must be gone, not only the
+ * launcher. Resolves with whether it is.
  */
 function stopBb() {
   if (!bb) return Promise.resolve(true);
   stopping ??= (async () => {
+    try {
+      family = familyOf(listProcesses() ?? [], bb.pid);
+    } catch {}
     try {
       execFileSync(process.execPath, [join(bb.app, "dist", "bb-app.js"), "stop", "--data-dir", bb.dataDir], {
         stdio: "ignore",
@@ -357,54 +390,66 @@ function stopBb() {
         env: testEnv(),
       });
     } catch {}
-    // The launcher was started in its own process group: stop whatever is left.
     for (const signal of ["SIGTERM", "SIGKILL"]) {
-      if (!alive(bb.pid)) break;
+      if (!groupAlive(bb.pid)) break;
       try {
         process.kill(-bb.pid, signal);
       } catch {}
-      for (let i = 0; i < 20 && alive(bb.pid); i += 1) await sleep(500);
+      for (let i = 0; i < 20 && groupAlive(bb.pid); i += 1) await sleep(500);
     }
-    return !alive(bb.pid);
+    return !groupAlive(bb.pid);
   })();
   return stopping;
 }
 
+/** The commands the log prints for a kept bb and directory. */
+const stopCommand = () => ["node", join(bb.app, "dist", "bb-app.js"), "stop", "--data-dir", bb.dataDir].map(shellQuote).join(" ");
+const removeCommand = () => `rm -rf -- ${shellQuote(work)}`;
+
 let finishing = null;
 /**
  * The end of every run, after the report or on a `signal`: stops the
- * throwaway bb and removes this run's directory. With --keep it says how to
- * do both by hand instead; on a signal it stops bb even then and keeps the
+ * throwaway bb and what is left of this run's processes, then removes this
+ * run's directory. With --keep it says how to do both by hand instead; on a
+ * signal it stops bb and this run's processes even then, and keeps the
  * directory. With --base the directory is the demo repository of that bb's
  * project and stays. Once (a second call waits for the first); never throws.
  */
 function finish({ signal = false } = {}) {
   finishing ??= (async () => {
     try {
-      if (values.keep && !signal) {
-        if (bb && bb.exited === null && alive(bb.pid)) {
-          log(`bb is still running on ${base}; stop it with: node ${join(bb.app, "dist", "bb-app.js")} stop --data-dir ${bb.dataDir}`);
+      if (external) {
+        if (work) {
+          log(`the demo repository of ${base} stays in ${work}: its project "demo" points there; a later run removes it once nothing answers at ${base}`);
         }
-        if (work) log(`kept ${work}; remove it with: rm -rf ${work}`);
+        return;
+      }
+      if (values.keep && !signal) {
+        if (bb && bb.exited === null && groupAlive(bb.pid)) log(`bb is still running on ${base}; stop it with: ${stopCommand()}`);
+        if (work) log(`kept ${work}; remove it with: ${removeCommand()}`);
         return;
       }
       const gone = await stopBb();
       if (!work) return;
-      if (!bb) {
-        log(`the demo repository of ${base} stays in ${work}: its project "demo" points there`);
-        return;
-      }
       if (!gone) {
-        log(`bb (pid ${bb.pid}) did not stop; its data stays in ${work}`);
+        log(`bb's processes (group ${bb.pid}) did not stop; its data stays in ${work}`);
         return;
       }
+      const run = await stopRun(work, { family, log });
       if (values.keep) {
-        log(`kept ${work}; remove it with: rm -rf ${work}`);
+        log(`kept ${work}; remove it with: ${removeCommand()}`);
         return;
       }
-      const left = await stopUsers(work, { log });
-      if (left?.length) {
-        log(`pid ${left.join(", ")} still use ${work}; it stays`);
+      if (!run) {
+        log(`the processes cannot be listed, so nothing tells whether ${work} is still in use; it stays`);
+        return;
+      }
+      if (run.left.length) {
+        log(`pid ${run.left.join(", ")} of this run did not stop; ${work} stays`);
+        return;
+      }
+      if (run.foreign.length) {
+        log(`pid ${run.foreign.join(", ")} use ${work} and are not this run's; it stays (a later run removes it once nothing uses it)`);
         return;
       }
       removeDir(work);
@@ -590,9 +635,15 @@ let demo = null;
 function demoProject() {
   if (demo) return demo;
   if (!work) {
-    // --base: a directory of this run's own, for the bb at that address.
+    // --base: a directory of this run's own, for the bb at that address. Its
+    // marker keeps it from a later sweep while that bb answers: without one
+    // the project would have no protection, so it is not registered.
     work = mkdtempSync(join(tmpdir(), WORK_PREFIX));
-    writeMarker(work, { pid: process.pid, base, started });
+    if (!writeMarker(work, { pid: process.pid, base, started })) {
+      removeDir(work);
+      work = null;
+      throw new Error("the marker of the demo repository cannot be written");
+    }
   }
   const root = join(work, "demo");
   mkdirSync(root, { recursive: true });
@@ -1252,9 +1303,12 @@ function writeReport(results, threads, dialogs) {
 
 // ---------------------------------------------------------------------------
 
+/** The exit code of the first signal: the run ends with it, whichever path exits first. */
+let signalled = null;
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
   process.on(signal, () => {
-    finish({ signal: true }).finally(() => process.exit(128 + (signal === "SIGINT" ? 2 : signal === "SIGTERM" ? 15 : 1)));
+    signalled ??= 128 + (signal === "SIGINT" ? 2 : signal === "SIGTERM" ? 15 : 1);
+    finish({ signal: true }).finally(() => process.exit(signalled));
   });
 }
 
@@ -1276,9 +1330,15 @@ try {
     if (!JSON.stringify(list).includes('"i18n"')) throw new Error("the plugin is not installed in the test bb");
     log("plugin installed from", root);
   }
-  browser = await chromium.launch(
-    process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" },
-  );
+  // Playwright's own signal handlers would exit before finish() is done
+  // (its SIGINT handler exits once the browser is closed); it still kills
+  // Chrome when this process exits.
+  browser = await chromium.launch({
+    ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
+    handleSIGINT: false,
+    handleSIGTERM: false,
+    handleSIGHUP: false,
+  });
   if (bb) await finishOnboarding(browser);
   threads = values["no-threads"] ? [] : await createThreads();
   // The phone's long-press menu needs a thread row; any thread does. A running
@@ -1323,4 +1383,4 @@ try {
   }
   await finish();
 }
-process.exit(failed || problems.length || dialogProblems.length ? 1 : 0);
+process.exit(signalled ?? (failed || problems.length || dialogProblems.length ? 1 : 0));

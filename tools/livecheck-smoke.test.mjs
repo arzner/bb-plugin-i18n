@@ -301,12 +301,13 @@ describe("leftovers of the check", () => {
 
   it("plants what the sweep must remove and what it must leave, by its own rule", () => {
     const now = Date.now();
-    for (const [name, { age, marker, busy, removed }] of Object.entries(LEFTOVERS)) {
+    for (const [name, { age, marker, busy, foreign, removed }] of Object.entries(LEFTOVERS)) {
       const facts = {
         changed: now - age,
         users: busy ? [4242] : [],
         runs: [],
         answers: marker === "answering",
+        ours: !foreign,
       };
       expect(keepReason(facts, { now }) === null, name).toBe(removed);
     }

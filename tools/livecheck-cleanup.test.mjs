@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,19 +9,29 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   BUILD_PREFIX,
   MARKER,
+  RUN_ENV,
   STALE_MS,
+  TOOL,
   WORK_PREFIX,
   ago,
   alive,
   answers,
+  familyOf,
+  groupAlive,
+  identity,
   keepReason,
   lastChange,
   listProcesses,
   madeBy,
+  madeByCheck,
   mentions,
   parsePs,
+  parseStat,
+  pathsIn,
+  procStat,
   readMarker,
-  stopUsers,
+  shellQuote,
+  stopRun,
   sweep,
   tempRoots,
   usersOf,
@@ -33,6 +43,9 @@ const NOW = Date.parse("2026-12-21T12:00:00Z");
 const DAY = STALE_MS;
 /** A pid no process has: above the kernel's limit. */
 const GONE = 2 ** 30;
+const linux = existsSync("/proc/self/stat");
+/** Root reads what chmod 000 hides from everyone else. */
+const root0 = process.getuid?.() === 0;
 
 const scratch = [];
 afterEach(() => {
@@ -64,6 +77,7 @@ function leftover(parent, name, changed, { marker } = {}) {
 /** A node process that idles with `args` until it is killed. */
 const child = (args, options = {}) =>
   spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)", ...args], { stdio: "ignore", ...options });
+const spawned = (process_) => new Promise((resolve) => process_.once("spawn", resolve));
 
 describe("madeBy", () => {
   it("takes the names mkdtemp gives for the prefix, nothing else", () => {
@@ -125,6 +139,36 @@ describe("mentions", () => {
   it("looks past a longer name for a later mention", () => {
     expect(mentions(`${dir}x ${dir}/bb.log`, dir)).toBe(true);
   });
+
+  it("takes a path inside an option or a socket address, not one that goes on after a +", () => {
+    expect(mentions(`UNIX-LISTEN:${dir}/sock,fork`, dir)).toBe(true);
+    expect(mentions(`(${dir})`, dir)).toBe(true);
+    expect(mentions(`${dir}+backup/file`, dir)).toBe(false);
+  });
+});
+
+describe("pathsIn", () => {
+  it("normalizes absolute paths and an option's value", () => {
+    expect(pathsIn("/tmp/./bb-livecheck-AbC123/../bb-livecheck-AbC123/bb.log", null)).toEqual(["/tmp/bb-livecheck-AbC123/bb.log"]);
+    expect(pathsIn("--data-dir=/tmp/x/./data", null)).toEqual(["/tmp/x/data"]);
+    expect(pathsIn("--data-dir=data", "/tmp/x")).toEqual(["/tmp/x/--data-dir=data", "/tmp/x/data"]);
+  });
+
+  it("resolves relative ones against the working directory, and has none without it", () => {
+    expect(pathsIn("bb-livecheck-AbC123/bb.log", "/tmp")).toEqual(["/tmp/bb-livecheck-AbC123/bb.log"]);
+    expect(pathsIn("../bb.log", "/tmp/bb-livecheck-AbC123/demo")).toEqual(["/tmp/bb-livecheck-AbC123/bb.log"]);
+    expect(pathsIn("bb-livecheck-AbC123/bb.log", null)).toEqual([]);
+    expect(pathsIn("", "/tmp")).toEqual([]);
+  });
+});
+
+describe("shellQuote", () => {
+  it("leaves plain words and quotes the rest for a shell", () => {
+    expect(shellQuote("/tmp/bb-livecheck-AbC123")).toBe("/tmp/bb-livecheck-AbC123");
+    expect(shellQuote("/tmp/release copy/bb-livecheck-AbC123")).toBe("'/tmp/release copy/bb-livecheck-AbC123'");
+    expect(shellQuote("it's")).toBe("'it'\\''s'");
+    expect(shellQuote("$(rm -rf ~)")).toBe("'$(rm -rf ~)'");
+  });
 });
 
 describe("usersOf", () => {
@@ -136,14 +180,18 @@ describe("usersOf", () => {
     { pid: 13, args: ["bash"], cwd: `${dir}x` },
     { pid: 14, args: ["node", "other.js", "/tmp/bb-livecheck-ZZZ999"], cwd: null },
     { pid: 15, args: [`tail -f /private${dir}/bb.log`], cwd: null },
+    { pid: 16, args: ["tail", "-f", "bb-livecheck-AbC123/bb.log"], cwd: "/tmp" },
+    { pid: 17, args: ["cat", "/tmp/./bb-livecheck-AbC123/bb.log"], cwd: "/" },
+    { pid: 18, args: ["cat", `${dir}+backup/file`], cwd: "/" },
+    { pid: 19, args: ["tail", "-f", "bb-livecheck-AbC123/bb.log"], cwd: "/home" },
   ];
 
   it("lists the processes with the directory in an argument or as their working directory", () => {
-    expect(usersOf(processes, dir)).toEqual([10, 11, 12]);
+    expect(usersOf(processes, dir)).toEqual([10, 11, 12, 16, 17]);
   });
 
   it("also by the directory's other names", () => {
-    expect(usersOf(processes, dir, [`/private${dir}`])).toEqual([10, 11, 12, 15]);
+    expect(usersOf(processes, dir, [`/private${dir}`])).toEqual([10, 11, 12, 15, 16, 17]);
   });
 
   it("finds nobody in an empty list", () => {
@@ -152,11 +200,45 @@ describe("usersOf", () => {
 });
 
 describe("parsePs", () => {
-  it("reads pid and command line", () => {
-    expect(parsePs("    1 /sbin/init\n  4242 node bb-app.js --data-dir /tmp/x y\n\n")).toEqual([
-      { pid: 1, args: ["/sbin/init"], cwd: null },
-      { pid: 4242, args: ["node bb-app.js --data-dir /tmp/x y"], cwd: null },
+  it("reads pid, parent, group and command line", () => {
+    expect(parsePs("    1     0     1 /sbin/init\n 4242  4000  4242 node bb-app.js --data-dir /tmp/x y\n\n")).toEqual([
+      { pid: 1, ppid: 0, pgrp: 1, start: null, args: ["/sbin/init"], cwd: null },
+      { pid: 4242, ppid: 4000, pgrp: 4242, start: null, args: ["node bb-app.js --data-dir /tmp/x y"], cwd: null },
     ]);
+  });
+});
+
+describe("parseStat and procStat", () => {
+  it("reads state, parent, group and start time past a name with spaces and parentheses", () => {
+    const fields = Array.from({ length: 50 }, (_, i) => String(i + 3));
+    fields[0] = "S";
+    fields[1] = "77";
+    fields[2] = "4242";
+    fields[19] = "123456";
+    expect(parseStat(`4243 (node (a) b) ${fields.join(" ")}`)).toEqual({ state: "S", ppid: 77, pgrp: 4242, start: "123456" });
+  });
+
+  it.runIf(linux)("knows a live process and not a gone one", () => {
+    expect(procStat(process.pid)).toMatchObject({ ppid: process.ppid });
+    expect(procStat(GONE)).toBeNull();
+  });
+});
+
+describe("familyOf", () => {
+  it("takes the leader's group and every descendant of a member, also in other sessions", () => {
+    const list = [
+      { pid: 100, ppid: 1, pgrp: 100, start: "a" }, // the launcher
+      { pid: 101, ppid: 100, pgrp: 100, start: "b" }, // the server
+      { pid: 102, ppid: 100, pgrp: 100, start: "c" }, // the daemon
+      { pid: 200, ppid: 102, pgrp: 200, start: "d" }, // a worker in a session of its own
+      { pid: 201, ppid: 200, pgrp: 200, start: "e" }, // an agent under it
+      { pid: 103, ppid: 1, pgrp: 100, start: "f" }, // a member whose launcher died
+      { pid: 300, ppid: 1, pgrp: 300, start: "g" }, // something else
+      { pid: 301, ppid: 300, pgrp: 300, start: "h" },
+    ];
+    expect([...familyOf(list, 100)].sort()).toEqual(["100:a", "101:b", "102:c", "103:f", "200:d", "201:e"]);
+    expect(identity({ pid: 5, start: null })).toBe("5:");
+    expect(familyOf([], 100).size).toBe(0);
   });
 });
 
@@ -199,17 +281,69 @@ describe("alive", () => {
   });
 });
 
+describe("groupAlive", () => {
+  it("is true while a process of the group lives, and never for pid 0 or 1", async () => {
+    const leader = child([], { detached: true });
+    await spawned(leader);
+    const exited = new Promise((resolve) => leader.once("exit", resolve));
+    expect(groupAlive(leader.pid)).toBe(true);
+    leader.kill("SIGKILL");
+    await exited;
+    expect(groupAlive(leader.pid)).toBe(false);
+    for (const pgid of [0, 1, -5, GONE, Number.NaN]) expect(groupAlive(pgid), String(pgid)).toBe(false);
+  });
+});
+
 describe("markers", () => {
-  it("round-trip, and anything but an object reads as none", () => {
+  it("round-trip with the tool as their maker; anything else reads as none", () => {
     const dir = root();
     expect(readMarker(dir)).toBeNull();
     expect(writeMarker(dir, { pid: 1, bbPid: 2, base: "http://127.0.0.1:39886", started: "x" })).toBe(true);
     expect(writeMarker(join(dir, "missing"), { pid: 1 })).toBe(false);
-    expect(readMarker(dir)).toEqual({ pid: 1, bbPid: 2, base: "http://127.0.0.1:39886", started: "x" });
-    for (const text of ["[1]", "null", "4", "{"]) {
+    expect(readMarker(dir)).toEqual({ tool: TOOL, pid: 1, bbPid: 2, base: "http://127.0.0.1:39886", started: "x" });
+    for (const text of ["[1]", "null", "4", "{", JSON.stringify({ pid: 1 }), JSON.stringify({ tool: "other", pid: 1 })]) {
       writeFileSync(join(dir, MARKER), text);
       expect(readMarker(dir), text).toBeNull();
     }
+  });
+
+  it.skipIf(root0)("throws when a marker is there but cannot be read", () => {
+    const dir = root();
+    writeMarker(dir, { pid: 1 });
+    chmodSync(join(dir, MARKER), 0);
+    expect(() => readMarker(dir)).toThrow(/EACCES/);
+  });
+});
+
+describe("madeByCheck", () => {
+  const make = (entries) => {
+    const dir = join(root(), "bb-livecheck-AbC123");
+    mkdirSync(dir);
+    for (const entry of entries) {
+      if (entry.endsWith("/")) mkdirSync(join(dir, entry), { recursive: true });
+      else writeFileSync(join(dir, entry), "");
+    }
+    return dir;
+  };
+
+  it("knows a throwaway bb's directory and a --base run's demo repository", () => {
+    expect(madeByCheck(make(["bb.log", "data/"]), WORK_PREFIX)).toBe(true);
+    expect(madeByCheck(make(["bb.log", "data/", "demo/", MARKER]), WORK_PREFIX)).toBe(true);
+    expect(madeByCheck(make(["demo/.git/"]), WORK_PREFIX)).toBe(true);
+    expect(madeByCheck(make(["demo/.git/", "outside/"]), WORK_PREFIX)).toBe(true);
+  });
+
+  it("takes nothing else under such a name", () => {
+    for (const entries of [[], ["notes.txt"], ["bb.log"], ["data/"], ["data/", "bb.log/"], ["demo/"], ["demo/.git/", "notes.txt"]]) {
+      expect(madeByCheck(make(entries), WORK_PREFIX), entries.join(",")).toBe(false);
+    }
+  });
+
+  it("knows an image build's scratch: nothing, or its image ID", () => {
+    expect(madeByCheck(make([]), BUILD_PREFIX)).toBe(true);
+    expect(madeByCheck(make(["image-id", MARKER]), BUILD_PREFIX)).toBe(true);
+    expect(madeByCheck(make(["image-id", "other"]), BUILD_PREFIX)).toBe(false);
+    expect(madeByCheck(make([]), "other-")).toBe(false);
   });
 });
 
@@ -243,6 +377,17 @@ describe("lastChange", () => {
     touch(elsewhere, later);
     expect(lastChange(dir)).toBeLessThan(later);
   });
+
+  it.skipIf(root0)("throws when a directory in it cannot be read", () => {
+    const dir = join(root(), "work");
+    mkdirSync(join(dir, "data", "locked"), { recursive: true });
+    chmodSync(join(dir, "data"), 0);
+    try {
+      expect(() => lastChange(dir)).toThrow(/EACCES/);
+    } finally {
+      chmodSync(join(dir, "data"), 0o755);
+    }
+  });
 });
 
 describe("answers", () => {
@@ -251,6 +396,35 @@ describe("answers", () => {
     expect(await answers(`http://127.0.0.1:${LIVE_PORT}`)).toBe(true);
     expect(await answers(`http://localhost:${LIVE_PORT + 1}/x`)).toBe(true);
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("asks only http and https", async () => {
+    const fetch = vi.spyOn(globalThis, "fetch");
+    for (const base of [`blob:http://localhost:${LIVE_PORT}/id`, "file:///tmp/x", "ftp://127.0.0.1:39886"]) {
+      expect(await answers(base), base).toBe(false);
+    }
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("takes a redirect as an answer and never follows it", async () => {
+    let followed = 0;
+    const target = createServer((_, response) => {
+      followed += 1;
+      response.end("target");
+    });
+    await new Promise((resolve) => target.listen(0, "127.0.0.1", resolve));
+    const redirect = createServer((_, response) => {
+      response.writeHead(302, { location: `http://127.0.0.1:${target.address().port}/` });
+      response.end();
+    });
+    await new Promise((resolve) => redirect.listen(0, "127.0.0.1", resolve));
+    try {
+      expect(await answers(`http://127.0.0.1:${redirect.address().port}`)).toBe(true);
+      expect(followed).toBe(0);
+    } finally {
+      await new Promise((resolve) => redirect.close(resolve));
+      await new Promise((resolve) => target.close(resolve));
+    }
   });
 
   it("is false for a wrong address and a closed port, true for a listening one", async () => {
@@ -286,13 +460,23 @@ describe("sweep", () => {
     const fresh = leftover(temp, "bb-livecheck-New001", NOW - 3600000);
     const other = leftover(temp, "bb-livecheck-my_dir", NOW - 3 * DAY);
     const build = leftover(temp, "livecheck-docker-Old003", NOW - 3 * DAY);
+    // Someone's own files under a name mkdtemp could give.
+    const foreign = join(temp, "bb-livecheck-backup");
+    mkdirSync(foreign);
+    writeFileSync(join(foreign, "notes.txt"), "mine");
+    touch(join(foreign, "notes.txt"), NOW - 3 * DAY);
+    touch(foreign, NOW - 3 * DAY);
+    // A --base run's demo repository from before the marker.
+    const demo = join(temp, "bb-livecheck-Demo01");
+    mkdirSync(join(demo, "demo", ".git"), { recursive: true });
+    for (const path of ["demo/.git", "demo", ""]) touch(join(demo, path), NOW - 3 * DAY);
     const probe = vi.fn(async () => false);
     const log = vi.fn();
     const result = await sweep(options([temp], { probe, log }));
-    expect(result.kept).toEqual([]);
-    expect(result.removed.sort()).toEqual([stale, gone].sort());
-    expect(existsSync(stale) || existsSync(gone)).toBe(false);
-    for (const dir of [fresh, other, build]) expect(existsSync(dir), dir).toBe(true);
+    expect(result.kept).toEqual([{ path: foreign, reason: "not made by the live check" }]);
+    expect(result.removed.sort()).toEqual([stale, gone, demo].sort());
+    expect(existsSync(stale) || existsSync(gone) || existsSync(demo)).toBe(false);
+    for (const dir of [fresh, other, build, foreign]) expect(existsSync(dir), dir).toBe(true);
     // Only the leftover with a MARKER has an address to ask.
     expect(probe).toHaveBeenCalledTimes(1);
     expect(probe).toHaveBeenCalledWith("http://127.0.0.1:39886");
@@ -358,6 +542,54 @@ describe("sweep", () => {
     expect(existsSync(a) || existsSync(b)).toBe(false);
   });
 
+  it("looks again right before it removes: a directory used or replaced meanwhile stays", async () => {
+    const temp = root();
+    const marker = { pid: GONE, bbPid: GONE, base: "http://127.0.0.1:39886" };
+    const busy = leftover(temp, "bb-livecheck-Busy02", NOW - 3 * DAY, { marker });
+    const swapped = leftover(temp, "bb-livecheck-Swap01", NOW - 3 * DAY, { marker });
+    const listed = [{ pid: 1, args: ["init"], cwd: "/" }];
+    let replaced = false;
+    // While the address is asked, a process starts in one and the other is replaced.
+    const probe = async () => {
+      if (listed.length === 1) listed.push({ pid: 4343, args: ["bash"], cwd: busy });
+      if (!replaced) {
+        replaced = true;
+        renameSync(swapped, `${swapped}.old`);
+        scratch.push(`${swapped}.old`);
+        leftover(temp, "bb-livecheck-Swap01", NOW - 3 * DAY, { marker });
+      }
+      return false;
+    };
+    const result = await sweep(options([temp], { probe, processes: () => listed }));
+    expect(result.removed).toEqual([]);
+    expect(result.kept).toEqual(
+      expect.arrayContaining([
+        { path: busy, reason: "in use by pid 4343" },
+        { path: swapped, reason: "replaced meanwhile" },
+      ]),
+    );
+  });
+
+  it("sees a directory reached through a linked root once", async () => {
+    const temp = root();
+    const real = join(temp, "real");
+    mkdirSync(real);
+    symlinkSync(real, join(temp, "link"));
+    const dir = leftover(real, "bb-livecheck-Once01", NOW - 3 * DAY);
+    const result = await sweep(options([join(temp, "link"), real]));
+    expect(result).toEqual({ removed: [join(temp, "link", "bb-livecheck-Once01")], kept: [] });
+    expect(existsSync(dir)).toBe(false);
+  });
+
+  it.skipIf(root0)("keeps a leftover whose marker or contents cannot be read", async () => {
+    const temp = root();
+    const locked = leftover(temp, "bb-livecheck-Lock01", NOW - 3 * DAY, { marker: { pid: GONE } });
+    chmodSync(join(locked, MARKER), 0);
+    const result = await sweep(options([temp]));
+    expect(result).toEqual({ removed: [], kept: [{ path: locked, reason: "not removed: EACCES" }] });
+    expect(existsSync(locked)).toBe(true);
+  });
+
   it("goes by the latest change inside, not by the directory's own time", async () => {
     const temp = root();
     const dir = leftover(temp, "bb-livecheck-Log001", NOW - 3 * DAY);
@@ -368,18 +600,18 @@ describe("sweep", () => {
   });
 });
 
-describe("listProcesses and stopUsers", () => {
-  const linux = existsSync("/proc/self/cmdline");
+describe("listProcesses and stopRun", () => {
 
   it.runIf(linux)("lists a process with its arguments and working directory, not this one", async () => {
     const dir = root();
     const started = child([join(dir, "arg")], { cwd: dir });
     try {
-      await new Promise((resolve) => started.once("spawn", resolve));
+      await spawned(started);
       const listed = listProcesses();
       const found = listed.find(({ pid }) => pid === started.pid);
       expect(found.args).toContain(join(dir, "arg"));
       expect(found.cwd).toBe(dir);
+      expect(found).toMatchObject({ ppid: process.pid, start: procStat(started.pid).start });
       expect(listed.some(({ pid }) => pid === process.pid)).toBe(false);
       // Without /proc it asks ps.
       const viaPs = listProcesses({ proc: join(dir, "no-proc") });
@@ -389,19 +621,59 @@ describe("listProcesses and stopUsers", () => {
     }
   });
 
-  it.runIf(linux)("stops what still uses the directory and resolves with what is left", async () => {
+  it.runIf(linux)("stops this run's processes, by environment or family, and never another one", async () => {
     const dir = root();
-    const started = child([join(dir, "data")]);
-    await new Promise((resolve) => started.once("spawn", resolve));
-    const exited = new Promise((resolve) => started.once("exit", resolve));
-    const log = vi.fn();
-    expect(await stopUsers(dir, { log })).toEqual([]);
-    expect(await exited).not.toBeUndefined();
-    expect(log).toHaveBeenCalledWith(expect.stringContaining(`pid ${started.pid}`));
-    expect(await stopUsers(dir)).toEqual([]);
+    const ours = child([], { env: { ...process.env, [RUN_ENV]: dir } });
+    const kin = child([]);
+    // An editor or a shell of someone in the directory: it uses it, it is not this run's.
+    const stranger = child([join(dir, "notes.txt")], { cwd: dir });
+    await Promise.all([ours, kin, stranger].map(spawned));
+    const exits = [ours, kin].map((process_) => new Promise((resolve) => process_.once("exit", resolve)));
+    try {
+      const family = new Set([identity({ pid: kin.pid, start: procStat(kin.pid).start })]);
+      const log = vi.fn();
+      const result = await stopRun(dir, { family, log });
+      await Promise.all(exits);
+      expect(result).toEqual({ left: [], foreign: [stranger.pid] });
+      expect(alive(stranger.pid)).toBe(true);
+      expect(log).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`^stopping 2 process\\(es\\) of this run`)));
+    } finally {
+      for (const process_ of [ours, kin, stranger]) process_.kill("SIGKILL");
+    }
+  });
+
+  it.runIf(linux)("does not take a reused pid for this run's process", async () => {
+    const dir = root();
+    const other = child([join(dir, "data")]);
+    await spawned(other);
+    try {
+      // The family knew this pid with another start time: another process.
+      const family = new Set([identity({ pid: other.pid, start: "1" })]);
+      expect(await stopRun(dir, { family })).toEqual({ left: [], foreign: [other.pid] });
+      expect(alive(other.pid)).toBe(true);
+    } finally {
+      other.kill("SIGKILL");
+    }
+  });
+
+  it("signals only the processes it found, and says what did not stop", async () => {
+    const listed = [{ pid: GONE, ppid: 1, pgrp: GONE, start: "9", args: [], cwd: null }];
+    const kill = vi.spyOn(process, "kill").mockImplementation(() => true);
+    const result = await stopRun("/tmp/bb-livecheck-AbC123", {
+      family: new Set([`${GONE}:9`]),
+      processes: () => listed,
+      environ: () => null,
+      stat: () => ({ start: "9" }),
+      wait: 300,
+    });
+    expect(result).toEqual({ left: [GONE], foreign: [] });
+    expect(kill.mock.calls).toEqual([
+      [GONE, "SIGTERM"],
+      [GONE, "SIGKILL"],
+    ]);
   });
 
   it("resolves with null when the processes cannot be listed", async () => {
-    expect(await stopUsers("/tmp/bb-livecheck-AbC123", { processes: () => null })).toBeNull();
+    expect(await stopRun("/tmp/bb-livecheck-AbC123", { processes: () => null })).toBeNull();
   });
 });

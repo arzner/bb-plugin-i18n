@@ -23,7 +23,7 @@
  * No scenario may leave a temp directory of the check behind
  * (tools/livecheck-cleanup.mjs). Before `screen` the smoke plants the
  * directories of LEFTOVERS next to it; its run must sweep the two that may
- * go and leave the three that may not.
+ * go and leave the four that may not.
  *
  * Usage:
  *   node tools/livecheck-smoke.mjs [--locale de] [--bb-version <v>]
@@ -86,7 +86,9 @@ export const COVERED = {
  * earlier runs leave them, and whether that run's sweep removes them.
  * `age`: how long ago they last changed; `marker`: a MARKER whose run is
  * gone, its bb at ANSWERING_PORT (something answers) or SILENT_PORT
- * (nothing does); `busy`: a process has the directory in its arguments.
+ * (nothing does); `busy`: a process has the directory in its arguments;
+ * `foreign`: someone else's files under a name of the check (no marker, not
+ * the shape of a run's directory). The others hold what a run's holds.
  */
 export const LEFTOVERS = {
   stale: { age: 2 * STALE_MS, removed: true },
@@ -94,6 +96,7 @@ export const LEFTOVERS = {
   fresh: { age: STALE_MS / 24, removed: false },
   busy: { age: 2 * STALE_MS, busy: true, removed: false },
   answering: { age: 2 * STALE_MS, marker: "answering", removed: false },
+  foreign: { age: 2 * STALE_MS, foreign: true, removed: false },
 };
 export const ANSWERING_PORT = 39892;
 export const SILENT_PORT = 39893;
@@ -396,38 +399,51 @@ function workDirs() {
 }
 
 /**
- * Plants LEFTOVERS: each a directory with a log and a data directory, last
- * changed `age` ago. Resolves with their paths by name and a function that
- * takes them away again with the process and server that keep two of them.
+ * Plants LEFTOVERS: each a directory with a log and a data directory (the
+ * foreign one a file of its own), last changed `age` ago. Resolves with
+ * their paths by name and a function that takes them away again with the
+ * process and server that keep two of them.
  */
 async function plantLeftovers() {
   const planted = {};
   const helpers = [];
-  const answering = createServer((_, response) => response.end("a kept bb"));
-  await listen(answering, ANSWERING_PORT);
-  helpers.push(() => close(answering));
-  for (const [name, { age, marker, busy }] of Object.entries(LEFTOVERS)) {
-    const dir = mkdtempSync(join(tmpdir(), WORK_PREFIX));
-    planted[name] = dir;
-    mkdirSync(join(dir, "data"));
-    writeFileSync(join(dir, "bb.log"), `a leftover of the smoke (${name})\n`);
-    if (marker) {
-      const port = marker === "answering" ? ANSWERING_PORT : SILENT_PORT;
-      writeMarker(dir, { pid: GONE_PID, bbPid: GONE_PID, base: `http://127.0.0.1:${port}`, started: "2000-01-01T00:00:00.000Z" });
-    }
-    if (busy) {
-      const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)", dir], { stdio: "ignore" });
-      helpers.push(() => child.kill("SIGKILL"));
-    }
-    // The entries first: writing them changes the directory's own time.
-    const time = new Date(Date.now() - age);
-    for (const entry of readdirSync(dir)) utimesSync(join(dir, entry), time, time);
-    utimesSync(dir, time, time);
-  }
   const remove = async () => {
     for (const helper of helpers) await helper();
     for (const dir of Object.values(planted)) removeDir(dir);
   };
+  try {
+    const answering = createServer((_, response) => response.end("a kept bb"));
+    await listen(answering, ANSWERING_PORT);
+    helpers.push(() => close(answering));
+    for (const [name, { age, marker, busy, foreign }] of Object.entries(LEFTOVERS)) {
+      const dir = mkdtempSync(join(tmpdir(), WORK_PREFIX));
+      planted[name] = dir;
+      if (foreign) {
+        writeFileSync(join(dir, "notes.txt"), "not the live check's\n");
+      } else {
+        mkdirSync(join(dir, "data"));
+        writeFileSync(join(dir, "bb.log"), `a leftover of the smoke (${name})\n`);
+      }
+      if (marker) {
+        const port = marker === "answering" ? ANSWERING_PORT : SILENT_PORT;
+        const base = `http://127.0.0.1:${port}`;
+        if (!writeMarker(dir, { pid: GONE_PID, bbPid: GONE_PID, base, started: "2000-01-01T00:00:00.000Z" })) {
+          throw new Error(`the marker of the planted leftover "${name}" (${dir}) cannot be written`);
+        }
+      }
+      if (busy) {
+        const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)", dir], { stdio: "ignore" });
+        helpers.push(() => child.kill("SIGKILL"));
+      }
+      // The entries first: writing them changes the directory's own time.
+      const time = new Date(Date.now() - age);
+      for (const entry of readdirSync(dir)) utimesSync(join(dir, entry), time, time);
+      utimesSync(dir, time, time);
+    }
+  } catch (error) {
+    await remove();
+    throw error;
+  }
   return { planted, remove };
 }
 

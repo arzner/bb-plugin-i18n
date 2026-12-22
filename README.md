@@ -2258,14 +2258,20 @@ dialogs. See the header of `tools/livecheck.mjs` for all options.
 
 The throwaway bb's directory (`bb-livecheck-XXXXXX` in the temp directory:
 its data, its log and the demo repository, some 60 MB) goes at the end of
-every run, also after a failure or a signal. `--keep` leaves the bb running
-and keeps the directory; the run prints how to stop the bb and remove it.
-A run that is killed cannot clean up, so every run first removes what
-earlier runs left there: a directory unchanged for a day that no process
-uses (none has it in its arguments or works inside it) and whose bb no
-longer answers (`tools/livecheck-cleanup.mjs`). With `--base` the demo
-repository of the agent threads stays, since that bb's project points there;
-a later run removes it once that bb is gone.
+the run, also after a failure or a signal. First bb is stopped, together
+with what is left of the run's own processes (bb's workers and agents run in
+sessions of their own), and nothing else is ever signalled. The directory
+stays, with the reason in the log, while some other process uses it (an
+editor, a shell) or bb does not stop. `--keep` leaves the bb running and
+keeps the directory; the run prints how to stop the bb and remove it. On a
+signal it stops the bb anyway and keeps the directory. A run that is killed
+cannot clean up, so every run first removes what earlier runs left there: a
+directory the live check made (its marker says so, or it has the shape of
+one), unchanged for a day, that no process uses (none names it in its
+arguments or works inside it) and whose bb no longer answers
+(`tools/livecheck-cleanup.mjs`). When something cannot be read, it stays.
+With `--base` the demo repository of the agent threads stays, since that
+bb's project points there; a later run removes it once that bb is gone.
 
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
@@ -2312,10 +2318,11 @@ server with a page that shows no translation, one whose connection drops, and
 two translated pages covered by bb's first-run guide and by a dialog. The last
 two runs must end in "Not checked" entries of the report, not in a crash, and
 no covered page may be scored. No run may leave a temp directory of the check
-behind, and before the first-screen run the smoke plants five leftovers next
+behind, and before the first-screen run the smoke plants six leftovers next
 to it: that run must remove the two that may go (two days old, nothing uses
-them) and keep the three that may not (changed an hour ago, in a process's
-arguments, a bb still answering at its address).
+them) and keep the four that may not (changed an hour ago, in a process's
+arguments, a bb still answering at its address, someone else's files under
+such a name).
 Each run writes its reports and logs to a new `smoke-XXXXXX` directory in
 `livecheck-report-smoke/` (or `--out`). CI runs it on every pull request and
 on `main` (job `livecheck-smoke`; the release waits for it). It is not part of `npm test` (it needs Docker
