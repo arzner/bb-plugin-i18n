@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.89 (bb 0.52.0)
+## 0.12.90 (bb 0.52.0)
 
 - The rest of a plugin's Capabilities is translated in all nine languages
   (#363): the summary of each built-in plugin's command ("bb workflows":
@@ -42,6 +42,26 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "pools", as their glossaries do).
 - The command summaries that were translated already follow the new
   glossary row: MCP connections' is an infinitive in ru, uk, es and pt-BR.
+
+## 0.12.89 (bb 0.52.0)
+
+- A plugin's overview on its page (`…/plugins/<id>`, "Plugin details"):
+  the listing's Markdown under bb's heading "Overview"
+  (`div[data-plugin-overview]`) stays English as written, as a whole, in
+  every language, like a message body (#368). bb renders a paragraph as a
+  text node per run (a bold run, a link, the text between two inline
+  `code` spans), and a run that is a key or a template of bb's was
+  translated inside the English sentence: "A **Запуск воркфлоу** panel
+  that lists every phase…", "…, `list`, и `stop`.", "На by default once
+  you sign in." (bb cloud AI), a bold "Save draft…" or "Send now" (Drafts),
+  about a hundred runs per language in the overviews of bb 0.52.0's
+  built-in plugins. bb's strings do not carry the overviews (46 of the 53
+  built-in plugins have one, about 74,000 characters of Markdown; a
+  third-party plugin's comes from its marketplace), and exact keys cannot
+  read a paragraph split into runs, so none is translated. The plugin's
+  description above it and the heading "Overview" stay translated; hints
+  in the overview stay as written too. The live check no longer counts the
+  overview as English left on a plugin's page.
 
 ## 0.12.88 (bb 0.52.0)
 
