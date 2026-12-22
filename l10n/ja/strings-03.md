@@ -807,7 +807,7 @@
 | Not started | 未開始 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | not started | 未開始 |  | `src/bb-0.52-templates.json` |
 | Not tested | 未テスト | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-08.json` |
+| Not used in | 未使用期間： | plugin storage-retention (aria-label, text) | `src/bb-0.51-08.json` |
 | Notes | メモ | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Notes sidebar actions | メモのサイドバーの操作 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Nothing bb ships is ready right now. | bb に同梱のサービスはどれも現在利用できません。 | SettingsView (description) | `src/bb-0.51-04.json` |

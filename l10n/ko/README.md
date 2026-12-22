@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4959 |
-| kept in English on purpose | 52 |
+| translated | 4960 |
+| kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -1094,13 +1094,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | 에이전트 `{n}`/`{n2}` · │ \[…\] │ 경과 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | 에이전트 `{n}`/`{n2}` · │ \[…\] │ 소요 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | 에이전트 `{n}`/`{n2}` · │ 시작되지 않음 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
-| `{n}` worktree │ found<br>`{n}` worktrees │ found | 워크트리 `{n}`개 │ 찾음 | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
-| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | 인스턴스 `{n}`개 │ 선택됨 · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | 찾은 워크트리: `{n}`개 │ ∅ | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | 선택된 인스턴스: `{n}`개 │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
 | After │ `{n}` day<br>After │ `{n}` days | ∅ │ `{n}`일 후 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
 | After │ `{n}` week<br>After │ `{n}` weeks | ∅ │ `{n}`주 후 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
 | After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}`년 후 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
-| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | 작업 사본 `{n}`개 │ 제거 대기 중 | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
-| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | 다른 │ 스레드 `{n}`개와도 연결됨 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | 제거 대기 중인 작업 사본: `{n}`개 │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | 다른 연결된 스레드: │ `{n}`개 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

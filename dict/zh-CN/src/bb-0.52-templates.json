@@ -318,5 +318,9 @@
   {
     "en": "not scanned",
     "zh-CN": "未扫描"
+  },
+  {
+    "en": "Not used in",
+    "zh-CN": "未使用时长："
   }
 ]

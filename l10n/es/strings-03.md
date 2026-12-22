@@ -772,7 +772,7 @@
 | Not started | Sin empezar | plugin workflows (text) | `src/bb-0.51-09.json` |
 | not started | sin empezar |  | `src/bb-0.52-templates.json` |
 | Not tested | Sin probar | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
+| Not used in | Sin usar: | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | Notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Notes sidebar actions | Acciones de la barra lateral de notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Nothing bb ships is ready right now. | Ahora mismo no hay nada listo de lo que incluye bb. | SettingsView (description) | `src/bb-0.51-04.json` |

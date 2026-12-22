@@ -441,7 +441,7 @@
 | Not started | Nicht gestartet | plugin workflows (text) | `src/bb-0.50-35.json` |
 | not started | nicht gestartet |  | `src/bb-0.52-templates.json` |
 | Not tested | Nicht getestet | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | Nicht verwendet in | plugin storage-retention (aria-label, text) | `src/bb-0.50-33.json` |
+| Not used in | Nicht verwendet: | plugin storage-retention (aria-label, text) | `src/bb-0.50-33.json` |
 | Note (optional) | Notiz (optional) |  | `src/bb-0.50-10.json` |
 | Notes | Notizen | plugin docs (aria-label) | `src/bb-0.50-29.json` |
 | Notes on building the IDE that builds itself. | Notizen über den Bau der IDE, die sich selbst baut. |  | `src/bb-0.50-10.json` |

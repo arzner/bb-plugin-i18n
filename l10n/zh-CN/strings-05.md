@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider, model and reasoning | 提供商、模型和推理 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Provider, model and reasoning (Ctrl + Shift + M) | 提供商、模型和推理（Ctrl + Shift + M） |  | `src/bb-0.51-03.json` |
 | Provider, model and reasoning (⇧ ⌘ M) | 提供商、模型和推理（⇧ ⌘ M） |  | `src/bb-0.51-03.json` |
 | Provider, model, and reasoning | 提供商、模型和推理 | plugin tasks (label) | `src/bb-0.51-11.json` |
@@ -1005,6 +1006,5 @@
 | Sign out | 退出登录 | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-08.json` |
 | Sign out of | 退出登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Sign out of a connection's server and delete the stored token | 退出连接服务器的登录并删除已保存的令牌 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | 退出你的 bb 账号？ | plugin bb-account (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

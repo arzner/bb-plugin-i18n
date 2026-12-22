@@ -25,11 +25,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   found", "2 checkouts awaiting removal", "Also linked to 2 other
   threads", "4 instances selected · 1.2 GB" and a retention policy's
   options ("After 1 week", "After 30 days": «Через 1 неделю», „Nach 30
-  Tagen“).
+  Tagen“); the label beside the worktrees' filter ("Not used in") in
+  every language.
 - The panel keeps a thread's title as written (the list of the threads
   that use the most storage, a worktree's thread, cold storage's rows):
-  a title "30 days" or "Active threads" is no label there. bb's "Untitled
-  thread" stays translated.
+  a title "30 days" or "Active threads" is no label there, nor is a dev
+  instance's folder. bb's "Untitled thread" of cold storage stays
+  translated.
 - Exact entries for the values bb puts in the slots: "Active threads", the
   notices after a path is copied, the dev storage groups' "Select all …"
   and "Remove all …", the large files' limit, "Last used just now" and

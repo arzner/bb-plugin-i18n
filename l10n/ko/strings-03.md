@@ -774,7 +774,7 @@
 | Not started | 시작되지 않음 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | not started | 시작되지 않음 |  | `src/bb-0.52-templates.json` |
 | Not tested | 테스트 안 함 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
+| Not used in | 미사용 기간: | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | 메모 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Notes sidebar actions | 메모 사이드바 작업 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Nothing bb ships is ready right now. | bb가 제공하는 서비스 중 지금 준비된 것이 없습니다. | SettingsView (description) | `src/bb-0.51-04.json` |

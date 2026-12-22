@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Viewed image: | 已查看图片： |  | `src/bb-0.51-05.json` |
 | Viewing | 正在查看 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Viewing image | 正在查看图片 | thread-detail (pending) | `src/bb-0.51-13.json` |
 | Viewing image: | 正在查看图片： |  | `src/bb-0.51-05.json` |

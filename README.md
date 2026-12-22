@@ -2981,7 +2981,13 @@ section.
   (`STORAGE_THREAD_TITLE_SELECTOR`), and with it what the plugin puts in
   the same button: its badges in the list of threads ("pinned",
   "archived", which no entry translated before either) and the
-  " (archived)" after a worktree's thread (translated before). A development instance's checkbox ("Select <thread or
+  " (archived)" after a worktree's thread (translated before). Its
+  sentences that bb splits into text nodes are rows ("3 worktrees found",
+  "4 instances selected · 1.2 GB"), whose count bb writes with the
+  browser's number format: a row reads "1,000" and "1.000" (the wording
+  agrees with no count), but a count grouped with a space ("1 000", a
+  Russian browser) leaves the row unmatched, and its pieces are read one
+  by one («1 000 рабочих деревьев found»). A development instance's checkbox ("Select <thread or
   folder>") and the toast after a worktree or an instance is removed
   ("<path> · 12 MB freed") stay English (#375): a template around the
   free name would read "Project: SDK · 12 MB freed" before "Project:

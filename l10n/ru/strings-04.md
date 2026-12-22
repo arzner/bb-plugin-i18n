@@ -547,7 +547,7 @@
 | Not started | Не начато | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | not started | не начато |  | `src/bb-0.52-templates.json` |
 | Not tested | Не проверено | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | Не используется в | plugin storage-retention (aria-label, text) | `src/bb-0.50-plugins.json` |
+| Not used in | Без использования: | plugin storage-retention (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Note (optional) | Заметка (необязательно) |  | `core.json` |
 | Notes | Заметки | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |
 | Notes on building the IDE that builds itself. | Заметки о создании IDE, которая создаёт саму себя. |  | `src/wave2-09.json` |

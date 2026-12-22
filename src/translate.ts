@@ -1582,20 +1582,32 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
  * that use the most storage and in the BB development storage list (`ta`:
  * the title, its `title` hint the title again, then the plugin's badges
  * "pinned", "archived", …), the thread a worktree's row links to (the
- * row's only button that underlines on hover: the title and " (archived)")
- * and a row of cold storage (`Ui`: the row's one `span.block.truncate`;
- * bb's "Untitled thread" for a thread without a title is a label there,
- * `STORAGE_TITLE_FALLBACKS`). A title reads like a count as often as like
- * a label ("30 days", "2 weeks", "Active threads"). Part of
- * `USER_CONTENT_SELECTOR`.
+ * row's only button that underlines on hover: the title and " (archived)"),
+ * a BB development instance's folder where no thread is linked to it (`nl`
+ * with `Zi`: the folder's name or the thread id in it, a `p` of its own)
+ * and a row of cold storage (`STORAGE_COLD_TITLE_SELECTOR`). A title reads
+ * like a count as often as like a label ("30 days", "2 weeks", "Active
+ * threads"). Part of `USER_CONTENT_SELECTOR`.
  */
 export const STORAGE_THREAD_TITLE_SELECTOR = [
   '[data-bb-plugin="bb--storage-retention"] button.group.break-words[title]',
   '[data-bb-plugin="bb--storage-retention"] p > button[class="hover:text-foreground hover:underline"]',
+  '[data-bb-plugin="bb--storage-retention"] p[class="truncate text-sm"]',
+  // STORAGE_COLD_TITLE_SELECTOR
   '[data-bb-plugin="bb--storage-retention"] span.block.truncate.text-sm',
 ].join(",");
 
-/** What the cold storage list writes for a thread without a title (`STORAGE_THREAD_TITLE_SELECTOR`): bb's label. */
+/**
+ * A thread's title in a row of cold storage (`Ui`: the row's one
+ * `span.block.truncate`), the one place of `STORAGE_THREAD_TITLE_SELECTOR`
+ * where the plugin writes bb's "Untitled thread" for a thread without a
+ * title (`C.title ?? "Untitled thread"`): that is a label there
+ * (`STORAGE_TITLE_FALLBACKS`). The other places get the title as it is, so
+ * a thread titled "Untitled thread" keeps it there.
+ */
+export const STORAGE_COLD_TITLE_SELECTOR = '[data-bb-plugin="bb--storage-retention"] span.block.truncate.text-sm';
+
+/** What the cold storage list writes for a thread without a title (`STORAGE_COLD_TITLE_SELECTOR`): bb's label. */
 export const STORAGE_TITLE_FALLBACKS: readonly string[] = ["Untitled thread"];
 
 /**

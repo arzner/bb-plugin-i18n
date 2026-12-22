@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4951 |
-| kept in English on purpose | 53 |
+| translated | 4952 |
+| kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -1117,13 +1117,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | Агенти: `{n}`/`{n2}` · │ \[…\] │ від запуску | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | Агенти: `{n}`/`{n2}` · │ \[…\] │ загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | Агенти: `{n}`/`{n2}` · │ Не почато | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
-| `{n}` worktree │ found<br>`{n}` worktrees │ found | **1, 21, 31:** `{n}` робоче дерево │ знайдено<br>**2, 3, 4:** `{n}` робочі дерева │ знайдено<br>**0, 5, 6, 0.5:** `{n}` робочих дерев │ знайдено | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | Знайдено робочих дерев: `{n}` │ ∅ | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
 | `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | Вибрано екземплярів: `{n}` │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
 | After │ `{n}` day<br>After │ `{n}` days | **1, 21, 31:** Через │ `{n}` день<br>**2, 3, 4:** Через │ `{n}` дні<br>**0, 5, 6, 0.5:** Через │ `{n}` днів | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
 | After │ `{n}` week<br>After │ `{n}` weeks | **1, 21, 31:** Через │ `{n}` тиждень<br>**2, 3, 4:** Через │ `{n}` тижні<br>**0, 5, 6, 0.5:** Через │ `{n}` тижнів | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
 | After │ `{n}` year<br>After │ `{n}` years | **1, 21, 31:** Через │ `{n}` рік<br>**2, 3, 4:** Через │ `{n}` роки<br>**0, 5, 6, 0.5:** Через │ `{n}` років | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
-| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | **1, 21, 31:** `{n}` робоча копія │ очікує видалення<br>**2, 3, 4:** `{n}` робочі копії │ очікують видалення<br>**0, 5, 6, 0.5:** `{n}` робочих копій │ очікують видалення | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
-| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | **1, 21, 31:** Також пов’язаний ще з │ `{n}` тредом<br>**2, 3, 4:** Також пов’язаний ще з │ `{n}` тредами<br>**0, 5, 6, 0.5:** Також пов’язаний ще з │ `{n}` тредами | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | Робочі копії, що очікують видалення: `{n}` │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | Також пов’язаний з іншими тредами: │ `{n}` | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

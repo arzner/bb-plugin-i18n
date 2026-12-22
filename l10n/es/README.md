@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4907 |
-| kept in English on purpose | 58 |
+| translated | 4908 |
+| kept in English on purpose | 57 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -1136,13 +1136,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | **1:** `{n}`/`{n2}` agente · │ \[…\] │ de ejecución<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` agentes · │ \[…\] │ de ejecución | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | **1:** `{n}`/`{n2}` agente · │ \[…\] │ en total<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` agentes · │ \[…\] │ en total | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | **1:** `{n}`/`{n2}` agente · │ Sin empezar<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` agentes · │ Sin empezar | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
-| `{n}` worktree │ found<br>`{n}` worktrees │ found | **1:** `{n}` worktree │ encontrado<br>**1000000, 0, 2, 3:** `{n}` worktrees │ encontrados | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
-| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | **1:** `{n}` instancia │ seleccionada · │ \[…\]<br>**1000000, 0, 2, 3:** `{n}` instancias │ seleccionadas · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
-| After │ `{n}` day<br>After │ `{n}` days | **1:** Después de │ `{n}` día<br>**1000000, 0, 2, 3:** Después de │ `{n}` días | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
-| After │ `{n}` week<br>After │ `{n}` weeks | **1:** Después de │ `{n}` semana<br>**1000000, 0, 2, 3:** Después de │ `{n}` semanas | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
-| After │ `{n}` year<br>After │ `{n}` years | **1:** Después de │ `{n}` año<br>**1000000, 0, 2, 3:** Después de │ `{n}` años | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
-| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | **1:** `{n}` copia de trabajo │ pendiente de quitar<br>**1000000, 0, 2, 3:** `{n}` copias de trabajo │ pendientes de quitar | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
-| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | **1:** También vinculada a │ `{n}` hilo más<br>**1000000, 0, 2, 3:** También vinculada a │ `{n}` hilos más | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | Worktrees encontrados: `{n}` │ ∅ | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | Instancias seleccionadas: `{n}` │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | **1:** Tras │ `{n}` día<br>**1000000, 0, 2, 3:** Tras │ `{n}` días | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | **1:** Tras │ `{n}` semana<br>**1000000, 0, 2, 3:** Tras │ `{n}` semanas | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | **1:** Tras │ `{n}` año<br>**1000000, 0, 2, 3:** Tras │ `{n}` años | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | Copias de trabajo pendientes de quitar: `{n}` │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | También vinculada a otros hilos: │ `{n}` | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

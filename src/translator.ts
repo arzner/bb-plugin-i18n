@@ -128,7 +128,7 @@ import {
   QUESTION_TAB_LABEL_SELECTOR,
   REASONING_TITLE_SELECTOR,
   ROW_HEADER_TITLE_SELECTOR,
-  STORAGE_THREAD_TITLE_SELECTOR,
+  STORAGE_COLD_TITLE_SELECTOR,
   STORAGE_TITLE_FALLBACKS,
   SUMMARY_TONE_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
@@ -5552,7 +5552,7 @@ export class Translator {
     if (element.matches(MACHINE_GROUP_NAME_SELECTOR) || element.matches(MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.matches(STORAGE_THREAD_TITLE_SELECTOR)) {
+    if (element.matches(STORAGE_COLD_TITLE_SELECTOR)) {
       return STORAGE_TITLE_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (element.matches(ARCHIVED_GROUP_NAME_SELECTOR)) {

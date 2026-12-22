@@ -773,7 +773,7 @@
 | Not started | Не почато | plugin workflows (text) | `src/bb-0.51-09.json` |
 | not started | не почато |  | `src/bb-0.52-templates.json` |
 | Not tested | Не перевірено | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
+| Not used in | Без використання: | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | Нотатки | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Notes sidebar actions | Дії бічної панелі нотаток | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Nothing bb ships is ready right now. | Нічого з того, що постачається з bb, зараз не готове. | SettingsView (description) | `src/bb-0.51-04.json` |

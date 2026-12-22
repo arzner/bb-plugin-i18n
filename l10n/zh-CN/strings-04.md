@@ -394,6 +394,7 @@
 | Not started | 未开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | not started | 未开始 |  | `src/bb-0.52-templates.json` |
 | Not tested | 未测试 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Not used in | 未使用时长： | plugin storage-retention (aria-label, text) | `src/bb-0.52-templates.json` |
 | Note (optional) | 备注（可选） |  | `src/bb-0.51-03.json` |
 | Notes | 笔记 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Notes on building the IDE that builds itself. | 关于构建一个能构建自身的 IDE 的笔记。 |  | `src/bb-0.51-03.json` |
@@ -1012,6 +1013,5 @@
 | Provider usage (Pro) settings | 提供商用量（Pro）设置 |  | `src/bb-0.51-03.json` |
 | Provider usage could not be loaded. | 无法加载提供商用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Provider usage refresh failed | 刷新提供商用量失败 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Provider, model and reasoning | 提供商、模型和推理 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

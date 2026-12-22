@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign out of your bb account? | 退出你的 bb 账号？ | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | 使用 bb account 将此 bb 登录或退出其 getbb.app 账号，并查看远程访问和托管服务使用的是哪个账号。 |  | `src/bb-0.51-04.json` |
 | Sign this bb in to your getbb.app account | 将此 bb 登录到你的 getbb.app 账号 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Sign-in | 登录 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
@@ -1007,6 +1008,5 @@
 | Viewed | 已查看 | plugin git, thread-detail (text) | `src/bb-0.51-13.json` |
 | Viewed files | 已查看的文件 | plugin git (text) | `src/bb-0.51-05.json` |
 | Viewed image | 已查看图片 | thread-detail (completed) | `src/bb-0.51-13.json` |
-| Viewed image: | 已查看图片： |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -236,6 +236,7 @@ const EXACT_PER_VALUE: readonly string[] = [
   "Last moved just now",
   "scanned just now",
   "Offline · last seen just now",
+  "Not used in",
   "scanning…",
   "scan failed",
   "not scanned",
@@ -370,6 +371,11 @@ describe("labels of the Storage & retention plugin (#273, tier 2, part 1)", () =
           )
           .join("") +
         `<div class="min-w-0 flex-1"><span id="untitled" class="block truncate text-sm">Untitled thread</span></div>` +
+        // A thread a person titled "Untitled thread" where the plugin writes the title as it is (review round 3).
+        `<button id="bu" class="group min-w-0 break-words text-left text-sm font-normal" title="Untitled thread"><span class="group-hover:underline">Untitled thread</span></button>` +
+        `<p><button id="wu" class="hover:text-foreground hover:underline">Untitled thread</button></p>` +
+        // A dev instance's folder without a linked thread.
+        `<p id="folder" class="truncate text-sm">30 days</p>` +
         `<span id="period">30 days</span></div>`;
       translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
       translator.start();
@@ -380,6 +386,10 @@ describe("labels of the Storage & retention plugin (#273, tier 2, part 1)", () =
         expect(document.getElementById(`c${index}`)!.textContent, title).toBe(title);
       });
       expect(document.getElementById("untitled")!.textContent).toBe(dictionary["Untitled thread"]);
+      expect(document.getElementById("bu")!.textContent).toBe("Untitled thread");
+      expect(document.getElementById("bu")!.getAttribute("title")).toBe("Untitled thread");
+      expect(document.getElementById("wu")!.textContent).toBe("Untitled thread");
+      expect(document.getElementById("folder")!.textContent).toBe("30 days");
       // The same words outside a title are bb's period.
       expect(document.getElementById("period")!.textContent).toBe(translate("30 days"));
       expect(document.body.textContent).toContain(translate("Moved 2d ago · 12 MB")!);
@@ -393,6 +403,9 @@ describe("labels of the Storage & retention plugin (#273, tier 2, part 1)", () =
         `<details><summary id="awaiting">2 checkouts<!-- --> <!-- -->awaiting removal</summary></details>` +
         `<p id="linked">Also linked to<!-- --> <!-- -->2 other threads</p>` +
         `<p id="selected">4 instances<!-- --> selected ·<!-- --> <!-- -->1.2 GB</p>` +
+        // Counts in the browser's number format: a comma, a dot (German, Brazilian Portuguese), read as written (review round 3).
+        `<details><summary id="comma">1,000 worktrees<!-- --> found</summary></details>` +
+        `<details><summary id="dot">1.000 worktrees<!-- --> found</summary></details>` +
         `<span id="after1">After <!-- -->1 week</span><span id="after30">After <!-- -->30 days</span><span id="after1y">After <!-- -->1 year</span>` +
         `</div>`;
       translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows, root: document.body, editorPlaceholders: [] });
@@ -413,11 +426,16 @@ describe("labels of the Storage & retention plugin (#273, tier 2, part 1)", () =
         }
       }
       expect(text("selected")).toContain("1.2 GB");
+      // No word agrees with a count bb writes with toLocaleString: "1.000" is no singular.
+      for (const id of ["comma", "dot"]) {
+        expect(text(id), id).not.toContain("found");
+        expect(text(id), id).toContain(id === "comma" ? "1,000" : "1.000");
+      }
       const expected: Partial<Record<DictionaryLocale, Record<string, string>>> = {
-        ru: { found: "3 рабочих дерева найдено", after1: "Через 1 неделю", after30: "Через 30 дней", linked: "Также связан ещё с 2 тредами" },
-        de: { after30: "Nach 30 Tagen", after1: "Nach 1 Woche", awaiting: "2 Checkouts warten auf Entfernung" },
-        // bb writes " found" with its space, which stays at the piece's edge.
-        ja: { after30: "30日後", found: "3個のワークツリーが 見つかりました" },
+        ru: { found: "Найдено рабочих деревьев: 3", after1: "Через 1 неделю", after30: "Через 30 дней", linked: "Также связан с другими тредами: 2" },
+        de: { after30: "Nach 30 Tagen", after1: "Nach 1 Woche", awaiting: "Checkouts, die auf Entfernung warten: 2", dot: "Gefundene Worktrees: 1.000" },
+        es: { after1: "Tras 1 semana", after30: "Tras 30 días" },
+        ja: { after30: "30日後", found: "見つかったワークツリー：3件" },
       };
       // A slot left empty keeps the space bb wrote after "After ", which the line collapses.
       for (const [id, value] of Object.entries(expected[locale] ?? {})) expect(text(id).trim(), id).toBe(value);

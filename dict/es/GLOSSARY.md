@@ -1039,4 +1039,4 @@ again." after the link "Get a new code" of a rejected pairing.
 | uncommitted change, commit on no branch | cambio sin commit, commit fuera de toda rama |
 | storage action | acción de almacenamiento |
 | a size freed after a count | «espacio liberado: 1.2 GB», no agreement with the count before it |
-| a retention policy's option "After 1 week" | Después de 1 semana (a row) |
+| a retention policy's option "After 1 week" | Tras 1 semana (a row; «Después de 2 semanas» does not fit the closed select) |
