@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Snapshotting the filesystem… | 正在為檔案系統建立快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | 部分變更無法儲存。你的編輯已保留，請再次嘗試儲存。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some plugins did not start | 部分外掛未能啟動 | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | 重新連線後，部分終端機輸出無法使用 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | 部分對話受父對話限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | 出了點問題。請關閉此視窗後重試。 | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | 舒緩的柔和色調 — Latte 淺色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
+| Sort | 排序 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort by | 排序方式 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort field for the chronological organization. | 依時間順序整理時使用的排序欄位。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Sort order for the chronological sidebar organization. | 側邊欄依時間整理時的排序方式。 | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | 排序任務 | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
+| Source | 來源 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
+| Source access denied. Check repository permissions. | 無權存取來源。請檢查存放庫權限。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source checkout | 來源工作副本 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | 無法確定來源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Source checkout path | 來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Source code | 原始碼 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | bb 專案的原始碼、Issue 和版本。 | SettingsView (description) | `src/bb-0.51-06.json` |
@@ -227,6 +244,7 @@
 | The browser cannot encode the clipboard image | 瀏覽器無法編碼剪貼簿中的圖片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 瀏覽器無法載入此頁面。請嘗試重新載入或在外部開啟。 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | The browser could not open the PDF viewer. | 瀏覽器無法開啟 PDF 檢視器。 | plugin pdf-preview (message) | `src/bb-0.51-10.json` |
+| The browser could not reach this local server. Start the server, then reload. | 瀏覽器無法連線到此本機伺服器。請啟動伺服器，然後重新載入。 |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | 無法讀取瀏覽器的 Cookie 資料庫。 | plugin-frontend (readFailed) | `src/bb-0.51-06.json` |
 | The changelog has no releases | 更新記錄中沒有任何版本 | SettingsView (text) | `src/bb-0.51-06.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 工作副本將被刪除，包括被忽略的檔案。其分支會保留。此操作無法復原。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -462,6 +480,8 @@
 | Thread link copied | 對話連結已複製 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 對話清單 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | 無法載入對話清單。 | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | 對話清單當掉 |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | 對話清單已停止運作。 |  | `src/bb-0.52-templates.json` |
 | Thread Management | 對話管理 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | 對話名稱 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | 對話需要使用者輸入 | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |

@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Warm worktrees | 预热工作树 | plugin environment-git-worktree (label, title) | `src/bb-0.51-08.json` |
+| Warm worktrees, multi-folder projects, and new agents | 预热工作树、多文件夹项目和新的智能体 | SettingsView (headline) | `src/bb-0.51-13.json` |
+| Warn when offline | 离线时提醒 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | 已中断 |  | `core.json` |
+| We do not read, store, or train on your prompts, your code, or your agent conversations. | 我们不会读取、存储你的提示词、代码或智能体对话，也不会用它们训练模型。 |  | `src/bb-0.51-05.json` |
+| We do not sell your data. | 我们不会出售你的数据。 |  | `src/bb-0.51-05.json` |
+| We do not share it with advertisers. | 我们不会与广告商共享这些数据。 |  | `src/bb-0.51-05.json` |
+| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | 产品变化时我们会更新此页面，并修改顶部的日期。bb 是开源的，你也可以在仓库中查看此页面的历史记录。 |  | `src/bb-0.51-05.json` |
+| We'll show the next bb release here. | 下一个 bb 版本将显示在这里。 |  | `src/bb-0.51-05.json` |
+| Web | 网页 | SettingsView (label) | `src/bb-0.51-13.json` |
+| Web notifications | 网页通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
+| Web Push Notify | *same as English* |  | `src/bb-0.51-05.json` |
+| Web Push Notify settings | Web Push Notify 设置 |  | `src/bb-0.51-05.json` |
+| web search | 网页搜索 |  | `core.json` |
+| Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
 | Weekly limit | 每周限额 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Weekly usage | 每周用量 |  | `core.json` |
 | What bb collects, what stays on your own machines, and what bb connect can see. | bb 收集哪些数据、哪些数据保留在你自己的机器上，以及 bb connect 能看到什么。 |  | `src/bb-0.51-05.json` |

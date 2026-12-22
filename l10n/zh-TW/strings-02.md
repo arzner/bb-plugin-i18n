@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not save — unsaved changes | 無法儲存 — 有未儲存的變更 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Could not scan this machine. | 無法掃描這台機器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | 無法傳送此回覆。請重試或停止本回合。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Could not start the download. | 無法開始下載。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | 無法停止本回合，請重試。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Couldn't cancel the move. | 無法取消遷移。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 無法取消已排程的 bb 更新。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | 無法變更 bb 自動更新設定。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | 無法檢查更新 | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -394,7 +400,11 @@
 | Enter a prompt or attach a file. | 請輸入提示詞或附加檔案。 | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | 請輸入文字值。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | 輸入 URL | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | 請輸入有效的日期。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | 請輸入有效的日期和時間。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | 請輸入有效的電子郵件地址。 |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | 請輸入不含認證資料的有效 HTTP 或 HTTPS URL | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | 請輸入有效的 URI。 |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | 請輸入變數名稱。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 請輸入整數。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter 新增追問，在代理程式停止後執行。Command+Enter（Windows 和 Linux 上為 Ctrl+Enter）引導目前執行。 | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Input device | 輸入裝置 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | 插入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 | Inspect and change the sidebar thread list's layout preferences | 檢視和變更側邊欄對話清單的版面配置偏好設定 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage an environment's GitHub pull request | 檢視和管理環境的 GitHub Pull Request | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage automations (scheduled agent/script runs) | 檢視和管理自動化（排程的代理程式/指令碼執行） | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage BB through the CLI. | 透過 CLI 檢查和管理 BB。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 檢查機器儲存空間，並自動封存舊對話、將其移至冷儲存或刪除。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
-| Inspect or control the computers bb runs on. | 檢視或控制執行 bb 的電腦。 | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

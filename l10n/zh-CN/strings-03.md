@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to resolve pending interaction | 无法处理待处理的交互 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
+| Failed to resolve pending interaction. | 无法处理待处理的交互。 | thread-detail (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to resolve plan review | 无法完成计划审阅 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
+| Failed to restore archived threads | 无法恢复已归档的对话 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to restore environment. | 无法恢复环境。 | index (errorMessage) | `src/bb-0.52-01.json` |
+| Failed to restore workspace. | 无法恢复工作区。 |  | `src/bb-0.51-06.json` |
+| Failed to retry the turn. | 无法重试该轮次。 | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
+| Failed to run environment action. | 无法运行环境操作。 |  | `src/bb-0.51-02.json` |
+| Failed to send message | 无法发送消息 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to send message. | 无法发送消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to send queued message | 无法发送排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to send queued message. | 无法发送排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to start git action | 无法启动 Git 操作 | plugin git (text) | `src/bb-0.51-02.json` |
@@ -1001,15 +1011,5 @@
 | Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
 | Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
 | missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-06.json` |
-| Mobile | 移动端 | index (label) | `src/bb-0.51-06.json` |
-| Mobile app | 移动应用 |  | `src/bb-0.51-03.json` |
-| Mobile app downloads | 移动应用下载 | SettingsView (aria-label) | `src/bb-0.51-12.json` |
-| Mobile apps | 移动应用 | index (label) | `src/bb-0.51-12.json` |
-| Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin | 移动版 bb 预览：一条提示词要求创建任务管理系统，智能体将其构建为插件 |  | `src/bb-0.51-03.json` |
-| Mobile notifications | 移动端通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
-| Mobile pairing code | 移动设备配对码 | plugin connect (aria-label, label) | `src/bb-0.51-03.json` |
-| Mock CLI Traffic | 模拟 CLI 流量 |  | `src/bb-0.51-03.json` |
-| Modal app name | Modal 应用名称 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

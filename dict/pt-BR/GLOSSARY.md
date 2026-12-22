@@ -1066,3 +1066,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | screenshot, avatar | captura de tela, avatar |
 | authorization code | código de autorização |
 | log (a provider CLI's setup or update log) | log da configuração, log da atualização (as «Copiar log da atualização») |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | pt-BR |
+|---|---|
+| crashed / stopped working | travou / parou de funcionar |
+| input control | controle de entrada |
+| a plugin form's checks | imperative: «Escolha pelo menos 2 opções.», «Digite no máximo 80 caracteres.» |
+| threads with a parent | conversas com mãe (as «Notificar a mãe») |
+| B, KB, MB, GB | as bb writes them, a space after the number: «12 MB liberados» |
+| exit code, signal | código, sinal |

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Push notifications | 推送通知 | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Push to your phone via ntfy.sh when a thread needs your attention. | 当对话需要你关注时，通过 ntfy.sh 推送到你的手机。 |  | `src/bb-0.51-03.json` |
+| Pushed the guard and a follow-up. Re-running the suite. | 已推送防护代码和一个追问，正在重新运行测试套件。 |  | `src/bb-0.51-03.json` |
+| Pushed timeline updates | 推送的时间线更新 |  | `src/bb-0.51-03.json` |
+| Put the numbers your team actually checks on the bb homepage. | 把团队真正关注的数据放到 bb 主页上。 | thread-detail (hook) | `src/bb-0.51-14.json` |
+| Put your agents to work. | 让你的智能体开始工作。 |  | `src/bb-0.51-03.json` |
+| QA override for Anthropic traffic. | Anthropic 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
+| QA override for ChatGPT Codex traffic. | ChatGPT Codex 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
+| QR code to pair the bb mobile app | 用于配对 bb 移动应用的二维码 | plugin connect (alt) | `src/bb-0.51-03.json` |
+| QR code to sign another device in | 用于登录另一台设备的二维码 | SettingsView (alt) | `src/bb-0.52-01.json` |
+| Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
+| Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
 | Questions | 问题 | app-command-metadata (label) | `src/bb-0.51-06.json` |
 | Queue | 队列 | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.51-12.json` |
 | Queue a message for when the host reconnects | 将消息排队，待主机重新连接后发送 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -993,18 +1006,5 @@
 | Skill name | 技能名称 | plugin skills (label) | `src/bb-0.51-14.json` |
 | Skill not found. | 未找到技能。 | plugin skills (message) | `src/bb-0.51-14.json` |
 | Skill this plugin adds to your agents | 此插件为你的智能体添加的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-13.json` |
-| Skills options | 技能选项 |  | `src/bb-0.51-04.json` |
-| Skip | 跳过 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | 跳过附件并打开任务 | plugin tasks (text) | `src/bb-0.51-11.json` |
-| Skip notifications for the thread you're viewing | 正在查看的对话不发送通知 |  | `src/bb-0.51-04.json` |
-| Skip this version | 跳过此版本 | SettingsView (label) | `src/bb-0.51-13.json` |
-| Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
-| Skipped until a newer version | 已跳过，直到有更新的版本 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
-| Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
-| Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

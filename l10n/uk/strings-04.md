@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Personal | Особисте | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
+| Personal actions | Дії з розділом «Особисте» |  | `core.json` |
+| Personal folder | Особиста тека | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | Особистий робочий простір |  | `src/bb-0.51-09.json` |
+| Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
+| Phone paired | Телефон сполучено | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
+| Pick a time in the future. | Вибери час у майбутньому. | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
+| Pick an environment | Вибери середовище | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Вибери рівно один прапорець розкладу й один режим виконання: агент (--prompt) або скрипт (--script чи --script-file). Без --provider і --model успадковуються значення треду, що викликає, проєкту або користувача й провайдера. | plugin automations (description) | `src/bb-0.52-02.json` |
 | Pick them. | Вибери їх. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pin | Закріпити | index (label, title) | `src/bb-0.51-05.json` |
 | Pin or unpin the focused thread. | Закріпити або відкріпити тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -68,6 +81,7 @@
 | Plugin updated | Плагін оновлено | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | Оновлення плагінів | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | Плагіни | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins options | Опції плагінів |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Плагіни виконуються як код із повною довірою й мають доступ до твого комп’ютера. Встановлюй лише з джерел, яким довіряєш. | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | Плагіни, що постачаються з bb. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -685,6 +699,7 @@
 | Search this vault | Пошук у цьому сховищі | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | Пошук тредів | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | Шукати треди в швидкій палітрі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Search threads options | Опції пошуку тредів |  | `src/bb-0.52-templates.json` |
 | Search threads… | Пошук тредів… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |
 | Search title, project, or message… | Пошук за назвою, проєктом або повідомленням… | CommandPaletteDialog (placeholder) | `src/bb-0.51-06.json` |
 | Search titles | Пошук за назвами | plugin storage-retention (placeholder) | `src/bb-0.51-10.json` |
@@ -820,6 +835,8 @@
 | Setting up workspace... | Налаштування робочого простору... |  | `src/bb-0.51-06.json` |
 | Setting up... | Налаштування... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Налаштування | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | Налаштування (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | Налаштування (⌘ ,) |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Налаштування недоступні, поки в плагіні помилка. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Налаштування недоступні, поки плагін несумісний. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Налаштування недоступні, поки плагін відсутній. |  | `src/bb-0.52-templates.json` |
@@ -990,22 +1007,5 @@
 | Some terminal output was unavailable after reconnect | Частина виводу термінала була недоступна після повторного під’єднання | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Some threads are limited by a parent thread | Деякі треди обмежено батьківським тредом | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Something went wrong. Please close this window and try again. | Щось пішло не так. Закрий це вікно й спробуй ще раз. | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet за 7 днів | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
-| Soothing pastel — Latte light, Mocha dark | Заспокійлива пастель — Latte світла, Mocha темна | index (description) | `src/bb-0.51-06.json` |
-| Sort | Сортування | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort by | Сортування | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort field for the chronological organization. | Поле сортування для хронологічної організації. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Sort order for the chronological sidebar organization. | Порядок сортування для хронологічної організації бічної панелі. | index (text) | `src/bb-0.51-06.json` |
-| Sort tasks | Сортування завдань | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
-| Source | Джерело | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
-| Source access denied. Check repository permissions. | Доступ до джерела заборонено. Перевір дозволи репозиторію. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source checkout | Робоча копія вихідного коду | SettingsView (text) | `src/bb-0.51-06.json` |
-| Source checkout could not be determined | Не вдалося визначити робочу копію вихідного коду | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | Шлях до робочої копії вихідного коду | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Source code | Вихідний код | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Source code, issues, and releases for the bb project. | Вихідний код, задачі й випуски проєкту bb. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Source files in the file preview and plugin views. | Вихідні файли в перегляді файлів і поданнях плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Source not found. Check the marketplace listing. | Джерело не знайдено. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

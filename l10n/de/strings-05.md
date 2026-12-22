@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Prompt mentions | Erwähnungen im Prompt | thread-detail (label) | `src/bb-0.50-25.json` |
+| Prompt mode | Prompt-Modus |  | `src/bb-0.50-11.json` |
+| Prompt preview | Prompt-Vorschau | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
+| Prompt required | Prompt erforderlich | plugin automations (text) | `src/bb-0.50-28.json` |
+| Prompt title | Prompt-Titel | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
+| Prompts | *same as English* | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
+| Prompts… | *same as English* | plugin prompt-library (label) | `src/bb-0.50-31.json` |
+| Properties | Eigenschaften | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Proposed deletion | Vorgeschlagene Löschung | plugin docs (text) | `src/bb-0.50-29.json` |
+| Protect credentials or prevent unsafe code. | Zugangsdaten schützen oder unsicheren Code verhindern. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | Protokollgeneration: auto prüft den Server, modern ist 2026-07-28, legacy ist 2025-11-25 und älter | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Prototyping lab | Prototyping-Labor | thread-detail (title) | `src/bb-0.50-25.json` |
+| Provider | Anbieter | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.50-18.json` |
 | Provider authorization failed | Autorisierung beim Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
 | Provider billing issue | Abrechnungsproblem beim Anbieter |  | `src/bb-0.50-11.json` |
 | Provider budget exceeded | Budget des Anbieters überschritten |  | `src/bb-0.50-11.json` |
@@ -994,18 +1007,5 @@
 | Side chat of … | Nebenchat von … |  | `src/bb-0.50-13.json` |
 | Side chat plugin details | Details zum Plugin Side chat |  | `src/bb-0.50-13.json` |
 | Sidebar | Seitenleiste | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.50-05.json` |
-| Sidebar Collapse | *same as English* |  | `src/bb-0.50-13.json` |
-| Sidebar Collapse settings | Einstellungen von Sidebar Collapse |  | `src/bb-0.50-13.json` |
-| Sidebar display options | Anzeigeoptionen der Seitenleiste |  | `src/bb-0.50-13.json` |
-| Sidebar footer | Fußzeile der Seitenleiste | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
-| Sidebar footer actions moved into the More menu. | Die Aktionen der Fußzeile der Seitenleiste sind jetzt im Menü „Mehr“. | index (text) | `src/bb-0.50-04.json` |
-| Sidebar header plugin crashed | Plugin der Kopfzeile der Seitenleiste ist abgestürzt | index (text) | `src/bb-0.50-04.json` |
-| Sidebar navigation | Navigation der Seitenleiste | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.50-21.json` |
-| Sidebar navigation plugin crashed | Navigations-Plugin der Seitenleiste ist abgestürzt | index (text) | `src/bb-0.50-04.json` |
-| Sidebar pagination | Seitenweise Seitenleiste | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | IDs der Seitenleisten-Bereiche müssen eindeutig sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
-| Sidebar plugin crashed | Plugin der Seitenleiste ist abgestürzt |  | `src/bb-0.50-13.json` |
-| Sidebar split sizes must be normalized | Die Größen der Seitenleisten-Aufteilung müssen normalisiert sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
-| Sidebar tab group keys must match their IDs | Schlüssel der Tab-Gruppen in der Seitenleiste müssen ihren IDs entsprechen | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

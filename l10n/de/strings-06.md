@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar Collapse | *same as English* |  | `src/bb-0.50-13.json` |
+| Sidebar Collapse settings | Einstellungen von Sidebar Collapse |  | `src/bb-0.50-13.json` |
+| Sidebar display options | Anzeigeoptionen der Seitenleiste |  | `src/bb-0.50-13.json` |
+| Sidebar footer | Fußzeile der Seitenleiste | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
+| Sidebar footer actions moved into the More menu. | Die Aktionen der Fußzeile der Seitenleiste sind jetzt im Menü „Mehr“. | index (text) | `src/bb-0.50-04.json` |
+| Sidebar header plugin crashed | Plugin der Kopfzeile der Seitenleiste ist abgestürzt | index (text) | `src/bb-0.50-04.json` |
+| Sidebar navigation | Navigation der Seitenleiste | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.50-21.json` |
+| Sidebar navigation plugin crashed | Navigations-Plugin der Seitenleiste ist abgestürzt | index (text) | `src/bb-0.50-04.json` |
+| Sidebar pagination | Seitenweise Seitenleiste | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sidebar pane IDs must be unique | IDs der Seitenleisten-Bereiche müssen eindeutig sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar plugin crashed | Plugin der Seitenleiste ist abgestürzt |  | `src/bb-0.50-13.json` |
+| Sidebar split sizes must be normalized | Die Größen der Seitenleisten-Aufteilung müssen normalisiert sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar tab group keys must match their IDs | Schlüssel der Tab-Gruppen in der Seitenleiste müssen ihren IDs entsprechen | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 | Sidebar tab groups must map one-to-one to panes | Tab-Gruppen der Seitenleiste müssen eins zu eins den Bereichen zugeordnet sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 | Sidebar thread list | Thread-Liste der Seitenleiste | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.50-21.json` |
 | Sign in | Anmelden | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.50-16.json` |
@@ -378,6 +391,7 @@
 | The browser cannot encode the clipboard image | Der Browser kann das Bild aus der Zwischenablage nicht kodieren | index (text) | `src/bb-0.50-04.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Der Browser konnte diese Seite nicht laden. Lade sie neu oder öffne sie extern. | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
 | The browser could not open the PDF viewer. | Der Browser konnte den PDF-Viewer nicht öffnen. | plugin pdf-preview (message) | `src/bb-0.50-31.json` |
+| The browser could not reach this local server. Start the server, then reload. | Der Browser konnte diesen lokalen Server nicht erreichen. Starte den Server und lade dann neu. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | Die Cookie-Datenbank des Browsers konnte nicht gelesen werden. | plugin-frontend (readFailed) | `src/bb-0.50-22.json` |
 | The changelog has no releases | Der Changelog enthält keine Releases | SettingsView (text) | `src/bb-0.50-21.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | Der Checkout wird gelöscht, einschließlich ignorierter Dateien. Sein Branch bleibt erhalten. Das lässt sich nicht rückgängig machen. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
@@ -647,7 +661,9 @@
 | Thread link copied | Thread-Link kopiert | index (text) | `src/bb-0.50-04.json` |
 | Thread list | Thread-Liste | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.50-04.json` |
 | Thread list couldn't load. | Die Thread-Liste konnte nicht geladen werden. | index (message) | `src/bb-0.50-04.json` |
+| Thread list crashed | Thread-Liste ist abgestürzt |  | `src/bb-0.52-templates.json` |
 | Thread list plugin crashed | Plugin der Thread-Liste ist abgestürzt |  | `src/bb-0.50-04.json` |
+| Thread list stopped working. | Die Thread-Liste funktioniert nicht mehr. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Thread-Verwaltung | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Thread name | Thread-Name | index, plugin thread-list, thread-detail (label) | `src/bb-0.50-05.json` |
 | Thread needs user input | Thread braucht eine Eingabe | plugin-frontend (waiting-for-input) | `src/bb-0.50-17.json` |
@@ -992,21 +1008,5 @@
 | Using the parent Account Pooler | Übergeordneter Account Pooler wird verwendet | plugin account-pool (label) | `src/bb-0.50-27.json` |
 | Utilities | Hilfsmittel | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Value | Wert | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50-18.json` |
-| Value copied | Wert kopiert | plugin git, thread-detail (successMessage) | `src/bb-0.50-18.json` |
-| Variable | *same as English* |  | `src/bb-0.50-14.json` |
-| Variable name already exists. | Der Variablenname existiert bereits. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Vault | *same as English* | plugin docs (aria-label) | `src/bb-0.50-29.json` |
-| Vault host | Vault-Host | plugin docs (aria-label) | `src/bb-0.50-29.json` |
-| Verifying the debounce once more. | Debounce wird noch einmal geprüft. |  | `src/bb-0.50-14.json` |
-| Version | *same as English* | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.50-22.json` |
-| Video | *same as English* | ToolsView, thread-detail (label, text) | `src/bb-0.50-26.json` |
-| Video editor | Videoeditor | thread-detail (title) | `src/bb-0.50-26.json` |
-| View all | Alle anzeigen | ToolsView (text) | `src/bb-0.50-26.json` |
-| View details | Details ansehen | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.50-22.json` |
-| View details for grilling | Details zu grilling anzeigen |  | `src/bb-0.50-14.json` |
-| View details for handoff | Details zu handoff anzeigen |  | `src/bb-0.50-14.json` |
-| View details for implement | Details zu implement anzeigen |  | `src/bb-0.50-14.json` |
-| View details for prototype | Details zu prototype anzeigen |  | `src/bb-0.50-14.json` |
-| View details for research | Details zu research anzeigen |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

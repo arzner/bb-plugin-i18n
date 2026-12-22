@@ -966,3 +966,14 @@ full-width colon above
 | screenshot, avatar | スクリーンショット, アバター |
 | authorization code | 認可コード (as bb's own 「Claude の認可コード」) |
 | log (a provider CLI's setup or update log) | セットアップログ, 更新ログ |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | ja |
+|---|---|
+| crashed / stopped working | クラッシュしました / 動作しなくなりました |
+| input control | 入力コントロール |
+| a plugin form's checks | …してください: 「{n}個以上のオプションを選んでください。」「{n}文字以内で入力してください。」 |
+| threads with a parent | 親スレッドがあるスレッド |
+| B, KB, MB, GB | as bb writes them, spaced from Japanese text: 「12 MB を解放しました」 |
+| exit code, signal | コード、シグナル |

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-13.json` |
+| Skills options | 技能选项 |  | `src/bb-0.51-04.json` |
+| Skip | 跳过 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | 跳过附件并打开任务 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Skip notifications for the thread you're viewing | 正在查看的对话不发送通知 |  | `src/bb-0.51-04.json` |
+| Skip this version | 跳过此版本 | SettingsView (label) | `src/bb-0.51-13.json` |
+| Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
+| Skipped until a newer version | 已跳过，直到有更新的版本 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
+| Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
+| Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 | Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -299,6 +312,7 @@
 | The browser cannot encode the clipboard image | 浏览器无法编码剪贴板中的图片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 浏览器无法加载此页面。请尝试重新加载或在外部打开。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | The browser could not open the PDF viewer. | 浏览器无法打开 PDF 查看器。 | plugin pdf-preview (message) | `src/bb-0.51-09.json` |
+| The browser could not reach this local server. Start the server, then reload. | 浏览器无法访问此本地服务器。请启动服务器，然后重新加载。 |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | 无法读取浏览器的 Cookie 数据库。 | plugin-frontend (readFailed) | `src/bb-0.51-08.json` |
 | The changelog has no releases | 更新日志中没有发布 | SettingsView (text) | `src/bb-0.51-13.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 工作副本将被删除，包括被忽略的文件。其分支会保留。此操作无法撤销。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -568,7 +582,9 @@
 | Thread link copied | 对话链接已复制 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 对话列表 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | 无法加载对话列表。 | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | 对话列表崩溃 |  | `src/bb-0.52-templates.json` |
 | Thread list plugin crashed | 对话列表插件崩溃 |  | `src/bb-0.51-05.json` |
+| Thread list stopped working. | 对话列表已停止工作。 |  | `src/bb-0.52-templates.json` |
 | Thread Management | 对话管理 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Thread name | 对话名称 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | 对话需要用户输入 | plugin-frontend (waiting-for-input) | `src/bb-0.51-08.json` |
@@ -992,21 +1008,5 @@
 | Walk through connecting an agent, adding projects, plugins, and devices again. | 重新走一遍连接智能体、添加项目、插件和设备的流程。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | warm | 已就绪 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Warm retro earth tones | 温暖的复古大地色调 | index (description) | `src/bb-0.51-07.json` |
-| Warm worktrees | 预热工作树 | plugin environment-git-worktree (label, title) | `src/bb-0.51-08.json` |
-| Warm worktrees, multi-folder projects, and new agents | 预热工作树、多文件夹项目和新的智能体 | SettingsView (headline) | `src/bb-0.51-13.json` |
-| Warn when offline | 离线时提醒 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
-| Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| was interrupted | 已中断 |  | `core.json` |
-| We do not read, store, or train on your prompts, your code, or your agent conversations. | 我们不会读取、存储你的提示词、代码或智能体对话，也不会用它们训练模型。 |  | `src/bb-0.51-05.json` |
-| We do not sell your data. | 我们不会出售你的数据。 |  | `src/bb-0.51-05.json` |
-| We do not share it with advertisers. | 我们不会与广告商共享这些数据。 |  | `src/bb-0.51-05.json` |
-| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | 产品变化时我们会更新此页面，并修改顶部的日期。bb 是开源的，你也可以在仓库中查看此页面的历史记录。 |  | `src/bb-0.51-05.json` |
-| We'll show the next bb release here. | 下一个 bb 版本将显示在这里。 |  | `src/bb-0.51-05.json` |
-| Web | 网页 | SettingsView (label) | `src/bb-0.51-13.json` |
-| Web notifications | 网页通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
-| Web Push Notify | *same as English* |  | `src/bb-0.51-05.json` |
-| Web Push Notify settings | Web Push Notify 设置 |  | `src/bb-0.51-05.json` |
-| web search | 网页搜索 |  | `core.json` |
-| Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

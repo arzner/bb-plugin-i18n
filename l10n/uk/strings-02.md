@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not send this response. Try again or stop the turn. | Не вдалося надіслати цю відповідь. Спробуй ще раз або зупини хід. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Could not start the download. | Не вдалося почати завантаження. | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | Не вдалося зупинити цей хід. Спробуй ще раз. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Couldn't cancel the move. | Не вдалося скасувати перенесення. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't cancel the scheduled bb update. | Не вдалося скасувати заплановане оновлення bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't change automatic bb updates. | Не вдалося змінити автоматичні оновлення bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | Не вдалося перевірити оновлення | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | Не вдалося знайти новіший випуск у npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | Не вдалося перевірити цього агента | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
@@ -392,7 +398,11 @@
 | Enter a prompt or attach a file. | Введи промпт або вклади файл. | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | Введи текстове значення. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | Введи URL | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | Введи коректну дату. |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | Введи коректні дату й час. |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | Введи коректну адресу електронної пошти. |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | Введи дійсну URL-адресу HTTP або HTTPS без облікових даних | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | Введи коректний URI. |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | Введи назву змінної. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Введи ціле число. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter додає уточнення. Воно виконається, коли агент зупиниться. Command+Enter (Ctrl+Enter у Windows і Linux) скеровує поточний хід. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage an environment's GitHub pull request | Переглядати пул-реквест GitHub середовища й керувати ним | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | Переглядати автоматизації (заплановані запуски агентів і скриптів) і керувати ними | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage BB through the CLI. | Досліджуй BB і керуй ним через CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
-| Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | Переглядати сховище й керувати зберіганням тредів (виведення в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Install | Встановити | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | Встанови сумісну версію. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | Встановити навички bb CLI | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | Дата встановлення недоступна | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | Встановити з | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | Встановлюй з npm, Git-репозиторію або локального шляху. | ToolsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

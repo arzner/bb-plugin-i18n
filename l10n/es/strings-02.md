@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not send this response. Try again or stop the turn. | No se pudo enviar esta respuesta. Inténtalo de nuevo o detén el turno. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Could not start the download. | No se pudo iniciar la descarga. | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | No se pudo detener este turno. Inténtalo de nuevo. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Couldn't cancel the move. | No se pudo cancelar el traslado. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't cancel the scheduled bb update. | No se pudo cancelar la actualización programada de bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't change automatic bb updates. | No se pudieron cambiar las actualizaciones automáticas de bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | No se pudieron buscar actualizaciones | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | No se pudo buscar una versión más reciente en npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | No se pudo comprobar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
@@ -392,7 +398,11 @@
 | Enter a prompt or attach a file. | Escribe un prompt o adjunta un archivo. | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | Escribe un valor de texto. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | Escribe una URL | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | Escribe una fecha válida. |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | Escribe una fecha y hora válidas. |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | Escribe un correo electrónico válido. |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | Escribe una URL HTTP o HTTPS válida sin credenciales | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | Escribe un URI válido. |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | Escribe un nombre de variable. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Escribe un número entero. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Intro añade un seguimiento que se ejecuta cuando el agente se detiene. Comando+Intro (Ctrl+Intro en Windows y Linux) guía la ejecución. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Inspect and manage an environment's GitHub pull request | Ver y gestionar la pull request de GitHub de un entorno | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | Ver y gestionar automatizaciones (ejecuciones programadas de agentes o scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Inspecciona y gestiona BB desde la CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecciona el almacenamiento de las máquinas y archiva, mueve al almacenamiento en frío o elimina automáticamente hilos antiguos. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
-| Inspect or control the computers bb runs on. | Inspecciona o controla los equipos en los que se ejecuta bb. | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | Inspeccionar el almacenamiento y gestionar la retención de hilos (salida JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | Instala una versión compatible. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | Instalar habilidades de la CLI de bb | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | Fecha de instalación no disponible | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | Instalar desde | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | Instala desde npm, un repositorio Git o una ruta local. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | Instalar desde el código fuente | ToolsView (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

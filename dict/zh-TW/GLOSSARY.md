@@ -1088,3 +1088,14 @@ otherwise (#102).
 | screenshot, avatar | 螢幕截圖、大頭貼 |
 | authorization code | 授權碼 |
 | log (a provider CLI's setup or update log) | 設定記錄、更新記錄 |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | zh-TW |
+|---|---|
+| crashed / stopped working | 當掉 / 已停止運作 |
+| input control | 輸入控制項 |
+| a plugin form's checks | 請…：「請至少選擇 2 個選項。」、「最多輸入 80 個字元。」 |
+| threads with a parent | 有父對話的對話 |
+| B, KB, MB, GB | as bb writes them, a space after the number: 「已釋放 12 MB」 |
+| exit code, signal | 結束代碼、訊號 |

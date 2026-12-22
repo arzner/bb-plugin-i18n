@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6162 |
+| translated | 6178 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 541 |
+| templates | 598 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse machine status |
-| [2](strings-02.md) | Collapse parent thread | Failed to send message. |
-| [3](strings-03.md) | Failed to send queued message | Modal app name |
-| [4](strings-04.md) | Modal image ID | Question timeout |
-| [5](strings-05.md) | Questions | Some changes could not be saved. Your ed… |
-| [6](strings-06.md) | Some plugins did not start | Weekly |
-| [7](strings-07.md) | Weekly limit | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse machine cleanup failed |
+| [2](strings-02.md) | Collapse machine removal in progress | Failed to reorder queued message. |
+| [3](strings-03.md) | Failed to resolve pending interaction | missing — assignee, label |
+| [4](strings-04.md) | Mixed | Purple |
+| [5](strings-05.md) | Push notifications | Skill this plugin adds to your agents |
+| [6](strings-06.md) | Skills | Warm retro earth tones |
+| [7](strings-07.md) | Warm worktrees | 🧠 Extended |
 
 ## Templates
 
@@ -631,6 +631,63 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 服务器已从 `{name}` 迁移到 `{name2}`。旧的服务器数据仍在 `{name}` 上，并已锁定，以免 bb 用它启动服务器。可以保留它作为备份，或在新服务器正常工作后删除它。要删除它，`{name}` 必须在线。 |
 | Plugin for `{name}` code blocks | `{name}` 代码块的插件 |
 | Plugin for .`{name}` files | .`{name}` 文件的插件 |
+| Address and search bar (`{name}`) | 地址和搜索栏（`{name}`） |
+| Find in page (`{name}`) | 在页面中查找（`{name}`） |
+| The browser could not reach `{name}`. Start the server, then reload. | 浏览器无法访问 `{name}`。请启动服务器，然后重新加载。 |
+| Toggle sidebar (`{name}`) | 切换侧边栏（`{name}`） |
+| BB request timed out after `{n}` seconds. | bb 请求在 `{n}` 秒后超时。 |
+| BB request timed out after `{n}` ms. | bb 请求在 `{n}` 毫秒后超时。 |
+| Blocked by the "`{name}`" plugin: {message} | 被插件“`{name}`”阻止：{message} |
+| {message} Disable that plugin to continue. | {message} 请停用该插件以继续。 |
+| Deleted `{n}` unused cached plugin version.<br>Deleted `{n}` unused cached plugin versions. | 已删除 `{n}` 个未使用的插件缓存版本。 |
+| Freed `{n}` B | 已释放 `{n}` B |
+| Freed `{n}` KB | 已释放 `{n}` KB |
+| Freed `{n}` MB | 已释放 `{n}` MB |
+| Freed `{n}` GB | 已释放 `{n}` GB |
+| Failed to open target: HTTP `{n}` | 无法打开目标应用：HTTP `{n}` |
+| Request failed with status `{n}` | 请求失败，状态码 `{n}` |
+| The clipboard image request failed with `{n}` | 剪贴板图片请求失败：`{n}` |
+| Name must be `{n}` characters or fewer. | 名称不能超过 `{n}` 个字符。 |
+| `{name}` (`{n}`MB) is too large to upload over this connection | `{name}`（`{n}` MB）太大，无法通过此连接上传 |
+| `{name}` is `{n}`MB, over the `{n2}`MB attachment limit | `{name}` 为 `{n}` MB，超过了 `{n2}` MB 的附件限制 |
+| Applies to `{n}` thread with a parent<br>Applies to `{n}` threads with a parent | 适用于 `{n}` 个有父对话的对话 |
+| Updates once no thread has run for `{n}` minute<br>Updates once no thread has run for `{n}` minutes | 在 `{n}` 分钟内没有对话运行后更新 |
+| Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | 在 `{n}` 分钟内没有对话运行后更新（`{n2}` 个运行中） |
+| `{n}` threads are running. Updating restarts bb and interrupts them. | 有 `{n}` 个对话正在运行。更新会重启 bb 并中断它们。 |
+| `{n}` threads are running. Updating restarts bb, and they resume after the update. | 有 `{n}` 个对话正在运行。更新会重启 bb，更新后它们会继续运行。 |
+| `{name}` (+`{n}` commit)<br>`{name}` (+`{n}` commits) | `{name}`（+`{n}` 个提交） |
+| `{name}` (`{name2}`) stopped working. | `{name}`（`{name2}`）已停止工作。 |
+| `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}`（`{name2}`）已停止工作，因此 bb 改为显示“{label}”标题。 |
+| `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}`（`{name2}`）已停止工作，因此 bb 改为显示“{label}”。 |
+| The `{name}` plugin's thread list stopped working. | 插件 `{name}` 的对话列表已停止工作。 |
+| The `{name}` plugin's thread list stopped working; showing {label} until you reload it. | 插件 `{name}` 的对话列表已停止工作；重新加载前将显示“{label}”。 |
+| The `{name}` plugin's composer stopped working. | 插件 `{name}` 的输入框已停止工作。 |
+| The `{name}` plugin's composer stopped working; showing {label} until you reload it. | 插件 `{name}` 的输入框已停止工作；重新加载前将显示“{label}”。 |
+| Command exited with code `{n}` | 命令已退出，退出码 `{n}` |
+| Command exited after signal `{name}` | 命令因信号 `{name}` 退出 |
+| Couldn't set up `{name}` on `{name2}`. | 无法在 `{name2}` 上设置 `{name}`。 |
+| That folder no longer exists on `{name}`. | 该文件夹在 `{name}` 上已不存在。 |
+| Use an existing folder on `{name}` | 使用 `{name}` 上的现有文件夹 |
+| `{name}` doesn't have this project yet. Pick how to get it there — this happens once. | `{name}` 上还没有这个项目。请选择如何将它放到那里——只需一次。 |
+| `{name}` doesn't have this project yet. Point at the project folder on `{name}` — this happens once. | `{name}` 上还没有这个项目。请指定 `{name}` 上的项目文件夹——只需一次。 |
+| Show threads under `{name}` | 显示“`{name}`”的对话 |
+| Hide threads under `{name}` | 隐藏“`{name}`”的对话 |
+| Needs update · daemon protocol `{n}` · server protocol 297 | 需要更新 · 守护进程协议 `{n}` · 服务器协议 297 |
+| `{name}` (build `{n}`) | `{name}`（构建 `{n}`） |
+| `{name}` has no model to use yet | `{name}` 还没有可用的模型 |
+| `{name}` input control crashed. | `{name}` 的输入控件崩溃了。 |
+| `{name}` needs its plugin's control | `{name}` 需要其插件的控件 |
+| `{name}` needs its plugin's control. | `{name}` 需要其插件的控件。 |
+| Choose at least `{n}` options. | 请至少选择 `{n}` 个选项。 |
+| Choose at most `{n}` options. | 最多选择 `{n}` 个选项。 |
+| Enter at least `{n}` characters. | 请至少输入 `{n}` 个字符。 |
+| Enter at most `{n}` characters. | 最多输入 `{n}` 个字符。 |
+| Enter a value of at least `{n}`. | 请输入不小于 `{n}` 的值。 |
+| Enter a value of at most `{n}`. | 请输入不大于 `{n}` 的值。 |
+| Source: `{n}` selected | 来源：已选择 `{n}` 个 |
+| `{n}` updates available | `{n}` 个可用更新 |
+| Enter a value of at least -`{n}`. | 请输入不小于 -`{n}` 的值。 |
+| Enter a value of at most -`{n}`. | 请输入不大于 -`{n}` 的值。 |
 
 ## Hints with the name their place shows
 

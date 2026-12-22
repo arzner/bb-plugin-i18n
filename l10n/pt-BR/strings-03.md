@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inspect and manage automations (scheduled agent/script runs) | Ver e gerenciar automações (execuções agendadas de agentes ou scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | Inspecionar e gerenciar o BB pela CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecionar o armazenamento das máquinas e arquivar, mover para o armazenamento frio ou excluir conversas antigas automaticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | Inspecionar ou controlar os computadores onde o bb roda. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | Inspecionar o armazenamento e gerenciar a retenção de conversas (saída em JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install a compatible version. | Instale uma versão compatível. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install bb CLI skills | Instalar habilidades da CLI do bb | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | Data de instalação indisponível | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from | Instalar de | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install from npm, a Git repository, or a local path. | Instale do npm, de um repositório Git ou de um caminho local. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | Instalar da origem | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install link copied | Link de instalação copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
@@ -461,11 +471,14 @@
 | More footer actions | Mais ações do rodapé | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | Mais deste autor | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | Mais chaves para copiar com --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Opções de mais máquinas |  | `src/bb-0.52-templates.json` |
 | More menu | Menu Mais | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | Itens do menu Mais | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | Mais modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | Mais ações do plugin | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | Mais plugins | index (label) | `src/bb-0.51-04.json` |
+| More projects options | Opções de mais projetos |  | `src/bb-0.52-templates.json` |
+| More sections options | Opções de mais seções |  | `src/bb-0.52-templates.json` |
 | More terminal keys | Mais teclas do terminal | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | Mais opções de atualização | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | Mais primeiro | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Permission mode | Modo de permissão | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Permission request | Pedido de permissão | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission: Network access | Permissão: acesso à rede |  | `core.json` |
-| Permissions | Permissões | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | Sessões persistentes do DevBrowser no desktop e headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | Pessoal | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | Ações da seção “Pessoal” |  | `core.json` |
-| Personal folder | Pasta pessoal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | Espaço pessoal |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | Personalize a aparência e o jeito do bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Phone paired | Celular pareado | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Provedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | Escolha outro destino, ou use a opção de pasta existente para apontar para o que já está lá. | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | Escolha um horário no futuro. | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | Escolha um horário dentro do próximo ano. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

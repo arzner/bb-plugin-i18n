@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin update failed | Не удалось обновить плагин | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.50.json` |
+| Plugin update queued | Обновление плагина в очереди | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
+| Plugin updated | Плагин обновлён | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
+| Plugin updates | Обновления плагинов | SettingsView (label) | `src/wave5.json` |
+| Plugins | Плагины | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `core.json` |
+| Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | Плагины добавляют в bb элементы интерфейса, команды, службы, расписания и навыки. Установи официальный плагин или опиши свой и собери его из промпта. |  | `src/wave2-06.json` |
+| Plugins options | Опции плагинов |  | `src/wave6.json` |
+| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Плагины выполняются как доверенный код с полным доступом к твоему компьютеру. Устанавливай их только из надежных источников. | plugin-ui (text) | `src/wave3.json` |
+| Plugins that ship with bb. | Плагины, которые поставляются с bb. | marketplace (description) | `src/bb-0.50-plugins.json` |
+| Plugins → connect | Плагины → connect |  | `src/wave2-06.json` |
+| Plus | *kept in English on purpose* | settings-section (text) | `src/wave2-06.json` |
+| Point localhost links at this host. | Направляй localhost-ссылки на этот хост. |  | `src/wave2-02.json` |
+| Port | Порт | plugin connect (placeholder) | `src/bb-0.50-plugins.json` |
 | Port module to TS | Перевести модуль на TS |  | `src/wave2-10.json` |
 | Port must be an integer between 1 and 65535 | Порт должен быть целым числом от 1 до 65535 | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Port the settings panel | Перенести панель настроек |  | `src/wave2-06.json` |
@@ -994,18 +1007,5 @@
 | Set priority | Задать приоритет | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.50-plugins.json` |
 | Set priority to… | Задать приоритет… | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | Set priority… | Задать приоритет… | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Задать число только для рабочей копии одной машины — ID из вывода \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | Задай агента по умолчанию и порядок провайдеров в списках выбора. Каждый провайдер настраивается на странице его плагина в разделе «Плагины». |  | `src/wave2-07.json` |
-| Set up | Настроить | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.50.json` |
-| Set up a project on it → | Настроить проект на ней → |  | `src/batch4.json` |
-| Set up by bb | Настроено bb | plugin tailscale (text) | `src/bb-0.51.json` |
-| Set up machine access | Настроить доступ машины | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.50.json` |
-| Set up outside bb, so bb won't remove it | Настроено вне bb, поэтому bb не будет это убирать | plugin tailscale (text) | `src/bb-0.51.json` |
-| Set up remote access | Настроить удалённый доступ |  | `src/batch4.json` |
-| Set up remote access first, then come back here to get a pairing command that works from anywhere. | Сначала настрой удалённый доступ, затем вернись сюда за командой сопряжения, которая работает откуда угодно. |  | `src/wave2-10.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Настрой Tailscale Serve для bb в «Настройки» → «Tailscale» или выполни bb tailscale setup | plugin tailscale (message) | `src/bb-0.51.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Настроить Tailscale Serve для этого bb (порт 443 или собственный порт bb, если 443 занят) | plugin tailscale (summary) | `src/bb-0.51.json` |
-| Set up, but not answering yet | Настроено, но пока не отвечает | plugin tailscale (title) | `src/bb-0.51.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | Задать, для каких папок проекта создаются рабочие деревья среди готовых рабочих деревьев машины | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

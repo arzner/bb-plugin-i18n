@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
+| Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
+| Close video preview | Закрыть превью видео | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
 | Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 | CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
 | Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
@@ -85,6 +88,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Список «owner/repo» через запятую, который нужно отслеживать в дополнение к репозиториям из проектов BB. | plugin github (description) | `src/bb-0.50-plugins.json` |
 | Command | Команда | index (text) | `src/wave2-05.json` |
 | Command descriptions | Описания команд | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
+| Command exited after signal unknown | Команда завершилась по неизвестному сигналу |  | `src/bb-0.52-templates.json` |
 | Command expired | Срок действия команды истёк | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Command expires in | Команда истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Command finished without reporting success. | Команда завершилась, не сообщив об успехе. | root-compose (text) | `src/wave2-08.json` |
@@ -136,7 +140,9 @@
 | Composer | Поле ввода | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/wave5.json` |
 | Composer and models | Поле ввода и модели | app-command-metadata (label) | `src/wave2-02.json` |
 | Composer controls — experimental. | Элементы управления полем ввода — экспериментально. |  | `src/wave6.json` |
+| Composer crashed | Поле ввода упало |  | `src/bb-0.52-templates.json` |
 | Composer plugin crashed | Плагин поля ввода упал |  | `src/bb-0.50.json` |
+| Composer stopped working. | Поле ввода перестало работать. |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | Сбой обработчика отправки в поле ввода | plugin-frontend (text) | `src/bb-0.50.json` |
 | Compress large messages on the live connection, such as timeline updates, which cuts their size about 4x for remote access. Applies when the app reconnects. | Сжимать большие сообщения в живом соединении, например обновления ленты, что уменьшает их размер примерно в 4 раза для удалённого доступа. Применяется при переподключении приложения. |  | `src/wave5.json` |
 | Compressed live updates | Сжатые живые обновления |  | `src/wave5.json` |
@@ -830,8 +836,12 @@
 | Enter a prompt or attach a file. | Введи промпт или прикрепи файл. | root-compose (text) | `src/wave2-05.json` |
 | Enter a text value. | Введи текстовое значение. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | Enter a URL | Введи URL | BrowserTabDeck (placeholder) | `src/batch3.json` |
+| Enter a valid date value. | Введи корректную дату. |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | Введи корректные дату и время. |  | `src/bb-0.52-templates.json` |
 | Enter a valid email address. | Введи корректный адрес эл. почты. |  | `src/wave2-08.json` |
+| Enter a valid email value. | Введи корректный адрес электронной почты. |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | Введи корректный HTTP- или HTTPS-URL без учётных данных | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Enter a valid uri value. | Введи корректный URI. |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | Введи имя переменной. | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Enter a whole number. | Введи целое число. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter добавляет уточнение — оно запустится, когда агент остановится. Command+Enter (Ctrl+Enter в Windows и Linux) направляет текущий запуск. | SettingsView (description) | `src/bb-0.50.json` |
@@ -1005,15 +1015,5 @@
 | Failed to copy message link | Не удалось скопировать ссылку на сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Failed to copy path. | Не удалось скопировать путь. | ToolsView, plugin skills (errorMessage, text) | `src/wave2-05.json` |
 | Failed to copy selection | Не удалось скопировать выделение | ThreadTerminalView (errorMessage) | `src/bb-0.50.json` |
-| Failed to copy thread link | Не удалось скопировать ссылку на тред | index (text) | `src/bb-0.50.json` |
-| Failed to copy value | Не удалось скопировать значение | plugin git, thread-detail (errorMessage) | `src/wave2-05.json` |
-| Failed to create | Не удалось создать |  | `core.json` |
-| Failed to create project. | Не удалось создать проект. | index (errorMessage) | `src/wave2-08.json` |
-| Failed to create section. | Не удалось создать раздел. | plugin thread-list (text) | `src/wave2-05.json` |
-| Failed to create thread | Не удалось создать тред | index, thread-detail (fallbackMessage, text) | `src/wave2-08.json` |
-| Failed to create thread. | Не удалось создать тред. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
-| Failed to delete | Не удалось удалить |  | `core.json` |
-| Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
-| Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

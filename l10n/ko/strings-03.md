@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inspect and manage an environment's GitHub pull request | 환경의 GitHub 풀 리퀘스트 확인 및 관리 | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | 자동화(예약된 에이전트/스크립트 실행) 확인 및 관리 | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | CLI로 BB를 살펴보고 관리합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 머신 저장 공간을 살펴보고, 오래된 스레드를 자동으로 보관하거나 콜드 스토리지로 옮기거나 삭제합니다. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | bb가 실행되는 컴퓨터를 살펴보거나 제어합니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | 저장 공간 확인 및 스레드 보존 관리(JSON 출력) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Install | 설치 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install bb CLI skills | bb CLI 스킬 설치 | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | 설치 날짜를 알 수 없음 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from | 설치 위치: | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install from npm, a Git repository, or a local path. | npm, Git 리포지토리 또는 로컬 경로에서 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | 소스에서 설치 | ToolsView (label) | `src/bb-0.51-03.json` |
@@ -461,11 +471,14 @@
 | More footer actions | 추가 바닥글 작업 | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | 이 작성자의 다른 항목 | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | --apply로 복사할 추가 키 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | 추가 머신 옵션 |  | `src/bb-0.52-templates.json` |
 | More menu | 추가 메뉴 | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | 추가 메뉴 항목 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | 모델 더 보기 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | 추가 플러그인 작업 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | 플러그인 더 보기 | index (label) | `src/bb-0.51-04.json` |
+| More projects options | 추가 프로젝트 옵션 |  | `src/bb-0.52-templates.json` |
+| More sections options | 추가 섹션 옵션 |  | `src/bb-0.52-templates.json` |
 | More terminal keys | 추가 터미널 키 | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | 추가 업데이트 옵션 | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | 많은 순 | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Permission mode | 권한 모드 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Permission request | 권한 요청 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission: Network access | 권한: 네트워크 액세스 |  | `core.json` |
-| Permissions | 권한 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | 지속되는 DevBrowser 데스크톱 및 헤드리스 세션 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | 개인 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | ‘개인’ 섹션 작업 |  | `core.json` |
-| Personal folder | 개인 폴더 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | 개인 작업 영역 |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | bb의 모양과 느낌을 내 취향에 맞춥니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | 단계 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Phone paired | 휴대폰 페어링됨 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

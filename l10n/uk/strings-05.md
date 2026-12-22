@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sonnet 7 day | Sonnet за 7 днів | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | Заспокійлива пастель — Latte світла, Mocha темна | index (description) | `src/bb-0.51-06.json` |
+| Sort | Сортування | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort by | Сортування | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort field for the chronological organization. | Поле сортування для хронологічної організації. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Sort order for the chronological sidebar organization. | Порядок сортування для хронологічної організації бічної панелі. | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | Сортування завдань | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
+| Source | Джерело | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
+| Source access denied. Check repository permissions. | Доступ до джерела заборонено. Перевір дозволи репозиторію. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source checkout | Робоча копія вихідного коду | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | Не вдалося визначити робочу копію вихідного коду | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | Шлях до робочої копії вихідного коду | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | Вихідний код | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | Вихідний код, задачі й випуски проєкту bb. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | Вихідні файли в перегляді файлів і поданнях плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | Джерело не знайдено. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
 | Source unavailable. Try again. | Джерело недоступне. Спробуй ще раз. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Spawned agent | Агента запущено | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Spawning agent | Запускає агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -221,6 +238,7 @@
 | The browser cannot encode the clipboard image | Браузер не може закодувати зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузер не зміг завантажити цю сторінку. Спробуй перезавантажити її або відкрити в зовнішній програмі. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | The browser could not open the PDF viewer. | Браузеру не вдалося відкрити переглядач PDF. | plugin pdf-preview (message) | `src/bb-0.51-10.json` |
+| The browser could not reach this local server. Start the server, then reload. | Браузеру не вдалося під’єднатися до цього локального сервера. Запусти сервер і перезавантаж сторінку. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | Не вдалося прочитати базу cookie браузера. | plugin-frontend (readFailed) | `src/bb-0.51-06.json` |
 | The changelog has no releases | У журналі змін немає випусків | SettingsView (text) | `src/bb-0.51-06.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | Робочу копію буде видалено разом з ігнорованими файлами. Її гілка лишається. Цю дію не можна скасувати. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -455,6 +473,8 @@
 | Thread link copied | Посилання на тред скопійовано | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Список тредів | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | Не вдалося завантажити список тредів. | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | Збій списку тредів |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | Список тредів перестав працювати. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Керування тредами | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Назва треду | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | Тред чекає на введення | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |

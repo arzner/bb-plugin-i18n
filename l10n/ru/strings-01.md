@@ -47,6 +47,8 @@
 | 1 project | 1 проект |  | `src/wave5.json` |
 | 1 second | 1 секунда | index (text) | `src/bb-0.50.json` |
 | 1 thread | 1 тред | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.50.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | Выполняется 1 тред. Обновление перезапустит bb и прервёт его. |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | Выполняется 1 тред. Обновление перезапустит bb, а тред продолжится после обновления. |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 1 неархивированный тред на этой машине: | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | 1 update available | Доступно 1 обновление | SidebarUpdatesBadge (text) | `src/bb-0.50.json` |
 | 1 week | 1 неделя | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -576,6 +578,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb считывает каталоги плагинов из этих маркетплейсов. При добавлении маркетплейса его каталог проверяется и кэшируется; код плагинов при этом никогда не устанавливается, не обновляется и не запускается. | SettingsView (text) | `src/wave2-11.json` |
 | bb reads this worktree's changes once it is available. | bb прочитает изменения этого рабочего дерева, как только оно станет доступно. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb reads this worktree's changes once the machine is resumed. | bb прочитает изменения этого рабочего дерева, как только машина будет возобновлена. | plugin git (text) | `src/bb-0.52-04.json` |
+| BB request timed out after 1 second. | Время ожидания запроса к bb истекло через 1 секунду. |  | `src/bb-0.52-templates.json` |
 | bb ru | *same as English* |  | `src/wave2-11.json` |
 | bb runs on your own machines. Your prompts, your code, and your files go to the bb server that you run, and from there to the AI provider that you choose. They do not come to us. | bb работает на твоих машинах. Твои промпты, код и файлы отправляются на запущенный тобой сервер bb, а оттуда — выбранному тобой провайдеру ИИ. К нам они не поступают. |  | `src/wave2-11.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb сохранил сопряжение, но getbb.app ещё не вернул твой аккаунт. bb продолжает попытки. | plugin bb-account (profile\_unavailable) | `src/bb-0.50-plugins.json` |
@@ -1010,8 +1013,5 @@
 | Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
 | Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 | Close the active panel tab or terminal. | Закрыть активную вкладку панели или терминал. | app-command-metadata (text) | `src/wave2-02.json` |
-| Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
-| Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
-| Close video preview | Закрыть превью видео | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

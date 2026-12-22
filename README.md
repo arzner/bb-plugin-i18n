@@ -2935,6 +2935,24 @@ section.
   Several categories picked in the plugin catalog's filter are
   joined with ", " and stay as written in its hint ("Category: Design,
   Productivity").
+- The composer, bb's toasts, the sidebar and the plugin forms (#273, part
+  3) keep the same kind of labels English (#375): "Configure <provider>",
+  "<item> disabled", "Failed to disable <item>", "<plugin> crashed",
+  "<plugin> stopped working.", "Couldn't save <file>", "<provider>
+  install failed" and its log's title, "Update to <version> failed",
+  "<provider> needs configuration", "<plugin> is not running", "Set up on
+  <machine>…", "<id> (not installed)", "Search: <query>" and the settings
+  button's shortcut ("Settings (<keys>)"; bb's own "Settings (⌘ ,)" and
+  "Settings (Ctrl + ,)" are translated, and so are bb's own "Composer
+  crashed", "Thread list crashed", "Composer stopped working." and "Thread
+  list stopped working."). A phone's list of recent threads on the home
+  screen keeps its links' hint English ("Open <title> — <status>"): it
+  holds a thread's title and wants the `thread` place, not a template. A
+  file a plugin attaches that is too large shows bb's size error after
+  "Failed to attach <file>: ", which a `{message}` reads only where it is
+  one of bb's exact messages: that part stays English ("Не удалось вложить
+  report.pdf: report.pdf is 40.2MB, over the 35MB attachment limit"); the
+  same error on its own is translated.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by

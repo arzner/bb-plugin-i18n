@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Задать число только для рабочей копии одной машины — ID из вывода \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | Задай агента по умолчанию и порядок провайдеров в списках выбора. Каждый провайдер настраивается на странице его плагина в разделе «Плагины». |  | `src/wave2-07.json` |
+| Set up | Настроить | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.50.json` |
+| Set up a project on it → | Настроить проект на ней → |  | `src/batch4.json` |
+| Set up by bb | Настроено bb | plugin tailscale (text) | `src/bb-0.51.json` |
+| Set up machine access | Настроить доступ машины | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.50.json` |
+| Set up outside bb, so bb won't remove it | Настроено вне bb, поэтому bb не будет это убирать | plugin tailscale (text) | `src/bb-0.51.json` |
+| Set up remote access | Настроить удалённый доступ |  | `src/batch4.json` |
+| Set up remote access first, then come back here to get a pairing command that works from anywhere. | Сначала настрой удалённый доступ, затем вернись сюда за командой сопряжения, которая работает откуда угодно. |  | `src/wave2-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Настрой Tailscale Serve для bb в «Настройки» → «Tailscale» или выполни bb tailscale setup | plugin tailscale (message) | `src/bb-0.51.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Настроить Tailscale Serve для этого bb (порт 443 или собственный порт bb, если 443 занят) | plugin tailscale (summary) | `src/bb-0.51.json` |
+| Set up, but not answering yet | Настроено, но пока не отвечает | plugin tailscale (title) | `src/bb-0.51.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | Задать, для каких папок проекта создаются рабочие деревья среди готовых рабочих деревьев машины | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задаёт значок машины и предупреждение, когда она не в сети. bb определяет тип по оборудованию. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | setShouldAutoFocusNewTab(false), \[\], ); const \[browserAddressFocusRequest, setBrowserAddressFocusRequest\] = useState | *kept in English on purpose* |  | `src/wave2-07.json` |
 | setting to keep being asked about | настройку, чтобы по-прежнему спрашивать о |  | `src/wave5.json` |
@@ -550,6 +563,7 @@
 | The browser cannot encode the clipboard image | Браузер не может закодировать изображение из буфера обмена | index (text) | `src/bb-0.50.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузеру не удалось загрузить эту страницу. Попробуй перезагрузить её или открыть во внешнем браузере. | BrowserTabDeck (text) | `src/wave2-11.json` |
 | The browser could not open the PDF viewer. | Браузеру не удалось открыть просмотр PDF. | plugin pdf-preview (message) | `src/bb-0.50-plugins.json` |
+| The browser could not reach this local server. Start the server, then reload. | Браузеру не удалось подключиться к этому локальному серверу. Запусти сервер и перезагрузи страницу. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | Не удалось прочитать базу cookies браузера. | plugin-frontend (readFailed) | `src/bb-0.50.json` |
 | The changelog has no releases | В журнале изменений нет выпусков | SettingsView (text) | `src/wave2-11.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | Рабочая копия удаляется вместе с игнорируемыми файлами. Её ветка сохраняется. Это нельзя отменить. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -820,7 +834,9 @@
 | Thread link copied | Ссылка на тред скопирована | index (text) | `src/wave5.json` |
 | Thread list | Список тредов | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.50.json` |
 | Thread list couldn't load. | Не удалось загрузить список тредов. | index (message) | `src/bb-0.50.json` |
+| Thread list crashed | Список тредов упал |  | `src/bb-0.52-templates.json` |
 | Thread list plugin crashed | Плагин списка тредов упал |  | `src/bb-0.50.json` |
+| Thread list stopped working. | Список тредов перестал работать. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Управление тредами | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Thread name | Название треда | index, plugin thread-list, thread-detail (label) | `src/wave2-01.json` |
 | Thread needs user input | Тред ждёт ввода | plugin-frontend (waiting-for-input) | `src/wave5.json` |
@@ -992,21 +1008,5 @@
 | Understand, inspect, build, or debug bb and its plugin surfaces. | Изучай, исследуй, создавай и отлаживай bb и его точки расширения для плагинов. | index, marketplace (description) | `src/bb-0.50.json` |
 | Undo | Отменить | index, plugin docs, plugin monaco-editor (text, label) | `src/batch4.json` |
 | Unexpected cleanup result | Неожиданный результат очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Unexpected status payload. | Неожиданный ответ о статусе. | plugin connect, plugin tailscale (text) | `src/bb-0.50-plugins.json` |
-| Unidentified sources | Нераспознанные источники | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
-| Unified | Единый | plugin git (text) | `src/bb-0.50-plugins.json` |
-| Unified and split diffs from the bb code theme. | Единые и раздельные диффы из темы кода bb. | PluginChoiceSettings (description) | `src/wave2-11.json` |
-| Uninstall | Удалить | ToolsView (text) | `src/bb-0.50.json` |
-| Uninstall ACP providers | Удалить «Провайдеры ACP» |  | `src/wave2-04.json` |
-| Uninstall Advisor | Удалить Advisor |  | `src/wave2-04.json` |
-| Uninstall Agent Proxy | Удалить Agent Proxy |  | `src/wave2-04.json` |
-| Uninstall Ask User Question | Удалить «Вопрос пользователю» |  | `src/wave2-04.json` |
-| Uninstall Automations | Удалить «Автоматизации» |  | `src/wave2-04.json` |
-| Uninstall Claude Code provider | Удалить «Провайдер Claude Code» |  | `src/wave2-04.json` |
-| Uninstall Codex provider | Удалить «Провайдер Codex» |  | `src/wave2-04.json` |
-| Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
-| Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
-| Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
-| Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

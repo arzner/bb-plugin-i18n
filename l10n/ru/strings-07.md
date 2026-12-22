@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unexpected status payload. | Неожиданный ответ о статусе. | plugin connect, plugin tailscale (text) | `src/bb-0.50-plugins.json` |
+| Unidentified sources | Нераспознанные источники | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
+| Unified | Единый | plugin git (text) | `src/bb-0.50-plugins.json` |
+| Unified and split diffs from the bb code theme. | Единые и раздельные диффы из темы кода bb. | PluginChoiceSettings (description) | `src/wave2-11.json` |
+| Uninstall | Удалить | ToolsView (text) | `src/bb-0.50.json` |
+| Uninstall ACP providers | Удалить «Провайдеры ACP» |  | `src/wave2-04.json` |
+| Uninstall Advisor | Удалить Advisor |  | `src/wave2-04.json` |
+| Uninstall Agent Proxy | Удалить Agent Proxy |  | `src/wave2-04.json` |
+| Uninstall Ask User Question | Удалить «Вопрос пользователю» |  | `src/wave2-04.json` |
+| Uninstall Automations | Удалить «Автоматизации» |  | `src/wave2-04.json` |
+| Uninstall Claude Code provider | Удалить «Провайдер Claude Code» |  | `src/wave2-04.json` |
+| Uninstall Codex provider | Удалить «Провайдер Codex» |  | `src/wave2-04.json` |
+| Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
+| Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
+| Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
+| Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
 | Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
 | Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
 | Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |

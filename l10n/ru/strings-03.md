@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy thread link | Не удалось скопировать ссылку на тред | index (text) | `src/bb-0.50.json` |
+| Failed to copy value | Не удалось скопировать значение | plugin git, thread-detail (errorMessage) | `src/wave2-05.json` |
+| Failed to create | Не удалось создать |  | `core.json` |
+| Failed to create project. | Не удалось создать проект. | index (errorMessage) | `src/wave2-08.json` |
+| Failed to create section. | Не удалось создать раздел. | plugin thread-list (text) | `src/wave2-05.json` |
+| Failed to create thread | Не удалось создать тред | index, thread-detail (fallbackMessage, text) | `src/wave2-08.json` |
+| Failed to create thread. | Не удалось создать тред. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to delete | Не удалось удалить |  | `core.json` |
+| Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
+| Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
 | Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
 | Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
 | Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
@@ -999,15 +1009,5 @@
 | Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine updates | Обновления машин |  | `src/wave5.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, чью рабочую копию настроить, — ID из вывода \`bb host list\`; можно не указывать, если у проекта одна рабочая копия | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Machine: Loading… | Машина: Загрузка… |  | `core.json` |
-| Machine: No machines | Машина: Нет машин |  | `core.json` |
-| Machines | Машины | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `core.json` |
-| Machines and apps use this address to reach the server on | Машины и приложения используют этот адрес, чтобы достучаться до сервера на | MachineRenameDialog (text) | `src/bb-0.50.json` |
-| Machines and configuration | Машины и конфигурация |  | `src/wave6.json` |
-| Machines cannot reach this bb yet | Машины пока не могут достучаться до этого bb | root-compose (text, title) | `src/bb-0.50.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке, переходя к следующему, когда он перестаёт работать. Позволяет добавить маршрут через локальную сеть. Применяется при следующем подключении каждой машины. |  | `src/bb-0.51.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке. Добавляет «Настройки» → «Устройства», где можно выполнить вход в других браузерах, на телефонах и компьютерах и сделать вход обязательным, что нужно маршруту через локальную сеть. Выключение этого параметра выключает и «Требовать вход». | SettingsView (description) | `src/bb-0.52-01.json` |
-| Machines offline | Машины не в сети | sidebar-update-preferences (text) | `src/bb-0.50.json` |
-| macOS or Linux | macOS или Linux | AddMachineDialog (label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

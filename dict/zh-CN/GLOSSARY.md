@@ -882,3 +882,14 @@ full-width colon above
 | screenshot, avatar | 截图、头像 |
 | authorization code | 授权码 |
 | log (a provider CLI's setup or update log) | 设置日志、更新日志 |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | zh-CN |
+|---|---|
+| crashed / stopped working | 崩溃 / 已停止工作 |
+| input control | 输入控件 |
+| a plugin form's checks | 请…：“请至少选择 2 个选项。”，“最多输入 80 个字符。” |
+| threads with a parent | 有父对话的对话 |
+| B, KB, MB, GB | as bb writes them, a space after the number: “已释放 12 MB” |
+| exit code, signal | 退出码、信号 |

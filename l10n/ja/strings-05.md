@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar tab group keys must match their IDs | サイドバーのタブグループのキーは ID と一致する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
+| Sidebar tab groups must map one-to-one to panes | サイドバーのタブグループはペインと1対1で対応する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
+| Sidebar thread list | サイドバーのスレッド一覧 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
+| Sign in | サインイン | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-05.json` |
+| Sign in again | もう一度サインイン | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Sign in again from the app | アプリからもう一度サインインしてください | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in again… | 再度サインイン… | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in another device | 他のデバイスをサインイン | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sign in at claude.ai, then paste the code from the final page. | claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in other browsers, phones and computers to this bb. | 他のブラウザー、スマートフォン、コンピューターをこの bb にサインインさせます。 | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
+| Sign in to | サインイン先： | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-05.json` |
+| Sign in to bb Connect again… | bb Connect に再度サインイン… | index (unauthorized) | `src/bb-0.51-05.json` |
+| Sign in to bb Connect… | bb Connect にサインイン… | index (no-credential) | `src/bb-0.51-05.json` |
+| Sign in to Claude | Claude にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in to Codex | Codex にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | サインインして、この bb を getbb.app のアカウントに関連付けます。リモートアクセスや、タイトルとコミットメッセージの生成などのホスト型サービスで使われます。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| Sign in to Tailscale | Tailscale にサインイン | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Sign in to Tailscale on the machine running this bb server. | この bb サーバーを実行しているマシンで Tailscale にサインインしてください。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
 | Sign in to this bb | この bb にサインイン | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in to your bb account | bb アカウントにサインイン | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
@@ -288,6 +305,7 @@
 | The browser cannot encode the clipboard image | ブラウザーがクリップボードの画像をエンコードできません | index (text) | `src/bb-0.51-05.json` |
 | The browser could not load this page. Try reloading or opening it externally. | ブラウザーがこのページを読み込めませんでした。再読み込みするか、外部で開いてみてください。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | The browser could not open the PDF viewer. | ブラウザーで PDF ビューアーを開けませんでした。 | plugin pdf-preview (message) | `src/bb-0.51-09.json` |
+| The browser could not reach this local server. Start the server, then reload. | ブラウザーがこのローカルサーバーに接続できませんでした。サーバーを起動してから再読み込みしてください。 |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | ブラウザーの Cookie データベースを読み取れませんでした。 | plugin-frontend (readFailed) | `src/bb-0.51-05.json` |
 | The changelog has no releases | 変更履歴にリリースがありません | SettingsView (text) | `src/bb-0.51-05.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 作業コピーは、無視されたファイルも含めて削除されます。ブランチは残ります。この操作は元に戻せません。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -523,6 +541,8 @@
 | Thread link copied | スレッドのリンクをコピーしました | index (text) | `src/bb-0.51-06.json` |
 | Thread list | スレッド一覧 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-06.json` |
 | Thread list couldn't load. | スレッド一覧を読み込めませんでした。 | index (message) | `src/bb-0.51-06.json` |
+| Thread list crashed | スレッド一覧がクラッシュしました |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | スレッド一覧が動作しなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Thread Management | スレッドの管理 | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Thread name | スレッド名 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-06.json` |
 | Thread needs user input | ユーザーの入力が必要なスレッド | plugin-frontend (waiting-for-input) | `src/bb-0.51-06.json` |
@@ -988,25 +1008,5 @@
 | Your queued message edit is in the composer | キュー内のメッセージの編集内容は入力欄にあります | thread-detail (text) | `src/bb-0.51-06.json` |
 | Your threads, settings and plugin data move to | スレッド、設定、プラグインのデータの移行先： | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | You’re running a newer build than the latest published release | 最新の公開リリースより新しいビルドを実行しています |  | `src/bb-0.51-06.json` |
-| You’re up to date | 最新の状態です |  | `src/bb-0.51-06.json` |
-| Zoom | ズーム | DesktopZoomToolbar (aria-label) | `src/bb-0.51-06.json` |
-| Zoom in | ズームイン | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Zoom out | ズームアウト | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| · attached | · 関連付け済み | plugin tasks (text) | `src/bb-0.51-09.json` |
-| · forwards to | · 転送先： | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| · locked | · ロック済み | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| · provisioning failed | · プロビジョニングに失敗 | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
-| · prunable | · 削除可能 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| · refreshing… | · 更新中… | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| — bb keeps retrying, and remote access starts once it does. | — bb は再試行を続け、成功するとリモートアクセスを開始します。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — check which account this bb uses under bb account. | — この bb が使っているアカウントを bb account で確認してください。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — check your connection, then try again. | — 接続を確認してから、もう一度お試しください。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — each code works once. | — コードはそれぞれ1回だけ使えます。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — they only last 10 minutes. | — 有効期間は10分間だけです。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — turn bb account on under Plugins, then try again. | — 「プラグイン」で bb account をオンにしてから、もう一度お試しください。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — use the tab's Open with menu to choose another viewer. | — 別のビューアーを選ぶには、タブの「アプリで開く」メニューを使ってください。 | plugin docs (errorHint) | `src/bb-0.51-09.json` |
-| ← Issues | ← Issue | plugin github (text) | `src/bb-0.51-09.json` |
-| → compare side by side | → 並べて比較 | ToolsView (text) | `src/bb-0.51-07.json` |
-| → fix thread opened | → 修正用のスレッドを開きました | ToolsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

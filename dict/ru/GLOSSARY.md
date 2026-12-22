@@ -897,3 +897,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | screenshot, avatar (the Plugins page) | снимок экрана, аватар |
 | authorization code (a provider's sign-in in the first-run guide) | код авторизации |
 | log (a provider CLI's setup or update log) | лог установки (as «Копировать лог установки»), журнал обновления (as «Копировать журнал обновления») |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | ru |
+|---|---|
+| crashed (a toast's title) / stopped working (its description) | упал (as «Плагин навигации боковой панели упал»), перестал работать; a slot's free name in «…» with «больше не работает», which needs no gender: "«Team header» (acme-header) больше не работает." |
+| input control (a plugin's control in the composer) | элемент ввода: «Сбой элемента ввода {name}.» |
+| a plugin form's checks (Choose at least …, Enter at most …) | imperative on ты, the count in its plural form after «хотя бы», «не больше» (genitive): «Выбери не больше 1 варианта.» |
+| threads with a parent | дочерние треды: «Применяется к 3 дочерним тредам» |
+| B, KB, MB, GB (sizes bb writes) | Б, КБ, МБ, ГБ after the number: «Освобождено 12 МБ»; bb's «12MB» gets a space |
+| exit code, signal (a command's end) | код, сигнал: «Команда завершилась с кодом 127», «… по сигналу SIGTERM» |

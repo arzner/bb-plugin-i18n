@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import… | インポート… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| In 1 hour | 1時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 10 minutes | 10分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 2 hours | 2時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 30 minutes | 30分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 5 minutes | 5分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In another project | 別のプロジェクト | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| In context | コンテキスト内 | thread-detail (text) | `src/bb-0.51-03.json` |
+| In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-08.json` |
+| In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | リポジトリ内<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | レビュー中 | plugin tasks (in\_review) | `src/bb-0.51-08.json` |
 | Inbox | 受信トレイ | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | インシデントのデバッグ | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -494,11 +505,14 @@
 | More footer actions | フッターのその他の操作 | index (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | More from this author | この作成者のほかのプラグイン | ToolsView (label) | `src/bb-0.51-03.json` |
 | More keys to copy with --apply | --apply でコピーする追加のキー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | その他のマシンのオプション |  | `src/bb-0.52-templates.json` |
 | More menu | その他のメニュー | SidebarFooterCustomize (label) | `src/bb-0.51-03.json` |
 | More menu items | その他のメニュー項目 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | More models | 他のモデル | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | More plugin actions | プラグインのその他の操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | More plugins | その他のプラグイン | index (label) | `src/bb-0.51-03.json` |
+| More projects options | その他のプロジェクトのオプション |  | `src/bb-0.52-templates.json` |
+| More sections options | その他のセクションのオプション |  | `src/bb-0.52-templates.json` |
 | More terminal keys | その他のターミナルキー | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | More update options | その他の更新オプション | SettingsView (triggerLabel) | `src/bb-0.51-03.json` |
 | Most first | 多い順 | ToolsView (desc) | `src/bb-0.51-03.json` |
@@ -1002,18 +1016,5 @@
 | parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent Account Pooler available | 親の Account Pooler を利用可能 | plugin account-pool (label) | `src/bb-0.52-03.json` |
 | Parent thread | 親スレッド | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-04.json` |
-| Parent thread unavailable | 親スレッドを利用できません | index (text) | `src/bb-0.51-04.json` |
-| Pass --origin with the address you open bb at. | bb を開くアドレスを --origin で指定してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | 成功 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
-| Paste | 貼り付け | ThreadTerminalView (text, label) | `src/bb-0.51-04.json` |
-| Paste code#state here | ここに code#state を貼り付け | plugin account-pool (placeholder) | `src/bb-0.52-03.json` |
-| Paste the address the browser ended on | ブラウザーが最後に表示したアドレスを貼り付け | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | コードを貼り付け | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | サインイン後に Anthropic が表示するコードを貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | ここにコードを貼り付け | AddMachineDialog (placeholder) | `src/bb-0.51-04.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | .env ファイルの内容を貼り付けます。同じ名前の既存の変数は置き換えられます。セクションを保存するまでは何も保存されません。 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
-| Paste the key; bb sends it as Bearer | キーを貼り付けてください。bb は Bearer として送信します | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | オートメーションを一時停止 | plugin automations (label) | `src/bb-0.52-03.json` |
-| Paused | 一時停止中 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

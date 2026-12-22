@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Soothing pastel — Latte light, Mocha dark | Pastel relajante: Latte claro, Mocha oscuro | index (description) | `src/bb-0.51-06.json` |
+| Sort | Ordenar | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort by | Ordenar por | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort field for the chronological organization. | Campo de orden para la organización cronológica. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Sort order for the chronological sidebar organization. | Orden de la organización cronológica de la barra lateral. | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | Ordenar tareas | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
+| Source | Origen | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
+| Source access denied. Check repository permissions. | Acceso al origen denegado. Revisa los permisos del repositorio. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source checkout | Copia del código fuente | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | No se pudo determinar la copia del código fuente | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | Ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | Código fuente | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | Código fuente, incidencias y versiones del proyecto bb. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | Archivos fuente en la vista previa de archivos y en las vistas de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | Origen no encontrado. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | Perfil de origen | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | Origen no disponible. Inténtalo de nuevo. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Spawned agent | Agente creado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Spawning agent | Creando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Spawns a new worktree | Crea un worktree nuevo | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
@@ -220,6 +237,7 @@
 | The browser cannot encode the clipboard image | El navegador no puede codificar la imagen del portapapeles | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | El navegador no pudo cargar esta página. Prueba a recargarla o a abrirla externamente. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | The browser could not open the PDF viewer. | El navegador no pudo abrir el visor de PDF. | plugin pdf-preview (message) | `src/bb-0.51-10.json` |
+| The browser could not reach this local server. Start the server, then reload. | El navegador no pudo acceder a este servidor local. Inicia el servidor y vuelve a cargar. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | No se pudo leer la base de datos de cookies del navegador. | plugin-frontend (readFailed) | `src/bb-0.51-06.json` |
 | The changelog has no releases | Las novedades no tienen versiones | SettingsView (text) | `src/bb-0.51-06.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | Se elimina la copia de trabajo, incluidos los archivos ignorados. Su rama se conserva. No se puede deshacer. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -454,6 +472,8 @@
 | Thread link copied | Enlace del hilo copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de hilos | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | No se pudo cargar la lista de hilos. | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | Falló la lista de hilos |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | La lista de hilos dejó de funcionar. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Gestión de hilos | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Nombre del hilo | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | El hilo necesita tu respuesta | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |

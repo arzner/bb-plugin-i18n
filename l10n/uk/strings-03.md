@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inspect and manage BB through the CLI. | Досліджуй BB і керуй ним через CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | Переглядати сховище й керувати зберіганням тредів (виведення в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Install | Встановити | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install a compatible version. | Встанови сумісну версію. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install bb CLI skills | Встановити навички bb CLI | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | Дата встановлення недоступна | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from | Встановити з | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install from npm, a Git repository, or a local path. | Встановлюй з npm, Git-репозиторію або локального шляху. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | Встановити з вихідного коду | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install link copied | Посилання на встановлення скопійовано | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 | Install Tailscale | Встановити Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -460,11 +470,14 @@
 | More footer actions | Інші дії нижньої панелі | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | Ще від цього автора | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | Додаткові ключі для копіювання з --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Опції інших машин |  | `src/bb-0.52-templates.json` |
 | More menu | Меню «Ще» | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | Пункти меню «Ще» | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | Більше моделей | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | Інші дії плагіна | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | Інші плагіни | index (label) | `src/bb-0.51-04.json` |
+| More projects options | Опції інших проєктів |  | `src/bb-0.52-templates.json` |
+| More sections options | Опції інших розділів |  | `src/bb-0.52-templates.json` |
 | More terminal keys | Інші клавіші термінала | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | Інші параметри оновлення | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | Спершу найбільше | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
 | Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Persistent DevBrowser desktop and headless sessions | Постійні сеанси DevBrowser на ПК і без інтерфейсу | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | Особисте | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | Дії з розділом «Особисте» |  | `core.json` |
-| Personal folder | Особиста тека | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | Особистий робочий простір |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Phone paired | Телефон сполучено | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | Вибери час у майбутньому. | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
-| Pick an environment | Вибери середовище | root-compose (label) | `src/bb-0.51-05.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Вибери рівно один прапорець розкладу й один режим виконання: агент (--prompt) або скрипт (--script чи --script-file). Без --provider і --model успадковуються значення треду, що викликає, проєкту або користувача й провайдера. | plugin automations (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
