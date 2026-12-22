@@ -212,6 +212,7 @@ describe("extract", () => {
         'var o3={name:flag?"Branch subscription":"Other branch subscription",isSubscription:!1};',
         'var o4={name:["Listed name A","Listed name B"],isSubscription:!0};',
         'var o5={name:ready&&"Primary name"||"Fallback name",isSubscription:!0};',
+        'var o6={name:(ready??"Internal flag")&&"Gated name",isSubscription:!0};',
         // Neither in a list nor a sign-in; a model whose `provider` key is computed.
         'var standalone={name:"Standalone model",api:"openai-completions"};',
         'var p4=[{name:"Computed provider model",api:"openai-completions",["provider"]:"openai"}];',
@@ -335,6 +336,7 @@ describe("extract", () => {
         'const computed = { name: "c", source: kind, origin: "builtin", description: "Computed source description" };',
         'const mention = { kind: "command", source: "command", origin: "builtin", label: "Compact mention label" };',
         'const branches = { source: "command", origin: "builtin", description: (mode ?? "Default mode") ? "Compact now" : ready && "Compact when idle" };',
+        'const computedKeys = { ["source"]: "command", origin: "builtin", ["description"]: "Computed key description" };',
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
         'function retry(deps) { updateEnvironment(deps, { statusMessage: "Retrying environment setup" }); }',
@@ -401,6 +403,7 @@ describe("extract", () => {
       "Compact the context now",
       "Compact now",
       "Compact when idle",
+      "Computed key description",
     ]) {
       expect(byText.get(text), text).toEqual({ en: text, where: ["server"], as: ["description"] });
       expect(tierOf(byText.get(text)), text).toBe(1);
@@ -430,6 +433,7 @@ describe("extract", () => {
       "Other branch subscription",
       "Primary name",
       "Fallback name",
+      "Gated name",
       "Claude through Account Pooler",
       "ChatGPT through Account Pooler",
     ]) {
@@ -439,6 +443,8 @@ describe("extract", () => {
       "Listed name A",
       "Standalone model",
       "Computed provider model",
+      // The left side of `&&` is a condition.
+      "Internal flag",
       "Claude X Model",
       "Listed Model One",
       "Anthropic Provider",
