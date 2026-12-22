@@ -387,8 +387,8 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
           }
         }
       }
-      // A test's output that holds bb's ". Test failed: " is read by the failure's template (README, "Known limitations");
-      // the output's words stay as written either way.
+      // With an automatic service, a test's output that holds ". Test failed: " is read by the failure's template:
+      // the phrase in it is translated, part of bb's text around it stays English (README, "Known limitations").
       expect(
         templates.match("Branch names follow the title. Using bb cloud. Test: “Fix tests. Test failed: Update” from bb cloud in 120 ms.")?.template,
       ).toBe("{label} Using {name}. Test failed: {message}");

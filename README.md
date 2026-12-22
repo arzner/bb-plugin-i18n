@@ -2922,9 +2922,10 @@ section.
   services' description with a service's own status message, a plugin's
   failed update or range offer with the server's reason ("Requires bb
   0.53. 1.2.0 remains installed."), a renderer's description that follows
-  the plugin's id with the plugin's own words. A test's output in the AI
-  services' description that itself holds ". Test failed: " is read as a
-  failed test, its words as written and bb's around them partly English.
+  the plugin's id with the plugin's own words. With an automatic service
+  selected, a successful test output in the AI services' description that
+  holds ". Test failed: " is read by the failure's template: the phrase in
+  it is translated and part of bb's text around it stays English.
   Several categories picked in the plugin catalog's filter are
   joined with ", " and stay as written in its hint ("Category: Design,
   Productivity").
