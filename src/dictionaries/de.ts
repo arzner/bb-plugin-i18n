@@ -4560,7 +4560,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Sender thread unavailable": "Absender-Thread nicht verfügbar",
   "Sending after bb restarts to update": "Wird nach dem bb-Update gesendet",
   "Sending response…": "Antwort wird gesendet…",
-  "Sending when the thread stops": "Wird gesendet, wenn der Thread stoppt",
+  "Sending when the thread stops": "Sendet, wenn der Thread stoppt",
   "Sending…": "Wird gesendet…",
   "Sends": "Sendet",
   "Sent": "Gesendet",

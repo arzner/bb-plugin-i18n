@@ -5249,7 +5249,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "To-do list: {n} of {n2} item complete|To-do list: {n} of {n2} items complete", text: "Lista de tareas: {n} de {n2} elemento completado|Lista de tareas: {n} de {n2} elementos completados" },
   { en: "{n}/{n2} complete", text: "{n}/{n2} completado|{n}/{n2} completados" },
   { en: "{n}/{n2} steps done", text: "{n}/{n2} paso hecho|{n}/{n2} pasos hechos" },
-  { en: "Retry failed turn from {label}", text: "Reintentar el turno fallido de {label}" },
+  { en: "Retry failed turn from {label}", text: "Reintentar turno fallido de {label}" },
   { en: "Scheduled for {label}", text: "Programado para {label}" },
   { en: "Scheduled for Tomorrow {name}", text: "Programado para mañana, {name}" },
   { en: "Held by {name} · {message}", text: "Retenido por {name} · {message}" },

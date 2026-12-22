@@ -437,7 +437,7 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | Список дел: выполнено `{n}` из `{n2}` |
 | `{n}`/`{n2}` complete | Выполнено: `{n}`/`{n2}` |
 | `{n}`/`{n2}` steps done | Выполнено шагов: `{n}`/`{n2}` |
-| Retry failed turn from {label} | Повторить неудавшийся ход ({label}) |
+| Retry failed turn from {label} | Повторить сбойный ход ({label}) |
 | Scheduled for {label} | Запланировано на {label} |
 | Scheduled for Tomorrow `{name}` | Запланировано на завтра, `{name}` |
 | Held by `{name}` · {message} | Удерживает `{name}` · {message} |

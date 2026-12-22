@@ -28,8 +28,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   · a newer message was sent after it" (ru, de, pt-BR, uk: «Не
   отправлено · уже отправлено новое сообщение»), "Turn didn't start ·
   sends on the next turn" and "Sending after bb restarts to update" (de,
-  es, ja, pt-BR, ru, uk), "Held by <plugin> · <reason>" (de, ko) and a
-  retry's cell "Retry failed turn from <time>" (de, pt-BR).
+  es, ja, pt-BR, ru, uk), "Sending when the thread stops" (de, ru,
+  pt-BR), "Held by <plugin> · <reason>" (de, ko) and a retry's cell
+  "Retry failed turn from <time>" (de, es, pt-BR, ru).
 - A `{name}` or `{label}` right before a `{message}` must split from it
   one way only. Where bb's words between the two stand in the name or in
   the message too, the label stays as bb wrote it: "Held by Loop · ssh

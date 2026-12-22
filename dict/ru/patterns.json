@@ -442,7 +442,7 @@
   { "en": "To-do list: {n} of {n2} item complete|To-do list: {n} of {n2} items complete", "ru": "Список дел: выполнено {n} из {n2}" },
   { "en": "{n}/{n2} complete", "ru": "Выполнено: {n}/{n2}" },
   { "en": "{n}/{n2} steps done", "ru": "Выполнено шагов: {n}/{n2}" },
-  { "en": "Retry failed turn from {label}", "ru": "Повторить неудавшийся ход ({label})" },
+  { "en": "Retry failed turn from {label}", "ru": "Повторить сбойный ход ({label})" },
   { "en": "Scheduled for {label}", "ru": "Запланировано на {label}" },
   { "en": "Scheduled for Tomorrow {name}", "ru": "Запланировано на завтра, {name}" },
   { "en": "Held by {name} · {message}", "ru": "Удерживает {name} · {message}" },
