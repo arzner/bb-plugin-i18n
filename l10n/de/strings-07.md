@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch oder Ukrainisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch oder Spanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch oder brasilianischem Portugiesisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch, brasilianischem Portugiesisch oder Koreanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch, brasilianischem Portugiesisch, Koreanisch oder traditionellem Chinesisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use branch name | Branch-Namen verwenden |  | `src/bb-0.50-14.json` |
-| Use Command, Control, or Alt with a key, or a function key | Verwende Command, Control oder Alt mit einer Taste oder eine Funktionstaste |  | `src/bb-0.50-04.json` |
-| Use Command, Control, or Alt with a key. | Verwende Command, Control oder Alt mit einer Taste. | SettingsView (text) | `src/bb-0.50-21.json` |
 | Use Enter to steer the current run and Command+Enter to queue a follow-up. | Mit Enter lenkst du den aktuellen Lauf, mit Command+Enter reihst du eine Nachfrage ein. |  | `src/bb-0.50-14.json` |
 | Use Escape to close the command palette. | Mit Escape schließt du die Befehlspalette. | PaletteInputBand (description) | `src/bb-0.50-04.json` |
 | Use Escape to return to commands. | Mit Escape kehrst du zu den Befehlen zurück. | ThreadSearchPaletteMode (text) | `src/bb-0.50-24.json` |
@@ -272,7 +264,6 @@
 | Write something … | Schreib etwas … | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.50-28.json` |
 | Write to | Schreiben nach |  | `src/bb-0.50-15.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Schreibt den Bereich mit einem Manifest .bb-docs-state.json in einen lokalen Ordner. Bearbeite die Dateien mit normalen Tools, dann führe bb docs status und bb docs push aus. | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | Dokumente für Agents schreiben. Verwende das beim Erstellen oder Bearbeiten von Skills oder beim Ändern von AGENTS.md oder CLAUDE.md. |  | `src/bb-0.50-15.json` |
 | Writing file | Schreibt Datei | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Writing files | Schreibt Dateien | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
 | Writing plan | Schreibt Plan | plugin provider-codex (pending) | `src/bb-0.50-36.json` |

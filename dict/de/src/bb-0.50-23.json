@@ -197,7 +197,7 @@
  },
  {
   "en": "Not sent · a newer message was sent after it",
-  "de": "Nicht gesendet · danach wurde eine neuere Nachricht gesendet"
+  "de": "Nicht gesendet · eine neuere Nachricht wurde gesendet"
  },
  {
   "en": "Open Mermaid diagram",
@@ -413,11 +413,11 @@
  },
  {
   "en": "Sending after bb restarts to update",
-  "de": "Wird gesendet, nachdem bb für das Update neu gestartet ist"
+  "de": "Wird nach dem bb-Update gesendet"
  },
  {
   "en": "Sending when the thread stops",
-  "de": "Wird gesendet, wenn der Thread stoppt"
+  "de": "Sendet, wenn der Thread stoppt"
  },
  {
   "en": "Sent",
@@ -581,7 +581,7 @@
  },
  {
   "en": "Turn didn't start · sends on the next turn",
-  "de": "Runde nicht gestartet · wird in der nächsten Runde gesendet"
+  "de": "Nicht gestartet · in der nächsten Runde"
  },
  {
   "en": "Type a message before submitting it.",

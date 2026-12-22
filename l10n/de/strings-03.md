@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to load suggestions | Vorschläge konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
-| Failed to load Tailscale status: | Tailscale-Status konnte nicht geladen werden: | plugin tailscale (text) | `src/bb-0.51.json` |
 | Failed to load terminals. | Terminals konnten nicht geladen werden. | ThreadTerminalPanel (text) | `src/bb-0.50-24.json` |
 | Failed to load the board: | Board konnte nicht geladen werden: | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Failed to load this file's diff. | Der Diff dieser Datei konnte nicht geladen werden. | plugin git (text) | `src/bb-0.50-30.json` |
@@ -373,7 +371,6 @@
 | Grant Claude agent access to your Design projects | Dem Claude-Agent Zugriff auf deine Design-Projekte geben |  | `src/bb-0.50-09.json` |
 | Gray | Grau | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Green | Grün | SettingsView, plugin tasks (green, label) | `src/bb-0.50-21.json` |
-| Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | Den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder Idee ausfragen. Verwende das, wenn der Nutzer sein Denken auf die Probe stellen will oder eine der „grill“-Auslöserphrasen verwendet. |  | `src/bb-0.50-09.json` |
 | grok usage printed an unexpected answer. | grok usage hat eine unerwartete Antwort ausgegeben. | plugin provider-acp (message) | `src/bb-0.51.json` |
 | Group tab here | Tab hier gruppieren | ThreadSecondaryPanel (label) | `src/bb-0.50-24.json` |
 | Groups | Gruppen | plugin thread-list (aria-label, text) | `src/bb-0.50-35.json` |
@@ -624,7 +621,6 @@
 | Invalid source. Check the marketplace listing. | Ungültige Quelle. Prüfe den Eintrag im Marktplatz. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Invalid task link. Expected a task key like TSK-4. | Ungültiger Aufgabenlink. Erwartet wird ein Aufgabenschlüssel wie TSK-4. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Invalid voice recording | Ungültige Sprachaufnahme | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. | Eine Frage anhand vertrauenswürdiger Primärquellen untersuchen und die Ergebnisse als Markdown-Datei im Repo festhalten. Verwende das, wenn der Nutzer ein Thema recherchiert, Fakten zu Doku oder API gesammelt oder Lesearbeit an einen Hintergrund-Agent delegiert haben möchte. |  | `src/bb-0.50-09.json` |
 | is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages | als Projektvariable gesetzt ist, behalten ACP-Agents Freigaben für Dateischreibvorgänge in der Zeile des Tool-Aufrufs und nehmen Nachrichten an |  | `src/bb-0.50-09.json` |
 | Is the sidebar visible | Ist die Seitenleiste sichtbar |  | `src/bb-0.50-09.json` |
 | Issue created | Issue erstellt | plugin github (text) | `src/bb-0.50-31.json` |
@@ -1009,5 +1005,9 @@
 | MCP server · tool call approval | MCP-Server · Freigabe eines Tool-Aufrufs | plugin provider-codex (detail) | `src/bb-0.50-32.json` |
 | MCP server, bb CLI install, and Settings search | MCP-Server, Installation der bb CLI und Suche in den Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 | MCP tools | MCP-Tools |  | `src/claude-code-context.json` |
+| Med | Mittel | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
+| Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
+| Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
+| Memory \& Context | Erinnerungen \& Kontext | marketplace (displayName) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

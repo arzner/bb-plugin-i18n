@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6219 |
+| translated | 6210 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse |
-| [2](strings-02.md) | Collapse all files | Failed to remove folder. |
-| [3](strings-03.md) | Failed to remove project. | Metered fallback, never routes first |
-| [4](strings-04.md) | Method not allowed. | Provider usage refresh failed |
-| [5](strings-05.md) | Provider, model and reasoning | Signed in again to |
-| [6](strings-06.md) | Signed in with a subscription | Voice input needs an HTTPS connection to… |
-| [7](strings-07.md) | Voice preferences | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse background activity |
+| [2](strings-02.md) | Collapse background agents | Failed to remove section. |
+| [3](strings-03.md) | Failed to remove source. | Microphone disconnected during recording… |
+| [4](strings-04.md) | Microphone disconnected. Switching to an… | Provider-independent durable memory for… |
+| [5](strings-05.md) | Providers | Signed in · a tool needs more access |
+| [6](strings-06.md) | Signed in · renews by itself | Waiting |
+| [7](strings-07.md) | Waiting for | 🧠 Extended |
 
 ## Templates
 

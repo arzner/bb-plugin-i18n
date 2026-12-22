@@ -170,7 +170,7 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Sending tomorrow at 17:30": "Отправится завтра в 17:30",
     "Question 2 answer": "Ответ на вопрос 2",
     "Collapse machine cleanup failed": "Свернуть: не удалось очистить машину",
-    "Retry failed turn from Dec 5 5:30 PM": "Повторить неудавшийся ход (Dec 5 5:30 PM)",
+    "Retry failed turn from Dec 5 5:30 PM": "Повторить сбойный ход (Dec 5 5:30 PM)",
   },
   de: {
     "Delete queued message 2": "Nachricht 2 aus der Warteschlange löschen",

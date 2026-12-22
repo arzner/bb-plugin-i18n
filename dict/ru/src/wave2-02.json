@@ -565,11 +565,6 @@
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
-  "en": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.",
-  "ru": "Строй и уточняй доменную модель проекта. Используй при обсуждении терминологии кодовой базы, написании или правке CONTEXT.md, а также фиксации или правке ADR.",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "By:",
   "ru": "Автор:",
   "context": "видно в интерфейсе (собрано копилкой)"

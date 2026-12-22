@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Project settings | Projekteinstellungen | index, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst |  | `src/bb-0.50-11.json` |
-| Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
-| Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
-| Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Project: Agent chooses | Projekt: Agent entscheidet |  | `core.json` |
 | Project: All projects | Projekt: Alle Projekte |  | `core.json` |
 | Project: Loading projects… | Projekt: Projekte werden geladen… |  | `core.json` |
@@ -833,9 +828,9 @@
 | Send to main thread | An den Haupt-Thread senden | plugin side-chat (label, title) | `src/bb-0.50-32.json` |
 | Send voice input | Spracheingabe senden | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Sender thread unavailable | Absender-Thread nicht verfügbar | index (text) | `src/bb-0.50-04.json` |
-| Sending after bb restarts to update | Wird gesendet, nachdem bb für das Update neu gestartet ist | thread-detail (text) | `src/bb-0.50-23.json` |
+| Sending after bb restarts to update | Wird nach dem bb-Update gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
 | Sending response… | Antwort wird gesendet… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-32.json` |
-| Sending when the thread stops | Wird gesendet, wenn der Thread stoppt | thread-detail (text) | `src/bb-0.50-23.json` |
+| Sending when the thread stops | Sendet, wenn der Thread stoppt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Sending… | Wird gesendet… | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
 | Sends | Sendet | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50-19.json` |
 | Sent | Gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -1007,5 +1002,10 @@
 | Show the chat count next to a project | Anzahl der Chats neben einem Projekt anzeigen |  | `src/bb-0.50-13.json` |
 | Show the git branch in a row | Git-Branch in einer Zeile anzeigen |  | `src/bb-0.50-13.json` |
 | Show the latest release notes as a compact preview on the Updates page. | Die neuesten Release Notes als kompakte Vorschau auf der Seite „Updates“ anzeigen. |  | `src/bb-0.50-13.json` |
+| Show the next question without submitting. | Die nächste Frage anzeigen, ohne zu senden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show the previous question on a card with several questions. | Die vorherige Frage einer Karte mit mehreren Fragen anzeigen. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show the pull request's status, Mark ready and merge above the composer. | Status des Pull Requests, „Als bereit markieren“ und Mergen über dem Eingabefeld anzeigen. | plugin github-pr-status (description) | `src/bb-0.50-35.json` |
+| Show the reviewer's work | Arbeit des Reviewers anzeigen |  | `src/bb-0.50-13.json` |
+| Show thread info panel | Thread-Info-Bereich anzeigen |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

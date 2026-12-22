@@ -760,7 +760,18 @@ drawer and a thread's long-press menu). Both follow the same rules:
   breadcrumb with an ellipsis by design. Nor, in any layout, are two labels
   of a plugin's details: its panel tab's title (whole in its tooltip) and
   its category link, which bb lets give way first (`UNCLIPPED_SELECTOR`,
-  #363).
+  #363). report.md gives a label's width and the width its text needs
+  ("40px, needs 80px"); one cut by its height, a line clamp, gets its
+  height and the height its text needs ("40px high, needs 60px"), since
+  its widths are the same, and both where its width cuts it too (#382).
+  bb's status in a queued message's row is measured like any label
+  (#352), though no screen of the check queues a message yet (#393): check a
+  longer translation of one by hand at 390px. A skills.sh description in the skills
+  registry is no label of bb's and has no entry (README, Known
+  limitations): one clipped there means an entry crept in. Look the
+  key up in `dict/source/bb-app.jsonl` and the templates first: drop the
+  entry only where it is none of bb's strings (a description that
+  equals one of bb's labels, or a template's text, keeps its entry).
 - **Clipped placeholders**: the same for the translated placeholder of an
   empty input or textarea, measured with its font against the room Chrome
   gives it (an input's width, a textarea's lines), counted only where the

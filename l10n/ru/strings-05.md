@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
-| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
-| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
-| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
-| Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
 | Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
 | Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
 | Plugin safe mode is off | Безопасный режим плагинов выключен | index (text) | `src/bb-0.50.json` |
@@ -984,9 +979,9 @@
 | Send to main thread | Отправить в главный тред | plugin side-chat (label, title) | `src/batch4.json` |
 | Send voice input | Отправить голосовой ввод | plugin-frontend (text) | `src/wave5.json` |
 | Sender thread unavailable | Тред отправителя недоступен | index (text) | `src/wave2-04.json` |
-| Sending after bb restarts to update | Отправится после перезапуска bb для обновления | thread-detail (text) | `src/bb-0.50.json` |
+| Sending after bb restarts to update | Отправится после обновления bb | thread-detail (text) | `src/bb-0.50.json` |
 | Sending response… | Отправка ответа… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
-| Sending when the thread stops | Отправится, когда тред остановится | thread-detail (text) | `src/bb-0.50.json` |
+| Sending when the thread stops | Отправится после остановки треда | thread-detail (text) | `src/bb-0.50.json` |
 | Sending… | Отправка… | QueuedMessagesList (text) | `src/bb-0.50.json` |
 | Sends | Отправки | QueuedMessagesList, plugin scheduled-send (text) | `src/wave5.json` |
 | Sent | Отправлено | thread-detail (text) | `src/bb-0.50.json` |
@@ -1007,5 +1002,10 @@
 | Server move cancelled | Перенос сервера отменён | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Server move stopped | Перенос сервера остановлен | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Server not reachable | Сервер недоступен | BrowserTabDeck (text) | `src/wave2-07.json` |
+| Server performance diagnostics | Диагностика производительности сервера | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
+| Server profiles | Профили на сервере |  | `src/wave2-10.json` |
+| Server Switcher | Переключатель серверов |  | `src/wave6.json` |
+| Server switcher | Переключатель серверов | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
+| Servers | Серверы | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -437,7 +437,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Retry failed turn from {label} | {label}에 실패한 턴 다시 시도 |
 | Scheduled for {label} | 예약됨: {label} |
 | Scheduled for Tomorrow `{name}` | 예약됨: 내일 `{name}` |
-| Held by `{name}` · {message} | `{name}` 플러그인이 보류함 · {message} |
+| Held by `{name}` · {message} | `{name}`에서 보류 · {message} |
 | Waiting for `{name}` to be ready | `{name}` 준비 대기 중 |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | 스레드 `{n}`개의 담당자가 변경됨 |
 | Show `{n}` more line<br>Show `{n}` more lines | `{n}`줄 더 보기 |

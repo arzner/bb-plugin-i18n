@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6179 |
+| translated | 6170 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
-| [2](strings-02.md) | Codex memory | Failed to load subagent activity. |
-| [3](strings-03.md) | Failed to load suggestions | MCP tools |
-| [4](strings-04.md) | Med | Project path must point to a project dir… |
-| [5](strings-05.md) | Project settings | Show the latest release notes as a compa… |
-| [6](strings-06.md) | Show the next question without submittin… | Use bb from your phone |
-| [7](strings-07.md) | Use bb in Russian, German, Simplified Ch… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex Parent |
+| [2](strings-02.md) | Codex provider | Failed to load Tailscale status: |
+| [3](strings-03.md) | Failed to load terminals. | Memory \& Context |
+| [4](strings-04.md) | Memory (MiB) | Project worktree counts on this machine |
+| [5](strings-05.md) | Project: Agent chooses | Show thread info panel |
+| [6](strings-06.md) | Show unhandled provider events | Use Command, Control, or Alt with a key. |
+| [7](strings-07.md) | Use Enter to steer the current run and C… | 🧠 Extended |
 
 ## Templates
 
@@ -436,10 +436,10 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **1:** To-do-Liste: `{n}` von `{n2}` Punkt erledigt<br>**0, 2, 3:** To-do-Liste: `{n}` von `{n2}` Punkten erledigt |
 | `{n}`/`{n2}` complete | `{n}`/`{n2}` erledigt |
 | `{n}`/`{n2}` steps done | **1:** `{n}`/`{n2}` Schritt erledigt<br>**0, 2, 3:** `{n}`/`{n2}` Schritte erledigt |
-| Retry failed turn from {label} | Fehlgeschlagene Runde von {label} wiederholen |
+| Retry failed turn from {label} | Runde von {label} wiederholen |
 | Scheduled for {label} | Geplant für {label} |
 | Scheduled for Tomorrow `{name}` | Geplant für morgen, `{name}` |
-| Held by `{name}` · {message} | Von `{name}` zurückgehalten · {message} |
+| Held by `{name}` · {message} | `{name}` hält zurück · {message} |
 | Waiting for `{name}` to be ready | Warte, bis `{name}` bereit ist |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | **1:** Zuständigkeit für `{n}` Thread geändert<br>**0, 2, 3:** Zuständigkeit für `{n}` Threads geändert |
 | Show `{n}` more line<br>Show `{n}` more lines | **1:** `{n}` weitere Zeile anzeigen<br>**0, 2, 3:** `{n}` weitere Zeilen anzeigen |

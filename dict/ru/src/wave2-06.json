@@ -275,11 +275,6 @@
   "context": "components/promptbox/banner/ThreadPromptContextBanner.stories.tsx"
  },
  {
-  "en": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
-  "ru": "Планируй большой объём работы (больше, чем вмещает одна сессия агента) как общую карту тикетов с решениями в своём трекере задач и закрывай их по одному, пока путь к цели не станет ясен.",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Please try again.",
   "ru": "Попробуй ещё раз.",
   "context": "lib/thread-tabs-sync.ts"

@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Signed in with a subscription | 已通过订阅登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 已通过订阅登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in with an API key | 已通过 API 密钥登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with an API key, but this provider offers no models for that kind of sign-in | 已通过 API 密钥登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in · a tool needs more access | 已登录 · 某个工具需要更多权限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | 已登录 · 自动续期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in, but this provider offers no models for that kind of sign-in | 已登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | 已登录，正在启动远程访问… | plugin connect (text) | `src/bb-0.51-04.json` |
@@ -265,7 +260,6 @@
 | Tasks Pro | *same as English* |  | `src/bb-0.51-04.json` |
 | Tasks Pro panel options | Tasks Pro 面板选项 |  | `src/bb-0.51-04.json` |
 | Teach bb to … | 教 bb … |  | `src/bb-0.51-04.json` |
-| Teach the user a new skill or concept, within this workspace. | 在此工作区内教用户一项新技能或新概念。 |  | `src/bb-0.51-04.json` |
 | Teal | 青色 | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-13.json` |
 | Team | 团队 |  | `src/bb-0.51-04.json` |
 | Technical details | 技术详情 | ToolsView (summary) | `src/bb-0.51-14.json` |
@@ -726,7 +720,6 @@
 | Try again | 重试 | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/bb-0.51-05.json` |
 | Try again. | 请重试。 | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-13.json` |
 | Try reloading it. | 请尝试重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | 把一个你无法完全回答的决策变成一份问卷，交给别人填写。 |  | `src/bb-0.51-05.json` |
 | Turn bb into … | 把 bb 变成 … |  | `src/bb-0.51-05.json` |
 | Turn didn't start · sends on the next turn | 轮次未开始 · 将在下一轮发送 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Turn failed | 轮次失败 | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -740,7 +733,6 @@
 | Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在通过本地网络路由、Tailscale 或代理向其他设备开放 bb 之前，请先开启“要求登录”。这台电脑永远无需登录。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | 将当前对话整理成规格说明并发布到项目的问题跟踪器：不做访谈，只综合你们已讨论的内容。 |  | `src/bb-0.51-05.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 如果你的智能体 CLI 在 bb 之外更新，请关闭此项。此页面仍会列出它们的更新。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 关闭后，所有新轮次（包括来自排队消息和自动化的轮次）都使用默认服务等级。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Turning off keeps this bb signed in to your bb account. | 关闭后，此 bb 仍保持登录你的 bb 账号。 | plugin connect (note) | `src/bb-0.51-05.json` |
@@ -1008,5 +1000,13 @@
 | Voice input failed | 语音输入失败 | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-08.json` |
 | Voice input is not supported in this browser | 此浏览器不支持语音输入 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Voice input needs an HTTPS connection to this server | 语音输入需要与此服务器建立 HTTPS 连接 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Voice preferences | 语音偏好设置 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Voice recording failed | 语音录制失败 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Voice transcription returned an empty result. | 语音转写返回了空结果。 |  | `src/bb-0.51-05.json` |
+| Voice transcription was cancelled | 语音转写已取消 |  | `src/bb-0.51-05.json` |
+| Wait a moment, then reload the plugin. | 请稍候，然后重新加载插件。 |  | `src/bb-0.51-05.json` |
+| Wait, then reload. | 请稍候，然后重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | 已等待智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Waiting | 等待中 | ServerMoveOverlayController (label) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

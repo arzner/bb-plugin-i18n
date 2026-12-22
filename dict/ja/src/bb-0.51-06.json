@@ -749,7 +749,7 @@
  },
  {
   "en": "Turn didn't start · sends on the next turn",
-  "ja": "ターンが開始されませんでした · 次のターンで送信します"
+  "ja": "ターン未開始 · 次のターンで送信"
  },
  {
   "en": "Turn off",

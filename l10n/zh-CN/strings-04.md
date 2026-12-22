@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Method not allowed. | 不允许的方法。 | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.51-09.json` |
-| Microphone | 麦克风 | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.51-07.json` |
-| Microphone devices unavailable | 麦克风设备不可用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone disconnected during recording. Choose another microphone. | 录音期间麦克风断开连接。请选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone disconnected. Switching to an available microphone… | 麦克风已断开，正在切换到可用的麦克风… | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone is already in use | 麦克风已被占用 |  | `src/bb-0.51-03.json` |
 | Microphone is not providing audio. Check your microphone or choose another. | 麦克风没有输出声音。请检查麦克风或选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
@@ -789,7 +785,6 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | 已置顶的对话永远不会被归档、移入冷存储或删除。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 置顶对话、自定义分区、项目、机器和嵌套对话。 | plugin thread-list (description) | `src/bb-0.51-11.json` |
 | Plan | 计划 | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-08.json` |
-| Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. | 将一大块工作（超出单个智能体会话的容量）规划为问题跟踪器上共享的决策工单地图，逐个解决，直到通往目标的道路清晰。 |  | `src/bb-0.51-03.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | 在 BB 中规划和跟踪工作，将任务委派给智能体，并保持任务上下文与执行对话关联。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-07.json` |
 | Plan Mode | 计划模式 | thread-and-compose (label) | `src/bb-0.51-08.json` |
 | Plan mode active | 计划模式已启用 | plugin-frontend (plan-mode) | `src/bb-0.51-08.json` |
@@ -1013,5 +1008,10 @@
 | Provider usage (Pro) settings | 提供商用量（Pro）设置 |  | `src/bb-0.51-03.json` |
 | Provider usage could not be loaded. | 无法加载提供商用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Provider usage refresh failed | 刷新提供商用量失败 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Provider, model and reasoning | 提供商、模型和推理 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Provider, model and reasoning (Ctrl + Shift + M) | 提供商、模型和推理（Ctrl + Shift + M） |  | `src/bb-0.51-03.json` |
+| Provider, model and reasoning (⇧ ⌘ M) | 提供商、模型和推理（⇧ ⌘ M） |  | `src/bb-0.51-03.json` |
+| Provider, model, and reasoning | 提供商、模型和推理 | plugin tasks (label) | `src/bb-0.51-11.json` |
+| Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | 与提供商无关的智能体持久记忆。使用此插件时，建议停用提供商自带的记忆功能。 | marketplace, plugin memory (description, manifest.description) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

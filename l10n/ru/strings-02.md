@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Close pane | Закрыть область | thread-detail, workspace-route (aria-label) | `core.json` |
-| Close panel tab | Закрыть вкладку панели | app-command-metadata (text) | `src/wave2-02.json` |
 | Close popup | Закрыть всплывающее окно | plugin-frontend (text) | `src/bb-0.50.json` |
 | Close search | Закрыть поиск | ThreadInfoEntries, plugin docs (aria-label) | `src/batch1.json` |
 | Close suggestions | Закрыть подсказки | plugin composer (aria-label) | `src/wave6.json` |
@@ -1015,5 +1013,7 @@
 | Failed to clean up plugin cache | Не удалось очистить кеш плагинов | index (text) | `src/bb-0.50.json` |
 | Failed to clear Goal. | Не удалось очистить цель. | plugin provider-codex (failureMessage) | `src/wave2-08.json` |
 | Failed to close terminal. | Не удалось закрыть терминал. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to connect to bb on this device | Не удалось подключиться к bb на этом устройстве | SettingsView (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to copy | Не удалось скопировать | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/wave2-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

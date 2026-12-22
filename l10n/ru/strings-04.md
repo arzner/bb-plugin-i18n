@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
-| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Сохранение машины прерывает этот ход. Его результат не считается успешным. Продолжи в новом ходе, когда машина возобновит работу. |  | `src/bb-0.52-notices.json` |
-| Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
 | Machine removed | Машина удалена | plugin-frontend, plugin git (removed, text) | `src/bb-0.50.json` |
 | Machine setup cancelled | Настройка машины отменена | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
@@ -535,7 +531,7 @@
 | Not reviewed | Не проверено |  | `core.json` |
 | not running | не запущен | ToolsView (text) | `src/batch4.json` |
 | Not scheduled | Не запланировано | plugin automations (text) | `src/bb-0.50-plugins.json` |
-| Not sent · a newer message was sent after it | Не отправлено · после него было отправлено более новое сообщение | thread-detail (text) | `src/bb-0.50.json` |
+| Not sent · a newer message was sent after it | Не отправлено · уже отправлено новое сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Not set up | Не настроено | plugin tailscale (title) | `src/bb-0.51.json` |
 | Not set up for this project | Не настроено для этого проекта | root-compose (text) | `src/batch3.json` |
 | Not set up on any machine | Не настроен ни на одной машине | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
@@ -977,7 +973,6 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | Закреплённые треды никогда не архивируются, не переносятся в холодное хранилище и не удаляются. | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закреплённые треды, свои разделы, проекты, машины и вложенные треды. | plugin thread-list (description) | `src/bb-0.50-plugins.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `core.json` |
-| Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. | Планируй большой объём работы (больше, чем вмещает одна сессия агента) как общую карту тикетов с решениями в своём трекере задач и закрывай их по одному, пока путь к цели не станет ясен. |  | `src/wave2-06.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Планирует и отслеживает работу в BB, раздаёт задачи агентам и держит контекст задачи связанным с рабочими тредами. | marketplace, plugin tasks (description, manifest.description) | `core.json` |
 | Plan Mode | Режим плана | thread-and-compose (label) | `src/bb-0.50.json` |
 | Plan mode active | Режим плана включён | plugin-frontend (plan-mode) | `src/bb-0.50.json` |
@@ -1015,5 +1010,10 @@
 | Plugin marketplaces settings | Настройки маркетплейсов плагинов |  | `src/wave6.json` |
 | Plugin name | Название плагина |  | `src/batch2.json` |
 | Plugin not found | Плагин не найден |  | `src/wave2-10.json` |
+| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
+| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
+| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
+| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
+| Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

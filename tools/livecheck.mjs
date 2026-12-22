@@ -170,7 +170,7 @@ import {
   slug,
   pageInputs,
 } from "./livecheck-screens.mjs";
-import { engineSource } from "./livecheck-engine.mjs";
+import { engineSource, queuedSource } from "./livecheck-engine.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -197,6 +197,7 @@ let { base } = target;
 
 const {
   ATTRIBUTE_PROTECTED_SELECTOR,
+  PROTECTED_BESIDES_QUEUED_ROW,
   PROTECTED_SELECTOR,
   TRAILING_PUNCTUATION,
   TRANSLATE_NO,
@@ -210,6 +211,9 @@ const {
 // and the engine itself, for the page: it reads bb's English of one.
 const { workSummaryRules } = await import(pathToFileURL(join(root, "src", "patterns.ts")).href);
 const engine = engineSource(root);
+// Where the plugin leaves a text as written, as it reads it: bb's status in
+// a queued message's protected row is translated (#352).
+const protection = { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } };
 
 const locales = selectLocales(values.locale, registryLocales());
 
@@ -232,6 +236,7 @@ for (const code of locales) {
     rules: workSummaryRules(code),
     locale: code,
     engine,
+    protection,
   });
 }
 
@@ -914,8 +919,9 @@ async function settle(page) {
  * labels, and the CI gate does not count them yet.
  */
 function scan(page, unclipped = null, scope = null) {
-  return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped, scope, fields, hintProtected]) => {
-    // What the check does not score: the plugin's protected subtrees, the
+  return page.evaluate(([userContentSelector, translateNo, translateYes, unclipped, scope, fields, hintProtected]) => {
+    // What the check does not score: the plugin's protected subtrees (bb's
+    // status in a queued message's row is not one, #352), the
     // names a person gave (a thread's title: the check's own threads are
     // titled in English), and where the nearest valid `translate` attribute
     // says "no", as the translator reads it (a `translate="yes"` inside is
@@ -947,7 +953,7 @@ function scan(page, unclipped = null, scope = null) {
     // (livecheck-dialogs.mjs markAgentText): its words, in whatever
     // language it likes, are no label of bb's.
     const unscored = (element) =>
-      element.closest(protectedSelector) !== null ||
+      window.__i18nProtected(element) ||
       element.closest(userContentSelector) !== null ||
       translationOff(element);
     const agent = window.__livecheckAgentText;
@@ -972,16 +978,16 @@ function scan(page, unclipped = null, scope = null) {
         if (window.__i18nEnglish(text)) left.push(text);
       }
     }
-    const clippedBox = (element, style) =>
-      window.__i18nClipped({
-        clientWidth: element.clientWidth,
-        scrollWidth: element.scrollWidth,
-        clientHeight: element.clientHeight,
-        scrollHeight: element.scrollHeight,
-        overflowX: style.overflowX,
-        textOverflow: style.textOverflow,
-        overflowY: style.overflowY,
-      });
+    const clipBox = (element, style) => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+      clientHeight: element.clientHeight,
+      scrollHeight: element.scrollHeight,
+      overflowX: style.overflowX,
+      textOverflow: style.textOverflow,
+      overflowY: style.overflowY,
+    });
+    const clippedBox = (element, style) => window.__i18nClipped(clipBox(element, style));
     const originalOf = (textNode) => {
       const record = window.__i18nOriginals.get(textNode);
       return record && record.written === textNode.data ? record.original : undefined;
@@ -1018,10 +1024,10 @@ function scan(page, unclipped = null, scope = null) {
         .trim();
       if (!own || nodes.every((child) => originalOf(child) === undefined)) continue;
       const style = getComputedStyle(element);
-      if (!clippedBox(element, style)) continue;
-      const width = element.clientWidth;
-      const needed = element.scrollWidth;
-      if (englishFits(element, style)) clipped.push({ text: own, width, needed });
+      const box = clipBox(element, style);
+      if (!window.__i18nClipped(box)) continue;
+      // Its size with the translation, before the English is swapped in.
+      if (englishFits(element, style)) clipped.push({ text: own, ...window.__i18nClipSize(box) });
     }
     // The placeholders the plugin translated, of the fields that show them
     // (empty and rendered), cut where the English was not (#336).
@@ -1094,7 +1100,6 @@ function scan(page, unclipped = null, scope = null) {
     }
     return { left, translated, clipped, placeholders };
   }, [
-    PROTECTED_SELECTOR,
     USER_CONTENT_SELECTOR,
     TRANSLATE_NO.source,
     TRANSLATE_YES.source,

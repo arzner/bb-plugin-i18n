@@ -316,10 +316,6 @@
   "de": "Den Sentry-Anstieg beim Checkout sichten."
  },
  {
-  "en": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
-  "de": "Mach aus einer Entscheidung, die du nicht ganz beantworten kannst, einen Fragebogen, den jemand anderes ausfüllt."
- },
- {
   "en": "Turn bb into …",
   "de": "Mach aus bb …"
  },
@@ -330,10 +326,6 @@
  {
   "en": "Turn is not steerable",
   "de": "Die Runde lässt sich nicht lenken"
- },
- {
-  "en": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
-  "de": "Die aktuelle Unterhaltung in eine Spezifikation verwandeln und im Issue-Tracker des Projekts veröffentlichen: kein Interview, nur eine Zusammenfassung dessen, was schon besprochen wurde."
  },
  {
   "en": "Two more inputs could reuse this. Noted it on LIN-482.",

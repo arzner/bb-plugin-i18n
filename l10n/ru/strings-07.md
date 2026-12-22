@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Type a message before submitting it. | Введи сообщение перед отправкой. | thread-detail (text) | `src/bb-0.50.json` |
-| Type a message first, then choose Send later. | Сначала введи сообщение, затем выбери «Отправить позже». | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |
-| Type a message first, then save it as a draft. | Сначала введи сообщение, затем сохрани его как черновик. | plugin drafts (description) | `src/bb-0.50-plugins.json` |
-| Type a message first. | Сначала введи сообщение. | plugin-frontend, root-compose (text) | `src/bb-0.50.json` |
-| Type at least 2 characters | Введи хотя бы 2 символа | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Type to search files. | Введи текст для поиска файлов. | NewTabPage (text) | `src/wave2-11.json` |
-| Type to search mentions | Введи текст для поиска упоминаний | plugin composer (text) | `src/batch4.json` |
-| Type to search threads. | Введи текст для поиска тредов. |  | `src/wave2-11.json` |
 | Type your own answer… | Введи свой ответ… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/batch4.json` |
 | typeof window === "undefined" ? null : window.localStorage.getItem(storageKey), ); const \[state, setState\] = useState | *same as English* |  | `src/wave2-12.json` |
 | Ultra | Ультра | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/wave6.json` |
@@ -500,7 +492,6 @@
 | Write something … | Напиши что-нибудь… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
 | Write to | Записывать в |  | `src/wave2-11.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Записывает область в локальную папку с манифестом .bb-docs-state.json. Измени файлы обычными инструментами, затем выполни bb docs status и bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | Написание документации для агентов. Используй при создании или редактировании навыков, а также при изменении AGENTS.md или CLAUDE.md. |  | `src/wave2-07.json` |
 | Writing file | Записывает файл | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Writing files | Записывает файлы | plugin provider-acp (pending) | `src/bb-0.50-plugins.json` |
 | Writing plan | Пишет план | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6285 |
+| translated | 6276 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close other tabs |
-| [2](strings-02.md) | Close pane | Failed to close terminal. |
-| [3](strings-03.md) | Failed to connect to bb on this device | Machine name |
-| [4](strings-04.md) | Machine name or id (defaults to the serv… | Plugin not found |
-| [5](strings-05.md) | Plugin not found. | Server not reachable |
-| [6](strings-06.md) | Server performance diagnostics | Type |
-| [7](strings-07.md) | Type a message before submitting it. | 🧠 Extended |
+| [1](strings-01.md) | % left | Close panel tab |
+| [2](strings-02.md) | Close popup | Failed to copy |
+| [3](strings-03.md) | Failed to copy branch name | Machine removal in progress |
+| [4](strings-04.md) | Machine removed | Plugin removed from bb |
+| [5](strings-05.md) | Plugin returned an unexpected createSide… | Servers |
+| [6](strings-06.md) | Service | Type to search threads. |
+| [7](strings-07.md) | Type your own answer… | 🧠 Extended |
 
 ## Templates
 
@@ -437,7 +437,7 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | Список дел: выполнено `{n}` из `{n2}` |
 | `{n}`/`{n2}` complete | Выполнено: `{n}`/`{n2}` |
 | `{n}`/`{n2}` steps done | Выполнено шагов: `{n}`/`{n2}` |
-| Retry failed turn from {label} | Повторить неудавшийся ход ({label}) |
+| Retry failed turn from {label} | Повторить сбойный ход ({label}) |
 | Scheduled for {label} | Запланировано на {label} |
 | Scheduled for Tomorrow `{name}` | Запланировано на завтра, `{name}` |
 | Held by `{name}` · {message} | Удерживает `{name}` · {message} |

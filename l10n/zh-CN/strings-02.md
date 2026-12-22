@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Collapse all files | 折叠所有文件 | plugin git (text) | `src/bb-0.51-01.json` |
-| Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
 | Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
 | Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
 | Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
@@ -1011,5 +1009,7 @@
 | Failed to regenerate title. | 无法重新生成标题。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to reload plugin | 无法重新加载插件 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Failed to remove folder. | 无法移除文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to remove project. | 无法移除项目。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to remove section. | 删除分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

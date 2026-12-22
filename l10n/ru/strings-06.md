@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Server performance diagnostics | Диагностика производительности сервера | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
-| Server profiles | Профили на сервере |  | `src/wave2-10.json` |
-| Server Switcher | Переключатель серверов |  | `src/wave6.json` |
-| Server switcher | Переключатель серверов | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
-| Servers | Серверы | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/wave5.json` |
 | Service | Служба | ToolsView (text) | `src/batch4.json` |
 | Service URL | Адрес сервиса |  | `src/pi-gateways.json` |
 | Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
@@ -514,7 +509,6 @@
 | Tasks Pro | Задачи Pro |  | `src/wave6.json` |
 | Tasks Pro panel options | Опции панели Задач Pro |  | `src/wave6.json` |
 | Teach bb to … | Научить bb … |  | `src/wave2-11.json` |
-| Teach the user a new skill or concept, within this workspace. | Обучи пользователя новому навыку или концепции в этом рабочем пространстве. |  | `src/wave2-07.json` |
 | Teal | Бирюзовый | SettingsView, plugin tasks (label, teal) | `core.json` |
 | Team | Команда |  | `src/wave5.json` |
 | Technical details | Технические сведения | ToolsView (summary) | `src/wave2-04.json` |
@@ -985,10 +979,9 @@
 | Try again | Попробовать снова | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/batch4.json` |
 | Try again. | Попробуй снова. | SettingsView, index (description, fallbackMessage) | `src/bb-0.50.json` |
 | Try reloading it. | Попробуй перезагрузить. | ToolsView (text) | `src/bb-0.50.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | Преврати решение, на которое не можешь ответить полностью, в опросник для заполнения другим человеком. |  | `src/wave2-07.json` |
 | Turn bb into | Преврати bb в | ToolsView (headlineLead) | `src/wave2-01.json` |
 | Turn bb into … | Преврати bb в… |  | `src/wave2-07.json` |
-| Turn didn't start · sends on the next turn | Ход не начался · отправится в следующем ходе | thread-detail (text) | `src/bb-0.50.json` |
+| Turn didn't start · sends on the next turn | Ход не начался · уйдёт со следующим | thread-detail (text) | `src/bb-0.50.json` |
 | Turn failed | Ход завершился с ошибкой | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn finished — reply needed | Ход завершён — нужен ответ |  | `core.json` |
 | Turn is not steerable | Этот ход нельзя направить |  | `src/wave2-11.json` |
@@ -1000,7 +993,6 @@
 | Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | Преобразовать текущий разговор в спецификацию и опубликовать её в трекере задач проекта: без интервью, только обобщение уже обсуждённого. |  | `src/wave2-04.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
 | Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
@@ -1008,5 +1000,13 @@
 | turns merged PRs into concise customer-facing release notes with links and risk notes | превращает влитые PR в краткие примечания к релизу для пользователей со ссылками и описанием рисков | plugin skills (description) | `src/batch4.json` |
 | Two more inputs could reuse this. Noted it on LIN-482. | Ещё два поля ввода могли бы использовать это повторно. Отмечено в LIN-482. |  | `src/wave2-07.json` |
 | Type | Тип | MachineSettingsView, plugin skills (aria-label, label) | `src/batch2.json` |
+| Type a message before submitting it. | Введи сообщение перед отправкой. | thread-detail (text) | `src/bb-0.50.json` |
+| Type a message first, then choose Send later. | Сначала введи сообщение, затем выбери «Отправить позже». | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |
+| Type a message first, then save it as a draft. | Сначала введи сообщение, затем сохрани его как черновик. | plugin drafts (description) | `src/bb-0.50-plugins.json` |
+| Type a message first. | Сначала введи сообщение. | plugin-frontend, root-compose (text) | `src/bb-0.50.json` |
+| Type at least 2 characters | Введи хотя бы 2 символа | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
+| Type to search files. | Введи текст для поиска файлов. | NewTabPage (text) | `src/wave2-11.json` |
+| Type to search mentions | Введи текст для поиска упоминаний | plugin composer (text) | `src/batch4.json` |
+| Type to search threads. | Введи текст для поиска тредов. |  | `src/wave2-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

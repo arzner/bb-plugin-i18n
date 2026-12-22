@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Voice preferences | 语音偏好设置 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
-| Voice recording failed | 语音录制失败 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Voice transcription returned an empty result. | 语音转写返回了空结果。 |  | `src/bb-0.51-05.json` |
-| Voice transcription was cancelled | 语音转写已取消 |  | `src/bb-0.51-05.json` |
-| Wait a moment, then reload the plugin. | 请稍候，然后重新加载插件。 |  | `src/bb-0.51-05.json` |
-| Wait, then reload. | 请稍候，然后重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Waited for agents | 已等待智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Waiting | 等待中 | ServerMoveOverlayController (label) | `src/bb-0.51-12.json` |
 | Waiting for | 正在等待 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for a bb account sign-in | 正在等待登录 bb 账号 |  | `src/bb-0.51-05.json` |
 | Waiting for agents | 正在等待智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -185,7 +177,6 @@
 | Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Write to | 写入到 |  | `src/bb-0.51-05.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
 | Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
