@@ -1038,7 +1038,7 @@ and a row never removes them (README, "Sentences split into pieces"). An
 exception to Typography rules 1 and 3, until a native reviewer chooses
 otherwise (#102).
 
-## First-run steps, a machine's token, bb harness (#318, #320, #335)
+## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | zh-TW |
 |---|---|
@@ -1046,4 +1046,5 @@ otherwise (#102).
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | 輪替機器「studio-mac」的權杖, the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（透過 Account Pooler）: the product first, both names kept as written |
 | Google AI Ultra plan (a model provider) | Google AI Ultra 方案 |
+| &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT 訂閱）, Kimi Code（訂閱）: 訂閱 as in 已透過訂閱登入, full-width parentheses as in Claude（透過 Account Pooler）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 僅程式碼模式、程式碼模式和直接呼叫、僅直接呼叫 |

@@ -1,0 +1,42 @@
+[
+ {
+  "en": "Anthropic (Claude Pro/Max)",
+  "ru": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "GitHub Copilot",
+  "ru": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT Plus/Pro)",
+  "ru": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Kimi Code (subscription)",
+  "ru": "Kimi Code (подписка)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Meta (Muse subscription)",
+  "ru": "Meta (подписка Muse)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT subscription)",
+  "ru": "OpenAI (подписка ChatGPT)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "xAI (Grok/X subscription)",
+  "ru": "xAI (подписка Grok/X)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.",
+  "ru": "Изменяет одно из MCP-подключений bb. Выключение для этого треда (enabledForThread: false), выключение для этого проекта и выключение инструментов выполняются сразу. Всё, что даёт больше доступа (включение, повторное включение инструмента, новый адрес, новые ключи, перенос на все проекты), показывается пользователю карточкой и выполняется, только если он одобрит; результат придёт позже сообщением.",
+  "context": "plugin:mcp-gateway/server · description (the agent tool bb_mcp_update_connection, shown under Capabilities on the plugin's page, #338)"
+ }
+]

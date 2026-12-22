@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Working for you | 为你工作 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Working locally | 本地 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Working remotely | 远程 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Working tree | 工作目录 |  | `src/bb-0.51-05.json` |
+| Working with agents | 与智能体协作 |  | `src/bb-0.51-05.json` |
+| Working... | 正在工作… | thread-detail (text) | `src/bb-0.51-13.json` |
+| Works with | 兼容 |  | `src/bb-0.51-05.json` |
 | Workspace | 工作区 |  | `src/bb-0.51-07.json` |
 | Workspace and navigation | 工作区与导航 |  | `src/bb-0.51-05.json` |
 | Workspace cleaning up | 工作区正在清理 |  | `src/bb-0.51-05.json` |
@@ -58,6 +65,7 @@
 | Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
+| xAI (Grok/X subscription) | xAI（Grok/X 订阅） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | 黄色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-13.json` |
 | Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |

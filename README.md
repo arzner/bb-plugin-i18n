@@ -1071,15 +1071,22 @@ code into shared chunks (`dist/chunks/chunk-<hash>.js`); the tool reads every
 chunk that an entry (`app.js`, `server.js`, `host.js`) imports, statically or
 lazily, and files its strings under that entry (`plugin:git/app`), so a
 chunk's hash never shows up in the snapshot. Of bb's own server
-(`server/dist/start-server.js`) it reads only a machine's lifecycle
-messages, the `statusMessage` the server passes to `updateHost` or
+(`server/dist/start-server.js`) it reads a machine's lifecycle messages
+and its built-in commands (below), nothing else: the lifecycle messages
+are the `statusMessage` the server passes to `updateHost` or
 `insertHost` ("Saving the filesystem before terminating compute.", filed
 under `server`), also what a function of the server returns where its
 result is that `statusMessage` (`needsRecoveryMessage`, #268), a string
 constant its template names spelled out ("Needs recovery: {}" of
 `` `${NEEDS_RECOVERY_PREFIX} ${sentence}` ``); the interface shows them in
 the machine's status line, its notice and its entry among the issues in
-Settings (#174). The steps a
+Settings (#174). It also reads the descriptions of bb's built-in commands
+of the composer's commands menu, the `description` of an object with
+`source: "command"` and `origin: "builtin"`, the literal or a branch of it
+(`BUILT_IN_PROVIDER_COMMANDS`:
+"Start fresh context in this thread" of /clear, "Compact context" of
+/compact, filed under `server` as `description`, #326); a test fails until
+every language translates them. The steps a
 provider reports, `report.step("Snapshotting the filesystem…")`, are read
 from every bundle (`as: report.step`): a machine provider's step is a
 machine's lifecycle message, an environment provider's a step of a thread's
@@ -1126,10 +1133,21 @@ A plugin's server reaches the interface only through a few properties
 (`label`, `description`, `title`, `message`, …), and the labels of a
 settings select's options, keyed by the option's value
 (`experimental_optionLabels: { "code-only": "Code mode only" }`, recorded
-as `experimental_optionLabels`, #335). Strings over 400 characters and a provider's display
-name (`name`) are not read: such strings that reach the screen are runtime
-strings of the dictionaries (bb harness's description of idle compaction,
-its pooled model providers "Claude through Account Pooler").
+as `experimental_optionLabels`, #335). Its `name` is mostly an identifier
+or a model's name, so a model provider's display name is read in two
+shapes only (`as: name`, #338): the `name` of an object with
+`isSubscription`, a provider's sign-in with a subscription ("Kimi Code
+(subscription)": the label of a sign-in method, which bb 0.52's settings
+page does not show yet; "Google AI Ultra plan" is the provider's own name
+too), and of an entry of a list that
+names its `api` with a string and no `provider`, bb harness's pooled
+providers ("Claude through Account Pooler"; a model's definition names its
+`provider`). bb harness's other providers ("Anthropic", "OpenAI") are
+product names and are not read.
+
+A literal is read up to 600 characters (bb harness's description of idle
+compaction is 437, #338), and one with a format specifier (`%s`, `%d`, a
+`%o` not followed by a letter) is code.
 
 ### Strings seen at runtime
 

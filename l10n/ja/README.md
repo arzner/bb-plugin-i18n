@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4867 |
-| kept in English on purpose | 49 |
+| translated | 4872 |
+| kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not save the name. Try again. |
-| [2](strings-02.md) | Could not save this setting | Install them into \~/.agents/skills and \~… |
-| [3](strings-03.md) | Install this plugin, bundled with BB. | Please try opening the link again. |
-| [4](strings-04.md) | Plugin | Spend control |
-| [5](strings-05.md) | Split | ⚡ agent |
+| [1](strings-01.md) | % left | Could not revoke that device. |
+| [2](strings-02.md) | Could not save the keys. | Install Tailscale on this server's machi… |
+| [3](strings-03.md) | Install the bb app on your phone: | Plan ready for review |
+| [4](strings-04.md) | Plan review | Source unavailable. Try again. |
+| [5](strings-05.md) | Spawned agent | ⚡ agent |
 
 ## Templates
 

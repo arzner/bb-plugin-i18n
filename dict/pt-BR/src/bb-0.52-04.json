@@ -1180,10 +1180,6 @@
   "pt-BR": "Mudar status, atual: A fazer"
  },
  {
-  "en": "Compact context",
-  "pt-BR": "Compactar contexto"
- },
- {
   "en": "Configuration warning",
   "pt-BR": "Aviso de configuração"
  },
@@ -1362,10 +1358,6 @@
  {
   "en": "Queued message not found",
   "pt-BR": "Mensagem na fila não encontrada"
- },
- {
-  "en": "Start fresh context in this thread",
-  "pt-BR": "Iniciar novo contexto nesta conversa"
  },
  {
   "en": "Stopped manually",

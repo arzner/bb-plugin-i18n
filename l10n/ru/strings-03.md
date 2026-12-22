@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load terminals. | Не удалось загрузить терминалы. | ThreadTerminalPanel (text) | `src/batch3.json` |
+| Failed to load the board: | Не удалось загрузить доску: | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Failed to load this file's diff. | Не удалось загрузить дифф этого файла. | plugin git (text) | `src/wave2-08.json` |
 | Failed to load thread storage | Не удалось загрузить хранилище треда | index, plugin-frontend (fallbackMessage, text) | `src/wave2-05.json` |
 | Failed to load thread. | Не удалось загрузить тред. | thread-detail (text) | `src/wave2-08.json` |
@@ -337,6 +339,7 @@
 | GitHub | *same as English* | marketplace, plugin github (displayName, manifest.name) | `src/wave2-01.json` |
 | GitHub CLI not authenticated | GitHub CLI не авторизован | plugin github (text) | `src/bb-0.50-plugins.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI недоступен — повтор | plugin github (text) | `src/bb-0.50-plugins.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | URL или домен GitHub Enterprise (пусто для github.com) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | Задачи GitHub | plugin github (label) | `src/bb-0.50-plugins.json` |
 | GitHub PR Status | Статус PR на GitHub | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
@@ -369,7 +372,7 @@
 | Goal paused | Цель приостановлена | plugin provider-codex (paused) | `src/bb-0.50-plugins.json` |
 | Goal usage limited | Цель ограничена лимитом расхода | plugin provider-codex (usageLimited) | `src/bb-0.50-plugins.json` |
 | Good to know | Полезно знать | MachineRenameDialog (heading) | `src/bb-0.50.json` |
-| Google AI Ultra plan | Тариф Google AI Ultra |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | Тариф Google AI Ultra | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Доступ через Google Play на проверке. Пока что возвращайся сюда за обновлениями. | SettingsView (text) | `src/bb-0.50.json` |
 | Grant access… | Предоставить доступ… | SettingsView (actionLabel) | `src/bb-0.50.json` |
 | Grant Claude agent access to your Design projects | Предоставить агенту Claude доступ к твоим проектам Design |  | `src/wave5.json` |
@@ -706,6 +709,7 @@
 | key written in models.json | ключ записан в models.json |  | `src/pi-gateways.json` |
 | Keyboard | Клавиатура | index, plugin theme-preview (label) | `src/batch3.json` |
 | Keyboard shortcuts | Горячие клавиши |  | `src/batch3.json` |
+| Kimi Code (subscription) | Kimi Code (подписка) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | Срок авторизации устройства Kimi Code истёк. Начни вход заново. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | Вход в Kimi Code отклонён. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | Вид | plugin account-pool, plugin memory (text) | `src/bb-0.50-plugins.json` |
@@ -1005,9 +1009,5 @@
 | Math.abs(dx) \|\| chromeRect === null \|\| y | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Math.abs(previous - nextMargin) | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Max | Максимальное | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `core.json` |
-| Max effort plus automatic task delegation. | Максимальные усилия плюс автоматическое делегирование задач. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
-| max-h-\[240px\] | *kept in English on purpose* | thread-detail (summary) | `src/wave3.json` |
-| Maximize pane | Развернуть область | workspace-route (text) | `src/wave5.json` |
-| Maximize the focused chat pane or restore its split layout. | Развернуть активную область чата или восстановить её разделение. | app-command-metadata (text) | `src/wave2-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

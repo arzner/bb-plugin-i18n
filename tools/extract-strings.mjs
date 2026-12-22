@@ -155,10 +155,17 @@ const NON_TEXT_PROPS = new Set([
 
 /**
  * `name` is mostly an identifier, but plugin manifests and settings use it for
- * a display name. Those cases come in through the manifest reader below.
+ * a display name. Those cases come in through the manifest reader below, and
+ * a model provider's display name in a plugin's server through
+ * `isProviderName`.
  */
 
-const MAX_LENGTH = 400;
+/**
+ * The longest literal read as text. bb harness's description of idle
+ * compaction is 437 characters (bb 0.52, #338); a whole Markdown document
+ * is dropped by the paragraph rule of `looksLikeText`, not by this limit.
+ */
+export const MAX_LENGTH = 600;
 
 /** Does this literal read like something a person sees on screen? */
 export function looksLikeText(raw) {
@@ -182,8 +189,10 @@ export function looksLikeText(raw) {
   // Tailwind-like class lists: several tokens, all of them lowercase-dashed.
   if (/^[a-z0-9:/[\]!.%_-]+(?: [a-z0-9:/[\]!.%_-]+)+$/.test(text) && /-/.test(text))
     return false;
-  // Format strings and SQL.
-  if (/%[sdifoOj]/.test(text)) return false;
+  // Format strings and SQL. A specifier followed by a letter is taken for
+  // prose ("100%done"), "%s" and "%d files" are code (#338). The price: a
+  // specifier glued to a unit ("took %dms") reads as text too.
+  if (/%[sdifoOj](?![A-Za-z])/.test(text)) return false;
   if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|PRAGMA|WITH) /.test(text))
     return false;
   // Plain lowercase single words are mostly enum values; real labels of one
@@ -241,8 +250,10 @@ function listBundles(appDir) {
     }
     bundles.push(...chunkBundles(plugin, dist, entries));
   }
-  // bb's own server: only the lifecycle messages of a machine (see
-  // `serverText`), not the rest of its 9 MB of protocol and log text.
+  // bb's own server: only the lifecycle messages of a machine and the
+  // descriptions of its built-in commands (see `isHostStatusMessage`,
+  // `isBuiltInCommandDescription`), not the rest of its 9 MB of protocol
+  // and log text.
   const server = join(appDir, "server", "dist", "start-server.js");
   if (existsSync(server)) bundles.push({ where: "server", path: server, app: false, server: true });
   return bundles;
@@ -422,7 +433,8 @@ const VENDOR_CHUNK =
 /**
  * Plugin servers and host daemons are mostly protocol and vendored code. Only
  * these properties carry text that reaches the interface (settings, tool
- * activity rows, provider errors).
+ * activity rows, provider errors), and a model provider's `name` in the
+ * shapes of `isProviderName`.
  */
 const BACKEND_TEXT_PROPS = new Set([
   "label",
@@ -501,6 +513,58 @@ function accepts(kind, position, raw, beside = false) {
 const HOST_WRITERS = new Set(["updateHost", "insertHost"]);
 
 /**
+ * The object literal whose property a literal is the value of, the climb of
+ * `positionOf` (through `?:`, `??`, `||`, `&&`, a list and parentheses), or
+ * `null`.
+ */
+function holderOf(node) {
+  let current = node;
+  while (current.parent && !ts.isPropertyAssignment(current.parent)) current = current.parent;
+  const object = current.parent?.parent;
+  return object && ts.isObjectLiteralExpression(object) ? object : null;
+}
+
+/** A property's name, also a computed one written as a string (`["provider"]: …`), or `null`. */
+function keyOf(property) {
+  const name = property.name;
+  if (name && ts.isComputedPropertyName(name) && ts.isStringLiteralLike(name.expression)) return name.expression.text;
+  return propertyName(property);
+}
+
+/** The property of an object literal written `<name>: …`, or `undefined`. */
+function propertyOf(object, name) {
+  return object.properties.find((property) => ts.isPropertyAssignment(property) && keyOf(property) === name);
+}
+
+/**
+ * Whether an object literal has a property of that name of any kind
+ * (`<name>: …`, shorthand, a method or an accessor).
+ */
+function hasProperty(object, name) {
+  return object.properties.some((property) => keyOf(property) === name);
+}
+
+/**
+ * The property whose value a literal is (`valueOf`: the literal or a branch
+ * of it, never a condition, the left side of `&&`, a piece of a list or an
+ * argument), by its name, and the object literal that holds it; `null` for a
+ * literal that is no property's value.
+ */
+function heldBy(node) {
+  const value = valueOf(node);
+  const property = value.parent;
+  if (!property || !ts.isPropertyAssignment(property) || property.initializer !== value) return null;
+  const object = property.parent;
+  return ts.isObjectLiteralExpression(object) ? { name: keyOf(property), object } : null;
+}
+
+/** The value of an object literal's property of that name when it is a string literal, else `null`. */
+function stringPropertyOf(object, name) {
+  const property = propertyOf(object, name);
+  return property === undefined ? null : literalText(property.initializer);
+}
+
+/**
  * Whether a literal is the lifecycle message of a machine that bb's server
  * writes: the `statusMessage` of the object it passes to `updateHost` or
  * `insertHost` (`statusMessage: "Saving the filesystem before terminating
@@ -512,10 +576,8 @@ const HOST_WRITERS = new Set(["updateHost", "insertHost"]);
  */
 export function isHostStatusMessage(node) {
   if (positionOf(node) !== "statusMessage") return false;
-  let current = node;
-  while (current.parent && !ts.isPropertyAssignment(current.parent)) current = current.parent;
-  const object = current.parent?.parent;
-  if (!object || !ts.isObjectLiteralExpression(object)) return false;
+  const object = holderOf(node);
+  if (object === null) return false;
   const call = object.parent;
   return (
     call !== undefined &&
@@ -527,9 +589,63 @@ export function isHostStatusMessage(node) {
 }
 
 /**
+ * Whether a literal is the description of one of bb's built-in commands of
+ * the composer's commands menu, defined in bb's server
+ * (`BUILT_IN_PROVIDER_COMMANDS`, provider-command-typeahead: `{ name:
+ * "clear", source: "command", origin: "builtin", description: "Start fresh
+ * context in this thread", … }`, #326): the `description` of an object
+ * whose `source` is "command" and `origin` "builtin", both written as
+ * literals, the literal or a branch of it (`heldBy`), not its condition.
+ * The menu shows it under its heading "Commands". The server's
+ * other objects of that shape pass a provider's own description on
+ * (`description: command.description`), which is no literal.
+ */
+export function isBuiltInCommandDescription(node) {
+  const held = heldBy(node);
+  return (
+    held !== null &&
+    held.name === "description" &&
+    stringPropertyOf(held.object, "source") === "command" &&
+    stringPropertyOf(held.object, "origin") === "builtin"
+  );
+}
+
+/**
+ * Whether a literal is a model provider's display name in a plugin's server
+ * or host (#338). `name` is mostly an identifier and a model's name, so only
+ * two shapes are read, both bb harness's (bb 0.52):
+ *
+ * - the `name` of an object with `isSubscription`: a provider's sign-in with
+ *   a subscription (`{ name: "Kimi Code (subscription)", isSubscription: !0,
+ *   … }`), which bb harness's server gives its settings page as the label of
+ *   a sign-in method (bb 0.52's page does not show it yet) and which may be
+ *   the provider's own name too ("Google AI Ultra plan");
+ * - the `name` of an entry of a list that names its `api` with a string and
+ *   no `provider`: bb harness's pooled providers (`[{ id, api:
+ *   "anthropic-messages", name: "Claude through Account Pooler", … }]`). A
+ *   model's definition also names its `api`, but it names its `provider` too
+ *   (and bb 0.52's sit in objects keyed by the model's id, not in lists).
+ *
+ * The `name` must be the literal itself or a branch of it (`heldBy`), not a
+ * piece of a list (`name: ["A", "B"]`).
+ */
+export function isProviderName(node) {
+  const held = heldBy(node);
+  if (held === null || held.name !== "name") return false;
+  const { object } = held;
+  if (hasProperty(object, "isSubscription")) return true;
+  return (
+    object.parent !== undefined &&
+    ts.isArrayLiteralExpression(object.parent) &&
+    stringPropertyOf(object, "api") !== null &&
+    !hasProperty(object, "provider")
+  );
+}
+
+/**
  * Climbs from an expression to the value it is part of: through parentheses,
- * the branches of `a ? "x" : "y"` (never its condition) and a fallback
- * (`a ?? "x"`, `a || "x"`).
+ * the branches of `a ? "x" : "y"` (never its condition), a fallback (`a ??
+ * "x"`, `a || "x"`) and the right side of `a && "x"` (never its left side).
  */
 function valueOf(node) {
   let value = node;
@@ -541,6 +657,13 @@ function valueOf(node) {
     else if (
       ts.isBinaryExpression(parent) &&
       [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(parent.operatorToken.kind)
+    )
+      value = parent;
+    // `ready && "x"`: its right side is the value, its left side a condition.
+    else if (
+      ts.isBinaryExpression(parent) &&
+      parent.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken &&
+      parent.right === value
     )
       value = parent;
     else return value;
@@ -786,7 +909,11 @@ function extractFrom(bundle, found, templates) {
       } else if (kind === "server") {
         if (looksLikeText(raw) && (isHostStatusMessage(node) || isReturnedBy(node, lifecycle.writers))) {
           record(into, key, bundle.where, "statusMessage");
+        } else if (looksLikeText(raw) && isBuiltInCommandDescription(node)) {
+          record(into, key, bundle.where, "description");
         }
+      } else if (kind === "backend" && isProviderName(node)) {
+        if (looksLikeText(raw)) record(into, key, bundle.where, "name");
       } else {
         const position = positionOf(node);
         if (accepts(kind, position, raw, besideElement(node))) record(into, key, bundle.where, position);

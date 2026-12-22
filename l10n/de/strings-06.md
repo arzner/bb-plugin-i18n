@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skipped until a newer version | Übersprungen bis zu einer neueren Version | SettingsView (text) | `src/bb-0.50-21.json` |
+| slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten. |  | `src/bb-0.50-13.json` |
+| Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
+| Snappier UI: | Flottere Oberfläche: |  | `src/bb-0.50-13.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Eine untätige Sandbox nach dieser Zeit per Snapshot sichern und stoppen. Mit 0 läuft sie bis zum 24-Stunden-Limit für Sandboxes von Modal weiter. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
+| Snapshotting the filesystem… | Snapshot des Dateisystems wird erstellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | Einige Änderungen konnten nicht gespeichert werden. Deine Eingaben bleiben erhalten; versuche erneut zu speichern. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Some plugins did not start | Einige Plugins wurden nicht gestartet | index (text) | `src/bb-0.50-04.json` |
 | Some terminal output was unavailable after reconnect | Ein Teil der Terminalausgabe war nach dem erneuten Verbinden nicht verfügbar | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
 | Some threads are limited by a parent thread | Einige Threads sind durch einen übergeordneten Thread eingeschränkt | plugin push-notifications (text) | `src/bb-0.50-32.json` |
@@ -79,7 +86,7 @@
 | Start a thread in the active project. | Einen Thread im aktiven Projekt starten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Start again | Neu beginnen | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude Code mit den Browser-Tools von Claude in Chrome starten. Erfordert die Chrome-Erweiterung und eine claude.ai-Anmeldung auf dem Host. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
-| Start fresh context in this thread | Kontext im Thread neu beginnen |  | `src/bb-0.50-13.json` |
+| Start fresh context in this thread | Kontext im Thread neu beginnen | server (description) | `src/bb-0.50-13.json` |
 | Start from an example | Mit einem Beispiel beginnen | ToolsView (text) | `src/bb-0.50-26.json` |
 | Start from: | Beginnen ab: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.50-30.json` |
 | Start on LIN-482 | Mit LIN-482 anfangen |  | `src/bb-0.50-13.json` |
@@ -1000,12 +1007,5 @@
 | was interrupted | unterbrochen |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit. |  | `src/bb-0.50-14.json` |
 | We do not sell your data. | Wir verkaufen deine Daten nicht. |  | `src/bb-0.50-15.json` |
-| We do not share it with advertisers. | Wir geben sie nicht an Werbetreibende weiter. |  | `src/bb-0.50-15.json` |
-| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | Wir aktualisieren diese Seite, wenn sich das Produkt ändert, und passen das Datum oben an. bb ist Open Source, du kannst den Verlauf dieser Seite also auch im Repository nachlesen. |  | `src/bb-0.50-15.json` |
-| We'll show the next bb release here. | Hier zeigen wir das nächste bb-Release an. |  | `src/bb-0.50-15.json` |
-| Web | *same as English* | SettingsView (label) | `src/bb-0.50-21.json` |
-| Web notifications | Web-Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
-| Web Push Notify | *same as English* |  | `src/bb-0.50-15.json` |
-| Web Push Notify settings | Einstellungen von Web Push Notify |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

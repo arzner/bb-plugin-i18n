@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin safe mode is off | 外掛安全模式已關閉 | index (text) | `src/bb-0.51-05.json` |
+| Plugin safe mode is on | 外掛安全模式已開啟 | index (text) | `src/bb-0.51-05.json` |
+| Plugin settings | 外掛設定 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
+| Plugin source | 外掛來源 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | 繪製輸入框的外掛：外掛鍵，例如 bb--composer/composer，或 \_\_automatic\_\_（優先使用你安裝的外掛中的第一個輸入框，其次是內建的 Composer 外掛）。如果外掛鍵對應的外掛已停用或已解除安裝，則依 \_\_automatic\_\_ 處理。如果未啟用任何輸入框外掛，則不顯示輸入框。 | index (text) | `src/bb-0.51-05.json` |
+| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | 渲染側邊欄對話清單的外掛，或 \_\_automatic\_\_（使用內建 thread-list/thread-list 以外第一個已安裝的對話清單外掛，否則退回到它）。舊值 \_\_builtin\_\_ 會解析為 thread-list/thread-list。如果外掛鍵對應的外掛已停用或已解除安裝，則依 \_\_automatic\_\_ 處理。 | index (text) | `src/bb-0.51-05.json` |
+| Plugin uninstall failed | 解除安裝外掛失敗 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin uninstalled | 已解除安裝外掛 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin update failed | 外掛更新失敗 | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
 | Plugin update queued | 外掛更新已排入佇列 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
@@ -966,7 +973,7 @@
 | Start a thread in the active project. | 在使用中的專案中開始一個對話。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | 重新開始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 啟動 Claude Code 時附帶 Claude in Chrome 瀏覽器工具。需要在主機上安裝 Chrome 擴充功能並登入 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | 在此對話中開始全新的上下文 |  | `src/bb-0.52-03.json` |
+| Start fresh context in this thread | 在此對話中開始全新的上下文 | server (description) | `src/bb-0.52-03.json` |
 | Start from an example | 從範例開始 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | 起點： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 從每週配額最快重設的帳號開始，讓配額在失效前用掉。重設時間不明的帳號排在最後。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -1000,12 +1007,5 @@
 | Stay until limit | 用到限額為止 | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此外掛關閉後仍會保持開啟。按一下「移除」可將其關閉。 | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Steer | 引導 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
-| Steer current run (Enter) | 引導目前執行（Enter） |  | `core.json` |
-| Steer failed | 引導失敗 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer pending | 引導待處理 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer when ready | 就緒時引導 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Steer when ready (Enter) | 就緒時引導（Enter） |  | `core.json` |
-| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止閒置達到此時長的代理程式以釋放記憶體。對話會保留歷史，並在你傳送下一則訊息時繼續。每 5 分鐘檢查一次。 | SettingsView (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

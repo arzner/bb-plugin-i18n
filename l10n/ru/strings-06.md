@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show diagnostic events | Показывать диагностические события | SettingsView, thread-detail (text, title) | `src/wave5.json` |
+| Show diff | Показать дифф | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | Показать панель диффа |  | `src/wave2-01.json` |
+| Show diff panel (Ctrl + D) | Показать панель диффа (Ctrl + D) |  | `core.json` |
+| Show diff panel (⌘ D) | Показать панель диффа (⌘ D) |  | `src/wave5.json` |
+| Show each thread's agent provider icon before its title. | Показывать иконку провайдера агента перед названием каждого треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Show fewer | Показать меньше | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Show fewer machines | Показать меньше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
 | Show footer | Показать нижнюю панель | index (text) | `src/bb-0.50.json` |
 | Show full description | Показать полное описание | ToolsView (text) | `src/wave2-04.json` |
@@ -233,7 +240,7 @@
 | Start a thread in the active project. | Создать тред в активном проекте. | app-command-metadata (text) | `src/wave2-04.json` |
 | Start again | Начать заново | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.50-plugins.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Запускать Claude Code с браузерными инструментами Claude in Chrome. Нужны расширение Chrome и вход в claude.ai на хосте. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
-| Start fresh context in this thread | Начать свежий контекст в треде |  | `src/wave5.json` |
+| Start fresh context in this thread | Начать свежий контекст в треде | server (description) | `src/wave5.json` |
 | Start from an example | Начать с примера | ToolsView (text) | `src/batch4.json` |
 | Start from: | Начать с: | plugin environment-project-checkout (label, mobileTitle) | `src/batch4.json` |
 | Start on LIN-482 | Приступить к LIN-482 |  | `src/wave2-07.json` |
@@ -1000,12 +1007,5 @@
 | Updated todos | Список дел обновлён | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Updates | Обновления | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/batch2.json` |
 | Updates settings | Настройки обновлений |  | `src/wave6.json` |
-| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Обновления, пропущенные в карточке кнопки обновлений в боковой панели. Кнопка скрыта, пока все обновления, которые она показала бы, есть в этом списке, и появляется снова с новым обновлением; \[\] возвращает её. «Настройки» → «Обновления» и bb updates по-прежнему показывают пропущенные обновления. | index (text) | `src/bb-0.51.json` |
-| Updates with bb | Обновляется вместе с bb | ToolsView, plugin plugin-api-docs (text) | `src/wave2-04.json` |
-| Updating | Обновление | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.50.json` |
-| Updating bb | Обновление bb | SettingsView (text) | `src/bb-0.50.json` |
-| Updating bb to | Обновление bb до | AppUpdateHostViews (text) | `src/bb-0.50.json` |
-| Updating document… | Обновление документа… | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| Updating plan | Обновление плана | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/wave2-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

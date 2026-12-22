@@ -17,6 +17,7 @@
 {"shape":"\"strictPluginOnlyCustomization\" lists {} {} this version does not recognize as a surface (known: {}); an unrecognized entry locks nothing, so check it for a typo.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"\"teammateMode\" must be one of {}; received {}. {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"\"wslInheritsWindowsSettings\" holds the string \"{}\" where a boolean belongs; reading it as {}. Write it without quotes.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"wslInheritsWindowsSettings\" in {} holds a value that cannot be read (it takes true or false) and no Windows administrator policy is deployed beside it (HKLM or {}), so whether WSL inherits Windows policy is unknown: no Windows or managed-file policy is in effect (/etc/claude-code is not read beneath it), and unless server-managed settings supply the policy — they apply regardless — sign-in and policy enforcement fail closed until the flag is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"\"{}\" appears in more than one awsPairs slot (within or across pairs) — each variable can fill exactly one slot.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"\"{}\" directly on the policyHelpers map is ignored — helper configs go on a per-OS entry (policyHelpers.{}){}. No helper runs from this field here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"\"{}\" directly on the policyHelpers map is ignored — static fallback payloads go on a per-OS entry's \"defaultSettings\" or the map's \"default\" key (a managed-settings object), and helper-output keys come from the helper's stdout. The intended content will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
@@ -344,6 +345,7 @@
 {"shape":"Filters: {}","where":["plugin:automations/app","plugin:skills/app"],"as":["text"]}
 {"shape":"Find bb tools that are not in your tool list. Returns each matching tool's name, description and input schema. Leave query out to list them in order. Run a tool you found with {}.","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["description"]}
 {"shape":"Find in page ({})","where":["BrowserTabDeck"],"as":["text"]}
+{"shape":"Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. {} Values the configs reference (keys) are entered by the person, never copied by you.","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"shape":"Finish or abort the {} to change branches.","where":["plugin:environment-project-checkout/app"],"as":["guidance"]}
 {"shape":"Focus chat pane {}","where":["app-command-metadata"],"as":["text"]}
 {"shape":"Focus chat pane {} in reading order.","where":["app-command-metadata"],"as":["text"]}
@@ -482,6 +484,7 @@
 {"shape":"Line {}: unexpected text after closing quote.","where":["ProjectsSettingsSection"],"as":["text"]}
 {"shape":"Line {}: unterminated {} quote.","where":["ProjectsSettingsSection"],"as":["text"]}
 {"shape":"List files in {}","where":["thread-detail"],"as":["text"]}
+{"shape":"List skills, or read one. A skill is a set of instructions for one kind of task: read it before doing that task. With no arguments it lists every skill with its source and where its files are: a machine and a path, or \"{}\" when its files are on no machine you can reach, in which case only its text can be read, here. With name it returns the text of that skill (its {}) and the names of its other files; with name and file it returns that file. A project's own skills live in {} of its checkout: pass machine and directory (the checkout's path there) to include them.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"shape":"Listening for OAuth callback on {}","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"Listening for OpenRouter OAuth callback on {}","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"Live view of {}","where":["plugin:browser-automation/app"],"as":["alt"]}
@@ -691,6 +694,7 @@
 {"shape":"Queue follow-up (Enter){}","where":["thread-detail"],"as":["text"]}
 {"shape":"Queued message {} actions","where":["QueuedMessagesList"],"as":["aria-label"]}
 {"shape":"Ran {}","where":["plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","thread-detail","workspace-route"],"as":["completed","text"]}
+{"shape":"Read a file on a machine. A text file gives its text. A picture (PNG, JPEG, GIF or WebP, told by its bytes) is shown to you as an image, made smaller on the machine to what you can see, with a note on how it was changed; in a script it is shown after the script's output, at most {} a script, and the script gets the note as `content` and the file's type, size and whether it was shown as `picture`, never its bytes.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"shape":"Read by {}","where":["plugin:skills/app"],"as":["tooltip"]}
 {"shape":"Read on {}","where":["plugin:bb-harness/server"],"as":["completed"]}
 {"shape":"Read {}","where":["thread-detail"],"as":["text"]}

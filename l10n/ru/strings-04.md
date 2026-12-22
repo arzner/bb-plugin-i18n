@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Max effort plus automatic task delegation. | Максимальные усилия плюс автоматическое делегирование задач. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
+| max-h-\[240px\] | *kept in English on purpose* | thread-detail (summary) | `src/wave3.json` |
+| Maximize pane | Развернуть область | workspace-route (text) | `src/wave5.json` |
+| Maximize the focused chat pane or restore its split layout. | Развернуть активную область чата или восстановить её разделение. | app-command-metadata (text) | `src/wave2-03.json` |
 | Maximum active runs | Максимум активных запусков | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Maximum agent calls | Максимум вызовов агентов | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Maximum automatic wait | Максимальное автоматическое ожидание | plugin provider-retry (label) | `src/bb-0.50-plugins.json` |
@@ -63,6 +67,7 @@
 | Messages above send together | Сообщения выше отправляются вместе | QueuedMessagesList (aria-label, text) | `src/batch1.json` |
 | messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing. | сообщения в очереди, поставленные после нажатия «Остановить», отправляются, а не удерживаются; сообщение в очереди больше не может обогнать то, что ещё отправляется; сообщения и уведомления дочерних тредов, приходящие во время сжатия треда, ждут вместо падения. |  | `src/wave5.json` |
 | Messaging agent | Пишет агенту | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
+| Meta (Muse subscription) | Meta (подписка Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Срок авторизации устройства Meta истёк. Начни вход заново. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Вход в Meta отклонён. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | Метаданные | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
@@ -703,6 +708,8 @@
 | Open workspace in Htop (Ctrl + O) | Открыть рабочую область в Htop (Ctrl + O) |  | `src/wave2-10.json` |
 | Open worktree settings, such as warm worktrees | Открыть настройки рабочих деревьев, например готовые рабочие деревья | plugin environment-git-worktree (title) | `src/bb-0.51.json` |
 | OpenAI | *kept in English on purpose* |  | `src/wave2-06.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (подписка ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI ограничивает частоту проверок расхода этого аккаунта. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление. |  | `core.json` |
 | opened by | кто открыл<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1008,12 +1015,5 @@
 | Previous slide | Предыдущий слайд | ToolsView (text) | `src/batch3.json` |
 | Previous tab | Предыдущая вкладка | ThreadSecondaryPanel (aria-label) | `src/wave5.json` |
 | Previous task | Предыдущая задача | plugin tasks (aria-label) | `src/wave5.json` |
-| Previous thread | Предыдущий тред | app-command-metadata (text) | `src/wave2-03.json` |
-| price not listed\* | цена не указана\* |  | `src/pi-gateways.json` |
-| price unknown | цена неизвестна |  | `src/pi-gateways.json` |
-| Prices appear once the connection is tested — the list above is what models.json holds today. | Цены появятся после проверки подключения — выше показано то, что сейчас лежит в models.json. |  | `src/pi-gateways.json` |
-| Primary | Основная |  | `src/batch3.json` |
-| Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Вывести адрес и короткоживущий токен, чтобы вручную направить MCP-клиент на шлюз | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Print the address to open in a browser to sign in to a connection's server | Вывести адрес, который нужно открыть в браузере для входа на сервер подключения | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

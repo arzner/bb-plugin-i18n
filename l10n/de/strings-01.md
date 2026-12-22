@@ -98,7 +98,7 @@
 | A star on GitHub helps bb grow. | Ein Stern auf GitHub hilft bb zu wachsen. | plugin github-star (text) | `src/bb-0.50-31.json` |
 | A thread cannot be its own parent. | Ein Thread kann nicht sein eigener übergeordneter Thread sein. | index (body) | `src/bb-0.50-01.json` |
 | A thread to send to; repeat for each thread | Ein Thread als Empfänger; für jeden Thread wiederholen | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Ein Thread, dessen letzte Anfrage mindestens so groß war, wird etwa zehn Minuten nach seiner letzten Antwort zusammengefasst, solange der Anbieter ihn noch im Cache hat, damit seine nächste Nachricht mit einem kleinen Kontext beginnt. Nur mit einem Modell, dessen Cache lange genug gehalten wird. Bei einem Modell mit kleinerem Fenster beträgt die Größe höchstens 70 % des Fensters. 0 schaltet das aus; sonst ändert sich dadurch nichts. Eine Änderung gilt ab der nächsten Antwort eines Threads. |  | `src/bb-0.52-harness.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Ein Thread, dessen letzte Anfrage mindestens so groß war, wird etwa zehn Minuten nach seiner letzten Antwort zusammengefasst, solange der Anbieter ihn noch im Cache hat, damit seine nächste Nachricht mit einem kleinen Kontext beginnt. Nur mit einem Modell, dessen Cache lange genug gehalten wird. Bei einem Modell mit kleinerem Fenster beträgt die Größe höchstens 70 % des Fensters. 0 schaltet das aus; sonst ändert sich dadurch nichts. Eine Änderung gilt ab der nächsten Antwort eines Threads. | plugin bb-harness (description) | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | Ein ausgeschaltetes Tool ist für alle Agents verborgen. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | Umzug aufgeben | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
 | Abandon move… | Umzug aufgeben… | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
@@ -114,7 +114,7 @@
 | Accept Edits | Bearbeitungen annehmen | plugin tasks, thread-and-compose (accept-edits, label) | `src/bb-0.50-17.json` |
 | Accessing bb from your phone | bb vom Handy aus nutzen |  | `src/bb-0.50-19.json` |
 | Account id | Konto-ID | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Account Pooler | *kept in English on purpose* | plugin account-pool (label) | `src/bb-0.51.json` |
+| Account Pooler | *kept in English on purpose* | plugin account-pool, plugin bb-harness (label, name) | `src/bb-0.51.json` |
 | Account Pooler \[Experimental\] | Account Pooler \[Experimentell\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-26.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler, Push-Benachrichtigungen und ein neuer Plugin-Katalog | SettingsView (headline) | `src/bb-0.50-19.json` |
 | Account priority | Priorität des Kontos | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
@@ -328,6 +328,7 @@
 | Another sign-in or a sign-out replaced this one. Check the account above. | Eine andere Anmeldung oder eine Abmeldung hat diese ersetzt. Prüfe das Konto oben. | plugin bb-account (superseded) | `src/bb-0.50-28.json` |
 | Another supported API endpoint. | Ein anderer unterstützter API-Endpunkt. |  | `src/bb-0.50-05.json` |
 | Answered | Beantwortet | plugin provider-codex, thread-detail (text, title) | `src/bb-0.50-18.json` |
+| Anthropic (Claude Pro/Max) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Anthropic API key | Anthropic-API-Schlüssel | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic drosselt die Nutzungsabfragen für dieses Konto. |  | `core.json` |
 | Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic drosselt die Nutzungsabfragen für dieses Konto. Der letzte Stand wird angezeigt. |  | `core.json` |
@@ -680,6 +681,7 @@
 | Change a connection | Verbindung ändern | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | Klon-Ziel ändern | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | Ordner ändern | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.50-18.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Ändert eine der MCP-Verbindungen von bb. Für diesen Thread ausschalten (enabledForThread: false), für dieses Projekt ausschalten und Tools ausschalten geschieht sofort. Alles, was mehr Zugriff gibt (einschalten, ein Tool wieder einschalten, eine neue Adresse, neue Schlüssel, auf alle Projekte ausweiten), wird dem Nutzer als Karte gezeigt und geschieht nur, wenn er es freigibt; das Ergebnis kommt später als Nachricht. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | Routen ändern | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Change send time | Sendezeit ändern | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
 | Change status | Status ändern | plugin tasks (mobileTitle) | `src/bb-0.50-34.json` |
@@ -707,7 +709,7 @@
 | Changing the AI service failed | Wechsel des KI-Dienstes fehlgeschlagen | SettingsView (text) | `src/bb-0.50-19.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | Kanaleinstellungen gelten für diesen bb-Server. Jeder Browser braucht eine Berechtigung. Klicke auf eine Benachrichtigung, um ihren Thread zu öffnen. | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Chat with other bb users and follow development on GitHub. | Chatte mit anderen bb-Nutzern und verfolge die Entwicklung auf GitHub. |  | `src/bb-0.50-19.json` |
-| ChatGPT through Account Pooler | ChatGPT über Account Pooler |  | `src/bb-0.52-harness.json` |
+| ChatGPT through Account Pooler | ChatGPT über Account Pooler | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Chats shown per project | Chats pro Projekt |  | `src/bb-0.50-06.json` |
 | Check | Prüfen | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.50-01.json` |
 | Check address | Adresse prüfen | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
@@ -863,7 +865,7 @@
 | Claude Code: Loading models... | Claude Code: Modelle werden geladen… |  | `src/bb-0.50-06.json` |
 | Claude in Chrome | *same as English* | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Claude session failed to initialize | Claude-Sitzung konnte nicht initialisiert werden | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
-| Claude through Account Pooler | Claude über Account Pooler |  | `src/bb-0.52-harness.json` |
+| Claude through Account Pooler | Claude über Account Pooler | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Claude usage is rate limited right now. Try again shortly. | Die Nutzung von Claude ist gerade begrenzt. Versuche es gleich noch einmal. |  | `src/bb-0.50-06.json` |
 | Clean up | Bereinigen | plugin storage-retention (action, title) | `src/bb-0.50-33.json` |
 | Clean up plugin cache | Plugin-Cache bereinigen | app-command-metadata (text) | `src/bb-0.50-02.json` |
@@ -1010,7 +1012,5 @@
 | Collapse parent thread | Übergeordneten Thread einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
 | Collapse Personal section | Abschnitt „Persönlich“ einklappen |  | `core.json` |
 | Collapse Pinned section | Abschnitt „Angeheftet“ einklappen |  | `core.json` |
-| Collapse prompt box | Prompt-Feld einklappen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
-| Collapse provider usage | Nutzung des Anbieters einklappen | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

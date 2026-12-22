@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6147 |
-| kept in English on purpose | 87 |
+| translated | 6152 |
+| kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code expires in |
-| [2](strings-02.md) | Code mode and direct tools | Failed to load the board: |
-| [3](strings-03.md) | Failed to load this file's diff. | Maximize the focused chat pane or restor… |
-| [4](strings-04.md) | Maximum active runs | Print the address to open in a browser t… |
-| [5](strings-05.md) | Priority | Show fewer |
-| [6](strings-06.md) | Show fewer machines | Updating plan |
-| [7](strings-07.md) | Updating plugin… | 🧠 Extended |
+| [1](strings-01.md) | % left | Code expired |
+| [2](strings-02.md) | Code expired, start again. | Failed to load Tailscale status: |
+| [3](strings-03.md) | Failed to load terminals. | Max |
+| [4](strings-04.md) | Max effort plus automatic task delegatio… | Previous task |
+| [5](strings-05.md) | Previous thread | Show details |
+| [6](strings-06.md) | Show diagnostic events | Updates settings |
+| [7](strings-07.md) | Updates skipped from the sidebar update… | 🧠 Extended |
 
 ## Templates
 

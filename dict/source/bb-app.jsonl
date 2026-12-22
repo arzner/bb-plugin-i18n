@@ -154,6 +154,7 @@
 {"en":"A thread cannot be its own parent.","where":["index"],"as":["body"]}
 {"en":"A thread row status set by a plugin","where":["plugin:plugin-api-docs/app"],"as":["label"]}
 {"en":"A thread to send to; repeat for each thread","where":["plugin:bulk-reply/server"],"as":["description"]}
+{"en":"A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"A tool that is off is hidden from every agent.","where":["plugin:mcp-gateway/app"],"as":["children"]}
 {"en":"A transcript entry was committed; content remains in the transcript.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"A-Fa-f0-9","where":["plugin:git/app"],"as":["xdigit"]}
@@ -189,7 +190,7 @@
 {"en":"Accent color name","where":["plugin:tasks/server"],"as":["description"]}
 {"en":"Accept","where":["plugin:docs/app","plugin:mcp-gateway/app","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/app","plugin:provider-codex/app"],"as":["children","label"]}
 {"en":"Accept Edits","where":["plugin:tasks/app","thread-and-compose"],"as":["accept-edits","label"]}
-{"en":"Account Pooler","where":["plugin:account-pool/server"],"as":["label"]}
+{"en":"Account Pooler","where":["plugin:account-pool/server","plugin:bb-harness/server"],"as":["label","name"]}
 {"en":"Account Pooler [Experimental]","where":["marketplace","plugin:account-pool","plugin:plugin-api-docs/app"],"as":["displayName","firstParty","manifest.name"]}
 {"en":"Account Pooler hub for nested bb servers on this machine","where":["plugin:account-pool/server"],"as":["reason"]}
 {"en":"Account Pooler hub token for this machine","where":["plugin:account-pool/server"],"as":["reason"]}
@@ -439,6 +440,7 @@
 {"en":"Another sign-in or a sign-out replaced this one. Check the account above.","where":["plugin:bb-account/app"],"as":["superseded"]}
 {"en":"Answer entry ID.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Answered","where":["plugin:provider-codex/server","thread-detail"],"as":["text","title"]}
+{"en":"Anthropic (Claude Pro/Max)","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Anthropic API key","where":["plugin:account-pool/app"],"as":["aria-label"]}
 {"en":"Anthropic API key, --provider claude only. Unsafe: exposes the key in process arguments, shell history, and agent transcripts","where":["plugin:account-pool/server"],"as":["description"]}
 {"en":"Anthropic's agentic coding tool","where":["plugin:provider-claude-code/host"],"as":["description"]}
@@ -841,6 +843,7 @@
 {"en":"Change a connection","where":["plugin:mcp-gateway/server"],"as":["summary"]}
 {"en":"Change clone destination","where":["root-compose"],"as":["aria-label"]}
 {"en":"Change folder","where":["ProjectDetailSettingsView","ProjectPathDialog"],"as":["label","text"]}
+{"en":"Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"en":"Change routes","where":["AddMachineDialog"],"as":["children"]}
 {"en":"Change send time","where":["QueuedMessagesList"],"as":["children"]}
 {"en":"Change status","where":["plugin:tasks/app"],"as":["mobileTitle"]}
@@ -864,6 +867,7 @@
 {"en":"Character","where":["engine-javascript","thread-detail"],"as":["text"]}
 {"en":"Character class range out of order","where":["engine-javascript"],"as":["text"]}
 {"en":"ChatGPT","where":["plugin:account-pool/app"],"as":["text"]}
+{"en":"ChatGPT through Account Pooler","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Check","where":["AddMachineDialog","NotificationCenterPanel","OnboardingFirstRun","SettingsView","ToolsView","index","thread-detail"],"as":["buttonLabel","completed","text"]}
 {"en":"Check address","where":["MachineRenameDialog"],"as":["text"]}
 {"en":"Check again","where":["MachineRenameDialog","plugin:tailscale/app"],"as":["aria-label","children"]}
@@ -980,6 +984,7 @@
 {"en":"Claude in Chrome","where":["plugin:provider-claude-code/server"],"as":["label"]}
 {"en":"Claude session failed to initialize","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"Claude session restarted: construction-scoped settings changed","where":["plugin:provider-claude-code/host"],"as":["reason"]}
+{"en":"Claude through Account Pooler","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Claude usage response was malformed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"Claude user-question prompts must be unique","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"Clean","where":["plugin:git/app","plugin:plugin-api-docs/app","plugin:theme-preview/app","thread-detail"],"as":["children","text"]}
@@ -1148,6 +1153,7 @@
 {"en":"Community","where":["SettingsView"],"as":["title"]}
 {"en":"Compact a resting thread above this many tokens","where":["plugin:bb-harness/server"],"as":["label"]}
 {"en":"Compact before resuming expired sessions","where":["SettingsView"],"as":["label"]}
+{"en":"Compact context","where":["server"],"as":["description"]}
 {"en":"Compact first","where":["thread-detail"],"as":["label"]}
 {"en":"Compact rows","where":["plugin:theme-preview/app"],"as":["children"]}
 {"en":"Compacted context","where":["plugin:bb-harness/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host"],"as":["completed"]}
@@ -2428,6 +2434,7 @@
 {"en":"GitHub CLI is not available","where":["plugin:github-pr-status/host"],"as":["message"]}
 {"en":"GitHub CLI not authenticated","where":["plugin:github/app"],"as":["children"]}
 {"en":"GitHub CLI unavailable — retrying","where":["plugin:github/app"],"as":["children"]}
+{"en":"GitHub Copilot","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"GitHub Enterprise URL/domain (blank for github.com)","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"GitHub PR","where":["plugin:github/app"],"as":["title"]}
 {"en":"GitHub PR Status","where":["marketplace","plugin:github-pr-status","plugin:plugin-api-docs/app"],"as":["displayName","firstParty","manifest.name"]}
@@ -2464,6 +2471,7 @@
 {"en":"Goal paused","where":["plugin:provider-codex/app"],"as":["paused"]}
 {"en":"Goal usage limited","where":["plugin:provider-codex/app"],"as":["usageLimited"]}
 {"en":"Good to know","where":["MachineRenameDialog"],"as":["heading"]}
+{"en":"Google AI Ultra plan","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Google APIs Authentication Client Library for Node.js","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Google Play access is under review. For now, return here for updates.","where":["SettingsView"],"as":["children"]}
 {"en":"Got * vary field value","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
@@ -2861,6 +2869,7 @@
 {"en":"Key to re-enter","where":["plugin:mcp-gateway/app"],"as":["children"]}
 {"en":"KeyT","where":["plugin-frontend"],"as":["text"]}
 {"en":"Keyboard","where":["index","plugin:theme-preview/app"],"as":["label"]}
+{"en":"Kimi Code (subscription)","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Kimi Code device authorization expired. Please restart login.","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"Kimi Code login was denied.","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"Kind","where":["plugin:account-pool/app","plugin:memory/app"],"as":["children"]}
@@ -3129,9 +3138,11 @@
 {"en":"Lu","where":["engine-javascript"],"as":["text"]}
 {"en":"M0 0h11.377v11.372H0zM12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zM12.623 12.623H24V24H12.623z","where":["machine-os-mark-paths"],"as":["windows"]}
 {"en":"M0 0v24h12.8v-3.2h8V3.2h-3.2v1.6h1.6v14.4H4.8V4.8h8V1.6h9.6v20.8h-8V24H24V0Zm1.6 1.6h9.6v1.6h-8v8H1.6Zm0 11.2h1.6v8h8v1.6H1.6Z","where":["machine-os-mark-paths"],"as":["omarchy"]}
+{"en":"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701","where":["SettingsView","machine-os-mark-paths"],"as":["apple","text"]}
 {"en":"M2.182 0A2.177 2.177 0 0 0 0 2.182v19.636C0 23.027.973 24 2.182 24h4.363V6.545h8.728V0Zm15.273 0v24h4.363A2.177 2.177 0 0 0 24 21.818V2.182A2.177 2.177 0 0 0 21.818 0ZM8.727 8.727V24h6.546V8.727Z","where":["machine-os-mark-paths"],"as":["manjaro"]}
 {"en":"M23.332 15.957c.433-1.239.668-2.57.668-3.957 0-6.627-5.373-12-12-12S0 5.373 0 12c0 3.28 1.315 6.251 3.447 8.417L15.62 8.245l3.005 3.005zm-2.192 3.819l-5.52-5.52L6.975 22.9c1.528.706 3.23 1.1 5.025 1.1 3.661 0 6.94-1.64 9.14-4.224z","where":["machine-os-mark-paths"],"as":["rockylinux"]}
 {"en":"M4 18.944L5.995 22.4h12.01L20 18.944H4zM24 12l-2.013 3.488H9.216l12.771-6.976L24 12zM0 12l2.013-3.488h12.771L2.013 15.488 0 12zm4-6.944L5.995 1.6h12.01L20 5.056H4z","where":["machine-os-mark-paths"],"as":["zorin"]}
+{"en":"M5.438 5.906v8.438c0 2.06 1.69 3.75 3.75 3.75h5.625c2.06 0 3.75-1.69 3.75-3.75V9.656a2.827 2.827 0 0 0-2.813-2.812 2.8 2.8 0 0 0-1.875.737A2.8 2.8 0 0 0 12 6.844a2.827 2.827 0 0 0-2.812 2.812v4.688h1.875V9.656c0-.529.408-.937.937-.937s.938.408.938.937v4.688h1.875V9.656c0-.529.408-.937.937-.937s.938.408.938.937v4.688a1.86 1.86 0 0 1-1.875 1.875H9.188a1.86 1.86 0 0 1-1.875-1.875V5.906ZM12 0C5.384 0 0 5.384 0 12s5.384 12 12 12 12-5.384 12-12S18.616 0 12 0m0 1.875A10.11 10.11 0 0 1 22.125 12 10.11 10.11 0 0 1 12 22.125 10.11 10.11 0 0 1 1.875 12 10.11 10.11 0 0 1 12 1.875","where":["machine-os-mark-paths"],"as":["linuxmint"]}
 {"en":"MACHINE","where":["plugin:secrets/server"],"as":["placeholder"]}
 {"en":"MB","where":["SettingsView"],"as":["children"]}
 {"en":"MCP HTTP request failed","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
@@ -3292,6 +3303,7 @@
 {"en":"Messages above send together","where":["QueuedMessagesList"],"as":["aria-label","children"]}
 {"en":"Messaging agent","where":["plugin:provider-claude-code/host","plugin:provider-codex/host"],"as":["pending"]}
 {"en":"Meta","where":["SettingsView","index","plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"en":"Meta (Muse subscription)","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Meta device authorization expired. Please restart login.","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"Meta login was denied.","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"Meta-","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -3904,6 +3916,8 @@
 {"en":"Open with","where":["ExperimentalFileLinkMenu"],"as":["children"]}
 {"en":"Open with built-in preview","where":["thread-detail"],"as":["label"]}
 {"en":"Open worktree settings, such as warm worktrees","where":["plugin:environment-git-worktree/app"],"as":["title"]}
+{"en":"OpenAI (ChatGPT Plus/Pro)","where":["plugin:bb-harness/server"],"as":["name"]}
+{"en":"OpenAI (ChatGPT subscription)","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Opening…","where":["plugin:mcp-gateway/app"],"as":["children"]}
 {"en":"Opens ChatGPT with a device code","where":["plugin:account-pool/app"],"as":["children"]}
 {"en":"Opens a search view","where":["CommandPaletteBody"],"as":["children"]}
@@ -4158,6 +4172,7 @@
 {"en":"Plugin settings page","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["title"]}
 {"en":"Plugin source","where":["ToolsView"],"as":["aria-label"]}
 {"en":"Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or __automatic__ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__. With no composer plugin enabled, no composer is shown.","where":["index"],"as":["text"]}
+{"en":"Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or __automatic__ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy __builtin__ and navigation/navigation resolve to __automatic__, and so does a plugin key whose plugin is disabled or uninstalled.","where":["index"],"as":["text"]}
 {"en":"Plugin that renders the sidebar thread list, or __automatic__ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy __builtin__ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as __automatic__.","where":["index"],"as":["text"]}
 {"en":"Plugin thread actions, in the thread menu","where":["plugin:plugin-api-docs/app"],"as":["label"]}
 {"en":"Plugin title in place of the thread title","where":["plugin:plugin-api-docs/app"],"as":["label"]}
@@ -4329,6 +4344,7 @@
 {"en":"Provisioning","where":["plugin-frontend"],"as":["compactLabel","label","text"]}
 {"en":"Proxied","where":["plugin:account-pool/server"],"as":["label"]}
 {"en":"Public on the internet (Funnel is on)","where":["plugin:tailscale/app"],"as":["title"]}
+{"en":"Public submission admission: with its commit for submit(draft, context); the admission only for submit(tx, draft), whose result is provisional (a later throw or storage failure of the caller's commit leaves no submission) and whose commit events go to the caller's commit context. Inputs and continues start root traces linked to their callers; writes are children. Internal admissions emit phase events only.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Publish RPC methods other plugins can discover; run producers while reads are watched","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Publish release notes","where":["plugin:tasks/server"],"as":["title"]}
 {"en":"Published","where":["ToolsView"],"as":["recently-added"]}
@@ -5510,6 +5526,8 @@
 {"en":"Stacking order can only be calculated for elements with a common ancestor","where":["workspace-route"],"as":["text"]}
 {"en":"Staging · healthy","where":["plugin:plugin-api-docs/app"],"as":["children"]}
 {"en":"Stale worktrees","where":["plugin:automations/app"],"as":["label"]}
+{"en":"Stand-in device sign-in","where":["plugin:bb-harness/server"],"as":["name"]}
+{"en":"Stand-in subscription","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Star","where":["plugin:prompt-library/app"],"as":["children"]}
 {"en":"Star a prompt; existing text keeps its title (use prompts title to rename)","where":["plugin:prompt-library/server"],"as":["summary"]}
 {"en":"Star current draft","where":["plugin:prompt-library/app"],"as":["children"]}
@@ -5529,6 +5547,7 @@
 {"en":"Start a workflow and return immediately","where":["plugin:workflows/server"],"as":["summary"]}
 {"en":"Start again","where":["plugin:account-pool/app","plugin:mcp-gateway/app"],"as":["children"]}
 {"en":"Start background cleanup; read progress with storage usage","where":["plugin:storage-retention/server"],"as":["summary"]}
+{"en":"Start fresh context in this thread","where":["server"],"as":["description"]}
 {"en":"Start from an example","where":["ToolsView"],"as":["children"]}
 {"en":"Start from:","where":["plugin:environment-project-checkout/app"],"as":["label","mobileTitle"]}
 {"en":"Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.","where":["plugin:account-pool/app"],"as":["text"]}
@@ -5964,6 +5983,7 @@
 {"en":"This browser does not expose microphone devices.","where":["SettingsView"],"as":["text"]}
 {"en":"This browser signed in over HTTPS, so it can't use that sign-in on this plain HTTP address. Open the HTTPS address, or sign in again here.","where":["PairingScreen"],"as":["children"]}
 {"en":"This build includes changes since","where":["SettingsView"],"as":["children"]}
+{"en":"This call included a question with fewer than 2 options, so it was rejected and the person never saw it. A question with a single option has no decision in it. Do not retry this call and do not invent a filler second option. Instead, state the one path you were going to offer as the approach you are taking, then continue with the task. If this call also contained questions with 2 to 4 options (each with distinct labels), you may re-ask those questions alone in a new call. Ask a question only when the person has at least two genuinely distinct choices.","where":["plugin:ask-user-question/app"],"as":["text"]}
 {"en":"This code works once.","where":["plugin:connect/app"],"as":["children"]}
 {"en":"This code works once. Revoke a device below to sign it out.","where":["SettingsView"],"as":["children"]}
 {"en":"This composer can't submit right now.","where":["plugin-frontend"],"as":["text"]}
@@ -6666,6 +6686,7 @@
 {"en":"With stringKeys, all keys must be strings","where":["plugin:docs/app"],"as":["text"]}
 {"en":"Without --code, prints a getbb.app link and a code to approve in any browser, then returns; bb keeps checking and signs in once you approve. --wait waits for that sign-in to finish. Signing in replaces the account this bb is signed in to.","where":["plugin:bb-account/server"],"as":["description"]}
 {"en":"Without --level, prints the resolved level and where it comes from. A thread uses its own level, else childLevel if it has a parent, else defaultLevel; every ancestor's own level caps it.","where":["plugin:push-notifications/server"],"as":["description"]}
+{"en":"Without a query, starred prompts appear before recent ones in the composer's Prompts… picker (Ctrl+R). Search matches titles and prompt text, with exact title matches first. A query otherwise ranks both in one list: prompts that start with the query first, then by match type (exact, word start, typo, inside a word, abbreviation), then starred prompts and prompts of the searching composer's kind (thread starts in the new-thread composer, follow-ups in a thread), then by relevance decayed by age. Previous prompts come from bb's prompt history.","where":["plugin:prompt-library/server"],"as":["description"]}
 {"en":"Words that must each match a prompt word exactly, as its start, with one typo, inside it, or as an abbreviation; omit to list the most recent","where":["plugin:prompt-library/server"],"as":["description"]}
 {"en":"Words to look for in tool names and descriptions, or a tool's exact name.","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["description"]}
 {"en":"Words to match; every word is searched","where":["plugin:memory/server"],"as":["description"]}
@@ -6842,6 +6863,7 @@
 {"en":"authServerMetadataUrl is too long","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"authServerMetadataUrl must use https://","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"automation-storage|project|path","where":["plugin:automations/server"],"as":["placeholder"]}
+{"en":"availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation.","where":["plugin:plugin-api-docs/app"],"as":["reference"]}
 {"en":"awaiting removal","where":["plugin:storage-retention/app"],"as":["children"]}
 {"en":"background agent","where":["thread-detail"],"as":["noun"]}
 {"en":"background command","where":["thread-detail"],"as":["noun"]}
@@ -7258,6 +7280,7 @@
 {"en":"working","where":["plugin:bulk-reply/app"],"as":["children"]}
 {"en":"working now","where":["plugin:tasks/app"],"as":["children"]}
 {"en":"worktrees and externalWorktrees: also remove checkouts with uncommitted changes (externalWorktrees also removes locked ones and ones with commits on no branch)","where":["plugin:storage-retention/server"],"as":["description"]}
+{"en":"xAI (Grok/X subscription)","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"xAI device authorization was denied","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"xAI device code expired","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"your dashboard","where":["plugin:bb-account/app"],"as":["children"]}

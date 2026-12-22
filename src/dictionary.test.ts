@@ -2194,7 +2194,7 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
     // machine or environment provider reports (tools/extract-strings.mjs).
     // A bb release that adds one fails here until every language has it.
     const messages = SNAPSHOT.filter(
-      ({ where, as }) => where.includes("server") || as.includes("report.step"),
+      ({ where, as }) => (where.includes("server") && as.includes("statusMessage")) || as.includes("report.step"),
     ).map(({ en }) => en);
     expect(messages).toEqual(expect.arrayContaining(lifecycle.map(([, message]) => message)));
     for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
@@ -2213,6 +2213,21 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
         project!.replace("QA", "QA · paired Yesterday"),
       );
       expect(translateValue(DICTIONARIES[key], "QA · paired 2m ago", matcher), locale).toBeNull();
+    }
+  });
+});
+
+describe("the descriptions of bb's built-in commands in the composer's commands menu (#326)", () => {
+  it("translates every one of bb's snapshot in every language", () => {
+    // bb's server defines /clear and /compact (`BUILT_IN_PROVIDER_COMMANDS`,
+    // tools/extract-strings.mjs). A bb release that adds or rewords one
+    // fails here until every language has it.
+    const descriptions = SNAPSHOT.filter(({ where, as }) => where.includes("server") && as.includes("description")).map(
+      ({ en }) => en,
+    );
+    expect(descriptions).toEqual(expect.arrayContaining(["Start fresh context in this thread", "Compact context"]));
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect(descriptions.filter((description) => dictionary[description] === undefined), locale).toEqual([]);
     }
   });
 });

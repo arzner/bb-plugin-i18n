@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Steer current run (Enter) | 引導目前執行（Enter） |  | `core.json` |
+| Steer failed | 引導失敗 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Steer pending | 引導待處理 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Steer when ready | 就緒時引導 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Steer when ready (Enter) | 就緒時引導（Enter） |  | `core.json` |
+| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止閒置達到此時長的代理程式以釋放記憶體。對話會保留歷史，並在你傳送下一則訊息時繼續。每 5 分鐘檢查一次。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Stop all and move | 全部停止並遷移 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | Stop and add text | 停止並新增文字 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
 | Stop and add to draft | 停止並新增到草稿 | plugin-frontend (text) | `src/bb-0.51-06.json` |
@@ -818,6 +825,7 @@
 | Wrote file | 已寫入檔案 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Wrote files | 已寫入檔案 | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Wrote plan | 已編寫計畫 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI（Grok/X 訂閱） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | 極高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | 黃色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
 | Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
