@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.84 (bb 0.52.0)
+## 0.12.85 (bb 0.52.0)
 
 - Live check: the translated placeholders of empty inputs and textareas are
   measured for clipping (#336). A placeholder the plugin translated counts
@@ -37,6 +37,32 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   86 px); the general entries stay everywhere else. In German no wording
   fits the 43 px there («Schlüssel» needs 72), so it keeps the general
   entry; zh-TW already shows «API 金鑰», which fits.
+
+## 0.12.84 (bb 0.52.0)
+
+- `npm run strings` drops 17 tier 1 entries of every language's `--todo`
+  that never reach bb 0.52's screens (#355); nothing else enters, leaves or
+  changes. Tier 1: 55 in ru, 58 in de, 77 in zh-CN, 47 in ja, uk,
+  es, pt-BR, ko and zh-TW.
+  - SVG path data is no text: a moveto and a number first, then nothing but
+    path commands and numbers (the marks of a machine's operating system,
+    "M0 0h11.377v11.372H0z…").
+  - `LIBRARY_CHUNK` also skips the chunks of @pierre/diffs' React
+    components, `plugin-pierre-runtime` and `FileDiff` ("CodeView.getEditor:
+    no valid instance exists", "FileDiff: EditContext is not attached"),
+    and of Markdown's HTML parser, `markdown-html` (parse5's "Parser was
+    already resumed", "application/xhtml+xml"). bb's own code in them has
+    no text. "Attribute", "Legacy", "Strict" and "Marker" stay in the
+    snapshot under the other places bb has them.
+  - `dict/source/not-ui.json` lists the DPoP proof's constants ("ES256",
+    "dpop+jwt", the base64url alphabet) and no longer lists the 13 strings
+    the extractor now drops itself ("Element", the CodeView errors, two OS
+    marks).
+- The bb 0.52.0 snapshot loses 27 strings and 2 templates (7185 strings,
+  1450 templates). Their two exclusions in
+  `dict/source/templates-excluded.json` go with them. No dictionary had an
+  entry for any of them; the collection of untranslated strings no longer
+  keeps them.
 
 ## 0.12.83 (bb 0.52.0)
 

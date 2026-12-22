@@ -169,7 +169,6 @@
 {"shape":"Clear stored files of any size from {}. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.","where":["plugin:storage-retention/app"],"as":["description"]}
 {"shape":"Clear {}","where":["plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app"],"as":["aria-label"]}
 {"shape":"Close {}","where":["ThreadSecondaryPanel"],"as":["closeLabel"]}
-{"shape":"CodeView.{} cannot be used when CodeView is controlled. Use initialItems for imperative item updates.","where":["plugin-pierre-runtime"],"as":["text"]}
 {"shape":"Codex authorization failed (HTTP {}). Start again.","where":["plugin:account-pool/server"],"as":["message"]}
 {"shape":"Codex token exchange failed (HTTP {}). Start again.","where":["plugin:account-pool/server"],"as":["message"]}
 {"shape":"Codex usage request failed (HTTP {}).","where":["plugin:provider-codex/host"],"as":["message"]}
@@ -608,7 +607,6 @@
 {"shape":"Permission granted {}:","where":["thread-detail"],"as":["text"]}
 {"shape":"Permission: {}","where":["thread-detail"],"as":["text"]}
 {"shape":"Pi {} is no longer available on this host.","where":["plugin:provider-pi/host"],"as":["message"]}
-{"shape":"PierreWorkerPoolGated({})","where":["plugin-pierre-runtime"],"as":["text"]}
 {"shape":"Plain value cannot start with {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Plan file: {}","where":["thread-detail"],"as":["text"]}
 {"shape":"Plugin Guide surface: {} ({}).","where":["plugin:plugin-api-docs/app"],"as":["text"]}

@@ -77,7 +77,9 @@ holds bb 0.52.0's templates that nobody had looked at when the list began
 The chunks of the syntax highlighters and of the diff library's worker
 pool (`LIBRARY_CHUNK` in `tools/extract-strings.mjs`: Shiki, its regular
 expression engines, Highlights, @pierre/diffs' worker pool) are skipped
-like other vendor code (#274). When such a library's errors show up among
+like other vendor code (#274), and so are those of @pierre/diffs' React
+components (`plugin-pierre-runtime`, `FileDiff`) and of Markdown's HTML
+parser (`markdown-html`, #355). When such a library's errors show up among
 the tier 1 strings or templates under a chunk's new name, add the name to
 `LIBRARY_CHUNK`. If bb ever shows a label from one of these chunks (a
 code theme's name in a picker), read that chunk again instead.

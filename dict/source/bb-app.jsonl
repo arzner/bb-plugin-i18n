@@ -544,7 +544,7 @@
 {"en":"Attachments","where":["plugin:composer/app"],"as":["label"]}
 {"en":"Attachments could not be moved to the selected project","where":["root-compose"],"as":["fallbackMessage"]}
 {"en":"Attention","where":["plugin:theme-preview/app"],"as":["children"]}
-{"en":"Attribute","where":["markdown-html","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"en":"Attribute","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Audio","where":["ToolsView"],"as":["label"]}
 {"en":"Audio file must not be empty","where":["index"],"as":["text"]}
 {"en":"August","where":["plugin:automations/app"],"as":["text"]}
@@ -785,8 +785,6 @@
 {"en":"Cannot close `","where":["plugin:composer/app","thread-detail"],"as":["text"]}
 {"en":"Cannot close document, a token (`","where":["plugin:composer/app","thread-detail"],"as":["text"]}
 {"en":"Cannot compare node with itself","where":["workspace-route"],"as":["text"]}
-{"en":"Cannot compile `","where":["markdown-html"],"as":["text"]}
-{"en":"Cannot flush characters from a tokenizer callback","where":["markdown-html"],"as":["text"]}
 {"en":"Cannot handle MDX estrees without `createEvaluater`","where":["thread-detail"],"as":["text"]}
 {"en":"Cannot join","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Cannot load \"@bb/shared-ui/icon\": this bundle must be loaded by the BB app, which provides the shared plugin runtime (globalThis.__bbPluginRuntime).","where":["plugin:account-pool/app","plugin:ask-user-question/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:browser-automation/app","plugin:bulk-reply/app","plugin:composer/app","plugin:concurrency-limit/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github/app","plugin:inline-vis/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:monaco-editor/app","plugin:navigation/app","plugin:pdf-preview/app","plugin:plugin-api-docs/app","plugin:prompt-library/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:server-switcher/app","plugin:skills/app","plugin:storage-retention/app","plugin:tailscale/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","plugin:workflows/app"],"as":["text"]}
@@ -1059,19 +1057,6 @@
 {"en":"Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Code theme JSON must include a non-empty name","where":["index"],"as":["message"]}
 {"en":"Code theme names may use letters, digits, '.', '_', ':', and '-' and cannot start with '.'","where":["index"],"as":["text"]}
-{"en":"CodeView.addItems: no valid instance to append items with","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.clearSelectedLines: no valid instance to update selection with","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.getEditor: no valid instance exists","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.getItem: no valid instance exists","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.getSelectedLines: no valid instance exists","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.openSearch: no valid instance to search with","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.removeItem: no valid instance to remove item from","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.scrollTo: no valid instance to scroll with","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.setSelectedLines: no valid instance to update selection with","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.updateItem: no valid instance to update item with","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView.updateItemId: no valid instance to update item id with","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView: EditContext is not attached","where":["plugin-pierre-runtime"],"as":["text"]}
-{"en":"CodeView: cannot switch between controlled and uncontrolled modes. Remount with a new key instead.","where":["plugin-pierre-runtime"],"as":["text"]}
 {"en":"Codex","where":["plugin:account-pool/app","plugin:account-pool/server"],"as":["children","label","text","title"]}
 {"en":"Codex account","where":["plugin:account-pool/server"],"as":["label"]}
 {"en":"Codex account could not be saved. Start again.","where":["plugin:account-pool/server"],"as":["message"]}
@@ -1816,7 +1801,6 @@
 {"en":"Editing notebook","where":["plugin:provider-claude-code/host"],"as":["pending"]}
 {"en":"Editing…","where":["QueuedMessagesList"],"as":["text"]}
 {"en":"Edits","where":["thread-and-compose"],"as":["text"]}
-{"en":"Element","where":["markdown-html"],"as":["text"]}
 {"en":"Element ref not attached","where":["workspace-route"],"as":["text"]}
 {"en":"Emacs","where":["thread-detail"],"as":["emacs"]}
 {"en":"Email","where":["plugin:account-pool/app"],"as":["children"]}
@@ -2242,7 +2226,6 @@
 {"en":"File to attach, repeatable; read from the invoking machine, at most 25 MB each","where":["plugin:tasks/server"],"as":["description"]}
 {"en":"File too big","where":["plugin:bb-harness/server","plugin:environment-git-worktree/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host"],"as":["description"]}
 {"en":"File viewers & editors","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["title"]}
-{"en":"FileDiff: EditContext is not attached","where":["FileDiff"],"as":["text"]}
 {"en":"Filename copied","where":["plugin:monaco-editor/app"],"as":["text"]}
 {"en":"Files","where":["NewTabPage","index","plugin:skills/app","plugin:theme-preview/app"],"as":["children","files","label"]}
 {"en":"Files and terminal","where":["app-command-metadata"],"as":["label"]}
@@ -2880,7 +2863,7 @@
 {"en":"Left worktree","where":["plugin:provider-claude-code/host"],"as":["completed"]}
 {"en":"Leftover worktree cleanup finished","where":["plugin:storage-retention/app"],"as":["worktrees"]}
 {"en":"Leftover worktrees","where":["plugin:storage-retention/app"],"as":["title"]}
-{"en":"Legacy","where":["markdown-html","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"en":"Legacy","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Legacy HTTP+SSE is not supported.","where":["plugin:mcp-gateway/server"],"as":["reason"]}
 {"en":"Legacy navPanel.fixedTabs ignored: expected an array","where":["index"],"as":["text"]}
 {"en":"Legacy persisted user-visible system messages may be thread-scoped for general updates or turn-scoped for in-turn updates.","where":["workspace-route"],"as":["rationale"]}
@@ -3094,13 +3077,6 @@
 {"en":"Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply","where":["SettingsView"],"as":["headline"]}
 {"en":"Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned.","where":["plugin:account-pool/app"],"as":["children"]}
 {"en":"Lowercase tag; repeat or pass a comma-separated list, at most 20","where":["plugin:memory/server"],"as":["description"]}
-{"en":"M0 0h11.377v11.372H0zM12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zM12.623 12.623H24V24H12.623z","where":["machine-os-mark-paths"],"as":["windows"]}
-{"en":"M0 0v24h12.8v-3.2h8V3.2h-3.2v1.6h1.6v14.4H4.8V4.8h8V1.6h9.6v20.8h-8V24H24V0Zm1.6 1.6h9.6v1.6h-8v8H1.6Zm0 11.2h1.6v8h8v1.6H1.6Z","where":["machine-os-mark-paths"],"as":["omarchy"]}
-{"en":"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701","where":["SettingsView","machine-os-mark-paths"],"as":["apple","text"]}
-{"en":"M2.182 0A2.177 2.177 0 0 0 0 2.182v19.636C0 23.027.973 24 2.182 24h4.363V6.545h8.728V0Zm15.273 0v24h4.363A2.177 2.177 0 0 0 24 21.818V2.182A2.177 2.177 0 0 0 21.818 0ZM8.727 8.727V24h6.546V8.727Z","where":["machine-os-mark-paths"],"as":["manjaro"]}
-{"en":"M23.332 15.957c.433-1.239.668-2.57.668-3.957 0-6.627-5.373-12-12-12S0 5.373 0 12c0 3.28 1.315 6.251 3.447 8.417L15.62 8.245l3.005 3.005zm-2.192 3.819l-5.52-5.52L6.975 22.9c1.528.706 3.23 1.1 5.025 1.1 3.661 0 6.94-1.64 9.14-4.224z","where":["machine-os-mark-paths"],"as":["rockylinux"]}
-{"en":"M4 18.944L5.995 22.4h12.01L20 18.944H4zM24 12l-2.013 3.488H9.216l12.771-6.976L24 12zM0 12l2.013-3.488h12.771L2.013 15.488 0 12zm4-6.944L5.995 1.6h12.01L20 5.056H4z","where":["machine-os-mark-paths"],"as":["zorin"]}
-{"en":"M5.438 5.906v8.438c0 2.06 1.69 3.75 3.75 3.75h5.625c2.06 0 3.75-1.69 3.75-3.75V9.656a2.827 2.827 0 0 0-2.813-2.812 2.8 2.8 0 0 0-1.875.737A2.8 2.8 0 0 0 12 6.844a2.827 2.827 0 0 0-2.812 2.812v4.688h1.875V9.656c0-.529.408-.937.937-.937s.938.408.938.937v4.688h1.875V9.656c0-.529.408-.937.937-.937s.938.408.938.937v4.688a1.86 1.86 0 0 1-1.875 1.875H9.188a1.86 1.86 0 0 1-1.875-1.875V5.906ZM12 0C5.384 0 0 5.384 0 12s5.384 12 12 12 12-5.384 12-12S18.616 0 12 0m0 1.875A10.11 10.11 0 0 1 22.125 12 10.11 10.11 0 0 1 12 22.125 10.11 10.11 0 0 1 1.875 12 10.11 10.11 0 0 1 12 1.875","where":["machine-os-mark-paths"],"as":["linuxmint"]}
 {"en":"MACHINE","where":["plugin:secrets/server"],"as":["placeholder"]}
 {"en":"MB","where":["SettingsView"],"as":["children"]}
 {"en":"MCP HTTP request failed","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
@@ -3185,7 +3161,7 @@
 {"en":"Markdown view mode","where":["FilePreview"],"as":["text"]}
 {"en":"MarkdownIt. Failed to disable unknown rule(s):","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"MarkdownIt. Failed to enable unknown rule(s):","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"en":"Marker","where":["markdown-html","thread-detail"],"as":["text"]}
+{"en":"Marker","where":["thread-detail"],"as":["text"]}
 {"en":"Marketplace","where":["ToolsView"],"as":["label"]}
 {"en":"Marketplace entry was ignored: its name reads like an official Anthropic or Claude marketplace. It stays in this file: rename it (the key and the source's name) to use it, or delete it. If /plugin also shows a marketplace of this name as refused, remove that one in /plugin → Marketplaces once this entry is renamed or deleted.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"Marketplace link copied","where":["ToolsView"],"as":["successMessage"]}
@@ -3961,7 +3937,6 @@
 {"en":"Parent thread","where":["ThreadInfoEntries","thread-detail"],"as":["text","title"]}
 {"en":"Parent thread unavailable","where":["index"],"as":["text"]}
 {"en":"Parser rule not found:","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"en":"Parser was already resumed","where":["markdown-html"],"as":["text"]}
 {"en":"Pass --origin with the address you open bb at.","where":["plugin:mcp-gateway/server"],"as":["hint"]}
 {"en":"Passed","where":["plugin:plugin-api-docs/app"],"as":["text"]}
 {"en":"Passed value:","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -5563,7 +5538,7 @@
 {"en":"Stored thread event is missing valid scope","where":["workspace-route"],"as":["text"]}
 {"en":"Stream setup progress, and clean up when the thread is done","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Streamer mode","where":["SettingsView","thread-detail"],"as":["text","title"]}
-{"en":"Strict","where":["markdown-html","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"en":"Strict","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"String","where":["thread-detail"],"as":["text"]}
 {"en":"Stripe mock","where":["plugin:plugin-api-docs/app"],"as":["children"]}
 {"en":"Structure gap-replace would overwrite content","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -6287,7 +6262,6 @@
 {"en":"Unknown node type:","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Unknown project","where":["SettingsView","plugin:storage-retention/app"],"as":["children"]}
 {"en":"Unknown special expression.","where":["plugin:automations/app"],"as":["text"]}
-{"en":"Unknown state","where":["markdown-html"],"as":["text"]}
 {"en":"Unlimited","where":["plugin:concurrency-limit/app"],"as":["placeholder"]}
 {"en":"Unlink","where":["plugin:tasks/app"],"as":["children","noneLabel"]}
 {"en":"Unpaid Services terms","where":["plugin:bb-harness/server"],"as":["label"]}
@@ -6743,7 +6717,6 @@
 {"en":"anthropicUpstreamBaseUrl, codexUpstreamBaseUrl, switchThreshold, accountSelection, or parentMode","where":["plugin:account-pool/server"],"as":["description"]}
 {"en":"app.slots.experimental_threadRailOutline","where":["plugin:plugin-api-docs/app"],"as":["anchors"]}
 {"en":"app.slots.experimental_threadRowMetadata","where":["plugin:plugin-api-docs/app"],"as":["anchors"]}
-{"en":"application/xhtml+xml","where":["markdown-html"],"as":["APPLICATION_XML"]}
 {"en":"assigned to","where":["thread-detail"],"as":["assign"]}
 {"en":"assigned user, or @me","where":["plugin:github/app"],"as":["hint"]}
 {"en":"at","where":["plugin:secrets/app"],"as":["children"]}
