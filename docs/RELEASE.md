@@ -717,6 +717,16 @@ drawer and a thread's long-press menu). Both follow the same rules:
   label counts as clipped only where its English text would have fitted. The
   page header of the phone layout is not checked for clipping: bb cuts its
   breadcrumb with an ellipsis by design.
+- **Clipped placeholders**: the same for the translated placeholder of an
+  empty input or textarea, measured with its font against the room Chrome
+  gives it (an input's width, a textarea's lines), counted only where the
+  English placeholder fits the field's twin in a copy of the page's part
+  around it in bb's English (translated buttons beside a field take its
+  room; the copy is an approximation of bb's English layout, and where it
+  has no twin, the field itself counts), and listed apart in
+  report.md and `clippedPlaceholders` of report.json. CI does not fail on
+  them yet (#336), but fix them like clipped labels; where no shorter
+  wording fits, say so in the pull request.
 - **English strings left**: translate what is a whole interface string in the
   snapshot. A label with a number or a name ("2 files") gets a template
   (`patterns.json`), a sentence bb splits into several text nodes a row

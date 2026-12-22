@@ -266,6 +266,8 @@
 | Anyone on this network can use bb; only add it on a network you trust. | Будь-хто в цій мережі може користуватися bb; додавай її лише в мережі, якій довіряєш. |  | `src/bb-0.51-01.json` |
 | Apex origin, e.g. https://getbb.app | Кореневий origin, напр. https://getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | API key | API-ключ | plugin account-pool, plugin bb-harness, plugin plugin-api-docs (text, placeholder) | `src/bb-0.52-04.json` |
+| API key | Ключ<br>*only inside an element with aria-label "Model providers"* | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Model providers"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry | `context.json` |
+| API key | Ключ<br>*only inside an element with aria-label "Signed in"* | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Signed in"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry | `context.json` |
 | App links | Посилання застосунків | SettingsView, thread-detail (label, title) | `src/bb-0.51-01.json` |
 | App surface | Поверхня застосунку |  | `src/bb-0.52-05.json` |
 | Appearance | Вигляд | index, plugin theme-preview (text, label) | `src/bb-0.51-01.json` |
