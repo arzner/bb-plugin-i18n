@@ -1617,6 +1617,41 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
 ].join(",");
 
 /**
+ * A thread's title in the Storage & retention plugin's panel (bb 0.52
+ * `bb--storage-retention`, #273 tier 2 part 1), where the plugin writes it
+ * without bb's ThreadTitle: a thread's button in the list of the threads
+ * that use the most storage and in the BB development storage list (`ta`:
+ * the title, its `title` hint the title again, then the plugin's badges
+ * "pinned", "archived", …), the thread a worktree's row links to (the
+ * row's only button that underlines on hover: the title and " (archived)"),
+ * a BB development instance's folder where no thread is linked to it (`nl`
+ * with `Zi`: the folder's name or the thread id in it, a `p` of its own)
+ * and a row of cold storage (`STORAGE_COLD_TITLE_SELECTOR`). A title reads
+ * like a count as often as like a label ("30 days", "2 weeks", "Active
+ * threads"). Part of `USER_CONTENT_SELECTOR`.
+ */
+export const STORAGE_THREAD_TITLE_SELECTOR = [
+  '[data-bb-plugin="bb--storage-retention"] button.group.break-words[title]',
+  '[data-bb-plugin="bb--storage-retention"] p > button[class="hover:text-foreground hover:underline"]',
+  '[data-bb-plugin="bb--storage-retention"] p[class="truncate text-sm"]',
+  // STORAGE_COLD_TITLE_SELECTOR
+  '[data-bb-plugin="bb--storage-retention"] span.block.truncate.text-sm',
+].join(",");
+
+/**
+ * A thread's title in a row of cold storage (`Ui`: the row's one
+ * `span.block.truncate`), the one place of `STORAGE_THREAD_TITLE_SELECTOR`
+ * where the plugin writes bb's "Untitled thread" for a thread without a
+ * title (`C.title ?? "Untitled thread"`): that is a label there
+ * (`STORAGE_TITLE_FALLBACKS`). The other places get the title as it is, so
+ * a thread titled "Untitled thread" keeps it there.
+ */
+export const STORAGE_COLD_TITLE_SELECTOR = '[data-bb-plugin="bb--storage-retention"] span.block.truncate.text-sm';
+
+/** What the cold storage list writes for a thread without a title (`STORAGE_COLD_TITLE_SELECTOR`): bb's label. */
+export const STORAGE_TITLE_FALLBACKS: readonly string[] = ["Untitled thread"];
+
+/**
  * An account's title in bb harness's list of signed-in accounts (Settings →
  * Plugins → bb harness, bb 0.52 `bb--harness`, #330): with several
  * accounts of one provider, each account's row (bb's settings row `Ae`,
@@ -2027,6 +2062,8 @@ export const USER_CONTENT_SELECTOR = [
   PLUGIN_RESOURCE_NAME_SELECTOR,
   // An account's title in bb harness's list of signed-in accounts (#330).
   HARNESS_ACCOUNT_TITLE_SELECTOR,
+  // A thread's title in the Storage & retention panel (#273).
+  STORAGE_THREAD_TITLE_SELECTOR,
   // A child thread's title above its card in the parent.
   CHILD_TITLE_SELECTOR,
   // A thread's title in a timeline row: a parent change, a child's notice.

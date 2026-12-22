@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign in to your bb account | bb 계정에 로그인 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign in to your bb account to use bb connect | bb connect를 사용하려면 bb 계정에 로그인하세요 |  | `src/bb-0.51-12.json` |
+| Sign in with browser (recommended) | 브라우저로 로그인(권장) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign in with device code (when signing in from another device) | 기기 코드로 로그인(다른 기기에서 로그인할 때) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign out | 로그아웃 | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
+| Sign out of | 로그아웃: | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Sign out of a connection's server and delete the stored token | 연결된 서버에서 로그아웃하고 저장된 토큰 삭제 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Sign out of your bb account? | bb 계정에서 로그아웃하시겠습니까? | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign this bb in to your getbb.app account | 이 bb를 getbb.app 계정에 로그인 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Sign-in | 로그인 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in code | 로그인 코드 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
+| Sign-in code copied | 로그인 코드 복사됨 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign-in didn't finish · try again | 로그인이 끝나지 않았습니다 · 다시 시도하세요 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
+| Sign-in didn't finish. | 로그인이 끝나지 않았습니다. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign-in failed. Try again. | 로그인하지 못했습니다. 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Signed in | 로그인됨 | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | 다시 로그인함: | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription | 구독으로 로그인됨 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 구독으로 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
+| Signed in with an API key | API 키로 로그인됨 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | API 키로 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
+| Signed in · a tool needs more access | 로그인됨 · 도구에 추가 액세스 필요 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | 로그인됨 · 자동 갱신 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in, but this provider offers no models for that kind of sign-in | 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | 로그인했습니다. 원격 액세스를 시작하는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Signed in. Turning on bb connect… | 로그인했습니다. bb connect를 켜는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -46,6 +69,7 @@
 | Source checkout | 소스 작업 사본 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | 소스 작업 사본을 확인할 수 없습니다 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Source checkout path | 소스 작업 사본 경로 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source checkout path copied | 소스 작업 사본 경로 복사됨 |  | `src/bb-0.52-templates.json` |
 | Source code | 소스 코드 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | bb 프로젝트의 소스 코드, 이슈, 릴리스입니다. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | 파일 미리 보기와 플러그인 보기에 표시되는 소스 파일입니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
@@ -385,6 +409,7 @@
 | Then reload. | 그런 다음 다시 불러오세요. | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | 예약하거나 데이터를 첨부할 새 메시지가 없습니다. | thread-detail (text) | `src/bb-0.51-06.json` |
 | There is nothing to send right now. | 지금 보낼 내용이 없습니다. | thread-detail (text) | `src/bb-0.51-06.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 모두 커밋하지 않은 변경이 있으며 제거하면 사라집니다. 브랜치는 유지됩니다. 이 작업은 되돌릴 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Thinking | 생각 중 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | 생각 중… | thread-detail (text) | `src/bb-0.51-06.json` |
 | This action cannot be undone. | 이 작업은 되돌릴 수 없습니다. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
@@ -983,30 +1008,5 @@
 | Your enabled plugins are running again. | 사용 설정한 플러그인이 다시 실행 중입니다. | index (description) | `src/bb-0.51-07.json` |
 | Your message edit is in the composer | 메시지 편집 내용이 입력창에 있습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Your messages | 내 메시지 | ThreadOutline (label) | `src/bb-0.51-07.json` |
-| Your phone reaches bb over the same routes as your machines. | 휴대폰은 머신과 같은 경로로 bb에 접속합니다. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Your provider subscription usage. | 공급자 구독 사용량입니다. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Your queued message edit is in the composer | 대기 중인 메시지 편집 내용이 입력창에 있습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Your threads, settings and plugin data move to | 스레드, 설정, 플러그인 데이터의 이전 대상: | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| You’re running a newer build than the latest published release | 게시된 최신 릴리스보다 새로운 빌드를 실행 중입니다 |  | `src/bb-0.51-07.json` |
-| You’re up to date | 최신 상태입니다 |  | `src/bb-0.51-07.json` |
-| Zoom | 확대/축소 | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
-| Zoom in | 확대 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| Zoom out | 축소 | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| · attached | · 연결됨 | plugin tasks (text) | `src/bb-0.51-11.json` |
-| · forwards to | · 전달 대상: | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| · locked | · 잠김 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · provisioning failed | · 프로비저닝 실패 | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
-| · prunable | · 정리 가능 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · 새로 고치는 중… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| — bb keeps retrying, and remote access starts once it does. | — bb가 계속 다시 시도하며, 성공하면 원격 액세스가 시작됩니다. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check which account this bb uses under bb account. | — bb account에서 이 bb가 사용하는 계정을 확인하세요. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check your connection, then try again. | — 연결을 확인한 다음 다시 시도하세요. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — each code works once. | — 코드는 각각 한 번만 사용할 수 있습니다. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — they only last 10 minutes. | — 코드는 10분 동안만 유효합니다. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — turn bb account on under Plugins, then try again. | — ‘플러그인’에서 bb account를 켠 다음 다시 시도하세요. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — use the tab's Open with menu to choose another viewer. | — 다른 뷰어를 선택하려면 탭의 다음으로 열기 메뉴를 사용하세요. | plugin docs (errorHint) | `src/bb-0.51-11.json` |
-| ← Issues | ← 이슈 | plugin github (text) | `src/bb-0.51-11.json` |
-| → compare side by side | → 나란히 비교 | ToolsView (text) | `src/bb-0.51-07.json` |
-| → fix thread opened | → 수정 스레드 열림 | ToolsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

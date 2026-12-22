@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Workflow run not found. | ワークフローの実行が見つかりません。 | plugin workflows (text) | `src/bb-0.51-09.json` |
+| Workflow running | ワークフロー実行中 | plugin-frontend (workflow) | `src/bb-0.51-06.json` |
+| Workflows | ワークフロー | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-06.json` |
+| Working | 作業中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-06.json` |
+| Working directory unavailable | 作業ディレクトリを利用できません | plugin automations (text) | `src/bb-0.52-03.json` |
+| Working for you | 作業を代行 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Working locally | ローカルで作業中 | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Working remotely | リモートで作業中 | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Working... | 作業中… | thread-detail (text) | `src/bb-0.51-06.json` |
+| Workspace | ワークスペース |  | `src/bb-0.51-06.json` |
+| Workspace is not available yet. | ワークスペースはまだ利用できません。 |  | `src/bb-0.51-06.json` |
+| Workspace is still starting. | ワークスペースはまだ起動中です。 |  | `src/bb-0.51-06.json` |
+| Workspace is unavailable. | ワークスペースを利用できません。 |  | `src/bb-0.51-06.json` |
+| Workspace no longer exists. | ワークスペースはもう存在しません。 |  | `src/bb-0.51-06.json` |
+| Workspace setup failed | ワークスペースのセットアップに失敗しました |  | `src/bb-0.51-06.json` |
+| Workspace setup failed. | ワークスペースのセットアップに失敗しました。 |  | `src/bb-0.51-06.json` |
+| Workspace starting | ワークスペースを起動中 |  | `src/bb-0.51-06.json` |
+| Workspace status unavailable | ワークスペースのステータスを取得できません |  | `src/bb-0.51-06.json` |
+| Workspace status unavailable. | ワークスペースのステータスを取得できません。 |  | `src/bb-0.51-06.json` |
+| Workspace unavailable | ワークスペースを利用できません |  | `src/bb-0.51-06.json` |
+| Worktree | ワークツリー | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-09.json` |
+| Worktree group | ワークツリーのグループ | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| Worktree removal started. | ワークツリーの削除を開始しました。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Worktree removed | ワークツリーを削除しました | plugin storage-retention (completed, text) | `src/bb-0.51-09.json` |
+| Worktree settings | ワークツリーの設定 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Worktrees | ワークツリー | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | プロジェクト別のワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Worktrees created outside BB | BB の外で作成されたワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |

@@ -3,6 +3,96 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.100 (bb 0.52.0)
+
+- A queued message's row reads the rest of bb's words in it (#389): a
+  system notice's text and its cell's `title` ("<thread> finished",
+  "<thread> assigned to you", "Delivered <tool> result", "Continued in
+  <path>"), by the new name hints of `queued-notice` in all nine
+  languages, the kind told by the notice's icon and the thread's title, the
+  tool or the path kept whole as written; bb's notices without a name
+  ("3 threads updated", "System Message") by their templates and exact
+  entries. The sender's "From" reads a new context entry of the markup
+  `queued-sender`, the words of the line's hint "From {name}" (a test keeps
+  them alike), and bb's own "Agent" its exact entry. The message and the
+  sending thread's mention stay as written.
+- A queued message's countdown and bb's words of a retry's status are
+  translated in the row and above the queue (#390), by the new name hints
+  of `queued-wait`: "in 5m" («через 5 мин»; bound to the wait's countdown,
+  no other "in 5m" of bb's reads it), "attempt 2", "retrying at 17:30",
+  "resuming at Tomorrow 9:00", "held by <plugin> · <reason>". A retry's
+  status is read from its end (`readRetryStatus`): the failed turn's
+  reason, the plugin's name, its reason and the time stay as written;
+  where the reason and a plugin's hold do not split one way, all before
+  the time stays as written. Above the queue bb's retry icon and the
+  retry's shape tell one; a plugin's hold with the same icon stays a
+  label.
+- Statuses of a queued message that were cut beside a sender at its 40%
+  width at 390px, where the English fits, are shorter (#399), measured in
+  bb's CSS and font at 11px: «После остановки треда», „Versand bei
+  Thread-Stopp", «Se enviará al parar el hilo», «Envio ao parar a
+  conversa», «Після зупинки треду»; «Esperando el inicio del turno»;
+  «bb 업데이트 후 전송»; "Scheduled for <time>" as «Отправка в …», «Envío:
+  …», «Envio: …», «Надсилання о …»; the sender's lead and hint in Russian
+  and Ukrainian «От: …», «Від: …» (were «Отправитель: …», «Відправник:
+  …»), the Ukrainian countdown «за 5 хв». Still cut beside the countdown
+  and a sender at its full width: Russian and Ukrainian "Scheduled for
+  5:30 PM" (an English browser's time; for native review).
+- The live check queues two scheduled messages on a thread of its own and
+  checks the queue folded and open, desktop and 390px, in every language
+  CI checks (#393, screens `queue` and `queue-open`), and measures each of
+  bb's statuses of a waiting message in the first row (`queue-statuses`):
+  one cut where the English fits fails the gate like any clipped label.
+  The page reads the new places' entries as translations.
+
+## 0.12.99 (bb 0.52.0)
+
+- Templates in all nine languages for the labels of the Storage &
+  retention plugin that bb 0.52.0 builds around a size, a time, a count or
+  a name (#273, tier 2, part 1): a machine's row ("12 MB in 3 threads",
+  "40 GB free", "scanned 5m ago", "Offline · last seen 3h ago"), the
+  retention policy's last run, cold storage ("Last moved 2d ago · 3
+  moving", "Moved 1d ago · 12 MB", "5 threads · 1.2 GB", a search without
+  results, both short lines spelled per unit of size and time), the cleanup rows and their confirmations ("Delete 21 large
+  files (1.2 GB)?", "Remove 4 worktrees not used in 30 days (2.1 GB)?",
+  "Remove “feat-login” anyway (12 MB)?", the sentences about archived
+  files, dev instances and uncommitted changes), a thread that holds a
+  checkout, the worktree rows ("Last used 5m ago", "2 uncommitted changes
+  · 1 commit on no branch") and the toasts. Short frames spell the
+  helper's value (one template per unit of size or time); a long sentence
+  takes the size or the time as a `{label}`, which the new size templates
+  ("{n} MB", …) and the existing time templates translate. Periods and
+  counts on their own ("30 days", "3 worktrees").
+- Rows for the panel's sentences bb splits into text nodes: "3 worktrees
+  found", "2 checkouts awaiting removal", "Also linked to 2 other
+  threads", "4 instances selected · 1.2 GB" and a retention policy's
+  options ("After 1 week", "After 30 days": «Через 1 неделю», „Nach 30
+  Tagen“); the label beside the worktrees' filter ("Not used in") in
+  every language.
+- The panel keeps a thread's title as written (the list of the threads
+  that use the most storage, a worktree's thread, cold storage's rows):
+  a title "30 days" or "Active threads" is no label there, nor is a dev
+  instance's folder. bb's "Untitled thread" of cold storage stays
+  translated.
+- Exact entries for the values bb puts in the slots: "Active threads", the
+  notices after a path is copied, the dev storage groups' "Select all …"
+  and "Remove all …", the large files' limit, "Last used just now" and
+  the other "just now" forms, and the machine row's scan states.
+- Templates that start with a count are only tried for a label that
+  starts with a digit (src/patterns.ts): a label that starts otherwise
+  skips them. About a quarter less time per label no template reads, more
+  than this release's templates add.
+- templates-excluded.json: tier 2, part 1. 154 shapes leave "Not looked
+  at yet": storage-retention's (14 covered, 37 in groups with their
+  reason: a helper's value per template, an exact entry per value, longer
+  than 240 characters, a detail never shown, and three that stay English
+  in the #375 group) and every tier 2 shape that is no label (the YAML
+  parser's errors, the editor libraries', zod's, Radix's, TanStack Query's,
+  usehooks-ts's and picomatch's, in two new groups; key names, display
+  names, CSS and ids in "Not text"). "Not looked at yet" keeps 525 shapes
+  of tiers 2 to 4.
+- Glossaries, README ("Known limitations").
+
 ## 0.12.98 (bb 0.52.0)
 
 - A diagnostic event's row (Settings' "Show diagnostic events") and a

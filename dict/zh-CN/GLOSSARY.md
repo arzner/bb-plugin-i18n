@@ -896,3 +896,17 @@ full-width colon above
 | threads with a parent | 有父对话的对话 |
 | B, KB, MB, GB | as bb writes them, a space after the number: “已释放 12 MB” |
 | exit code, signal | 退出码、信号 |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | zh-CN |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them, a space after the number: 「可用 40 GB」 |
+| a relative time after a label | after a full-width colon: 「上次使用：5 分钟前」; before the verb: 「1 天前移动」 |
+| development instance, dev instance | 开发实例 |
+| dev server | 开发服务器 |
+| leftover checkout | 遗留的工作副本 |
+| orphaned storage | 孤立存储 |
+| uncommitted change, commit on no branch | 未提交的更改、不在任何分支上的提交 |
+| storage action | 存储操作 |
+| a retention policy's option "After 1 week" | 1 周后 (a row) |

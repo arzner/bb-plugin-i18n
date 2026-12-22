@@ -146,6 +146,8 @@ import {
   PROTECTED_BESIDES_QUEUED_ROW,
   REASONING_TITLE_SELECTOR,
   ROW_HEADER_TITLE_SELECTOR,
+  STORAGE_COLD_TITLE_SELECTOR,
+  STORAGE_TITLE_FALLBACKS,
   SUMMARY_TONE_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
@@ -5902,6 +5904,9 @@ export class Translator {
     }
     if (element.matches(MACHINE_GROUP_NAME_SELECTOR) || element.matches(MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
+    }
+    if (element.matches(STORAGE_COLD_TITLE_SELECTOR)) {
+      return STORAGE_TITLE_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (element.matches(ARCHIVED_GROUP_NAME_SELECTOR)) {
       return PROJECT_NAME_FALLBACKS.includes(this.englishTextOf(element, true));

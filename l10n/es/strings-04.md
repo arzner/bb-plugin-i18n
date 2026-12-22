@@ -1,11 +1,23 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/es/, build: npm run dict -->
 
-# es review sheet: page 4 of 5
+# es review sheet: page 4 of 6
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste the code Anthropic shows after you sign in: | Pega el código que muestra Anthropic después de iniciar sesión: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code here | Pega el código aquí | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Pega el contenido de un archivo .env. Las variables existentes con el mismo nombre se sustituyen; no se guarda nada hasta que guardes la sección. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Paste the key; bb sends it as Bearer | Pega la clave; bb la envía como Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Pause automation | Pausar automatización | plugin automations (label) | `src/bb-0.52-04.json` |
+| Paused | En pausa | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
+| Pausing | Pausando | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
+| Pay as you go | Pago por uso | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| PDF preview | Vista previa de PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
+| PDF viewer | Visor de PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
+| Per-run agent concurrency | Concurrencia de agentes por ejecución | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Permanently delete a thread in cold storage | Elimina para siempre un hilo del almacenamiento en frío | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
 | Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Elimina para siempre los archivos después de archivar, también en los hilos ya archivados. Las conversaciones y los adjuntos subidos se conservan. Los hilos fijados se omiten. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Permanently, after this long in the archive. | Para siempre, tras este tiempo en el archivo. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
 | Permission denied | Permiso denegado | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -390,6 +402,10 @@
 | Remove | Quitar | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | Quitar una conexión y sus encabezados guardados | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | Quitar todo | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove all archived threads | Quitar todos los hilos archivados |  | `src/bb-0.52-templates.json` |
+| Remove all linked threads | Quitar todos los hilos vinculados |  | `src/bb-0.52-templates.json` |
+| Remove all other instances | Quitar todas las otras instancias |  | `src/bb-0.52-templates.json` |
+| Remove all unidentified sources | Quitar todos los orígenes sin identificar |  | `src/bb-0.52-templates.json` |
 | Remove anyway | Quitar de todos modos | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
 | Remove attachment? | ¿Quitar adjunto? | plugin tasks (title) | `src/bb-0.51-10.json` |
 | Remove attachments over the 25 MB limit before creating the task. | Quita los adjuntos que superan el límite de 25 MB antes de crear la tarea. | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -651,6 +667,7 @@
 | Scan | Analizar | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | Volver a buscar | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
 | Scan all | Analizar todo | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scan failed | error al analizar |  | `src/bb-0.52-templates.json` |
 | Scan failed: | Error en el análisis: | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan machine | Analizar máquina | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan or enter a code. | Escanea o introduce un código. | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -659,9 +676,11 @@
 | Scan this with the bb mobile app, or enter the code by hand. | Escanéalo con la app móvil de bb o introduce el código a mano. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Scan with your phone's camera. | Escanéalo con la cámara del teléfono. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Scanned | Analizado | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanned just now | analizado hace un momento |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | Analizando en segundo plano. Los directorios grandes pueden tardar unos minutos. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning this machine | Analizando esta máquina | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning… | Analizando… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanning… | analizando… |  | `src/bb-0.52-templates.json` |
 | Schedule | Programación | plugin automations (iconLabel) | `src/bb-0.52-04.json` |
 | Schedule recurring and one-shot agent or script work. | Programa trabajo de agentes o scripts, recurrente o puntual. | marketplace, plugin automations (description, manifest.description) | `src/bb-0.51-10.json` |
 | Schedule send | Programar envío | plugin scheduled-send (text) | `src/bb-0.51-10.json` |
@@ -765,7 +784,11 @@
 | Select a project… | Elige un proyecto… | ToolsView (text) | `src/bb-0.51-06.json` |
 | Select a provider. | Elige un proveedor. | root-compose (message) | `src/bb-0.51-06.json` |
 | Select all | Seleccionar todo | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Select all archived threads | Seleccionar todos los hilos archivados |  | `src/bb-0.52-templates.json` |
+| Select all linked threads | Seleccionar todos los hilos vinculados |  | `src/bb-0.52-templates.json` |
+| Select all other instances | Seleccionar todas las otras instancias |  | `src/bb-0.52-templates.json` |
 | Select all projects | Seleccionar todos los proyectos | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Select all unidentified sources | Seleccionar todos los orígenes sin identificar |  | `src/bb-0.52-templates.json` |
 | Select an environment. | Elige un entorno. | root-compose (text) | `src/bb-0.51-06.json` |
 | Select Anthropic login method: | Elige el método de inicio de sesión de Anthropic: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | Elegir rama | PluginBranchPicker, plugin git (text) | `src/bb-0.51-06.json` |
@@ -986,28 +1009,5 @@
 | Sign out | Cerrar sesión | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
 | Sign out of | Cerrar sesión en | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Sign out of a connection's server and delete the stored token | Cerrar sesión en el servidor de una conexión y eliminar el token guardado | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | ¿Cerrar sesión en tu cuenta de bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign this bb in to your getbb.app account | Iniciar sesión de este bb en tu cuenta de getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | Inicio de sesión | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | Código de inicio de sesión | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
-| Sign-in code copied | Código de inicio de sesión copiado | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign-in didn't finish · try again | El inicio de sesión no terminó · inténtalo de nuevo | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
-| Sign-in didn't finish. | El inicio de sesión no terminó. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign-in failed. Try again. | Error al iniciar sesión. Inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | Sesión iniciada | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| Signed in again to | Sesión iniciada de nuevo en | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription | Sesión iniciada con una suscripción | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Sesión iniciada con una suscripción, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
-| Signed in with an API key | Sesión iniciada con una clave de API | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with an API key, but this provider offers no models for that kind of sign-in | Sesión iniciada con una clave de API, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
-| Signed in · a tool needs more access | Sesión iniciada · una herramienta necesita más acceso | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in · renews by itself | Sesión iniciada · se renueva sola | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | Sesión iniciada, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
-| Signed in. Remote access is starting… | Sesión iniciada. El acceso remoto se está iniciando… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed in. Turning on bb connect… | Sesión iniciada. Activando bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed-in devices | Dispositivos con sesión iniciada | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | Iniciando sesión… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | Cerrando sesión… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Inicia sesión de este bb en tu cuenta de getbb.app y guarda su credencial de servidor para el acceso remoto y los servicios alojados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

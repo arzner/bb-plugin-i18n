@@ -980,3 +980,17 @@ full-width colon above
 | threads with a parent | 親スレッドがあるスレッド |
 | B, KB, MB, GB | as bb writes them, spaced from Japanese text: 「12 MB を解放しました」 |
 | exit code, signal | コード、シグナル |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | ja |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them, a space after the number: 「空き 40 GB」 |
+| a relative time after a label | after a full-width colon: 「最終使用：5分前」; before a verb with に: 「1日前に移動」 |
+| development instance, dev instance | 開発インスタンス |
+| dev server | 開発サーバー |
+| leftover checkout | 残っている作業コピー |
+| orphaned storage | 孤立したストレージ |
+| uncommitted change, commit on no branch | 未コミットの変更、どのブランチにもないコミット |
+| storage action | ストレージ操作 |
+| a retention policy's option "After 1 week" | 1週間後 (a row) |

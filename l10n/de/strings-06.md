@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show QR for phone | QR-Code fürs Handy anzeigen |  | `src/bb-0.50-13.json` |
+| Show queued messages | Nachrichten in der Warteschlange anzeigen |  | `src/bb-0.50-13.json` |
+| Show raw provider events bb does not recognize. Development builds always show these events. | Rohe Anbieter-Ereignisse anzeigen, die bb nicht erkennt. Entwicklungs-Builds zeigen diese Ereignisse immer. |  | `src/bb-0.50-13.json` |
+| Show right panel | Rechten Bereich anzeigen | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.50-18.json` |
+| Show right panel (Ctrl + J) | Rechten Bereich anzeigen (Ctrl + J) |  | `src/bb-0.50-13.json` |
+| Show right panel (⌘ J) | Rechten Bereich anzeigen (⌘ J) |  | `src/bb-0.50-13.json` |
+| Show session cost, plan usage, and what's contributing to your limits | Sitzungskosten, Tarifnutzung und das, was zu deinen Limits beiträgt, anzeigen |  | `src/bb-0.50-13.json` |
+| Show setup guide | Einrichtungsleitfaden anzeigen | SettingsView (text) | `src/bb-0.50-21.json` |
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Kurze Zusammenfassungen für Befehle anzeigen, die Dateien lesen, auflisten oder durchsuchen. Ausschalten, um den Befehlstext zu zeigen und jeden Befehl zum Ansehen seiner Ausgabe aufklappen zu können. | SettingsView (description) | `src/bb-0.50-21.json` |
+| Show shortcut badges after holding Command or Control. | Tastenkürzel-Badges anzeigen, wenn Command oder Control gedrückt gehalten wird. | SettingsView (description) | `src/bb-0.50-21.json` |
+| Show source | Quelltext anzeigen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
+| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Systembenachrichtigungen anzeigen, solange bb in einem Browser geöffnet ist. Jeder Browser braucht die Berechtigung für Benachrichtigungen. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
+| Show system notifications while the bb desktop app is running. | Systembenachrichtigungen anzeigen, solange die bb-Desktop-App läuft. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
+| Show terminal | Terminal anzeigen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Show the branch's GitHub pull request in the Info tab | Den GitHub-Pull-Request des Branches im Tab „Info“ anzeigen |  | `src/bb-0.50-13.json` |
+| Show the chat count next to a project | Anzahl der Chats neben einem Projekt anzeigen |  | `src/bb-0.50-13.json` |
+| Show the git branch in a row | Git-Branch in einer Zeile anzeigen |  | `src/bb-0.50-13.json` |
+| Show the latest release notes as a compact preview on the Updates page. | Die neuesten Release Notes als kompakte Vorschau auf der Seite „Updates“ anzeigen. |  | `src/bb-0.50-13.json` |
+| Show the next question without submitting. | Die nächste Frage anzeigen, ohne zu senden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show the previous question on a card with several questions. | Die vorherige Frage einer Karte mit mehreren Fragen anzeigen. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show the pull request's status, Mark ready and merge above the composer. | Status des Pull Requests, „Als bereit markieren“ und Mergen über dem Eingabefeld anzeigen. | plugin github-pr-status (description) | `src/bb-0.50-35.json` |
+| Show the reviewer's work | Arbeit des Reviewers anzeigen |  | `src/bb-0.50-13.json` |
+| Show thread info panel | Thread-Info-Bereich anzeigen |  | `src/bb-0.50-13.json` |
 | Show unhandled provider events | Unbehandelte Anbieter-Ereignisse anzeigen |  | `src/bb-0.50-13.json` |
 | Show value | Wert anzeigen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | Anzeigen, ob „Wach halten“ aktiviert ist und welche Hosts es verwendet | plugin keep-awake (summary) | `src/plugin-names.json` |
@@ -130,6 +153,7 @@
 | Source checkout | Quell-Checkout | SettingsView (text) | `src/bb-0.50-21.json` |
 | Source checkout could not be determined | Quell-Checkout konnte nicht ermittelt werden | plugin storage-retention (description) | `src/bb-0.50-33.json` |
 | Source checkout path | Pfad des Quell-Checkouts | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Source checkout path copied | Pfad des Quell-Checkouts kopiert |  | `src/bb-0.52-templates.json` |
 | Source code | Quellcode | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.50-21.json` |
 | Source code, issues, and releases for the bb project. | Quellcode, Issues und Releases des bb-Projekts. | SettingsView (description) | `src/bb-0.50-21.json` |
 | Source files in the file preview and plugin views. | Quelldateien in der Dateivorschau und in Plugin-Ansichten. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
@@ -542,6 +566,7 @@
 | There is no new message to schedule or attach data to. | Es gibt keine neue Nachricht, für die etwas geplant oder an die Daten angehängt werden könnten. | thread-detail (text) | `src/bb-0.50-23.json` |
 | There is nothing to send right now. | Gerade gibt es nichts zu senden. | thread-detail (text) | `src/bb-0.50-23.json` |
 | These are on for early adopters. Turn on | Diese sind für Early Adopters aktiv. Aktiviere |  | `src/bb-0.50-14.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Alle haben nicht committete Änderungen, die beim Entfernen verloren gehen. Ihre Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden. |  | `src/bb-0.52-templates.json` |
 | Thinking | Denkt nach | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 | Thinking... | Denkt nach… |  | `src/bb-0.50-14.json` |
 | Thinking… | Denkt nach… | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -983,30 +1008,5 @@
 | Usage limits | Nutzungslimits | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.50-32.json` |
 | Usage limits machine | Rechner für Nutzungslimits |  | `src/bb-0.50-14.json` |
 | Usage machine | Rechner für die Nutzung | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
-| Usage machine: | Rechner für die Nutzung: | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Usage not provided. | Nutzung nicht angegeben. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Usage not reported. | Nutzung nicht gemeldet. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Usage provider | Anbieter der Nutzung | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
-| Usage refreshed | Nutzung aktualisiert | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Usage resources could not be listed. | Die Nutzungsressourcen konnten nicht aufgelistet werden. |  | `core.json` |
-| Usage resources could not be listed. Showing last update. | Die Nutzungsressourcen konnten nicht aufgelistet werden. Der letzte Stand wird angezeigt. |  | `core.json` |
-| Usage source | Quelle der Nutzung | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-32.json` |
-| Usage Tracker plugin details | Details zum Plugin Usage Tracker |  | `src/bb-0.50-14.json` |
-| Usage unavailable. | Nutzung nicht verfügbar. | plugin provider-usage (unavailable) | `src/bb-0.50-32.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | Verwende 1–10 Großbuchstaben und Ziffern, beginnend mit einem Buchstaben. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Use a private getbb.app address. | Eine private getbb.app-Adresse verwenden. | plugin connect (description) | `src/bb-0.50-35.json` |
-| Use a worktree you already have | Einen vorhandenen Worktree verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
-| Use an API key | API-Schlüssel verwenden | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Use an API key or header | API-Schlüssel oder Header verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | Nutze bb auch abseits dieses Computers | OnboardingFirstRun (title) | `src/bb-0.50-04.json` |
-| Use bb from your phone | Nutze bb vom Handy aus |  | `src/bb-0.50-21.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch oder Ukrainisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch oder Spanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch oder brasilianischem Portugiesisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch, brasilianischem Portugiesisch oder Koreanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch, brasilianischem Portugiesisch, Koreanisch oder traditionellem Chinesisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use branch name | Branch-Namen verwenden |  | `src/bb-0.50-14.json` |
-| Use Command, Control, or Alt with a key, or a function key | Verwende Command, Control oder Alt mit einer Taste oder eine Funktionstaste |  | `src/bb-0.50-04.json` |
-| Use Command, Control, or Alt with a key. | Verwende Command, Control oder Alt mit einer Taste. | SettingsView (text) | `src/bb-0.50-21.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

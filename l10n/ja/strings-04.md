@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Other machines cannot reach localhost. Use a domain or shared-network address. | ほかのマシンは localhost に接続できません。ドメインか共有ネットワークのアドレスを使ってください。 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Other requirements | その他の要件 | ToolsView (summary) | `src/bb-0.51-04.json` |
+| Other work | その他の作業 | plugin workflows (title) | `src/bb-0.51-08.json` |
+| Other worktrees | その他のワークツリー | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Other… | その他… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-04.json` |
+| Out of date | 古いバージョン | SettingsView (outdated, text) | `src/bb-0.51-04.json` |
+| Outside of sandbox | サンドボックスの外 | plugin provider-claude-code (hint, label) | `src/bb-0.51-10.json` |
+| Overall limit | 全体の上限 | plugin concurrency-limit (title) | `src/bb-0.51-08.json` |
+| Overall thread limit | スレッド全体の上限 | plugin concurrency-limit (aria-label) | `src/bb-0.51-08.json` |
+| Override | 上書き | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
+| Override GH\_TOKEN | GH\_TOKEN を上書き | ProjectsSettingsSection (aria-label) | `src/bb-0.51-04.json` |
+| Overview | 概要 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | Ownership change completed | 所有者の変更が完了しました |  | `src/bb-0.52-04.json` |
 | Ownership change failed | 所有者の変更に失敗しました |  | `src/bb-0.52-04.json` |
 | Page | ページ | plugin automations (text) | `src/bb-0.52-03.json` |
@@ -425,6 +437,10 @@
 | Remove | 削除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | 接続と保存されたヘッダーを削除 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | すべて削除 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Remove all archived threads | アーカイブ済みスレッドをすべて削除 |  | `src/bb-0.52-templates.json` |
+| Remove all linked threads | 関連するスレッドをすべて削除 |  | `src/bb-0.52-templates.json` |
+| Remove all other instances | その他のインスタンスをすべて削除 |  | `src/bb-0.52-templates.json` |
+| Remove all unidentified sources | 特定できないソースをすべて削除 |  | `src/bb-0.52-templates.json` |
 | Remove anyway | それでも削除 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
 | Remove attachment? | 添付ファイルを削除しますか？ | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Remove attachments over the 25 MB limit before creating the task. | タスクを作成する前に、25 MB の上限を超える添付ファイルを削除してください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -717,6 +733,7 @@
 | Scan | スキャン | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scan again | 再スキャン | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
 | Scan all | すべてスキャン | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| scan failed | スキャンに失敗しました |  | `src/bb-0.52-templates.json` |
 | Scan failed: | スキャンに失敗しました： | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scan machine | マシンをスキャン | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scan or enter a code. | コードをスキャンするか入力してください。 | plugin connect (text) | `src/bb-0.52-03.json` |
@@ -725,9 +742,11 @@
 | Scan this with the bb mobile app, or enter the code by hand. | bb モバイルアプリでこれをスキャンするか、コードを手動で入力してください。 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Scan with your phone's camera. | スマートフォンのカメラでスキャンしてください。 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Scanned | スキャン済み | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| scanned just now | たった今スキャン済み |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | バックグラウンドでスキャンしています。大きなディレクトリでは数分かかる場合があります。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scanning this machine | このマシンをスキャンしています | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scanning… | スキャンしています… | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| scanning… | スキャンしています… |  | `src/bb-0.52-templates.json` |
 | Schedule | スケジュール | plugin automations (iconLabel) | `src/bb-0.52-03.json` |
 | Schedule recurring and one-shot agent or script work. | 定期的または1回限りのエージェントやスクリプトの作業をスケジュールします。 | marketplace, plugin automations (description, manifest.description) | `src/bb-0.51-09.json` |
 | Schedule send | 予約送信 | plugin scheduled-send (text) | `src/bb-0.51-09.json` |
@@ -831,7 +850,11 @@
 | Select a project… | プロジェクトを選択… | ToolsView (text) | `src/bb-0.51-05.json` |
 | Select a provider. | プロバイダーを選んでください。 | root-compose (message) | `src/bb-0.51-05.json` |
 | Select all | すべて選択 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
+| Select all archived threads | アーカイブ済みスレッドをすべて選択 |  | `src/bb-0.52-templates.json` |
+| Select all linked threads | 関連するスレッドをすべて選択 |  | `src/bb-0.52-templates.json` |
+| Select all other instances | その他のインスタンスをすべて選択 |  | `src/bb-0.52-templates.json` |
 | Select all projects | すべてのプロジェクトを選択 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
+| Select all unidentified sources | 特定できないソースをすべて選択 |  | `src/bb-0.52-templates.json` |
 | Select an environment. | 環境を選んでください。 | root-compose (text) | `src/bb-0.51-05.json` |
 | Select Anthropic login method: | Anthropic のログイン方法を選択： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | ブランチを選択 | PluginBranchPicker, plugin git (text) | `src/bb-0.51-05.json` |
@@ -984,28 +1007,5 @@
 | Show less | 折りたたむ | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-05.json` |
 | Show machines | マシンを表示 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Show Mermaid source | Mermaid ソースを表示 | thread-detail (aria-label) | `src/bb-0.51-05.json` |
-| Show messages from before a context clear | コンテキストクリア前のメッセージを表示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Show more | もっと見る | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.51-05.json` |
-| Show more archived threads | アーカイブ済みのスレッドをさらに表示 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-05.json` |
-| Show more threads | スレッドをさらに表示 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-05.json` |
-| Show or hide keyboard | キーボードの表示／非表示 | ThreadTerminalView (label) | `src/bb-0.51-05.json` |
-| Show or hide the app sidebar. | アプリのサイドバーを表示／非表示にします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show or hide the secondary panel. | サブパネルを表示／非表示にします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show or replace the Keep Awake host selection | 「スリープ防止」のホスト選択を表示または置き換えます | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show pairing code | ペアリングコードを表示 | plugin connect (text) | `src/bb-0.52-03.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | プルリクエストのステータスなど、プラグインのメタデータを各スレッドの行に表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Show project groups that have no visible threads when organized by project. | プロジェクト別に整理するとき、表示されるスレッドがないプロジェクトのグループも表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Show projects that keep warm worktrees | 準備済みワークツリーを用意しているプロジェクトを表示 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
-| Show provider CLI updates in the sidebar | サイドバーにプロバイダー CLI の更新を表示 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Show provider environment resolution and unhandled provider events for troubleshooting. | トラブルシューティング用にプロバイダー環境解決や未処理イベントを表示します。 | SettingsView (description) | `src/bb-0.51-05.json` |
-| Show pull request above the composer | 入力欄の上にプルリクエストを表示 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
-| Show right panel | 右パネルを表示 | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.51-05.json` |
-| Show setup guide | セットアップガイドを表示 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | ファイルを読み取り・一覧表示・検索するコマンドを短い要約で表示します。オフにするとコマンドのテキストを表示し、各コマンドを展開して出力を確認できます。 | SettingsView (description) | `src/bb-0.51-05.json` |
-| Show shortcut badges after holding Command or Control. | Command または Control を長押しするとショートカットのバッジを表示します。 | SettingsView (description) | `src/bb-0.51-05.json` |
-| Show source | ソースを表示 | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | ブラウザーで bb を開いている間、システム通知を表示します。ブラウザーごとに通知の許可が必要です。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
-| Show system notifications while the bb desktop app is running. | bb のデスクトップアプリの実行中に、システム通知を表示します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
-| Show terminal | ターミナルを表示 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

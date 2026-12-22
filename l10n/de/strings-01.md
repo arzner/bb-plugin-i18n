@@ -131,6 +131,7 @@
 | Active | Aktiv | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.50-24.json` |
 | Active child thread: | Aktiver Unter-Thread: |  | `src/bb-0.50-05.json` |
 | Active child threads | Aktive Unter-Threads | thread-detail (text) | `src/bb-0.50-22.json` |
+| Active threads | Aktive Threads |  | `src/bb-0.52-templates.json` |
 | Active workflows | Aktive Workflows | plugin workflows (aria-label) | `src/bb-0.50-35.json` |
 | Activity | Aktivität | plugin tasks (aria-label, text) | `src/bb-0.50-33.json` |
 | Adaptive | Adaptiv |  | `src/bb-0.50-05.json` |
@@ -1011,6 +1012,5 @@
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. | plugin provider-codex (message) | `src/bb-0.50-36.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Codex memory | Erinnerungen von Codex | plugin provider-codex (label) | `src/bb-0.50-37.json` |
-| Codex Parent | Übergeordneter Codex |  | `src/bb-0.50-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

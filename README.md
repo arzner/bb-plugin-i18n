@@ -3028,6 +3028,30 @@ section.
   "Couldn't set up atlas on Linux on ARM." reads the project "atlas on
   Linux" on the machine "ARM", which a language that puts the machine
   first shows the other way round.
+- Storage & retention (#273, tier 2, part 1) writes a size in bytes
+  without a template ("512 B": a template needs two letters of English),
+  so it stays as written where the size is a `{label}` of a longer
+  sentence («Всё равно удалить «feat-login» (512 B)?»); the short lines
+  spell every unit, bytes too. The panel keeps a thread's title as written
+  (`STORAGE_THREAD_TITLE_SELECTOR`), and with it what the plugin puts in
+  the same button: its badges in the list of threads ("pinned",
+  "archived", which no entry translated before either) and the
+  " (archived)" after a worktree's thread (translated before). Its
+  sentences that bb splits into text nodes are rows ("3 worktrees found",
+  "4 instances selected · 1.2 GB"), whose count bb writes with the
+  browser's number format: a row reads "1,000" and "1.000" (the wording
+  agrees with no count), but a count grouped with a space ("1 000", a
+  Russian browser) leaves the row unmatched, and its pieces are read one
+  by one («1 000 рабочих деревьев found»). A development instance's checkbox ("Select <thread or
+  folder>") and the toast after a worktree or an instance is removed
+  ("<path> · 12 MB freed") stay English (#375): a template around the
+  free name would read "Project: SDK · 12 MB freed" before "Project:
+  {name}". The toast that sums cleanups finished within five seconds
+  keeps its description English (the titles it lists with the size
+  freed); its title, "3 storage actions completed", is translated. The external
+  worktrees' confirmation with a worktree that has uncommitted changes, a
+  lock or commits on no branch is one text of over 240 characters and
+  stays English.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by

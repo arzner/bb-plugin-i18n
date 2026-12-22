@@ -1,11 +1,14 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/es/, build: npm run dict -->
 
-# es review sheet: page 2 of 5
+# es review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not open this file | No se pudo abrir este archivo | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
+| Could not open this link. Try again or decline the request. | No se pudo abrir este enlace. Inténtalo de nuevo o rechaza la solicitud. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | No se pudo contactar con el servidor. Comprueba que está en ejecución y vuelve a intentarlo. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
 | Could not reach this bb. Try again. | No se pudo conectar con este bb. Inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Could not read image | No se pudo leer la imagen | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not read the folder's branch | No se pudo leer la rama de la carpeta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
@@ -216,8 +219,10 @@
 | Delete skill? | ¿Eliminar habilidad? | plugin skills (title) | `src/bb-0.51-02.json` |
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | Elimina las bases de datos, los registros y los archivos de hilos de las instancias de desarrollo cuya copia del código fuente ya no existe. Los servidores de desarrollo que aún se ejecutan desde esas copias se detienen antes. No se puede deshacer. | plugin storage-retention (detail) | `src/bb-0.51-08.json` |
 | Delete the old server copy? | ¿Eliminar la copia antigua del servidor? | MachineSettingsView (text) | `src/bb-0.51-02.json` |
+| Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone. | Elimina sus bases de datos, registros y archivos de hilos. Se conservan las copias del código fuente. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | Elimina estas copias de trabajo, incluidos los archivos ignorados como dependencias, resultados de compilación y archivos env locales. Las ramas y los commits de las ramas se quedan en el repositorio. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Delete thread | Eliminar hilo |  | `core.json` |
+| Delete thread from cold storage permanently | Eliminar el hilo del almacenamiento en frío de forma permanente |  | `src/bb-0.52-templates.json` |
 | Delete thread storage on archive | Eliminar el almacenamiento del hilo al archivarlo | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.51-08.json` |
 | Delete thread? | ¿Eliminar hilo? |  | `core.json` |
 | Deleted | Eliminado | plugin git, thread-detail (deleted, label, text) | `src/bb-0.51-02.json` |
@@ -260,6 +265,7 @@
 | details ↗ | detalles ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | Detectando procesadores… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | Ruta de datos de desarrollo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Dev data path copied | Ruta de datos de desarrollo copiada |  | `src/bb-0.52-templates.json` |
 | Dev server running at last scan | Servidor de desarrollo en ejecución en el último análisis | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Development data deleted | Datos de desarrollo eliminados | plugin storage-retention (completed, development) | `src/bb-0.51-08.json` |
 | Development instances without a checkout | Instancias de desarrollo sin copia de trabajo | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -1007,11 +1013,5 @@
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | Incluye los hosts que se añadan en el futuro. Solo se admiten hosts de macOS y Windows. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 | Included | Incluido | plugin skills (label) | `src/bb-0.51-03.json` |
 | Included in plugin | Incluido en el plugin | plugin skills (text) | `src/bb-0.51-03.json` |
-| Included plugins cannot be uninstalled. | Los plugins incluidos no se pueden desinstalar. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with | Incluido con | plugin skills (prefix) | `src/bb-0.51-03.json` |
-| Included with BB | Incluido con BB | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | Incluido con BB; desactiva este plugin en su lugar. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | *same as English* | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

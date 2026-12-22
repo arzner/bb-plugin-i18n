@@ -97,6 +97,7 @@
 | actions\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-07.json` |
 | Active | 활성 | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active child threads | 활성 하위 스레드 | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | 활성 스레드 |  | `src/bb-0.52-templates.json` |
 | Active workflows | 활성 워크플로 | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | 활동 | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Add | 추가 | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -997,6 +998,8 @@
 | Could not check installed browsers. | 설치된 브라우저를 확인할 수 없습니다. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | 작업 사본이 있는지 확인할 수 없습니다 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | 다시 입력할 키를 확인할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | 개발 데이터 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | 소스 작업 사본 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | 문서를 복사할 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | 링크를 복사할 수 없습니다 | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | 해당 경로에서 프로젝트 이름을 알아낼 수 없습니다. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
@@ -1010,8 +1013,5 @@
 | Could not load vaults: | 보관소를 불러올 수 없음: | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | 워크트리를 불러올 수 없습니다. 다시 시도하려면 기존 워크트리를 선택하세요. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | 불러올 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
-| Could not make a pairing code. | 페어링 코드를 만들 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not open Plugin Guide | Plugin Guide를 열 수 없습니다 | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not open this file | 이 파일을 열 수 없습니다 | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

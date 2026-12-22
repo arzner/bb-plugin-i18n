@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included | Incluído | plugin skills (label) | `src/bb-0.51-03.json` |
+| Included in plugin | Incluído no plugin | plugin skills (text) | `src/bb-0.51-03.json` |
+| Included plugins cannot be uninstalled. | Plugins incluídos não podem ser desinstalados. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | Incluído com | plugin skills (prefix) | `src/bb-0.51-03.json` |
+| Included with BB | Incluído com o BB | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with BB; disable this plugin instead. | Incluído com o BB; desative este plugin em vez disso. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incompatible | Incompatível | ToolsView (label) | `src/bb-0.51-03.json` |
 | Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
@@ -81,6 +87,7 @@
 | issued just now | emitido agora mesmo |  | `core.json` |
 | Issues | *same as English* | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | Não voltou para o bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Ela tem alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Está bloqueado, o que geralmente significa que uma ferramenta ou agente ainda depende dele. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | Não é mais um worktree deste repositório | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Pode ter sido removido por uma edição ou ocultado por uma limpeza de contexto. | thread-detail (description) | `src/bb-0.51-03.json` |
@@ -143,9 +150,11 @@
 | Large files in archived threads | Arquivos grandes em conversas arquivadas | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | Limpeza de arquivos grandes iniciada em segundo plano. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | Ativo por último | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Last moved just now | Última movimentação: agora mesmo |  | `src/bb-0.52-templates.json` |
 | last seen Yesterday | última conexão ontem |  | `core.json` |
 | Last update failed | A última atualização falhou | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | Último uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Last used just now | Último uso: agora mesmo |  | `src/bb-0.52-templates.json` |
 | Later version | Versão futura | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | Não é possível notificar o último agente que respondeu | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | Mais recente desconhecida | update-state (label) | `src/bb-0.51-03.json` |
@@ -641,6 +650,7 @@
 | No files match filter | Nenhum arquivo corresponde ao filtro | plugin git (collapseAllDisabledReason) | `src/bb-0.52-04.json` |
 | No files match search. | Nenhum arquivo corresponde à busca. | ThreadInfoEntries (message) | `src/bb-0.51-04.json` |
 | No files match your search. | Nenhum arquivo corresponde à sua busca. | NewTabPage (message) | `src/bb-0.51-04.json` |
+| No files of 10 MB or more in archived threads. | Nenhum arquivo de 10 MB ou mais nas conversas arquivadas. |  | `src/bb-0.52-templates.json` |
 | No folder | Sem pasta | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No folders yet — create one from the New project dialog. | Nenhuma pasta ainda — crie uma pela janela Novo projeto. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No git remote | Sem remoto Git | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
@@ -761,6 +771,7 @@
 | Not now | Agora não | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | not resolved | não resolvido | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | não está rodando | ToolsView (text) | `src/bb-0.51-07.json` |
+| not scanned | não varrido |  | `src/bb-0.52-templates.json` |
 | Not scheduled | Sem agendamento | plugin automations (text) | `src/bb-0.52-04.json` |
 | Not sent · a newer message was sent after it | Não enviada · uma mensagem mais nova já foi enviada | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | Não configurado | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -773,7 +784,7 @@
 | Not started | Não iniciado | plugin workflows (text) | `src/bb-0.51-09.json` |
 | not started | não iniciado |  | `src/bb-0.52-templates.json` |
 | Not tested | Não testado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
+| Not used in | Sem uso: | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | Notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Notes sidebar actions | Ações da barra lateral de notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Nothing bb ships is ready right now. | Nada que o bb inclui está pronto agora. | SettingsView (description) | `src/bb-0.51-04.json` |
@@ -805,6 +816,7 @@
 | Official | Oficial | SettingsView (text) | `src/bb-0.51-04.json` |
 | Offline | *same as English* | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.51-04.json` |
 | offline | *same as English* |  | `src/bb-0.52-04.json` |
+| Offline · last seen just now | Offline · última conexão agora mesmo |  | `src/bb-0.52-templates.json` |
 | Old | Antigo | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | Cópia antiga do servidor | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | Mais antigos primeiro | ToolsView (asc) | `src/bb-0.51-04.json` |
@@ -1004,17 +1016,5 @@
 | Pass --origin with the address you open bb at. | Passe --origin com o endereço em que você abre o bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Passing | Aprovadas | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 | Paste | Colar | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
-| Paste code#state here | Cole code#state aqui | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
-| Paste the address the browser ended on | Cole o endereço em que o navegador parou | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | Cole o código | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | Cole o código que a Anthropic mostra depois que você entra: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | Cole o código aqui | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Cole o conteúdo de um arquivo .env. Variáveis existentes com o mesmo nome são substituídas; nada é salvo até você salvar a seção. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Paste the key; bb sends it as Bearer | Cole a chave; o bb a envia como Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | Pausar automação | plugin automations (label) | `src/bb-0.52-04.json` |
-| Paused | Pausado | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
-| Pausing | Pausando | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
-| Pay as you go | Pagamento por uso | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| PDF preview | Prévia de PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

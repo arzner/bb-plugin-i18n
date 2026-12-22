@@ -218,5 +218,109 @@
   {
     "en": "More machines options",
     "zh-CN": "更多机器选项"
+  },
+  {
+    "en": "Last used just now",
+    "zh-CN": "上次使用：刚刚"
+  },
+  {
+    "en": "Last moved just now",
+    "zh-CN": "上次移动：刚刚"
+  },
+  {
+    "en": "scanned just now",
+    "zh-CN": "刚刚已扫描"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "zh-CN": "离线 · 上次在线：刚刚"
+  },
+  {
+    "en": "Active threads",
+    "zh-CN": "活跃对话"
+  },
+  {
+    "en": "Source checkout path copied",
+    "zh-CN": "已复制源工作副本路径"
+  },
+  {
+    "en": "Dev data path copied",
+    "zh-CN": "已复制开发数据路径"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "zh-CN": "无法复制源工作副本路径"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "zh-CN": "无法复制开发数据路径"
+  },
+  {
+    "en": "Select all archived threads",
+    "zh-CN": "选择所有已归档的对话"
+  },
+  {
+    "en": "Select all linked threads",
+    "zh-CN": "选择所有关联的对话"
+  },
+  {
+    "en": "Select all other instances",
+    "zh-CN": "选择所有其他实例"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "zh-CN": "选择所有无法识别的来源"
+  },
+  {
+    "en": "Remove all archived threads",
+    "zh-CN": "删除所有已归档的对话"
+  },
+  {
+    "en": "Remove all linked threads",
+    "zh-CN": "删除所有关联的对话"
+  },
+  {
+    "en": "Remove all other instances",
+    "zh-CN": "删除所有其他实例"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "zh-CN": "删除所有无法识别的来源"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "zh-CN": "已归档对话中没有 10 MB 及以上的文件。"
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "zh-CN": "从冷存储中永久删除对话"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "zh-CN": "删除它们的数据库、日志和对话文件。源工作副本会保留。此操作无法撤销。"
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "zh-CN": "它有未提交的更改，删除后会丢失。分支会保留。此操作无法撤销。"
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "zh-CN": "它们都有未提交的更改，删除后会丢失。它们的分支会保留。此操作无法撤销。"
+  },
+  {
+    "en": "scanning…",
+    "zh-CN": "正在扫描…"
+  },
+  {
+    "en": "scan failed",
+    "zh-CN": "扫描失败"
+  },
+  {
+    "en": "not scanned",
+    "zh-CN": "未扫描"
+  },
+  {
+    "en": "Not used in",
+    "zh-CN": "未使用时长："
   }
 ]

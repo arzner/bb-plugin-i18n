@@ -130,6 +130,7 @@
 | Active | 活跃 | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-14.json` |
 | Active child thread: | 活动子对话： |  | `src/bb-0.51-01.json` |
 | Active child threads | 活跃的子对话 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Active threads | 活跃对话 |  | `src/bb-0.52-templates.json` |
 | Active workflows | 活跃的工作流 | plugin workflows (aria-label) | `src/bb-0.51-11.json` |
 | Activity | 动态 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
 | Adaptive | 自适应 |  | `src/bb-0.51-01.json` |
@@ -1011,6 +1012,5 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 与智能体协作内联编辑 Markdown 文档。直接在对话中编辑，批准或拒绝智能体的提议，并撤销或重做更改。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-07.json` |
 | Collapse | 收起 | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-14.json` |
 | Collapse all files | 折叠所有文件 | plugin git (text) | `src/bb-0.51-01.json` |
-| Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

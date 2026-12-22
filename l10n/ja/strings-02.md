@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy notification | 通知をコピー | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 選択時にコピー | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | ペアリングコードをコピー | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | パスをコピー | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
@@ -23,6 +24,8 @@
 | Could not check installed browsers. | インストール済みのブラウザーを確認できませんでした。 | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | 作業コピーが存在するか確認できませんでした | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Could not check which keys to re-enter. | 再入力が必要なキーを確認できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | 開発データのパスをコピーできませんでした |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | ソースの作業コピーのパスをコピーできませんでした |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | ドキュメントをコピーできませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
 | Could not copy the link | リンクをコピーできませんでした | plugin github (text) | `src/bb-0.51-07.json` |
 | Could not derive a project name from that path. | そのパスからプロジェクト名を判別できませんでした。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
@@ -251,8 +254,10 @@
 | Delete skill? | スキルを削除しますか？ | plugin skills (title) | `src/bb-0.51-02.json` |
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | ソースの作業コピーがなくなった開発インスタンスのデータベース、ログ、スレッドのファイルを削除します。それらの作業コピーから実行中の開発サーバーは先に停止します。この操作は元に戻せません。 | plugin storage-retention (detail) | `src/bb-0.51-07.json` |
 | Delete the old server copy? | 古いサーバーのコピーを削除しますか？ | MachineSettingsView (text) | `src/bb-0.51-02.json` |
+| Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone. | データベース、ログ、スレッドファイルを削除します。ソースの作業コピーは残ります。この操作は元に戻せません。 |  | `src/bb-0.52-templates.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | これらの作業コピーを、依存関係、ビルド出力、ローカルの env ファイルなどの無視されたファイルも含めて削除します。ブランチとブランチ上のコミットはリポジトリに残ります。 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Delete thread | スレッドを削除 |  | `core.json` |
+| Delete thread from cold storage permanently | スレッドをコールドストレージから完全に削除 |  | `src/bb-0.52-templates.json` |
 | Delete thread storage on archive | アーカイブ時にスレッドのストレージを削除 | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.51-07.json` |
 | Delete thread? | スレッドを削除しますか？ |  | `core.json` |
 | Deleted | 削除済み | plugin git, thread-detail (deleted, label, text) | `src/bb-0.51-02.json` |
@@ -295,6 +300,7 @@
 | details ↗ | 詳細 ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | プロセッサーを検出しています… | plugin concurrency-limit (meta) | `src/bb-0.51-07.json` |
 | Dev data path | 開発データのパス | plugin storage-retention (text) | `src/bb-0.51-07.json` |
+| Dev data path copied | 開発データのパスをコピーしました |  | `src/bb-0.52-templates.json` |
 | Dev server running at last scan | 前回のスキャン時に開発サーバーが実行中 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Development data deleted | 開発データを削除しました | plugin storage-retention (completed, development) | `src/bb-0.51-07.json` |
 | Development instances without a checkout | 作業コピーのない開発インスタンス | plugin storage-retention (title) | `src/bb-0.51-07.json` |
@@ -1006,11 +1012,5 @@
 | HTML view mode | HTML の表示モード | FilePreview (text) | `src/bb-0.51-03.json` |
 | HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | 上流キーの HTTP(S) URL、switchThreshold には0より大きく1以下の数（他のアカウントを優先し始めるクォータの割合）、accountSelection には stay、first、spread、expiring-first のいずれか、parentMode には proxy または isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
 | I have the app | アプリを持っています | plugin connect (text) | `src/bb-0.52-03.json` |
-| I've quit it | 終了しました | SettingsView (text) | `src/bb-0.51-03.json` |
-| I've turned it on | オンにしました | SettingsView (text) | `src/bb-0.51-03.json` |
-| Icons on the left edge | 左端のアイコン | plugin navigation (description) | `src/bb-0.51-08.json` |
-| Idle | 待機中 | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Ignored invalid realtime message | 無効なリアルタイムメッセージを無視しました | index (text) | `src/bb-0.51-03.json` |
-| Image | 画像 | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

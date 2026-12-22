@@ -1,11 +1,34 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/uk/, build: npm run dict -->
 
-# uk review sheet: page 5 of 5
+# uk review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign out of a connection's server and delete the stored token | Вийти із сервера підключення й видалити збережений токен | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Sign out of your bb account? | Вийти з облікового запису bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign this bb in to your getbb.app account | Виконати вхід цього bb у твій обліковий запис getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Sign-in | Вхід | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in code | Код входу | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
+| Sign-in code copied | Код входу скопійовано | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign-in didn't finish · try again | Вхід не завершився · спробуй ще раз | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
+| Sign-in didn't finish. | Вхід не завершився. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign-in failed. Try again. | Не вдалося увійти. Спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Signed in | Вхід виконано | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | Знову виконано вхід у | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription | Вхід виконано з підпискою | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Вхід виконано з підпискою, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
+| Signed in with an API key | Вхід виконано з API-ключем | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | Вхід виконано з API-ключем, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
+| Signed in · a tool needs more access | Вхід виконано · інструменту потрібно більше доступу | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | Вхід виконано · подовжується сам | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | Вхід виконано, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
+| Signed in. Remote access is starting… | Вхід виконано. Віддалений доступ запускається… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed in. Turning on bb connect… | Вхід виконано. Вмикаємо bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed-in devices | Пристрої з виконаним входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | Вхід… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | Вихід… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
 | Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Виконує вхід цього bb у твій обліковий запис getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
 | Size | Розмір | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Size preset | Пресет розміру | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
@@ -40,6 +63,7 @@
 | Source checkout | Робоча копія вихідного коду | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | Не вдалося визначити робочу копію вихідного коду | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Source checkout path | Шлях до робочої копії вихідного коду | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source checkout path copied | Шлях до робочої копії вихідного коду скопійовано |  | `src/bb-0.52-templates.json` |
 | Source code | Вихідний код | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | Вихідний код, задачі й випуски проєкту bb. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | Вихідні файли в перегляді файлів і поданнях плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
@@ -378,6 +402,7 @@
 | Then reload. | Потім перезавантаж. | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | Немає нового повідомлення, яке можна запланувати або до якого можна додати дані. | thread-detail (text) | `src/bb-0.51-06.json` |
 | There is nothing to send right now. | Зараз нічого надсилати. | thread-detail (text) | `src/bb-0.51-06.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | У всіх є незакомічені зміни, їх буде втрачено під час видалення. Їхні гілки збережуться. Це не можна скасувати. |  | `src/bb-0.52-templates.json` |
 | Thinking | Думає | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | Думає… | thread-detail (text) | `src/bb-0.51-06.json` |
 | This action cannot be undone. | Цю дію не можна скасувати. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
@@ -983,25 +1008,5 @@
 | You’re running a newer build than the latest published release | У тебе новіша збірка, ніж останній опублікований випуск |  | `src/bb-0.51-07.json` |
 | You’re up to date | У тебе остання версія |  | `src/bb-0.51-07.json` |
 | Zoom | Масштаб | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
-| Zoom in | Збільшити | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| Zoom out | Зменшити | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| · attached | · вкладено | plugin tasks (text) | `src/bb-0.51-11.json` |
-| · forwards to | · переспрямовує на | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| · locked | · заблоковано | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · provisioning failed | · підготовка не вдалася | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
-| · prunable | · можна прибрати | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · оновлення… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| — bb keeps retrying, and remote access starts once it does. | — bb і далі пробує, і віддалений доступ запуститься, щойно це вдасться. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check which account this bb uses under bb account. | — перевір у bb account, який обліковий запис використовує цей bb. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check your connection, then try again. | — перевір з’єднання й спробуй ще раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — each code works once. | — кожен код діє один раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — they only last 10 minutes. | — коди діють лише 10 хвилин. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — turn bb account on under Plugins, then try again. | — увімкни bb account у розділі «Плагіни» й спробуй ще раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — use the tab's Open with menu to choose another viewer. | — скористайся меню вкладки «Відкрити за допомогою», щоб вибрати інший переглядач. | plugin docs (errorHint) | `src/bb-0.51-11.json` |
-| ← Issues | ← Задачі | plugin github (text) | `src/bb-0.51-11.json` |
-| → compare side by side | → порівняти пліч-о-пліч | ToolsView (text) | `src/bb-0.51-07.json` |
-| → fix thread opened | → тред із виправленням відкрито | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → рендеринг першої версії | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | ⚡ агент | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

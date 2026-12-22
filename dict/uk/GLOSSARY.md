@@ -1002,3 +1002,18 @@ again." after the link "Get a new code" of a rejected pairing.
 | threads with a parent | дочірні треди |
 | B, KB, MB, GB | Б, КБ, МБ, ГБ after the number: «Звільнено 12 МБ» |
 | exit code, signal | код, сигнал: «Команда завершилася з кодом 127» |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | uk |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | КБ, МБ, ГБ, ТБ after the number: «Вільно 40 МБ»; a size in bytes stays as bb writes it, «512 B» |
+| a relative time after a label | «Востаннє використано 5 хв тому», «Останнє перенесення: 2 дн. тому»; the row's status in lowercase: «проскановано 3 год тому» |
+| development instance, dev instance | екземпляр розробки |
+| dev server | сервер розробки |
+| leftover checkout | залишена робоча копія |
+| orphaned storage | осиротілі дані |
+| uncommitted change, commit on no branch | незакомічена зміна, коміт поза гілками |
+| storage action | дія зі сховищем |
+| two counts in one sentence | each count after a colon or in parentheses, so no noun agrees with the first: «Файлів від 10 МБ: 5, в архівованих тредах: 1.» |
+| a retention policy's option "After 1 week" | Через 1 тиждень (a row) |
