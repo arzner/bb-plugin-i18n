@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Marking... | Отмечаю... | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
-| Match case | Учитывать регистр | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
-| Math.abs(dx) \|\| chromeRect === null \|\| y | *kept in English on purpose* |  | `src/wave2-09.json` |
-| Math.abs(previous - nextMargin) | *kept in English on purpose* |  | `src/wave2-09.json` |
-| Max | Максимальное | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `core.json` |
 | Max effort plus automatic task delegation. | Максимальные усилия плюс автоматическое делегирование задач. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
 | max-h-\[240px\] | *kept in English on purpose* | thread-detail (summary) | `src/wave3.json` |
 | Maximize pane | Развернуть область | workspace-route (text) | `src/wave5.json` |
@@ -1015,5 +1010,10 @@
 | Previous match | Предыдущее совпадение | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/batch3.json` |
 | Previous New tab item | Предыдущий элемент «Новой вкладки» | app-command-metadata (text) | `src/wave5.json` |
 | Previous over the list | Предыдущий в списке |  | `src/wave2-10.json` |
+| Previous panel tab | Предыдущая вкладка панели | app-command-metadata (text) | `src/wave5.json` |
+| Previous question | Предыдущий вопрос | app-command-metadata, thread-detail (aria-label, text) | `src/wave5.json` |
+| Previous slide | Предыдущий слайд | ToolsView (text) | `src/batch3.json` |
+| Previous tab | Предыдущая вкладка | ThreadSecondaryPanel (aria-label) | `src/wave5.json` |
+| Previous task | Предыдущая задача | plugin tasks (aria-label) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

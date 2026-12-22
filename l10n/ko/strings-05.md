@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Steer | 끼어들기 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 | Steer current run (Enter) | 실행 중인 턴에 끼어들기(Enter) |  | `core.json` |
 | Steer failed | 끼어들기 실패 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Steer pending | 끼어들기 대기 중 | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -224,6 +223,7 @@
 | The sign-in did not finish | 로그인이 완료되지 않음 | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | 로그인이 완료되지 않았습니다. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | 로그인이 종료되었습니다. 다시 로그인하세요. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | 스킬은 선택한 머신의 \~/.agents/skills와 \~/.claude/skills에 설치되며, 이미 있는 사본은 대체됩니다. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | 이 bb 호스트의 스킬입니다. 내 스킬, 공급자의 스킬, 플러그인에 포함된 스킬이 있으며 bb에서 사용하는 모든 에이전트와 함께 작동합니다. | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | 소스에 SKILL.md 내용이 없습니다. | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | 표준 bb 모양 | index (description) | `src/bb-0.51-06.json` |

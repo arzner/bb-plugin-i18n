@@ -1,0 +1,6 @@
+[
+  {
+    "en": "The skills go in ~/.agents/skills and ~/.claude/skills on the selected machine, replacing any copy already there.",
+    "ja": "スキルは選択したマシンの ~/.agents/skills と ~/.claude/skills に配置され、既存のコピーは置き換えられます。"
+  }
+]

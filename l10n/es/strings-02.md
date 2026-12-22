@@ -409,7 +409,6 @@
 | Error details | Detalles del error | index (text) | `src/bb-0.51-02.json` |
 | Error event | Evento de error |  | `src/bb-0.52-05.json` |
 | Estimated context | Contexto estimado | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | Al día con main |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | Cualquier agente, en cualquier proyecto. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | Cada turno terminado, fallo y bloqueo | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | Todos los hilos vinculados están archivados | plugin storage-retention (description) | `src/bb-0.51-08.json` |
@@ -1012,5 +1011,6 @@
 | Invalid custom theme name | Nombre de tema personalizado no válido | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Destino de diff no válido | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Enlace de Documentos no válido. Se esperaba una bóveda y una ruta Markdown o HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid git branch name | Nombre de rama de git no válido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

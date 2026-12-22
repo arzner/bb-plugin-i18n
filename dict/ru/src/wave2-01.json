@@ -555,11 +555,6 @@
   "context": "components/thread/ThreadArchiveQuickAction.test.tsx"
  },
  {
-  "en": "Current (main)",
-  "ru": "Текущая (main)",
-  "context": "components/pickers/BranchPicker.stories.tsx"
- },
- {
   "en": "Dirty",
   "ru": "С изменениями",
   "context": "components/dialogs/ThreadGitActionDialog.stories.tsx"

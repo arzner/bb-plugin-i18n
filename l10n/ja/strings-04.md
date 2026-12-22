@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plan ready for review | プランのレビュー待ち | thread-detail (text) | `src/bb-0.51-04.json` |
 | Plan review | プランのレビュー | thread-detail (label) | `src/bb-0.51-04.json` |
 | Plan usage | プランの使用量 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
 | Plan, track, route, schedule, or automate work. | 作業を計画・追跡・振り分け・スケジュール・自動化します。 | index, marketplace (description) | `src/bb-0.51-04.json` |
@@ -1006,5 +1005,6 @@
 | Source files in the file preview and plugin views. | ファイルプレビューとプラグインのビューに表示されるソースファイル。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
 | Source not found. Check the marketplace listing. | ソースが見つかりません。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Source profile | 取り込み元のプロファイル | SettingsView (aria-label) | `src/bb-0.51-05.json` |
+| Source unavailable. Try again. | ソースを利用できません。もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin settings | Ajustes del plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
 | Plugin source | Origen del plugin | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin que dibuja el campo de entrada del cuadro de mensaje: una clave de plugin como bb--composer/composer, o \_\_automatic\_\_ para el primer cuadro de mensaje de un plugin que hayas instalado y luego el plugin Composer incluido. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como \_\_automatic\_\_. Sin ningún plugin de cuadro de mensaje activado, no se muestra ningún cuadro de mensaje. | index (text) | `src/bb-0.51-05.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Plugin que muestra la lista de hilos de la barra lateral, o \_\_automatic\_\_ para el primer plugin de lista de hilos instalado distinto del incluido thread-list/thread-list, con este como alternativa. El valor heredado \_\_builtin\_\_ equivale a thread-list/thread-list. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
@@ -1010,5 +1009,6 @@
 | Steer when ready | Guiar cuando esté listo | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | Guiar cuando esté listo (Intro) |  | `core.json` |
 | Stop | Detener | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Detiene los agentes que llevan inactivos este tiempo para liberar memoria. Los hilos conservan su historial y siguen con tu próximo mensaje. Se comprueba cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

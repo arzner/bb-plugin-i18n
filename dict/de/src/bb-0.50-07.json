@@ -208,10 +208,6 @@
   "de": "Abgeschlossene Runden steuern."
  },
  {
-  "en": "Copy branch name: master",
-  "de": "Branch-Namen kopieren: master"
- },
- {
   "en": "Copy thread link",
   "de": "Thread-Link kopieren"
  },
@@ -312,16 +308,8 @@
   "de": "Beitrittscode wird erstellt…"
  },
  {
-  "en": "Current (main)",
-  "de": "Aktuell (main)"
- },
- {
   "en": "Current checkout",
   "de": "Aktueller Checkout"
- },
- {
-  "en": "Current: master",
-  "de": "Aktuell: master"
  },
  {
   "en": "Custom endpoint",

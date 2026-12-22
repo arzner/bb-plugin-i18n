@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to send message. | Nachricht konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to start git action | Git-Aktion konnte nicht gestartet werden | plugin git (text) | `src/bb-0.50-30.json` |
-| Failed to start terminal. | Terminal konnte nicht gestartet werden. | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to start voice recording | Sprachaufnahme konnte nicht gestartet werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Failed to stop background task. | Hintergrundaufgabe konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.51.json` |
 | Failed to stop thread | Thread konnte nicht gestoppt werden | index (text) | `src/bb-0.50-02.json` |
@@ -1011,5 +1006,10 @@
 | Mobile notifications | Mobile Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
 | Mobile pairing code | Kopplungscode für das Mobilgerät | plugin connect (aria-label, label) | `src/bb-0.50-29.json` |
 | Mock CLI Traffic | CLI-Verkehr simulieren |  | `src/bb-0.50-10.json` |
+| Modal app name | Name der Modal-App | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
+| Modal image ID | Modal-Image-ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.50-30.json` |
+| Modal Sandbox \[Experimental\] | Modal Sandbox \[Experimentell\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/plugin-names.json` |
+| Modal sandbox options | Optionen der Modal-Sandbox | plugin environment-modal-sandbox (aria-label) | `src/bb-0.50-30.json` |
+| Modal token id | Modal-Token-ID | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

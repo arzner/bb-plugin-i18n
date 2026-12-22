@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Invalid git branch name | Nombre de rama de git no válido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Directorio superior no válido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Directorio raíz no válido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | Origen no válido. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1015,5 +1014,6 @@
 | Plugin RPC request failed | Falló la solicitud RPC del plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | El modo seguro de plugins está desactivado | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | El modo seguro de plugins está activado | index (text) | `src/bb-0.51-05.json` |
+| Plugin settings | Ajustes del plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

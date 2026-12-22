@@ -1639,6 +1639,155 @@ describe("no user content collected as a label (#125)", () => {
   }
 });
 
+describe("labels around a branch's or a machine's name (#165)", () => {
+  // bb 0.52.0 builds them from template literals: the composer's and the
+  // Info panel's branch tooltip (thread-detail `SN`, git `Do`), the branch
+  // picker's `title` (environment-project-checkout `ct`), the Git status row
+  // (git `oi`), the sidebar's machine alert (sidebar-update-preferences
+  // `F`), Settings → Updates (SettingsView `hs`) and the dialog that installs
+  // bb's CLI skills on one machine (SettingsView `jl`). The keys captured
+  // with "master" or "main" in them are gone: templates read any name.
+  const BRANCH = "feature/Settings";
+  const MACHINE = "Studio Mac";
+  const SKILLS = (name: string) =>
+    `The skills go in ~/.agents/skills and ~/.claude/skills on ${name}, replacing any copy already there.`;
+  const LABELS: { english: string; name: string; words: string[] }[] = [
+    { english: `Copy branch name: ${BRANCH}`, name: BRANCH, words: ["Copy branch name"] },
+    // German keeps "Detached HEAD" English (its glossary), so no word is checked here.
+    { english: "Detached HEAD: 21332a9c0ffee", name: "21332a9c0ffee", words: [] },
+    { english: `Empty branch: ${BRANCH}`, name: BRANCH, words: ["Empty branch"] },
+    { english: `Current: ${BRANCH}`, name: BRANCH, words: ["Current"] },
+    { english: `Checkout branch: ${BRANCH}`, name: BRANCH, words: ["Checkout branch"] },
+    { english: `Create a new branch from ${BRANCH}`, name: BRANCH, words: ["Create a new branch"] },
+    { english: `Even with ${BRANCH}`, name: BRANCH, words: ["Even with"] },
+    { english: `2 ahead of ${BRANCH}`, name: BRANCH, words: ["ahead"] },
+    { english: `1 behind ${BRANCH}`, name: BRANCH, words: ["behind"] },
+    { english: `2 ahead, 13 behind ${BRANCH}`, name: BRANCH, words: ["ahead", "behind"] },
+    // The Commit changes dialog's form of the same counts (git `No`).
+    { english: `2 ahead, 13 behind relative to ${BRANCH}`, name: BRANCH, words: ["ahead", "behind", "relative to"] },
+    { english: "2 ahead", name: "2", words: ["ahead"] },
+    { english: "13 behind", name: "13", words: ["behind"] },
+    { english: "2 ahead, 13 behind", name: "13", words: ["ahead", "behind"] },
+    { english: `${MACHINE} is offline`, name: MACHINE, words: ["is offline"] },
+    { english: `${MACHINE} cleanup failed`, name: MACHINE, words: ["cleanup failed"] },
+    { english: `${MACHINE} is offline.`, name: MACHINE, words: ["is offline"] },
+    { english: SKILLS(MACHINE), name: MACHINE, words: ["The skills go in", "replacing"] },
+  ];
+  /** Every language's own words for a few of them: the name as written, the counts in place. */
+  const EXPECTED: Record<string, Record<string, string>> = {
+    ru: {
+      [`Copy branch name: ${BRANCH}`]: `Копировать имя ветки: ${BRANCH}`,
+      [`Even with ${BRANCH}`]: `На уровне ${BRANCH}`,
+      [`2 ahead, 13 behind ${BRANCH}`]: `Впереди ${BRANCH} на 2, позади на 13`,
+      [`${MACHINE} is offline`]: `Машина «${MACHINE}» не в сети`,
+      [`${MACHINE} is offline.`]: `${MACHINE} не в сети.`,
+      [`2 ahead, 13 behind relative to ${BRANCH}`]: `Впереди ${BRANCH} на 2, позади на 13`,
+      ["Detached HEAD: 21332a9c0ffee"]: "Отсоединённый HEAD: 21332a9c0ffee",
+    },
+    de: {
+      [`Copy branch name: ${BRANCH}`]: `Branch-Namen kopieren: ${BRANCH}`,
+      [`Current: ${BRANCH}`]: `Aktuell: ${BRANCH}`,
+      [`2 ahead, 13 behind ${BRANCH}`]: `2 vor, 13 hinter ${BRANCH}`,
+      [`${MACHINE} is offline.`]: `${MACHINE} ist offline.`,
+    },
+    "zh-CN": {
+      [`Even with ${BRANCH}`]: `与 ${BRANCH} 同步`,
+      [`2 ahead of ${BRANCH}`]: `领先 ${BRANCH} 2 个提交`,
+      [`${MACHINE} is offline`]: `机器“${MACHINE}”已离线`,
+      [`2 ahead, 13 behind ${BRANCH}`]: `领先 ${BRANCH} 2 个、落后 13 个提交`,
+    },
+    ja: {
+      [`Current: ${BRANCH}`]: `現在：${BRANCH}`,
+      [`1 behind ${BRANCH}`]: `${BRANCH} より 1件遅れ`,
+    },
+    ko: {
+      [`Even with ${BRANCH}`]: `${BRANCH} 브랜치와 같음`,
+      [`${MACHINE} is offline`]: `“${MACHINE}” 머신 오프라인`,
+    },
+    "zh-TW": { [`Copy branch name: ${BRANCH}`]: `複製分支名稱：${BRANCH}` },
+    uk: { [`1 behind ${BRANCH}`]: `Позаду ${BRANCH} на 1` },
+    es: { [`Even with ${BRANCH}`]: `Al día con ${BRANCH}` },
+    "pt-BR": { [`${MACHINE} cleanup failed`]: `Falha na limpeza da máquina “${MACHINE}”` },
+  };
+
+  it("covers every language", () => {
+    expect(Object.keys(EXPECTED).sort()).toEqual([...REGISTRY].sort());
+  });
+
+  for (const locale of REGISTRY) {
+    const dictionary = DICTIONARIES[locale];
+    const translate = (english: string) => translateValue(dictionary, english, patternsFor(locale));
+
+    it(`${locale}: has no key with a branch's or a machine's name in it any more`, () => {
+      for (const key of [
+        "Copy branch name: master",
+        "Current: master",
+        "Current (main)",
+        "Even with main",
+        "Even with master",
+        "Dubai-PC is offline",
+      ]) {
+        expect(Object.hasOwn(dictionary, key), key).toBe(false);
+      }
+    });
+
+    it(`${locale}: translates each label around the name, kept as written`, () => {
+      for (const { english, name, words } of LABELS) {
+        expect(patternsFor(locale).match(english), english).not.toBeNull();
+        // A translation that reads as bb's English (German's "Detached HEAD") leaves the label as it is.
+        const translated = translate(english) ?? english;
+        expect(translated, english).toContain(name);
+        for (const word of words) expect(translated, english).not.toContain(word);
+      }
+      for (const [english, expected] of Object.entries(EXPECTED[locale])) expect(translate(english), english).toBe(expected);
+    });
+
+    it(`${locale}: keeps a name that reads like a label or a template as written`, () => {
+      // A branch named like one of bb's labels, a machine named like a sentence of bb's.
+      for (const [english, name] of [
+        ["Even with Settings", "Settings"],
+        ["Current: Copy branch name", "Copy branch name"],
+        ["Copy branch name: Even with main", "Even with main"],
+        ["Host is offline is offline", "Host is offline"],
+      ]) {
+        expect(translate(english), english).toContain(name);
+      }
+    });
+
+    it(`${locale}: leaves bb's own sentences to their exact entries`, () => {
+      // "Host is offline" is bb's label of a composer without a connected
+      // machine, not a machine named "Host"; the skills dialog's fallback
+      // is bb's words, not a machine's name.
+      for (const english of ["Host is offline", "Host is offline.", SKILLS("the selected machine")]) {
+        expect(Object.hasOwn(dictionary, english), english).toBe(true);
+        expect(translate(english), english).toBe(dictionary[english]);
+      }
+      expect(translate(SKILLS("the selected machine"))).not.toContain("the selected machine");
+      // The branch picker's label pieces bb renders apart (`jr`, `q`): the
+      // prefix "Current" before a text node " (" (bb 0.52) or "Current ("
+      // as one, "Current:", "Checkout:" and "New branch from:" a span each.
+      for (const piece of ["Current", "Current (", "Current:", "Checkout:", "New branch from:"]) {
+        expect(translate(piece), piece).not.toBeNull();
+      }
+    });
+
+    it(`${locale}: leaves an attachment's upload status to its own template for an ordinary file`, () => {
+      // "Uploading {name}" and the machine alert's templates never meet on
+      // a file's name that holds none of the alert's words (README "Known
+      // limitations" for one that does).
+      const upload = translate("Uploading offline-notes.pdf");
+      expect(upload).toBe(translate("Uploading report.pdf")!.replace("report.pdf", "offline-notes.pdf"));
+    });
+
+    it(`${locale}: reads no longer sentence of bb's about a machine with the plain templates`, () => {
+      // The usage panel's notices are name hints of their place only.
+      for (const english of ["Studio is offline. Showing last update.", "Studio is offline. Usage will refresh when it reconnects."]) {
+        expect(patternsFor(locale).match(english), english).toBeNull();
+      }
+    });
+  }
+});
+
 describe("Monaco prompt: another file over unsaved edits (#135)", () => {
   // bb renders ["Open ", name, " and discard your unsaved changes?",
   // <Discard and open>, <Cancel>]: three text nodes around the file name.

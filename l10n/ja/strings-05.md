@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Source unavailable. Try again. | ソースを利用できません。もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Spawned agent | エージェントを起動しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Spawning agent | エージェントを起動中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Spawns a new worktree | 新しいワークツリーを作成 | plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
@@ -286,6 +285,7 @@
 | The sign-in did not finish | サインインが完了しませんでした | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | サインインが完了しませんでした。 | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | The sign-in ended. Sign in again. | サインインが終了しました。もう一度サインインしてください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | スキルは選択したマシンの \~/.agents/skills と \~/.claude/skills に配置され、既存のコピーは置き換えられます。 |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | この bb ホスト上のスキルです。自分のスキル、プロバイダーのスキル、プラグインに同梱のスキルがあり、bb で使うすべてのエージェントで動作します。 | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | ソースに SKILL.md の内容が含まれていません。 | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | 標準の bb の外観 | index (description) | `src/bb-0.51-06.json` |

@@ -205,7 +205,7 @@ Brazilian documentation writes them; merge is Portuguese («mesclar»).
 | uncommitted | sem commit |
 | committed (changes) | com commit |
 | untracked | não rastreado |
-| ahead / behind (a branch against its merge base) | À frente / Atrás |
+| ahead / behind (a branch against its merge base); even with | À frente / Atrás; in the Git status row of the thread details «2 à frente de main», «2 à frente e 1 atrás de main», «Em dia com main» |
 | unified / split (the diff view) | Unificado / Dividido |
 | whitespace | espaços em branco |
 

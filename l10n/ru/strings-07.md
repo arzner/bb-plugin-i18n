@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Updated task | Задача обновлена | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Updated todos | Список дел обновлён | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Updates | Обновления | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/batch2.json` |
-| Updates settings | Настройки обновлений |  | `src/wave6.json` |
 | Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Обновления, пропущенные в карточке кнопки обновлений в боковой панели. Кнопка скрыта, пока все обновления, которые она показала бы, есть в этом списке, и появляется снова с новым обновлением; \[\] возвращает её. «Настройки» → «Обновления» и bb updates по-прежнему показывают пропущенные обновления. | index (text) | `src/bb-0.51.json` |
 | Updates with bb | Обновляется вместе с bb | ToolsView, plugin plugin-api-docs (text) | `src/wave2-04.json` |
 | Updating | Обновление | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.50.json` |

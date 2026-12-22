@@ -445,7 +445,6 @@
 | Error details | エラーの詳細 | index (text) | `src/bb-0.51-02.json` |
 | Error event | エラーイベント |  | `src/bb-0.52-04.json` |
 | Estimated context | 推定コンテキスト | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | main と同期済み |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | すべてのプロジェクトのすべてのエージェント。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | 完了したターン、失敗、ブロッカーのすべて | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 関連するすべてのスレッドがアーカイブ済み | plugin storage-retention (description) | `src/bb-0.51-07.json` |
@@ -1011,5 +1010,6 @@
 | Install link copied | インストールリンクをコピーしました | plugin connect (successMessage) | `src/bb-0.52-03.json` |
 | Install Tailscale | Tailscale をインストール | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | この bb サーバーを実行しているマシンに Tailscale をインストールしてから、サインインしてください。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
+| Install Tailscale on this server's machine to reach bb over your tailnet | tailnet 経由で bb に接続するには、このサーバーのマシンに Tailscale をインストールしてください | plugin tailscale (message) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

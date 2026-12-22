@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 253 |
+| templates | 271 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't load surrounding context. |
-| [2](strings-02.md) | Couldn't load tasks | Interrupted workflow: |
-| [3](strings-03.md) | Invalid custom theme name | Plugin returned an unexpected createSide… |
-| [4](strings-04.md) | Plugin RPC request failed | Stays on if bb stops or this plugin is t… |
-| [5](strings-05.md) | Steer | ⚡ agent |
+| [2](strings-02.md) | Couldn't load tasks | Invalid custom theme name |
+| [3](strings-03.md) | Invalid diff target | Plugin RPC request failed |
+| [4](strings-04.md) | Plugin safe mode is off | Steer |
+| [5](strings-05.md) | Steer current run (Enter) | ⚡ agent |
 
 ## Templates
 
@@ -189,6 +189,24 @@ of the same label. ko has no plural forms: a translation is a single line.
 | GitHub pull requests: `{name}` | GitHub 풀 리퀘스트: `{name}` |
 | Environment: `{name}` | 환경: `{name}` |
 | Nothing to update on `{name}`. | `{name}`에는 업데이트할 항목이 없습니다. |
+| Copy branch name: `{name}` | 브랜치 이름 복사: `{name}` |
+| Detached HEAD: `{name}` | 분리된 HEAD: `{name}` |
+| Empty branch: `{name}` | 빈 브랜치: `{name}` |
+| Current: `{name}` | 현재: `{name}` |
+| Checkout branch: `{name}` | 브랜치 체크아웃: `{name}` |
+| Create a new branch from `{name}` | `{name}`에서 새 브랜치 만들기 |
+| Even with `{name}` | `{name}` 브랜치와 같음 |
+| `{n}` ahead of `{name}` | `{name}`보다 `{n}`개 앞섬 |
+| `{n}` behind `{name}` | `{name}`보다 `{n}`개 뒤처짐 |
+| `{n}` ahead, `{n2}` behind `{name}` | `{name}`보다 `{n}`개 앞섬, `{n2}`개 뒤처짐 |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | `{name}`보다 `{n}`개 앞섬, `{n2}`개 뒤처짐 |
+| `{n}` ahead | `{n}`개 앞섬 |
+| `{n}` behind | `{n}`개 뒤처짐 |
+| `{n}` ahead, `{n2}` behind | `{n}`개 앞섬, `{n2}`개 뒤처짐 |
+| `{name}` is offline | “`{name}`” 머신 오프라인 |
+| `{name}` cleanup failed | “`{name}`” 머신 정리 실패 |
+| `{name}` is offline. | “`{name}`” 머신이 오프라인입니다. |
+| The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | 스킬은 `{name}`의 \~/.agents/skills와 \~/.claude/skills에 설치되며, 이미 있는 사본은 대체됩니다. |
 | Nothing to update on all `{n}` machines. | 머신 `{n}`대 모두 업데이트할 항목이 없습니다. |
 | `{name}` thread limit | `{name}` 스레드 한도 |
 | Create a worktree from `{name}` | `{name}`에서 워크트리 만들기 |

@@ -160,7 +160,6 @@
 | Copy absolute path | Absoluten Pfad kopieren | plugin monaco-editor (label) | `src/bb-0.50-31.json` |
 | Copy address | Adresse kopieren | plugin tailscale (label) | `src/bb-0.51.json` |
 | Copy branch name | Branch-Namen kopieren | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.50-18.json` |
-| Copy branch name: master | Branch-Namen kopieren: master |  | `src/bb-0.50-07.json` |
 | Copy checkout value | Checkout-Wert kopieren | plugin git (label) | `src/bb-0.50-30.json` |
 | Copy code | Code kopieren | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.50-01.json` |
 | Copy code login (headless) | Anmeldung per Code-Kopie (headless) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -385,12 +384,10 @@
 | Current ( | Aktuell ( | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | Current (detached) | Aktuell (losgelöst) | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | Current (empty repo) | Aktuell (leeres Repository) | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
-| Current (main) | Aktuell (main) |  | `src/bb-0.50-07.json` |
 | Current checkout | Aktueller Checkout |  | `src/bb-0.50-07.json` |
 | Current server | Aktueller Server | plugin server-switcher (aria-label) | `src/bb-0.51.json` |
 | Current session | Aktuelle Sitzung |  | `core.json` |
 | Current: | Aktuell: | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
-| Current: master | Aktuell: master |  | `src/bb-0.50-07.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51.json` |
 | Custom | Eigene | SettingsView, plugin thread-list (text, label) | `src/bb-0.50-22.json` |
 | Custom agents | Eigene Agents | plugin provider-acp (label) | `src/bb-0.50-36.json` |
@@ -803,8 +800,6 @@
 | Error details | Fehlerdetails | index (text) | `src/bb-0.50-02.json` |
 | Error event | Fehlerereignis |  | `src/bb-0.50-08.json` |
 | Estimated context | Geschätzter Kontext | thread-detail (text) | `src/bb-0.50-22.json` |
-| Even with main | Gleichauf mit main |  | `src/bb-0.50-08.json` |
-| Even with master | Gleichauf mit master |  | `src/bb-0.50-08.json` |
 | Every 10 min | Alle 10 Minuten |  | `src/bb-0.50-08.json` |
 | Every 15 min | Alle 15 Minuten |  | `src/bb-0.50-08.json` |
 | Every 5 min | Alle 5 Minuten |  | `src/bb-0.50-08.json` |
@@ -1010,5 +1005,10 @@
 | Failed to retry the turn. | Runde konnte nicht wiederholt werden. | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to run environment action. | Umgebungsaktion konnte nicht ausgeführt werden. |  | `src/bb-0.50-08.json` |
 | Failed to send message | Nachricht konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to send message. | Nachricht konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to start git action | Git-Aktion konnte nicht gestartet werden | plugin git (text) | `src/bb-0.50-30.json` |
+| Failed to start terminal. | Terminal konnte nicht gestartet werden. | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.50-22.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

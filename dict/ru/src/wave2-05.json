@@ -175,11 +175,6 @@
   "context": "operation-projection.ts"
  },
  {
-  "en": "Copy branch name: master",
-  "ru": "Копировать имя ветки: master",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Could not load models.",
   "ru": "Не удалось загрузить модели.",
   "context": "components/pickers/ModelReasoningPicker.tsx"

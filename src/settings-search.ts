@@ -89,7 +89,7 @@ export interface SettingsSearchHit {
   /**
    * What bb's own search gets as the query: the key's words, without its
    * punctuation. bb matches a query word by word; "Current (" would look for
-   * "(", "Current: master" for "current:".
+   * "(", "Current:" for "current:".
    */
   readonly query: string;
   /** Its translation, as the interface shows it. */

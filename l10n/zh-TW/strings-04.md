@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin RPC request failed | 外掛 RPC 請求失敗 | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | 外掛安全模式已關閉 | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | 外掛安全模式已開啟 | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | 外掛設定 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
@@ -1007,5 +1006,6 @@
 | Status unavailable | 狀態無法使用 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stay until limit | 用到限額為止 | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此外掛關閉後仍會保持開啟。按一下「移除」可將其關閉。 | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Steer | 引導 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

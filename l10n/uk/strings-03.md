@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Неприпустима назва гілки git | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Неприпустима батьківська тека. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Неприпустима коренева тека. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -1015,5 +1014,6 @@
 | Plugin returned an unexpected createSideChat response. | Плагін повернув неочікувану відповідь createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Plugin RPC request failed | Помилка RPC-запиту плагіна | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | Безпечний режим плагінів вимкнено | index (text) | `src/bb-0.51-05.json` |
+| Plugin safe mode is on | Безпечний режим плагінів увімкнено | index (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin safe mode is on | Безпечний режим плагінів увімкнено | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | Налаштування плагінів | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
 | Plugin source | Джерело плагіна | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагін, що малює поле введення: ключ плагіна на кшталт bb--composer/composer або \_\_automatic\_\_ для першого поля введення зі встановленого тобою плагіна, а потім вбудованого плагіна Composer. Ключ вимкненого або видаленого плагіна поводиться як \_\_automatic\_\_. Якщо не ввімкнено жодного плагіна поля введення, поле введення не показується. | index (text) | `src/bb-0.51-05.json` |
@@ -1008,5 +1007,6 @@
 | Steer pending | Скерування очікує | thread-detail (text) | `src/bb-0.51-06.json` |
 | Steer when ready | Скерувати, коли буде готово | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | Скерувати, коли буде готово (Enter) |  | `core.json` |
+| Stop | Зупинити | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

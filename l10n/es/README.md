@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 256 |
+| templates | 274 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't load the changelog. |
-| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid Docs link. Expected a vault and… |
-| [3](strings-03.md) | Invalid git branch name | Plugin safe mode is on |
-| [4](strings-04.md) | Plugin settings | Stop |
-| [5](strings-05.md) | Stop agents that have been idle this lon… | ⚡ agent |
+| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid git branch name |
+| [3](strings-03.md) | Invalid parent directory. | Plugin settings |
+| [4](strings-04.md) | Plugin source | Stop agents that have been idle this lon… |
+| [5](strings-05.md) | Stop all and move | ⚡ agent |
 
 ## Templates
 
@@ -194,6 +194,24 @@ examples of the numbers it is used for.
 | GitHub pull requests: `{name}` | Pull requests de GitHub: `{name}` |
 | Environment: `{name}` | Entorno: `{name}` |
 | Nothing to update on `{name}`. | No hay nada que actualizar en `{name}`. |
+| Copy branch name: `{name}` | Copiar nombre de rama: `{name}` |
+| Detached HEAD: `{name}` | HEAD separado: `{name}` |
+| Empty branch: `{name}` | Rama vacía: `{name}` |
+| Current: `{name}` | Actual: `{name}` |
+| Checkout branch: `{name}` | Cambiar a la rama `{name}` |
+| Create a new branch from `{name}` | Crear una nueva rama desde `{name}` |
+| Even with `{name}` | Al día con `{name}` |
+| `{n}` ahead of `{name}` | `{n}` por delante de `{name}` |
+| `{n}` behind `{name}` | `{n}` por detrás de `{name}` |
+| `{n}` ahead, `{n2}` behind `{name}` | `{n}` por delante, `{n2}` por detrás de `{name}` |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | `{n}` por delante, `{n2}` por detrás de `{name}` |
+| `{n}` ahead | `{n}` por delante |
+| `{n}` behind | `{n}` por detrás |
+| `{n}` ahead, `{n2}` behind | `{n}` por delante, `{n2}` por detrás |
+| `{name}` is offline | La máquina «`{name}`» está sin conexión |
+| `{name}` cleanup failed | Error al limpiar la máquina «`{name}`» |
+| `{name}` is offline. | `{name}` está sin conexión. |
+| The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | Las habilidades van a \~/.agents/skills y \~/.claude/skills en `{name}`, y sustituyen cualquier copia existente. |
 | Nothing to update on all `{n}` machines. | No hay nada que actualizar en las `{n}` máquinas. |
 | `{name}` thread limit | Límite de hilos en `{name}` |
 | Create a worktree from `{name}` | Crear un worktree desde `{name}` |

@@ -412,7 +412,6 @@
 | Error details | 錯誤詳細資訊 | index (text) | `src/bb-0.51-02.json` |
 | Error event | 錯誤事件 |  | `src/bb-0.52-05.json` |
 | Estimated context | 估計上下文 | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | 與 main 一致 |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | 每個專案中的每個代理程式。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | 每個已完成的回合、失敗和受阻情況 | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 所有關聯的對話都已封存 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
@@ -1012,5 +1011,6 @@
 | Interrupted while editing | 編輯時被中斷 |  | `core.json` |
 | Interrupted while renaming | 重新命名時被中斷 |  | `core.json` |
 | Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

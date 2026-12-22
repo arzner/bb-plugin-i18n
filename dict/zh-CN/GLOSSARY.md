@@ -147,6 +147,7 @@ Git terms follow the Chinese edition of Pro Git and the Chinese VS Code;
 | branch | 分支 |
 | merge (noun and verb) | 合并 |
 | merge base | 合并基准 |
+| ahead / behind / even with (a branch against its merge base: the Git status row of the thread details, "2 ahead of main") | 领先 / 落后 / 同步: 领先 main 2 个提交, 落后 main 1 个提交, 领先 main 2 个、落后 1 个提交, 与 main 同步 (the count takes 个提交, once when there are two) |
 | diff | 差异 |
 | pull request | Pull Request (short: PR) |
 | fork | 分叉 |

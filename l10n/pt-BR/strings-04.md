@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin RPC request failed | Falha na requisição RPC do plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | O modo seguro de plugins está desativado | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | O modo seguro de plugins está ativado | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | Ajustes do plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
@@ -1007,5 +1006,6 @@
 | Status unavailable | Status indisponível | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stay until limit | Até o limite | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Continua ativo se o bb parar ou este plugin for desativado. Remover o desativa. | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Steer | Guiar | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

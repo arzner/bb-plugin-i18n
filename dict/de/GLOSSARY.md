@@ -129,6 +129,7 @@ teams.
 | merge (noun) | Merge |
 | merge (verb) | mergen |
 | merge base | Merge-Basis |
+| ahead / behind / even with (a branch against its merge base: the Git status row of the thread details, "2 ahead of main") | vor / hinter / gleichauf mit: „2 vor main“, „1 hinter main“, „2 vor, 1 hinter main“, „Gleichauf mit main“; the bare labels "Ahead", "Behind" are „Voraus“, „Zurück“ |
 | diff | Diff |
 | pull request | Pull Request |
 | fork (verb) | forken |

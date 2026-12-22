@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показывать собственные запросы подтверждения Claude Code в режиме Full Access: правила permissions.ask, хуки PreToolUse, отвечающие ask, и встроенные проверки безопасности Claude Code. Если выключено, одобряется каждый запрос, и треды без присмотра никогда не ждут. Применяется со следующего хода. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
-| Show Commit button | Показывать кнопку коммита | plugin git (label) | `src/wave5.json` |
-| Show Commit in the thread header and actions menu. | Показывать «Коммит» в заголовке треда и меню действий. | plugin git (description) | `src/bb-0.50-plugins.json` |
-| Show current context usage | Показывать текущее использование контекста |  | `src/wave5.json` |
-| Show details | Показать подробности | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/pi-gateways.json` |
 | Show diagnostic events | Показывать диагностические события | SettingsView, thread-detail (text, title) | `src/wave5.json` |
 | Show diff | Показать дифф | plugin git (text) | `src/bb-0.52-02.json` |
 | Show diff panel | Показать панель диффа |  | `src/wave2-01.json` |
@@ -567,6 +562,7 @@
 | The sign-in did not finish | Вход не завершился | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | Вход не завершился. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | Срок входа истёк. Войди снова. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | Навыки появятся в \~/.agents/skills и \~/.claude/skills на выбранной машине, заменив уже имеющиеся копии. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | Навыки на этом хосте bb — твои, твоих провайдеров и встроенные в плагины. Они работают с каждым агентом, которого ты используешь в bb. | plugin skills (text) | `src/wave2-11.json` |
 | The source does not include SKILL.md content. | Источник не содержит содержимого SKILL.md. | plugin skills (message) | `src/batch4.json` |
 | The standard bb look | Стандартный вид bb | index (description) | `src/bb-0.50.json` |
@@ -1007,5 +1003,9 @@
 | Updated | Обновлено | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.50.json` |
 | Updated at | Дата изменения | ThreadSearchPaletteMode, plugin thread-list (label) | `src/batch4.json` |
 | Updated plan | План обновлён | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/wave2-11.json` |
+| Updated task | Задача обновлена | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Updated todos | Список дел обновлён | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Updates | Обновления | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/batch2.json` |
+| Updates settings | Настройки обновлений |  | `src/wave6.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -202,7 +202,6 @@
 | Copy absolute path | Копировать абсолютный путь | plugin monaco-editor (label) | `src/bb-0.50-plugins.json` |
 | Copy address | Копировать адрес | plugin tailscale (label) | `src/bb-0.51.json` |
 | Copy branch name | Копировать имя ветки | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `core.json` |
-| Copy branch name: master | Копировать имя ветки: master |  | `src/wave2-05.json` |
 | Copy checkout value | Копировать значение переключения | plugin git (label) | `src/wave2-08.json` |
 | Copy code | Копировать код | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/batch2.json` |
 | Copy code login (headless) | Вход с копированием кода (без интерфейса) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -429,12 +428,10 @@
 | Current ( | Текущая ( | plugin environment-project-checkout (text) | `src/wave2-08.json` |
 | Current (detached) | Текущая (отделенный HEAD) | plugin environment-project-checkout (text) | `src/wave2-01.json` |
 | Current (empty repo) | Текущий (пустой репозиторий) | plugin environment-project-checkout (text) | `src/wave2-01.json` |
-| Current (main) | Текущая (main) |  | `src/wave2-01.json` |
 | Current checkout | Текущее состояние |  | `src/wave2-01.json` |
 | Current server | Текущий сервер | plugin server-switcher (aria-label) | `src/bb-0.51.json` |
 | Current session | Текущая сессия |  | `core.json` |
 | Current: | Текущая: | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
-| Current: master | Текущая: master |  | `src/wave2-08.json` |
 | currentHeight === nextHeight ? currentHeight : nextHeight, ); const list = listRef.current; const scroll = scrollRef.current; const editorElement = list?.querySelector | *same as English* |  | `src/wave2-12.json` |
 | currentProjects ? applyProjectToProjectList(currentProjects, project) : \[project\], ); queryClient.setQueryData | *same as English* |  | `src/wave2-12.json` |
 | currentProjects ? removeProjectFromProjectList(currentProjects, projectId) : currentProjects, ); queryClient.setQueryData | *same as English* |  | `src/wave2-12.json` |
@@ -856,8 +853,6 @@
 | Error event | Событие ошибки |  | `src/wave2-08.json` |
 | Estimated context | Примерный контекст | thread-detail (text) | `src/wave2-03.json` |
 | Ethan Greenfeld | *kept in English on purpose* |  | `src/wave2-03.json` |
-| Even with main | На уровне main |  | `src/wave5.json` |
-| Even with master | На уровне master |  | `src/wave5.json` |
 | Every 10 min | Каждые 10 мин |  | `src/wave5.json` |
 | Every 15 min | Каждые 15 мин |  | `src/wave5.json` |
 | Every 5 min | Каждые 5 мин |  | `src/wave5.json` |
@@ -1011,5 +1006,10 @@
 | Failed to load message | Не удалось загрузить сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Failed to load models | Не удалось загрузить модели | thread-and-compose (text) | `src/wave2-05.json` |
 | Failed to load PDF: | Не удалось загрузить PDF: | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
+| Failed to load projects. | Не удалось загрузить проекты. | root-compose (text) | `src/batch3.json` |
+| Failed to load remote-access status: | Не удалось загрузить статус удалённого доступа: | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Failed to load subagent activity. | Не удалось загрузить активность субагента. | thread-detail (label) | `src/bb-0.50.json` |
+| Failed to load suggestions | Не удалось загрузить подсказки | plugin composer (text) | `src/wave2-08.json` |
+| Failed to load Tailscale status: | Не удалось загрузить статус Tailscale: | plugin tailscale (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

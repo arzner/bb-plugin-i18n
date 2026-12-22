@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to load projects. | Не удалось загрузить проекты. | root-compose (text) | `src/batch3.json` |
-| Failed to load remote-access status: | Не удалось загрузить статус удалённого доступа: | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Failed to load subagent activity. | Не удалось загрузить активность субагента. | thread-detail (label) | `src/bb-0.50.json` |
-| Failed to load suggestions | Не удалось загрузить подсказки | plugin composer (text) | `src/wave2-08.json` |
-| Failed to load Tailscale status: | Не удалось загрузить статус Tailscale: | plugin tailscale (text) | `src/bb-0.51.json` |
 | Failed to load terminals. | Не удалось загрузить терминалы. | ThreadTerminalPanel (text) | `src/batch3.json` |
 | Failed to load the board: | Не удалось загрузить доску: | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Failed to load this file's diff. | Не удалось загрузить дифф этого файла. | plugin git (text) | `src/wave2-08.json` |
@@ -1009,5 +1004,10 @@
 | Marketplace source | Источник маркетплейса | SettingsView (aria-label) | `src/batch2.json` |
 | Marketplace subdirectory | Подпапка маркетплейса | SettingsView (aria-label) | `src/bb-0.50.json` |
 | Marking pull request ready | Пометка пул-реквеста как готового | plugin github-pr-status (loading) | `src/wave2-09.json` |
+| Marking... | Отмечаю... | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| Match case | Учитывать регистр | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
+| Math.abs(dx) \|\| chromeRect === null \|\| y | *kept in English on purpose* |  | `src/wave2-09.json` |
+| Math.abs(previous - nextMargin) | *kept in English on purpose* |  | `src/wave2-09.json` |
+| Max | Максимальное | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

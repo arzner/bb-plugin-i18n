@@ -900,7 +900,7 @@ shared chunks.
 | expose (a port, a dev server) | відкрити доступ: «Відкрити доступ до порту»; «Спільні порти» |
 | run (an automation's run) / Run now | запуск / Запустити зараз |
 | schedule (an automation's) | розклад: «Власний розклад», «Не заплановано» |
-| Ahead / Behind (a branch against its merge base) | Попереду / Позаду |
+| Ahead / Behind (a branch against its merge base); even with | Попереду / Позаду; in the Git status row of the thread details «Попереду main на 2», «Позаду main на 1», «Попереду main на 2, позаду на 1», «На рівні з main» |
 | Untracked (a file) | Не відстежується |
 | Committed / committed changes | Закомічено / закомічені зміни |
 | Unified / Split (the diff view) | Об’єднаний / Розділений |

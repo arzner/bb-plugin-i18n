@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Detiene los agentes que llevan inactivos este tiempo para liberar memoria. Los hilos conservan su historial y siguen con tu próximo mensaje. Se comprueba cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Stop all and move | Detener todo y trasladar | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | Stop and add text | Detener y añadir texto | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
 | Stop and add to draft | Detener y añadir al borrador | plugin-frontend (text) | `src/bb-0.51-06.json` |
@@ -216,6 +215,7 @@
 | The server’s GitHub login will be used after saving. | Tras guardar se usará el inicio de sesión de GitHub del servidor. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | The sign-in did not finish | El inicio de sesión no terminó | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in ended. Sign in again. | La sesión terminó. Vuelve a iniciar sesión. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | Las habilidades van a \~/.agents/skills y \~/.claude/skills en la máquina seleccionada, y sustituyen cualquier copia existente. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | Las habilidades de este host de bb: las tuyas, las de tus proveedores y las incluidas con plugins. Funcionan con todos los agentes que usas en bb. | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | El origen no incluye el contenido de SKILL.md. | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | El aspecto estándar de bb | index (description) | `src/bb-0.51-06.json` |

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6088 |
+| translated | 6084 |
 | kept in English on purpose | 5 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 253 |
+| templates | 271 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Command finished without reporting succe… |
-| [2](strings-02.md) | Command Line | Failed to update queued message |
-| [3](strings-03.md) | Failed to update queued message. | Move steps |
-| [4](strings-04.md) | Move the bb server to another machine fr… | Ran tool manage\_task |
-| [5](strings-05.md) | Ran tool read\_file | Star draft |
-| [6](strings-06.md) | Star on GitHub | Workflow run not found. |
-| [7](strings-07.md) | Workflow running | 🧠 Extended |
+| [2](strings-02.md) | Command Line | Failed tool: |
+| [3](strings-03.md) | Failed turn | Move to section |
+| [4](strings-04.md) | Move to top level | Ran tool: |
+| [5](strings-05.md) | Ran web search: | Start a background fetch of origin, or o… |
+| [6](strings-06.md) | Start a corrective turn now, or it will… | Working directory unavailable |
+| [7](strings-07.md) | Working for you | 🧠 Extended |
 
 ## Templates
 
@@ -187,6 +187,24 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | GitHub pull requests: `{name}` | GitHub Pull Request：`{name}` |
 | Environment: `{name}` | 环境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` 上没有需要更新的内容。 |
+| Copy branch name: `{name}` | 复制分支名：`{name}` |
+| Detached HEAD: `{name}` | 分离的 HEAD：`{name}` |
+| Empty branch: `{name}` | 空分支：`{name}` |
+| Current: `{name}` | 当前：`{name}` |
+| Checkout branch: `{name}` | 检出分支：`{name}` |
+| Create a new branch from `{name}` | 从 `{name}` 创建新分支 |
+| Even with `{name}` | 与 `{name}` 同步 |
+| `{n}` ahead of `{name}` | 领先 `{name}` `{n}` 个提交 |
+| `{n}` behind `{name}` | 落后 `{name}` `{n}` 个提交 |
+| `{n}` ahead, `{n2}` behind `{name}` | 领先 `{name}` `{n}` 个、落后 `{n2}` 个提交 |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | 领先 `{name}` `{n}` 个、落后 `{n2}` 个提交 |
+| `{n}` ahead | 领先 `{n}` 个提交 |
+| `{n}` behind | 落后 `{n}` 个提交 |
+| `{n}` ahead, `{n2}` behind | 领先 `{n}` 个、落后 `{n2}` 个提交 |
+| `{name}` is offline | 机器“`{name}`”已离线 |
+| `{name}` cleanup failed | 机器“`{name}`”清理失败 |
+| `{name}` is offline. | `{name}` 已离线。 |
+| The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | 技能将安装到 `{name}` 上的 \~/.agents/skills 和 \~/.claude/skills 中，并替换已有的副本。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台机器上都没有需要更新的内容。 |
 | `{name}` thread limit | `{name}` 上的对话上限 |
 | Create a worktree from `{name}` | 从 `{name}` 创建工作树 |

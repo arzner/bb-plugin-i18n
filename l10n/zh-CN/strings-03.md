@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to update queued message. | 无法更新排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to update thread. | 无法更新对话。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Failed turn | 失败的轮次 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | 工作流失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed · try again | 失败 · 重试 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
@@ -1011,5 +1006,10 @@
 | Move right | 移到右侧 | workspace-route (label) | `src/bb-0.51-15.json` |
 | Move server here | 将服务器迁移到这里 | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.51-07.json` |
 | Move steps | 迁移步骤 | ServerMoveOverlayController (aria-label) | `src/bb-0.51-12.json` |
+| Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | 在“设置 → 机器”中将 bb 服务器迁移到另一台机器，并使用 bb server 导出或导入服务器数据。 | SettingsView (description) | `src/bb-0.51-12.json` |
+| Move the server to | 将服务器迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
+| Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
+| Move to section | 移到分区 | plugin thread-list (label, title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

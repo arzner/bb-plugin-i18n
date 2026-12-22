@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Workflow running | 工作流运行中 | plugin-frontend (workflow) | `src/bb-0.51-08.json` |
-| Workflows | 工作流 | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
-| Working | 工作中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-11.json` |
-| Working directory unavailable | 工作目录不可用 | plugin automations (text) | `src/bb-0.51-05.json` |
 | Working for you | 为你工作 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Working locally | 本地 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Working remotely | 远程 | plugin-frontend (text) | `src/bb-0.51-08.json` |
