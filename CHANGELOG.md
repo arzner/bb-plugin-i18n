@@ -19,13 +19,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   is measured on the field's twin there, with the twin's own font. The
   page's body, which the plugin and bb watch, stays as it was (nothing in
   it changes, it stays the last child of `<html>` and keeps its room), so
-  the plugin forgets none of its translations and no scroll position or
-  animation of the page moves. The copy leaves out what would load or run
-  on bb's pages (images, frames, media, a select's `<selectedcontent>`,
+  the plugin forgets none of its translations, and but for a rule that
+  looks at the whole page (`:root:has(…)`) no box, scroll position or
+  animation of the page changes. The copy leaves out what would load or
+  run on bb's pages (images, frames, media, a select's `<selectedcontent>`,
   custom elements and shadow hosts are empty boxes of their size; scripts,
-  event handler attributes, stylesheet links and the text of `<style>`s
-  go; made in a document of its own, no element takes a custom element's
-  definition) and reads the DOM from its prototypes. It is built for bb's
+  event handler attributes, stylesheet links, the text of `<style>`s and a
+  form's `id` go; made in a document of its own, no element takes a custom
+  element's definition; a `url()` in a style loads again only where the
+  resource is not cached) and reads the DOM from its prototypes. It is built for bb's
   own pages, not for markup made to break it, and the English layout is
   an approximation (translated `aria-label`s and `title`s stay); a field
   in the top layer (a modal dialog, a popover) or in a custom element has

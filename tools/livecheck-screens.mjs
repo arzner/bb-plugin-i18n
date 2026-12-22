@@ -717,8 +717,11 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * measured and taken away in one synchronous step. The page's body, which
  * the plugin and bb watch, stays as it was: nothing in it changes, it stays
  * the last child of `<html>` and its only `<body>`, and the box takes no
- * room beside it (only a rule for the body's index among `<html>`'s
- * children, `body:nth-child(2)`, would see it).
+ * room beside it and adds none to the page's (`overflow: clip`). A rule
+ * that looks at the whole page can still see the copy for that step: one
+ * for the body's index among `<html>`'s children (`body:nth-child(2)`), or
+ * one on `<html>` that looks into it (`:root:has(…)`), where the copy's
+ * state (no focus) differs from the page's.
  *
  * It is built for bb's own pages, not for markup made to break it, and the
  * English layout is an approximation: translated attributes other than
@@ -741,9 +744,11 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * customizes) and an element with an open shadow root become empty boxes
  * of their size; nothing of these is read but their box. A field in one of
  * these, a root that is one, or a body that is one has no twin. What still
- * can: a rule with a `url()` that matches the copy but not the page, a
- * closed shadow root of a plain element (it is not seen), `id`s twice for
- * the moment. The DOM is read from the prototypes (a form's named fields
+ * can: a `url()` in a style of the copy (inline or a rule) loads again
+ * where the resource is not cached, a closed shadow root of a plain
+ * element is not seen, `id`s are there twice for the moment (a form of the
+ * copy has none: the page's fields with `form="…"` keep theirs). The DOM
+ * is read from the prototypes (a form's named fields
  * cover its members, `<input name="localName">`), only the HTML members of
  * HTML elements. Uses nothing outside its arguments.
  */
@@ -819,6 +824,7 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   };
   const apart = (node) => is(node, ":modal") || is(node, ":popover-open") || is(node, ":fullscreen");
   const rootOf = (field) => {
+    if (apart(field)) return null;
     let node = field;
     for (let parent = parentOf(node); parent; node = parent, parent = parentOf(node)) {
       if (apart(parent)) return null;
@@ -907,6 +913,9 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     if (name === "link") return (attribute) => attribute !== "href" && attribute !== "imagesrcset";
     if (name === "meta") return (attribute) => attribute !== "http-equiv";
     if (name === "base") return (attribute) => attribute !== "href";
+    // A field of the page with `form="…"` would belong to the copy's form,
+    // first in the document, for the moment.
+    if (name === "form") return (attribute) => attribute !== "id";
     return () => true;
   };
   if (coded(body) || coded(html)) return results;
@@ -936,6 +945,9 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
       const twin = plain(node);
       if (!twin) return [standFor(node), false, true];
       copyAttributes(node, twin, dropped(name, namespace));
+      // The page's own style applies to the copy (an SVG one too); a second
+      // one would load its imports again and come later in the cascade.
+      if (name === "style") return [twin, false];
       if (namespace !== HTML) return [twin, true];
       if (is(node, fields)) {
         const original = placeholderOriginal(node);
@@ -943,9 +955,7 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
         if (measured.includes(node)) twins.set(node, twin);
       }
       if (name === "input" || name === "textarea" || name === "select") controls.push([node, twin, name]);
-      // The page's own style applies to the copy; a second one would load
-      // its imports again and come later in the cascade.
-      return [twin, name !== "style"];
+      return [twin, true];
     };
     const [copy, , standing] = twinOf(root);
     if (standing) continue;
@@ -1020,7 +1030,7 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
       "display:block !important;position:absolute !important;top:0 !important;left:0 !important;" +
         `width:${inner(offsetWidthOf(html), ["border-left-width", "border-right-width", "padding-left", "padding-right"])}px !important;` +
         `height:${inner(offsetHeightOf(html), ["border-top-width", "border-bottom-width", "padding-top", "padding-bottom"])}px !important;` +
-        "margin:0 !important;padding:0 !important;border:0 !important;transform:none !important",
+        "margin:0 !important;padding:0 !important;border:0 !important;transform:none !important;overflow:clip !important",
     );
     appendChild(second, copy);
     appendChild(box, second);

@@ -429,6 +429,29 @@ describe("inEnglishLayout (#336)", () => {
     expect(made).toBe(0);
   });
 
+  it("gives the copy's form no id, so the page's fields with `form` keep their form, and copies no SVG style's text", () => {
+    document.body.innerHTML =
+      `<main><form id="settings"><input id="field" placeholder="x"></form>` +
+      `<svg><style id="svg-style">@import url("https://example.invalid/s.css"); rect { fill: red }</style></svg></main>` +
+      `<input id="outside" form="settings" required>`;
+    const form = byId("settings");
+    expect(byId("outside").form).toBe(form);
+    const seen = [];
+    copies(["field"], {
+      measure: (twin) => {
+        const copy = twin.closest("body > *");
+        seen.push({
+          owner: byId("outside").form === form,
+          elements: form.elements.length,
+          id: copy.querySelector("form").hasAttribute("id"),
+          style: copy.querySelector("svg style").textContent,
+        });
+        return twin.id;
+      },
+    });
+    expect(seen).toEqual([{ owner: true, elements: 2, id: false, style: "" }]);
+  });
+
   it("puts an empty box for a select's <selectedcontent>: picking an option in the copy clones nothing", () => {
     document.body.innerHTML = `<main id="main"><select id="select"><option>a</option><option><i>b</i></option></select><input id="field" placeholder="x"></main>`;
     // The HTML parser of jsdom keeps no <button> in a <select>: made by script.
