@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Providers | 提供商 | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-12.json` |
+| Providers settings | 提供商设置 |  | `src/bb-0.51-03.json` |
+| Provisioned thread | 已初始化的对话 |  | `src/bb-0.51-03.json` |
+| Provisioning | 正在初始化 | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-08.json` |
+| Provisioning thread | 正在初始化对话 |  | `src/bb-0.51-03.json` |
+| Provisioning thread failed | 对话初始化失败 |  | `src/bb-0.51-03.json` |
+| Provisioning thread interrupted | 对话初始化被中断 |  | `src/bb-0.51-03.json` |
+| Provisioning thread... | 正在初始化对话… |  | `src/bb-0.51-03.json` |
+| Proxied | 已代理 | plugin account-pool (label) | `src/bb-0.51-08.json` |
+| Public on the internet (Funnel is on) | 在互联网上公开（Funnel 已开启） | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Published | 发布时间 | ToolsView (recently-added) | `src/bb-0.51-14.json` |
+| Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.51-09.json` |
+| Pull request actions | Pull Request 操作 | plugin github-pr-status (aria-label) | `src/bb-0.51-09.json` |
 | Pull request was not merged | Pull Request 未合并 | plugin github-pr-status (fallback) | `src/bb-0.51-09.json` |
 | Pull request was not updated | Pull Request 未更新 | plugin github-pr-status (fallback) | `src/bb-0.51-09.json` |
 | Pull requests | Pull Request | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.51-09.json` |
@@ -993,18 +1006,5 @@
 | Signed in with an API key | 已通过 API 密钥登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Signed in with an API key, but this provider offers no models for that kind of sign-in | 已通过 API 密钥登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | 已登录 · 某个工具需要更多权限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in · renews by itself | 已登录 · 自动续期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | 已登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | 已登录，正在启动远程访问… | plugin connect (text) | `src/bb-0.51-04.json` |
-| Signed in. Turning on bb connect… | 已登录，正在开启 bb connect… | plugin connect (text) | `src/bb-0.51-04.json` |
-| Signed-in devices | 已登录的设备 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | 正在登录… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | 正在退出登录… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-08.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 将此 bb 登录到你的 getbb.app 账号，并保管其用于远程访问和托管服务的服务器凭据。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-07.json` |
-| Singleton context-management group has no message | 单例上下文管理组没有消息 |  | `src/bb-0.51-04.json` |
-| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | 规格预设 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | 技能创建技能 | plugin bb-guide (label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

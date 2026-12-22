@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Elimina para siempre los archivos después de archivar, también en los hilos ya archivados. Las conversaciones y los adjuntos subidos se conservan. Los hilos fijados se omiten. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | Para siempre, tras este tiempo en el archivo. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | Permiso denegado | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | Permiso denegado: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | Concesión de permiso interrumpida | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | Concesión de permiso interrumpida: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | Permiso concedido | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | Permiso concedido para esta sesión |  | `core.json` |
+| Permission granted for this turn | Permiso concedido para este turno |  | `core.json` |
+| Permission granted: | Permiso concedido: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | Límite de permisos | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Modo de permisos | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Permission request | Solicitud de permiso | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -47,6 +57,7 @@
 | Plan usage | Uso del plan | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | Planifica, sigue, enruta, programa o automatiza el trabajo. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | Aquí aparecerán los planes, maquetas y archivos que abras. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | Reintenta el hilo para continuar. |  | `src/bb-0.52-notices.json` |
 | Please try again | Inténtalo de nuevo | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | Inténtalo de nuevo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | Prueba a abrir el enlace de nuevo. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -192,6 +203,7 @@
 | Provider CLI install did not finish | La instalación de la CLI del proveedor no terminó | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLI de proveedores | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | No se pudo conectar con el proveedor |  | `src/bb-0.52-05.json` |
+| Provider environment resolved | Entorno del proveedor resuelto |  | `src/bb-0.52-notices.json` |
 | Provider error | Error del proveedor | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | El proveedor falló tras demasiados intentos |  | `src/bb-0.52-05.json` |
 | Provider icons | Iconos de proveedores | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -206,6 +218,7 @@
 | Provider retry | Reintento del proveedor | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | Error del sandbox del proveedor |  | `src/bb-0.52-05.json` |
 | Provider session was replaced; provider-side context was lost. | Se reemplazó la sesión del proveedor; se perdió el contexto del lado del proveedor. |  | `src/bb-0.52-05.json` |
+| Provider stopped sending progress while the thread was running | El proveedor dejó de enviar progreso mientras el hilo se ejecutaba |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Se desconectó el stream del proveedor |  | `src/bb-0.52-05.json` |
 | Provider turn stopped responding | El turno del proveedor dejó de responder |  | `src/bb-0.52-05.json` |
 | Provider unavailable | Proveedor no disponible | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -996,18 +1009,5 @@
 | Signing in… | Iniciando sesión… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Cerrando sesión… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
 | Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Inicia sesión de este bb en tu cuenta de getbb.app y guarda su credencial de servidor para el acceso remoto y los servicios alojados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | Tamaño | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | Preajuste de tamaño | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | Habilidad | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | Habilidad de creación de habilidades | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | La instalación de la habilidad no terminó | index (text) | `src/bb-0.51-06.json` |
-| Skill name | Nombre de la habilidad | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | Habilidad no encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | Habilidad que este plugin añade a tus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | Omitir | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | Omitir adjuntos y abrir tarea | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | Omitir esta versión | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | Omitido | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

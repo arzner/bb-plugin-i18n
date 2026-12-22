@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permanently delete a thread in cold storage | Остаточно видалити тред із холодного сховища | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Остаточно видаляти файли після архівування, зокрема для вже архівованих тредів. Розмови й вивантажені вкладення зберігаються. Закріплені треди пропускаються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | Остаточно, після такого часу в архіві. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | Доступ заборонено | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | Доступ заборонено: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | Надання доступу перервано | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | Надання доступу перервано: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
+| Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
 | Permission granted: | Доступ надано: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Режим доступу | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -48,6 +58,7 @@
 | Plan usage | Використання тарифу | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | Плануй, відстежуй, маршрутизуй, розкладай або автоматизуй роботу. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | Тут з’являтимуться плани, макети й файли, які ти відкриваєш. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | Повтори тред, щоб продовжити. |  | `src/bb-0.52-notices.json` |
 | Please try again | Спробуй ще раз | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | Спробуй ще раз. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | Спробуй відкрити посилання ще раз. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -193,6 +204,7 @@
 | Provider CLI install did not finish | Встановлення CLI провайдера не завершилося | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLI провайдерів | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | Не вдалося під’єднатися до провайдера |  | `src/bb-0.52-05.json` |
+| Provider environment resolved | Середовище провайдера визначено |  | `src/bb-0.52-notices.json` |
 | Provider error | Помилка провайдера | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | Помилка провайдера після надто багатьох спроб |  | `src/bb-0.52-05.json` |
 | Provider icons | Значки провайдерів | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -207,6 +219,7 @@
 | Provider retry | Повтор у провайдера | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | Помилка пісочниці провайдера |  | `src/bb-0.52-05.json` |
 | Provider session was replaced; provider-side context was lost. | Сеанс провайдера замінено; контекст на боці провайдера втрачено. |  | `src/bb-0.52-05.json` |
+| Provider stopped sending progress while the thread was running | Провайдер перестав повідомляти про перебіг виконання, поки тред працював |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Потік провайдера розірвано |  | `src/bb-0.52-05.json` |
 | Provider turn stopped responding | Хід провайдера перестав відповідати |  | `src/bb-0.52-05.json` |
 | Provider unavailable | Провайдер недоступний | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -994,18 +1007,5 @@
 | Signed-in devices | Пристрої з виконаним входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Вхід… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Вихід… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Виконує вхід цього bb у твій обліковий запис getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | Розмір | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | Пресет розміру | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | Навичка | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | Навичка створення навичок | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | Встановлення навички не завершилося | index (text) | `src/bb-0.51-06.json` |
-| Skill name | Назва навички | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | Навичку не знайдено. | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | Навичка, яку цей плагін додає твоїм агентам | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | Навички | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | Пропустити | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | Пропустити вкладення й відкрити завдання | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | Пропустити цю версію | SettingsView (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

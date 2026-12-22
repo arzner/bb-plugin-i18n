@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Microphone disconnected. Switching to an available microphone… | 麦克风已断开，正在切换到可用的麦克风… | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone is already in use | 麦克风已被占用 |  | `src/bb-0.51-03.json` |
+| Microphone is not providing audio. Check your microphone or choose another. | 麦克风没有输出声音。请检查麦克风或选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone is unavailable or already in use | 麦克风不可用或已被占用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone permission denied | 麦克风权限被拒绝 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Minor | 轻微 |  | `src/bb-0.51-03.json` |
+| Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
+| Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
 | Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
 | Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
 | missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
@@ -276,6 +285,7 @@
 | No microphones are available. Connect a microphone or check microphone access. | 没有可用的麦克风。请连接麦克风或检查麦克风访问权限。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | No microphones found | 未找到麦克风 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | No microphones found. | 未找到麦克风。 |  | `src/bb-0.51-03.json` |
+| No model is configured | 未配置模型 |  | `src/bb-0.52-notices.json` |
 | No models available | 没有可用的模型 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-07.json` |
 | No models match your search | 没有符合搜索条件的模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | no models yet | 还没有模型 |  | `src/bb-0.51-03.json` |
@@ -785,6 +795,7 @@
 | Plan, track, route, schedule, or automate work. | 规划、跟踪、分派、安排或自动化工作。 | index, marketplace (description) | `src/bb-0.51-06.json` |
 | Plans, mockups, and files you open will show up here. | 你打开的计划、原型和文件将显示在这里。 | NewTabPage (text) | `src/bb-0.51-07.json` |
 | Please continue. | 请继续。 |  | `src/bb-0.51-03.json` |
+| Please retry the thread to continue. | 请重试对话以继续。 |  | `src/bb-0.52-notices.json` |
 | Please try again | 请重试 | index (description) | `src/bb-0.51-06.json` |
 | Please try again. | 请重试。 | thread-and-compose (description) | `src/bb-0.51-13.json` |
 | Please try opening the link again. | 请再次尝试打开链接。 | thread-detail (description) | `src/bb-0.51-13.json` |
@@ -969,6 +980,7 @@
 | Provider CLI install did not finish | 提供商 CLI 安装未完成 | index, root-compose (text) | `src/bb-0.51-06.json` |
 | Provider CLIs | 提供商 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-07.json` |
 | Provider connection failed | 提供商连接失败 |  | `src/bb-0.51-03.json` |
+| Provider environment resolved | 已解析提供商环境 |  | `src/bb-0.52-notices.json` |
 | Provider error | 提供商错误 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-09.json` |
 | Provider error (error) | 提供商错误（error） |  | `src/bb-0.51-03.json` |
 | Provider failed after too many attempts | 提供商多次尝试后失败 |  | `src/bb-0.51-03.json` |
@@ -987,6 +999,7 @@
 | Provider retry | 提供商重试 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Provider sandbox error | 提供商沙箱错误 |  | `src/bb-0.51-03.json` |
 | Provider session was replaced; provider-side context was lost. | 提供商会话已被替换；提供商端的上下文已丢失。 |  | `src/bb-0.51-03.json` |
+| Provider stopped sending progress while the thread was running | 对话运行期间提供商停止发送进度 |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | 提供商流已断开 |  | `src/bb-0.51-03.json` |
 | Provider turn stopped responding | 提供商轮次已停止响应 |  | `src/bb-0.51-03.json` |
 | Provider unavailable | 提供商不可用 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
@@ -1000,18 +1013,5 @@
 | Provider, model and reasoning (⇧ ⌘ M) | 提供商、模型和推理（⇧ ⌘ M） |  | `src/bb-0.51-03.json` |
 | Provider, model, and reasoning | 提供商、模型和推理 | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | 与提供商无关的智能体持久记忆。使用此插件时，建议停用提供商自带的记忆功能。 | marketplace, plugin memory (description, manifest.description) | `src/bb-0.51-07.json` |
-| Providers | 提供商 | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-12.json` |
-| Providers settings | 提供商设置 |  | `src/bb-0.51-03.json` |
-| Provisioned thread | 已初始化的对话 |  | `src/bb-0.51-03.json` |
-| Provisioning | 正在初始化 | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-08.json` |
-| Provisioning thread | 正在初始化对话 |  | `src/bb-0.51-03.json` |
-| Provisioning thread failed | 对话初始化失败 |  | `src/bb-0.51-03.json` |
-| Provisioning thread interrupted | 对话初始化被中断 |  | `src/bb-0.51-03.json` |
-| Provisioning thread... | 正在初始化对话… |  | `src/bb-0.51-03.json` |
-| Proxied | 已代理 | plugin account-pool (label) | `src/bb-0.51-08.json` |
-| Public on the internet (Funnel is on) | 在互联网上公开（Funnel 已开启） | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Published | 发布时间 | ToolsView (recently-added) | `src/bb-0.51-14.json` |
-| Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.51-09.json` |
-| Pull request actions | Pull Request 操作 | plugin github-pr-status (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

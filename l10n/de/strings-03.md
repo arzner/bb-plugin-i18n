@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load terminals. | Terminals konnten nicht geladen werden. | ThreadTerminalPanel (text) | `src/bb-0.50-24.json` |
+| Failed to load the board: | Board konnte nicht geladen werden: | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Failed to load this file's diff. | Der Diff dieser Datei konnte nicht geladen werden. | plugin git (text) | `src/bb-0.50-30.json` |
+| Failed to load thread storage | Thread-Speicher konnte nicht geladen werden | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to load thread. | Thread konnte nicht geladen werden. | thread-detail (text) | `src/bb-0.50-22.json` |
+| Failed to load timeline | Verlauf konnte nicht geladen werden | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load turn details. | Details der Runde konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
 | Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | thread-detail (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to load your bb account: | Dein bb-Konto konnte nicht geladen werden: | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Failed to mark thread read | Thread konnte nicht als gelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
@@ -232,6 +239,7 @@
 | Folder worktrees | Ordner-Worktrees | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Ordner-Worktrees: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Ordner | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-34.json` |
+| Folders missing on this machine | Ordner fehlen auf diesem Rechner |  | `src/bb-0.52-notices.json` |
 | Follow primary thread | Dem Haupt-Thread folgen |  | `src/bb-0.50-08.json` |
 | Follow-up started | Nachfrage gestartet |  | `src/bb-0.50-08.json` |
 | Footer icons | Symbole der Fußzeile | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
@@ -911,6 +919,7 @@
 | Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
 | Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Rechner wird entfernt | plugin-frontend (removing, text) | `src/bb-0.50-16.json` |
 | Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
 | Machine setup cancelled | Einrichtung des Rechners abgebrochen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -1000,14 +1009,5 @@
 | Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
 | Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
 | Memory \& Context | Erinnerungen \& Kontext | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Memory (MiB) | Arbeitsspeicher (MiB) | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
-| Memory details | Details der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
-| Memory importance | Wichtigkeit der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory kind | Art der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
-| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project: Agent chooses | Projekt: Agent entscheidet |  | `core.json` |
+| Project: All projects | Projekt: Alle Projekte |  | `core.json` |
+| Project: Loading projects… | Projekt: Projekte werden geladen… |  | `core.json` |
+| Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
+| Project: Personal | Projekt: Persönlich |  | `core.json` |
+| Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
+| Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
+| Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
+| Projects unavailable | Projekte nicht verfügbar |  | `src/bb-0.50-11.json` |
+| Projects, sections, and nested threads. | Projekte, Abschnitte und verschachtelte Threads. |  | `src/bb-0.50-11.json` |
 | Prompt | *same as English* | plugin automations (text) | `src/bb-0.50-28.json` |
 | Prompt actions | Prompt-Aktionen | plugin composer (aria-label, mobileTitle) | `src/bb-0.50-28.json` |
 | Prompt cache expired | Prompt-Cache abgelaufen | thread-detail (label) | `src/bb-0.50-23.json` |
@@ -29,6 +40,7 @@
 | Provider CLI install did not finish | Installation der Anbieter-CLI wurde nicht abgeschlossen | index, root-compose (text) | `src/bb-0.50-03.json` |
 | Provider CLIs | Anbieter-CLIs | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.50-15.json` |
 | Provider connection failed | Verbindung zum Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
+| Provider environment resolved | Umgebung des Anbieters ermittelt |  | `src/bb-0.52-notices.json` |
 | Provider error | Fehler des Anbieters | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.50-36.json` |
 | Provider error (error) | Anbieterfehler (Fehler) |  | `src/bb-0.50-11.json` |
 | Provider failed after too many attempts | Anbieter nach zu vielen Versuchen fehlgeschlagen |  | `src/bb-0.50-11.json` |
@@ -47,6 +59,7 @@
 | Provider retry | Anbieter-Wiederholung | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Provider sandbox error | Sandbox-Fehler des Anbieters |  | `src/bb-0.50-11.json` |
 | Provider session was replaced; provider-side context was lost. | Die Anbieter-Sitzung wurde ersetzt; der Kontext auf Anbieterseite ging verloren. |  | `src/bb-0.50-11.json` |
+| Provider stopped sending progress while the thread was running | Der Anbieter hat keinen Fortschritt mehr gesendet, während der Thread lief |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Stream des Anbieters getrennt |  | `src/bb-0.50-11.json` |
 | Provider turn stopped responding | Die Runde beim Anbieter reagiert nicht mehr |  | `src/bb-0.50-11.json` |
 | Provider unavailable | Anbieter nicht verfügbar | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
@@ -994,18 +1007,5 @@
 | Show the pull request's status, Mark ready and merge above the composer. | Status des Pull Requests, „Als bereit markieren“ und Mergen über dem Eingabefeld anzeigen. | plugin github-pr-status (description) | `src/bb-0.50-35.json` |
 | Show the reviewer's work | Arbeit des Reviewers anzeigen |  | `src/bb-0.50-13.json` |
 | Show thread info panel | Thread-Info-Bereich anzeigen |  | `src/bb-0.50-13.json` |
-| Show unhandled provider events | Unbehandelte Anbieter-Ereignisse anzeigen |  | `src/bb-0.50-13.json` |
-| Show value | Wert anzeigen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| Show whether Keep Awake is enabled and which hosts it uses | Anzeigen, ob „Wach halten“ aktiviert ist und welche Hosts es verwendet | plugin keep-awake (summary) | `src/plugin-names.json` |
-| Show whether Tailscale Serve reaches this bb, and its address | Anzeigen, ob Tailscale Serve dieses bb erreicht, und seine Adresse | plugin tailscale (summary) | `src/bb-0.51.json` |
-| Show which loaded skills are unused and costing context | Anzeigen, welche geladenen Skills ungenutzt sind und Kontext kosten |  | `src/bb-0.50-13.json` |
-| Show who can use a connection, or switch it on or off for one project or thread | Zeigen, wer eine Verbindung nutzen kann, oder sie für ein Projekt oder einen Thread an- oder ausschalten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Showing cached catalog results because the latest search failed. | Zeige zwischengespeicherte Katalogergebnisse, weil die letzte Suche fehlgeschlagen ist. |  | `src/bb-0.50-13.json` |
-| Showing variables for | Variablen werden angezeigt für | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Zeigt in der Nachricht eine Plugin-Auswahl mit dem Text der Direktive, bis du ein Plugin wählst. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| Shows information above the thread composer. | Zeigt Informationen über dem Eingabefeld des Threads. | ToolsView (text) | `src/bb-0.50-26.json` |
-| Shows the directive's source text. | Zeigt den Quelltext der Direktive. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| Side chat | Nebenchat | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
-| Side chat and plugin thread chats match the main thread view: interactions, editing and forking messages, context usage, and the cards above the composer. | Nebenchat und Plugin-Thread-Chats entsprechen der Ansicht des Haupt-Threads: Interaktionen, Bearbeiten und Forken von Nachrichten, Kontextnutzung und die Karten über dem Eingabefeld. |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

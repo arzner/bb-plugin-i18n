@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Type your own answer… | Введи свой ответ… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/batch4.json` |
+| typeof window === "undefined" ? null : window.localStorage.getItem(storageKey), ); const \[state, setState\] = useState | *same as English* |  | `src/wave2-12.json` |
+| Ultra | Ультра | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/wave6.json` |
+| Ultrafast | *same as English* | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
+| Ultrafast mode | Режим Ultrafast |  | `src/bb-0.52-templates.json` |
+| Unable to check for updates. You can still download the latest APK. | Не удалось проверить обновления. Последний APK всё равно можно скачать. |  | `src/bb-0.50.json` |
+| Unable to read clipboard. Use your keyboard’s Paste action. | Не удалось прочитать буфер обмена. Используй вставку с клавиатуры. | ThreadTerminalView (text) | `src/bb-0.50.json` |
+| Unarchive | Из архива | index, thread-detail, thread-unarchive-button (label, text) | `core.json` |
+| Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
+| Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
+| Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |
+| Unarchiving... | Возврат из архива... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
+| Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Unassigned | Не назначено | SettingsView (text) | `core.json` |
+| unassigned | назначение снято |  | `core.json` |
+| Unattributed | Без категории |  | `src/claude-code-context.json` |
 | Unavailable | Недоступен | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/pi-gateways.json` |
 | Unavailable for this version of BB. | Недоступно для этой версии BB. | ToolsView (text) | `src/bb-0.50.json` |
 | Unavailable method | Недоступный способ |  | `src/bb-0.50.json` |

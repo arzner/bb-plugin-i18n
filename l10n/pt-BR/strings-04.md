@@ -1,11 +1,21 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/pt-BR/, build: npm run dict -->
 
-# pt-BR review sheet: page 4 of 5
+# pt-BR review sheet: page 4 of 6
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| PDF viewer | Visualizador de PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
+| Per-run agent concurrency | Concorrência de agentes por execução | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Permanently delete a thread in cold storage | Excluir permanentemente uma conversa do armazenamento frio | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Remover permanentemente os arquivos após arquivar, inclusive de conversas já arquivadas. As conversas e os anexos enviados são mantidos. Conversas fixadas são ignoradas. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | Permanentemente, depois desse tempo no arquivo. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | Permissão negada | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | Permissão negada: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | Concessão de permissão interrompida | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | Concessão de permissão interrompida: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | Permissão concedida | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | Permissão concedida para esta sessão |  | `core.json` |
 | Permission granted for this turn | Permissão concedida para este turno |  | `core.json` |
 | Permission granted: | Permissão concedida: | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -50,6 +60,7 @@
 | Plan usage | Uso do plano | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | Planejar, acompanhar, rotear, agendar ou automatizar trabalho. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | Planos, mockups e arquivos que você abrir aparecem aqui. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | Tente a conversa de novo para continuar. |  | `src/bb-0.52-notices.json` |
 | Please try again | Tente de novo | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | Tente de novo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | Tente abrir o link de novo. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -195,6 +206,7 @@
 | Provider CLI install did not finish | A instalação da CLI do provedor não terminou | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLIs dos provedores | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | Falha na conexão com o provedor |  | `src/bb-0.52-04.json` |
+| Provider environment resolved | Ambiente do provedor resolvido |  | `src/bb-0.52-notices.json` |
 | Provider error | Erro do provedor | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | O provedor falhou após tentativas demais |  | `src/bb-0.52-04.json` |
 | Provider icons | Ícones dos provedores | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -209,6 +221,7 @@
 | Provider retry | Nova tentativa do provedor | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | Erro no sandbox do provedor |  | `src/bb-0.52-04.json` |
 | Provider session was replaced; provider-side context was lost. | A sessão do provedor foi substituída; o contexto do lado do provedor foi perdido. |  | `src/bb-0.52-04.json` |
+| Provider stopped sending progress while the thread was running | O provedor parou de enviar progresso enquanto a conversa estava em execução |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Stream do provedor desconectado |  | `src/bb-0.52-04.json` |
 | Provider turn stopped responding | O turno do provedor parou de responder |  | `src/bb-0.52-04.json` |
 | Provider unavailable | Provedor indisponível | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -993,18 +1006,5 @@
 | Signed in with an API key, but this provider offers no models for that kind of sign-in | Conectado com chave de API, mas este provedor não oferece modelos para esse tipo de login |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | Conectado · uma ferramenta precisa de mais acesso | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | Conectado · renova sozinho | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | Conectado, mas este provedor não oferece modelos para esse tipo de login |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | Login feito. O acesso remoto está iniciando… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed in. Turning on bb connect… | Login feito. Ativando o bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed-in devices | Dispositivos conectados | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | Entrando… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | Saindo… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Faz login deste bb na sua conta getbb.app e guarda a credencial do servidor para acesso remoto e serviços hospedados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | Tamanho | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | Predefinição de tamanho | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | Habilidade | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | Habilidade de criação de habilidades | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | A instalação da habilidade não terminou | index (text) | `src/bb-0.51-06.json` |
-| Skill name | Nome da habilidade | plugin skills (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

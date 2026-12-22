@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for | 正在等待 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for a bb account sign-in | 正在等待登录 bb 账号 |  | `src/bb-0.51-05.json` |
+| Waiting for agents | 正在等待智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Waiting for another install to finish. Click to cancel. | 正在等待另一项安装完成。点击取消。 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Waiting for answer | 正在等待回答 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for answers to | 正在等待以下问题的回答： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for approval | 正在等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for approval to edit | 正在等待编辑批准 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for completed turn | 正在等待轮次完成 |  | `src/bb-0.51-05.json` |
+| Waiting for environment | 正在等待环境 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for host to reconnect... | 正在等待主机重新连接… |  | `src/bb-0.51-05.json` |
+| Waiting for it to connect… | 正在等待连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Waiting for it to connect… this dialog closes itself. | 正在等待连接… 此对话框会自动关闭。 |  | `src/bb-0.51-05.json` |
+| Waiting for it to connect… this page updates automatically. | 正在等待连接… 此页面会自动更新。 |  | `src/bb-0.51-05.json` |
+| Waiting for machine connection | 正在等待机器连接 | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for permissions | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for reconnection | 正在等待重新连接 |  | `src/bb-0.51-05.json` |
 | Waiting for the machine to connect… | 正在等待机器连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |

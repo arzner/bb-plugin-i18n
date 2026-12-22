@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy branch name | Не удалось скопировать имя ветки | plugin git, thread-detail (copyErrorMessage) | `src/wave2-08.json` |
+| Failed to copy commit SHA | Не удалось скопировать SHA коммита | plugin git, thread-detail (copyErrorMessage, text) | `src/wave2-05.json` |
+| Failed to copy directory | Не удалось скопировать каталог | ThreadInfoEntries (text) | `src/wave2-08.json` |
+| Failed to copy file contents | Не удалось скопировать содержимое файла | FilePreview (errorMessage) | `src/bb-0.50.json` |
+| Failed to copy file name | Не удалось скопировать имя файла | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/wave2-05.json` |
+| Failed to copy file path | Не удалось скопировать путь к файлу | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/wave2-03.json` |
+| Failed to copy marketplace link. | Не удалось скопировать ссылку на маркетплейс. | ToolsView (errorMessage) | `src/bb-0.50.json` |
 | Failed to copy message link | Не удалось скопировать ссылку на сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Failed to copy path. | Не удалось скопировать путь. | ToolsView, plugin skills (errorMessage, text) | `src/wave2-05.json` |
 | Failed to copy selection | Не удалось скопировать выделение | ThreadTerminalView (errorMessage) | `src/bb-0.50.json` |
@@ -288,6 +295,7 @@
 | Folder worktrees | Рабочие деревья папок | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Рабочие деревья папок: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Папки | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-plugins.json` |
+| Folders missing on this machine | Папки не найдены на этой машине |  | `src/bb-0.52-notices.json` |
 | Follow primary thread | Перейти в основной тред |  | `core.json` |
 | Follow-up started | Ход исправления запущен |  | `core.json` |
 | Footer icons | Иконки в подвале | SidebarFooterCustomize (aria-label) | `src/wave6.json` |
@@ -999,15 +1007,7 @@
 | Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
 | Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Сохранение машины прерывает этот ход. Его результат не считается успешным. Продолжи в новом ходе, когда машина возобновит работу. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
-| Machine removed | Машина удалена | plugin-frontend, plugin git (removed, text) | `src/bb-0.50.json` |
-| Machine setup cancelled | Настройка машины отменена | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Machine status | Статус машины | thread-detail (ariaLabel) | `src/bb-0.50.json` |
-| Machine storage | Хранилище машины | plugin storage-retention (text, title) | `src/bb-0.50-plugins.json` |
-| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
-| machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
-| Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

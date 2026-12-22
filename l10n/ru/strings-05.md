@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
+| Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
+| Plugin safe mode is off | Безопасный режим плагинов выключен | index (text) | `src/bb-0.50.json` |
+| Plugin safe mode is on | Безопасный режим плагинов включён | index (text) | `src/bb-0.50.json` |
+| Plugin settings | Настройки плагинов | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50.json` |
+| Plugin settings saved | Настройки плагина сохранены |  | `src/wave2-10.json` |
+| Plugin source | Источник плагина | ToolsView (aria-label) | `src/batch2.json` |
+| Plugin submission skill | Навык публикации плагинов |  | `src/bb-0.50-plugins.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин «Поле ввода». Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. Если ни один плагин поля ввода не включён, поле ввода не показывается. | index (text) | `src/bb-0.51.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Если ни один плагин поля ввода не включён, поле ввода не показывается. |  | `src/bb-0.50.json` |
+| Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or \_\_automatic\_\_ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy \_\_builtin\_\_ and navigation/navigation resolve to \_\_automatic\_\_. | Плагин, который рисует навигацию в боковой панели: navigation/rail (полоса иконок встроенного плагина Navigation у левого края боковой панели), navigation/top-list (его подписанные строки над списком тредов), ключ другого плагина или \_\_automatic\_\_ — первая навигация из плагина, кроме встроенного, иначе navigation/rail. Устаревшие \_\_builtin\_\_ и navigation/navigation означают \_\_automatic\_\_. |  | `src/bb-0.50.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. | Плагин, который рисует список тредов в боковой панели, или \_\_automatic\_\_ — первый установленный плагин списка тредов, кроме встроенного thread-list/thread-list, иначе он сам. Устаревший \_\_builtin\_\_ означает thread-list/thread-list. |  | `src/bb-0.50.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Плагин, который рисует список тредов в боковой панели, или \_\_automatic\_\_ — первый установленный плагин списка тредов, кроме встроенного thread-list/thread-list, иначе он сам. Устаревший \_\_builtin\_\_ означает thread-list/thread-list. Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. | index (text) | `src/bb-0.51.json` |
 | Plugin uninstall failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
@@ -153,6 +164,7 @@
 | Provider CLI install did not finish | Установка CLI провайдера не завершилась | index, root-compose (text) | `src/bb-0.50.json` |
 | Provider CLIs | CLI провайдеров | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/batch1.json` |
 | Provider connection failed | Не удалось подключиться к провайдеру |  | `src/wave2-10.json` |
+| Provider environment resolved | Окружение провайдера определено |  | `src/bb-0.52-notices.json` |
 | Provider error | Ошибка провайдера | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/wave2-01.json` |
 | Provider error (error) | Ошибка провайдера (ошибка) |  | `src/wave5.json` |
 | Provider failed after too many attempts | Провайдер не ответил после слишком многих попыток |  | `src/wave2-10.json` |
@@ -171,6 +183,7 @@
 | Provider retry | Повтор у провайдера | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `core.json` |
 | Provider sandbox error | Ошибка песочницы провайдера |  | `src/wave2-10.json` |
 | Provider session was replaced; provider-side context was lost. | Сессия провайдера была заменена; контекст на стороне провайдера потерян. |  | `src/wave5.json` |
+| Provider stopped sending progress while the thread was running | Провайдер перестал сообщать о ходе выполнения, пока тред работал |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Поток от провайдера прервался |  | `src/wave2-10.json` |
 | Provider turn stopped responding | Провайдер перестал отвечать |  | `src/wave2-06.json` |
 | Provider unavailable | Провайдер недоступен | plugin provider-retry (reason) | `src/bb-0.50-plugins.json` |
@@ -994,18 +1007,5 @@
 | Server Switcher | Переключатель серверов |  | `src/wave6.json` |
 | Server switcher | Переключатель серверов | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
 | Servers | Серверы | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/wave5.json` |
-| Service | Служба | ToolsView (text) | `src/batch4.json` |
-| Service URL | Адрес сервиса |  | `src/pi-gateways.json` |
-| Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
-| Session grant | Разрешение на сессию | thread-detail (text) | `src/wave2-07.json` |
-| Session grant: Network access | Разрешение на сессию: доступ к сети |  | `core.json` |
-| Session Mode: Build | Режим сессии: Сборка |  | `core.json` |
-| Session Mode: build | Режим сессии: build |  | `src/wave5.json` |
-| Session Mode: Bypass Permissions | Режим сессии: Обход разрешений |  | `src/wave6.json` |
-| Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
-| Session Mode: Plan | Режим сессии: План |  | `core.json` |
-| Set a goal — keep working until the condition is met | Поставить цель — работать, пока условие не выполнено |  | `src/wave5.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | Укажи подпапку, если marketplace.json лежит не в корне репозитория. | SettingsView (text) | `src/bb-0.50.json` |
-| Set due date | Задать срок | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

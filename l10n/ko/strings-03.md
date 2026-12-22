@@ -1,11 +1,19 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 3 of 5
+# ko review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included with BB; disable this plugin instead. | BB에 포함되어 있습니다. 대신 이 플러그인을 사용 안 함으로 설정하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | 호환되지 않음 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | 남색 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | 정보 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | 상속 위치: | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | 인라인 코드 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | 인라인 시각화 페이지 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | 인라인 시각화 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 파일의 인라인 시각화는 참조하는 이미지, 스타일시트, 스크립트, 미디어를 함께 가져가므로 bb connect로 bb를 사용할 때도 불러옵니다. 파일이 많거나 큰 페이지는 표시되는 데 시간이 더 걸립니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
 | Input device | 입력 장치 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
@@ -322,6 +330,7 @@
 | Machine name | 머신 이름 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 머신 이름 또는 ID(기본값은 서버 또는 첫 번째 온라인 머신) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 머신 운영 체제 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 머신 보존으로 이번 턴이 중단됩니다. 이 결과는 성공적인 완료가 아닙니다. 머신이 재개되면 새 턴으로 계속하세요. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 머신 제거 진행 중 | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | 머신 제거됨 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | 머신 설정 취소됨 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -674,6 +683,7 @@
 | No microphone was found | 마이크를 찾을 수 없습니다 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 사용할 수 있는 마이크가 없습니다. 마이크를 연결하거나 마이크 액세스를 확인하세요. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | 마이크를 찾을 수 없음 | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | 구성된 모델 없음 |  | `src/bb-0.52-notices.json` |
 | No models available | 사용할 수 있는 모델 없음 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 검색과 일치하는 모델 없음 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | 사용 중인 탐색 플러그인이 없습니다. | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Pausing | 일시 중지하는 중 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Pay as you go | 종량제 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | PDF 미리 보기 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | PDF 뷰어 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | 실행당 에이전트 동시 실행 수 | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | 콜드 스토리지의 스레드를 영구 삭제 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 보관 후 파일을 영구적으로 제거하며, 이미 보관된 스레드도 포함됩니다. 대화와 업로드한 첨부 파일은 유지됩니다. 고정된 스레드는 건너뜁니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | 보관된 지 이 기간이 지나면 영구적으로. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | 권한 거부됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | 권한 거부됨: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | 권한 부여 중단됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

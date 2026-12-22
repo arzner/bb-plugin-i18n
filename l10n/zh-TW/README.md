@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4934 |
+| translated | 4950 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 595 |
-| hints with the name their place shows | 105 |
+| hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
 | sentences translated as one unit | 104 |
@@ -68,11 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not refresh: |
-| [2](strings-02.md) | Could not resume the machine. | Inline visualizations |
-| [3](strings-03.md) | Inline visualizations of HTML files carr… | Permission granted |
-| [4](strings-04.md) | Permission granted for this session | Skill name |
-| [5](strings-05.md) | Skill not found. | ⚡ agent |
+| [1](strings-01.md) | % left | Could not open this file |
+| [2](strings-02.md) | Could not open this link. Try again or d… | Included with BB |
+| [3](strings-03.md) | Included with BB; disable this plugin in… | PDF preview |
+| [4](strings-04.md) | PDF viewer | Signed in · renews by itself |
+| [5](strings-05.md) | Signed in, but this provider offers no m… | → fix thread opened |
+| [6](strings-06.md) | → rendering first cut | ⚡ agent |
 
 ## Templates
 
@@ -792,15 +793,46 @@ in its place, never for another label of the same shape.
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 已中斷連線 |
 | Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | 正在執行 `{name}` |
 | Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | 已執行 `{name}` |
-| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 備用模型：`{name}` → `{name2}` |
-| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 正在重新連線… `{name}`/`{name2}` |
-| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 已被自動拒絕 |
-| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP 伺服器「`{name}`」需要你重新登入 |
-| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 代理程式未套用 `{name}` |
-| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 無法還原先前的工作階段；將在不含代理程式內記錄的新工作階段中繼續。 |
-| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 未顯示給模型 |
-| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 提示詞被 UserPromptSubmit hook 封鎖：`{name}` |
-| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 無法結束計畫模式：`{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 備用模型：`{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 正在重新連線… `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` 已被自動拒絕 |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP 伺服器「`{name}`」需要你重新登入 |
+| The agent did not apply `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 代理程式未套用 `{name}` |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` 無法還原先前的工作階段；將在不含代理程式內記錄的新工作階段中繼續。 |
+| `{name}` was not shown to the model | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` 未顯示給模型 |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提示詞被 UserPromptSubmit hook 封鎖：`{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 無法結束計畫模式：`{name}` |
+| Unhandled `{name}` event | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 未處理的 `{name}` 事件 |
+| Provider "`{name}`" exited unexpectedly with code `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供者「`{name}`」意外結束，代碼 `{name2}` |
+| Provider "`{name}`" exited unexpectedly with signal `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供者「`{name}`」意外結束，訊號 `{name2}` |
+| Provider "`{name}`" exited unexpectedly with unknown status | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供者「`{name}`」意外結束，狀態不明 |
+| The provider failed to start the turn after its request timed out: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 要求逾時後，提供者未能開始回合：`{name}` |
+| The provider accepted a turn but did not start it within `{name}`s. The request may be stalled; stopping the thread interrupts it. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供者已接受回合，但未在 `{name}` 秒內開始。要求可能已停滯；停止對話會中斷它。 |
+| ACP agent "`{name}`" exited unexpectedly | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP 代理程式「`{name}`」意外結束 |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP 代理程式「`{name}`」意外結束（代碼 `{name2}`） |
+| ACP agent "`{name}`" exited unexpectedly: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP 代理程式「`{name}`」意外結束：`{name2}` |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`): `{name3}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP 代理程式「`{name}`」意外結束（代碼 `{name2}`）：`{name3}` |
+| Model "`{name}`" has no `{name2}` reasoning variant; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型「`{name}`」沒有 `{name2}` 推理變體；將以預設強度啟動。 |
+| Reasoning level "`{name}`" is not supported by this ACP agent's launch flag; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 此 ACP 代理程式的啟動旗標不支援推理層級「`{name}`」；將以預設強度啟動。 |
+| Cannot read `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 無法讀取 `{name}`.mcp.json：`{name2}` |
+| Ignored `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已忽略 `{name}`.mcp.json：`{name2}` |
+| Skipped MCP server "`{name}`" from `{name2}`: name is reserved by bb | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已略過 `{name2}` 中的 MCP 伺服器「`{name}`」：此名稱由 bb 保留 |
+| Skipped MCP server "`{name}`" from `{name2}`: unsupported configuration | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已略過 `{name2}` 中的 MCP 伺服器「`{name}`」：不支援的設定 |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise http MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已略過 `{name2}` 中的 MCP 伺服器「`{name}`」：代理程式未宣告支援 http MCP |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise sse MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已略過 `{name2}` 中的 MCP 伺服器「`{name}`」：代理程式未宣告支援 sse MCP |
+| Skipped MCP server "`{name}`" from `{name2}`: environment variable `{name3}` is not set | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已略過 `{name2}` 中的 MCP 伺服器「`{name}`」：未設定環境變數 `{name3}` |
+| The provider did not start the turn within `{name}` minutes, so bb stopped it. Send a message to try again. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供者未在 `{name}` 分鐘內開始回合，因此 bb 已將其停止。傳送一則訊息以重試。 |
+| The server is moving to `{name}`, so this turn was stopped. Continue with a new turn after the move. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 伺服器正在遷移到 `{name}`，因此本回合已停止。遷移後請在新的回合中繼續。 |
+| Model `{name}` is not available | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型 `{name}` 無法使用 |
+| The run ended without an answer (`{name}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 執行結束，沒有回答（`{name}`） |
+| The agent's storage failed and could not be reopened: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 代理程式的儲存空間發生錯誤，且無法重新開啟：`{name}` |
+| The host stopped while the model was answering, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型回答時主機已停止，第 `{name}` 次嘗試 |
+| The host stopped while the deferred answer was fetched, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 擷取延遲回答時主機已停止，第 `{name}` 次嘗試 |
+| The generation was interrupted once in its `{name}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 生成在 `{name}` 階段中斷了一次 |
+| The generation was interrupted `{name}` times in a row in its `{name2}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 生成在 `{name2}` 階段連續中斷了 `{name}` 次 |
+| Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型回應以停止原因 `{name}` 結束 |
+| Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code 結果失敗：`{name}` |
+| Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API 重試 `{name}`/`{name2}`，`{name3}` 毫秒後：`{name4}` |
 
 ## The sidebar's usage panel
 

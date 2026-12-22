@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Service | Служба | ToolsView (text) | `src/batch4.json` |
+| Service URL | Адрес сервиса |  | `src/pi-gateways.json` |
+| Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
+| Session grant | Разрешение на сессию | thread-detail (text) | `src/wave2-07.json` |
+| Session grant: Network access | Разрешение на сессию: доступ к сети |  | `core.json` |
+| Session Mode: Build | Режим сессии: Сборка |  | `core.json` |
+| Session Mode: build | Режим сессии: build |  | `src/wave5.json` |
+| Session Mode: Bypass Permissions | Режим сессии: Обход разрешений |  | `src/wave6.json` |
+| Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
+| Session Mode: Plan | Режим сессии: План |  | `core.json` |
+| Set a goal — keep working until the condition is met | Поставить цель — работать, пока условие не выполнено |  | `src/wave5.json` |
+| Set a subdirectory when the repository keeps marketplace.json outside its root. | Укажи подпапку, если marketplace.json лежит не в корне репозитория. | SettingsView (text) | `src/bb-0.50.json` |
+| Set due date | Задать срок | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Set how many warm worktrees a project keeps | Задать, сколько готовых рабочих деревьев держит проект | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 | Set priority | Задать приоритет | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.50-plugins.json` |
 | Set priority to… | Задать приоритет… | plugin tasks (label) | `src/bb-0.50-plugins.json` |
@@ -572,6 +585,7 @@
 | The bb account plugin is off. | Плагин bb account выключен. | plugin connect (lead) | `src/bb-0.50-plugins.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | Плагин bb account выключен. Включи его в разделе «Плагины» и попробуй снова. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | The bb apps | Приложения bb |  | `src/wave2-11.json` |
+| The bb server restarted before the thread started. Send a message to try again. | Сервер bb перезапустился до запуска треда. Отправь сообщение, чтобы попробовать снова. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | Браузер не может преобразовать изображение из буфера обмена | index (text) | `src/bb-0.50.json` |
 | The browser cannot encode the clipboard image | Браузер не может закодировать изображение из буфера обмена | index (text) | `src/bb-0.50.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузеру не удалось загрузить эту страницу. Попробуй перезагрузить её или открыть во внешнем браузере. | BrowserTabDeck (text) | `src/wave2-11.json` |
@@ -586,6 +600,7 @@
 | The composer is ready sooner: | Поле ввода готово раньше: |  | `src/wave5.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Вычислительный ресурс и его сохранённые снимки удаляются. Его окружения остаются историей только для чтения. | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere. | Плагин Connect отключён, поэтому удалённый доступ не работает. Включи его, затем вернись сюда, чтобы получить команду сопряжения, которая работает откуда угодно. |  | `src/wave2-11.json` |
+| The conversation has nothing to answer | В разговоре не на что ответить |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Не удалось прикрепить скопированное изображение | plugin composer (text) | `src/bb-0.50-plugins.json` |
 | The current Account Pooler account is temporarily rate limited. | Текущий аккаунт Account Pooler временно упёрся в лимит запросов. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | The definition changed or is no longer available. | Определение изменилось или больше недоступно. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -688,6 +703,7 @@
 | The update check did not complete. | Проверка обновлений не завершилась. | SettingsView (text) | `src/wave2-07.json` |
 | The update couldn’t be completed. | Не удалось завершить обновление. | ToolsView (text) | `src/wave2-11.json` |
 | The user overruled or accepted the latest finding. Advisor did not verify a fix. | Пользователь отклонил или принял последнее замечание. Advisor исправление не проверял. |  | `core.json` |
+| The work in progress could not be carried on. Send a message to continue. | Незавершённую работу не удалось продолжить. Отправь сообщение, чтобы возобновить. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | В рабочем дереве есть коммиты, которых нет ни в одной ветке | plugin storage-retention (unsavedCommits) | `src/bb-0.50-plugins.json` |
 | The worktree has uncommitted changes | В рабочем дереве есть незакоммиченные изменения | plugin storage-retention (uncommittedChanges) | `src/bb-0.50-plugins.json` |
 | The worktree is locked | Рабочее дерево заблокировано | plugin storage-retention (locked) | `src/bb-0.50-plugins.json` |
@@ -992,21 +1008,5 @@
 | Type to search files. | Введи текст для поиска файлов. | NewTabPage (text) | `src/wave2-11.json` |
 | Type to search mentions | Введи текст для поиска упоминаний | plugin composer (text) | `src/batch4.json` |
 | Type to search threads. | Введи текст для поиска тредов. |  | `src/wave2-11.json` |
-| Type your own answer… | Введи свой ответ… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/batch4.json` |
-| typeof window === "undefined" ? null : window.localStorage.getItem(storageKey), ); const \[state, setState\] = useState | *same as English* |  | `src/wave2-12.json` |
-| Ultra | Ультра | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/wave6.json` |
-| Ultrafast | *same as English* | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
-| Ultrafast mode | Режим Ultrafast |  | `src/bb-0.52-templates.json` |
-| Unable to check for updates. You can still download the latest APK. | Не удалось проверить обновления. Последний APK всё равно можно скачать. |  | `src/bb-0.50.json` |
-| Unable to read clipboard. Use your keyboard’s Paste action. | Не удалось прочитать буфер обмена. Используй вставку с клавиатуры. | ThreadTerminalView (text) | `src/bb-0.50.json` |
-| Unarchive | Из архива | index, thread-detail, thread-unarchive-button (label, text) | `core.json` |
-| Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
-| Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
-| Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |
-| Unarchiving... | Возврат из архива... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
-| Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
-| Unassigned | Не назначено | SettingsView (text) | `core.json` |
-| unassigned | назначение снято |  | `core.json` |
-| Unattributed | Без категории |  | `src/claude-code-context.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -1,11 +1,19 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 3 of 5
+# zh-TW review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included with BB; disable this plugin instead. | 隨 BB 提供；請改為停用此外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | 不相容 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | 靛藍 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | 資訊 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | 繼承自 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | 行內程式碼 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | 內嵌視覺化頁面 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | 內嵌視覺化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 檔案的內嵌視覺化會帶上其參照的圖片、樣式表、指令碼和媒體，因此透過 bb connect 使用 bb 時也能載入。檔案多或大的頁面需要更長時間才會顯示。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | inline-vis 程式碼區塊 |  | `src/bb-0.51-12.json` |
 | Input device | 輸入裝置 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
@@ -322,6 +330,7 @@
 | Machine name | 機器名稱 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 機器名稱或 ID（預設為伺服器或第一台線上機器） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 機器作業系統 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 機器保留正在中斷本回合。其結果不屬於成功完成。機器繼續執行後請在新的回合中繼續。 |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 正在移除機器 | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | 機器已移除 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | 機器設定已取消 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -674,6 +683,7 @@
 | No microphone was found | 找不到麥克風 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 沒有可用的麥克風。請連線麥克風或檢查麥克風存取權限。 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | 找不到麥克風 | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | 未設定模型 |  | `src/bb-0.52-notices.json` |
 | No models available | 沒有可用的模型 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 沒有符合搜尋條件的模型 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | 未啟用任何導覽外掛。 | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Pausing | 正在暫停 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Pay as you go | 依用量付費 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | PDF 預覽 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | PDF 檢視器 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | 每次執行的代理程式並行數 | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | 永久刪除冷儲存中的對話 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 封存後永久移除檔案，已封存的對話也包括在內。對話內容和上傳的附件會保留。已釘選的對話會被略過。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | 在封存中達到此時長後永久刪除。 | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | 權限被拒絕 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | 權限被拒絕： | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | 權限授予被中斷 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

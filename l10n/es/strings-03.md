@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | Heredado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | Código en línea | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | Página de visualización integrada | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | Visualizaciones integradas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Las visualizaciones integradas de archivos HTML llevan consigo las imágenes, hojas de estilo, scripts y medios a los que hacen referencia, para que se carguen al usar bb a través de bb connect. Una página con muchos archivos o archivos grandes tarda más en aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | Bloques de código inline-vis |  | `src/bb-0.51-12.json` |
+| Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | Insertar | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 | Inspect and change the sidebar thread list's layout preferences | Ver y cambiar las preferencias de diseño de la lista de hilos de la barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage an environment's GitHub pull request | Ver y gestionar la pull request de GitHub de un entorno | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -320,6 +328,7 @@
 | Machine name | Nombre de la máquina | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Nombre o ID de la máquina (por defecto, el servidor o la primera máquina en línea) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Sistema operativo de la máquina | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | La preservación de la máquina está interrumpiendo este turno. Su resultado no es una finalización correcta. Continúa con un turno nuevo cuando la máquina se reanude. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Eliminación de la máquina en curso | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | Máquina eliminada | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | Configuración de máquina cancelada | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -672,6 +681,7 @@
 | No microphone was found | No se encontró ningún micrófono | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | No hay micrófonos disponibles. Conecta un micrófono o revisa el acceso al micrófono. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | No se encontraron micrófonos | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | No hay ningún modelo configurado |  | `src/bb-0.52-notices.json` |
 | No models available | No hay modelos disponibles | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | Ningún modelo coincide con tu búsqueda | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | No hay ningún plugin de navegación activado. | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | PDF viewer | Visor de PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
 | Per-run agent concurrency | Concurrencia de agentes por ejecución | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Permanently delete a thread in cold storage | Elimina para siempre un hilo del almacenamiento en frío | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Elimina para siempre los archivos después de archivar, también en los hilos ya archivados. Las conversaciones y los adjuntos subidos se conservan. Los hilos fijados se omiten. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | Para siempre, tras este tiempo en el archivo. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | Permiso denegado | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | Permiso denegado: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | Concesión de permiso interrumpida | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | Concesión de permiso interrumpida: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | Permiso concedido | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | Permiso concedido para esta sesión |  | `core.json` |
-| Permission granted for this turn | Permiso concedido para este turno |  | `core.json` |
-| Permission granted: | Permiso concedido: | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

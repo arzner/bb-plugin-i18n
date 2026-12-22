@@ -1,11 +1,24 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 5 of 5
+# ko review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in, but this provider offers no models for that kind of sign-in | 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
+| Signed in. Remote access is starting… | 로그인했습니다. 원격 액세스를 시작하는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed in. Turning on bb connect… | 로그인했습니다. bb connect를 켜는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed-in devices | 로그인된 기기 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | 로그인하는 중… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | 로그아웃하는 중… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 이 bb를 getbb.app 계정에 로그인시키고 원격 액세스와 호스팅 서비스를 위한 서버 자격 증명을 보관합니다. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | 크기 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | 크기 프리셋 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | 스킬 | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | 스킬 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | 스킬 설치가 끝나지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
+| Skill name | 스킬 이름 | plugin skills (label) | `src/bb-0.51-06.json` |
 | Skill not found. | 스킬을 찾을 수 없습니다. | plugin skills (message) | `src/bb-0.51-06.json` |
 | Skill this plugin adds to your agents | 이 플러그인이 에이전트에 추가하는 스킬 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | 스킬 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
@@ -259,6 +272,7 @@
 | The author catalog is not available. | 작성자 카탈로그를 사용할 수 없습니다. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | bb account 플러그인이 꺼져 있습니다. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | bb account 플러그인이 꺼져 있습니다. ‘플러그인’에서 켠 다음 다시 시도하세요. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | 스레드가 시작되기 전에 bb 서버가 다시 시작되었습니다. 다시 시도하려면 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | 브라우저가 클립보드 이미지를 변환할 수 없습니다 | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | 브라우저가 클립보드 이미지를 인코딩할 수 없습니다 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 브라우저가 이 페이지를 불러오지 못했습니다. 다시 불러오거나 외부에서 열어 보세요. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -270,6 +284,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | 서버의 로그인 서비스에 등록한 OAuth 앱의 클라이언트 ID. bb가 직접 등록할 수 없는 서비스용입니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | 입력창을 불러올 수 없습니다. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | 컴퓨팅 리소스와 저장된 스냅샷이 삭제됩니다. 환경은 읽기 전용 기록으로 남습니다. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | 대화에 응답할 내용이 없음 |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | 복사한 이미지를 첨부할 수 없습니다 | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | 현재 Account Pooler 계정이 일시적으로 속도 제한되었습니다. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | 정의가 변경되었거나 더 이상 사용할 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -359,6 +374,7 @@
 | The unified diff, file list and shortstat for one environment and target. | 하나의 환경과 비교 대상에 대한 통합 diff, 파일 목록, shortstat입니다. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | 업데이트 확인이 끝나지 않았습니다. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | 업데이트를 완료할 수 없습니다. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | 진행 중이던 작업을 이어 가지 못했습니다. 계속하려면 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | 워크트리에 어떤 브랜치에도 없는 커밋이 있습니다 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | 워크트리에 커밋하지 않은 변경 사항이 있습니다 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
@@ -992,7 +1008,5 @@
 | ← Issues | ← 이슈 | plugin github (text) | `src/bb-0.51-11.json` |
 | → compare side by side | → 나란히 비교 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 수정 스레드 열림 | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → 첫 편집본 렌더링 중 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

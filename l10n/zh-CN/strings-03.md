@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to remove source. | 无法移除源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to rename | 重命名失败 |  | `core.json` |
+| Failed to rename section. | 无法重命名分区。 |  | `src/bb-0.51-02.json` |
+| Failed to rename terminal. | 无法重命名终端。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to rename thread. | 无法重命名对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to reorder pinned thread. | 调整置顶对话顺序失败。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-11.json` |
+| Failed to reorder pinned threads. | 无法重新排序置顶对话。 |  | `src/bb-0.51-02.json` |
 | Failed to reorder project. | 无法重新排序项目。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to reorder queued message | 无法重新排序排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to reorder queued message. | 无法调整排队消息的顺序。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
@@ -201,6 +208,7 @@
 | Folder worktrees | 文件夹工作树 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Folder worktrees: | 文件夹工作树： | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
 | Folders | 文件夹 | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-11.json` |
+| Folders missing on this machine | 此机器上缺少文件夹 |  | `src/bb-0.52-notices.json` |
 | Follow primary thread | 跟随主对话 |  | `src/bb-0.51-02.json` |
 | Follow-up started | 追问已开始 |  | `src/bb-0.51-02.json` |
 | Footer icons | 底部图标 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
@@ -868,6 +876,7 @@
 | Machine name | 机器名称 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-07.json` |
 | Machine name or id (defaults to the server, or first online machine) | 机器名称或 ID（默认为服务器或第一台在线机器） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 机器操作系统 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 机器保留正在中断本轮。其结果不属于成功完成。机器恢复后请在新的轮次中继续。 |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 正在移除机器 | plugin-frontend (removing, text) | `src/bb-0.51-08.json` |
 | Machine removed | 机器已移除 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-08.json` |
 | Machine setup cancelled | 机器设置已取消 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
@@ -1001,14 +1010,5 @@
 | Microphone | 麦克风 | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.51-07.json` |
 | Microphone devices unavailable | 麦克风设备不可用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone disconnected during recording. Choose another microphone. | 录音期间麦克风断开连接。请选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone disconnected. Switching to an available microphone… | 麦克风已断开，正在切换到可用的麦克风… | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone is already in use | 麦克风已被占用 |  | `src/bb-0.51-03.json` |
-| Microphone is not providing audio. Check your microphone or choose another. | 麦克风没有输出声音。请检查麦克风或选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone is unavailable or already in use | 麦克风不可用或已被占用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone permission denied | 麦克风权限被拒绝 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Minor | 轻微 |  | `src/bb-0.51-03.json` |
-| Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
-| Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

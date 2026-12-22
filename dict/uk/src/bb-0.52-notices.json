@@ -13,7 +13,7 @@
  },
  {
   "en": "Thread start was interrupted",
-  "uk": "Запуск треда перервано"
+  "uk": "Запуск треду перервано"
  },
  {
   "en": "Thread interrupted because bb restarted",
@@ -98,5 +98,69 @@
  {
   "en": "unknown error",
   "uk": "невідома помилка"
+ },
+ {
+  "en": "Provider environment resolved",
+  "uk": "Середовище провайдера визначено"
+ },
+ {
+  "en": "Folders missing on this machine",
+  "uk": "Теки не знайдено на цій машині"
+ },
+ {
+  "en": "Environment directory update completed",
+  "uk": "Оновлення каталогу середовища завершено"
+ },
+ {
+  "en": "Please retry the thread to continue.",
+  "uk": "Повтори тред, щоб продовжити."
+ },
+ {
+  "en": "bb will resume the thread shortly.",
+  "uk": "bb незабаром відновить тред."
+ },
+ {
+  "en": "Provider stopped sending progress while the thread was running",
+  "uk": "Провайдер перестав повідомляти про перебіг виконання, поки тред працював"
+ },
+ {
+  "en": "The work in progress could not be carried on. Send a message to continue.",
+  "uk": "Незавершену роботу не вдалося продовжити. Надішли повідомлення, щоб відновити."
+ },
+ {
+  "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
+  "uk": "bb втратив відповідь на запуск треду, а машина його не виконує. Надішли повідомлення, щоб спробувати знову."
+ },
+ {
+  "en": "The bb server restarted before the thread started. Send a message to try again.",
+  "uk": "Сервер bb перезапустився до запуску треду. Надішли повідомлення, щоб спробувати знову."
+ },
+ {
+  "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
+  "uk": "Збереження машини перериває цей хід. Його результат не вважається успішним. Продовж у новому ході, коли машина відновить роботу."
+ },
+ {
+  "en": "Claude Code failed during execution.",
+  "uk": "Claude Code завершився з помилкою під час виконання."
+ },
+ {
+  "en": "Claude Code exceeded the configured budget.",
+  "uk": "Claude Code перевищив заданий бюджет."
+ },
+ {
+  "en": "Claude Code exhausted structured output retries.",
+  "uk": "Claude Code вичерпав спроби отримати структурований вивід."
+ },
+ {
+  "en": "Claude Code reached the maximum number of turns.",
+  "uk": "Claude Code досяг максимальної кількості ходів."
+ },
+ {
+  "en": "No model is configured",
+  "uk": "Модель не налаштовано"
+ },
+ {
+  "en": "The conversation has nothing to answer",
+  "uk": "У розмові немає на що відповідати"
  }
 ]

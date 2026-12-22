@@ -1,11 +1,21 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 4 of 5
+# ko review sheet: page 4 of 6
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| PDF viewer | PDF 뷰어 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
+| Per-run agent concurrency | 실행당 에이전트 동시 실행 수 | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Permanently delete a thread in cold storage | 콜드 스토리지의 스레드를 영구 삭제 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 보관 후 파일을 영구적으로 제거하며, 이미 보관된 스레드도 포함됩니다. 대화와 업로드한 첨부 파일은 유지됩니다. 고정된 스레드는 건너뜁니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | 보관된 지 이 기간이 지나면 영구적으로. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | 권한 거부됨 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | 권한 거부됨: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | 권한 부여 중단됨 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
 | Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
 | Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -50,6 +60,7 @@
 | Plan usage | 요금제 사용량 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | 작업을 계획, 추적, 라우팅, 예약하거나 자동화합니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | 여는 계획, 목업, 파일이 여기에 표시됩니다. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | 계속하려면 스레드를 다시 시도하세요. |  | `src/bb-0.52-notices.json` |
 | Please try again | 다시 시도하세요 | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | 다시 시도하세요. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | 링크를 다시 열어 보세요. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -195,6 +206,7 @@
 | Provider CLI install did not finish | 공급자 CLI 설치가 끝나지 않았습니다 | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | 공급자 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | 공급자 연결 실패 |  | `src/bb-0.52-04.json` |
+| Provider environment resolved | 공급자 환경 확인됨 |  | `src/bb-0.52-notices.json` |
 | Provider error | 공급자 오류 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | 시도 횟수가 너무 많아 공급자 처리 실패 |  | `src/bb-0.52-04.json` |
 | Provider icons | 공급자 아이콘 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -209,6 +221,7 @@
 | Provider retry | 공급자 재시도 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | 공급자 샌드박스 오류 |  | `src/bb-0.52-04.json` |
 | Provider session was replaced; provider-side context was lost. | 공급자 세션이 대체되어 공급자 측 컨텍스트가 손실되었습니다. |  | `src/bb-0.52-04.json` |
+| Provider stopped sending progress while the thread was running | 스레드가 실행되는 동안 공급자가 진행 상황 전송을 멈춤 |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | 공급자 스트림 연결 끊김 |  | `src/bb-0.52-04.json` |
 | Provider turn stopped responding | 공급자 턴이 응답하지 않음 |  | `src/bb-0.52-04.json` |
 | Provider unavailable | 공급자를 사용할 수 없음 | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -993,18 +1006,5 @@
 | Signed in with an API key, but this provider offers no models for that kind of sign-in | API 키로 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | 로그인됨 · 도구에 추가 액세스 필요 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | 로그인됨 · 자동 갱신 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | 로그인했습니다. 원격 액세스를 시작하는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed in. Turning on bb connect… | 로그인했습니다. bb connect를 켜는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed-in devices | 로그인된 기기 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | 로그인하는 중… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | 로그아웃하는 중… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 이 bb를 getbb.app 계정에 로그인시키고 원격 액세스와 호스팅 서비스를 위한 서버 자격 증명을 보관합니다. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | 크기 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | 크기 프리셋 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | 스킬 | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | 스킬 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | 스킬 설치가 끝나지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
-| Skill name | 스킬 이름 | plugin skills (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

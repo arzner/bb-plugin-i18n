@@ -48,7 +48,7 @@ export const PLUGIN_OVERVIEW_SELECTOR = "[data-plugin-overview]";
  * of the message in it is translated all the same (`queuedArea` of
  * queued-status.ts, with `PROTECTED_BESIDES_QUEUED_ROW`, #352).
  */
-const PROTECTED_AREAS = [
+const PROTECTED_AREAS: readonly string[] = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
@@ -805,6 +805,38 @@ export const NOTICE_ROW_ID = /:(?:op:(?:warning|deprecation)|error):\d+$/;
 
 /** The id's end of an error's or a reconnect's row among them (`NOTICE_ROW_ID`). */
 export const ERROR_ROW_ID = /:error:\d+$/;
+
+/**
+ * A timeline row's id (nearest) of a diagnostic event's row (#385, bb 0.52
+ * server `parseOperationMessage`, shown only with Settings' "Show
+ * diagnostic events"; no icon, `hW`): `<thread>:op:provider-unhandled:<seq>`
+ * ("Unhandled <provider> event", the provider's display name or id) and
+ * `<thread>:op:provider-environment:<seq>` ("Provider environment
+ * resolved"); the detail is the provider's raw event or its environment.
+ */
+export const DIAGNOSTIC_ROW_ID = /:op:provider-(?:unhandled|environment):\d+$/;
+
+/**
+ * A timeline row's id (nearest) of a generic operation's row (#385, bb
+ * 0.52 server `parseOperationMessage`, `operationKindForMessage`
+ * "generic", no icon): `<thread>:op:operation:<seq>` (`system/operation`,
+ * `threadOperationTitle`: "Folders missing on this machine", "Context
+ * cleared", "Ownership change completed", "Operation interrupted", or
+ * "<Operation> <status>" built from an operation's raw name and status,
+ * "Environment directory update completed") and
+ * `<thread>:op:provider-turn-watchdog:<seq>` ("Provider turn stopped
+ * responding"). A parent change's row has the first id too, with an icon
+ * and three pieces.
+ */
+export const OPERATION_ROW_ID = /:op:(?:operation|provider-turn-watchdog):\d+$/;
+
+/**
+ * The detail of a system row in the row's body (bb 0.52 thread-detail
+ * `QU`, in the card `aV`): a `pre`, the detail whole as one text. Protected
+ * like any `pre`, but in an error's row (`ERROR_ROW_ID`), where it is read
+ * as the row's title is (#385, translator.ts `errorDetail`).
+ */
+export const ROW_DETAIL_SELECTOR = 'pre[class~="whitespace-pre-wrap"][class~="font-mono"]';
 
 /**
  * bb's status in a row of a thread's timeline (bb 0.52 thread-detail `yL`,
@@ -2102,7 +2134,7 @@ export const EDITOR_INSIDE_SELECTOR = ".ProseMirror *,.tiptap *";
  * plugin is installed for ("Search threads", "Reply…"). Only places where an
  * attribute value may be user data are listed here.
  */
-export const ATTRIBUTE_PROTECTED_SELECTOR = [
+const ATTRIBUTE_PROTECTED_AREAS: readonly string[] = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
@@ -2121,7 +2153,17 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
   "script",
   "noscript",
   "template",
-].join(",");
+];
+export const ATTRIBUTE_PROTECTED_SELECTOR = ATTRIBUTE_PROTECTED_AREAS.join(",");
+
+/**
+ * What protects an element besides its being a `pre` (`PROTECTED_SELECTOR`,
+ * `ATTRIBUTE_PROTECTED_SELECTOR` without "pre"): an error's body, a `pre`
+ * read as the one exception (#385, translator.ts `errorDetail`), stays
+ * protected where it carries another mark itself (`data-bb-i18n-skip`,
+ * `contenteditable`).
+ */
+export const PROTECTED_BESIDES_PRE = [...new Set([...PROTECTED_AREAS, ...ATTRIBUTE_PROTECTED_AREAS])].filter((area) => area !== "pre").join(",");
 
 /**
  * Values of the HTML `translate` attribute

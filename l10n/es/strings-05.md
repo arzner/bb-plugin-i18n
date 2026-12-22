@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Size | Tamaño | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | Preajuste de tamaño | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | Habilidad | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | Habilidad de creación de habilidades | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | La instalación de la habilidad no terminó | index (text) | `src/bb-0.51-06.json` |
+| Skill name | Nombre de la habilidad | plugin skills (label) | `src/bb-0.51-06.json` |
+| Skill not found. | Habilidad no encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | Habilidad que este plugin añade a tus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | Omitir | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | Omitir adjuntos y abrir tarea | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | Omitir esta versión | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | Omitido | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | Omitida hasta una versión más reciente | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Hace una instantánea y detiene un sandbox inactivo tras este tiempo. Usa 0 para mantenerlo en marcha hasta el límite de 24 horas de Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
 | Snapshotting the filesystem… | Creando una instantánea del sistema de archivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
@@ -252,6 +265,7 @@
 | The author catalog is not available. | El catálogo de autores no está disponible. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | El plugin bb account está desactivado. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | El plugin bb account está desactivado. Actívalo en Plugins e inténtalo de nuevo. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | El servidor de bb se reinició antes de que empezara el hilo. Envía un mensaje para volver a intentarlo. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | El navegador no puede convertir la imagen del portapapeles | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | El navegador no puede codificar la imagen del portapapeles | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | El navegador no pudo cargar esta página. Prueba a recargarla o a abrirla externamente. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -263,6 +277,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | El ID de cliente de una app OAuth que registraste en el servicio de inicio de sesión del servidor, para servicios que no permiten que bb se registre solo | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | No se pudo cargar el cuadro de mensaje. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Se eliminan los recursos de cómputo y sus instantáneas guardadas. Sus entornos quedan como historial de solo lectura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | La conversación no tiene nada que responder |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | No se pudo adjuntar la imagen copiada | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | La cuenta actual de Account Pooler tiene temporalmente limitadas las solicitudes. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | La definición cambió o ya no está disponible. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -351,6 +366,7 @@
 | The unified diff, file list and shortstat for one environment and target. | El diff unificado, la lista de archivos y el shortstat de un entorno y destino. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | La búsqueda de actualizaciones no terminó. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | No se pudo completar la actualización. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | No se pudo retomar el trabajo en curso. Envía un mensaje para continuar. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | El worktree tiene commits que no están en ninguna rama | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | El worktree tiene cambios sin commit | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |

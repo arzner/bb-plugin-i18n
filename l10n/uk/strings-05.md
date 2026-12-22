@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Виконує вхід цього bb у твій обліковий запис getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | Розмір | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | Пресет розміру | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | Навичка | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | Навичка створення навичок | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | Встановлення навички не завершилося | index (text) | `src/bb-0.51-06.json` |
+| Skill name | Назва навички | plugin skills (label) | `src/bb-0.51-06.json` |
+| Skill not found. | Навичку не знайдено. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | Навичка, яку цей плагін додає твоїм агентам | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | Навички | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | Пропустити | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | Пропустити вкладення й відкрити завдання | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | Пропустити цю версію | SettingsView (label) | `src/bb-0.51-06.json` |
 | Skipped | Пропущено | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | Пропущено до новішої версії | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Робити знімок і зупиняти пісочницю, що простоює, через цей час. 0 — тримати її запущеною до 24-годинного ліміту пісочниць Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
@@ -253,6 +266,7 @@
 | The author catalog is not available. | Каталог автора недоступний. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | Плагін bb account вимкнено. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | Плагін bb account вимкнено. Увімкни його в розділі «Плагіни» й спробуй ще раз. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | Сервер bb перезапустився до запуску треду. Надішли повідомлення, щоб спробувати знову. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | Браузер не може перетворити зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | Браузер не може закодувати зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузер не зміг завантажити цю сторінку. Спробуй перезавантажити її або відкрити в зовнішній програмі. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -264,6 +278,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | ID клієнта OAuth-застосунку, який ти зареєстрував у службі входу сервера, — для служб, які не дають bb зареєструватися самому | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | Не вдалося завантажити поле введення. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Обчислювальний ресурс і його збережені знімки видаляються. Його середовища лишаються як історія лише для читання. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | У розмові немає на що відповідати |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Не вдалося вкласти скопійоване зображення | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | Поточний обліковий запис Account Pooler тимчасово обмежено лімітом запитів. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | Визначення змінилося або більше недоступне. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -352,6 +367,7 @@
 | The unified diff, file list and shortstat for one environment and target. | Уніфікований диф, список файлів і shortstat для одного середовища й цілі. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | Перевірка оновлень не завершилася. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | Не вдалося завершити оновлення. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | Незавершену роботу не вдалося продовжити. Надішли повідомлення, щоб відновити. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | Робоче дерево має коміти, що не належать жодній гілці | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | У робочому дереві є незакомічені зміни | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
@@ -506,7 +522,7 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | Не вдалося відкотити тред |  | `src/bb-0.52-05.json` |
-| Thread start was interrupted | Запуск треда перервано |  | `src/bb-0.52-notices.json` |
+| Thread start was interrupted | Запуск треду перервано |  | `src/bb-0.52-notices.json` |
 | Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Тред зупиняється | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Сховище треду | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |

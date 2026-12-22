@@ -1,11 +1,21 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 4 of 5
+# zh-TW review sheet: page 4 of 6
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| PDF viewer | PDF 檢視器 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
+| Per-run agent concurrency | 每次執行的代理程式並行數 | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Permanently delete a thread in cold storage | 永久刪除冷儲存中的對話 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 封存後永久移除檔案，已封存的對話也包括在內。對話內容和上傳的附件會保留。已釘選的對話會被略過。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | 在封存中達到此時長後永久刪除。 | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | 權限被拒絕 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | 權限被拒絕： | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | 權限授予被中斷 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
 | Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
 | Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -50,6 +60,7 @@
 | Plan usage | 方案用量 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | 規劃、追蹤、分派、排程或自動化工作。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | 你開啟的計畫、原型和檔案將顯示在這裡。 | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | 請重試對話以繼續。 |  | `src/bb-0.52-notices.json` |
 | Please try again | 請重試 | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | 請重試。 | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | 請再次嘗試開啟連結。 | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -195,6 +206,7 @@
 | Provider CLI install did not finish | 提供者 CLI 安裝未完成 | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | 提供者 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | 提供者連線失敗 |  | `src/bb-0.52-05.json` |
+| Provider environment resolved | 已解析提供者環境 |  | `src/bb-0.52-notices.json` |
 | Provider error | 提供者錯誤 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | 提供者嘗試次數過多後失敗 |  | `src/bb-0.52-05.json` |
 | Provider icons | 提供者圖示 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -209,6 +221,7 @@
 | Provider retry | 提供者重試 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | 提供者沙箱錯誤 |  | `src/bb-0.52-05.json` |
 | Provider session was replaced; provider-side context was lost. | 提供者工作階段已被取代；提供者端的上下文已遺失。 |  | `src/bb-0.52-05.json` |
+| Provider stopped sending progress while the thread was running | 對話執行期間提供者停止傳送進度 |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | 提供者串流已中斷連線 |  | `src/bb-0.52-05.json` |
 | Provider turn stopped responding | 提供者回合停止回應 |  | `src/bb-0.52-05.json` |
 | Provider unavailable | 提供者無法使用 | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -993,18 +1006,5 @@
 | Signed in with an API key, but this provider offers no models for that kind of sign-in | 已透過 API 金鑰登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | 已登入 · 某個工具需要更多權限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | 已登入 · 自動續期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | 已登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | 已登入，正在啟動遠端存取… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed in. Turning on bb connect… | 已登入，正在開啟 bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed-in devices | 已登入的裝置 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | 正在登入… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | 正在登出… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 將此 bb 登入到你的 getbb.app 帳號，並保管其用於遠端存取和託管服務的伺服器認證資料。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | 規格預設組合 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | 技能建立器技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | 技能安裝未完成 | index (text) | `src/bb-0.51-06.json` |
-| Skill name | 技能名稱 | plugin skills (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

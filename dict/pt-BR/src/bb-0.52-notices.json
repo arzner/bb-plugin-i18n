@@ -98,5 +98,69 @@
  {
   "en": "unknown error",
   "pt-BR": "erro desconhecido"
+ },
+ {
+  "en": "Provider environment resolved",
+  "pt-BR": "Ambiente do provedor resolvido"
+ },
+ {
+  "en": "Folders missing on this machine",
+  "pt-BR": "Pastas ausentes nesta máquina"
+ },
+ {
+  "en": "Environment directory update completed",
+  "pt-BR": "Atualização do diretório do ambiente concluída"
+ },
+ {
+  "en": "Please retry the thread to continue.",
+  "pt-BR": "Tente a conversa de novo para continuar."
+ },
+ {
+  "en": "bb will resume the thread shortly.",
+  "pt-BR": "O bb vai retomar a conversa em instantes."
+ },
+ {
+  "en": "Provider stopped sending progress while the thread was running",
+  "pt-BR": "O provedor parou de enviar progresso enquanto a conversa estava em execução"
+ },
+ {
+  "en": "The work in progress could not be carried on. Send a message to continue.",
+  "pt-BR": "Não foi possível dar continuidade ao trabalho em andamento. Envie uma mensagem para continuar."
+ },
+ {
+  "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
+  "pt-BR": "O bb perdeu a resposta ao início da conversa e a máquina não a está executando. Envie uma mensagem para tentar de novo."
+ },
+ {
+  "en": "The bb server restarted before the thread started. Send a message to try again.",
+  "pt-BR": "O servidor do bb reiniciou antes de a conversa começar. Envie uma mensagem para tentar de novo."
+ },
+ {
+  "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
+  "pt-BR": "A preservação da máquina está interrompendo este turno. O resultado não é uma conclusão bem-sucedida. Continue com um novo turno quando a máquina for retomada."
+ },
+ {
+  "en": "Claude Code failed during execution.",
+  "pt-BR": "O Claude Code falhou durante a execução."
+ },
+ {
+  "en": "Claude Code exceeded the configured budget.",
+  "pt-BR": "O Claude Code excedeu o orçamento configurado."
+ },
+ {
+  "en": "Claude Code exhausted structured output retries.",
+  "pt-BR": "O Claude Code esgotou as tentativas de saída estruturada."
+ },
+ {
+  "en": "Claude Code reached the maximum number of turns.",
+  "pt-BR": "O Claude Code atingiu o número máximo de turnos."
+ },
+ {
+  "en": "No model is configured",
+  "pt-BR": "Nenhum modelo configurado"
+ },
+ {
+  "en": "The conversation has nothing to answer",
+  "pt-BR": "A conversa não tem nada a responder"
  }
 ]

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Indigo | Індиго | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | Інфо | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | Успадковано від | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | Вбудований код | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | Сторінка вбудованої візуалізації | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | Вбудовані візуалізації | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Вбудовані візуалізації HTML-файлів несуть із собою зображення, стилі, скрипти й медіа, на які посилаються, тож вони завантажуються, коли ти користуєшся bb через bb connect. Сторінка з багатьма або великими файлами з’являється довше. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | Блоки коду inline-vis |  | `src/bb-0.51-12.json` |
 | Input device | Пристрій введення | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | Вставити | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 | Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -321,6 +329,7 @@
 | Machine name | Назва машини | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Назва або ID машини (типово сервер або перша машина в мережі) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Операційна система машини | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Збереження машини перериває цей хід. Його результат не вважається успішним. Продовж у новому ході, коли машина відновить роботу. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Машина видаляється | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | Машину видалено | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | Налаштування машини скасовано | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -673,6 +682,7 @@
 | No microphone was found | Мікрофон не знайдено | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | Немає доступних мікрофонів. Під’єднай мікрофон або перевір доступ до мікрофона. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | Мікрофонів не знайдено | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | Модель не налаштовано |  | `src/bb-0.52-notices.json` |
 | No models available | Немає доступних моделей | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | Моделей за запитом не знайдено | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | Не ввімкнено жодного плагіна навігації. | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | PDF preview | Перегляд PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | Переглядач PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
 | Per-run agent concurrency | Паралельність агентів на запуск | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | Остаточно видалити тред із холодного сховища | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Остаточно видаляти файли після архівування, зокрема для вже архівованих тредів. Розмови й вивантажені вкладення зберігаються. Закріплені треди пропускаються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | Остаточно, після такого часу в архіві. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | Доступ заборонено | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | Доступ заборонено: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | Надання доступу перервано | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | Надання доступу перервано: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
-| Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

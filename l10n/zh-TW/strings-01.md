@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 1 of 5
+# zh-TW review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -444,6 +444,7 @@
 | BB is retrying the cleanup | BB 正在重試清理 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | 權杖由 bb 保管；代理程式永遠看不到它。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb 繼續執行之前的版本。 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb 遺失了對話啟動的回應，且機器未在執行該對話。傳送一則訊息以重試。 |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | bb MCP 連線 | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | bb 通知運作正常 | plugin push-notifications (title) | `src/bb-0.51-11.json` |
 | BB Official | *kept in English on purpose* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.51-01.json` |
@@ -454,6 +455,7 @@
 | BB request timed out after 1 second. | bb 請求在 1 秒後逾時。 |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb 已儲存配對，但 getbb.app 尚未傳回你的帳號。bb 會繼續重試。 | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | bb 更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
+| bb will resume the thread shortly. | bb 即將繼續對話。 |  | `src/bb-0.52-notices.json` |
 | BB worktrees | BB 工作樹 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | BB 工作樹是 BB 追蹤的受管工作副本。其他工作樹是在 BB 之外新增到同一存放庫的，例如代理程式執行 git worktree add 新增的。在此有來源的專案即使沒有工作樹也會列出。這些計數與對話檔案分開統計。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | bb · project | bb · 專案 | plugin skills (bb-project) | `src/bb-0.51-07.json` |
@@ -700,11 +702,15 @@
 | Claude Code 1M context setting changed | Claude Code 1M 上下文設定已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code 無法讀取此帳號的方案用量。 | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code 無法讀取此帳號的方案用量，顯示上次更新的資料。 |  | `core.json` |
+| Claude Code exceeded the configured budget. | Claude Code 超出了設定的預算。 |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code 已用盡結構化輸出的重試次數。 |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | Claude Code 在執行期間失敗。 |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code 使用 API 金鑰、雲端提供者或 \`claude setup-token\` 權杖登入，無法讀取方案用量。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code 使用 API 金鑰、雲端提供者或 \`claude setup-token\` 權杖登入，無法讀取方案用量，顯示上次更新的資料。 |  | `core.json` |
 | Claude Code memory | Claude Code 記憶 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Claude Code 權限已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Claude Code 提供者 | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
+| Claude Code reached the maximum number of turns. | Claude Code 已達到回合數上限。 |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Claude Code 沙箱 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code sandbox turned off | Claude Code 沙箱已關閉 | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Claude Code 子代理程式設定已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
@@ -1007,11 +1013,5 @@
 | Could not make a pairing code. | 無法產生配對碼。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | 無法開啟外掛指南 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not open this file | 無法開啟此檔案 | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
-| Could not open this link. Try again or decline the request. | 無法開啟此連結。請重試或拒絕該請求。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Could not reach the server. Check that it is running and try again. | 無法連線到伺服器。請確認伺服器正在執行，然後重試。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
-| Could not reach this bb. Try again. | 無法連線到此 bb。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | 無法讀取圖片 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | 無法讀取資料夾的分支 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | 重新整理失敗： | plugin workflows (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

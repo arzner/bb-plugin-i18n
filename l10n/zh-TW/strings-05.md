@@ -1,11 +1,24 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 5 of 5
+# zh-TW review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in, but this provider offers no models for that kind of sign-in | 已登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in. Remote access is starting… | 已登入，正在啟動遠端存取… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed in. Turning on bb connect… | 已登入，正在開啟 bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed-in devices | 已登入的裝置 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | 正在登入… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | 正在登出… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 將此 bb 登入到你的 getbb.app 帳號，並保管其用於遠端存取和託管服務的伺服器認證資料。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | 規格預設組合 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | 技能建立器技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | 技能安裝未完成 | index (text) | `src/bb-0.51-06.json` |
+| Skill name | 技能名稱 | plugin skills (label) | `src/bb-0.51-06.json` |
 | Skill not found. | 找不到技能。 | plugin skills (message) | `src/bb-0.51-06.json` |
 | Skill this plugin adds to your agents | 此外掛為你的代理程式新增的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
@@ -259,6 +272,7 @@
 | The author catalog is not available. | 作者目錄無法使用。 | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | bb account 外掛已關閉。 | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | bb account 外掛已關閉。請在「外掛」中開啟它，然後重試。 | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | bb 伺服器在對話啟動前重新啟動。傳送一則訊息以重試。 |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | 瀏覽器無法轉換剪貼簿中的圖片 | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | 瀏覽器無法編碼剪貼簿中的圖片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 瀏覽器無法載入此頁面。請嘗試重新載入或在外部開啟。 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -270,6 +284,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | 你在伺服器登入服務中註冊的 OAuth 應用程式的用戶端 ID，適用於不允許 bb 自行註冊的服務 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | 無法載入輸入框。 | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | 計算資源及其儲存的快照將被刪除。其環境會作為唯讀歷史記錄保留。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | 對話沒有需要回答的內容 |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | 無法附加複製的圖片 | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | 目前的 Account Pooler 帳號暫時受到速率限制。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | 定義已變更或無法再使用。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -359,6 +374,7 @@
 | The unified diff, file list and shortstat for one environment and target. | 一個環境和目標的統一差異、檔案清單和 shortstat。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | 更新檢查未完成。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | 更新無法完成。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | 無法繼續進行中的工作。傳送一則訊息以繼續。 |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | 此工作樹有不在任何分支上的提交 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | 此工作樹有未提交的變更 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
@@ -992,7 +1008,5 @@
 | ← Issues | ← Issue | plugin github (text) | `src/bb-0.51-11.json` |
 | → compare side by side | → 並排比較 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 已開啟修正對話 | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → 正在渲染初剪 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

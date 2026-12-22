@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ownership change completed | 所有者の変更が完了しました |  | `src/bb-0.52-04.json` |
+| Ownership change failed | 所有者の変更に失敗しました |  | `src/bb-0.52-04.json` |
+| Page | ページ | plugin automations (text) | `src/bb-0.52-03.json` |
+| Page blocked | ページがブロックされました | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
+| Page unavailable | ページを利用できません | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
+| Pair | ペアリング | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-08.json` |
+| Pair your phone | スマートフォンをペアリング | plugin connect (text) | `src/bb-0.52-03.json` |
+| Pairing code | ペアリングコード | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-08.json` |
+| Palette | パレット | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-04.json` |
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | パレットは、差分やファイルプレビューのシンタックスカラーを含む bb の配色を変更します。組み込みのパレットを選ぶか、プロンプトから作成できます。 | SettingsView, plugin theme-preview (text) | `src/bb-0.51-04.json` |
 | Pane arrangement | ペインの配置 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Pane IDs must be unique | ペインの ID は重複できません | index (message) | `src/bb-0.51-04.json` |
 | Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
@@ -84,6 +94,7 @@
 | Plan usage | プランの使用量 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
 | Plan, track, route, schedule, or automate work. | 作業を計画・追跡・振り分け・スケジュール・自動化します。 | index, marketplace (description) | `src/bb-0.51-04.json` |
 | Plans, mockups, and files you open will show up here. | 開いたプラン、モックアップ、ファイルがここに表示されます。 | NewTabPage (text) | `src/bb-0.51-04.json` |
+| Please retry the thread to continue. | 続けるにはスレッドを再試行してください。 |  | `src/bb-0.52-notices.json` |
 | Please try again | もう一度お試しください | index (description) | `src/bb-0.51-04.json` |
 | Please try again. | もう一度お試しください。 | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | Please try opening the link again. | リンクをもう一度開いてみてください。 | thread-detail (description) | `src/bb-0.51-04.json` |
@@ -229,6 +240,7 @@
 | Provider CLI install did not finish | プロバイダー CLI のインストールが完了しませんでした | index, root-compose (text) | `src/bb-0.51-04.json` |
 | Provider CLIs | プロバイダー CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Provider connection failed | プロバイダーに接続できませんでした |  | `src/bb-0.52-04.json` |
+| Provider environment resolved | プロバイダーの環境を解決しました |  | `src/bb-0.52-notices.json` |
 | Provider error | プロバイダーのエラー | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-10.json` |
 | Provider failed after too many attempts | 試行回数が多すぎるため、プロバイダーの処理が失敗しました |  | `src/bb-0.52-04.json` |
 | Provider icons | プロバイダーのアイコン | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -243,6 +255,7 @@
 | Provider retry | プロバイダーの再試行 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Provider sandbox error | プロバイダーのサンドボックスエラー |  | `src/bb-0.52-04.json` |
 | Provider session was replaced; provider-side context was lost. | プロバイダーのセッションが置き換えられたため、プロバイダー側のコンテキストは失われました。 |  | `src/bb-0.52-04.json` |
+| Provider stopped sending progress while the thread was running | スレッドの実行中にプロバイダーが進捗の送信を停止しました |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | プロバイダーのストリームが切断されました |  | `src/bb-0.52-04.json` |
 | Provider turn stopped responding | プロバイダーのターンが応答しなくなりました |  | `src/bb-0.52-04.json` |
 | Provider unavailable | プロバイダーを利用できません | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
@@ -994,18 +1007,5 @@
 | Show system notifications while bb is open in a browser. Each browser needs notification permission. | ブラウザーで bb を開いている間、システム通知を表示します。ブラウザーごとに通知の許可が必要です。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
 | Show system notifications while the bb desktop app is running. | bb のデスクトップアプリの実行中に、システム通知を表示します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
 | Show terminal | ターミナルを表示 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
-| Show the next question without submitting. | 送信せずに次の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show the previous question on a card with several questions. | 複数の質問があるカードで前の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | 入力欄の上に、プルリクエストのステータス、「準備完了にする」、マージを表示します。 | plugin github-pr-status (description) | `src/bb-0.51-10.json` |
-| Show thread info panel | スレッド情報パネルを表示 |  | `core.json` |
-| Show value | 値を表示 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| Show whether Keep Awake is enabled and which hosts it uses | 「スリープ防止」が有効かどうかと、使用するホストを表示します | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show whether Tailscale Serve reaches this bb, and its address | Tailscale Serve がこの bb に届いているかと、そのアドレスを表示 | plugin tailscale (summary) | `src/bb-0.51-10.json` |
-| Show who can use a connection, or switch it on or off for one project or thread | 接続を使えるユーザーを表示するか、特定のプロジェクトまたはスレッドでオン/オフを切り替える | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Showing variables for | 表示中の変数： | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | プラグインを選ぶまで、メッセージ内にディレクティブのテキストとプラグインの選択肢を表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
-| Shows information above the thread composer. | スレッドの入力欄の上に情報を表示します。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Shows the directive's source text. | ディレクティブのソーステキストを表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
-| Side chat | サイドチャット | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

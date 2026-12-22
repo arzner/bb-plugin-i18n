@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show unhandled provider events | Unbehandelte Anbieter-Ereignisse anzeigen |  | `src/bb-0.50-13.json` |
+| Show value | Wert anzeigen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| Show whether Keep Awake is enabled and which hosts it uses | Anzeigen, ob „Wach halten“ aktiviert ist und welche Hosts es verwendet | plugin keep-awake (summary) | `src/plugin-names.json` |
+| Show whether Tailscale Serve reaches this bb, and its address | Anzeigen, ob Tailscale Serve dieses bb erreicht, und seine Adresse | plugin tailscale (summary) | `src/bb-0.51.json` |
+| Show which loaded skills are unused and costing context | Anzeigen, welche geladenen Skills ungenutzt sind und Kontext kosten |  | `src/bb-0.50-13.json` |
+| Show who can use a connection, or switch it on or off for one project or thread | Zeigen, wer eine Verbindung nutzen kann, oder sie für ein Projekt oder einen Thread an- oder ausschalten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Showing cached catalog results because the latest search failed. | Zeige zwischengespeicherte Katalogergebnisse, weil die letzte Suche fehlgeschlagen ist. |  | `src/bb-0.50-13.json` |
+| Showing variables for | Variablen werden angezeigt für | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Zeigt in der Nachricht eine Plugin-Auswahl mit dem Text der Direktive, bis du ein Plugin wählst. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
+| Shows information above the thread composer. | Zeigt Informationen über dem Eingabefeld des Threads. | ToolsView (text) | `src/bb-0.50-26.json` |
+| Shows the directive's source text. | Zeigt den Quelltext der Direktive. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
+| Side chat | Nebenchat | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
+| Side chat and plugin thread chats match the main thread view: interactions, editing and forking messages, context usage, and the cards above the composer. | Nebenchat und Plugin-Thread-Chats entsprechen der Ansicht des Haupt-Threads: Interaktionen, Bearbeiten und Forken von Nachrichten, Kontextnutzung und die Karten über dem Eingabefeld. |  | `src/bb-0.50-13.json` |
 | Side chat of | Nebenchat von |  | `src/bb-0.50-13.json` |
 | Side chat of … | Nebenchat von … |  | `src/bb-0.50-13.json` |
 | Side chat plugin details | Details zum Plugin Side chat |  | `src/bb-0.50-13.json` |
@@ -400,6 +413,7 @@
 | The bb account plugin is off. | Das Plugin bb account ist aus. | plugin connect (lead) | `src/bb-0.50-29.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | Das Plugin bb account ist aus. Schalte es unter Plugins ein und versuche es dann erneut. | plugin connect (text) | `src/bb-0.50-29.json` |
 | The bb apps | Die bb-Apps |  | `src/bb-0.50-14.json` |
+| The bb server restarted before the thread started. Send a message to try again. | Der bb-Server wurde vor dem Start des Threads neu gestartet. Sende eine Nachricht, um es erneut zu versuchen. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | Der Browser kann das Bild aus der Zwischenablage nicht konvertieren | index (text) | `src/bb-0.50-04.json` |
 | The browser cannot encode the clipboard image | Der Browser kann das Bild aus der Zwischenablage nicht kodieren | index (text) | `src/bb-0.50-04.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Der Browser konnte diese Seite nicht laden. Lade sie neu oder öffne sie extern. | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
@@ -414,6 +428,7 @@
 | The composer is ready sooner: | Das Eingabefeld ist früher bereit: |  | `src/bb-0.50-14.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Die Rechenressource und ihre gespeicherten Snapshots werden gelöscht. Deren Umgebungen bleiben als schreibgeschützter Verlauf erhalten. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere. | Das Plugin Connect ist deaktiviert, daher ist der Fernzugriff aus. Aktiviere es und komm dann hierher zurück, um einen Kopplungsbefehl zu erhalten, der von überall funktioniert. |  | `src/bb-0.50-14.json` |
+| The conversation has nothing to answer | In der Unterhaltung gibt es nichts zu beantworten |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Das kopierte Bild konnte nicht angehängt werden | plugin composer (text) | `src/bb-0.50-28.json` |
 | The current Account Pooler account is temporarily rate limited. | Das aktuelle Account-Pooler-Konto ist vorübergehend durch ein Ratenlimit eingeschränkt. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | The definition changed or is no longer available. | Die Definition hat sich geändert oder ist nicht mehr verfügbar. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -516,6 +531,7 @@
 | The update check did not complete. | Die Update-Prüfung wurde nicht abgeschlossen. | SettingsView (text) | `src/bb-0.50-21.json` |
 | The update couldn’t be completed. | Das Update konnte nicht abgeschlossen werden. | ToolsView (text) | `src/bb-0.50-26.json` |
 | The user overruled or accepted the latest finding. Advisor did not verify a fix. | Der Nutzer hat den letzten Befund verworfen oder akzeptiert. Advisor hat keine Korrektur geprüft. |  | `src/bb-0.50-14.json` |
+| The work in progress could not be carried on. Send a message to continue. | Die laufende Arbeit konnte nicht fortgesetzt werden. Sende eine Nachricht, um weiterzumachen. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | Der Worktree hat Commits, die auf keinem Branch liegen | plugin storage-retention (unsavedCommits) | `src/bb-0.50-33.json` |
 | The worktree has uncommitted changes | Der Worktree hat nicht committete Änderungen | plugin storage-retention (uncommittedChanges) | `src/bb-0.50-33.json` |
 | The worktree is locked | Der Worktree ist gesperrt | plugin storage-retention (locked) | `src/bb-0.50-33.json` |
@@ -992,21 +1008,5 @@
 | Use branch name | Branch-Namen verwenden |  | `src/bb-0.50-14.json` |
 | Use Command, Control, or Alt with a key, or a function key | Verwende Command, Control oder Alt mit einer Taste oder eine Funktionstaste |  | `src/bb-0.50-04.json` |
 | Use Command, Control, or Alt with a key. | Verwende Command, Control oder Alt mit einer Taste. | SettingsView (text) | `src/bb-0.50-21.json` |
-| Use Enter to steer the current run and Command+Enter to queue a follow-up. | Mit Enter lenkst du den aktuellen Lauf, mit Command+Enter reihst du eine Nachfrage ein. |  | `src/bb-0.50-14.json` |
-| Use Escape to close the command palette. | Mit Escape schließt du die Befehlspalette. | PaletteInputBand (description) | `src/bb-0.50-04.json` |
-| Use Escape to return to commands. | Mit Escape kehrst du zu den Befehlen zurück. | ThreadSearchPaletteMode (text) | `src/bb-0.50-24.json` |
-| Use folder \& continue | Ordner verwenden \& weiter | root-compose (text) | `src/bb-0.50-19.json` |
-| Use my own OAuth app | Eigene OAuth-App verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | Vorlage verwenden | plugin automations (tooltipLabel) | `src/bb-0.50-28.json` |
-| Use Test to check this server. | Prüfe diesen Server mit „Testen“. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the collapsed sidebar list | Eingeklappte Liste der Seitenleiste verwenden |  | `src/bb-0.50-14.json` |
-| Use the parent Account Pooler | Übergeordneten Account Pooler verwenden | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
-| Use the repository's default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
-| Use the repository’s default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
-| Use theirs | Andere Version übernehmen | plugin docs (text) | `src/bb-0.50-29.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | Nutze dieses bb von jedem Gerät, überall – ermöglicht durch getbb.app. | plugin connect (description) | `src/bb-0.50-29.json` |
-| Use this destination | Dieses Ziel verwenden | root-compose (aria-label) | `src/bb-0.50-19.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Die private Tailnet-Adresse dieses Servers nutzen (Tailscale Serve). Rechner müssen im selben Tailnet sein. | plugin tailscale (description) | `src/bb-0.51.json` |
-| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | Der Agent nutzt dieses Tool nur, wenn er bei einer Entscheidung feststeckt, die wirklich der Nutzer treffen muss: einer, die er weder aus der Anfrage noch aus dem Code noch aus sinnvollen Standardwerten ableiten kann. Hinweise zur Nutzung: - Der Nutzer kann immer „Sonstiges“ wählen, um eine eigene Antwort einzugeben - Mit multiSelect: true lassen sich mehrere Antworten auf eine Frage auswählen - Empfiehlt der Agent eine bestimmte Option, setzt er sie an die erste Stelle der Liste und hängt „(Recommended)“ an ihr Label an. Gedacht ist das Tool für Entscheidungen, bei denen die Antwort des Nutzers den nächsten Schritt des Agents ändert — nicht für Entscheidungen mit einem üblichen Standard oder für Fakten, die der Agent selbst in der Codebasis prüfen kann. In solchen Fällen wählt der Agent die naheliegende Option, erwähnt sie in seiner Antwort und macht weiter. Vorschau: Das optionale Feld \`preview\` einer Option dient konkreten Artefakten, die der Nutzer visuell vergleichen muss: - ASCII-Mockups von Oberflächen oder Komponenten - Code-Snippets mit verschiedenen Implementierungen - Varianten von Diagrammen - Konfigurationsbeispiele. Der Inhalt der Vorschau wird als Markdown in einem Feld mit Festbreitenschrift dargestellt. Mehrzeiliger Text mit Zeilenumbrüchen wird unterstützt. Die Vorschau erscheint unter einer Option, sobald sie ausgewählt ist. Für einfache Fragen nach Vorlieben, bei denen Labels und Beschreibungen genügen, verwendet der Agent keine Vorschau. Hinweis: Vorschauen gibt es nur bei Fragen mit Einfachauswahl (nicht multiSelect). | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

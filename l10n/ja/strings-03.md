@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Image attachment | 添付画像 | ThreadOutline (text) | `src/bb-0.51-03.json` |
+| Image generation failed | 画像を生成できませんでした | thread-detail (text) | `src/bb-0.51-03.json` |
+| Image preview | 画像プレビュー | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
+| Image preview unavailable. | 画像プレビューを利用できません。 | thread-detail (text) | `src/bb-0.51-03.json` |
+| Images | イメージ | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
+| Import | インポート | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
+| Import failed. | インポートに失敗しました。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import from .env | .env からインポート | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Import up to 50 at a time. | 一度に50件までインポートできます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Importance | 重要度 | plugin memory (text) | `src/bb-0.51-08.json` |
 | Imported | インポート済み | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -356,6 +364,7 @@
 | Machine name | マシン名 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-03.json` |
 | Machine name or id (defaults to the server, or first online machine) | マシン名または ID（デフォルトはサーバー、または最初のオンラインのマシン） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | マシンの OS | AddMachineDialog (aria-label) | `src/bb-0.51-03.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | マシンの保全によってこのターンは中断されます。その結果は正常な完了ではありません。マシンが再開したら新しいターンで続けてください。 |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | マシンを削除しています | plugin-frontend (removing, text) | `src/bb-0.51-03.json` |
 | Machine removed | マシンを削除しました | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-03.json` |
 | Machine setup cancelled | マシンのセットアップをキャンセルしました | AddMachineDialog (text) | `src/bb-0.51-03.json` |
@@ -707,6 +716,7 @@
 | No microphone was found | マイクが見つかりませんでした | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 利用できるマイクがありません。マイクを接続するか、マイクへのアクセスを確認してください。 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | マイクが見つかりません | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | モデルが設定されていません |  | `src/bb-0.52-notices.json` |
 | No models available | 利用できるモデルがありません | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 検索に一致するモデルはありません | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | ナビゲーションプラグインが有効になっていません。 | index (text) | `src/bb-0.51-04.json` |
@@ -1005,15 +1015,5 @@
 | Override | 上書き | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Override GH\_TOKEN | GH\_TOKEN を上書き | ProjectsSettingsSection (aria-label) | `src/bb-0.51-04.json` |
 | Overview | 概要 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
-| Ownership change completed | 所有者の変更が完了しました |  | `src/bb-0.52-04.json` |
-| Ownership change failed | 所有者の変更に失敗しました |  | `src/bb-0.52-04.json` |
-| Page | ページ | plugin automations (text) | `src/bb-0.52-03.json` |
-| Page blocked | ページがブロックされました | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Page unavailable | ページを利用できません | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Pair | ペアリング | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-08.json` |
-| Pair your phone | スマートフォンをペアリング | plugin connect (text) | `src/bb-0.52-03.json` |
-| Pairing code | ペアリングコード | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-08.json` |
-| Palette | パレット | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-04.json` |
-| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | パレットは、差分やファイルプレビューのシンタックスカラーを含む bb の配色を変更します。組み込みのパレットを選ぶか、プロンプトから作成できます。 | SettingsView, plugin theme-preview (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

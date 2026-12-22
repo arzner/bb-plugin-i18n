@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not reach this bb. Try again. | No se pudo conectar con este bb. Inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | No se pudo leer la imagen | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | No se pudo leer la rama de la carpeta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | No se pudo actualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
+| Could not resume the machine. | No se pudo reanudar la máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | No se pudo revocar ese dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | No se pudieron guardar las claves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | No se pudo guardar el nombre. Inténtalo de nuevo. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | No se pudo guardar este ajuste | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -432,6 +438,7 @@
 | Environment actions | Acciones del entorno | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | Error al limpiar el entorno | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Error al crear el entorno | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | Actualización del directorio del entorno completada |  | `src/bb-0.52-notices.json` |
 | Environment file contents | Contenido del archivo de entorno | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | IDs de entornos cuyas filas están contraídas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | El entorno aún no está disponible. | index (body) | `src/bb-0.52-01.json` |
@@ -796,6 +803,7 @@
 | Folder worktrees | Worktrees de carpetas | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | Worktrees de carpetas: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | Carpetas | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | Faltan carpetas en esta máquina |  | `src/bb-0.52-notices.json` |
 | Footer icons | Iconos del pie | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | Notas al pie | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | Para los hilos hijo que no hayas configurado. El nivel de un hilo también limita a sus hilos hijo. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -1004,13 +1012,5 @@
 | Included with BB; disable this plugin instead. | Incluido con BB; desactiva este plugin en su lugar. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incompatible | *same as English* | ToolsView (label) | `src/bb-0.51-03.json` |
 | Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | Heredado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | Código en línea | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | Página de visualización integrada | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | Visualizaciones integradas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Las visualizaciones integradas de archivos HTML llevan consigo las imágenes, hojas de estilo, scripts y medios a los que hacen referencia, para que se carguen al usar bb a través de bb connect. Una página con muchos archivos o archivos grandes tarda más en aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | Bloques de código inline-vis |  | `src/bb-0.51-12.json` |
-| Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

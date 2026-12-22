@@ -213,9 +213,26 @@ there (`parseOperationMessage`, `buildTimelineErrorDisplay` and its
 80-character limit, the provider plugins' `provider.warning` summaries and
 `provider.error` messages and details, the server's system errors) and give
 a new sentence of bb's an exact entry or a `notice-row` name hint in every
-language. The approval card of a tool call (#379) still titles a call
+language. A diagnostic event's and a generic operation's row are told by
+their ids too (#385): check that `op` still builds
+`…:op:provider-unhandled:<seq>`, `…:op:provider-environment:<seq>`,
+`…:op:operation:<seq>` and `…:op:provider-turn-watchdog:<seq>` without an
+icon (`hW`), what `threadOperationTitle` builds for the operations bb
+emits (`system/operation`) and what the host daemon (`daemon-bundle.mjs`,
+`system/error`) and ACP (`emitSessionError`, `resolveAgentLaunchArgs`,
+`readWorkspaceMcpServers`) write there; follow a new sentence in the
+entries (`ERROR_NOTICES`, `WARNING_NOTICES`, `DIAGNOSTIC_NOTICES` in
+`src/name-hints.ts` tell which row reads which). An error's body is the
+`pre` of `QU` in the row's card (`ROW_DETAIL_SELECTOR`): check that it
+still is, and the details bb writes there (`interruptionFailureMessage`,
+`buildTimelineErrorDisplay` moving a long title there). The approval card of a tool call (#379) still titles a call
 without a reason with `presentation.label.pending` (`Cm`) and names the
-tool in its ask (`YJ`). The places of #184 are read by markup as
+tool in its ask (`YJ`). The child threads card (#384) still shows a
+waiting child's prompt (`Fm`) in its list's row
+(`button[data-child-question-row]`, `mY`) and its folded toggle, and the
+child's panel (`_Y`) the title's link (`/threads/<id>`, `Oe`, the same
+function as ThreadTitle's `title`) right before the prompt; if bb ever
+marks the tool there, read it instead of the remembered card. The places of #184 are read by markup as
 well: a machine's "Projects" row (`MachineSettingsView-*.js`), the dialog
 that installs bb's CLI skills (`SettingsView-*.js`, "Install bb CLI
 skills") and a child thread's title above its card (`thread-detail-*.js`,

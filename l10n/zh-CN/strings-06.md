@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in · renews by itself | 已登录 · 自动续期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | 已登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in. Remote access is starting… | 已登录，正在启动远程访问… | plugin connect (text) | `src/bb-0.51-04.json` |
+| Signed in. Turning on bb connect… | 已登录，正在开启 bb connect… | plugin connect (text) | `src/bb-0.51-04.json` |
+| Signed-in devices | 已登录的设备 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | 正在登录… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | 正在退出登录… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-08.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 将此 bb 登录到你的 getbb.app 账号，并保管其用于远程访问和托管服务的服务器凭据。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-07.json` |
+| Singleton context-management group has no message | 单例上下文管理组没有消息 |  | `src/bb-0.51-04.json` |
+| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | 规格预设 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | 技能创建技能 | plugin bb-guide (label) | `src/bb-0.51-08.json` |
 | Skill install did not finish | 技能安装未完成 | index (text) | `src/bb-0.51-06.json` |
 | Skill name | 技能名称 | plugin skills (label) | `src/bb-0.51-14.json` |
 | Skill not found. | 未找到技能。 | plugin skills (message) | `src/bb-0.51-14.json` |
@@ -321,6 +334,7 @@
 | The bb account plugin is off. | bb account 插件已关闭。 | plugin connect (lead) | `src/bb-0.51-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | bb account 插件已关闭。请在“插件”中开启它，然后重试。 | plugin connect (text) | `src/bb-0.51-04.json` |
 | The bb apps | bb 应用 |  | `src/bb-0.51-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | bb 服务器在对话启动前重启。发送一条消息以重试。 |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | 浏览器无法转换剪贴板中的图片 | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | 浏览器无法编码剪贴板中的图片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 浏览器无法加载此页面。请尝试重新加载或在外部打开。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
@@ -335,6 +349,7 @@
 | The composer is ready sooner: | 输入框更快就绪： |  | `src/bb-0.51-04.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | 计算资源及其保存的快照将被删除。其环境会作为只读历史记录保留。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere. | Connect 插件已停用，因此远程访问已关闭。请启用它，然后回到这里获取可在任何地方使用的配对命令。 |  | `src/bb-0.51-04.json` |
+| The conversation has nothing to answer | 对话没有需要回答的内容 |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | 无法附加复制的图片 | plugin composer (text) | `src/bb-0.51-08.json` |
 | The current Account Pooler account is temporarily rate limited. | 当前的 Account Pooler 账号暂时受到速率限制。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | The definition changed or is no longer available. | 定义已更改或不再可用。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -437,6 +452,7 @@
 | The update check did not complete. | 更新检查未完成。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | The update couldn’t be completed. | 更新无法完成。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | The user overruled or accepted the latest finding. Advisor did not verify a fix. | 用户否决或接受了最新的发现。Advisor 未验证修复。 |  | `src/bb-0.51-04.json` |
+| The work in progress could not be carried on. Send a message to continue. | 无法继续进行中的工作。发送一条消息以继续。 |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | 此工作树有不在任何分支上的提交 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | The worktree has uncommitted changes | 此工作树有未提交的更改 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
 | The worktree is locked | 此工作树已被锁定 | plugin storage-retention (locked) | `src/bb-0.51-10.json` |
@@ -992,21 +1008,5 @@
 | Wait, then reload. | 请稍候，然后重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Waited for agents | 已等待智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Waiting | 等待中 | ServerMoveOverlayController (label) | `src/bb-0.51-12.json` |
-| Waiting for | 正在等待 | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for a bb account sign-in | 正在等待登录 bb 账号 |  | `src/bb-0.51-05.json` |
-| Waiting for agents | 正在等待智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Waiting for another install to finish. Click to cancel. | 正在等待另一项安装完成。点击取消。 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Waiting for answer | 正在等待回答 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for answers to | 正在等待以下问题的回答： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for approval | 正在等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for approval to edit | 正在等待编辑批准 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for completed turn | 正在等待轮次完成 |  | `src/bb-0.51-05.json` |
-| Waiting for environment | 正在等待环境 | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for host to reconnect... | 正在等待主机重新连接… |  | `src/bb-0.51-05.json` |
-| Waiting for it to connect… | 正在等待连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Waiting for it to connect… this dialog closes itself. | 正在等待连接… 此对话框会自动关闭。 |  | `src/bb-0.51-05.json` |
-| Waiting for it to connect… this page updates automatically. | 正在等待连接… 此页面会自动更新。 |  | `src/bb-0.51-05.json` |
-| Waiting for machine connection | 正在等待机器连接 | server (report.step) | `src/bb-0.52-03.json` |
-| Waiting for permission | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

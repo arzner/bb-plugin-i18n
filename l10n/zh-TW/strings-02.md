@@ -1,11 +1,17 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 2 of 5
+# zh-TW review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not open this link. Try again or decline the request. | 無法開啟此連結。請重試或拒絕該請求。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | 無法連線到伺服器。請確認伺服器正在執行，然後重試。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | 無法連線到此 bb。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | 無法讀取圖片 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | 無法讀取資料夾的分支 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | 重新整理失敗： | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | 無法恢復機器。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | 無法撤銷該裝置。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | 無法儲存金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -434,6 +440,7 @@
 | Environment actions | 環境操作 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | 環境清理失敗 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 環境建立失敗 | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | 環境目錄已更新 |  | `src/bb-0.52-notices.json` |
 | Environment file contents | 環境檔案內容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | 已摺疊列的環境 ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | 環境尚無法使用。 | index (body) | `src/bb-0.52-01.json` |
@@ -799,6 +806,7 @@
 | Folder worktrees | 資料夾工作樹 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | 資料夾工作樹： | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | 資料夾 | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | 這部機器上缺少資料夾 |  | `src/bb-0.52-notices.json` |
 | Footer icons | 頁尾圖示 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | 腳註 | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | 用於你未單獨設定的子對話。對話的層級也會限制其子對話。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -1004,13 +1012,5 @@
 | Included plugins cannot be uninstalled. | 內含的外掛無法解除安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with | 包含於 | plugin skills (prefix) | `src/bb-0.51-03.json` |
 | Included with BB | 隨 BB 提供 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | 隨 BB 提供；請改為停用此外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | 不相容 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | 靛藍 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | 資訊 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | 繼承自 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | 行內程式碼 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | 內嵌視覺化頁面 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | 內嵌視覺化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

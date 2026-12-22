@@ -1,11 +1,17 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/pt-BR/, build: npm run dict -->
 
-# pt-BR review sheet: page 2 of 5
+# pt-BR review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not open this link. Try again or decline the request. | Não foi possível abrir este link. Tente de novo ou recuse o pedido. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | Não foi possível acessar o servidor. Verifique se ele está rodando e tente de novo. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | Não foi possível alcançar este bb. Tente de novo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | Não foi possível ler a imagem | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | Não foi possível ler a branch da pasta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | Não foi possível atualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | Não foi possível retomar a máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | Não foi possível revogar esse dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | Não foi possível salvar as chaves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -434,6 +440,7 @@
 | Environment actions | Ações do ambiente | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | Falha na limpeza do ambiente | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Falha ao criar o ambiente | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | Atualização do diretório do ambiente concluída |  | `src/bb-0.52-notices.json` |
 | Environment file contents | Conteúdo do arquivo de ambiente | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | IDs dos ambientes cujas linhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | O ambiente ainda não está disponível. | index (body) | `src/bb-0.52-01.json` |
@@ -798,6 +805,7 @@
 | Folder worktrees | Worktrees de pastas | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | Worktrees de pastas: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | Pastas | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | Pastas ausentes nesta máquina |  | `src/bb-0.52-notices.json` |
 | Footer icons | Ícones do rodapé | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | Notas de rodapé | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | Para conversas filhas que você não definiu. O nível de uma conversa também limita as filhas dela. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -1004,13 +1012,5 @@
 | Included with | Incluído com | plugin skills (prefix) | `src/bb-0.51-03.json` |
 | Included with BB | Incluído com o BB | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with BB; disable this plugin instead. | Incluído com o BB; desative este plugin em vez disso. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | Incompatível | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | Herdado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | Código em linha | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | Página de visualização embutida | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | Visualizações embutidas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Visualizações embutidas de arquivos HTML levam junto as imagens, folhas de estilo, scripts e mídias que referenciam, para que carreguem quando você usa o bb pelo bb connect. Uma página com muitos arquivos ou arquivos grandes demora mais para aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

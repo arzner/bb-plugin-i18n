@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close popup | Закрыть всплывающее окно | plugin-frontend (text) | `src/bb-0.50.json` |
+| Close search | Закрыть поиск | ThreadInfoEntries, plugin docs (aria-label) | `src/batch1.json` |
+| Close suggestions | Закрыть подсказки | plugin composer (aria-label) | `src/wave6.json` |
+| Close tab | Закрыть вкладку | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 | Close the active panel tab or terminal. | Закрыть активную вкладку панели или терминал. | app-command-metadata (text) | `src/wave2-02.json` |
 | Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
 | Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
@@ -871,6 +877,7 @@
 | Environment archived | Окружение в архиве |  | `src/batch3.json` |
 | Environment cleanup failed | Не удалось очистить окружение | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Не удалось создать окружение | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | Обновление каталога окружения завершено |  | `src/bb-0.52-notices.json` |
 | Environment file contents | Содержимое файла окружения | ProjectsSettingsSection (aria-label) | `src/bb-0.50.json` |
 | Environment ids whose rows are collapsed. | Свёрнутые строки окружений (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Environment is not available yet. | Окружение ещё недоступно. | index (body) | `src/bb-0.52-01.json` |
@@ -1008,12 +1015,5 @@
 | Failed to close terminal. | Не удалось закрыть терминал. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
 | Failed to connect to bb on this device | Не удалось подключиться к bb на этом устройстве | SettingsView (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to copy | Не удалось скопировать | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/wave2-01.json` |
-| Failed to copy branch name | Не удалось скопировать имя ветки | plugin git, thread-detail (copyErrorMessage) | `src/wave2-08.json` |
-| Failed to copy commit SHA | Не удалось скопировать SHA коммита | plugin git, thread-detail (copyErrorMessage, text) | `src/wave2-05.json` |
-| Failed to copy directory | Не удалось скопировать каталог | ThreadInfoEntries (text) | `src/wave2-08.json` |
-| Failed to copy file contents | Не удалось скопировать содержимое файла | FilePreview (errorMessage) | `src/bb-0.50.json` |
-| Failed to copy file name | Не удалось скопировать имя файла | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/wave2-05.json` |
-| Failed to copy file path | Не удалось скопировать путь к файлу | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/wave2-03.json` |
-| Failed to copy marketplace link. | Не удалось скопировать ссылку на маркетплейс. | ToolsView (errorMessage) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
