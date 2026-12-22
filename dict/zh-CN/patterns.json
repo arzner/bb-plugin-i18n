@@ -175,6 +175,7 @@
   { "en": "Showing the first {n} rows.", "zh-CN": "仅显示前 {n} 行。" },
   { "en": "Showing the first {n} columns.", "zh-CN": "仅显示前 {n} 列。" },
   { "en": "Showing the first {n} rows and {n2} columns.", "zh-CN": "仅显示前 {n} 行和前 {n2} 列。" },
+  { "en": "Mentions with {name}", "zh-CN": "通过 {name} 提及" },
   { "en": "{name} CSV preview", "zh-CN": "“{name}”的 CSV 预览", "place": "csv" },
   { "en": "Show {name} panel", "zh-CN": "显示“{name}”面板" },
   { "en": "{name} is offline. Showing last update.", "zh-CN": "{name} 已离线，显示上次更新的数据。", "place": "usage-machine" },

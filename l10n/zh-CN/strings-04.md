@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Model providers | 模型提供商 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
+| Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
+| Monitored | 已监控 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Monitoring | 正在监控 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Monthly | 每月 | plugin provider-acp (label) | `src/bb-0.51-09.json` |
+| Monthly usage | 每月用量 |  | `core.json` |
+| More | 更多 | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-06.json` |
+| More actions | 更多操作 | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-08.json` |
+| More agents, more models, redesigned Settings | 更多智能体、更多模型、重新设计的设置 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| More footer actions | 更多页脚操作 | index (aria-label, mobileTitle) | `src/bb-0.51-06.json` |
+| More from this author | 该作者的更多插件 | ToolsView (label) | `src/bb-0.51-14.json` |
+| More keys to copy with --apply | 要通过 --apply 复制的更多密钥 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More menu | “更多”菜单 | SidebarFooterCustomize (label) | `src/bb-0.51-13.json` |
+| More menu items | “更多”菜单项 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
+| More models | 更多模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| More pages | 更多页面 |  | `src/bb-0.51-03.json` |
 | More plugin actions | 更多插件操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | More plugins | 更多插件 | index (label) | `src/bb-0.51-06.json` |
 | More sidebar navigation | 更多侧边栏导航 |  | `src/bb-0.51-03.json` |
@@ -689,6 +707,7 @@
 | Permission request | 权限请求 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Permission: Network access | 权限：网络访问 |  | `core.json` |
 | Permissions | 权限 | plugin tasks (text, label) | `src/bb-0.51-11.json` |
+| Persistent DevBrowser desktop and headless sessions | 持久的 DevBrowser 桌面和无头会话 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | 个人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-08.json` |
 | Personal actions | “个人”分区操作 |  | `core.json` |
 | Personal folder | 个人文件夹 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -993,24 +1012,5 @@
 | Queue follow-up (Enter), Ctrl+Enter to steer | 排队追问（Enter），Ctrl+Enter 引导 |  | `src/bb-0.51-03.json` |
 | Queue follow-up (Enter), ⌘ Enter to steer | 排队追问（Enter），⌘ Enter 引导 |  | `src/bb-0.51-03.json` |
 | Queue for after the stop | 排队到停止后 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queue for after the stop (Enter) | 排队到停止后（Enter） | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queue for when the host is back | 排队到主机恢复后 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queued | 已排队 | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.51-14.json` |
-| Queued message | 排队的消息 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queued message failed to send | 排队消息发送失败 | plugin-frontend (queued-failed) | `src/bb-0.51-08.json` |
-| Queued message not found | 未找到排队消息 |  | `src/bb-0.51-04.json` |
-| Queued messages | 排队的消息 | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.51-12.json` |
-| Queued to merge | 已排队等待合并 | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
-| Queued — goes to the agent with your next message | 已排队 — 会随你的下一条消息发送给智能体 |  | `src/bb-0.51-03.json` |
-| Quick open file | 快速打开文件 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Quick palette | 快捷面板 | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.51-06.json` |
-| Quieter updates and safer approvals | 更安静的更新和更安全的批准 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Quit the browser first so its cookie database can be read. | 请先退出浏览器，以便读取其 Cookie 数据库。 | plugin-frontend (browserRunning) | `src/bb-0.51-08.json` |
-| Quota switch threshold | 配额切换阈值 | plugin account-pool (aria-label, label) | `src/bb-0.51-04.json` |
-| Quota used | 已用配额 | plugin provider-usage (text) | `src/bb-0.52-01.json` |
-| Quote | 引用 | plugin tasks, thread-detail (label, text) | `src/bb-0.51-11.json` |
-| Rail | 侧轨 | plugin navigation (title) | `src/bb-0.51-09.json` |
-| Ran | 已运行 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran ... | 已运行 … |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

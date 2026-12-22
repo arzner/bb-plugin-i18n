@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed by | Instalado por | ToolsView (label) | `src/bb-0.52-01.json` |
+| Installed plugins | Plugins instalados | index (label) | `src/bb-0.51-03.json` |
+| Installed version unknown | Versión instalada desconocida | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | Versión instalada desconocida; hay una versión más reciente |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | Versión instalada desconocida; se requiere una versión más reciente |  | `src/bb-0.51-03.json` |
+| Installed: | Instalado: |  | `src/bb-0.51-03.json` |
+| Installing | Instalando | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | Instalando plugin… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | Instalando… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | Instalaciones | ToolsView (most-installed) | `src/bb-0.51-03.json` |
+| Installs itself when you're idle | Se instala cuando estés inactivo | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Installs when bb restarts | Se instala cuando bb se reinicie | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Instructions | Instrucciones | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | Interfaz | SettingsView (title) | `src/bb-0.51-03.json` |
@@ -72,7 +85,7 @@
 | Keep using | Seguir usando | ToolsView (text) | `src/bb-0.51-03.json` |
 | Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | Seguir con la cuenta actual hasta que se acerque a un límite o falle, y entonces bajar por la lista. Las cuentas anteriores no se vuelven a usar cuando se recuperan. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | Seguir esperando | ServerMoveOverlayController (text) | `src/bb-0.51-03.json` |
-| Keep warm worktrees ready for new threads | Mantener worktrees listos para hilos nuevos | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Keep warm worktrees ready for new threads | Mantener worktrees listos para hilos nuevos | plugin environment-git-worktree (cli.register.summary) | `src/bb-0.51-11.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | Mantiene despiertos los hosts de macOS y Windows elegidos mientras bb se ejecuta. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-09.json` |
 | Kept because a program is still running in this folder | Se conserva porque aún se ejecuta un programa en esta carpeta | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | Se conserva porque el BB de esta máquina aún no puede buscar programas en ejecución; actualiza BB en esta máquina | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -117,6 +130,7 @@
 | Legacy HTTP+SSE is not supported. | No se admite el HTTP+SSE heredado. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Permite a cualquier proveedor hacer al usuario una pregunta de opción múltiple, como hace de forma nativa AskUserQuestion de Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Deja que BB controle el navegador integrado y los navegadores de las máquinas conectadas, con vistas previas integradas para las sesiones headless. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
+| Let ChatGPT, Claude and other MCP clients control this bb | Dejar que ChatGPT, Claude y otros clientes MCP controlen este bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | Claro | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
 | Limited by a parent thread | Limitado por un hilo padre | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | Limited by an ancestor thread | Limitado por un hilo antecesor | plugin push-notifications (text) | `src/bb-0.51-09.json` |
@@ -307,6 +321,10 @@
 | Make the selected BB guide skills available to agents. | Pone las habilidades elegidas de la guía de BB a disposición de los agentes. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Making a code… | Creando código… | SettingsView (text) | `src/bb-0.52-01.json` |
 | Manage | Gestionar | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.51-09.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | Gestionar bb cloud AI para títulos, mensajes de commit y entrada de voz | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Gestionar cuentas de Claude y Codex y ver el hub de Account Pooler | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage mobile, web, and desktop notifications | Gestionar las notificaciones en el móvil, la web y el escritorio | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | Gestionar los reintentos automáticos pendientes del proveedor | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Gestiona el trabajo programado de bb en proyectos y carpetas. Las automatizaciones ejecutan tareas recurrentes o puntuales sin prompts manuales. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | Gestionado en | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | *same as English* | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
@@ -974,6 +992,7 @@
 | Permission request | Solicitud de permiso | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission: Network access | Permiso: acceso a la red |  | `core.json` |
 | Permissions | Permisos | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | Sesiones persistentes de DevBrowser en el escritorio y headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | *same as English* | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
 | Personal actions | Acciones de la sección «Personal» |  | `core.json` |
 | Personal folder | Carpeta personal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -997,24 +1016,5 @@
 | Pinned actions | Acciones de la sección «Fijados» |  | `core.json` |
 | Pinned memory | Recuerdo fijado | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Los hilos fijados nunca se archivan, se mueven al almacenamiento en frío ni se eliminan. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Pinned threads, custom sections, projects, machines, and nested threads. | Hilos fijados, secciones personalizadas, proyectos, máquinas e hilos anidados. | plugin thread-list (description) | `src/bb-0.51-09.json` |
-| Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planifica y sigue el trabajo en BB, delega tareas a agentes y mantén el contexto de las tareas conectado con los hilos que las ejecutan. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
-| Plan Mode | Modo plan | thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Plan mode active | Modo plan activo | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
-| Plan ready for review | Plan listo para revisar | thread-detail (text) | `src/bb-0.51-05.json` |
-| Plan review | Revisión del plan | thread-detail (label) | `src/bb-0.51-05.json` |
-| Plan usage | Uso del plan | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Plan, track, route, schedule, or automate work. | Planifica, sigue, enruta, programa o automatiza el trabajo. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Plans, mockups, and files you open will show up here. | Aquí aparecerán los planes, maquetas y archivos que abras. | NewTabPage (text) | `src/bb-0.51-05.json` |
-| Please try again | Inténtalo de nuevo | index (description) | `src/bb-0.51-05.json` |
-| Please try again. | Inténtalo de nuevo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
-| Please try opening the link again. | Prueba a abrir el enlace de nuevo. | thread-detail (description) | `src/bb-0.51-05.json` |
-| Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
-| Plugin action failed | Falló la acción del plugin | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Plugin API Tester | Probador de la API de plugins | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | Habilidad de creación de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin cache is already clean | La caché de plugins ya está limpia | index (text) | `src/bb-0.51-05.json` |
-| Plugin categories | Categorías de plugins | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

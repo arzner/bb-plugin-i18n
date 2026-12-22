@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse | Einklappen | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.50-24.json` |
+| Collapse all files | Alle Dateien einklappen | plugin git (text) | `src/bb-0.50-30.json` |
+| Collapse background activity | Hintergrundaktivität einklappen |  | `src/bb-0.52-templates.json` |
 | Collapse background agents | Hintergrund-Agents einklappen |  | `src/bb-0.52-templates.json` |
 | Collapse background commands | Hintergrundbefehle einklappen |  | `src/bb-0.52-templates.json` |
 | Collapse background scripts | Hintergrundskripte einklappen |  | `src/bb-0.52-templates.json` |
@@ -97,11 +100,14 @@
 | Configuration | Konfiguration | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.50-22.json` |
 | Configuration warning | Konfigurationswarnung |  | `src/bb-0.50-07.json` |
 | Configure | Konfigurieren | root-compose (text) | `src/bb-0.50-16.json` |
+| Configure global and per-host thread limits | Globale und hostbezogene Thread-Limits konfigurieren | plugin concurrency-limit (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure how machines should connect to this bb server. | Lege fest, wie sich Rechner mit diesem bb-Server verbinden. | root-compose (text) | `src/bb-0.50-16.json` |
+| Configure idle-sleep prevention | Verhinderung des Ruhezustands bei Inaktivität konfigurieren | plugin keep-awake (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure or diagnose Account Pooler accounts, authentication, quota routing, and failover through bb pool. | Konten, Authentifizierung, Kontingent-Routing und Failover des Account Pooler über bb pool konfigurieren oder diagnostizieren. |  | `src/bb-0.50-07.json` |
 | Configure or troubleshoot ACP agent discovery, custom models, skills, and compaction in BB. | Erkennung von ACP-Agents, eigene Modelle, Skills und Komprimierung in BB konfigurieren oder Fehler beheben. |  | `src/bb-0.50-07.json` |
 | Configure or troubleshoot BB-specific Claude Code provider settings and session behavior. | BB-spezifische Einstellungen des Claude-Code-Anbieters und Sitzungsverhalten konfigurieren oder Fehler beheben. |  | `src/bb-0.50-07.json` |
 | Configure usage credits or request them from your admin when you hit a limit | Nutzungsguthaben einrichten oder bei deinem Admin anfordern, wenn du ein Limit erreichst |  | `src/bb-0.50-07.json` |
+| Configure, build and debug Modal images | Modal-Images konfigurieren, bauen und debuggen | plugin environment-modal-sandbox (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configured folder unavailable. | Konfigurierter Ordner nicht verfügbar. | ToolsView (text) | `src/bb-0.50-02.json` |
 | Confirm | Bestätigen |  | `src/bb-0.50-07.json` |
 | Confirm cleanup | Bereinigung bestätigen | plugin storage-retention (aria-label) | `src/bb-0.50-33.json` |
@@ -115,7 +121,7 @@
 | Connect an MCP server once. Every agent in bb can use its tools. | Verbinde einen MCP-Server einmal. Jeder Agent in bb kann seine Tools nutzen. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | Verbinde einen MCP-Server einmal mit bb, und seine Tools stehen Agents zur Verfügung. Verbindungen verwaltest du mit bb mcp-gateway; Header-Werte wie API-Schlüssel werden verschlüsselt auf diesem Server gespeichert und nie wieder angezeigt. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Connect another bb | Weiteres bb verbinden |  | `src/bb-0.50-07.json` |
-| Connect MCP servers to bb once and use them from every agent | MCP-Server einmal mit bb verbinden und von jedem Agent aus nutzen | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | MCP-Server einmal mit bb verbinden und von jedem Agent aus nutzen | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | MCP-Server einmal mit bb verbinden und von jedem Agent aus nutzen. | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | Tailscale verbinden | plugin tailscale (title) | `src/bb-0.51.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | Verbinde diesen Browser mit bb auf diesem Gerät, damit er installierte Editoren finden kann. bb kontaktiert den lokalen Helfer erst, nachdem du „Aktivieren“ gewählt hast; dein Browser fragt eventuell nach Zugriff auf das lokale Netzwerk. | SettingsView (text) | `src/bb-0.50-20.json` |
@@ -360,6 +366,7 @@
 | Create and change BB plugins and SDK extensions. | BB-Plugins und SDK-Erweiterungen erstellen und ändern. | plugin bb-guide (description) | `src/bb-0.50-35.json` |
 | Create and edit Markdown documents across local and connected-host vaults. | Markdown-Dokumente in Ablagen auf lokalen und verbundenen Hosts erstellen und bearbeiten. |  | `src/bb-0.50-07.json` |
 | Create and improve BB skills. | BB-Skills erstellen und verbessern. | plugin bb-guide (description) | `src/bb-0.50-35.json` |
+| Create and manage task-tracker projects, tasks, labels, and comments | Projekte, Aufgaben, Labels und Kommentare des Aufgaben-Trackers erstellen und verwalten | plugin tasks (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Create and manage the places where threads run. | Die Orte erstellen und verwalten, an denen Threads laufen. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Create and manage where threads run, locally or in the cloud. | Erstellen und verwalten, wo Threads laufen – lokal oder in der Cloud. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Create folder | Ordner erstellen | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.50-19.json` |
@@ -626,6 +633,7 @@
 | Disconnecting forgets this bb's credential. | Beim Trennen werden die Zugangsdaten dieses bb vergessen. |  | `src/bb-0.50-08.json` |
 | Disconnect… | Trennen… |  | `src/bb-0.50-08.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51.json` |
+| Discover and safely sync Docs vaults | Vaults von „Dokumentation“ finden und sicher synchronisieren | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover CLI commands contributed by installed BB plugins and their invocation paths. | CLI-Befehle installierter BB-Plugins und ihre Aufrufpfade finden. |  | `src/bb-0.50-08.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | Entdecke Plugins für bb. Installiere eines oder beschreibe dein eigenes und baue es aus einem Prompt. | plugins-collection-copy (text) | `src/bb-0.50-25.json` |
 | Discoverable RPCs — experimental. | Auffindbare RPCs – experimentell. |  | `src/bb-0.50-08.json` |
@@ -881,6 +889,7 @@
 | Exporting server data | Serverdaten werden exportiert | server-move (text) | `src/bb-0.50-02.json` |
 | Expose | Freigeben | plugin connect (text) | `src/bb-0.50-29.json` |
 | Expose a port | Port freigeben | plugin connect (text) | `src/bb-0.50-29.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | Dieses bb unter https://\<handle\>.getbb.app erreichbar machen, sobald es bei deinem bb-Konto angemeldet ist | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extended | Erweitert |  | `src/bb-0.50-08.json` |
 | Extensions | Erweiterungen |  | `src/bb-0.50-08.json` |
 | Extensions Page and Plugin Marketplaces | Erweiterungsseite und Plugin-Marktplätze | SettingsView (headline) | `src/bb-0.50-20.json` |
@@ -1002,14 +1011,5 @@
 | Failed to reload plugin | Plugin konnte nicht neu geladen werden | ToolsView (text) | `src/bb-0.50-25.json` |
 | Failed to remove folder. | Ordner konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to remove project. | Projekt konnte nicht entfernt werden. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.50-05.json` |
-| Failed to remove section. | Abschnitt konnte nicht entfernt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Failed to remove source. | Quelle konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to rename | Umbenennen fehlgeschlagen |  | `core.json` |
-| Failed to rename section. | Abschnitt konnte nicht umbenannt werden. |  | `src/bb-0.50-08.json` |
-| Failed to rename terminal. | Terminal konnte nicht umbenannt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to rename thread. | Thread konnte nicht umbenannt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to reorder pinned thread. | Reihenfolge des angehefteten Threads konnte nicht geändert werden. | plugin thread-list (fallbackMessage) | `src/bb-0.50-35.json` |
-| Failed to reorder pinned threads. | Angeheftete Threads konnten nicht umsortiert werden. |  | `src/bb-0.50-08.json` |
-| Failed to reorder project. | Projekt konnte nicht umsortiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

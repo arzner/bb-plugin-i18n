@@ -237,7 +237,7 @@
  },
  {
   "en": "Routes Claude and Codex API traffic across provider account pools.",
-  "es": "Enruta el tráfico de la API de Claude y Codex entre grupos de cuentas de proveedores."
+  "es": "Enruta el tráfico de la API de Claude y Codex entre pools de cuentas."
  },
  {
   "en": "Row actions",

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't check this agent | 이 에이전트를 확인할 수 없음 | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
+| Couldn't check this thread's pull request | 이 스레드의 풀 리퀘스트를 확인할 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't copy upgrade command | 업그레이드 명령을 복사할 수 없음 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
+| Couldn't create that folder. | 해당 폴더를 만들 수 없습니다. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't determine the latest desktop release. | 최신 데스크톱 릴리스를 확인할 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't dismiss the update result | 업데이트 결과를 닫을 수 없음 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't install. Check your connection and retry. | 설치할 수 없습니다. 연결을 확인하고 다시 시도하세요. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agent | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agents | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
@@ -88,6 +94,7 @@
 | Create an isolated Git worktree for your changes. | 변경 사항을 위한 격리된 Git 워크트리를 만듭니다. | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Create and change BB plugins and SDK extensions. | BB 플러그인과 SDK 확장을 만들고 변경합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Create and improve BB skills. | BB 스킬을 만들고 개선합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Create and manage task-tracker projects, tasks, labels, and comments | 작업 트래커의 프로젝트, 작업, 레이블, 댓글 만들기 및 관리 | plugin tasks (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Create and manage the places where threads run. | 스레드가 실행되는 위치를 만들고 관리합니다. | index, marketplace (description) | `src/bb-0.51-02.json` |
 | Create and manage where threads run, locally or in the cloud. | 로컬이나 클라우드에서 스레드가 실행되는 위치를 만들고 관리합니다. | index, marketplace (description) | `src/bb-0.51-02.json` |
 | Create folder | 폴더 만들기 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-02.json` |
@@ -277,6 +284,7 @@
 | Discard your edits and load the latest saved file | 편집 내용을 버리고 마지막으로 저장된 파일 불러오기 | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
 | Disconnected | 연결 끊김 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
+| Discover and safely sync Docs vaults | ‘문서’ 보관소 찾기 및 안전하게 동기화 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | bb용 플러그인을 찾아보세요. 설치하거나, 원하는 플러그인을 설명해 프롬프트로 만들 수 있습니다. | plugins-collection-copy (text) | `src/bb-0.51-02.json` |
 | Discovered from | 발견 위치: | plugin skills (prefix) | `src/bb-0.51-02.json` |
 | Disk space: | 디스크 공간: | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -476,6 +484,7 @@
 | Exporting server data | 서버 데이터 내보내는 중 | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | 공개 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Expose a port | 포트 공개 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 이 bb가 bb 계정에 로그인하면 https://\<handle\>.getbb.app으로 접속할 수 있게 하기 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extensions Page and Plugin Marketplaces | 확장 페이지와 플러그인 마켓플레이스 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Extra High | 매우 높음 | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.51-02.json` |
 | Extra high | 매우 높음 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -983,9 +992,13 @@
 | inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
 | Input device | 입력 장치 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | 삽입 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | 사이드바 스레드 목록의 레이아웃 환경설정 확인 및 변경 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | 환경의 GitHub 풀 리퀘스트 확인 및 관리 | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | 자동화(예약된 에이전트/스크립트 실행) 확인 및 관리 | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | CLI로 BB를 살펴보고 관리합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 머신 저장 공간을 살펴보고, 오래된 스레드를 자동으로 보관하거나 콜드 스토리지로 옮기거나 삭제합니다. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | bb가 실행되는 컴퓨터를 살펴보거나 제어합니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | 저장 공간 확인 및 스레드 보존 관리(JSON 출력) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 설치 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | bb CLI 스킬 설치 | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -999,18 +1012,5 @@
 | Install Tailscale on this server's machine to reach bb over your tailnet | tailnet으로 bb에 접속하려면 이 서버 머신에 Tailscale을 설치하세요 | plugin tailscale (message) | `src/bb-0.51-11.json` |
 | Install the bb app on your phone: | 휴대폰에 bb 앱을 설치하세요: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb 밖에서 사용할 bb CLI를 설치합니다. 어떤 터미널에서든 bb를 제어할 수 있으며, Claude Code나 Codex처럼 bb 밖의 에이전트도 마찬가지입니다. bb의 스레드에는 이미 설치되어 있습니다. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | bb 밖의 에이전트도 bb CLI를 쓸 수 있도록 \~/.agents/skills와 \~/.claude/skills에 설치합니다. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install this plugin, bundled with BB. | BB에 포함된 이 플러그인을 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Installed | 설치됨 | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
-| Installed by | 설치한 주체 | ToolsView (label) | `src/bb-0.52-01.json` |
-| Installed plugins | 설치된 플러그인 | index (label) | `src/bb-0.51-03.json` |
-| Installed version unknown | 설치된 버전을 알 수 없음 | root-compose (text) | `src/bb-0.51-03.json` |
-| Installed version unknown; newer release available | 설치된 버전을 알 수 없음; 새 릴리스 있음 |  | `src/bb-0.51-03.json` |
-| Installed version unknown; requires a newer version | 설치된 버전을 알 수 없음; 더 새로운 버전 필요 |  | `src/bb-0.51-03.json` |
-| Installed: | 설치됨: |  | `src/bb-0.51-03.json` |
-| Installing | 설치 중 | plugin skills (text) | `src/bb-0.51-03.json` |
-| Installing plugin… | 플러그인 설치 중… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
-| Installing… | 설치하는 중… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
-| Installs | 설치 수 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

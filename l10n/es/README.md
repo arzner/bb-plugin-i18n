@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4790 |
+| translated | 4818 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 394 |
+| templates | 395 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load agent |
-| [2](strings-02.md) | Couldn't load agents | Instructions |
-| [3](strings-03.md) | IntelliJ IDEA | Plugin categories |
-| [4](strings-04.md) | Plugin commands | Start writing… |
-| [5](strings-05.md) | Started | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't check this thread's pull reques… |
+| [2](strings-02.md) | Couldn't copy upgrade command | Installed |
+| [3](strings-03.md) | Installed by | Pinned threads are never archived, moved… |
+| [4](strings-04.md) | Pinned threads, custom sections, project… | Spread load |
+| [5](strings-05.md) | Squash merge | ⚡ agent |
 
 ## Templates
 
@@ -270,6 +270,7 @@ examples of the numbers it is used for.
 | Showing the first `{n}` rows. | Mostrando las primeras `{n}` filas. |
 | Showing the first `{n}` columns. | Mostrando las primeras `{n}` columnas. |
 | Showing the first `{n}` rows and `{n2}` columns. | Mostrando las primeras `{n}` filas y `{n2}` columnas. |
+| Mentions with `{name}` | Menciones con `{name}` |
 | Show `{name}` panel | Mostrar panel «`{name}`» |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` procesador<br>**1000000, 0, 2, 3:** `{n}` procesadores |
 | Auto (`{n}`) | Auto (`{n}`) |

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | 將它們安裝到 \~/.agents/skills 和 \~/.claude/skills，讓 bb 之外的代理程式也能使用 bb CLI。 | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install this plugin, bundled with BB. | 安裝這個隨 BB 附帶的外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Installed | 已安裝 | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
+| Installed by | 安裝者 | ToolsView (label) | `src/bb-0.52-01.json` |
+| Installed plugins | 已安裝的外掛 | index (label) | `src/bb-0.51-03.json` |
+| Installed version unknown | 已安裝版本未知 | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | 已安裝版本未知；有較新的版本 |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | 已安裝版本未知；需要較新的版本 |  | `src/bb-0.51-03.json` |
+| Installed: | 已安裝： |  | `src/bb-0.51-03.json` |
+| Installing | 正在安裝 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | 正在安裝外掛… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | 正在安裝… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | 安裝量 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 | Installs itself when you're idle | 在你閒置時自動安裝 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Installs when bb restarts | 在 bb 重新啟動時安裝 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | 指令 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
@@ -75,7 +88,7 @@
 | Keep using | 繼續使用 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | 持續使用目前的帳號，直到它接近限額或失敗，再往清單下方切換。前面的帳號恢復後不會再被使用。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | 繼續等待 | ServerMoveOverlayController (text) | `src/bb-0.51-03.json` |
-| Keep warm worktrees ready for new threads | 為新對話保持預熱工作樹就緒 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Keep warm worktrees ready for new threads | 為新對話保持預熱工作樹就緒 | plugin environment-git-worktree (cli.register.summary) | `src/bb-0.51-11.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | 在 bb 執行期間使所選的 macOS 和 Windows 主機保持喚醒。 | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-09.json` |
 | Kept because a program is still running in this folder | 已保留，因為此資料夾中仍有程式在執行 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | 已保留，因為這台機器上的 BB 還無法檢查執行中的程式；請更新這台機器上的 BB | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -119,6 +132,7 @@
 | Legacy HTTP+SSE is not supported. | 不支援舊版 HTTP+SSE。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | 讓任何提供者都能向使用者提出選擇題，就像 Claude Code 原生的 AskUserQuestion 一樣。 | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | 讓 BB 控制應用程式內瀏覽器和已連線機器上的瀏覽器，並為無頭工作階段提供內嵌預覽。 | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
+| Let ChatGPT, Claude and other MCP clients control this bb | 讓 ChatGPT、Claude 和其他 MCP 用戶端控制此 bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | 淺色 | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
 | Limited by a parent thread | 受父對話限制 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | Limited by an ancestor thread | 受上層對話限制 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
@@ -309,6 +323,10 @@
 | Make the selected BB guide skills available to agents. | 讓所選的 BB guide 技能對代理程式可用。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Making a code… | 正在產生代碼… | SettingsView (text) | `src/bb-0.52-01.json` |
 | Manage | 管理 | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.51-09.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | 管理用於標題、提交訊息和語音輸入的 bb cloud AI | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | 管理 Claude 和 Codex 帳號並檢視 Account Pooler 中樞 | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage mobile, web, and desktop notifications | 管理行動裝置、網頁和桌面版通知 | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | 管理待處理的提供者自動重試 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨專案和資料夾管理已排程的 bb 工作。自動化無需手動輸入提示詞即可執行週期性或一次性任務。 | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | 管理於 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | 手動 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
@@ -977,6 +995,7 @@
 | Permission request | 權限請求 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission: Network access | 權限：網路存取 |  | `core.json` |
 | Permissions | 權限 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | 持久的 DevBrowser 桌面和無頭工作階段 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | 個人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
 | Personal actions | 「個人」區段操作 |  | `core.json` |
 | Personal folder | 個人資料夾 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -997,24 +1016,5 @@
 | Pin thread context | 釘選對話上下文 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Pink | 粉紅色 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
 | Pinned | 已釘選 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | 「已釘選」區段操作 |  | `core.json` |
-| Pinned memory | 釘選的記憶 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
-| Pinned threads are never archived, moved to cold storage or deleted. | 已釘選的對話永遠不會被封存、移入冷儲存或刪除。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Pinned threads, custom sections, projects, machines, and nested threads. | 釘選對話、自訂區段、專案、機器和巢狀對話。 | plugin thread-list (description) | `src/bb-0.51-09.json` |
-| Plan | 計畫 | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | 在 BB 中規劃和追蹤工作，將任務委派給代理程式，並保持任務上下文與執行對話關聯。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
-| Plan Mode | 計畫模式 | thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Plan mode active | 計畫模式已啟用 | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
-| Plan ready for review | 計畫已可審閱 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Plan review | 計畫審閱 | thread-detail (label) | `src/bb-0.51-05.json` |
-| Plan usage | 方案用量 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Plan, track, route, schedule, or automate work. | 規劃、追蹤、分派、排程或自動化工作。 | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Plans, mockups, and files you open will show up here. | 你開啟的計畫、原型和檔案將顯示在這裡。 | NewTabPage (text) | `src/bb-0.51-05.json` |
-| Please try again | 請重試 | index (description) | `src/bb-0.51-05.json` |
-| Please try again. | 請重試。 | thread-and-compose (description) | `src/bb-0.51-05.json` |
-| Please try opening the link again. | 請再次嘗試開啟連結。 | thread-detail (description) | `src/bb-0.51-05.json` |
-| Plugin | 外掛 | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
-| Plugin action failed | 外掛操作失敗 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Plugin API Tester | 外掛 API 測試器 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

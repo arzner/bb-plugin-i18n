@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6115 |
+| translated | 6143 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 391 |
+| templates | 392 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse thread is archived |
-| [2](strings-02.md) | Collapse Threads section | Failed to update appearance. |
-| [3](strings-03.md) | Failed to update environment. | More pages |
-| [4](strings-04.md) | More plugin actions | Ran ... |
-| [5](strings-05.md) | Ran 12 tests | Split left |
-| [6](strings-06.md) | Split right | Windows (via WSL), Linux \& remote machin… |
-| [7](strings-07.md) | Windows network paths are not supported.… | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse prompt box |
+| [2](strings-02.md) | Collapse provider usage | Failed to submit answer |
+| [3](strings-03.md) | Failed to submit response | Model lane headroom: Claude, Codex, Open… |
+| [4](strings-04.md) | Model providers | Queue for after the stop |
+| [5](strings-05.md) | Queue for after the stop (Enter) | Source |
+| [6](strings-06.md) | Source access denied. Check repository p… | When an idle thread holds at least 100k… |
+| [7](strings-07.md) | When stuck | 🧠 Extended |
 
 ## Templates
 
@@ -266,6 +266,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Showing the first `{n}` rows. | 仅显示前 `{n}` 行。 |
 | Showing the first `{n}` columns. | 仅显示前 `{n}` 列。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 仅显示前 `{n}` 行和前 `{n2}` 列。 |
+| Mentions with `{name}` | 通过 `{name}` 提及 |
 | Show `{name}` panel | 显示“`{name}`”面板 |
 | `{n}` processor<br>`{n}` processors | `{n}` 个处理器 |
 | Auto (`{n}`) | 自动（`{n}`） |

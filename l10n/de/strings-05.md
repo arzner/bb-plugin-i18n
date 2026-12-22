@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider icons | Anbietersymbole | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | Anbieter-ID, zum Beispiel claude-code oder codex; standardmäßig vom aufrufenden Thread, Projekt oder Nutzer | plugin automations (description) | `src/bb-0.52-02.json` |
+| Provider internal error | Interner Fehler des Anbieters |  | `src/bb-0.50-11.json` |
+| Provider logo | Anbieterlogo |  | `src/bb-0.50-11.json` |
+| Provider output token limit reached | Limit für Ausgabe-Tokens des Anbieters erreicht |  | `src/bb-0.50-11.json` |
+| Provider overloaded | Anbieter überlastet | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
+| Provider plugin failed to load | Anbieter-Plugin konnte nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-17.json` |
+| Provider policy blocked request | Richtlinie des Anbieters hat die Anfrage blockiert |  | `src/bb-0.50-11.json` |
+| Provider rate limit reached | Rate-Limit des Anbieters erreicht |  | `src/bb-0.50-11.json` |
+| Provider rate limit reached (error) | Rate-Limit des Anbieters erreicht (Fehler) |  | `src/bb-0.50-11.json` |
+| Provider rejected request | Anbieter hat die Anfrage abgelehnt |  | `src/bb-0.50-11.json` |
+| Provider retry | Anbieter-Wiederholung | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
+| Provider sandbox error | Sandbox-Fehler des Anbieters |  | `src/bb-0.50-11.json` |
+| Provider session was replaced; provider-side context was lost. | Die Anbieter-Sitzung wurde ersetzt; der Kontext auf Anbieterseite ging verloren. |  | `src/bb-0.50-11.json` |
+| Provider stream disconnected | Stream des Anbieters getrennt |  | `src/bb-0.50-11.json` |
+| Provider turn stopped responding | Die Runde beim Anbieter reagiert nicht mehr |  | `src/bb-0.50-11.json` |
+| Provider unavailable | Anbieter nicht verfügbar | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
+| Provider usage | Anbieter-Nutzung | marketplace, plugin plugin-api-docs, plugin provider-usage (aria-label, displayName, firstParty +2) | `src/bb-0.50-27.json` |
+| Provider usage (Pro) | Anbieter-Nutzung (Pro) |  | `src/bb-0.50-11.json` |
 | Provider usage (Pro) settings | Einstellungen von Provider usage (Pro) |  | `src/bb-0.50-11.json` |
 | Provider usage could not be loaded. | Die Nutzung des Anbieters konnte nicht geladen werden. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Provider usage refresh failed | Aktualisieren der Anbieternutzung fehlgeschlagen | plugin provider-usage (text) | `src/bb-0.50-32.json` |
@@ -103,6 +122,7 @@
 | Re-pair | Neu koppeln |  | `src/bb-0.50-12.json` |
 | Reach machines over several routes | Rechner über mehrere Routen erreichen |  | `src/bb-0.51.json` |
 | Reach this bb at its next address (beta) | Dieses bb unter seiner next-Adresse erreichen (Beta) |  | `src/bb-0.50-35.json` |
+| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve | Dieses bb privat unter https://\<machine\>.\<tailnet\>.ts.net über Tailscale Serve erreichen | plugin tailscale (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Erreiche dieses bb privat unter https://\<machine\>.\<tailnet\>.ts.net über Tailscale Serve, mit einem Klick eingerichtet. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51.json` |
 | Reachable on your tailnet | In deinem Tailnet erreichbar | plugin tailscale (title) | `src/bb-0.51.json` |
 | Reaches a different bb server | Führt zu einem anderen bb-Server | plugin tailscale (title) | `src/bb-0.51.json` |
@@ -111,6 +131,9 @@
 | Read | Gelesen<br>*only as the lead of a timeline row* | the lead of a timeline row, a file the agent has read ("Read src/app.ts"); elsewhere "Read" is an action and keeps the general entry | `context.json` |
 | Read 1 path | 1 Pfad gelesen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Read aloud | Vorlesen |  | `src/bb-0.50-12.json` |
+| Read an environment's git status, changed files and diffs | Git-Status, geänderte Dateien und Diffs einer Umgebung lesen | plugin git (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Read and maintain durable global and project memories | Dauerhafte globale und Projekt-Erinnerungen lesen und pflegen | plugin memory (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Read and update the custom instructions injected into agents | Die eigenen Anweisungen lesen und aktualisieren, die Agents mitgegeben werden | plugin custom-instructions (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Read applyPromo.ts | applyPromo.ts gelesen |  | `src/bb-0.50-12.json` |
 | Read file | Datei gelesen | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Read from | Gelesen aus |  | `src/bb-0.50-12.json` |
@@ -503,6 +526,7 @@
 | Run \`codex\` on the machine to sign in. | Führe \`codex\` auf dem Rechner aus, um dich anzumelden. |  | `src/runtime.json` |
 | Run a thread in a fresh git worktree on an enrolled machine | Einen Thread in einem frischen Git-Worktree auf einem angemeldeten Rechner ausführen | marketplace, plugin environment-git-worktree (description, manifest.description) | `src/bb-0.50-27.json` |
 | Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Einen Thread im eigenen Checkout des Projekts auf einem angemeldeten Rechner ausführen, auf dem Branch deiner Wahl | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.50-27.json` |
+| Run and inspect durable BB workflows | Dauerhafte BB-Workflows ausführen und ansehen | plugin workflows (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead. | Bash-Befehle in den Modi „Bearbeitungen annehmen“ und „Für mich freigeben“ in der Sandbox von Claude Code ausführen. Schalte es aus, um stattdessen die eigenen Befehlsfreigaben und Sandbox-Einstellungen von Claude Code zu verwenden. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
 | Run bb mcp-gateway import --help. | Führe bb mcp-gateway import --help aus. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run bb threads in on-demand, isolated sandboxes | bb-Threads in isolierten Sandboxes auf Abruf ausführen | marketplace, plugin environment-modal-sandbox (description, manifest.description) | `src/bb-0.50-27.json` |
@@ -648,6 +672,7 @@
 | Search parent threads | Übergeordnete Threads suchen | ThreadInfoEntries (aria-label, label) | `src/bb-0.50-23.json` |
 | Search plugins | Plugins durchsuchen | ToolsView (text) | `src/bb-0.50-26.json` |
 | Search plugins... | Plugins durchsuchen... | ToolsView (searchPlaceholder) | `src/bb-0.50-26.json` |
+| Search previous prompts and manage starred prompts | Frühere Prompts durchsuchen und mit Stern markierte Prompts verwalten | plugin prompt-library (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Search previous prompts, star favorites, and insert them into the composer. | Durchsuche frühere Prompts, markiere Favoriten mit einem Stern und füge sie ins Eingabefeld ein. | marketplace, plugin prompt-library (description, manifest.description) | `src/bb-0.50-27.json` |
 | Search projects | Projekte suchen | root-compose (aria-label, label, placeholder) | `src/bb-0.50-17.json` |
 | Search prompts | Prompts durchsuchen | plugin prompt-library (aria-label, placeholder, title) | `src/bb-0.50-32.json` |
@@ -699,6 +724,7 @@
 | Section name cannot be empty. | Der Name des Abschnitts darf nicht leer sein. | plugin thread-list (emptyMessage) | `src/bb-0.50-35.json` |
 | Sections | Abschnitte | plugin-frontend, plugin thread-list (aria-label, text, groupLabel +1) | `src/bb-0.50-17.json` |
 | Secure connection | Sichere Verbindung | BrowserTabDeck (aria-label) | `src/bb-0.50-01.json` |
+| Securely request credentials and write them to a dotenv file. | Zugangsdaten sicher anfordern und in eine dotenv-Datei schreiben. | plugin secrets (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Securely request credentials from a user and reconcile them into dotenv files. | Fordert Zugangsdaten sicher beim Nutzer an und überträgt sie in dotenv-Dateien. | marketplace, plugin secrets (description, manifest.description) | `src/bb-0.50-27.json` |
 | Security | Sicherheit | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Security Guidance | *same as English* |  | `src/bb-0.50-13.json` |
@@ -752,7 +778,7 @@
 | Send later | Später senden | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.50-27.json` |
 | Send later… | Später senden… | plugin scheduled-send (label) | `src/bb-0.50-32.json` |
 | Send now | Jetzt senden | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
-| Send one message to several threads | Eine Nachricht an mehrere Threads senden | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send one message to several threads | Eine Nachricht an mehrere Threads senden | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | Sendeoptionen | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.50-28.json` |
 | Send push messages to your registered phones and tablets. | Push-Nachrichten an deine registrierten Handys und Tablets senden. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
 | Send test notification | Testbenachrichtigung senden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
@@ -981,31 +1007,5 @@
 | Sign in to Codex | Bei Codex anmelden | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Melde dich an, um dieses bb mit deinem getbb.app-Konto zu verknüpfen. Fernzugriff und gehostete Dienste wie das Erzeugen von Titeln und Commit-Nachrichten verwenden es. | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Sign in to Tailscale | Bei Tailscale anmelden | plugin tailscale (title) | `src/bb-0.51.json` |
-| Sign in to Tailscale on the machine running this bb server. | Melde dich auf dem Rechner mit diesem bb-Server bei Tailscale an. | plugin tailscale (body) | `src/bb-0.51.json` |
-| Sign in to this bb | Bei diesem bb anmelden | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | Bei deinem bb-Konto anmelden | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
-| Sign in to your bb account to use bb connect | Melde dich bei deinem bb-Konto an, um bb connect zu verwenden |  | `src/runtime.json` |
-| Sign in with browser (recommended) | Im Browser anmelden (empfohlen) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | Mit Gerätecode anmelden (bei Anmeldung von einem anderen Gerät) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with email | Mit E-Mail anmelden |  | `src/bb-0.50-13.json` |
-| Sign out | Abmelden | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.50-28.json` |
-| Sign out of | Abmelden von | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | Beim Server einer Verbindung abmelden und das gespeicherte Token löschen | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | Von deinem bb-Konto abmelden? | plugin bb-account (text) | `src/bb-0.50-28.json` |
-| Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | Dieses bb mit bb account bei seinem getbb.app-Konto an- oder abmelden und prüfen, welches Konto Fernzugriff und gehostete Dienste verwenden. |  | `src/bb-0.50-13.json` |
-| Sign-in | Anmeldung | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | Anmeldecode | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.50-28.json` |
-| Sign-in code copied | Anmeldecode kopiert | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Sign-in didn't finish · try again | Anmeldung nicht abgeschlossen · erneut versuchen | OnboardingFirstRun (signInFailed) | `src/bb-0.50-16.json` |
-| Sign-in didn't finish. | Die Anmeldung wurde nicht abgeschlossen. | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
-| Sign-in failed. Try again. | Anmeldung fehlgeschlagen. Versuche es erneut. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | Angemeldet | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| Signed in again to | Erneut angemeldet bei | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Signed in with a subscription | Mit einem Abo angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Mit einem Abo angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
-| Signed in with an API key | Mit einem API-Schlüssel angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with an API key, but this provider offers no models for that kind of sign-in | Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
-| Signed in · a tool needs more access | Angemeldet · ein Tool braucht mehr Zugriff | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in · renews by itself | Angemeldet · erneuert sich selbst | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

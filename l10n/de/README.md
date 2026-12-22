@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6075 |
+| translated | 6103 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 389 |
+| templates | 390 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse background activity |
-| [2](strings-02.md) | Collapse background agents | Failed to reorder project. |
-| [3](strings-03.md) | Failed to reorder queued message | Microphone is not providing audio. Check… |
-| [4](strings-04.md) | Microphone is unavailable or already in… | Provider usage (Pro) |
-| [5](strings-05.md) | Provider usage (Pro) settings | Signed in · renews by itself |
-| [6](strings-06.md) | Signed in, but this provider offers no m… | Waiting for environment |
-| [7](strings-07.md) | Waiting for host to reconnect... | 🧠 Extended |
+| [1](strings-01.md) | % left | Collaborate with agents on editing Markd… |
+| [2](strings-02.md) | Collapse | Failed to remove project. |
+| [3](strings-03.md) | Failed to remove section. | Message this thread |
+| [4](strings-04.md) | Messaged agent | Provider icon |
+| [5](strings-05.md) | Provider icons | Sign in to Tailscale |
+| [6](strings-06.md) | Sign in to Tailscale on the machine runn… | Viewed image: |
+| [7](strings-07.md) | Viewing | 🧠 Extended |
 
 ## Templates
 
@@ -267,6 +267,7 @@ examples of the numbers it is used for.
 | Showing the first `{n}` rows. | Die ersten `{n}` Zeilen werden angezeigt. |
 | Showing the first `{n}` columns. | Die ersten `{n}` Spalten werden angezeigt. |
 | Showing the first `{n}` rows and `{n2}` columns. | Die ersten `{n}` Zeilen und `{n2}` Spalten werden angezeigt. |
+| Mentions with `{name}` | Erwähnungen mit `{name}` |
 | Show `{name}` panel | Bereich „`{name}`“ anzeigen |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` Prozessor<br>**0, 2, 3:** `{n}` Prozessoren |
 | Auto (`{n}`) | Auto (`{n}`) |

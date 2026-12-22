@@ -6,6 +6,32 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
+| Setup guide | Руководство по настройке | SettingsView, thread-detail (text, label, title) | `src/batch4.json` |
+| Setup method | Способ настройки | root-compose (aria-label) | `src/batch2.json` |
+| Setup runs again in the warm worktree after its folders moved | Настройка снова запустится в готовом рабочем дереве после перемещения его папок | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
+| Setup steps | Шаги настройки | OnboardingFirstRun (aria-label) | `src/bb-0.50.json` |
+| Shane Logsdon | *kept in English on purpose* |  | `src/wave2-04.json` |
+| Share anonymous usage data | Делиться анонимными данными об использовании | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
+| Shared | Общий | plugin skills (label, text) | `src/bb-0.51.json` |
+| Shared diff and syntax-highlighting code loads only for plugins that use it. | Общий код диффов и подсветки синтаксиса загружается только для плагинов, которые его используют. |  | `src/wave5.json` |
+| Shared in-flight promise | Общий выполняющийся промис |  | `src/wave3.json` |
+| Shared ports | Общие порты | plugin connect (text) | `src/wave2-07.json` |
+| Shared ports on the next address | Общие порты на адресе next |  | `src/bb-0.50-plugins.json` |
+| Shared · project | Общий · проект | plugin skills (shared-project) | `src/bb-0.50.json` |
+| Shared · user | Общий · пользователь | plugin skills (shared-user) | `src/bb-0.50.json` |
+| Shelf not found. | Полка не найдена. | ToolsView (message) | `src/bb-0.50.json` |
+| Ship a board your agents move cards across while they work. | Создай доску, по которой агенты двигают карточки в процессе работы. | thread-detail (hook) | `src/wave2-07.json` |
+| Ship task delegation | Делегирование задач готово к отправке |  | `src/wave2-07.json` |
+| Ship the release | Выкатить релиз |  | `src/wave2-10.json` |
+| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Поставляется только как скачиваемый бинарник. Установи его сам, затем добавь в «Свои агенты» с его командой. | plugin provider-acp (text) | `src/bb-0.50-plugins.json` |
+| Ships with bb | В комплекте с bb | plugin skills (tooltip) | `src/batch2.json` |
+| Short name | Короткое имя | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Короткое имя, с которого начинаются имена инструментов сервера, как в linear\_\_create\_issue: строчные буквы, цифры и одиночные подчёркивания, не больше 32 символов. По умолчанию составляется из имени | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Short TTL cache | Кеш с коротким TTL |  | `src/wave2-07.json` |
+| Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | Недолговечные коды сопряжения и журнал действий с аккаунтом — например, подключение или отзыв машины. |  | `src/wave2-10.json` |
+| Shortcut already used by | Сочетание уже используется в | SettingsView (text) | `src/bb-0.50.json` |
+| Should fix | Стоит исправить |  | `src/wave2-07.json` |
 | shouldStartComposingFromLocationState(location.state), ); const \[navigateToThreadAfterCreate\] = useNavigateToThreadAfterCreatePreference(); const \[forkSeed, setForkSeed\] = useState | *same as English* |  | `src/wave2-12.json` |
 | Show | Показать | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50.json` |
 | Show 1 more line | Показать ещё 1 строку | thread-detail (text) | `src/bb-0.50.json` |
@@ -145,6 +171,7 @@
 | Sign out of a connection's server and delete the stored token | Выйти с сервера подключения и удалить сохранённый токен | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | Выйти из аккаунта bb? | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | Вход или выход из аккаунта getbb.app через bb account, проверка аккаунта для удаленного доступа и сервисов. |  | `src/wave6.json` |
+| Sign this bb in to your getbb.app account | Выполнить вход этого bb в твой аккаунт getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Sign-in | Вход | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | Код входа | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.50-plugins.json` |
 | Sign-in code copied | Код входа скопирован | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
@@ -174,6 +201,7 @@
 | Skill install did not finish | Установка навыка не завершилась | index (text) | `src/bb-0.50.json` |
 | Skill name | Название навыка | plugin skills (label) | `src/batch4.json` |
 | Skill not found. | Навык не найден. | plugin skills (message) | `src/wave2-04.json` |
+| Skill this plugin adds to your agents | Навык, который этот плагин добавляет твоим агентам | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | Навыки | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `core.json` |
 | Skills options | Опции навыков |  | `src/wave6.json` |
 | Skip | Пропустить | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
@@ -980,33 +1008,5 @@
 | Unknown error | Неизвестная ошибка | SettingsView (text) | `src/wave2-11.json` |
 | Unknown folder resolution failure | Неизвестная ошибка определения папки | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | Неизвестная машина | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
-| Unknown project | Неизвестный проект | SettingsView, plugin storage-retention (text) | `src/wave2-11.json` |
-| unknown reason | неизвестная причина | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Unlimited | Без лимита | plugin concurrency-limit (placeholder) | `core.json` |
-| Unlink | Отвязать | plugin tasks (text, noneLabel) | `src/bb-0.50-plugins.json` |
-| Unpaid Services terms | Условия Unpaid Services | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Unpin | Открепить | index (label) | `core.json` |
-| Unpin thread context | Открепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
-| Unread | Непрочитанные |  | `core.json` |
-| Unread thread failed | Непрочитанный тред завершён ошибкой | plugin-frontend (unread-error) | `src/wave5.json` |
-| Unread thread succeeded | Непрочитанный тред завершён успешно | plugin-frontend (unread-success) | `core.json` |
-| Unsaved changes | Несохранённые изменения | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
-| Unstar | Убрать из избранного | plugin prompt-library (aria-label, title) | `src/bb-0.50-plugins.json` |
-| Unsupported | Не поддерживается | SettingsView (text) | `src/bb-0.50.json` |
-| Untitled thread | Тред без названия | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/wave2-07.json` |
-| Untracked | Не отслеживается | plugin git (label, text, untracked) | `core.json` |
-| Up to date | Обновлено | MachineSettingsView, plugin git, update-state (label, text) | `src/wave2-01.json` |
-| Update | Обновить | OnboardingFirstRun, SettingsView, ToolsView +7 (buttonLabel, text, label) | `core.json` |
-| Update all | Обновить все | SettingsView (tooltipLabel, visibleLabel) | `src/wave2-01.json` |
-| Update and restart | Обновить и перезапустить | sidebar-update-preferences (confirmLabel) | `src/bb-0.50.json` |
-| Update available | Доступно обновление | ToolsView, plugin provider-acp, update-state (label, text, update-available) | `src/wave2-01.json` |
-| Update bb | Обновить bb | SettingsView (mobileTitle) | `src/wave2-04.json` |
-| Update bb now? | Обновить bb сейчас? | sidebar-update-preferences (title) | `src/bb-0.50.json` |
-| Update bb to install this plugin | Обнови bb, чтобы установить этот плагин | ToolsView (title) | `src/batch4.json` |
-| Update bb to load a compatible bundled plugin. | Обнови bb для загрузки совместимого встроенного плагина. |  | `src/wave2-07.json` |
-| Update bb. | Обнови bb. | ToolsView (text) | `src/bb-0.50.json` |
-| Update blocked | Обновление заблокировано | ToolsView (aria-label) | `src/batch2.json` |
-| Update check failed | Не удалось проверить обновления | SettingsView (text) | `src/wave2-11.json` |
-| Update check incomplete | Проверка обновлений не завершена |  | `src/wave2-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

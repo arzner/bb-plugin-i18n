@@ -170,6 +170,7 @@
   { "en": "Showing the first {n} rows.", "ja": "最初の{n}行を表示しています。" },
   { "en": "Showing the first {n} columns.", "ja": "最初の{n}列を表示しています。" },
   { "en": "Showing the first {n} rows and {n2} columns.", "ja": "最初の{n}行と{n2}列を表示しています。" },
+  { "en": "Mentions with {name}", "ja": "{name} でメンション" },
   { "en": "{name} CSV preview", "ja": "「{name}」の CSV プレビュー", "place": "csv" },
   { "en": "Show {name} panel", "ja": "「{name}」パネルを表示" },
   { "en": "{name} is offline. Showing last update.", "ja": "{name} はオフラインです。前回の更新内容を表示しています。", "place": "usage-machine" },

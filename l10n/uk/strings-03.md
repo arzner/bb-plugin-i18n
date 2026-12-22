@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed | Встановлено | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
+| Installed by | Ким встановлено | ToolsView (label) | `src/bb-0.52-01.json` |
+| Installed plugins | Встановлені плагіни | index (label) | `src/bb-0.51-03.json` |
+| Installed version unknown | Встановлена версія невідома | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | Встановлена версія невідома; доступний новіший випуск |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | Встановлена версія невідома; потрібна новіша версія |  | `src/bb-0.51-03.json` |
+| Installed: | Встановлено: |  | `src/bb-0.51-03.json` |
+| Installing | Встановлення | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | Встановлення плагіна… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | Встановлення… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | Встановлення | ToolsView (most-installed) | `src/bb-0.51-03.json` |
+| Installs itself when you're idle | Встановиться сам, коли ти не працюєш | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Installs when bb restarts | Встановиться під час перезапуску bb | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | Інструкції | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
@@ -73,7 +86,7 @@
 | Keep using | Користуватися далі | ToolsView (text) | `src/bb-0.51-03.json` |
 | Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | Використовувати поточний обліковий запис, доки він не наблизиться до ліміту або не дасть збій, а потім переходити далі за списком. Попередні облікові записи не використовуються знову, коли відновляться. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | Чекати далі | ServerMoveOverlayController (text) | `src/bb-0.51-03.json` |
-| Keep warm worktrees ready for new threads | Тримати готові робочі дерева для нових тредів | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Keep warm worktrees ready for new threads | Тримати готові робочі дерева для нових тредів | plugin environment-git-worktree (cli.register.summary) | `src/bb-0.51-11.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | Не дає вибраним хостам macOS і Windows засинати, поки працює bb. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-09.json` |
 | Kept because a program is still running in this folder | Залишено, бо в цій теці ще працює програма | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | Залишено, бо BB на цій машині ще не вміє перевіряти запущені програми; онови BB на цій машині | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -118,6 +131,7 @@
 | Legacy HTTP+SSE is not supported. | Застарілий HTTP+SSE не підтримується. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Дозволяє будь-якому провайдерові ставити користувачу запитання з варіантами відповідей, як це нативно робить AskUserQuestion у Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Дозволь BB керувати вбудованим браузером і браузерами на під’єднаних машинах, із вбудованим переглядом для сеансів без інтерфейсу. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
+| Let ChatGPT, Claude and other MCP clients control this bb | Дозволити ChatGPT, Claude та іншим клієнтам MCP керувати цим bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | Світла | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
 | Limited by a parent thread | Обмежено батьківським тредом | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | Limited by an ancestor thread | Обмежено тредом-предком | plugin push-notifications (text) | `src/bb-0.51-09.json` |
@@ -308,6 +322,10 @@
 | Make the selected BB guide skills available to agents. | Зробити вибрані навички BB guide доступними агентам. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Making a code… | Створення коду… | SettingsView (text) | `src/bb-0.52-01.json` |
 | Manage | Керувати | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.51-09.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | Керувати bb cloud AI для назв, повідомлень комітів і голосового введення | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Керувати обліковими записами Claude і Codex та переглядати хаб Account Pooler | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage mobile, web, and desktop notifications | Керувати сповіщеннями на мобільних, у вебі й на ПК | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | Керувати автоматичними повторами в провайдера, що очікують | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Керуй запланованою роботою bb у проєктах і теках. Автоматизації виконують повторювані або одноразові завдання без ручних промптів. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | Керується в | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | Вручну | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
@@ -975,6 +993,7 @@
 | Permission request | Запит доступу | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
 | Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | Постійні сеанси DevBrowser на ПК і без інтерфейсу | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | Особисте | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
 | Personal actions | Дії з розділом «Особисте» |  | `core.json` |
 | Personal folder | Особиста тека | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -997,24 +1016,5 @@
 | Pinned | Закріплені | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 | Pinned actions | Дії з розділом «Закріплені» |  | `core.json` |
 | Pinned memory | Закріплений спогад | plugin memory (aria-label) | `src/bb-0.51-09.json` |
-| Pinned threads are never archived, moved to cold storage or deleted. | Закріплені треди ніколи не архівуються, не переносяться в холодне сховище й не видаляються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Pinned threads, custom sections, projects, machines, and nested threads. | Закріплені треди, власні розділи, проєкти, машини й вкладені треди. | plugin thread-list (description) | `src/bb-0.51-09.json` |
-| Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Плануй і відстежуй роботу в BB, делегуй завдання агентам і тримай контекст завдань пов’язаним із робочими тредами. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
-| Plan Mode | Режим плану | thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Plan mode active | Режим плану ввімкнено | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
-| Plan ready for review | План готовий до перевірки | thread-detail (text) | `src/bb-0.51-05.json` |
-| Plan review | Рев’ю плану | thread-detail (label) | `src/bb-0.51-05.json` |
-| Plan usage | Використання тарифу | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Plan, track, route, schedule, or automate work. | Плануй, відстежуй, маршрутизуй, розкладай або автоматизуй роботу. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Plans, mockups, and files you open will show up here. | Тут з’являтимуться плани, макети й файли, які ти відкриваєш. | NewTabPage (text) | `src/bb-0.51-05.json` |
-| Please try again | Спробуй ще раз | index (description) | `src/bb-0.51-05.json` |
-| Please try again. | Спробуй ще раз. | thread-and-compose (description) | `src/bb-0.51-05.json` |
-| Please try opening the link again. | Спробуй відкрити посилання ще раз. | thread-detail (description) | `src/bb-0.51-05.json` |
-| Plugin | Плагін | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
-| Plugin action failed | Не вдалося виконати дію плагіна | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Plugin API Tester | Тестер API плагінів | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | Навичка створення плагінів | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin cache is already clean | Кеш плагінів уже чистий | index (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

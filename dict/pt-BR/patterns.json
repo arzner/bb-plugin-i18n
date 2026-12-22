@@ -173,6 +173,7 @@
   { "en": "Showing the first {n} rows.", "pt-BR": "Mostrando as primeiras {n} linhas." },
   { "en": "Showing the first {n} columns.", "pt-BR": "Mostrando as primeiras {n} colunas." },
   { "en": "Showing the first {n} rows and {n2} columns.", "pt-BR": "Mostrando as primeiras {n} linhas e {n2} colunas." },
+  { "en": "Mentions with {name}", "pt-BR": "Menções com {name}" },
   { "en": "{name} CSV preview", "pt-BR": "Prévia CSV de “{name}”", "place": "csv" },
   { "en": "Show {name} panel", "pt-BR": "Mostrar painel “{name}”" },
   { "en": "{name} is offline. Showing last update.", "pt-BR": "{name} está offline. Mostrando a última atualização.", "place": "usage-machine" },

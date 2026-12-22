@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4834 |
+| translated | 4862 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 390 |
+| templates | 391 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load agent |
-| [2](strings-02.md) | Couldn't load agents | Installs when bb restarts |
-| [3](strings-03.md) | Instructions | Plugin cache is already clean |
-| [4](strings-04.md) | Plugin categories | Start voice input · Right-click for voic… |
-| [5](strings-05.md) | Start writing… | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't check this thread's pull reques… |
+| [2](strings-02.md) | Couldn't copy upgrade command | Install this plugin, bundled with BB. |
+| [3](strings-03.md) | Installed | Pinned memory |
+| [4](strings-04.md) | Pinned threads are never archived, moved… | Splits for everyone |
+| [5](strings-05.md) | Spread load | ⚡ agent |
 
 ## Templates
 
@@ -266,6 +266,7 @@ examples of the numbers it is used for.
 | Showing the first `{n}` rows. | Показано перші рядки (`{n}`). |
 | Showing the first `{n}` columns. | Показано перші стовпці (`{n}`). |
 | Showing the first `{n}` rows and `{n2}` columns. | Показано перші рядки (`{n}`) і стовпці (`{n2}`). |
+| Mentions with `{name}` | Згадки через `{name}` |
 | Show `{name}` panel | Показати панель «`{name}`» |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процесор<br>**2, 3, 4:** `{n}` процесори<br>**0, 5, 6:** `{n}` процесорів<br>**0.5:** `{n}` процесора |
 | Auto (`{n}`) | Авто (`{n}`) |

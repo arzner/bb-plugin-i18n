@@ -6,6 +6,34 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Squash merge | Fusión con squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | Fusionando la pull request con squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | La comprobación de squash merges está incompleta; los recuentos pueden incluir commits ya fusionados. | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | Worktrees obsoletos | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | Destacar | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star current draft | Destacar borrador actual | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | Destacar borrador | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | Dar estrella en GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | Destacar prompt | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | Destacados | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | Empezar | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Inicia una obtención en segundo plano de origin, o del único remoto si no hay origin, para el repositorio de un entorno, como mucho una vez cada 30 segundos por repositorio. Las ramas actualizadas llegan por branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Empieza una tarea en tu escritorio y consúltala desde cualquier lugar. Puedes cambiar esto luego en Ajustes. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | Inicia un hilo en el proyecto activo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | Empezar de nuevo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Inicia Claude Code con las herramientas de navegador de Claude in Chrome. Requiere la extensión de Chrome e iniciar sesión en claude.ai en el host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | Iniciar contexto nuevo en este hilo | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | Empezar desde un ejemplo | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | Empezar desde: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Empezar por la cuenta cuya cuota semanal se reinicia antes, para aprovecharla antes de perderla. Las cuentas sin reinicio conocido van al final. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Empezar por la cuenta con menos conversaciones activas y, después, por la que tenga más cuota semanal disponible. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
+| Start terminal | Iniciar terminal | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
+| Start thread | Iniciar hilo | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | Empezar a usar bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
+| Start voice input | Iniciar entrada de voz | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
+| Start voice input · Right-click for voice preferences | Iniciar entrada de voz · Clic derecho para las preferencias de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Start writing… | Empieza a escribir… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Started | Iniciado | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | Comando en segundo plano iniciado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | Flujo de trabajo iniciado | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
