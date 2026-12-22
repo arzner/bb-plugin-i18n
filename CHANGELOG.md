@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.95 (bb 0.52.0)
+## 0.12.96 (bb 0.52.0)
 
 - Templates in all nine languages for the labels of the composer, bb's
   toasts and sidebar, the plugin forms, the browser's tab deck and the
