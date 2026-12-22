@@ -910,9 +910,10 @@ async function settle(page) {
  * shows one (`placeholders`, #336), by the same rule: a cut one counts when
  * bb's English placeholder fits the field in bb's English layout (the
  * buttons beside a field take its room): on its twin in a copy of the
- * page's part around it with bb's English, laid out in a second body for
- * one synchronous step (an approximation; the page's body does not
- * change), or, where the copy has no twin of the field, in the field
+ * page's part around it with bb's English, laid out in a second body
+ * apart from the page's for one synchronous step (an approximation; the
+ * page's body stays as it was), or, where the copy has no twin of the
+ * field, in the field
  * itself (`placeholderBox`,
  * `clippedPlaceholder` and `inEnglishLayout` of
  * tools/livecheck-screens.mjs). They are reported apart from the clipped

@@ -705,46 +705,47 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * measures the English there (#336), with the twin's own font (a container
  * query may size it otherwise).
  *
- * The copy is of the field's root, its ancestor right in the body, made in
- * a document of its own (where nothing loads and no custom element
- * upgrades), with bb's English in every text the plugin translated
- * (`textOriginal(node)`, else undefined) and in every placeholder of
- * `fields` (a selector) it translated (`placeholderOriginal(field)`). It is
- * laid out in a second `<body>` after the page's, with the body's
- * attributes (so rules for the body and its children hold), at the root's
- * width where the body lays its children out side by side, measured and
- * taken away in one synchronous step. The plugin and bb watch the page's
- * body, and nothing in it changes: no text, attribute or style. For that
- * step the page's body is no longer the last child of `<html>`, so a rule
- * that matches it by that (`body:last-child`) may not; the scroll
- * positions that moves are put back.
+ * The copy is of the field's root, its ancestor right in the body, built
+ * node by node in a document of its own (elements made by tag, not cloned:
+ * nothing of a custom element's registry or `is` value comes along), with
+ * bb's English in every text the plugin translated (`textOriginal(node)`,
+ * else undefined) and in every placeholder of `fields` (a selector) it
+ * translated (`placeholderOriginal(field)`). It is laid out in a second
+ * `<body>` with the body's attributes and width (so rules for the body and
+ * its children hold), in a box out of the flow put first in `<html>`, at
+ * the root's width where the body lays its children out side by side,
+ * measured and taken away in one synchronous step. The page's body, which
+ * the plugin and bb watch, stays as it was: nothing in it changes, it stays
+ * the last child of `<html>` and its only `<body>`, and the box takes no
+ * room beside it (only a rule for the body's index among `<html>`'s
+ * children, `body:nth-child(2)`, would see it).
  *
  * It is built for bb's own pages, not for markup made to break it, and the
  * English layout is an approximation: translated attributes other than
  * placeholders (`aria-label`, `title`, shown by CSS `attr()`) stay
  * translated, rules that match the root by its place among its siblings
- * do not match the copy, and a field in an open modal dialog, a popover or
- * a fullscreen element (the top layer, laid out apart) has no twin.
+ * or the body as a child of `<html>` (`html > body`) do not match the
+ * copy, and a field in an open modal dialog, a popover or a fullscreen
+ * element (the top layer, laid out apart) has no twin.
  *
  * The copy keeps the page's state and code out of the page: its radio
  * buttons get names of their own (in the page's groups they would uncheck
- * the page's), its fields the values, checks and selections of the page's
- * where the clone differs (a select's before the twins are paired: it may
- * fill its `<selectedcontent>` anew), no `form` attribute, no `autofocus`,
- * no inline event handlers (`on…`), no scripts (empty templates), no
- * stylesheet links, no text in a `<style>` (the page's own applies), no
- * external SVG references, no `<meta http-equiv>` or `<base>`, and an
- * image, a frame, an embedded object, a video, an audio player, an element
- * with code of its own (a name defined as a custom element, a prototype
- * that is not its tag's: a built-in it customizes) and an element with an
- * open shadow root become empty boxes of their size; nothing of these is
- * read but their box. A field in one of these, a root that is one, or a
- * body that is one has no twin. What still can: a rule with a `url()` that
- * matches the copy but not the page, a closed shadow root of a plain
- * element (it is not seen), `id`s twice for the moment. The DOM is read
- * from the prototypes (a form's named fields cover its members,
- * `<input name="localName">`), only the HTML members of HTML elements.
- * Uses nothing outside its arguments.
+ * the page's), its fields the values, checks and selections of the page's,
+ * no `form` attribute, no `autofocus`, no inline event handlers (`on…`), no
+ * scripts (empty templates), no text in a `<style>` (the page's own
+ * applies), no stylesheet links, no external SVG references, no legacy
+ * `background` images, no `<meta http-equiv>` or `<base>`, and an image, a
+ * frame, an embedded object, a video, an audio player, a select's
+ * `<selectedcontent>`, an element with code of its own (a name defined as
+ * a custom element, a prototype that is not its tag's: a built-in it
+ * customizes) and an element with an open shadow root become empty boxes
+ * of their size; nothing of these is read but their box. A field in one of
+ * these, a root that is one, or a body that is one has no twin. What still
+ * can: a rule with a `url()` that matches the copy but not the page, a
+ * closed shadow root of a plain element (it is not seen), `id`s twice for
+ * the moment. The DOM is read from the prototypes (a form's named fields
+ * cover its members, `<input name="localName">`), only the HTML members of
+ * HTML elements. Uses nothing outside its arguments.
  */
 export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measure, fields }) {
   const results = new Map();
@@ -761,42 +762,51 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     const own = Object.getOwnPropertyDescriptor(prototype, name);
     return own.get ? (node) => own.get.call(node) : (node, ...args) => own.value.apply(node, args);
   };
-  const { Node, Element, HTMLElement, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement, HTMLOptionElement } = view;
+  const setter = (prototype, name) => {
+    const own = Object.getOwnPropertyDescriptor(prototype, name);
+    return (node, value) => own.set.call(node, value);
+  };
+  const { Node, CharacterData, Element, HTMLElement, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement, HTMLOptionElement } =
+    view;
   const body = member(view.Document.prototype, "body")(document);
   const html = member(view.Document.prototype, "documentElement")(document);
-  const walkerOf = member(view.Document.prototype, "createTreeWalker");
   const inert = member(view.Document.prototype, "implementation")(document).createHTMLDocument("");
   if (!body || !html) return results;
   const nodeTypeOf = member(Node.prototype, "nodeType");
   const parentOf = member(Node.prototype, "parentElement");
-  const contains = member(Node.prototype, "contains");
+  const firstChildOf = member(Node.prototype, "firstChild");
+  const nextSiblingOf = member(Node.prototype, "nextSibling");
+  const appendChild = member(Node.prototype, "appendChild");
+  const dataOf = member(CharacterData.prototype, "data");
   const localNameOf = member(Element.prototype, "localName");
   const namespaceOf = member(Element.prototype, "namespaceURI");
-  const attributesOf = member(Element.prototype, "getAttributeNames");
+  const prefixOf = member(Element.prototype, "prefix");
+  const attributesOf = member(Element.prototype, "attributes");
+  const attributeCount = member(view.NamedNodeMap.prototype, "length");
+  const attributeAt = member(view.NamedNodeMap.prototype, "item");
   const attributeOf = member(Element.prototype, "getAttribute");
   const setAttribute = member(Element.prototype, "setAttribute");
-  const removeAttribute = member(Element.prototype, "removeAttribute");
-  const append = member(Element.prototype, "append");
+  const setAttributeNS = member(Element.prototype, "setAttributeNS");
+  const prepend = member(Element.prototype, "prepend");
   const remove = member(Element.prototype, "remove");
-  const replaceWith = member(Element.prototype, "replaceWith");
   const matches = member(Element.prototype, "matches");
-  const selectAll = member(Element.prototype, "querySelectorAll");
   const shadowOf = member(Element.prototype, "shadowRoot");
   const rectOf = member(Element.prototype, "getBoundingClientRect");
-  const scrollTopOf = member(Element.prototype, "scrollTop");
-  const scrollLeftOf = member(Element.prototype, "scrollLeft");
-  const scrollTo = (node, name, value) => Object.getOwnPropertyDescriptor(Element.prototype, name).set.call(node, value);
   const offsetWidthOf = member(HTMLElement.prototype, "offsetWidth");
   const offsetHeightOf = member(HTMLElement.prototype, "offsetHeight");
   const typeOf = member(HTMLInputElement.prototype, "type");
   const inputValueOf = member(HTMLInputElement.prototype, "value");
+  const setInputValue = setter(HTMLInputElement.prototype, "value");
   const checkedOf = member(HTMLInputElement.prototype, "checked");
+  const setChecked = setter(HTMLInputElement.prototype, "checked");
   const textareaValueOf = member(HTMLTextAreaElement.prototype, "value");
+  const setTextareaValue = setter(HTMLTextAreaElement.prototype, "value");
   const multipleOf = member(HTMLSelectElement.prototype, "multiple");
   const selectedIndexOf = member(HTMLSelectElement.prototype, "selectedIndex");
+  const setSelectedIndex = setter(HTMLSelectElement.prototype, "selectedIndex");
   const optionsOf = member(HTMLSelectElement.prototype, "options");
   const selectedOf = member(HTMLOptionElement.prototype, "selected");
-  const { SHOW_ELEMENT, SHOW_TEXT } = view.NodeFilter;
+  const setSelected = setter(HTMLOptionElement.prototype, "selected");
   const HTML = "http://www.w3.org/1999/xhtml";
   const SVG = "http://www.w3.org/2000/svg";
   const is = (node, selector) => {
@@ -816,150 +826,164 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     }
     return null;
   };
-  const prototypes = new Map();
-  // Code of its own a copy would run, or a shadow root it would not show:
-  // a name defined as a custom element, a prototype that is not its tag's
-  // (a custom element, a built-in it customizes), an open shadow root.
-  const coded = (node) => {
+  // An element of `node`'s tag in the copy's document, plain: made there,
+  // no definition of a custom element applies. Null where none can be.
+  const plain = (node) => {
     const name = localNameOf(node);
     const namespace = namespaceOf(node);
-    const customized = attributeOf(node, "is");
-    const defined = (value) => Boolean(value && value.includes("-") && view.customElements?.get(value));
-    if (defined(name) || defined(customized) || shadowOf(node) !== null) return true;
-    const key = `${namespace} ${name}`;
-    if (!prototypes.has(key)) {
+    const prefix = prefixOf(node);
+    try {
+      return inert.createElementNS(namespace, prefix ? `${prefix}:${name}` : name);
+    } catch {
+      // A name the HTML parser allows and createElementNS does not (`xml:widget`).
       try {
-        prototypes.set(key, Object.getPrototypeOf(inert.createElementNS(namespace, name)));
+        return namespace === HTML ? inert.createElement(name) : null;
       } catch {
-        // A name no element of the namespace can have (`xml:widget`).
-        prototypes.set(key, null);
+        return null;
       }
+    }
+  };
+  const prototypes = new Map();
+  // Code of its own, or a shadow root a copy would not show: a name defined
+  // as a custom element, a prototype that is not its tag's (a custom
+  // element, a built-in it customizes), an open shadow root.
+  const coded = (node) => {
+    const name = localNameOf(node);
+    const defined = (value) => Boolean(value && value.includes("-") && view.customElements?.get(value));
+    if (defined(name) || defined(attributeOf(node, "is")) || shadowOf(node) !== null) return true;
+    const key = `${namespaceOf(node)} ${prefixOf(node)} ${name}`;
+    if (!prototypes.has(key)) {
+      const made = plain(node);
+      prototypes.set(key, made && Object.getPrototypeOf(made));
     }
     return Object.getPrototypeOf(node) !== prototypes.get(key);
   };
-  const LOADS = ["img", "video", "audio", "iframe", "frame", "object", "embed", "fencedframe", "portal"];
+  const LOADS = ["img", "video", "audio", "iframe", "frame", "object", "embed", "fencedframe", "portal", "selectedcontent"];
   const KEPT = [
     "display", "position", "top", "right", "bottom", "left", "float", "clear", "vertical-align",
     "margin-top", "margin-right", "margin-bottom", "margin-left", "align-self", "justify-self", "order",
     "flex-grow", "flex-shrink", "flex-basis", "grid-row-start", "grid-row-end", "grid-column-start", "grid-column-end",
   ];
   const sizeOf = (node) =>
-    node instanceof HTMLElement
+    namespaceOf(node) === HTML
       ? { width: offsetWidthOf(node), height: offsetHeightOf(node) }
       : { width: rectOf(node).width, height: rectOf(node).height };
-  if (coded(body)) return results;
+  // An empty box of the size of what loads or runs code.
+  const standFor = (node) => {
+    const style = view.getComputedStyle(node);
+    const { width, height } = sizeOf(node);
+    const stand = inert.createElement("span");
+    const kept = KEPT.map((property) => `${property}:${style.getPropertyValue(property)}`).join(";");
+    setAttribute(
+      stand,
+      "style",
+      `${kept};${style.display === "inline" ? "display:inline-block;" : ""}box-sizing:border-box;` +
+        `width:${width}px;height:${height}px`,
+    );
+    return stand;
+  };
+  // The attributes of `node` on `twin` but what would load or run.
+  const copyAttributes = (node, twin, kept = () => true) => {
+    const attributes = attributesOf(node);
+    for (let index = 0; index < attributeCount(attributes); index += 1) {
+      const attribute = attributeAt(attributes, index);
+      const { name, namespaceURI, value } = attribute;
+      if (/^on/i.test(name) || name === "autofocus" || name === "form" || name === "background" || !kept(name, value)) continue;
+      try {
+        setAttributeNS(twin, namespaceURI, name, value);
+      } catch {
+        // A name with a colon and no namespace, as the HTML parser makes it (`xml:lang`).
+        try {
+          setAttribute(twin, name, value);
+        } catch {
+          // Left out.
+        }
+      }
+    }
+  };
+  const dropped = (name, namespace) => {
+    if (namespace === SVG) return (attribute, value) => !/^(xlink:)?href$/.test(attribute) || value.startsWith("#");
+    if (namespace !== HTML) return () => true;
+    if (name === "link") return (attribute) => attribute !== "href" && attribute !== "imagesrcset";
+    if (name === "meta") return (attribute) => attribute !== "http-equiv";
+    if (name === "base") return (attribute) => attribute !== "href";
+    return () => true;
+  };
+  if (coded(body) || coded(html)) return results;
   const roots = new Map();
   for (const field of list) {
     const root = rootOf(field);
     if (root && !coded(root)) roots.set(root, [...(roots.get(root) ?? []), field]);
   }
   const token = Math.random().toString(36).slice(2);
-  const sideBySide = !["block", "flow-root", "list-item"].includes(view.getComputedStyle(body).display);
+  const displayOf = (node) => view.getComputedStyle(node).display;
+  const sideBySide = !["block", "flow-root", "list-item"].includes(displayOf(body));
+  const htmlBlock = ["block", "flow-root", "list-item"].includes(displayOf(html));
   for (const [root, measured] of roots) {
-    const copy = inert.importNode(root, true);
-    // A select's selection first: setting it may fill its <selectedcontent>
-    // anew, which the pairs below then hold.
-    const selects = [...(localNameOf(root) === "select" ? [root] : []), ...selectAll(root, "select")];
-    const copied = [...(localNameOf(copy) === "select" ? [copy] : []), ...selectAll(copy, "select")];
-    if (selects.length !== copied.length) continue;
-    selects.forEach((select, index) => {
-      const twin = copied[index];
-      if (namespaceOf(select) !== HTML || coded(select)) return;
-      if (multipleOf(select)) {
-        [...optionsOf(select)].forEach((option, at) => {
-          const other = twin.options[at];
-          if (other && other.selected !== selectedOf(option)) other.selected = selectedOf(option);
-        });
-      } else if (twin.selectedIndex !== selectedIndexOf(select)) {
-        twin.selectedIndex = selectedIndexOf(select);
-      }
-    });
-    // Paired before anything else changes.
-    const pairs = [[root, copy]];
-    const nodes = walkerOf(document, root, SHOW_ELEMENT | SHOW_TEXT);
-    const copies = inert.createTreeWalker(copy, SHOW_ELEMENT | SHOW_TEXT);
-    let paired = true;
-    for (let node = nodes.nextNode(), twin = copies.nextNode(); node || twin; node = nodes.nextNode(), twin = copies.nextNode()) {
-      if (!node || !twin || nodeTypeOf(node) !== twin.nodeType) {
-        paired = false;
-        break;
-      }
-      pairs.push([node, twin]);
-    }
-    if (!paired) continue;
     const twins = new Map();
-    const stands = [];
-    const scripts = [];
-    for (const [node, twin] of pairs) {
-      if (nodeTypeOf(node) === 3) {
-        const original = textOriginal(node);
-        if (original !== undefined) twin.data = original;
-        continue;
-      }
-      // Nothing of an element with code of its own is read.
-      if (coded(node)) {
-        stands.push([node, twin]);
-        continue;
-      }
+    const controls = [];
+    // The twin of an element: an empty box, an empty template for a
+    // script, or a plain element of its tag with its attributes; whether
+    // its children are copied too.
+    const twinOf = (node) => {
       const name = localNameOf(node);
       const namespace = namespaceOf(node);
-      if (namespace === HTML && is(node, fields)) {
+      // Nothing of an element with code of its own is read but its box.
+      if (coded(node) || (namespace === HTML && (LOADS.includes(name) || (name === "input" && typeOf(node) === "image")))) {
+        return [standFor(node), false, true];
+      }
+      if (name === "script") return [inert.createElement("template"), false];
+      const twin = plain(node);
+      if (!twin) return [standFor(node), false, true];
+      copyAttributes(node, twin, dropped(name, namespace));
+      if (namespace !== HTML) return [twin, true];
+      if (is(node, fields)) {
         const original = placeholderOriginal(node);
         if (original !== undefined) setAttribute(twin, "placeholder", original);
         if (measured.includes(node)) twins.set(node, twin);
       }
-      for (const attribute of attributesOf(twin)) {
-        if (/^on/i.test(attribute) || attribute === "autofocus" || attribute === "form") removeAttribute(twin, attribute);
-      }
-      if (name === "script") {
-        scripts.push(twin);
-      } else if (name === "style") {
-        // The page's own applies to the copy as well; a second one would
-        // load its imports again and come later in the cascade.
-        twin.textContent = "";
-      } else if (namespace === SVG) {
-        for (const attribute of ["href", "xlink:href"]) {
-          const value = attributeOf(twin, attribute);
-          if (value !== null && !value.startsWith("#")) removeAttribute(twin, attribute);
+      if (name === "input" || name === "textarea" || name === "select") controls.push([node, twin, name]);
+      // The page's own style applies to the copy; a second one would load
+      // its imports again and come later in the cascade.
+      return [twin, name !== "style"];
+    };
+    const [copy, , standing] = twinOf(root);
+    if (standing) continue;
+    const pending = [[root, copy]];
+    while (pending.length) {
+      const [node, twin] = pending.pop();
+      for (let child = firstChildOf(node); child; child = nextSiblingOf(child)) {
+        const type = nodeTypeOf(child);
+        if (type === 3) {
+          appendChild(twin, inert.createTextNode(textOriginal(child) ?? dataOf(child)));
+        } else if (type === 1) {
+          const [made, descend] = twinOf(child);
+          appendChild(twin, made);
+          if (descend) pending.push([child, made]);
         }
-      } else if (namespace !== HTML) {
-        // MathML and the like: nothing to keep in step.
-      } else if (name === "input") {
-        const type = typeOf(node);
-        if (type !== "file" && twin.value !== inputValueOf(node)) twin.value = inputValueOf(node);
-        if (twin.checked !== checkedOf(node)) twin.checked = checkedOf(node);
-        if (type === "radio" && attributeOf(node, "name")) setAttribute(twin, "name", `${attributeOf(node, "name")} ${token}`);
-        if (type === "image") stands.push([node, twin]);
-      } else if (name === "textarea") {
-        if (twin.value !== textareaValueOf(node)) twin.value = textareaValueOf(node);
-      } else if (name === "link") {
-        removeAttribute(twin, "href");
-        removeAttribute(twin, "imagesrcset");
-      } else if (name === "meta") {
-        removeAttribute(twin, "http-equiv");
-      } else if (name === "base") {
-        removeAttribute(twin, "href");
-      } else if (LOADS.includes(name)) {
-        stands.push([node, twin]);
       }
     }
-    for (const twin of scripts) replaceWith(twin, inert.createElement("template"));
-    // Empty boxes of the size of what loads or runs code.
-    for (const [node, twin] of stands) {
-      if (twin === copy) continue;
-      const style = view.getComputedStyle(node);
-      const { width, height } = sizeOf(node);
-      const stand = inert.createElement("span");
-      const kept = KEPT.map((property) => `${property}:${style.getPropertyValue(property)}`).join(";");
-      setAttribute(
-        stand,
-        "style",
-        `${kept};${style.display === "inline" ? "display:inline-block;" : ""}box-sizing:border-box;` +
-          `width:${width}px;height:${height}px`,
-      );
-      replaceWith(twin, stand);
+    // The fields' state, once their children are in, where the copy's
+    // differs (a submit's `value` set would be an attribute, its label).
+    for (const [node, twin, name] of controls) {
+      if (name === "input") {
+        const type = typeOf(node);
+        if (type !== "file" && inputValueOf(twin) !== inputValueOf(node)) setInputValue(twin, inputValueOf(node));
+        if (checkedOf(twin) !== checkedOf(node)) setChecked(twin, checkedOf(node));
+        if (type === "radio" && attributeOf(node, "name")) setAttribute(twin, "name", `${attributeOf(node, "name")} ${token}`);
+      } else if (name === "textarea") {
+        if (textareaValueOf(twin) !== textareaValueOf(node)) setTextareaValue(twin, textareaValueOf(node));
+      } else if (!multipleOf(node)) {
+        if (selectedIndexOf(twin) !== selectedIndexOf(node)) setSelectedIndex(twin, selectedIndexOf(node));
+      } else {
+        const options = [...optionsOf(node)];
+        const copied = [...optionsOf(twin)];
+        if (options.length !== copied.length) continue;
+        options.forEach((option, at) => {
+          if (selectedOf(copied[at]) !== selectedOf(option)) setSelected(copied[at], selectedOf(option));
+        });
+      }
     }
-    if (stands.some(([, twin]) => twin === copy)) continue;
     const style = view.getComputedStyle(root);
     if (sideBySide && !["absolute", "fixed"].includes(style.position) && style.display !== "contents") {
       const own = attributeOf(copy, "style");
@@ -971,29 +995,40 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
           "box-sizing:border-box !important;flex:none !important",
       );
     }
-    // A second body after the page's, with its attributes; `document.body`
-    // stays the page's.
-    const second = inert.importNode(body, false);
-    for (const attribute of attributesOf(second)) if (/^on/i.test(attribute)) removeAttribute(second, attribute);
-    append(second, copy);
-    // Rules that match the page's body by its place (`body:last-child`)
-    // may change for the moment: scroll positions are put back.
-    const scrolled = [];
-    const all = walkerOf(document, html, SHOW_ELEMENT);
-    for (let node = all.currentNode; node; node = all.nextNode()) {
-      const top = scrollTopOf(node);
-      const left = scrollLeftOf(node);
-      if (top || left) scrolled.push([node, top, left]);
-    }
+    // A second body with the page's attributes and width (its height too
+    // where `<html>` lays it out otherwise than as a block), in a box out
+    // of the flow first in `<html>`: the page's body stays its last child
+    // and its only body, and keeps its room. `document.body` stays the
+    // page's.
+    const second = inert.createElement("body");
+    copyAttributes(body, second);
+    const own = attributeOf(second, "style");
+    setAttribute(
+      second,
+      "style",
+      `${own ? `${own};` : ""}width:${offsetWidthOf(body)}px !important;min-width:0 !important;max-width:none !important;` +
+        (htmlBlock ? "" : `height:${offsetHeightOf(body)}px !important;min-height:0 !important;max-height:none !important;`) +
+        "box-sizing:border-box !important",
+    );
+    const sides = view.getComputedStyle(html);
+    const inner = (outer, edges) =>
+      outer - edges.reduce((sum, edge) => sum + (Number.parseFloat(sides.getPropertyValue(edge)) || 0), 0);
+    const box = inert.createElement("div");
+    setAttribute(
+      box,
+      "style",
+      "display:block !important;position:absolute !important;top:0 !important;left:0 !important;" +
+        `width:${inner(offsetWidthOf(html), ["border-left-width", "border-right-width", "padding-left", "padding-right"])}px !important;` +
+        `height:${inner(offsetHeightOf(html), ["border-top-width", "border-bottom-width", "padding-top", "padding-bottom"])}px !important;` +
+        "margin:0 !important;padding:0 !important;border:0 !important;transform:none !important",
+    );
+    appendChild(second, copy);
+    appendChild(box, second);
     try {
-      append(html, second);
-      for (const [field, twin] of twins) if (contains(copy, twin)) results.set(field, measure(twin));
+      prepend(html, box);
+      for (const field of measured) if (twins.has(field)) results.set(field, measure(twins.get(field)));
     } finally {
-      remove(second);
-      for (const [node, top, left] of scrolled) {
-        if (scrollTopOf(node) !== top) scrollTo(node, "scrollTop", top);
-        if (scrollLeftOf(node) !== left) scrollTo(node, "scrollLeft", left);
-      }
+      remove(box);
     }
   }
   return results;

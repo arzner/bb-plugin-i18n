@@ -12,33 +12,40 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   line of one that does not wrap), measured with the placeholder's font on
   a canvas, and bb's English placeholder fits the field in bb's English
   layout: translated buttons beside a field take its room, so the field's
-  root (its ancestor right in the body) is copied with bb's English in its
-  texts and placeholders into a second `<body>` after the page's for one
-  synchronous step, and the English is measured on the field's twin there,
-  with the twin's own font. Nothing in the page's body, which the plugin
-  and bb watch, changes, so the plugin forgets none of its translations;
-  a scroll position a rule for the body's place moves for that step is put
-  back. The copy leaves out what would load or run on bb's pages (images,
-  frames, media, custom elements and shadow hosts are empty boxes of their
-  size; scripts, event handler attributes, stylesheet links and the text
-  of `<style>`s go) and reads the DOM from its prototypes. It is built for
-  bb's own pages, not for markup made to break it, and the English layout
-  is an approximation (translated `aria-label`s and `title`s stay); a
-  field in the top layer (a modal dialog, a popover) or in a custom
-  element has no twin and is measured in its own box. Fields in bb's closed drawers (`inert`, off screen) are not
-  measured. They are reported apart from the clipped labels: report.json
-  has `clippedPlaceholders` per layout, report.md a column and a list of
-  their own, and the CI gate notes the rows with some without failing.
-  `node tools/livecheck-gate.mjs --fail-on-placeholders` makes them fail
-  like clipped labels; CI does not pass it yet.
+  root (its ancestor right in the body) is built anew, element by element
+  of the same tags, with bb's English in its texts and placeholders, in a
+  second `<body>` with the body's attributes and width, in a box out of
+  the flow put first in `<html>` for one synchronous step, and the English
+  is measured on the field's twin there, with the twin's own font. The
+  page's body, which the plugin and bb watch, stays as it was (nothing in
+  it changes, it stays the last child of `<html>` and keeps its room), so
+  the plugin forgets none of its translations and no scroll position or
+  animation of the page moves. The copy leaves out what would load or run
+  on bb's pages (images, frames, media, a select's `<selectedcontent>`,
+  custom elements and shadow hosts are empty boxes of their size; scripts,
+  event handler attributes, stylesheet links and the text of `<style>`s
+  go; made in a document of its own, no element takes a custom element's
+  definition) and reads the DOM from its prototypes. It is built for bb's
+  own pages, not for markup made to break it, and the English layout is
+  an approximation (translated `aria-label`s and `title`s stay); a field
+  in the top layer (a modal dialog, a popover) or in a custom element has
+  no twin and is measured in its own box. Fields in bb's closed drawers
+  (`inert`, off screen) are not measured. They are reported apart from the
+  clipped labels: report.json has `clippedPlaceholders` per layout,
+  report.md a column and a list of their own, and the CI gate notes the
+  rows with some without failing. `node tools/livecheck-gate.mjs
+  --fail-on-placeholders` makes them fail like clipped labels; CI does not
+  pass it yet.
 - bb harness's API key form (Settings → Plugins → bb harness, "Use an API
   key"): its placeholder is «Ключ» in Russian and Ukrainian, «Clave» in
-  Spanish and «Chave» in Brazilian Portuguese (context entries for bb
-  harness's "Model providers" and "Signed in" lists), which fit the room
-  the translated Save and Cancel leave on a 390 px phone (58, 48, 73 and
-  86 px); the general entries stay everywhere else. In German no wording
-  fits the 43 px there («Schlüssel» needs 72), so it keeps the general
-  entry; zh-TW already shows «API 金鑰», which fits.
+  Spanish and «Chave» in Brazilian Portuguese, which fit the room the
+  translated Save and Cancel leave on a 390 px phone (58, 48, 73 and
+  86 px). They are context entries for an "API key" inside an element
+  labelled "Model providers" or "Signed in": in bb 0.52 bb harness's two
+  lists, where that is only this placeholder; the general entries stay
+  elsewhere. In German no wording fits the 43 px there («Schlüssel» needs
+  72), so it keeps the general entry; zh-TW already shows «API 金鑰», which
+  fits.
 
 ## 0.12.84 (bb 0.52.0)
 

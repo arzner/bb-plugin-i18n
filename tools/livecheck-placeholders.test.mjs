@@ -83,12 +83,16 @@ describe("inEnglishLayout (#336)", () => {
       },
       measure: (twin) => {
         // While it is measured: the copy of the root (<main>) with bb's
-        // English in a second body after the page's; the page as it was.
+        // English in a second body, in a box first in <html>; the page as
+        // it was, its body still the last child of <html> and its only body.
         const copy = twin.closest("body > *");
+        const second = copy.parentElement;
         seen.push({
           copy: copy.querySelector("#row").textContent,
           placeholder: twin.getAttribute("placeholder"),
-          body: copy.parentElement !== document.body && copy.parentElement.previousElementSibling === document.body,
+          body: second !== document.body && second.localName === "body" && second.parentElement === document.documentElement.firstElementChild,
+          box: second.parentElement.getAttribute("style").startsWith("display:block !important;position:absolute !important;"),
+          pageBody: document.body.matches(":last-child") && document.body.matches(":only-of-type"),
           bodies: document.documentElement.querySelectorAll(":scope > body").length,
           page: byId("row").textContent,
           twin: twin !== byId("key") && twin.ownerDocument === document,
@@ -97,7 +101,10 @@ describe("inEnglishLayout (#336)", () => {
       },
       fields: PLACEHOLDER_FIELDS,
     });
-    expect(seen).toEqual([{ copy: "AllSaveCancel", placeholder: "API key", body: true, bodies: 2, page: "TodoGuardarCancelar", twin: true }]);
+    expect(seen).toEqual([
+      { copy: "AllSaveCancel", placeholder: "API key", body: true, box: true, pageBody: true, bodies: 1, page: "TodoGuardarCancelar", twin: true },
+    ]);
+    expect(document.documentElement.firstElementChild).toBe(document.head);
     expect(results).toEqual(new Map([[byId("key"), "measured"]]));
 
     await settle();
@@ -155,8 +162,10 @@ describe("inEnglishLayout (#336)", () => {
       expect(seen[0].copy).toBe(seen[1].copy);
       expect(seen.every(({ copy }) => copy !== byId(copy.id))).toBe(true);
       expect(new Set(seen.map(({ copy }) => copy)).size).toBe(3);
-      // The body's attributes, but no event handler; the roots as they are.
-      expect(seen[0].body).toEqual({ class: "dark antialiased" });
+      // The body's attributes and width, but no event handler; the roots as they are.
+      expect(Object.keys(seen[0].body)).toEqual(["class", "style"]);
+      expect(seen[0].body.class).toBe("dark antialiased");
+      expect(seen[0].body.style).toMatch(/^width:\d+(\.\d+)?px !important;min-width:0 !important;max-width:none !important;.*box-sizing:border-box !important$/);
       expect(seen.map(({ style }) => style)).toEqual([null, null, "position: fixed; left: 4px", null]);
       expect(document.documentElement.querySelectorAll(":scope > body")).toHaveLength(1);
       expect(document.body.children).toHaveLength(3);
@@ -236,7 +245,7 @@ describe("inEnglishLayout (#336)", () => {
     // A form's named fields cover its DOM members in a browser
     // ([LegacyOverrideBuiltIns]); jsdom does not, so they are put on it
     // (not those jsdom's own selector matching reads).
-    for (const name of ["remove", "after", "cloneNode", "setAttribute", "removeAttribute", "parentElement", "children", "contains", "shadowRoot", "replaceWith", "style", "offsetWidth", "getBoundingClientRect"]) {
+    for (const name of ["remove", "after", "cloneNode", "setAttribute", "removeAttribute", "parentElement", "children", "contains", "shadowRoot", "replaceWith", "style", "offsetWidth", "getBoundingClientRect", "nodeType", "firstChild", "nextSibling", "attributes", "prefix", "namespaceURI"]) {
       const named = document.createElement("input");
       named.name = name;
       form.append(named);
@@ -420,6 +429,26 @@ describe("inEnglishLayout (#336)", () => {
     expect(made).toBe(0);
   });
 
+  it("puts an empty box for a select's <selectedcontent>: picking an option in the copy clones nothing", () => {
+    document.body.innerHTML = `<main id="main"><select id="select"><option>a</option><option><i>b</i></option></select><input id="field" placeholder="x"></main>`;
+    // The HTML parser of jsdom keeps no <button> in a <select>: made by script.
+    const button = document.createElement("button");
+    const content = document.createElement("selectedcontent");
+    content.append(Object.assign(document.createElement("i"), { textContent: "b" }));
+    button.append(content);
+    byId("select").prepend(button);
+    byId("select").selectedIndex = 1;
+    const seen = [];
+    copies(["field"], {
+      measure: (twin) => {
+        const select = twin.closest("body > *").querySelector("select");
+        seen.push({ content: select.querySelectorAll("selectedcontent").length, button: select.firstElementChild.innerHTML, index: select.selectedIndex });
+        return twin.id;
+      },
+    });
+    expect(seen).toEqual([{ content: 0, button: expect.stringMatching(/^<span style=".*"><\/span>$/), index: 1 }]);
+  });
+
   it("measures no SVG or MathML element as a field and keeps a name no namespace allows", () => {
     // An <input> in an <svg> is an SVG element; `xml:widget` the HTML parser
     // makes, createElementNS throws on it.
@@ -438,7 +467,7 @@ describe("inEnglishLayout (#336)", () => {
     });
     // The SVG and MathML ones have twins but nothing HTML of them is read.
     expect(measured).toEqual(["field"]);
-    expect(kinds).toEqual([["svg", "math", "span", "input"]]);
+    expect(kinds).toEqual([["svg", "math", "xml:widget", "input"]]);
   });
 
   it("makes no twin in a body with code of its own", () => {
