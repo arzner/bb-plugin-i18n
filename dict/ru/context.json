@@ -162,6 +162,18 @@
     "note": "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general \"Active\" («Активные») names several things in bb's lists and filters (threads, automations, tasks)"
   },
   {
+    "en": "API key",
+    "ru": "Ключ",
+    "ancestorAriaLabel": "Model providers",
+    "note": "bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list \"Model providers\"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere \"API key\" (the Account Pooler's account kind, the plugin API docs) keeps the general entry"
+  },
+  {
+    "en": "API key",
+    "ru": "Ключ",
+    "ancestorAriaLabel": "Signed in",
+    "note": "bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list \"Signed in\"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere \"API key\" (the Account Pooler's account kind, the plugin API docs) keeps the general entry"
+  },
+  {
     "en": "elapsed",
     "ru": "с запуска",
     "markup": "workflow-run-time",
