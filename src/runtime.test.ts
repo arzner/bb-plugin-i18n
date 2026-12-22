@@ -517,10 +517,6 @@ describe("user dictionary edge cases", () => {
 });
 
 describe("collecting switched from the settings section", () => {
-  // Waits on real timers for the runtime's first batch of untranslated
-  // strings (the translator's `flushDelayMs`, 2 s) after loading the
-  // runtime, and gives that wait 5 s of its own: more than vitest's 5 s for
-  // the whole case leaves (#372: 2.5 s on a busy host).
   it("does not let the answer to a batch sent before switching off turn it back on", async () => {
     const server = { collecting: true, reports: 0 };
     let answerReport!: () => void;
@@ -551,18 +547,27 @@ describe("collecting switched from the settings section", () => {
     unmount = runtime.mount();
     await vi.waitFor(() => expect(runtime.isCollecting()).toBe(true));
 
-    // A label the dictionary does not know goes out in the next batch.
-    const extra = document.createElement("span");
-    extra.textContent = UNTRANSLATED_BB_STRING;
-    document.body.appendChild(extra);
-    await vi.waitFor(() => expect(server.reports).toBe(1), { timeout: 5000 });
+    // A label the dictionary does not know goes out in the next batch,
+    // after the translator's `flushDelayMs` (2 s): on fake timers, so the
+    // case does not wait for it (#372: 2.5 s on a busy host, with a wait
+    // of 5 s inside vitest's 5 s for the case).
+    vi.useFakeTimers();
+    try {
+      const extra = document.createElement("span");
+      extra.textContent = UNTRANSLATED_BB_STRING;
+      document.body.appendChild(extra);
+      await vi.advanceTimersByTimeAsync(5000);
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(server.reports).toBe(1);
 
     expect(await runtime.setCollecting(false)).toBeNull();
     expect(runtime.isCollecting()).toBe(false);
     answerReport();
     await settle();
     expect(runtime.isCollecting()).toBe(false);
-  }, 15_000);
+  });
 });
 
 describe("names of third-party plugins", () => {

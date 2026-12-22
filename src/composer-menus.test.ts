@@ -99,11 +99,12 @@ const group = (title: string, rows: string[], id = "heading") =>
 
 /**
  * A group of more than 24 commands (`mO`): each row in an absolutely placed
- * slot of a list of its own, as tall as all `count` rows. bb renders only
- * the rows in view and four more on each side: `rows` from row `first` on.
+ * slot of a list of its own, as tall as all `count` rows. bb renders the
+ * rows in view, four more on each side and the selected row: `rows` from
+ * row `first` on.
  */
 const virtualGroup = (title: string, rows: string[], id = "heading", count = rows.length, first = 0) =>
-  `<div>${heading(title, id)}<div class="relative [overflow-anchor:none]" style="height:${count * 29}px">` +
+  `<div>${heading(title, id)}<div class="relative [overflow-anchor:none]" style="height:${count * 29 - 1}px">` +
   rows.map((markup, index) => `<div class="absolute inset-x-1 flex" style="top:${(first + index) * 29}px">${markup}</div>`).join("") +
   `</div></div>`;
 
@@ -446,8 +447,9 @@ describe.each(REGISTRY)("the composer's menus in %s (#312, #313)", (locale) => {
     });
 
     it("tells the groups of a virtualized list (more than 24 commands) by their headings", () => {
-      // 30 skills and 26 commands, scrolled to where the skills end: the
-      // rows bb renders there (#372: all 56 took up to 3.4 s on a busy host).
+      // 30 skills and 26 commands, scrolled to where the skills end, the
+      // selected row in view: the rows bb renders there (#372: all 56 took
+      // up to 3.4 s on a busy host).
       const skills = Array.from({ length: 8 }, (_, index) =>
         commandRow(`skill${22 + index}`, icon("Zap"), `skill-${22 + index}`, "Settings"),
       );

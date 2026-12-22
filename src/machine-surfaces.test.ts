@@ -400,11 +400,11 @@ describe.each(REGISTRY)("machine names without a marker in %s (#176)", (locale) 
     expect(byId("spaced-input").getAttribute("aria-label")).toBe(template("{name} thread limit", "East  coast"));
   });
 
-  // Each language's templates that end in a name ("Open workspace in
-  // {name}", "Move the server to {name}") would read the name's start as
-  // their own words and the rest with bb's "thread limit" as the name: a
-  // machine named so, a page each (#372: all 77 a language on one page,
-  // since #273, part 2, took up to 8 s on a busy host).
+  // Each language's templates of words and then a name ("Open workspace in
+  // {name}", "Moving server to {name}"; 45 a language) would read the
+  // name's start as their own words and the rest with bb's "thread limit"
+  // as the name: a machine named so, a page each (#372: all on one page
+  // took up to 8 s on a busy host).
   const templateNames = PATTERNS[locale]
     .map((entry) => entry.en.split("|")[0]!)
     .filter((en) => /^[A-Z][A-Za-z ]+ \{name\}$/.test(en))

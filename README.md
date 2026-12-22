@@ -2449,9 +2449,9 @@ hundred cards takes seconds, and a busy host makes that several times
 longer. Keep each case under vitest's 5 s with room to spare (#372): a test
 over many independent cases gets a case each (a plain `it` per case, or
 `it.each`), a page holds what its check needs (bb's rows in view, a limit
-plus one), and only a test whose size or real-time wait is the point (bb's
-cap of 100 CSV columns, the translator's 2 s batch delay) gets a timeout of
-its own, with the reason beside it.
+plus one), a wait for one of the translator's timers runs on fake timers,
+and only a test whose size is the point (bb's cap of 100 CSV columns) gets a
+timeout of its own, with the reason beside it.
 
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data

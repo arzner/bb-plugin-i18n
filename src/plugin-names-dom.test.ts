@@ -204,9 +204,10 @@ describe.each(REGISTRY)("plugin names in %s", (locale) => {
   });
 
   it("reads a few hundred texts around the name, and keeps a description found within them", () => {
-    // translate="no": the translator passes over the filler whole, the
-    // plugin's names count its texts (#372: 600 texts it translates took
-    // up to 4.7 s on a busy host).
+    // translate="no": the translator leaves the filler out of its
+    // translation (it only walks it to restore), the plugin's names count
+    // its texts (#372: 600 texts it reads for translation took up to 4.7 s
+    // on a busy host).
     const filler = `<div translate="no">${"<i>x</i>".repeat(600)}</div>`;
     start(`<div><span id="name">${escape(name)}</span><div><p>${escape(DESCRIPTION)}</p>${filler}</div></div>`);
     expect(text("name")).toBe(name);

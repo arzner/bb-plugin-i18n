@@ -10,21 +10,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   as much as its page holds (jsdom's selector engine takes milliseconds
   for each element, text and hint), so a test over many independent
   cases now has a case each: the usage panel's hints by reset and its
-  short names by model, a machine named like each template that ends in
-  a name, the rows without "Open" by entry, the catalog's install button
-  by state, a skill's badge by form, the notices by caption, the Account
-  Pooler's resets, times and token ages, the CSV notes by browser, the
-  context entries by language. A page holds what its check needs: the
-  plugin names' 600 texts past the name sit under `translate="no"` (the
-  translator passes over them, the names still count them), the
-  composer's virtualized groups show the rows bb renders in view, ten
-  project rows instead of 40, and the rows test of more elements than a
-  row holds has a page per shape and render. Two keep their size or wait
-  and get a timeout of their own: bb's cap of 100 CSV columns and the
-  runtime's first batch of untranslated strings (2 s on real timers). The
-  three timeouts raised by hand before (30 s, 30 s, 20 s) are gone, and
-  the plugin names' file builds its dictionary once at collection instead
-  of once per key. README (Development) says how to keep a case small.
+  short names by model, a machine named like each template of words and
+  then a name, the rows without "Open" by entry, the catalog's install
+  button by state, a skill's badge by form, the notices by caption, the
+  Account Pooler's resets, times and token ages, the CSV notes by
+  browser, the context entries by language. A page holds what its check
+  needs: the plugin names' 600 texts past the name sit under
+  `translate="no"` (the translator leaves them out of its translation,
+  the names still count them), the composer's virtualized groups show
+  the rows bb renders in view, ten project rows instead of 40, and the
+  rows test of more elements than a row holds has a page per shape and
+  render. The runtime's first batch of untranslated strings comes after
+  the translator's 2 s on fake timers. One case keeps its size and gets
+  a timeout of its own: bb's cap of 100 CSV columns. The three timeouts
+  raised by hand before (30 s, 30 s, 20 s) are gone, and the plugin
+  names' file builds its dictionary once at collection instead of once
+  per key. README (Development) says how to keep a case small.
 
 ## 0.12.99 (bb 0.52.0)
 
