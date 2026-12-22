@@ -253,9 +253,8 @@
     ]
   },
   {
-    "why": "Errors of bb's own invariants and schemas, thrown at bb's developers or written to the console (index, plugin-frontend, thread-detail, ModelReasoningMenu, useCompilerSafeVirtualizer, plugin-pierre-runtime): an unknown settings section, a realtime target or a value bb did not expect, a duplicate id in stored settings, a missing prop, a language alias defined twice, a code theme, a stylesheet or a favicon that did not load.",
+    "why": "Errors of bb's own invariants and schemas, thrown at bb's developers or written to the console (index, plugin-frontend, thread-detail, ModelReasoningMenu, useCompilerSafeVirtualizer): an unknown settings section, a realtime target or a value bb did not expect, a duplicate id in stored settings, a missing prop, a language alias defined twice, a code theme, a stylesheet or a favicon that did not load.",
     "shapes": [
-      "CodeView.{} cannot be used when CodeView is controlled. Use initialItems for imperative item updates.",
       "Duplicate override for {}",
       "Duplicate tab id: {}",
       "Failed to load favicon image: {}",
@@ -295,7 +294,6 @@
   {
     "why": "Not text: CSS values and class lists, URLs and route paths, ids and keys, React display names and Markdown or diff source that bb builds with a template literal (`url(…) center / contain no-repeat`, `auto {}px`, `{}#msg={}`, `{}/childThreads`, `Resource{}{}Section`, `SdkMember({})`, `diff --git a/{} …`).",
     "shapes": [
-      "PierreWorkerPoolGated({})",
       "Resource{}{}Section",
       "SdkMember({})",
       "auto {}px",

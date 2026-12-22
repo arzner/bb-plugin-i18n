@@ -167,6 +167,24 @@ const NON_TEXT_PROPS = new Set([
  */
 export const MAX_LENGTH = 600;
 
+/**
+ * SVG path data, an icon drawn in code (bb 0.52's marks of a machine's
+ * operating system, "M0 0h11.377v11.372H0zM12.623 0H24…", #355): a moveto
+ * and a number first, then nothing but path commands and numbers, every
+ * command but a closepath followed by a number, an `e` only as a number's
+ * exponent (`1e-5`), and one command that draws. "M1 Mac", "M1 Pro v2" or
+ * "M1 EC2" is no path. Takes text with its whitespace collapsed.
+ */
+export function isSvgPath(text) {
+  return (
+    /^[Mm] ?[-+.\d]/.test(text) &&
+    /^[-+.,\d eEMmLlHhVvCcSsQqTtAaZz]+$/.test(text) &&
+    !/[MLHVCSQTA](?! ?[-+.\d])/i.test(text) &&
+    !/(?<![\d.])e|e(?![-+]?\d)/i.test(text) &&
+    /[LHVCSQTAZ]/i.test(text)
+  );
+}
+
 /** Does this literal read like something a person sees on screen? */
 export function looksLikeText(raw) {
   if (raw.length < 2 || raw.length > MAX_LENGTH) return false;
@@ -183,6 +201,7 @@ export function looksLikeText(raw) {
   // URLs, selectors, code and markup.
   if (/^(https?|wss?|file|data|blob):/i.test(text)) return false;
   if (/^[a-z-]+\(.*\)$/.test(text)) return false; // CSS functions
+  if (isSvgPath(text)) return false;
   // A semicolon followed by a space is prose ("…; existing rows keep…").
   if (/[{}<>]|;(?!\s)|=>|="|\$\{|\(\)|&&|\|\||===|!==/.test(text)) return false;
   if (/^[.#[]/.test(text) && !/\s[a-z]+\s/.test(text)) return false;
@@ -425,8 +444,8 @@ function positionOf(node) {
  * friends, Mermaid (its chunks carry an uppercase hash), KaTeX, xterm, graph
  * layout and drag-and-drop libraries. Syntax grammars and color themes need no
  * entry here: their literals are regular expressions and scope names, which
- * the text filter drops anyway. The code of the syntax highlighters is in
- * `LIBRARY_CHUNK`.
+ * the text filter drops anyway. The code of the syntax highlighters, of the
+ * diff library and of Markdown's HTML parser is in `LIBRARY_CHUNK`.
  */
 const VENDOR_CHUNK =
   /^(boot-vendor|dist|worker-portable|rolldown-runtime|plugin-zod-runtime|katex|markdown-katex|xterm|addon-.*|cytoscape\..*|dagre.*|graphlib|d3-.*|rough\..*|sortable\..*|mermaid.*|.*Diagram.*|.*-[A-Z0-9]{8})$/;
@@ -445,9 +464,20 @@ const VENDOR_CHUNK =
  * its code theme in its theme.json, no screen lists them), nor bb's own
  * line in the worker pool's chunk, a `console.error` ("Failed to apply the
  * code theme to the Pierre worker pool").
+ *
+ * So are the chunks of @pierre/diffs' React components and of the HTML
+ * parser of Markdown (#355): `plugin-pierre-runtime` (its `CodeView`, the
+ * components bb hands to plugins, "CodeView.getEditor: no valid instance
+ * exists"), `FileDiff` ("FileDiff: EditContext is not attached") and
+ * `markdown-html` (parse5, hast-util-raw, hast-util-sanitize and entities:
+ * "Parser was already resumed", "application/xhtml+xml", the names of their
+ * enums such as "Legacy" or "Marker"). bb's own code in them has no text:
+ * in `plugin-pierre-runtime` the table of these components for plugins and
+ * their worker pool gate, in `markdown-html` the renderer of HTML in
+ * Markdown and the tags and attributes it lets through.
  */
 const LIBRARY_CHUNK =
-  /^(core|shiki|tokensToHtml|themes|engine-javascript|engine-oniguruma|highlights|pierre-worker-pool)$/;
+  /^(core|shiki|tokensToHtml|themes|engine-javascript|engine-oniguruma|highlights|pierre-worker-pool|plugin-pierre-runtime|FileDiff|markdown-html)$/;
 
 /**
  * Plugin servers and host daemons are mostly protocol and vendored code. Only
