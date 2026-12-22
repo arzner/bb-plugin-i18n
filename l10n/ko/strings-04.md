@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste code#state here | 여기에 code#state 붙여넣기 | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
+| Paste the address the browser ended on | 브라우저가 마지막으로 도착한 주소 붙여넣기 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Paste the code | 코드 붙여넣기 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code Anthropic shows after you sign in: | 로그인 후 Anthropic이 표시하는 코드를 붙여넣으세요: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code here | 여기에 코드 붙여넣기 | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | .env 파일의 내용을 붙여넣으세요. 이름이 같은 기존 변수는 대체되며, 섹션을 저장하기 전까지는 아무것도 저장되지 않습니다. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Paste the key; bb sends it as Bearer | 키를 붙여넣으세요. bb가 Bearer로 보냅니다 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Pause automation | 자동화 일시 중지 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Paused | 일시 중지됨 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
+| Pausing | 일시 중지하는 중 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Pay as you go | 종량제 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | PDF 미리 보기 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | PDF 뷰어 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
@@ -62,6 +72,7 @@
 | Plan usage | 요금제 사용량 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | 작업을 계획, 추적, 라우팅, 예약하거나 자동화합니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | 여는 계획, 목업, 파일이 여기에 표시됩니다. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | 계속하려면 스레드를 다시 시도하세요. |  | `src/bb-0.52-notices.json` |
 | Please try again | 다시 시도하세요 | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | 다시 시도하세요. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | 링크를 다시 열어 보세요. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -207,6 +218,7 @@
 | Provider CLI install did not finish | 공급자 CLI 설치가 끝나지 않았습니다 | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | 공급자 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | 공급자 연결 실패 |  | `src/bb-0.52-04.json` |
+| Provider environment resolved | 공급자 환경 확인됨 |  | `src/bb-0.52-notices.json` |
 | Provider error | 공급자 오류 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | 시도 횟수가 너무 많아 공급자 처리 실패 |  | `src/bb-0.52-04.json` |
 | Provider icons | 공급자 아이콘 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -221,6 +233,7 @@
 | Provider retry | 공급자 재시도 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | 공급자 샌드박스 오류 |  | `src/bb-0.52-04.json` |
 | Provider session was replaced; provider-side context was lost. | 공급자 세션이 대체되어 공급자 측 컨텍스트가 손실되었습니다. |  | `src/bb-0.52-04.json` |
+| Provider stopped sending progress while the thread was running | 스레드가 실행되는 동안 공급자가 진행 상황 전송을 멈춤 |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | 공급자 스트림 연결 끊김 |  | `src/bb-0.52-04.json` |
 | Provider turn stopped responding | 공급자 턴이 응답하지 않음 |  | `src/bb-0.52-04.json` |
 | Provider unavailable | 공급자를 사용할 수 없음 | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -993,18 +1006,5 @@
 | Sign in to Tailscale | Tailscale에 로그인 | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Sign in to Tailscale on the machine running this bb server. | 이 bb 서버를 실행하는 머신에서 Tailscale에 로그인하세요. | plugin tailscale (body) | `src/bb-0.51-10.json` |
 | Sign in to this bb | 이 bb에 로그인 | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | bb 계정에 로그인 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign in to your bb account to use bb connect | bb connect를 사용하려면 bb 계정에 로그인하세요 |  | `src/bb-0.51-12.json` |
-| Sign in with browser (recommended) | 브라우저로 로그인(권장) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | 기기 코드로 로그인(다른 기기에서 로그인할 때) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | 로그아웃 | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
-| Sign out of | 로그아웃: | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | 연결된 서버에서 로그아웃하고 저장된 토큰 삭제 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | bb 계정에서 로그아웃하시겠습니까? | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign this bb in to your getbb.app account | 이 bb를 getbb.app 계정에 로그인 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 로그인 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | 로그인 코드 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
-| Sign-in code copied | 로그인 코드 복사됨 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign-in didn't finish · try again | 로그인이 끝나지 않았습니다 · 다시 시도하세요 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

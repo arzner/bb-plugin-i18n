@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Other machines cannot reach localhost. Use a domain or shared-network address. | ほかのマシンは localhost に接続できません。ドメインか共有ネットワークのアドレスを使ってください。 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Other requirements | その他の要件 | ToolsView (summary) | `src/bb-0.51-04.json` |
+| Other work | その他の作業 | plugin workflows (title) | `src/bb-0.51-08.json` |
+| Other worktrees | その他のワークツリー | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Other… | その他… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-04.json` |
+| Out of date | 古いバージョン | SettingsView (outdated, text) | `src/bb-0.51-04.json` |
+| Outside of sandbox | サンドボックスの外 | plugin provider-claude-code (hint, label) | `src/bb-0.51-10.json` |
+| Overall limit | 全体の上限 | plugin concurrency-limit (title) | `src/bb-0.51-08.json` |
+| Overall thread limit | スレッド全体の上限 | plugin concurrency-limit (aria-label) | `src/bb-0.51-08.json` |
+| Override | 上書き | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Override GH\_TOKEN | GH\_TOKEN を上書き | ProjectsSettingsSection (aria-label) | `src/bb-0.51-04.json` |
 | Overview | 概要 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | Ownership change completed | 所有者の変更が完了しました |  | `src/bb-0.52-04.json` |
@@ -96,6 +106,7 @@
 | Plan usage | プランの使用量 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
 | Plan, track, route, schedule, or automate work. | 作業を計画・追跡・振り分け・スケジュール・自動化します。 | index, marketplace (description) | `src/bb-0.51-04.json` |
 | Plans, mockups, and files you open will show up here. | 開いたプラン、モックアップ、ファイルがここに表示されます。 | NewTabPage (text) | `src/bb-0.51-04.json` |
+| Please retry the thread to continue. | 続けるにはスレッドを再試行してください。 |  | `src/bb-0.52-notices.json` |
 | Please try again | もう一度お試しください | index (description) | `src/bb-0.51-04.json` |
 | Please try again. | もう一度お試しください。 | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | Please try opening the link again. | リンクをもう一度開いてみてください。 | thread-detail (description) | `src/bb-0.51-04.json` |
@@ -241,6 +252,7 @@
 | Provider CLI install did not finish | プロバイダー CLI のインストールが完了しませんでした | index, root-compose (text) | `src/bb-0.51-04.json` |
 | Provider CLIs | プロバイダー CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Provider connection failed | プロバイダーに接続できませんでした |  | `src/bb-0.52-04.json` |
+| Provider environment resolved | プロバイダーの環境を解決しました |  | `src/bb-0.52-notices.json` |
 | Provider error | プロバイダーのエラー | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-10.json` |
 | Provider failed after too many attempts | 試行回数が多すぎるため、プロバイダーの処理が失敗しました |  | `src/bb-0.52-04.json` |
 | Provider icons | プロバイダーのアイコン | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -255,6 +267,7 @@
 | Provider retry | プロバイダーの再試行 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Provider sandbox error | プロバイダーのサンドボックスエラー |  | `src/bb-0.52-04.json` |
 | Provider session was replaced; provider-side context was lost. | プロバイダーのセッションが置き換えられたため、プロバイダー側のコンテキストは失われました。 |  | `src/bb-0.52-04.json` |
+| Provider stopped sending progress while the thread was running | スレッドの実行中にプロバイダーが進捗の送信を停止しました |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | プロバイダーのストリームが切断されました |  | `src/bb-0.52-04.json` |
 | Provider turn stopped responding | プロバイダーのターンが応答しなくなりました |  | `src/bb-0.52-04.json` |
 | Provider unavailable | プロバイダーを利用できません | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
@@ -994,18 +1007,5 @@
 | Show less | 折りたたむ | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-05.json` |
 | Show machines | マシンを表示 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Show Mermaid source | Mermaid ソースを表示 | thread-detail (aria-label) | `src/bb-0.51-05.json` |
-| Show messages from before a context clear | コンテキストクリア前のメッセージを表示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Show more | もっと見る | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.51-05.json` |
-| Show more archived threads | アーカイブ済みのスレッドをさらに表示 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-05.json` |
-| Show more threads | スレッドをさらに表示 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-05.json` |
-| Show or hide keyboard | キーボードの表示／非表示 | ThreadTerminalView (label) | `src/bb-0.51-05.json` |
-| Show or hide the app sidebar. | アプリのサイドバーを表示／非表示にします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show or hide the secondary panel. | サブパネルを表示／非表示にします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show or replace the Keep Awake host selection | 「スリープ防止」のホスト選択を表示または置き換えます | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show pairing code | ペアリングコードを表示 | plugin connect (text) | `src/bb-0.52-03.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | プルリクエストのステータスなど、プラグインのメタデータを各スレッドの行に表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Show project groups that have no visible threads when organized by project. | プロジェクト別に整理するとき、表示されるスレッドがないプロジェクトのグループも表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Show projects that keep warm worktrees | 準備済みワークツリーを用意しているプロジェクトを表示 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
-| Show provider CLI updates in the sidebar | サイドバーにプロバイダー CLI の更新を表示 | SettingsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

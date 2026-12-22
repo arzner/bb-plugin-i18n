@@ -98,5 +98,69 @@
  {
   "en": "unknown error",
   "zh-TW": "未知錯誤"
+ },
+ {
+  "en": "Provider environment resolved",
+  "zh-TW": "已解析提供者環境"
+ },
+ {
+  "en": "Folders missing on this machine",
+  "zh-TW": "這部機器上缺少資料夾"
+ },
+ {
+  "en": "Environment directory update completed",
+  "zh-TW": "環境目錄已更新"
+ },
+ {
+  "en": "Please retry the thread to continue.",
+  "zh-TW": "請重試對話以繼續。"
+ },
+ {
+  "en": "bb will resume the thread shortly.",
+  "zh-TW": "bb 即將繼續對話。"
+ },
+ {
+  "en": "Provider stopped sending progress while the thread was running",
+  "zh-TW": "對話執行期間提供者停止傳送進度"
+ },
+ {
+  "en": "The work in progress could not be carried on. Send a message to continue.",
+  "zh-TW": "無法繼續進行中的工作。傳送一則訊息以繼續。"
+ },
+ {
+  "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
+  "zh-TW": "bb 遺失了對話啟動的回應，且機器未在執行該對話。傳送一則訊息以重試。"
+ },
+ {
+  "en": "The bb server restarted before the thread started. Send a message to try again.",
+  "zh-TW": "bb 伺服器在對話啟動前重新啟動。傳送一則訊息以重試。"
+ },
+ {
+  "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
+  "zh-TW": "機器保留正在中斷本回合。其結果不屬於成功完成。機器繼續執行後請在新的回合中繼續。"
+ },
+ {
+  "en": "Claude Code failed during execution.",
+  "zh-TW": "Claude Code 在執行期間失敗。"
+ },
+ {
+  "en": "Claude Code exceeded the configured budget.",
+  "zh-TW": "Claude Code 超出了設定的預算。"
+ },
+ {
+  "en": "Claude Code exhausted structured output retries.",
+  "zh-TW": "Claude Code 已用盡結構化輸出的重試次數。"
+ },
+ {
+  "en": "Claude Code reached the maximum number of turns.",
+  "zh-TW": "Claude Code 已達到回合數上限。"
+ },
+ {
+  "en": "No model is configured",
+  "zh-TW": "未設定模型"
+ },
+ {
+  "en": "The conversation has nothing to answer",
+  "zh-TW": "對話沒有需要回答的內容"
  }
 ]

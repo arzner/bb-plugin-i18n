@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to check thread state | Не удалось проверить состояние треда | index (fallbackMessage) | `src/wave2-08.json` |
+| Failed to clean up plugin cache | Не удалось очистить кеш плагинов | index (text) | `src/bb-0.50.json` |
+| Failed to clear Goal. | Не удалось очистить цель. | plugin provider-codex (failureMessage) | `src/wave2-08.json` |
+| Failed to close terminal. | Не удалось закрыть терминал. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to connect to bb on this device | Не удалось подключиться к bb на этом устройстве | SettingsView (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to copy | Не удалось скопировать | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/wave2-01.json` |
+| Failed to copy branch name | Не удалось скопировать имя ветки | plugin git, thread-detail (copyErrorMessage) | `src/wave2-08.json` |
 | Failed to copy commit SHA | Не удалось скопировать SHA коммита | plugin git, thread-detail (copyErrorMessage, text) | `src/wave2-05.json` |
 | Failed to copy directory | Не удалось скопировать каталог | ThreadInfoEntries (text) | `src/wave2-08.json` |
 | Failed to copy file contents | Не удалось скопировать содержимое файла | FilePreview (errorMessage) | `src/bb-0.50.json` |
@@ -294,6 +301,7 @@
 | Folder worktrees | Рабочие деревья папок | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Рабочие деревья папок: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Папки | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-plugins.json` |
+| Folders missing on this machine | Папки не найдены на этой машине |  | `src/bb-0.52-notices.json` |
 | Follow primary thread | Перейти в основной тред |  | `core.json` |
 | Follow-up started | Ход исправления запущен |  | `core.json` |
 | Footer icons | Иконки в подвале | SidebarFooterCustomize (aria-label) | `src/wave6.json` |
@@ -1001,13 +1009,5 @@
 | Machine ids whose rows are collapsed. | Свёрнутые строки машин (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Machine information | Информация о машине | MachineSettingsView (title) | `src/batch3.json` |
 | Machine is no longer paired. | Машина больше не сопряжена. | MachineSettingsView (text) | `src/batch3.json` |
-| Machine is paused | Машина приостановлена |  | `src/bb-0.52-templates.json` |
-| Machine is pausing… | Машина приостанавливается… |  | `src/bb-0.52-templates.json` |
-| Machine is resuming… | Машина возобновляет работу… |  | `src/bb-0.52-templates.json` |
-| Machine maintenance | Обслуживание машины | MachineSettingsView (aria-label) | `src/bb-0.50.json` |
-| Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
-| Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
-| Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

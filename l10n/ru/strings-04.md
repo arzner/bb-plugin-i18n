@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine is paused | Машина приостановлена |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | Машина приостанавливается… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | Машина возобновляет работу… |  | `src/bb-0.52-templates.json` |
+| Machine maintenance | Обслуживание машины | MachineSettingsView (aria-label) | `src/bb-0.50.json` |
+| Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
+| Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Сохранение машины прерывает этот ход. Его результат не считается успешным. Продолжи в новом ходе, когда машина возобновит работу. |  | `src/bb-0.52-notices.json` |
+| Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
 | Machine removed | Машина удалена | plugin-frontend, plugin git (removed, text) | `src/bb-0.50.json` |
 | Machine setup cancelled | Настройка машины отменена | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
@@ -437,6 +446,7 @@
 | No microphones are available. Connect a microphone or check microphone access. | Нет доступных микрофонов. Подключи микрофон или проверь доступ к нему. | thread-and-compose (text) | `src/bb-0.50.json` |
 | No microphones found | Микрофоны не найдены | thread-and-compose (text) | `src/wave2-09.json` |
 | No microphones found. | Микрофоны не найдены. |  | `src/wave2-03.json` |
+| No model is configured | Модель не настроена |  | `src/bb-0.52-notices.json` |
 | No models available | Нет доступных моделей | ModelReasoningMenu, thread-and-compose (text) | `src/wave2-06.json` |
 | No models match your search | Модели по запросу не найдены | ModelReasoningMenu (text) | `src/batch3.json` |
 | no models yet | моделей пока нет |  | `src/pi-gateways.json` |
@@ -985,6 +995,7 @@
 | Plan, track, route, schedule, or automate work. | Планируй, отслеживай, распределяй, расписывай или автоматизируй работу. | index, marketplace (description) | `src/bb-0.50.json` |
 | Plans, mockups, and files you open will show up here. | Здесь появятся планы, макеты и открытые файлы. | NewTabPage (text) | `src/batch3.json` |
 | Please continue. | Пожалуйста, продолжай. |  | `src/wave6.json` |
+| Please retry the thread to continue. | Повтори тред, чтобы продолжить. |  | `src/bb-0.52-notices.json` |
 | Please try again | Пожалуйста, попробуй снова | index (description) | `src/wave2-01.json` |
 | Please try again. | Попробуй ещё раз. | thread-and-compose (description) | `src/wave2-06.json` |
 | Please try opening the link again. | Попробуй открыть ссылку ещё раз. | thread-detail (description) | `src/bb-0.50.json` |
@@ -1004,16 +1015,5 @@
 | Plugin install cancelled | Установка плагина отменена | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
 | Plugin installation failed | Не удалось установить плагин | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
 | Plugin installation queued | Установка плагина в очереди | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
-| Plugin installed | Плагин установлен | PluginInstallJobsHost (text) | `src/wave5.json` |
-| Plugin interaction pending | Ожидается взаимодействие с плагином |  | `src/wave2-10.json` |
-| Plugin is up to date | Плагин обновлён до последней версии | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
-| Plugin marketplaces | Маркетплейсы плагинов | index (label) | `src/batch2.json` |
-| Plugin marketplaces settings | Настройки маркетплейсов плагинов |  | `src/wave6.json` |
-| Plugin name | Название плагина |  | `src/batch2.json` |
-| Plugin not found | Плагин не найден |  | `src/wave2-10.json` |
-| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
-| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
-| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
-| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

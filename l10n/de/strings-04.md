@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| MCP in | *same as English* | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| MCP server | MCP-Server | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-27.json` |
+| MCP server · tool call approval | MCP-Server · Freigabe eines Tool-Aufrufs | plugin provider-codex (detail) | `src/bb-0.50-32.json` |
+| MCP server, bb CLI install, and Settings search | MCP-Server, Installation der bb CLI und Suche in den Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
+| MCP tools | MCP-Tools |  | `src/claude-code-context.json` |
+| Med | Mittel | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
+| Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
+| Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
+| Memory \& Context | Erinnerungen \& Kontext | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Memory (MiB) | Arbeitsspeicher (MiB) | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | Memory details | Details der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
@@ -332,6 +341,7 @@
 | No microphones are available. Connect a microphone or check microphone access. | Keine Mikrofone verfügbar. Schließe ein Mikrofon an oder prüfe den Mikrofonzugriff. | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | No microphones found | Keine Mikrofone gefunden | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | No microphones found. | Keine Mikrofone gefunden. |  | `src/bb-0.50-10.json` |
+| No model is configured | Kein Modell konfiguriert |  | `src/bb-0.52-notices.json` |
 | No models available | Keine Modelle verfügbar | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.50-16.json` |
 | No models match your search | Keine Modelle passen zu deiner Suche | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | no models yet | noch keine Modelle |  | `src/bb-0.50-10.json` |
@@ -864,6 +874,7 @@
 | Plan, track, route, schedule, or automate work. | Arbeit planen, verfolgen, zuweisen, terminieren oder automatisieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Plans, mockups, and files you open will show up here. | Pläne, Mockups und geöffnete Dateien erscheinen hier. | NewTabPage (text) | `src/bb-0.50-16.json` |
 | Please continue. | Bitte mach weiter. |  | `src/bb-0.50-11.json` |
+| Please retry the thread to continue. | Wiederhole den Thread, um fortzufahren. |  | `src/bb-0.52-notices.json` |
 | Please try again | Bitte versuche es erneut | index (description) | `src/bb-0.50-03.json` |
 | Please try again. | Bitte versuche es erneut. | thread-and-compose (description) | `src/bb-0.50-22.json` |
 | Please try opening the link again. | Versuche bitte, den Link erneut zu öffnen. | thread-detail (description) | `src/bb-0.50-23.json` |
@@ -1003,16 +1014,5 @@
 | Project ID | Projekt-ID | ProjectDetailSettingsView (label) | `src/bb-0.50-18.json` |
 | Project id, as \`bb project list\` prints it | Projekt-ID, wie \`bb project list\` sie ausgibt | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Project ids whose rows are collapsed. | IDs der Projekte, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Project information | Projektinformationen | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
-| Project name | Projektname | plugin thread-list (label) | `src/bb-0.50-35.json` |
-| Project name cannot be empty. | Der Projektname darf nicht leer sein. |  | `src/bb-0.52-templates.json` |
-| Project name: | Projektname: | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
-| Project path | Projektpfad | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.50-18.json` |
-| Project path must be an absolute path. | Der Projektpfad muss ein absoluter Pfad sein. | index (text) | `src/bb-0.50-03.json` |
-| Project path must point to a project directory, not the filesystem root. | Der Projektpfad muss auf ein Projektverzeichnis zeigen, nicht auf das Wurzelverzeichnis des Dateisystems. | index (text) | `src/bb-0.50-03.json` |
-| Project settings | Projekteinstellungen | index, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst |  | `src/bb-0.50-11.json` |
-| Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
-| Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

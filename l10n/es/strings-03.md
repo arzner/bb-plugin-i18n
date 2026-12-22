@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included plugins cannot be uninstalled. | Los plugins incluidos no se pueden desinstalar. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | Incluido con | plugin skills (prefix) | `src/bb-0.51-03.json` |
+| Included with BB | Incluido con BB | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with BB; disable this plugin instead. | Incluido con BB; desactiva este plugin en su lugar. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | *same as English* | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | Heredado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Inline code | Código en línea | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Inline visualization page | Página de visualización integrada | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Inline visualizations | Visualizaciones integradas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
@@ -329,6 +337,7 @@
 | Machine name | Nombre de la máquina | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Nombre o ID de la máquina (por defecto, el servidor o la primera máquina en línea) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Sistema operativo de la máquina | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | La preservación de la máquina está interrumpiendo este turno. Su resultado no es una finalización correcta. Continúa con un turno nuevo cuando la máquina se reanude. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Eliminación de la máquina en curso | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | Máquina eliminada | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | Configuración de máquina cancelada | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -682,6 +691,7 @@
 | No microphone was found | No se encontró ningún micrófono | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | No hay micrófonos disponibles. Conecta un micrófono o revisa el acceso al micrófono. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | No se encontraron micrófonos | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | No hay ningún modelo configurado |  | `src/bb-0.52-notices.json` |
 | No models available | No hay modelos disponibles | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | Ningún modelo coincide con tu búsqueda | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | No hay ningún plugin de navegación activado. | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Paste code#state here | Pega aquí code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
 | Paste the address the browser ended on | Pega la dirección en la que terminó el navegador | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | Pega el código | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | Pega el código que muestra Anthropic después de iniciar sesión: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | Pega el código aquí | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Pega el contenido de un archivo .env. Las variables existentes con el mismo nombre se sustituyen; no se guarda nada hasta que guardes la sección. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Paste the key; bb sends it as Bearer | Pega la clave; bb la envía como Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | Pausar automatización | plugin automations (label) | `src/bb-0.52-04.json` |
-| Paused | En pausa | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
-| Pausing | Pausando | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
-| Pay as you go | Pago por uso | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| PDF preview | Vista previa de PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | Visor de PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
+| Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
+| Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Collapse machine cleanup failed | 收起“机器清理失败” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removal in progress | 收起“正在移除机器” |  | `src/bb-0.52-templates.json` |
@@ -793,6 +799,7 @@
 | Environment archived | 环境已归档 |  | `src/bb-0.51-02.json` |
 | Environment cleanup failed | 环境清理失败 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 环境创建失败 | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | 环境目录已更新 |  | `src/bb-0.52-notices.json` |
 | Environment file contents | 环境文件内容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-12.json` |
 | Environment ids whose rows are collapsed. | 已折叠行的环境 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Environment is not available yet. | 环境尚不可用。 | index (body) | `src/bb-0.52-01.json` |
@@ -1004,12 +1011,5 @@
 | Failed to pin thread. | 无法置顶对话。 | index (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to pin threads. | 无法置顶对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to queue message | 无法将消息加入队列 | index, thread-detail (text) | `src/bb-0.51-06.json` |
-| Failed to queue message. | 无法将消息加入队列。 |  | `src/bb-0.51-02.json` |
-| Failed to regenerate title. | 无法重新生成标题。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to reload plugin | 无法重新加载插件 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Failed to remove folder. | 无法移除文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to remove project. | 无法移除项目。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to remove section. | 删除分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Failed to remove source. | 无法移除源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

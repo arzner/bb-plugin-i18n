@@ -542,6 +542,7 @@
 | BB is retrying the cleanup | BB 正在重试清理 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | bb keeps the token; the agent never sees it. | 令牌由 bb 保管；智能体永远看不到它。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb 继续运行之前的版本。 | AppUpdateHostViews (text) | `src/bb-0.51-05.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb 丢失了对话启动的响应，且机器未在运行该对话。发送一条消息以重试。 |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | bb MCP 连接 | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | bb 通知工作正常 | plugin push-notifications (title) | `src/bb-0.51-10.json` |
 | BB Official | *same as English* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.51-07.json` |
@@ -558,6 +559,7 @@
 | bb update | bb 更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-05.json` |
 | bb update available | 有可用的 bb 更新 |  | `src/bb-0.51-01.json` |
 | bb watches only the threads you're viewing instead of every thread's files, so macOS file watching stays quiet on machines running many agents. | bb 只监视你正在查看的对话，而不是所有对话的文件，因此在运行大量智能体的机器上，macOS 文件监视也能保持安静。 |  | `src/bb-0.51-01.json` |
+| bb will resume the thread shortly. | bb 将很快恢复对话。 |  | `src/bb-0.52-notices.json` |
 | BB worktrees | BB 工作树 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | BB 工作树是 BB 跟踪的受管工作副本。其他工作树是在 BB 之外添加到同一仓库的，例如智能体运行 git worktree add 添加的。在此有来源的项目即使没有工作树也会列出。这些计数与对话文件分开统计。 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | bb · project | bb · 项目 | plugin skills (bb-project) | `src/bb-0.51-14.json` |
@@ -851,11 +853,15 @@
 | Claude Code and Pi updates available | Claude Code 和 Pi 有可用更新 |  | `src/bb-0.51-01.json` |
 | Claude Code could not read this account's plan usage. | Claude Code 无法读取此账号的套餐用量。 | plugin provider-claude-code (message) | `src/bb-0.51-09.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code 无法读取此账号的套餐用量，显示上次更新的数据。 |  | `core.json` |
+| Claude Code exceeded the configured budget. | Claude Code 超出了配置的预算。 |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code 已用尽结构化输出的重试次数。 |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | Claude Code 在执行期间失败。 |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code 使用 API 密钥、云提供商或 \`claude setup-token\` 令牌登录，无法读取套餐用量。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code 使用 API 密钥、云提供商或 \`claude setup-token\` 令牌登录，无法读取套餐用量，显示上次更新的数据。 |  | `core.json` |
 | Claude Code memory | Claude Code 记忆 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Claude Code permissions changed | Claude Code 权限已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code provider | Claude Code 提供商 | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-07.json` |
+| Claude Code reached the maximum number of turns. | Claude Code 已达到最大轮次数。 |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Claude Code 沙箱 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Claude Code sandbox turned off | Claude Code 沙箱已关闭 | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Claude Code 子智能体设置已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
@@ -1006,11 +1012,5 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 与智能体协作内联编辑 Markdown 文档。直接在对话中编辑，批准或拒绝智能体的提议，并撤销或重做更改。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-07.json` |
 | Collapse | 收起 | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-14.json` |
 | Collapse all files | 折叠所有文件 | plugin git (text) | `src/bb-0.51-01.json` |
-| Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
-| Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
-| Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
-| Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
-| Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
-| Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

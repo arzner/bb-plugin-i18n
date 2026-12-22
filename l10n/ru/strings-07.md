@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Turn finished — reply needed | Ход завершён — нужен ответ |  | `core.json` |
+| Turn is not steerable | Этот ход нельзя направить |  | `src/wave2-11.json` |
+| Turn off | Выключить | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50.json` |
+| Turn off plugin safe mode | Выключить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
+| Turn off remote access? | Выключить удалённый доступ? | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Turn on | Включи | OnboardingFirstRun, plugin connect (text) | `src/wave5.json` |
+| Turn on HTTPS certificates | Включи HTTPS-сертификаты | plugin tailscale (title) | `src/bb-0.51.json` |
+| Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
+| Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
+| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
+| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
+| Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
+| Turning off… | Выключение… | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| turns merged PRs into concise customer-facing release notes with links and risk notes | превращает влитые PR в краткие примечания к релизу для пользователей со ссылками и описанием рисков | plugin skills (description) | `src/batch4.json` |
+| Two more inputs could reuse this. Noted it on LIN-482. | Ещё два поля ввода могли бы использовать это повторно. Отмечено в LIN-482. |  | `src/wave2-07.json` |
 | Type | Тип | MachineSettingsView, plugin skills (aria-label, label) | `src/batch2.json` |
 | Type a message before submitting it. | Введи сообщение перед отправкой. | thread-detail (text) | `src/bb-0.50.json` |
 | Type a message first, then choose Send later. | Сначала введи сообщение, затем выбери «Отправить позже». | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |

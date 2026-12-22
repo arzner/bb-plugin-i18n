@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not open this file | No se pudo abrir este archivo | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
+| Could not open this link. Try again or decline the request. | No se pudo abrir este enlace. Inténtalo de nuevo o rechaza la solicitud. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | No se pudo contactar con el servidor. Comprueba que está en ejecución y vuelve a intentarlo. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | No se pudo conectar con este bb. Inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | No se pudo leer la imagen | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | No se pudo leer la rama de la carpeta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 | Could not refresh: | No se pudo actualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | No se pudo reanudar la máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | No se pudo revocar ese dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
@@ -438,6 +444,7 @@
 | Environment actions | Acciones del entorno | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | Error al limpiar el entorno | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Error al crear el entorno | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | Actualización del directorio del entorno completada |  | `src/bb-0.52-notices.json` |
 | Environment file contents | Contenido del archivo de entorno | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | IDs de entornos cuyas filas están contraídas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | El entorno aún no está disponible. | index (body) | `src/bb-0.52-01.json` |
@@ -802,6 +809,7 @@
 | Folder worktrees | Worktrees de carpetas | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | Worktrees de carpetas: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | Carpetas | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | Faltan carpetas en esta máquina |  | `src/bb-0.52-notices.json` |
 | Footer icons | Iconos del pie | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | Notas al pie | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | Para los hilos hijo que no hayas configurado. El nivel de un hilo también limita a sus hilos hijo. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -1004,13 +1012,5 @@
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | Incluye los hosts que se añadan en el futuro. Solo se admiten hosts de macOS y Windows. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 | Included | Incluido | plugin skills (label) | `src/bb-0.51-03.json` |
 | Included in plugin | Incluido en el plugin | plugin skills (text) | `src/bb-0.51-03.json` |
-| Included plugins cannot be uninstalled. | Los plugins incluidos no se pueden desinstalar. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with | Incluido con | plugin skills (prefix) | `src/bb-0.51-03.json` |
-| Included with BB | Incluido con BB | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | Incluido con BB; desactiva este plugin en su lugar. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | *same as English* | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | Heredado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

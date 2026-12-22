@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load PDF: | PDF konnte nicht geladen werden: | plugin pdf-preview (text) | `src/bb-0.50-31.json` |
+| Failed to load projects. | Projekte konnten nicht geladen werden. | root-compose (text) | `src/bb-0.50-19.json` |
+| Failed to load remote-access status: | Status des Fernzugriffs konnte nicht geladen werden: | plugin connect (text) | `src/bb-0.50-29.json` |
+| Failed to load subagent activity. | Aktivität des Subagents konnte nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load suggestions | Vorschläge konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
+| Failed to load Tailscale status: | Tailscale-Status konnte nicht geladen werden: | plugin tailscale (text) | `src/bb-0.51.json` |
+| Failed to load terminals. | Terminals konnten nicht geladen werden. | ThreadTerminalPanel (text) | `src/bb-0.50-24.json` |
 | Failed to load the board: | Board konnte nicht geladen werden: | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Failed to load this file's diff. | Der Diff dieser Datei konnte nicht geladen werden. | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to load thread storage | Thread-Speicher konnte nicht geladen werden | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.50-05.json` |
@@ -238,6 +245,7 @@
 | Folder worktrees | Ordner-Worktrees | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Ordner-Worktrees: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Ordner | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-34.json` |
+| Folders missing on this machine | Ordner fehlen auf diesem Rechner |  | `src/bb-0.52-notices.json` |
 | Follow primary thread | Dem Haupt-Thread folgen |  | `src/bb-0.50-08.json` |
 | Follow-up started | Nachfrage gestartet |  | `src/bb-0.50-08.json` |
 | Footer icons | Symbole der Fußzeile | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
@@ -920,6 +928,7 @@
 | Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
 | Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Rechner wird entfernt | plugin-frontend (removing, text) | `src/bb-0.50-16.json` |
 | Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
 | Machine setup cancelled | Einrichtung des Rechners abgebrochen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -1000,14 +1009,5 @@
 | MCP connections | MCP-Verbindungen | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
 | MCP connections \[Early access\] | MCP-Verbindungen \[Vorabzugang\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
 | MCP HTTP request failed | MCP-HTTP-Anfrage fehlgeschlagen | plugin provider-acp (message) | `src/bb-0.52-02.json` |
-| MCP in | *same as English* | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| MCP server | MCP-Server | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-27.json` |
-| MCP server · tool call approval | MCP-Server · Freigabe eines Tool-Aufrufs | plugin provider-codex (detail) | `src/bb-0.50-32.json` |
-| MCP server, bb CLI install, and Settings search | MCP-Server, Installation der bb CLI und Suche in den Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
-| MCP tools | MCP-Tools |  | `src/claude-code-context.json` |
-| Med | Mittel | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
-| Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
-| Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
-| Memory \& Context | Erinnerungen \& Kontext | marketplace (displayName) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Include hosts added in the future. Only macOS and Windows hosts are supported. | 나중에 추가되는 호스트도 포함합니다. macOS와 Windows 호스트만 지원됩니다. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
+| Included | 포함됨 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Included in plugin | 플러그인에 포함됨 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Included plugins cannot be uninstalled. | 포함된 플러그인은 제거할 수 없습니다. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | 포함 위치: | plugin skills (prefix) | `src/bb-0.51-03.json` |
+| Included with BB | BB에 포함됨 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with BB; disable this plugin instead. | BB에 포함되어 있습니다. 대신 이 플러그인을 사용 안 함으로 설정하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | 호환되지 않음 | ToolsView (label) | `src/bb-0.51-03.json` |
 | Indigo | 남색 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Info | 정보 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
 | Inherited from | 상속 위치: | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
@@ -331,6 +339,7 @@
 | Machine name | 머신 이름 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 머신 이름 또는 ID(기본값은 서버 또는 첫 번째 온라인 머신) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 머신 운영 체제 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 머신 보존으로 이번 턴이 중단됩니다. 이 결과는 성공적인 완료가 아닙니다. 머신이 재개되면 새 턴으로 계속하세요. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 머신 제거 진행 중 | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | 머신 제거됨 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | 머신 설정 취소됨 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -684,6 +693,7 @@
 | No microphone was found | 마이크를 찾을 수 없습니다 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 사용할 수 있는 마이크가 없습니다. 마이크를 연결하거나 마이크 액세스를 확인하세요. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | 마이크를 찾을 수 없음 | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | 구성된 모델 없음 |  | `src/bb-0.52-notices.json` |
 | No models available | 사용할 수 있는 모델 없음 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 검색과 일치하는 모델 없음 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | 사용 중인 탐색 플러그인이 없습니다. | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Pass --origin with the address you open bb at. | bb를 여는 주소를 --origin으로 전달하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Passing | 통과 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 | Paste | 붙여넣기 | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
-| Paste code#state here | 여기에 code#state 붙여넣기 | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
-| Paste the address the browser ended on | 브라우저가 마지막으로 도착한 주소 붙여넣기 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | 코드 붙여넣기 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | 로그인 후 Anthropic이 표시하는 코드를 붙여넣으세요: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | 여기에 코드 붙여넣기 | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | .env 파일의 내용을 붙여넣으세요. 이름이 같은 기존 변수는 대체되며, 섹션을 저장하기 전까지는 아무것도 저장되지 않습니다. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Paste the key; bb sends it as Bearer | 키를 붙여넣으세요. bb가 Bearer로 보냅니다 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | 자동화 일시 중지 | plugin automations (label) | `src/bb-0.52-04.json` |
-| Paused | 일시 중지됨 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
-| Pausing | 일시 중지하는 중 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

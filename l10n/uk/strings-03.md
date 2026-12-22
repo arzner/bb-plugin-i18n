@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included in plugin | Входить до плагіна | plugin skills (text) | `src/bb-0.51-03.json` |
+| Included plugins cannot be uninstalled. | Вбудовані плагіни не можна видалити. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | Входить до | plugin skills (prefix) | `src/bb-0.51-03.json` |
+| Included with BB | Входить до BB | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with BB; disable this plugin instead. | Входить до BB; натомість вимкни цей плагін. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | Несумісний | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | Індиго | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | Інфо | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
 | Inherited from | Успадковано від | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Inline code | Вбудований код | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Inline visualization page | Сторінка вбудованої візуалізації | plugin inline-vis (title) | `src/bb-0.51-09.json` |
@@ -330,6 +338,7 @@
 | Machine name | Назва машини | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Назва або ID машини (типово сервер або перша машина в мережі) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Операційна система машини | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Збереження машини перериває цей хід. Його результат не вважається успішним. Продовж у новому ході, коли машина відновить роботу. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Машина видаляється | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | Машину видалено | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | Налаштування машини скасовано | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -683,6 +692,7 @@
 | No microphone was found | Мікрофон не знайдено | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | Немає доступних мікрофонів. Під’єднай мікрофон або перевір доступ до мікрофона. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | Мікрофонів не знайдено | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | Модель не налаштовано |  | `src/bb-0.52-notices.json` |
 | No models available | Немає доступних моделей | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | Моделей за запитом не знайдено | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | Не ввімкнено жодного плагіна навігації. | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Paste | Вставити | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
 | Paste code#state here | Встав сюди code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
 | Paste the address the browser ended on | Встав адресу, на якій зупинився браузер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | Встав код | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | Встав код, який Anthropic покаже після входу: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | Встав код сюди | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Встав вміст файлу .env. Наявні змінні з тією самою назвою буде замінено; нічого не збережеться, доки ти не збережеш розділ. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Paste the key; bb sends it as Bearer | Встав ключ; bb надішле його як Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | Призупинити автоматизацію | plugin automations (label) | `src/bb-0.52-04.json` |
-| Paused | Призупинено | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
-| Pausing | Призупинення | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
-| Pay as you go | Оплата за використання | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| PDF preview | Перегляд PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

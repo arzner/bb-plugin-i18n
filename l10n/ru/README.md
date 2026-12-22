@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6285 |
+| translated | 6301 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 707 |
-| hints with the name their place shows | 105 |
+| hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 31 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close tabs to the right |
-| [2](strings-02.md) | Close terminal find | Failed to copy branch name |
-| [3](strings-03.md) | Failed to copy commit SHA | Machine removal in progress |
-| [4](strings-04.md) | Machine removed | Plugin removal failed |
-| [5](strings-05.md) | Plugin removed from bb | Server machine |
-| [6](strings-06.md) | Server move | Two more inputs could reuse this. Noted… |
-| [7](strings-07.md) | Type | 🧠 Extended |
+| [1](strings-01.md) | % left | Close pane |
+| [2](strings-02.md) | Close panel tab | Failed to change when the queued message… |
+| [3](strings-03.md) | Failed to check thread state | Machine is no longer paired. |
+| [4](strings-04.md) | Machine is paused | Plugin installation queued |
+| [5](strings-05.md) | Plugin installed | Sends |
+| [6](strings-06.md) | Sent | Turn failed |
+| [7](strings-07.md) | Turn finished — reply needed | 🧠 Extended |
 
 ## Templates
 
@@ -909,15 +909,46 @@ in its place, never for another label of the same shape.
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | Машина «`{name}`» отключена |
 | Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Запуск: `{name}` |
 | Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Выполнено: `{name}` |
-| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Резервная модель: `{name}` → `{name2}` |
-| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Переподключение... `{name}`/`{name2}` |
-| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` был автоматически отклонён |
-| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP-сервер «`{name}`»: нужно снова войти |
-| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Агент не применил `{name}` |
-| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}`: не удалось восстановить прошлую сессию, работа продолжится в новой сессии без истории агента. |
-| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}`: не показано модели |
-| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Промпт заблокирован хуком UserPromptSubmit: `{name}` |
-| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Не удалось выйти из режима плана: `{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Резервная модель: `{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Переподключение... `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` был автоматически отклонён |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-сервер «`{name}`»: нужно снова войти |
+| The agent did not apply `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Агент не применил `{name}` |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`: не удалось восстановить прошлую сессию, работа продолжится в новой сессии без истории агента. |
+| `{name}` was not shown to the model | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`: не показано модели |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Промпт заблокирован хуком UserPromptSubmit: `{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Не удалось выйти из режима плана: `{name}` |
+| Unhandled `{name}` event | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Необработанное событие `{name}` |
+| Provider "`{name}`" exited unexpectedly with code `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Провайдер «`{name}`» неожиданно завершился с кодом `{name2}` |
+| Provider "`{name}`" exited unexpectedly with signal `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Провайдер «`{name}`» неожиданно завершился по сигналу `{name2}` |
+| Provider "`{name}`" exited unexpectedly with unknown status | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Провайдер «`{name}`» неожиданно завершился с неизвестным статусом |
+| The provider failed to start the turn after its request timed out: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Провайдер не начал ход после тайм-аута запроса: `{name}` |
+| The provider accepted a turn but did not start it within `{name}`s. The request may be stalled; stopping the thread interrupts it. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Провайдер принял ход, но не начал его за `{name}` с. Запрос мог зависнуть; остановка треда прервёт его. |
+| ACP agent "`{name}`" exited unexpectedly | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP-агент «`{name}`» неожиданно завершился |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP-агент «`{name}`» неожиданно завершился (код `{name2}`) |
+| ACP agent "`{name}`" exited unexpectedly: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP-агент «`{name}`» неожиданно завершился: `{name2}` |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`): `{name3}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP-агент «`{name}`» неожиданно завершился (код `{name2}`): `{name3}` |
+| Model "`{name}`" has no `{name2}` reasoning variant; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | У модели «`{name}`» нет варианта рассуждения `{name2}`; запуск с уровнем по умолчанию. |
+| Reasoning level "`{name}`" is not supported by this ACP agent's launch flag; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Уровень рассуждения «`{name}`» не поддерживается флагом запуска этого ACP-агента; запуск с уровнем по умолчанию. |
+| Cannot read `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Не удалось прочитать `{name}`.mcp.json: `{name2}` |
+| Ignored `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Файл `{name}`.mcp.json пропущен: `{name2}` |
+| Skipped MCP server "`{name}`" from `{name2}`: name is reserved by bb | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-сервер «`{name}`» из `{name2}` пропущен: имя зарезервировано bb |
+| Skipped MCP server "`{name}`" from `{name2}`: unsupported configuration | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-сервер «`{name}`» из `{name2}` пропущен: неподдерживаемая конфигурация |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise http MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-сервер «`{name}`» из `{name2}` пропущен: агент не заявляет поддержку MCP через http |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise sse MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-сервер «`{name}`» из `{name2}` пропущен: агент не заявляет поддержку MCP через sse |
+| Skipped MCP server "`{name}`" from `{name2}`: environment variable `{name3}` is not set | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-сервер «`{name}`» из `{name2}` пропущен: переменная окружения `{name3}` не задана |
+| The provider did not start the turn within `{name}` minutes, so bb stopped it. Send a message to try again. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Провайдер не начал ход за `{name}` мин, поэтому bb его остановил. Отправь сообщение, чтобы попробовать снова. |
+| The server is moving to `{name}`, so this turn was stopped. Continue with a new turn after the move. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Сервер переносится на `{name}`, поэтому этот ход остановлен. Продолжи в новом ходе после переноса. |
+| Model `{name}` is not available | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Модель `{name}` недоступна |
+| The run ended without an answer (`{name}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Запуск завершился без ответа (`{name}`) |
+| The agent's storage failed and could not be reopened: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Хранилище агента дало сбой и не открылось снова: `{name}` |
+| The host stopped while the model was answering, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Хост остановился, пока модель отвечала, попытка `{name}` |
+| The host stopped while the deferred answer was fetched, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Хост остановился во время получения отложенного ответа, попытка `{name}` |
+| The generation was interrupted once in its `{name}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Генерация прервана один раз на этапе `{name}` |
+| The generation was interrupted `{name}` times in a row in its `{name2}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Генерация прервана на этапе `{name2}`, прерываний подряд: `{name}` |
+| Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Ответ модели завершился с причиной остановки `{name}` |
+| Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Результат Claude Code с ошибкой: `{name}` |
+| Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Повтор запроса к API Claude Code `{name}`/`{name2}` через `{name3}` мс: `{name4}` |
 
 ## The sidebar's usage panel
 

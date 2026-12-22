@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex Parent | Übergeordneter Codex |  | `src/bb-0.50-07.json` |
+| Codex provider | Codex-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
+| Codex provider plugin details | Details zum Plugin Codex provider |  | `src/bb-0.50-07.json` |
+| Codex provider routing changed; conversation history was preserved. | Routing des Codex-Anbieters geändert; der Verlauf der Unterhaltung bleibt erhalten. | plugin provider-codex (reason) | `src/bb-0.51.json` |
+| Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol. |  | `src/bb-0.50-07.json` |
+| Codex threads route through these ChatGPT accounts. | Codex-Threads laufen über diese ChatGPT-Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
 | Codex token exchange returned an invalid response. Start again. | Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex update available | Codex-Update verfügbar |  | `src/bb-0.50-07.json` |
 | Codex upstream base URL | Upstream-Basis-URL für Codex |  | `src/bb-0.50-27.json` |
@@ -824,6 +830,7 @@
 | Environment archived | Umgebung archiviert |  | `src/bb-0.50-08.json` |
 | Environment cleanup failed | Aufräumen der Umgebung fehlgeschlagen | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Erstellen der Umgebung fehlgeschlagen | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | Verzeichnis der Umgebung aktualisiert |  | `src/bb-0.52-notices.json` |
 | Environment file contents | Inhalt der Umgebungsdatei | ProjectsSettingsSection (aria-label) | `src/bb-0.50-18.json` |
 | Environment ids whose rows are collapsed. | IDs der Umgebungen, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Environment is not available yet. | Umgebung ist noch nicht verfügbar. | index (body) | `src/bb-0.52-01.json` |
@@ -1004,12 +1011,5 @@
 | Failed to load HTML preview. | HTML-Vorschau konnte nicht geladen werden. | FilePreview (message) | `src/bb-0.50-01.json` |
 | Failed to load message | Nachricht konnte nicht geladen werden | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to load models | Modelle konnten nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Failed to load PDF: | PDF konnte nicht geladen werden: | plugin pdf-preview (text) | `src/bb-0.50-31.json` |
-| Failed to load projects. | Projekte konnten nicht geladen werden. | root-compose (text) | `src/bb-0.50-19.json` |
-| Failed to load remote-access status: | Status des Fernzugriffs konnte nicht geladen werden: | plugin connect (text) | `src/bb-0.50-29.json` |
-| Failed to load subagent activity. | Aktivität des Subagents konnte nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
-| Failed to load suggestions | Vorschläge konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
-| Failed to load Tailscale status: | Tailscale-Status konnte nicht geladen werden: | plugin tailscale (text) | `src/bb-0.51.json` |
-| Failed to load terminals. | Terminals konnten nicht geladen werden. | ThreadTerminalPanel (text) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

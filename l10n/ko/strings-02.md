@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not make a pairing code. | 페어링 코드를 만들 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not open Plugin Guide | Plugin Guide를 열 수 없습니다 | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not open this file | 이 파일을 열 수 없습니다 | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
+| Could not open this link. Try again or decline the request. | 이 링크를 열 수 없습니다. 다시 시도하거나 요청을 거부하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | 서버에 연결할 수 없습니다. 서버가 실행 중인지 확인하고 다시 시도하세요. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | 이 bb에 연결할 수 없습니다. 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Could not read image | 이미지를 읽을 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not read the folder's branch | 폴더의 브랜치를 읽을 수 없습니다 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 | Could not refresh: | 새로 고칠 수 없음: | plugin workflows (text) | `src/bb-0.51-08.json` |
@@ -440,6 +446,7 @@
 | Environment actions | 환경 작업 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | 환경 정리 실패 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 환경 만들기 실패 | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | 환경 디렉터리 업데이트 완료 |  | `src/bb-0.52-notices.json` |
 | Environment file contents | 환경 파일 내용 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | 행이 접혀 있는 환경 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | 환경을 아직 사용할 수 없습니다. | index (body) | `src/bb-0.52-01.json` |
@@ -805,6 +812,7 @@
 | Folder worktrees | 폴더 워크트리 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | 폴더 워크트리: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | 폴더 | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | 이 머신에 폴더가 없음 |  | `src/bb-0.52-notices.json` |
 | Footer icons | 바닥글 아이콘 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | 각주 | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | 따로 설정하지 않은 하위 스레드에 적용됩니다. 스레드의 수준은 그 하위 스레드도 제한합니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -1004,13 +1012,5 @@
 | Inbox | 받은 편지함 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | 장애 디버깅 | plugin skills (label) | `src/bb-0.51-03.json` |
 | Include a project directory | 프로젝트 디렉터리 포함 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Include hosts added in the future. Only macOS and Windows hosts are supported. | 나중에 추가되는 호스트도 포함합니다. macOS와 Windows 호스트만 지원됩니다. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
-| Included | 포함됨 | plugin skills (label) | `src/bb-0.51-03.json` |
-| Included in plugin | 플러그인에 포함됨 | plugin skills (text) | `src/bb-0.51-03.json` |
-| Included plugins cannot be uninstalled. | 포함된 플러그인은 제거할 수 없습니다. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with | 포함 위치: | plugin skills (prefix) | `src/bb-0.51-03.json` |
-| Included with BB | BB에 포함됨 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | BB에 포함되어 있습니다. 대신 이 플러그인을 사용 안 함으로 설정하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | 호환되지 않음 | ToolsView (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

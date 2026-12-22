@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5021 |
+| translated | 5037 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 703 |
-| hints with the name their place shows | 105 |
+| hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
 | sentences translated as one unit | 111 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy setup log |
-| [2](strings-02.md) | Copy source checkout path | Image generation failed |
-| [3](strings-03.md) | Image preview | Override |
-| [4](strings-04.md) | Override GH\_TOKEN | Show provider CLI updates in the sidebar |
-| [5](strings-05.md) | Show provider environment resolution and… | Workspace setup failed. |
-| [6](strings-06.md) | Workspace starting | ⚡ agent |
+| [1](strings-01.md) | % left | Copy message |
+| [2](strings-02.md) | Copy notification | I have the app |
+| [3](strings-03.md) | I've quit it | Other machines and your phone connect to… |
+| [4](strings-04.md) | Other machines cannot reach localhost. U… | Show Mermaid source |
+| [5](strings-05.md) | Show messages from before a context clea… | Workflow run |
+| [6](strings-06.md) | Workflow run not found. | ⚡ agent |
 
 ## Templates
 
@@ -901,15 +901,46 @@ in its place, never for another label of the same shape.
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` が切断されました |
 | Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行中 |
 | Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行しました |
-| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | フォールバック：`{name}` → `{name2}` |
-| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 再接続しています… `{name}`/`{name2}` |
-| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` は自動的に拒否されました |
-| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP サーバー「`{name}`」に再度サインインする必要があります |
-| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | エージェントは `{name}` を適用しませんでした |
-| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` は前のセッションを復元できませんでした。エージェント内の履歴なしで新しいセッションを続行します。 |
-| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` はモデルに表示されませんでした |
-| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | UserPromptSubmit フックによってプロンプトがブロックされました：`{name}` |
-| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | プランモードを終了できませんでした：`{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | フォールバック：`{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 再接続しています… `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` は自動的に拒否されました |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP サーバー「`{name}`」に再度サインインする必要があります |
+| The agent did not apply `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | エージェントは `{name}` を適用しませんでした |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` は前のセッションを復元できませんでした。エージェント内の履歴なしで新しいセッションを続行します。 |
+| `{name}` was not shown to the model | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` はモデルに表示されませんでした |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | UserPromptSubmit フックによってプロンプトがブロックされました：`{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プランモードを終了できませんでした：`{name}` |
+| Unhandled `{name}` event | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 未処理の `{name}` イベント |
+| Provider "`{name}`" exited unexpectedly with code `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダー「`{name}`」が予期せず終了しました（コード `{name2}`） |
+| Provider "`{name}`" exited unexpectedly with signal `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダー「`{name}`」が予期せず終了しました（シグナル `{name2}`） |
+| Provider "`{name}`" exited unexpectedly with unknown status | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダー「`{name}`」が予期せず終了しました（状態不明） |
+| The provider failed to start the turn after its request timed out: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | リクエストがタイムアウトしたため、プロバイダーはターンを開始できませんでした：`{name}` |
+| The provider accepted a turn but did not start it within `{name}`s. The request may be stalled; stopping the thread interrupts it. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダーはターンを受け付けましたが、`{name}` 秒以内に開始しませんでした。リクエストが停滞している可能性があります。スレッドを停止すると中断されます。 |
+| ACP agent "`{name}`" exited unexpectedly | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP エージェント「`{name}`」が予期せず終了しました |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP エージェント「`{name}`」が予期せず終了しました（コード `{name2}`） |
+| ACP agent "`{name}`" exited unexpectedly: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP エージェント「`{name}`」が予期せず終了しました：`{name2}` |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`): `{name3}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP エージェント「`{name}`」が予期せず終了しました（コード `{name2}`）：`{name3}` |
+| Model "`{name}`" has no `{name2}` reasoning variant; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデル「`{name}`」には推論レベル `{name2}` のバリアントがありません。既定のレベルで起動します。 |
+| Reasoning level "`{name}`" is not supported by this ACP agent's launch flag; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 推論レベル「`{name}`」はこの ACP エージェントの起動フラグでサポートされていません。既定のレベルで起動します。 |
+| Cannot read `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`.mcp.json を読み取れません：`{name2}` |
+| Ignored `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`.mcp.json を無視しました：`{name2}` |
+| Skipped MCP server "`{name}`" from `{name2}`: name is reserved by bb | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：名前は bb が予約しています |
+| Skipped MCP server "`{name}`" from `{name2}`: unsupported configuration | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：サポートされていない構成です |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise http MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：エージェントが http の MCP サポートを示していません |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise sse MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：エージェントが sse の MCP サポートを示していません |
+| Skipped MCP server "`{name}`" from `{name2}`: environment variable `{name3}` is not set | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：環境変数 `{name3}` が設定されていません |
+| The provider did not start the turn within `{name}` minutes, so bb stopped it. Send a message to try again. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダーが `{name}` 分以内にターンを開始しなかったため、bb が停止しました。もう一度試すにはメッセージを送信してください。 |
+| The server is moving to `{name}`, so this turn was stopped. Continue with a new turn after the move. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | サーバーを `{name}` に移行しているため、このターンは停止されました。移行後に新しいターンで続けてください。 |
+| Model `{name}` is not available | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデル `{name}` は利用できません |
+| The run ended without an answer (`{name}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 実行は応答なしで終了しました（`{name}`） |
+| The agent's storage failed and could not be reopened: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | エージェントのストレージに障害が発生し、再度開けませんでした：`{name}` |
+| The host stopped while the model was answering, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデルの応答中にホストが停止しました（試行 `{name}`） |
+| The host stopped while the deferred answer was fetched, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 遅延応答の取得中にホストが停止しました（試行 `{name}`） |
+| The generation was interrupted once in its `{name}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 生成が `{name}` フェーズで 1 回中断されました |
+| The generation was interrupted `{name}` times in a row in its `{name2}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 生成が `{name2}` フェーズで `{name}` 回連続して中断されました |
+| Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデルの応答が停止理由 `{name}` で終了しました |
+| Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code の結果が失敗しました：`{name}` |
+| Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API の再試行 `{name}`/`{name2}`（`{name3}` ms 後）：`{name4}` |
 
 ## The sidebar's usage panel
 

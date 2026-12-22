@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show messages from before a context clear | コンテキストクリア前のメッセージを表示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
+| Show more | もっと見る | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.51-05.json` |
+| Show more archived threads | アーカイブ済みのスレッドをさらに表示 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-05.json` |
+| Show more threads | スレッドをさらに表示 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-05.json` |
+| Show or hide keyboard | キーボードの表示／非表示 | ThreadTerminalView (label) | `src/bb-0.51-05.json` |
+| Show or hide the app sidebar. | アプリのサイドバーを表示／非表示にします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Show or hide the secondary panel. | サブパネルを表示／非表示にします。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Show or replace the Keep Awake host selection | 「スリープ防止」のホスト選択を表示または置き換えます | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
+| Show pairing code | ペアリングコードを表示 | plugin connect (text) | `src/bb-0.52-03.json` |
+| Show plugin metadata, such as pull request status, on each thread row. | プルリクエストのステータスなど、プラグインのメタデータを各スレッドの行に表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| Show project groups that have no visible threads when organized by project. | プロジェクト別に整理するとき、表示されるスレッドがないプロジェクトのグループも表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| Show projects that keep warm worktrees | 準備済みワークツリーを用意しているプロジェクトを表示 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
+| Show provider CLI updates in the sidebar | サイドバーにプロバイダー CLI の更新を表示 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Show provider environment resolution and unhandled provider events for troubleshooting. | トラブルシューティング用にプロバイダー環境解決や未処理イベントを表示します。 | SettingsView (description) | `src/bb-0.51-05.json` |
 | Show pull request above the composer | 入力欄の上にプルリクエストを表示 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
 | Show right panel | 右パネルを表示 | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.51-05.json` |
@@ -344,6 +357,7 @@
 | The author catalog is not available. | 作者のカタログを利用できません。 | ToolsView (message) | `src/bb-0.51-05.json` |
 | The bb account plugin is off. | bb account プラグインがオフになっています。 | plugin connect (lead) | `src/bb-0.52-03.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | bb account プラグインがオフになっています。「プラグイン」でオンにしてから、もう一度お試しください。 | plugin connect (text) | `src/bb-0.52-03.json` |
+| The bb server restarted before the thread started. Send a message to try again. | スレッドの開始前に bb サーバーが再起動しました。もう一度試すにはメッセージを送信してください。 |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | ブラウザーがクリップボードの画像を変換できません | index (text) | `src/bb-0.51-05.json` |
 | The browser cannot encode the clipboard image | ブラウザーがクリップボードの画像をエンコードできません | index (text) | `src/bb-0.51-05.json` |
 | The browser could not load this page. Try reloading or opening it externally. | ブラウザーがこのページを読み込めませんでした。再読み込みするか、外部で開いてみてください。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
@@ -355,6 +369,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | サーバーのサインインサービスに登録した OAuth アプリのクライアント ID。bb が自分で登録できないサービス向けです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | 入力欄を読み込めませんでした。 | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | コンピューティングリソースと保存されたスナップショットは削除されます。環境は読み取り専用の履歴として残ります。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | 会話に応答するものがありません |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | コピーした画像を添付できませんでした | plugin composer (text) | `src/bb-0.51-09.json` |
 | The current Account Pooler account is temporarily rate limited. | 現在の Account Pooler のアカウントは、一時的にレート制限されています。 | plugin account-pool (message) | `src/bb-0.51-10.json` |
 | The definition changed or is no longer available. | 定義が変更されたか、利用できなくなりました。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -444,6 +459,7 @@
 | The unified diff, file list and shortstat for one environment and target. | 1つの環境と比較対象についての統合差分、ファイル一覧、shortstat。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | アップデートの確認が完了しませんでした。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | アップデートを完了できませんでした。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | 進行中の作業を引き継げませんでした。続けるにはメッセージを送信してください。 |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | このワークツリーには、どのブランチにも含まれないコミットがあります | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-10.json` |
 | The worktree has uncommitted changes | このワークツリーにはコミットされていない変更があります | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
@@ -992,21 +1008,5 @@
 | Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 元フォルダー内のワークフローファイル。相対パスは CLI の作業ディレクトリから解決されます | plugin workflows (description) | `src/bb-0.52-02.json` |
 | Workflow finished | ワークフローが完了しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Workflow run | ワークフローの実行 | plugin workflows (title) | `src/bb-0.51-09.json` |
-| Workflow run not found. | ワークフローの実行が見つかりません。 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Workflow running | ワークフロー実行中 | plugin-frontend (workflow) | `src/bb-0.51-06.json` |
-| Workflows | ワークフロー | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-06.json` |
-| Working | 作業中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-06.json` |
-| Working directory unavailable | 作業ディレクトリを利用できません | plugin automations (text) | `src/bb-0.52-03.json` |
-| Working for you | 作業を代行 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Working locally | ローカルで作業中 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Working remotely | リモートで作業中 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Working... | 作業中… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Workspace | ワークスペース |  | `src/bb-0.51-06.json` |
-| Workspace is not available yet. | ワークスペースはまだ利用できません。 |  | `src/bb-0.51-06.json` |
-| Workspace is still starting. | ワークスペースはまだ起動中です。 |  | `src/bb-0.51-06.json` |
-| Workspace is unavailable. | ワークスペースを利用できません。 |  | `src/bb-0.51-06.json` |
-| Workspace no longer exists. | ワークスペースはもう存在しません。 |  | `src/bb-0.51-06.json` |
-| Workspace setup failed | ワークスペースのセットアップに失敗しました |  | `src/bb-0.51-06.json` |
-| Workspace setup failed. | ワークスペースのセットアップに失敗しました。 |  | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

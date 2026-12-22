@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign in to your bb account | Entrar na sua conta bb | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign in to your bb account to use bb connect | Entre na sua conta bb para usar o bb connect |  | `src/bb-0.51-12.json` |
+| Sign in with browser (recommended) | Entrar pelo navegador (recomendado) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign in with device code (when signing in from another device) | Entrar com código do dispositivo (ao entrar por outro dispositivo) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign out | Sair | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
+| Sign out of | Sair de | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Sign out of a connection's server and delete the stored token | Sair do servidor de uma conexão e excluir o token guardado | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Sign out of your bb account? | Sair da sua conta bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign this bb in to your getbb.app account | Fazer login deste bb na sua conta getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Sign-in | Login | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in code | Código de login | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
+| Sign-in code copied | Código de login copiado | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign-in didn't finish · try again | O login não terminou · tente de novo | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
 | Sign-in didn't finish. | O login não terminou. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
 | Sign-in failed. Try again. | Falha no login. Tente de novo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Signed in | Conectado | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -283,6 +296,7 @@
 | The author catalog is not available. | O catálogo do autor não está disponível. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | O plugin bb account está desativado. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | O plugin bb account está desativado. Ative-o em Plugins e tente de novo. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | O servidor do bb reiniciou antes de a conversa começar. Envie uma mensagem para tentar de novo. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | O navegador não consegue converter a imagem da área de transferência | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | O navegador não consegue codificar a imagem da área de transferência | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | O navegador não conseguiu carregar esta página. Tente recarregar ou abrir externamente. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -294,6 +308,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | O ID do cliente de um app OAuth que você registrou no serviço de login do servidor, para serviços que não deixam o bb se registrar sozinho | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | Não foi possível carregar a caixa de mensagem. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Os recursos computacionais e seus snapshots salvos são excluídos. Os ambientes permanecem como histórico somente leitura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | A conversa não tem nada a responder |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Não foi possível anexar a imagem copiada | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | A conta atual do Account Pooler está temporariamente limitada. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | A definição mudou ou não está mais disponível. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -383,6 +398,7 @@
 | The unified diff, file list and shortstat for one environment and target. | O diff unificado, a lista de arquivos e o shortstat de um ambiente e destino. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | A verificação de atualizações não foi concluída. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | Não foi possível concluir a atualização. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | Não foi possível dar continuidade ao trabalho em andamento. Envie uma mensagem para continuar. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | O worktree tem commits que não estão em nenhuma branch | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | O worktree tem alterações sem commit | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
@@ -992,21 +1008,5 @@
 | Your enabled plugins are running again. | Seus plugins ativados estão rodando de novo. | index (description) | `src/bb-0.51-07.json` |
 | Your message edit is in the composer | A edição da sua mensagem está na caixa de mensagem | thread-detail (text) | `src/bb-0.51-07.json` |
 | Your messages | Suas mensagens | ThreadOutline (label) | `src/bb-0.51-07.json` |
-| Your phone reaches bb over the same routes as your machines. | Seu celular alcança o bb pelas mesmas rotas das suas máquinas. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Your provider subscription usage. | O uso da assinatura do seu provedor. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Your queued message edit is in the composer | A edição da sua mensagem na fila está na caixa de mensagem | thread-detail (text) | `src/bb-0.51-07.json` |
-| Your threads, settings and plugin data move to | Suas conversas, ajustes e dados de plugins vão para | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| You’re running a newer build than the latest published release | Você está rodando uma build mais nova que a última versão publicada |  | `src/bb-0.51-07.json` |
-| You’re up to date | Você está atualizado |  | `src/bb-0.51-07.json` |
-| Zoom | *same as English* | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
-| Zoom in | Aumentar zoom | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| Zoom out | Diminuir zoom | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| · attached | · vinculada | plugin tasks (text) | `src/bb-0.51-11.json` |
-| · forwards to | · encaminha para | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| · locked | · bloqueado | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · provisioning failed | · falha no provisionamento | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
-| · prunable | · removível | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · atualizando… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| — bb keeps retrying, and remote access starts once it does. | — o bb continua tentando, e o acesso remoto começa quando conseguir. | plugin connect (tail) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

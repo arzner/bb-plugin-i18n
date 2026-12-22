@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy notification | 通知をコピー | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
+| Copy on select | 選択時にコピー | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
+| Copy pairing code | ペアリングコードをコピー | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
+| Copy path | パスをコピー | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
+| Copy relative path | 相対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
+| Copy setup log | セットアップログをコピー | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | ソースの作業コピーのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Copy the upgrade command | アップグレードコマンドをコピー | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
 | Copy the whole address from the browser's address bar, starting with http. | ブラウザーのアドレスバーから、http で始まるアドレス全体をコピーしてください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
@@ -473,6 +479,7 @@
 | Environment actions | 環境の操作 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
 | Environment cleanup failed | 環境のクリーンアップに失敗しました | server (statusMessage) | `src/bb-0.52-05.json` |
 | Environment creation failed | 環境の作成に失敗しました | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | 環境のディレクトリを更新しました |  | `src/bb-0.52-notices.json` |
 | Environment file contents | 環境ファイルの内容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | 行が折りたたまれている環境の ID。 | plugin thread-list (text) | `src/bb-0.51-07.json` |
 | Environment is not available yet. | 環境はまだ利用できません。 | index (body) | `src/bb-0.52-01.json` |
@@ -838,6 +845,7 @@
 | Folder worktrees | フォルダーのワークツリー | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Folder worktrees: | フォルダーのワークツリー： | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
 | Folders | フォルダー | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | このマシンにフォルダーがありません |  | `src/bb-0.52-notices.json` |
 | Footer icons | フッターアイコン | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | 脚注 | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | 個別に設定していない子スレッドに適用されます。スレッドのレベルは、その子スレッドの上限にもなります。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
@@ -1003,13 +1011,5 @@
 | HTML view mode | HTML の表示モード | FilePreview (text) | `src/bb-0.51-03.json` |
 | HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | 上流キーの HTTP(S) URL、switchThreshold には0より大きく1以下の数（他のアカウントを優先し始めるクォータの割合）、accountSelection には stay、first、spread、expiring-first のいずれか、parentMode には proxy または isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
 | I have the app | アプリを持っています | plugin connect (text) | `src/bb-0.52-03.json` |
-| I've quit it | 終了しました | SettingsView (text) | `src/bb-0.51-03.json` |
-| I've turned it on | オンにしました | SettingsView (text) | `src/bb-0.51-03.json` |
-| Icons on the left edge | 左端のアイコン | plugin navigation (description) | `src/bb-0.51-08.json` |
-| Idle | 待機中 | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Ignored invalid realtime message | 無効なリアルタイムメッセージを無視しました | index (text) | `src/bb-0.51-03.json` |
-| Image | 画像 | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
-| Image attachment | 添付画像 | ThreadOutline (text) | `src/bb-0.51-03.json` |
-| Image generation failed | 画像を生成できませんでした | thread-detail (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage machine: | Rechner für die Nutzung: | plugin provider-usage (text) | `src/bb-0.50-32.json` |
+| Usage not provided. | Nutzung nicht angegeben. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
+| Usage not reported. | Nutzung nicht gemeldet. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
+| Usage provider | Anbieter der Nutzung | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
+| Usage refreshed | Nutzung aktualisiert | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Usage resources could not be listed. | Die Nutzungsressourcen konnten nicht aufgelistet werden. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Die Nutzungsressourcen konnten nicht aufgelistet werden. Der letzte Stand wird angezeigt. |  | `core.json` |
+| Usage source | Quelle der Nutzung | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-32.json` |
+| Usage Tracker plugin details | Details zum Plugin Usage Tracker |  | `src/bb-0.50-14.json` |
+| Usage unavailable. | Nutzung nicht verfügbar. | plugin provider-usage (unavailable) | `src/bb-0.50-32.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | Verwende 1–10 Großbuchstaben und Ziffern, beginnend mit einem Buchstaben. | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Use a private getbb.app address. | Eine private getbb.app-Adresse verwenden. | plugin connect (description) | `src/bb-0.50-35.json` |
+| Use a worktree you already have | Einen vorhandenen Worktree verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
+| Use an API key | API-Schlüssel verwenden | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | API-Schlüssel oder Header verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | Nutze bb auch abseits dieses Computers | OnboardingFirstRun (title) | `src/bb-0.50-04.json` |
 | Use bb from your phone | Nutze bb vom Handy aus |  | `src/bb-0.50-21.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch oder Ukrainisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch oder Spanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign out of a connection's server and delete the stored token | Вийти із сервера підключення й видалити збережений токен | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Sign out of your bb account? | Вийти з облікового запису bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign this bb in to your getbb.app account | Виконати вхід цього bb у твій обліковий запис getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Sign-in | Вхід | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in code | Код входу | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
+| Sign-in code copied | Код входу скопійовано | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign-in didn't finish · try again | Вхід не завершився · спробуй ще раз | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
+| Sign-in didn't finish. | Вхід не завершився. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign-in failed. Try again. | Не вдалося увійти. Спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Signed in | Вхід виконано | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | Знову виконано вхід у | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription | Вхід виконано з підпискою | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Вхід виконано з підпискою, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
 | Signed in with an API key | Вхід виконано з API-ключем | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Signed in with an API key, but this provider offers no models for that kind of sign-in | Вхід виконано з API-ключем, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
 | Signed in · a tool needs more access | Вхід виконано · інструменту потрібно більше доступу | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -277,6 +290,7 @@
 | The author catalog is not available. | Каталог автора недоступний. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | Плагін bb account вимкнено. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | Плагін bb account вимкнено. Увімкни його в розділі «Плагіни» й спробуй ще раз. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | Сервер bb перезапустився до запуску треду. Надішли повідомлення, щоб спробувати знову. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | Браузер не може перетворити зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | Браузер не може закодувати зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузер не зміг завантажити цю сторінку. Спробуй перезавантажити її або відкрити в зовнішній програмі. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -288,6 +302,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | ID клієнта OAuth-застосунку, який ти зареєстрував у службі входу сервера, — для служб, які не дають bb зареєструватися самому | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | Не вдалося завантажити поле введення. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Обчислювальний ресурс і його збережені знімки видаляються. Його середовища лишаються як історія лише для читання. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | У розмові немає на що відповідати |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Не вдалося вкласти скопійоване зображення | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | Поточний обліковий запис Account Pooler тимчасово обмежено лімітом запитів. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | Визначення змінилося або більше недоступне. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -376,6 +391,7 @@
 | The unified diff, file list and shortstat for one environment and target. | Уніфікований диф, список файлів і shortstat для одного середовища й цілі. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | Перевірка оновлень не завершилася. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | Не вдалося завершити оновлення. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | Незавершену роботу не вдалося продовжити. Надішли повідомлення, щоб відновити. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | Робоче дерево має коміти, що не належать жодній гілці | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | У робочому дереві є незакомічені зміни | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
@@ -531,7 +547,7 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | Не вдалося відкотити тред |  | `src/bb-0.52-05.json` |
-| Thread start was interrupted | Запуск треда перервано |  | `src/bb-0.52-notices.json` |
+| Thread start was interrupted | Запуск треду перервано |  | `src/bb-0.52-notices.json` |
 | Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Тред зупиняється | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Сховище треду | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
@@ -992,21 +1008,5 @@
 | You’re running a newer build than the latest published release | У тебе новіша збірка, ніж останній опублікований випуск |  | `src/bb-0.51-07.json` |
 | You’re up to date | У тебе остання версія |  | `src/bb-0.51-07.json` |
 | Zoom | Масштаб | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
-| Zoom in | Збільшити | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| Zoom out | Зменшити | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| · attached | · вкладено | plugin tasks (text) | `src/bb-0.51-11.json` |
-| · forwards to | · переспрямовує на | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| · locked | · заблоковано | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · provisioning failed | · підготовка не вдалася | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
-| · prunable | · можна прибрати | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · оновлення… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| — bb keeps retrying, and remote access starts once it does. | — bb і далі пробує, і віддалений доступ запуститься, щойно це вдасться. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check which account this bb uses under bb account. | — перевір у bb account, який обліковий запис використовує цей bb. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check your connection, then try again. | — перевір з’єднання й спробуй ще раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — each code works once. | — кожен код діє один раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — they only last 10 minutes. | — коди діють лише 10 хвилин. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — turn bb account on under Plugins, then try again. | — увімкни bb account у розділі «Плагіни» й спробуй ще раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — use the tab's Open with menu to choose another viewer. | — скористайся меню вкладки «Відкрити за допомогою», щоб вибрати інший переглядач. | plugin docs (errorHint) | `src/bb-0.51-11.json` |
-| ← Issues | ← Задачі | plugin github (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

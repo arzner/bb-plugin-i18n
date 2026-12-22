@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste the code | Встав код | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code Anthropic shows after you sign in: | Встав код, який Anthropic покаже після входу: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code here | Встав код сюди | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Встав вміст файлу .env. Наявні змінні з тією самою назвою буде замінено; нічого не збережеться, доки ти не збережеш розділ. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Paste the key; bb sends it as Bearer | Встав ключ; bb надішле його як Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Pause automation | Призупинити автоматизацію | plugin automations (label) | `src/bb-0.52-04.json` |
+| Paused | Призупинено | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
+| Pausing | Призупинення | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
+| Pay as you go | Оплата за використання | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| PDF preview | Перегляд PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | Переглядач PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
 | Per-run agent concurrency | Паралельність агентів на запуск | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Permanently delete a thread in cold storage | Остаточно видалити тред із холодного сховища | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
@@ -60,6 +70,7 @@
 | Plan usage | Використання тарифу | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | Плануй, відстежуй, маршрутизуй, розкладай або автоматизуй роботу. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | Тут з’являтимуться плани, макети й файли, які ти відкриваєш. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | Повтори тред, щоб продовжити. |  | `src/bb-0.52-notices.json` |
 | Please try again | Спробуй ще раз | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | Спробуй ще раз. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | Спробуй відкрити посилання ще раз. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -205,6 +216,7 @@
 | Provider CLI install did not finish | Встановлення CLI провайдера не завершилося | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLI провайдерів | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | Не вдалося під’єднатися до провайдера |  | `src/bb-0.52-05.json` |
+| Provider environment resolved | Середовище провайдера визначено |  | `src/bb-0.52-notices.json` |
 | Provider error | Помилка провайдера | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | Помилка провайдера після надто багатьох спроб |  | `src/bb-0.52-05.json` |
 | Provider icons | Значки провайдерів | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -219,6 +231,7 @@
 | Provider retry | Повтор у провайдера | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | Помилка пісочниці провайдера |  | `src/bb-0.52-05.json` |
 | Provider session was replaced; provider-side context was lost. | Сеанс провайдера замінено; контекст на боці провайдера втрачено. |  | `src/bb-0.52-05.json` |
+| Provider stopped sending progress while the thread was running | Провайдер перестав повідомляти про перебіг виконання, поки тред працював |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Потік провайдера розірвано |  | `src/bb-0.52-05.json` |
 | Provider turn stopped responding | Хід провайдера перестав відповідати |  | `src/bb-0.52-05.json` |
 | Provider unavailable | Провайдер недоступний | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -994,18 +1007,5 @@
 | Sign in with device code (when signing in from another device) | Увійти за кодом пристрою (під час входу з іншого пристрою) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Sign out | Вийти | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
 | Sign out of | Вийти з | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | Вийти із сервера підключення й видалити збережений токен | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | Вийти з облікового запису bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign this bb in to your getbb.app account | Виконати вхід цього bb у твій обліковий запис getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | Вхід | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | Код входу | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
-| Sign-in code copied | Код входу скопійовано | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign-in didn't finish · try again | Вхід не завершився · спробуй ще раз | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
-| Sign-in didn't finish. | Вхід не завершився. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign-in failed. Try again. | Не вдалося увійти. Спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | Вхід виконано | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| Signed in again to | Знову виконано вхід у | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription | Вхід виконано з підпискою | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Вхід виконано з підпискою, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

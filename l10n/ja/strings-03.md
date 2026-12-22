@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| I've quit it | 終了しました | SettingsView (text) | `src/bb-0.51-03.json` |
+| I've turned it on | オンにしました | SettingsView (text) | `src/bb-0.51-03.json` |
+| Icons on the left edge | 左端のアイコン | plugin navigation (description) | `src/bb-0.51-08.json` |
+| Idle | 待機中 | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Ignored invalid realtime message | 無効なリアルタイムメッセージを無視しました | index (text) | `src/bb-0.51-03.json` |
+| Image | 画像 | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
+| Image attachment | 添付画像 | ThreadOutline (text) | `src/bb-0.51-03.json` |
+| Image generation failed | 画像を生成できませんでした | thread-detail (text) | `src/bb-0.51-03.json` |
 | Image preview | 画像プレビュー | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
 | Image preview unavailable. | 画像プレビューを利用できません。 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Images | イメージ | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
@@ -365,6 +373,7 @@
 | Machine name | マシン名 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-03.json` |
 | Machine name or id (defaults to the server, or first online machine) | マシン名または ID（デフォルトはサーバー、または最初のオンラインのマシン） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | マシンの OS | AddMachineDialog (aria-label) | `src/bb-0.51-03.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | マシンの保全によってこのターンは中断されます。その結果は正常な完了ではありません。マシンが再開したら新しいターンで続けてください。 |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | マシンを削除しています | plugin-frontend (removing, text) | `src/bb-0.51-03.json` |
 | Machine removed | マシンを削除しました | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-03.json` |
 | Machine setup cancelled | マシンのセットアップをキャンセルしました | AddMachineDialog (text) | `src/bb-0.51-03.json` |
@@ -717,6 +726,7 @@
 | No microphone was found | マイクが見つかりませんでした | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 利用できるマイクがありません。マイクを接続するか、マイクへのアクセスを確認してください。 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | マイクが見つかりません | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | モデルが設定されていません |  | `src/bb-0.52-notices.json` |
 | No models available | 利用できるモデルがありません | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 検索に一致するモデルはありません | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | ナビゲーションプラグインが有効になっていません。 | index (text) | `src/bb-0.51-04.json` |
@@ -1005,15 +1015,5 @@
 | Other devices sign in once with a pairing code. | 他のデバイスはペアリングコードで一度だけサインインします。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Other instances | その他のインスタンス | plugin storage-retention (title) | `src/bb-0.51-08.json` |
 | Other machines and your phone connect to bb over these routes. | ほかのマシンやスマートフォンは、これらのルートで bb に接続します。 | AddMachineDialog (description) | `src/bb-0.51-04.json` |
-| Other machines cannot reach localhost. Use a domain or shared-network address. | ほかのマシンは localhost に接続できません。ドメインか共有ネットワークのアドレスを使ってください。 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Other requirements | その他の要件 | ToolsView (summary) | `src/bb-0.51-04.json` |
-| Other work | その他の作業 | plugin workflows (title) | `src/bb-0.51-08.json` |
-| Other worktrees | その他のワークツリー | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Other… | その他… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-04.json` |
-| Out of date | 古いバージョン | SettingsView (outdated, text) | `src/bb-0.51-04.json` |
-| Outside of sandbox | サンドボックスの外 | plugin provider-claude-code (hint, label) | `src/bb-0.51-10.json` |
-| Overall limit | 全体の上限 | plugin concurrency-limit (title) | `src/bb-0.51-08.json` |
-| Overall thread limit | スレッド全体の上限 | plugin concurrency-limit (aria-label) | `src/bb-0.51-08.json` |
-| Override | 上書き | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

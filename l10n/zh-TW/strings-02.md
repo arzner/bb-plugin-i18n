@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not make a pairing code. | 無法產生配對碼。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not open Plugin Guide | 無法開啟外掛指南 | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not open this file | 無法開啟此檔案 | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
+| Could not open this link. Try again or decline the request. | 無法開啟此連結。請重試或拒絕該請求。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | 無法連線到伺服器。請確認伺服器正在執行，然後重試。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | 無法連線到此 bb。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Could not read image | 無法讀取圖片 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not read the folder's branch | 無法讀取資料夾的分支 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 | Could not refresh: | 重新整理失敗： | plugin workflows (text) | `src/bb-0.51-08.json` |
@@ -440,6 +446,7 @@
 | Environment actions | 環境操作 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | 環境清理失敗 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 環境建立失敗 | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | 環境目錄已更新 |  | `src/bb-0.52-notices.json` |
 | Environment file contents | 環境檔案內容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | 已摺疊列的環境 ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | 環境尚無法使用。 | index (body) | `src/bb-0.52-01.json` |
@@ -805,6 +812,7 @@
 | Folder worktrees | 資料夾工作樹 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | 資料夾工作樹： | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | 資料夾 | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | 這部機器上缺少資料夾 |  | `src/bb-0.52-notices.json` |
 | Footer icons | 頁尾圖示 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | 腳註 | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | 用於你未單獨設定的子對話。對話的層級也會限制其子對話。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -1004,13 +1012,5 @@
 | Inbox | 收件匣 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | 事故偵錯 | plugin skills (label) | `src/bb-0.51-03.json` |
 | Include a project directory | 包含專案目錄 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Include hosts added in the future. Only macOS and Windows hosts are supported. | 包括未來新增的主機。僅支援 macOS 和 Windows 主機。 | plugin keep-awake (description) | `src/bb-0.51-09.json` |
-| Included | 已包含 | plugin skills (label) | `src/bb-0.51-03.json` |
-| Included in plugin | 包含在外掛中 | plugin skills (text) | `src/bb-0.51-03.json` |
-| Included plugins cannot be uninstalled. | 內含的外掛無法解除安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with | 包含於 | plugin skills (prefix) | `src/bb-0.51-03.json` |
-| Included with BB | 隨 BB 提供 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | 隨 BB 提供；請改為停用此外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | 不相容 | ToolsView (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

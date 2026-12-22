@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider stream disconnected | 提供商流已断开 |  | `src/bb-0.51-03.json` |
+| Provider turn stopped responding | 提供商轮次已停止响应 |  | `src/bb-0.51-03.json` |
+| Provider unavailable | 提供商不可用 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
+| Provider usage | 提供商用量 | marketplace, plugin plugin-api-docs, plugin provider-usage (aria-label, displayName, firstParty +2) | `src/bb-0.51-07.json` |
+| Provider usage (Pro) | 提供商用量（Pro） |  | `src/bb-0.51-03.json` |
+| Provider usage (Pro) settings | 提供商用量（Pro）设置 |  | `src/bb-0.51-03.json` |
+| Provider usage could not be loaded. | 无法加载提供商用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Provider usage refresh failed | 刷新提供商用量失败 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Provider, model and reasoning | 提供商、模型和推理 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Provider, model and reasoning (Ctrl + Shift + M) | 提供商、模型和推理（Ctrl + Shift + M） |  | `src/bb-0.51-03.json` |
+| Provider, model and reasoning (⇧ ⌘ M) | 提供商、模型和推理（⇧ ⌘ M） |  | `src/bb-0.51-03.json` |
+| Provider, model, and reasoning | 提供商、模型和推理 | plugin tasks (label) | `src/bb-0.51-11.json` |
+| Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | 与提供商无关的智能体持久记忆。使用此插件时，建议停用提供商自带的记忆功能。 | marketplace, plugin memory (description, manifest.description) | `src/bb-0.51-07.json` |
 | Providers | 提供商 | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-12.json` |
 | Providers settings | 提供商设置 |  | `src/bb-0.51-03.json` |
 | Provisioned thread | 已初始化的对话 |  | `src/bb-0.51-03.json` |
@@ -993,18 +1006,5 @@
 | Sign in to Tailscale | 登录 Tailscale | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Sign in to Tailscale on the machine running this bb server. | 在运行此 bb 服务器的机器上登录 Tailscale。 | plugin tailscale (body) | `src/bb-0.51-11.json` |
 | Sign in to this bb | 登录此 bb | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | 登录你的 bb 账号 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
-| Sign in to your bb account to use bb connect | 登录你的 bb 账号以使用 bb connect |  | `src/bb-0.51-04.json` |
-| Sign in with browser (recommended) | 使用浏览器登录（推荐） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | 使用设备码登录（从另一台设备登录时） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with email | 使用电子邮件登录 |  | `src/bb-0.51-04.json` |
-| Sign out | 退出登录 | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-08.json` |
-| Sign out of | 退出登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | 退出连接服务器的登录并删除已保存的令牌 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | 退出你的 bb 账号？ | plugin bb-account (text) | `src/bb-0.51-08.json` |
-| Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | 使用 bb account 将此 bb 登录或退出其 getbb.app 账号，并查看远程访问和托管服务使用的是哪个账号。 |  | `src/bb-0.51-04.json` |
-| Sign this bb in to your getbb.app account | 将此 bb 登录到你的 getbb.app 账号 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 登录 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | 登录代码 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

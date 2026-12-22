@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Include hosts added in the future. Only macOS and Windows hosts are supported. | 包括未來新增的主機。僅支援 macOS 和 Windows 主機。 | plugin keep-awake (description) | `src/bb-0.51-09.json` |
+| Included | 已包含 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Included in plugin | 包含在外掛中 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Included plugins cannot be uninstalled. | 內含的外掛無法解除安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | 包含於 | plugin skills (prefix) | `src/bb-0.51-03.json` |
+| Included with BB | 隨 BB 提供 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with BB; disable this plugin instead. | 隨 BB 提供；請改為停用此外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | 不相容 | ToolsView (label) | `src/bb-0.51-03.json` |
 | Indigo | 靛藍 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Info | 資訊 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
 | Inherited from | 繼承自 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
@@ -331,6 +339,7 @@
 | Machine name | 機器名稱 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 機器名稱或 ID（預設為伺服器或第一台線上機器） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 機器作業系統 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 機器保留正在中斷本回合。其結果不屬於成功完成。機器繼續執行後請在新的回合中繼續。 |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 正在移除機器 | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | 機器已移除 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | 機器設定已取消 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -684,6 +693,7 @@
 | No microphone was found | 找不到麥克風 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 沒有可用的麥克風。請連線麥克風或檢查麥克風存取權限。 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | 找不到麥克風 | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | 未設定模型 |  | `src/bb-0.52-notices.json` |
 | No models available | 沒有可用的模型 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 沒有符合搜尋條件的模型 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | 未啟用任何導覽外掛。 | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Pass --origin with the address you open bb at. | 用 --origin 傳入你開啟 bb 的位址。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Passing | 通過 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 | Paste | 貼上 | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
-| Paste code#state here | 在此貼上 code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
-| Paste the address the browser ended on | 貼上瀏覽器最後停留的位址 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | 貼上代碼 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | 貼上 Anthropic 在你登入後顯示的代碼： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | 在此貼上代碼 | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | 貼上 .env 檔案的內容。同名的現有變數會被取代；儲存此區段之前不會儲存任何內容。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Paste the key; bb sends it as Bearer | 貼上金鑰；bb 會以 Bearer 方式傳送 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | 暫停自動化 | plugin automations (label) | `src/bb-0.52-04.json` |
-| Paused | 已暫停 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
-| Pausing | 正在暫停 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

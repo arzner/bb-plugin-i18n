@@ -447,6 +447,7 @@
 | BB is retrying the cleanup | BB повторює очищення | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | Токен зберігає bb; агент його ніколи не бачить. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb продовжив працювати на попередній версії. | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb втратив відповідь на запуск треду, а машина його не виконує. Надішли повідомлення, щоб спробувати знову. |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | MCP-підключення bb | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | Сповіщення bb працюють | plugin push-notifications (title) | `src/bb-0.51-11.json` |
 | BB Official | *kept in English on purpose* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.51-01.json` |
@@ -457,6 +458,7 @@
 | BB request timed out after 1 second. | Час очікування запиту до bb минув через 1 секунду. |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb зберіг сполучення, але getbb.app ще не повернув твій обліковий запис. bb повторює спроби. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | Оновлення bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
+| bb will resume the thread shortly. | bb незабаром відновить тред. |  | `src/bb-0.52-notices.json` |
 | BB worktrees | Робочі дерева BB | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | Робочі дерева BB — це керовані робочі копії, які відстежує BB. Інші робочі дерева додано до тих самих репозиторіїв поза BB, наприклад агентами через git worktree add. Проєкти з джерелом тут включено, навіть якщо в них немає робочих дерев. Ці лічильники окремі від файлів тредів. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | bb · project | bb · проєкт | plugin skills (bb-project) | `src/bb-0.51-07.json` |
@@ -703,11 +705,15 @@
 | Claude Code 1M context setting changed | Налаштування контексту 1M у Claude Code змінилося | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code не зміг прочитати використання тарифу цього облікового запису. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code не зміг прочитати використання тарифу цього облікового запису. Показано останнє оновлення. |  | `core.json` |
+| Claude Code exceeded the configured budget. | Claude Code перевищив заданий бюджет. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code вичерпав спроби отримати структурований вивід. |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | Claude Code завершився з помилкою під час виконання. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном \`claude setup-token\`, а так використання за планом прочитати не можна. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном \`claude setup-token\`, а так використання за планом прочитати не можна. Показано останнє оновлення. |  | `core.json` |
 | Claude Code memory | Пам’ять Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Дозволи Claude Code змінилися | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Провайдер Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
+| Claude Code reached the maximum number of turns. | Claude Code досяг максимальної кількості ходів. |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Пісочниця Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code sandbox turned off | Пісочницю Claude Code вимкнено | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Налаштування субагентів Claude Code змінилося | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
@@ -1011,11 +1017,5 @@
 | Could not load. | Не вдалося завантажити. | index (text) | `src/bb-0.51-02.json` |
 | Could not make a pairing code. | Не вдалося створити код сполучення. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | Не вдалося відкрити Plugin Guide | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not open this file | Не вдалося відкрити цей файл | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
-| Could not open this link. Try again or decline the request. | Не вдалося відкрити це посилання. Спробуй ще раз або відхили запит. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Could not reach the server. Check that it is running and try again. | Не вдалося зв’язатися із сервером. Перевір, чи він працює, і спробуй ще раз. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
-| Could not reach this bb. Try again. | Не вдалося зв’язатися з цим bb. Спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | Не вдалося прочитати зображення | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | Не вдалося прочитати гілку теки | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

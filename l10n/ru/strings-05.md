@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin installed | Плагин установлен | PluginInstallJobsHost (text) | `src/wave5.json` |
+| Plugin interaction pending | Ожидается взаимодействие с плагином |  | `src/wave2-10.json` |
+| Plugin is up to date | Плагин обновлён до последней версии | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
+| Plugin marketplaces | Маркетплейсы плагинов | index (label) | `src/batch2.json` |
+| Plugin marketplaces settings | Настройки маркетплейсов плагинов |  | `src/wave6.json` |
+| Plugin name | Название плагина |  | `src/batch2.json` |
+| Plugin not found | Плагин не найден |  | `src/wave2-10.json` |
+| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
+| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
+| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
+| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
 | Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
 | Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
 | Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
@@ -165,6 +176,7 @@
 | Provider CLI install did not finish | Установка CLI провайдера не завершилась | index, root-compose (text) | `src/bb-0.50.json` |
 | Provider CLIs | CLI провайдеров | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/batch1.json` |
 | Provider connection failed | Не удалось подключиться к провайдеру |  | `src/wave2-10.json` |
+| Provider environment resolved | Окружение провайдера определено |  | `src/bb-0.52-notices.json` |
 | Provider error | Ошибка провайдера | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/wave2-01.json` |
 | Provider error (error) | Ошибка провайдера (ошибка) |  | `src/wave5.json` |
 | Provider failed after too many attempts | Провайдер не ответил после слишком многих попыток |  | `src/wave2-10.json` |
@@ -183,6 +195,7 @@
 | Provider retry | Повтор у провайдера | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `core.json` |
 | Provider sandbox error | Ошибка песочницы провайдера |  | `src/wave2-10.json` |
 | Provider session was replaced; provider-side context was lost. | Сессия провайдера была заменена; контекст на стороне провайдера потерян. |  | `src/wave5.json` |
+| Provider stopped sending progress while the thread was running | Провайдер перестал сообщать о ходе выполнения, пока тред работал |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Поток от провайдера прервался |  | `src/wave2-10.json` |
 | Provider turn stopped responding | Провайдер перестал отвечать |  | `src/wave2-06.json` |
 | Provider unavailable | Провайдер недоступен | plugin provider-retry (reason) | `src/bb-0.50-plugins.json` |
@@ -994,18 +1007,5 @@
 | Sending when the thread stops | Отправится после остановки треда | thread-detail (text) | `src/bb-0.50.json` |
 | Sending… | Отправка… | QueuedMessagesList (text) | `src/bb-0.50.json` |
 | Sends | Отправки | QueuedMessagesList, plugin scheduled-send (text) | `src/wave5.json` |
-| Sent | Отправлено | thread-detail (text) | `src/bb-0.50.json` |
-| Sent a BB system message | Отправлено системное сообщение BB | thread-detail (text) | `src/wave2-10.json` |
-| Sent an agent message | Отправлено сообщение агента | thread-detail (text) | `src/wave2-10.json` |
-| Sent attachments | Отправленные вложения | thread-detail (text) | `src/batch4.json` |
-| Sent to Agent | Отправлено агенту |  | `src/wave5.json` |
-| Sent to main thread | Отправлено в основной тред | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
-| Sent to the agent just now | Отправлено агенту только что |  | `src/wave5.json` |
-| Sentry triage is re-running tests; LIN-482 is verifying. | Триаж Sentry перезапускает тесты; LIN-482 выполняет проверку. |  | `src/wave3.json` |
-| Serve ports are in use | Порты Serve заняты | plugin tailscale (title) | `src/bb-0.51.json` |
-| Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/wave5.json` |
-| Server (detected) | Сервер (автоопределение) |  | `src/bb-0.52-02.json` |
-| Server address | Адрес сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50.json` |
-| Server machine | Машина сервера | plugin docs (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

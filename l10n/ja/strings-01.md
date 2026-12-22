@@ -445,6 +445,7 @@
 | BB is retrying the cleanup | BB がクリーンアップを再試行しています | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | bb keeps the token; the agent never sees it. | トークンは bb が保管し、エージェントには見えません。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb は以前のバージョンのまま動作を続けました。 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb がスレッド開始の応答を失い、マシンはそのスレッドを実行していません。もう一度試すにはメッセージを送信してください。 |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | bb の MCP 接続 | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | bb の通知は正常に動作しています | plugin push-notifications (title) | `src/bb-0.51-10.json` |
 | BB Official | *kept in English on purpose* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.51-01.json` |
@@ -455,6 +456,7 @@
 | BB request timed out after 1 second. | bb へのリクエストが1秒でタイムアウトしました。 |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb はペアリングを保存しましたが、getbb.app からまだアカウントが返されていません。bb は再試行を続けます。 | plugin bb-account (profile\_unavailable) | `src/bb-0.51-09.json` |
 | bb update | bb のアップデート | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
+| bb will resume the thread shortly. | bb がまもなくスレッドを再開します。 |  | `src/bb-0.52-notices.json` |
 | BB worktrees | BB のワークツリー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | BB のワークツリーは、BB が追跡する管理対象の作業コピーです。その他のワークツリーは、エージェントが git worktree add を実行するなど、BB の外で同じリポジトリに追加されたものです。ここにソースがあるプロジェクトは、ワークツリーがなくても含まれます。これらの件数はスレッドのファイルとは別に数えます。 | plugin storage-retention (description) | `src/bb-0.51-07.json` |
 | bb · project | bb · プロジェクト | plugin skills (bb-project) | `src/bb-0.51-07.json` |
@@ -701,11 +703,15 @@
 | Claude Code 1M context setting changed | Claude Code の 1M コンテキストの設定が変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code could not read this account's plan usage. | Claude Code はこのアカウントのプランの使用量を読み取れませんでした。 | plugin provider-claude-code (message) | `src/bb-0.51-09.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code はこのアカウントのプランの使用量を読み取れませんでした。前回の更新内容を表示しています。 |  | `core.json` |
+| Claude Code exceeded the configured budget. | Claude Code が設定された予算を超えました。 |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code が構造化出力の再試行を使い切りました。 |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | Claude Code の実行中に失敗しました。 |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code は API キー、クラウドプロバイダー、または \`claude setup-token\` のトークンでサインインしているため、プランの使用量を読み取れません。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code は API キー、クラウドプロバイダー、または \`claude setup-token\` のトークンでサインインしているため、プランの使用量を読み取れません。前回の更新内容を表示しています。 |  | `core.json` |
 | Claude Code memory | Claude Code のメモリ | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
 | Claude Code permissions changed | Claude Code の権限が変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code provider | Claude Code プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-07.json` |
+| Claude Code reached the maximum number of turns. | Claude Code がターン数の上限に達しました。 |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Claude Code のサンドボックス | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
 | Claude Code sandbox turned off | Claude Code のサンドボックスがオフになりました | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Claude Code のサブエージェントの設定が変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
@@ -1007,11 +1013,5 @@
 | Copy marketplace link | マーケットプレイスのリンクをコピー | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Mermaid ソースをコピー | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | メッセージをコピー | thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Copy notification | 通知をコピー | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
-| Copy on select | 選択時にコピー | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | ペアリングコードをコピー | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
-| Copy path | パスをコピー | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
-| Copy relative path | 相対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
-| Copy setup log | セットアップログをコピー | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

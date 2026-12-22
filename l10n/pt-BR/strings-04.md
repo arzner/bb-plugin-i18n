@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste code#state here | Cole code#state aqui | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
+| Paste the address the browser ended on | Cole o endereço em que o navegador parou | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Paste the code | Cole o código | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code Anthropic shows after you sign in: | Cole o código que a Anthropic mostra depois que você entra: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code here | Cole o código aqui | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Cole o conteúdo de um arquivo .env. Variáveis existentes com o mesmo nome são substituídas; nada é salvo até você salvar a seção. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Paste the key; bb sends it as Bearer | Cole a chave; o bb a envia como Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Pause automation | Pausar automação | plugin automations (label) | `src/bb-0.52-04.json` |
+| Paused | Pausado | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
+| Pausing | Pausando | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Pay as you go | Pagamento por uso | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | Prévia de PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | Visualizador de PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
@@ -62,6 +72,7 @@
 | Plan usage | Uso do plano | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | Planejar, acompanhar, rotear, agendar ou automatizar trabalho. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | Planos, mockups e arquivos que você abrir aparecem aqui. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | Tente a conversa de novo para continuar. |  | `src/bb-0.52-notices.json` |
 | Please try again | Tente de novo | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | Tente de novo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | Tente abrir o link de novo. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -207,6 +218,7 @@
 | Provider CLI install did not finish | A instalação da CLI do provedor não terminou | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLIs dos provedores | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | Falha na conexão com o provedor |  | `src/bb-0.52-04.json` |
+| Provider environment resolved | Ambiente do provedor resolvido |  | `src/bb-0.52-notices.json` |
 | Provider error | Erro do provedor | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | O provedor falhou após tentativas demais |  | `src/bb-0.52-04.json` |
 | Provider icons | Ícones dos provedores | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -221,6 +233,7 @@
 | Provider retry | Nova tentativa do provedor | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | Erro no sandbox do provedor |  | `src/bb-0.52-04.json` |
 | Provider session was replaced; provider-side context was lost. | A sessão do provedor foi substituída; o contexto do lado do provedor foi perdido. |  | `src/bb-0.52-04.json` |
+| Provider stopped sending progress while the thread was running | O provedor parou de enviar progresso enquanto a conversa estava em execução |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Stream do provedor desconectado |  | `src/bb-0.52-04.json` |
 | Provider turn stopped responding | O turno do provedor parou de responder |  | `src/bb-0.52-04.json` |
 | Provider unavailable | Provedor indisponível | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -993,18 +1006,5 @@
 | Sign in to Tailscale | Entrar no Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Sign in to Tailscale on the machine running this bb server. | Entre no Tailscale na máquina que roda este servidor bb. | plugin tailscale (body) | `src/bb-0.51-10.json` |
 | Sign in to this bb | Entrar neste bb | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | Entrar na sua conta bb | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign in to your bb account to use bb connect | Entre na sua conta bb para usar o bb connect |  | `src/bb-0.51-12.json` |
-| Sign in with browser (recommended) | Entrar pelo navegador (recomendado) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | Entrar com código do dispositivo (ao entrar por outro dispositivo) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | Sair | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
-| Sign out of | Sair de | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | Sair do servidor de uma conexão e excluir o token guardado | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | Sair da sua conta bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign this bb in to your getbb.app account | Fazer login deste bb na sua conta getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | Login | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | Código de login | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
-| Sign-in code copied | Código de login copiado | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign-in didn't finish · try again | O login não terminou · tente de novo | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

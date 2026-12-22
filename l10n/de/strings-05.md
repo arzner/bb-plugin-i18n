@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project information | Projektinformationen | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
+| Project name | Projektname | plugin thread-list (label) | `src/bb-0.50-35.json` |
+| Project name cannot be empty. | Der Projektname darf nicht leer sein. |  | `src/bb-0.52-templates.json` |
+| Project name: | Projektname: | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
+| Project path | Projektpfad | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.50-18.json` |
+| Project path must be an absolute path. | Der Projektpfad muss ein absoluter Pfad sein. | index (text) | `src/bb-0.50-03.json` |
+| Project path must point to a project directory, not the filesystem root. | Der Projektpfad muss auf ein Projektverzeichnis zeigen, nicht auf das Wurzelverzeichnis des Dateisystems. | index (text) | `src/bb-0.50-03.json` |
+| Project settings | Projekteinstellungen | index, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
+| Project source has no commits. Create an initial commit before creating a worktree | Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst |  | `src/bb-0.50-11.json` |
+| Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
+| Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
 | Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Project: Agent chooses | Projekt: Agent entscheidet |  | `core.json` |
 | Project: All projects | Projekt: Alle Projekte |  | `core.json` |
@@ -41,6 +52,7 @@
 | Provider CLI install did not finish | Installation der Anbieter-CLI wurde nicht abgeschlossen | index, root-compose (text) | `src/bb-0.50-03.json` |
 | Provider CLIs | Anbieter-CLIs | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.50-15.json` |
 | Provider connection failed | Verbindung zum Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
+| Provider environment resolved | Umgebung des Anbieters ermittelt |  | `src/bb-0.52-notices.json` |
 | Provider error | Fehler des Anbieters | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.50-36.json` |
 | Provider error (error) | Anbieterfehler (Fehler) |  | `src/bb-0.50-11.json` |
 | Provider failed after too many attempts | Anbieter nach zu vielen Versuchen fehlgeschlagen |  | `src/bb-0.50-11.json` |
@@ -59,6 +71,7 @@
 | Provider retry | Anbieter-Wiederholung | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Provider sandbox error | Sandbox-Fehler des Anbieters |  | `src/bb-0.50-11.json` |
 | Provider session was replaced; provider-side context was lost. | Die Anbieter-Sitzung wurde ersetzt; der Kontext auf Anbieterseite ging verloren. |  | `src/bb-0.50-11.json` |
+| Provider stopped sending progress while the thread was running | Der Anbieter hat keinen Fortschritt mehr gesendet, während der Thread lief |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Stream des Anbieters getrennt |  | `src/bb-0.50-11.json` |
 | Provider turn stopped responding | Die Runde beim Anbieter reagiert nicht mehr |  | `src/bb-0.50-11.json` |
 | Provider unavailable | Anbieter nicht verfügbar | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
@@ -994,18 +1007,5 @@
 | Show provider CLI updates in the sidebar | Anbieter-CLI-Updates in der Seitenleiste zeigen | SettingsView (text) | `src/bb-0.51.json` |
 | Show provider environment resolution and unhandled provider events for troubleshooting. | Die Umgebungsauflösung des Anbieters und unbehandelte Anbieter-Ereignisse zur Fehlersuche anzeigen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | Show pull request above the composer | Pull Request über dem Eingabefeld anzeigen | plugin github-pr-status (label) | `src/bb-0.50-35.json` |
-| Show QR for phone | QR-Code fürs Handy anzeigen |  | `src/bb-0.50-13.json` |
-| Show queued messages | Nachrichten in der Warteschlange anzeigen |  | `src/bb-0.50-13.json` |
-| Show raw provider events bb does not recognize. Development builds always show these events. | Rohe Anbieter-Ereignisse anzeigen, die bb nicht erkennt. Entwicklungs-Builds zeigen diese Ereignisse immer. |  | `src/bb-0.50-13.json` |
-| Show right panel | Rechten Bereich anzeigen | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.50-18.json` |
-| Show right panel (Ctrl + J) | Rechten Bereich anzeigen (Ctrl + J) |  | `src/bb-0.50-13.json` |
-| Show right panel (⌘ J) | Rechten Bereich anzeigen (⌘ J) |  | `src/bb-0.50-13.json` |
-| Show session cost, plan usage, and what's contributing to your limits | Sitzungskosten, Tarifnutzung und das, was zu deinen Limits beiträgt, anzeigen |  | `src/bb-0.50-13.json` |
-| Show setup guide | Einrichtungsleitfaden anzeigen | SettingsView (text) | `src/bb-0.50-21.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Kurze Zusammenfassungen für Befehle anzeigen, die Dateien lesen, auflisten oder durchsuchen. Ausschalten, um den Befehlstext zu zeigen und jeden Befehl zum Ansehen seiner Ausgabe aufklappen zu können. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Show shortcut badges after holding Command or Control. | Tastenkürzel-Badges anzeigen, wenn Command oder Control gedrückt gehalten wird. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Show source | Quelltext anzeigen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Systembenachrichtigungen anzeigen, solange bb in einem Browser geöffnet ist. Jeder Browser braucht die Berechtigung für Benachrichtigungen. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
-| Show system notifications while the bb desktop app is running. | Systembenachrichtigungen anzeigen, solange die bb-Desktop-App läuft. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sent | Отправлено | thread-detail (text) | `src/bb-0.50.json` |
+| Sent a BB system message | Отправлено системное сообщение BB | thread-detail (text) | `src/wave2-10.json` |
+| Sent an agent message | Отправлено сообщение агента | thread-detail (text) | `src/wave2-10.json` |
+| Sent attachments | Отправленные вложения | thread-detail (text) | `src/batch4.json` |
+| Sent to Agent | Отправлено агенту |  | `src/wave5.json` |
+| Sent to main thread | Отправлено в основной тред | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
+| Sent to the agent just now | Отправлено агенту только что |  | `src/wave5.json` |
+| Sentry triage is re-running tests; LIN-482 is verifying. | Триаж Sentry перезапускает тесты; LIN-482 выполняет проверку. |  | `src/wave3.json` |
+| Serve ports are in use | Порты Serve заняты | plugin tailscale (title) | `src/bb-0.51.json` |
+| Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/wave5.json` |
+| Server (detected) | Сервер (автоопределение) |  | `src/bb-0.52-02.json` |
+| Server address | Адрес сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50.json` |
+| Server machine | Машина сервера | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Server move | Перенос сервера | SettingsView, thread-detail (label, title) | `src/wave5.json` |
 | Server move abandoned | Перенос сервера прерван | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Server move cancelled | Перенос сервера отменён | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
@@ -596,6 +609,7 @@
 | The bb account plugin is off. | Плагин bb account выключен. | plugin connect (lead) | `src/bb-0.50-plugins.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | Плагин bb account выключен. Включи его в разделе «Плагины» и попробуй снова. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | The bb apps | Приложения bb |  | `src/wave2-11.json` |
+| The bb server restarted before the thread started. Send a message to try again. | Сервер bb перезапустился до запуска треда. Отправь сообщение, чтобы попробовать снова. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | Браузер не может преобразовать изображение из буфера обмена | index (text) | `src/bb-0.50.json` |
 | The browser cannot encode the clipboard image | Браузер не может закодировать изображение из буфера обмена | index (text) | `src/bb-0.50.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузеру не удалось загрузить эту страницу. Попробуй перезагрузить её или открыть во внешнем браузере. | BrowserTabDeck (text) | `src/wave2-11.json` |
@@ -610,6 +624,7 @@
 | The composer is ready sooner: | Поле ввода готово раньше: |  | `src/wave5.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Вычислительный ресурс и его сохранённые снимки удаляются. Его окружения остаются историей только для чтения. | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere. | Плагин Connect отключён, поэтому удалённый доступ не работает. Включи его, затем вернись сюда, чтобы получить команду сопряжения, которая работает откуда угодно. |  | `src/wave2-11.json` |
+| The conversation has nothing to answer | В разговоре не на что ответить |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Не удалось прикрепить скопированное изображение | plugin composer (text) | `src/bb-0.50-plugins.json` |
 | The current Account Pooler account is temporarily rate limited. | Текущий аккаунт Account Pooler временно упёрся в лимит запросов. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | The definition changed or is no longer available. | Определение изменилось или больше недоступно. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -712,6 +727,7 @@
 | The update check did not complete. | Проверка обновлений не завершилась. | SettingsView (text) | `src/wave2-07.json` |
 | The update couldn’t be completed. | Не удалось завершить обновление. | ToolsView (text) | `src/wave2-11.json` |
 | The user overruled or accepted the latest finding. Advisor did not verify a fix. | Пользователь отклонил или принял последнее замечание. Advisor исправление не проверял. |  | `core.json` |
+| The work in progress could not be carried on. Send a message to continue. | Незавершённую работу не удалось продолжить. Отправь сообщение, чтобы возобновить. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | В рабочем дереве есть коммиты, которых нет ни в одной ветке | plugin storage-retention (unsavedCommits) | `src/bb-0.50-plugins.json` |
 | The worktree has uncommitted changes | В рабочем дереве есть незакоммиченные изменения | plugin storage-retention (uncommittedChanges) | `src/bb-0.50-plugins.json` |
 | The worktree is locked | Рабочее дерево заблокировано | plugin storage-retention (locked) | `src/bb-0.50-plugins.json` |
@@ -992,21 +1008,5 @@
 | Turn bb into … | Преврати bb в… |  | `src/wave2-07.json` |
 | Turn didn't start · sends on the next turn | Ход не начался · уйдёт со следующим | thread-detail (text) | `src/bb-0.50.json` |
 | Turn failed | Ход завершился с ошибкой | thread-detail (text) | `src/bb-0.52-01.json` |
-| Turn finished — reply needed | Ход завершён — нужен ответ |  | `core.json` |
-| Turn is not steerable | Этот ход нельзя направить |  | `src/wave2-11.json` |
-| Turn off | Выключить | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50.json` |
-| Turn off plugin safe mode | Выключить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
-| Turn off remote access? | Выключить удалённый доступ? | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Turn on | Включи | OnboardingFirstRun, plugin connect (text) | `src/wave5.json` |
-| Turn on HTTPS certificates | Включи HTTPS-сертификаты | plugin tailscale (title) | `src/bb-0.51.json` |
-| Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
-| Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
-| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
-| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
-| Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
-| Turning off… | Выключение… | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| turns merged PRs into concise customer-facing release notes with links and risk notes | превращает влитые PR в краткие примечания к релизу для пользователей со ссылками и описанием рисков | plugin skills (description) | `src/batch4.json` |
-| Two more inputs could reuse this. Noted it on LIN-482. | Ещё два поля ввода могли бы использовать это повторно. Отмечено в LIN-482. |  | `src/wave2-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

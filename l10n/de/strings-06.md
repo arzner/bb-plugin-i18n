@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show QR for phone | QR-Code fürs Handy anzeigen |  | `src/bb-0.50-13.json` |
+| Show queued messages | Nachrichten in der Warteschlange anzeigen |  | `src/bb-0.50-13.json` |
+| Show raw provider events bb does not recognize. Development builds always show these events. | Rohe Anbieter-Ereignisse anzeigen, die bb nicht erkennt. Entwicklungs-Builds zeigen diese Ereignisse immer. |  | `src/bb-0.50-13.json` |
+| Show right panel | Rechten Bereich anzeigen | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.50-18.json` |
+| Show right panel (Ctrl + J) | Rechten Bereich anzeigen (Ctrl + J) |  | `src/bb-0.50-13.json` |
+| Show right panel (⌘ J) | Rechten Bereich anzeigen (⌘ J) |  | `src/bb-0.50-13.json` |
+| Show session cost, plan usage, and what's contributing to your limits | Sitzungskosten, Tarifnutzung und das, was zu deinen Limits beiträgt, anzeigen |  | `src/bb-0.50-13.json` |
+| Show setup guide | Einrichtungsleitfaden anzeigen | SettingsView (text) | `src/bb-0.50-21.json` |
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Kurze Zusammenfassungen für Befehle anzeigen, die Dateien lesen, auflisten oder durchsuchen. Ausschalten, um den Befehlstext zu zeigen und jeden Befehl zum Ansehen seiner Ausgabe aufklappen zu können. | SettingsView (description) | `src/bb-0.50-21.json` |
+| Show shortcut badges after holding Command or Control. | Tastenkürzel-Badges anzeigen, wenn Command oder Control gedrückt gehalten wird. | SettingsView (description) | `src/bb-0.50-21.json` |
+| Show source | Quelltext anzeigen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
+| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Systembenachrichtigungen anzeigen, solange bb in einem Browser geöffnet ist. Jeder Browser braucht die Berechtigung für Benachrichtigungen. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
+| Show system notifications while the bb desktop app is running. | Systembenachrichtigungen anzeigen, solange die bb-Desktop-App läuft. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
 | Show terminal | Terminal anzeigen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Show the branch's GitHub pull request in the Info tab | Den GitHub-Pull-Request des Branches im Tab „Info“ anzeigen |  | `src/bb-0.50-13.json` |
 | Show the chat count next to a project | Anzahl der Chats neben einem Projekt anzeigen |  | `src/bb-0.50-13.json` |
@@ -424,6 +437,7 @@
 | The bb account plugin is off. | Das Plugin bb account ist aus. | plugin connect (lead) | `src/bb-0.50-29.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | Das Plugin bb account ist aus. Schalte es unter Plugins ein und versuche es dann erneut. | plugin connect (text) | `src/bb-0.50-29.json` |
 | The bb apps | Die bb-Apps |  | `src/bb-0.50-14.json` |
+| The bb server restarted before the thread started. Send a message to try again. | Der bb-Server wurde vor dem Start des Threads neu gestartet. Sende eine Nachricht, um es erneut zu versuchen. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | Der Browser kann das Bild aus der Zwischenablage nicht konvertieren | index (text) | `src/bb-0.50-04.json` |
 | The browser cannot encode the clipboard image | Der Browser kann das Bild aus der Zwischenablage nicht kodieren | index (text) | `src/bb-0.50-04.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Der Browser konnte diese Seite nicht laden. Lade sie neu oder öffne sie extern. | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
@@ -438,6 +452,7 @@
 | The composer is ready sooner: | Das Eingabefeld ist früher bereit: |  | `src/bb-0.50-14.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Die Rechenressource und ihre gespeicherten Snapshots werden gelöscht. Deren Umgebungen bleiben als schreibgeschützter Verlauf erhalten. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere. | Das Plugin Connect ist deaktiviert, daher ist der Fernzugriff aus. Aktiviere es und komm dann hierher zurück, um einen Kopplungsbefehl zu erhalten, der von überall funktioniert. |  | `src/bb-0.50-14.json` |
+| The conversation has nothing to answer | In der Unterhaltung gibt es nichts zu beantworten |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Das kopierte Bild konnte nicht angehängt werden | plugin composer (text) | `src/bb-0.50-28.json` |
 | The current Account Pooler account is temporarily rate limited. | Das aktuelle Account-Pooler-Konto ist vorübergehend durch ein Ratenlimit eingeschränkt. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | The definition changed or is no longer available. | Die Definition hat sich geändert oder ist nicht mehr verfügbar. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -540,6 +555,7 @@
 | The update check did not complete. | Die Update-Prüfung wurde nicht abgeschlossen. | SettingsView (text) | `src/bb-0.50-21.json` |
 | The update couldn’t be completed. | Das Update konnte nicht abgeschlossen werden. | ToolsView (text) | `src/bb-0.50-26.json` |
 | The user overruled or accepted the latest finding. Advisor did not verify a fix. | Der Nutzer hat den letzten Befund verworfen oder akzeptiert. Advisor hat keine Korrektur geprüft. |  | `src/bb-0.50-14.json` |
+| The work in progress could not be carried on. Send a message to continue. | Die laufende Arbeit konnte nicht fortgesetzt werden. Sende eine Nachricht, um weiterzumachen. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | Der Worktree hat Commits, die auf keinem Branch liegen | plugin storage-retention (unsavedCommits) | `src/bb-0.50-33.json` |
 | The worktree has uncommitted changes | Der Worktree hat nicht committete Änderungen | plugin storage-retention (uncommittedChanges) | `src/bb-0.50-33.json` |
 | The worktree is locked | Der Worktree ist gesperrt | plugin storage-retention (locked) | `src/bb-0.50-33.json` |
@@ -992,21 +1008,5 @@
 | Usage limits | Nutzungslimits | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.50-32.json` |
 | Usage limits machine | Rechner für Nutzungslimits |  | `src/bb-0.50-14.json` |
 | Usage machine | Rechner für die Nutzung | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
-| Usage machine: | Rechner für die Nutzung: | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Usage not provided. | Nutzung nicht angegeben. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Usage not reported. | Nutzung nicht gemeldet. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Usage provider | Anbieter der Nutzung | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
-| Usage refreshed | Nutzung aktualisiert | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Usage resources could not be listed. | Die Nutzungsressourcen konnten nicht aufgelistet werden. |  | `core.json` |
-| Usage resources could not be listed. Showing last update. | Die Nutzungsressourcen konnten nicht aufgelistet werden. Der letzte Stand wird angezeigt. |  | `core.json` |
-| Usage source | Quelle der Nutzung | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-32.json` |
-| Usage Tracker plugin details | Details zum Plugin Usage Tracker |  | `src/bb-0.50-14.json` |
-| Usage unavailable. | Nutzung nicht verfügbar. | plugin provider-usage (unavailable) | `src/bb-0.50-32.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | Verwende 1–10 Großbuchstaben und Ziffern, beginnend mit einem Buchstaben. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Use a private getbb.app address. | Eine private getbb.app-Adresse verwenden. | plugin connect (description) | `src/bb-0.50-35.json` |
-| Use a worktree you already have | Einen vorhandenen Worktree verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
-| Use an API key | API-Schlüssel verwenden | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Use an API key or header | API-Schlüssel oder Header verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | Nutze bb auch abseits dieses Computers | OnboardingFirstRun (title) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

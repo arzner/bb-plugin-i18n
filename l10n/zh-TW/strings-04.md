@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste code#state here | 在此貼上 code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
+| Paste the address the browser ended on | 貼上瀏覽器最後停留的位址 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Paste the code | 貼上代碼 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code Anthropic shows after you sign in: | 貼上 Anthropic 在你登入後顯示的代碼： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code here | 在此貼上代碼 | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | 貼上 .env 檔案的內容。同名的現有變數會被取代；儲存此區段之前不會儲存任何內容。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Paste the key; bb sends it as Bearer | 貼上金鑰；bb 會以 Bearer 方式傳送 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Pause automation | 暫停自動化 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Paused | 已暫停 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
+| Pausing | 正在暫停 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Pay as you go | 依用量付費 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | PDF 預覽 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | PDF 檢視器 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
@@ -62,6 +72,7 @@
 | Plan usage | 方案用量 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | 規劃、追蹤、分派、排程或自動化工作。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | 你開啟的計畫、原型和檔案將顯示在這裡。 | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | 請重試對話以繼續。 |  | `src/bb-0.52-notices.json` |
 | Please try again | 請重試 | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | 請重試。 | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | 請再次嘗試開啟連結。 | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -207,6 +218,7 @@
 | Provider CLI install did not finish | 提供者 CLI 安裝未完成 | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | 提供者 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | 提供者連線失敗 |  | `src/bb-0.52-05.json` |
+| Provider environment resolved | 已解析提供者環境 |  | `src/bb-0.52-notices.json` |
 | Provider error | 提供者錯誤 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | 提供者嘗試次數過多後失敗 |  | `src/bb-0.52-05.json` |
 | Provider icons | 提供者圖示 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -221,6 +233,7 @@
 | Provider retry | 提供者重試 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | 提供者沙箱錯誤 |  | `src/bb-0.52-05.json` |
 | Provider session was replaced; provider-side context was lost. | 提供者工作階段已被取代；提供者端的上下文已遺失。 |  | `src/bb-0.52-05.json` |
+| Provider stopped sending progress while the thread was running | 對話執行期間提供者停止傳送進度 |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | 提供者串流已中斷連線 |  | `src/bb-0.52-05.json` |
 | Provider turn stopped responding | 提供者回合停止回應 |  | `src/bb-0.52-05.json` |
 | Provider unavailable | 提供者無法使用 | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -993,18 +1006,5 @@
 | Sign in to Tailscale | 登入 Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Sign in to Tailscale on the machine running this bb server. | 在執行此 bb 伺服器的機器上登入 Tailscale。 | plugin tailscale (body) | `src/bb-0.51-10.json` |
 | Sign in to this bb | 登入此 bb | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | 登入你的 bb 帳號 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign in to your bb account to use bb connect | 登入你的 bb 帳號以使用 bb connect |  | `src/bb-0.51-12.json` |
-| Sign in with browser (recommended) | 使用瀏覽器登入（建議） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | 使用裝置代碼登入（從另一台裝置登入時） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | 登出 | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
-| Sign out of | 登出 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | 登出連線的伺服器並刪除已儲存的權杖 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | 登出你的 bb 帳號？ | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign this bb in to your getbb.app account | 將此 bb 登入到你的 getbb.app 帳號 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 登入 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | 登入代碼 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
-| Sign-in code copied | 已複製登入代碼 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign-in didn't finish · try again | 登入未完成 · 重試 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
