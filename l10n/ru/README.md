@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6228 |
+| translated | 6219 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close video preview |
-| [2](strings-02.md) | Close voice preferences | Failed to delete queued message |
-| [3](strings-03.md) | Failed to delete queued message. | macOS or Linux |
-| [4](strings-04.md) | Main | Port |
-| [5](strings-05.md) | Port module to TS | Set which project folders get worktrees… |
-| [6](strings-06.md) | Sets the machine's icon and whether it w… | Uninstall Headroom |
-| [7](strings-07.md) | Uninstall Inline visualizations | 🧠 Extended |
+| [1](strings-01.md) | % left | CLOSED |
+| [2](strings-02.md) | Closed | Failed to delete skill. |
+| [3](strings-03.md) | Failed to delete thread. | Make prompt box larger |
+| [4](strings-04.md) | Make prompt box smaller | Post front matter is not closed |
+| [5](strings-05.md) | Post must start with --- front matter | Setting up environment... |
+| [6](strings-06.md) | Setting up Tailscale Serve… | Uninstall Remote access |
+| [7](strings-07.md) | Uninstall Secrets | 🧠 Extended |
 
 ## Templates
 

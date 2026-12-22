@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
-| Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
-| Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
-| Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
 | Message link copied | Nachrichtenlink kopiert | thread-detail (text) | `src/bb-0.50-23.json` |
 | Message metadata | Metadaten der Nachricht | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50-18.json` |
 | Message not found | Nachricht nicht gefunden | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -823,7 +819,6 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | Angeheftete Threads werden nie archiviert, in den Kaltspeicher verschoben oder gelöscht. | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads. | plugin thread-list (description) | `src/bb-0.50-35.json` |
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.50-17.json` |
-| Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. | Plane ein großes Arbeitspaket (mehr, als eine Agent-Sitzung fassen kann) als gemeinsame Karte von Entscheidungstickets in deinem Issue-Tracker und löse sie nacheinander, bis der Weg zum Ziel klar ist. |  | `src/bb-0.50-11.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents und halte den Aufgabenkontext mit den ausführenden Threads verbunden. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
 | Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
 | Plan mode active | Planmodus aktiv | plugin-frontend (plan-mode) | `src/bb-0.50-17.json` |
@@ -1013,5 +1008,10 @@
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | Protokollgeneration: auto prüft den Server, modern ist 2026-07-28, legacy ist 2025-11-25 und älter | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | Prototyping-Labor | thread-detail (title) | `src/bb-0.50-25.json` |
 | Provider | Anbieter | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.50-18.json` |
+| Provider authorization failed | Autorisierung beim Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
+| Provider billing issue | Abrechnungsproblem beim Anbieter |  | `src/bb-0.50-11.json` |
+| Provider budget exceeded | Budget des Anbieters überschritten |  | `src/bb-0.50-11.json` |
+| Provider CLI install did not finish | Installation der Anbieter-CLI wurde nicht abgeschlossen | index, root-compose (text) | `src/bb-0.50-03.json` |
+| Provider CLIs | Anbieter-CLIs | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

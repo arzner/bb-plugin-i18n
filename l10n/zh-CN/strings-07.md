@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Weekly limit | 每周限额 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
-| Weekly usage | 每周用量 |  | `core.json` |
-| What bb collects, what stays on your own machines, and what bb connect can see. | bb 收集哪些数据、哪些数据保留在你自己的机器上，以及 bb connect 能看到什么。 |  | `src/bb-0.51-05.json` |
-| What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | bb 能做什么？你（我的智能体）如何与它交互？请总结 bb 的功能，以及你会如何使用 bb CLI 处理对话和项目。 |  | `src/bb-0.51-05.json` |
-| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 侧边栏中“新建对话”、插件、技能和插件页面由谁绘制。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| What Enter does in the prompt box while the thread runs. | 对话运行时在输入框中按 Enter 的作用。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| What is thread storage? | 什么是对话存储？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
-| What new threads in this project start with. bb remembers the last options you used here. | 此项目中新对话的初始设置。bb 会记住你在这里最后使用的选项。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
 | What should change? | 需要改什么？ | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | What the relay can see. | 中继能看到什么。 |  | `src/bb-0.51-05.json` |
 | What we do not do | 我们不做的事 |  | `src/bb-0.51-05.json` |
@@ -128,7 +120,6 @@
 | Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Write to | 写入到 |  | `src/bb-0.51-05.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
 | Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |

@@ -972,16 +972,16 @@ function scan(page, unclipped = null, scope = null) {
         if (window.__i18nEnglish(text)) left.push(text);
       }
     }
-    const clippedBox = (element, style) =>
-      window.__i18nClipped({
-        clientWidth: element.clientWidth,
-        scrollWidth: element.scrollWidth,
-        clientHeight: element.clientHeight,
-        scrollHeight: element.scrollHeight,
-        overflowX: style.overflowX,
-        textOverflow: style.textOverflow,
-        overflowY: style.overflowY,
-      });
+    const clipBox = (element, style) => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+      clientHeight: element.clientHeight,
+      scrollHeight: element.scrollHeight,
+      overflowX: style.overflowX,
+      textOverflow: style.textOverflow,
+      overflowY: style.overflowY,
+    });
+    const clippedBox = (element, style) => window.__i18nClipped(clipBox(element, style));
     const originalOf = (textNode) => {
       const record = window.__i18nOriginals.get(textNode);
       return record && record.written === textNode.data ? record.original : undefined;
@@ -1018,10 +1018,10 @@ function scan(page, unclipped = null, scope = null) {
         .trim();
       if (!own || nodes.every((child) => originalOf(child) === undefined)) continue;
       const style = getComputedStyle(element);
-      if (!clippedBox(element, style)) continue;
-      const width = element.clientWidth;
-      const needed = element.scrollWidth;
-      if (englishFits(element, style)) clipped.push({ text: own, width, needed });
+      const box = clipBox(element, style);
+      if (!window.__i18nClipped(box)) continue;
+      // Its size with the translation, before the English is swapped in.
+      if (englishFits(element, style)) clipped.push({ text: own, ...window.__i18nClipSize(box) });
     }
     // The placeholders the plugin translated, of the fields that show them
     // (empty and rendered), cut where the English was not (#336).

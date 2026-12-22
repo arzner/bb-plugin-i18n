@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6162 |
+| translated | 6153 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse machine status |
-| [2](strings-02.md) | Collapse parent thread | Failed to send message. |
-| [3](strings-03.md) | Failed to send queued message | Modal app name |
-| [4](strings-04.md) | Modal image ID | Question timeout |
-| [5](strings-05.md) | Questions | Some changes could not be saved. Your ed… |
-| [6](strings-06.md) | Some plugins did not start | Weekly |
-| [7](strings-07.md) | Weekly limit | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse Personal section |
+| [2](strings-02.md) | Collapse Pinned section | Failed to send queued message. |
+| [3](strings-03.md) | Failed to start git action | Modal token id |
+| [4](strings-04.md) | Modal token secret | Queue behind a running turn, or steer it… |
+| [5](strings-05.md) | Queue follow-up (Enter) | Something went wrong. Please close this… |
+| [6](strings-06.md) | Something went wrong. Try again. | What new threads in this project start w… |
+| [7](strings-07.md) | What should change? | 🧠 Extended |
 
 ## Templates
 

@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
-| Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
-| Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
-| Uninstall Memory | Удалить «Память» |  | `src/wave2-04.json` |
-| Uninstall Pi provider | Удалить «Провайдер Pi» |  | `src/wave2-04.json` |
-| Uninstall plugin? | Удалить плагин? | ToolsView (title) | `src/wave2-11.json` |
-| Uninstall Provider retry | Удалить «Повтор у провайдера» |  | `src/wave2-04.json` |
-| Uninstall Remote access | Удалить «Удалённый доступ» |  | `src/wave2-04.json` |
 | Uninstall Secrets | Удалить «Секреты» |  | `src/wave2-04.json` |
 | Uninstall Side chat | Удалить «Сайд-чат» |  | `src/wave2-04.json` |
 | Uninstall Tasks | Удалить «Задачи» |  | `src/wave2-04.json` |
@@ -443,7 +435,6 @@
 | Write something … | Напиши что-нибудь… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
 | Write to | Записывать в |  | `src/wave2-11.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Записывает область в локальную папку с манифестом .bb-docs-state.json. Измени файлы обычными инструментами, затем выполни bb docs status и bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | Написание документации для агентов. Используй при создании или редактировании навыков, а также при изменении AGENTS.md или CLAUDE.md. |  | `src/wave2-07.json` |
 | Writing file | Записывает файл | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Writing files | Записывает файлы | plugin provider-acp (pending) | `src/bb-0.50-plugins.json` |
 | Writing plan | Пишет план | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |

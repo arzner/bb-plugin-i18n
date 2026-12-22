@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
-| CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
 | Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
 | Closed | Закрыта<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | закрыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
@@ -1015,5 +1013,7 @@
 | Failed to delete | Не удалось удалить |  | `core.json` |
 | Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
 | Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
+| Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

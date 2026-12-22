@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Codex: Loading models... | Codex: Modelle werden geladen… |  | `src/bb-0.50-07.json` |
-| Cold storage | Kaltspeicher | plugin storage-retention (text, title) | `src/bb-0.51.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | Der Kaltspeicher verschiebt archivierte Threads aus der Datenbank von bb in komprimierte Dateien. | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Bearbeite Markdown-Dokumente direkt im Text zusammen mit Agents. Bearbeite direkt in Threads, nimm Vorschläge eines Agents an oder lehne sie ab und mache Änderungen rückgängig oder wiederhole sie. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.50-26.json` |
 | Collapse | Einklappen | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.50-24.json` |
@@ -1011,5 +1009,7 @@
 | Failed to move threads. | Threads konnten nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Failed to open file externally | Datei konnte nicht extern geöffnet werden | AppFileExternalNavigationDispatcher (text) | `src/bb-0.50-01.json` |
 | Failed to open file locally | Datei konnte nicht lokal geöffnet werden | plugin-frontend, thread-detail (text) | `src/bb-0.50-17.json` |
+| Failed to open terminal | Terminal konnte nicht geöffnet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to pin thread. | Thread konnte nicht angeheftet werden. | index (fallbackMessage, text) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

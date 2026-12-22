@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to open terminal | Terminal konnte nicht geöffnet werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to pin thread. | Thread konnte nicht angeheftet werden. | index (fallbackMessage, text) | `src/bb-0.50-02.json` |
 | Failed to pin threads. | Threads konnten nicht angeheftet werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to queue message | Nachricht konnte nicht in die Warteschlange gestellt werden | index, thread-detail (text) | `src/bb-0.50-05.json` |
 | Failed to queue message. | Nachricht konnte nicht in die Warteschlange gestellt werden. |  | `src/bb-0.50-08.json` |
@@ -350,7 +348,6 @@
 | Grant Claude agent access to your Design projects | Dem Claude-Agent Zugriff auf deine Design-Projekte geben |  | `src/bb-0.50-09.json` |
 | Gray | Grau | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Green | Grün | SettingsView, plugin tasks (green, label) | `src/bb-0.50-21.json` |
-| Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | Den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder Idee ausfragen. Verwende das, wenn der Nutzer sein Denken auf die Probe stellen will oder eine der „grill“-Auslöserphrasen verwendet. |  | `src/bb-0.50-09.json` |
 | grok usage printed an unexpected answer. | grok usage hat eine unerwartete Antwort ausgegeben. | plugin provider-acp (message) | `src/bb-0.51.json` |
 | Group tab here | Tab hier gruppieren | ThreadSecondaryPanel (label) | `src/bb-0.50-24.json` |
 | Groups | Gruppen | plugin thread-list (aria-label, text) | `src/bb-0.50-35.json` |
@@ -601,7 +598,6 @@
 | Invalid source. Check the marketplace listing. | Ungültige Quelle. Prüfe den Eintrag im Marktplatz. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Invalid task link. Expected a task key like TSK-4. | Ungültiger Aufgabenlink. Erwartet wird ein Aufgabenschlüssel wie TSK-4. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Invalid voice recording | Ungültige Sprachaufnahme | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. | Eine Frage anhand vertrauenswürdiger Primärquellen untersuchen und die Ergebnisse als Markdown-Datei im Repo festhalten. Verwende das, wenn der Nutzer ein Thema recherchiert, Fakten zu Doku oder API gesammelt oder Lesearbeit an einen Hintergrund-Agent delegiert haben möchte. |  | `src/bb-0.50-09.json` |
 | is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages | als Projektvariable gesetzt ist, behalten ACP-Agents Freigaben für Dateischreibvorgänge in der Zeile des Tool-Aufrufs und nehmen Nachrichten an |  | `src/bb-0.50-09.json` |
 | Is the sidebar visible | Ist die Seitenleiste sichtbar |  | `src/bb-0.50-09.json` |
 | Issue created | Issue erstellt | plugin github (text) | `src/bb-0.50-31.json` |
@@ -1010,5 +1006,9 @@
 | Merged Pull Request | Gemergter Pull Request |  | `src/bb-0.50-09.json` |
 | Merging pull request | Pull Request wird gemergt | plugin github-pr-status (merge) | `src/bb-0.50-30.json` |
 | Mermaid diagram | Mermaid-Diagramm | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |
+| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
+| Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
+| Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

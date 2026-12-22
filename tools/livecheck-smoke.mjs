@@ -191,9 +191,14 @@ export function shapeErrors(report) {
         data.english.every((item) => isText(item?.text) && item.count > 0 && Array.isArray(item.screens)),
       at("english is not a list of strings with counts"),
     );
+    // A label's widths, and its heights where its height cuts it (#382).
+    const tall = (item) =>
+      (item.height === undefined && item.neededHeight === undefined) || (isCount(item.height) && isCount(item.neededHeight));
     check(
       Array.isArray(data?.clipped) &&
-        data.clipped.every((item) => isText(item?.text) && isText(item.screen) && isCount(item.width) && isCount(item.needed)),
+        data.clipped.every(
+          (item) => isText(item?.text) && isText(item.screen) && isCount(item.width) && isCount(item.needed) && tall(item),
+        ),
       at("clipped is not a list of labels"),
     );
     // An input's widths, or a textarea's lines (#336).

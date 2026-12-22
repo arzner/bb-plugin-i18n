@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
-| Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
 | Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
 | Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
 | Failed to disable plugin | Не удалось отключить плагин |  | `src/bb-0.52-templates.json` |
@@ -414,7 +412,6 @@
 | Grant Claude agent access to your Design projects | Предоставить агенту Claude доступ к твоим проектам Design |  | `src/wave5.json` |
 | Gray | Серый | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | Green | Зелёный | SettingsView, plugin tasks (green, label) | `core.json` |
-| Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | Устроить пользователю жесткий допрос по поводу плана, решения или идеи. Используй, когда пользователь хочет проверить свои мысли на прочность или использует любые триггерные фразы со словом «grill». |  | `src/wave3.json` |
 | Grok Build | *kept in English on purpose* |  | `src/wave2-09.json` |
 | grok usage printed an unexpected answer. | grok usage вернул неожиданный ответ. | plugin provider-acp (message) | `src/bb-0.51.json` |
 | Group tab here | Сгруппировать вкладку здесь | ThreadSecondaryPanel (label) | `src/wave2-09.json` |
@@ -679,7 +676,6 @@
 | Invalid source. Check the marketplace listing. | Недопустимый источник. Проверь запись в маркетплейсе. | ToolsView (text) | `src/bb-0.50.json` |
 | Invalid task link. Expected a task key like TSK-4. | Недопустимая ссылка на задачу. Ожидается ключ задачи вида TSK-4. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Invalid voice recording | Недопустимая голосовая запись | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. | Исследовать вопрос по надежным первоисточникам и сохранить выводы в репозитории в виде Markdown-файла. Используй, когда пользователь хочет исследовать тему, собрать факты о документации или API либо поручить фоновому агенту изучение материалов. |  | `src/wave3.json` |
 | is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages | установлена как переменная проекта, ACP-агенты держат подтверждения записи файлов в строке вызова инструмента и принимают сообщения |  | `src/wave5.json` |
 | Is the sidebar visible | Видна ли боковая панель |  | `src/wave2-09.json` |
 | isRecentExpanded ? recentItems : recentItems.slice(0, THREAD\_RECENT\_ITEMS\_VISIBLE\_LIMIT), \[isRecentExpanded, recentItems\], ); const recentEntries = useMemo | *same as English* |  | `src/wave2-12.json` |
@@ -1009,5 +1005,9 @@
 | Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке. Добавляет «Настройки» → «Устройства», где можно выполнить вход в других браузерах, на телефонах и компьютерах и сделать вход обязательным, что нужно маршруту через локальную сеть. Выключение этого параметра выключает и «Требовать вход». | SettingsView (description) | `src/bb-0.52-01.json` |
 | Machines offline | Машины не в сети | sidebar-update-preferences (text) | `src/bb-0.50.json` |
 | macOS or Linux | macOS или Linux | AddMachineDialog (label) | `src/bb-0.50.json` |
+| Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
+| Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
+| Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
+| Make prompt box larger | Увеличить поле ввода |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

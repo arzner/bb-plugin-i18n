@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
-| Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
-| Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
-| Make prompt box larger | Увеличить поле ввода |  | `core.json` |
 | Make prompt box smaller | Уменьшить поле ввода |  | `core.json` |
 | Make sure no agent is still working in them. This can’t be undone. | Убедись, что в них не работает ни один агент. Это нельзя отменить. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Make the selected BB guide skills available to agents. | Сделать выбранные навыки BB guide доступными агентам. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
@@ -945,7 +941,6 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | Закреплённые треды никогда не архивируются, не переносятся в холодное хранилище и не удаляются. | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закреплённые треды, свои разделы, проекты, машины и вложенные треды. | plugin thread-list (description) | `src/bb-0.50-plugins.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `core.json` |
-| Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. | Планируй большой объём работы (больше, чем вмещает одна сессия агента) как общую карту тикетов с решениями в своём трекере задач и закрывай их по одному, пока путь к цели не станет ясен. |  | `src/wave2-06.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Планирует и отслеживает работу в BB, раздаёт задачи агентам и держит контекст задачи связанным с рабочими тредами. | marketplace, plugin tasks (description, manifest.description) | `core.json` |
 | Plan Mode | Режим плана | thread-and-compose (label) | `src/bb-0.50.json` |
 | Plan mode active | Режим плана включён | plugin-frontend (plan-mode) | `src/bb-0.50.json` |
@@ -1015,5 +1010,10 @@
 | Plus | *kept in English on purpose* | settings-section (text) | `src/wave2-06.json` |
 | Point localhost links at this host. | Направляй localhost-ссылки на этот хост. |  | `src/wave2-02.json` |
 | Port | Порт | plugin connect (placeholder) | `src/bb-0.50-plugins.json` |
+| Port module to TS | Перевести модуль на TS |  | `src/wave2-10.json` |
+| Port must be an integer between 1 and 65535 | Порт должен быть целым числом от 1 до 65535 | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Port the settings panel | Перенести панель настроек |  | `src/wave2-06.json` |
+| Port to share | Порт для общего доступа | plugin connect (aria-label) | `src/bb-0.50-plugins.json` |
+| Post front matter is not closed | Front matter поста не закрыт |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

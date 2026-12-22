@@ -39,6 +39,7 @@ import {
   inEnglishLayout,
   placeholderBox,
   coveringOverlay,
+  clipSize,
   isClipped,
   overlaysFor,
   pageInputs,
@@ -219,6 +220,43 @@ describe("isClipped", () => {
     for (const overflowY of ["visible", "auto", "scroll"]) {
       expect(isClipped(box({ scrollHeight: 40, overflowY })), overflowY).toBe(false);
     }
+  });
+});
+
+describe("clipSize (#382)", () => {
+  const box = (extra) => ({
+    clientWidth: 461,
+    scrollWidth: 461,
+    clientHeight: 40,
+    scrollHeight: 40,
+    overflowX: "hidden",
+    textOverflow: "clip",
+    overflowY: "hidden",
+    ...extra,
+  });
+
+  it("gives a label cut on the right its widths", () => {
+    expect(clipSize(box({ clientWidth: 40, scrollWidth: 80 }), isClipped)).toEqual({ width: 40, needed: 80 });
+    // Taller content it shows is no cut.
+    expect(clipSize(box({ clientWidth: 40, scrollWidth: 80, scrollHeight: 60, overflowY: "visible" }), isClipped)).toEqual({
+      width: 40,
+      needed: 80,
+    });
+  });
+
+  it("gives a label a line clamp cuts its heights too: its widths are the same", () => {
+    // A skills.sh description two lines high whose German needs three.
+    expect(clipSize(box({ scrollHeight: 60 }), isClipped)).toEqual({ width: 461, needed: 461, height: 40, neededHeight: 60 });
+    expect(clipSize(box({ scrollHeight: 41 }), isClipped)).toEqual({ width: 461, needed: 461 });
+  });
+
+  it("gives a label cut both ways all four", () => {
+    expect(clipSize(box({ clientWidth: 40, scrollWidth: 80, scrollHeight: 60 }), isClipped)).toEqual({
+      width: 40,
+      needed: 80,
+      height: 40,
+      neededHeight: 60,
+    });
   });
 });
 
@@ -1177,6 +1215,13 @@ describe("pageScript", () => {
     expect(window.__i18nEnglish("v1.2.3")).toBe(false);
     const box = { clientWidth: 50, scrollWidth: 80, clientHeight: 20, scrollHeight: 20, overflowX: "hidden" };
     expect(window.__i18nClipped({ ...box, textOverflow: "clip", overflowY: "hidden" })).toBe(true);
+    expect(window.__i18nClipSize({ ...box, textOverflow: "clip", overflowY: "hidden" })).toEqual({ width: 50, needed: 80 });
+    expect(window.__i18nClipSize({ ...box, scrollWidth: 50, scrollHeight: 40, textOverflow: "clip", overflowY: "hidden" })).toEqual({
+      width: 50,
+      needed: 50,
+      height: 20,
+      neededHeight: 40,
+    });
     expect(window.__i18nTranslation("Settings", "Einstellungen")).toBe(false);
     expect(typeof window.__i18nOriginals.get).toBe("function");
     expect(typeof window.__i18nPlaceholderOriginals.get).toBe("function");

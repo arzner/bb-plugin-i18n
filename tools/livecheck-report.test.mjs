@@ -490,6 +490,21 @@ describe("renderMarkdown", () => {
     expect(text).not.toContain("Not checked");
   });
 
+  it("says a clipped label's heights where its height cuts it (#382)", () => {
+    const clipped = [
+      { text: "Einstellungen", screen: "settings", width: 40, needed: 80 },
+      { text: "Den Nutzer unerbittlich ausfragen.", screen: "extensions_skills", width: 461, needed: 461, height: 40, neededHeight: 60 },
+      { text: "Ordner", screen: "home", width: 20, needed: 30, height: 16, neededHeight: 32 },
+    ];
+    const text = renderMarkdown(mergeReports([one("de", {}, { clipped }), one("ru")], ["de", "ru"]));
+    expect(text).toContain(
+      "### de: clipped labels\n\n" +
+        '- "Einstellungen" on settings (40px, needs 80px)\n' +
+        '- "Den Nutzer unerbittlich ausfragen." on extensions_skills (40px high, needs 60px)\n' +
+        '- "Ordner" on home (20px, needs 30px; 16px high, needs 32px)\n',
+    );
+  });
+
   it("lists clipped placeholders in a section of their own, inputs and textareas (#336)", () => {
     const clippedPlaceholders = [
       { text: "Ключ API", english: "API key", screen: "settings_plugins_bb_harness-key@390", width: 34, needed: 73 },

@@ -158,6 +158,7 @@ import {
   WORKFLOW_TAB_BUTTON_SELECTOR,
   WORKFLOW_TOGGLE_SELECTOR,
   WORKFLOW_UNPHASED_TITLE,
+  inProtectedArea,
   normalizeKey,
   questionTabFallback,
   pathComponentLabel,
@@ -2392,7 +2393,7 @@ export class Translator {
       this.keptAsWritten(node.parentElement) ||
       isMarketplaceTitle(node) ||
       sentence?.names[sentence.at] === true ||
-      (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) ||
+      (tracked && inProtectedArea(node.parentElement)) ||
       this.providerTitle(node.parentElement, english) ||
       this.agentWords(node.parentElement, english)
     ) {
@@ -2480,7 +2481,8 @@ export class Translator {
       return;
     }
     // A node the plugin tracks was found outside a protected area above.
-    if (!tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
+    // bb's status of a queued message in its protected row is read (#352).
+    if (!tracked && inProtectedArea(node.parentElement)) return;
     // The tooltip of a button whose hint holds the name of its place (a
     // group's new-thread button: "New thread in <project>") repeats that
     // hint: it reads as the button's hint does (`tooltipHint`). The title
@@ -5294,10 +5296,10 @@ export class Translator {
 
   /**
    * Whether a text in `parent` keeps bb's English: `keptAsWritten`, or a
-   * protected area (`PROTECTED_SELECTOR`).
+   * protected area (`inProtectedArea`).
    */
   private keepsEnglish(parent: Element | null): boolean {
-    return parent !== null && (this.keptAsWritten(parent) || parent.closest(PROTECTED_SELECTOR) !== null);
+    return parent !== null && (this.keptAsWritten(parent) || inProtectedArea(parent));
   }
 
   /**

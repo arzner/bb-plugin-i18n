@@ -1375,6 +1375,21 @@ export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight
 }
 
 /**
+ * In the page: what the report says of a label that `clipped` (`isClipped`)
+ * finds clipped, from the same box: its width and the width its text needs
+ * (`width`, `needed`), and where its height cuts it, a line clamp (#382),
+ * also its height and the height its text needs (`height`,
+ * `neededHeight`). A label cut by a line clamp is as wide as its text, so
+ * its widths alone read "461px, needs 461px".
+ */
+export function clipSize(box, clipped) {
+  const size = { width: box.clientWidth, needed: box.scrollWidth };
+  // Clipped with its width out of the question: its height cuts it.
+  if (!clipped({ ...box, scrollWidth: box.clientWidth })) return size;
+  return { ...size, height: box.clientHeight, neededHeight: box.scrollHeight };
+}
+
+/**
  * What `pageScript` takes for one language, from its dictionary module
  * (src/dictionaries/<lang>.ts: `dictionary`, its default export, and
  * `context`, `patterns`, `rows`): the dictionary values and pairs, context
@@ -1423,7 +1438,8 @@ export function pageInputs({ dictionary, context = [], patterns = [], rows = [],
 
 /**
  * The init script of every checked page: `window.__i18nTranslated`,
- * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nSummary`
+ * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nClipSize`,
+ * `window.__i18nSummary`
  * (null without `summary`), `window.__i18nTranslation`,
  * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals`,
  * `window.__i18nPlaceholderBox`, `window.__i18nInEnglish` and
@@ -1441,6 +1457,7 @@ export function pageScript({ list, punctuation, sources, entries = [], templateP
     `window.__i18nTranslated = (${translatedMatcher})(${JSON.stringify({ list, punctuation, sources })});`,
     `window.__i18nEnglish = (${countsAsEnglish});`,
     `window.__i18nClipped = (${isClipped});`,
+    `window.__i18nClipSize = (box) => (${clipSize})(box, window.__i18nClipped);`,
     summary === null
       ? "window.__i18nSummary = null;"
       : `window.__i18nSummary = (${summaryMatcher})((${summary.engine})(), ${JSON.stringify(reads)});`,

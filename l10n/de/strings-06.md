@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Sidebar tab groups must map one-to-one to panes | Tab-Gruppen der Seitenleiste müssen eins zu eins den Bereichen zugeordnet sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
-| Sidebar thread list | Thread-Liste der Seitenleiste | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.50-21.json` |
-| Sign in | Anmelden | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.50-16.json` |
-| Sign in again | Erneut anmelden | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
-| Sign in again from the app | Melde dich in der App erneut an | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | Erneut anmelden… | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Sign in another device | Anderes Gerät anmelden | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 | Sign in at claude.ai, then paste the code from the final page. | Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
@@ -304,7 +299,6 @@
 | Tasks Pro | *same as English* |  | `src/bb-0.50-13.json` |
 | Tasks Pro panel options | Optionen des Bereichs Tasks Pro |  | `src/bb-0.50-13.json` |
 | Teach bb to … | bb beibringen, … |  | `src/bb-0.50-13.json` |
-| Teach the user a new skill or concept, within this workspace. | Dem Nutzer in diesem Arbeitsbereich einen neuen Skill oder ein neues Konzept beibringen. |  | `src/bb-0.50-13.json` |
 | Teal | Türkis | SettingsView, plugin tasks (label, teal) | `src/bb-0.50-21.json` |
 | Team | *same as English* |  | `src/bb-0.50-13.json` |
 | Technical details | Technische Details | ToolsView (summary) | `src/bb-0.50-26.json` |
@@ -754,7 +748,6 @@
 | Try again | Erneut versuchen | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/bb-0.50-01.json` |
 | Try again. | Versuche es erneut. | SettingsView, index (description, fallbackMessage) | `src/bb-0.50-21.json` |
 | Try reloading it. | Lade es neu. | ToolsView (text) | `src/bb-0.50-04.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | Mach aus einer Entscheidung, die du nicht ganz beantworten kannst, einen Fragebogen, den jemand anderes ausfüllt. |  | `src/bb-0.50-14.json` |
 | Turn bb into | Mach aus bb | ToolsView (headlineLead) | `src/bb-0.50-26.json` |
 | Turn bb into … | Mach aus bb … |  | `src/bb-0.50-14.json` |
 | Turn didn't start · sends on the next turn | Runde nicht gestartet · wird in der nächsten Runde gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -769,7 +762,6 @@
 | Turn on MagicDNS | MagicDNS aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Plugin-Sicherheitsmodus einschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Schalte „Anmeldung verlangen“ ein, bevor du bb über die Route im lokalen Netzwerk, Tailscale oder einen Proxy für andere Geräte öffnest. Dieser Computer muss sich nie anmelden. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | Die aktuelle Unterhaltung in eine Spezifikation verwandeln und im Issue-Tracker des Projekts veröffentlichen: kein Interview, nur eine Zusammenfassung dessen, was schon besprochen wurde. |  | `src/bb-0.50-14.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Schalte das aus, wenn deine Agent-CLIs außerhalb von bb aktualisiert werden. Diese Seite listet ihre Updates weiterhin. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Schalte das aus, um für alle neuen Runden die Standard-Service-Stufe zu verwenden, auch für Runden aus Nachrichten in der Warteschlange und Automatisierungen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | Turning off keeps this bb signed in to your bb account. | Nach dem Ausschalten bleibt dieses bb bei deinem bb-Konto angemeldet. | plugin connect (note) | `src/bb-0.50-29.json` |
@@ -1008,5 +1000,13 @@
 | View details for implement | Details zu implement anzeigen |  | `src/bb-0.50-14.json` |
 | View details for prototype | Details zu prototype anzeigen |  | `src/bb-0.50-14.json` |
 | View details for research | Details zu research anzeigen |  | `src/bb-0.50-14.json` |
+| View details for tdd | Details zu tdd anzeigen |  | `src/bb-0.50-14.json` |
+| View details for teach | Details zu teach anzeigen |  | `src/bb-0.50-14.json` |
+| View details for triage | Details zu triage anzeigen |  | `src/bb-0.50-14.json` |
+| View details for wayfinder | Details zu wayfinder anzeigen |  | `src/bb-0.50-14.json` |
+| View details for wizard | Details zu wizard anzeigen |  | `src/bb-0.50-14.json` |
+| View installed plugin | Installiertes Plugin ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
+| View listing | Eintrag ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
+| View log | Protokoll ansehen | SettingsView, root-compose (label, openTooltip) | `src/bb-0.50-21.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

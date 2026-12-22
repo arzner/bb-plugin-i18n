@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задаёт значок машины и предупреждение, когда она не в сети. bb определяет тип по оборудованию. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| setShouldAutoFocusNewTab(false), \[\], ); const \[browserAddressFocusRequest, setBrowserAddressFocusRequest\] = useState | *kept in English on purpose* |  | `src/wave2-07.json` |
-| setting to keep being asked about | настройку, чтобы по-прежнему спрашивать о |  | `src/wave5.json` |
-| Setting up | Настройка | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | Настройка окружения… | thread-detail (text) | `src/bb-0.52-01.json` |
 | Setting up Tailscale Serve… | Настройка Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51.json` |
 | Setting up workspace... | Настройка рабочей области… |  | `src/wave2-10.json` |
 | Setting up... | Настройка… | thread-detail (text) | `src/wave2-10.json` |
@@ -476,7 +471,6 @@
 | Tasks Pro | Задачи Pro |  | `src/wave6.json` |
 | Tasks Pro panel options | Опции панели Задач Pro |  | `src/wave6.json` |
 | Teach bb to … | Научить bb … |  | `src/wave2-11.json` |
-| Teach the user a new skill or concept, within this workspace. | Обучи пользователя новому навыку или концепции в этом рабочем пространстве. |  | `src/wave2-07.json` |
 | Teal | Бирюзовый | SettingsView, plugin tasks (label, teal) | `core.json` |
 | Team | Команда |  | `src/wave5.json` |
 | Technical details | Технические сведения | ToolsView (summary) | `src/wave2-04.json` |
@@ -930,7 +924,6 @@
 | Try again | Попробовать снова | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/batch4.json` |
 | Try again. | Попробуй снова. | SettingsView, index (description, fallbackMessage) | `src/bb-0.50.json` |
 | Try reloading it. | Попробуй перезагрузить. | ToolsView (text) | `src/bb-0.50.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | Преврати решение, на которое не можешь ответить полностью, в опросник для заполнения другим человеком. |  | `src/wave2-07.json` |
 | Turn bb into | Преврати bb в | ToolsView (headlineLead) | `src/wave2-01.json` |
 | Turn bb into … | Преврати bb в… |  | `src/wave2-07.json` |
 | Turn didn't start · sends on the next turn | Ход не начался · отправится в следующем ходе | thread-detail (text) | `src/bb-0.50.json` |
@@ -945,7 +938,6 @@
 | Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | Преобразовать текущий разговор в спецификацию и опубликовать её в трекере задач проекта: без интервью, только обобщение уже обсуждённого. |  | `src/wave2-04.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
 | Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
@@ -1008,5 +1000,13 @@
 | Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
 | Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
 | Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
+| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
+| Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
+| Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
+| Uninstall Memory | Удалить «Память» |  | `src/wave2-04.json` |
+| Uninstall Pi provider | Удалить «Провайдер Pi» |  | `src/wave2-04.json` |
+| Uninstall plugin? | Удалить плагин? | ToolsView (title) | `src/wave2-11.json` |
+| Uninstall Provider retry | Удалить «Повтор у провайдера» |  | `src/wave2-04.json` |
+| Uninstall Remote access | Удалить «Удалённый доступ» |  | `src/wave2-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

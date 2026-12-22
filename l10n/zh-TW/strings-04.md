@@ -684,7 +684,7 @@
 | Search the focused terminal scrollback. | 搜尋目前終端機的捲動緩衝區。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Search the text shown in the current bb desktop window. | 搜尋目前 bb 桌面視窗中顯示的文字。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Search the thread's files in a new panel tab. | 在新的面板分頁中搜尋對話的檔案。 | app-command-metadata (text) | `src/bb-0.52-01.json` |
-| Search this vault | 搜尋此保管庫 | plugin docs (placeholder) | `src/bb-0.51-10.json` |
+| Search this vault | 搜尋此保存庫 | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | 搜尋對話 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | 在快速面板中搜尋對話。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Search threads… | 搜尋對話… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |

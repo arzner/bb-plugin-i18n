@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Collapse parent thread | 收起父对话 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
-| Collapse Personal section | 收起“个人”分区 |  | `core.json` |
 | Collapse Pinned section | 收起“已置顶”分区 |  | `core.json` |
 | Collapse prompt box | 收起提示词框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
@@ -1011,5 +1009,7 @@
 | Failed to run environment action. | 无法运行环境操作。 |  | `src/bb-0.51-02.json` |
 | Failed to send message | 无法发送消息 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to send message. | 无法发送消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to send queued message | 无法发送排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to send queued message. | 无法发送排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -81,7 +81,7 @@
  },
  {
   "en": "Add this file to a Docs vault before uploading images",
-  "zh-TW": "上傳圖片前，請先將此檔案新增到 Docs 保管庫"
+  "zh-TW": "上傳圖片前，請先將此檔案新增到 Docs 保存庫"
  },
  {
   "en": "Add title",
@@ -101,7 +101,7 @@
  },
  {
   "en": "Add vault",
-  "zh-TW": "新增保管庫"
+  "zh-TW": "新增保存庫"
  },
  {
   "en": "Added",
@@ -821,7 +821,7 @@
  },
  {
   "en": "Could not load vaults:",
-  "zh-TW": "無法載入保管庫："
+  "zh-TW": "無法載入保存庫："
  },
  {
   "en": "Could not load worktrees. Select Existing worktree to retry.",

@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
-| Modal Sandbox \[Experimental\] | Modal Sandbox \[实验性\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Modal sandbox options | Modal 沙箱选项 | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
-| Modal token id | Modal 令牌 ID | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 | Modal token secret | Modal 令牌密钥 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 | Model | 模型 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.51-07.json` |
 | Model fallback | 备用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-13.json` |
@@ -756,7 +752,6 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | 已置顶的对话永远不会被归档、移入冷存储或删除。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 置顶对话、自定义分区、项目、机器和嵌套对话。 | plugin thread-list (description) | `src/bb-0.51-11.json` |
 | Plan | 计划 | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-08.json` |
-| Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. | 将一大块工作（超出单个智能体会话的容量）规划为问题跟踪器上共享的决策工单地图，逐个解决，直到通往目标的道路清晰。 |  | `src/bb-0.51-03.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | 在 BB 中规划和跟踪工作，将任务委派给智能体，并保持任务上下文与执行对话关联。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-07.json` |
 | Plan Mode | 计划模式 | thread-and-compose (label) | `src/bb-0.51-08.json` |
 | Plan mode active | 计划模式已启用 | plugin-frontend (plan-mode) | `src/bb-0.51-08.json` |
@@ -1012,5 +1007,10 @@
 | Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
 | Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
+| Questions | 问题 | app-command-metadata (label) | `src/bb-0.51-06.json` |
+| Queue | 队列 | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.51-12.json` |
+| Queue a message for when the host reconnects | 将消息排队，待主机重新连接后发送 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queue a message to run after the stop | 将消息排队，在停止后运行 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queue behind a running turn, or steer it into the running turn | 排在正在运行的轮次之后，或引导进正在运行的轮次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

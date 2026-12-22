@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6122 |
+| translated | 6113 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex, Claude Code and Pi updates availa… |
-| [2](strings-02.md) | Codex: Loading models... | Failed to open file locally |
-| [3](strings-03.md) | Failed to open terminal | Mermaid diagram |
-| [4](strings-04.md) | Message | Provider |
-| [5](strings-05.md) | Provider authorization failed | Sidebar tab group keys must match their… |
-| [6](strings-06.md) | Sidebar tab groups must map one-to-one t… | View details for research |
-| [7](strings-07.md) | View details for tdd | 🧠 Extended |
+| [1](strings-01.md) | % left | Cold storage |
+| [2](strings-02.md) | Cold storage moves archived threads out… | Failed to pin thread. |
+| [3](strings-03.md) | Failed to pin threads. | Message from Agent |
+| [4](strings-04.md) | Message link copied | Provider CLIs |
+| [5](strings-05.md) | Provider connection failed | Sign in again from the app |
+| [6](strings-06.md) | Sign in again… | View log |
+| [7](strings-07.md) | View on GitHub | 🧠 Extended |
 
 ## Templates
 

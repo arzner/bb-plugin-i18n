@@ -139,8 +139,11 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * the run is complete when nothing landed in `problems`. A result with a
  * `compact` result (the phone layout, `phoneWidth` wide) adds the section
  * `compact: { width, locales }`, which tools/livecheck-gate.mjs reports as
- * `<code>@<width>`. Every layout lists its clipped labels (`clipped`) and,
- * apart from them, its clipped placeholders (`clippedPlaceholders`, #336:
+ * `<code>@<width>`. Every layout lists its clipped labels (`clipped`:
+ * `{ text, screen }` with `width` and `needed`, and `height` and
+ * `neededHeight` where the label's height cuts it, livecheck-screens.mjs
+ * `clipSize`) and, apart from them, its clipped placeholders
+ * (`clippedPlaceholders`, #336:
  * `{ text, english, screen }` with `width` and `needed` of an input or of
  * a textarea's line that does not wrap, or `rows` and `lines` of a
  * textarea), which the gate does not fail on yet.
@@ -199,6 +202,18 @@ function sections(report) {
 
 const share = (data) => coverage(data.translatedNodes, data.englishNodes);
 
+/**
+ * The room a clipped label has and needs: its width, and, cut by its
+ * height (a line clamp, #382), its height; both where it is wider than its
+ * box too.
+ */
+function clipRoom({ width, needed, height, neededHeight }) {
+  const wide = `${width}px, needs ${needed}px`;
+  if (neededHeight === undefined) return wide;
+  const tall = `${height}px high, needs ${neededHeight}px`;
+  return needed > width + 1 ? `${wide}; ${tall}` : tall;
+}
+
 /** report.md (the summary for a pull request) from report.json. */
 export function renderMarkdown(report) {
   const locales = sections(report);
@@ -232,9 +247,7 @@ export function renderMarkdown(report) {
   const details = (label, data) => {
     if (data.clipped?.length) {
       lines.push("", `### ${label}: clipped labels`, "");
-      for (const item of data.clipped) {
-        lines.push(`- "${item.text}" on ${item.screen} (${item.width}px, needs ${item.needed}px)`);
-      }
+      for (const item of data.clipped) lines.push(`- "${item.text}" on ${item.screen} (${clipRoom(item)})`);
     }
     if (data.clippedPlaceholders?.length) {
       lines.push("", `### ${label}: clipped placeholders (not in the CI gate yet)`, "");

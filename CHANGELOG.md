@@ -3,6 +3,38 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.95 (bb 0.52.0)
+
+- A queued message's row translates bb's status of the message as the
+  queue's header does (#352). The row is protected for the message it
+  holds, so its wait («Запланировано на завтра, 17:30», «Ожидание
+  готовности studio-mac»), a retry's cell ("Resume after bb restarted",
+  whose hint was translated already) and "Sending…", "Editing…",
+  "Deleting…" stayed English there. They are a place of their own now
+  (`QUEUED_STATUS_SELECTOR`, `inProtectedArea` in `src/translate.ts`):
+  only the text right inside them, and not a failed turn's wait
+  (`data-queued-message-failed`, its text the failure's reason) or a
+  retry's (its `RotateCcw` icon, its status led by the failed turn's
+  reason), which stay as written. The message, a system notice and the
+  sender's line stay protected (#389); a retry's status and the countdown
+  have no entry in any language (#390). Tests on bb 0.52.0's markup in
+  every language (`src/queued-status.test.ts`).
+- zh-TW: the Docs plugin's vault is 保存庫 everywhere, as the glossary says
+  and as Microsoft's Taiwanese interfaces word it (金鑰保存庫, 復原服務保存庫);
+  nine entries said 保管庫, zh-CN's 保管库 (#370).
+- ru, de, zh-CN: the descriptions of nine skills from the skills.sh
+  catalog (mattpocock/skills: "Grill the user relentlessly…", "Investigate
+  a question against high-trust primary sources…", …) are no longer in the
+  dictionaries (#382). The skills registry shows skills.sh's catalog: each
+  description is its author's text, fetched at run time, not one of bb's
+  strings, and the other six languages never had them. Their German and
+  Russian translations needed three lines where bb clamps the card's
+  description to two, which failed the live check's gate whenever
+  skills.sh listed the skill. The live check's report gives a label that a
+  line clamp cuts its height ("40px high, needs 60px") instead of two equal
+  widths ("461px, needs 461px", read as a sub-pixel cut in #381)
+  (`clipSize` in `tools/livecheck-screens.mjs`).
+
 ## 0.12.94 (bb 0.52.0)
 
 - The live check reads a work summary of several concepts (#263) as the

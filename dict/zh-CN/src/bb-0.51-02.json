@@ -1076,10 +1076,6 @@
   "zh-CN": "授予 Claude 智能体访问你的 Design 项目的权限"
  },
  {
-  "en": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
-  "zh-CN": "就计划、决策或想法对用户进行毫不留情的追问。在用户想要对自己的思路进行压力测试，或使用任何“grill”触发短语时使用。"
- },
- {
   "en": "Guided",
   "zh-CN": "引导式"
  },
@@ -1374,10 +1370,6 @@
  {
   "en": "Invalid local path",
   "zh-CN": "本地路径无效"
- },
- {
-  "en": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
-  "zh-CN": "基于高可信度的一手资料调查问题，并将结论记录为仓库中的 Markdown 文件。在用户希望研究某个主题、收集文档或 API 事实，或将阅读工作委托给后台智能体时使用。"
  },
  {
   "en": "Is the sidebar visible",

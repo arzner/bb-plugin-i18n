@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| View details for tdd | Details zu tdd anzeigen |  | `src/bb-0.50-14.json` |
-| View details for teach | Details zu teach anzeigen |  | `src/bb-0.50-14.json` |
-| View details for triage | Details zu triage anzeigen |  | `src/bb-0.50-14.json` |
-| View details for wayfinder | Details zu wayfinder anzeigen |  | `src/bb-0.50-14.json` |
-| View details for wizard | Details zu wizard anzeigen |  | `src/bb-0.50-14.json` |
-| View installed plugin | Installiertes Plugin ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
-| View listing | Eintrag ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
-| View log | Protokoll ansehen | SettingsView, root-compose (label, openTooltip) | `src/bb-0.50-21.json` |
 | View on GitHub | Auf GitHub ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
 | view on GitHub ↗ | auf GitHub ansehen ↗ | plugin github (text) | `src/bb-0.50-31.json` |
 | View on X | Auf X ansehen |  | `src/bb-0.50-14.json` |
@@ -215,7 +207,6 @@
 | Write something … | Schreib etwas … | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.50-28.json` |
 | Write to | Schreiben nach |  | `src/bb-0.50-15.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Schreibt den Bereich mit einem Manifest .bb-docs-state.json in einen lokalen Ordner. Bearbeite die Dateien mit normalen Tools, dann führe bb docs status und bb docs push aus. | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | Dokumente für Agents schreiben. Verwende das beim Erstellen oder Bearbeiten von Skills oder beim Ändern von AGENTS.md oder CLAUDE.md. |  | `src/bb-0.50-15.json` |
 | Writing file | Schreibt Datei | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Writing files | Schreibt Dateien | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
 | Writing plan | Schreibt Plan | plugin provider-codex (pending) | `src/bb-0.50-36.json` |

@@ -138,7 +138,7 @@
 | Add server… | 新增伺服器… | plugin server-switcher (text) | `src/bb-0.51-08.json` |
 | Add source | 新增來源 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | 新增子任務 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Add this file to a Docs vault before uploading images | 上傳圖片前，請先將此檔案新增到 Docs 保管庫 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Add this file to a Docs vault before uploading images | 上傳圖片前，請先將此檔案新增到 Docs 保存庫 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Add title | 新增標題 | plugin prompt-library (text, placeholder) | `src/bb-0.51-08.json` |
 | Add to chat | 加入對話 | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-01.json` |
 | Add to draft | 加入草稿 | plugin-frontend (text) | `src/bb-0.51-01.json` |
@@ -146,7 +146,7 @@
 | Add to prompt | 新增到提示詞 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Add to sidebar | 新增到側邊欄 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Add variable | 新增變數 | ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
-| Add vault | 新增保管庫 | plugin docs (aria-label, text) | `src/bb-0.51-08.json` |
+| Add vault | 新增保存庫 | plugin docs (aria-label, text) | `src/bb-0.51-08.json` |
 | Add your projects | 新增你的專案 | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
 | Add, choose, configure, route, or coordinate who runs a thread. | 新增、選擇、設定、路由或協調由誰執行對話。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Added | 已新增 | plugin git, plugin provider-acp (added, label) | `src/bb-0.51-08.json` |
@@ -491,7 +491,7 @@
 | Browse the bb plugin API as an annotated map of the product. | 以帶註解的產品地圖形式瀏覽 bb 外掛 API。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
 | Browse to the project folder, or edit the path directly. | 瀏覽到專案資料夾，或直接編輯路徑。 |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | 瀏覽追蹤的 GitHub 存放庫、Issue 和 PR | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Browse, open, preview, or edit files and document vaults. | 瀏覽、開啟、預覽或編輯檔案和文件保管庫。 | index, marketplace (description) | `src/bb-0.51-01.json` |
+| Browse, open, preview, or edit files and document vaults. | 瀏覽、開啟、預覽或編輯檔案和文件保存庫。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | 瀏覽器 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | 瀏覽器註解 | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
 | Browser Automation | 瀏覽器自動化 | marketplace, plugin browser-automation, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
@@ -990,7 +990,7 @@
 | Could not load phone pairing: | 無法載入手機配對： | plugin connect (text) | `src/bb-0.52-04.json` |
 | Could not load plugin settings. | 無法載入外掛設定。 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not load the project's execution defaults. | 無法載入專案的執行預設值。 | root-compose (message) | `src/bb-0.51-02.json` |
-| Could not load vaults: | 無法載入保管庫： | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not load vaults: | 無法載入保存庫： | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | 無法載入工作樹。選擇「現有工作樹」以重試。 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | 無法載入。 | index (text) | `src/bb-0.51-02.json` |
 | Could not make a pairing code. | 無法產生配對碼。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |

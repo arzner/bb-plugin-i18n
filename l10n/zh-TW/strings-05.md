@@ -748,8 +748,8 @@
 | Value | 值 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
 | Value copied | 值已複製 | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
 | Variable name already exists. | 變數名稱已存在。 | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Vault | 保管庫 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Vault host | 保管庫主機 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Vault | 保存庫 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Vault host | 保存庫主機 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
 | Version | 版本 | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
 | Video | 影片 | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
 | Video editor | 影片編輯器 | thread-detail (title) | `src/bb-0.51-07.json` |
