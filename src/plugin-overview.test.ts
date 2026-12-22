@@ -235,6 +235,9 @@ describe.each(REGISTRY)("a plugin's overview on its page in %s (#368)", (locale)
   });
 
   it("keeps the overview of a plugin from another marketplace too, and a hint in it", () => {
+    // The `title` is synthetic: bb 0.52.0's link (`$a`) takes only the
+    // children and the address, a Markdown link's title included. A later
+    // bb that keeps it holds the author's words there.
     const blocks = [p(t("A "), strong("Workflow run"), t(" panel.")), p(`<a href="https://example.com/" title="Settings">Settings</a>`)];
     start(overviewSection("A plugin by somebody else.", blocks), "/plugins/bb-community%2Fsomebody");
     expect(texts(byId("overview"))).toEqual(englishTexts(overviewDiv(blocks)));

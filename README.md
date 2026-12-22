@@ -668,6 +668,11 @@ be swapped into an English sentence ("A **Запуск воркфлоу** panel"
 description above it and the heading are translated, and the [live
 check](docs/RELEASE.md) does not count the overview.
 
+One word in there is the renderer's own: the heading "Footnotes" that bb's
+Markdown renderer writes over a listing's footnotes. bb renders it with
+the markup of an author's `## Footnotes`, so it stays English too (no
+overview of bb 0.52.0's built-in plugins has footnotes).
+
 ### Third-party plugin names
 
 The marketplace lists plugins by other authors, and some are named with
@@ -2574,6 +2579,10 @@ section.
   any spacing: "no  machines" too, as keys are read with their whitespace
   collapsed) as bb's own "no machines" (no machine uses the hub): bb
   writes the same text for both.
+- A plugin's overview on its page stays English as a whole (#368), the
+  heading "Footnotes" that bb's Markdown renderer writes over a listing's
+  footnotes included: it has the markup of an author's heading (see
+  [A plugin's overview](#a-plugins-overview)).
 - A machine's lifecycle message with a value in it (`Machine resume
   failed: <error>`, `Needs recovery: <error>`, the machine provider's
   failure, `Creating <provider>…`, Settings' `Cleanup failed: <message>`,
