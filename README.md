@@ -2388,7 +2388,13 @@ throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
 threads, and reports per language the coverage of visible labels, the English
 strings left and the translated labels that get clipped where the English
-text would have fitted, with screenshots. It looks at desktop widths and at
+text would have fitted, with screenshots. The translated placeholders of
+empty inputs and textareas are measured too, with the placeholder's font
+against the room Chrome gives it (an input's width, a textarea's lines),
+counted only where bb's English placeholder fits the field's twin in a copy
+of the page's part around it in bb's English (an approximation of bb's
+English layout; where the copy has no twin of the field, the field
+itself), and listed apart as clipped placeholders (#336). It looks at desktop widths and at
 the compact phone layout of the bb mobile apps (390×844, with the drawer and a
 thread's long-press menu open); the phone numbers are reported apart as
 `<language>@390`. With agent threads it then opens bb's dialogs and menus
@@ -2423,8 +2429,8 @@ provider of bb harness (a stored key would make bb harness an AI service for
 thread titles and commit messages), a subscription sign-in (it would start
 one with the provider), and the early-adopter note, which bb shows only while
 the experiment is off. The other menus of these pages are left to the
-popover pass (#132), and the placeholders of the key form, like every
-placeholder, are not measured for clipping (#336).
+popover pass (#132). The key form's placeholder is measured like every
+placeholder (#336).
 
 Three more screens are plugin pages with their Capabilities (#363):
 `/plugins/workflows`, `/plugins/agent-annotations` and
@@ -2542,7 +2548,10 @@ in `.github/workflows/ci.yml`; a new language needs no workflow edit). The job
 could not be checked, a label is clipped, or the coverage of a language (on
 desktop, or on the phone as `<language>@390`) drops by more than two points
 against the baseline of `main`; the label
-`coverage-drop-ok` allows a drop. The baseline is `baseline.json` on the
+`coverage-drop-ok` allows a drop. Clipped placeholders do not fail it yet:
+the comment lists the rows that have some, and report.md the placeholders
+(`--fail-on-placeholders` of `tools/livecheck-gate.mjs` makes them fail
+like clipped labels; CI does not pass it yet, #336). The baseline is `baseline.json` on the
 branch `livecheck-baseline`: the coverage numbers of the latest green push to
 `main`, committed there by the job `livecheck-baseline` (a branch does not
 expire like a workflow artifact). Without it the coverage is not compared, and

@@ -13,6 +13,7 @@ import {
   mergeReports,
   newLocaleResult,
   noteClipped,
+  notePlaceholders,
   noteScan,
   registryLocales,
   renderMarkdown,
@@ -27,6 +28,7 @@ const entry = (locale = {}) => ({
   screens: Array.from({ length: 20 }, (_, i) => ({ screen: `s${i}`, translated: 1, english: 0 })),
   english: [{ text: "Hello", count: 3, screens: ["home"] }],
   clipped: [],
+  clippedPlaceholders: [],
   ...locale,
 });
 
@@ -154,6 +156,24 @@ describe("collecting a language", () => {
     // Clipped labels of the narrow window are not a screen of their own.
     expect(result.screens).toHaveLength(1);
   });
+
+  it("keeps clipped placeholders apart from clipped labels, each on its first screen (#336)", () => {
+    const result = newLocaleResult();
+    const key = { text: "Ключ API", english: "API key", width: 34, needed: 73 };
+    noteScan(result, "settings_plugins_bb_harness-key@390", { ...scanned(3, []), placeholders: [key] });
+    notePlaceholders(result, "settings_plugins_bb_harness-key@1100", [
+      { ...key, width: 30 },
+      { text: "Заметка", english: "Note", rows: 1, lines: 2 },
+    ]);
+    // A scan without placeholders, as the trigger of a menu gives.
+    noteScan(result, "home", scanned(1, []));
+    notePlaceholders(result, "home@1100", undefined);
+    expect([...result.placeholders.values()]).toEqual([
+      { ...key, screen: "settings_plugins_bb_harness-key@390" },
+      { text: "Заметка", english: "Note", rows: 1, lines: 2, screen: "settings_plugins_bb_harness-key@1100" },
+    ]);
+    expect(result.clipped.size).toBe(0);
+  });
 });
 
 describe("buildReport", () => {
@@ -198,6 +218,7 @@ describe("buildReport", () => {
             { text: "Hello", count: 1, screens: ["home"] },
           ],
           clipped: [{ text: "Start", width: 10, needed: 20, screen: "home@1100" }],
+          clippedPlaceholders: [],
         },
       },
       compact: {
@@ -210,14 +231,31 @@ describe("buildReport", () => {
             screens: [{ screen: "home@390", translated: 4, english: 1 }],
             english: [{ text: "Hello", count: 1, screens: ["home@390"] }],
             clipped: [],
+            clippedPlaceholders: [],
           },
         },
       },
     });
     expect(JSON.parse(JSON.stringify(report))).toEqual(report);
-    expect(renderMarkdown(report)).toContain("| de | 75.0 % | 2 | 1 |");
-    expect(renderMarkdown(report)).toContain("| de@390 | 80.0 % | 1 | 0 |");
+    expect(renderMarkdown(report)).toContain("| de | 75.0 % | 2 | 1 | 0 |");
+    expect(renderMarkdown(report)).toContain("| de@390 | 80.0 % | 1 | 0 | 0 |");
     expect(evaluate(report, null).failures).toEqual(["de: 1 clipped label(s)"]);
+  });
+
+  it("lists the clipped placeholders of every layout apart (#336)", () => {
+    const result = newLocaleResult();
+    noteScan(result, "home", { translated: 2, left: [], clipped: [] });
+    const phoneResult = newLocaleResult();
+    const key = { text: "API-Schlüssel", english: "API key", width: 19, needed: 105 };
+    noteScan(phoneResult, "settings_plugins_bb_harness-key@390", { translated: 4, left: [], clipped: [], placeholders: [key] });
+    const report = buildReport({
+      bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], results: { de: { ...result, compact: phoneResult } }, phoneWidth: 390,
+    });
+    expect(report.locales.de.clippedPlaceholders).toEqual([]);
+    expect(report.compact.locales.de.clippedPlaceholders).toEqual([{ ...key, screen: "settings_plugins_bb_harness-key@390" }]);
+    expect(report.compact.locales.de.clipped).toEqual([]);
+    expect(evaluate(report, null).failures).toEqual([]);
+    expect(mergeReports([report]).compact.locales.de.clippedPlaceholders).toEqual(report.compact.locales.de.clippedPlaceholders);
   });
 
   it("has no phone section when no language has a phone result", () => {
@@ -272,13 +310,14 @@ describe("buildReport", () => {
           screens: [{ screen: "thread-delete", translated: 3, english: 1 }],
           english: [{ text: "Its", count: 1, screens: ["thread-delete"] }],
           clipped: [{ text: "Löschen", width: 30, needed: 50, screen: "thread-delete" }],
+          clippedPlaceholders: [],
         },
       },
     });
     const text = renderMarkdown(report);
     expect(text).toContain("## Dialogs (local run only)");
     expect(text).toContain("2 dialogs and menus per language at 1500px, 1 agent thread(s) of their own");
-    expect(text).toContain("| de | 1 of 2 | 75.0 % | 1 | 1 |");
+    expect(text).toContain("| de | 1 of 2 | 75.0 % | 1 | 1 | 0 |");
     expect(text).toContain('### de dialogs: clipped labels\n\n- "Löschen" on thread-delete (30px, needs 50px)');
     expect(text).toContain("<details><summary>de dialogs: most frequent English strings left</summary>\n\n- 1× Its");
     // The main table comes first and is the same with or without dialogs.
@@ -442,10 +481,31 @@ describe("renderMarkdown", () => {
     expect(text).toContain(
       "Checked 20 desktop and 20 phone (390px) screens per language (20 routes planned, 0 of 0 agent threads).",
     );
-    expect(text).toContain("| de | 90.0 % | 1 | 1 |\n| de@390 | 90.0 % | 1 | 0 |\n| ru | 90.0 % | 1 | 0 |");
+    expect(text).toContain(
+      "| Language | Coverage of visible labels | English strings left | Clipped labels | Clipped placeholders |",
+    );
+    expect(text).toContain("| de | 90.0 % | 1 | 1 | 0 |\n| de@390 | 90.0 % | 1 | 0 | 0 |\n| ru | 90.0 % | 1 | 0 | 0 |");
     expect(text).toContain('- "Einstellungen" on settings (40px, needs 80px)');
     expect(text).toContain("- 3× Hello");
     expect(text).not.toContain("Not checked");
+  });
+
+  it("lists clipped placeholders in a section of their own, inputs and textareas (#336)", () => {
+    const clippedPlaceholders = [
+      { text: "Ключ API", english: "API key", screen: "settings_plugins_bb_harness-key@390", width: 34, needed: 73 },
+      { text: "Ваш ответ…", english: "Type your own answer…", screen: "home@390", rows: 1, lines: 2 },
+      { text: "Заметки", english: "Notes", screen: "home@390", rows: 2, lines: 3 },
+    ];
+    const text = renderMarkdown(mergeReports([one("ru", {}, {}, { clippedPlaceholders })], ["ru"]));
+    expect(text).toContain("| ru | 90.0 % | 1 | 0 | 0 |\n| ru@390 | 90.0 % | 1 | 0 | 3 |");
+    expect(text).toContain(
+      "### ru@390: clipped placeholders (not in the CI gate yet)\n\n" +
+        '- "Ключ API" (English "API key") on settings_plugins_bb_harness-key@390 (34px, needs 73px)\n' +
+        '- "Ваш ответ…" (English "Type your own answer…") on home@390 (1 line, needs 2)\n' +
+        '- "Заметки" (English "Notes") on home@390 (2 lines, needs 3)\n',
+    );
+    expect(text).not.toContain("### ru@390: clipped labels");
+    expect(text).not.toContain("### ru: clipped placeholders");
   });
 
   it("shows a range when languages checked a different number of screens", () => {

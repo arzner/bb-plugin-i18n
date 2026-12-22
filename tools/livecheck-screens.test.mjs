@@ -30,6 +30,10 @@ import {
   UNCLIPPED_SELECTOR,
   unclippedIn,
   PHONE_WIDTH,
+  PLACEHOLDER_FIELDS,
+  clippedPlaceholder,
+  inEnglishLayout,
+  placeholderBox,
   coveringOverlay,
   isClipped,
   overlaysFor,
@@ -479,6 +483,297 @@ describe("approvalLineEntries", () => {
 describe("recordOriginals", () => {
   it("does nothing outside a page", () => {
     expect(recordOriginals(() => true)).toBeInstanceOf(WeakMap);
+    expect(recordOriginals(() => true, "placeholder")).toBeInstanceOf(WeakMap);
+  });
+
+  /** The function as the page runs it, in a jsdom page with `html`. */
+  const inPage = (html) => {
+    const { window } = new JSDOM(`<!doctype html><body>${html}</body>`);
+    const { document, MutationObserver } = window;
+    return { document, record: runInNewContext(`(${recordOriginals})`, { document, MutationObserver, WeakMap }) };
+  };
+  const delivered = () => new Promise((resolve) => setTimeout(resolve, 0));
+  const isTranslation = (before, after) => before === "API key" && after === "Ключ API";
+
+  it("records the English of a placeholder the plugin translated while the field shows it (#336)", async () => {
+    const { document, record } = inPage('<input id="key" placeholder="API key"><p id="text">API key</p>');
+    const placeholders = record(isTranslation, "placeholder");
+    const texts = record(isTranslation);
+    const input = document.getElementById("key");
+    const text = document.getElementById("text").firstChild;
+    input.setAttribute("placeholder", "Ключ API");
+    text.data = "Ключ API";
+    await delivered();
+    const key = { original: "API key", written: "Ключ API" };
+    expect(placeholders.get(input)).toEqual(key);
+    expect(texts.get(text)).toEqual(key);
+    // Each one records its own kind only.
+    expect(placeholders.get(text)).toBeUndefined();
+    expect(texts.get(input)).toBeUndefined();
+    // bb writes its English again and the plugin its translation: still the same.
+    input.setAttribute("placeholder", "API key");
+    input.setAttribute("placeholder", "Ключ API");
+    await delivered();
+    expect(placeholders.get(input)).toEqual(key);
+    // bb writes another placeholder: the record ends.
+    input.setAttribute("placeholder", "Secret");
+    await delivered();
+    expect(placeholders.get(input)).toBeUndefined();
+    input.setAttribute("placeholder", "API key");
+    input.setAttribute("placeholder", "Ключ API");
+    await delivered();
+    expect(placeholders.get(input)).toEqual(key);
+    input.removeAttribute("placeholder");
+    await delivered();
+    expect(placeholders.get(input)).toBeUndefined();
+  });
+
+  it("does not take another attribute for the placeholder", async () => {
+    const { document, record } = inPage('<input id="key" aria-label="API key" placeholder="x">');
+    const placeholders = record(isTranslation, "placeholder");
+    const input = document.getElementById("key");
+    input.setAttribute("aria-label", "Ключ API");
+    await delivered();
+    expect(placeholders.get(input)).toBeUndefined();
+  });
+});
+
+describe("placeholderBox (#336)", () => {
+  /** A field in jsdom: its layout from `layout`, `::placeholder` from `pseudo` (null: none). */
+  const field = (html, layout, pseudo = null) => {
+    const { window } = new JSDOM(`<!doctype html><body>${html}</body>`);
+    const element = window.document.body.firstElementChild;
+    // On the prototype, as placeholderBox reads it (a jsdom of its own).
+    for (const [name, value] of Object.entries(layout)) {
+      Object.defineProperty(window.HTMLElement.prototype, name, { get: () => value, configurable: true });
+    }
+    const own = window.getComputedStyle.bind(window);
+    window.getComputedStyle = (target, pseudoElement) => (pseudoElement ? pseudo : own(target));
+    return element;
+  };
+
+  it("takes Chrome's box of ::placeholder: spin buttons and a clear button leave it less", () => {
+    const element = field('<input type="number" placeholder="Anzahl" style="padding: 0 12px; border: 0">', { offsetWidth: 120, offsetHeight: 36 }, {
+      width: "77px",
+      height: "15px",
+    });
+    expect(placeholderBox(element)).toEqual({ width: 77, height: 36, placeholderHeight: null });
+  });
+
+  it("falls back to the content box from offsetWidth, without borders and padding", () => {
+    // Chrome's clientWidth of an input leaves the padding out already.
+    const style = "padding: 2px 12px; border: 1px solid; box-sizing: border-box";
+    expect(placeholderBox(field(`<input placeholder="x" style="${style}">`, { offsetWidth: 84, offsetHeight: 36 }))).toEqual({
+      width: 58,
+      height: 30,
+      placeholderHeight: null,
+    });
+    expect(placeholderBox(field(`<input placeholder="x" style="${style}">`, { offsetWidth: 84, offsetHeight: 36 }, { width: "auto" }))).toMatchObject({
+      width: 58,
+    });
+  });
+
+  it("gives a textarea's placeholder its height as Chrome wraps it", () => {
+    const element = field('<textarea placeholder="x" style="padding: 4px 8px; border: 0"></textarea>', { offsetWidth: 200, offsetHeight: 32 }, {
+      width: "182px",
+      height: "72px",
+    });
+    expect(placeholderBox(element)).toEqual({ width: 182, height: 24, placeholderHeight: 72 });
+  });
+});
+
+describe("clippedPlaceholder (#336)", () => {
+  /**
+   * A field in jsdom (no layout, no canvas), every character `perChar` px
+   * wide, a CJK one twice as wide. `pseudo`: the computed style of its
+   * ::placeholder, by default the field's.
+   */
+  const field = (html, { pseudo = null } = {}) => {
+    const { window } = new JSDOM(`<!doctype html><body>${html}</body>`);
+    const element = window.document.body.firstElementChild;
+    const own = window.getComputedStyle.bind(window);
+    window.getComputedStyle = (target, pseudoElement) => (pseudoElement ? (pseudo ?? own(target)) : own(target));
+    return element;
+  };
+  const perChar = 8;
+  const measure = (text) => [...text].reduce((sum, char) => sum + (/[\u3000-\u9fff]/.test(char) ? 2 : 1) * perChar, 0);
+  const input = (placeholder) => field(`<input type="password" placeholder="${placeholder}">`);
+  const box = (width, height = 20, placeholderHeight = null) => ({ width, height, placeholderHeight });
+
+  it("passes a placeholder that fits its box, give or take a pixel", () => {
+    // 8 characters, 64px.
+    expect(clippedPlaceholder(input("Ключ API"), box(64), "API key", measure)).toBeNull();
+    expect(clippedPlaceholder(input("Ключ API"), box(63), "API key", measure)).toBeNull();
+  });
+
+  it("finds a translation cut where the English fits, with the widths", () => {
+    expect(clippedPlaceholder(input("API-Schlüssel"), box(58.4), "API key", measure)).toEqual({ width: 58, needed: 104 });
+  });
+
+  it("measures the English in the field's own box, and without it only the translation", () => {
+    // Translated buttons beside it leave 43px: the English (56px) does not fit there either.
+    const field = input("API-Schlüssel");
+    expect(clippedPlaceholder(field, box(43), "API key", measure)).toBeNull();
+    expect(clippedPlaceholder(field, box(60), "API key", measure)).toEqual({ width: 60, needed: 104 });
+    // Without the English, only the translation counts.
+    expect(clippedPlaceholder(field, box(43), null, measure)).toEqual({ width: 43, needed: 104 });
+    expect(clippedPlaceholder(input("Ключ"), box(43), null, measure)).toBeNull();
+  });
+
+  it("measures with the font of ::placeholder and its text-transform", () => {
+    const seen = [];
+    const fonts = (text, style) => {
+      seen.push(style.fontSize);
+      return measure(text);
+    };
+    const element = field('<input placeholder="Ключ" style="font-size: 16px">', {
+      pseudo: { fontSize: "12px", textTransform: "uppercase" },
+    });
+    expect(clippedPlaceholder(element, box(100), "Key", fonts)).toBeNull();
+    expect(new Set(seen)).toEqual(new Set(["12px"]));
+    const shown = [];
+    const upper = field('<input placeholder="Ключ" style="text-transform: uppercase">');
+    clippedPlaceholder(upper, box(10), "key", (text) => (shown.push(text), 100));
+    expect(shown).toEqual(["КЛЮЧ", "KEY"]);
+  });
+
+  /** A textarea with lines of 20px, as Chrome styles one (`overflow-wrap: break-word`). */
+  const textarea = (placeholder, style = "") =>
+    field(`<textarea placeholder="${placeholder}" style="line-height: 20px; overflow-wrap: break-word; ${style}"></textarea>`);
+
+  it("takes a textarea's lines from Chrome's box of its placeholder", () => {
+    const element = textarea("Escribe tu propia respuesta…");
+    expect(clippedPlaceholder(element, box(221, 20, 20), "Type your own answer…", measure)).toBeNull();
+    // Chrome wraps the last word (221.07px in 221px): two lines in one row.
+    // The English (21 characters, 168px) fits the row on the canvas.
+    expect(clippedPlaceholder(element, box(221, 20, 40), "Type your own answer…", measure)).toEqual({ rows: 1, lines: 2 });
+    expect(clippedPlaceholder(element, box(221, 20, 40), null, measure)).toEqual({ rows: 1, lines: 2 });
+    // The English takes two lines too: bb's own.
+    expect(clippedPlaceholder(element, box(221, 20, 40), "Type your own answer here, please", measure)).toBeNull();
+  });
+
+  /** A textarea's box of 80px (10 characters) and `rows` lines, without Chrome's lines. */
+  const rows = (count) => box(80, 20 * count);
+
+  it("wraps a textarea's placeholder on the canvas without them, at spaces, as soon as a line is too wide", () => {
+    // "Ваш ответ на вопрос" wraps as "Ваш ответ " / "на вопрос": 2 lines.
+    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос"), rows(2), "Answer", measure)).toBeNull();
+    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос"), rows(1), "Answer", measure)).toEqual({ rows: 1, lines: 2 });
+    // The English needs two lines as well: bb's own.
+    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос"), rows(1), "Type your answer", measure)).toBeNull();
+    // A line a hair wider than the box wraps.
+    expect(clippedPlaceholder(textarea("Antwortxyz"), box(79.9, 20), "Answer", measure)).toEqual({ rows: 1, lines: 2 });
+  });
+
+  it("breaks a word wider than the box, text without spaces too, and keeps the line breaks", () => {
+    // 23 characters: 10 + 10 + 3.
+    expect(clippedPlaceholder(textarea("Antwortmöglichkeitentext"), rows(2), "Answer", measure)).toEqual({ rows: 2, lines: 3 });
+    // Eight Han characters of 16px: 5 + 3.
+    expect(clippedPlaceholder(textarea("輸入您自己的答案"), rows(1), "Answer", measure)).toEqual({ rows: 1, lines: 2 });
+    // The next word goes on after the last piece of a broken one ("lichkeit a").
+    expect(clippedPlaceholder(textarea("Antwortmöglichkeit a"), rows(2), "Answer", measure)).toBeNull();
+    expect(clippedPlaceholder(textarea("Antwortmöglichkeit ab"), rows(2), "Answer", measure)).toEqual({ rows: 2, lines: 3 });
+    expect(clippedPlaceholder(textarea("Antwort\nund mehr"), rows(1), "Answer", measure)).toEqual({ rows: 1, lines: 2 });
+  });
+
+  it("lays a textarea's placeholder out as its white-space says", () => {
+    // 90px rows of 20px; "Schreib deine Antwort" is 21 characters (168px) on one line.
+    for (const space of ["pre", "nowrap"]) {
+      const element = field(`<textarea placeholder="Schreib deine Antwort" style="line-height: 20px; white-space: ${space}"></textarea>`);
+      // Chrome's placeholder box: one line, as tall as the row.
+      expect(clippedPlaceholder(element, box(90, 20, 20), "Your answer", measure), space).toEqual({ width: 90, needed: 168 });
+      // The English (88px) fits the width.
+      expect(clippedPlaceholder(element, box(90, 20, 20), null, measure)).toEqual({ width: 90, needed: 168 });
+      // Too wide as well: bb's own.
+      expect(clippedPlaceholder(element, box(90, 20, 20), "Your own answer", measure)).toBeNull();
+      expect(clippedPlaceholder(element, box(170, 20, 20), "Your answer", measure)).toBeNull();
+    }
+    // The ::placeholder's white-space, not the field's.
+    const pseudo = field('<textarea placeholder="Schreib deine Antwort" style="line-height: 20px"></textarea>', {
+      pseudo: { fontSize: "16px", whiteSpace: "nowrap", textTransform: "none" },
+    });
+    expect(clippedPlaceholder(pseudo, box(90, 20, 20), "Your answer", measure)).toEqual({ width: 90, needed: 168 });
+    const wrapping = field('<textarea placeholder="Schreib deine Antwort" style="line-height: 20px"></textarea>', {
+      pseudo: { fontSize: "16px", whiteSpace: "pre-wrap", textTransform: "none" },
+    });
+    expect(clippedPlaceholder(wrapping, box(90, 40, 40), "Your answer", measure)).toBeNull();
+    // `pre` keeps a line break and the spaces; `nowrap` makes them one space.
+    const lines = (space) => {
+      const element = field(`<textarea style="line-height: 20px; white-space: ${space}"></textarea>`);
+      element.setAttribute("placeholder", "Zeile   eins\nZeile zwei");
+      return element;
+    };
+    expect(clippedPlaceholder(lines("pre"), box(200, 20), "Line", measure)).toEqual({ rows: 1, lines: 2 });
+    expect(clippedPlaceholder(lines("pre"), box(200, 40), "Line", measure)).toBeNull();
+    // "Zeile   eins": 12 characters, 96px.
+    expect(clippedPlaceholder(lines("pre"), box(96, 40), "Line", measure)).toBeNull();
+    expect(clippedPlaceholder(lines("pre"), box(90, 40), "Line", measure)).toEqual({ width: 90, needed: 96 });
+    // "Zeile eins Zeile zwei": 21 characters, 168px.
+    expect(clippedPlaceholder(lines("nowrap"), box(200, 20), "Line", measure)).toBeNull();
+    expect(clippedPlaceholder(lines("nowrap"), box(150, 20), "Line", measure)).toEqual({ width: 150, needed: 168 });
+  });
+
+  it("lets a word stick out where it may not break, and takes the placeholder's line height", () => {
+    // "Schlüssel" (72px) in 40px with `overflow-wrap: normal`: one line, too wide.
+    const normal = textarea("Schlüssel", "overflow-wrap: normal");
+    expect(clippedPlaceholder(normal, box(40, 20, 20), "Key", measure)).toEqual({ width: 40, needed: 72 });
+    // The English wraps to two lines in the one row, or sticks out too: bb's own.
+    expect(clippedPlaceholder(normal, box(40, 20, 20), "Keys and", measure)).toBeNull();
+    expect(clippedPlaceholder(normal, box(40, 20, 20), "Longword", measure)).toBeNull();
+    // `word-break: break-all` breaks it as `overflow-wrap: break-word` does.
+    expect(clippedPlaceholder(textarea("Schlüssel", "overflow-wrap: normal; word-break: break-all"), box(40, 20), "Key", measure)).toEqual({ rows: 1, lines: 2 });
+    // Lines of 30px in the placeholder of a field with lines of 20px: 90px are 3 lines.
+    const tall = field('<textarea placeholder="x" style="line-height: 20px"></textarea>', {
+      pseudo: { fontSize: "16px", lineHeight: "30px", textTransform: "none" },
+    });
+    expect(clippedPlaceholder(tall, box(80, 30, 90), null, measure)).toEqual({ rows: 1, lines: 3 });
+  });
+
+  it("keeps a no-break space where it collapses white space, and gives a kept tab its tab-size", () => {
+    const element = (space, placeholder) => {
+      const textarea = field(`<textarea style="line-height: 20px; white-space: ${space}; tab-size: 4"></textarea>`);
+      textarea.setAttribute("placeholder", placeholder);
+      return textarea;
+    };
+    // "a\u00a0\u00a0b" stays 4 characters (32px); "a  b" collapses to 3 (24px).
+    expect(clippedPlaceholder(element("nowrap", "a\u00a0\u00a0b"), box(30, 20, 20), null, measure)).toEqual({ width: 30, needed: 32 });
+    expect(clippedPlaceholder(element("nowrap", "a  b"), box(30, 20, 20), null, measure)).toBeNull();
+    // "a\tb": a tab of 4 spaces, 6 characters (48px).
+    expect(clippedPlaceholder(element("pre", "a\tb"), box(40, 20, 20), null, measure)).toEqual({ width: 40, needed: 48 });
+  });
+
+  it("takes 1.2 times the font size for a normal line height", () => {
+    const element = field('<textarea placeholder="Zwei Zeilen" style="font-size: 10px"></textarea>');
+    // 12px lines: 12px hold one row, 24px two.
+    expect(clippedPlaceholder(element, box(80, 12), "Two", measure)).toEqual({ rows: 1, lines: 2 });
+    expect(clippedPlaceholder(element, box(80, 24), "Two", measure)).toBeNull();
+  });
+
+  it("is measured on a canvas in the page, without this module", () => {
+    const element = input("Ключ API");
+    const view = element.ownerDocument.defaultView;
+    const fonts = [];
+    const context = {
+      set font(value) {
+        fonts.push(value);
+      },
+      measureText: (text) => ({ width: measure(text) }),
+    };
+    // On the prototype, as clippedPlaceholder calls it (a jsdom of its own).
+    const create = view.Document.prototype.createElement;
+    view.Document.prototype.createElement = function (name) {
+      return name === "canvas" ? { getContext: () => context } : create.call(this, name);
+    };
+    view.getComputedStyle = ((own) => (target, pseudoElement) =>
+      pseudoElement ? null : Object.assign(own(target), { fontFamily: "Inter", fontWeight: "400", fontStyle: "normal" }))(
+      view.getComputedStyle,
+    );
+    const inPage = runInNewContext(`(${clippedPlaceholder})`, {});
+    expect(inPage(element, box(26), "Key")).toEqual({ width: 26, needed: 64 });
+    expect(inPage(element, box(26))).toEqual({ width: 26, needed: 64 });
+    expect(fonts[0]).toBe("normal 400  Inter");
+    expect(context.letterSpacing).toBe("0px");
+    expect(PLACEHOLDER_FIELDS).toBe("input[placeholder], textarea[placeholder]");
   });
 });
 
@@ -502,6 +797,10 @@ describe("pageScript", () => {
     expect(window.__i18nClipped({ ...box, textOverflow: "clip", overflowY: "hidden" })).toBe(true);
     expect(window.__i18nTranslation("Settings", "Einstellungen")).toBe(false);
     expect(typeof window.__i18nOriginals.get).toBe("function");
+    expect(typeof window.__i18nPlaceholderOriginals.get).toBe("function");
+    expect(window.__i18nClippedPlaceholder.toString()).toBe(clippedPlaceholder.toString());
+    expect(window.__i18nPlaceholderBox.toString()).toBe(placeholderBox.toString());
+    expect(window.__i18nInEnglish.toString()).toBe(inEnglishLayout.toString());
   });
 
   it("installs the translation check with the dictionary pairs", () => {

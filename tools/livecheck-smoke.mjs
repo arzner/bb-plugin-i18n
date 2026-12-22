@@ -196,6 +196,13 @@ export function shapeErrors(report) {
         data.clipped.every((item) => isText(item?.text) && isText(item.screen) && isCount(item.width) && isCount(item.needed)),
       at("clipped is not a list of labels"),
     );
+    // An input's widths, or a textarea's lines (#336).
+    const cut = (item) => (isCount(item.width) && isCount(item.needed)) || (isCount(item.rows) && isCount(item.lines));
+    check(
+      Array.isArray(data?.clippedPlaceholders) &&
+        data.clippedPlaceholders.every((item) => isText(item?.text) && isText(item.english) && isText(item.screen) && cut(item)),
+      at("clippedPlaceholders is not a list of placeholders"),
+    );
   }
   return errors;
 }
