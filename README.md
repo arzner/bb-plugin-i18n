@@ -2257,6 +2257,12 @@ npm run dict      # rebuild src/dictionaries/ and l10n/ from dict/
 npm run build
 ```
 
+`vitest.setup.ts` lets each test worker's event loop turn before every test
+(#322): vitest's worker reads the answers to its own RPC calls, which time
+out after 60 s, only when its loop turns, and a file's synchronous tests run
+back to back without one. Under host load such a file would end the run with
+`Timeout calling "onTaskUpdate"` though every test passed.
+
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
