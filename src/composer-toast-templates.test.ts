@@ -129,6 +129,7 @@ const EXACT_PER_VALUE: readonly string[] = [
   "New automation options",
   "New bb skill options",
   "New thread options",
+  "New plugin options",
   "More sections options",
   "More projects options",
   "More machines options",
