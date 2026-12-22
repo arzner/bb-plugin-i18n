@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Input device | Пристрій введення | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | Вставити | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Переглядати пул-реквест GitHub середовища й керувати ним | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | Переглядати автоматизації (заплановані запуски агентів і скриптів) і керувати ними | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | Досліджуй BB і керуй ним через CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | Переглядати сховище й керувати зберіганням тредів (виведення в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Install | Встановити | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | Встанови сумісну версію. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | Встановити навички bb CLI | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | Дата встановлення недоступна | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -467,11 +477,14 @@
 | More footer actions | Інші дії нижньої панелі | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | Ще від цього автора | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | Додаткові ключі для копіювання з --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Опції інших машин |  | `src/bb-0.52-templates.json` |
 | More menu | Меню «Ще» | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | Пункти меню «Ще» | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | Більше моделей | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | Інші дії плагіна | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | Інші плагіни | index (label) | `src/bb-0.51-04.json` |
+| More projects options | Опції інших проєктів |  | `src/bb-0.52-templates.json` |
+| More sections options | Опції інших розділів |  | `src/bb-0.52-templates.json` |
 | More terminal keys | Інші клавіші термінала | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | Інші параметри оновлення | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | Спершу найбільше | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
 | Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
-| Permission granted: | Доступ надано: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | Режим доступу | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | Запит доступу | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
-| Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | Постійні сеанси DevBrowser на ПК і без інтерфейсу | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | Особисте | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | Дії з розділом «Особисте» |  | `core.json` |
-| Personal folder | Особиста тека | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | Особистий робочий простір |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 파일의 인라인 시각화는 참조하는 이미지, 스타일시트, 스크립트, 미디어를 함께 가져가므로 bb connect로 bb를 사용할 때도 불러옵니다. 파일이 많거나 큰 페이지는 표시되는 데 시간이 더 걸립니다. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
+| Input device | 입력 장치 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | 삽입 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | 사이드바 스레드 목록의 레이아웃 환경설정 확인 및 변경 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | 환경의 GitHub 풀 리퀘스트 확인 및 관리 | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | 자동화(예약된 에이전트/스크립트 실행) 확인 및 관리 | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | CLI로 BB를 살펴보고 관리합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 머신 저장 공간을 살펴보고, 오래된 스레드를 자동으로 보관하거나 콜드 스토리지로 옮기거나 삭제합니다. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | bb가 실행되는 컴퓨터를 살펴보거나 제어합니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | 저장 공간 확인 및 스레드 보존 관리(JSON 출력) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 설치 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -468,11 +478,14 @@
 | More footer actions | 추가 바닥글 작업 | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | 이 작성자의 다른 항목 | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | --apply로 복사할 추가 키 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | 추가 머신 옵션 |  | `src/bb-0.52-templates.json` |
 | More menu | 추가 메뉴 | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | 추가 메뉴 항목 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | 모델 더 보기 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | 추가 플러그인 작업 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | 플러그인 더 보기 | index (label) | `src/bb-0.51-04.json` |
+| More projects options | 추가 프로젝트 옵션 |  | `src/bb-0.52-templates.json` |
+| More sections options | 추가 섹션 옵션 |  | `src/bb-0.52-templates.json` |
 | More terminal keys | 추가 터미널 키 | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | 추가 업데이트 옵션 | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | 많은 순 | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Permission grant interrupted | 권한 부여 중단됨 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
-| Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
-| Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | 권한 한도 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | 권한 모드 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | 권한 요청 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | 권한: 네트워크 액세스 |  | `core.json` |
-| Permissions | 권한 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | 지속되는 DevBrowser 데스크톱 및 헤드리스 세션 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | 개인 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | ‘개인’ 섹션 작업 |  | `core.json` |
-| Personal folder | 개인 폴더 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | 개인 작업 영역 |  | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

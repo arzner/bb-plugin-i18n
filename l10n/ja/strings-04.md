@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pane arrangement | ペインの配置 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Pane IDs must be unique | ペインの ID は重複できません | index (message) | `src/bb-0.51-04.json` |
+| Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
+| Panel tab | パネルタブ | ThreadSecondaryPanel (text) | `src/bb-0.51-04.json` |
+| Parent | 親 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-04.json` |
+| parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | 親の Account Pooler を利用可能 | plugin account-pool (label) | `src/bb-0.52-03.json` |
+| Parent thread | 親スレッド | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| Parent thread unavailable | 親スレッドを利用できません | index (text) | `src/bb-0.51-04.json` |
+| Pass --origin with the address you open bb at. | bb を開くアドレスを --origin で指定してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Passing | 成功 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Paste | 貼り付け | ThreadTerminalView (text, label) | `src/bb-0.51-04.json` |
+| Paste code#state here | ここに code#state を貼り付け | plugin account-pool (placeholder) | `src/bb-0.52-03.json` |
+| Paste the address the browser ended on | ブラウザーが最後に表示したアドレスを貼り付け | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | コードを貼り付け | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code Anthropic shows after you sign in: | サインイン後に Anthropic が表示するコードを貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code here | ここにコードを貼り付け | AddMachineDialog (placeholder) | `src/bb-0.51-04.json` |
@@ -112,6 +126,7 @@
 | Plugin updated | プラグインを更新しました | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin updates | プラグインアップデート | SettingsView (label) | `src/bb-0.51-04.json` |
 | Plugins | プラグイン | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-04.json` |
+| Plugins options | プラグインのオプション |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | プラグインは、コンピューターにアクセスできる完全に信頼されたコードとして実行されます。信頼できるソースからのみインストールしてください。 | plugin-ui (text) | `src/bb-0.51-04.json` |
 | Plugins that ship with bb. | bb に同梱のプラグイン。 | marketplace (description) | `src/bb-0.51-08.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-04.json` |
@@ -760,6 +775,7 @@
 | Search this vault | この保管庫を検索 | plugin docs (placeholder) | `src/bb-0.51-09.json` |
 | Search threads | スレッドを検索 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Search threads in the quick palette. | クイックパレットでスレッドを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Search threads options | スレッド検索のオプション |  | `src/bb-0.52-templates.json` |
 | Search threads… | スレッドを検索… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-05.json` |
 | Search title, project, or message… | タイトル、プロジェクト、メッセージを検索… | CommandPaletteDialog (placeholder) | `src/bb-0.51-05.json` |
 | Search titles | タイトルを検索 | plugin storage-retention (placeholder) | `src/bb-0.51-09.json` |
@@ -896,6 +912,8 @@
 | Setting up workspace... | ワークスペースをセットアップしています… |  | `src/bb-0.51-05.json` |
 | Setting up... | セットアップしています… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
+| Settings (Ctrl + ,) | 設定（Ctrl + ,） |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | 設定（⌘ ,） |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | プラグインでエラーが発生している間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | プラグインに互換性がない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | プラグインが見つからない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
@@ -989,22 +1007,5 @@
 | Shows information above the thread composer. | スレッドの入力欄の上に情報を表示します。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Shows the directive's source text. | ディレクティブのソーステキストを表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
 | Side chat | サイドチャット | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-09.json` |
-| Sidebar | サイドバー | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-05.json` |
-| Sidebar footer | サイドバーフッター | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
-| Sidebar footer actions moved into the More menu. | サイドバーのフッターの操作は「その他」メニューに移動しました。 | index (text) | `src/bb-0.51-05.json` |
-| Sidebar header plugin crashed | サイドバーのヘッダーのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
-| Sidebar navigation | サイドバーナビゲーション | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-05.json` |
-| Sidebar navigation plugin crashed | サイドバーのナビゲーションのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
-| Sidebar pagination | サイドバーのページ分割 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | サイドバーのペイン ID は重複できません | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar split sizes must be normalized | サイドバーの分割サイズは正規化されている必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar tab group keys must match their IDs | サイドバーのタブグループのキーは ID と一致する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar tab groups must map one-to-one to panes | サイドバーのタブグループはペインと1対1で対応する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar thread list | サイドバーのスレッド一覧 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
-| Sign in | サインイン | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-05.json` |
-| Sign in again | もう一度サインイン | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Sign in again from the app | アプリからもう一度サインインしてください | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in again… | 再度サインイン… | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Sign in another device | 他のデバイスをサインイン | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

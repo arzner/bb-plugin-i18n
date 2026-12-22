@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission granted for this session | Permissão concedida para esta sessão |  | `core.json` |
+| Permission granted for this turn | Permissão concedida para este turno |  | `core.json` |
+| Permission granted: | Permissão concedida: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission limit | Limite de permissão | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | Modo de permissão | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | Pedido de permissão | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | Permissão: acesso à rede |  | `core.json` |
+| Permissions | Permissões | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | Sessões persistentes do DevBrowser no desktop e headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | Pessoal | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
+| Personal actions | Ações da seção “Pessoal” |  | `core.json` |
+| Personal folder | Pasta pessoal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | Espaço pessoal |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | Personalize a aparência e o jeito do bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Celular pareado | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -79,6 +92,7 @@
 | Plugin updated | Plugin atualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | Atualizações de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins options | Opções de plugins |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Os plugins rodam como código de confiança total, com acesso ao seu computador. Instale apenas de origens em que você confia. | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | Plugins que vêm com o bb. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -696,6 +710,7 @@
 | Search this vault | Buscar neste cofre | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | Buscar conversas | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | Buscar conversas na paleta rápida. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Search threads options | Opções da busca de conversas |  | `src/bb-0.52-templates.json` |
 | Search threads… | Buscar conversas… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |
 | Search title, project, or message… | Buscar título, projeto ou mensagem… | CommandPaletteDialog (placeholder) | `src/bb-0.51-06.json` |
 | Search titles | Buscar títulos | plugin storage-retention (placeholder) | `src/bb-0.51-10.json` |
@@ -832,6 +847,8 @@
 | Setting up workspace... | Configurando espaço de trabalho... |  | `src/bb-0.51-06.json` |
 | Setting up... | Configurando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | Ajustes (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | Ajustes (⌘ ,) |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Os ajustes ficam indisponíveis enquanto o plugin está com erro. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Os ajustes ficam indisponíveis enquanto o plugin está incompatível. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Os ajustes ficam indisponíveis enquanto o plugin está ausente. |  | `src/bb-0.52-templates.json` |
@@ -989,22 +1006,5 @@
 | Skill creator skill | Habilidade de criação de habilidades | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Skill install did not finish | A instalação da habilidade não terminou | index (text) | `src/bb-0.51-06.json` |
 | Skill name | Nome da habilidade | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | Habilidade não encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | Habilidade que este plugin adiciona aos seus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | Pular | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | Pular anexos e abrir tarefa | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | Pular esta versão | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | Pulado | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | Pulada até uma versão mais nova | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Tirar um snapshot e parar um sandbox ocioso depois desse tempo. Use 0 para mantê-lo rodando até o limite de 24 horas de sandbox do Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Snapshotting the filesystem… | Criando um snapshot do sistema de arquivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | Algumas alterações não puderam ser salvas. Suas edições foram mantidas; tente salvar de novo. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Some plugins did not start | Alguns plugins não iniciaram | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | Parte da saída do terminal ficou indisponível após reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
-| Some threads are limited by a parent thread | Algumas conversas são limitadas por uma conversa mãe | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Something went wrong. Please close this window and try again. | Algo deu errado. Feche esta janela e tente de novo. | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet 7 dias | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
-| Soothing pastel — Latte light, Mocha dark | Pastel suave — Latte claro, Mocha escuro | index (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load timeline | Verlauf konnte nicht geladen werden | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load turn details. | Details der Runde konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | thread-detail (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to load your bb account: | Dein bb-Konto konnte nicht geladen werden: | plugin bb-account (text) | `src/bb-0.50-28.json` |
+| Failed to mark thread read | Thread konnte nicht als gelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to mark thread read. | Thread konnte nicht als gelesen markiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to mark thread unread | Thread konnte nicht als ungelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to mark thread unread. | Thread konnte nicht als ungelesen markiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to mark threads read | Threads konnten nicht als gelesen markiert werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to mark threads unread | Threads konnten nicht als ungelesen markiert werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to merge pull request | Pull Request konnte nicht gemergt werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
 | Failed to move thread. | Thread konnte nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Failed to move threads. | Threads konnten nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
@@ -999,15 +1009,5 @@
 | Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
 | Memory importance | Wichtigkeit der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Memory kind | Art der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
-| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
-| Menu | Menü | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.50-04.json` |
-| Merge | *same as English* | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.50-30.json` |
-| Merge base | Merge-Basis | plugin git (text, label) | `src/bb-0.50-30.json` |
-| Merge pull request | Pull Request mergen | plugin github-pr-status (mobileTitle) | `src/bb-0.50-30.json` |
-| Merge the environment's pull request with the given method. | Den Pull Request der Umgebung mit der angegebenen Methode mergen. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
-| Mergeability unknown | Mergebarkeit unbekannt |  | `src/bb-0.50-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

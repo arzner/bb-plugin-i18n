@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not save the keys. | Не вдалося зберегти ключі. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not save the name. Try again. | Не вдалося зберегти назву. Спробуй ще раз. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
+| Could not save this setting | Не вдалося зберегти це налаштування | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not save — unsaved changes | Не вдалося зберегти — є незбережені зміни | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Could not scan this machine. | Не вдалося просканувати цю машину. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | Не вдалося надіслати цю відповідь. Спробуй ще раз або зупини хід. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Could not start the download. | Не вдалося почати завантаження. | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | Не вдалося зупинити цей хід. Спробуй ще раз. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | Не вдалося скасувати перенесення. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -397,7 +403,11 @@
 | Enter a prompt or attach a file. | Введи промпт або вклади файл. | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | Введи текстове значення. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | Введи URL | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | Введи коректну дату. |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | Введи коректні дату й час. |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | Введи коректну адресу електронної пошти. |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | Введи дійсну URL-адресу HTTP або HTTPS без облікових даних | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | Введи коректний URI. |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | Введи назву змінної. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Введи ціле число. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter додає уточнення. Воно виконається, коли агент зупиниться. Command+Enter (Ctrl+Enter у Windows і Linux) скеровує поточний хід. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Inline visualizations | Вбудовані візуалізації | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Вбудовані візуалізації HTML-файлів несуть із собою зображення, стилі, скрипти й медіа, на які посилаються, тож вони завантажуються, коли ти користуєшся bb через bb connect. Сторінка з багатьма або великими файлами з’являється довше. | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | Блоки коду inline-vis |  | `src/bb-0.51-12.json` |
-| Input device | Пристрій введення | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | Вставити | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
-| Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage an environment's GitHub pull request | Переглядати пул-реквест GitHub середовища й керувати ним | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage automations (scheduled agent/script runs) | Переглядати автоматизації (заплановані запуски агентів і скриптів) і керувати ними | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage BB through the CLI. | Досліджуй BB і керуй ним через CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
-| Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | Переглядати сховище й керувати зберіганням тредів (виведення в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Install | Встановити | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex threads route through these ChatGPT accounts. | Codex-Threads laufen über diese ChatGPT-Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
+| Codex token exchange returned an invalid response. Start again. | Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
+| Codex update available | Codex-Update verfügbar |  | `src/bb-0.50-07.json` |
 | Codex upstream base URL | Upstream-Basis-URL für Codex |  | `src/bb-0.50-27.json` |
 | Codex user code | Codex-Nutzercode | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
 | Codex, Claude Code and Pi updates available | Updates für Codex, Claude Code und Pi verfügbar |  | `src/bb-0.50-07.json` |
@@ -45,6 +48,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
 | Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
+| Command exited after signal unknown | Befehl nach unbekanntem Signal beendet |  | `src/bb-0.52-templates.json` |
 | Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
@@ -98,7 +102,9 @@
 | Composer | Eingabefeld | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.50-21.json` |
 | Composer and models | Eingabefeld und Modelle | app-command-metadata (label) | `src/bb-0.50-02.json` |
 | Composer controls — experimental. | Steuerelemente des Eingabefelds – experimentell. |  | `src/bb-0.50-07.json` |
+| Composer crashed | Eingabefeld ist abgestürzt |  | `src/bb-0.52-templates.json` |
 | Composer plugin crashed | Eingabefeld-Plugin ist abgestürzt |  | `src/bb-0.50-16.json` |
+| Composer stopped working. | Das Eingabefeld funktioniert nicht mehr. |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | Listener für das Senden im Eingabefeld fehlgeschlagen | plugin-frontend (text) | `src/bb-0.50-16.json` |
 | Compress large messages on the live connection, such as timeline updates, which cuts their size about 4x for remote access. Applies when the app reconnects. | Große Nachrichten auf der Live-Verbindung komprimieren, etwa Verlaufs-Updates; das verkleinert sie beim Fernzugriff etwa um das 4-Fache. Wirkt, wenn sich die App neu verbindet. |  | `src/bb-0.50-07.json` |
 | Compressed live updates | Komprimierte Live-Updates |  | `src/bb-0.50-07.json` |
@@ -782,8 +788,12 @@
 | Enter a prompt or attach a file. | Gib einen Prompt ein oder hänge eine Datei an. | root-compose (text) | `src/bb-0.50-16.json` |
 | Enter a text value. | Gib einen Textwert ein. | plugin-frontend (text) | `src/bb-0.50-32.json` |
 | Enter a URL | URL eingeben | BrowserTabDeck (placeholder) | `src/bb-0.50-01.json` |
+| Enter a valid date value. | Gib ein gültiges Datum ein. |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | Gib ein gültiges Datum mit Uhrzeit ein. |  | `src/bb-0.52-templates.json` |
 | Enter a valid email address. | Gib eine gültige E-Mail-Adresse ein. |  | `src/bb-0.50-08.json` |
+| Enter a valid email value. | Gib eine gültige E-Mail-Adresse ein. |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | Gib eine gültige HTTP- oder HTTPS-URL ohne Zugangsdaten ein | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Enter a valid uri value. | Gib eine gültige URI ein. |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | Gib einen Variablennamen ein. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Enter a whole number. | Gib eine ganze Zahl ein. | plugin-frontend (text) | `src/bb-0.50-32.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter fügt eine Nachfrage hinzu, die läuft, sobald der Agent stoppt. Command+Enter (Ctrl+Enter unter Windows und Linux) lenkt den Lauf. | SettingsView (description) | `src/bb-0.50-20.json` |
@@ -1001,15 +1011,5 @@
 | Failed to load this file's diff. | Der Diff dieser Datei konnte nicht geladen werden. | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to load thread storage | Thread-Speicher konnte nicht geladen werden | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to load thread. | Thread konnte nicht geladen werden. | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed to load timeline | Verlauf konnte nicht geladen werden | thread-detail (label) | `src/bb-0.50-22.json` |
-| Failed to load turn details. | Details der Runde konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
-| Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | thread-detail (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to load your bb account: | Dein bb-Konto konnte nicht geladen werden: | plugin bb-account (text) | `src/bb-0.50-28.json` |
-| Failed to mark thread read | Thread konnte nicht als gelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to mark thread read. | Thread konnte nicht als gelesen markiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to mark thread unread | Thread konnte nicht als ungelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to mark thread unread. | Thread konnte nicht als ungelesen markiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to mark threads read | Threads konnten nicht als gelesen markiert werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to mark threads unread | Threads konnten nicht als ungelesen markiert werden | index (text) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

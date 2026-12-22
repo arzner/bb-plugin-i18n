@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
+| Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
+| Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | 權限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | 權限請求 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | 權限：網路存取 |  | `core.json` |
+| Permissions | 權限 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | 持久的 DevBrowser 桌面和無頭工作階段 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | 個人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
+| Personal actions | 「個人」區段操作 |  | `core.json` |
+| Personal folder | 個人資料夾 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | 個人工作區 |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | 個人化 bb 的外觀和操作體驗。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | 階段 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | 手機已配對 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -79,6 +92,7 @@
 | Plugin updated | 外掛已更新 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | 外掛更新 | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | 外掛 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins options | 外掛選項 |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 外掛以完全受信任的程式碼執行，可以存取你的電腦。請只從你信任的來源安裝。 | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | bb 內建的外掛。 | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -696,6 +710,7 @@
 | Search this vault | 搜尋此保管庫 | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | 搜尋對話 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | 在快速面板中搜尋對話。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Search threads options | 對話搜尋選項 |  | `src/bb-0.52-templates.json` |
 | Search threads… | 搜尋對話… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |
 | Search title, project, or message… | 搜尋標題、專案或訊息… | CommandPaletteDialog (placeholder) | `src/bb-0.51-06.json` |
 | Search titles | 搜尋標題 | plugin storage-retention (placeholder) | `src/bb-0.51-10.json` |
@@ -832,6 +847,8 @@
 | Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
 | Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | 設定（Ctrl + ,） |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | 設定（⌘ ,） |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | 外掛發生錯誤期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | 外掛不相容期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | 外掛遺失期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
@@ -989,22 +1006,5 @@
 | Skill creator skill | 技能建立器技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Skill install did not finish | 技能安裝未完成 | index (text) | `src/bb-0.51-06.json` |
 | Skill name | 技能名稱 | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | 找不到技能。 | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | 此外掛為你的代理程式新增的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | 略過 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | 略過附件並開啟任務 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | 略過此版本 | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | 已略過 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | 已略過，直到有較新的版本 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱閒置達到此時長後建立快照並停止。設為 0 則持續執行，直到達到 Modal 的 24 小時沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Snapshotting the filesystem… | 正在為檔案系統建立快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | 部分變更無法儲存。你的編輯已保留，請再次嘗試儲存。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Some plugins did not start | 部分外掛未能啟動 | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | 重新連線後，部分終端機輸出無法使用 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
-| Some threads are limited by a parent thread | 部分對話受父對話限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Something went wrong. Please close this window and try again. | 出了點問題。請關閉此視窗後重試。 | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
-| Soothing pastel — Latte light, Mocha dark | 舒緩的柔和色調 — Latte 淺色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

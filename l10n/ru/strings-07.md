@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
+| Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
+| Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |
+| Unarchiving... | Возврат из архива... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
+| Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Unassigned | Не назначено | SettingsView (text) | `core.json` |
+| unassigned | назначение снято |  | `core.json` |
+| Unattributed | Без категории |  | `src/claude-code-context.json` |
+| Unavailable | Недоступен | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/pi-gateways.json` |
+| Unavailable for this version of BB. | Недоступно для этой версии BB. | ToolsView (text) | `src/bb-0.50.json` |
+| Unavailable method | Недоступный способ |  | `src/bb-0.50.json` |
+| Unavailable microphone | Недоступный микрофон |  | `src/wave2-07.json` |
+| Unavailable plugin | Недоступный плагин | SettingsView (title) | `src/bb-0.50.json` |
+| Unavailable thread | Недоступный тред | index, root-compose (label, text) | `src/bb-0.50.json` |
+| Unavailable while offline | Недоступно в автономном режиме | MachineSettingsView (text) | `src/batch4.json` |
+| Unavailable — machine removed | Недоступно — машина удалена | plugin-frontend (text) | `src/bb-0.50.json` |
 | Uncommitted | Незакоммиченные | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/wave5.json` |
 | Uncommitted changes | Незакоммиченные изменения | plugin git (label) | `src/wave2-01.json` |
 | Uncommitted files | Незакоммиченные файлы | plugin git (label) | `src/wave5.json` |

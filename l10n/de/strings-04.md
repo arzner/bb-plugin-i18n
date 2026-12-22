@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
+| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
+| Menu | Menü | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.50-04.json` |
+| Merge | *same as English* | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.50-30.json` |
+| Merge base | Merge-Basis | plugin git (text, label) | `src/bb-0.50-30.json` |
+| Merge pull request | Pull Request mergen | plugin github-pr-status (mobileTitle) | `src/bb-0.50-30.json` |
+| Merge the environment's pull request with the given method. | Den Pull Request der Umgebung mit der angegebenen Methode mergen. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
+| Mergeability unknown | Mergebarkeit unbekannt |  | `src/bb-0.50-09.json` |
 | Mergeable | Mergebar |  | `src/bb-0.50-09.json` |
 | MERGED | GEMERGT | plugin github (merged) | `src/bb-0.50-31.json` |
 | Merged | Gemergt | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.50-31.json` |
@@ -83,12 +93,15 @@
 | More footer actions | Weitere Aktionen der Fußzeile | index (aria-label, mobileTitle) | `src/bb-0.50-03.json` |
 | More from this author | Mehr von diesem Autor | ToolsView (label) | `src/bb-0.50-25.json` |
 | More keys to copy with --apply | Weitere Schlüssel zum Kopieren mit --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Optionen für weitere Rechner |  | `src/bb-0.52-templates.json` |
 | More menu | Menü „Mehr“ | SidebarFooterCustomize (label) | `src/bb-0.50-22.json` |
 | More menu items | Einträge im Menü „Mehr“ | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
 | More models | Mehr Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | More pages | Weitere Seiten |  | `src/bb-0.50-10.json` |
 | More plugin actions | Weitere Plugin-Aktionen | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.50-16.json` |
 | More plugins | Weitere Plugins | index (label) | `src/bb-0.50-03.json` |
+| More projects options | Optionen für weitere Projekte |  | `src/bb-0.52-templates.json` |
+| More sections options | Optionen für weitere Abschnitte |  | `src/bb-0.52-templates.json` |
 | More sidebar navigation | Weitere Navigation der Seitenleiste |  | `src/bb-0.50-10.json` |
 | More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | More update options | Weitere Update-Optionen | SettingsView (triggerLabel) | `src/bb-0.50-20.json` |
@@ -1001,18 +1014,5 @@
 | Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
 | Project: Personal | Projekt: Persönlich |  | `core.json` |
 | Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
-| Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
-| Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
-| Projects unavailable | Projekte nicht verfügbar |  | `src/bb-0.50-11.json` |
-| Projects, sections, and nested threads. | Projekte, Abschnitte und verschachtelte Threads. |  | `src/bb-0.50-11.json` |
-| Prompt | *same as English* | plugin automations (text) | `src/bb-0.50-28.json` |
-| Prompt actions | Prompt-Aktionen | plugin composer (aria-label, mobileTitle) | `src/bb-0.50-28.json` |
-| Prompt cache expired | Prompt-Cache abgelaufen | thread-detail (label) | `src/bb-0.50-23.json` |
-| Prompt Library | Prompt-Bibliothek | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.50-27.json` |
-| Prompt mentions | Erwähnungen im Prompt | thread-detail (label) | `src/bb-0.50-25.json` |
-| Prompt mode | Prompt-Modus |  | `src/bb-0.50-11.json` |
-| Prompt preview | Prompt-Vorschau | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
-| Prompt required | Prompt erforderlich | plugin automations (text) | `src/bb-0.50-28.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

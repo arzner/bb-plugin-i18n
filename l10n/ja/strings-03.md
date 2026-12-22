@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import up to 50 at a time. | 一度に50件までインポートできます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | 重要度 | plugin memory (text) | `src/bb-0.51-08.json` |
+| Imported | インポート済み | plugin skills (label) | `src/bb-0.51-03.json` |
+| Importing from this browser isn't possible on this platform. | このプラットフォームでは、このブラウザーからインポートできません。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
+| Importing… | インポート中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import… | インポート… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| In 1 hour | 1時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 10 minutes | 10分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 2 hours | 2時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 30 minutes | 30分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 5 minutes | 5分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In another project | 別のプロジェクト | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | In context | コンテキスト内 | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -502,11 +512,14 @@
 | More footer actions | フッターのその他の操作 | index (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | More from this author | この作成者のほかのプラグイン | ToolsView (label) | `src/bb-0.51-03.json` |
 | More keys to copy with --apply | --apply でコピーする追加のキー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | その他のマシンのオプション |  | `src/bb-0.52-templates.json` |
 | More menu | その他のメニュー | SidebarFooterCustomize (label) | `src/bb-0.51-03.json` |
 | More menu items | その他のメニュー項目 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | More models | 他のモデル | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | More plugin actions | プラグインのその他の操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | More plugins | その他のプラグイン | index (label) | `src/bb-0.51-03.json` |
+| More projects options | その他のプロジェクトのオプション |  | `src/bb-0.52-templates.json` |
+| More sections options | その他のセクションのオプション |  | `src/bb-0.52-templates.json` |
 | More terminal keys | その他のターミナルキー | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | More update options | その他の更新オプション | SettingsView (triggerLabel) | `src/bb-0.51-03.json` |
 | Most first | 多い順 | ToolsView (desc) | `src/bb-0.51-03.json` |
@@ -1002,19 +1015,5 @@
 | Pairing code | ペアリングコード | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-08.json` |
 | Palette | パレット | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-04.json` |
 | Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | パレットは、差分やファイルプレビューのシンタックスカラーを含む bb の配色を変更します。組み込みのパレットを選ぶか、プロンプトから作成できます。 | SettingsView, plugin theme-preview (text) | `src/bb-0.51-04.json` |
-| Pane arrangement | ペインの配置 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Pane IDs must be unique | ペインの ID は重複できません | index (message) | `src/bb-0.51-04.json` |
-| Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
-| Panel tab | パネルタブ | ThreadSecondaryPanel (text) | `src/bb-0.51-04.json` |
-| Parent | 親 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-04.json` |
-| parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
-| Parent Account Pooler available | 親の Account Pooler を利用可能 | plugin account-pool (label) | `src/bb-0.52-03.json` |
-| Parent thread | 親スレッド | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-04.json` |
-| Parent thread unavailable | 親スレッドを利用できません | index (text) | `src/bb-0.51-04.json` |
-| Pass --origin with the address you open bb at. | bb を開くアドレスを --origin で指定してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | 成功 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
-| Paste | 貼り付け | ThreadTerminalView (text, label) | `src/bb-0.51-04.json` |
-| Paste code#state here | ここに code#state を貼り付け | plugin account-pool (placeholder) | `src/bb-0.52-03.json` |
-| Paste the address the browser ended on | ブラウザーが最後に表示したアドレスを貼り付け | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

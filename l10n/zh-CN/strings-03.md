@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to reorder pinned thread. | 调整置顶对话顺序失败。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-11.json` |
+| Failed to reorder pinned threads. | 无法重新排序置顶对话。 |  | `src/bb-0.51-02.json` |
+| Failed to reorder project. | 无法重新排序项目。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to reorder queued message | 无法重新排序排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to reorder queued message. | 无法调整排队消息的顺序。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to resolve pending interaction | 无法处理待处理的交互 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
+| Failed to resolve pending interaction. | 无法处理待处理的交互。 | thread-detail (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to resolve plan review | 无法完成计划审阅 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
+| Failed to restore archived threads | 无法恢复已归档的对话 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to restore environment. | 无法恢复环境。 | index (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to restore workspace. | 无法恢复工作区。 |  | `src/bb-0.51-06.json` |
 | Failed to retry the turn. | 无法重试该轮次。 | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to run environment action. | 无法运行环境操作。 |  | `src/bb-0.51-02.json` |
@@ -1000,16 +1010,5 @@
 | Microphone is not providing audio. Check your microphone or choose another. | 麦克风没有输出声音。请检查麦克风或选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone is unavailable or already in use | 麦克风不可用或已被占用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone permission denied | 麦克风权限被拒绝 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Minor | 轻微 |  | `src/bb-0.51-03.json` |
-| Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
-| Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
-| Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
-| Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
-| missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-06.json` |
-| Mobile | 移动端 | index (label) | `src/bb-0.51-06.json` |
-| Mobile app | 移动应用 |  | `src/bb-0.51-03.json` |
-| Mobile app downloads | 移动应用下载 | SettingsView (aria-label) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

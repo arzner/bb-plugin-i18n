@@ -27,6 +27,8 @@
 | 1 plugin isn’t running | 1個のプラグインが実行されていません | ToolsView (text) | `src/bb-0.51-01.json` |
 | 1 second | 1秒 | index (text) | `src/bb-0.51-01.json` |
 | 1 thread | 1件のスレッド | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.51-01.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | 1件のスレッドが実行中です。アップデートすると bb が再起動し、スレッドは中断されます。 |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | 1件のスレッドが実行中です。アップデートすると bb が再起動し、アップデート後にスレッドは再開されます。 |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | このマシン上のアーカイブされていないスレッド（1件）： | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | 1 update available | 1件のアップデートがあります | SidebarUpdatesBadge (text) | `src/bb-0.51-01.json` |
 | 1 warm worktree | 準備済みワークツリー1件 | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
@@ -449,6 +451,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb はこれらのマーケットプレイスからプラグインカタログを読み込みます。追加するとカタログを検証してキャッシュしますが、プラグインのコードをインストール・更新・実行することはありません。 | SettingsView (text) | `src/bb-0.51-07.json` |
 | bb reads this worktree's changes once it is available. | このワークツリーが利用可能になると、bb はその変更を読み取ります。 | plugin git (text) | `src/bb-0.52-03.json` |
 | bb reads this worktree's changes once the machine is resumed. | マシンが再開されると、bb はこのワークツリーの変更を読み取ります。 | plugin git (text) | `src/bb-0.52-03.json` |
+| BB request timed out after 1 second. | bb へのリクエストが1秒でタイムアウトしました。 |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb はペアリングを保存しましたが、getbb.app からまだアカウントが返されていません。bb は再試行を続けます。 | plugin bb-account (profile\_unavailable) | `src/bb-0.51-09.json` |
 | bb update | bb のアップデート | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
 | BB worktrees | BB のワークツリー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -867,6 +870,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | BB のプロジェクトから検出されたリポジトリに加えて追跡する、カンマ区切りの「owner/repo」のリスト。 | plugin github (description) | `src/bb-0.51-09.json` |
 | Command | コマンド | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | コマンドの説明 | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
+| Command exited after signal unknown | コマンドが不明なシグナルで終了しました |  | `src/bb-0.52-templates.json` |
 | Command expired | コマンドの有効期限が切れました | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Command expires in | コマンドの有効期限まで | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Command finished without reporting success. | コマンドは成功を報告せずに終了しました。 | root-compose (text) | `src/bb-0.51-01.json` |
@@ -911,6 +915,8 @@
 | Completed | 完了 | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-07.json` |
 | Composer | 入力欄 | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-01.json` |
 | Composer and models | 入力欄とモデル | app-command-metadata (label) | `src/bb-0.51-01.json` |
+| Composer crashed | 入力欄がクラッシュしました |  | `src/bb-0.52-templates.json` |
+| Composer stopped working. | 入力欄が動作しなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | 入力欄の送信リスナーが失敗しました | plugin-frontend (text) | `src/bb-0.51-01.json` |
 | Concurrency limit | 同時実行数の上限 | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Concurrent workflow runs across the plugin (1-32). | プラグイン全体で同時に実行できるワークフローの数（1〜32）。 | plugin workflows (description) | `src/bb-0.51-09.json` |
@@ -1007,11 +1013,5 @@
 | Copy relative path | 相対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
 | Copy setup log | セットアップログをコピー | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | ソースの作業コピーのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
-| Copy the upgrade command | アップグレードコマンドをコピー | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | ブラウザーのアドレスバーから、http で始まるアドレス全体をコピーしてください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Copy this key from the scan (repeat or give additional keys) | スキャン結果からこのキーをコピー（繰り返すか、追加のキーを指定） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy to clipboard | クリップボードにコピー | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
-| Copy update log | 更新ログをコピー | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
-| Copy URL | URL をコピー | plugin connect (aria-label) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 檔案的內嵌視覺化會帶上其參照的圖片、樣式表、指令碼和媒體，因此透過 bb connect 使用 bb 時也能載入。檔案多或大的頁面需要更長時間才會顯示。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | inline-vis 程式碼區塊 |  | `src/bb-0.51-12.json` |
+| Input device | 輸入裝置 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | 插入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | 檢視和變更側邊欄對話清單的版面配置偏好設定 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | 檢視和管理環境的 GitHub Pull Request | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | 檢視和管理自動化（排程的代理程式/指令碼執行） | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | 透過 CLI 檢查和管理 BB。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 檢查機器儲存空間，並自動封存舊對話、將其移至冷儲存或刪除。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | 檢視或控制執行 bb 的電腦。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -468,11 +478,14 @@
 | More footer actions | 更多頁尾操作 | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | 該作者的更多外掛 | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | 要透過 --apply 複製的更多金鑰 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | 更多機器選項 |  | `src/bb-0.52-templates.json` |
 | More menu | 「更多」選單 | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | 「更多」選單項目 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | 更多模型 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | 更多外掛操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | 更多外掛 | index (label) | `src/bb-0.51-04.json` |
+| More projects options | 更多專案選項 |  | `src/bb-0.52-templates.json` |
+| More sections options | 更多區段選項 |  | `src/bb-0.52-templates.json` |
 | More terminal keys | 更多終端機按鍵 | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | 更多更新選項 | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | 最多的在前 | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Permission grant interrupted | 權限授予被中斷 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
-| Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
-| Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | 權限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | 權限請求 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | 權限：網路存取 |  | `core.json` |
-| Permissions | 權限 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | 持久的 DevBrowser 桌面和無頭工作階段 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | 個人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | 「個人」區段操作 |  | `core.json` |
-| Personal folder | 個人資料夾 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | 個人工作區 |  | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4975 |
+| translated | 4995 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 536 |
+| templates | 590 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy URL |
-| [2](strings-02.md) | Could not change provider availability. | In 30 minutes |
-| [3](strings-03.md) | In 5 minutes | Paste the address the browser ended on |
-| [4](strings-04.md) | Paste the code | Sign in another device |
-| [5](strings-05.md) | Sign in at claude.ai, then paste the cod… | Your messages |
-| [6](strings-06.md) | Your phone reaches bb over the same rout… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy source checkout path |
+| [2](strings-02.md) | Copy the upgrade command | Import from .env |
+| [3](strings-03.md) | Import up to 50 at a time. | Palettes change bb's colors, including s… |
+| [4](strings-04.md) | Pane arrangement | Side chat |
+| [5](strings-05.md) | Sidebar | Written when you use the Commit action. |
+| [6](strings-06.md) | Wrote file | ⚡ agent |
 
 ## Templates
 
@@ -625,6 +625,60 @@ of the same label. ja has no plural forms: a translation is a single line.
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | サーバーは `{name}` から `{name2}` に移行しました。古いサーバーのデータは `{name}` に残っており、bb がそこからサーバーを起動しないようロックされています。バックアップとして残すか、新しいサーバーが動作したら削除してください。削除するには `{name}` がオンラインである必要があります。 |
 | Plugin for `{name}` code blocks | `{name}` コードブロックのプラグイン |
 | Plugin for .`{name}` files | .`{name}` ファイルのプラグイン |
+| Address and search bar (`{name}`) | アドレス・検索バー（`{name}`） |
+| Find in page (`{name}`) | ページ内を検索（`{name}`） |
+| The browser could not reach `{name}`. Start the server, then reload. | ブラウザーが `{name}` に接続できませんでした。サーバーを起動してから再読み込みしてください。 |
+| Toggle sidebar (`{name}`) | サイドバーの表示を切り替え（`{name}`） |
+| BB request timed out after `{n}` seconds. | bb へのリクエストが`{n}`秒でタイムアウトしました。 |
+| BB request timed out after `{n}` ms. | bb へのリクエストが `{n}` ms でタイムアウトしました。 |
+| Blocked by the "`{name}`" plugin: {message} | プラグイン「`{name}`」によってブロックされました：{message} |
+| {message} Disable that plugin to continue. | {message} 続行するには、そのプラグインを無効にしてください。 |
+| Deleted `{n}` unused cached plugin version.<br>Deleted `{n}` unused cached plugin versions. | 未使用のキャッシュ済みプラグインバージョンを`{n}`件削除しました。 |
+| Freed `{n}` B | `{n}` B を解放しました |
+| Freed `{n}` KB | `{n}` KB を解放しました |
+| Freed `{n}` MB | `{n}` MB を解放しました |
+| Freed `{n}` GB | `{n}` GB を解放しました |
+| Failed to open target: HTTP `{n}` | アプリを開けませんでした：HTTP `{n}` |
+| Request failed with status `{n}` | リクエストに失敗しました（ステータス `{n}`） |
+| The clipboard image request failed with `{n}` | クリップボード用の画像のリクエストが `{n}` で失敗しました |
+| Name must be `{n}` characters or fewer. | 名前は`{n}`文字以内にしてください。 |
+| `{name}` (`{n}`MB) is too large to upload over this connection | `{name}`（`{n}` MB）は大きすぎるため、この接続ではアップロードできません |
+| `{name}` is `{n}`MB, over the `{n2}`MB attachment limit | `{name}` は `{n}` MB で、添付ファイルの上限 `{n2}` MB を超えています |
+| Applies to `{n}` thread with a parent<br>Applies to `{n}` threads with a parent | 親スレッドがある`{n}`件のスレッドに適用 |
+| Updates once no thread has run for `{n}` minute<br>Updates once no thread has run for `{n}` minutes | `{n}`分間どのスレッドも実行されなかったら更新 |
+| Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | `{n}`分間どのスレッドも実行されなかったら更新（`{n2}`件実行中） |
+| `{n}` threads are running. Updating restarts bb and interrupts them. | `{n}`件のスレッドが実行中です。アップデートすると bb が再起動し、スレッドは中断されます。 |
+| `{n}` threads are running. Updating restarts bb, and they resume after the update. | `{n}`件のスレッドが実行中です。アップデートすると bb が再起動し、アップデート後にスレッドは再開されます。 |
+| `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}`（`{name2}`）が動作しなくなったため、bb は代わりに「{label}」のヘッダーを表示しました。 |
+| `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}`（`{name2}`）が動作しなくなったため、bb は代わりに「{label}」を表示しました。 |
+| The `{name}` plugin's thread list stopped working. | プラグイン `{name}` のスレッド一覧が動作しなくなりました。 |
+| The `{name}` plugin's thread list stopped working; showing {label} until you reload it. | プラグイン `{name}` のスレッド一覧が動作しなくなりました。再読み込みするまで「{label}」を表示します。 |
+| The `{name}` plugin's composer stopped working. | プラグイン `{name}` の入力欄が動作しなくなりました。 |
+| The `{name}` plugin's composer stopped working; showing {label} until you reload it. | プラグイン `{name}` の入力欄が動作しなくなりました。再読み込みするまで「{label}」を表示します。 |
+| Command exited with code `{n}` | コマンドがコード `{n}` で終了しました |
+| Command exited after signal `{name}` | コマンドがシグナル `{name}` で終了しました |
+| Couldn't set up `{name}` on `{name2}`. | `{name2}` で `{name}` をセットアップできませんでした。 |
+| That folder no longer exists on `{name}`. | そのフォルダーは `{name}` にもう存在しません。 |
+| Use an existing folder on `{name}` | `{name}` の既存のフォルダーを使用 |
+| `{name}` doesn't have this project yet. Pick how to get it there — this happens once. | `{name}` にはまだこのプロジェクトがありません。取得方法を選んでください（この操作は1回だけです）。 |
+| `{name}` doesn't have this project yet. Point at the project folder on `{name}` — this happens once. | `{name}` にはまだこのプロジェクトがありません。`{name}` のプロジェクトフォルダーを指定してください（この操作は1回だけです）。 |
+| Show threads under `{name}` | 「`{name}`」のスレッドを表示 |
+| Hide threads under `{name}` | 「`{name}`」のスレッドを非表示 |
+| Needs update · daemon protocol `{n}` · server protocol 297 | アップデートが必要 · デーモンのプロトコル `{n}` · サーバーのプロトコル 297 |
+| `{name}` has no model to use yet | `{name}` にはまだ使用できるモデルがありません |
+| `{name}` input control crashed. | `{name}` の入力コントロールがクラッシュしました。 |
+| `{name}` needs its plugin's control | `{name}` にはプラグインのコントロールが必要です |
+| `{name}` needs its plugin's control. | `{name}` にはプラグインのコントロールが必要です。 |
+| Choose at least `{n}` options. | `{n}`個以上のオプションを選んでください。 |
+| Choose at most `{n}` options. | オプションは`{n}`個までにしてください。 |
+| Enter at least `{n}` characters. | `{n}`文字以上入力してください。 |
+| Enter at most `{n}` characters. | `{n}`文字以内で入力してください。 |
+| Enter a value of at least `{n}`. | `{n}`以上の値を入力してください。 |
+| Enter a value of at most `{n}`. | `{n}`以下の値を入力してください。 |
+| Source: `{n}` selected | ソース：`{n}`件選択 |
+| `{n}` updates available | `{n}`件のアップデートがあります |
+| Enter a value of at least -`{n}`. | -`{n}`以上の値を入力してください。 |
+| Enter a value of at most -`{n}`. | -`{n}`以下の値を入力してください。 |
 
 ## Hints with the name their place shows
 

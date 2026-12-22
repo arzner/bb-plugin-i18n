@@ -44,6 +44,8 @@
 | 1 project | 1 Projekt |  | `src/bb-0.50-05.json` |
 | 1 second | 1 Sekunde | index (text) | `src/bb-0.50-01.json` |
 | 1 thread | 1 Thread | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.50-04.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | 1 Thread läuft. Das Update startet bb neu und unterbricht ihn. |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | 1 Thread läuft. Das Update startet bb neu, danach läuft er weiter. |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 1 nicht archivierter Thread auf diesem Rechner: | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | 1 update available | 1 Update verfügbar | SidebarUpdatesBadge (text) | `src/bb-0.50-01.json` |
 | 1 week | 1 Woche | plugin storage-retention (text) | `src/bb-0.50-32.json` |
@@ -560,6 +562,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb liest Plugin-Kataloge aus diesen Marktplätzen. Beim Hinzufügen wird der Katalog geprüft und zwischengespeichert; Plugin-Code wird dabei nie installiert, aktualisiert oder ausgeführt. | SettingsView (text) | `src/bb-0.50-19.json` |
 | bb reads this worktree's changes once it is available. | bb liest die Änderungen dieses Worktrees, sobald er verfügbar ist. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb reads this worktree's changes once the machine is resumed. | bb liest die Änderungen dieses Worktrees, sobald der Rechner fortgesetzt wird. | plugin git (text) | `src/bb-0.52-04.json` |
+| BB request timed out after 1 second. | Zeitüberschreitung der bb-Anfrage nach 1 Sekunde. |  | `src/bb-0.52-templates.json` |
 | bb runs on your own machines. Your prompts, your code, and your files go to the bb server that you run, and from there to the AI provider that you choose. They do not come to us. | bb läuft auf deinen eigenen Rechnern. Deine Prompts, dein Code und deine Dateien gehen an den bb-Server, den du betreibst, und von dort an den KI-Anbieter deiner Wahl. Zu uns gelangen sie nicht. |  | `src/bb-0.50-06.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb hat die Kopplung gespeichert, aber getbb.app hat dein Konto noch nicht zurückgegeben. bb versucht es weiter. | plugin bb-account (profile\_unavailable) | `src/bb-0.50-28.json` |
 | bb sidebar grouped by machine, with threads running on two computers | bb-Seitenleiste nach Rechner gruppiert, mit Threads auf zwei Computern |  | `src/bb-0.50-06.json` |
@@ -1009,8 +1012,5 @@
 | Codex provider plugin details | Details zum Plugin Codex provider |  | `src/bb-0.50-07.json` |
 | Codex provider routing changed; conversation history was preserved. | Routing des Codex-Anbieters geändert; der Verlauf der Unterhaltung bleibt erhalten. | plugin provider-codex (reason) | `src/bb-0.51.json` |
 | Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol. |  | `src/bb-0.50-07.json` |
-| Codex threads route through these ChatGPT accounts. | Codex-Threads laufen über diese ChatGPT-Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
-| Codex token exchange returned an invalid response. Start again. | Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Codex update available | Codex-Update verfügbar |  | `src/bb-0.50-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

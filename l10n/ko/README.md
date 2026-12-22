@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4914 |
+| translated | 4934 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 541 |
+| templates | 595 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not save — unsaved changes |
-| [2](strings-02.md) | Could not scan this machine. | Inspect or control the computers bb runs… |
-| [3](strings-03.md) | Inspect storage and manage thread retent… | Personal workspace |
-| [4](strings-04.md) | Personalize how bb looks and feels. | Soothing pastel — Latte light, Mocha dar… |
-| [5](strings-05.md) | Sort | ⚡ agent |
+| [1](strings-01.md) | % left | Could not refresh: |
+| [2](strings-02.md) | Could not resume the machine. | Inline visualizations |
+| [3](strings-03.md) | Inline visualizations of HTML files carr… | Permission granted |
+| [4](strings-04.md) | Permission granted for this session | Skill name |
+| [5](strings-05.md) | Skill not found. | ⚡ agent |
 
 ## Templates
 
@@ -629,6 +629,60 @@ of the same label. ko has no plural forms: a translation is a single line.
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 서버가 `{name}`에서 `{name2}` 머신으로 이전되었습니다. 이전 서버 데이터는 `{name}`에 남아 있으며, bb가 그 데이터로 서버를 시작하지 않도록 잠겨 있습니다. 백업으로 보관하거나 새 서버가 작동하면 삭제하세요. 삭제하려면 `{name}` 머신이 온라인이어야 합니다. |
 | Plugin for `{name}` code blocks | `{name}` 코드 블록 플러그인 |
 | Plugin for .`{name}` files | .`{name}` 파일 플러그인 |
+| Address and search bar (`{name}`) | 주소 및 검색 표시줄(`{name}`) |
+| Find in page (`{name}`) | 페이지에서 찾기(`{name}`) |
+| The browser could not reach `{name}`. Start the server, then reload. | 브라우저가 `{name}`에 연결하지 못했습니다. 서버를 시작한 다음 다시 불러오세요. |
+| Toggle sidebar (`{name}`) | 사이드바 전환(`{name}`) |
+| BB request timed out after `{n}` seconds. | bb 요청이 `{n}`초 후 시간 초과되었습니다. |
+| BB request timed out after `{n}` ms. | bb 요청이 `{n}`ms 후 시간 초과되었습니다. |
+| Blocked by the "`{name}`" plugin: {message} | “`{name}`” 플러그인이 차단함: {message} |
+| {message} Disable that plugin to continue. | {message} 계속하려면 해당 플러그인을 사용 중지하세요. |
+| Deleted `{n}` unused cached plugin version.<br>Deleted `{n}` unused cached plugin versions. | 사용하지 않는 캐시된 플러그인 버전 `{n}`개를 삭제했습니다. |
+| Freed `{n}` B | `{n}`B 확보됨 |
+| Freed `{n}` KB | `{n}`KB 확보됨 |
+| Freed `{n}` MB | `{n}`MB 확보됨 |
+| Freed `{n}` GB | `{n}`GB 확보됨 |
+| Failed to open target: HTTP `{n}` | 앱을 열 수 없습니다: HTTP `{n}` |
+| Request failed with status `{n}` | 요청 실패(상태 `{n}`) |
+| The clipboard image request failed with `{n}` | 클립보드 이미지 요청이 `{n}` 오류로 실패했습니다 |
+| Name must be `{n}` characters or fewer. | 이름은 `{n}`자 이하여야 합니다. |
+| `{name}` (`{n}`MB) is too large to upload over this connection | `{name}`(`{n}`MB)은(는) 너무 커서 이 연결로 업로드할 수 없습니다 |
+| `{name}` is `{n}`MB, over the `{n2}`MB attachment limit | `{name}`은(는) `{n}`MB로, 첨부 파일 한도 `{n2}`MB를 초과합니다 |
+| Applies to `{n}` thread with a parent<br>Applies to `{n}` threads with a parent | 상위 스레드가 있는 스레드 `{n}`개에 적용 |
+| Updates once no thread has run for `{n}` minute<br>Updates once no thread has run for `{n}` minutes | `{n}`분 동안 실행된 스레드가 없으면 업데이트 |
+| Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | `{n}`분 동안 실행된 스레드가 없으면 업데이트(`{n2}`개 실행 중) |
+| `{n}` threads are running. Updating restarts bb and interrupts them. | 스레드 `{n}`개가 실행 중입니다. 업데이트하면 bb가 다시 시작되고 스레드가 중단됩니다. |
+| `{n}` threads are running. Updating restarts bb, and they resume after the update. | 스레드 `{n}`개가 실행 중입니다. 업데이트하면 bb가 다시 시작되고, 업데이트 후 스레드가 재개됩니다. |
+| `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}`(`{name2}`)이(가) 작동을 멈춰 bb가 대신 “{label}” 헤더를 표시했습니다. |
+| `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}`(`{name2}`)이(가) 작동을 멈춰 bb가 대신 “{label}”을(를) 표시했습니다. |
+| The `{name}` plugin's thread list stopped working. | `{name}` 플러그인의 스레드 목록이 작동을 멈췄습니다. |
+| The `{name}` plugin's thread list stopped working; showing {label} until you reload it. | `{name}` 플러그인의 스레드 목록이 작동을 멈췄습니다. 다시 불러올 때까지 “{label}”을(를) 표시합니다. |
+| The `{name}` plugin's composer stopped working. | `{name}` 플러그인의 입력창이 작동을 멈췄습니다. |
+| The `{name}` plugin's composer stopped working; showing {label} until you reload it. | `{name}` 플러그인의 입력창이 작동을 멈췄습니다. 다시 불러올 때까지 “{label}”을(를) 표시합니다. |
+| Command exited with code `{n}` | 명령이 코드 `{n}`(으)로 종료되었습니다 |
+| Command exited after signal `{name}` | 명령이 신호 `{name}`(으)로 종료되었습니다 |
+| Couldn't set up `{name}` on `{name2}`. | `{name2}`에서 `{name}`을(를) 설정할 수 없습니다. |
+| That folder no longer exists on `{name}`. | 해당 폴더가 `{name}`에 더 이상 없습니다. |
+| Use an existing folder on `{name}` | `{name}`의 기존 폴더 사용 |
+| `{name}` doesn't have this project yet. Pick how to get it there — this happens once. | `{name}`에 아직 이 프로젝트가 없습니다. 가져올 방법을 선택하세요. 한 번만 하면 됩니다. |
+| `{name}` doesn't have this project yet. Point at the project folder on `{name}` — this happens once. | `{name}`에 아직 이 프로젝트가 없습니다. `{name}`의 프로젝트 폴더를 지정하세요. 한 번만 하면 됩니다. |
+| Show threads under `{name}` | “`{name}`” 스레드 표시 |
+| Hide threads under `{name}` | “`{name}`” 스레드 숨기기 |
+| Needs update · daemon protocol `{n}` · server protocol 297 | 업데이트 필요 · 데몬 프로토콜 `{n}` · 서버 프로토콜 297 |
+| `{name}` has no model to use yet | `{name}`에서 아직 사용할 수 있는 모델이 없습니다 |
+| `{name}` input control crashed. | `{name}` 입력 컨트롤이 충돌했습니다. |
+| `{name}` needs its plugin's control | `{name}`에는 해당 플러그인의 컨트롤이 필요합니다 |
+| `{name}` needs its plugin's control. | `{name}`에는 해당 플러그인의 컨트롤이 필요합니다. |
+| Choose at least `{n}` options. | 옵션을 `{n}`개 이상 선택하세요. |
+| Choose at most `{n}` options. | 옵션을 최대 `{n}`개까지 선택하세요. |
+| Enter at least `{n}` characters. | `{n}`자 이상 입력하세요. |
+| Enter at most `{n}` characters. | `{n}`자 이하로 입력하세요. |
+| Enter a value of at least `{n}`. | `{n}` 이상의 값을 입력하세요. |
+| Enter a value of at most `{n}`. | `{n}` 이하의 값을 입력하세요. |
+| Source: `{n}` selected | 소스: `{n}`개 선택됨 |
+| `{n}` updates available | 업데이트 `{n}`개 사용 가능 |
+| Enter a value of at least -`{n}`. | -`{n}` 이상의 값을 입력하세요. |
+| Enter a value of at most -`{n}`. | -`{n}` 이하의 값을 입력하세요. |
 
 ## Hints with the name their place shows
 

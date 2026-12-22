@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
+| Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
+| Projects unavailable | Projekte nicht verfügbar |  | `src/bb-0.50-11.json` |
+| Projects, sections, and nested threads. | Projekte, Abschnitte und verschachtelte Threads. |  | `src/bb-0.50-11.json` |
+| Prompt | *same as English* | plugin automations (text) | `src/bb-0.50-28.json` |
+| Prompt actions | Prompt-Aktionen | plugin composer (aria-label, mobileTitle) | `src/bb-0.50-28.json` |
+| Prompt cache expired | Prompt-Cache abgelaufen | thread-detail (label) | `src/bb-0.50-23.json` |
+| Prompt Library | Prompt-Bibliothek | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.50-27.json` |
+| Prompt mentions | Erwähnungen im Prompt | thread-detail (label) | `src/bb-0.50-25.json` |
+| Prompt mode | Prompt-Modus |  | `src/bb-0.50-11.json` |
+| Prompt preview | Prompt-Vorschau | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
+| Prompt required | Prompt erforderlich | plugin automations (text) | `src/bb-0.50-28.json` |
 | Prompt title | Prompt-Titel | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
 | Prompts | *same as English* | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
 | Prompts… | *same as English* | plugin prompt-library (label) | `src/bb-0.50-31.json` |
@@ -994,18 +1007,5 @@
 | Show who can use a connection, or switch it on or off for one project or thread | Zeigen, wer eine Verbindung nutzen kann, oder sie für ein Projekt oder einen Thread an- oder ausschalten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Showing cached catalog results because the latest search failed. | Zeige zwischengespeicherte Katalogergebnisse, weil die letzte Suche fehlgeschlagen ist. |  | `src/bb-0.50-13.json` |
 | Showing variables for | Variablen werden angezeigt für | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Zeigt in der Nachricht eine Plugin-Auswahl mit dem Text der Direktive, bis du ein Plugin wählst. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| Shows information above the thread composer. | Zeigt Informationen über dem Eingabefeld des Threads. | ToolsView (text) | `src/bb-0.50-26.json` |
-| Shows the directive's source text. | Zeigt den Quelltext der Direktive. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| Side chat | Nebenchat | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
-| Side chat and plugin thread chats match the main thread view: interactions, editing and forking messages, context usage, and the cards above the composer. | Nebenchat und Plugin-Thread-Chats entsprechen der Ansicht des Haupt-Threads: Interaktionen, Bearbeiten und Forken von Nachrichten, Kontextnutzung und die Karten über dem Eingabefeld. |  | `src/bb-0.50-13.json` |
-| Side chat of | Nebenchat von |  | `src/bb-0.50-13.json` |
-| Side chat of … | Nebenchat von … |  | `src/bb-0.50-13.json` |
-| Side chat plugin details | Details zum Plugin Side chat |  | `src/bb-0.50-13.json` |
-| Sidebar | Seitenleiste | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.50-05.json` |
-| Sidebar Collapse | *same as English* |  | `src/bb-0.50-13.json` |
-| Sidebar Collapse settings | Einstellungen von Sidebar Collapse |  | `src/bb-0.50-13.json` |
-| Sidebar display options | Anzeigeoptionen der Seitenleiste |  | `src/bb-0.50-13.json` |
-| Sidebar footer | Fußzeile der Seitenleiste | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
