@@ -30,11 +30,11 @@ const escape = (value: string) =>
 /** Plain labels `locale`'s dictionary translates, without context entries. */
 function plainLabels(locale: DictionaryLocale): string[] {
   const context = contextFor(locale);
+  // Built once: a copy of the whole dictionary per key took up to 50 s of the file's collection (#372).
+  const dictionary = dictionaryFor(locale);
+  const templates = patternsFor(locale);
   return Object.keys(DICTIONARIES[locale]).filter(
-    (key) =>
-      /^[A-Z][a-z]+(?: [a-z]+)?$/.test(key) &&
-      context?.has(key) !== true &&
-      translateValue(dictionaryFor(locale), key, patternsFor(locale)) !== null,
+    (key) => /^[A-Z][a-z]+(?: [a-z]+)?$/.test(key) && context?.has(key) !== true && translateValue(dictionary, key, templates) !== null,
   );
 }
 
@@ -204,7 +204,10 @@ describe.each(REGISTRY)("plugin names in %s", (locale) => {
   });
 
   it("reads a few hundred texts around the name, and keeps a description found within them", () => {
-    const filler = "<i>x</i>".repeat(600);
+    // translate="no": the translator passes over the filler whole, the
+    // plugin's names count its texts (#372: 600 texts it translates took
+    // up to 4.7 s on a busy host).
+    const filler = `<div translate="no">${"<i>x</i>".repeat(600)}</div>`;
     start(`<div><span id="name">${escape(name)}</span><div><p>${escape(DESCRIPTION)}</p>${filler}</div></div>`);
     expect(text("name")).toBe(name);
     translator!.stop();

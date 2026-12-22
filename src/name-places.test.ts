@@ -584,7 +584,8 @@ describe.each(REGISTRY)("name hints outside the sidebar in %s (#187)", (locale) 
   });
 
   it("reads only the row bb changed among many project rows", async () => {
-    const instance = start(Array.from({ length: 40 }, (_, index) => projectRow(`project ${index}`, `proj_${index}`)).join(""));
+    // Ten rows: 40 took up to 2.2 s on a busy host (#372).
+    const instance = start(Array.from({ length: 10 }, (_, index) => projectRow(`project ${index}`, `proj_${index}`)).join(""));
     const counter = document.querySelector("#proj_7-open span")!.parentElement!.nextElementSibling!.querySelector("span")!;
     const spy = vi.spyOn(Element.prototype, "querySelectorAll");
     counter.textContent = "2 machines";

@@ -293,22 +293,20 @@ describe.each(REGISTRY)("the Account Pooler's machine tokens and the badge \"Act
       }
     });
 
-    it("reads every number of each form, plural forms included", () => {
-      const rows = NUMBERS.map((time, index) => [`m${index}`, `issued ${time}`, `used ${time}`] as const);
-      show(tokensList(rows));
-      NUMBERS.forEach((time, index) => {
-        const issued = byId(`issued-${index}`).textContent!;
-        const used = byId(`used-${index}`).textContent!;
-        const number = time.match(/\d+/)![0];
-        for (const [shown, verb] of [
-          [issued, "issued"],
-          [used, "used"],
-        ] as const) {
-          expect(shown, `${verb} ${time}`).not.toContain(verb === "used" ? "used " : verb);
-          expect(shown, `${verb} ${time}`).toContain(number);
-          expect(shown, `${verb} ${time}`).toContain(usual(time));
-        }
-      });
+    // A case per number (#372: all on one page took up to 1.6 s on a busy host).
+    it.each(NUMBERS)("reads every number of each form, plural forms included: %s", (time) => {
+      show(tokensList([["m0", `issued ${time}`, `used ${time}`]]));
+      const issued = byId("issued-0").textContent!;
+      const used = byId("used-0").textContent!;
+      const number = time.match(/\d+/)![0];
+      for (const [shown, verb] of [
+        [issued, "issued"],
+        [used, "used"],
+      ] as const) {
+        expect(shown, `${verb} ${time}`).not.toContain(verb === "used" ? "used " : verb);
+        expect(shown, `${verb} ${time}`).toContain(number);
+        expect(shown, `${verb} ${time}`).toContain(usual(time));
+      }
     });
 
     it("lists several machines, each with its own meta", () => {
