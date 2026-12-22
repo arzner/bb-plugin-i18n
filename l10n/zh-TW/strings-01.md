@@ -674,8 +674,11 @@
 | Choose local Git repos used in the last 30 days. | 選擇過去 30 天內使用過的本機 Git 存放庫。 | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Choose one of the offered options. | 選擇提供的選項之一。 | plugin-frontend (text) | `src/bb-0.51-01.json` |
 | Choose plugin | 選擇外掛 | thread-detail (text) | `src/bb-0.51-01.json` |
+| Choose priority… | 選擇優先順序… |  | `src/bb-0.52-templates.json` |
+| Choose project… | 選擇專案… |  | `src/bb-0.52-templates.json` |
 | Choose pull request merge method | 選擇 Pull Request 合併方式 | plugin github-pr-status (aria-label) | `src/bb-0.51-08.json` |
 | Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | 為對話標題、提交訊息和語音輸入選擇服務。「自動」優先使用 bb cloud，其次是其他可用服務。你選擇的服務會保持選取。 | ProjectsSettingsSection (ai-services) | `src/bb-0.51-01.json` |
+| Choose status… | 選擇狀態… |  | `src/bb-0.52-templates.json` |
 | Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | 選擇要安裝到的機器。每台機器都會在 \~/.agents/skills 和 \~/.claude/skills 中獲得這些技能，並取代已有的副本。 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Choose visible answer 1 when bb asks a question. | bb 提問時選擇第 1 個可見答案。 |  | `src/bb-0.51-12.json` |
 | Choose visible answer 2 when bb asks a question. | bb 提問時選擇第 2 個可見答案。 |  | `src/bb-0.51-12.json` |
@@ -1010,8 +1013,5 @@
 | Could not load phone pairing: | 無法載入手機配對： | plugin connect (text) | `src/bb-0.52-04.json` |
 | Could not load plugin settings. | 無法載入外掛設定。 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not load the project's execution defaults. | 無法載入專案的執行預設值。 | root-compose (message) | `src/bb-0.51-02.json` |
-| Could not load vaults: | 無法載入保存庫： | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not load worktrees. Select Existing worktree to retry. | 無法載入工作樹。選擇「現有工作樹」以重試。 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Could not load. | 無法載入。 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

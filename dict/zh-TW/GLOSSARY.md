@@ -1116,3 +1116,13 @@ otherwise (#102).
 | uncommitted change, commit on no branch | 未提交的變更、不在任何分支上的提交 |
 | storage action | 儲存操作 |
 | a retention policy's option "After 1 week" | 1 週後 (a row) |
+
+## Docs, Tasks, Git, GitHub, GitHub PR Status (#273, tier 2, part 2)
+
+| English | zh-TW |
+|---|---|
+| a task's key in a sentence ("Open QA-4 in Tasks") | as bb writes it: 在「任務」中開啟 QA-4 |
+| bb's fallback "default" (a preset's branch or machine) | 預設：工作樹 · main · 預設 |
+| the checks' counts ("3 passed, 1 failed, 2 pending") | 3 個通過，1 個失敗，2 個待定 |
+| the Git plugin's tally ("3 files, +10 -2") | 3 個檔案，+10 -2 |
+| paused (worktrees on a paused machine) | 已暫停：· 1 個已暫停 |

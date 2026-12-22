@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Progressive Skill plugin details | Details zum Plugin Progressive Skill |  | `src/bb-0.50-11.json` |
+| Progressive Skill settings | Einstellungen von Progressive Skill |  | `src/bb-0.50-11.json` |
+| Project | Projekt | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.50-04.json` |
+| Project (Off) | Projekt (Aus) |  | `core.json` |
+| Project checkout | Projekt-Checkout | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
+| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Projekt-Checkouts bleiben auf seiner Festplatte, aber seine Umgebungen werden zu schreibgeschütztem Verlauf, und er kann keine neue Arbeit ausführen, bis er erneut gekoppelt wird. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| Project commands | Projektbefehle | plugin-frontend (project-command) | `src/bb-0.50-17.json` |
+| Project default | Projekt-Standard | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-28.json` |
+| project default base — leave empty | Projekt-Standardbasis – leer lassen | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
+| Project deleted | Projekt gelöscht | index (title) | `src/bb-0.50-03.json` |
+| Project deletion in progress | Projekt wird gelöscht | index (title) | `src/bb-0.50-03.json` |
+| Project directory | Projektordner | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Project folder not found | Projektordner nicht gefunden |  | `src/bb-0.50-11.json` |
+| Project ID | Projekt-ID | ProjectDetailSettingsView (label) | `src/bb-0.50-18.json` |
+| Project id, as \`bb project list\` prints it | Projekt-ID, wie \`bb project list\` sie ausgibt | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| Project ids whose rows are collapsed. | IDs der Projekte, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Project information | Projektinformationen | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
 | Project name | Projektname | plugin thread-list (label) | `src/bb-0.50-35.json` |
 | Project name cannot be empty. | Der Projektname darf nicht leer sein. |  | `src/bb-0.52-templates.json` |
@@ -895,6 +911,11 @@
 | Set how many warm worktrees a project keeps | Festlegen, wie viele vorbereitete Worktrees ein Projekt bereithält | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 | Set priority | Priorität festlegen | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.50-27.json` |
 | Set priority to… | Priorität festlegen auf… | plugin tasks (label) | `src/bb-0.50-34.json` |
+| Set priority, currently High | Priorität festlegen, aktuell Hoch |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | Priorität festlegen, aktuell Niedrig |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | Priorität festlegen, aktuell Mittel |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | Priorität festlegen, aktuell Keine Priorität |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | Priorität festlegen, aktuell Dringend |  | `src/bb-0.52-templates.json` |
 | Set priority… | Priorität festlegen… | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | Die Anzahl nur für den Checkout eines Rechners festlegen, mit der ID aus \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | Lege den Standard-Agent und seine Reihenfolge in den Anbieterauswahlen fest. Jeden Anbieter konfigurierst du auf seiner Plugin-Seite unter Plugins. |  | `src/bb-0.50-13.json` |
@@ -986,26 +1007,5 @@
 | Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Zeigt HTML-Visualisierungen direkt in Nachrichten des Assistenten – als umzäunter Block in der Antwort oder aus einer Datei im Arbeitsbereich oder Thread-Speicher – sowie Markdown-Dokumente aus einer Datei. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.50-27.json` |
 | Show images in remote inline visualizations | Bilder in entfernten eingebetteten Visualisierungen anzeigen | SettingsView (label) | `src/bb-0.52-01.json` |
 | Show in files | In Dateien anzeigen | plugin monaco-editor (label) | `src/bb-0.50-31.json` |
-| Show in sidebar | In der Seitenleiste anzeigen |  | `src/bb-0.50-13.json` |
-| Show keyboard hints when holding CMD / Control | Tastaturhinweise beim Halten von CMD / Control anzeigen | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
-| Show less | Weniger anzeigen | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.50-16.json` |
-| Show machines | Rechner anzeigen | SettingsView (text) | `src/bb-0.50-21.json` |
-| Show Mermaid source | Mermaid-Quelltext anzeigen | thread-detail (aria-label) | `src/bb-0.50-23.json` |
-| Show messages from before a context clear | Nachrichten von vor dem Leeren des Kontexts anzeigen | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
-| Show more | Mehr anzeigen | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.50-24.json` |
-| Show more archived threads | Weitere archivierte Threads anzeigen | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50-24.json` |
-| Show more threads | Weitere Threads anzeigen | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50-24.json` |
-| Show N more | N weitere anzeigen |  | `src/bb-0.50-13.json` |
-| Show or hide keyboard | Tastatur ein- oder ausblenden | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
-| Show or hide the app sidebar. | Die Seitenleiste der App ein- oder ausblenden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Show or hide the secondary panel. | Den Seitenbereich ein- oder ausblenden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Show or replace the Keep Awake host selection | Hostauswahl von „Wach halten“ anzeigen oder ersetzen | plugin keep-awake (summary) | `src/plugin-names.json` |
-| Show pairing code | Kopplungscode anzeigen | plugin connect (text) | `src/bb-0.50-29.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | Plugin-Metadaten wie den Status des Pull Requests in jeder Thread-Zeile anzeigen. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Show project groups that have no visible threads when organized by project. | Projektgruppen ohne sichtbare Threads anzeigen, wenn nach Projekt geordnet wird. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Show projects that keep warm worktrees | Projekte mit vorbereiteten Worktrees anzeigen | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
-| Show provider CLI updates in the sidebar | Anbieter-CLI-Updates in der Seitenleiste zeigen | SettingsView (text) | `src/bb-0.51.json` |
-| Show provider environment resolution and unhandled provider events for troubleshooting. | Die Umgebungsauflösung des Anbieters und unbehandelte Anbieter-Ereignisse zur Fehlersuche anzeigen. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Show pull request above the composer | Pull Request über dem Eingabefeld anzeigen | plugin github-pr-status (label) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

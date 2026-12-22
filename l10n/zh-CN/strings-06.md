@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar plugin crashed | 侧边栏插件崩溃 |  | `src/bb-0.51-04.json` |
+| Sidebar split sizes must be normalized | 侧边栏分屏尺寸必须已归一化 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
+| Sidebar tab group keys must match their IDs | 侧边栏标签页分组的键必须与其 ID 一致 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
+| Sidebar tab groups must map one-to-one to panes | 侧边栏标签页分组必须与窗格一一对应 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
+| Sidebar thread list | 侧边栏对话列表 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-11.json` |
+| Sign in | 登录 | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-07.json` |
+| Sign in again | 重新登录 | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
+| Sign in again from the app | 请在应用中重新登录 | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in again… | 重新登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
+| Sign in another device | 登录另一台设备 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sign in at claude.ai, then paste the code from the final page. | 在 claude.ai 登录，然后粘贴最后一页上的代码。 | plugin account-pool (text) | `src/bb-0.51-04.json` |
+| Sign in other browsers, phones and computers to this bb. | 在此 bb 上登录其他浏览器、手机和电脑。 | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
+| Sign in to | 登录到 | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-07.json` |
+| Sign in to bb Connect again… | 重新登录 bb Connect… | index (unauthorized) | `src/bb-0.51-06.json` |
+| Sign in to bb Connect… | 登录 bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
+| Sign in to Claude | 登录 Claude | plugin account-pool (text) | `src/bb-0.51-04.json` |
+| Sign in to Codex | 登录 Codex | plugin account-pool (text) | `src/bb-0.51-04.json` |
+| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | 登录以将此 bb 关联到你的 getbb.app 账号。远程访问以及生成标题和提交信息等托管服务都会使用它。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
+| Sign in to Tailscale | 登录 Tailscale | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Sign in to Tailscale on the machine running this bb server. | 在运行此 bb 服务器的机器上登录 Tailscale。 | plugin tailscale (body) | `src/bb-0.51-11.json` |
+| Sign in to this bb | 登录此 bb | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in to your bb account | 登录你的 bb 账号 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | Sign in to your bb account to use bb connect | 登录你的 bb 账号以使用 bb connect |  | `src/bb-0.51-04.json` |
 | Sign in with browser (recommended) | 使用浏览器登录（推荐） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -987,26 +1008,5 @@
 | Variable name already exists. | 变量名已存在。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Vault | 保管库 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Vault host | 保管库主机 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
-| Verifying the debounce once more. | 再次验证防抖。 |  | `src/bb-0.51-05.json` |
-| Version | 版本 | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-13.json` |
-| Video | 视频 | ToolsView, thread-detail (label, text) | `src/bb-0.51-14.json` |
-| Video editor | 视频编辑器 | thread-detail (title) | `src/bb-0.51-14.json` |
-| View all | 查看全部 | ToolsView (text) | `src/bb-0.51-14.json` |
-| View details | 查看详情 | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-13.json` |
-| View details for grilling | 查看 grilling 的详情 |  | `src/bb-0.51-05.json` |
-| View details for handoff | 查看 handoff 的详情 |  | `src/bb-0.51-05.json` |
-| View details for implement | 查看 implement 的详情 |  | `src/bb-0.51-05.json` |
-| View details for prototype | 查看 prototype 的详情 |  | `src/bb-0.51-05.json` |
-| View details for research | 查看 research 的详情 |  | `src/bb-0.51-05.json` |
-| View details for tdd | 查看 tdd 的详情 |  | `src/bb-0.51-05.json` |
-| View details for teach | 查看 teach 的详情 |  | `src/bb-0.51-05.json` |
-| View details for triage | 查看 triage 的详情 |  | `src/bb-0.51-05.json` |
-| View details for wayfinder | 查看 wayfinder 的详情 |  | `src/bb-0.51-05.json` |
-| View details for wizard | 查看 wizard 的详情 |  | `src/bb-0.51-05.json` |
-| View installed plugin | 查看已安装的插件 | ToolsView (label) | `src/bb-0.51-14.json` |
-| View listing | 查看条目 | ToolsView (label) | `src/bb-0.51-14.json` |
-| View log | 查看日志 | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-13.json` |
-| View on GitHub | 在 GitHub 上查看 | SettingsView (openLabel) | `src/bb-0.51-13.json` |
-| view on GitHub ↗ | 在 GitHub 上查看 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

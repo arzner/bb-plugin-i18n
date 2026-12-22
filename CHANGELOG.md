@@ -3,6 +3,39 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.100 (bb 0.52.0)
+
+- Templates in all nine languages for the labels that the Docs, Tasks,
+  Git, GitHub, GitHub PR Status and composer apps of bb 0.52.0 build
+  around a name, a key or a count (#273, tier 2, part 2): the Tasks
+  plugin's confirmations ("Delete folder “Roadmap”?", "Delete label
+  “bug”?", removing an attachment, detaching a thread), its counts ("3
+  agents working", "2 labels", "12 open tasks"), a preset's environment
+  ("Worktree · main · default"), a task's pull request chip, an
+  attachment over the limit, a comment whose attachments failed, a
+  label's and a folder's deletion details, "Open QA-4 in Tasks" and
+  "Sub-task of QA-4…" (a task's key only); the Docs plugin's error
+  toasts ("Could not delete <path>: <error>"); the Git plugin's tallies
+  ("All changes: 3 files, +10 -2", "Changes · 2 worktrees", the changed
+  files' summary with a paused machine, "12 more files not shown"),
+  "Couldn't refresh: …", "No local changes relative to <branch>." and
+  the SVG diff toggle; the GitHub plugin's empty lists, its GitHub CLI
+  notices and an issue's state menu; GitHub PR Status's check counts ("·
+  3 passed, 1 failed"), "2 failing", "1 running" and "3 pull requests, 1
+  failing"; the composer's "2 attachments, 1 uploading".
+- Rows for the labels bb splits into text nodes: the Docs "New folder"
+  dialog ("Create it inside <folder>.") and GitHub PR Status's count of a
+  thread's pull requests ("3 PRs · 1 failing").
+- Exact entries for the values bb puts in the slots: a task's status and
+  priority menus ("Set priority, currently High"), the board's "New
+  <status> task", the pickers' "Choose status…", the GitHub plugin's
+  empty lists ("No issues match this filter.").
+- templates-excluded.json: the 90 tier 2 shapes of these apps leave "Not
+  looked at yet" (433 remain): 32 with a template, 58 in groups
+  with their reason, two new ones (labels that read the same in every
+  language; GitHub PR Status's comma-joined labels, #404). Labels around a
+  free name in a few common words stay English (#375).
+
 ## 0.12.99 (bb 0.52.0)
 
 - Templates in all nine languages for the labels of the Storage &

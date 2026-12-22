@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar pagination | Paginação da barra lateral | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sidebar pane IDs must be unique | Os IDs dos painéis da barra lateral devem ser únicos | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
+| Sidebar split sizes must be normalized | Os tamanhos das divisões da barra lateral devem ser normalizados | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
+| Sidebar tab group keys must match their IDs | As chaves dos grupos de abas da barra lateral devem corresponder aos IDs | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
+| Sidebar tab groups must map one-to-one to panes | Os grupos de abas da barra lateral devem corresponder um a um aos painéis | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
+| Sidebar thread list | Lista de conversas da barra lateral | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Sign in | Entrar | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
+| Sign in again | Entrar de novo | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Sign in again from the app | Entre de novo pelo app | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in again… | Entrar de novo… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign in another device | Conectar outro dispositivo | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sign in at claude.ai, then paste the code from the final page. | Entre no claude.ai e depois cole o código da página final. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign in other browsers, phones and computers to this bb. | Conecte outros navegadores, celulares e computadores a este bb. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
+| Sign in to | Entrar em | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-06.json` |
+| Sign in to bb Connect again… | Entrar no bb Connect de novo… | index (unauthorized) | `src/bb-0.51-06.json` |
+| Sign in to bb Connect… | Entrar no bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
+| Sign in to Claude | Entrar no Claude | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign in to Codex | Entrar no Codex | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Entre para vincular este bb à sua conta getbb.app. O acesso remoto e os serviços hospedados, como a geração de títulos e mensagens de commit, a usam. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign in to Tailscale | Entrar no Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Sign in to Tailscale on the machine running this bb server. | Entre no Tailscale na máquina que roda este servidor bb. | plugin tailscale (body) | `src/bb-0.51-10.json` |
+| Sign in to this bb | Entrar neste bb | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in to your bb account | Entrar na sua conta bb | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
 | Sign in to your bb account to use bb connect | Entre na sua conta bb para usar o bb connect |  | `src/bb-0.51-12.json` |
 | Sign in with browser (recommended) | Entrar pelo navegador (recomendado) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -972,6 +994,7 @@
 | Worktree removal started. | Remoção do worktree iniciada. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Worktree removed | Worktree removido | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
 | Worktree settings | Ajustes de worktree | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | Worktree · padrão · padrão |  | `src/bb-0.52-templates.json` |
 | Worktrees | *same as English* | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | Worktrees por projeto | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Worktrees created outside BB | Worktrees criados fora do BB | plugin storage-retention (title) | `src/bb-0.51-10.json` |
@@ -985,28 +1008,5 @@
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Grava o escopo em um diretório local com um manifesto .bb-docs-state.json. Edite os arquivos com ferramentas comuns e depois execute bb docs status e bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
 | Writing file | Gravando arquivo | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Writing files | Gravando arquivos | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
-| Writing plan | Escrevendo plano | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Writing visualization… | Escrevendo visualização… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
-| Written when you use the Commit action. | Gravado quando você usa a ação Commit. | SettingsView (hint) | `src/bb-0.51-07.json` |
-| Wrote file | Arquivo gravado | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Wrote files | Arquivos gravados | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
-| Wrote plan | Plano escrito | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| xAI (Grok/X subscription) | xAI (assinatura do Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| XHigh | Muito alto | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
-| Yellow | Amarelo | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
-| Yes | Sim | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
-| Yesterday | Ontem | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| You | Você | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-10.json` |
-| You can close this window. | Você pode fechar esta janela. | index (message) | `src/bb-0.51-07.json` |
-| You do not have permission to rename this item. | Você não tem permissão para renomear este item. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
-| Your bb will be reachable again at: | Seu bb voltará a ficar acessível em: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Seu navegador bloqueou o acesso ao bb neste dispositivo. Permita o acesso à rede local para este site nos ajustes do navegador e recarregue o bb. | SettingsView (text) | `src/bb-0.51-07.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | Seu navegador bloqueou a cópia. O código está selecionado; copie-o manualmente. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Your browser blocked copying. The URL is selected; copy it manually. | Seu navegador bloqueou a cópia. A URL está selecionada; copie-a manualmente. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Sua sessão do Codex expirou. Execute \`codex login\` na máquina principal para entrar | plugin provider-codex (message) | `src/bb-0.52-02.json` |
-| Your devices must be able to reach this address; localhost won’t work. | Seus dispositivos precisam alcançar este endereço; localhost não funciona. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Your enabled plugins are running again. | Seus plugins ativados estão rodando de novo. | index (description) | `src/bb-0.51-07.json` |
-| Your message edit is in the composer | A edição da sua mensagem está na caixa de mensagem | thread-detail (text) | `src/bb-0.51-07.json` |
-| Your messages | Suas mensagens | ThreadOutline (label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

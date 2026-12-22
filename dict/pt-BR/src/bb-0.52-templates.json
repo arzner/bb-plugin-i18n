@@ -334,5 +334,97 @@
   {
     "en": "not scanned",
     "pt-BR": "não varrido"
+  },
+  {
+    "en": "Choose project…",
+    "pt-BR": "Escolha um projeto…"
+  },
+  {
+    "en": "Choose status…",
+    "pt-BR": "Escolha um status…"
+  },
+  {
+    "en": "Choose priority…",
+    "pt-BR": "Escolha uma prioridade…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "pt-BR": "Nenhuma issue nos repositórios acompanhados."
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "pt-BR": "Nenhum pull request nos repositórios acompanhados."
+  },
+  {
+    "en": "No issues match this filter.",
+    "pt-BR": "Nenhuma issue corresponde a este filtro."
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "pt-BR": "Nenhum pull request corresponde a este filtro."
+  },
+  {
+    "en": "No open pull requests in the tracked repos.",
+    "pt-BR": "Nenhum pull request aberto nos repositórios acompanhados."
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "pt-BR": "Nenhum pull request aberto nos repositórios deste projeto."
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "pt-BR": "O GitHub CLI não conseguiu acessar o GitHub. Verifique a rede ou o chaveiro; o plugin tenta de novo sozinho. ()"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "pt-BR": "O GitHub CLI não está disponível ou não está autenticado. Instale-o em cli.github.com, execute `gh auth login` e recarregue o plugin. ()"
+  },
+  {
+    "en": "Worktree · default · default",
+    "pt-BR": "Worktree · padrão · padrão"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "pt-BR": "Definir prioridade, atual: Urgente"
+  },
+  {
+    "en": "Set priority, currently High",
+    "pt-BR": "Definir prioridade, atual: Alta"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "pt-BR": "Definir prioridade, atual: Média"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "pt-BR": "Definir prioridade, atual: Baixa"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "pt-BR": "Definir prioridade, atual: Sem prioridade"
+  },
+  {
+    "en": "New Backlog task",
+    "pt-BR": "Nova tarefa: Backlog"
+  },
+  {
+    "en": "New Todo task",
+    "pt-BR": "Nova tarefa: A fazer"
+  },
+  {
+    "en": "New In Progress task",
+    "pt-BR": "Nova tarefa: Em andamento"
+  },
+  {
+    "en": "New In Review task",
+    "pt-BR": "Nova tarefa: Em revisão"
+  },
+  {
+    "en": "New Done task",
+    "pt-BR": "Nova tarefa: Concluído"
+  },
+  {
+    "en": "New Canceled task",
+    "pt-BR": "Nova tarefa: Cancelada"
   }
 ]

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine creation cancelled | Создание машины отменено | index (text) | `src/bb-0.50.json` |
+| Machine environment variable names must be unique | Имена переменных окружения машины должны быть уникальными | index (message) | `src/bb-0.50.json` |
+| Machine ids whose rows are collapsed. | Свёрнутые строки машин (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Machine information | Информация о машине | MachineSettingsView (title) | `src/batch3.json` |
+| Machine is no longer paired. | Машина больше не сопряжена. | MachineSettingsView (text) | `src/batch3.json` |
 | Machine is paused | Машина приостановлена |  | `src/bb-0.52-templates.json` |
 | Machine is pausing… | Машина приостанавливается… |  | `src/bb-0.52-templates.json` |
 | Machine is resuming… | Машина возобновляет работу… |  | `src/bb-0.52-templates.json` |
@@ -284,20 +289,25 @@
 | New annotation | Новая аннотация | plugin agent-annotations (text) | `src/bb-0.50-plugins.json` |
 | New automation | Новая автоматизация | plugin automations (label) | `core.json` |
 | New automation options | Параметры новой автоматизации |  | `core.json` |
+| New Backlog task | Новая задача: Бэклог |  | `src/bb-0.52-templates.json` |
 | New bb skill | Новый навык bb | plugin skills (label) | `src/batch2.json` |
 | New bb skill options | Новые опции навыков bb |  | `src/wave2-06.json` |
 | New branch | Новая ветка | plugin environment-project-checkout (text) | `src/wave2-03.json` |
 | New branch from: | Новая ветка от: | plugin environment-project-checkout (text) | `src/wave2-09.json` |
 | New branch prefix | Префикс новой ветки | SettingsView, thread-detail (text, title) | `src/wave5.json` |
 | New branches are unavailable right now. | Создание новых веток сейчас недоступно. |  | `src/wave2-09.json` |
+| New Canceled task | Новая задача: Отменено |  | `src/bb-0.52-templates.json` |
 | New display name | Новое отображаемое имя | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | NEW divider before final assistant message | Разделитель NEW перед финальным ответом ассистента |  | `src/wave5.json` |
 | NEW divider before final assistant message: | Разделитель NEW перед финальным ответом ассистента: |  | `src/wave5.json` |
+| New Done task | Новая задача: Готово |  | `src/bb-0.52-templates.json` |
 | New experiments | Новые эксперименты |  | `src/wave5.json` |
 | New features, improvements, and fixes in every bb release. | Новые возможности, улучшения и исправления в каждом релизе bb. |  | `src/wave2-09.json` |
 | New folder | Новая папка | RemotePathBrowser, plugin docs (aria-label, text) | `src/batch2.json` |
 | New folder name | Имя новой папки | RemotePathBrowser, plugin tasks (aria-label, description) | `src/batch2.json` |
 | New folder… | Новая папка… | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| New In Progress task | Новая задача: В работе |  | `src/bb-0.52-templates.json` |
+| New In Review task | Новая задача: На ревью |  | `src/bb-0.52-templates.json` |
 | New issue | Новая задача | plugin github (text) | `src/bb-0.50-plugins.json` |
 | New label | Новая метка | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | New manual address | Новый адрес вручную | AddMachineDialog (aria-label) | `src/bb-0.51.json` |
@@ -332,6 +342,7 @@
 | New thread options | Опции нового треда |  | `src/wave5.json` |
 | New thread — open in split | Новый тред — открыть рядом |  | `src/batch3.json` |
 | New to this local Cloud? | Впервые в этом локальном облаке? |  | `src/wave2-09.json` |
+| New Todo task | Новая задача: К выполнению |  | `src/bb-0.52-templates.json` |
 | New window | Новое окно | app-command-metadata (text) | `src/wave2-03.json` |
 | New worktree | Новое рабочее дерево | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/batch2.json` |
 | New worktrees require a Git repository with at least one commit | Для новых рабочих деревьев нужен Git-репозиторий хотя бы с одним коммитом |  | `src/wave2-06.json` |
@@ -412,6 +423,8 @@
 | No installed plugin left unused versions behind. | Ни один установленный плагин не оставил неиспользуемых версий. | index (description) | `src/bb-0.50.json` |
 | No installed plugins track updates. | Ни один установленный плагин не отслеживает обновления. | SettingsView (text) | `src/bb-0.50.json` |
 | No issues | Проблем нет |  | `core.json` |
+| No issues in the tracked repos. | Нет задач в отслеживаемых репозиториях. |  | `src/bb-0.52-templates.json` |
+| No issues match this filter. | Нет задач, подходящих под этот фильтр. |  | `src/bb-0.52-templates.json` |
 | No key | Без ключа |  | `src/pi-gateways.json` |
 | no key | без ключа |  | `src/pi-gateways.json` |
 | No labels in repo | В репозитории нет меток | plugin github (text) | `src/bb-0.50-plugins.json` |
@@ -457,6 +470,7 @@
 | No one assigned | Никто не назначен | plugin github (text) | `src/bb-0.50-plugins.json` |
 | No online machines | Нет машин в сети | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | No open pull requests in the tracked repos. | Нет открытых пул-реквестов в отслеживаемых репозиториях. |  | `src/bb-0.50-plugins.json` |
+| No open pull requests in this project's repos. | Нет открытых пул-реквестов в репозиториях этого проекта. |  | `src/bb-0.52-templates.json` |
 | No other devices are signed in. | Других устройств с выполненным входом нет. | SettingsView (text) | `src/bb-0.52-01.json` |
 | no output — silent gate, nothing surfaced | нет вывода — тихая проверка, ничего не показано | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | No plugins match these category filters. | Нет плагинов, подходящих под эти категории. | ToolsView (message) | `src/bb-0.50.json` |
@@ -481,6 +495,8 @@
 | No providers report usage limits on this machine. | Ни один провайдер не сообщает лимиты расхода на этой машине. | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
 | No providers yet. Add one to give pi more models. | Провайдеров пока нет. Добавь одного, чтобы у pi стало больше моделей. |  | `src/pi-gateways.json` |
 | No pull request is linked to this thread yet — pick one: | К этому треду пока не привязан пул-реквест — выбери: | plugin github (text) | `src/bb-0.50-plugins.json` |
+| No pull requests in the tracked repos. | Нет пул-реквестов в отслеживаемых репозиториях. |  | `src/bb-0.52-templates.json` |
+| No pull requests match this filter. | Нет пул-реквестов, подходящих под этот фильтр. |  | `src/bb-0.52-templates.json` |
 | No renderable diff | Нет диффа для отображения |  | `src/wave2-09.json` |
 | No renderable diff for this file. | Для этого файла нет отображаемого диффа. | plugin git (text) | `src/batch3.json` |
 | No results | Нет результатов | ThreadTerminalView (text) | `src/bb-0.50.json` |
@@ -999,21 +1015,5 @@
 | Please try again | Пожалуйста, попробуй снова | index (description) | `src/wave2-01.json` |
 | Please try again. | Попробуй ещё раз. | thread-and-compose (description) | `src/wave2-06.json` |
 | Please try opening the link again. | Попробуй открыть ссылку ещё раз. | thread-detail (description) | `src/bb-0.50.json` |
-| Plugin | Плагин | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `core.json` |
-| Plugin action failed | Не удалось выполнить действие плагина | plugin-frontend (text) | `src/bb-0.50.json` |
-| Plugin API Tester | Тестер API плагинов | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `core.json` |
-| Plugin authoring skill | Навык создания плагинов | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
-| Plugin cache is already clean | Кеш плагинов уже чист | index (text) | `src/bb-0.50.json` |
-| Plugin categories | Категории плагинов | ToolsView (aria-label) | `src/bb-0.50.json` |
-| Plugin commands | Команды плагинов | SettingsView (label) | `src/wave5.json` |
-| Plugin details | Сведения о плагине | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/batch3.json` |
-| Plugin Development | Разработка плагинов | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Plugin dispatch hook failed | Сбой хука dispatch плагина | index (title) | `src/bb-0.50.json` |
-| Plugin examples | Примеры плагинов | ToolsView (tablistLabel) | `src/wave2-02.json` |
-| Plugin files are missing. | Файлы плагина отсутствуют. | ToolsView (text) | `src/bb-0.50.json` |
-| Plugin Guide is unavailable in the catalog. | Plugin Guide недоступен в каталоге. | ToolsView (text) | `src/bb-0.50.json` |
-| Plugin install cancelled | Установка плагина отменена | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
-| Plugin installation failed | Не удалось установить плагин | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
-| Plugin installation queued | Установка плагина в очереди | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

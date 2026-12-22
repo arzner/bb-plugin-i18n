@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Page unavailable | 頁面無法使用 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Pair | 配對 | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
+| Pair your phone | 配對你的手機 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pairing code | 配對碼 | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
+| Palette | 調色盤 | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | 調色盤會改變 bb 的顏色，包括差異和檔案預覽中的語法顏色。選擇內建調色盤，或透過提示詞建立一個。 | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
+| Pane arrangement | 窗格排列 | workspace-route (aria-label) | `src/bb-0.51-05.json` |
+| Pane IDs must be unique | 窗格 ID 必須唯一 | index (message) | `src/bb-0.51-05.json` |
+| Panel | 面板 | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
+| Panel tab | 面板分頁 | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
+| Parent | 父項 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | 父對話<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | 有可用的上層 Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
+| Parent thread | 父對話 | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
+| Parent thread unavailable | 父對話無法使用 | index (text) | `src/bb-0.51-05.json` |
+| Pass --origin with the address you open bb at. | 用 --origin 傳入你開啟 bb 的位址。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Passing | 通過 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Paste | 貼上 | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
 | Paste code#state here | 在此貼上 code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
 | Paste the address the browser ended on | 貼上瀏覽器最後停留的位址 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | 貼上代碼 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -866,6 +884,11 @@
 | Set how many warm worktrees a project keeps | 設定專案保留多少個預熱工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Set priority | 設定優先順序 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | 將優先順序設為… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | 設定優先順序，目前為「高」 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | 設定優先順序，目前為「低」 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | 設定優先順序，目前為「中」 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | 設定優先順序，目前為「無優先順序」 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | 設定優先順序，目前為「緊急」 |  | `src/bb-0.52-templates.json` |
 | Set priority… | 設定優先順序… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 僅為某台機器的工作副本設定數量，使用 \`bb host list\` 輸出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Set up | 設定 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
@@ -984,27 +1007,5 @@
 | Sidebar header plugin crashed | 側邊欄標題外掛當掉 | index (text) | `src/bb-0.51-06.json` |
 | Sidebar navigation | 側邊欄導覽 | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
 | Sidebar navigation plugin crashed | 側邊欄導覽外掛當掉 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar pagination | 側邊欄分頁載入 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | 側邊欄窗格 ID 必須唯一 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar split sizes must be normalized | 側邊欄分割畫面尺寸必須已正規化 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab group keys must match their IDs | 側邊欄分頁群組的鍵必須與其 ID 一致 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab groups must map one-to-one to panes | 側邊欄分頁群組必須與窗格一一對應 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar thread list | 側邊欄對話清單 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Sign in | 登入 | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
-| Sign in again | 重新登入 | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Sign in again from the app | 請在應用程式中重新登入 | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in again… | 重新登入… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in another device | 登入另一台裝置 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sign in at claude.ai, then paste the code from the final page. | 在 claude.ai 登入，然後貼上最後一頁上的代碼。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in other browsers, phones and computers to this bb. | 在此 bb 上登入其他瀏覽器、手機和電腦。 | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | 登入 | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect again… | 重新登入 bb Connect… | index (unauthorized) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect… | 登入 bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
-| Sign in to Claude | 登入 Claude | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in to Codex | 登入 Codex | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | 登入以將此 bb 關聯到你的 getbb.app 帳號。遠端存取以及生成標題和提交訊息等託管服務都會使用它。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale | 登入 Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale on the machine running this bb server. | 在執行此 bb 伺服器的機器上登入 Tailscale。 | plugin tailscale (body) | `src/bb-0.51-10.json` |
-| Sign in to this bb | 登入此 bb | PairingScreen (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show in sidebar | In der Seitenleiste anzeigen |  | `src/bb-0.50-13.json` |
+| Show keyboard hints when holding CMD / Control | Tastaturhinweise beim Halten von CMD / Control anzeigen | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
+| Show less | Weniger anzeigen | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.50-16.json` |
+| Show machines | Rechner anzeigen | SettingsView (text) | `src/bb-0.50-21.json` |
+| Show Mermaid source | Mermaid-Quelltext anzeigen | thread-detail (aria-label) | `src/bb-0.50-23.json` |
+| Show messages from before a context clear | Nachrichten von vor dem Leeren des Kontexts anzeigen | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
+| Show more | Mehr anzeigen | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.50-24.json` |
+| Show more archived threads | Weitere archivierte Threads anzeigen | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50-24.json` |
+| Show more threads | Weitere Threads anzeigen | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50-24.json` |
+| Show N more | N weitere anzeigen |  | `src/bb-0.50-13.json` |
+| Show or hide keyboard | Tastatur ein- oder ausblenden | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
+| Show or hide the app sidebar. | Die Seitenleiste der App ein- oder ausblenden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show or hide the secondary panel. | Den Seitenbereich ein- oder ausblenden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show or replace the Keep Awake host selection | Hostauswahl von „Wach halten“ anzeigen oder ersetzen | plugin keep-awake (summary) | `src/plugin-names.json` |
+| Show pairing code | Kopplungscode anzeigen | plugin connect (text) | `src/bb-0.50-29.json` |
+| Show plugin metadata, such as pull request status, on each thread row. | Plugin-Metadaten wie den Status des Pull Requests in jeder Thread-Zeile anzeigen. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Show project groups that have no visible threads when organized by project. | Projektgruppen ohne sichtbare Threads anzeigen, wenn nach Projekt geordnet wird. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Show projects that keep warm worktrees | Projekte mit vorbereiteten Worktrees anzeigen | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
+| Show provider CLI updates in the sidebar | Anbieter-CLI-Updates in der Seitenleiste zeigen | SettingsView (text) | `src/bb-0.51.json` |
+| Show provider environment resolution and unhandled provider events for troubleshooting. | Die Umgebungsauflösung des Anbieters und unbehandelte Anbieter-Ereignisse zur Fehlersuche anzeigen. | SettingsView (description) | `src/bb-0.50-21.json` |
+| Show pull request above the composer | Pull Request über dem Eingabefeld anzeigen | plugin github-pr-status (label) | `src/bb-0.50-35.json` |
 | Show QR for phone | QR-Code fürs Handy anzeigen |  | `src/bb-0.50-13.json` |
 | Show queued messages | Nachrichten in der Warteschlange anzeigen |  | `src/bb-0.50-13.json` |
 | Show raw provider events bb does not recognize. Development builds always show these events. | Rohe Anbieter-Ereignisse anzeigen, die bb nicht erkennt. Entwicklungs-Builds zeigen diese Ereignisse immer. |  | `src/bb-0.50-13.json` |
@@ -987,26 +1008,5 @@
 | Updating plan | Plan wird aktualisiert | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.50-18.json` |
 | Updating plugin… | Plugin wird aktualisiert… | PluginUpdateJobsHost (text) | `src/bb-0.50-04.json` |
 | Updating results | Ergebnisse werden aktualisiert | plugin composer (aria-label) | `src/bb-0.50-28.json` |
-| Updating task | Aktualisiert Aufgabe | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
-| Updating todos | Aktualisiert To-dos | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
-| Updating… | Wird aktualisiert… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.50-16.json` |
-| Upgrade command copied | Upgrade-Befehl kopiert | SettingsView (successMessage) | `src/bb-0.50-21.json` |
-| Uploading | Wird hochgeladen | plugin composer (text) | `src/bb-0.50-28.json` |
-| Uploading attachments... | Anhänge werden hochgeladen… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.50-17.json` |
-| Urgent | Dringend | plugin tasks (urgent) | `src/bb-0.50-34.json` |
-| Usability | Bedienbarkeit |  | `src/bb-0.50-14.json` |
-| Usage | Nutzung | plugin provider-usage (text) | `src/bb-0.50-32.json` |
-| Usage could not be collected for this account. Try refreshing usage. | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. |  | `core.json` |
-| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. Der letzte Stand wird angezeigt. |  | `core.json` |
-| Usage could not be collected. | Die Nutzung konnte nicht erfasst werden. | plugin provider-usage (message) | `src/bb-0.50-37.json` |
-| Usage could not be collected. Showing last update. | Die Nutzung konnte nicht erfasst werden. Der letzte Stand wird angezeigt. |  | `core.json` |
-| Usage could not be refreshed. | Die Nutzung konnte nicht aktualisiert werden. |  | `core.json` |
-| Usage could not be refreshed. Showing last update. | Die Nutzung konnte nicht aktualisiert werden. Der letzte Stand wird angezeigt. |  | `core.json` |
-| Usage has not been observed for this account. | Für dieses Konto wurde noch keine Nutzung beobachtet. |  | `core.json` |
-| Usage has not been observed for this account. Showing last update. | Für dieses Konto wurde noch keine Nutzung beobachtet. Der letzte Stand wird angezeigt. |  | `core.json` |
-| Usage limit | Nutzungslimit | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Usage limits | Nutzungslimits | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.50-32.json` |
-| Usage limits machine | Rechner für Nutzungslimits |  | `src/bb-0.50-14.json` |
-| Usage machine | Rechner für die Nutzung | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

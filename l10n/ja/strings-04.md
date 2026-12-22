@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Optional | 任意 | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
+| Optional. Linking a bb project enables dispatching to agents. | 任意。bb のプロジェクトを関連付けると、エージェントに割り当てられるようになります。 | plugin tasks (hint) | `src/bb-0.51-08.json` |
+| Options | オプション | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
+| Opus 7 day | Opus 7日間 | plugin account-pool (opus) | `src/bb-0.52-03.json` |
+| Orange | オレンジ | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
+| Order of built-in and plugin sidebar footer actions. | サイドバーのフッターにある組み込みとプラグインの操作の並び順。 | index (text) | `src/bb-0.51-04.json` |
+| Order of sidebar navigation destinations. | サイドバーのナビゲーション先の並び順。 | index (text) | `src/bb-0.51-04.json` |
+| Organize | 整理方法 | plugin thread-list (label, mobileTitle) | `src/bb-0.51-08.json` |
+| Orphan cleanup started in the background. | 孤立したファイルのクリーンアップをバックグラウンドで開始しました。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Orphaned | 孤立 | plugin storage-retention (label) | `src/bb-0.51-08.json` |
+| Orphaned files deleted | 孤立したファイルを削除しました | plugin storage-retention (orphans) | `src/bb-0.51-08.json` |
+| Orphaned storage | 孤立したストレージ | plugin storage-retention (title) | `src/bb-0.51-08.json` |
+| Other | その他 | plugin provider-acp (title) | `src/bb-0.51-10.json` |
+| Other 7 day | その他 7日間 | plugin account-pool (other) | `src/bb-0.52-03.json` |
+| Other devices sign in once with a pairing code. | 他のデバイスはペアリングコードで一度だけサインインします。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Other instances | その他のインスタンス | plugin storage-retention (title) | `src/bb-0.51-08.json` |
+| Other machines and your phone connect to bb over these routes. | ほかのマシンやスマートフォンは、これらのルートで bb に接続します。 | AddMachineDialog (description) | `src/bb-0.51-04.json` |
 | Other machines cannot reach localhost. Use a domain or shared-network address. | ほかのマシンは localhost に接続できません。ドメインか共有ネットワークのアドレスを使ってください。 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Other requirements | その他の要件 | ToolsView (summary) | `src/bb-0.51-04.json` |
 | Other work | その他の作業 | plugin workflows (title) | `src/bb-0.51-08.json` |
@@ -931,6 +948,11 @@
 | Set how many warm worktrees a project keeps | プロジェクトが用意しておく準備済みワークツリーの数を設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
 | Set priority | 優先度を設定 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-09.json` |
 | Set priority to… | 優先度を設定… | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Set priority, currently High | 優先度を設定（現在：高） |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | 優先度を設定（現在：低） |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | 優先度を設定（現在：中） |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | 優先度を設定（現在：優先度なし） |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | 優先度を設定（現在：緊急） |  | `src/bb-0.52-templates.json` |
 | Set priority… | 優先度を設定… | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 1台のマシンの作業コピーだけに数を設定（\`bb host list\` が表示する ID） | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
 | Set up | セットアップ | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-05.json` |
@@ -985,27 +1007,5 @@
 | Show an environment's git status | 環境の Git ステータスを表示 | plugin git (summary) | `src/bb-0.52-02.json` |
 | Show as text | テキストとして表示 | PluginChoiceSettings (title) | `src/bb-0.51-05.json` |
 | Show changed files and the merge base above the composer. | 入力欄の上に、変更されたファイルとマージベースを表示します。 | plugin git (description) | `src/bb-0.51-10.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | フルアクセスでも Claude Code 独自の承認プロンプト（permissions.ask のルール、ask と応答する PreToolUse フック、Claude Code 組み込みの安全チェック）を表示します。オフにするとすべてのリクエストを承認するため、無人のスレッドが待たされることはありません。次のターンから適用されます。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Show Commit button | 「コミット」ボタンを表示 | plugin git (label) | `src/bb-0.51-10.json` |
-| Show Commit in the thread header and actions menu. | スレッドヘッダーとアクションメニューに「コミット」を表示します。 | plugin git (description) | `src/bb-0.51-10.json` |
-| Show details | 詳細を表示 | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-05.json` |
-| Show diagnostic events | 診断イベントを表示 | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
-| Show diff | 差分を表示 | plugin git (text) | `src/bb-0.52-02.json` |
-| Show diff panel | 差分パネルを表示 |  | `core.json` |
-| Show each thread's agent provider icon before its title. | 各スレッドのタイトルの前に、エージェントのプロバイダーのアイコンを表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Show fewer | 表示を減らす | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Show fewer machines | 表示するマシンを減らす | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-05.json` |
-| Show footer | フッターを表示 | index (text) | `src/bb-0.51-05.json` |
-| Show full description | 説明をすべて表示 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Show full diff | 差分全体を表示 |  | `src/bb-0.52-04.json` |
-| Show full message | メッセージ全体を表示 | plugin side-chat (title) | `src/bb-0.51-09.json` |
-| Show Git changes above the composer | 入力欄の上に Git の変更を表示 | plugin git (label) | `src/bb-0.51-10.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | 返信内のフェンス付きブロックで書かれた、またはワークスペースやスレッドのストレージのファイルから読み込んだ HTML の可視化と、ファイルの Markdown ドキュメントを、アシスタントのメッセージ内にインライン表示します。 | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-09.json` |
-| Show images in remote inline visualizations | リモートのインライン可視化で画像を表示 | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | ファイル一覧で表示 | plugin monaco-editor (label) | `src/bb-0.51-09.json` |
-| Show keyboard hints when holding CMD / Control | CMD / Control 長押しでショートカットヒントを表示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Show less | 折りたたむ | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-05.json` |
-| Show machines | マシンを表示 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Show Mermaid source | Mermaid ソースを表示 | thread-detail (aria-label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Verifying the debounce once more. | 再次验证防抖。 |  | `src/bb-0.51-05.json` |
+| Version | 版本 | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-13.json` |
+| Video | 视频 | ToolsView, thread-detail (label, text) | `src/bb-0.51-14.json` |
+| Video editor | 视频编辑器 | thread-detail (title) | `src/bb-0.51-14.json` |
+| View all | 查看全部 | ToolsView (text) | `src/bb-0.51-14.json` |
+| View details | 查看详情 | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-13.json` |
+| View details for grilling | 查看 grilling 的详情 |  | `src/bb-0.51-05.json` |
+| View details for handoff | 查看 handoff 的详情 |  | `src/bb-0.51-05.json` |
+| View details for implement | 查看 implement 的详情 |  | `src/bb-0.51-05.json` |
+| View details for prototype | 查看 prototype 的详情 |  | `src/bb-0.51-05.json` |
+| View details for research | 查看 research 的详情 |  | `src/bb-0.51-05.json` |
+| View details for tdd | 查看 tdd 的详情 |  | `src/bb-0.51-05.json` |
+| View details for teach | 查看 teach 的详情 |  | `src/bb-0.51-05.json` |
+| View details for triage | 查看 triage 的详情 |  | `src/bb-0.51-05.json` |
+| View details for wayfinder | 查看 wayfinder 的详情 |  | `src/bb-0.51-05.json` |
+| View details for wizard | 查看 wizard 的详情 |  | `src/bb-0.51-05.json` |
+| View installed plugin | 查看已安装的插件 | ToolsView (label) | `src/bb-0.51-14.json` |
+| View listing | 查看条目 | ToolsView (label) | `src/bb-0.51-14.json` |
+| View log | 查看日志 | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-13.json` |
+| View on GitHub | 在 GitHub 上查看 | SettingsView (openLabel) | `src/bb-0.51-13.json` |
+| view on GitHub ↗ | 在 GitHub 上查看 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | View on X | 在 X 上查看 |  | `src/bb-0.51-05.json` |
 | View provider usage in plugin settings and an optional sidebar footer card. | 在插件设置和可选的侧边栏页脚卡片中查看提供商用量。 | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-07.json` |
 | View review | 查看审阅 |  | `src/bb-0.51-05.json` |
@@ -187,6 +208,7 @@
 | Worktree settings | 工作树设置 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Worktree Setup | *same as English* |  | `src/bb-0.51-05.json` |
 | Worktree Setup settings | Worktree Setup 设置 |  | `src/bb-0.51-05.json` |
+| Worktree · default · default | 工作树 · 默认 · 默认 |  | `src/bb-0.52-templates.json` |
 | Worktrees | 工作树 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | 按项目划分的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Worktrees created outside BB | 在 BB 之外创建的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |

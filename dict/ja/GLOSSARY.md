@@ -993,3 +993,13 @@ full-width colon above
 | uncommitted change, commit on no branch | 未コミットの変更、どのブランチにもないコミット |
 | storage action | ストレージ操作 |
 | a retention policy's option "After 1 week" | 1週間後 (a row) |
+
+## Docs, Tasks, Git, GitHub, GitHub PR Status (#273, tier 2, part 2)
+
+| English | ja |
+|---|---|
+| a task's key in a sentence ("Open QA-4 in Tasks") | as bb writes it: QA-4 を「タスク」で開く |
+| bb's fallback "default" (a preset's branch or machine) | デフォルト：ワークツリー · main · デフォルト |
+| the checks' counts ("3 passed, 1 failed, 2 pending") | 成功 3件、失敗 1件、保留中 2件; alone in a badge: 2件失敗, 1件実行中 |
+| the Git plugin's tally ("3 files, +10 -2") | 3個のファイル、+10 -2 |
+| paused (worktrees on a paused machine) | 一時停止中：· 一時停止中 1件 |

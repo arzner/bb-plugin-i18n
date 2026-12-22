@@ -334,5 +334,97 @@
   {
     "en": "not scanned",
     "uk": "не проскановано"
+  },
+  {
+    "en": "Choose project…",
+    "uk": "Вибери проєкт…"
+  },
+  {
+    "en": "Choose status…",
+    "uk": "Вибери статус…"
+  },
+  {
+    "en": "Choose priority…",
+    "uk": "Вибери пріоритет…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "uk": "Немає задач у відстежуваних репозиторіях."
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "uk": "Немає пул-реквестів у відстежуваних репозиторіях."
+  },
+  {
+    "en": "No issues match this filter.",
+    "uk": "Немає задач, що відповідають цьому фільтру."
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "uk": "Немає пул-реквестів, що відповідають цьому фільтру."
+  },
+  {
+    "en": "No open pull requests in the tracked repos.",
+    "uk": "Немає відкритих пул-реквестів у відстежуваних репозиторіях."
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "uk": "Немає відкритих пул-реквестів у репозиторіях цього проєкту."
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "uk": "GitHub CLI не вдалося з’єднатися з GitHub. Перевір мережу або в’язку ключів; плагін повторить спробу сам. ()"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "uk": "GitHub CLI недоступний або не автентифікований. Встанови його з cli.github.com, виконай `gh auth login` і перезавантаж плагін. ()"
+  },
+  {
+    "en": "Worktree · default · default",
+    "uk": "Робоче дерево · типово · типово"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "uk": "Задати пріоритет, зараз: Терміновий"
+  },
+  {
+    "en": "Set priority, currently High",
+    "uk": "Задати пріоритет, зараз: Високий"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "uk": "Задати пріоритет, зараз: Середній"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "uk": "Задати пріоритет, зараз: Низький"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "uk": "Задати пріоритет, зараз: Без пріоритету"
+  },
+  {
+    "en": "New Backlog task",
+    "uk": "Нове завдання: Беклог"
+  },
+  {
+    "en": "New Todo task",
+    "uk": "Нове завдання: Завдання"
+  },
+  {
+    "en": "New In Progress task",
+    "uk": "Нове завдання: У роботі"
+  },
+  {
+    "en": "New In Review task",
+    "uk": "Нове завдання: На рев’ю"
+  },
+  {
+    "en": "New Done task",
+    "uk": "Нове завдання: Готово"
+  },
+  {
+    "en": "New Canceled task",
+    "uk": "Нове завдання: Скасовано"
   }
 ]

@@ -1046,3 +1046,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | storage action | 저장 공간 작업 |
 | a retention policy's option "After 1 week" | 1주 후 (a row) |
 | a name in the plugin's sentences | no particle after it (rule 4): «작업 사본 {name} — …», «콜드 스토리지에서 “{name}” 영구 삭제», a size in parentheses after its noun: «저장된 파일({label})을» |
+
+## Docs, Tasks, Git, GitHub, GitHub PR Status (#273, tier 2, part 2)
+
+| English | ko |
+|---|---|
+| a task's key in a sentence ("Open QA-4 in Tasks") | as bb writes it: 작업에서 QA-4 열기 |
+| bb's fallback "default" (a preset's branch or machine) | 기본값: 워크트리 · main · 기본값 |
+| the checks' counts ("3 passed, 1 failed, 2 pending") | 통과 3개, 실패 1개, 대기 중 2개; alone in a badge: 2개 실패, 1개 실행 중 |
+| the Git plugin's tally ("3 files, +10 -2") | 파일 3개, +10 -2 |
+| paused (worktrees on a paused machine) | 일시 중지됨: · 일시 중지됨 1개 |
+| a name before a failure with a message (the Docs plugin's toasts) | in parentheses after the verb, like the existing 첨부하지 못함({name}): {message}: 삭제하지 못함({name}): {message} |

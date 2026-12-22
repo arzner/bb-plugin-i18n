@@ -334,5 +334,97 @@
   {
     "en": "not scanned",
     "ja": "未スキャン"
+  },
+  {
+    "en": "Choose project…",
+    "ja": "プロジェクトを選択…"
+  },
+  {
+    "en": "Choose status…",
+    "ja": "ステータスを選択…"
+  },
+  {
+    "en": "Choose priority…",
+    "ja": "優先度を選択…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "ja": "追跡するリポジトリに Issue はありません。"
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "ja": "追跡するリポジトリにプルリクエストはありません。"
+  },
+  {
+    "en": "No issues match this filter.",
+    "ja": "このフィルターに一致する Issue はありません。"
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "ja": "このフィルターに一致するプルリクエストはありません。"
+  },
+  {
+    "en": "No open pull requests in the tracked repos.",
+    "ja": "追跡するリポジトリにオープンなプルリクエストはありません。"
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "ja": "このプロジェクトのリポジトリにオープンなプルリクエストはありません。"
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "ja": "GitHub CLI が GitHub に接続できませんでした。ネットワークまたはキーチェーンを確認してください。プラグインは自動で再試行します。（）"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "ja": "GitHub CLI を利用できないか、認証されていません。cli.github.com からインストールし、`gh auth login` を実行してから、プラグインを再読み込みしてください。（）"
+  },
+  {
+    "en": "Worktree · default · default",
+    "ja": "ワークツリー · デフォルト · デフォルト"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "ja": "優先度を設定（現在：緊急）"
+  },
+  {
+    "en": "Set priority, currently High",
+    "ja": "優先度を設定（現在：高）"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "ja": "優先度を設定（現在：中）"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "ja": "優先度を設定（現在：低）"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "ja": "優先度を設定（現在：優先度なし）"
+  },
+  {
+    "en": "New Backlog task",
+    "ja": "新しいタスク（バックログ）"
+  },
+  {
+    "en": "New Todo task",
+    "ja": "新しいタスク（ToDo）"
+  },
+  {
+    "en": "New In Progress task",
+    "ja": "新しいタスク（進行中）"
+  },
+  {
+    "en": "New In Review task",
+    "ja": "新しいタスク（レビュー中）"
+  },
+  {
+    "en": "New Done task",
+    "ja": "新しいタスク（完了）"
+  },
+  {
+    "en": "New Canceled task",
+    "ja": "新しいタスク（キャンセル済み）"
   }
 ]

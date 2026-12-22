@@ -318,5 +318,93 @@
   {
     "en": "not scanned",
     "de": "nicht gescannt"
+  },
+  {
+    "en": "Choose project…",
+    "de": "Projekt auswählen…"
+  },
+  {
+    "en": "Choose status…",
+    "de": "Status auswählen…"
+  },
+  {
+    "en": "Choose priority…",
+    "de": "Priorität auswählen…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "de": "Keine Issues in den verfolgten Repositorys."
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "de": "Keine Pull Requests in den verfolgten Repositorys."
+  },
+  {
+    "en": "No issues match this filter.",
+    "de": "Keine Issues passen zu diesem Filter."
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "de": "Keine Pull Requests passen zu diesem Filter."
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "de": "Keine offenen Pull Requests in den Repositorys dieses Projekts."
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "de": "GitHub CLI konnte GitHub nicht erreichen. Prüfe dein Netzwerk oder deinen Schlüsselbund; das Plugin versucht es selbst erneut. ()"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "de": "GitHub CLI ist nicht verfügbar oder nicht authentifiziert. Installiere es von cli.github.com, führe `gh auth login` aus und lade das Plugin dann neu. ()"
+  },
+  {
+    "en": "Worktree · default · default",
+    "de": "Worktree · Standard · Standard"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "de": "Priorität festlegen, aktuell Dringend"
+  },
+  {
+    "en": "Set priority, currently High",
+    "de": "Priorität festlegen, aktuell Hoch"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "de": "Priorität festlegen, aktuell Mittel"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "de": "Priorität festlegen, aktuell Niedrig"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "de": "Priorität festlegen, aktuell Keine Priorität"
+  },
+  {
+    "en": "New Backlog task",
+    "de": "Neue Aufgabe: Backlog"
+  },
+  {
+    "en": "New Todo task",
+    "de": "Neue Aufgabe: Zu erledigen"
+  },
+  {
+    "en": "New In Progress task",
+    "de": "Neue Aufgabe: In Arbeit"
+  },
+  {
+    "en": "New In Review task",
+    "de": "Neue Aufgabe: Im Review"
+  },
+  {
+    "en": "New Done task",
+    "de": "Neue Aufgabe: Erledigt"
+  },
+  {
+    "en": "New Canceled task",
+    "de": "Neue Aufgabe: Abgebrochen"
   }
 ]

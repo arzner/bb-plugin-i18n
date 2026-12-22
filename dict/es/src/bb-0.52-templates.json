@@ -334,5 +334,97 @@
   {
     "en": "not scanned",
     "es": "sin analizar"
+  },
+  {
+    "en": "Choose project…",
+    "es": "Elige un proyecto…"
+  },
+  {
+    "en": "Choose status…",
+    "es": "Elige un estado…"
+  },
+  {
+    "en": "Choose priority…",
+    "es": "Elige una prioridad…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "es": "No hay incidencias en los repositorios seguidos."
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "es": "No hay pull requests en los repositorios seguidos."
+  },
+  {
+    "en": "No issues match this filter.",
+    "es": "Ninguna incidencia coincide con este filtro."
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "es": "Ninguna pull request coincide con este filtro."
+  },
+  {
+    "en": "No open pull requests in the tracked repos.",
+    "es": "No hay pull requests abiertas en los repositorios seguidos."
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "es": "No hay pull requests abiertas en los repositorios de este proyecto."
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "es": "La CLI de GitHub no pudo conectar con GitHub. Revisa la red o el llavero; el plugin lo reintenta por sí solo. ()"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "es": "La CLI de GitHub no está disponible o no está autenticada. Instálala desde cli.github.com, ejecuta `gh auth login` y vuelve a cargar el plugin. ()"
+  },
+  {
+    "en": "Worktree · default · default",
+    "es": "Worktree · predeterminada · predeterminada"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "es": "Establecer prioridad, actualmente: Urgente"
+  },
+  {
+    "en": "Set priority, currently High",
+    "es": "Establecer prioridad, actualmente: Alta"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "es": "Establecer prioridad, actualmente: Media"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "es": "Establecer prioridad, actualmente: Baja"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "es": "Establecer prioridad, actualmente: Sin prioridad"
+  },
+  {
+    "en": "New Backlog task",
+    "es": "Nueva tarea: Pendientes"
+  },
+  {
+    "en": "New Todo task",
+    "es": "Nueva tarea: Pendiente"
+  },
+  {
+    "en": "New In Progress task",
+    "es": "Nueva tarea: En curso"
+  },
+  {
+    "en": "New In Review task",
+    "es": "Nueva tarea: En revisión"
+  },
+  {
+    "en": "New Done task",
+    "es": "Nueva tarea: Listo"
+  },
+  {
+    "en": "New Canceled task",
+    "es": "Nueva tarea: Cancelada"
   }
 ]

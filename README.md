@@ -3017,6 +3017,23 @@ section.
   worktrees' confirmation with a worktree that has uncommitted changes, a
   lock or commits on no branch is one text of over 240 characters and
   stays English.
+- The Docs, Tasks, Git, GitHub and GitHub PR Status apps (#273, tier 2,
+  part 2) leave English the labels that wrap a free name in a few common
+  words (#375): the Tasks plugin's row buttons ("Delete folder <folder>",
+  "Edit label <label>", "Detach <thread>", "View <file>"), the Docs
+  plugin's toasts ("Deleted <path>", "Moved <path> to <folder>", "Saved a
+  copy as <path>"), the Git plugin's "Viewed <file>" and "<machine> is
+  paused", the GitHub plugin's "Expand <path> diff" and GitHub PR
+  Status's "Behind <branch>" and "Conflicts with <branch>". GitHub PR
+  Status's screen-reader labels and its row's tooltip, which join a pull
+  request's number or title with bb's states by commas or line breaks
+  ("Pull request #12, open, checks failing"), stay English too (#404).
+  The cards that a message shows for a task or a document are message
+  content and are not read. A preset's environment reads bb's fallback
+  "default" in the language's words ("Worktree · main · default"), also
+  where a branch or a machine is named "default". A Docs toast whose name
+  and message could split two ways ("Could not delete Plan: Q4.md:
+  request failed") stays English, as other such labels (#352).
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inbox | Вхідні | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incident debug | Налагодження інциденту | plugin skills (label) | `src/bb-0.51-03.json` |
+| Include a project directory | Указати каталог проєкту | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Include hosts added in the future. Only macOS and Windows hosts are supported. | Включати хости, додані в майбутньому. Підтримуються лише хости macOS і Windows. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
+| Included | Включено | plugin skills (label) | `src/bb-0.51-03.json` |
 | Included in plugin | Входить до плагіна | plugin skills (text) | `src/bb-0.51-03.json` |
 | Included plugins cannot be uninstalled. | Вбудовані плагіни не можна видалити. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with | Входить до | plugin skills (prefix) | `src/bb-0.51-03.json` |
@@ -562,15 +567,20 @@
 | New annotation | Нова анотація | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | Нова автоматизація | plugin automations (label) | `src/bb-0.51-12.json` |
 | New automation options | Параметри нової автоматизації |  | `src/bb-0.52-05.json` |
+| New Backlog task | Нове завдання: Беклог |  | `src/bb-0.52-templates.json` |
 | New bb skill | Нова навичка bb | plugin skills (label) | `src/bb-0.51-04.json` |
 | New bb skill options | Параметри нової навички bb |  | `src/bb-0.52-05.json` |
 | New branch | Нова гілка | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch from: | Нова гілка від: | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | Префікс нової гілки | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| New Canceled task | Нове завдання: Скасовано |  | `src/bb-0.52-templates.json` |
 | New display name | Нова назва для показу | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| New Done task | Нове завдання: Готово |  | `src/bb-0.52-templates.json` |
 | New folder | Нова тека | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | Назва нової теки | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
 | New folder… | Нова тека… | plugin tasks (text) | `src/bb-0.51-09.json` |
+| New In Progress task | Нове завдання: У роботі |  | `src/bb-0.52-templates.json` |
+| New In Review task | Нове завдання: На рев’ю |  | `src/bb-0.52-templates.json` |
 | New issue | Нова задача | plugin github (text) | `src/bb-0.51-09.json` |
 | New label | Нова мітка | plugin tasks (text) | `src/bb-0.51-09.json` |
 | New manual address | Нова адреса вручну | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
@@ -592,6 +602,7 @@
 | New thread in this environment | Новий тред у цьому середовищі | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | Новий тред у розділі «Треди» |  | `core.json` |
 | New thread options | Параметри нового треду |  | `src/bb-0.52-05.json` |
+| New Todo task | Нове завдання: Завдання |  | `src/bb-0.52-templates.json` |
 | New window | Нове вікно | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | Нове робоче дерево | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest compatible | Найновіша сумісна |  | `src/bb-0.52-05.json` |
@@ -661,6 +672,8 @@
 | No hosts available. | Немає доступних хостів. | plugin concurrency-limit, plugin keep-awake (text, description) | `src/bb-0.51-09.json` |
 | No installed plugin left unused versions behind. | Жоден встановлений плагін не залишив невикористаних версій. | index (description) | `src/bb-0.51-04.json` |
 | No installed plugins track updates. | Жоден встановлений плагін не відстежує оновлення. | SettingsView (text) | `src/bb-0.51-04.json` |
+| No issues in the tracked repos. | Немає задач у відстежуваних репозиторіях. |  | `src/bb-0.52-templates.json` |
+| No issues match this filter. | Немає задач, що відповідають цьому фільтру. |  | `src/bb-0.52-templates.json` |
 | No labels in repo | У репозиторії немає міток | plugin github (text) | `src/bb-0.51-09.json` |
 | No labels in this project. | У цьому проєкті немає міток. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No labels yet. | Міток поки немає. | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -699,6 +712,8 @@
 | No notifications yet. | Сповіщень поки немає. | NotificationCenterPanel (text) | `src/bb-0.51-04.json` |
 | No one assigned | Нікого не призначено | plugin github (text) | `src/bb-0.51-09.json` |
 | No online machines | Немає машин у мережі | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| No open pull requests in the tracked repos. | Немає відкритих пул-реквестів у відстежуваних репозиторіях. |  | `src/bb-0.52-templates.json` |
+| No open pull requests in this project's repos. | Немає відкритих пул-реквестів у репозиторіях цього проєкту. |  | `src/bb-0.52-templates.json` |
 | No other devices are signed in. | Інших пристроїв із виконаним входом немає. | SettingsView (text) | `src/bb-0.52-01.json` |
 | no output — silent gate, nothing surfaced | немає виводу — тиха перевірка, нічого не показано | plugin automations (text) | `src/bb-0.52-04.json` |
 | No plugins match these category filters. | Немає плагінів у цих категоріях. | ToolsView (message) | `src/bb-0.51-04.json` |
@@ -720,6 +735,8 @@
 | No providers available. Install a provider plugin in Settings → Plugins. | Немає доступних провайдерів. Встанови плагін провайдера в Налаштування → Плагіни. | SettingsView (text) | `src/bb-0.51-04.json` |
 | No providers report usage limits on this machine. | Жоден провайдер не повідомляє ліміти використання на цій машині. | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | No pull request is linked to this thread yet — pick one: | До цього треду ще не прив’язано пул-реквест — вибери один: | plugin github (text) | `src/bb-0.51-09.json` |
+| No pull requests in the tracked repos. | Немає пул-реквестів у відстежуваних репозиторіях. |  | `src/bb-0.52-templates.json` |
+| No pull requests match this filter. | Немає пул-реквестів, що відповідають цьому фільтру. |  | `src/bb-0.52-templates.json` |
 | No renderable diff for this file. | Для цього файлу немає дифу, який можна показати. | plugin git (text) | `src/bb-0.52-04.json` |
 | No results | Немає результатів | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | За цим запитом нічого не знайдено. | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -998,23 +1015,5 @@
 | Page blocked | Сторінку заблоковано | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Page unavailable | Сторінка недоступна | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Pair | Сполучити | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
-| Pair your phone | Сполучити телефон | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pairing code | Код сполучення | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
-| Palette | Палітра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
-| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Палітри змінюють кольори bb, зокрема кольори синтаксису в дифах і переглядах файлів. Вибери вбудовану палітру або створи свою з промпту. | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
-| Pane arrangement | Розташування областей | workspace-route (aria-label) | `src/bb-0.51-05.json` |
-| Pane IDs must be unique | ID областей мають бути унікальними | index (message) | `src/bb-0.51-05.json` |
-| Panel | Панель | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
-| Panel tab | Вкладка панелі | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
-| Parent | Батьківський | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
-| parent | батьківський тред<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
-| Parent Account Pooler available | Доступний батьківський Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Parent thread | Батьківський тред | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
-| Parent thread unavailable | Батьківський тред недоступний | index (text) | `src/bb-0.51-05.json` |
-| Pass --origin with the address you open bb at. | Передай --origin з адресою, за якою ти відкриваєш bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | Перевірки пройдено | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
-| Paste | Вставити | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
-| Paste code#state here | Встав сюди code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
-| Paste the address the browser ended on | Встав адресу, на якій зупинився браузер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

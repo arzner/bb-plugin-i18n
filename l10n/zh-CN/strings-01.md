@@ -820,8 +820,11 @@
 | Choose models | 选择模型 |  | `src/bb-0.51-01.json` |
 | Choose one of the offered options. | 选择提供的选项之一。 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Choose plugin | 选择插件 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Choose priority… | 选择优先级… |  | `src/bb-0.52-templates.json` |
+| Choose project… | 选择项目… |  | `src/bb-0.52-templates.json` |
 | Choose pull request merge method | 选择 Pull Request 合并方式 | plugin github-pr-status (aria-label) | `src/bb-0.51-09.json` |
 | Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | 为对话标题、提交信息和语音输入选择服务。“自动”优先使用 bb cloud，其次是其他可用服务。你选择的服务会保持选中。 | ProjectsSettingsSection (ai-services) | `src/bb-0.51-12.json` |
+| Choose status… | 选择状态… |  | `src/bb-0.52-templates.json` |
 | Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | 选择要安装到的机器。每台机器都会在 \~/.agents/skills 和 \~/.claude/skills 中获得这些技能，并替换已有的副本。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Choose visible answer 1 when bb asks a question. | bb 提问时选择第 1 个可见答案。 |  | `src/bb-0.51-01.json` |
 | Choose visible answer 2 when bb asks a question. | bb 提问时选择第 2 个可见答案。 |  | `src/bb-0.51-01.json` |
@@ -1009,8 +1012,5 @@
 | Codex: Loading models... | Codex：正在加载模型… |  | `src/bb-0.51-01.json` |
 | Cold storage | 冷存储 | plugin storage-retention (text, title) | `src/bb-0.51-10.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | 冷存储会将已归档的对话从 bb 的数据库移到压缩文件中。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 与智能体协作内联编辑 Markdown 文档。直接在对话中编辑，批准或拒绝智能体的提议，并撤销或重做更改。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-07.json` |
-| Collapse | 收起 | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-14.json` |
-| Collapse all files | 折叠所有文件 | plugin git (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

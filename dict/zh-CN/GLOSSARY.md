@@ -909,3 +909,13 @@ full-width colon above
 | uncommitted change, commit on no branch | 未提交的更改、不在任何分支上的提交 |
 | storage action | 存储操作 |
 | a retention policy's option "After 1 week" | 1 周后 (a row) |
+
+## Docs, Tasks, Git, GitHub, GitHub PR Status (#273, tier 2, part 2)
+
+| English | zh-CN |
+|---|---|
+| a task's key in a sentence ("Open QA-4 in Tasks") | as bb writes it: 在“任务”中打开 QA-4 |
+| bb's fallback "default" (a preset's branch or machine) | 默认：工作树 · main · 默认 |
+| the checks' counts ("3 passed, 1 failed, 2 pending") | 3 个通过，1 个失败，2 个待定 |
+| the Git plugin's tally ("3 files, +10 -2") | 3 个文件，+10 -2 |
+| paused (worktrees on a paused machine) | 已暂停：· 1 个已暂停 |

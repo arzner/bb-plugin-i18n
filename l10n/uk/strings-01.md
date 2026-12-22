@@ -676,8 +676,11 @@
 | Choose local Git repos used in the last 30 days. | Вибери локальні Git-репозиторії, використані за останні 30 днів. | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Choose one of the offered options. | Вибери один із запропонованих варіантів. | plugin-frontend (text) | `src/bb-0.51-01.json` |
 | Choose plugin | Вибрати плагін | thread-detail (text) | `src/bb-0.51-01.json` |
+| Choose priority… | Вибери пріоритет… |  | `src/bb-0.52-templates.json` |
+| Choose project… | Вибери проєкт… |  | `src/bb-0.52-templates.json` |
 | Choose pull request merge method | Вибрати спосіб злиття пул-реквесту | plugin github-pr-status (aria-label) | `src/bb-0.51-08.json` |
 | Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | Вибери сервіси для назв тредів, повідомлень комітів і голосового введення. «Автоматично» спершу бере bb cloud, потім інші доступні сервіси. Вибраний сервіс лишається вибраним. | ProjectsSettingsSection (ai-services) | `src/bb-0.51-01.json` |
+| Choose status… | Вибери статус… |  | `src/bb-0.52-templates.json` |
 | Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | Вибери машини, на які їх встановити. Кожна отримає навички в \~/.agents/skills і \~/.claude/skills із заміною наявних копій. | SettingsView (text) | `src/bb-0.51-01.json` |
 | Choose visible answer 1 when bb asks a question. | Вибрати видимий варіант відповіді 1, коли bb ставить запитання. |  | `src/bb-0.51-12.json` |
 | Choose visible answer 2 when bb asks a question. | Вибрати видимий варіант відповіді 2, коли bb ставить запитання. |  | `src/bb-0.51-12.json` |
@@ -1014,8 +1017,5 @@
 | Could not load the project's execution defaults. | Не вдалося завантажити параметри виконання проєкту. | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | Не вдалося завантажити сховища: | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | Не вдалося завантажити робочі дерева. Вибери «Наявне робоче дерево», щоб повторити. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Could not load. | Не вдалося завантажити. | index (text) | `src/bb-0.51-02.json` |
-| Could not make a pairing code. | Не вдалося створити код сполучення. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not open Plugin Guide | Не вдалося відкрити Plugin Guide | ToolsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

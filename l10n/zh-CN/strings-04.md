@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Messaged agent | 已向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Messages | 消息 |  | `src/claude-code-context.json` |
+| Messages above send together | 以上消息将一起发送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-12.json` |
+| Messaging agent | 正在向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Meta (Muse subscription) | Meta（Muse 订阅） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Meta 设备授权已过期。请重新登录。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Meta 登录被拒绝。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | 元数据 | plugin thread-list (text) | `src/bb-0.51-11.json` |
@@ -140,20 +145,25 @@
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | New automation | 新建自动化 | plugin automations (label) | `src/bb-0.51-03.json` |
 | New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
+| New Backlog task | 新建“待办”任务 |  | `src/bb-0.52-templates.json` |
 | New bb skill | 新建 bb 技能 | plugin skills (label) | `src/bb-0.51-14.json` |
 | New bb skill options | 新建 bb 技能选项 |  | `src/bb-0.51-03.json` |
 | New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch from: | 新分支来源： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | 新分支前缀 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
 | New branches are unavailable right now. | 当前无法新建分支。 |  | `src/bb-0.51-03.json` |
+| New Canceled task | 新建“已取消”任务 |  | `src/bb-0.52-templates.json` |
 | New display name | 新的显示名称 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | NEW divider before final assistant message | 最终助手消息前的“新”分隔线 |  | `src/bb-0.51-03.json` |
 | NEW divider before final assistant message: | 最终助手消息前的“新”分隔线： |  | `src/bb-0.51-03.json` |
+| New Done task | 新建“已完成”任务 |  | `src/bb-0.52-templates.json` |
 | New experiments | 新实验 |  | `src/bb-0.51-03.json` |
 | New features, improvements, and fixes in every bb release. | 每个 bb 版本中的新功能、改进和修复。 |  | `src/bb-0.51-03.json` |
 | New folder | 新建文件夹 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-12.json` |
 | New folder name | 新文件夹名称 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-12.json` |
 | New folder… | 新建文件夹… | plugin tasks (text) | `src/bb-0.51-11.json` |
+| New In Progress task | 新建“进行中”任务 |  | `src/bb-0.52-templates.json` |
+| New In Review task | 新建“审阅中”任务 |  | `src/bb-0.52-templates.json` |
 | New issue | 新建 Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | New label | 新建标签 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | New manual address | 新的手动地址 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
@@ -182,6 +192,7 @@
 | New thread options | 新对话选项 |  | `src/bb-0.51-03.json` |
 | New thread — open in split | 新对话 — 在分屏中打开 |  | `src/bb-0.51-03.json` |
 | New to this local Cloud? | 初次使用这个本地 Cloud？ |  | `src/bb-0.51-03.json` |
+| New Todo task | 新建“待处理”任务 |  | `src/bb-0.52-templates.json` |
 | New window | 新建窗口 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | New worktree | 新建工作树 | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-08.json` |
 | New worktrees require a Git repository with at least one commit | 新建工作树需要至少有一个提交的 Git 仓库 |  | `src/bb-0.51-03.json` |
@@ -261,6 +272,8 @@
 | No installed plugin left unused versions behind. | 没有已安装的插件遗留未使用的版本。 | index (description) | `src/bb-0.51-06.json` |
 | No installed plugins track updates. | 没有已安装的插件跟踪更新。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | No issues | 没有问题 |  | `src/bb-0.51-03.json` |
+| No issues in the tracked repos. | 跟踪的仓库中没有 Issue。 |  | `src/bb-0.52-templates.json` |
+| No issues match this filter. | 没有符合此筛选条件的 Issue。 |  | `src/bb-0.52-templates.json` |
 | No key | 无密钥 |  | `src/bb-0.51-03.json` |
 | no key | 无密钥 |  | `src/bb-0.51-03.json` |
 | No labels in repo | 仓库中没有标签 | plugin github (text) | `src/bb-0.51-09.json` |
@@ -306,6 +319,7 @@
 | No one assigned | 未分配 | plugin github (text) | `src/bb-0.51-09.json` |
 | No online machines | 没有在线的机器 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | No open pull requests in the tracked repos. | 跟踪的仓库中没有打开的 Pull Request。 |  | `src/bb-0.51-03.json` |
+| No open pull requests in this project's repos. | 此项目的仓库中没有打开的 Pull Request。 |  | `src/bb-0.52-templates.json` |
 | No other devices are signed in. | 没有其他已登录的设备。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | no output — silent gate, nothing surfaced | 无输出 — 静默检查，没有报告任何内容 | plugin automations (text) | `src/bb-0.51-03.json` |
 | No plugins match these category filters. | 没有符合这些类别筛选条件的插件。 | ToolsView (message) | `src/bb-0.51-14.json` |
@@ -330,6 +344,8 @@
 | No providers report usage limits on this machine. | 这台机器上没有提供商报告用量限额。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | No providers yet. Add one to give pi more models. | 还没有提供商。添加一个，让 pi 拥有更多模型。 |  | `src/bb-0.51-03.json` |
 | No pull request is linked to this thread yet — pick one: | 此对话尚未关联 Pull Request — 请选择一个： | plugin github (text) | `src/bb-0.51-09.json` |
+| No pull requests in the tracked repos. | 跟踪的仓库中没有 Pull Request。 |  | `src/bb-0.52-templates.json` |
+| No pull requests match this filter. | 没有符合此筛选条件的 Pull Request。 |  | `src/bb-0.52-templates.json` |
 | No renderable diff | 没有可渲染的差异 |  | `src/bb-0.51-03.json` |
 | No renderable diff for this file. | 此文件没有可渲染的差异。 | plugin git (text) | `src/bb-0.51-03.json` |
 | No results | 无结果 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
@@ -997,21 +1013,5 @@
 | Provider error | 提供商错误 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-09.json` |
 | Provider error (error) | 提供商错误（error） |  | `src/bb-0.51-03.json` |
 | Provider failed after too many attempts | 提供商多次尝试后失败 |  | `src/bb-0.51-03.json` |
-| Provider icon | 提供商图标 |  | `src/bb-0.51-03.json` |
-| Provider icons | 提供商图标 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | 提供商 ID，例如 claude-code 或 codex；默认取自调用对话、项目或用户默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
-| Provider internal error | 提供商内部错误 |  | `src/bb-0.51-03.json` |
-| Provider logo | 提供商 Logo |  | `src/bb-0.51-03.json` |
-| Provider output token limit reached | 已达到提供商输出 token 上限 |  | `src/bb-0.51-03.json` |
-| Provider overloaded | 提供商过载 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
-| Provider plugin failed to load | 提供商插件加载失败 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Provider policy blocked request | 提供商策略阻止了请求 |  | `src/bb-0.51-03.json` |
-| Provider rate limit reached | 已达到提供商速率限制 |  | `src/bb-0.51-03.json` |
-| Provider rate limit reached (error) | 已达到提供商速率限制（error） |  | `src/bb-0.51-03.json` |
-| Provider rejected request | 提供商拒绝了请求 |  | `src/bb-0.51-03.json` |
-| Provider retry | 提供商重试 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Provider sandbox error | 提供商沙箱错误 |  | `src/bb-0.51-03.json` |
-| Provider session was replaced; provider-side context was lost. | 提供商会话已被替换；提供商端的上下文已丢失。 |  | `src/bb-0.51-03.json` |
-| Provider stopped sending progress while the thread was running | 对话运行期间提供商停止发送进度 |  | `src/bb-0.52-notices.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

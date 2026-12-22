@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6236 |
+| translated | 6258 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 708 |
+| templates | 767 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 109 |
+| sentences translated as one unit | 113 |
 | window titles | 40 |
 
 ## Strings
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse all files |
-| [2](strings-02.md) | Collapse background activity | Failed to queue message |
-| [3](strings-03.md) | Failed to queue message. | Meta (Muse subscription) |
-| [4](strings-04.md) | Meta device authorization expired. Pleas… | Provider stopped sending progress while… |
-| [5](strings-05.md) | Provider stream disconnected | Sign in to this bb |
-| [6](strings-06.md) | Sign in to your bb account | view on GitHub ↗ |
-| [7](strings-07.md) | View on X | 🧠 Extended |
+| [1](strings-01.md) | % left | Cold storage moves archived threads out… |
+| [2](strings-02.md) | Collaborate with agents on editing Markd… | Failed to open terminal |
+| [3](strings-03.md) | Failed to pin thread. | Message this thread |
+| [4](strings-04.md) | Messaged agent | Provider failed after too many attempts |
+| [5](strings-05.md) | Provider icon | Sidebar pane IDs must be unique |
+| [6](strings-06.md) | Sidebar plugin crashed | Vault host |
+| [7](strings-07.md) | Verifying the debounce once more. | 🧠 Extended |
 
 ## Templates
 
@@ -798,6 +798,65 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | `{n2}` 个已归档对话的存储中有 `{n}` 个 10 MB 及以上的文件。删除它们会保留报告等较小的文件，对话记录不受影响。 |
 | `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 其中 `{n}` 个有未提交的更改，删除后会丢失。它们的分支会保留。此操作无法撤销。 |
 | · `{n}` with uncommitted changes | · 有未提交更改：`{n}` 个 |
+| "`{name}`" will be permanently removed. Any references in the task description will be removed too. This cannot be undone. | “`{name}`”将被永久删除，任务描述中对它的引用也会一并删除。此操作无法撤销。 |
+| "`{name}`" will no longer be listed on this task. The thread itself is not deleted; re-attach it with bb tasks attach. | “`{name}`”将不再列在此任务中。对话本身不会被删除；可用 bb tasks attach 重新关联。 |
+| Delete folder “`{name}`”? | 删除文件夹“`{name}`”？ |
+| Delete label “`{name}`”? | 删除标签“`{name}`”？ |
+| Folder “`{name}`” was already deleted. | 文件夹“`{name}`”已被删除。 |
+| Could not load the folder's contents: {message} | 无法加载文件夹的内容：{message} |
+| Sub-task of `{name}`-`{n}`… | `{name}`-`{n}` 的子任务… |
+| Open `{name}`-`{n}` in Tasks | 在“任务”中打开 `{name}`-`{n}` |
+| `{n}` agents | `{n}` 个智能体 |
+| `{n}` agents working | `{n}` 个智能体工作中 |
+| `{n}` labels | `{n}` 个标签 |
+| `{n}` open tasks | `{n}` 个未完成任务 |
+| Worktree · `{name}` · `{name2}` | 工作树 · `{name}` · `{name2}` |
+| Worktree · `{name}` · default | 工作树 · `{name}` · 默认 |
+| Worktree · default · `{name}` | 工作树 · 默认 · `{name}` |
+| Pull request #`{n}`: `{name}` (Open) | Pull Request #`{n}`：`{name}`（打开） |
+| Pull request #`{n}`: `{name}` (Draft) | Pull Request #`{n}`：`{name}`（草稿） |
+| Pull request #`{n}`: `{name}` (Merged) | Pull Request #`{n}`：`{name}`（已合并） |
+| Pull request #`{n}`: `{name}` (Closed) | Pull Request #`{n}`：`{name}`（已关闭） |
+| Over the 25 MB attachment limit (`{n}` MB) | 超过 25 MB 的附件上限（`{n}` MB） |
+| The comment posted, but `{n}` attachment failed to upload — retry below.<br>The comment posted, but `{n}` attachments failed to upload — retry below. | 评论已发布，但有 `{n}` 个附件上传失败——请在下方重试。 |
+| Used by `{n}` task — removing it detaches them.<br>Used by `{n}` tasks — removing it detaches them. | 有 `{n}` 个任务使用此标签——删除后会从这些任务中移除。 |
+| `{n}` project move to the top level. No tasks are deleted.<br>`{n}` projects move to the top level. No tasks are deleted. | `{n}` 个项目将移到顶层。不会删除任何任务。 |
+| `{n}` subfolder move to the top level. No tasks are deleted.<br>`{n}` subfolders move to the top level. No tasks are deleted. | `{n}` 个子文件夹将移到顶层。不会删除任何任务。 |
+| `{n}` project and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` project and `{n2}` subfolders move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolders move to the top level. No tasks are deleted. | `{n}` 个项目和 `{n2}` 个子文件夹将移到顶层。不会删除任何任务。 |
+| Could not create a note: {message} | 无法创建笔记：{message} |
+| Could not delete `{name}`: {message} | 无法删除 `{name}`：{message} |
+| Could not move `{name}`: {message} | 无法移动 `{name}`：{message} |
+| Could not reorder files: {message} | 无法重新排列文件：{message} |
+| Could not save a copy: {message} | 无法保存副本：{message} |
+| Moved `{name}`, but could not preserve its drop position: {message} | 已移动 `{name}`，但无法保留其放置位置：{message} |
+| Invalid vault path: `{name}` | 无效的保管库路径：`{name}` |
+| Changes · `{n}` worktrees | 更改 · `{n}` 个工作树 |
+| All changes: `{n}` file<br>All changes: `{n}` files | 所有更改：`{n}` 个文件 |
+| All changes: `{n}` file, +`{n2}` -`{n3}`<br>All changes: `{n}` files, +`{n2}` -`{n3}` | 所有更改：`{n}` 个文件，+`{n2}` -`{n3}` |
+| All changes in `{n}` worktrees: `{n2}` file<br>All changes in `{n}` worktrees: `{n2}` files | `{n}` 个工作树中的所有更改：`{n2}` 个文件 |
+| All changes in `{n}` worktrees: `{n2}` file, +`{n3}` -`{n4}`<br>All changes in `{n}` worktrees: `{n2}` files, +`{n3}` -`{n4}` | `{n}` 个工作树中的所有更改：`{n2}` 个文件，+`{n3}` -`{n4}` |
+| Changed files: {label}, `{n}` file<br>Changed files: {label}, `{n}` files | 已更改的文件：{label}，`{n}` 个文件 |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}` | 已更改的文件：{label}，`{n}` 个文件，+`{n2}` -`{n3}` |
+| Changed files: {label}, `{n}` file, `{n2}` paused<br>Changed files: {label}, `{n}` files, `{n2}` paused | 已更改的文件：{label}，`{n}` 个文件，`{n2}` 个已暂停 |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`, `{n4}` paused<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}`, `{n4}` paused | 已更改的文件：{label}，`{n}` 个文件，+`{n2}` -`{n3}`，`{n4}` 个已暂停 |
+| Couldn't refresh: {message}. Showing the last known status. | 无法刷新：{message}。显示的是最后已知的状态。 |
+| No local changes relative to `{name}`. | 相对于 `{name}` 没有本地更改。 |
+| Show image preview for `{name}` | 显示 `{name}` 的图像预览 |
+| Show raw SVG diff for `{name}` | 显示 `{name}` 的原始 SVG 差异 |
+| `{n}` more file not shown<br>`{n}` more files not shown | 还有 `{n}` 个文件未显示 |
+| Open BB thread `{name}` | 打开 BB 对话 `{name}` |
+| No open pull requests in `{name}`. | `{name}` 中没有打开的 Pull Request。 |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ({message}) | GitHub CLI 无法连接 GitHub。请检查网络或钥匙串；插件会自动重试。（{message}） |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. ({message}) | GitHub CLI 不可用或未认证。请从 cli.github.com 安装，运行 \`gh auth login\`，然后重新加载插件。（{message}） |
+| `{n}` pull request<br>`{n}` pull requests | `{n}` 个 Pull Request |
+| `{n}` failing | `{n}` 个失败 |
+| `{n}` running | `{n}` 个运行中 |
+| `{n}` uploading | `{n}` 个正在上传 |
+| · `{n}` passed | · `{n}` 个通过 |
+| · `{n}` passed, `{n2}` failed | · `{n}` 个通过，`{n2}` 个失败 |
+| · `{n}` passed, `{n2}` pending | · `{n}` 个通过，`{n2}` 个待定 |
+| · `{n}` passed, `{n2}` failed, `{n3}` pending | · `{n}` 个通过，`{n2}` 个失败，`{n3}` 个待定 |
+| · `{n}` paused | · `{n}` 个已暂停 |
 
 ## Hints with the name their place shows
 
@@ -1130,6 +1189,10 @@ Lines of the English column are spellings of the same sentence.
 | After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}` 年后 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
 | `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | 等待删除的工作副本：`{n}` 个 │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
 | Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | 还关联了其他对话： │ `{n}` 个 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| Create it │ inside `{name}` │ . | 将在 │ `{name}` 中创建 │ 。 | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| Create it │ at the vault root │ . | 将在 │ 保管库根目录中创建 │ 。 | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| `{n}` │ PRs | `{n}` │ 个 PR | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| `{n}` │ PRs │ · │ `{n2}` │ failing | `{n}` │ 个 PR │ · │ `{n2}` │ 个失败 | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
 
 ## Window titles
 

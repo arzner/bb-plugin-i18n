@@ -318,5 +318,93 @@
   {
     "en": "not scanned",
     "ru": "не просканировано"
+  },
+  {
+    "en": "Choose project…",
+    "ru": "Выбери проект…"
+  },
+  {
+    "en": "Choose status…",
+    "ru": "Выбери статус…"
+  },
+  {
+    "en": "Choose priority…",
+    "ru": "Выбери приоритет…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "ru": "Нет задач в отслеживаемых репозиториях."
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "ru": "Нет пул-реквестов в отслеживаемых репозиториях."
+  },
+  {
+    "en": "No issues match this filter.",
+    "ru": "Нет задач, подходящих под этот фильтр."
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "ru": "Нет пул-реквестов, подходящих под этот фильтр."
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "ru": "Нет открытых пул-реквестов в репозиториях этого проекта."
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "ru": "GitHub CLI не удалось связаться с GitHub. Проверь сеть или связку ключей; плагин повторит попытку сам. ()"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "ru": "GitHub CLI недоступен или не авторизован. Установи его с cli.github.com, выполни `gh auth login` и перезагрузи плагин. ()"
+  },
+  {
+    "en": "Worktree · default · default",
+    "ru": "Рабочее дерево · по умолчанию · по умолчанию"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "ru": "Задать приоритет, сейчас: Срочный"
+  },
+  {
+    "en": "Set priority, currently High",
+    "ru": "Задать приоритет, сейчас: Высокий"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "ru": "Задать приоритет, сейчас: Средний"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "ru": "Задать приоритет, сейчас: Низкий"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "ru": "Задать приоритет, сейчас: Без приоритета"
+  },
+  {
+    "en": "New Backlog task",
+    "ru": "Новая задача: Бэклог"
+  },
+  {
+    "en": "New Todo task",
+    "ru": "Новая задача: К выполнению"
+  },
+  {
+    "en": "New In Progress task",
+    "ru": "Новая задача: В работе"
+  },
+  {
+    "en": "New In Review task",
+    "ru": "Новая задача: На ревью"
+  },
+  {
+    "en": "New Done task",
+    "ru": "Новая задача: Готово"
+  },
+  {
+    "en": "New Canceled task",
+    "ru": "Новая задача: Отменено"
   }
 ]

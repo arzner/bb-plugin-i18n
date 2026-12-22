@@ -334,5 +334,97 @@
   {
     "en": "not scanned",
     "zh-TW": "未掃描"
+  },
+  {
+    "en": "Choose project…",
+    "zh-TW": "選擇專案…"
+  },
+  {
+    "en": "Choose status…",
+    "zh-TW": "選擇狀態…"
+  },
+  {
+    "en": "Choose priority…",
+    "zh-TW": "選擇優先順序…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "zh-TW": "追蹤的存放庫中沒有 Issue。"
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "zh-TW": "追蹤的存放庫中沒有 Pull Request。"
+  },
+  {
+    "en": "No issues match this filter.",
+    "zh-TW": "沒有符合此篩選條件的 Issue。"
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "zh-TW": "沒有符合此篩選條件的 Pull Request。"
+  },
+  {
+    "en": "No open pull requests in the tracked repos.",
+    "zh-TW": "追蹤的存放庫中沒有開啟的 Pull Request。"
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "zh-TW": "此專案的存放庫中沒有開啟的 Pull Request。"
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "zh-TW": "GitHub CLI 無法連線到 GitHub。請檢查網路或鑰匙圈；外掛程式會自動重試。（）"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "zh-TW": "GitHub CLI 無法使用或未認證。請從 cli.github.com 安裝，執行 `gh auth login`，然後重新載入外掛程式。（）"
+  },
+  {
+    "en": "Worktree · default · default",
+    "zh-TW": "工作樹 · 預設 · 預設"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "zh-TW": "設定優先順序，目前為「緊急」"
+  },
+  {
+    "en": "Set priority, currently High",
+    "zh-TW": "設定優先順序，目前為「高」"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "zh-TW": "設定優先順序，目前為「中」"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "zh-TW": "設定優先順序，目前為「低」"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "zh-TW": "設定優先順序，目前為「無優先順序」"
+  },
+  {
+    "en": "New Backlog task",
+    "zh-TW": "新增「待規劃」任務"
+  },
+  {
+    "en": "New Todo task",
+    "zh-TW": "新增「待辦」任務"
+  },
+  {
+    "en": "New In Progress task",
+    "zh-TW": "新增「進行中」任務"
+  },
+  {
+    "en": "New In Review task",
+    "zh-TW": "新增「審閱中」任務"
+  },
+  {
+    "en": "New Done task",
+    "zh-TW": "新增「完成」任務"
+  },
+  {
+    "en": "New Canceled task",
+    "zh-TW": "新增「已取消」任務"
   }
 ]
