@@ -569,7 +569,7 @@
 | Blog — bb | 博客 — bb |  | `src/bb-0.51-01.json` |
 | Blue | 蓝色 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-12.json` |
 | Board | 看板 | plugin tasks (text) | `src/bb-0.51-11.json` |
-| Bold | 粗体 | core, plugin tasks (label, text) | `src/bb-0.51-11.json` |
+| Bold | 粗体 | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Bootstrapping machine | 正在初始化机器 | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | 分支 | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-07.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | 无法检查此工作副本，因此无法更改分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-09.json` |

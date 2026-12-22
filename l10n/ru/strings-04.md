@@ -431,7 +431,7 @@
 | No worktrees in this project yet | В этом проекте пока нет рабочих деревьев |  | `src/wave2-09.json` |
 | No worktrees in this project yet. | В этом проекте пока нет рабочих деревьев. |  | `src/batch3.json` |
 | Nobody until switched on | Никто, пока не включат | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | Нет | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/batch3.json` |
+| None | Нет | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/batch3.json` |
 | none active | нет активных | plugin tasks (text) | `src/wave5.json` |
 | None detected | Не обнаружено | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
 | None installed | Ничего не установлено | MachineSettingsView (text) | `src/batch3.json` |

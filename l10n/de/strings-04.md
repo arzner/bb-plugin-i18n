@@ -324,7 +324,7 @@
 | No worktrees in this project yet | In diesem Projekt gibt es noch keine Worktrees |  | `src/bb-0.50-10.json` |
 | No worktrees in this project yet. | In diesem Projekt gibt es noch keine Worktrees. |  | `src/bb-0.50-10.json` |
 | Nobody until switched on | Niemand, bis eingeschaltet | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | Keine | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/bb-0.50-15.json` |
+| None | Keine | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/bb-0.50-15.json` |
 | none active | keine aktiv | plugin tasks (text) | `src/bb-0.50-34.json` |
 | None detected | Nichts erkannt | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
 | None installed | Nichts installiert | MachineSettingsView (text) | `src/bb-0.50-15.json` |

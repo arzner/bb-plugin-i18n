@@ -425,10 +425,65 @@ function positionOf(node) {
  * friends, Mermaid (its chunks carry an uppercase hash), KaTeX, xterm, graph
  * layout and drag-and-drop libraries. Syntax grammars and color themes need no
  * entry here: their literals are regular expressions and scope names, which
- * the text filter drops anyway.
+ * the text filter drops anyway. The code of the syntax highlighters is in
+ * `LIBRARY_CHUNK`.
  */
 const VENDOR_CHUNK =
   /^(boot-vendor|dist|worker-portable|rolldown-runtime|plugin-zod-runtime|katex|markdown-katex|xterm|addon-.*|cytoscape\..*|dagre.*|graphlib|d3-.*|rough\..*|sortable\..*|mermaid.*|.*Diagram.*|.*-[A-Z0-9]{8})$/;
+
+/**
+ * Chunks of the syntax highlighters and the diff library in the app bundle
+ * (#274): Shiki (`core`, `shiki`, `tokensToHtml`, and `themes` with
+ * @pierre/theming's collections of code themes), its regular expression
+ * engines (`engine-javascript`, oniguruma-to-es; `engine-oniguruma`),
+ * Highlights (`highlights`) and @pierre/diffs' worker pool
+ * (`pierre-worker-pool`). Their literals are the libraries' errors and
+ * names, thrown at or logged for a developer ("Atomic group cannot have
+ * flags", "AbBGyYzZ", "WorkerPoolManager: no workers configured"), so such
+ * a chunk is read for the strings of `BB_TEXT_IN_LIBRARY_CHUNKS` only, and
+ * for no template.
+ */
+const LIBRARY_CHUNK =
+  /^(core|shiki|tokensToHtml|themes|engine-javascript|engine-oniguruma|highlights|pierre-worker-pool)$/;
+
+/**
+ * The strings of a chunk of `LIBRARY_CHUNK` that the dictionaries have
+ * entries for, by chunk (bb 0.52, #274): bb's own error, logged when a
+ * code theme does not reach the worker pool, which bb bundles with
+ * @pierre/diffs (every language), and the display names of two of
+ * @pierre/theming's code themes (ru, de, zh-CN). Each is read where it is
+ * in its chunk, as in any chunk of the app; the chunk's other literals are
+ * not. `npm run strings` warns when one is no longer in its chunk
+ * (`libraryChunkReport`).
+ */
+export const BB_TEXT_IN_LIBRARY_CHUNKS = new Map([
+  ["pierre-worker-pool", new Set(["Failed to apply the code theme to the Pierre worker pool"])],
+  ["themes", new Set(["Pierre Dark Tritanopia", "Pierre Light Tritanopia"])],
+]);
+
+/**
+ * The strings of `kept` (`BB_TEXT_IN_LIBRARY_CHUNKS`) that a snapshot's
+ * strings (`{ en, where }`) no longer have in their chunk, as the lines of
+ * a warning: bb reworded or moved one, or renamed its chunk. A reworded
+ * string in a library chunk is dropped with the libraries' errors, so the
+ * warning is the only sign of it.
+ */
+export function libraryChunkReport(strings, kept = BB_TEXT_IN_LIBRARY_CHUNKS) {
+  const byText = new Map(strings.map((entry) => [entry.en, entry]));
+  const missing = [];
+  for (const [chunk, texts] of kept) {
+    for (const text of texts) {
+      if (!byText.get(text)?.where.includes(chunk)) missing.push(`  ${JSON.stringify(text)}  (${chunk})`);
+    }
+  }
+  if (missing.length === 0) return [];
+  return [
+    `warning: ${missing.length} of bb's strings in the syntax highlighters' chunks ` +
+      `${missing.length === 1 ? "is" : "are"} not in ${missing.length === 1 ? "its chunk" : "their chunks"} any more; ` +
+      `look for the new text or chunk in bb's bundle and update BB_TEXT_IN_LIBRARY_CHUNKS (tools/extract-strings.mjs):`,
+    ...missing,
+  ];
+}
 
 /**
  * Plugin servers and host daemons are mostly protocol and vendored code. Only
@@ -465,7 +520,12 @@ export function looksLikePhrase(text) {
 
 function bundleClass(bundle) {
   if (bundle.server) return "server";
-  if (bundle.app) return VENDOR_CHUNK.test(bundle.where) ? null : "app";
+  if (bundle.app) {
+    if (VENDOR_CHUNK.test(bundle.where)) return null;
+    // A library chunk without a string of bb's is not even parsed.
+    if (LIBRARY_CHUNK.test(bundle.where)) return BB_TEXT_IN_LIBRARY_CHUNKS.has(bundle.where) ? "library" : null;
+    return "app";
+  }
   return bundle.where.endsWith("/app") ? "app" : "backend";
 }
 
@@ -904,7 +964,15 @@ function extractFrom(bundle, found, templates) {
     if (raw !== null) {
       const into = template === null || whole ? found : templates;
       const key = template === null || whole ? raw : template.shape;
-      if (isReportedStep(node)) {
+      if (kind === "library") {
+        // A chunk of the syntax highlighters (#274): bb's own strings in it,
+        // read as in the app's other chunks, and nothing else.
+        const kept = BB_TEXT_IN_LIBRARY_CHUNKS.get(bundle.where);
+        if (literal !== null && kept.has(literal.replace(/\s+/g, " ").trim())) {
+          const position = positionOf(node);
+          if (accepts("app", position, literal, besideElement(node))) record(found, literal, bundle.where, position);
+        }
+      } else if (isReportedStep(node)) {
         if (looksLikeText(raw)) record(into, key, bundle.where, "report.step");
       } else if (kind === "server") {
         if (looksLikeText(raw) && (isHostStatusMessage(node) || isReturnedBy(node, lifecycle.writers))) {
@@ -1155,6 +1223,9 @@ export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (l
     // malformed exclusion list fails here, before anything is written.
     const check = checkTemplates(templates, languageShapes(dictDir), readExclusions(join(root, EXCLUSIONS_FILE)));
     for (const line of templateReport(check, version)) log(line);
+    // bb's own strings in the syntax highlighters' chunks, which a new
+    // wording would lose with the libraries' errors (#274).
+    for (const line of libraryChunkReport(strings)) log(line);
 
     // The todo list first: a `--out` that cannot be written fails before
     // the snapshot changes.

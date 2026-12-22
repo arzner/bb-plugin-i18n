@@ -278,7 +278,7 @@
 | No worktrees in this project yet | 此项目还没有工作树 |  | `src/bb-0.51-03.json` |
 | No worktrees in this project yet. | 此项目还没有工作树。 |  | `src/bb-0.51-03.json` |
 | Nobody until switched on | 开启前无人可用 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | 无 | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/bb-0.51-07.json` |
+| None | 无 | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/bb-0.51-07.json` |
 | none active | 无活跃项 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | None detected | 未检测到 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
 | None installed | 未安装 | MachineSettingsView (text) | `src/bb-0.51-07.json` |

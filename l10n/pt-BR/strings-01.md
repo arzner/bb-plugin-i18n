@@ -463,7 +463,7 @@
 | Blocked by rules | Bloqueado por regras | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Blue | Azul | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | Quadro | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Bold | Negrito | core, plugin tasks (label, text) | `src/bb-0.51-08.json` |
+| Bold | Negrito | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Bootstrapping machine | Inicializando a máquina | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | *same as English* | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-01.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | As alterações de branch estão indisponíveis porque não foi possível inspecionar esta cópia local. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |

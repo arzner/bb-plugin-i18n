@@ -150,7 +150,6 @@
 {"en":"A split layout supports at most 8 panes","where":["index"],"as":["message"]}
 {"en":"A star on GitHub helps bb grow.","where":["plugin:github-star/app"],"as":["children"]}
 {"en":"A submission was settled.","where":["plugin:bb-harness/server"],"as":["description"]}
-{"en":"A theme or themes option is required","where":["highlights","shiki"],"as":["text"]}
 {"en":"A thread cannot be its own parent.","where":["index"],"as":["body"]}
 {"en":"A thread row status set by a plugin","where":["plugin:plugin-api-docs/app"],"as":["label"]}
 {"en":"A thread to send to; repeat for each thread","where":["plugin:bulk-reply/server"],"as":["description"]}
@@ -166,15 +165,12 @@
 {"en":"ACP permission request","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["title"]}
 {"en":"ACP provider","where":["thread-and-compose"],"as":["ariaLabel"]}
 {"en":"ACP providers","where":["marketplace","plugin:plugin-api-docs/app","plugin:provider-acp"],"as":["displayName","firstParty","manifest.name"]}
-{"en":"AHex","where":["engine-javascript"],"as":["text"]}
 {"en":"AI services","where":["index","plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["label","title"]}
-{"en":"ANSI language does not have grammar state","where":["core"],"as":["text"]}
 {"en":"API behavior","where":["plugin:plugin-api-docs/app"],"as":["children"]}
 {"en":"API identifier.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"API key","where":["plugin:account-pool/app","plugin:bb-harness/app","plugin:plugin-api-docs/app"],"as":["children","placeholder","text"]}
 {"en":"API key, Case-sensitive search","where":["plugin:plugin-api-docs/app"],"as":["text"]}
 {"en":"Aa","where":["ThreadTerminalView","plugin:theme-preview/app"],"as":["children"]}
-{"en":"AbBGyYzZ","where":["engine-javascript"],"as":["text"]}
 {"en":"Abandon move","where":["ServerMoveOverlayController"],"as":["text"]}
 {"en":"Abandon move…","where":["ServerMoveOverlayController"],"as":["children"]}
 {"en":"Abandoning…","where":["ServerMoveOverlayController"],"as":["text"]}
@@ -445,7 +441,7 @@
 {"en":"Anthropic API key, --provider claude only. Unsafe: exposes the key in process arguments, shell history, and agent transcripts","where":["plugin:account-pool/server"],"as":["description"]}
 {"en":"Anthropic's agentic coding tool","where":["plugin:provider-claude-code/host"],"as":["description"]}
 {"en":"Antigravity","where":["thread-detail"],"as":["antigravity"]}
-{"en":"Any","where":["engine-javascript","thread-detail"],"as":["text"]}
+{"en":"Any","where":["thread-detail"],"as":["text"]}
 {"en":"Any time","where":["plugin:storage-retention/app"],"as":["children"]}
 {"en":"Apex origin, e.g. https://getbb.app","where":["plugin:bb-account/app","plugin:connect/app"],"as":["text"]}
 {"en":"Apostrophe","where":["thread-detail"],"as":["text"]}
@@ -532,7 +528,6 @@
 {"en":"At","where":["plugin:automations/app"],"as":["text"]}
 {"en":"At least one field besides type must be provided","where":["index"],"as":["text"]}
 {"en":"At least one field must be provided","where":["index"],"as":["text"]}
-{"en":"Atomic group cannot have flags","where":["engine-javascript"],"as":["text"]}
 {"en":"Attach HEAD to a branch in this checkout to create or switch branches here.","where":["plugin:environment-project-checkout/app"],"as":["guidance"]}
 {"en":"Attach a file to a task or comment","where":["plugin:tasks/server"],"as":["summary"]}
 {"en":"Attach an existing agent thread to a task","where":["plugin:tasks/server"],"as":["summary"]}
@@ -638,8 +633,6 @@
 {"en":"Background tasks outlive their spawning turn; thread scope keeps turn windows sequence-contiguous (late progress must not interleave into later turns' ranges).","where":["workspace-route"],"as":["rationale"]}
 {"en":"Background work","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["title"]}
 {"en":"Backlog","where":["plugin:tasks/app"],"as":["backlog"]}
-{"en":"Backreference","where":["engine-javascript"],"as":["text"]}
-{"en":"Backrefs","where":["engine-javascript"],"as":["text"]}
 {"en":"Backspace","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Backward","where":["plugin:account-pool/app","plugin:thread-list/app"],"as":["text"]}
 {"en":"Badges","where":["plugin:theme-preview/app"],"as":["children"]}
@@ -670,7 +663,7 @@
 {"en":"Blur","where":["plugin:theme-preview/app"],"as":["title"]}
 {"en":"Board","where":["plugin:tasks/app"],"as":["text"]}
 {"en":"Body has already been consumed.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
-{"en":"Bold","where":["core","plugin:tasks/app"],"as":["label","text"]}
+{"en":"Bold","where":["plugin:tasks/app"],"as":["label"]}
 {"en":"Book a dentist appointment","where":["plugin:tasks/server"],"as":["title"]}
 {"en":"Bool","where":["thread-detail"],"as":["text"]}
 {"en":"Boolean","where":["thread-detail"],"as":["text"]}
@@ -768,7 +761,6 @@
 {"en":"Can't open this mic. Choose another.","where":["MicrophonePreferences"],"as":["text"]}
 {"en":"Can't reach","where":["plugin:mcp-gateway/app"],"as":["text"]}
 {"en":"Can't reach this tab","where":["BrowserTabDeck"],"as":["title"]}
-{"en":"Can't replace root node","where":["engine-javascript"],"as":["text"]}
 {"en":"Cancel","where":["AddMachineDialog","ApplicationUrlDialogView","MachineRenameDialog","OnboardingFirstRun","PluginInstallJobsHost","ProjectsSettingsSection","QueuedMessagesList","SettingsView","ThreadArchiveDialog","ThreadTerminalView","ToolsView","confirm-delete-dialog","plugin:account-pool/app","plugin:agent-annotations/app","plugin:ask-user-question/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:connect/app","plugin:docs/app","plugin:github/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:monaco-editor/app","plugin:plugin-api-docs/app","plugin:prompt-library/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","root-compose","thread-detail"],"as":["children","label","text","tooltip"]}
 {"en":"Cancel a pending automatic provider retry","where":["plugin:provider-retry/server"],"as":["summary"]}
 {"en":"Cancel a workflow run","where":["plugin:workflows/server"],"as":["summary"]}
@@ -794,7 +786,6 @@
 {"en":"Cannot close document, a token (`","where":["plugin:composer/app","thread-detail"],"as":["text"]}
 {"en":"Cannot compare node with itself","where":["workspace-route"],"as":["text"]}
 {"en":"Cannot compile `","where":["markdown-html"],"as":["text"]}
-{"en":"Cannot compile unknown node `","where":["core","tokensToHtml"],"as":["text"]}
 {"en":"Cannot flush characters from a tokenizer callback","where":["markdown-html"],"as":["text"]}
 {"en":"Cannot handle MDX estrees without `createEvaluater`","where":["thread-detail"],"as":["text"]}
 {"en":"Cannot join","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -818,7 +809,6 @@
 {"en":"Cannot load \"tailwind-merge\": this bundle must be loaded by the BB app, which provides the shared plugin runtime (globalThis.__bbPluginRuntime).","where":["plugin:account-pool/app","plugin:agent-annotations/app","plugin:ask-user-question/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:browser-automation/app","plugin:bulk-reply/app","plugin:composer/app","plugin:concurrency-limit/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github-star/app","plugin:github/app","plugin:inline-vis/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:monaco-editor/app","plugin:navigation/app","plugin:pdf-preview/app","plugin:plugin-api-docs/app","plugin:prompt-library/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:server-switcher/app","plugin:skills/app","plugin:storage-retention/app","plugin:tailscale/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","plugin:workflows/app"],"as":["text"]}
 {"en":"Cannot load \"zod\": this bundle must be loaded by the BB app, which provides the shared plugin runtime (globalThis.__bbPluginRuntime).","where":["plugin:account-pool/app","plugin:agent-annotations/app","plugin:ask-user-question/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:connect/app","plugin:docs/app","plugin:git/app","plugin:github-pr-status/app","plugin:mcp-gateway/app","plugin:prompt-library/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:provider-usage/app","plugin:push-notifications/app","plugin:secrets/app","plugin:skills/app","plugin:tailscale/app","plugin:tasks/app","plugin:thread-list/app","plugin:workflows/app"],"as":["text"]}
 {"en":"Cannot parse `style` attribute","where":["thread-detail"],"as":["text"]}
-{"en":"Cannot provide options when copying a regexp","where":["engine-javascript"],"as":["text"]}
 {"en":"Cannot serialize `","where":["thread-detail"],"as":["text"]}
 {"en":"Cannot serialize code with `","where":["thread-detail"],"as":["text"]}
 {"en":"Cannot serialize emphasis with `","where":["thread-detail"],"as":["text"]}
@@ -830,7 +820,6 @@
 {"en":"Cannot specify both `message` and `error` params","where":["plugin:composer/app"],"as":["text"]}
 {"en":"Cannot stringify circular structure without alias nodes","where":["plugin:docs/app"],"as":["text"]}
 {"en":"Cannot summarize an empty timeline activity run","where":["thread-detail"],"as":["text"]}
-{"en":"Cannot use multiple overlapping recursions","where":["engine-javascript"],"as":["text"]}
 {"en":"Canvas 2D context unavailable","where":["index"],"as":["text"]}
 {"en":"Cap text with experimental_sliceUtf16Head(value, maxChars) from @get-bb/plugin-sdk, @get-bb/plugin-sdk/app or @get-bb/plugin-sdk/host (and experimental_sliceUtf16Tail from @get-bb/plugin-sdk/host) so a cut never leaves half an emoji, which strict agent providers such as Codex reject","where":["plugin:plugin-api-docs/app"],"as":["reference"]}
 {"en":"Capabilities","where":["ToolsView","plugin:plugin-api-docs/app","thread-detail"],"as":["anchor","children","label"]}
@@ -864,8 +853,7 @@
 {"en":"Changing the AI service failed","where":["SettingsView"],"as":["text"]}
 {"en":"Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread.","where":["plugin:push-notifications/app"],"as":["children"]}
 {"en":"Char","where":["thread-detail"],"as":["text"]}
-{"en":"Character","where":["engine-javascript","thread-detail"],"as":["text"]}
-{"en":"Character class range out of order","where":["engine-javascript"],"as":["text"]}
+{"en":"Character","where":["thread-detail"],"as":["text"]}
 {"en":"ChatGPT","where":["plugin:account-pool/app"],"as":["text"]}
 {"en":"ChatGPT through Account Pooler","where":["plugin:bb-harness/server"],"as":["name"]}
 {"en":"Check","where":["AddMachineDialog","NotificationCenterPanel","OnboardingFirstRun","SettingsView","ToolsView","index","thread-detail"],"as":["buttonLabel","completed","text"]}
@@ -1220,7 +1208,6 @@
 {"en":"Connection not secure","where":["BrowserTabDeck"],"as":["aria-label"]}
 {"en":"Connections","where":["plugin:mcp-gateway/app"],"as":["aria-label","children","label","title"]}
 {"en":"Consumer","where":["index","plugin:account-pool/app","plugin:automations/app","plugin:bb-harness/app","plugin:composer/app","plugin:environment-modal-sandbox/app","plugin:git/app","plugin:github-pr-status/app","plugin:github/app","plugin:navigation/app","plugin:provider-usage/app","plugin:skills/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app"],"as":["text"]}
-{"en":"Container expected","where":["engine-javascript"],"as":["text"]}
 {"en":"Content block index.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Content does not fit in gap","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Content hole must be the only child of its parent node","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -1534,8 +1521,6 @@
 {"en":"Cycle reasoning effort backward","where":["app-command-metadata"],"as":["text"]}
 {"en":"Cycle reasoning effort forward","where":["app-command-metadata"],"as":["text"]}
 {"en":"DATABASE_URL=postgres://… SENTRY_DSN=https://…","where":["ProjectsSettingsSection"],"as":["placeholder"]}
-{"en":"DEFAULT","where":["engine-javascript"],"as":["DEFAULT"]}
-{"en":"DEFINE groups cannot be used with recursion","where":["engine-javascript"],"as":["text"]}
 {"en":"DOM position not inside the editor","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"DOMCharacterDataModified","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Danger zone","where":["MachineSettingsView","ProjectDetailSettingsView"],"as":["title"]}
@@ -1799,9 +1784,6 @@
 {"en":"Duplicate use of step JSON ID","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Duration of a phase invocation and its decision commit.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Dynamic require of \"","where":["plugin:git/app"],"as":["text"]}
-{"en":"ES2018","where":["engine-javascript"],"as":["ES2018"]}
-{"en":"ES2024","where":["engine-javascript"],"as":["ES2024"]}
-{"en":"ES2025","where":["engine-javascript"],"as":["ES2025","bestEffortTarget"]}
 {"en":"ES256","where":["dpop"],"as":["alg"]}
 {"en":"Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.","where":["plugin:account-pool/app"],"as":["description"]}
 {"en":"Each new code works once.","where":["plugin:connect/app"],"as":["children"]}
@@ -1984,7 +1966,6 @@
 {"en":"Expanded Mermaid diagram preview with zoom and pan controls.","where":["thread-detail"],"as":["children"]}
 {"en":"Expanded image","where":["thread-detail"],"as":["imageAlt"]}
 {"en":"Expanded image preview","where":["thread-detail"],"as":["title"]}
-{"en":"Expected CSS palette","where":["highlights"],"as":["text"]}
 {"en":"Expected `Fragment` in options","where":["thread-detail"],"as":["text"]}
 {"en":"Expected `bullet` (`","where":["thread-detail"],"as":["text"]}
 {"en":"Expected `jsxDEV` in options when `development: true`","where":["thread-detail"],"as":["text"]}
@@ -2009,9 +1990,7 @@
 {"en":"Expected http/s scheme when method is not GET.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
 {"en":"Expected http/s scheme.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
 {"en":"Expected input to be a string","where":["plugin:git/app"],"as":["text"]}
-{"en":"Expected node with body array","where":["engine-javascript"],"as":["text"]}
 {"en":"Expected node, got `","where":["plugin:composer/app","thread-detail"],"as":["text"]}
-{"en":"Expected node, not `","where":["core","tokensToHtml"],"as":["text"]}
 {"en":"Expected number, got '","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Expected pattern to be a non-empty string","where":["plugin:git/app"],"as":["text"]}
 {"en":"Expected substring","where":["thread-detail"],"as":["text"]}
@@ -2156,7 +2135,6 @@
 {"en":"Failed to open terminal","where":["index"],"as":["text"]}
 {"en":"Failed to pin thread.","where":["index"],"as":["fallbackMessage","text"]}
 {"en":"Failed to pin threads.","where":["index"],"as":["fallbackMessage"]}
-{"en":"Failed to post message to worker:","where":["pierre-worker-pool"],"as":["text"]}
 {"en":"Failed to queue message","where":["index","thread-detail"],"as":["text"]}
 {"en":"Failed to regenerate title.","where":["index"],"as":["fallbackMessage"]}
 {"en":"Failed to reload plugin","where":["ToolsView"],"as":["text"]}
@@ -2480,7 +2458,6 @@
 {"en":"Gray","where":["plugin:tasks/app"],"as":["label"]}
 {"en":"Green","where":["SettingsView","plugin:tasks/app"],"as":["green","label"]}
 {"en":"Grep","where":["workspace-route"],"as":["text"]}
-{"en":"Group","where":["engine-javascript"],"as":["text"]}
 {"en":"Group tab here","where":["ThreadSecondaryPanel"],"as":["label"]}
 {"en":"Group, sort, and draw every row your own way","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Groups","where":["plugin:thread-list/app"],"as":["aria-label","children"]}
@@ -2533,7 +2510,6 @@
 {"en":"High risk","where":["plugin:provider-codex/app"],"as":["children"]}
 {"en":"Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here.","where":["MachineSettingsView"],"as":["text"]}
 {"en":"Highlight matches such as ticket numbers or TODOs without changing the text","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
-{"en":"Highlighter is disposed","where":["tokensToHtml"],"as":["text"]}
 {"en":"Hold messages until a condition clears, such as a concurrency limit","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Hold the removal until the copy is written","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Home","where":["ThreadTerminalView","index","plugin-frontend","plugin:account-pool/app","plugin:automations/app","plugin:bb-harness/app","plugin:composer/app","plugin:docs/app","plugin:environment-modal-sandbox/app","plugin:git/app","plugin:github-pr-status/app","plugin:github/app","plugin:navigation/app","plugin:provider-usage/app","plugin:skills/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","workspace-route"],"as":["children","label","text"]}
@@ -2637,7 +2613,6 @@
 {"en":"Included with BB","where":["ToolsView"],"as":["text"]}
 {"en":"Included with BB; disable this plugin instead.","where":["ToolsView"],"as":["text"]}
 {"en":"Incompatible","where":["ToolsView"],"as":["label"]}
-{"en":"Incomplete escape \"\"","where":["engine-javascript"],"as":["text"]}
 {"en":"Inconsistent open depths","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Index","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Indigo","where":["plugin:tasks/app"],"as":["label"]}
@@ -2718,9 +2693,6 @@
 {"en":"Invalid SJIS character:","where":["browser","plugin:connect/app"],"as":["text"]}
 {"en":"Invalid UTF-8","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["reason"]}
 {"en":"Invalid array passed to renderSpec","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"en":"Invalid body; expected array of nodes","where":["engine-javascript"],"as":["text"]}
-{"en":"Invalid body; expected array of one or more Alternative nodes","where":["engine-javascript"],"as":["text"]}
-{"en":"Invalid character class range","where":["engine-javascript"],"as":["text"]}
 {"en":"Invalid command action","where":["plugin:provider-codex/host"],"as":["message"]}
 {"en":"Invalid composer draft: text, mention ranges, or attachments are invalid.","where":["plugin-frontend"],"as":["text"]}
 {"en":"Invalid content for node","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -2732,7 +2704,6 @@
 {"en":"Invalid entry was ignored: the value must be true, false, or a list of version constraints. This plugin is neither force-enabled nor blocked until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"Invalid first pivot index","where":["workspace-route"],"as":["text"]}
 {"en":"Invalid git branch name","where":["index","plugin:git/app","plugin:git/server","thread-detail"],"as":["message"]}
-{"en":"Invalid grammar state","where":["core"],"as":["text"]}
 {"en":"Invalid hex color:","where":["browser","plugin:connect/app"],"as":["text"]}
 {"en":"Invalid include","where":["index"],"as":["message"]}
 {"en":"Invalid input","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["invalid-input","text"]}
@@ -2759,20 +2730,15 @@
 {"en":"Invalid mode","where":["browser","plugin:connect/app"],"as":["text"]}
 {"en":"Invalid mode:","where":["browser","plugin:connect/app"],"as":["text"]}
 {"en":"Invalid node type:","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"en":"Invalid options, either `theme` or `themes` must be provided","where":["core"],"as":["text"]}
-{"en":"Invalid or unspecified flag \"y\" mode","where":["engine-javascript"],"as":["text"]}
 {"en":"Invalid parent directory.","where":["RemotePathBrowser"],"as":["text"]}
 {"en":"Invalid path","where":["plugin:git/server"],"as":["message"]}
 {"en":"Invalid plugin command ID","where":["index"],"as":["text"]}
-{"en":"Invalid quote `","where":["core","thread-detail","tokensToHtml"],"as":["text"]}
-{"en":"Invalid recursionLimit; use 2-20","where":["engine-javascript"],"as":["text"]}
-{"en":"Invalid reversed quantifier range","where":["engine-javascript"],"as":["text"]}
+{"en":"Invalid quote `","where":["thread-detail"],"as":["text"]}
 {"en":"Invalid root directory.","where":["plugin-frontend"],"as":["text"]}
 {"en":"Invalid second pivot index","where":["workspace-route"],"as":["text"]}
 {"en":"Invalid snapshot JSON","where":["plugin:github-pr-status/server"],"as":["message"]}
 {"en":"Invalid source. Check the marketplace listing.","where":["ToolsView"],"as":["text"]}
 {"en":"Invalid status code","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["reason"]}
-{"en":"Invalid subroutine number","where":["engine-javascript"],"as":["text"]}
 {"en":"Invalid system call","where":["plugin:bb-harness/server","plugin:environment-git-worktree/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host"],"as":["description"]}
 {"en":"Invalid task link. Expected a task key like TSK-4.","where":["plugin:tasks/app"],"as":["children"]}
 {"en":"Invalid text node in JSON","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -2800,7 +2766,7 @@
 {"en":"It takes file bytes (Blob), and a script can only pass JSON. Write the file on a machine with the write tool, or run a command there.","where":["plugin:bb-harness/server"],"as":["reason"]}
 {"en":"It was opened in bb on a different computer.","where":["BrowserTabDeck"],"as":["body"]}
 {"en":"It's saved in its composer so you can retry.","where":["thread-and-compose"],"as":["description"]}
-{"en":"Italic","where":["core","plugin:tasks/app"],"as":["label","text"]}
+{"en":"Italic","where":["plugin:tasks/app"],"as":["label"]}
 {"en":"Its","where":["ThreadArchiveDialog","ThreadDeleteDialog"],"as":["children","text"]}
 {"en":"Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.","where":["SettingsView"],"as":["description"]}
 {"en":"Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup.","where":["plugin:storage-retention/app"],"as":["unsavedCommits"]}
@@ -2902,7 +2868,6 @@
 {"en":"Launched subagent","where":["plugin:provider-claude-code/host"],"as":["completed"]}
 {"en":"Launching subagent","where":["plugin:provider-claude-code/host"],"as":["pending"]}
 {"en":"Layers","where":["thread-detail"],"as":["text"]}
-{"en":"Lazy compilation requires subclass","where":["engine-javascript"],"as":["text"]}
 {"en":"Lazy components","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["title"]}
 {"en":"Leave --home out for every project, or pass --home project.","where":["plugin:mcp-gateway/server"],"as":["hint"]}
 {"en":"Leave a comment…","where":["plugin:github/app"],"as":["placeholder"]}
@@ -3014,7 +2979,6 @@
 {"en":"Live preview","where":["MicrophonePreferences"],"as":["children"]}
 {"en":"Live shadow","where":["plugin:theme-preview/app"],"as":["children"]}
 {"en":"Live tasks held by this Harness; decremented at terminal settlement or close.","where":["plugin:bb-harness/server"],"as":["description"]}
-{"en":"Ll","where":["engine-javascript"],"as":["text"]}
 {"en":"Load data only for the threads whose header is on screen","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Load diff","where":["TimelineFileDiffBlock","plugin:git/app"],"as":["children"]}
 {"en":"Load earlier activity","where":["thread-detail"],"as":["text"]}
@@ -3122,20 +3086,15 @@
 {"en":"Logical request or poll duration.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Login session was not found. Start again.","where":["plugin:account-pool/server"],"as":["message"]}
 {"en":"Long","where":["thread-detail"],"as":["text"]}
-{"en":"Lookbehind includes a pattern not allowed by Oniguruma","where":["engine-javascript"],"as":["text"]}
 {"en":"Looked for MCP servers to import","where":["plugin:mcp-gateway/server"],"as":["completed"]}
 {"en":"Looking for MCP servers to import","where":["plugin:mcp-gateway/server"],"as":["pending"]}
 {"en":"Looking for git repos you've touched recently…","where":["OnboardingFirstRun"],"as":["children"]}
 {"en":"Looking for servers…","where":["plugin:mcp-gateway/app"],"as":["children"]}
 {"en":"Low","where":["plugin:bb-harness/server","plugin:provider-claude-code/server","plugin:provider-codex/server","plugin:provider-pi/server","plugin:tasks/app","thread-and-compose"],"as":["label","low"]}
 {"en":"Low reasoning effort","where":["plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-pi/host"],"as":["description"]}
-{"en":"Lower","where":["engine-javascript"],"as":["text"]}
 {"en":"Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply","where":["SettingsView"],"as":["headline"]}
 {"en":"Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned.","where":["plugin:account-pool/app"],"as":["children"]}
-{"en":"Lowercase","where":["engine-javascript"],"as":["text"]}
 {"en":"Lowercase tag; repeat or pass a comma-separated list, at most 20","where":["plugin:memory/server"],"as":["description"]}
-{"en":"Lt","where":["engine-javascript"],"as":["text"]}
-{"en":"Lu","where":["engine-javascript"],"as":["text"]}
 {"en":"M0 0h11.377v11.372H0zM12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zM12.623 12.623H24V24H12.623z","where":["machine-os-mark-paths"],"as":["windows"]}
 {"en":"M0 0v24h12.8v-3.2h8V3.2h-3.2v1.6h1.6v14.4H4.8V4.8h8V1.6h9.6v20.8h-8V24H24V0Zm1.6 1.6h9.6v1.6h-8v8H1.6Zm0 11.2h1.6v8h8v1.6H1.6Z","where":["machine-os-mark-paths"],"as":["omarchy"]}
 {"en":"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701","where":["SettingsView","machine-os-mark-paths"],"as":["apple","text"]}
@@ -3446,7 +3405,6 @@
 {"en":"Must be an HTTP or HTTPS URL.","where":["plugin:account-pool/app"],"as":["text"]}
 {"en":"Must be at most 1.","where":["plugin:account-pool/app"],"as":["text"]}
 {"en":"Must be greater than 0.","where":["plugin:account-pool/app"],"as":["text"]}
-{"en":"Must invoke loadWasm first.","where":["engine-oniguruma"],"as":["text"]}
 {"en":"Muted","where":["plugin:push-notifications/app"],"as":["muted"]}
 {"en":"My skills","where":["plugin:skills/app"],"as":["label","text"]}
 {"en":"NAME","where":["plugin:memory/server"],"as":["placeholder"]}
@@ -3465,7 +3423,6 @@
 {"en":"Navigation","where":["PluginChoiceSettings","SettingsSidebar","marketplace","plugin:docs/app","plugin:navigation","plugin:plugin-api-docs/app","plugin:tasks/app","thread-detail"],"as":["children","displayName","label","manifest.name","text","title"]}
 {"en":"Navigation couldn't load.","where":["index"],"as":["children"]}
 {"en":"Navigation rail, reusable prompts, and notification controls","where":["SettingsView"],"as":["headline"]}
-{"en":"Nd","where":["engine-javascript"],"as":["text"]}
 {"en":"Needs Keychain access to read its cookie encryption key. Approve the prompt and try again.","where":["plugin-frontend"],"as":["needsKeychainApproval"]}
 {"en":"Needs a key","where":["plugin:mcp-gateway/app"],"as":["children"]}
 {"en":"Needs attention","where":["ToolsView"],"as":["label"]}
@@ -3474,7 +3431,6 @@
 {"en":"Needs input only","where":["plugin:push-notifications/app"],"as":["input-only"]}
 {"en":"Needs its plugin's control","where":["root-compose"],"as":["text"]}
 {"en":"Needs sign-in","where":["plugin:mcp-gateway/app"],"as":["text"]}
-{"en":"Nested absence function not supported by Oniguruma","where":["engine-javascript"],"as":["text"]}
 {"en":"Nested mappings are not allowed in compact mappings","where":["plugin:docs/app"],"as":["text"]}
 {"en":"Network access","where":["thread-detail"],"as":["text"]}
 {"en":"Never","where":["ThreadInfoEntries","plugin:account-pool/app","plugin:storage-retention/app","thread-detail"],"as":["children","description","text"]}
@@ -3693,10 +3649,9 @@
 {"en":"No value supplied for attribute","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"No workflow runs were found for this thread.","where":["plugin:workflows/app"],"as":["children"]}
 {"en":"Nobody until switched on","where":["plugin:mcp-gateway/server"],"as":["label"]}
-{"en":"Node expected","where":["engine-javascript"],"as":["text"]}
 {"en":"Node type from different schema used (","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"NodeType.create can't construct text nodes","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"en":"None","where":["MachineSettingsView","ThreadInfoEntries","core","plugin:mcp-gateway/app","plugin:provider-codex/server","plugin:provider-pi/server","thread-and-compose"],"as":["children","label","none","searchText","text"]}
+{"en":"None","where":["MachineSettingsView","ThreadInfoEntries","plugin:mcp-gateway/app","plugin:provider-codex/server","plugin:provider-pi/server","thread-and-compose"],"as":["children","label","none","searchText","text"]}
 {"en":"None detected","where":["ProjectDetailSettingsView"],"as":["children"]}
 {"en":"None installed","where":["MachineSettingsView"],"as":["children"]}
 {"en":"None yet","where":["plugin:github/app"],"as":["children"]}
@@ -3723,7 +3678,6 @@
 {"en":"Not signed in","where":["plugin:bb-harness/app","plugin:mcp-gateway/app","thread-and-compose"],"as":["description","text"]}
 {"en":"Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.","where":["plugin:bb-harness/app"],"as":["children"]}
 {"en":"Not started","where":["plugin:workflows/app"],"as":["children"]}
-{"en":"Not supported!","where":["core"],"as":["text"]}
 {"en":"Not tested","where":["plugin:mcp-gateway/app"],"as":["text"]}
 {"en":"Not used in","where":["plugin:storage-retention/app"],"as":["aria-label","children"]}
 {"en":"Notes","where":["plugin:docs/app"],"as":["aria-label"]}
@@ -3756,13 +3710,10 @@
 {"en":"Number of git commits created","where":["plugin:provider-claude-code/host"],"as":["description"]}
 {"en":"Number of pull requests created","where":["plugin:provider-claude-code/host"],"as":["description"]}
 {"en":"Number of tokens used","where":["plugin:provider-claude-code/host"],"as":["description"]}
-{"en":"Numbered backref/subroutine not allowed when using named capture","where":["engine-javascript"],"as":["text"]}
-{"en":"Numbered backrefs","where":["engine-javascript"],"as":["text"]}
 {"en":"Numeric character references cannot be disallowed","where":["thread-detail"],"as":["text"]}
 {"en":"Numeric character references cannot be empty","where":["thread-detail"],"as":["text"]}
 {"en":"Numeric character references cannot be outside the permissible Unicode range","where":["thread-detail"],"as":["text"]}
 {"en":"Numeric character references must be terminated by a semicolon","where":["thread-detail"],"as":["text"]}
-{"en":"Numeric key expected","where":["engine-javascript"],"as":["text"]}
 {"en":"OAuth","where":["plugin:account-pool/app"],"as":["text"]}
 {"en":"OPEN","where":["plugin:github/app"],"as":["open"]}
 {"en":"Observe successful environment removal with its previous machine and path","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
@@ -3930,7 +3881,6 @@
 {"en":"Opens this plugin's configuration.","where":["ToolsView"],"as":["text"]}
 {"en":"Operation","where":["plugin:environment-project-checkout/app"],"as":["text"]}
 {"en":"Optimistic updaters must be pure and replayable; generate IDs and timestamps before mutate","where":["plugin:plugin-api-docs/app"],"as":["reference"]}
-{"en":"Option `regexConstructor` is not provided","where":["engine-javascript"],"as":["text"]}
 {"en":"Option descriptions cannot be blank","where":["plugin:ask-user-question/app"],"as":["text"]}
 {"en":"Option labels cannot be blank","where":["plugin:ask-user-question/app"],"as":["text"]}
 {"en":"Optional","where":["plugin:ask-user-question/app","plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-pi/app","thread-detail"],"as":["children"]}
@@ -4076,16 +4026,8 @@
 {"en":"Pick them.","where":["plugin:mcp-gateway/app"],"as":["detail"]}
 {"en":"Pick up groceries","where":["plugin:tasks/server"],"as":["title"]}
 {"en":"Picked up draggable item","where":["plugin:account-pool/app","plugin:thread-list/app"],"as":["text"]}
-{"en":"Pierre Dark","where":["themes"],"as":["pierre-dark"]}
-{"en":"Pierre Dark Protanopia & Deuteranopia","where":["themes"],"as":["pierre-dark-protanopia-deuteranopia"]}
-{"en":"Pierre Dark Soft","where":["themes"],"as":["pierre-dark-soft"]}
 {"en":"Pierre Dark Tritanopia","where":["themes"],"as":["pierre-dark-tritanopia"]}
-{"en":"Pierre Dark Vibrant","where":["themes"],"as":["pierre-dark-vibrant"]}
-{"en":"Pierre Light","where":["themes"],"as":["pierre-light"]}
-{"en":"Pierre Light Protanopia & Deuteranopia","where":["themes"],"as":["pierre-light-protanopia-deuteranopia"]}
-{"en":"Pierre Light Soft","where":["themes"],"as":["pierre-light-soft"]}
 {"en":"Pierre Light Tritanopia","where":["themes"],"as":["pierre-light-tritanopia"]}
-{"en":"Pierre Light Vibrant","where":["themes"],"as":["pierre-light-vibrant"]}
 {"en":"Pin","where":["index"],"as":["label","title"]}
 {"en":"Pin itself on install, and leave a pick the user made alone","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Pin or unpin the focused thread.","where":["app-command-metadata"],"as":["text"]}
@@ -4098,7 +4040,6 @@
 {"en":"Pinned threads are never archived, moved to cold storage or deleted.","where":["plugin:storage-retention/app"],"as":["children"]}
 {"en":"Pinned threads, custom sections, projects, machines, and nested threads.","where":["plugin:thread-list/app"],"as":["description"]}
 {"en":"Place bb's model and mode controls, and show where a handoff or reply sends","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
-{"en":"Plain language does not have grammar state","where":["core"],"as":["text"]}
 {"en":"Plan","where":["plugin:composer/app","thread-and-compose","thread-detail"],"as":["compactLabel","label","title"]}
 {"en":"Plan Mode","where":["thread-and-compose"],"as":["label"]}
 {"en":"Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.","where":["marketplace","plugin:tasks"],"as":["description","manifest.description"]}
@@ -4367,9 +4308,6 @@
 {"en":"Puzzle","where":["plugin-ui","thread-detail"],"as":["plugin-development","text"]}
 {"en":"QR code to pair the bb mobile app","where":["plugin:connect/app"],"as":["alt"]}
 {"en":"QR code to sign another device in","where":["SettingsView"],"as":["alt"]}
-{"en":"Quantifier","where":["engine-javascript"],"as":["text"]}
-{"en":"Quantifier requires a repeatable token","where":["engine-javascript"],"as":["text"]}
-{"en":"Quantifier value unsupported in Oniguruma","where":["engine-javascript"],"as":["text"]}
 {"en":"Question","where":["thread-detail"],"as":["text"]}
 {"en":"Question timeout","where":["plugin:ask-user-question/server"],"as":["label"]}
 {"en":"Questions","where":["app-command-metadata"],"as":["label"]}
@@ -5248,7 +5186,6 @@
 {"en":"Shift-Mod-z","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Shift-Mod-я","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Shift-Tab","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"en":"Shiki instance has been disposed","where":["core"],"as":["text"]}
 {"en":"Ship a board your agents move cards across while they work.","where":["thread-detail"],"as":["hook"]}
 {"en":"Ship dark mode","where":["plugin:plugin-api-docs/app"],"as":["anchor","title"]}
 {"en":"Ship release candidate","where":["plugin:plugin-api-docs/app"],"as":["children"]}
@@ -5630,9 +5567,7 @@
 {"en":"Stream setup progress, and clean up when the thread is done","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Streamer mode","where":["SettingsView","thread-detail"],"as":["text","title"]}
 {"en":"Strict","where":["markdown-html","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"en":"Strikethrough","where":["core"],"as":["text"]}
 {"en":"String","where":["thread-detail"],"as":["text"]}
-{"en":"String expected as pattern","where":["engine-javascript"],"as":["text"]}
 {"en":"Stripe mock","where":["plugin:plugin-api-docs/app"],"as":["children"]}
 {"en":"Structure gap-replace would overwrite content","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Structure replace would overwrite content","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -5651,8 +5586,6 @@
 {"en":"Submit edit (Enter)","where":["thread-detail"],"as":["submitTitle"]}
 {"en":"Submit response","where":["plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app"],"as":["children"]}
 {"en":"Submitting...","where":["plugin-frontend","root-compose","thread-detail"],"as":["text"]}
-{"en":"Subroutine","where":["engine-javascript"],"as":["text"]}
-{"en":"Subroutine uses a group number that's not defined","where":["engine-javascript"],"as":["text"]}
 {"en":"Subscription id, as `bb push-notifications list` prints it","where":["plugin:push-notifications/server"],"as":["description"]}
 {"en":"Subscription usage is account-scoped state that can affect multiple turns and threads.","where":["workspace-route"],"as":["rationale"]}
 {"en":"Succeeded","where":["ToolsView","plugin:automations/app"],"as":["label"]}
@@ -6021,7 +5954,6 @@
 {"en":"This machine","where":["MachineSettingsView","SettingsView"],"as":["children","text"]}
 {"en":"This machine is offline. Scanning and cleanup are available once it reconnects.","where":["plugin:storage-retention/app"],"as":["children"]}
 {"en":"This machine is waiting for approval in your tailnet.","where":["plugin:tailscale/app"],"as":["body"]}
-{"en":"This method should only be called if the source is a string","where":["core"],"as":["text"]}
 {"en":"This only takes a moment.","where":["SettingsView"],"as":["children"]}
 {"en":"This pane has no right panel.","where":["workspace-route"],"as":["children"]}
 {"en":"This panel view is unavailable.","where":["ThreadSecondaryPanel"],"as":["children"]}
@@ -6318,13 +6250,10 @@
 {"en":"Unavailable — machine removed","where":["plugin-frontend"],"as":["text"]}
 {"en":"Uncached input tokens.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Unclosed braced range","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"en":"Unclosed comment group \"(?#\"","where":["engine-javascript"],"as":["text"]}
-{"en":"Unclosed group","where":["engine-javascript"],"as":["text"]}
 {"en":"Uncommitted","where":["plugin:git/app","plugin:plugin-api-docs/app"],"as":["anchor","label","uncommitted"]}
 {"en":"Uncommitted change counts of each environment's repositories other than its main one, keyed by environment id. repos is null when the environment has none.","where":["plugin:git/app","thread-detail"],"as":["experimental_description"]}
 {"en":"Uncommitted changes","where":["plugin:git/app"],"as":["label"]}
 {"en":"Uncommitted files","where":["plugin:git/app"],"as":["label"]}
-{"en":"Underline","where":["core"],"as":["text"]}
 {"en":"Understand or control token, context-window, and provider-quota use.","where":["index","marketplace"],"as":["description"]}
 {"en":"Understand, inspect, build, or debug bb and its plugin surfaces.","where":["index","marketplace"],"as":["description"]}
 {"en":"Undo","where":["index","plugin:docs/app","plugin:monaco-editor/app"],"as":["children","label"]}
@@ -6332,11 +6261,6 @@
 {"en":"Unexpected block-seq-ind on same line with key","where":["plugin:docs/app","plugin:docs/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
 {"en":"Unexpected cleanup result","where":["plugin:storage-retention/app"],"as":["text"]}
 {"en":"Unexpected doc-end without preceding document","where":["plugin:docs/app"],"as":["text"]}
-{"en":"Unexpected match for standard token type!","where":["core"],"as":["text"]}
-{"en":"Unexpected named backref in transformed AST","where":["engine-javascript"],"as":["text"]}
-{"en":"Unexpected non-recursive subroutine in transformed AST","where":["engine-javascript"],"as":["text"]}
-{"en":"Unexpected options","where":["engine-javascript"],"as":["text"]}
-{"en":"Unexpected path","where":["engine-javascript"],"as":["text"]}
 {"en":"Unexpected status payload.","where":["plugin:connect/app","plugin:tailscale/app"],"as":["text"]}
 {"en":"Unexpected token '","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Unexpected trailing text","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -6369,7 +6293,6 @@
 {"en":"Unknown state","where":["markdown-html"],"as":["text"]}
 {"en":"Unlimited","where":["plugin:concurrency-limit/app"],"as":["placeholder"]}
 {"en":"Unlink","where":["plugin:tasks/app"],"as":["children","noneLabel"]}
-{"en":"Unmatched \")\"","where":["engine-javascript"],"as":["text"]}
 {"en":"Unpaid Services terms","where":["plugin:bb-harness/server"],"as":["label"]}
 {"en":"Unpaused","where":["plugin:bb-harness/server","plugin:environment-git-worktree/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host"],"as":["description"]}
 {"en":"Unpin","where":["index"],"as":["label"]}
@@ -6382,9 +6305,6 @@
 {"en":"Unstar","where":["plugin:prompt-library/app"],"as":["aria-label","title"]}
 {"en":"Unstar a prompt","where":["plugin:prompt-library/server"],"as":["summary"]}
 {"en":"Unsupported","where":["SettingsView"],"as":["text"]}
-{"en":"Unsupported absence function \"(?~|\"","where":["engine-javascript"],"as":["text"]}
-{"en":"Unsupported flag \"P\"","where":["engine-javascript"],"as":["text"]}
-{"en":"Unsupported possessive interval quantifier chain with \"?\"","where":["engine-javascript"],"as":["text"]}
 {"en":"Untitled thread","where":["plugin:composer/app","plugin:storage-retention/app","plugin:tasks/server"],"as":["children","text","title"]}
 {"en":"Untracked","where":["plugin:git/app"],"as":["label","text","untracked"]}
 {"en":"Up to date","where":["MachineSettingsView","plugin:git/app","update-state"],"as":["label","text"]}
@@ -6444,8 +6364,6 @@
 {"en":"Upgrade command copied","where":["SettingsView"],"as":["successMessage"]}
 {"en":"Uploading","where":["plugin:composer/app"],"as":["children"]}
 {"en":"Uploading attachments...","where":["plugin-frontend","plugin:composer/app","root-compose"],"as":["text"]}
-{"en":"Upper","where":["engine-javascript"],"as":["text"]}
-{"en":"Uppercase","where":["engine-javascript"],"as":["text"]}
 {"en":"Urgent","where":["plugin:tasks/app"],"as":["urgent"]}
 {"en":"Usage","where":["plugin:provider-usage/app"],"as":["children"]}
 {"en":"Usage could not be collected.","where":["plugin:provider-usage/server"],"as":["message"]}
@@ -6483,9 +6401,6 @@
 {"en":"Use folder & continue","where":["root-compose"],"as":["text"]}
 {"en":"Use lowercase alphanumeric extension names with single `_` or `-` separators between segments","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Use my own OAuth app","where":["plugin:mcp-gateway/app"],"as":["children"]}
-{"en":"Use of \"X\" requires non-strict accuracy","where":["engine-javascript"],"as":["text"]}
-{"en":"Use of case-insensitive backref to case-sensitive group requires target ES2025 or non-strict accuracy","where":["engine-javascript"],"as":["text"]}
-{"en":"Use of character class intersection requires min target ES2024","where":["engine-javascript"],"as":["text"]}
 {"en":"Use one tab registration for thread and navigation-page contexts; core Info and Git's Diff use it","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Use optimistic SDK writes and bb's actions to move, pin, rename, restore, archive, and split threads","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Use separate chunks for surfaces that are not on screen at startup. With this, a plugin can:","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["summary"]}
@@ -6529,10 +6444,6 @@
 {"en":"User questions cannot include more than 10 questions","where":["workspace-route"],"as":["text"]}
 {"en":"User questions cannot include more than 4 options","where":["workspace-route"],"as":["text"]}
 {"en":"User questions must allow free text or provide at least one option","where":["plugin:bb-harness/server","plugin:environment-git-worktree/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host","workspace-route"],"as":["message"]}
-{"en":"Uses \"G\" in a way that requires a subclass","where":["engine-javascript"],"as":["text"]}
-{"en":"Uses \"G\" in a way that requires non-strict accuracy","where":["engine-javascript"],"as":["text"]}
-{"en":"Uses \"K\" in a way that's unsupported","where":["engine-javascript"],"as":["text"]}
-{"en":"Uses nested character class in a way that requires min target ES2024","where":["engine-javascript"],"as":["text"]}
 {"en":"Using an array from an attribute object as a DOM spec. This may be an attempted cross site scripting attack.","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Using the parent Account Pooler","where":["plugin:account-pool/app"],"as":["label"]}
 {"en":"Utilities","where":["marketplace"],"as":["displayName"]}
@@ -6543,7 +6454,6 @@
 {"en":"Validation vocabulary meta-schema","where":["plugin:mcp-gateway/server","plugin:mcp/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["title"]}
 {"en":"Value","where":["plugin:mcp-gateway/app","plugin:mcp-gateway/server","plugin:provider-claude-code/host","plugin:provider-codex/host","thread-detail"],"as":["children","text","title"]}
 {"en":"Value copied","where":["plugin:git/app","thread-detail"],"as":["successMessage"]}
-{"en":"Value expected","where":["engine-javascript"],"as":["text"]}
 {"en":"Values are typed by the user into a secure form; they never reach the agent, argv, or logs.","where":["plugin:secrets/server"],"as":["description"]}
 {"en":"Variable name already exists.","where":["ProjectsSettingsSection"],"as":["text"]}
 {"en":"Vault","where":["plugin:docs/app"],"as":["aria-label"]}
@@ -6698,16 +6608,6 @@
 {"en":"Work, Personal…","where":["plugin:bb-harness/app"],"as":["placeholder"]}
 {"en":"Worked","where":["thread-detail"],"as":["text","verb"]}
 {"en":"Worked for","where":["thread-detail"],"as":["text"]}
-{"en":"Worker error:","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"Worker slot failures","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"WorkerPoolManager.getOrCreateDiffHighlightCacheTask: Invalid task created","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"WorkerPoolManager.getOrCreateDiffHighlightCacheTask: Invalid task type","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"WorkerPoolManager.getOrCreateFileHighlightCacheTask: Invalid task created","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"WorkerPoolManager.getOrCreateFileHighlightCacheTask: Invalid task type","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"WorkerPoolManager.primeDiffHighlightCache: worker pool is not working","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"WorkerPoolManager.primeFileHighlightCache: worker pool is not working","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"WorkerPoolManager: no workers configured","where":["pierre-worker-pool"],"as":["text"]}
-{"en":"WorkerPoolManager: onWorkerError threw:","where":["pierre-worker-pool"],"as":["text"]}
 {"en":"Workflow","where":["plugin-frontend","plugin-ui","plugin:workflows/app","thread-detail"],"as":["aria-label","ariaLabel","tasks-and-workflows","workflow"]}
 {"en":"Workflow file inside the origin folder; relative paths resolve from the CLI working directory","where":["plugin:workflows/server"],"as":["description"]}
 {"en":"Workflow finished","where":["plugin:provider-claude-code/host"],"as":["completed"]}
