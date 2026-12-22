@@ -963,3 +963,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | «Закрити вкладку «README.md»», «Згорнути «План»» |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «Відправник: Fix the login», «Відповідь на запитання «Database»» |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | «Машину «studio-mac» від’єднано» |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | uk |
+|---|---|
+| cookies (the BB browser's import, with a count) | cookie, Latin and invariable: «Імпортовано cookie з Chrome: 12», «Пропущено: 3» |
+| old server copy | стара копія сервера |
+| switch over (the server's move) | перемикатися на: «Усі машини й застосунки перемикаються на {name}.» |
+| version range | діапазон версій |
+| rolled back | відкочено: «Оновлення до 1.2.0 не вдалося, його відкочено.» |
+| screenshot, avatar | знімок екрана, аватар |
+| authorization code | код авторизації |
+| log (a provider CLI's setup or update log) | журнал налаштування, журнал оновлення (as «Копіювати журнал оновлення») |

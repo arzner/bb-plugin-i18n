@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed version unknown | 설치된 버전을 알 수 없음 | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | 설치된 버전을 알 수 없음; 새 릴리스 있음 |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | 설치된 버전을 알 수 없음; 더 새로운 버전 필요 |  | `src/bb-0.51-03.json` |
+| Installed: | 설치됨: |  | `src/bb-0.51-03.json` |
+| Installing | 설치 중 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | 플러그인 설치 중… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | 설치하는 중… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | 설치 수 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 | Installs itself when you're idle | 사용하지 않을 때 스스로 설치됨 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Installs when bb restarts | bb를 다시 시작하면 설치됨 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | 지침 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
@@ -1008,13 +1016,5 @@
 | Plan review | 계획 검토 | thread-detail (label) | `src/bb-0.51-05.json` |
 | Plan usage | 요금제 사용량 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | 작업을 계획, 추적, 라우팅, 예약하거나 자동화합니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Plans, mockups, and files you open will show up here. | 여는 계획, 목업, 파일이 여기에 표시됩니다. | NewTabPage (text) | `src/bb-0.51-05.json` |
-| Please try again | 다시 시도하세요 | index (description) | `src/bb-0.51-05.json` |
-| Please try again. | 다시 시도하세요. | thread-and-compose (description) | `src/bb-0.51-05.json` |
-| Please try opening the link again. | 링크를 다시 열어 보세요. | thread-detail (description) | `src/bb-0.51-05.json` |
-| Plugin | 플러그인 | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
-| Plugin action failed | 플러그인 작업 실패 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Plugin API Tester | 플러그인 API 테스터 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | 플러그인 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

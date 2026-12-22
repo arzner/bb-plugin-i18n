@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| More agents, more models, redesigned Settings | 更多智能体、更多模型、重新设计的设置 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| More footer actions | 更多页脚操作 | index (aria-label, mobileTitle) | `src/bb-0.51-06.json` |
+| More from this author | 该作者的更多插件 | ToolsView (label) | `src/bb-0.51-14.json` |
+| More keys to copy with --apply | 要通过 --apply 复制的更多密钥 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More menu | “更多”菜单 | SidebarFooterCustomize (label) | `src/bb-0.51-13.json` |
+| More menu items | “更多”菜单项 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
+| More models | 更多模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| More pages | 更多页面 |  | `src/bb-0.51-03.json` |
 | More plugin actions | 更多插件操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | More plugins | 更多插件 | index (label) | `src/bb-0.51-06.json` |
 | More sidebar navigation | 更多侧边栏导航 |  | `src/bb-0.51-03.json` |
@@ -878,6 +886,7 @@
 | Project ids whose rows are collapsed. | 已折叠行的项目 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Project information | 项目信息 | ProjectDetailSettingsView (title) | `src/bb-0.51-11.json` |
 | Project name | 项目名称 | plugin thread-list (label) | `src/bb-0.51-11.json` |
+| Project name cannot be empty. | 项目名称不能为空。 |  | `src/bb-0.52-templates.json` |
 | Project name: | 项目名称： | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
 | Project path | 项目路径 | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-11.json` |
 | Project path must be an absolute path. | 项目路径必须是绝对路径。 | index (text) | `src/bb-0.51-06.json` |
@@ -1003,14 +1012,5 @@
 | Queued — goes to the agent with your next message | 已排队 — 会随你的下一条消息发送给智能体 |  | `src/bb-0.51-03.json` |
 | Quick open file | 快速打开文件 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Quick palette | 快捷面板 | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.51-06.json` |
-| Quieter updates and safer approvals | 更安静的更新和更安全的批准 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Quit the browser first so its cookie database can be read. | 请先退出浏览器，以便读取其 Cookie 数据库。 | plugin-frontend (browserRunning) | `src/bb-0.51-08.json` |
-| Quota switch threshold | 配额切换阈值 | plugin account-pool (aria-label, label) | `src/bb-0.51-04.json` |
-| Quota used | 已用配额 | plugin provider-usage (text) | `src/bb-0.52-01.json` |
-| Quote | 引用 | plugin tasks, thread-detail (label, text) | `src/bb-0.51-11.json` |
-| Rail | 侧轨 | plugin navigation (title) | `src/bb-0.51-09.json` |
-| Ran | 已运行 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran ... | 已运行 … |  | `src/bb-0.51-04.json` |
-| Ran 12 tests | 已运行 12 个测试 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

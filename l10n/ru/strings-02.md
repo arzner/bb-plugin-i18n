@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Closed Pull Request | Закрытый пул-реквест |  | `src/batch2.json` |
+| Closing agent | Закрывает агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
+| Cloud | Облако | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Cloud (detected) | Облако (автоопределение) |  | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/wave2-08.json` |
 | Code \& Reviews | Код и ревью | marketplace (displayName) | `src/bb-0.50-plugins.json` |
@@ -819,6 +822,9 @@
 | Enter a variable name. | Введи имя переменной. | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Enter a whole number. | Введи целое число. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter добавляет уточнение — оно запустится, когда агент остановится. Command+Enter (Ctrl+Enter в Windows и Linux) направляет текущий запуск. | SettingsView (description) | `src/bb-0.50.json` |
+| Enter an absolute path to the project folder. | Введи абсолютный путь к папке проекта. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | Введи абсолютный путь Windows к папке проекта, например C:\\Users\\me\\repo. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | Введи абсолютный путь WSL к папке проекта, например /home/me/repo или /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Введи API-ключ Anthropic | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Введи ID аккаунта Cloudflare | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Введи ID Cloudflare AI Gateway | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -999,17 +1005,11 @@
 | Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
 | Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
 | Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
+| Failed to disable plugin | Не удалось отключить плагин |  | `src/bb-0.52-templates.json` |
 | Failed to edit | Не удалось изменить |  | `core.json` |
 | Failed to edit message | Не удалось изменить сообщение | index (text) | `src/wave2-08.json` |
 | Failed to edit queued message | Не удалось изменить сообщение в очереди | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to edit the message | Не удалось изменить сообщение | thread-detail (fallbackMessage) | `src/wave2-08.json` |
 | Failed to edit the message. | Не удалось изменить сообщение. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
-| Failed to exit Plan mode. | Не удалось выйти из режима плана. | thread-detail (failureMessage) | `src/wave2-08.json` |
-| Failed to fetch | Не удалось загрузить |  | `src/wave5.json` |
-| Failed to fork thread. | Не удалось форкнуть тред. | thread-detail (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to group queued messages | Не удалось сгруппировать сообщения в очереди | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/wave2-05.json` |
-| Failed to group queued messages. | Не удалось сгруппировать сообщения в очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
-| Failed to install the bb CLI skills. | Не удалось установить навыки bb CLI. | SettingsView (errorMessage) | `src/wave2-08.json` |
-| Failed to load | Не удалось загрузить | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

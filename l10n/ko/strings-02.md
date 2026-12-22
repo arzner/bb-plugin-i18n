@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't create that folder. | 해당 폴더를 만들 수 없습니다. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't determine the latest desktop release. | 최신 데스크톱 릴리스를 확인할 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't dismiss the update result | 업데이트 결과를 닫을 수 없음 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't install. Check your connection and retry. | 설치할 수 없습니다. 연결을 확인하고 다시 시도하세요. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agent | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agents | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
@@ -385,6 +388,9 @@
 | Enter a variable name. | 변수 이름을 입력하세요. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 정수를 입력하세요. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter는 후속 메시지를 추가하며, 에이전트가 멈추면 실행됩니다. Command+Enter(Windows와 Linux에서는 Ctrl+Enter)는 실행 중인 턴에 끼어듭니다. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | 프로젝트 폴더에 대한 절대 경로를 입력하세요. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | 프로젝트 폴더에 대한 Windows 절대 경로를 입력하세요(예: C:\\Users\\me\\repo). |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | 프로젝트 폴더에 대한 WSL 절대 경로를 입력하세요(예: /home/me/repo 또는 /mnt/c/...). |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Anthropic API 키 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Cloudflare 계정 ID 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Cloudflare AI Gateway ID 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -534,11 +540,13 @@
 | Failed to delete skill. | 스킬을 삭제하지 못했습니다. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | 스레드를 삭제하지 못했습니다. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | 스레드를 삭제하지 못했습니다. | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | 플러그인 비활성화 실패 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 편집 실패 |  | `core.json` |
 | Failed to edit message | 메시지를 편집하지 못했습니다 | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | 대기 중인 메시지를 편집하지 못했습니다 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | 메시지를 편집하지 못했습니다 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | 메시지를 편집하지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | 플러그인 활성화 실패 |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | 계획 모드를 종료하지 못했습니다. | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | 가져오지 못함 |  | `src/bb-0.52-04.json` |
 | Failed to fork thread. | 스레드를 포크하지 못했습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,13 +1011,5 @@
 | Installed | 설치됨 | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 | Installed by | 설치한 주체 | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | 설치된 플러그인 | index (label) | `src/bb-0.51-03.json` |
-| Installed version unknown | 설치된 버전을 알 수 없음 | root-compose (text) | `src/bb-0.51-03.json` |
-| Installed version unknown; newer release available | 설치된 버전을 알 수 없음; 새 릴리스 있음 |  | `src/bb-0.51-03.json` |
-| Installed version unknown; requires a newer version | 설치된 버전을 알 수 없음; 더 새로운 버전 필요 |  | `src/bb-0.51-03.json` |
-| Installed: | 설치됨: |  | `src/bb-0.51-03.json` |
-| Installing | 설치 중 | plugin skills (text) | `src/bb-0.51-03.json` |
-| Installing plugin… | 플러그인 설치 중… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
-| Installing… | 설치하는 중… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
-| Installs | 설치 수 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to turn off plugin safe mode | 无法关闭插件安全模式 | index (text) | `src/bb-0.51-06.json` |
+| Failed to turn on plugin safe mode | 无法开启插件安全模式 | index (text) | `src/bb-0.51-06.json` |
+| Failed to unarchive thread. | 无法取消归档对话。 | ThreadInfoEntries, index (errorMessage, fallbackMessage) | `src/bb-0.51-14.json` |
+| Failed to unarchive threads. | 无法取消归档对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to unpin and move thread. | 取消置顶并移动对话失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Failed to unpin thread. | 无法取消置顶对话。 | index, plugin thread-list (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to unpin threads. | 无法取消置顶对话。 | index (text) | `src/bb-0.51-06.json` |
+| Failed to update appearance. | 无法更新外观。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to update environment. | 无法更新环境。 |  | `src/bb-0.51-02.json` |
 | Failed to update experiments. | 无法更新实验功能。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to update general settings. | 无法更新常规设置。 | sortable-settings-rows (errorMessage) | `src/bb-0.51-06.json` |
@@ -1003,13 +1011,5 @@
 | Monthly usage | 每月用量 |  | `core.json` |
 | More | 更多 | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-06.json` |
 | More actions | 更多操作 | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-08.json` |
-| More agents, more models, redesigned Settings | 更多智能体、更多模型、重新设计的设置 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| More footer actions | 更多页脚操作 | index (aria-label, mobileTitle) | `src/bb-0.51-06.json` |
-| More from this author | 该作者的更多插件 | ToolsView (label) | `src/bb-0.51-14.json` |
-| More keys to copy with --apply | 要通过 --apply 复制的更多密钥 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| More menu | “更多”菜单 | SidebarFooterCustomize (label) | `src/bb-0.51-13.json` |
-| More menu items | “更多”菜单项 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
-| More models | 更多模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
-| More pages | 更多页面 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider retry | Anbieter-Wiederholung | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
+| Provider sandbox error | Sandbox-Fehler des Anbieters |  | `src/bb-0.50-11.json` |
+| Provider session was replaced; provider-side context was lost. | Die Anbieter-Sitzung wurde ersetzt; der Kontext auf Anbieterseite ging verloren. |  | `src/bb-0.50-11.json` |
+| Provider stream disconnected | Stream des Anbieters getrennt |  | `src/bb-0.50-11.json` |
+| Provider turn stopped responding | Die Runde beim Anbieter reagiert nicht mehr |  | `src/bb-0.50-11.json` |
+| Provider unavailable | Anbieter nicht verfügbar | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
+| Provider usage | Anbieter-Nutzung | marketplace, plugin plugin-api-docs, plugin provider-usage (aria-label, displayName, firstParty +2) | `src/bb-0.50-27.json` |
+| Provider usage (Pro) | Anbieter-Nutzung (Pro) |  | `src/bb-0.50-11.json` |
+| Provider usage (Pro) settings | Einstellungen von Provider usage (Pro) |  | `src/bb-0.50-11.json` |
 | Provider usage could not be loaded. | Die Nutzung des Anbieters konnte nicht geladen werden. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Provider usage refresh failed | Aktualisieren der Anbieternutzung fehlgeschlagen | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Provider, model and reasoning | Anbieter, Modell und Denkaufwand | thread-and-compose (text) | `src/bb-0.50-17.json` |
@@ -444,6 +453,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Wiederhole die Uploads unten, entferne eine Datei, um sie zu überspringen, oder überspringe alle und öffne die Aufgabe. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | Runden nach vorübergehenden Fehlern des Anbieters und nach dem Zurücksetzen von Abo-Limits wiederholen. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.50-27.json` |
 | Retry update | Update wiederholen | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.50-15.json` |
+| Retrying the update on the requested machine | Update auf dem angeforderten Rechner wird wiederholt |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Update wird wiederholt… | MachineRenameDialog (label) | `src/bb-0.50-15.json` |
 | Retrying… | Wird wiederholt… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.50-15.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | Aus Einstellungen, Plugins, Skills oder einer Plugin-Seite mit eigener Seitenleiste zur App zurückkehren. | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -521,6 +531,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Führe den Befehl aus einem Thread aus oder gib den Wert mit --header oder --bearer-stdin an. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Führe den Befehl mit --help aus, um die zulässigen Werte zu sehen. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | Führe den unten angezeigten Registrierungsbefehl aus | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Führe diesen Befehl auf dem Rechner aus, um ihn wieder online zu bringen. Seine Projekte, Umgebungen und sein Verlauf bleiben erhalten. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Führe diesen Befehl auf dem Rechner aus, den du hinzufügen möchtest. Er installiert bb und hält den Rechner mit diesem Server verbunden. | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Running | Läuft | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.50-26.json` |
 | Running advisor\_review | advisor\_review wird ausgeführt |  | `src/bb-0.50-13.json` |
@@ -827,6 +838,12 @@
 | Settings | Einstellungen | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.50-01.json` |
 | Settings (Ctrl + ,) | Einstellungen (Ctrl + ,) |  | `src/bb-0.50-13.json` |
 | Settings (⌘ ,) | Einstellungen (⌘ ,) |  | `src/bb-0.50-13.json` |
+| Settings are unavailable while the plugin is degraded. | Einstellungen sind nicht verfügbar, solange das Plugin eingeschränkt läuft. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | Einstellungen sind nicht verfügbar, solange das Plugin einen Fehler hat. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Einstellungen sind nicht verfügbar, solange das Plugin inkompatibel ist. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Einstellungen sind nicht verfügbar, solange das Plugin fehlt. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is needs-configuration. | Einstellungen sind nicht verfügbar, solange das Plugin eingerichtet werden muss. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Einstellungen sind nicht verfügbar, solange das Plugin startet. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Suchergebnisse in den Einstellungen | SettingsSidebar (aria-label) | `src/bb-0.50-19.json` |
 | Settings… | Einstellungen… | thread-detail (text) | `src/bb-0.51.json` |
 | Setup guide | Einrichtungsleitfaden | SettingsView, thread-detail (text, label, title) | `src/bb-0.50-21.json` |
@@ -990,22 +1007,5 @@
 | Sign out | Abmelden | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.50-28.json` |
 | Sign out of | Abmelden von | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Sign out of a connection's server and delete the stored token | Beim Server einer Verbindung abmelden und das gespeicherte Token löschen | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | Von deinem bb-Konto abmelden? | plugin bb-account (text) | `src/bb-0.50-28.json` |
-| Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | Dieses bb mit bb account bei seinem getbb.app-Konto an- oder abmelden und prüfen, welches Konto Fernzugriff und gehostete Dienste verwenden. |  | `src/bb-0.50-13.json` |
-| Sign-in | Anmeldung | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | Anmeldecode | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.50-28.json` |
-| Sign-in code copied | Anmeldecode kopiert | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Sign-in didn't finish · try again | Anmeldung nicht abgeschlossen · erneut versuchen | OnboardingFirstRun (signInFailed) | `src/bb-0.50-16.json` |
-| Sign-in didn't finish. | Die Anmeldung wurde nicht abgeschlossen. | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
-| Sign-in failed. Try again. | Anmeldung fehlgeschlagen. Versuche es erneut. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | Angemeldet | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| Signed in again to | Erneut angemeldet bei | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Signed in with a subscription | Mit einem Abo angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Mit einem Abo angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
-| Signed in with an API key | Mit einem API-Schlüssel angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with an API key, but this provider offers no models for that kind of sign-in | Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
-| Signed in · a tool needs more access | Angemeldet · ein Tool braucht mehr Zugriff | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in · renews by itself | Angemeldet · erneuert sich selbst | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | Angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

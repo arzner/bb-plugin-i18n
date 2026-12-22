@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed version unknown; requires a newer version | Встановлена версія невідома; потрібна новіша версія |  | `src/bb-0.51-03.json` |
+| Installed: | Встановлено: |  | `src/bb-0.51-03.json` |
+| Installing | Встановлення | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | Встановлення плагіна… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | Встановлення… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | Встановлення | ToolsView (most-installed) | `src/bb-0.51-03.json` |
+| Installs itself when you're idle | Встановиться сам, коли ти не працюєш | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Installs when bb restarts | Встановиться під час перезапуску bb | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | Інструкції | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
@@ -1008,13 +1016,5 @@
 | Plan, track, route, schedule, or automate work. | Плануй, відстежуй, маршрутизуй, розкладай або автоматизуй роботу. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | Тут з’являтимуться плани, макети й файли, які ти відкриваєш. | NewTabPage (text) | `src/bb-0.51-05.json` |
 | Please try again | Спробуй ще раз | index (description) | `src/bb-0.51-05.json` |
-| Please try again. | Спробуй ще раз. | thread-and-compose (description) | `src/bb-0.51-05.json` |
-| Please try opening the link again. | Спробуй відкрити посилання ще раз. | thread-detail (description) | `src/bb-0.51-05.json` |
-| Plugin | Плагін | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
-| Plugin action failed | Не вдалося виконати дію плагіна | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Plugin API Tester | Тестер API плагінів | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | Навичка створення плагінів | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin cache is already clean | Кеш плагінів уже чистий | index (text) | `src/bb-0.51-05.json` |
-| Plugin categories | Категорії плагінів | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

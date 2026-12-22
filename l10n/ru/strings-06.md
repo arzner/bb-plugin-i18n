@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Shared ports | Общие порты | plugin connect (text) | `src/wave2-07.json` |
+| Shared ports on the next address | Общие порты на адресе next |  | `src/bb-0.50-plugins.json` |
+| Shared · project | Общий · проект | plugin skills (shared-project) | `src/bb-0.50.json` |
+| Shared · user | Общий · пользователь | plugin skills (shared-user) | `src/bb-0.50.json` |
+| Shelf not found. | Полка не найдена. | ToolsView (message) | `src/bb-0.50.json` |
+| Ship a board your agents move cards across while they work. | Создай доску, по которой агенты двигают карточки в процессе работы. | thread-detail (hook) | `src/wave2-07.json` |
+| Ship task delegation | Делегирование задач готово к отправке |  | `src/wave2-07.json` |
+| Ship the release | Выкатить релиз |  | `src/wave2-10.json` |
+| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Поставляется только как скачиваемый бинарник. Установи его сам, затем добавь в «Свои агенты» с его командой. | plugin provider-acp (text) | `src/bb-0.50-plugins.json` |
+| Ships with bb | В комплекте с bb | plugin skills (tooltip) | `src/batch2.json` |
+| Short name | Короткое имя | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Короткое имя, с которого начинаются имена инструментов сервера, как в linear\_\_create\_issue: строчные буквы, цифры и одиночные подчёркивания, не больше 32 символов. По умолчанию составляется из имени | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Short TTL cache | Кеш с коротким TTL |  | `src/wave2-07.json` |
+| Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | Недолговечные коды сопряжения и журнал действий с аккаунтом — например, подключение или отзыв машины. |  | `src/wave2-10.json` |
+| Shortcut already used by | Сочетание уже используется в | SettingsView (text) | `src/bb-0.50.json` |
+| Should fix | Стоит исправить |  | `src/wave2-07.json` |
+| shouldStartComposingFromLocationState(location.state), ); const \[navigateToThreadAfterCreate\] = useNavigateToThreadAfterCreatePreference(); const \[forkSeed, setForkSeed\] = useState | *same as English* |  | `src/wave2-12.json` |
 | Show | Показать | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50.json` |
 | Show 1 more line | Показать ещё 1 строку | thread-detail (text) | `src/bb-0.50.json` |
 | Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | Показывать изменения треда, пул-реквест и родительский с дочерними тредами в карточке в правом верхнем углу каждой области треда вместо места над полем ввода. Кнопка в заголовке открывает или закрепляет её; широкие области держат её рядом с перепиской. |  | `src/wave5.json` |
@@ -451,6 +468,8 @@
 | Terminals unavailable. | Терминалы недоступны. |  | `src/wave2-11.json` |
 | Test | Проверить | SettingsView, plugin mcp-gateway (text) | `src/pi-gateways.json` |
 | Test \& add | Проверить и добавить |  | `src/pi-gateways.json` |
+| Test commit messages | Проверить сообщения коммитов |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Проверить названия тредов |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-подключение проверено | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight устанавливает новые версии приложения bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Проверка MCP-подключения | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -654,6 +673,7 @@
 | This composer is not ready yet. | Это поле ввода ещё не готово. | thread-and-compose (text) | `src/bb-0.50.json` |
 | This composer isn't on screen. | Этого поля ввода нет на экране. | plugin-frontend (text) | `src/bb-0.50.json` |
 | This computer | Этот компьютер | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Этот компьютер — твой сервер bb. Добавляй ноутбуки или облачные машины, которые подключаются к нему и запускают агентов. Управлять машинами можно в любой момент в «Настройки \> Машины». |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | Этот способ подключения не установлен. Выбери другой способ выше. |  | `src/bb-0.50.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Это удалит файл секрета аккаунта. Треды вернутся к входу машины, если других аккаунтов в пуле нет. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | This desktop app | Это приложение для ПК | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
@@ -987,25 +1007,5 @@
 | Unpin thread context | Открепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
 | Unread | Непрочитанные |  | `core.json` |
 | Unread thread failed | Непрочитанный тред завершён ошибкой | plugin-frontend (unread-error) | `src/wave5.json` |
-| Unread thread succeeded | Непрочитанный тред завершён успешно | plugin-frontend (unread-success) | `core.json` |
-| Unsaved changes | Несохранённые изменения | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
-| Unstar | Убрать из избранного | plugin prompt-library (aria-label, title) | `src/bb-0.50-plugins.json` |
-| Unsupported | Не поддерживается | SettingsView (text) | `src/bb-0.50.json` |
-| Untitled thread | Тред без названия | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/wave2-07.json` |
-| Untracked | Не отслеживается | plugin git (label, text, untracked) | `core.json` |
-| Up to date | Обновлено | MachineSettingsView, plugin git, update-state (label, text) | `src/wave2-01.json` |
-| Update | Обновить | OnboardingFirstRun, SettingsView, ToolsView +7 (buttonLabel, text, label) | `core.json` |
-| Update all | Обновить все | SettingsView (tooltipLabel, visibleLabel) | `src/wave2-01.json` |
-| Update and restart | Обновить и перезапустить | sidebar-update-preferences (confirmLabel) | `src/bb-0.50.json` |
-| Update available | Доступно обновление | ToolsView, plugin provider-acp, update-state (label, text, update-available) | `src/wave2-01.json` |
-| Update bb | Обновить bb | SettingsView (mobileTitle) | `src/wave2-04.json` |
-| Update bb now? | Обновить bb сейчас? | sidebar-update-preferences (title) | `src/bb-0.50.json` |
-| Update bb to install this plugin | Обнови bb, чтобы установить этот плагин | ToolsView (title) | `src/batch4.json` |
-| Update bb to load a compatible bundled plugin. | Обнови bb для загрузки совместимого встроенного плагина. |  | `src/wave2-07.json` |
-| Update bb. | Обнови bb. | ToolsView (text) | `src/bb-0.50.json` |
-| Update blocked | Обновление заблокировано | ToolsView (aria-label) | `src/batch2.json` |
-| Update check failed | Не удалось проверить обновления | SettingsView (text) | `src/wave2-11.json` |
-| Update check incomplete | Проверка обновлений не завершена |  | `src/wave2-04.json` |
-| Update completed without a job; this BB server predates background updates | Обновление завершилось без задания; этот сервер BB старше фоновых обновлений | index (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

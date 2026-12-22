@@ -300,6 +300,7 @@
 | Arrow left | 왼쪽 화살표 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | 오른쪽 화살표 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | 위쪽 화살표 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | 가능한 한 빨리 |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | 후속 질문하기 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | 무엇이든 물어보세요. | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | 무엇이든 물어보세요. @로 파일이나 폴더 멘션 |  | `core.json` |
@@ -485,6 +486,7 @@
 | Browse plugins | 플러그인 찾아보기 | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | 스킬 찾아보기 | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | bb 플러그인 API를 주석이 달린 제품 지도로 살펴봅니다. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | 프로젝트 폴더를 찾아보거나 경로를 직접 수정하세요. |  | `src/bb-0.52-templates.json` |
 | Browse, open, preview, or edit files and document vaults. | 파일과 문서 보관소를 찾아보고, 열고, 미리 보고, 편집합니다. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | 브라우저 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | 브라우저 주석 | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
@@ -525,6 +527,7 @@
 | Can replace the thread composer; configured in Appearance. | 스레드 입력창을 대체할 수 있습니다. 모양에서 설정합니다. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | 이 마이크를 열 수 없습니다. 다른 마이크를 선택하세요. | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | 연결할 수 없음 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | 이 컴퓨터에 연결할 수 없습니다. 그곳에서 bb가 실행 중인지 확인한 다음 다시 시도하세요. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | 이 탭에 연결할 수 없음 | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | 취소 | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | 이전 취소 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1010,8 +1013,5 @@
 | Couldn't check this agent | 이 에이전트를 확인할 수 없음 | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | 이 스레드의 풀 리퀘스트를 확인할 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | 업그레이드 명령을 복사할 수 없음 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Couldn't create that folder. | 해당 폴더를 만들 수 없습니다. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't determine the latest desktop release. | 최신 데스크톱 릴리스를 확인할 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't dismiss the update result | 업데이트 결과를 닫을 수 없음 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -1063,3 +1063,16 @@ otherwise (#102).
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | 關閉「README.md」分頁，收合「計畫」 |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 來自 Fix the login，問題「Database」的回答 |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac 已中斷連線 |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | zh-TW |
+|---|---|
+| cookies (the BB browser's import, with a count) | Cookie，量詞「個」：「匯入 {n} 個 Cookie」、「已略過 {n} 個」 |
+| old server copy | 舊伺服器副本 |
+| switch over / take over (the server's move) | 切換到、接手：「所有機器和應用程式正在切換到 {name}。」 |
+| version range | 版本範圍 |
+| rolled back | 已復原：「更新到 1.2.0 失敗，已復原。」 |
+| screenshot, avatar | 螢幕截圖、大頭貼 |
+| authorization code | 授權碼 |
+| log (a provider CLI's setup or update log) | 設定記錄、更新記錄 |

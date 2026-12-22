@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plans, mockups, and files you open will show up here. | Planos, mockups e arquivos que você abrir aparecem aqui. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please try again | Tente de novo | index (description) | `src/bb-0.51-05.json` |
+| Please try again. | Tente de novo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
+| Please try opening the link again. | Tente abrir o link de novo. | thread-detail (description) | `src/bb-0.51-05.json` |
+| Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
+| Plugin action failed | Falha na ação do plugin | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Plugin API Tester | Testador da API de plugins | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
+| Plugin authoring skill | Habilidade de criação de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin cache is already clean | O cache de plugins já está limpo | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | Categorias de plugins | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin commands | Comandos de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -106,6 +114,7 @@
 | Project ids whose rows are collapsed. | IDs dos projetos cujas linhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Project information | Informações do projeto | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Project name | Nome do projeto | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Project name cannot be empty. | O nome do projeto não pode ficar vazio. |  | `src/bb-0.52-templates.json` |
 | Project name: | Nome do projeto: | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
 | Project path | Caminho do projeto | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-05.json` |
 | Project path must be an absolute path. | O caminho do projeto deve ser absoluto. | index (text) | `src/bb-0.51-05.json` |
@@ -463,6 +472,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Tente os envios abaixo de novo, remova um arquivo para pulá-lo, ou pule todos e abra a tarefa. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | Tentar os turnos de novo após erros temporários do provedor e quando os limites da assinatura forem redefinidos. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
 | Retry update | Tentar a atualização de novo | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | Tentando a atualização de novo na máquina solicitada |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Tentando a atualização de novo… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | Tentando de novo… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | Voltar ao app a partir de Ajustes, Plugins, Habilidades ou de uma página de plugin com barra lateral própria. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -525,6 +535,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Execute o comando a partir de uma conversa ou passe o valor com --header ou --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Execute o comando com --help para ver os valores aceitos. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | Execute o comando de registro mostrado abaixo | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Execute este comando na máquina para que ela volte a ficar online. Os projetos, ambientes e histórico da máquina são mantidos. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Execute este comando na máquina que você quer adicionar. Ele instala o bb e mantém a máquina conectada a este servidor. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | Em execução | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | Executando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -784,6 +795,12 @@
 | Setting up workspace... | Configurando espaço de trabalho... |  | `src/bb-0.51-06.json` |
 | Setting up... | Configurando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings are unavailable while the plugin is degraded. | Os ajustes ficam indisponíveis enquanto o plugin funciona com limitações. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | Os ajustes ficam indisponíveis enquanto o plugin está com erro. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Os ajustes ficam indisponíveis enquanto o plugin está incompatível. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Os ajustes ficam indisponíveis enquanto o plugin está ausente. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is needs-configuration. | Os ajustes ficam indisponíveis enquanto o plugin precisa de configuração. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Os ajustes ficam indisponíveis enquanto o plugin está iniciando. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Resultados da busca nos ajustes | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Guia de configuração | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
@@ -989,22 +1006,5 @@
 | Squash-merge check incomplete; counts may include already-merged commits. | Verificação de squash merge incompleta; as contagens podem incluir commits já mesclados. | plugin git (text) | `src/bb-0.52-04.json` |
 | Stale worktrees | Worktrees obsoletos | plugin automations (label) | `src/bb-0.52-04.json` |
 | Star | Marcar com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star current draft | Marcar rascunho atual com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star draft | Marcar rascunho com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star on GitHub | Dar estrela no GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
-| Star prompt | Marcar prompt com estrela | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
-| Starred | Com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Start | Iniciar | plugin github (text) | `src/bb-0.51-10.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Iniciar uma busca em segundo plano do origin, ou do único remoto quando não há origin, para o repositório de um ambiente, no máximo uma vez a cada 30 segundos por repositório. As branches atualizadas chegam por branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
-| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Comece uma tarefa na sua mesa e acompanhe de qualquer lugar. Altere isto depois em Ajustes. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
-| Start a thread in the active project. | Iniciar uma conversa no projeto ativo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Start again | Começar de novo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Iniciar o Claude Code com as ferramentas de navegador do Claude in Chrome. Precisa da extensão do Chrome e de login no claude.ai no host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | Iniciar novo contexto nesta conversa | server (description) | `src/bb-0.52-03.json` |
-| Start from an example | Começar por um exemplo | ToolsView (text) | `src/bb-0.51-06.json` |
-| Start from: | Começar de: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
-| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Começar pela conta cuja cota semanal é redefinida primeiro, para que ela seja usada antes de se perder. Contas sem redefinição conhecida vão por último. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Começar pela conta com menos conversas ativas e, depois, pela que tem mais cota semanal sobrando. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

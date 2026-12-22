@@ -74,5 +74,85 @@
   {
     "en": "Collapse background activity",
     "zh-CN": "收起后台活动"
+  },
+  {
+    "en": "Can't reach this computer. Make sure bb is running there, then retry.",
+    "zh-CN": "无法连接到这台电脑。请确认 bb 正在那里运行，然后重试。"
+  },
+  {
+    "en": "Retrying the update on the requested machine",
+    "zh-CN": "正在所请求的机器上重试更新"
+  },
+  {
+    "en": "Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history.",
+    "zh-CN": "在机器上运行此命令，使其重新上线。机器的项目、环境和历史记录会保留。"
+  },
+  {
+    "en": "Browse to the project folder, or edit the path directly.",
+    "zh-CN": "浏览到项目文件夹，或直接编辑路径。"
+  },
+  {
+    "en": "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/...",
+    "zh-CN": "输入项目文件夹的 WSL 绝对路径，例如 /home/me/repo 或 /mnt/c/..."
+  },
+  {
+    "en": "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo.",
+    "zh-CN": "输入项目文件夹的 Windows 绝对路径，例如 C:\\Users\\me\\repo。"
+  },
+  {
+    "en": "Enter an absolute path to the project folder.",
+    "zh-CN": "输入项目文件夹的绝对路径。"
+  },
+  {
+    "en": "This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines.",
+    "zh-CN": "这台电脑是你的 bb 服务器。添加连接到它并运行智能体的笔记本电脑或云端机器。可随时在“设置 > 机器”中管理机器。"
+  },
+  {
+    "en": "Test thread titles",
+    "zh-CN": "测试对话标题"
+  },
+  {
+    "en": "Test commit messages",
+    "zh-CN": "测试提交信息"
+  },
+  {
+    "en": "Failed to enable plugin",
+    "zh-CN": "启用插件失败"
+  },
+  {
+    "en": "Failed to disable plugin",
+    "zh-CN": "停用插件失败"
+  },
+  {
+    "en": "Project name cannot be empty.",
+    "zh-CN": "项目名称不能为空。"
+  },
+  {
+    "en": "ASAP",
+    "zh-CN": "尽快"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is starting.",
+    "zh-CN": "插件启动期间无法使用设置。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is error.",
+    "zh-CN": "插件出错期间无法使用设置。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is incompatible.",
+    "zh-CN": "插件不兼容期间无法使用设置。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is missing.",
+    "zh-CN": "插件缺失期间无法使用设置。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is needs-configuration.",
+    "zh-CN": "插件需要配置期间无法使用设置。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is degraded.",
+    "zh-CN": "插件功能降级期间无法使用设置。"
   }
 ]

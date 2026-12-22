@@ -303,6 +303,7 @@
 | Arrow left | Seta para a esquerda | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | Seta para a direita | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | Seta para cima | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | O quanto antes |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | Pedir uma continuação | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | Pergunte qualquer coisa. | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | Pergunte qualquer coisa. @ para mencionar arquivos ou pastas |  | `core.json` |
@@ -489,6 +490,7 @@
 | Browse plugins | Explorar plugins | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | Explorar habilidades | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | Navegue pela API de plugins do bb como um mapa comentado do produto. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | Navegue até a pasta do projeto ou edite o caminho diretamente. |  | `src/bb-0.52-templates.json` |
 | Browse, open, preview, or edit files and document vaults. | Navegar, abrir, visualizar ou editar arquivos e cofres de documentos. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | Navegador | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | Anotações do navegador | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
@@ -529,6 +531,7 @@
 | Can replace the thread composer; configured in Appearance. | Pode substituir a caixa de mensagem da conversa; configurado em Aparência. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | Não é possível abrir este microfone. Escolha outro. | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | Inacessível | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | Não foi possível acessar este computador. Verifique se o bb está rodando lá e tente de novo. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | Não é possível acessar esta aba | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | Cancelar | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | Cancelar mudança | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1014,8 +1017,5 @@
 | Couldn't check this agent | Não foi possível verificar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | Não foi possível verificar o pull request desta conversa | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | Não foi possível copiar o comando de atualização | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Couldn't create that folder. | Não foi possível criar essa pasta. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't determine the latest desktop release. | Não foi possível determinar a versão mais recente do desktop. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't dismiss the update result | Não foi possível dispensar o resultado da atualização | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

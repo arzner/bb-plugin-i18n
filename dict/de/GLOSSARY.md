@@ -847,3 +847,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | „Tab „README.md“ schließen“, „„Plan“ einklappen“ |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | „Von Fix the login“, „Antwort auf Frage „Database““, like bb's „Antwort auf Frage 2“ |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | „studio-mac getrennt“, as bb's own „Host getrennt“ |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | de |
+|---|---|
+| cookies (the BB browser's import of a browser's cookies, with a count) | „{n} Cookie|{n} Cookies“: „1 Cookie aus Chrome importiert“, „3 übersprungen“ |
+| old server copy | alte Serverkopie: „Alte Serverkopie auf {name} gelöscht“ |
+| switch over / take over (the server's move) | wechseln zu, übernehmen: „Alle Rechner und Apps wechseln zu {name}.“ |
+| version range | Versionsbereich |
+| rolled back | zurückgesetzt: „Update auf 1.2.0 fehlgeschlagen und zurückgesetzt.“ |
+| screenshot, avatar | Screenshot, Avatar: „Screenshot 2 von 5“, „GitHub-Avatar von {name}“ |
+| authorization code | Autorisierungscode: „Autorisierungscode für {name}“ (bb's own „Claude-Autorisierungscode“ keeps its entry) |
+| log (a provider CLI's setup or update log) | Einrichtungsprotokoll, Update-Protokoll: „Update-Protokoll von {name} ansehen“ |

@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Star current draft | 收藏目前草稿 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | 在 GitHub 上加星號 | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | 收藏提示詞 | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | 開始 | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在背景為環境的存放庫取得 origin（沒有 origin 時取得唯一的遠端存放庫），每個存放庫每 30 秒最多一次。重新整理後的分支透過 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 在辦公桌前開始任務，然後隨時隨地檢視進度。稍後可在設定中變更。 | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | 在使用中的專案中開始一個對話。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | 重新開始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 啟動 Claude Code 時附帶 Claude in Chrome 瀏覽器工具。需要在主機上安裝 Chrome 擴充功能並登入 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | 在此對話中開始全新的上下文 | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | 從範例開始 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | 起點： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 從每週配額最快重設的帳號開始，讓配額在失效前用掉。重設時間不明的帳號排在最後。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 從進行中對話最少的帳號開始，其次是每週配額剩餘最多的帳號。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | 開始側邊對話 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | 啟動終端機 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
 | Start thread | 開始對話 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | 開始使用 bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
@@ -144,6 +161,8 @@
 | Terminal received an invalid server message | 終端機收到了無效的伺服器訊息 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | 終端機 | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | 測試 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | 測試提交訊息 |  | `src/bb-0.52-templates.json` |
+| Test thread titles | 測試對話標題 |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | 已測試 MCP 連線 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight 會安裝 bb 應用程式的新版本。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | 正在測試 MCP 連線 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -310,6 +329,7 @@
 | This composer is not ready yet. | 此輸入框尚未就緒。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | 此輸入框不在螢幕上。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | 此電腦 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 這台電腦是你的 bb 伺服器。新增連線到它並執行代理程式的筆電或雲端機器。可隨時在「設定 \> 機器」中管理機器。 |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 這會刪除該帳號的機密檔案。池中沒有其他可用帳號時，對話會改用其機器的登入。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | 此桌面應用程式 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | 此裝置 | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

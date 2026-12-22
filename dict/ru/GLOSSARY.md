@@ -872,3 +872,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | «Закрыть вкладку «README.md»», «Свернуть «План»» |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «Отправитель: Fix the login», «Ответ на вопрос «Database»»: the name as written, like bb's «Ответ на вопрос 2» |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | «Машина «studio-mac» отключена»; bb's own «Хост отключён» stays for a thread without a machine |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | ru |
+|---|---|
+| cookies (the BB browser's import of a browser's cookies, with a count) | cookies, Latin and invariable: «Импортировано cookies из Chrome: 12», «Пропущено: 3»; the count after a colon or in parentheses |
+| old server copy (a machine's data after the server moved away) | старая копия сервера: «Старая копия сервера на {name} удалена» |
+| switch over / take over (the server's move) | переключаться на; «приняла сервер» is avoided for a machine's name: «если сервер не работает на {name}» |
+| version range (a plugin's semver range) | диапазон версий: «вне диапазона {name2}» |
+| rolled back (a plugin's failed update) | откачено: «Обновление до 1.2.0 не удалось и было откачено.» |
+| screenshot, avatar (the Plugins page) | снимок экрана, аватар |
+| authorization code (a provider's sign-in in the first-run guide) | код авторизации |
+| log (a provider CLI's setup or update log) | лог установки (as «Копировать лог установки»), журнал обновления (as «Копировать журнал обновления») |

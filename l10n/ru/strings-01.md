@@ -404,6 +404,7 @@
 | Arrow right | Стрелка вправо | ThreadTerminalView (label) | `src/bb-0.50.json` |
 | Arrow up | Стрелка вверх | ThreadTerminalView (label) | `src/bb-0.50.json` |
 | as they happen, and editing a note's heading no longer renames its file. | по мере появления, а правка заголовка заметки больше не переименовывает её файл. |  | `src/wave5.json` |
+| ASAP | Как можно скорее |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | Задать уточняющий вопрос | thread-detail (text) | `src/wave3.json` |
 | Ask anything. | Спроси о чём угодно. | root-compose (text) | `core.json` |
 | Ask anything. @ to mention files or folders | Спроси о чем угодно. Введи @ для упоминания файлов или папок |  | `src/wave2-07.json` |
@@ -640,6 +641,7 @@
 | Browse plugins | Каталог плагинов | ToolsView, index (text, label) | `core.json` |
 | Browse skills | Каталог навыков | plugin skills (label) | `core.json` |
 | Browse the bb plugin API as an annotated map of the product. | Просматривай API плагинов bb как аннотированную карту продукта. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Browse to the project folder, or edit the path directly. | Выбери папку проекта или измени путь вручную. |  | `src/bb-0.52-templates.json` |
 | Browse, open, preview, or edit files and document vaults. | Просматривай, открывай, смотри и редактируй файлы и хранилища документов. | index, marketplace (description) | `src/bb-0.50.json` |
 | Browser | Браузер | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/wave2-01.json` |
 | Browser annotations | Аннотации браузера | plugin agent-annotations (label) | `src/bb-0.50-plugins.json` |
@@ -696,6 +698,7 @@
 | Can't open this mic. Choose another. | Не удаётся открыть этот микрофон. Выбери другой. | MicrophonePreferences (text) | `src/bb-0.50.json` |
 | Can't reach | Нет связи | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Can't reach the gate | Нет связи со шлюзом |  | `src/bb-0.50-plugins.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | Нет связи с этим компьютером. Убедись, что там запущен bb, и повтори попытку. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | Не удаётся открыть эту вкладку | BrowserTabDeck (title) | `src/bb-0.50.json` |
 | Cancel | Отмена | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `core.json` |
 | Cancel fork | Отменить форк |  | `src/batch1.json` |
@@ -1013,8 +1016,5 @@
 | closed | закрыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | закрыта<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | Агент закрыт | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
-| Closed Pull Request | Закрытый пул-реквест |  | `src/batch2.json` |
-| Closing agent | Закрывает агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
-| Cloud | Облако | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

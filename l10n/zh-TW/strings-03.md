@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed version unknown | 已安裝版本未知 | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | 已安裝版本未知；有較新的版本 |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | 已安裝版本未知；需要較新的版本 |  | `src/bb-0.51-03.json` |
+| Installed: | 已安裝： |  | `src/bb-0.51-03.json` |
+| Installing | 正在安裝 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | 正在安裝外掛… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | 正在安裝… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | 安裝量 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 | Installs itself when you're idle | 在你閒置時自動安裝 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Installs when bb restarts | 在 bb 重新啟動時安裝 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | 指令 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
@@ -1008,13 +1016,5 @@
 | Plan review | 計畫審閱 | thread-detail (label) | `src/bb-0.51-05.json` |
 | Plan usage | 方案用量 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | 規劃、追蹤、分派、排程或自動化工作。 | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Plans, mockups, and files you open will show up here. | 你開啟的計畫、原型和檔案將顯示在這裡。 | NewTabPage (text) | `src/bb-0.51-05.json` |
-| Please try again | 請重試 | index (description) | `src/bb-0.51-05.json` |
-| Please try again. | 請重試。 | thread-and-compose (description) | `src/bb-0.51-05.json` |
-| Please try opening the link again. | 請再次嘗試開啟連結。 | thread-detail (description) | `src/bb-0.51-05.json` |
-| Plugin | 外掛 | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
-| Plugin action failed | 外掛操作失敗 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Plugin API Tester | 外掛 API 測試器 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | 外掛編寫技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

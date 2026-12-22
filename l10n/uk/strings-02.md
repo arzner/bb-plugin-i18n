@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't dismiss the update result | Не вдалося приховати результат оновлення | index (text) | `src/bb-0.51-02.json` |
+| Couldn't install. Check your connection and retry. | Не вдалося встановити. Перевір з’єднання й повтори. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load agent | Не вдалося завантажити агента | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agents | Не вдалося завантажити агентів | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load automations. | Не вдалося завантажити автоматизації. | plugin automations (message) | `src/bb-0.52-04.json` |
 | Couldn't load bb connect: | Не вдалося завантажити bb connect: | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -383,6 +386,9 @@
 | Enter a variable name. | Введи назву змінної. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Введи ціле число. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter додає уточнення. Воно виконається, коли агент зупиниться. Command+Enter (Ctrl+Enter у Windows і Linux) скеровує поточний хід. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | Введи абсолютний шлях до теки проєкту. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | Введи абсолютний шлях Windows до теки проєкту, наприклад C:\\Users\\me\\repo. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | Введи абсолютний шлях WSL до теки проєкту, наприклад /home/me/repo або /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Введи API-ключ Anthropic | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Введи ID облікового запису Cloudflare | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Введи ID Cloudflare AI Gateway | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -532,11 +538,13 @@
 | Failed to delete skill. | Не вдалося видалити навичку. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | Не вдалося видалити тред. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | Не вдалося видалити треди. | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | Не вдалося вимкнути плагін |  | `src/bb-0.52-templates.json` |
 | Failed to edit | Не вдалося відредагувати |  | `core.json` |
 | Failed to edit message | Не вдалося відредагувати повідомлення | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | Не вдалося відредагувати повідомлення в черзі | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | Не вдалося відредагувати повідомлення | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | Не вдалося відредагувати повідомлення. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | Не вдалося ввімкнути плагін |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | Не вдалося вийти з режиму плану. | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | Не вдалося завантажити |  | `src/bb-0.52-05.json` |
 | Failed to fork thread. | Не вдалося форкнути тред. | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,13 +1011,5 @@
 | Installed plugins | Встановлені плагіни | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | Встановлена версія невідома | root-compose (text) | `src/bb-0.51-03.json` |
 | Installed version unknown; newer release available | Встановлена версія невідома; доступний новіший випуск |  | `src/bb-0.51-03.json` |
-| Installed version unknown; requires a newer version | Встановлена версія невідома; потрібна новіша версія |  | `src/bb-0.51-03.json` |
-| Installed: | Встановлено: |  | `src/bb-0.51-03.json` |
-| Installing | Встановлення | plugin skills (text) | `src/bb-0.51-03.json` |
-| Installing plugin… | Встановлення плагіна… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
-| Installing… | Встановлення… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
-| Installs | Встановлення | ToolsView (most-installed) | `src/bb-0.51-03.json` |
-| Installs itself when you're idle | Встановиться сам, коли ти не працюєш | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
-| Installs when bb restarts | Встановиться під час перезапуску bb | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

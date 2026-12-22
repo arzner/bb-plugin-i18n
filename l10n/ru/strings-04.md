@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Manual compact buffer | Буфер ручного сжатия |  | `src/claude-code-context.json` |
+| Manual install | Ручная установка | plugin provider-acp (manual-install) | `src/bb-0.50-plugins.json` |
+| Manually | Вручную |  | `src/batch1.json` |
+| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | Многие встроенные возможности bb созданы с помощью тех же инструментов, что доступны и тебе. Интеграция с GitHub, память агента, задачи по расписанию и даже удалённый доступ — всё это плагины. |  | `src/wave2-09.json` |
+| Marius Nouchet | *kept in English on purpose* |  | `src/wave2-03.json` |
+| Mark a file Viewed at a revision returned by files. | Отметить файл как просмотренный на ревизии, которую вернул files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
+| Mark as unread | Отметить непрочитанным |  | `src/wave5.json` |
+| Mark read | Пометить прочитанным | index (label) | `src/wave2-09.json` |
 | Mark read / unread | Отметить прочитанным / непрочитанным | index (title) | `src/bb-0.50.json` |
 | Mark read and Pin can be bound to keyboard shortcuts. | Действия «Отметить прочитанным» и «Закрепить» можно назначить на горячие клавиши. |  | `src/wave5.json` |
 | Mark ready | Пометить готовым | plugin github-pr-status (text) | `src/wave2-09.json` |
@@ -1007,13 +1015,5 @@
 | Preparing a command… | Подготовка команды… | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Preparing a reconnect command… | Подготовка команды переподключения… | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | Preparing an enrollment command… | Подготовка команды подключения… | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Preparing machine enrollment | Подготовка подключения машины | server (report.step) | `src/bb-0.52-03.json` |
-| Presented plan | План представлен | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Presenting plan | Представляет план | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Сохранение машины. Активные ходы будут прерваны, а открытые терминалы закрыты, прежде чем файловая система будет сохранена. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Preset | Пресет | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
-| Presets | Пресеты | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Presets available when dispatching a task to an agent. | Пресеты, доступные при отправке задачи агенту. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Presets pick the provider, model, and guardrails for dispatched threads. | Пресеты задают провайдера, модель и ограничения для отправляемых тредов. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to remove source. | Quelle konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to rename | Umbenennen fehlgeschlagen |  | `core.json` |
+| Failed to rename section. | Abschnitt konnte nicht umbenannt werden. |  | `src/bb-0.50-08.json` |
+| Failed to rename terminal. | Terminal konnte nicht umbenannt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to rename thread. | Thread konnte nicht umbenannt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to reorder pinned thread. | Reihenfolge des angehefteten Threads konnte nicht geändert werden. | plugin thread-list (fallbackMessage) | `src/bb-0.50-35.json` |
+| Failed to reorder pinned threads. | Angeheftete Threads konnten nicht umsortiert werden. |  | `src/bb-0.50-08.json` |
+| Failed to reorder project. | Projekt konnte nicht umsortiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to reorder queued message | Nachricht in der Warteschlange konnte nicht verschoben werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to reorder queued message. | Nachricht in der Warteschlange konnte nicht verschoben werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to resolve pending interaction | Ausstehende Interaktion konnte nicht aufgelöst werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
@@ -1002,13 +1010,5 @@
 | Meta login was denied. | Anmeldung bei Meta wurde abgelehnt. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | Metadaten | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Metered fallback stored in the Account Pooler's protected secret directory. | Kostenpflichtiger Ersatz, gespeichert im geschützten Secret-Verzeichnis von Account Pooler. | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Metered fallback, never routes first | Kostenpflichtiger Ersatz, wird nie zuerst verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Method not allowed. | Methode nicht erlaubt. | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.50-35.json` |
-| Microphone | Mikrofon | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.50-16.json` |
-| Microphone devices unavailable | Mikrofongeräte nicht verfügbar | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone disconnected during recording. Choose another microphone. | Das Mikrofon wurde während der Aufnahme getrennt. Wähle ein anderes Mikrofon. | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone disconnected. Switching to an available microphone… | Mikrofon getrennt. Wechsel zu einem verfügbaren Mikrofon… | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone is already in use | Das Mikrofon wird bereits verwendet |  | `src/bb-0.50-09.json` |
-| Microphone is not providing audio. Check your microphone or choose another. | Das Mikrofon liefert keinen Ton. Prüfe dein Mikrofon oder wähle ein anderes. | thread-and-compose (text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed version unknown; newer release available | Versão instalada desconhecida; há uma versão mais nova |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | Versão instalada desconhecida; requer uma versão mais nova |  | `src/bb-0.51-03.json` |
+| Installed: | Instalado: |  | `src/bb-0.51-03.json` |
+| Installing | Instalando | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | Instalando plugin… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | Instalando… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | Instalações | ToolsView (most-installed) | `src/bb-0.51-03.json` |
+| Installs itself when you're idle | Instala-se sozinho quando você estiver ocioso | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Installs when bb restarts | Instala quando o bb reiniciar | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | Instruções | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
@@ -1008,13 +1016,5 @@
 | Plan review | Revisão do plano | thread-detail (label) | `src/bb-0.51-05.json` |
 | Plan usage | Uso do plano | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | Planejar, acompanhar, rotear, agendar ou automatizar trabalho. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Plans, mockups, and files you open will show up here. | Planos, mockups e arquivos que você abrir aparecem aqui. | NewTabPage (text) | `src/bb-0.51-05.json` |
-| Please try again | Tente de novo | index (description) | `src/bb-0.51-05.json` |
-| Please try again. | Tente de novo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
-| Please try opening the link again. | Tente abrir o link de novo. | thread-detail (description) | `src/bb-0.51-05.json` |
-| Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
-| Plugin action failed | Falha na ação do plugin | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Plugin API Tester | Testador da API de plugins | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | Habilidade de criação de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

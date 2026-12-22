@@ -1041,3 +1041,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | «Fechar a aba “README.md”», «Recolher “Plano”» |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «De Fix the login», «Resposta à pergunta “Database”» |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | «studio-mac desconectado», as bb's own «Host desconectado» |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | pt-BR |
+|---|---|
+| cookies (the BB browser's import, with a count) | «{n} cookie|{n} cookies», masculine: «1 cookie importado de Chrome», «3 ignorados» |
+| old server copy | cópia antiga do servidor |
+| switch over / take over (the server's move) | passar para, assumir: «Todas as máquinas e apps estão passando para {name}.» |
+| version range | faixa de versões (as «faixa semver») |
+| rolled back | foi revertida: «A atualização para 1.2.0 falhou e foi revertida.» |
+| screenshot, avatar | captura de tela, avatar |
+| authorization code | código de autorização |
+| log (a provider CLI's setup or update log) | log da configuração, log da atualização (as «Copiar log da atualização») |

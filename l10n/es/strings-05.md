@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Empieza una tarea en tu escritorio y consúltala desde cualquier lugar. Puedes cambiar esto luego en Ajustes. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | Inicia un hilo en el proyecto activo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | Empezar de nuevo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Inicia Claude Code con las herramientas de navegador de Claude in Chrome. Requiere la extensión de Chrome e iniciar sesión en claude.ai en el host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | Iniciar contexto nuevo en este hilo | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | Empezar desde un ejemplo | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | Empezar desde: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Empezar por la cuenta cuya cuota semanal se reinicia antes, para aprovecharla antes de perderla. Las cuentas sin reinicio conocido van al final. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Empezar por la cuenta con menos conversaciones activas y, después, por la que tenga más cuota semanal disponible. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
+| Start terminal | Iniciar terminal | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
+| Start thread | Iniciar hilo | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | Empezar a usar bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
+| Start voice input | Iniciar entrada de voz | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
+| Start voice input · Right-click for voice preferences | Iniciar entrada de voz · Clic derecho para las preferencias de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Start writing… | Empieza a escribir… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
+| Started | Iniciado | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | Comando en segundo plano iniciado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | Flujo de trabajo iniciado | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | Iniciando | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
@@ -137,6 +154,8 @@
 | Terminal received an invalid server message | La terminal recibió un mensaje del servidor no válido | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | Terminales | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | Probar | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | Probar los mensajes de commit |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Probar los títulos de los hilos |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | Conexión MCP probada | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight instala las nuevas versiones de la app de bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Probando una conexión MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -302,6 +321,7 @@
 | This composer is not ready yet. | Este cuadro de mensaje aún no está listo. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Este cuadro de mensaje no está en pantalla. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Este equipo | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Este equipo es tu servidor de bb. Añade portátiles o máquinas en la nube que se conecten a él y ejecuten agentes. Gestiona las máquinas cuando quieras en Ajustes \> Máquinas. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Esto elimina el archivo secreto de la cuenta. Los hilos vuelven al inicio de sesión de su máquina cuando no hay otra cuenta del pool disponible. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Esta app de escritorio | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | Este dispositivo | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

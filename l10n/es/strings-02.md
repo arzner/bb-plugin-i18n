@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't dismiss the update result | No se pudo descartar el resultado de la actualización | index (text) | `src/bb-0.51-02.json` |
+| Couldn't install. Check your connection and retry. | No se pudo instalar. Comprueba tu conexión y reintenta. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load agent | No se pudo cargar el agente | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agents | No se pudieron cargar los agentes | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load automations. | No se pudieron cargar las automatizaciones. | plugin automations (message) | `src/bb-0.52-04.json` |
 | Couldn't load bb connect: | No se pudo cargar bb connect: | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -383,6 +386,9 @@
 | Enter a variable name. | Escribe un nombre de variable. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Escribe un número entero. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Intro añade un seguimiento que se ejecuta cuando el agente se detiene. Comando+Intro (Ctrl+Intro en Windows y Linux) guía la ejecución. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | Introduce una ruta absoluta a la carpeta del proyecto. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | Introduce una ruta absoluta de Windows a la carpeta del proyecto, como C:\\Users\\me\\repo. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | Introduce una ruta absoluta de WSL a la carpeta del proyecto, como /home/me/repo o /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Introduce la clave de API de Anthropic | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Introduce el ID de cuenta de Cloudflare | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Introduce el ID de Cloudflare AI Gateway | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -531,11 +537,13 @@
 | Failed to delete skill. | No se pudo eliminar la habilidad. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | No se pudo eliminar el hilo. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | No se pudieron eliminar los hilos. | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | No se pudo desactivar el plugin |  | `src/bb-0.52-templates.json` |
 | Failed to edit | No se pudo editar |  | `core.json` |
 | Failed to edit message | No se pudo editar el mensaje | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | No se pudo editar el mensaje en cola | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | No se pudo editar el mensaje | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | No se pudo editar el mensaje. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | No se pudo activar el plugin |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | No se pudo salir del modo Plan. | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | No se pudo obtener |  | `src/bb-0.52-05.json` |
 | Failed to fork thread. | No se pudo hacer fork del hilo. | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,13 +1011,5 @@
 | Installed version unknown | Versión instalada desconocida | root-compose (text) | `src/bb-0.51-03.json` |
 | Installed version unknown; newer release available | Versión instalada desconocida; hay una versión más reciente |  | `src/bb-0.51-03.json` |
 | Installed version unknown; requires a newer version | Versión instalada desconocida; se requiere una versión más reciente |  | `src/bb-0.51-03.json` |
-| Installed: | Instalado: |  | `src/bb-0.51-03.json` |
-| Installing | Instalando | plugin skills (text) | `src/bb-0.51-03.json` |
-| Installing plugin… | Instalando plugin… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
-| Installing… | Instalando… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
-| Installs | Instalaciones | ToolsView (most-installed) | `src/bb-0.51-03.json` |
-| Installs itself when you're idle | Se instala cuando estés inactivo | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
-| Installs when bb restarts | Se instala cuando bb se reinicie | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
-| Instructions | Instrucciones | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

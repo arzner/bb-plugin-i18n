@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Star current draft | 현재 임시 메시지에 별표 표시 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | 임시 메시지에 별표 표시 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | GitHub에서 스타 누르기 | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | 프롬프트에 별표 표시 | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | 별표 표시됨 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | 시작 | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 환경 리포지토리의 origin(origin이 없으면 유일한 원격)을 백그라운드에서 가져오며, 리포지토리마다 최대 30초에 한 번입니다. 새로 고친 브랜치는 branches로 전달됩니다. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 책상에서 작업을 시작하고 어디서든 확인하세요. 나중에 설정에서 바꿀 수 있습니다. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | 활성 프로젝트에서 스레드를 시작합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | 처음부터 다시 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome 브라우저 도구와 함께 Claude Code를 시작합니다. 호스트에 Chrome 확장 프로그램과 claude.ai 로그인이 필요합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | 이 스레드에서 새 컨텍스트 시작 | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | 예시로 시작 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | 시작 기준: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 주간 할당량이 가장 먼저 초기화되는 계정부터 시작하여 사라지기 전에 사용합니다. 초기화 시점을 알 수 없는 계정은 마지막입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 활성 대화가 가장 적은 계정부터 시작하고, 그다음은 남은 주간 할당량이 가장 많은 계정입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | 사이드 채팅 시작 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | 터미널 시작 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
 | Start thread | 스레드 시작 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | bb 사용 시작 | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
@@ -144,6 +161,8 @@
 | Terminal received an invalid server message | 터미널이 잘못된 서버 메시지를 받았습니다 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | 터미널 | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | 테스트 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | 커밋 메시지 테스트 |  | `src/bb-0.52-templates.json` |
+| Test thread titles | 스레드 제목 테스트 |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP 연결 테스트함 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight가 bb 앱의 새 버전을 설치합니다. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | MCP 연결 테스트 중 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -310,6 +329,7 @@
 | This composer is not ready yet. | 이 입력창은 아직 준비되지 않았습니다. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | 이 입력창이 화면에 없습니다. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | 이 컴퓨터 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 이 컴퓨터가 bb 서버입니다. 노트북이나 클라우드 머신을 추가하면 이 서버에 연결해 에이전트를 실행합니다. 머신은 언제든지 설정 \> 머신에서 관리할 수 있습니다. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 계정의 시크릿 파일을 삭제합니다. 풀에 사용할 수 있는 다른 계정이 없으면 스레드는 머신 로그인으로 돌아갑니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | 이 데스크톱 앱 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | 이 기기 | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

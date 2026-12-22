@@ -378,6 +378,7 @@
 | Arrow left | 左箭头 | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
 | Arrow right | 右箭头 | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
 | Arrow up | 上箭头 | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
+| ASAP | 尽快 |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | 追问 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ask anything. | 随便问。 | root-compose (text) | `src/bb-0.51-07.json` |
 | Ask anything. @ to mention files or folders | 随便问。输入 @ 提及文件或文件夹 |  | `src/bb-0.51-01.json` |
@@ -596,6 +597,7 @@
 | Browse plugins | 浏览插件 | ToolsView, index (text, label) | `src/bb-0.51-14.json` |
 | Browse skills | 浏览技能 | plugin skills (label) | `src/bb-0.51-05.json` |
 | Browse the bb plugin API as an annotated map of the product. | 以带注释的产品地图形式浏览 bb 插件 API。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-07.json` |
+| Browse to the project folder, or edit the path directly. | 浏览到项目文件夹，或直接编辑路径。 |  | `src/bb-0.52-templates.json` |
 | Browse, open, preview, or edit files and document vaults. | 浏览、打开、预览或编辑文件和文档保管库。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Browser | 浏览器 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-05.json` |
 | Browser annotations | 浏览器批注 | plugin agent-annotations (label) | `src/bb-0.51-08.json` |
@@ -646,6 +648,7 @@
 | Can't open this mic. Choose another. | 无法打开此麦克风，请选择其他麦克风。 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
 | Can't reach | 无法访问 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Can't reach the gate | 无法连接到网关 |  | `src/bb-0.51-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | 无法连接到这台电脑。请确认 bb 正在那里运行，然后重试。 |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | 无法访问此标签页 | BrowserTabDeck (title) | `src/bb-0.51-05.json` |
 | Cancel | 取消 | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-05.json` |
 | Cancel fork | 取消分叉 |  | `src/bb-0.51-01.json` |
@@ -1009,8 +1012,5 @@
 | Collapse Personal section | 收起“个人”分区 |  | `core.json` |
 | Collapse Pinned section | 收起“已置顶”分区 |  | `core.json` |
 | Collapse prompt box | 收起提示词框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Collapse queued messages | 收起排队的消息 | QueuedMessagesList (label) | `src/bb-0.51-12.json` |
-| Collapse thread is archived | 收起“对话已归档” |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

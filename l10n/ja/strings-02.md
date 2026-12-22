@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not load phone pairing: | スマートフォンのペアリングを読み込めませんでした： | plugin connect (text) | `src/bb-0.52-03.json` |
+| Could not load plugin settings. | プラグイン設定を読み込めませんでした。 | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not load the project's execution defaults. | プロジェクトの実行時のデフォルトを読み込めませんでした。 | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | 保管庫を読み込めませんでした： | plugin docs (text) | `src/bb-0.51-07.json` |
 | Could not load worktrees. Select Existing worktree to retry. | ワークツリーを読み込めませんでした。再試行するには「既存のワークツリー」を選んでください。 | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
 | Could not load. | 読み込めませんでした。 | index (text) | `src/bb-0.51-02.json` |
@@ -418,6 +421,9 @@
 | Enter a variable name. | 変数名を入力してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 整数を入力してください。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter でフォローアップを追加し、エージェントが停止した後に実行します。Command+Enter（Windows と Linux では Ctrl+Enter）で実行中のターンに割り込みます。 | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | プロジェクトフォルダーへの絶対パスを入力してください。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | プロジェクトフォルダーへの Windows の絶対パスを入力してください（例：C:\\Users\\me\\repo）。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | プロジェクトフォルダーへの WSL の絶対パスを入力してください（例：/home/me/repo、/mnt/c/...） |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Anthropic の API キーを入力 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Cloudflare のアカウント ID を入力 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Cloudflare AI Gateway の ID を入力 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -567,11 +573,13 @@
 | Failed to delete skill. | スキルを削除できませんでした。 | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | スレッドを削除できませんでした。 | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | スレッドを削除できませんでした。 | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | プラグインを無効にできませんでした |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 編集に失敗しました |  | `core.json` |
 | Failed to edit message | メッセージを編集できませんでした | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | キュー内のメッセージを編集できませんでした | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | メッセージを編集できませんでした | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message. | メッセージを編集できませんでした。 | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to enable plugin | プラグインを有効にできませんでした |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | プランモードを終了できませんでした。 | thread-detail (failureMessage) | `src/bb-0.51-02.json` |
 | Failed to fetch | 取得できませんでした |  | `src/bb-0.52-04.json` |
 | Failed to fork thread. | スレッドをフォークできませんでした。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -1003,13 +1011,5 @@
 | Included plugins cannot be uninstalled. | 同梱のプラグインはアンインストールできません。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with | 同梱元： | plugin skills (prefix) | `src/bb-0.51-03.json` |
 | Included with BB | BB に同梱 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | BB に同梱されています。代わりにこのプラグインを無効にしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | 互換性なし | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | 藍 | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Info | 情報 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | 継承元： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | インラインコード | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Inline visualization page | インライン可視化のページ | plugin inline-vis (title) | `src/bb-0.51-08.json` |
-| Inline visualizations | インライン可視化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

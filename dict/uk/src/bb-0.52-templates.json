@@ -74,5 +74,85 @@
   {
     "en": "Collapse background activity",
     "uk": "Згорнути фонову активність"
+  },
+  {
+    "en": "Can't reach this computer. Make sure bb is running there, then retry.",
+    "uk": "Немає зв’язку з цим комп’ютером. Переконайся, що там запущено bb, і повтори спробу."
+  },
+  {
+    "en": "Retrying the update on the requested machine",
+    "uk": "Повторне оновлення на вибраній машині"
+  },
+  {
+    "en": "Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history.",
+    "uk": "Виконай цю команду на машині, щоб повернути її в мережу. Її проєкти, середовища й історія збережуться."
+  },
+  {
+    "en": "Browse to the project folder, or edit the path directly.",
+    "uk": "Вибери теку проєкту або зміни шлях вручну."
+  },
+  {
+    "en": "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/...",
+    "uk": "Введи абсолютний шлях WSL до теки проєкту, наприклад /home/me/repo або /mnt/c/..."
+  },
+  {
+    "en": "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo.",
+    "uk": "Введи абсолютний шлях Windows до теки проєкту, наприклад C:\\Users\\me\\repo."
+  },
+  {
+    "en": "Enter an absolute path to the project folder.",
+    "uk": "Введи абсолютний шлях до теки проєкту."
+  },
+  {
+    "en": "This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines.",
+    "uk": "Цей комп’ютер — твій сервер bb. Додавай ноутбуки чи хмарні машини, які під’єднуються до нього й запускають агентів. Керувати машинами можна будь-коли в «Налаштування > Машини»."
+  },
+  {
+    "en": "Test thread titles",
+    "uk": "Перевірити назви тредів"
+  },
+  {
+    "en": "Test commit messages",
+    "uk": "Перевірити повідомлення комітів"
+  },
+  {
+    "en": "Failed to enable plugin",
+    "uk": "Не вдалося ввімкнути плагін"
+  },
+  {
+    "en": "Failed to disable plugin",
+    "uk": "Не вдалося вимкнути плагін"
+  },
+  {
+    "en": "Project name cannot be empty.",
+    "uk": "Назва проєкту не може бути порожньою."
+  },
+  {
+    "en": "ASAP",
+    "uk": "Якнайшвидше"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is starting.",
+    "uk": "Налаштування недоступні, поки плагін запускається."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is error.",
+    "uk": "Налаштування недоступні, поки в плагіні помилка."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is incompatible.",
+    "uk": "Налаштування недоступні, поки плагін несумісний."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is missing.",
+    "uk": "Налаштування недоступні, поки плагін відсутній."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is needs-configuration.",
+    "uk": "Налаштування недоступні, поки плагін потребує налаштування."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is degraded.",
+    "uk": "Налаштування недоступні, поки плагін працює з обмеженнями."
   }
 ]

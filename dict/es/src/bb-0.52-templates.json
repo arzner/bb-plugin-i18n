@@ -74,5 +74,85 @@
   {
     "en": "Collapse background activity",
     "es": "Contraer la actividad en segundo plano"
+  },
+  {
+    "en": "Can't reach this computer. Make sure bb is running there, then retry.",
+    "es": "No se puede conectar con este equipo. Asegúrate de que bb se esté ejecutando allí y vuelve a intentarlo."
+  },
+  {
+    "en": "Retrying the update on the requested machine",
+    "es": "Reintentando la actualización en la máquina solicitada"
+  },
+  {
+    "en": "Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history.",
+    "es": "Ejecuta este comando en la máquina para que vuelva a estar en línea. Conserva los proyectos, entornos e historial de la máquina."
+  },
+  {
+    "en": "Browse to the project folder, or edit the path directly.",
+    "es": "Busca la carpeta del proyecto o edita la ruta directamente."
+  },
+  {
+    "en": "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/...",
+    "es": "Introduce una ruta absoluta de WSL a la carpeta del proyecto, como /home/me/repo o /mnt/c/..."
+  },
+  {
+    "en": "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo.",
+    "es": "Introduce una ruta absoluta de Windows a la carpeta del proyecto, como C:\\Users\\me\\repo."
+  },
+  {
+    "en": "Enter an absolute path to the project folder.",
+    "es": "Introduce una ruta absoluta a la carpeta del proyecto."
+  },
+  {
+    "en": "This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines.",
+    "es": "Este equipo es tu servidor de bb. Añade portátiles o máquinas en la nube que se conecten a él y ejecuten agentes. Gestiona las máquinas cuando quieras en Ajustes > Máquinas."
+  },
+  {
+    "en": "Test thread titles",
+    "es": "Probar los títulos de los hilos"
+  },
+  {
+    "en": "Test commit messages",
+    "es": "Probar los mensajes de commit"
+  },
+  {
+    "en": "Failed to enable plugin",
+    "es": "No se pudo activar el plugin"
+  },
+  {
+    "en": "Failed to disable plugin",
+    "es": "No se pudo desactivar el plugin"
+  },
+  {
+    "en": "Project name cannot be empty.",
+    "es": "El nombre del proyecto no puede estar vacío."
+  },
+  {
+    "en": "ASAP",
+    "es": "Lo antes posible"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is starting.",
+    "es": "Los ajustes no están disponibles mientras el plugin se inicia."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is error.",
+    "es": "Los ajustes no están disponibles mientras el plugin tiene un error."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is incompatible.",
+    "es": "Los ajustes no están disponibles mientras el plugin es incompatible."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is missing.",
+    "es": "Los ajustes no están disponibles mientras falta el plugin."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is needs-configuration.",
+    "es": "Los ajustes no están disponibles mientras el plugin necesita configuración."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is degraded.",
+    "es": "Los ajustes no están disponibles mientras el plugin funciona con limitaciones."
   }
 ]

@@ -300,6 +300,7 @@
 | Arrow left | 左矢印 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | 右矢印 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | 上矢印 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | すぐに |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | フォローアップを入力 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | 何でも聞いてください。 | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | 何でも聞いてください。@ でファイルやフォルダーをメンション |  | `core.json` |
@@ -485,6 +486,7 @@
 | Browse plugins | プラグインを探す | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | スキルを探す | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | bb のプラグイン API を、注釈付きのプロダクトマップとして参照します。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-07.json` |
+| Browse to the project folder, or edit the path directly. | プロジェクトフォルダーを参照するか、パスを直接編集してください。 |  | `src/bb-0.52-templates.json` |
 | Browse, open, preview, or edit files and document vaults. | ファイルやドキュメントの保管庫を参照・表示・プレビュー・編集します。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | ブラウザー | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | ブラウザーの注釈 | plugin agent-annotations (label) | `src/bb-0.51-09.json` |
@@ -525,6 +527,7 @@
 | Can replace the thread composer; configured in Appearance. | スレッドの入力欄を置き換えられます。「外観」で設定します。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | このマイクを使用できません。別のマイクを選んでください。 | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | 接続できません | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | このコンピューターに接続できません。そこで bb が実行されていることを確認してから再試行してください。 |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | このタブに接続できません | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | キャンセル | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | 移行をキャンセル | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1010,8 +1013,5 @@
 | Could not list the machines. | マシンを一覧表示できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not load machine variables. Try refreshing this page. | マシンの変数を読み込めませんでした。このページを再読み込みしてみてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Could not load models. | モデルを読み込めませんでした。 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
-| Could not load phone pairing: | スマートフォンのペアリングを読み込めませんでした： | plugin connect (text) | `src/bb-0.52-03.json` |
-| Could not load plugin settings. | プラグイン設定を読み込めませんでした。 | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not load the project's execution defaults. | プロジェクトの実行時のデフォルトを読み込めませんでした。 | root-compose (message) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

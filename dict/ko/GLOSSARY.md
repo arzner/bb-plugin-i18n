@@ -993,3 +993,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353; rule 7: a name in “”) | “README.md” 탭 닫기, “계획” 접기 |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 보낸 사람: Fix the login, “Database” 질문 답변 |
 | &lt;machine&gt; disconnected; Open in / Open with &lt;app&gt;; Switch to &lt;server&gt; (#353; rule 4: 에서 and 서버로 never change) | studio-mac 연결 끊김, VS Code에서 열기, studio-mac 서버로 전환 |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | ko |
+|---|---|
+| cookies (the BB browser's import, with a count) | 쿠키 {n}개: “쿠키 {n}개 가져오기”, “{n}개 건너뜀” |
+| old server copy | 이전 서버 사본 |
+| switch over / take over (the server's move) | 전환, 넘겨받다; a machine's name takes 머신 before a particle: “{name} 머신으로의 전환” |
+| version range | 버전 범위 |
+| rolled back | 롤백: “1.2.0 버전으로 업데이트하지 못해 롤백했습니다.” |
+| screenshot, avatar | 스크린샷, 아바타 |
+| authorization code | 인증 코드 |
+| log (a provider CLI's setup or update log) | 설정 로그, 업데이트 로그 |

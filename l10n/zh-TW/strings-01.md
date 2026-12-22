@@ -300,6 +300,7 @@
 | Arrow left | 左箭頭 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | 右箭頭 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | 上箭頭 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | 盡快 |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | 追問 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | 儘管問。 | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | 儘管問。輸入 @ 提及檔案或資料夾 |  | `core.json` |
@@ -485,6 +486,7 @@
 | Browse plugins | 瀏覽外掛 | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | 瀏覽技能 | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | 以帶註解的產品地圖形式瀏覽 bb 外掛 API。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | 瀏覽到專案資料夾，或直接編輯路徑。 |  | `src/bb-0.52-templates.json` |
 | Browse, open, preview, or edit files and document vaults. | 瀏覽、開啟、預覽或編輯檔案和文件保管庫。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | 瀏覽器 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | 瀏覽器註解 | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
@@ -525,6 +527,7 @@
 | Can replace the thread composer; configured in Appearance. | 可以取代對話輸入框；在「外觀」中設定。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | 無法開啟此麥克風，請選擇其他麥克風。 | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | 無法連線 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | 無法連線到這台電腦。請確認 bb 正在那裡執行，然後重試。 |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | 無法連線到此分頁 | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | 取消 | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | 取消遷移 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1010,8 +1013,5 @@
 | Couldn't check this agent | 無法檢查此代理程式 | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | 無法檢查此對話的 Pull Request | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | 無法複製升級命令 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Couldn't create that folder. | 無法建立該資料夾。 | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't determine the latest desktop release. | 無法確定最新的桌面版本。 | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't dismiss the update result | 無法關閉更新結果 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -941,3 +941,16 @@ full-width colon above
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | タブ「README.md」を閉じる、「プラン」を折りたたむ |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 送信元：Fix the login、質問「Database」への回答 |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac が切断されました |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | ja |
+|---|---|
+| cookies (the BB browser's import, with a count) | Cookie, counter 個: 「{n}個の Cookie をインポート」, 「{n}件をスキップ」 |
+| old server copy | 古いサーバーのコピー |
+| switch over / take over (the server's move) | 切り替わる, 引き継ぐ: 「すべてのマシンとアプリが {name} に切り替わっています。」 |
+| version range | バージョン範囲 |
+| rolled back | ロールバック: 「1.2.0 へのアップデートに失敗し、ロールバックされました。」 |
+| screenshot, avatar | スクリーンショット, アバター |
+| authorization code | 認可コード (as bb's own 「Claude の認可コード」) |
+| log (a provider CLI's setup or update log) | セットアップログ, 更新ログ |

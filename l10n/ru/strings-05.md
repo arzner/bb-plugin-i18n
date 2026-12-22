@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Preparing machine enrollment | Подготовка подключения машины | server (report.step) | `src/bb-0.52-03.json` |
+| Presented plan | План представлен | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Presenting plan | Представляет план | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Сохранение машины. Активные ходы будут прерваны, а открытые терминалы закрыты, прежде чем файловая система будет сохранена. | server (statusMessage) | `src/bb-0.52-03.json` |
+| Preset | Пресет | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
+| Presets | Пресеты | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Presets available when dispatching a task to an agent. | Пресеты, доступные при отправке задачи агенту. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Presets pick the provider, model, and guardrails for dispatched threads. | Пресеты задают провайдера, модель и ограничения для отправляемых тредов. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Press a non-modifier key. | Нажми клавишу, не являющуюся модификатором. | SettingsView (text) | `src/wave3.json` |
 | Press keys | Нажми клавиши | SettingsView (text) | `src/wave2-06.json` |
 | Press the question card's Cancel button. | Нажать кнопку «Отмена» на карточке вопроса. | app-command-metadata (text) | `src/wave5.json` |
@@ -59,6 +67,7 @@
 | Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
+| Project name cannot be empty. | Название проекта не может быть пустым. |  | `src/bb-0.52-templates.json` |
 | Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
 | Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
 | Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
@@ -580,6 +589,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Повтори загрузки ниже, убери файл, чтобы пропустить его, или пропусти все и открой задачу. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | Повторять ходы после временных ошибок провайдера и когда сбрасываются лимиты подписки. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Retry update | Повторить обновление | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/wave2-01.json` |
+| Retrying the update on the requested machine | Повторное обновление на выбранной машине |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Повтор обновления… | MachineRenameDialog (label) | `src/wave2-10.json` |
 | Retrying… | Повтор… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.50.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | Вернуться из «Настроек», «Плагинов», «Навыков» или страницы плагина со своей боковой панелью в приложение. | app-command-metadata (text) | `src/wave5.json` |
@@ -658,6 +668,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Запусти команду из треда или передай значение через --header или --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Запусти команду с --help, чтобы увидеть допустимые значения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | Выполни команду подключения, показанную ниже | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Выполни эту команду на машине, чтобы вернуть её в сеть. Её проекты, окружения и история сохранятся. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Выполни эту команду на машине, которую хочешь добавить. Она установит bb и будет держать машину подключённой к этому серверу. | AddMachineDialog (text) | `src/wave2-10.json` |
 | Running | Выполняется | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/batch2.json` |
 | Running advisor\_review | Выполняется advisor\_review |  | `src/wave6.json` |
@@ -979,6 +990,12 @@
 | Settings | Настройки | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `core.json` |
 | Settings (Ctrl + ,) | Настройки (Ctrl + ,) |  | `src/wave5.json` |
 | Settings (⌘ ,) | Настройки (⌘ ,) |  | `src/wave5.json` |
+| Settings are unavailable while the plugin is degraded. | Настройки недоступны, пока плагин работает с ограничениями. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | Настройки недоступны, пока в плагине ошибка. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Настройки недоступны, пока плагин несовместим. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Настройки недоступны, пока плагин отсутствует. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is needs-configuration. | Настройки недоступны, пока плагин требует настройки. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Настройки недоступны, пока плагин запускается. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Результаты поиска по настройкам | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
 | Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
 | Setup guide | Руководство по настройке | SettingsView, thread-detail (text, label, title) | `src/batch4.json` |
@@ -990,22 +1007,5 @@
 | Shared | Общий | plugin skills (label, text) | `src/bb-0.51.json` |
 | Shared diff and syntax-highlighting code loads only for plugins that use it. | Общий код диффов и подсветки синтаксиса загружается только для плагинов, которые его используют. |  | `src/wave5.json` |
 | Shared in-flight promise | Общий выполняющийся промис |  | `src/wave3.json` |
-| Shared ports | Общие порты | plugin connect (text) | `src/wave2-07.json` |
-| Shared ports on the next address | Общие порты на адресе next |  | `src/bb-0.50-plugins.json` |
-| Shared · project | Общий · проект | plugin skills (shared-project) | `src/bb-0.50.json` |
-| Shared · user | Общий · пользователь | plugin skills (shared-user) | `src/bb-0.50.json` |
-| Shelf not found. | Полка не найдена. | ToolsView (message) | `src/bb-0.50.json` |
-| Ship a board your agents move cards across while they work. | Создай доску, по которой агенты двигают карточки в процессе работы. | thread-detail (hook) | `src/wave2-07.json` |
-| Ship task delegation | Делегирование задач готово к отправке |  | `src/wave2-07.json` |
-| Ship the release | Выкатить релиз |  | `src/wave2-10.json` |
-| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Поставляется только как скачиваемый бинарник. Установи его сам, затем добавь в «Свои агенты» с его командой. | plugin provider-acp (text) | `src/bb-0.50-plugins.json` |
-| Ships with bb | В комплекте с bb | plugin skills (tooltip) | `src/batch2.json` |
-| Short name | Короткое имя | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Короткое имя, с которого начинаются имена инструментов сервера, как в linear\_\_create\_issue: строчные буквы, цифры и одиночные подчёркивания, не больше 32 символов. По умолчанию составляется из имени | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Short TTL cache | Кеш с коротким TTL |  | `src/wave2-07.json` |
-| Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | Недолговечные коды сопряжения и журнал действий с аккаунтом — например, подключение или отзыв машины. |  | `src/wave2-10.json` |
-| Shortcut already used by | Сочетание уже используется в | SettingsView (text) | `src/bb-0.50.json` |
-| Should fix | Стоит исправить |  | `src/wave2-07.json` |
-| shouldStartComposingFromLocationState(location.state), ); const \[navigateToThreadAfterCreate\] = useNavigateToThreadAfterCreatePreference(); const \[forkSeed, setForkSeed\] = useState | *same as English* |  | `src/wave2-12.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

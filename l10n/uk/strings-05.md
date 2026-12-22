@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Почати фонове отримання origin або єдиного віддаленого репозиторію, якщо origin немає, для репозиторію середовища, не частіше ніж раз на 30 секунд для кожного репозиторію. Оновлені гілки надходять через branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Почни завдання за своїм столом, а потім перевіряй його звідусіль. Ці параметри можна змінити пізніше в налаштуваннях. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | Почати тред в активному проєкті. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | Почати знову | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Запускати Claude Code з інструментами браузера Claude in Chrome. Потрібні розширення Chrome і вхід у claude.ai на хості. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | Почати свіжий контекст у треді | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | Почати з прикладу | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | Почати з: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Починати з облікового запису, чия тижнева квота скидається найраніше, щоб її використали, поки вона не згоріла. Облікові записи з невідомим часом скидання йдуть останніми. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Починати з облікового запису з найменшою кількістю активних розмов, а далі — з того, у якого лишилося найбільше тижневої квоти. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | Почати бічний чат | plugin side-chat (title) | `src/bb-0.51-10.json` |
+| Start terminal | Запустити термінал | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
+| Start thread | Почати тред | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | Почати роботу з bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
+| Start voice input | Почати голосове введення | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
+| Start voice input · Right-click for voice preferences | Почати голосове введення · Клацни правою кнопкою для налаштувань голосу | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Start writing… | Почни писати… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Started | Почато | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | Фонову команду запущено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | Робочий процес запущено | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
@@ -138,6 +155,8 @@
 | Terminal received an invalid server message | Термінал отримав некоректне повідомлення від сервера | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | Термінали | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | Перевірити | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | Перевірити повідомлення комітів |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Перевірити назви тредів |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-підключення перевірено | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight встановлює нові версії застосунку bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Перевірка MCP-підключення | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -303,6 +322,7 @@
 | This composer is not ready yet. | Це поле введення ще не готове. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Цього поля введення немає на екрані. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Цей комп’ютер | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Цей комп’ютер — твій сервер bb. Додавай ноутбуки чи хмарні машини, які під’єднуються до нього й запускають агентів. Керувати машинами можна будь-коли в «Налаштування \> Машини». |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Це видалить файл секрету облікового запису. Треди повернуться до входу своєї машини, якщо в пулі немає іншого доступного облікового запису. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Цей застосунок для ПК | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | Цей пристрій | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Star current draft | Marcar rascunho atual com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | Marcar rascunho com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | Dar estrela no GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | Marcar prompt com estrela | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | Com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | Iniciar | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Iniciar uma busca em segundo plano do origin, ou do único remoto quando não há origin, para o repositório de um ambiente, no máximo uma vez a cada 30 segundos por repositório. As branches atualizadas chegam por branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Comece uma tarefa na sua mesa e acompanhe de qualquer lugar. Altere isto depois em Ajustes. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | Iniciar uma conversa no projeto ativo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | Começar de novo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Iniciar o Claude Code com as ferramentas de navegador do Claude in Chrome. Precisa da extensão do Chrome e de login no claude.ai no host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | Iniciar novo contexto nesta conversa | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | Começar por um exemplo | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | Começar de: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Começar pela conta cuja cota semanal é redefinida primeiro, para que ela seja usada antes de se perder. Contas sem redefinição conhecida vão por último. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Começar pela conta com menos conversas ativas e, depois, pela que tem mais cota semanal sobrando. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | Iniciar terminal | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
 | Start thread | Iniciar conversa | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | Começar a usar o bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
@@ -144,6 +161,8 @@
 | Terminal received an invalid server message | O terminal recebeu uma mensagem inválida do servidor | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | Terminais | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | Testar | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | Testar as mensagens de commit |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Testar os títulos das conversas |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | Testou uma conexão MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | O TestFlight instala novas versões do app do bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Testando uma conexão MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -310,6 +329,7 @@
 | This composer is not ready yet. | Esta caixa de mensagem ainda não está pronta. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Esta caixa de mensagem não está na tela. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Este computador | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Este computador é o seu servidor do bb. Adicione notebooks ou máquinas na nuvem que se conectam a ele e rodam agentes. Gerencie as máquinas quando quiser em Ajustes \> Máquinas. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Isto exclui o arquivo de segredo da conta. As conversas voltam ao login da máquina quando nenhuma outra conta do pool está disponível. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Este app para desktop | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | Este dispositivo | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

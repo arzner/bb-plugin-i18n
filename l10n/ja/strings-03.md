@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included with BB; disable this plugin instead. | BB に同梱されています。代わりにこのプラグインを無効にしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | 互換性なし | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | 藍 | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Info | 情報 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | 継承元： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | インラインコード | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Inline visualization page | インライン可視化のページ | plugin inline-vis (title) | `src/bb-0.51-08.json` |
+| Inline visualizations | インライン可視化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML ファイルのインライン可視化は、参照する画像、スタイルシート、スクリプト、メディアを一緒に運ぶため、bb connect 経由で bb を使うときも読み込まれます。ファイルが多いか大きいページは表示に時間がかかります。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | inline-vis コードブロック |  | `src/bb-0.51-11.json` |
 | Input device | 入力デバイス | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
@@ -1007,13 +1015,5 @@
 | Permission mode | 権限モード | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Permission request | 権限のリクエスト | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission: Network access | 権限：ネットワークアクセス |  | `core.json` |
-| Permissions | 権限 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
-| Personal | 個人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-08.json` |
-| Personal actions | 「個人」セクションの操作 |  | `core.json` |
-| Personal folder | 個人フォルダー | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | 個人ワークスペース |  | `src/bb-0.51-08.json` |
-| Personalize how bb looks and feels. | bb の見た目と使い心地をカスタマイズします。 | index, marketplace (description) | `src/bb-0.51-04.json` |
-| Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

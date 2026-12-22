@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to enable plugin | Не удалось включить плагин |  | `src/bb-0.52-templates.json` |
+| Failed to exit Plan mode. | Не удалось выйти из режима плана. | thread-detail (failureMessage) | `src/wave2-08.json` |
+| Failed to fetch | Не удалось загрузить |  | `src/wave5.json` |
+| Failed to fork thread. | Не удалось форкнуть тред. | thread-detail (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to group queued messages | Не удалось сгруппировать сообщения в очереди | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/wave2-05.json` |
+| Failed to group queued messages. | Не удалось сгруппировать сообщения в очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to install the bb CLI skills. | Не удалось установить навыки bb CLI. | SettingsView (errorMessage) | `src/wave2-08.json` |
+| Failed to load | Не удалось загрузить | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
 | Failed to load commands | Не удалось загрузить команды | plugin composer (text) | `src/wave2-08.json` |
 | Failed to load connect next status: | Не удалось загрузить статус connect next: |  | `src/bb-0.50-plugins.json` |
 | Failed to load details. | Не удалось загрузить подробности. | thread-detail (label) | `src/bb-0.50.json` |
@@ -1001,13 +1009,5 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Управление запланированными задачами bb по проектам и папкам. Автоматизации выполняют регулярные или разовые задачи без ручного ввода промптов. | plugin automations (description) | `src/wave3.json` |
 | Managed in | Управляется в | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Manual | Вручную | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-plugins.json` |
-| Manual compact buffer | Буфер ручного сжатия |  | `src/claude-code-context.json` |
-| Manual install | Ручная установка | plugin provider-acp (manual-install) | `src/bb-0.50-plugins.json` |
-| Manually | Вручную |  | `src/batch1.json` |
-| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | Многие встроенные возможности bb созданы с помощью тех же инструментов, что доступны и тебе. Интеграция с GitHub, память агента, задачи по расписанию и даже удалённый доступ — всё это плагины. |  | `src/wave2-09.json` |
-| Marius Nouchet | *kept in English on purpose* |  | `src/wave2-03.json` |
-| Mark a file Viewed at a revision returned by files. | Отметить файл как просмотренный на ревизии, которую вернул files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
-| Mark as unread | Отметить непрочитанным |  | `src/wave5.json` |
-| Mark read | Пометить прочитанным | index (label) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

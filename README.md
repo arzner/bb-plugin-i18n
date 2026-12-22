@@ -2850,6 +2850,26 @@ section.
   the title a phone's screen reader hears for the sheet of a commit's
   "More actions" in the Info panel (a visually hidden heading of the sheet
   every menu opens on a phone, with nothing that tells the commit's apart).
+- Settings, the Plugins page, machines, the server's move and the
+  first-run guide (#273) keep a few labels English that wrap a free value
+  in common words: "Update <provider> to <version>", "Retry <provider> on
+  <machine>", "Checking <browser>…", "Import from <browser>", "Set up on
+  <machine>", "Sending data to <machine>", "View all <shelf>", "Currently
+  <version>", "<machine> suspended" and the like (#375). A plain template
+  would read a person's or an agent's sentence of the same shape where bb
+  shows one unprotected ("Update the README to mention pnpm"); they wait
+  for a reading bound to their place. Where bb joins sentences of its own
+  with someone else's text in one string, that text stays as written and,
+  where no template holds the whole, the string stays English: the AI
+  services' description with a service's own status message, a plugin's
+  failed update or range offer with the server's reason ("Requires bb
+  0.53. 1.2.0 remains installed."), a renderer's description that follows
+  the plugin's id with the plugin's own words. The note on an old server
+  copy whose machine is offline is longer than the 240 characters a
+  template reads and stays English; with the machine online the note is
+  translated. Several categories picked in the plugin catalog's filter are
+  joined with ", " and stay as written in its hint ("Category: Design,
+  Productivity").
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by, so

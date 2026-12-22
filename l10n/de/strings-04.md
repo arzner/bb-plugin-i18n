@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Metered fallback, never routes first | Kostenpflichtiger Ersatz, wird nie zuerst verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Method not allowed. | Methode nicht erlaubt. | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.50-35.json` |
+| Microphone | Mikrofon | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.50-16.json` |
+| Microphone devices unavailable | Mikrofongeräte nicht verfügbar | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Microphone disconnected during recording. Choose another microphone. | Das Mikrofon wurde während der Aufnahme getrennt. Wähle ein anderes Mikrofon. | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Microphone disconnected. Switching to an available microphone… | Mikrofon getrennt. Wechsel zu einem verfügbaren Mikrofon… | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Microphone is already in use | Das Mikrofon wird bereits verwendet |  | `src/bb-0.50-09.json` |
+| Microphone is not providing audio. Check your microphone or choose another. | Das Mikrofon liefert keinen Ton. Prüfe dein Mikrofon oder wähle ein anderes. | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Microphone is unavailable or already in use | Das Mikrofon ist nicht verfügbar oder wird bereits verwendet | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Microphone permission denied | Mikrofonzugriff verweigert | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Microphone warning: open voice preferences | Mikrofonwarnung: Spracheinstellungen öffnen | plugin-frontend (text) | `src/bb-0.50-16.json` |
@@ -946,6 +954,7 @@
 | Project ids whose rows are collapsed. | IDs der Projekte, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Project information | Projektinformationen | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
 | Project name | Projektname | plugin thread-list (label) | `src/bb-0.50-35.json` |
+| Project name cannot be empty. | Der Projektname darf nicht leer sein. |  | `src/bb-0.52-templates.json` |
 | Project name: | Projektname: | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Project path | Projektpfad | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.50-18.json` |
 | Project path must be an absolute path. | Der Projektpfad muss ein absoluter Pfad sein. | index (text) | `src/bb-0.50-03.json` |
@@ -1004,14 +1013,5 @@
 | Provider rate limit reached | Rate-Limit des Anbieters erreicht |  | `src/bb-0.50-11.json` |
 | Provider rate limit reached (error) | Rate-Limit des Anbieters erreicht (Fehler) |  | `src/bb-0.50-11.json` |
 | Provider rejected request | Anbieter hat die Anfrage abgelehnt |  | `src/bb-0.50-11.json` |
-| Provider retry | Anbieter-Wiederholung | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Provider sandbox error | Sandbox-Fehler des Anbieters |  | `src/bb-0.50-11.json` |
-| Provider session was replaced; provider-side context was lost. | Die Anbieter-Sitzung wurde ersetzt; der Kontext auf Anbieterseite ging verloren. |  | `src/bb-0.50-11.json` |
-| Provider stream disconnected | Stream des Anbieters getrennt |  | `src/bb-0.50-11.json` |
-| Provider turn stopped responding | Die Runde beim Anbieter reagiert nicht mehr |  | `src/bb-0.50-11.json` |
-| Provider unavailable | Anbieter nicht verfügbar | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
-| Provider usage | Anbieter-Nutzung | marketplace, plugin plugin-api-docs, plugin provider-usage (aria-label, displayName, firstParty +2) | `src/bb-0.50-27.json` |
-| Provider usage (Pro) | Anbieter-Nutzung (Pro) |  | `src/bb-0.50-11.json` |
-| Provider usage (Pro) settings | Einstellungen von Provider usage (Pro) |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

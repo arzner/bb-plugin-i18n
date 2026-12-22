@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't create that folder. | 無法建立該資料夾。 | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't determine the latest desktop release. | 無法確定最新的桌面版本。 | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't dismiss the update result | 無法關閉更新結果 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't install. Check your connection and retry. | 無法安裝。請檢查網路連線後重試。 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agent | 無法載入代理程式 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agents | 無法載入代理程式 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
@@ -385,6 +388,9 @@
 | Enter a variable name. | 請輸入變數名稱。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 請輸入整數。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter 新增追問，在代理程式停止後執行。Command+Enter（Windows 和 Linux 上為 Ctrl+Enter）引導目前執行。 | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | 輸入專案資料夾的絕對路徑。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | 輸入專案資料夾的 Windows 絕對路徑，例如 C:\\Users\\me\\repo。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | 輸入專案資料夾的 WSL 絕對路徑，例如 /home/me/repo 或 /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | 輸入 Anthropic API 金鑰 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | 輸入 Cloudflare 帳號 ID | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | 輸入 Cloudflare AI Gateway ID | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -534,11 +540,13 @@
 | Failed to delete skill. | 無法刪除技能。 | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | 無法刪除對話。 | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | 無法刪除對話。 | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | 停用外掛失敗 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 編輯失敗 |  | `core.json` |
 | Failed to edit message | 無法編輯訊息 | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | 無法編輯已排入佇列的訊息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | 無法編輯訊息 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | 無法編輯訊息。 | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | 啟用外掛失敗 |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | 無法結束計畫模式。 | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | 無法取得 |  | `src/bb-0.52-05.json` |
 | Failed to fork thread. | 無法分叉對話。 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,13 +1011,5 @@
 | Installed | 已安裝 | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 | Installed by | 安裝者 | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | 已安裝的外掛 | index (label) | `src/bb-0.51-03.json` |
-| Installed version unknown | 已安裝版本未知 | root-compose (text) | `src/bb-0.51-03.json` |
-| Installed version unknown; newer release available | 已安裝版本未知；有較新的版本 |  | `src/bb-0.51-03.json` |
-| Installed version unknown; requires a newer version | 已安裝版本未知；需要較新的版本 |  | `src/bb-0.51-03.json` |
-| Installed: | 已安裝： |  | `src/bb-0.51-03.json` |
-| Installing | 正在安裝 | plugin skills (text) | `src/bb-0.51-03.json` |
-| Installing plugin… | 正在安裝外掛… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
-| Installing… | 正在安裝… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
-| Installs | 安裝量 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

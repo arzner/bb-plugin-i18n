@@ -301,6 +301,7 @@
 | Arrow left | Стрілка вліво | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | Стрілка вправо | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | Стрілка вгору | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | Якнайшвидше |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | Поставити уточнення | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | Питай що завгодно. | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | Питай що завгодно. @ — щоб згадати файли чи теки |  | `core.json` |
@@ -487,6 +488,7 @@
 | Browse plugins | Каталог плагінів | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | Каталог навичок | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | Переглядай API плагінів bb як анотовану мапу продукту. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | Вибери теку проєкту або зміни шлях вручну. |  | `src/bb-0.52-templates.json` |
 | Browse, open, preview, or edit files and document vaults. | Переглядай, відкривай, попередньо переглядай або редагуй файли та сховища документів. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | Браузер | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | Анотації браузера | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
@@ -527,6 +529,7 @@
 | Can replace the thread composer; configured in Appearance. | Може замінити поле введення треду; налаштовується у «Вигляді». | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | Не вдається відкрити цей мікрофон. Вибери інший. | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | Немає зв’язку | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | Немає зв’язку з цим комп’ютером. Переконайся, що там запущено bb, і повтори спробу. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | Не вдається відкрити цю вкладку | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | Скасувати | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | Скасувати перенесення | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1014,8 +1017,5 @@
 | Couldn't copy upgrade command | Не вдалося скопіювати команду оновлення | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Couldn't create that folder. | Не вдалося створити цю теку. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't determine the latest desktop release. | Не вдалося визначити останній випуск застосунку для ПК. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't dismiss the update result | Не вдалося приховати результат оновлення | index (text) | `src/bb-0.51-02.json` |
-| Couldn't install. Check your connection and retry. | Не вдалося встановити. Перевір з’єднання й повтори. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
-| Couldn't load agent | Не вдалося завантажити агента | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

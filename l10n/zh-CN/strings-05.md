@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Quieter updates and safer approvals | 更安静的更新和更安全的批准 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Quit the browser first so its cookie database can be read. | 请先退出浏览器，以便读取其 Cookie 数据库。 | plugin-frontend (browserRunning) | `src/bb-0.51-08.json` |
+| Quota switch threshold | 配额切换阈值 | plugin account-pool (aria-label, label) | `src/bb-0.51-04.json` |
+| Quota used | 已用配额 | plugin provider-usage (text) | `src/bb-0.52-01.json` |
+| Quote | 引用 | plugin tasks, thread-detail (label, text) | `src/bb-0.51-11.json` |
+| Rail | 侧轨 | plugin navigation (title) | `src/bb-0.51-09.json` |
+| Ran | 已运行 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ran ... | 已运行 … |  | `src/bb-0.51-04.json` |
+| Ran 12 tests | 已运行 12 个测试 |  | `src/bb-0.51-04.json` |
 | Ran 48 tests | 已运行 48 个测试 |  | `src/bb-0.51-04.json` |
 | Ran advisor\_review | 已运行 advisor\_review |  | `src/bb-0.51-04.json` |
 | Ran an automation | 已运行一个自动化 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -375,6 +384,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 重试下面的上传、删除文件以跳过它，或全部跳过并打开任务。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | 在提供商出现暂时性错误后以及订阅限额重置时重试轮次。 | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-07.json` |
 | Retry update | 重试更新 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-07.json` |
+| Retrying the update on the requested machine | 正在所请求的机器上重试更新 |  | `src/bb-0.52-templates.json` |
 | Retrying update… | 正在重试更新… | MachineRenameDialog (label) | `src/bb-0.51-07.json` |
 | Retrying… | 正在重试… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-07.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | 从设置、插件、技能或带有自己侧边栏的插件页面返回应用。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -452,6 +462,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 从对话中运行该命令，或通过 --header 或 --bearer-stdin 传入值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用 --help 运行该命令以查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | 运行下方显示的注册命令 | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | 在机器上运行此命令，使其重新上线。机器的项目、环境和历史记录会保留。 |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 在要添加的机器上运行此命令。它会安装 bb 并使该机器保持与此服务器的连接。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 运行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-14.json` |
 | Running advisor\_review | 正在运行 advisor\_review |  | `src/bb-0.51-04.json` |
@@ -756,6 +767,12 @@
 | Settings | 设置 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
 | Settings (Ctrl + ,) | 设置（Ctrl + ,） |  | `src/bb-0.51-04.json` |
 | Settings (⌘ ,) | 设置（⌘ ,） |  | `src/bb-0.51-04.json` |
+| Settings are unavailable while the plugin is degraded. | 插件功能降级期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | 插件出错期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | 插件不兼容期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | 插件缺失期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is needs-configuration. | 插件需要配置期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | 插件启动期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 设置搜索结果 | SettingsSidebar (aria-label) | `src/bb-0.51-12.json` |
 | Settings… | 设置… | thread-detail (text) | `src/bb-0.51-13.json` |
 | Setup guide | 设置指南 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-12.json` |
@@ -989,22 +1006,5 @@
 | Source profile | 源配置文件 | SettingsView (aria-label) | `src/bb-0.51-13.json` |
 | Source unavailable. Try again. | 来源不可用，请重试。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | spawn a thread to fix the failing CI on main | 启动一个对话来修复 main 上失败的 CI |  | `src/bb-0.51-04.json` |
-| Spawned 1 worker | 已启动 1 个工作者 |  | `src/bb-0.51-04.json` |
-| Spawned 2 workers | 已启动 2 个工作者 |  | `src/bb-0.51-04.json` |
-| Spawned a subagent: | 已启动子智能体： |  | `src/bb-0.51-04.json` |
-| Spawned agent | 已创建智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Spawning agent | 正在创建智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Spawns a new worktree | 新建一个工作树 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
-| Speak settings | 朗读设置 |  | `src/bb-0.51-04.json` |
-| Speak to check your microphone. | 说话以检查你的麦克风。 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
-| Special Case Handling | 特殊情况处理 |  | `src/bb-0.51-04.json` |
-| Specific hosts | 指定主机 | plugin keep-awake (aria-label, text) | `src/bb-0.51-09.json` |
-| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-07.json` |
-| Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
-| Split | 分栏 | plugin git, plugin theme-preview (text, label) | `src/bb-0.51-11.json` |
-| Split bottom | 向下拆分 |  | `src/bb-0.52-templates.json` |
-| Split diff view | 并排差异视图 |  | `src/bb-0.51-04.json` |
-| Split left | 向左拆分 |  | `src/bb-0.52-templates.json` |
-| Split right | 向右拆分 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

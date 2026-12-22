@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signing out… | サインアウトしています… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | この bb を getbb.app のアカウントにサインインさせ、リモートアクセスとホスト型サービス用のサーバー認証情報を保持します。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-09.json` |
+| Size | サイズ | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Size preset | サイズのプリセット | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Skill | スキル | index, plugin skills (text) | `src/bb-0.51-05.json` |
+| Skill creator skill | スキル作成のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
+| Skill install did not finish | スキルのインストールが完了しませんでした | index (text) | `src/bb-0.51-05.json` |
+| Skill name | スキル名 | plugin skills (label) | `src/bb-0.51-05.json` |
+| Skill not found. | スキルが見つかりません。 | plugin skills (message) | `src/bb-0.51-05.json` |
+| Skills | スキル | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-05.json` |
+| Skip | スキップ | SidebarUpdatesBadge (text) | `src/bb-0.51-05.json` |
+| Skip attachments and open task | 添付ファイルをスキップしてタスクを開く | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Skip this version | このバージョンをスキップ | SettingsView (label) | `src/bb-0.51-05.json` |
+| Skipped | スキップ済み | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-05.json` |
+| Skipped until a newer version | 新しいバージョンまでスキップ | SettingsView (text) | `src/bb-0.51-05.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | アイドル状態がこの時間続いたら、サンドボックスのスナップショットを作成して停止します。0 にすると、Modal のサンドボックスの上限である24時間まで実行し続けます。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
+| Snapshotting the filesystem… | ファイルシステムのスナップショットを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | 一部の変更を保存できませんでした。編集内容は残っています。もう一度保存してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Some plugins did not start | 一部のプラグインが起動しませんでした | index (text) | `src/bb-0.51-05.json` |
 | Some terminal output was unavailable after reconnect | 再接続後、ターミナルの出力の一部を取得できませんでした | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
@@ -205,6 +222,8 @@
 | Terminal received an invalid server message | ターミナルが無効なサーバーメッセージを受信しました | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
 | Terminals | ターミナル | SettingsView (title) | `src/bb-0.51-05.json` |
 | Test | テスト | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
+| Test commit messages | コミットメッセージをテスト |  | `src/bb-0.52-templates.json` |
+| Test thread titles | スレッドタイトルをテスト |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP 接続をテストしました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight が bb アプリの新しいバージョンをインストールします。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | MCP 接続をテスト中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -371,6 +390,7 @@
 | This composer is not ready yet. | この入力欄はまだ準備ができていません。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | この入力欄は画面に表示されていません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | このコンピューター | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | このコンピューターが bb サーバーです。ノートPCやクラウドマシンを追加すると、このサーバーに接続してエージェントを実行します。マシンは「設定 \> マシン」でいつでも管理できます。 |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | アカウントのシークレットファイルを削除します。プール内にほかに使えるアカウントがない場合、スレッドはマシンのログインに戻ります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | This desktop app | このデスクトップアプリ | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | This device | このデバイス | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

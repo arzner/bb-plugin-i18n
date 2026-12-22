@@ -74,5 +74,85 @@
   {
     "en": "Collapse background activity",
     "ru": "Свернуть фоновую активность"
+  },
+  {
+    "en": "Can't reach this computer. Make sure bb is running there, then retry.",
+    "ru": "Нет связи с этим компьютером. Убедись, что там запущен bb, и повтори попытку."
+  },
+  {
+    "en": "Retrying the update on the requested machine",
+    "ru": "Повторное обновление на выбранной машине"
+  },
+  {
+    "en": "Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history.",
+    "ru": "Выполни эту команду на машине, чтобы вернуть её в сеть. Её проекты, окружения и история сохранятся."
+  },
+  {
+    "en": "Browse to the project folder, or edit the path directly.",
+    "ru": "Выбери папку проекта или измени путь вручную."
+  },
+  {
+    "en": "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/...",
+    "ru": "Введи абсолютный путь WSL к папке проекта, например /home/me/repo или /mnt/c/..."
+  },
+  {
+    "en": "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo.",
+    "ru": "Введи абсолютный путь Windows к папке проекта, например C:\\Users\\me\\repo."
+  },
+  {
+    "en": "Enter an absolute path to the project folder.",
+    "ru": "Введи абсолютный путь к папке проекта."
+  },
+  {
+    "en": "This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines.",
+    "ru": "Этот компьютер — твой сервер bb. Добавляй ноутбуки или облачные машины, которые подключаются к нему и запускают агентов. Управлять машинами можно в любой момент в «Настройки > Машины»."
+  },
+  {
+    "en": "Test thread titles",
+    "ru": "Проверить названия тредов"
+  },
+  {
+    "en": "Test commit messages",
+    "ru": "Проверить сообщения коммитов"
+  },
+  {
+    "en": "Failed to enable plugin",
+    "ru": "Не удалось включить плагин"
+  },
+  {
+    "en": "Failed to disable plugin",
+    "ru": "Не удалось отключить плагин"
+  },
+  {
+    "en": "Project name cannot be empty.",
+    "ru": "Название проекта не может быть пустым."
+  },
+  {
+    "en": "ASAP",
+    "ru": "Как можно скорее"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is starting.",
+    "ru": "Настройки недоступны, пока плагин запускается."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is error.",
+    "ru": "Настройки недоступны, пока в плагине ошибка."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is incompatible.",
+    "ru": "Настройки недоступны, пока плагин несовместим."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is missing.",
+    "ru": "Настройки недоступны, пока плагин отсутствует."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is needs-configuration.",
+    "ru": "Настройки недоступны, пока плагин требует настройки."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is degraded.",
+    "ru": "Настройки недоступны, пока плагин работает с ограничениями."
   }
 ]

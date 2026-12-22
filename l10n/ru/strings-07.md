@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unread thread succeeded | Непрочитанный тред завершён успешно | plugin-frontend (unread-success) | `core.json` |
+| Unsaved changes | Несохранённые изменения | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
+| Unstar | Убрать из избранного | plugin prompt-library (aria-label, title) | `src/bb-0.50-plugins.json` |
+| Unsupported | Не поддерживается | SettingsView (text) | `src/bb-0.50.json` |
+| Untitled thread | Тред без названия | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/wave2-07.json` |
+| Untracked | Не отслеживается | plugin git (label, text, untracked) | `core.json` |
+| Up to date | Обновлено | MachineSettingsView, plugin git, update-state (label, text) | `src/wave2-01.json` |
+| Update | Обновить | OnboardingFirstRun, SettingsView, ToolsView +7 (buttonLabel, text, label) | `core.json` |
+| Update all | Обновить все | SettingsView (tooltipLabel, visibleLabel) | `src/wave2-01.json` |
+| Update and restart | Обновить и перезапустить | sidebar-update-preferences (confirmLabel) | `src/bb-0.50.json` |
+| Update available | Доступно обновление | ToolsView, plugin provider-acp, update-state (label, text, update-available) | `src/wave2-01.json` |
+| Update bb | Обновить bb | SettingsView (mobileTitle) | `src/wave2-04.json` |
+| Update bb now? | Обновить bb сейчас? | sidebar-update-preferences (title) | `src/bb-0.50.json` |
+| Update bb to install this plugin | Обнови bb, чтобы установить этот плагин | ToolsView (title) | `src/batch4.json` |
+| Update bb to load a compatible bundled plugin. | Обнови bb для загрузки совместимого встроенного плагина. |  | `src/wave2-07.json` |
+| Update bb. | Обнови bb. | ToolsView (text) | `src/bb-0.50.json` |
+| Update blocked | Обновление заблокировано | ToolsView (aria-label) | `src/batch2.json` |
+| Update check failed | Не удалось проверить обновления | SettingsView (text) | `src/wave2-11.json` |
+| Update check incomplete | Проверка обновлений не завершена |  | `src/wave2-04.json` |
+| Update completed without a job; this BB server predates background updates | Обновление завершилось без задания; этот сервер BB старше фоновых обновлений | index (text) | `src/bb-0.50-plugins.json` |
 | Update didn't finish | Обновление не завершено | SettingsView (text) | `src/wave2-11.json` |
 | Update failed | Обновление не удалось | ToolsView (aria-label, text, label) | `core.json` |
 | Update in terminal | Обновить в терминале | update-state (label) | `src/bb-0.50.json` |

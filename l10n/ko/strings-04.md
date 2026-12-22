@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plans, mockups, and files you open will show up here. | 여는 계획, 목업, 파일이 여기에 표시됩니다. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please try again | 다시 시도하세요 | index (description) | `src/bb-0.51-05.json` |
+| Please try again. | 다시 시도하세요. | thread-and-compose (description) | `src/bb-0.51-05.json` |
+| Please try opening the link again. | 링크를 다시 열어 보세요. | thread-detail (description) | `src/bb-0.51-05.json` |
+| Plugin | 플러그인 | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
+| Plugin action failed | 플러그인 작업 실패 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Plugin API Tester | 플러그인 API 테스터 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
+| Plugin authoring skill | 플러그인 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin cache is already clean | 플러그인 캐시가 이미 정리되어 있습니다 | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | 플러그인 카테고리 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin commands | 플러그인 명령 | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -106,6 +114,7 @@
 | Project ids whose rows are collapsed. | 행이 접혀 있는 프로젝트 ID입니다. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Project information | 프로젝트 정보 | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Project name | 프로젝트 이름 | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Project name cannot be empty. | 프로젝트 이름은 비워 둘 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Project name: | 프로젝트 이름: | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
 | Project path | 프로젝트 경로 | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-05.json` |
 | Project path must be an absolute path. | 프로젝트 경로는 절대 경로여야 합니다. | index (text) | `src/bb-0.51-05.json` |
@@ -463,6 +472,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 아래 업로드를 다시 시도하거나, 건너뛸 파일을 제거하거나, 모두 건너뛰고 작업을 여세요. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | 일시적인 공급자 오류 후와 구독 한도가 초기화될 때 턴을 다시 시도합니다. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
 | Retry update | 업데이트 다시 시도 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | 요청한 머신에서 업데이트를 다시 시도하는 중 |  | `src/bb-0.52-templates.json` |
 | Retrying update… | 업데이트를 다시 시도하는 중… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | 다시 시도하는 중… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | 설정, 플러그인, 스킬 또는 자체 사이드바가 있는 플러그인 페이지에서 앱으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -525,6 +535,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 스레드에서 명령을 실행하거나 --header 또는 --bearer-stdin으로 값을 전달하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 허용되는 값은 --help를 붙여 명령을 실행해 확인하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | 아래에 표시된 등록 명령을 실행하세요 | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | 머신에서 이 명령을 실행해 다시 온라인 상태로 만드세요. 머신의 프로젝트, 환경, 기록은 유지됩니다. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 추가할 머신에서 이 명령을 실행하세요. bb를 설치하고 머신이 이 서버에 계속 연결되도록 합니다. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 실행 중 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | 에이전트 실행 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -784,6 +795,12 @@
 | Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
 | Setting up... | 설정하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 설정 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings are unavailable while the plugin is degraded. | 플러그인 기능이 저하된 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | 플러그인에 오류가 있는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | 플러그인이 호환되지 않는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | 플러그인이 없는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is needs-configuration. | 플러그인 구성이 필요한 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | 플러그인이 시작되는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings search results | 설정 검색 결과 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | 설정… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | 설정 가이드 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
@@ -989,22 +1006,5 @@
 | Squash-merge check incomplete; counts may include already-merged commits. | 스쿼시 병합 확인이 완료되지 않았습니다. 개수에 이미 병합된 커밋이 포함될 수 있습니다. | plugin git (text) | `src/bb-0.52-04.json` |
 | Stale worktrees | 오래된 워크트리 | plugin automations (label) | `src/bb-0.52-04.json` |
 | Star | 별표 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star current draft | 현재 임시 메시지에 별표 표시 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star draft | 임시 메시지에 별표 표시 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star on GitHub | GitHub에서 스타 누르기 | plugin github-star (text) | `src/bb-0.51-10.json` |
-| Star prompt | 프롬프트에 별표 표시 | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
-| Starred | 별표 표시됨 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Start | 시작 | plugin github (text) | `src/bb-0.51-10.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 환경 리포지토리의 origin(origin이 없으면 유일한 원격)을 백그라운드에서 가져오며, 리포지토리마다 최대 30초에 한 번입니다. 새로 고친 브랜치는 branches로 전달됩니다. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
-| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 책상에서 작업을 시작하고 어디서든 확인하세요. 나중에 설정에서 바꿀 수 있습니다. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
-| Start a thread in the active project. | 활성 프로젝트에서 스레드를 시작합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Start again | 처음부터 다시 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome 브라우저 도구와 함께 Claude Code를 시작합니다. 호스트에 Chrome 확장 프로그램과 claude.ai 로그인이 필요합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | 이 스레드에서 새 컨텍스트 시작 | server (description) | `src/bb-0.52-03.json` |
-| Start from an example | 예시로 시작 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Start from: | 시작 기준: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
-| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 주간 할당량이 가장 먼저 초기화되는 계정부터 시작하여 사라지기 전에 사용합니다. 초기화 시점을 알 수 없는 계정은 마지막입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 활성 대화가 가장 적은 계정부터 시작하고, 그다음은 남은 주간 할당량이 가장 많은 계정입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start side chat | 사이드 채팅 시작 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed: | Instalado: |  | `src/bb-0.51-03.json` |
+| Installing | Instalando | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | Instalando plugin… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | Instalando… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | Instalaciones | ToolsView (most-installed) | `src/bb-0.51-03.json` |
+| Installs itself when you're idle | Se instala cuando estés inactivo | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Installs when bb restarts | Se instala cuando bb se reinicie | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Instructions | Instrucciones | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | Interfaz | SettingsView (title) | `src/bb-0.51-03.json` |
@@ -1008,13 +1016,5 @@
 | Plans, mockups, and files you open will show up here. | Aquí aparecerán los planes, maquetas y archivos que abras. | NewTabPage (text) | `src/bb-0.51-05.json` |
 | Please try again | Inténtalo de nuevo | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | Inténtalo de nuevo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
-| Please try opening the link again. | Prueba a abrir el enlace de nuevo. | thread-detail (description) | `src/bb-0.51-05.json` |
-| Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
-| Plugin action failed | Falló la acción del plugin | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Plugin API Tester | Probador de la API de plugins | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | Habilidad de creación de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin cache is already clean | La caché de plugins ya está limpia | index (text) | `src/bb-0.51-05.json` |
-| Plugin categories | Categorías de plugins | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin commands | Comandos de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

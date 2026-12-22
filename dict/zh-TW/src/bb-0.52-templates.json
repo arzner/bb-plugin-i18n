@@ -74,5 +74,85 @@
   {
     "en": "Collapse background activity",
     "zh-TW": "收合背景活動"
+  },
+  {
+    "en": "Can't reach this computer. Make sure bb is running there, then retry.",
+    "zh-TW": "無法連線到這台電腦。請確認 bb 正在那裡執行，然後重試。"
+  },
+  {
+    "en": "Retrying the update on the requested machine",
+    "zh-TW": "正在所要求的機器上重試更新"
+  },
+  {
+    "en": "Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history.",
+    "zh-TW": "在機器上執行此指令，使其重新上線。機器的專案、環境和歷史記錄會保留。"
+  },
+  {
+    "en": "Browse to the project folder, or edit the path directly.",
+    "zh-TW": "瀏覽到專案資料夾，或直接編輯路徑。"
+  },
+  {
+    "en": "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/...",
+    "zh-TW": "輸入專案資料夾的 WSL 絕對路徑，例如 /home/me/repo 或 /mnt/c/..."
+  },
+  {
+    "en": "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo.",
+    "zh-TW": "輸入專案資料夾的 Windows 絕對路徑，例如 C:\\Users\\me\\repo。"
+  },
+  {
+    "en": "Enter an absolute path to the project folder.",
+    "zh-TW": "輸入專案資料夾的絕對路徑。"
+  },
+  {
+    "en": "This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines.",
+    "zh-TW": "這台電腦是你的 bb 伺服器。新增連線到它並執行代理程式的筆電或雲端機器。可隨時在「設定 > 機器」中管理機器。"
+  },
+  {
+    "en": "Test thread titles",
+    "zh-TW": "測試對話標題"
+  },
+  {
+    "en": "Test commit messages",
+    "zh-TW": "測試提交訊息"
+  },
+  {
+    "en": "Failed to enable plugin",
+    "zh-TW": "啟用外掛失敗"
+  },
+  {
+    "en": "Failed to disable plugin",
+    "zh-TW": "停用外掛失敗"
+  },
+  {
+    "en": "Project name cannot be empty.",
+    "zh-TW": "專案名稱不能為空。"
+  },
+  {
+    "en": "ASAP",
+    "zh-TW": "盡快"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is starting.",
+    "zh-TW": "外掛啟動期間無法使用設定。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is error.",
+    "zh-TW": "外掛發生錯誤期間無法使用設定。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is incompatible.",
+    "zh-TW": "外掛不相容期間無法使用設定。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is missing.",
+    "zh-TW": "外掛遺失期間無法使用設定。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is needs-configuration.",
+    "zh-TW": "外掛需要設定期間無法使用設定。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is degraded.",
+    "zh-TW": "外掛功能降級期間無法使用設定。"
   }
 ]

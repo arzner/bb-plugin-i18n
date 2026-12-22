@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plans, mockups, and files you open will show up here. | 你開啟的計畫、原型和檔案將顯示在這裡。 | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please try again | 請重試 | index (description) | `src/bb-0.51-05.json` |
+| Please try again. | 請重試。 | thread-and-compose (description) | `src/bb-0.51-05.json` |
+| Please try opening the link again. | 請再次嘗試開啟連結。 | thread-detail (description) | `src/bb-0.51-05.json` |
+| Plugin | 外掛 | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
+| Plugin action failed | 外掛操作失敗 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Plugin API Tester | 外掛 API 測試器 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
+| Plugin authoring skill | 外掛編寫技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin cache is already clean | 外掛快取已經是乾淨的 | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | 外掛類別 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin commands | 外掛命令 | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -106,6 +114,7 @@
 | Project ids whose rows are collapsed. | 已摺疊列的專案 ID。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Project information | 專案資訊 | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Project name | 專案名稱 | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Project name cannot be empty. | 專案名稱不能為空。 |  | `src/bb-0.52-templates.json` |
 | Project name: | 專案名稱： | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
 | Project path | 專案路徑 | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-05.json` |
 | Project path must be an absolute path. | 專案路徑必須是絕對路徑。 | index (text) | `src/bb-0.51-05.json` |
@@ -463,6 +472,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 重試下面的上傳、移除檔案以略過它，或全部略過並開啟任務。 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | 在提供者出現暫時性錯誤後以及訂閱限額重設時重試回合。 | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
 | Retry update | 重試更新 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | 正在所要求的機器上重試更新 |  | `src/bb-0.52-templates.json` |
 | Retrying update… | 正在重試更新… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | 正在重試… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | 從設定、外掛、技能或帶有自己側邊欄的外掛頁面返回應用程式。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -525,6 +535,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 從對話中執行該命令，或透過 --header 或 --bearer-stdin 傳入值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用 --help 執行該命令以查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | 執行下方顯示的註冊命令 | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | 在機器上執行此指令，使其重新上線。機器的專案、環境和歷史記錄會保留。 |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 在要新增的機器上執行此命令。它會安裝 bb 並使該機器保持與此伺服器的連線。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 執行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | 代理程式執行中 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -784,6 +795,12 @@
 | Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
 | Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings are unavailable while the plugin is degraded. | 外掛功能降級期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | 外掛發生錯誤期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | 外掛不相容期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | 外掛遺失期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is needs-configuration. | 外掛需要設定期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | 外掛啟動期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 設定搜尋結果 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | 設定指南 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
@@ -989,22 +1006,5 @@
 | Squash-merge check incomplete; counts may include already-merged commits. | Squash 合併檢查未完成；計數可能包含已合併的提交。 | plugin git (text) | `src/bb-0.52-04.json` |
 | Stale worktrees | 過時的工作樹 | plugin automations (label) | `src/bb-0.52-04.json` |
 | Star | 收藏 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star current draft | 收藏目前草稿 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star on GitHub | 在 GitHub 上加星號 | plugin github-star (text) | `src/bb-0.51-10.json` |
-| Star prompt | 收藏提示詞 | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
-| Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Start | 開始 | plugin github (text) | `src/bb-0.51-10.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在背景為環境的存放庫取得 origin（沒有 origin 時取得唯一的遠端存放庫），每個存放庫每 30 秒最多一次。重新整理後的分支透過 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
-| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 在辦公桌前開始任務，然後隨時隨地檢視進度。稍後可在設定中變更。 | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
-| Start a thread in the active project. | 在使用中的專案中開始一個對話。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Start again | 重新開始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 啟動 Claude Code 時附帶 Claude in Chrome 瀏覽器工具。需要在主機上安裝 Chrome 擴充功能並登入 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | 在此對話中開始全新的上下文 | server (description) | `src/bb-0.52-03.json` |
-| Start from an example | 從範例開始 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Start from: | 起點： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
-| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 從每週配額最快重設的帳號開始，讓配額在失效前用掉。重設時間不明的帳號排在最後。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 從進行中對話最少的帳號開始，其次是每週配額剩餘最多的帳號。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start side chat | 開始側邊對話 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

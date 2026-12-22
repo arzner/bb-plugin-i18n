@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permissions | 権限 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| Personal | 個人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-08.json` |
+| Personal actions | 「個人」セクションの操作 |  | `core.json` |
+| Personal folder | 個人フォルダー | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | 個人ワークスペース |  | `src/bb-0.51-08.json` |
+| Personalize how bb looks and feels. | bb の見た目と使い心地をカスタマイズします。 | index, marketplace (description) | `src/bb-0.51-04.json` |
+| Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
+| Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
 | Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
@@ -139,6 +147,7 @@
 | Project ids whose rows are collapsed. | 行が折りたたまれているプロジェクトの ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Project information | プロジェクト情報 | ProjectDetailSettingsView (title) | `src/bb-0.51-04.json` |
 | Project name | プロジェクト名 | plugin thread-list (label) | `src/bb-0.51-08.json` |
+| Project name cannot be empty. | プロジェクト名は空にできません。 |  | `src/bb-0.52-templates.json` |
 | Project name: | プロジェクト名： | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
 | Project path | プロジェクトのパス | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-04.json` |
 | Project path must be an absolute path. | プロジェクトのパスは絶対パスにしてください。 | index (text) | `src/bb-0.51-04.json` |
@@ -527,6 +536,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 下のアップロードを再試行するか、ファイルを削除してスキップするか、すべてスキップしてタスクを開いてください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | プロバイダーの一時的なエラーの後や、サブスクリプションの上限がリセットされたときにターンを再試行します。 | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-09.json` |
 | Retry update | アップデートを再試行 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | 指定したマシンでアップデートを再試行しています |  | `src/bb-0.52-templates.json` |
 | Retrying update… | アップデートを再試行しています… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | 再試行しています… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | 設定、プラグイン、スキル、または独自のサイドバーを持つプラグインページからアプリに戻ります。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -589,6 +599,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | スレッドからコマンドを実行するか、--header または --bearer-stdin で値を渡してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用できる値は --help を付けてコマンドを実行して確認してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | 下に表示された登録コマンドを実行してください | server (report.step) | `src/bb-0.52-05.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | マシンでこのコマンドを実行すると、再びオンラインになります。マシンのプロジェクト、環境、履歴は保持されます。 |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 追加するマシンでこのコマンドを実行してください。bb がインストールされ、マシンはこのサーバーに接続されたままになります。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 実行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | エージェント実行中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -848,6 +859,12 @@
 | Setting up workspace... | ワークスペースをセットアップしています… |  | `src/bb-0.51-05.json` |
 | Setting up... | セットアップしています… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
+| Settings are unavailable while the plugin is degraded. | プラグインの機能が低下している間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | プラグインでエラーが発生している間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | プラグインに互換性がない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | プラグインが見つからない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is needs-configuration. | プラグインの構成が必要な間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | プラグインの起動中は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 設定の検索結果 | SettingsSidebar (aria-label) | `src/bb-0.51-05.json` |
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Setup guide | セットアップガイド | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-05.json` |
@@ -989,22 +1006,5 @@
 | Signed in. Turning on bb connect… | サインインしました。bb connect をオンにしています… | plugin connect (text) | `src/bb-0.52-03.json` |
 | Signed-in devices | サインイン済みのデバイス | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | サインイン中… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | サインアウトしています… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | この bb を getbb.app のアカウントにサインインさせ、リモートアクセスとホスト型サービス用のサーバー認証情報を保持します。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-09.json` |
-| Size | サイズ | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Size preset | サイズのプリセット | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Skill | スキル | index, plugin skills (text) | `src/bb-0.51-05.json` |
-| Skill creator skill | スキル作成のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
-| Skill install did not finish | スキルのインストールが完了しませんでした | index (text) | `src/bb-0.51-05.json` |
-| Skill name | スキル名 | plugin skills (label) | `src/bb-0.51-05.json` |
-| Skill not found. | スキルが見つかりません。 | plugin skills (message) | `src/bb-0.51-05.json` |
-| Skills | スキル | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-05.json` |
-| Skip | スキップ | SidebarUpdatesBadge (text) | `src/bb-0.51-05.json` |
-| Skip attachments and open task | 添付ファイルをスキップしてタスクを開く | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Skip this version | このバージョンをスキップ | SettingsView (label) | `src/bb-0.51-05.json` |
-| Skipped | スキップ済み | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-05.json` |
-| Skipped until a newer version | 新しいバージョンまでスキップ | SettingsView (text) | `src/bb-0.51-05.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | アイドル状態がこの時間続いたら、サンドボックスのスナップショットを作成して停止します。0 にすると、Modal のサンドボックスの上限である24時間まで実行し続けます。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
-| Snapshotting the filesystem… | ファイルシステムのスナップショットを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign out of your bb account? | Von deinem bb-Konto abmelden? | plugin bb-account (text) | `src/bb-0.50-28.json` |
+| Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | Dieses bb mit bb account bei seinem getbb.app-Konto an- oder abmelden und prüfen, welches Konto Fernzugriff und gehostete Dienste verwenden. |  | `src/bb-0.50-13.json` |
+| Sign-in | Anmeldung | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in code | Anmeldecode | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.50-28.json` |
+| Sign-in code copied | Anmeldecode kopiert | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign-in didn't finish · try again | Anmeldung nicht abgeschlossen · erneut versuchen | OnboardingFirstRun (signInFailed) | `src/bb-0.50-16.json` |
+| Sign-in didn't finish. | Die Anmeldung wurde nicht abgeschlossen. | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
+| Sign-in failed. Try again. | Anmeldung fehlgeschlagen. Versuche es erneut. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Signed in | Angemeldet | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | Erneut angemeldet bei | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Signed in with a subscription | Mit einem Abo angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Mit einem Abo angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
+| Signed in with an API key | Mit einem API-Schlüssel angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
+| Signed in · a tool needs more access | Angemeldet · ein Tool braucht mehr Zugriff | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | Angemeldet · erneuert sich selbst | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | Angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | Angemeldet. Fernzugriff wird gestartet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed in. Turning on bb connect… | Angemeldet. bb connect wird eingeschaltet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed-in devices | Angemeldete Geräte | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -279,6 +296,8 @@
 | Terminals unavailable. | Terminals nicht verfügbar. |  | `src/bb-0.50-14.json` |
 | Test | Testen | SettingsView, plugin mcp-gateway (text) | `src/bb-0.50-21.json` |
 | Test \& add | Testen \& hinzufügen |  | `src/bb-0.50-14.json` |
+| Test commit messages | Commit-Nachrichten testen |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Thread-Titel testen |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-Verbindung getestet | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight installiert neue Versionen der bb-App. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Teste MCP-Verbindung | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -482,6 +501,7 @@
 | This composer is not ready yet. | Dieses Eingabefeld ist noch nicht bereit. | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | This composer isn't on screen. | Dieses Eingabefeld ist nicht auf dem Bildschirm. | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | This computer | Dieser Computer | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Dieser Computer ist dein bb-Server. Füge Laptops oder Cloud-Rechner hinzu, die sich mit ihm verbinden und Agents ausführen. Rechner verwaltest du jederzeit unter Einstellungen \> Rechner. |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | Diese Verbindungsart ist nicht installiert. Wähle oben eine andere. |  | `src/bb-0.50-01.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Dadurch wird die Secret-Datei des Kontos gelöscht. Threads greifen auf die Anmeldung ihres Rechners zurück, wenn kein anderes Konto im Pool verfügbar ist. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | This desktop app | Diese Desktop-App | plugin push-notifications (text) | `src/bb-0.50-32.json` |
@@ -987,25 +1007,5 @@
 | Voice input failed | Spracheingabe fehlgeschlagen | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.50-17.json` |
 | Voice input is not supported in this browser | Spracheingabe wird in diesem Browser nicht unterstützt | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Voice input needs an HTTPS connection to this server | Spracheingabe braucht eine HTTPS-Verbindung zu diesem Server | plugin-frontend (text) | `src/bb-0.50-17.json` |
-| Voice preferences | Spracheinstellungen | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.50-17.json` |
-| Voice recording failed | Sprachaufnahme fehlgeschlagen | thread-and-compose (text) | `src/bb-0.50-17.json` |
-| Voice transcription returned an empty result. | Die Sprachtranskription hat ein leeres Ergebnis geliefert. |  | `src/bb-0.50-14.json` |
-| Voice transcription was cancelled | Die Sprachtranskription wurde abgebrochen |  | `src/bb-0.50-14.json` |
-| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51.json` |
-| Wait a moment, then reload the plugin. | Warte einen Moment und lade das Plugin dann neu. |  | `src/bb-0.50-14.json` |
-| Wait, then reload. | Warte und lade dann neu. | ToolsView (text) | `src/bb-0.50-04.json` |
-| Waited for agents | Auf Agents gewartet | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Waiting | Wartet | ServerMoveOverlayController (label) | `src/bb-0.50-19.json` |
-| Waiting for | Wartet auf | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for a bb account sign-in | Warte auf Anmeldung beim bb-Konto |  | `src/bb-0.50-29.json` |
-| Waiting for agents | Wartet auf Agents | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
-| Waiting for another install to finish. Click to cancel. | Warte, bis eine andere Installation abgeschlossen ist. Klicke zum Abbrechen. | ToolsView (text) | `src/bb-0.50-26.json` |
-| Waiting for answer | Warte auf Antwort | thread-detail (text) | `src/bb-0.50-24.json` |
-| Waiting for answers to | Warte auf Antworten auf | thread-detail (text) | `src/bb-0.50-24.json` |
-| Waiting for approval | Warte auf Freigabe | thread-detail (text) | `src/bb-0.50-24.json` |
-| Waiting for approval to edit | Warte auf Freigabe zum Bearbeiten | thread-detail (text) | `src/bb-0.50-24.json` |
-| Waiting for completed turn | Warte auf abgeschlossene Runde |  | `src/bb-0.50-14.json` |
-| Waiting for environment | Warte auf Umgebung | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for host to reconnect... | Warte, bis sich der Host wieder verbindet… |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)
