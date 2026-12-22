@@ -184,7 +184,7 @@ describe("extract", () => {
     );
     file(
       "app/dist/assets/themes-C4k_u07F.js",
-      'var h={"pierre-dark":`Pierre Dark`,"pierre-dark-tritanopia":`Pierre Dark Tritanopia`};' +
+      'var h={"pierre-dark":`Pierre Dark`,"pierre-dark-tritanopia":`Pierre Dark Tritanopia`,"pierre-light-tritanopia":`Pierre Light Tritanopia`};' +
         'function n(t){throw Error(`Theme collection already contains theme "${t.name}"`)}',
     );
     file(
@@ -529,6 +529,7 @@ describe("extract", () => {
       "Strikethrough",
       "Pierre Dark",
       "Pierre Dark Tritanopia",
+      "Pierre Light Tritanopia",
       "Failed to apply the code theme to the Pierre worker pool",
       "Worker error:",
       "Worker slot failures",
