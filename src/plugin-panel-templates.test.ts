@@ -402,6 +402,26 @@ describe("labels of the Docs, Tasks, Git, GitHub, GitHub PR Status and composer 
       expect(text("badge")).toBe(translate("2 failing"));
     });
 
+    it(`${locale}: reads the new task dialog's label button again when its dots change (review round 4)`, async () => {
+      const dot = '<span aria-hidden="true" class="size-2 rounded-full"></span>';
+      document.body.innerHTML = `<button id="labels" type="button" class="h-7 border-input font-normal"><span id="dots" class="flex items-center gap-0.5">${dot}${dot}</span>2 labels</button>`;
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
+      translator.start();
+      const button = document.getElementById("labels")!;
+      const dots = document.getElementById("dots")!;
+      expect(button.textContent).toBe(translate("2 labels"));
+      // One label left, named "2 labels": React keeps the text node, only a dot goes.
+      dots.lastElementChild!.remove();
+      await Promise.resolve();
+      translator.flush();
+      expect(button.textContent).toBe("2 labels");
+      // A second label chosen again: bb's count.
+      dots.insertAdjacentHTML("beforeend", dot);
+      await Promise.resolve();
+      translator.flush();
+      expect(button.textContent).toBe(translate("2 labels"));
+    });
+
     it(`${locale}: translates the labels bb splits into text nodes, as rows and pieces`, () => {
       document.body.innerHTML =
         // GitHub PR Status `Os`: a thread row's count of pull requests.

@@ -823,6 +823,9 @@ const CARD_TITLE = ':scope > span[class~="truncate"]';
  * disconnected (bb 0.52 thread-detail `yG` with `m$`, #353): bb's muted
  * text in red, "<machine> disconnected".
  */
+/** The colour dots before the label button's text in the Tasks plugin's new task dialog (`queueLabelButton`). */
+const LABEL_DOTS = 'span[class~="gap-0.5"]:has(> span[class~="size-2"][class~="rounded-full"])';
+
 const HOST_NOTICE = 'div[class~="text-destructive"][class~="mt-4"][class~="px-2"]';
 const HOST_DISCONNECTED = " disconnected";
 /** What bb writes in the notice for a thread without a machine: "Host disconnected", bb's own label. */
@@ -2023,6 +2026,7 @@ export class Translator {
         this.queueMachineCheckbox(record.target);
         this.queueMentionRow(record.target);
         this.queueCommitSubject(record);
+        this.queueLabelButton(record);
         this.queueAccountDialog(record.target);
         if (places !== null) this.queueToldTitle(record.target);
         if (places !== null) this.queueToolCard(record.target);
@@ -2207,6 +2211,22 @@ export class Translator {
       (node) => node.nodeType === Node.ELEMENT_NODE && (node as Element).matches(PICKER_SHA),
     );
     if (shaGone || label.matches(COMMIT_SELECTOR)) this.queue.add(target);
+  }
+
+  /**
+   * A colour dot came or went in the label button of the Tasks plugin's new
+   * task dialog (`TASK_TITLE_SELECTOR`): with one dot the button shows the
+   * chosen label's name, with more bb's count ("2 labels"). React keeps the
+   * button's text where it reads the same (a label named "2 labels"), so
+   * the button is read again: a name gets its English back, bb's count its
+   * translation (#273, tier 2, part 2).
+   */
+  private queueLabelButton(record: MutationRecord): void {
+    if (record.target.nodeType !== Node.ELEMENT_NODE) return;
+    const dots = record.target as Element;
+    const button = dots.parentElement;
+    if (button === null || button.tagName !== "BUTTON" || !dots.matches(LABEL_DOTS)) return;
+    this.queue.add(button);
   }
 
   /**
