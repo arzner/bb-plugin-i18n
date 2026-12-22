@@ -4929,6 +4929,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "백그라운드 에이전트 {n}개 실행 중" },
   { en: "Running {n} background command|Running {n} background commands", text: "백그라운드 명령 {n}개 실행 중" },
   { en: "Running {n} background activities", text: "백그라운드 작업 {n}개 실행 중" },
+  { en: "Running {n} background script: {name}|Running {n} background scripts: {name}", text: "백그라운드 스크립트 {n}개 실행 중: {name}" },
+  { en: "Running {n} background agent: {name}|Running {n} background agents: {name}", text: "백그라운드 에이전트 {n}개 실행 중: {name}" },
+  { en: "Running {n} background command: {name}|Running {n} background commands: {name}", text: "백그라운드 명령 {n}개 실행 중: {name}" },
+  { en: "Running {n} background activities: {name}", text: "백그라운드 작업 {n}개 실행 중: {name}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "스레드 {n}개에 보내기(Enter)" },
   { en: "Sign in to {name}", text: "{name}에 로그인" },
   { en: "Sign in as {name}.", text: "{name} 계정으로 로그인하세요." },
@@ -5323,6 +5327,14 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Turn off {name}", text: "“{name}” 플러그인 끄기", place: "plugin" },
   { en: "Added {name}", text: "“{name}” 마켓플레이스를 추가했습니다", place: "marketplace" },
   { en: "Remove {name}?", text: "“{name}” 마켓플레이스를 제거하시겠습니까?", place: "marketplace" },
+  { en: "Close {name}", text: "“{name}” 탭 닫기", place: "panel-tab" },
+  { en: "Collapse {name}", text: "“{name}” 접기", place: "card" },
+  { en: "From {name}", text: "보낸 사람: {name}", place: "queued-sender" },
+  { en: "{name} answer", text: "“{name}” 질문 답변", place: "answer-field" },
+  { en: "Open in {name}", text: "{name}에서 열기", place: "menu-item" },
+  { en: "Open with {name}", text: "{name}에서 열기", place: "menu-item" },
+  { en: "Switch to {name}", text: "{name} 서버로 전환", place: "menu-item" },
+  { en: "{name} disconnected", text: "{name} 연결 끊김", place: "host-notice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

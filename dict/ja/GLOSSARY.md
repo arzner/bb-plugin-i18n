@@ -936,3 +936,6 @@ full-width colon above
 | queued message &lt;n&gt; | キュー内のメッセージ2：「キュー内のメッセージ2を削除」 |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | 「送信予定：今日 17:30」(the dialog), 「今日 17:30 に送信します」(the toast) |
 | Split left, right, top, bottom (drop zones, next to "Move left": 左へ移動) | 左に分割、右に分割、上に分割、下に分割 |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | タブ「README.md」を閉じる、「プラン」を折りたたむ |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 送信元：Fix the login、質問「Database」への回答 |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac が切断されました |

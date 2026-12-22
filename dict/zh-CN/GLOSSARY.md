@@ -852,3 +852,6 @@ full-width colon above
 | queued message &lt;n&gt; | 排队消息 2：“删除排队消息 2” |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | “将于今天 17:30 发送”、“将于明天 ……”、“将于 Dec 5 …… 发送” |
 | Split left, right, top, bottom (drop zones, next to "Move left": 移到左侧) | 向左拆分、向右拆分、向上拆分、向下拆分 |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | 关闭“README.md”标签页，收起“计划” |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 来自 Fix the login，问题“Database”的回答 |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac 已断开连接 |

@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 386 |
-| hints with the name their place shows | 85 |
+| templates | 390 |
+| hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
 | sentences translated as one unit | 100 |
@@ -168,6 +168,10 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Running `{n}` background agent<br>Running `{n}` background agents | 백그라운드 에이전트 `{n}`개 실행 중 |
 | Running `{n}` background command<br>Running `{n}` background commands | 백그라운드 명령 `{n}`개 실행 중 |
 | Running `{n}` background activities | 백그라운드 작업 `{n}`개 실행 중 |
+| Running `{n}` background script: `{name}`<br>Running `{n}` background scripts: `{name}` | 백그라운드 스크립트 `{n}`개 실행 중: `{name}` |
+| Running `{n}` background agent: `{name}`<br>Running `{n}` background agents: `{name}` | 백그라운드 에이전트 `{n}`개 실행 중: `{name}` |
+| Running `{n}` background command: `{name}`<br>Running `{n}` background commands: `{name}` | 백그라운드 명령 `{n}`개 실행 중: `{name}` |
+| Running `{n}` background activities: `{name}` | 백그라운드 작업 `{n}`개 실행 중: `{name}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | 스레드 `{n}`개에 보내기(Enter) |
 | Sign in to `{name}` | `{name}`에 로그인 |
 | Sign in as `{name}`. | `{name}` 계정으로 로그인하세요. |
@@ -572,6 +576,14 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 끄기 |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스를 추가했습니다 |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스를 제거하시겠습니까? |
+| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | “`{name}`” 탭 닫기 |
+| Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | “`{name}`” 접기 |
+| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 보낸 사람: `{name}` |
+| `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | “`{name}`” 질문 답변 |
+| Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}`에서 열기 |
+| Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}`에서 열기 |
+| Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` 서버로 전환 |
+| `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 연결 끊김 |
 
 ## The sidebar's usage panel
 

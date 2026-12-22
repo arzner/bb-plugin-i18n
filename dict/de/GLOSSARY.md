@@ -842,3 +842,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | „Wird heute um 17:30 gesendet“, „… am Dec 5 um …“ |
 | Split left, right, top, bottom (a dragged tab's drop zones, next to "Move left": „Nach links“) | „Links teilen“, „Rechts teilen“, „Oben teilen“, „Unten teilen“ |
 | Click to … (a tooltip's hint) | „Zum … klicken“, as „Zum Einklappen klicken“ |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | „Tab „README.md“ schließen“, „„Plan“ einklappen“ |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | „Von Fix the login“, „Antwort auf Frage „Database““, like bb's „Antwort auf Frage 2“ |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | „studio-mac getrennt“, as bb's own „Host getrennt“ |

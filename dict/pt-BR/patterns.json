@@ -76,6 +76,10 @@
   { "en": "Running {n} background agent|Running {n} background agents", "pt-BR": "Executando {n} agente em segundo plano|Executando {n} agentes em segundo plano" },
   { "en": "Running {n} background command|Running {n} background commands", "pt-BR": "Executando {n} comando em segundo plano|Executando {n} comandos em segundo plano" },
   { "en": "Running {n} background activities", "pt-BR": "Executando {n} atividades em segundo plano" },
+  { "en": "Running {n} background script: {name}|Running {n} background scripts: {name}", "pt-BR": "Executando {n} script em segundo plano: {name}|Executando {n} scripts em segundo plano: {name}" },
+  { "en": "Running {n} background agent: {name}|Running {n} background agents: {name}", "pt-BR": "Executando {n} agente em segundo plano: {name}|Executando {n} agentes em segundo plano: {name}" },
+  { "en": "Running {n} background command: {name}|Running {n} background commands: {name}", "pt-BR": "Executando {n} comando em segundo plano: {name}|Executando {n} comandos em segundo plano: {name}" },
+  { "en": "Running {n} background activities: {name}", "pt-BR": "Executando {n} atividades em segundo plano: {name}" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "pt-BR": "Enviar para {n} conversa (Enter)|Enviar para {n} conversas (Enter)" },
   { "en": "Sign in to {name}", "pt-BR": "Entrar em {name}" },
   { "en": "Sign in as {name}.", "pt-BR": "Entre como {name}." },
@@ -481,5 +485,13 @@
   { "en": "{name} tab actions", "pt-BR": "Ações da aba “{name}”" },
   { "en": "Thread details: {name}", "pt-BR": "Detalhes da conversa: {name}" },
   { "en": "Thread: {name}", "pt-BR": "Conversa: {name}" },
-  { "en": "{n}+ results", "pt-BR": "{n}+ resultados" }
+  { "en": "{n}+ results", "pt-BR": "{n}+ resultados" },
+  { "en": "Close {name}", "pt-BR": "Fechar a aba “{name}”", "place": "panel-tab" },
+  { "en": "Collapse {name}", "pt-BR": "Recolher “{name}”", "place": "card" },
+  { "en": "From {name}", "pt-BR": "De {name}", "place": "queued-sender" },
+  { "en": "{name} answer", "pt-BR": "Resposta à pergunta “{name}”", "place": "answer-field" },
+  { "en": "Open in {name}", "pt-BR": "Abrir em {name}", "place": "menu-item" },
+  { "en": "Open with {name}", "pt-BR": "Abrir com {name}", "place": "menu-item" },
+  { "en": "Switch to {name}", "pt-BR": "Mudar para {name}", "place": "menu-item" },
+  { "en": "{name} disconnected", "pt-BR": "{name} desconectado", "place": "host-notice" }
 ]

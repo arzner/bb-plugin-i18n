@@ -988,3 +988,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | a plugin's name in a sentence ("Requested by &lt;plugin&gt;") | “Tasks 플러그인이 요청함”: the noun 플러그인 carries the particle (rule 4) |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | “보낼 시간: 오늘 17:30”(the dialog), “오늘 17:30에 보냅니다”(the toast) |
 | Split left, right, top, bottom (drop zones, next to "Move left": 왼쪽으로 이동) | 왼쪽으로 분할, 오른쪽으로 분할, 위쪽으로 분할, 아래쪽으로 분할 |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353; rule 7: a name in “”) | “README.md” 탭 닫기, “계획” 접기 |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 보낸 사람: Fix the login, “Database” 질문 답변 |
+| &lt;machine&gt; disconnected; Open in / Open with &lt;app&gt;; Switch to &lt;server&gt; (#353; rule 4: 에서 and 서버로 never change) | studio-mac 연결 끊김, VS Code에서 열기, studio-mac 서버로 전환 |

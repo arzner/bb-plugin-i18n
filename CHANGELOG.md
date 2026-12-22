@@ -3,6 +3,38 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.84 (bb 0.52.0)
+
+- A person's and an agent's own words stay as written where bb 0.52.0
+  shows them outside a protected area (#353): the `title` of a queued
+  message's cell in its row and the queue's rows while its list loads; a
+  background task's description, text and `title`, in the card's single
+  row, beside its toggle's count and in its list, and a script's call and
+  last notice ("Waiting for", "Said"); each message's preview and the
+  sender thread's title in the thread's outline, the to-do list's items,
+  a plan's steps and explanation, Plan mode's prompt, an answered
+  question's history and a child's question in the child threads card.
+  bb's own words around them stay translated (the queue's buttons, "Said",
+  "Stop", bb's own prompt of a child's card). The background card's hints
+  read the description whole ("Stop background command: <description>",
+  "Running 2 background scripts: <description>", new in every language).
+- The labels around one free value next to one common word that #349 left
+  out, in all nine languages, each read in its place only (name hints, the
+  name whole as the place shows it): a panel tab's close button ("Close
+  <tab>", the tab's label as the tab shows it: a file named "disconnected"
+  or "search" stays the file's name), a card's fold button ("Collapse
+  <title>"), a queued message's sender ("From <thread>"), an agent's
+  question's answer field ("<short label> answer"), the timeline's notice
+  of a disconnected machine ("<machine> disconnected"), and a menu's item or
+  a palette's option ("Open in <app>", "Open with <viewer>", "Switch to
+  <server>"). "Running <tool>" stays English: an agent's words in a
+  timeline row of one piece read the same (#358). "Tomorrow <time>" is
+  only ever part of bb's "Scheduled for Tomorrow <time>".
+- No template reads a developer plugin's own label (#350, #160): in the
+  pages and panels of Plugin API docs, Plugin API Tester and Theme Preview
+  only exact entries apply ("Running & reacting", "Close annotation" stay
+  English).
+
 ## 0.12.83 (bb 0.52.0)
 
 - Templates for the labels of a thread's screen that bb 0.52.0 builds

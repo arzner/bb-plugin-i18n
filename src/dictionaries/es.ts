@@ -4877,6 +4877,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "{n} agente en segundo plano en curso|{n} agentes en segundo plano en curso" },
   { en: "Running {n} background command|Running {n} background commands", text: "{n} comando en segundo plano en curso|{n} comandos en segundo plano en curso" },
   { en: "Running {n} background activities", text: "{n} actividades en segundo plano en curso" },
+  { en: "Running {n} background script: {name}|Running {n} background scripts: {name}", text: "{n} script en segundo plano en curso: {name}|{n} scripts en segundo plano en curso: {name}" },
+  { en: "Running {n} background agent: {name}|Running {n} background agents: {name}", text: "{n} agente en segundo plano en curso: {name}|{n} agentes en segundo plano en curso: {name}" },
+  { en: "Running {n} background command: {name}|Running {n} background commands: {name}", text: "{n} comando en segundo plano en curso: {name}|{n} comandos en segundo plano en curso: {name}" },
+  { en: "Running {n} background activities: {name}", text: "{n} actividades en segundo plano en curso: {name}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "Enviar a {n} hilo (Intro)|Enviar a {n} hilos (Intro)" },
   { en: "Sign in to {name}", text: "Iniciar sesión en {name}" },
   { en: "Sign in as {name}.", text: "Inicia sesión como {name}." },
@@ -5274,6 +5278,14 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Turn off {name}", text: "Desactivar el plugin «{name}»", place: "plugin" },
   { en: "Added {name}", text: "Marketplace «{name}» añadido", place: "marketplace" },
   { en: "Remove {name}?", text: "¿Quitar el marketplace «{name}»?", place: "marketplace" },
+  { en: "Close {name}", text: "Cerrar la pestaña «{name}»", place: "panel-tab" },
+  { en: "Collapse {name}", text: "Contraer «{name}»", place: "card" },
+  { en: "From {name}", text: "De {name}", place: "queued-sender" },
+  { en: "{name} answer", text: "Respuesta a la pregunta «{name}»", place: "answer-field" },
+  { en: "Open in {name}", text: "Abrir en {name}", place: "menu-item" },
+  { en: "Open with {name}", text: "Abrir con {name}", place: "menu-item" },
+  { en: "Switch to {name}", text: "Cambiar a {name}", place: "menu-item" },
+  { en: "{name} disconnected", text: "{name} desconectado", place: "host-notice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

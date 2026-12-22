@@ -273,6 +273,16 @@ const PLAN_PROMPT = "Plan ready for review";
 const LINES_PROMPTS: readonly string[] = ["File changes pending approval", "Permission request"];
 
 /**
+ * Whether `prompt`, exactly as bb wrote it, is one of bb's own prompts of a
+ * child thread's card of any kind (`isBbChildPrompt`): where bb shows the
+ * prompt without its card (the child threads card's toggle and a child's
+ * row in it, #353), the card's kind is not on the page.
+ */
+export function isBbChildPromptOfAnyKind(prompt: string): boolean {
+  return prompt === QUESTION_PROMPT || prompt === PLAN_PROMPT || LINES_PROMPTS.includes(prompt) || isBbApprovalTitle(prompt, "tool");
+}
+
+/**
  * Whether `prompt`, exactly as bb wrote it, is bb's own prompt beside a
  * child thread's card of `kind`: for a tool call the label bb's providers
  * give a running tool ("Running command"); for a command never (the

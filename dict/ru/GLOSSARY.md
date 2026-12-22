@@ -866,3 +866,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; (a send time; the time in the browser's format) | «Отправится сегодня в 17:30», «… завтра в …», «… Dec 5 в …» |
 | Split left, right, top, bottom (a dragged tab's drop zones, next to "Move left": «Влево») | «Разделить: слева», «Разделить: справа», «Разделить: сверху», «Разделить: снизу» |
 | Question &lt;n&gt; answer (bb's short label of the n-th question, when the agent gave none) | «Ответ на вопрос 2» |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | «Закрыть вкладку «README.md»», «Свернуть «План»» |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «Отправитель: Fix the login», «Ответ на вопрос «Database»»: the name as written, like bb's «Ответ на вопрос 2» |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | «Машина «studio-mac» отключена»; bb's own «Хост отключён» stays for a thread without a machine |

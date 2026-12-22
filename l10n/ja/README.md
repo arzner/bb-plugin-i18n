@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 381 |
-| hints with the name their place shows | 85 |
+| templates | 385 |
+| hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 100 |
@@ -160,6 +160,10 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Running `{n}` background agent<br>Running `{n}` background agents | `{n}`個のバックグラウンドエージェントを実行中 |
 | Running `{n}` background command<br>Running `{n}` background commands | `{n}`件のバックグラウンドコマンドを実行中 |
 | Running `{n}` background activities | `{n}`件のバックグラウンド処理を実行中 |
+| Running `{n}` background script: `{name}`<br>Running `{n}` background scripts: `{name}` | `{n}`個のバックグラウンドスクリプトを実行中：`{name}` |
+| Running `{n}` background agent: `{name}`<br>Running `{n}` background agents: `{name}` | `{n}`個のバックグラウンドエージェントを実行中：`{name}` |
+| Running `{n}` background command: `{name}`<br>Running `{n}` background commands: `{name}` | `{n}`件のバックグラウンドコマンドを実行中：`{name}` |
+| Running `{n}` background activities: `{name}` | `{n}`件のバックグラウンド処理を実行中：`{name}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | `{n}`件のスレッドに送信（Enter） |
 | Sign in to `{name}` | `{name}` にサインイン |
 | Sign in as `{name}`. | `{name}` としてサインインしてください。 |
@@ -567,6 +571,14 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をオフにする |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を追加しました |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を削除しますか？ |
+| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | タブ「`{name}`」を閉じる |
+| Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | 「`{name}`」を折りたたむ |
+| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 送信元：`{name}` |
+| `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | 質問「`{name}`」への回答 |
+| Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` で開く |
+| Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` で開く |
+| Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` に切り替え |
+| `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` が切断されました |
 
 ## The sidebar's usage panel
 

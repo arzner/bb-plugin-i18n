@@ -1401,12 +1401,93 @@ export const HARNESS_ACCOUNT_TITLE_SELECTOR =
   '[data-bb-plugin="bb--harness"] [role="listitem"] > div:first-child > div.break-words > span:first-child:has(+ span.text-xs)';
 
 /**
+ * A person's queued message where bb shows it outside the row's protected
+ * text (#353), bb 0.52:
+ *
+ * - The cell of a queued message's row (QueuedMessagesList `Nt`), its
+ *   `title` the message as typed; the cell of a system notice in the queue
+ *   (`Mt`, `data-queued-message-system-notice`), its `title` the notice's
+ *   text, a thread's title, a path or a tool's name with bb's words ("<title>
+ *   finished", "Continued in <path>"), read as the row shows it, English
+ *   (#352). A retry's cell has no `title` of its own: bb's "Retry failed
+ *   turn from …" in the `title` of its span stays a label, and so do the
+ *   hints of the row's buttons.
+ * - The queue while its list loads (thread-detail `eQ`): bb's card with
+ *   its header, then a busy list, one row per message, its text the message
+ *   (or bb's retry sentence, kept English there while it loads).
+ *
+ * Part of `USER_CONTENT_SELECTOR`.
+ */
+export const QUEUED_MESSAGE_SELECTOR = [
+  '[data-queued-message-row] div[title][class~="overflow-hidden"][class~="text-foreground"]',
+  'section > header + div[aria-busy="true"][class~="overflow-hidden"] > div[class~="px-3.5"] > span.truncate:only-child',
+].join(",");
+
+/** The background work's card (thread-detail `cZ`): its toggle and its list, by bb's ids. */
+const BACKGROUND_CARD_TOGGLE = "#thread-background-commands-card-toggle";
+const BACKGROUND_CARD_BODY = "#thread-background-commands-card-body";
+
+/**
+ * What an agent or a script wrote in the background work's card above the
+ * composer (#353), bb 0.52 thread-detail: a background task's description
+ * (the agent's words for it: "Running tests", "Waiting for PostgreSQL to be
+ * ready"), with its `title`, in the card's single row (`rZ`, after bb's
+ * "Running background command:", the only row of bb's with that layout),
+ * beside the count in the card's toggle (`cZ`) and in each row of the
+ * expanded list; and below a script's row (`$X`) the call it waits for and
+ * the last notice it sent, after bb's "Waiting for" and "Said". bb's words
+ * around them stay labels: the leads, the card's title and count, "Stop",
+ * "Nothing printed yet", the model's "Model: <id>". The script's output is
+ * a `pre`. Part of `USER_CONTENT_SELECTOR`.
+ */
+export const BACKGROUND_TASK_SELECTOR = [
+  'div[class~="min-h-8"][class~="cursor-default"] > span[class~="flex-1"] > span[class~="truncate"][title]',
+  `${BACKGROUND_CARD_TOGGLE} span[title]`,
+  `${BACKGROUND_CARD_BODY} span[class~="flex-1"][title]`,
+  `${BACKGROUND_CARD_BODY} div[class~="ml-5"] > div > span:last-child:not(:first-child)`,
+].join(",");
+
+/**
+ * A person's or an agent's words in a thread's screen outside the messages
+ * (#353), bb 0.52, each in bb's markup of that one place:
+ *
+ * - The thread's outline (ThreadOutline, `[data-thread-toc]`): each
+ *   message's preview, and the title of the thread that sent a message
+ *   (its `title` "Thread: <title>" is read with the title whole,
+ *   translator.ts `hintName`).
+ * - The agent's to-do list (thread-detail `PX`, the card's body by bb's
+ *   id) and the steps of its plan (`QV`, `data-plan-step-status`), with
+ *   their `title`, and the plan's explanation above its steps (`ZV`).
+ * - The prompt of Plan mode in its card (`LX`, with its `title`; bb's "No
+ *   prompt text." without one has an empty `title`).
+ * - An answered question's history (`uV`, `dV`): each question as the
+ *   agent asked it and the answer, the options picked and the text typed;
+ *   bb's "No answer" stays a label.
+ *
+ * Part of `USER_CONTENT_SELECTOR`.
+ */
+export const THREAD_WORDS_SELECTOR = [
+  '[data-thread-toc] li span[class~="line-clamp-2"]',
+  '[data-thread-toc] li span[title] > span[class~="truncate"]',
+  "#thread-todo-card-body li > span[title]",
+  "li[data-plan-step-status] > span[title]",
+  'div:has(> ul[data-testid="plan-steps-body"]) > p',
+  'section[role="region"] div[class~="pb-2.5"] > p[class~="whitespace-pre-wrap"][title]:not([title=""])',
+  'div[class~="space-y-3"][class~="leading-snug"] > div > div:first-child',
+  'div[class~="space-y-3"][class~="leading-snug"] > div > div[class~="text-foreground"]',
+].join(",");
+
+/**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
  * (`MACHINE_NAME_SELECTOR`), a file's (`FILE_NAME_SELECTOR`); a commit's
  * subject (`COMMIT_SUBJECT_SELECTOR`, `COMMIT_SELECTOR`) and a CSV
  * file's cells (`CSV_CELL_SELECTOR`); the words an agent wrote into the card
- * of its question (`AGENT_CONTENT_SELECTOR`); and the plan and the account a
+ * of its question (`AGENT_CONTENT_SELECTOR`); a person's queued message and
+ * a background task's words where bb shows them outside a protected area
+ * (`QUEUED_MESSAGE_SELECTOR`, `BACKGROUND_TASK_SELECTOR`), and in a thread's
+ * outline, to-do list, plan and question history (`THREAD_WORDS_SELECTOR`);
+ * and the plan and the account a
  * provider names (`PROVIDER_PLAN_SELECTOR`, `USAGE_PANEL_PLAN_SELECTOR`,
  * `ACCOUNT_PLAN_SELECTOR`, `ACCOUNT_NAME_SELECTOR`). Such a name or answer
  * may read exactly like a label ("Question", "Settings", "Today"), so a
@@ -1533,6 +1614,13 @@ export const USER_CONTENT_SELECTOR = [
   ACCOUNT_PLAN_SELECTOR,
   // An account's name in the usage panel and on Settings → Usage.
   ACCOUNT_NAME_SELECTOR,
+  // A queued message's `title` in its row and the queue while it loads;
+  // a background task's description, a script's call and notice (#353).
+  QUEUED_MESSAGE_SELECTOR,
+  BACKGROUND_TASK_SELECTOR,
+  // The thread's outline, the to-do list, the plan's steps and prompt, a
+  // question's history (#353).
+  THREAD_WORDS_SELECTOR,
 ].join(",");
 
 /**
