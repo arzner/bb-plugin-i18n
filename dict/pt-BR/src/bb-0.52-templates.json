@@ -150,13 +150,5 @@
   {
     "en": "Settings are unavailable while the plugin is missing.",
     "pt-BR": "Os ajustes ficam indisponíveis enquanto o plugin está ausente."
-  },
-  {
-    "en": "Settings are unavailable while the plugin is needs-configuration.",
-    "pt-BR": "Os ajustes ficam indisponíveis enquanto o plugin precisa de configuração."
-  },
-  {
-    "en": "Settings are unavailable while the plugin is degraded.",
-    "pt-BR": "Os ajustes ficam indisponíveis enquanto o plugin funciona com limitações."
   }
 ]

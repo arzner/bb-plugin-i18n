@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Source checkout could not be determined | Não foi possível determinar a cópia local de origem | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | Caminho da cópia local de origem | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Source code | Código-fonte | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | Código-fonte, issues e versões do projeto bb. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | Arquivos-fonte na prévia de arquivos e nas visualizações de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |

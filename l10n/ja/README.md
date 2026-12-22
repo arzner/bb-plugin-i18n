@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4951 |
+| translated | 4949 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 540 |
+| templates | 537 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -71,9 +71,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not copy the document |
 | [2](strings-02.md) | Could not copy the link | In Review |
 | [3](strings-03.md) | Inbox | Pausing |
-| [4](strings-04.md) | Pay as you go | Sign in to link this bb to your getbb.ap… |
-| [5](strings-05.md) | Sign in to Tailscale | → compare side by side |
-| [6](strings-06.md) | → fix thread opened | ⚡ agent |
+| [4](strings-04.md) | Pay as you go | Sign in to Tailscale on the machine runn… |
+| [5](strings-05.md) | Sign in to this bb | → rendering first cut |
+| [6](strings-06.md) | ⚡ agent | ⚡ agent |
 
 ## Templates
 
@@ -478,7 +478,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}`+ results | `{n}`件以上の結果 |
 | A compatible update to `{name}` is still available. Retry when you’re ready. | `{name}` への互換性のあるアップデートは引き続き利用できます。準備ができたら再試行してください。 |
 | Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | `{name}` でサーバーが実行されていない場合にのみ移行を中止してください。すでに引き継がれている場合、2 つのサーバーが同じデータで実行されます。 |
-| Actions for `{name}` | `{name}` の操作 |
 | Actions for `{n}` threads | `{n}`件のスレッドの操作 |
 | All `{n}` machines are offline. | `{n}`台のマシンがすべてオフラインです。 |
 | Allow Full Disk Access for `{name}` | `{name}` にフルディスクアクセスを許可 |
@@ -509,7 +508,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Couldn't delete the old server copy on `{name}`. | `{name}` 上の古いサーバーのコピーを削除できませんでした。 |
 | Couldn't move the server to `{name}` | サーバーを `{name}` に移動できませんでした |
 | Couldn't remove `{name}`. | `{name}` を削除できませんでした。 |
-| Currently using `{name}`. | 現在 `{name}` を使用しています。 |
 | Default shortcut for {label} | 「{label}」のデフォルトのショートカット |
 | Default shortcuts for {label} | 「{label}」のデフォルトのショートカット |
 | Deleted the old server copy on `{name}` | `{name}` 上の古いサーバーのコピーを削除しました |
@@ -521,7 +519,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Enter an absolute path on `{name}` to the project folder. | `{name}` 上のプロジェクトフォルダーへの絶対パスを入力してください。 |
 | Every machine and app is switching over to `{name}`. The move can't be cancelled now. | すべてのマシンとアプリが `{name}` に切り替わっています。移行はもうキャンセルできません。 |
 | Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | `{name2}` 上の「`{name}`」のすべてのスレッドがこのフォルダーを読み書きできます。プロジェクトの作業コピーの外にあるフォルダーを選んでください。 |
-| Failed on `{name}`. | `{name}` に失敗しました。 |
 | Failed to update `{name}`. | `{name}` を更新できませんでした。 |
 | Files named `{name}` | ファイル名 `{name}` |
 | Filter plugins by category: {label} | カテゴリでプラグインを絞り込む：{label} |
@@ -531,7 +528,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | `{name}` でサーバーが実行されていない場合は、移行を中止してサーバーをここに残してください。このサーバーが停止した場合は、このコンピューターで bb server unlock を実行してください。 |
 | Import `{n}` cookie<br>Import `{n}` cookies | `{n}`個の Cookie をインポート |
 | Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | `{name}` から `{n}`個の Cookie をインポートしました |
-| Importing from `{name}`… | `{name}` からインポートしています… |
 | Install this `{name}` plugin from its listed npm package. | このプラグインを `{name}` が掲載している npm パッケージからインストールします。 |
 | Install this `{name}` plugin from its listed source repository. | このプラグインを `{name}` が掲載しているソースリポジトリからインストールします。 |
 | Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | `{name}` にインストール済みですが、そのフォルダーが PATH にありません。bb の外で bb を使うには、そのフォルダーを PATH に追加してください。 |
@@ -550,9 +546,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | No cookies were imported from `{name}` | `{name}` から Cookie はインポートされませんでした |
 | No old server copy was left on `{name}` | `{name}` に古いサーバーのコピーは残っていませんでした |
 | Nothing to update across `{n}` plugins. | `{n}`個のプラグインすべてに更新はありません。 |
-| Opening the server at `{name}`… | `{name}` のサーバーを開いています… |
 | Plugin for {label} | 「{label}」のプラグイン |
-| Reconnecting to `{name}`… | `{name}` に再接続しています… |
 | Remove "`{name}`" and all of its threads? This cannot be undone. | 「`{name}`」とそのすべてのスレッドを削除しますか？この操作は元に戻せません。 |
 | Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | 「`{name}`」を bb から削除し、その設定、シークレット、保存されたファイル、スケジュールを削除しますか？ソースファイルはディスクに残ります。別のディレクトリに移すには、代わりに新しいパスをインストールしてください。そうすれば設定は保持されます。 |
 | Remove "`{name}`" from this project? This cannot be undone. | 「`{name}`」をこのプロジェクトから削除しますか？この操作は元に戻せません。 |
@@ -568,7 +562,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | `{name}` でこのコマンドを実行すると、再びオンラインになります。マシンのプロジェクト、環境、履歴は保持されます。 |
 | Screenshot `{n}` of `{n2}` | スクリーンショット `{n}`/`{n2}` |
 | Server moved to `{name}` | サーバーを `{name}` に移行しました |
-| Starting the server on `{name}`… | `{name}` でサーバーを起動しています… |
 | The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | このコンピューターの bb マシンが、古い bb を実行できる bb を `{name}` に追加しました。インストールするとこの bb に置き換わります。 |
 | The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | マーケットプレイスは現在 `{name}` を掲載しています。互換性のない変更が含まれている可能性があるため、確認するまで bb はインストールしません。 |
 | The marketplace now lists `{name}`. Review it to change the range and update. | マーケットプレイスは現在 `{name}` を掲載しています。確認すると、範囲を変更して更新できます。 |
@@ -586,7 +579,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Updating bb on `{name}` | `{name}` の bb を更新しています |
 | Updating `{n}` of `{n2}` | `{n2}`件中`{n}`件を更新しています |
 | Value for variable `{n}` | 変数 `{n}` の値 |
-| Value for `{name}` | `{name}` の値 |
 | Variable name `{n}` | 変数名 `{n}` |
 | View `{name}` update log | `{name}` の更新ログを表示 |
 | You, from `{name}` | あなた（`{name}` から） |
@@ -594,11 +586,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | bb `{name}` has no changelog in the app. | bb `{name}` にはアプリ内の変更履歴がありません。 |
 | {label} Nothing is ready, so bb falls back. | {label} 準備できているものがないため、bb は代替手段を使います。 |
 | {label} Test failed: {message} | {label} テストに失敗しました：{message} |
-| {label} Test: “{message}” from `{name}` in `{n}` ms. | {label} テスト：`{name}` から「{message}」（`{n}` ms）。 |
 | {label} The `{name}` plugin is not loaded. | {label} `{name}` プラグインが読み込まれていません。 |
 | {label} Using `{name}`. | {label} `{name}` を使用しています。 |
 | {label} Using `{name}`. Test failed: {message} | {label} `{name}` を使用しています。テストに失敗しました：{message} |
-| {label} Using `{name}`. Test: “{message}” from `{name2}` in `{n}` ms. | {label} `{name}` を使用しています。テスト：`{name2}` から「{message}」（`{n}` ms）。 |
 | {message}. The last catalog bb validated is still in use. | {message}。bb が最後に検証したカタログを引き続き使用しています。 |
 | `{n}` minutes | `{n}`分 |
 | `{n}` new commit on main<br>`{n}` new commits on main | main に `{n}`件の新しいコミット |
@@ -614,7 +604,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{name}` (listed by the marketplace) | `{name}`（マーケットプレイスの掲載） |
 | `{name}` (tags `{name2}`vX.Y.Z) | `{name}`（タグ `{name2}`vX.Y.Z） |
 | `{name}` authorization code | `{name}` の認可コード |
-| `{name}` code blocks | `{name}` コードブロック |
 | `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` が引き継ぎを確認できなかったため、このサーバーは稼働を続けますが読み取り専用です。bb は確認を続け、`{name}` が応答し次第、移行を完了します。 |
 | `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` は、このプラグインが従うバージョン範囲 `{name2}` の外で利用できます。 |
 | `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` は新しいサーバーに切り替わっています。準備ができ次第、このページで開きます。 |
@@ -629,6 +618,14 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{name}`'s avatar | `{name}` のアバター |
 | `{name}`, automatically | `{name}`、自動 |
 | · subdirectory `{name}` | · サブディレクトリ `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} テスト：`{name2}` から「`{name}`」（`{n}` ms）。 |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} `{name}` を使用しています。テスト：`{name3}` から「`{name2}`」（`{n}` ms）。 |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} 準備できているものがないため、bb は代替手段を使います。テストに失敗しました：{message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} `{name}` プラグインが読み込まれていません。テストに失敗しました：{message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | サーバーは `{name}` から `{name2}` に移行しました。古いサーバーのデータは `{name}` に残っており、bb がそこからサーバーを起動しないようロックされています。バックアップとして残すか、新しいサーバーが動作したら削除してください。削除するには `{name}` がオンラインである必要があります。 |
+| Plugin for `{name}` code blocks | `{name}` コードブロックのプラグイン |
+| .`{name}` files | .`{name}` ファイル |
+| Plugin for .`{name}` files | .`{name}` ファイルのプラグイン |
 
 ## Hints with the name their place shows
 

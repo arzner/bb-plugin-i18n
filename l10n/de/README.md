@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6123 |
+| translated | 6121 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 543 |
+| templates | 540 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -73,9 +73,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Cold storage | Failed to open terminal |
 | [3](strings-03.md) | Failed to pin thread. | Message |
 | [4](strings-04.md) | Message actions | Provider authorization failed |
-| [5](strings-05.md) | Provider billing issue | Sidebar split sizes must be normalized |
-| [6](strings-06.md) | Sidebar tab group keys must match their… | View details for prototype |
-| [7](strings-07.md) | View details for research | 🧠 Extended |
+| [5](strings-05.md) | Provider billing issue | Sidebar tab groups must map one-to-one t… |
+| [6](strings-06.md) | Sidebar thread list | View details for tdd |
+| [7](strings-07.md) | View details for teach | 🧠 Extended |
 
 ## Templates
 
@@ -485,7 +485,6 @@ examples of the numbers it is used for.
 | `{n}`+ results | `{n}`+ Ergebnisse |
 | A compatible update to `{name}` is still available. Retry when you’re ready. | Ein kompatibles Update auf `{name}` ist weiterhin verfügbar. Versuche es erneut, wenn es dir passt. |
 | Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | Gib den Umzug nur auf, wenn auf `{name}` kein Server läuft. Hat er den Server schon übernommen, laufen zwei Server mit denselben Daten. |
-| Actions for `{name}` | Aktionen für `{name}` |
 | Actions for `{n}` threads | Aktionen für `{n}` Threads |
 | All `{n}` machines are offline. | Alle `{n}` Rechner sind offline. |
 | Allow Full Disk Access for `{name}` | Festplattenvollzugriff für `{name}` erlauben |
@@ -516,7 +515,6 @@ examples of the numbers it is used for.
 | Couldn't delete the old server copy on `{name}`. | Die alte Serverkopie auf `{name}` konnte nicht gelöscht werden. |
 | Couldn't move the server to `{name}` | Server konnte nicht zu `{name}` umziehen |
 | Couldn't remove `{name}`. | `{name}` konnte nicht entfernt werden. |
-| Currently using `{name}`. | Derzeit wird `{name}` verwendet. |
 | Default shortcut for {label} | Standard-Tastenkürzel für „{label}“ |
 | Default shortcuts for {label} | Standard-Tastenkürzel für „{label}“ |
 | Deleted the old server copy on `{name}` | Alte Serverkopie auf `{name}` gelöscht |
@@ -528,7 +526,6 @@ examples of the numbers it is used for.
 | Enter an absolute path on `{name}` to the project folder. | Gib einen absoluten Pfad zum Projektordner auf `{name}` ein. |
 | Every machine and app is switching over to `{name}`. The move can't be cancelled now. | Alle Rechner und Apps wechseln zu `{name}`. Der Umzug lässt sich jetzt nicht mehr abbrechen. |
 | Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | Jeder Thread in „`{name}`“ auf `{name2}` kann diesen Ordner lesen und schreiben. Wähle einen Ordner außerhalb des Checkouts des Projekts. |
-| Failed on `{name}`. | Fehlgeschlagen am `{name}`. |
 | Failed to update `{name}`. | `{name}` konnte nicht aktualisiert werden. |
 | Files named `{name}` | Dateien namens `{name}` |
 | Filter plugins by category: {label} | Plugins nach Kategorie filtern: {label} |
@@ -538,7 +535,6 @@ examples of the numbers it is used for.
 | If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | Wenn auf `{name}` kein Server läuft, gib den Umzug auf, damit der Server hier bleibt. Stoppt dieser Server, führe auf diesem Computer bb server unlock aus. |
 | Import `{n}` cookie<br>Import `{n}` cookies | **1:** `{n}` Cookie importieren<br>**0, 2, 3:** `{n}` Cookies importieren |
 | Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | **1:** `{n}` Cookie aus `{name}` importiert<br>**0, 2, 3:** `{n}` Cookies aus `{name}` importiert |
-| Importing from `{name}`… | Import aus `{name}`… |
 | Install this `{name}` plugin from its listed npm package. | Dieses Plugin von `{name}` aus dem gelisteten npm-Paket installieren. |
 | Install this `{name}` plugin from its listed source repository. | Dieses Plugin von `{name}` aus dem gelisteten Quell-Repository installieren. |
 | Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | Installiert unter `{name}`, aber der Ordner ist nicht in deinem PATH. Füge den Ordner zu deinem PATH hinzu, um bb außerhalb von bb zu nutzen. |
@@ -557,9 +553,7 @@ examples of the numbers it is used for.
 | No cookies were imported from `{name}` | Aus `{name}` wurden keine Cookies importiert |
 | No old server copy was left on `{name}` | Auf `{name}` war keine alte Serverkopie mehr |
 | Nothing to update across `{n}` plugins. | Bei allen `{n}` Plugins nichts zu aktualisieren. |
-| Opening the server at `{name}`… | Server unter `{name}` wird geöffnet… |
 | Plugin for {label} | Plugin für „{label}“ |
-| Reconnecting to `{name}`… | Verbindung zu `{name}` wird wiederhergestellt… |
 | Remove "`{name}`" and all of its threads? This cannot be undone. | „`{name}`“ und alle seine Threads entfernen? Das lässt sich nicht rückgängig machen. |
 | Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | „`{name}`“ aus bb entfernen und seine Einstellungen, Secrets, gespeicherten Dateien und Zeitpläne löschen? Die Quelldateien bleiben auf der Festplatte. Um es in einen anderen Ordner zu verschieben, installiere stattdessen den neuen Pfad; so bleiben die Einstellungen erhalten. |
 | Remove "`{name}`" from this project? This cannot be undone. | „`{name}`“ aus diesem Projekt entfernen? Das lässt sich nicht rückgängig machen. |
@@ -575,7 +569,6 @@ examples of the numbers it is used for.
 | Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | Führe diesen Befehl auf `{name}` aus, um den Rechner wieder online zu bringen. Seine Projekte, Umgebungen und sein Verlauf bleiben erhalten. |
 | Screenshot `{n}` of `{n2}` | Screenshot `{n}` von `{n2}` |
 | Server moved to `{name}` | Server ist zu `{name}` umgezogen |
-| Starting the server on `{name}`… | Server auf `{name}` wird gestartet… |
 | The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | Der bb-Rechner auf diesem Computer hat unter `{name}` ein bb hinzugefügt, das ein älteres bb ausführen kann. Installieren ersetzt es durch dieses. |
 | The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | Der Marktplatz listet jetzt `{name}`. Das Update kann inkompatible Änderungen enthalten, daher installiert bb es erst, wenn du es geprüft hast. |
 | The marketplace now lists `{name}`. Review it to change the range and update. | Der Marktplatz listet jetzt `{name}`. Prüfe es, um den Bereich zu ändern und zu aktualisieren. |
@@ -587,13 +580,12 @@ examples of the numbers it is used for.
 | The server restarted before the move to `{name}` finished, so nothing switched over. | Der Server wurde neu gestartet, bevor der Umzug zu `{name}` fertig war, daher wurde nichts umgestellt. |
 | This computer, `{name}`, is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Dieser Computer, `{name}`, ist dein bb-Server. Füge Laptops oder Cloud-Rechner hinzu, die sich mit ihm verbinden und Agents ausführen. Rechner verwaltest du jederzeit unter Einstellungen \> Rechner. |
 | Uninstall "`{name}`" and delete its managed files, settings, secrets, stored files, and schedules? | „`{name}`“ deinstallieren und seine verwalteten Dateien, Einstellungen, Secrets, gespeicherten Dateien und Zeitpläne löschen? |
-| Update all `{n}` CLI tool<br>Update all `{n}` CLI tools | Alle `{n}` CLI-Tools aktualisieren |
+| Update all `{n}` CLI tool<br>Update all `{n}` CLI tools | **1:** `{n}` CLI-Tool aktualisieren<br>**0, 2, 3:** Alle `{n}` CLI-Tools aktualisieren |
 | Update retry requested for `{name}` | Erneutes Update für `{name}` angefordert |
 | Update to `{name}` failed and was rolled back. | Update auf `{name}` fehlgeschlagen und zurückgesetzt. |
 | Updating bb on `{name}` | bb wird auf `{name}` aktualisiert |
 | Updating `{n}` of `{n2}` | `{n}` von `{n2}` wird aktualisiert |
 | Value for variable `{n}` | Wert für Variable `{n}` |
-| Value for `{name}` | Wert für `{name}` |
 | Variable name `{n}` | Variablenname `{n}` |
 | View `{name}` update log | Update-Protokoll von `{name}` ansehen |
 | You, from `{name}` | Du, aus `{name}` |
@@ -601,11 +593,9 @@ examples of the numbers it is used for.
 | bb `{name}` has no changelog in the app. | Für bb `{name}` gibt es in der App keinen Changelog. |
 | {label} Nothing is ready, so bb falls back. | {label} Nichts ist bereit, daher greift bb auf die Ausweichlösung zurück. |
 | {label} Test failed: {message} | {label} Test fehlgeschlagen: {message} |
-| {label} Test: “{message}” from `{name}` in `{n}` ms. | {label} Test: „{message}“ von `{name}` in `{n}` ms. |
 | {label} The `{name}` plugin is not loaded. | {label} Das Plugin `{name}` ist nicht geladen. |
 | {label} Using `{name}`. | {label} Verwendet `{name}`. |
 | {label} Using `{name}`. Test failed: {message} | {label} Verwendet `{name}`. Test fehlgeschlagen: {message} |
-| {label} Using `{name}`. Test: “{message}” from `{name2}` in `{n}` ms. | {label} Verwendet `{name}`. Test: „{message}“ von `{name2}` in `{n}` ms. |
 | {message}. The last catalog bb validated is still in use. | {message}. Der zuletzt von bb geprüfte Katalog wird weiter verwendet. |
 | `{n}` minutes | **1:** `{n}` Minute<br>**0, 2, 3:** `{n}` Minuten |
 | `{n}` new commit on main<br>`{n}` new commits on main | **1:** `{n}` neuer Commit auf main<br>**0, 2, 3:** `{n}` neue Commits auf main |
@@ -621,7 +611,6 @@ examples of the numbers it is used for.
 | `{name}` (listed by the marketplace) | `{name}` (vom Marktplatz gelistet) |
 | `{name}` (tags `{name2}`vX.Y.Z) | `{name}` (Tags `{name2}`vX.Y.Z) |
 | `{name}` authorization code | Autorisierungscode für `{name}` |
-| `{name}` code blocks | Codeblöcke `{name}` |
 | `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` hat die Übernahme nicht bestätigt, daher bleibt dieser Server aktiv, aber schreibgeschützt. bb prüft weiter und schließt den Umzug ab, sobald `{name}` antwortet. |
 | `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` ist außerhalb des Versionsbereichs `{name2}` verfügbar, dem dieses Plugin folgt. |
 | `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` wechselt zum neuen Server. Diese Seite öffnet ihn, sobald er bereit ist. |
@@ -636,6 +625,14 @@ examples of the numbers it is used for.
 | `{name}`'s avatar | Avatar von `{name}` |
 | `{name}`, automatically | `{name}`, automatisch |
 | · subdirectory `{name}` | · Unterverzeichnis `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} Test: „`{name}`“ von `{name2}` in `{n}` ms. |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} Verwendet `{name}`. Test: „`{name2}`“ von `{name3}` in `{n}` ms. |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} Nichts ist bereit, daher greift bb auf die Ausweichlösung zurück. Test fehlgeschlagen: {message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} Das Plugin `{name}` ist nicht geladen. Test fehlgeschlagen: {message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | Der Server ist von `{name}` zu `{name2}` umgezogen. Die alten Serverdaten liegen noch auf `{name}`, gesperrt, damit bb daraus keinen Server startet. Behalte sie als Sicherung oder lösche sie, sobald der neue Server läuft. Um sie zu löschen, muss `{name}` online sein. |
+| Plugin for `{name}` code blocks | Plugin für Codeblöcke `{name}` |
+| .`{name}` files | Dateien .`{name}` |
+| Plugin for .`{name}` files | Plugin für Dateien .`{name}` |
 
 ## Hints with the name their place shows
 

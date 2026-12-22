@@ -150,13 +150,5 @@
   {
     "en": "Settings are unavailable while the plugin is missing.",
     "ja": "プラグインが見つからない間は設定を使用できません。"
-  },
-  {
-    "en": "Settings are unavailable while the plugin is needs-configuration.",
-    "ja": "プラグインの構成が必要な間は設定を使用できません。"
-  },
-  {
-    "en": "Settings are unavailable while the plugin is degraded.",
-    "ja": "プラグインの機能が低下している間は設定を使用できません。"
   }
 ]

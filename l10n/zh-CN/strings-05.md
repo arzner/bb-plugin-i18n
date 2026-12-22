@@ -794,11 +794,9 @@
 | Settings | 设置 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
 | Settings (Ctrl + ,) | 设置（Ctrl + ,） |  | `src/bb-0.51-04.json` |
 | Settings (⌘ ,) | 设置（⌘ ,） |  | `src/bb-0.51-04.json` |
-| Settings are unavailable while the plugin is degraded. | 插件功能降级期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | 插件出错期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | 插件不兼容期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | 插件缺失期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | 插件需要配置期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | 插件启动期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 设置搜索结果 | SettingsSidebar (aria-label) | `src/bb-0.51-12.json` |
 | Settings… | 设置… | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1006,5 +1004,7 @@
 | Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
 | Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

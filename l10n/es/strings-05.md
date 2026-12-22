@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Source unavailable. Try again. | Origen no disponible. Inténtalo de nuevo. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | Agente creado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Spawning agent | Creando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Spawns a new worktree | Crea un worktree nuevo | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
 | Speak to check your microphone. | Habla para comprobar el micrófono. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |

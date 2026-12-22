@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * The labels of Settings, the Plugins page, machines, the server's move and
  * the first-run guide that bb 0.52.0 builds from a template literal (#273,
@@ -5,17 +6,17 @@
  * names, the counts and bb's own labels in a slot come out as the tests say,
  * and the values bb puts in the slots it excludes have exact entries.
  */
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
-import { patternsFor, REGISTRY } from "./engine.js";
+import { dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { translateValue } from "./translate.js";
+import { Translator } from "./translator.js";
 
 /** Each template, a label bb builds with it, and the values that must come out as bb wrote them. */
 const LABELS: readonly (readonly [template: string, english: string, keep: readonly string[]])[] = [
   ["A compatible update to {name} is still available. Retry when you’re ready.", "A compatible update to studio-mac is still available. Retry when you’re ready.", ["studio-mac"]],
   ["Abandon only if {name} isn't running the server. If it already took over, two servers will run with the same data.", "Abandon only if studio-mac isn't running the server. If it already took over, two servers will run with the same data.", ["studio-mac"]],
-  ["Actions for {name}", "Actions for studio-mac", ["studio-mac"]],
   ["Actions for {n} threads", "Actions for 3 threads", ["3"]],
   ["All {n} machines are offline.", "All 3 machines are offline.", ["3"]],
   ["Allow Full Disk Access for {name}", "Allow Full Disk Access for studio-mac", ["studio-mac"]],
@@ -46,7 +47,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["Couldn't delete the old server copy on {name}.", "Couldn't delete the old server copy on studio-mac.", ["studio-mac"]],
   ["Couldn't move the server to {name}", "Couldn't move the server to studio-mac", ["studio-mac"]],
   ["Couldn't remove {name}.", "Couldn't remove studio-mac.", ["studio-mac"]],
-  ["Currently using {name}.", "Currently using studio-mac.", ["studio-mac"]],
   ["Default shortcut for {label}", "Default shortcut for Toggle sidebar", []],
   ["Default shortcuts for {label}", "Default shortcuts for Toggle sidebar", []],
   ["Deleted the old server copy on {name}", "Deleted the old server copy on studio-mac", ["studio-mac"]],
@@ -58,7 +58,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["Enter an absolute path on {name} to the project folder.", "Enter an absolute path on studio-mac to the project folder.", ["studio-mac"]],
   ["Every machine and app is switching over to {name}. The move can't be cancelled now.", "Every machine and app is switching over to studio-mac. The move can't be cancelled now.", ["studio-mac"]],
   ["Every thread in {name} on {name2} can read and write this folder. Pick a folder outside the project's checkout.", "Every thread in studio-mac on 0.53.1 can read and write this folder. Pick a folder outside the project's checkout.", ["studio-mac", "0.53.1"]],
-  ["Failed on {name}.", "Failed on studio-mac.", ["studio-mac"]],
   ["Failed to update {name}.", "Failed to update studio-mac.", ["studio-mac"]],
   ["Files named {name}", "Files named studio-mac", ["studio-mac"]],
   ["Filter plugins by category: {label}", "Filter plugins by category: All categories", []],
@@ -68,7 +67,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["If {name} isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer.", "If studio-mac isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer.", ["studio-mac"]],
   ["Import {n} cookie|Import {n} cookies", "Import 3 cookies", ["3"]],
   ["Imported {n} cookie from {name}|Imported {n} cookies from {name}", "Imported 3 cookies from studio-mac", ["3", "studio-mac"]],
-  ["Importing from {name}…", "Importing from studio-mac…", ["studio-mac"]],
   ["Install this {name} plugin from its listed npm package.", "Install this studio-mac plugin from its listed npm package.", ["studio-mac"]],
   ["Install this {name} plugin from its listed source repository.", "Install this studio-mac plugin from its listed source repository.", ["studio-mac"]],
   ["Installed at {name}, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb.", "Installed at studio-mac, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb.", ["studio-mac"]],
@@ -87,9 +85,7 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["No cookies were imported from {name}", "No cookies were imported from studio-mac", ["studio-mac"]],
   ["No old server copy was left on {name}", "No old server copy was left on studio-mac", ["studio-mac"]],
   ["Nothing to update across {n} plugins.", "Nothing to update across 3 plugins.", ["3"]],
-  ["Opening the server at {name}…", "Opening the server at studio-mac…", ["studio-mac"]],
   ["Plugin for {label}", "Plugin for Files named README.md", []],
-  ["Reconnecting to {name}…", "Reconnecting to studio-mac…", ["studio-mac"]],
   ["Remove \"{name}\" and all of its threads? This cannot be undone.", "Remove \"studio-mac\" and all of its threads? This cannot be undone.", ["studio-mac"]],
   ["Remove \"{name}\" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings.", "Remove \"studio-mac\" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings.", ["studio-mac"]],
   ["Remove \"{name}\" from this project? This cannot be undone.", "Remove \"studio-mac\" from this project? This cannot be undone.", ["studio-mac"]],
@@ -105,7 +101,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["Run this command on {name} to bring it back online. It keeps the machine's projects, environments and history.", "Run this command on studio-mac to bring it back online. It keeps the machine's projects, environments and history.", ["studio-mac"]],
   ["Screenshot {n} of {n2}", "Screenshot 3 of 5", ["3", "5"]],
   ["Server moved to {name}", "Server moved to studio-mac", ["studio-mac"]],
-  ["Starting the server on {name}…", "Starting the server on studio-mac…", ["studio-mac"]],
   ["The bb machine on this computer added a bb at {name} that can run an older bb. Install replaces it with this one.", "The bb machine on this computer added a bb at studio-mac that can run an older bb. Install replaces it with this one.", ["studio-mac"]],
   ["The marketplace now lists {name}. It may include breaking changes, so bb won’t install it until you review it.", "The marketplace now lists studio-mac. It may include breaking changes, so bb won’t install it until you review it.", ["studio-mac"]],
   ["The marketplace now lists {name}. Review it to change the range and update.", "The marketplace now lists studio-mac. Review it to change the range and update.", ["studio-mac"]],
@@ -123,7 +118,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["Updating bb on {name}", "Updating bb on studio-mac", ["studio-mac"]],
   ["Updating {n} of {n2}", "Updating 3 of 5", ["3", "5"]],
   ["Value for variable {n}", "Value for variable 3", ["3"]],
-  ["Value for {name}", "Value for studio-mac", ["studio-mac"]],
   ["Variable name {n}", "Variable name 3", ["3"]],
   ["View {name} update log", "View studio-mac update log", ["studio-mac"]],
   ["You, from {name}", "You, from studio-mac", ["studio-mac"]],
@@ -131,11 +125,9 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["bb {name} has no changelog in the app.", "bb studio-mac has no changelog in the app.", ["studio-mac"]],
   ["{label} Nothing is ready, so bb falls back.", "Branch names follow the title. Nothing is ready, so bb falls back.", []],
   ["{label} Test failed: {message}", "Branch names follow the title. Test failed: ENOENT: no such file", ["ENOENT: no such file"]],
-  ["{label} Test: “{message}” from {name} in {n} ms.", "Branch names follow the title. Test: “ENOENT: no such file” from studio-mac in 3 ms.", ["ENOENT: no such file", "studio-mac", "3"]],
   ["{label} The {name} plugin is not loaded.", "Branch names follow the title. The studio-mac plugin is not loaded.", ["studio-mac"]],
   ["{label} Using {name}.", "Branch names follow the title. Using studio-mac.", ["studio-mac"]],
   ["{label} Using {name}. Test failed: {message}", "Branch names follow the title. Using studio-mac. Test failed: ENOENT: no such file", ["studio-mac", "ENOENT: no such file"]],
-  ["{label} Using {name}. Test: “{message}” from {name2} in {n} ms.", "Branch names follow the title. Using studio-mac. Test: “ENOENT: no such file” from 0.53.1 in 3 ms.", ["studio-mac", "ENOENT: no such file", "0.53.1", "3"]],
   ["{message}. The last catalog bb validated is still in use.", "ENOENT: no such file. The last catalog bb validated is still in use.", ["ENOENT: no such file"]],
   ["{n} minutes", "3 minutes", ["3"]],
   ["{n} new commit on main|{n} new commits on main", "3 new commits on main", ["3"]],
@@ -151,7 +143,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["{name} (listed by the marketplace)", "studio-mac (listed by the marketplace)", ["studio-mac"]],
   ["{name} (tags {name2}vX.Y.Z)", "studio-mac (tags 0.53.1vX.Y.Z)", ["studio-mac", "0.53.1"]],
   ["{name} authorization code", "studio-mac authorization code", ["studio-mac"]],
-  ["{name} code blocks", "studio-mac code blocks", ["studio-mac"]],
   ["{name} didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as {name} answers.", "studio-mac didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as studio-mac answers.", ["studio-mac"]],
   ["{name} is available outside the version range {name2} this plugin follows.", "studio-mac is available outside the version range 0.53.1 this plugin follows.", ["studio-mac", "0.53.1"]],
   ["{name} is switching over to the new server. This page opens it as soon as it's ready.", "studio-mac is switching over to the new server. This page opens it as soon as it's ready.", ["studio-mac"]],
@@ -166,6 +157,14 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["{name}'s avatar", "studio-mac's avatar", ["studio-mac"]],
   ["{name}, automatically", "studio-mac, automatically", ["studio-mac"]],
   ["· subdirectory {name}", "· subdirectory studio-mac", ["studio-mac"]],
+  ["{label} Test: “{name}” from {name2} in {n} ms.", "Branch names follow the title. Test: “studio-mac” from 0.53.1 in 3 ms.", ["studio-mac", "0.53.1", "3"]],
+  ["{label} Using {name}. Test: “{name2}” from {name3} in {n} ms.", "Branch names follow the title. Using studio-mac. Test: “0.53.1” from Arc in 3 ms.", ["studio-mac", "0.53.1", "Arc", "3"]],
+  ["{label} Nothing is ready, so bb falls back. Test failed: {message}", "Branch names follow the title. Nothing is ready, so bb falls back. Test failed: ENOENT: no such file", ["ENOENT: no such file"]],
+  ["{label} The {name} plugin is not loaded. Test failed: {message}", "Branch names follow the title. The studio-mac plugin is not loaded. Test failed: ENOENT: no such file", ["studio-mac", "ENOENT: no such file"]],
+  ["The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "The server moved from studio-mac to 0.53.1. The old server data is still on studio-mac, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. studio-mac has to be online to delete it.", ["studio-mac", "0.53.1"]],
+  ["Plugin for {name} code blocks", "Plugin for studio-mac code blocks", ["studio-mac"]],
+  [".{name} files", ".studio-mac files", ["studio-mac"]],
+  ["Plugin for .{name} files", "Plugin for .studio-mac files", ["studio-mac"]],
 ];
 
 /** Every language's own words for some of them: counts in their plural forms, bb's labels in a slot. */
@@ -179,6 +178,7 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "1 new commit on main": "1 neuer Commit auf main",
     "2 of 5 machines": "2 von 5 Rechnern",
     "Imported 1 cookie from Chrome": "1 Cookie aus Chrome importiert",
+    "Update all 1 CLI tool": "1 CLI-Tool aktualisieren",
   },
   uk: {
     "21 minutes": "21 хвилина",
@@ -187,10 +187,12 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
   es: {
     "Update all 1 CLI tool": "Actualizar 1 herramienta CLI",
     "Update all 4 CLI tools": "Actualizar las 4 herramientas CLI",
+    "1 skipped (a.com)": "1 omitida (a.com)",
   },
   "pt-BR": {
     "1 of 1 machines": "1 de 1 máquina",
     "Imported 1,234 cookies from Arc": "1,234 cookies importados de Arc",
+    "1 skipped": "1 ignorado",
   },
   ja: {
     "Updating 2 of 5": "5件中2件を更新しています",
@@ -212,7 +214,8 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
 
 /** Values bb puts in a slot that an exact entry translates in every language (`templates-excluded.json`). */
 const EXACT_PER_VALUE: readonly string[] = [
-  ...["starting", "error", "incompatible", "missing", "needs-configuration", "degraded"].map(
+  // plugin-settings-availability shows the settings of a plugin that is running, needs configuration or is degraded.
+  ...["starting", "error", "incompatible", "missing"].map(
     (status) => `Settings are unavailable while the plugin is ${status}.`,
   ),
   "Test thread titles",
@@ -274,7 +277,31 @@ const LEFT_OUT: readonly string[] = [
   "Worker resumed",
   "Two screenshots",
   "Read the docs plugin. It is fast.",
+  // Review round 1: frames of common words around a free value, as an agent writes them.
+  "Failed on Windows.",
+  "Importing from GitHub…",
+  "Actions for the next sprint",
+  "Value for money",
+  "Currently using Node 20.",
+  "Reconnecting to the database…",
+  "Starting the server on port 3000…",
+  "Opening the server at localhost…",
+  "Fix handling of fenced code blocks",
+  "View all code blocks",
 ];
+
+/** The note on an old server copy (MachineSettingsView `Ne`), with the machine offline when `offline`. */
+const oldCopy = (from: string, to: string, offline: boolean) =>
+  `The server moved from ${from} to ${to}. The old server data is still on ${from}, locked so bb won't start a server from it. ` +
+  `Keep it as a backup, or delete it once the new server works.` +
+  (offline ? ` ${from} has to be online to delete it.` : "");
+
+let translator: Translator | null = null;
+afterEach(() => {
+  translator?.stop();
+  translator = null;
+  document.body.innerHTML = "";
+});
 
 describe("labels of Settings, the Plugins page, machines and the server's move (#273)", () => {
   it("covers every language", () => {
@@ -290,9 +317,12 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
       for (const [template, english, keep] of LABELS) {
         const match = templates.match(english);
         expect(match?.template, english).toBe(template);
-        // A translation that reads as bb's English (Brazilian Portuguese's "tags") leaves the label as it is.
-        const translated = translate(english) ?? match!.text;
-        if (match!.text !== english) expect(translated, english).not.toBe(english);
+        // A translation that reads as bb's English (Brazilian Portuguese's "tags") leaves the label as it is;
+        // every other one is the label's translation.
+        if (match!.text === english) continue;
+        const translated = translate(english);
+        expect(translated, english).not.toBeNull();
+        expect(translated, english).not.toBe(english);
         for (const part of keep) expect(translated, english).toContain(part);
       }
       for (const [english, expected] of Object.entries(EXPECTED[locale])) {
@@ -311,15 +341,76 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
         ["Branch names follow the title. Using bb cloud.", "Branch names follow the title."],
         ["Written when you use the Commit action. Nothing is ready, so bb falls back.", "Written when you use the Commit action."],
       ] as const) {
-        expect(translate(english), english).toContain(dictionary[label] ?? label);
+        expect(Object.hasOwn(dictionary, label), label).toBe(true);
+        expect(translate(english), english).toContain(dictionary[label]!);
       }
-      // A noun bb writes for a renderer is itself a template's label ("Files named {name}").
+    });
+
+    it(`${locale}: reads the plugin choice's nouns as PluginChoiceSettings writes them`, () => {
+      for (const [english, template] of [
+        ["Plugin for Files named README.md", "Plugin for {label}"],
+        ["Plugin for ::vis, ::chart directives", "Plugin for {label}"],
+        ["Plugin for inline-vis code blocks", "Plugin for {name} code blocks"],
+        ["Plugin for mermaid, js code blocks", "Plugin for {name} code blocks"],
+        ["Plugin for .markdown, .md, .mdx files", "Plugin for .{name} files"],
+        [".markdown, .md, .mdx files", ".{name} files"],
+      ] as const) {
+        expect(templates.match(english)?.template, english).toBe(template);
+        expect(translate(english), english).not.toBeNull();
+      }
+      // The noun is a template's own label in the slot ("Files named {name}", "::{name} directives").
       expect(translate("Plugin for Files named README.md")).toContain(translate("Files named README.md")!);
-      // A test's output and a server's message stay as written.
-      const tested = translate("Branch names follow the title. Using bb cloud. Test: “Fix the login bug” from bb cloud in 120 ms.")!;
-      expect(tested).toContain("Fix the login bug");
-      expect(tested).toContain("120");
-      expect(tested).toContain(dictionary["Branch names follow the title."]!);
+      expect(translate("Plugin for ::vis, ::chart directives")).toContain(translate("::vis, ::chart directives")!);
+      expect(translate("Plugin for inline-vis code blocks")).toContain("inline-vis");
+      expect(translate("Plugin for .markdown, .md, .mdx files")).toContain(".markdown, .md, .mdx");
+      // bb's own renderer keeps its exact entry.
+      expect(translate("inline-vis code blocks")).toBe(dictionary["inline-vis code blocks"]);
+    });
+
+    it(`${locale}: keeps the AI services' test output as the service wrote it, and reads every combination bb joins`, () => {
+      const hint = dictionary["Branch names follow the title."]!;
+      for (const output of ["Settings", "Update", "Cancel", "Fix the login bug"]) {
+        for (const english of [
+          `Branch names follow the title. Test: “${output}” from bb cloud in 120 ms.`,
+          `Branch names follow the title. Using bb cloud. Test: “${output}” from bb cloud in 120 ms.`,
+        ]) {
+          const translated = translate(english)!;
+          expect(translated, english).toContain(hint);
+          expect(translated, english).toContain(output);
+          if (dictionary[output] !== undefined && dictionary[output] !== output) {
+            expect(translated, english).not.toContain(dictionary[output]!);
+          }
+        }
+      }
+      for (const english of [
+        "Branch names follow the title. Nothing is ready, so bb falls back. Test failed: No AI service is available",
+        'Branch names follow the title. The demo plugin is not loaded. Test failed: The selected AI service "quick" is not loaded',
+        "Branch names follow the title. Using bb cloud. Test failed: Request timed out",
+        "Branch names follow the title. Test failed: Request timed out",
+      ]) {
+        const translated = translate(english);
+        expect(translated, english).not.toBeNull();
+        expect(translated!, english).toContain(hint);
+      }
+    });
+
+    it(`${locale}: reads the note on an old server copy up to the 240 characters a template reads`, () => {
+      for (const [from, to] of [
+        ["Mac", "PC"],
+        ["studio-mac", "desktop-linux"],
+      ] as const) {
+        const english = oldCopy(from, to, true);
+        expect(english.length).toBeLessThanOrEqual(240);
+        const translated = translate(english)!;
+        expect(translated, english).not.toBeNull();
+        expect(translated.split(from).length - 1, english).toBeGreaterThanOrEqual(3);
+        expect(translated, english).toContain(to);
+        expect(translated, english).toContain(translate(oldCopy(from, to, false))!.slice(0, 10));
+      }
+      // Longer than 240 characters: English whole.
+      const long = oldCopy("build-server-east-1", "desktop-linux", true);
+      expect(long.length).toBeGreaterThan(240);
+      expect(translate(long)).toBeNull();
     });
 
     it(`${locale}: keeps a name that reads like one of bb's labels as written`, () => {
@@ -339,7 +430,6 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
         ["Retrying the update on 3 machines", "Retrying the update on {n} machines"],
         ["Retrying the update on studio-mac", "Retrying the update on {name}"],
         ["Value for variable 2", "Value for variable {n}"],
-        ["Value for API_KEY", "Value for {name}"],
         ["3 skipped (a.com and 2 more)", "{n} skipped ({name} and {n2} more)"],
         ["3 skipped (a.com and b.com)", "{n} skipped ({name} and {name2})"],
         ["3 skipped (a.com)", "{n} skipped ({name})"],
@@ -369,6 +459,24 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
 
     it(`${locale}: leaves a sentence alone where it reads like a label left out (#375)`, () => {
       for (const english of LEFT_OUT) expect(translate(english), english).toBeNull();
+    });
+
+    it(`${locale}: leaves an agent's one-piece timeline row of such a shape as written, text and hint (#358)`, () => {
+      const rows = LEFT_OUT.slice(-10);
+      document.body.innerHTML = rows
+        .map(
+          (text, index) =>
+            `<div data-timeline-row-id="r${index}"><div class="flex min-w-0 items-center gap-2">` +
+            `<span id="t${index}" class="min-w-0 max-w-full text-sm leading-5 inline-flex items-baseline gap-1 overflow-hidden whitespace-nowrap" title="${text}">` +
+            `<span id="p${index}" class="shrink-0 whitespace-pre">${text}</span></span></div></div>`,
+        )
+        .join("");
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
+      translator.start();
+      rows.forEach((text, index) => {
+        expect(document.getElementById(`p${index}`)!.textContent, text).toBe(text);
+        expect(document.getElementById(`t${index}`)!.getAttribute("title"), text).toBe(text);
+      });
     });
   }
 });

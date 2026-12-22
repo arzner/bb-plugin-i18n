@@ -1197,7 +1197,8 @@ describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)
         });
       }
     }
-  });
+    // Every row twice, each through the whole dictionary: about 4 s alone on a loaded host since #273, part 2.
+  }, 20_000);
 });
 
 /**

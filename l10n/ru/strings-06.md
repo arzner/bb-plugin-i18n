@@ -16,11 +16,9 @@
 | Settings | Настройки | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `core.json` |
 | Settings (Ctrl + ,) | Настройки (Ctrl + ,) |  | `src/wave5.json` |
 | Settings (⌘ ,) | Настройки (⌘ ,) |  | `src/wave5.json` |
-| Settings are unavailable while the plugin is degraded. | Настройки недоступны, пока плагин работает с ограничениями. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Настройки недоступны, пока в плагине ошибка. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Настройки недоступны, пока плагин несовместим. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Настройки недоступны, пока плагин отсутствует. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | Настройки недоступны, пока плагин требует настройки. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Настройки недоступны, пока плагин запускается. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Результаты поиска по настройкам | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
 | Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
@@ -1008,5 +1006,7 @@
 | Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
 | Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
 | Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
+| Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
+| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

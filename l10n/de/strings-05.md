@@ -865,11 +865,9 @@
 | Settings | Einstellungen | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.50-01.json` |
 | Settings (Ctrl + ,) | Einstellungen (Ctrl + ,) |  | `src/bb-0.50-13.json` |
 | Settings (⌘ ,) | Einstellungen (⌘ ,) |  | `src/bb-0.50-13.json` |
-| Settings are unavailable while the plugin is degraded. | Einstellungen sind nicht verfügbar, solange das Plugin eingeschränkt läuft. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Einstellungen sind nicht verfügbar, solange das Plugin einen Fehler hat. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Einstellungen sind nicht verfügbar, solange das Plugin inkompatibel ist. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Einstellungen sind nicht verfügbar, solange das Plugin fehlt. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | Einstellungen sind nicht verfügbar, solange das Plugin eingerichtet werden muss. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Einstellungen sind nicht verfügbar, solange das Plugin startet. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Suchergebnisse in den Einstellungen | SettingsSidebar (aria-label) | `src/bb-0.50-19.json` |
 | Settings… | Einstellungen… | thread-detail (text) | `src/bb-0.51.json` |
@@ -1007,5 +1005,7 @@
 | Sidebar pane IDs must be unique | IDs der Seitenleisten-Bereiche müssen eindeutig sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 | Sidebar plugin crashed | Plugin der Seitenleiste ist abgestürzt |  | `src/bb-0.50-13.json` |
 | Sidebar split sizes must be normalized | Die Größen der Seitenleisten-Aufteilung müssen normalisiert sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar tab group keys must match their IDs | Schlüssel der Tab-Gruppen in der Seitenleiste müssen ihren IDs entsprechen | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar tab groups must map one-to-one to panes | Tab-Gruppen der Seitenleiste müssen eins zu eins den Bereichen zugeordnet sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

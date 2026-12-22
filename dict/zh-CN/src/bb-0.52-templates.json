@@ -150,13 +150,5 @@
   {
     "en": "Settings are unavailable while the plugin is missing.",
     "zh-CN": "插件缺失期间无法使用设置。"
-  },
-  {
-    "en": "Settings are unavailable while the plugin is needs-configuration.",
-    "zh-CN": "插件需要配置期间无法使用设置。"
-  },
-  {
-    "en": "Settings are unavailable while the plugin is degraded.",
-    "zh-CN": "插件功能降级期间无法使用设置。"
   }
 ]

@@ -822,11 +822,9 @@
 | Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
 | Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings are unavailable while the plugin is degraded. | 外掛功能降級期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | 外掛發生錯誤期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | 外掛不相容期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | 外掛遺失期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | 外掛需要設定期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | 外掛啟動期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 設定搜尋結果 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -1006,5 +1004,7 @@
 | Source | 來源 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
 | Source access denied. Check repository permissions. | 無權存取來源。請檢查存放庫權限。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | 來源工作副本 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | 無法確定來源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | 來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

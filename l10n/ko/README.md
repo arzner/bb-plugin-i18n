@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4890 |
+| translated | 4888 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 545 |
+| templates | 542 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -71,8 +71,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
 | [2](strings-02.md) | Couldn't change automatic bb updates. | Install from |
 | [3](strings-03.md) | Install from npm, a Git repository, or a… | Pick an environment |
-| [4](strings-04.md) | Pick exactly one schedule flag and one e… | Source checkout |
-| [5](strings-05.md) | Source checkout could not be determined | ⚡ agent |
+| [4](strings-04.md) | Pick exactly one schedule flag and one e… | Source checkout path |
+| [5](strings-05.md) | Source code | ⚡ agent |
 
 ## Templates
 
@@ -482,7 +482,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}`+ results | 결과 `{n}`개 이상 |
 | A compatible update to `{name}` is still available. Retry when you’re ready. | `{name}` 버전의 호환 업데이트를 계속 사용할 수 있습니다. 준비되면 다시 시도하세요. |
 | Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | `{name}`에서 서버가 실행되고 있지 않을 때만 이전을 중단하세요. 이미 그쪽으로 넘어갔다면 서버 두 개가 같은 데이터로 실행됩니다. |
-| Actions for `{name}` | `{name}` 작업 |
 | Actions for `{n}` threads | 스레드 `{n}`개 작업 |
 | All `{n}` machines are offline. | 머신 `{n}`대가 모두 오프라인입니다. |
 | Allow Full Disk Access for `{name}` | `{name}`에 전체 디스크 접근 권한 허용 |
@@ -513,7 +512,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Couldn't delete the old server copy on `{name}`. | `{name}`에서 이전 서버 사본을 삭제할 수 없습니다. |
 | Couldn't move the server to `{name}` | `{name}`에 서버를 이전할 수 없음 |
 | Couldn't remove `{name}`. | `{name}` 머신을 제거할 수 없습니다. |
-| Currently using `{name}`. | 현재 `{name}` 사용 중. |
 | Default shortcut for {label} | “{label}” 기본 바로 가기 |
 | Default shortcuts for {label} | “{label}” 기본 바로 가기 |
 | Deleted the old server copy on `{name}` | `{name}`에서 이전 서버 사본을 삭제함 |
@@ -525,7 +523,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Enter an absolute path on `{name}` to the project folder. | `{name}`의 프로젝트 폴더에 대한 절대 경로를 입력하세요. |
 | Every machine and app is switching over to `{name}`. The move can't be cancelled now. | 모든 머신과 앱이 `{name}` 서버로 전환하는 중입니다. 이제 이전을 취소할 수 없습니다. |
 | Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | `{name2}`에 있는 “`{name}`” 프로젝트의 모든 스레드가 이 폴더를 읽고 쓸 수 있습니다. 프로젝트 작업 사본 밖의 폴더를 선택하세요. |
-| Failed on `{name}`. | 실패 날짜: `{name}`. |
 | Failed to update `{name}`. | `{name}` 업데이트 실패. |
 | Files named `{name}` | 파일 이름 `{name}` |
 | Filter plugins by category: {label} | 카테고리별 플러그인 필터: {label} |
@@ -535,7 +532,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | `{name}`에서 서버가 실행되고 있지 않으면 이전을 중단해 서버를 여기에 유지하세요. 이 서버가 멈추면 이 컴퓨터에서 bb server unlock을 실행하세요. |
 | Import `{n}` cookie<br>Import `{n}` cookies | 쿠키 `{n}`개 가져오기 |
 | Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | `{name}`에서 쿠키 `{n}`개를 가져옴 |
-| Importing from `{name}`… | `{name}`에서 가져오는 중… |
 | Install this `{name}` plugin from its listed npm package. | `{name}`에 등록된 npm 패키지로 이 플러그인을 설치합니다. |
 | Install this `{name}` plugin from its listed source repository. | `{name}`에 등록된 소스 리포지토리로 이 플러그인을 설치합니다. |
 | Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | `{name}`에 설치되었지만 그 폴더가 PATH에 없습니다. bb 밖에서 bb를 사용하려면 그 폴더를 PATH에 추가하세요. |
@@ -554,9 +550,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | No cookies were imported from `{name}` | `{name}`에서 가져온 쿠키가 없습니다 |
 | No old server copy was left on `{name}` | `{name}`에 남아 있는 이전 서버 사본이 없습니다 |
 | Nothing to update across `{n}` plugins. | 플러그인 `{n}`개 모두 업데이트할 항목이 없습니다. |
-| Opening the server at `{name}`… | `{name}` 서버를 여는 중… |
 | Plugin for {label} | “{label}” 플러그인 |
-| Reconnecting to `{name}`… | `{name}`에 다시 연결하는 중… |
 | Remove "`{name}`" and all of its threads? This cannot be undone. | “`{name}`” 및 해당 스레드를 모두 제거할까요? 이 작업은 되돌릴 수 없습니다. |
 | Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | bb에서 “`{name}`” 플러그인을 제거하고 설정, 시크릿, 저장된 파일, 일정을 삭제할까요? 소스 파일은 디스크에 남습니다. 다른 디렉터리로 옮기려면 대신 새 경로를 설치하세요. 그러면 설정이 유지됩니다. |
 | Remove "`{name}`" from this project? This cannot be undone. | 이 프로젝트에서 “`{name}`” 항목을 제거할까요? 이 작업은 되돌릴 수 없습니다. |
@@ -572,7 +566,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | `{name}`에서 이 명령을 실행해 머신을 다시 온라인 상태로 만드세요. 머신의 프로젝트, 환경, 기록은 유지됩니다. |
 | Screenshot `{n}` of `{n2}` | 스크린샷 `{n}`/`{n2}` |
 | Server moved to `{name}` | `{name}`에 서버를 이전함 |
-| Starting the server on `{name}`… | `{name}`에서 서버를 시작하는 중… |
 | The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | 이 컴퓨터의 bb 머신이 이전 bb를 실행할 수 있는 bb를 추가했습니다: `{name}`. 설치하면 이 bb로 바뀝니다. |
 | The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | 이제 마켓플레이스에 등록된 범위: `{name}`. 호환성을 깨는 변경이 있을 수 있으므로 검토하기 전까지 bb가 설치하지 않습니다. |
 | The marketplace now lists `{name}`. Review it to change the range and update. | 이제 마켓플레이스에 등록된 범위: `{name}`. 범위를 변경하고 업데이트하려면 검토하세요. |
@@ -590,7 +583,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Updating bb on `{name}` | `{name}`에서 bb 업데이트 중 |
 | Updating `{n}` of `{n2}` | `{n2}`개 중 `{n}`개 업데이트 중 |
 | Value for variable `{n}` | 변수 `{n}` 값 |
-| Value for `{name}` | `{name}` 값 |
 | Variable name `{n}` | 변수 이름 `{n}` |
 | View `{name}` update log | `{name}` 업데이트 로그 보기 |
 | You, from `{name}` | 나, `{name}`에서 |
@@ -598,11 +590,9 @@ of the same label. ko has no plural forms: a translation is a single line.
 | bb `{name}` has no changelog in the app. | bb `{name}` 버전은 앱에 변경 로그가 없습니다. |
 | {label} Nothing is ready, so bb falls back. | {label} 준비된 서비스가 없어 bb가 대체 방법을 사용합니다. |
 | {label} Test failed: {message} | {label} 테스트 실패: {message} |
-| {label} Test: “{message}” from `{name}` in `{n}` ms. | {label} 테스트: `{name}`에서 “{message}”, `{n}`ms. |
 | {label} The `{name}` plugin is not loaded. | {label} `{name}` 플러그인이 로드되지 않았습니다. |
 | {label} Using `{name}`. | {label} `{name}` 사용 중. |
 | {label} Using `{name}`. Test failed: {message} | {label} `{name}` 사용 중. 테스트 실패: {message} |
-| {label} Using `{name}`. Test: “{message}” from `{name2}` in `{n}` ms. | {label} `{name}` 사용 중. 테스트: `{name2}`에서 “{message}”, `{n}`ms. |
 | {message}. The last catalog bb validated is still in use. | {message}. bb가 마지막으로 검증한 카탈로그를 계속 사용합니다. |
 | `{n}` minutes | `{n}`분 |
 | `{n}` new commit on main<br>`{n}` new commits on main | main의 새 커밋 `{n}`개 |
@@ -618,7 +608,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{name}` (listed by the marketplace) | `{name}`(마켓플레이스 등록) |
 | `{name}` (tags `{name2}`vX.Y.Z) | `{name}`(태그 `{name2}`vX.Y.Z) |
 | `{name}` authorization code | `{name}` 인증 코드 |
-| `{name}` code blocks | `{name}` 코드 블록 |
 | `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` 머신이 서버를 넘겨받았는지 확인하지 못해 이 서버는 계속 실행되지만 읽기 전용입니다. bb가 계속 확인하며 `{name}` 머신이 응답하는 즉시 이전을 마칩니다. |
 | `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` 버전을 이 플러그인이 따르는 버전 범위 `{name2}` 밖에서 사용할 수 있습니다. |
 | `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` 머신이 새 서버로 전환하는 중입니다. 준비되는 즉시 이 페이지에서 엽니다. |
@@ -633,6 +622,14 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{name}`'s avatar | `{name}`의 아바타 |
 | `{name}`, automatically | `{name}`, 자동 |
 | · subdirectory `{name}` | · 하위 디렉터리 `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} 테스트: `{name2}`에서 “`{name}`”, `{n}`ms. |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} `{name}` 사용 중. 테스트: `{name3}`에서 “`{name2}`”, `{n}`ms. |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} 준비된 서비스가 없어 bb가 대체 방법을 사용합니다. 테스트 실패: {message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} `{name}` 플러그인이 로드되지 않았습니다. 테스트 실패: {message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 서버가 `{name}`에서 `{name2}` 머신으로 이전되었습니다. 이전 서버 데이터는 `{name}`에 남아 있으며, bb가 그 데이터로 서버를 시작하지 않도록 잠겨 있습니다. 백업으로 보관하거나 새 서버가 작동하면 삭제하세요. 삭제하려면 `{name}` 머신이 온라인이어야 합니다. |
+| Plugin for `{name}` code blocks | `{name}` 코드 블록 플러그인 |
+| .`{name}` files | .`{name}` 파일 |
+| Plugin for .`{name}` files | .`{name}` 파일 플러그인 |
 
 ## Hints with the name their place shows
 

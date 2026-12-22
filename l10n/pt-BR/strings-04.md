@@ -822,11 +822,9 @@
 | Setting up workspace... | Configurando espaço de trabalho... |  | `src/bb-0.51-06.json` |
 | Setting up... | Configurando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings are unavailable while the plugin is degraded. | Os ajustes ficam indisponíveis enquanto o plugin funciona com limitações. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Os ajustes ficam indisponíveis enquanto o plugin está com erro. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Os ajustes ficam indisponíveis enquanto o plugin está incompatível. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Os ajustes ficam indisponíveis enquanto o plugin está ausente. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | Os ajustes ficam indisponíveis enquanto o plugin precisa de configuração. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Os ajustes ficam indisponíveis enquanto o plugin está iniciando. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Resultados da busca nos ajustes | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -1006,5 +1004,7 @@
 | Source | Origem | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
 | Source access denied. Check repository permissions. | Acesso à origem negado. Verifique as permissões do repositório. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | Cópia local do código-fonte | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | Não foi possível determinar a cópia local de origem | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | Caminho da cópia local de origem | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

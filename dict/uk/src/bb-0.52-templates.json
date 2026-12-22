@@ -150,13 +150,5 @@
   {
     "en": "Settings are unavailable while the plugin is missing.",
     "uk": "Налаштування недоступні, поки плагін відсутній."
-  },
-  {
-    "en": "Settings are unavailable while the plugin is needs-configuration.",
-    "uk": "Налаштування недоступні, поки плагін потребує налаштування."
-  },
-  {
-    "en": "Settings are unavailable while the plugin is degraded.",
-    "uk": "Налаштування недоступні, поки плагін працює з обмеженнями."
   }
 ]

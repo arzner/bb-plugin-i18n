@@ -820,11 +820,9 @@
 | Setting up workspace... | Preparando el espacio de trabajo... |  | `src/bb-0.51-06.json` |
 | Setting up... | Preparando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings are unavailable while the plugin is degraded. | Los ajustes no están disponibles mientras el plugin funciona con limitaciones. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Los ajustes no están disponibles mientras el plugin tiene un error. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Los ajustes no están disponibles mientras el plugin es incompatible. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Los ajustes no están disponibles mientras falta el plugin. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | Los ajustes no están disponibles mientras el plugin necesita configuración. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Los ajustes no están disponibles mientras el plugin se inicia. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Resultados de búsqueda en ajustes | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -1009,5 +1007,7 @@
 | Source files in the file preview and plugin views. | Archivos fuente en la vista previa de archivos y en las vistas de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Source not found. Check the marketplace listing. | Origen no encontrado. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source profile | Perfil de origen | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | Origen no disponible. Inténtalo de nuevo. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Spawned agent | Agente creado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
-| Source unavailable. Try again. | Джерело недоступне. Спробуй ще раз. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Spawned agent | Агента запущено | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Spawning agent | Запускає агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Spawns a new worktree | Створює нове робоче дерево | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |

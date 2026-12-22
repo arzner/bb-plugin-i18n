@@ -150,13 +150,5 @@
   {
     "en": "Settings are unavailable while the plugin is missing.",
     "ko": "플러그인이 없는 동안에는 설정을 사용할 수 없습니다."
-  },
-  {
-    "en": "Settings are unavailable while the plugin is needs-configuration.",
-    "ko": "플러그인 구성이 필요한 동안에는 설정을 사용할 수 없습니다."
-  },
-  {
-    "en": "Settings are unavailable while the plugin is degraded.",
-    "ko": "플러그인 기능이 저하된 동안에는 설정을 사용할 수 없습니다."
   }
 ]

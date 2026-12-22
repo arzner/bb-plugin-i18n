@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4882 |
+| translated | 4880 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 544 |
+| templates | 541 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -72,8 +72,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Couldn't check for updates |
 | [2](strings-02.md) | Couldn't check npm for a newer release. | Install from source |
 | [3](strings-03.md) | Install link copied | Pick them. |
-| [4](strings-04.md) | Pin | Source not found. Check the marketplace… |
-| [5](strings-05.md) | Source profile | ⚡ agent |
+| [4](strings-04.md) | Pin | Source unavailable. Try again. |
+| [5](strings-05.md) | Spawned agent | ⚡ agent |
 
 ## Templates
 
@@ -484,7 +484,6 @@ examples of the numbers it is used for.
 | `{n}`+ results | Результатів: `{n}`+ |
 | A compatible update to `{name}` is still available. Retry when you’re ready. | Сумісне оновлення до `{name}` досі доступне. Повтори спробу, коли буде зручно. |
 | Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | Переривай перенесення, лише якщо сервер не працює на `{name}`. Якщо перенесення туди вже завершилося, два сервери працюватимуть з одними й тими самими даними. |
-| Actions for `{name}` | Дії: `{name}` |
 | Actions for `{n}` threads | Дії з тредами (`{n}`) |
 | All `{n}` machines are offline. | Усі машини не в мережі (`{n}`). |
 | Allow Full Disk Access for `{name}` | Дозволь повний доступ до диска для `{name}` |
@@ -515,7 +514,6 @@ examples of the numbers it is used for.
 | Couldn't delete the old server copy on `{name}`. | Не вдалося видалити стару копію сервера на `{name}`. |
 | Couldn't move the server to `{name}` | Не вдалося перенести сервер на `{name}` |
 | Couldn't remove `{name}`. | Не вдалося видалити `{name}`. |
-| Currently using `{name}`. | Зараз використовується `{name}`. |
 | Default shortcut for {label} | Типове сполучення клавіш для «{label}» |
 | Default shortcuts for {label} | Типові сполучення клавіш для «{label}» |
 | Deleted the old server copy on `{name}` | Стару копію сервера на `{name}` видалено |
@@ -527,7 +525,6 @@ examples of the numbers it is used for.
 | Enter an absolute path on `{name}` to the project folder. | Введи абсолютний шлях до теки проєкту на `{name}`. |
 | Every machine and app is switching over to `{name}`. The move can't be cancelled now. | Усі машини й застосунки перемикаються на `{name}`. Скасувати перенесення вже не можна. |
 | Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | Усі треди проєкту «`{name}`» на `{name2}` можуть читати й змінювати цю теку. Вибери теку поза робочою копією проєкту. |
-| Failed on `{name}`. | Дата збою: `{name}`. |
 | Failed to update `{name}`. | Не вдалося оновити `{name}`. |
 | Files named `{name}` | Файли з назвою `{name}` |
 | Filter plugins by category: {label} | Фільтрувати плагіни за категорією: {label} |
@@ -537,7 +534,6 @@ examples of the numbers it is used for.
 | If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | Якщо сервер не працює на `{name}`, перерви перенесення, щоб залишити сервер тут. Якщо цей сервер зупиниться, виконай bb server unlock на цьому комп’ютері. |
 | Import `{n}` cookie<br>Import `{n}` cookies | Імпортувати cookie (`{n}`) |
 | Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | Імпортовано cookie з `{name}`: `{n}` |
-| Importing from `{name}`… | Імпорт із `{name}`… |
 | Install this `{name}` plugin from its listed npm package. | Встановити цей плагін маркетплейсу `{name}` з пакета npm, указаного в каталозі. |
 | Install this `{name}` plugin from its listed source repository. | Встановити цей плагін маркетплейсу `{name}` з репозиторію вихідного коду, указаного в каталозі. |
 | Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | Встановлено в `{name}`, але його теки немає в PATH. Додай теку в PATH, щоб користуватися bb поза bb. |
@@ -556,9 +552,7 @@ examples of the numbers it is used for.
 | No cookies were imported from `{name}` | З `{name}` не імпортовано жодного cookie |
 | No old server copy was left on `{name}` | На `{name}` не залишилося старої копії сервера |
 | Nothing to update across `{n}` plugins. | Нічого оновлювати в усіх плагінах (`{n}`). |
-| Opening the server at `{name}`… | Відкривається сервер за адресою `{name}`… |
 | Plugin for {label} | Плагін для «{label}» |
-| Reconnecting to `{name}`… | Повторне під’єднання до `{name}`… |
 | Remove "`{name}`" and all of its threads? This cannot be undone. | Видалити «`{name}`» і всі його треди? Цю дію не можна скасувати. |
 | Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | Прибрати «`{name}`» з bb і видалити його налаштування, секрети, збережені файли й розклади? Вихідні файли залишаться на диску. Щоб перенести його в іншу теку, встанови натомість новий шлях — так налаштування збережуться. |
 | Remove "`{name}`" from this project? This cannot be undone. | Прибрати «`{name}`» з цього проєкту? Цю дію не можна скасувати. |
@@ -574,7 +568,6 @@ examples of the numbers it is used for.
 | Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | Виконай цю команду на `{name}`, щоб повернути машину в мережу. Її проєкти, середовища й історія збережуться. |
 | Screenshot `{n}` of `{n2}` | Знімок екрана `{n}` з `{n2}` |
 | Server moved to `{name}` | Сервер перенесено на `{name}` |
-| Starting the server on `{name}`… | Запуск сервера на `{name}`… |
 | The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | Машина bb на цьому комп’ютері додала bb у `{name}`, який може запускати старіший bb. Встановлення замінить його цим. |
 | The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | Маркетплейс тепер указує діапазон `{name}`. Оновлення може містити несумісні зміни, тому bb не встановить його, доки ти його не переглянеш. |
 | The marketplace now lists `{name}`. Review it to change the range and update. | Маркетплейс тепер указує діапазон `{name}`. Переглянь оновлення, щоб змінити діапазон і оновити. |
@@ -592,7 +585,6 @@ examples of the numbers it is used for.
 | Updating bb on `{name}` | Оновлення bb на `{name}` |
 | Updating `{n}` of `{n2}` | Оновлення `{n}` з `{n2}` |
 | Value for variable `{n}` | Значення змінної `{n}` |
-| Value for `{name}` | Значення `{name}` |
 | Variable name `{n}` | Назва змінної `{n}` |
 | View `{name}` update log | Відкрити журнал оновлення `{name}` |
 | You, from `{name}` | Ти, з `{name}` |
@@ -600,11 +592,9 @@ examples of the numbers it is used for.
 | bb `{name}` has no changelog in the app. | Для bb `{name}` у застосунку немає журналу змін. |
 | {label} Nothing is ready, so bb falls back. | {label} Нічого не готово, тому bb використовує запасний варіант. |
 | {label} Test failed: {message} | {label} Перевірка не вдалася: {message} |
-| {label} Test: “{message}” from `{name}` in `{n}` ms. | {label} Перевірка: «{message}» від `{name}` за `{n}` мс. |
 | {label} The `{name}` plugin is not loaded. | {label} Плагін `{name}` не завантажено. |
 | {label} Using `{name}`. | {label} Використовується `{name}`. |
 | {label} Using `{name}`. Test failed: {message} | {label} Використовується `{name}`. Перевірка не вдалася: {message} |
-| {label} Using `{name}`. Test: “{message}” from `{name2}` in `{n}` ms. | {label} Використовується `{name}`. Перевірка: «{message}» від `{name2}` за `{n}` мс. |
 | {message}. The last catalog bb validated is still in use. | {message}. Використовується останній каталог, перевірений bb. |
 | `{n}` minutes | **1, 21, 31:** `{n}` хвилина<br>**2, 3, 4:** `{n}` хвилини<br>**0, 5, 6, 0.5:** `{n}` хвилин |
 | `{n}` new commit on main<br>`{n}` new commits on main | **1, 21, 31:** `{n}` новий коміт у main<br>**2, 3, 4:** `{n}` нові коміти в main<br>**0, 5, 6, 0.5:** `{n}` нових комітів у main |
@@ -620,7 +610,6 @@ examples of the numbers it is used for.
 | `{name}` (listed by the marketplace) | `{name}` (за даними маркетплейсу) |
 | `{name}` (tags `{name2}`vX.Y.Z) | `{name}` (теги `{name2}`vX.Y.Z) |
 | `{name}` authorization code | Код авторизації `{name}` |
-| `{name}` code blocks | Блоки коду `{name}` |
 | `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | Машина `{name}` не підтвердила перехід, тому цей сервер лишається запущеним, але лише для читання. bb далі перевіряє й завершить перенесення, щойно `{name}` відповість. |
 | `{name}` is available outside the version range `{name2}` this plugin follows. | Версія `{name}` доступна поза діапазоном `{name2}`, якого дотримується цей плагін. |
 | `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` перемикається на новий сервер. Ця сторінка відкриє його, щойно він буде готовий. |
@@ -635,6 +624,14 @@ examples of the numbers it is used for.
 | `{name}`'s avatar | Аватар `{name}` |
 | `{name}`, automatically | `{name}`, автоматично |
 | · subdirectory `{name}` | · підкаталог `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} Перевірка: «`{name}`» від `{name2}` за `{n}` мс. |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} Використовується `{name}`. Перевірка: «`{name2}`» від `{name3}` за `{n}` мс. |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} Нічого не готово, тому bb використовує запасний варіант. Перевірка не вдалася: {message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} Плагін `{name}` не завантажено. Перевірка не вдалася: {message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | Сервер перенесено з `{name}` на `{name2}`. Старі дані сервера залишилися на `{name}` і заблоковані, щоб bb не запустив із них сервер. Залиш їх як резервну копію або видали, коли новий сервер запрацює. Щоб видалити їх, машина `{name}` має бути в мережі. |
+| Plugin for `{name}` code blocks | Плагін для блоків коду `{name}` |
+| .`{name}` files | Файли .`{name}` |
+| Plugin for .`{name}` files | Плагін для файлів .`{name}` |
 
 ## Hints with the name their place shows
 

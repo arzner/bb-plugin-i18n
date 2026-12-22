@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4890 |
+| translated | 4888 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 545 |
+| templates | 542 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -71,8 +71,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
 | [2](strings-02.md) | Couldn't change automatic bb updates. | Install from |
 | [3](strings-03.md) | Install from npm, a Git repository, or a… | Pick an environment |
-| [4](strings-04.md) | Pick exactly one schedule flag and one e… | Source checkout |
-| [5](strings-05.md) | Source checkout could not be determined | ⚡ agent |
+| [4](strings-04.md) | Pick exactly one schedule flag and one e… | Source checkout path |
+| [5](strings-05.md) | Source code | ⚡ agent |
 
 ## Templates
 
@@ -482,7 +482,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}`+ results | `{n}`+ 個結果 |
 | A compatible update to `{name}` is still available. Retry when you’re ready. | 到 `{name}` 的相容更新仍可使用。準備好後再重試。 |
 | Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | 僅當 `{name}` 上沒有執行伺服器時才放棄遷移。如果遷移已在那裡完成，將有兩個伺服器使用同一份資料執行。 |
-| Actions for `{name}` | `{name}` 的操作 |
 | Actions for `{n}` threads | `{n}` 個對話的操作 |
 | All `{n}` machines are offline. | 全部 `{n}` 台機器都已離線。 |
 | Allow Full Disk Access for `{name}` | 允許 `{name}` 使用完整磁碟取用權限 |
@@ -513,7 +512,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Couldn't delete the old server copy on `{name}`. | 無法刪除 `{name}` 上的舊伺服器副本。 |
 | Couldn't move the server to `{name}` | 無法將伺服器遷移到 `{name}` |
 | Couldn't remove `{name}`. | 無法移除 `{name}`。 |
-| Currently using `{name}`. | 目前使用 `{name}`。 |
 | Default shortcut for {label} | 「{label}」的預設快速鍵 |
 | Default shortcuts for {label} | 「{label}」的預設快速鍵 |
 | Deleted the old server copy on `{name}` | 已刪除 `{name}` 上的舊伺服器副本 |
@@ -525,7 +523,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Enter an absolute path on `{name}` to the project folder. | 輸入 `{name}` 上專案資料夾的絕對路徑。 |
 | Every machine and app is switching over to `{name}`. The move can't be cancelled now. | 所有機器和應用程式正在切換到 `{name}`。現在已無法取消遷移。 |
 | Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | `{name2}` 上「`{name}`」中的每個對話都可以讀寫此資料夾。請選擇專案工作副本之外的資料夾。 |
-| Failed on `{name}`. | 於 `{name}` 失敗。 |
 | Failed to update `{name}`. | 無法更新 `{name}`。 |
 | Files named `{name}` | 名為 `{name}` 的檔案 |
 | Filter plugins by category: {label} | 依類別篩選外掛：{label} |
@@ -535,7 +532,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | 如果 `{name}` 上沒有執行伺服器，請放棄遷移，將伺服器保留在這裡。如果此伺服器停止，請在這台電腦上執行 bb server unlock。 |
 | Import `{n}` cookie<br>Import `{n}` cookies | 匯入 `{n}` 個 Cookie |
 | Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | 已從 `{name}` 匯入 `{n}` 個 Cookie |
-| Importing from `{name}`… | 正在從 `{name}` 匯入… |
 | Install this `{name}` plugin from its listed npm package. | 從 `{name}` 上架的 npm 套件安裝此外掛。 |
 | Install this `{name}` plugin from its listed source repository. | 從 `{name}` 上架的原始碼存放庫安裝此外掛。 |
 | Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | 已安裝在 `{name}`，但其資料夾不在你的 PATH 中。請將該資料夾加入 PATH，以便在 bb 之外使用 bb。 |
@@ -554,9 +550,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | No cookies were imported from `{name}` | 未從 `{name}` 匯入任何 Cookie |
 | No old server copy was left on `{name}` | `{name}` 上沒有留下舊伺服器副本 |
 | Nothing to update across `{n}` plugins. | 全部 `{n}` 個外掛都無需更新。 |
-| Opening the server at `{name}`… | 正在開啟 `{name}` 上的伺服器… |
 | Plugin for {label} | 「{label}」的外掛 |
-| Reconnecting to `{name}`… | 正在重新連線到 `{name}`… |
 | Remove "`{name}`" and all of its threads? This cannot be undone. | 要移除「`{name}`」及其所有對話嗎？此操作無法復原。 |
 | Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | 要從 bb 中移除「`{name}`」並刪除其設定、機密、儲存的檔案和排程嗎？其原始檔案會保留在磁碟上。若要將它移到另一個目錄，請改為安裝新路徑，這樣可以保留其設定。 |
 | Remove "`{name}`" from this project? This cannot be undone. | 要從此專案中移除「`{name}`」嗎？此操作無法復原。 |
@@ -572,7 +566,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | 在 `{name}` 上執行此指令，使其重新上線。機器的專案、環境和歷史記錄會保留。 |
 | Screenshot `{n}` of `{n2}` | 螢幕截圖 `{n}`/`{n2}` |
 | Server moved to `{name}` | 伺服器已遷移到 `{name}` |
-| Starting the server on `{name}`… | 正在 `{name}` 上啟動伺服器… |
 | The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | 這台電腦上的 bb 機器在 `{name}` 新增了一個可以執行舊版 bb 的 bb。安裝會將其取代為這個。 |
 | The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | 外掛市集現在列出 `{name}`。它可能包含不相容的變更，因此在你審閱之前 bb 不會安裝它。 |
 | The marketplace now lists `{name}`. Review it to change the range and update. | 外掛市集現在列出 `{name}`。審閱後即可變更範圍並更新。 |
@@ -590,7 +583,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Updating bb on `{name}` | 正在更新 `{name}` 上的 bb |
 | Updating `{n}` of `{n2}` | 正在更新第 `{n}` 個，共 `{n2}` 個 |
 | Value for variable `{n}` | 變數 `{n}` 的值 |
-| Value for `{name}` | `{name}` 的值 |
 | Variable name `{n}` | 變數名稱 `{n}` |
 | View `{name}` update log | 檢視 `{name}` 的更新記錄 |
 | You, from `{name}` | 你，來自 `{name}` |
@@ -598,11 +590,9 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | bb `{name}` has no changelog in the app. | bb `{name}` 在應用程式內沒有更新記錄。 |
 | {label} Nothing is ready, so bb falls back. | {label} 沒有可用的服務，因此 bb 使用備用方案。 |
 | {label} Test failed: {message} | {label} 測試失敗：{message} |
-| {label} Test: “{message}” from `{name}` in `{n}` ms. | {label} 測試：來自 `{name}` 的「{message}」，耗時 `{n}` ms。 |
 | {label} The `{name}` plugin is not loaded. | {label} 未載入 `{name}` 外掛。 |
 | {label} Using `{name}`. | {label} 正在使用 `{name}`。 |
 | {label} Using `{name}`. Test failed: {message} | {label} 正在使用 `{name}`。測試失敗：{message} |
-| {label} Using `{name}`. Test: “{message}” from `{name2}` in `{n}` ms. | {label} 正在使用 `{name}`。測試：來自 `{name2}` 的「{message}」，耗時 `{n}` ms。 |
 | {message}. The last catalog bb validated is still in use. | {message}。仍在使用 bb 上次驗證的目錄。 |
 | `{n}` minutes | `{n}` 分鐘 |
 | `{n}` new commit on main<br>`{n}` new commits on main | main 上有 `{n}` 個新提交 |
@@ -618,7 +608,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{name}` (listed by the marketplace) | `{name}`（外掛市集所列） |
 | `{name}` (tags `{name2}`vX.Y.Z) | `{name}`（標籤 `{name2}`vX.Y.Z） |
 | `{name}` authorization code | `{name}` 授權碼 |
-| `{name}` code blocks | `{name}` 程式碼區塊 |
 | `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` 未確認已接手，因此此伺服器保持執行但為唯讀。bb 會繼續檢查，並在 `{name}` 回應後立即完成遷移。 |
 | `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` 可用，但不在此外掛遵循的版本範圍 `{name2}` 內。 |
 | `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` 正在切換到新伺服器。準備就緒後，此頁面會立即開啟它。 |
@@ -633,6 +622,14 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{name}`'s avatar | `{name}` 的大頭貼 |
 | `{name}`, automatically | `{name}`，自動 |
 | · subdirectory `{name}` | · 子目錄 `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} 測試：來自 `{name2}` 的「`{name}`」，耗時 `{n}` ms。 |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} 正在使用 `{name}`。測試：來自 `{name3}` 的「`{name2}`」，耗時 `{n}` ms。 |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} 沒有可用的服務，因此 bb 使用備用方案。測試失敗：{message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} 未載入 `{name}` 外掛。測試失敗：{message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 伺服器已從 `{name}` 遷移到 `{name2}`。舊的伺服器資料仍在 `{name}` 上，並已鎖定，以免 bb 用它啟動伺服器。可以保留它作為備份，或在新伺服器正常運作後刪除它。要刪除它，`{name}` 必須在線上。 |
+| Plugin for `{name}` code blocks | `{name}` 程式碼區塊的外掛 |
+| .`{name}` files | .`{name}` 檔案 |
+| Plugin for .`{name}` files | .`{name}` 檔案的外掛 |
 
 ## Hints with the name their place shows
 

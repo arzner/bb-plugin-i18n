@@ -886,11 +886,9 @@
 | Setting up workspace... | ワークスペースをセットアップしています… |  | `src/bb-0.51-05.json` |
 | Setting up... | セットアップしています… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
-| Settings are unavailable while the plugin is degraded. | プラグインの機能が低下している間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | プラグインでエラーが発生している間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | プラグインに互換性がない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | プラグインが見つからない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | プラグインの構成が必要な間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | プラグインの起動中は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 設定の検索結果 | SettingsSidebar (aria-label) | `src/bb-0.51-05.json` |
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -1006,5 +1004,7 @@
 | Sign in to Claude | Claude にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign in to Codex | Codex にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | サインインして、この bb を getbb.app のアカウントに関連付けます。リモートアクセスや、タイトルとコミットメッセージの生成などのホスト型サービスで使われます。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| Sign in to Tailscale | Tailscale にサインイン | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Sign in to Tailscale on the machine running this bb server. | この bb サーバーを実行しているマシンで Tailscale にサインインしてください。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

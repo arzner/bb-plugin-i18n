@@ -819,11 +819,9 @@
 | Setting up workspace... | Налаштування робочого простору... |  | `src/bb-0.51-06.json` |
 | Setting up... | Налаштування... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Налаштування | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings are unavailable while the plugin is degraded. | Налаштування недоступні, поки плагін працює з обмеженнями. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Налаштування недоступні, поки в плагіні помилка. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Налаштування недоступні, поки плагін несумісний. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Налаштування недоступні, поки плагін відсутній. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | Налаштування недоступні, поки плагін потребує налаштування. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Налаштування недоступні, поки плагін запускається. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Результати пошуку в налаштуваннях | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | Налаштування… | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -1007,5 +1005,7 @@
 | Source code, issues, and releases for the bb project. | Вихідний код, задачі й випуски проєкту bb. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | Вихідні файли в перегляді файлів і поданнях плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Source not found. Check the marketplace listing. | Джерело не знайдено. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | Джерело недоступне. Спробуй ще раз. | ToolsView (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

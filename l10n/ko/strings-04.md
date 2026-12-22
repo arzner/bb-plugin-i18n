@@ -822,11 +822,9 @@
 | Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
 | Setting up... | 설정하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 설정 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings are unavailable while the plugin is degraded. | 플러그인 기능이 저하된 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | 플러그인에 오류가 있는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | 플러그인이 호환되지 않는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | 플러그인이 없는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is needs-configuration. | 플러그인 구성이 필요한 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | 플러그인이 시작되는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings search results | 설정 검색 결과 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | 설정… | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -1006,5 +1004,7 @@
 | Source | 소스 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
 | Source access denied. Check repository permissions. | 소스 액세스가 거부되었습니다. 리포지토리 권한을 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | 소스 작업 사본 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | 소스 작업 사본을 확인할 수 없습니다 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | 소스 작업 사본 경로 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -2909,8 +2909,10 @@ section.
   first-run guide (#273) keep a few labels English that wrap a free value
   in common words: "Update <provider> to <version>", "Retry <provider> on
   <machine>", "Checking <browser>…", "Import from <browser>", "Set up on
-  <machine>", "Sending data to <machine>", "View all <shelf>", "Currently
-  <version>", "<machine> suspended" and the like (#375). A plain template
+  <machine>", "Sending data to <machine>", "Starting the server on
+  <machine>…", "View all <shelf>", "Value for <NAME>", "Currently
+  <version>", "<languages> code blocks", "<machine> suspended" and the
+  like (#375). A plain template
   would read a person's or an agent's sentence of the same shape where bb
   shows one unprotected ("Update the README to mention pnpm"); they wait
   for a reading bound to their place. Where bb joins sentences of its own
@@ -2919,10 +2921,7 @@ section.
   services' description with a service's own status message, a plugin's
   failed update or range offer with the server's reason ("Requires bb
   0.53. 1.2.0 remains installed."), a renderer's description that follows
-  the plugin's id with the plugin's own words. The note on an old server
-  copy whose machine is offline is longer than the 240 characters a
-  template reads and stays English; with the machine online the note is
-  translated. Several categories picked in the plugin catalog's filter are
+  the plugin's id with the plugin's own words. Several categories picked in the plugin catalog's filter are
   joined with ", " and stay as written in its hint ("Category: Design,
   Productivity").
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)

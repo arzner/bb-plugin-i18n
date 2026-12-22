@@ -413,7 +413,7 @@ describe.each(REGISTRY)("machine names without a marker in %s (#176)", (locale) 
     names.forEach((machine, index) => {
       expect(byId(`m${index}-input`).getAttribute("aria-label"), machine).toBe(template("{name} thread limit", machine));
     });
-    // One page per such template, read at once: it grows with the dictionary (78 a language since #273's part 2).
+    // One page per such template, read at once: it grows with the dictionary (77 a language since #273, part 2).
   }, 30_000);
 
   it('translates bb\'s "Loading…" and "No machines" in the terminal\'s slot, and keeps a machine named so elsewhere', () => {

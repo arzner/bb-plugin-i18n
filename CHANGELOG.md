@@ -23,21 +23,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   label in a `{label}` slot is translated (a category, a command's name,
   the AI services' hint, the remove dialog's consequence).
 - Exact entries for the values bb puts in a slot: a plugin's status while
-  its settings are unavailable, the AI services' test buttons, a plugin's
+  its settings are unavailable (starting, error, incompatible, missing), the AI services' test buttons, a plugin's
   failed switch, "Project name cannot be empty.", "ASAP", and the
   fallbacks bb writes where a machine's name is missing ("Can't reach this
   computer. …", "Retrying the update on the requested machine", the
   project folder dialog's descriptions without a machine, the first-run
   guide's server line without a name).
-- templates-excluded.json: 199 tier 1 shapes leave "Not looked at yet"
-  (122 covered now, 77 in groups with their reason: an exact entry or a
+- templates-excluded.json: 201 tier 1 shapes leave "Not looked at yet"
+  (113 covered now, 88 in groups with their reason: an exact entry or a
   helper's value per template, errors of bb's schemas and of its SDK's
   thread wait, errors no screen shows, text written into the composer,
-  labels longer than 240 characters). Labels that wrap a free value in a
-  few common words ("Update <provider> to <version>", "Checking
-  <browser>…", "Set up on <machine>", "View all <shelf>") stay English in
+  settings descriptions longer than 240 characters). Labels that wrap a
+  free value in a few common words ("Update <provider> to <version>",
+  "Checking <browser>…", "Starting the server on <machine>…", "Value for
+  <NAME>", "View all <shelf>") stay English in
   a group of their own until they are read in their places (#375). The
-  other 83 shapes of tier 1 (the composer, the sidebar and bb's toasts,
+  other 81 shapes of tier 1 (the composer, the sidebar and bb's toasts,
   the plugin forms of plugin-frontend, the browser's tab deck) are the
   next part.
 - Glossaries (cookies, the old server copy, version range, rolled back,

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6163 |
+| translated | 6161 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 545 |
+| templates | 542 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -72,9 +72,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Collapse Personal section | Failed to send queued message |
 | [3](strings-03.md) | Failed to send queued message. | Modal image ID |
 | [4](strings-04.md) | Modal Sandbox \[Experimental\] | Questions |
-| [5](strings-05.md) | Queue | Snapshotting the filesystem… |
-| [6](strings-06.md) | Some changes could not be saved. Your ed… | web search |
-| [7](strings-07.md) | Weekly | 🧠 Extended |
+| [5](strings-05.md) | Queue | Some plugins did not start |
+| [6](strings-06.md) | Some terminal output was unavailable aft… | Weekly limit |
+| [7](strings-07.md) | Weekly usage | 🧠 Extended |
 
 ## Templates
 
@@ -484,7 +484,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}`+ results | `{n}`+ 个结果 |
 | A compatible update to `{name}` is still available. Retry when you’re ready. | 到 `{name}` 的兼容更新仍然可用。准备好后再重试。 |
 | Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | 仅当 `{name}` 上没有运行服务器时才放弃迁移。如果迁移已在那里完成，将有两个服务器使用同一份数据运行。 |
-| Actions for `{name}` | `{name}` 的操作 |
 | Actions for `{n}` threads | `{n}` 个对话的操作 |
 | All `{n}` machines are offline. | 全部 `{n}` 台机器都已离线。 |
 | Allow Full Disk Access for `{name}` | 允许 `{name}` 使用完全磁盘访问权限 |
@@ -515,7 +514,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Couldn't delete the old server copy on `{name}`. | 无法删除 `{name}` 上的旧服务器副本。 |
 | Couldn't move the server to `{name}` | 无法将服务器迁移到 `{name}` |
 | Couldn't remove `{name}`. | 无法移除 `{name}`。 |
-| Currently using `{name}`. | 当前使用 `{name}`。 |
 | Default shortcut for {label} | “{label}”的默认快捷键 |
 | Default shortcuts for {label} | “{label}”的默认快捷键 |
 | Deleted the old server copy on `{name}` | 已删除 `{name}` 上的旧服务器副本 |
@@ -527,7 +525,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Enter an absolute path on `{name}` to the project folder. | 输入 `{name}` 上项目文件夹的绝对路径。 |
 | Every machine and app is switching over to `{name}`. The move can't be cancelled now. | 所有机器和应用正在切换到 `{name}`。现在已无法取消迁移。 |
 | Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | `{name2}` 上“`{name}`”中的每个对话都可以读写此文件夹。请选择项目工作副本之外的文件夹。 |
-| Failed on `{name}`. | 于 `{name}` 失败。 |
 | Failed to update `{name}`. | 无法更新 `{name}`。 |
 | Files named `{name}` | 名为 `{name}` 的文件 |
 | Filter plugins by category: {label} | 按类别筛选插件：{label} |
@@ -537,7 +534,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | 如果 `{name}` 上没有运行服务器，请放弃迁移，将服务器保留在这里。如果此服务器停止，请在这台电脑上运行 bb server unlock。 |
 | Import `{n}` cookie<br>Import `{n}` cookies | 导入 `{n}` 个 Cookie |
 | Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | 已从 `{name}` 导入 `{n}` 个 Cookie |
-| Importing from `{name}`… | 正在从 `{name}` 导入… |
 | Install this `{name}` plugin from its listed npm package. | 从 `{name}` 上架的 npm 包安装此插件。 |
 | Install this `{name}` plugin from its listed source repository. | 从 `{name}` 上架的源代码仓库安装此插件。 |
 | Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | 已安装在 `{name}`，但其文件夹不在你的 PATH 中。请将该文件夹添加到 PATH，以便在 bb 之外使用 bb。 |
@@ -556,9 +552,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | No cookies were imported from `{name}` | 未从 `{name}` 导入任何 Cookie |
 | No old server copy was left on `{name}` | `{name}` 上没有留下旧服务器副本 |
 | Nothing to update across `{n}` plugins. | 全部 `{n}` 个插件都无需更新。 |
-| Opening the server at `{name}`… | 正在打开 `{name}` 上的服务器… |
 | Plugin for {label} | “{label}”的插件 |
-| Reconnecting to `{name}`… | 正在重新连接到 `{name}`… |
 | Remove "`{name}`" and all of its threads? This cannot be undone. | 要移除“`{name}`”及其所有对话吗？此操作无法撤销。 |
 | Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | 要从 bb 中移除“`{name}`”并删除其设置、机密、存储的文件和计划吗？其源文件会保留在磁盘上。若要将它移到另一个目录，请改为安装新路径，这样可以保留其设置。 |
 | Remove "`{name}`" from this project? This cannot be undone. | 要从此项目中移除“`{name}`”吗？此操作无法撤销。 |
@@ -574,7 +568,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | 在 `{name}` 上运行此命令，使其重新上线。机器的项目、环境和历史记录会保留。 |
 | Screenshot `{n}` of `{n2}` | 截图 `{n}`/`{n2}` |
 | Server moved to `{name}` | 服务器已迁移到 `{name}` |
-| Starting the server on `{name}`… | 正在 `{name}` 上启动服务器… |
 | The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | 这台电脑上的 bb 机器在 `{name}` 添加了一个可以运行旧版 bb 的 bb。安装会将其替换为这个。 |
 | The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | 插件市场现在列出 `{name}`。它可能包含不兼容的更改，因此在你审阅之前 bb 不会安装它。 |
 | The marketplace now lists `{name}`. Review it to change the range and update. | 插件市场现在列出 `{name}`。审阅后即可更改范围并更新。 |
@@ -592,7 +585,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Updating bb on `{name}` | 正在更新 `{name}` 上的 bb |
 | Updating `{n}` of `{n2}` | 正在更新第 `{n}` 个，共 `{n2}` 个 |
 | Value for variable `{n}` | 变量 `{n}` 的值 |
-| Value for `{name}` | `{name}` 的值 |
 | Variable name `{n}` | 变量名 `{n}` |
 | View `{name}` update log | 查看 `{name}` 的更新日志 |
 | You, from `{name}` | 你，来自 `{name}` |
@@ -600,11 +592,9 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | bb `{name}` has no changelog in the app. | bb `{name}` 在应用内没有更新日志。 |
 | {label} Nothing is ready, so bb falls back. | {label} 没有可用的服务，因此 bb 使用后备方案。 |
 | {label} Test failed: {message} | {label} 测试失败：{message} |
-| {label} Test: “{message}” from `{name}` in `{n}` ms. | {label} 测试：来自 `{name}` 的“{message}”，用时 `{n}` ms。 |
 | {label} The `{name}` plugin is not loaded. | {label} 未加载 `{name}` 插件。 |
 | {label} Using `{name}`. | {label} 正在使用 `{name}`。 |
 | {label} Using `{name}`. Test failed: {message} | {label} 正在使用 `{name}`。测试失败：{message} |
-| {label} Using `{name}`. Test: “{message}” from `{name2}` in `{n}` ms. | {label} 正在使用 `{name}`。测试：来自 `{name2}` 的“{message}”，用时 `{n}` ms。 |
 | {message}. The last catalog bb validated is still in use. | {message}。仍在使用 bb 上次验证的目录。 |
 | `{n}` minutes | `{n}` 分钟 |
 | `{n}` new commit on main<br>`{n}` new commits on main | main 上有 `{n}` 个新提交 |
@@ -620,7 +610,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{name}` (listed by the marketplace) | `{name}`（插件市场所列） |
 | `{name}` (tags `{name2}`vX.Y.Z) | `{name}`（标签 `{name2}`vX.Y.Z） |
 | `{name}` authorization code | `{name}` 授权码 |
-| `{name}` code blocks | `{name}` 代码块 |
 | `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` 未确认已接管，因此此服务器保持运行但为只读。bb 会继续检查，并在 `{name}` 响应后立即完成迁移。 |
 | `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` 可用，但不在此插件遵循的版本范围 `{name2}` 内。 |
 | `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` 正在切换到新服务器。准备就绪后，此页面会立即打开它。 |
@@ -635,6 +624,14 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{name}`'s avatar | `{name}` 的头像 |
 | `{name}`, automatically | `{name}`，自动 |
 | · subdirectory `{name}` | · 子目录 `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} 测试：来自 `{name2}` 的“`{name}`”，用时 `{n}` ms。 |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} 正在使用 `{name}`。测试：来自 `{name3}` 的“`{name2}`”，用时 `{n}` ms。 |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} 没有可用的服务，因此 bb 使用后备方案。测试失败：{message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} 未加载 `{name}` 插件。测试失败：{message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 服务器已从 `{name}` 迁移到 `{name2}`。旧的服务器数据仍在 `{name}` 上，并已锁定，以免 bb 用它启动服务器。可以保留它作为备份，或在新服务器正常工作后删除它。要删除它，`{name}` 必须在线。 |
+| Plugin for `{name}` code blocks | `{name}` 代码块的插件 |
+| .`{name}` files | .`{name}` 文件 |
+| Plugin for .`{name}` files | .`{name}` 文件的插件 |
 
 ## Hints with the name their place shows
 
