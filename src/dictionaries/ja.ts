@@ -4993,6 +4993,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "{n}個のバックグラウンドエージェントを実行中" },
   { en: "Running {n} background command|Running {n} background commands", text: "{n}件のバックグラウンドコマンドを実行中" },
   { en: "Running {n} background activities", text: "{n}件のバックグラウンド処理を実行中" },
+  { en: "Running {n} background script: {name}|Running {n} background scripts: {name}", text: "{n}個のバックグラウンドスクリプトを実行中：{name}" },
+  { en: "Running {n} background agent: {name}|Running {n} background agents: {name}", text: "{n}個のバックグラウンドエージェントを実行中：{name}" },
+  { en: "Running {n} background command: {name}|Running {n} background commands: {name}", text: "{n}件のバックグラウンドコマンドを実行中：{name}" },
+  { en: "Running {n} background activities: {name}", text: "{n}件のバックグラウンド処理を実行中：{name}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "{n}件のスレッドに送信（Enter）" },
   { en: "Sign in to {name}", text: "{name} にサインイン" },
   { en: "Sign in as {name}.", text: "{name} としてサインインしてください。" },
@@ -5390,6 +5394,14 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Turn off {name}", text: "プラグイン「{name}」をオフにする", place: "plugin" },
   { en: "Added {name}", text: "マーケットプレイス「{name}」を追加しました", place: "marketplace" },
   { en: "Remove {name}?", text: "マーケットプレイス「{name}」を削除しますか？", place: "marketplace" },
+  { en: "Close {name}", text: "タブ「{name}」を閉じる", place: "panel-tab" },
+  { en: "Collapse {name}", text: "「{name}」を折りたたむ", place: "card" },
+  { en: "From {name}", text: "送信元：{name}", place: "queued-sender" },
+  { en: "{name} answer", text: "質問「{name}」への回答", place: "answer-field" },
+  { en: "Open in {name}", text: "{name} で開く", place: "menu-item" },
+  { en: "Open with {name}", text: "{name} で開く", place: "menu-item" },
+  { en: "Switch to {name}", text: "{name} に切り替え", place: "menu-item" },
+  { en: "{name} disconnected", text: "{name} が切断されました", place: "host-notice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

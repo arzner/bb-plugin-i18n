@@ -6207,6 +6207,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "正在运行 {n} 个后台智能体" },
   { en: "Running {n} background command|Running {n} background commands", text: "正在运行 {n} 条后台命令" },
   { en: "Running {n} background activities", text: "正在运行 {n} 项后台活动" },
+  { en: "Running {n} background script: {name}|Running {n} background scripts: {name}", text: "正在运行 {n} 个后台脚本：{name}" },
+  { en: "Running {n} background agent: {name}|Running {n} background agents: {name}", text: "正在运行 {n} 个后台智能体：{name}" },
+  { en: "Running {n} background command: {name}|Running {n} background commands: {name}", text: "正在运行 {n} 条后台命令：{name}" },
+  { en: "Running {n} background activities: {name}", text: "正在运行 {n} 项后台活动：{name}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "发送到 {n} 个对话（Enter）" },
   { en: "Sign in to {name}", text: "登录 {name}" },
   { en: "Sign in as {name}.", text: "以 {name} 身份登录。" },
@@ -6607,6 +6611,14 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Turn off {name}", text: "关闭插件“{name}”", place: "plugin" },
   { en: "Added {name}", text: "已添加插件市场“{name}”", place: "marketplace" },
   { en: "Remove {name}?", text: "要移除插件市场“{name}”吗？", place: "marketplace" },
+  { en: "Close {name}", text: "关闭“{name}”标签页", place: "panel-tab" },
+  { en: "Collapse {name}", text: "收起“{name}”", place: "card" },
+  { en: "From {name}", text: "来自 {name}", place: "queued-sender" },
+  { en: "{name} answer", text: "问题“{name}”的回答", place: "answer-field" },
+  { en: "Open in {name}", text: "在 {name} 中打开", place: "menu-item" },
+  { en: "Open with {name}", text: "用 {name} 打开", place: "menu-item" },
+  { en: "Switch to {name}", text: "切换到 {name}", place: "menu-item" },
+  { en: "{name} disconnected", text: "{name} 已断开连接", place: "host-notice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

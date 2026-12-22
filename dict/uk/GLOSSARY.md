@@ -959,3 +959,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | queued message &lt;n&gt; | «повідомлення 2 у черзі», «Видалити повідомлення 2 з черги» |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Надішлеться сьогодні о 17:30», «… завтра о …» |
 | Split left, right, top, bottom (drop zones, next to "Move left": «Ліворуч») | «Розділити: ліворуч», «… праворуч», «… зверху», «… знизу» |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | «Закрити вкладку «README.md»», «Згорнути «План»» |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «Відправник: Fix the login», «Відповідь на запитання «Database»» |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | «Машину «studio-mac» від’єднано» |

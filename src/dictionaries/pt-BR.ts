@@ -4885,6 +4885,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "Executando {n} agente em segundo plano|Executando {n} agentes em segundo plano" },
   { en: "Running {n} background command|Running {n} background commands", text: "Executando {n} comando em segundo plano|Executando {n} comandos em segundo plano" },
   { en: "Running {n} background activities", text: "Executando {n} atividades em segundo plano" },
+  { en: "Running {n} background script: {name}|Running {n} background scripts: {name}", text: "Executando {n} script em segundo plano: {name}|Executando {n} scripts em segundo plano: {name}" },
+  { en: "Running {n} background agent: {name}|Running {n} background agents: {name}", text: "Executando {n} agente em segundo plano: {name}|Executando {n} agentes em segundo plano: {name}" },
+  { en: "Running {n} background command: {name}|Running {n} background commands: {name}", text: "Executando {n} comando em segundo plano: {name}|Executando {n} comandos em segundo plano: {name}" },
+  { en: "Running {n} background activities: {name}", text: "Executando {n} atividades em segundo plano: {name}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "Enviar para {n} conversa (Enter)|Enviar para {n} conversas (Enter)" },
   { en: "Sign in to {name}", text: "Entrar em {name}" },
   { en: "Sign in as {name}.", text: "Entre como {name}." },
@@ -5280,6 +5284,14 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Turn off {name}", text: "Desativar o plugin “{name}”", place: "plugin" },
   { en: "Added {name}", text: "Marketplace “{name}” adicionado", place: "marketplace" },
   { en: "Remove {name}?", text: "Remover o marketplace “{name}”?", place: "marketplace" },
+  { en: "Close {name}", text: "Fechar a aba “{name}”", place: "panel-tab" },
+  { en: "Collapse {name}", text: "Recolher “{name}”", place: "card" },
+  { en: "From {name}", text: "De {name}", place: "queued-sender" },
+  { en: "{name} answer", text: "Resposta à pergunta “{name}”", place: "answer-field" },
+  { en: "Open in {name}", text: "Abrir em {name}", place: "menu-item" },
+  { en: "Open with {name}", text: "Abrir com {name}", place: "menu-item" },
+  { en: "Switch to {name}", text: "Mudar para {name}", place: "menu-item" },
+  { en: "{name} disconnected", text: "{name} desconectado", place: "host-notice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

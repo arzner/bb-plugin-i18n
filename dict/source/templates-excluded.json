@@ -90,7 +90,7 @@
     ]
   },
   {
-    "why": "Translated by templates that spell out the value of one of bb's helpers in a slot, so a template's words stand where bb's shape has a slot and the shape check cannot see it (#273): a work summary's counts (thread-detail `Qu`: \"Updated plan {n} time|…\"), the background activities (`nZ`, `tZ`, `iZ`: \"Running {n} background agent|…\", \"Background agent: {name} · Model {name2}\", \"Stop background script: {name}\"), a count of threads (`KR`, `Xt`: \"Delete {n} threads?\", \"Collapse {n} child thread|…\"), an image's row (\"Generated image: {name}\", \"Viewed image: {name}\"), a long output's count of characters (`tH`: \"Preview of {n} character|… The full output loads when this finishes.\"), a file preview's cut-off table (FilePreview `Te`: \"Showing the first {n} rows and {n2} columns.\"), the to-do card (`jX`: \"To-do list: {n} of {n2} item complete|…\"), the send button's hint with the other key (`st`: \"Steer when ready (Enter), {name} to queue\"), the toast after a send time changes (QueuedMessagesList `Je`: \"Sending today at {name}\", \"Sending tomorrow at {name}\", \"Sending {name} at {name2}\") and the thread search palette's filter and sort (ThreadSearchPaletteMode: \"Filter and sort: {label}, {label2}, descending\", \"{label}, descending. Sort ascending\").",
+    "why": "Translated by templates that spell out the value of one of bb's helpers in a slot, so a template's words stand where bb's shape has a slot and the shape check cannot see it (#273): a work summary's counts (thread-detail `Qu`: \"Updated plan {n} time|…\"), the background activities (`nZ`, `tZ`, `iZ`: \"Running {n} background agent|…\", \"Background agent: {name} · Model {name2}\", \"Stop background script: {name}\"), a count of threads (`KR`, `Xt`: \"Delete {n} threads?\", \"Collapse {n} child thread|…\"), an image's row (\"Generated image: {name}\", \"Viewed image: {name}\"), a long output's count of characters (`tH`: \"Preview of {n} character|… The full output loads when this finishes.\"), a file preview's cut-off table (FilePreview `Te`: \"Showing the first {n} rows and {n2} columns.\"), the to-do card (`jX`: \"To-do list: {n} of {n2} item complete|…\"), the send button's hint with the other key (`st`: \"Steer when ready (Enter), {name} to queue\"), the toast after a send time changes (QueuedMessagesList `Je`: \"Sending today at {name}\", \"Sending tomorrow at {name}\", \"Sending {name} at {name2}\"), the thread search palette's filter and sort (ThreadSearchPaletteMode: \"Filter and sort: {label}, {label2}, descending\", \"{label}, descending. Sort ascending\") and a time on the next day (plugin-frontend `a_`, \"Tomorrow <time>\", which bb writes only inside a sentence of its own: \"Scheduled for Tomorrow {name}\"; a retry's \"Retry failed turn from …\" is never tomorrow, and the queue's status line after \"resuming at\" is one sentence of bb's).",
     "shapes": [
       "Collapse {} {}",
       "Delete {}",
@@ -109,6 +109,7 @@
       "Steer when ready (Enter){}",
       "Stop {}: {}",
       "To-do list: {}",
+      "Tomorrow {}",
       "Updated plan {}",
       "{} columns",
       "{} image: {}",
@@ -326,18 +327,9 @@
     ]
   },
   {
-    "why": "Labels around one free value next to one common word (#273): a panel tab's close button \"Close <tab>\", a provider's tool while it runs \"Running <tool>\", a queued message's sender \"From <sender>\", \"Open in <app>\", \"Open with <viewer>\", the command palette's \"Switch to <server>\", a plugin's card \"Collapse <title>\" (bb's own cards have exact entries), \"Tomorrow <time>\", the question card's \"<short label> answer\" (bb's own \"Question {n} answer\" has a template) and \"<machine> disconnected\". A plain template would also read a person's or an agent's own words where bb shows them unprotected (a queued message's `title`, the queue while it loads, a background task's description) and developer plugins' labels; they wait for those places to be protected (#353).",
+    "why": "A provider's tool while it runs, \"Running <tool>\" (#353): a plain template would also read an agent's own words in the timeline's rows of one piece and in the ongoing indicator, where bb shows the heading of a Codex agent's reasoning (\"Running tests\") with the same markup as its own labels; it waits for those rows to be told apart (#358).",
     "shapes": [
-      "Close {}",
-      "Collapse {}",
-      "From {}",
-      "Open in {}",
-      "Open with {}",
-      "Running {}",
-      "Switch to {}",
-      "Tomorrow {}",
-      "{} answer",
-      "{} disconnected"
+      "Running {}"
     ]
   },
   {

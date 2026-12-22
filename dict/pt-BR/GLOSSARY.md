@@ -1037,3 +1037,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | queued message &lt;n&gt; | «a mensagem 2 da fila»: «Excluir a mensagem 2 da fila» |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Será enviada hoje às 17:30», «… em Dec 5 às …» |
 | Split left, right, top, bottom (drop zones, next to "Move left": «Mover para a esquerda») | «Dividir à esquerda», «… à direita», «Dividir acima», «Dividir abaixo» |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | «Fechar a aba “README.md”», «Recolher “Plano”» |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «De Fix the login», «Resposta à pergunta “Database”» |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | «studio-mac desconectado», as bb's own «Host desconectado» |

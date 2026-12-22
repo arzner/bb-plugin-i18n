@@ -71,6 +71,10 @@
   { "en": "Running {n} background agent|Running {n} background agents", "ja": "{n}個のバックグラウンドエージェントを実行中" },
   { "en": "Running {n} background command|Running {n} background commands", "ja": "{n}件のバックグラウンドコマンドを実行中" },
   { "en": "Running {n} background activities", "ja": "{n}件のバックグラウンド処理を実行中" },
+  { "en": "Running {n} background script: {name}|Running {n} background scripts: {name}", "ja": "{n}個のバックグラウンドスクリプトを実行中：{name}" },
+  { "en": "Running {n} background agent: {name}|Running {n} background agents: {name}", "ja": "{n}個のバックグラウンドエージェントを実行中：{name}" },
+  { "en": "Running {n} background command: {name}|Running {n} background commands: {name}", "ja": "{n}件のバックグラウンドコマンドを実行中：{name}" },
+  { "en": "Running {n} background activities: {name}", "ja": "{n}件のバックグラウンド処理を実行中：{name}" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "ja": "{n}件のスレッドに送信（Enter）" },
   { "en": "Sign in to {name}", "ja": "{name} にサインイン" },
   { "en": "Sign in as {name}.", "ja": "{name} としてサインインしてください。" },
@@ -475,5 +479,13 @@
   { "en": "{name} tab actions", "ja": "タブ「{name}」の操作" },
   { "en": "Thread details: {name}", "ja": "スレッドの詳細：{name}" },
   { "en": "Thread: {name}", "ja": "スレッド：{name}" },
-  { "en": "{n}+ results", "ja": "{n}件以上の結果" }
+  { "en": "{n}+ results", "ja": "{n}件以上の結果" },
+  { "en": "Close {name}", "ja": "タブ「{name}」を閉じる", "place": "panel-tab" },
+  { "en": "Collapse {name}", "ja": "「{name}」を折りたたむ", "place": "card" },
+  { "en": "From {name}", "ja": "送信元：{name}", "place": "queued-sender" },
+  { "en": "{name} answer", "ja": "質問「{name}」への回答", "place": "answer-field" },
+  { "en": "Open in {name}", "ja": "{name} で開く", "place": "menu-item" },
+  { "en": "Open with {name}", "ja": "{name} で開く", "place": "menu-item" },
+  { "en": "Switch to {name}", "ja": "{name} に切り替え", "place": "menu-item" },
+  { "en": "{name} disconnected", "ja": "{name} が切断されました", "place": "host-notice" }
 ]
