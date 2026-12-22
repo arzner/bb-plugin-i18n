@@ -274,11 +274,11 @@
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | bb を開くアドレスで、サインイン後にここへ戻ります（例：https://you.getbb.app）。デフォルトは bb の公開アドレス、またはこのマシンです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The agent cancelled context compaction | エージェントがコンテキストの圧縮をキャンセルしました |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | エージェントが続行を拒否しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
-| The agent ended the turn without replying | エージェントが応答せずにターンを終了しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | 応答なしでターンが終了しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | エージェントはこのメッセージを受け取っていません。 | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reported that context compaction failed | エージェントからコンテキストの圧縮に失敗したと報告がありました |  | `src/bb-0.52-notices.json` |
-| The agent stopped at its output limit | エージェントが出力の上限で停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
-| The agent stopped at its request limit | エージェントがリクエストの上限で停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | 出力上限に達し停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | リクエスト上限に達し停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | エージェントはこのターンを終える前に停止しました。 | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent stopped the turn | エージェントがターンを停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The app name must not be blank. | アプリ名を空にすることはできません。 | plugin environment-modal-sandbox (message) | `src/bb-0.51-10.json` |

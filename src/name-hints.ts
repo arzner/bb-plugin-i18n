@@ -670,6 +670,62 @@ export function readingsIn(en: string, hint: string): readonly (readonly string[
 }
 
 /**
+ * Codex's progress of a reconnect as bb shows it as an error row's title
+ * (#380, thread-view `reconnectProgressPattern`, spaces and all), and the
+ * `notice-row` entry that reads it, its two counts as the names.
+ */
+const RECONNECT_PROGRESS = /^Reconnecting\.\.\.\s+(\d+)\/(\d+)$/u;
+export const RECONNECT_ENTRY = "Reconnecting... {name}/{name2}";
+
+/** A message as the entries of `notice-row` read it (`readNotice`). */
+export interface NoticeReading {
+  /** The entry's English. */
+  readonly en: string;
+  /** The message as the entry spells it, the names in their places (a reconnect's spaces as one). */
+  readonly hint: string;
+  /** The provider's values in the entry's slots, as the message holds them. */
+  readonly names: readonly string[];
+}
+
+/**
+ * How the entries of `notice-row` (`entries`, a language's, any place
+ * left out) read `message`, a warning's or an error's message in the
+ * timeline (#380), its names read from the message itself (`TEXT_NAMES`):
+ * Codex's reconnect progress by bb's own pattern, its counts digits only;
+ * any other by the entry whose words split the message one way
+ * (`readingsIn`), and of several the one with the most words of its own
+ * ("Prompt blocked by a UserPromptSubmit hook: {name}" before "{name} was
+ * denied automatically" in "Prompt blocked by a UserPromptSubmit hook:
+ * Bash was denied automatically": the hook's reason is the provider's).
+ * `null` where none reads it, or two read it with as many words.
+ */
+export function readNotice(entries: readonly NameHintEntry[], message: string): NoticeReading | null {
+  const progress = RECONNECT_PROGRESS.exec(message);
+  if (progress !== null) {
+    const names = [progress[1]!, progress[2]!];
+    return entries.some((entry) => entry.place === "notice-row" && entry.en === RECONNECT_ENTRY)
+      ? { en: RECONNECT_ENTRY, hint: `Reconnecting... ${names[0]}/${names[1]}`, names }
+      : null;
+  }
+  let best: NoticeReading | null = null;
+  let bestWords = -1;
+  let tied = false;
+  for (const entry of entries) {
+    if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY) continue;
+    const readings = readingsIn(entry.en, message);
+    if (readings.length !== 1) continue;
+    const words = entry.en.replace(PLACEHOLDER, "").length;
+    if (words < bestWords) continue;
+    tied = words === bestWords;
+    if (!tied) {
+      best = { en: entry.en, hint: message, names: readings[0]! };
+      bestWords = words;
+    }
+  }
+  return tied ? null : best;
+}
+
+/**
  * The names `hint` holds in the slots of `en`, an entry's English, as one
  * reading of it: each slot takes as much as it can, the last the least.
  * For tools that explain a translation without the page (`bb i18n

@@ -585,7 +585,7 @@ in its place, never for another label of the same shape.
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` が切断されました |
 | Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行中 |
 | Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行しました |
-| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | モデルのフォールバック：`{name}` → `{name2}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | フォールバック：`{name}` → `{name2}` |
 | Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 再接続しています… `{name}`/`{name2}` |
 | `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` は自動的に拒否されました |
 | MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP サーバー「`{name}`」に再度サインインする必要があります |

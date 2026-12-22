@@ -521,7 +521,7 @@
 | bb account login | Anmeldung beim bb-Konto | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | BB actions | BB-Aktionen |  | `src/bb-0.50-06.json` |
 | bb advisor | *same as English* |  | `src/bb-0.50-06.json` |
-| bb answered the agent without you | bb hat dem Agenten ohne dich geantwortet |  | `src/bb-0.52-notices.json` |
+| bb answered the agent without you | bb antwortete dem Agenten ohne dich |  | `src/bb-0.52-notices.json` |
 | bb app update | bb-App-Update | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB fragt nach, bevor Links wie linear:// in einer anderen App geöffnet werden. Freigaben bleiben auf diesem Gerät und werden nicht synchronisiert. | SettingsView (description) | `src/bb-0.50-19.json` |
 | bb can control, customize, and automate itself, laying the groundwork for your own software factory. | bb kann sich selbst steuern, anpassen und automatisieren und legt damit den Grundstein für deine eigene Softwarefabrik. |  | `src/bb-0.50-06.json` |

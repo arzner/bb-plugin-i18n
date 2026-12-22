@@ -21,7 +21,7 @@ import {
   githubListTimeFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
-import { ADJACENT_NAMES, describePlace, namesIn, readingsIn, type NamePlace } from "./name-hints.js";
+import { ADJACENT_NAMES, describePlace, namesIn, readingsIn, readNotice, type NamePlace } from "./name-hints.js";
 import { LABEL_SEPARATOR } from "./patterns.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
@@ -243,7 +243,9 @@ export function explain(
     const pieces = value.split(LABEL_SEPARATOR).map((piece) => resolveValue(dictionary, piece, templates).output);
     return pieces.every((piece) => piece !== null && piece !== undefined) ? pieces.join(LABEL_SEPARATOR) : null;
   };
-  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label, known);
+  // A warning's or an error's message reads by its exact entry first (#380).
+  const exact = resolveValue(dictionary, text, null).via !== undefined;
+  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label, known, exact);
   const usagePanel = usagePanelOf(locale, text, overrides);
   const listTime = githubListTimeFor(locale, overrides)?.(text) ?? null;
   const githubListTime = listTime === null ? {} : { githubListTime: { translation: listTime, file: `dict/${locale}/patterns.json` } };
@@ -349,7 +351,10 @@ function contextEntriesOf(
  * around it), so the same text with the same name is translated here as
  * there; `shownPlugin` gives a plugin's name as its page shows it,
  * `label` bb's label in the language's words, `known` the same where bb's
- * strings give every piece of it (else `null`).
+ * strings give every piece of it (else `null`). A warning's or an error's
+ * message (`notice-row`, #380) is read as the timeline reads it
+ * (`readNotice`): one reading of the entry with the most words of its own,
+ * and none where an exact entry (`exact`) reads the message whole.
  */
 function nameHintsOf(
   locale: DictionaryLocale,
@@ -357,11 +362,25 @@ function nameHintsOf(
   shownPlugin: (name: string) => string,
   label: (value: string) => string,
   known: (value: string) => string | null,
+  exact: boolean,
 ): NameHintExplanation[] {
   const rules = nameHintsFor(locale);
   if (rules === null) return [];
   const found: NameHintExplanation[] = [];
+  const notice = exact ? null : readNotice(rules.entries(), text);
+  const noticeTranslation = notice === null ? null : rules.translate("notice-row", notice.hint, notice.names);
+  if (notice !== null && noticeTranslation !== null) {
+    found.push({
+      translation: noticeTranslation,
+      place: "notice-row",
+      name: notice.names[0]!,
+      ...(notice.names.length > 1 ? { names: notice.names } : {}),
+      template: notice.en,
+      file: `dict/${locale}/patterns.json`,
+    });
+  }
   for (const entry of rules.entries()) {
+    if (entry.place === "notice-row") continue;
     const shownOf = (names: readonly string[]) =>
       entry.place === "plugin" ? names.map(shownPlugin) : entry.place === "sortable" ? names.map(label) : names;
     // Where bb's label follows a name, the label's words tell where the

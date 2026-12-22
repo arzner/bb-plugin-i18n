@@ -179,10 +179,11 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
   const templates = patternsFor(locale);
   const hints = nameHintsFor(locale)!;
 
-  function start(markup: string) {
+  function start(markup: string, user: Readonly<Record<string, string>> | null = null) {
     document.body.innerHTML = markup;
     translator = new Translator({
-      dictionary,
+      dictionary: user === null ? dictionary : { ...dictionary, ...user },
+      userEntries: user,
       templates,
       nameHints: hints,
       approvalLabels: approvalLabelsFor(locale),
@@ -407,6 +408,41 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       expect(titleOf("e")).toBe(`${message} (error)`);
     });
 
+    it("reads a hook's reason that holds another entry's words as the reason (the entry with the most words)", () => {
+      const message = "Prompt blocked by a UserPromptSubmit hook: Bash was denied automatically";
+      start(row("e", message, { rowId: ERROR, decorations: [[errorStatus("e"), "(error)"]] }));
+      expect(byId("e").textContent).toBe(notice(message, ["Bash was denied automatically"]));
+    });
+
+    it("reads a reconnect's progress with bb's spaces as bb's", () => {
+      start(row("e", "Reconnecting...  2/5", { rowId: ERROR }));
+      expect(byId("e").textContent).toBe(notice("Reconnecting... 2/5", ["2", "5"]));
+    });
+
+    it.each([
+      ["an error's", ERROR],
+      ["a work summary's", BUNDLE],
+    ])("translates a label of ours again that bb moves into %s row and back out", async (_, rowId) => {
+      const message = "Waiting for PostgreSQL to be ready";
+      start(
+        row("op", message, { rowId: "thr_1:op:operation:6" }) +
+          `<div id="notice" data-timeline-row-id="${rowId}"></div>` +
+          `<div id="back" data-timeline-row-id="thr_1:op:operation:7"></div>`,
+      );
+      const content = () => byId("op").closest("[data-timeline-row-id]")!.firstElementChild!;
+      expect(byId("op").textContent).toBe(templated(message));
+      expect(titleOf("op")).toBe(templated(message));
+      // bb renders the row anew in another row, keeping the nodes.
+      byId("notice").append(content());
+      await settle();
+      expect(byId("op").textContent).toBe(message);
+      expect(titleOf("op")).toBe(message);
+      byId("back").append(content());
+      await settle();
+      expect(byId("op").textContent).toBe(templated(message));
+      expect(titleOf("op")).toBe(templated(message));
+    });
+
     it("reads a row of another operation as before", () => {
       const message = "Waiting for PostgreSQL to be ready";
       start(row("op", message, { rowId: "thr_1:op:operation:5" }));
@@ -456,6 +492,24 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       const label = translateValue(dictionary, "Running command", null);
       expect(label).not.toBeNull();
       expect(byId("title").textContent).toBe(label);
+    });
+
+    it("reads the tool's label by an exact entry where one knows it, the user's own too", () => {
+      start(card(toolAsk(null, "mcp__notes"), "Running mcp__notes"), { "Running mcp__notes": "Mine" });
+      expect(byId("title").textContent).toBe("Mine");
+      expect(byId("title").getAttribute("title")).toBe("Mine");
+    });
+
+    it("reads the title again when bb names another tool in the same ask", async () => {
+      start(card(toolAsk(null, "mcp__notes"), "Running mcp__notes") + childPanel("Running mcp__notes", card(toolAsk(null, "mcp__notes"), undefined, true)));
+      const label = toolLabel("Running mcp__notes", "mcp__notes");
+      expect(byId("title").textContent).toBe(label);
+      expect(byId("prompt").textContent).toBe(label);
+      for (const headline of document.querySelectorAll('[data-testid="tool-use-ask"] span.font-mono')) headline.firstChild!.textContent = "mcp__other";
+      await settle();
+      expect(byId("title").textContent).toBe("Running mcp__notes");
+      expect(byId("title").getAttribute("title")).toBe("Running mcp__notes");
+      expect(byId("prompt").textContent).toBe("Running mcp__notes");
     });
 
     it("keeps the label English in a card of another kind", () => {

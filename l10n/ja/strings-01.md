@@ -417,7 +417,7 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb（組み込み） |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-09.json` |
-| bb answered the agent without you | bb がユーザーに代わってエージェントに回答しました |  | `src/bb-0.52-notices.json` |
+| bb answered the agent without you | bb が代わりに回答しました |  | `src/bb-0.52-notices.json` |
 | bb app update | bb アプリの更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | bb は linear:// のようなリンクを別のアプリで開く前に確認します。許可はこのデバイスに保存され、同期されません。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | bb checks the address when you add it. | bb は追加時にアドレスを確認します。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |

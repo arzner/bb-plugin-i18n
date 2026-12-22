@@ -49,11 +49,11 @@
  },
  {
   "en": "The agent stopped at its output limit",
-  "ja": "エージェントが出力の上限で停止しました"
+  "ja": "出力上限に達し停止しました"
  },
  {
   "en": "The agent stopped at its request limit",
-  "ja": "エージェントがリクエストの上限で停止しました"
+  "ja": "リクエスト上限に達し停止しました"
  },
  {
   "en": "The agent declined to continue",
@@ -65,11 +65,11 @@
  },
  {
   "en": "The agent ended the turn without replying",
-  "ja": "エージェントが応答せずにターンを終了しました"
+  "ja": "応答なしでターンが終了しました"
  },
  {
   "en": "bb answered the agent without you",
-  "ja": "bb がユーザーに代わってエージェントに回答しました"
+  "ja": "bb が代わりに回答しました"
  },
  {
   "en": "The agent reported that context compaction failed",

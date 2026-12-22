@@ -209,8 +209,8 @@
 | The agent ended the turn without replying | El agente terminó el turno sin responder | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | El agente nunca recibió este mensaje. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reported that context compaction failed | El agente informó que falló la compactación del contexto |  | `src/bb-0.52-notices.json` |
-| The agent stopped at its output limit | El agente se detuvo en su límite de salida | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
-| The agent stopped at its request limit | El agente se detuvo en su límite de solicitudes | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | El agente alcanzó su límite de salida | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | El agente alcanzó su límite de solicitudes | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | El agente se detuvo antes de terminar este turno. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent stopped the turn | El agente detuvo el turno | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The app name must not be blank. | El nombre de la app no puede estar en blanco. | plugin environment-modal-sandbox (message) | `src/bb-0.51-11.json` |

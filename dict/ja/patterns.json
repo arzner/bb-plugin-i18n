@@ -493,7 +493,7 @@
   { "en": "{name} disconnected", "ja": "{name} が切断されました", "place": "host-notice" },
   { "en": "Running {name}", "ja": "{name} を実行中", "place": "tool-row" },
   { "en": "Ran {name}", "ja": "{name} を実行しました", "place": "tool-row" },
-  { "en": "Model fallback: {name} → {name2}", "ja": "モデルのフォールバック：{name} → {name2}", "place": "notice-row" },
+  { "en": "Model fallback: {name} → {name2}", "ja": "フォールバック：{name} → {name2}", "place": "notice-row" },
   { "en": "Reconnecting... {name}/{name2}", "ja": "再接続しています… {name}/{name2}", "place": "notice-row" },
   { "en": "{name} was denied automatically", "ja": "{name} は自動的に拒否されました", "place": "notice-row" },
   { "en": "MCP server \"{name}\" needs you to sign in again", "ja": "MCP サーバー「{name}」に再度サインインする必要があります", "place": "notice-row" },

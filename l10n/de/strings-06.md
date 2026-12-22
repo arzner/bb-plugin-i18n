@@ -361,7 +361,7 @@
 | The agent asks through | Der Agent fragt über |  | `src/bb-0.50-14.json` |
 | The agent cancelled context compaction | Der Agent hat die Komprimierung des Kontexts abgebrochen |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | Der Agent hat das Weitermachen abgelehnt | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
-| The agent ended the turn without replying | Der Agent hat die Runde ohne Antwort beendet | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | Agent beendete die Runde ohne Antwort | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Der Agent hat diese Nachricht nie erhalten. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reported that context compaction failed | Der Agent meldet, dass die Komprimierung des Kontexts fehlgeschlagen ist |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | Der Agent hat am Ausgabelimit angehalten | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
@@ -660,7 +660,7 @@
 | Thread restored | Thread wiederhergestellt | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Zurücksetzen des Threads fehlgeschlagen |  | `src/bb-0.50-14.json` |
 | Thread search results | Ergebnisse der Thread-Suche |  | `src/bb-0.50-14.json` |
-| Thread start was interrupted | Start des Threads wurde unterbrochen |  | `src/bb-0.52-notices.json` |
+| Thread start was interrupted | Start des Threads unterbrochen |  | `src/bb-0.52-notices.json` |
 | Thread starting | Thread wird gestartet | index (title) | `src/bb-0.50-04.json` |
 | Thread stopping | Thread wird gestoppt | index (title) | `src/bb-0.50-04.json` |
 | Thread storage | Thread-Speicher | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.50-16.json` |

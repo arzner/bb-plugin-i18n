@@ -49,11 +49,11 @@
  },
  {
   "en": "The agent stopped at its output limit",
-  "es": "El agente se detuvo en su límite de salida"
+  "es": "El agente alcanzó su límite de salida"
  },
  {
   "en": "The agent stopped at its request limit",
-  "es": "El agente se detuvo en su límite de solicitudes"
+  "es": "El agente alcanzó su límite de solicitudes"
  },
  {
   "en": "The agent declined to continue",

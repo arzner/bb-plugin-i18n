@@ -13,7 +13,7 @@
  },
  {
   "en": "Thread start was interrupted",
-  "de": "Start des Threads wurde unterbrochen"
+  "de": "Start des Threads unterbrochen"
  },
  {
   "en": "Thread interrupted because bb restarted",
@@ -65,11 +65,11 @@
  },
  {
   "en": "The agent ended the turn without replying",
-  "de": "Der Agent hat die Runde ohne Antwort beendet"
+  "de": "Agent beendete die Runde ohne Antwort"
  },
  {
   "en": "bb answered the agent without you",
-  "de": "bb hat dem Agenten ohne dich geantwortet"
+  "de": "bb antwortete dem Agenten ohne dich"
  },
  {
   "en": "The agent reported that context compaction failed",

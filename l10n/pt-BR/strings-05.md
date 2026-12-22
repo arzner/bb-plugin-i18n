@@ -474,7 +474,7 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Conversa restaurada | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | Falha ao reverter a conversa |  | `src/bb-0.52-04.json` |
-| Thread start was interrupted | A inicialização da conversa foi interrompida |  | `src/bb-0.52-notices.json` |
+| Thread start was interrupted | Início da conversa interrompido |  | `src/bb-0.52-notices.json` |
 | Thread starting | Conversa iniciando | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Conversa parando | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Armazenamento da conversa | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |

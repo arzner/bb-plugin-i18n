@@ -4298,7 +4298,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Thread outline": "Índice da conversa",
   "Thread restored": "Conversa restaurada",
   "Thread rollback failed": "Falha ao reverter a conversa",
-  "Thread start was interrupted": "A inicialização da conversa foi interrompida",
+  "Thread start was interrupted": "Início da conversa interrompido",
   "Thread starting": "Conversa iniciando",
   "Thread stopping": "Conversa parando",
   "Thread storage": "Armazenamento da conversa",
