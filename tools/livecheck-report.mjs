@@ -76,7 +76,7 @@ export const coverage = (translated, english) => (100 * translated) / (translate
 
 /** What tools/livecheck.mjs collects for one language before the report. */
 export function newLocaleResult() {
-  return { translated: 0, english: 0, left: new Map(), clipped: new Map(), screens: [] };
+  return { translated: 0, english: 0, left: new Map(), clipped: new Map(), placeholders: new Map(), screens: [] };
 }
 
 /** Adds clipped labels; the first screen a label was clipped on is the one reported. */
@@ -87,8 +87,20 @@ export function noteClipped(result, screen, clipped) {
 }
 
 /**
- * Adds the scan of a screen (`{ translated, left, clipped }`): its counts, the
- * English strings left with up to three screens each, and its clipped labels.
+ * Adds clipped placeholders (#336), apart from the clipped labels: the CI
+ * gate does not count them yet. The first screen a placeholder was cut on
+ * is the one reported.
+ */
+export function notePlaceholders(result, screen, placeholders = []) {
+  for (const item of placeholders) {
+    if (!result.placeholders.has(item.text)) result.placeholders.set(item.text, { ...item, screen });
+  }
+}
+
+/**
+ * Adds the scan of a screen (`{ translated, left, clipped, placeholders }`):
+ * its counts, the English strings left with up to three screens each, its
+ * clipped labels and its clipped placeholders.
  */
 export function noteScan(result, screen, scanned) {
   result.translated += scanned.translated;
@@ -100,6 +112,7 @@ export function noteScan(result, screen, scanned) {
     result.left.set(text, entry);
   }
   noteClipped(result, screen, scanned.clipped);
+  notePlaceholders(result, screen, scanned.placeholders);
   result.screens.push({ screen, translated: scanned.translated, english: scanned.left.length });
 }
 
@@ -115,6 +128,7 @@ function localeEntry(result) {
       .sort((a, b) => b[1].count - a[1].count)
       .map(([text, entry]) => ({ text, ...entry })),
     clipped: [...result.clipped.values()],
+    clippedPlaceholders: [...(result.placeholders?.values() ?? [])],
   };
 }
 
@@ -125,7 +139,10 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * the run is complete when nothing landed in `problems`. A result with a
  * `compact` result (the phone layout, `phoneWidth` wide) adds the section
  * `compact: { width, locales }`, which tools/livecheck-gate.mjs reports as
- * `<code>@<width>`.
+ * `<code>@<width>`. Every layout lists its clipped labels (`clipped`) and,
+ * apart from them, its clipped placeholders (`clippedPlaceholders`, #336:
+ * `{ text, english, screen }` with `width` and `needed` of an input, or
+ * `rows` and `lines` of a textarea), which the gate does not fail on yet.
  *
  * `dialogs` (`{ width, planned, threads, problems }`, given when the local
  * run with agent threads opened bb's dialogs and menus, see
@@ -199,11 +216,12 @@ export function renderMarkdown(report) {
       `${report.threads?.length ?? 0} of ${report.threadsPlanned ?? 0} agent threads).`,
     "",
   );
-  lines.push("| Language | Coverage of visible labels | English strings left | Clipped labels |");
-  lines.push("|---|---|---|---|");
+  lines.push("| Language | Coverage of visible labels | English strings left | Clipped labels | Clipped placeholders |");
+  lines.push("|---|---|---|---|---|");
   for (const [code, data] of locales) {
     lines.push(
-      `| ${code} | ${share(data).toFixed(1)} % | ${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} |`,
+      `| ${code} | ${share(data).toFixed(1)} % | ${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} | ` +
+        `${data.clippedPlaceholders?.length ?? 0} |`,
     );
   }
   if (report.problems?.length) {
@@ -215,6 +233,15 @@ export function renderMarkdown(report) {
       lines.push("", `### ${label}: clipped labels`, "");
       for (const item of data.clipped) {
         lines.push(`- "${item.text}" on ${item.screen} (${item.width}px, needs ${item.needed}px)`);
+      }
+    }
+    if (data.clippedPlaceholders?.length) {
+      lines.push("", `### ${label}: clipped placeholders (not in the CI gate yet)`, "");
+      for (const item of data.clippedPlaceholders) {
+        const room = item.lines === undefined
+          ? `${item.width}px, needs ${item.needed}px`
+          : `${item.rows} line${item.rows === 1 ? "" : "s"}, needs ${item.lines}`;
+        lines.push(`- "${item.text}" (English "${item.english}") on ${item.screen} (${room})`);
       }
     }
     lines.push("", `<details><summary>${label}: most frequent English strings left</summary>`, "");
@@ -236,13 +263,13 @@ export function renderMarkdown(report) {
         "opened by the local run with agent threads. Counted apart: not in the coverage above and " +
         "never in the CI gate or the baseline of main.",
       "",
-      "| Language | Dialogs checked | Coverage of dialog labels | English strings left | Clipped labels |",
-      "|---|---|---|---|---|",
+      "| Language | Dialogs checked | Coverage of dialog labels | English strings left | Clipped labels | Clipped placeholders |",
+      "|---|---|---|---|---|---|",
     );
     for (const [code, data] of dialogs) {
       lines.push(
         `| ${code} | ${data.screens?.length ?? 0} of ${planned.length} | ${share(data).toFixed(1)} % | ` +
-          `${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} |`,
+          `${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} | ${data.clippedPlaceholders?.length ?? 0} |`,
       );
     }
     if (problems.length) {

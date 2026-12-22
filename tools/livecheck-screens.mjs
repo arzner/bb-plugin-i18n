@@ -472,26 +472,121 @@ export function translationMatcher({ entries, punctuation, templatePairs }) {
  * clipped-label check puts the English back to measure it. A record holds
  * only while the node still shows that translation; the app writing other
  * text into the node ends it. `isTranslation` is a `translationMatcher`.
+ *
+ * With `attribute` ("placeholder") the same for that attribute of every
+ * element, keyed by the element: the clipped-placeholder check measures
+ * the English beside the translation (#336).
  */
-export function recordOriginals(isTranslation) {
+export function recordOriginals(isTranslation, attribute = null) {
   const originals = new WeakMap();
   if (typeof MutationObserver === "undefined" || typeof document === "undefined") return originals;
   const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  const type = attribute === null ? "characterData" : "attributes";
+  const valueOf = attribute === null ? (node) => node.data : (node) => node.getAttribute(attribute);
   new MutationObserver((records) => {
     for (const record of records) {
       const node = record.target;
-      if (record.type !== "characterData" || record.oldValue === null) continue;
+      if (record.type !== type || record.oldValue === null) continue;
+      const value = valueOf(node);
       const before = squeeze(record.oldValue);
-      const after = squeeze(node.data);
-      if (before === after) continue;
-      if (before && isTranslation(before, after)) {
-        originals.set(node, { original: record.oldValue, written: node.data });
-      } else if (originals.get(node)?.written !== node.data) {
+      const after = squeeze(value ?? "");
+      if (value !== null && before === after) continue;
+      if (value !== null && before && isTranslation(before, after)) {
+        originals.set(node, { original: record.oldValue, written: value });
+      } else if (originals.get(node)?.written !== value) {
         originals.delete(node);
       }
     }
-  }).observe(document, { subtree: true, characterData: true, characterDataOldValue: true });
+  }).observe(
+    document,
+    attribute === null
+      ? { subtree: true, characterData: true, characterDataOldValue: true }
+      : { subtree: true, attributes: true, attributeFilter: [attribute], attributeOldValue: true },
+  );
   return originals;
+}
+
+/** The fields whose placeholder the clipped-placeholder check measures (#336). */
+export const PLACEHOLDER_FIELDS = "input[placeholder], textarea[placeholder]";
+
+/**
+ * In the page: whether the placeholder an input or a textarea shows is cut
+ * where bb's English (`english`) would not have been. Null when it fits, or
+ * when the English is cut as well (bb's own layout). Otherwise what was
+ * measured, rounded: for an input the width of its content box and the
+ * width the placeholder needs on one line (`width`, `needed`, in px); for a
+ * textarea the lines its content box holds and the lines the placeholder
+ * wraps into (`rows`, `lines`).
+ *
+ * Measured with the placeholder's font (`::placeholder`, else the field's)
+ * on a canvas, so nothing in the page changes: the plugin never sees it.
+ * `measure(text, style)` stands in for the canvas (the unit tests: jsdom
+ * has none). One pixel is rounding, as in `isClipped`. A textarea wraps the
+ * placeholder at spaces and at its line breaks, and breaks a word wider
+ * than the box where it no longer fits (`overflow-wrap: break-word`; so is
+ * text without spaces, such as Chinese). Uses nothing outside its
+ * arguments.
+ */
+export function clippedPlaceholder(element, english, measure = null) {
+  const view = element.ownerDocument.defaultView;
+  const own = view.getComputedStyle(element);
+  const pseudo = view.getComputedStyle(element, "::placeholder");
+  const style = pseudo?.fontSize ? pseudo : own;
+  const px = (value) => Number.parseFloat(value) || 0;
+  let width = measure;
+  if (width === null) {
+    const context = element.ownerDocument.createElement("canvas").getContext("2d");
+    const spacing = (value) => (!value || value === "normal" ? "0px" : value);
+    width = (text, font) => {
+      context.font = `${font.fontStyle} ${font.fontWeight} ${font.fontSize} ${font.fontFamily}`;
+      context.letterSpacing = spacing(font.letterSpacing);
+      context.wordSpacing = spacing(font.wordSpacing);
+      return context.measureText(text).width;
+    };
+  }
+  const transform = style.textTransform;
+  const shown = (text) =>
+    transform === "uppercase" ? text.toUpperCase() : transform === "lowercase" ? text.toLowerCase() : text;
+  const text = shown(element.getAttribute("placeholder") ?? "");
+  const room = element.clientWidth - px(own.paddingLeft) - px(own.paddingRight);
+  const fits = (value) => width(value, style) <= room + 1;
+  if (element.localName !== "textarea") {
+    if (fits(text) || !fits(shown(english))) return null;
+    return { width: Math.round(room), needed: Math.ceil(width(text, style)) };
+  }
+  const lineHeight = px(own.lineHeight) || 1.2 * px(style.fontSize);
+  const rows = Math.max(1, Math.floor((element.clientHeight - px(own.paddingTop) - px(own.paddingBottom) + 1) / lineHeight));
+  const linesOf = (value) => {
+    let lines = 0;
+    for (const paragraph of value.split("\n")) {
+      lines += 1;
+      let line = "";
+      for (const word of paragraph.match(/\S+\s*|\s+/g) ?? []) {
+        const next = line + word;
+        if (fits(next.trimEnd())) {
+          line = next;
+          continue;
+        }
+        if (line) lines += 1;
+        // On a line of its own, broken where it does not fit; the next word
+        // goes on after its last piece.
+        let piece = "";
+        for (const char of word.trimEnd()) {
+          if (piece && !fits(piece + char)) {
+            lines += 1;
+            piece = char;
+          } else {
+            piece += char;
+          }
+        }
+        line = piece + word.slice(word.trimEnd().length);
+      }
+    }
+    return lines;
+  };
+  const lines = linesOf(text);
+  if (lines <= rows || linesOf(shown(english)) > rows) return null;
+  return { rows, lines };
 }
 
 /**
@@ -523,8 +618,9 @@ export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight
 
 /**
  * The init script of every checked page: `window.__i18nTranslated`,
- * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nTranslation`
- * and `window.__i18nOriginals` from the functions above.
+ * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nTranslation`,
+ * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals` and
+ * `window.__i18nClippedPlaceholder` from the functions above.
  */
 export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [] }) {
   return [
@@ -533,5 +629,7 @@ export function pageScript({ list, punctuation, sources, entries = [], templateP
     `window.__i18nClipped = (${isClipped});`,
     `window.__i18nTranslation = (${translationMatcher})(${JSON.stringify({ entries, punctuation, templatePairs })});`,
     `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`,
+    `window.__i18nPlaceholderOriginals = (${recordOriginals})(window.__i18nTranslation, "placeholder");`,
+    `window.__i18nClippedPlaceholder = (${clippedPlaceholder});`,
   ].join("\n");
 }

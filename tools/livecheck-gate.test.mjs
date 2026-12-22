@@ -122,6 +122,28 @@ describe("phone layout", () => {
     expect(evaluate(clipped, null).failures).toEqual(["ru@390: 1 clipped label(s)"]);
   });
 
+  it("notes clipped placeholders without failing, unless asked to (#336)", () => {
+    const cut = withPhone({ ru: 90, de: 88 }, { ru: 80, de: 78 });
+    cut.compact.locales.ru.clippedPlaceholders = [
+      { text: "Ключ API", english: "API key", screen: "settings_plugins_bb_harness-key@390", width: 34, needed: 73 },
+    ];
+    cut.compact.locales.de.clippedPlaceholders = [
+      { text: "API-Schlüssel", english: "API key", screen: "settings_plugins_bb_harness-key@390", width: 19, needed: 105 },
+      { text: "Notiz", english: "Note", screen: "home@390", rows: 1, lines: 2 },
+    ];
+    const noted = evaluate(cut, null);
+    expect(noted.failures).toEqual([]);
+    expect(noted.notes).toContain(
+      "Clipped placeholders, not counted by this check yet (#336): ru@390 1, de@390 2; see report.md.",
+    );
+    expect(noted.rows.map(({ clipped }) => clipped)).toEqual([0, 0, 0, 0]);
+    const failed = evaluate(cut, null, { failOnPlaceholders: true });
+    expect(failed.failures).toEqual(["ru@390: 1 clipped placeholder(s)", "de@390: 2 clipped placeholder(s)"]);
+    expect(failed.notes.join(" ")).not.toContain("Clipped placeholders");
+    // A report without the list (written before #336) has none.
+    expect(evaluate(withPhone({ ru: 90 }, { ru: 80 }), null).notes.join(" ")).not.toContain("placeholder");
+  });
+
   it("compares the phone coverage with the phone coverage on main", () => {
     const result = evaluate(withPhone({ ru: 90 }, { ru: 77 }), withPhone({ ru: 90 }, { ru: 80 }));
     expect(result.failures.join(" ")).toMatch(/ru@390: coverage dropped by 3 points/);
@@ -417,6 +439,21 @@ describe("gate with --baseline and --summary", () => {
     const summary = parseBaseline(readFileSync(join(dir, "summary.json"), "utf8"));
     expect(summary).toMatchObject({ commit: env.GITHUB_SHA, run: null, locales: { ru: { coverage: 91 } } });
     expect(summary.compact.locales.ru.coverage).toBe(79);
+  });
+
+  it("fails on a clipped placeholder only with --fail-on-placeholders (#336)", () => {
+    const current = withPhone({ ru: 90 }, { ru: 80 });
+    current.compact.locales.ru.clippedPlaceholders = [
+      { text: "Ключ API", english: "API key", screen: "settings_plugins_bb_harness-key@390", width: 34, needed: 73 },
+    ];
+    setUp(current);
+    const noted = run(["--report", join(dir, "report"), "--comment", join(dir, "comment.md")]);
+    expect(noted.status).toBe(0);
+    expect(noted.stdout).toContain("note: Clipped placeholders, not counted by this check yet (#336): ru@390 1");
+    expect(readFileSync(join(dir, "comment.md"), "utf8")).toContain("### ✅ Live check passed");
+    const failed = run(["--report", join(dir, "report"), "--fail-on-placeholders"]);
+    expect(failed.status).toBe(1);
+    expect(failed.stdout).toContain("::error::ru@390: 1 clipped placeholder(s)");
   });
 
   it("fails a drop against a report directory given as --baseline, as before", () => {

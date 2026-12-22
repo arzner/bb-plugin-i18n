@@ -4,7 +4,8 @@
  *
  * Usage:
  *   node tools/livecheck-gate.mjs --report <dir> [--baseline <file>] [--allow-drop]
- *                                 [--max-drop 2] [--comment <file>] [--summary <file>]
+ *                                 [--max-drop 2] [--fail-on-placeholders]
+ *                                 [--comment <file>] [--summary <file>]
  *   node tools/livecheck-gate.mjs --reports <dir> --expect <l,l> --merged <dir> …
  *
  *   --report <dir>     output directory of tools/livecheck.mjs (report.json, report.md)
@@ -26,12 +27,17 @@
  *   --allow-drop       a coverage drop does not fail (pull request label
  *                      `coverage-drop-ok`)
  *   --max-drop <n>     largest allowed drop in percentage points (default 2)
+ *   --fail-on-placeholders
+ *                      a clipped placeholder fails like a clipped label
+ *                      (not set in CI yet, #336)
  *   --comment <file>   write the pull request comment (Markdown) here
  *
  * Fails (exit code 1) when the report is missing, some screen could not be
  * checked, a label is clipped, or the coverage of a language dropped by more
  * than --max-drop points against the baseline. The phone layout
  * (`report.compact`) counts as a language of its own, `<code>@<width>`.
+ * Clipped placeholders (`clippedPlaceholders`, #336) are a note of the
+ * comment, not a failure, unless --fail-on-placeholders.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -71,9 +77,11 @@ export function layouts(report) {
  * @param {object} options
  * @param {string} [options.baselineProblem] why there is no baseline although
  *   one was expected: a warning, not a quiet note
+ * @param {boolean} [options.failOnPlaceholders] a clipped placeholder fails
+ *   the check; otherwise the layouts with one are listed in a note (#336)
  * @returns {{ failures: string[], warnings: string[], notes: string[], rows: object[] }}
  */
-export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, baselineProblem } = {}) {
+export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, baselineProblem, failOnPlaceholders = false } = {}) {
   const failures = [];
   const warnings = [];
   const notes = [];
@@ -107,6 +115,7 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, bas
   }
   const baseLayouts = layouts(baseline);
   const checked = layouts(report);
+  const placeholders = [];
   for (const [code, data] of checked) {
     const before = baseLayouts.get(code)?.coverage;
     const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;
@@ -114,6 +123,9 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, bas
     if (data.clipped?.length) {
       failures.push(`${code}: ${data.clipped.length} clipped label(s)`);
     }
+    const cut = data.clippedPlaceholders?.length ?? 0;
+    if (cut && failOnPlaceholders) failures.push(`${code}: ${cut} clipped placeholder(s)`);
+    else if (cut) placeholders.push(`${code} ${cut}`);
     if (delta !== null && delta < -maxDrop) {
       const text = `${code}: coverage dropped by ${-delta} points (${before} % → ${data.coverage} %)`;
       if (allowDrop) notes.push(`${text}; allowed by the \`coverage-drop-ok\` label.`);
@@ -131,6 +143,9 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, bas
   }
   for (const code of baseLayouts.keys()) {
     if (!checked.has(code)) failures.push(`${code}: checked on main, missing here`);
+  }
+  if (placeholders.length) {
+    notes.push(`Clipped placeholders, not counted by this check yet (#336): ${placeholders.join(", ")}; see report.md.`);
   }
   return { failures, warnings, notes, rows };
 }
@@ -349,6 +364,7 @@ function main() {
       summary: { type: "string" },
       "allow-drop": { type: "boolean", default: false },
       "max-drop": { type: "string", default: "2" },
+      "fail-on-placeholders": { type: "boolean", default: false },
       comment: { type: "string" },
     },
   });
@@ -360,6 +376,7 @@ function main() {
     maxDrop,
     allowDrop: values["allow-drop"],
     baselineProblem: problem,
+    failOnPlaceholders: values["fail-on-placeholders"],
   });
   if (values.summary && report && !result.failures.length) {
     const summary = summarize(report, {

@@ -69,7 +69,10 @@
  *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
- * <locale>/*.png screenshots (phone screens as <screen>@390.png).
+ * <locale>/*.png screenshots (phone screens as <screen>@390.png). The
+ * translated placeholders of empty fields that get cut where the English
+ * would not are reported apart (`clippedPlaceholders`, "clipped
+ * placeholders" in report.md, #336); the CI gate does not count them yet.
  *
  * Exit code 0: every screen and scenario was checked. 1: something could not
  * be checked (a screen did not load, translation did not start, the
@@ -121,6 +124,7 @@ import {
   coverage,
   newLocaleResult,
   noteClipped,
+  notePlaceholders,
   noteScan,
   registryLocales,
   renderMarkdown,
@@ -153,6 +157,7 @@ import {
   coveringOverlay,
   overlaysFor,
   PHONE_WIDTH,
+  PLACEHOLDER_FIELDS,
   pageScript,
   routeSteps,
   screenRoutes,
@@ -893,9 +898,15 @@ async function settle(page) {
  * the element (window.__i18nOriginals) for one synchronous layout, then the
  * translation is restored. Only an element's own text is checked: labels
  * whose words sit in child elements are not yet (issue #72).
+ *
+ * The placeholders the plugin translated are measured too, where a field
+ * shows one (`placeholders`, #336): the same rules, the English measured
+ * beside the translation (`clippedPlaceholder` of
+ * tools/livecheck-screens.mjs). They are reported apart from the clipped
+ * labels and the CI gate does not count them yet.
  */
 function scan(page, unclipped = null, scope = null) {
-  return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped, scope]) => {
+  return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped, scope, fields]) => {
     // What the check does not score: the plugin's protected subtrees, the
     // names a person gave (a thread's title: the check's own threads are
     // titled in English), and where the nearest valid `translate` attribute
@@ -994,9 +1005,28 @@ function scan(page, unclipped = null, scope = null) {
       const needed = element.scrollWidth;
       if (englishFits(element, style)) clipped.push({ text: own, width, needed });
     }
-    return { left, translated, clipped };
-  }, [PROTECTED_SELECTOR, USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped, scope]);
+    // The placeholders the plugin translated, of the fields that show them
+    // (empty and rendered), cut where the English was not (#336).
+    const placeholders = [];
+    const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+    for (const root of roots) {
+      for (const field of [...(root.matches(fields) ? [root] : []), ...root.querySelectorAll(fields)]) {
+        if (!field.matches(":placeholder-shown") || !shown(field) || field.clientWidth < 4) continue;
+        if (!field.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+        if (unscored(field) || (unclipped && field.closest(unclipped))) continue;
+        const written = field.getAttribute("placeholder");
+        const record = window.__i18nPlaceholderOriginals.get(field);
+        if (!record || record.written !== written) continue;
+        const cut = window.__i18nClippedPlaceholder(field, record.original);
+        if (cut) placeholders.push({ text: squeeze(written), english: squeeze(record.original), ...cut });
+      }
+    }
+    return { left, translated, clipped, placeholders };
+  }, [PROTECTED_SELECTOR, USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped, scope, PLACEHOLDER_FIELDS]);
 }
+
+/** For the log line of a screen: its clipped placeholders, when there are any. */
+const cutPlaceholders = ({ placeholders = [] }) => (placeholders.length ? `  placeholders ${placeholders.length}` : "");
 
 /**
  * `agentWords`: per agent thread, what the agent or its provider wrote into
@@ -1009,7 +1039,12 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
   const note = (target, screen, scanned) => {
     noteScan(target, screen, scanned);
     const share = coverage(scanned.translated, scanned.left.length);
-    log(`${code} ${screen.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
+    log(`${code} ${screen.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}${cutPlaceholders(scanned)}`);
+  };
+  /** What is clipped where only clipping counts: labels and placeholders. */
+  const noteCut = (target, screen, scanned) => {
+    noteClipped(target, screen, scanned.clipped);
+    notePlaceholders(target, screen, scanned.placeholders);
   };
 
   for (const { kind, ...options } of LAYOUTS) {
@@ -1046,7 +1081,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
         return false;
       }
       if (shots) note(target, `${name}${suffix}`, scanned);
-      else noteClipped(target, `${name}@${width}`, scanned.clipped);
+      else noteCut(target, `${name}@${width}`, scanned);
       return true;
     };
     /**
@@ -1057,7 +1092,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
     const clipsOf = async (name, scope) => {
       const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null, scope);
       if (!scanned.translated && !scanned.left.length) throw new Error(`no label to measure in ${scope}`);
-      noteClipped(target, shots ? `${name}${suffix}` : `${name}@${width}`, scanned.clipped);
+      noteCut(target, shots ? `${name}${suffix}` : `${name}@${width}`, scanned);
       return scanned.clipped.length;
     };
     const steps = { code, width, record, clipsOf, change: Boolean(bb) };
@@ -1547,7 +1582,7 @@ async function checkLocaleDialogs(browser, code, fixtures) {
     }
     noteScan(result, name, scanned);
     const share = coverage(scanned.translated, scanned.left.length);
-    log(`${code} ${name.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}`);
+    log(`${code} ${name.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}${cutPlaceholders(scanned)}`);
     return true;
   };
   const goto = async (route) => {

@@ -108,6 +108,23 @@ describe("shapeErrors", () => {
   });
 });
 
+describe("shapeErrors of clipped placeholders (#336)", () => {
+  it("accepts an input's widths and a textarea's lines, and names a broken list", () => {
+    const run = screenRun().report;
+    run.compact.locales.de.clippedPlaceholders = [
+      { text: "API-Schlüssel", english: "API key", screen: "settings_plugins_bb_harness-key@390", width: 19, needed: 105 },
+      { text: "Antwort", english: "Answer", screen: "home@390", rows: 1, lines: 2 },
+    ];
+    expect(shapeErrors(run)).toEqual([]);
+    run.compact.locales.de.clippedPlaceholders.push({ text: "Notiz", english: "Note", screen: "home@390", width: 10 });
+    delete run.locales.de.clippedPlaceholders;
+    expect(shapeErrors(run)).toEqual([
+      "locales.de: clippedPlaceholders is not a list of placeholders",
+      "compact.de: clippedPlaceholders is not a list of placeholders",
+    ]);
+  });
+});
+
 describe("screen scenario", () => {
   it("passes a complete run of the one screen", () => {
     expect(screenErrors(screenRun(), { locale: "de", bbApp: "0.51.0" })).toEqual([]);
