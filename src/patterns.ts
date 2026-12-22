@@ -518,6 +518,13 @@ function countOf(value: string, dots: boolean): number {
  * template from matching any text, at any length.
  */
 const LABEL_CEILING = 240;
+/**
+ * What `matchOnce` gives for a template with a `{message}` that matched
+ * bb's words around it but leaves the label as bb wrote it (a message it
+ * cannot hold, a name and a message that split two ways): no template
+ * reads the label, in any pass of `match`.
+ */
+const CLAIMED = Symbol("claimed");
 /** What ends a line: a `{name}` or `{label}` holds none, also as bb wrote it. */
 export const LINE_BREAK = /[\n\r\u2028\u2029]/;
 /** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
@@ -919,6 +926,7 @@ export function compilePatterns(
    */
   const translatePart = (part: string, translateLabel?: LabelTranslator): PatternMatch | null => {
     const found = matchOnce(part, false, undefined, undefined, true);
+    if (found === CLAIMED) return null;
     if (found !== null) return found;
     if (part !== COUNTLESS_CONCEPT || translateLabel === undefined) return null;
     const text = translateLabel(part);
@@ -979,6 +987,9 @@ export function compilePatterns(
     // count included (#230).
     for (const grouped of groups.hint.test(key) ? [false, true] : [false]) {
       const found = matchOnce(key, grouped, translateLabel, source, false, messagesOnly);
+      // Claimed: the label stays as bb wrote it, also for the reading of
+      // grouped counts, where that template would not take part (#392).
+      if (found === CLAIMED) return null;
       if (found !== null) return found;
     }
     return null;
@@ -991,7 +1002,7 @@ export function compilePatterns(
     source?: SlotSource,
     countsOnly = false,
     messagesOnly = false,
-  ): PatternMatch | null => {
+  ): PatternMatch | typeof CLAIMED | null => {
     for (const pattern of byFirst.get(key.charAt(0)) ?? anyFirst) {
       if (countsOnly && !pattern.countsOnly) continue;
       if (messagesOnly && pattern.messageSlots.length === 0) continue;
@@ -1017,7 +1028,7 @@ export function compilePatterns(
         const shortest = regexOf(pattern.fewest).exec(key)!;
         if (pattern.groups.some((group) => shortest[group] !== found![group])) {
           const longestLeads = leads(found);
-          if (longestLeads && leads(shortest)) return null;
+          if (longestLeads && leads(shortest)) return CLAIMED;
           if (!longestLeads) found = shortest;
         }
       }
@@ -1066,7 +1077,7 @@ export function compilePatterns(
       // claims the label: a message it cannot hold (several lines, too
       // long) leaves the whole label as bb wrote it, not to another template
       // that would read the message's words as a name (#268).
-      if (!fits && pattern.messageSlots.length > 0) return null;
+      if (!fits && pattern.messageSlots.length > 0) return CLAIMED;
       if (!fits) continue;
       // A list holds only where a count template takes each of its items;
       // its counts are digits, read from the key.

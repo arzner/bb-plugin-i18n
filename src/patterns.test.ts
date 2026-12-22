@@ -328,6 +328,22 @@ describe("templates with messages", () => {
     expect(BEFORE.translate("Held by Loop · ssh exited 1 · Retry")).toBeNull();
   });
 
+  it("leave a claimed label as bb wrote it in the reading of grouped counts too (#392)", () => {
+    const CLAIMING = compilePatterns("ru", [
+      { en: "Held by {name} · {message}", text: "Удерживает {name} · {message}" },
+      { en: "{name} · {n} cookie imported|{name} · {n} cookies imported", text: "{name} · импортировано cookies: {n}" },
+    ]);
+    // A count grouped with a space is read in a second pass, where the
+    // template that claimed the label takes no part.
+    expect(CLAIMING.match("Held by Loop · timeout · 1 000 cookies imported", translateLabel)).toBeNull();
+    expect(CLAIMING.match("Held by Tasks · received 1 024 bytes · 12 cookies imported", translateLabel)).toBeNull();
+    // Without the hold, the cookies template reads it.
+    expect(CLAIMING.translate("Loop · 12 cookies imported")).toBe("Loop · импортировано cookies: 12");
+    // A message the template cannot hold claims the label too.
+    const long = `Held by Loop · ${"x".repeat(250)} · 1 000 cookies imported`;
+    expect(CLAIMING.match(long, translateLabel, (start, end) => long.slice(start, end))).toBeNull();
+  });
+
   it("read a label before a message where only one reading starts with bb's string (#392)", () => {
     expect(held("Ready. Test failed: timeout Test failed: 3")).toBe("Ready. Проверка не пройдена: timeout Test failed: 3");
     expect(held("Ready. Test failed: a Ready. Test failed: b")).toBe("Ready. Проверка не пройдена: a Ready. Test failed: b");

@@ -178,6 +178,8 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
     start(header(wait("in-header", status, { icon: null })) + `<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("in-row", status, { icon: null }))}</ul>`);
     expect(byId("in-row").textContent).toBe(status);
     expect(byId("in-header").textContent).toBe(status);
+    // Also where a count grouped with a space is read in a second pass (#392).
+    expect(translate("Held by Loop · timeout · 1 000 cookies imported")).toBeNull();
     const once = "Held by Loop · ssh exited 1";
     expect(translate(once)).not.toBeNull();
     expect(translate(once)).toContain("ssh exited 1");

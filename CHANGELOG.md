@@ -36,7 +36,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the message too, the label stays as bb wrote it: "Held by Loop · ssh
   exited 1 · Retry" (in the queue's header too) no longer translates
   "Retry" as bb's message, and "Failed to attach Plan: Q4.pdf: Request
-  failed" no longer cuts the file's name at its colon.
+  failed" no longer cuts the file's name at its colon. Such a label, and
+  one whose message the template cannot hold, stays whole also where a
+  count grouped with a space would let another template read part of it
+  ("Held by Loop · timeout · 1 000 cookies imported").
 - zh-TW: the Docs plugin's vault is 保存庫 everywhere, as the glossary says
   and as Microsoft's Taiwanese interfaces word it (金鑰保存庫, 復原服務保存庫);
   nine entries said 保管庫, zh-CN's 保管库 (#370).
@@ -48,7 +51,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   strings, and the other six languages never had them. Their German and
   Russian translations needed three lines where bb clamps the card's
   description to two, which failed the live check's gate whenever
-  skills.sh listed the skill. The live check's report gives a label that a
+  skills.sh listed the skill (every pull request's gate since the
+  "grilling" skill came back to the list, #398). The live check's report gives a label that a
   line clamp cuts its height ("40px high, needs 60px") instead of two equal
   widths ("461px, needs 461px", read as a sub-pixel cut in #381), and both
   where its width cuts it too (`clipSize` in

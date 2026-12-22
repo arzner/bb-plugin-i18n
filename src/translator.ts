@@ -6028,9 +6028,9 @@ export class Translator {
    * #352).
    */
   private queueQueuedWait(element: Element | null): void {
-    const row = element?.closest(QUEUED_ROW);
-    if (row == null) return;
-    for (const wait of row.querySelectorAll(QUEUED_WAIT)) this.queue.add(wait);
+    // bb 0.52.0's row (`Ut`) has one wait (`Pt`).
+    const wait = element?.closest(QUEUED_ROW)?.querySelector(QUEUED_WAIT);
+    if (wait != null) this.queue.add(wait);
   }
 
   private queueMentionRow(node: Node): void {
