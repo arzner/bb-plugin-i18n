@@ -926,3 +926,13 @@ full-width colon above
 | Google AI Ultra plan (a model provider) | Google AI Ultra プラン |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT サブスクリプション）, Kimi Code（サブスクリプション）: サブスクリプション as in サブスクリプションでサインイン済み, full-width parentheses as in Claude（Account Pooler 経由）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | コードモードのみ、コードと直接呼び出し、直接呼び出しのみ |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | ja |
+|---|---|
+| prompt cache | プロンプトキャッシュ：「プロンプトキャッシュの期限切れ：…」 |
+| &lt;n&gt; tokens, the count as bb writes it ("950", "12k", "1m") | 「950トークン」「12kトークン」, no space |
+| queued message &lt;n&gt; | キュー内のメッセージ2：「キュー内のメッセージ2を削除」 |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | 「送信予定：今日 17:30」(the dialog), 「今日 17:30 に送信します」(the toast) |
+| Split left, right, top, bottom (drop zones, next to "Move left": 左へ移動) | 左に分割、右に分割、上に分割、下に分割 |

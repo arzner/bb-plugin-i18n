@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skill | *same as English* | index, plugin skills (text) | `src/bb-0.50-04.json` |
+| Skill creator skill | Skill zum Erstellen von Skills | plugin bb-guide (label) | `src/bb-0.50-35.json` |
+| Skill install did not finish | Skill-Installation wurde nicht abgeschlossen | index (text) | `src/bb-0.50-04.json` |
+| Skill name | Name des Skills | plugin skills (label) | `src/bb-0.50-26.json` |
+| Skill not found. | Skill nicht gefunden. | plugin skills (message) | `src/bb-0.50-26.json` |
+| Skills | *same as English* | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.50-21.json` |
+| Skills options | Skill-Optionen |  | `src/bb-0.50-13.json` |
+| Skip | Überspringen | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
+| Skip attachments and open task | Anhänge überspringen und Aufgabe öffnen | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Skip notifications for the thread you're viewing | Keine Benachrichtigungen für den Thread, den du gerade ansiehst |  | `src/bb-0.50-21.json` |
+| Skip this version | Diese Version überspringen | SettingsView (label) | `src/bb-0.50-21.json` |
+| Skipped | Übersprungen | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.50-19.json` |
+| Skipped until a newer version | Übersprungen bis zu einer neueren Version | SettingsView (text) | `src/bb-0.50-21.json` |
+| slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten. |  | `src/bb-0.50-13.json` |
 | Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
 | Snappier UI: | Flottere Oberfläche: |  | `src/bb-0.50-13.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Eine untätige Sandbox nach dieser Zeit per Snapshot sichern und stoppen. Mit 0 läuft sie bis zum 24-Stunden-Limit für Sandboxes von Modal weiter. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
@@ -52,9 +66,13 @@
 | Speed | Geschwindigkeit | ModelReasoningMenu (aria-label, text) | `src/bb-0.50-16.json` |
 | Spend control | Ausgabenkontrolle | plugin provider-codex (label) | `src/bb-0.50-36.json` |
 | Split | Geteilt | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-30.json` |
+| Split bottom | Unten teilen |  | `src/bb-0.52-templates.json` |
 | Split diff view | Geteilte Diff-Ansicht |  | `src/bb-0.50-13.json` |
+| Split left | Links teilen |  | `src/bb-0.52-templates.json` |
+| Split right | Rechts teilen |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | Die Größen der Aufteilung müssen der Anzahl ihrer Elemente entsprechen | index (message) | `src/bb-0.50-04.json` |
 | Split sizes must sum to 1 | Die Größen der Aufteilung müssen zusammen 1 ergeben | index (message) | `src/bb-0.50-04.json` |
+| Split top | Oben teilen |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | Geteilte Ansichten für alle | SettingsView (headline) | `src/bb-0.50-21.json` |
 | Spread load | Last verteilen | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Squash-Merge | plugin github-pr-status (label) | `src/bb-0.50-31.json` |
@@ -712,6 +730,7 @@
 | Type your own answer… | Eigene Antwort eingeben… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.50-17.json` |
 | Ultra | *same as English* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.50-17.json` |
 | Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51.json` |
+| Ultrafast mode | Ultrafast-Modus |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | Updates konnten nicht geprüft werden. Du kannst die neueste APK trotzdem herunterladen. |  | `src/bb-0.50-21.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | Die Zwischenablage konnte nicht gelesen werden. Verwende die Einfügen-Funktion deiner Tastatur. | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
 | Unarchive | Aus dem Archiv holen | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.50-05.json` |
@@ -988,24 +1007,5 @@
 | Waiting for the machine to reconnect… | Warte, bis sich der Rechner wieder verbindet… | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | Waiting for the sign-in to finish… | Warte auf den Abschluss der Anmeldung… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Waiting for this computer to connect… | Warte, bis sich dieser Computer verbindet… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Waiting for turn to start | Warte auf Start der Runde | thread-detail (text) | `src/bb-0.50-24.json` |
-| Waiting for workspace | Warte auf Arbeitsbereich |  | `src/bb-0.50-24.json` |
-| Waiting for you to approve it. You can approve from any device. | Warte auf deine Bestätigung. Du kannst sie auf jedem Gerät bestätigen. | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
-| Waiting for you to authorize… expires in | Warte auf deine Autorisierung… läuft ab in | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Waiting for your reply | Wartet auf deine Antwort | thread-detail (text) | `src/bb-0.50-24.json` |
-| Waiting… | Warte… | OnboardingFirstRun (busyLabel) | `src/bb-0.50-16.json` |
-| Walk through agent detection and adding projects again. | Agent-Erkennung und das Hinzufügen von Projekten noch einmal durchlaufen. |  | `src/bb-0.50-14.json` |
-| Walk through connecting an agent, adding projects, plugins, and devices again. | Das Verbinden eines Agents und das Hinzufügen von Projekten, Plugins und Geräten noch einmal durchlaufen. | SettingsView (description) | `src/bb-0.50-21.json` |
-| warm | bereit | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
-| Warm retro earth tones | Warme Retro-Erdtöne | index (description) | `src/bb-0.50-04.json` |
-| Warm worktrees | Vorbereitete Worktrees | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
-| Warm worktrees, multi-folder projects, and new agents | Vorbereitete Worktrees, Projekte mit mehreren Ordnern und neue Agents | SettingsView (headline) | `src/bb-0.51.json` |
-| Warn when offline | Warnen, wenn offline | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
-| Warnings | Warnungen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| was interrupted | unterbrochen |  | `core.json` |
-| We do not read, store, or train on your prompts, your code, or your agent conversations. | Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit. |  | `src/bb-0.50-14.json` |
-| We do not sell your data. | Wir verkaufen deine Daten nicht. |  | `src/bb-0.50-15.json` |
-| We do not share it with advertisers. | Wir geben sie nicht an Werbetreibende weiter. |  | `src/bb-0.50-15.json` |
-| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | Wir aktualisieren diese Seite, wenn sich das Produkt ändert, und passen das Datum oben an. bb ist Open Source, du kannst den Verlauf dieser Seite also auch im Repository nachlesen. |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

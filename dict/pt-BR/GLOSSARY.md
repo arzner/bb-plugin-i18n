@@ -1025,3 +1025,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | Google AI Ultra plan (a model provider) | «Plano Google AI Ultra» |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (assinatura do ChatGPT)», «Kimi Code (assinatura)»: «assinatura» as in «Conectado com assinatura», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Só modo código», «Código e direto», «Só direto» |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | pt-BR |
+|---|---|
+| prompt cache | cache do prompt: «O cache do prompt expirou: …» |
+| &lt;n&gt; tokens, the count as bb writes it ("950", "12k", "1m") | «950 tokens», «12k tokens» |
+| queued message &lt;n&gt; | «a mensagem 2 da fila»: «Excluir a mensagem 2 da fila» |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Será enviada hoje às 17:30», «… em Dec 5 às …» |
+| Split left, right, top, bottom (drop zones, next to "Move left": «Mover para a esquerda») | «Dividir à esquerda», «… à direita», «Dividir acima», «Dividir abaixo» |

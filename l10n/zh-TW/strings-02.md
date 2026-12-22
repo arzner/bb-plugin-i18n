@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load folders. | 無法載入資料夾。 | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't load more from skills.sh. | 無法從 skills.sh 載入更多內容。 | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load plugin. | 無法載入外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load plugins. | 無法載入外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load projects. | 無法載入專案。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Couldn't load skill. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills.sh. | 無法載入 skills.sh。 | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load surrounding context. | 無法載入周圍的上下文。 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | 無法載入任務 | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | 無法載入更新記錄。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | 無法載入已安裝的外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
@@ -148,6 +157,7 @@
 | Default branch | 預設分支 | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Default is bundled and always first; several add a picker to the composer. | 「預設」組合為內建且一律排在第一位；有多個預設組合時會在輸入框中新增選擇器。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | 預設機器 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Default mode | 預設模式 |  | `src/bb-0.52-templates.json` |
 | Default notifications | 預設通知 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | 預設快速鍵 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcut left unbound: also used by | 預設快速鍵未綁定：也用於： | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Interrupt (Control C) | 中斷（Control C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | interrupted | 已中斷<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | 取得被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted image generation | 圖片生成被中斷 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted subagent: | 子代理程式被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted tool: | 工具已中斷： | thread-detail (text) | `src/bb-0.52-01.json` |
-| Interrupted web search: | 網頁搜尋被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted while creating | 建立時被中斷 |  | `core.json` |
-| Interrupted while deleting | 刪除時被中斷 |  | `core.json` |
-| Interrupted while editing | 編輯時被中斷 |  | `core.json` |
-| Interrupted while renaming | 重新命名時被中斷 |  | `core.json` |
-| Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
-| Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

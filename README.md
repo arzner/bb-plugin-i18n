@@ -415,9 +415,11 @@ machine "Open workspace in QA" is "{name} thread limit", not "Open
 workspace in {name}"; "QA section actions" of a machine "QA section" is
 not the actions of a section "QA"). A name that is also one of the hint's
 own words stands there twice ("Collapse section section" of a section
-named "section"): where no template reads both places as the name, each
-place alone is tried, from the first, also places that overlap ("Collapse
-Collapse Collapse threads" of a thread titled "Collapse Collapse"). A
+named "section"): both places at once and each place alone are tried,
+also places that overlap ("Collapse Collapse Collapse threads" of a thread
+titled "Collapse Collapse"), and the reading whose template has the most
+words of its own wins, the first of equals: "Collapse {name} section",
+not a shorter "Collapse {name}" with the name and bb's word as one name (#273). A
 name on several lines is no template's `{name}`. A hint no template
 covers that way
 stays English there. The one entry for the whole hint that does apply is
@@ -1104,7 +1106,10 @@ not tell a number from a name, so the shape has no placeholder kind.
 language's template covers and `dict/source/templates-excluded.json` does
 not exclude. That file lists the templates without a template on purpose,
 in groups, each with its reason (translated in a way the check does not
-see, rendered in pieces, bb 0.52.0's templates not looked at yet, #273).
+see, by an exact entry for each value bb puts in the slot or by templates
+that spell that value out; rendered in pieces; errors of bb's plugin SDK
+and of the libraries it bundles, CSS and URLs; bb 0.52.0's templates not
+looked at yet, #273).
 
 ```sh
 npm run strings                      # bb-app@latest from npm, report only
@@ -1373,7 +1378,11 @@ placeholders:
   "K" or "M" ("1.2K installs", "3.4M stars", #245); templates that spell
   the suffix read them (`{n}K installs`, `{n}M stars`, one form each: a
   thousand or a million of anything takes the plural of many), the count
-  as bb wrote it.
+  as bb wrote it. A thread's tokens are read the same way: bb writes them
+  in Intl's compact notation, lowercased, on the prompt cache's card and
+  the send button ("Compact 48k tokens before sending", "Keep all 1m
+  tokens of history", #273), so each of those sentences has three
+  templates, `{n}` with its plural forms, `{n}k` and `{n}m` with one.
 - `{name}`, `{name2}`, … match a name: text on one line, starting and
   ending with a non-space, up to the 240 characters of a whole label. bb's
   names have no common bound (an MCP connection's name runs to 80
@@ -2721,6 +2730,24 @@ section.
   machine named "Open workspace in QA" its alert as «Открыть рабочую
   область в QA is offline», as a file named "pi update available" did
   with "{name} update available" before.
+  A few labels of a thread's screen around one free value next to one
+  common word stay English for now ("Close <tab>", "Running <tool>",
+  "From <sender>", "Open in <app>", "Switch to <server>", "<short label>
+  answer", #273): bb shows a person's and an agent's own words unprotected
+  in a few places (a queued message's `title`, the queue while it loads, a
+  background task's description and last notice), and a plain template
+  would translate a sentence there that starts the same way (#353); the
+  templates that are in, like main's ("Ran {name}"), still read such a
+  sentence where it has their shape ("The preview didn't load."). A queued message's send
+  time on a later day keeps the date as the browser writes it
+  («Отправится Dec 5 в 17:30»). A tab's label is no template's `{label}`
+  in its hints, bb's own ("Terminal") included, since the panel's strip
+  does not tell a file named "Settings" from a tab of bb's; but the close
+  button's hint "Close <tab>" is read like any label, so a file named
+  like the end of another template ("README (empty)") gets that
+  template's words (#353). bb's status of a queued message (its
+  time, a retry after bb restarted) is translated above the queue but
+  stays English in the message's own row, whose text is protected (#352).
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs

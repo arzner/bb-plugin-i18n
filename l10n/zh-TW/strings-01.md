@@ -791,8 +791,16 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 與代理程式協作內嵌編輯 Markdown 文件。直接在對話中編輯，核准或拒絕代理程式的提議，並復原或重做變更。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-08.json` |
 | Collapse | 收合 | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-01.json` |
 | Collapse all files | 收合所有檔案 | plugin git (text) | `src/bb-0.52-04.json` |
+| Collapse background activity | 收合背景活動 |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | 收合背景代理程式 |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | 收合背景命令 |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | 收合背景指令碼 |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | 摺疊已變更的檔案 | plugin git (collapseLabel) | `src/bb-0.51-08.json` |
+| Collapse environment unavailable | 收合「環境無法使用」 |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | 收合已完成的回合 | SettingsView (text) | `src/bb-0.51-01.json` |
+| Collapse machine cleanup failed | 收合「機器清理失敗」 |  | `src/bb-0.52-templates.json` |
+| Collapse machine removal in progress | 收合「正在移除機器」 |  | `src/bb-0.52-templates.json` |
+| Collapse machine removed | 收合「機器已移除」 |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | 收合機器狀態 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | 收合父對話 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse Personal section | 收合「個人」區段 |  | `core.json` |
@@ -800,6 +808,7 @@
 | Collapse prompt box | 收合提示詞框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 收合提供者用量 | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | 收合已排入佇列的訊息 | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse thread is archived | 收合「對話已封存」 |  | `src/bb-0.52-templates.json` |
 | Collapse Threads section | 收合「對話」區段 |  | `core.json` |
 | Collapse to-do list | 收合待辦清單 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | 在伺服器以 --perf-diagnostics 啟動期間收集 CPU 效能分析和詳細的效能記錄。關閉後停止收集；已儲存的分析會保留。 | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1004,14 +1013,5 @@
 | Couldn't load agents | 無法載入代理程式 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load automations. | 無法載入自動化。 | plugin automations (message) | `src/bb-0.52-04.json` |
 | Couldn't load bb connect: | 無法載入 bb connect： | plugin connect (text) | `src/bb-0.52-04.json` |
-| Couldn't load folders. | 無法載入資料夾。 | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load more from skills.sh. | 無法從 skills.sh 載入更多內容。 | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load plugin. | 無法載入外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load plugins. | 無法載入外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load projects. | 無法載入專案。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Couldn't load skill. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load skills. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load skills.sh. | 無法載入 skills.sh。 | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load surrounding context. | 無法載入周圍的上下文。 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -791,8 +791,16 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Colabora con agentes para editar documentos Markdown en línea. Edita directamente dentro de los hilos, aprueba o rechaza las propuestas de un agente y deshaz o rehaz cambios. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-08.json` |
 | Collapse | Contraer | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-01.json` |
 | Collapse all files | Contraer todos los archivos | plugin git (text) | `src/bb-0.52-04.json` |
+| Collapse background activity | Contraer la actividad en segundo plano |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | Contraer los agentes en segundo plano |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | Contraer los comandos en segundo plano |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | Contraer los scripts en segundo plano |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | Contraer archivos cambiados | plugin git (collapseLabel) | `src/bb-0.51-08.json` |
+| Collapse environment unavailable | Contraer: entorno no disponible |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | Contraer turnos terminados | SettingsView (text) | `src/bb-0.51-01.json` |
+| Collapse machine cleanup failed | Contraer: falló la limpieza de la máquina |  | `src/bb-0.52-templates.json` |
+| Collapse machine removal in progress | Contraer: eliminación de la máquina en curso |  | `src/bb-0.52-templates.json` |
+| Collapse machine removed | Contraer: máquina eliminada |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | Contraer estado de la máquina | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | Contraer hilo padre | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse Personal section | Contraer la sección «Personal» |  | `core.json` |
@@ -800,6 +808,7 @@
 | Collapse prompt box | Contraer cuadro del prompt | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | Contraer uso de proveedores | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | Contraer mensajes en cola | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse thread is archived | Contraer: el hilo está archivado |  | `src/bb-0.52-templates.json` |
 | Collapse Threads section | Contraer la sección «Hilos» |  | `core.json` |
 | Collapse to-do list | Contraer lista de tareas | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | Recoge perfiles de CPU y registros de rendimiento detallados mientras el servidor se inició con --perf-diagnostics. Al desactivarlo se detiene la recogida; los perfiles guardados se conservan. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1006,14 +1015,5 @@
 | Couldn't load bb connect: | No se pudo cargar bb connect: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Couldn't load folders. | No se pudieron cargar las carpetas. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load more from skills.sh. | No se pudo cargar más de skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load plugin. | No se pudo cargar el plugin. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load plugins. | No se pudieron cargar los plugins. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load projects. | No se pudieron cargar los proyectos. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Couldn't load skill. | No se pudo cargar la habilidad. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load skills. | No se pudieron cargar las habilidades. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load skills.sh. | No se pudo cargar skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load surrounding context. | No se pudo cargar el contexto circundante. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
-| Couldn't load tasks | No se pudieron cargar las tareas | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't load the changelog. | No se pudieron cargar las novedades. | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

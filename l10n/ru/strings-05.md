@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Preview PDF files with the browser's built-in viewer. | Просматривай PDF-файлы во встроенном просмотрщике браузера. | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Previous | Назад | plugin automations, plugin plugin-api-docs (text) | `src/batch2.json` |
+| Previous image | Предыдущее изображение | plugin-sdk-thread-members (aria-label) | `src/batch2.json` |
+| Previous match | Предыдущее совпадение | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/batch3.json` |
+| Previous New tab item | Предыдущий элемент «Новой вкладки» | app-command-metadata (text) | `src/wave5.json` |
+| Previous over the list | Предыдущий в списке |  | `src/wave2-10.json` |
+| Previous panel tab | Предыдущая вкладка панели | app-command-metadata (text) | `src/wave5.json` |
+| Previous question | Предыдущий вопрос | app-command-metadata, thread-detail (aria-label, text) | `src/wave5.json` |
+| Previous slide | Предыдущий слайд | ToolsView (text) | `src/batch3.json` |
+| Previous tab | Предыдущая вкладка | ThreadSecondaryPanel (aria-label) | `src/wave5.json` |
+| Previous task | Предыдущая задача | plugin tasks (aria-label) | `src/wave5.json` |
+| Previous thread | Предыдущий тред | app-command-metadata (text) | `src/wave2-03.json` |
+| price not listed\* | цена не указана\* |  | `src/pi-gateways.json` |
 | price unknown | цена неизвестна |  | `src/pi-gateways.json` |
 | Prices appear once the connection is tested — the list above is what models.json holds today. | Цены появятся после проверки подключения — выше показано то, что сейчас лежит в models.json. |  | `src/pi-gateways.json` |
 | Primary | Основная |  | `src/batch3.json` |
@@ -532,6 +545,7 @@
 | Result | Результат | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Results pagination | Постраничная навигация по результатам | plugin automations (aria-label) | `src/wave2-10.json` |
 | Resume | Возобновить | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.50.json` |
+| Resume after bb restarted | Продолжить после перезапуска bb |  | `src/bb-0.52-templates.json` |
 | Resume automation | Возобновить автоматизацию | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Resume company logos | Продолжить показ логотипов |  | `src/wave2-10.json` |
 | Resume interrupted threads after a restart | Возобновлять прерванные треды после перезапуска | SettingsView (aria-label, label) | `src/bb-0.50.json` |
@@ -993,19 +1007,5 @@
 | Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для машин неизвестного типа: включено. |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для серверов: включено. |  | `src/bb-0.52-02.json` |
 | Show again | Показать снова |  | `src/wave2-07.json` |
-| Show all | Показать все | SettingsView, plugin mcp-gateway (text) | `src/wave5.json` |
-| Show all machines | Показать все машины | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
-| Show all notifications | Показать все уведомления | app-command-metadata (text) | `src/wave5.json` |
-| Show an environment's git status | Показать статус Git окружения | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | Показать как текст | PluginChoiceSettings (title) | `src/bb-0.51.json` |
-| Show changed files and the merge base above the composer. | Показывать изменённые файлы и базу слияния над полем ввода. | plugin git (description) | `src/bb-0.50-plugins.json` |
-| Show changes | Показать изменения |  | `src/wave2-10.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показывать собственные запросы подтверждения Claude Code в режиме Full Access: правила permissions.ask, хуки PreToolUse, отвечающие ask, и встроенные проверки безопасности Claude Code. Если выключено, одобряется каждый запрос, и треды без присмотра никогда не ждут. Применяется со следующего хода. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
-| Show Commit button | Показывать кнопку коммита | plugin git (label) | `src/wave5.json` |
-| Show Commit in the thread header and actions menu. | Показывать «Коммит» в заголовке треда и меню действий. | plugin git (description) | `src/bb-0.50-plugins.json` |
-| Show current context usage | Показывать текущее использование контекста |  | `src/wave5.json` |
-| Show details | Показать подробности | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/pi-gateways.json` |
-| Show diagnostic events | Показывать диагностические события | SettingsView, thread-detail (text, title) | `src/wave5.json` |
-| Show diff | Показать дифф | plugin git (text) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update merge base branch | 无法更新合并基准分支 | plugin git (text) | `src/bb-0.51-02.json` |
+| Failed to update notifications | 无法更新通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Failed to update project. | 无法更新项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to update pull request | 无法更新 Pull Request | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
+| Failed to update queued message | 无法更新排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to update queued message. | 无法更新排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to update thread. | 无法更新对话。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
+| Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Failed turn | 失败的轮次 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | 工作流失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed · try again | 失败 · 重试 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
@@ -807,6 +817,9 @@
 | Machine ids whose rows are collapsed. | 已折叠行的机器 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Machine information | 机器信息 | MachineSettingsView (title) | `src/bb-0.51-07.json` |
 | Machine is no longer paired. | 机器已不再配对。 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
+| Machine is paused | 机器已暂停 |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | 机器正在暂停… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | 机器正在恢复… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | 机器维护 | MachineSettingsView (aria-label) | `src/bb-0.51-07.json` |
 | Machine name | 机器名称 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-07.json` |
 | Machine name or id (defaults to the server, or first online machine) | 机器名称或 ID（默认为服务器或第一台在线机器） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -998,18 +1011,5 @@
 | Mount only nearby rows in long timelines and expanded timeline details. | 在长时间线和展开的时间线详情中只挂载附近的行。 |  | `src/bb-0.51-03.json` |
 | Move | 移动 | workspace-route (text) | `src/bb-0.51-15.json` |
 | Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | 在智能体和机器之间双向迁移会话 — 将 bb 对话交接给其他提供商（也可以交接到另一台已注册的机器，并带上未提交的工作），或将外部的 Claude Code / Codex / Gemini CLI / OpenCode 会话（本地或远程）接管为 bb 对话。 |  | `src/bb-0.51-03.json` |
-| Move an archived thread to cold storage: write it to a file and remove it from bb's database | 将已归档的对话移入冷存储：写入文件并从 bb 的数据库中删除 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Move archived threads to cold storage | 将已归档的对话移入冷存储 | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51-10.json` |
-| Move bottom | 移到底部 | workspace-route (label) | `src/bb-0.51-15.json` |
-| Move left | 移到左侧 | workspace-route (label) | `src/bb-0.51-15.json` |
-| Move pane | 移动窗格 | workspace-route (aria-label) | `src/bb-0.51-15.json` |
-| Move right | 移到右侧 | workspace-route (label) | `src/bb-0.51-15.json` |
-| Move server here | 将服务器迁移到这里 | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.51-07.json` |
-| Move steps | 迁移步骤 | ServerMoveOverlayController (aria-label) | `src/bb-0.51-12.json` |
-| Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | 在“设置 → 机器”中将 bb 服务器迁移到另一台机器，并使用 bb server 导出或导入服务器数据。 | SettingsView (description) | `src/bb-0.51-12.json` |
-| Move the server to | 将服务器迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
-| Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
-| Move to section | 移到分区 | plugin thread-list (label, title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

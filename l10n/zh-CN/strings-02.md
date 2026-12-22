@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| collects logs, recent deploys, and failing checks before proposing the smallest fix | 先收集日志、最近的部署和失败的检查，再提出最小的修复方案 | plugin skills (description) | `src/bb-0.51-14.json` |
+| Color | 颜色 | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.51-11.json` |
+| comma, separated | work, test | plugin memory (placeholder) | `src/bb-0.51-09.json` |
+| Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | 以逗号分隔的“owner/repo”列表，作为从 BB 项目中发现的仓库之外的额外跟踪仓库。 | plugin github (description) | `src/bb-0.51-09.json` |
+| Command | 命令 | index (text) | `src/bb-0.51-06.json` |
+| Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
+| Command expired | 命令已过期 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Command expires in | 命令过期时间 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
 | Command Line | 命令行 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Command line | 命令行 | SettingsView (title) | `src/bb-0.51-12.json` |
 | Command used | 已使用的命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
@@ -416,6 +425,7 @@
 | Default branch | 默认分支 | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Default is bundled and always first; several add a picker to the composer. | 默认预设为内置且始终排在第一位；有多个预设时会在输入框中添加选择器。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | 默认机器 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Default mode | 默认模式 |  | `src/bb-0.52-templates.json` |
 | Default notifications | 默认通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
 | Default shortcut | 默认快捷键 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Default shortcut for Close focused chat pane | “关闭当前聊天窗格”的默认快捷键 |  | `src/bb-0.51-02.json` |
@@ -1000,15 +1010,5 @@
 | Failed to update keyboard shortcuts. | 无法更新键盘快捷键。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to update local source. | 无法更新本地源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to update merge base | 无法更新合并基准 | index, plugin git (text) | `src/bb-0.51-06.json` |
-| Failed to update merge base branch | 无法更新合并基准分支 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to update notifications | 无法更新通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Failed to update project. | 无法更新项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update pull request | 无法更新 Pull Request | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
-| Failed to update queued message | 无法更新排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to update queued message. | 无法更新排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to update thread. | 无法更新对话。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
