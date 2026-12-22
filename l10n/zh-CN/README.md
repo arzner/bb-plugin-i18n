@@ -52,7 +52,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 | translated | 6103 |
 | kept in English on purpose | 5 |
-| same as English | 30 |
+| same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 386 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Collect untranslated strings |
 | [2](strings-02.md) | collects logs, recent deploys, and faili… | Failed to update merge base |
 | [3](strings-03.md) | Failed to update merge base branch | Move a session between agents and machin… |
-| [4](strings-04.md) | Move an archived thread to cold storage:… | Ran headroom\_status |
-| [5](strings-05.md) | Ran JavaScript | Squash merge completed |
-| [6](strings-06.md) | Squash merge failed | Work remotely |
-| [7](strings-07.md) | Work with repositories, builds, changes,… | 🧠 Extended |
+| [4](strings-04.md) | Move an archived thread to cold storage:… | Ran progressive\_skill\_used |
+| [5](strings-05.md) | Ran script | Squash merge queued |
+| [6](strings-06.md) | Squash merge requires a local target bra… | Work with shells and command-line progra… |
+| [7](strings-07.md) | Work › Q3 | 🧠 Extended |
 
 ## Templates
 

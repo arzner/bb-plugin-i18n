@@ -337,7 +337,7 @@
 | No worktrees in this project yet | In diesem Projekt gibt es noch keine Worktrees |  | `src/bb-0.50-10.json` |
 | No worktrees in this project yet. | In diesem Projekt gibt es noch keine Worktrees. |  | `src/bb-0.50-10.json` |
 | Nobody until switched on | Niemand, bis eingeschaltet | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | Keine | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/bb-0.50-15.json` |
+| None | Keine | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/bb-0.50-15.json` |
 | none active | keine aktiv | plugin tasks (text) | `src/bb-0.50-34.json` |
 | None detected | Nichts erkannt | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
 | None installed | Nichts installiert | MachineSettingsView (text) | `src/bb-0.50-15.json` |
@@ -772,8 +772,6 @@
 | Pick them. | Wähle sie aus. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pick up skills added or changed on disk during this session | Skills übernehmen, die während dieser Sitzung auf der Festplatte hinzugefügt oder geändert wurden |  | `src/bb-0.50-11.json` |
 | Pick your address | Wähle deine Adresse |  | `src/bb-0.50-11.json` |
-| Pierre Dark Tritanopia | *same as English* | themes (pierre-dark-tritanopia) | `src/bb-0.50-11.json` |
-| Pierre Light Tritanopia | *same as English* | themes (pierre-light-tritanopia) | `src/bb-0.50-11.json` |
 | Pin | Anheften | index (label, title) | `src/bb-0.50-03.json` |
 | Pin or unpin the focused thread. | Den fokussierten Thread anheften oder lösen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Pin or unpin thread | Thread anheften oder lösen | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -1012,5 +1010,7 @@
 | Provider, model and reasoning (⇧ ⌘ M) | Anbieter, Modell und Denkaufwand (⇧ ⌘ M) |  | `src/bb-0.50-11.json` |
 | Provider, model, and reasoning | Anbieter, Modell und Denkaufwand | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | Anbieterunabhängige dauerhafte Erinnerungen für Agents. Wir empfehlen, die anbietereigene Erinnerungsfunktion zu deaktivieren, wenn du dieses Plugin verwendest. | marketplace, plugin memory (description, manifest.description) | `src/bb-0.50-27.json` |
+| Providers | Anbieter | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.50-22.json` |
+| Providers settings | Anbieter-Einstellungen |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

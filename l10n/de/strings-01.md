@@ -582,7 +582,7 @@
 | Blog — bb | *same as English* |  | `src/bb-0.50-06.json` |
 | Blue | Blau | SettingsView, plugin tasks (blue, label) | `src/bb-0.50-21.json` |
 | Board | *same as English* | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Bold | Fett | core, plugin tasks (label, text) | `src/bb-0.50-34.json` |
+| Bold | Fett | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Bootstrapping machine | Rechner wird eingerichtet | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | *same as English* | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.50-17.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | Branch-Änderungen sind nicht verfügbar, weil dieser Checkout nicht untersucht werden konnte. | plugin environment-project-checkout (guidance) | `src/bb-0.50-30.json` |

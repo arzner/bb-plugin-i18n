@@ -947,7 +947,7 @@
 | Failed subagent: | Ошибка субагента: | thread-detail (text) | `src/wave2-05.json` |
 | Failed to add folder. | Не удалось добавить папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Не удалось добавить локальный источник. | index (errorMessage) | `src/wave2-08.json` |
-| Failed to apply the code theme to the Pierre worker pool | Не удалось применить тему кода к пулу воркеров Pierre | pierre-worker-pool (text) | `src/wave2-08.json` |
+| Failed to apply the code theme to the Pierre worker pool | Не удалось применить тему кода к пулу воркеров Pierre |  | `src/wave2-08.json` |
 | Failed to archive environment threads | Не удалось перенести треды окружения в архив | index (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to archive some threads | Не удалось перенести некоторые треды в архив | index (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to archive thread | Не удалось архивировать тред | index (text) | `src/wave2-08.json` |

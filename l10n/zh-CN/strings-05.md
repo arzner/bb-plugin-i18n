@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Ran JavaScript | 已运行 JavaScript | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Ran progressive\_skill\_used | 已运行 progressive\_skill\_used |  | `src/bb-0.51-04.json` |
 | Ran script | 已运行脚本 | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
 | Ran security\_scan | 已运行 security\_scan |  | `src/bb-0.51-04.json` |
 | Ran skill | 已运行技能 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
@@ -1006,5 +1004,7 @@
 | Spread load | 分散负载 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Squash 合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merge completed | Squash 合并已完成 |  | `src/bb-0.51-04.json` |
+| Squash merge failed | Squash 合并失败 |  | `src/bb-0.51-04.json` |
+| Squash merge queued | Squash 合并已排队 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

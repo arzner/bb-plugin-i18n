@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для серверов: включено. |  | `src/bb-0.52-02.json` |
-| Show again | Показать снова |  | `src/wave2-07.json` |
 | Show all | Показать все | SettingsView, plugin mcp-gateway (text) | `src/wave5.json` |
 | Show all machines | Показать все машины | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
 | Show all notifications | Показать все уведомления | app-command-metadata (text) | `src/wave5.json` |
@@ -1007,5 +1005,7 @@
 | Update log copied | Журнал обновления скопирован | AppUpdateHostViews (successMessage) | `src/bb-0.50.json` |
 | Update needed | Нужно обновление | OnboardingFirstRun (updateNeeded) | `src/bb-0.50.json` |
 | Update needs attention | Обновление требует внимания | ToolsView (aria-label) | `src/batch2.json` |
+| Update now | Обновить сейчас | SettingsView (label) | `src/bb-0.50.json` |
+| Update or reinstall bb. | Обнови или переустанови bb. | ToolsView (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -485,7 +485,7 @@
 | Failed subagent: | 하위 에이전트 실패: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | 폴더를 추가하지 못했습니다. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | 로컬 소스를 추가하지 못했습니다. | index (errorMessage) | `src/bb-0.51-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | 코드 테마를 Pierre 작업자 풀에 적용하지 못했습니다 | pierre-worker-pool (text) | `src/bb-0.51-02.json` |
+| Failed to apply the code theme to the Pierre worker pool | 코드 테마를 Pierre 작업자 풀에 적용하지 못했습니다 |  | `src/bb-0.51-02.json` |
 | Failed to archive environment threads | 환경 스레드를 보관하지 못했습니다 | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive some threads | 일부 스레드를 보관하지 못했습니다 | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive thread | 스레드를 보관하지 못했습니다 | index (text) | `src/bb-0.51-02.json` |

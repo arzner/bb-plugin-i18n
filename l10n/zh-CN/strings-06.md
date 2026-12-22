@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Squash merge failed | Squash 合并失败 |  | `src/bb-0.51-04.json` |
-| Squash merge queued | Squash 合并已排队 |  | `src/bb-0.51-04.json` |
 | Squash merge requires a local target branch. | Squash 合并需要本地目标分支。 |  | `src/bb-0.51-04.json` |
 | Squash merge requires an existing local target branch. | Squash 合并需要已存在的本地目标分支。 |  | `src/bb-0.51-04.json` |
 | Squash merge this branch into the selected merge base. | 将此分支 Squash 合并到所选的合并基准。 |  | `src/bb-0.51-04.json` |
@@ -1007,5 +1005,7 @@
 | Work locally | 本地工作 |  | `src/bb-0.51-05.json` |
 | Work on host | 在主机上工作 |  | `src/bb-0.51-05.json` |
 | Work remotely | 远程工作 |  | `src/bb-0.51-05.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | 处理仓库、构建、更改、Pull Request、Issue 和审阅。 | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work with shells and command-line programs inside bb. | 在 bb 中使用 shell 和命令行程序。 | index, marketplace (description) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

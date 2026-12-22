@@ -444,7 +444,7 @@
 | No worktrees in this project yet | В этом проекте пока нет рабочих деревьев |  | `src/wave2-09.json` |
 | No worktrees in this project yet. | В этом проекте пока нет рабочих деревьев. |  | `src/batch3.json` |
 | Nobody until switched on | Никто, пока не включат | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | Нет | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/batch3.json` |
+| None | Нет | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/batch3.json` |
 | none active | нет активных | plugin tasks (text) | `src/wave5.json` |
 | None detected | Не обнаружено | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
 | None installed | Ничего не установлено | MachineSettingsView (text) | `src/batch3.json` |
@@ -895,8 +895,6 @@
 | Pick them. | Выбери их. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pick up skills added or changed on disk during this session | Подхватывать навыки, добавленные или изменённые на диске во время этой сессии |  | `src/wave5.json` |
 | Pick your address | Выбери свой адрес |  | `src/wave2-10.json` |
-| Pierre Dark Tritanopia | Pierre Тёмная (тританопия) | themes (pierre-dark-tritanopia) | `src/wave6.json` |
-| Pierre Light Tritanopia | Pierre Светлая (тританопия) | themes (pierre-light-tritanopia) | `src/wave6.json` |
 | Pin | Закрепить | index (label, title) | `core.json` |
 | Pin or unpin the focused thread. | Закрепить или открепить выбранный тред. | app-command-metadata (text) | `src/wave5.json` |
 | Pin or unpin thread | Закрепить или открепить тред | app-command-metadata (text) | `src/wave5.json` |
@@ -1015,5 +1013,7 @@
 | Press ⌘C | Нажми ⌘C | plugin connect (text) | `src/wave2-10.json` |
 | Prevent Codex from starting native subagents so agents use bb for delegation. | Не давать Codex запускать встроенных субагентов, чтобы агенты делегировали через bb. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
 | Prevent idle sleep | Не давать засыпать при простое | plugin keep-awake (title) | `src/bb-0.50-plugins.json` |
+| Preview | Предпросмотр | FilePreview, plugin theme-preview (text, mock) | `src/batch3.json` |
+| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | Проверяй темы bb на типичных экранах приложения, компонентах, оверлеях, токенах стилей и контрасте. | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

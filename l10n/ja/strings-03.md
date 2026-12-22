@@ -69,7 +69,7 @@
 | It says: | サーバーからのメッセージ： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 別のコンピューターの bb で開かれたタブです。 | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | 入力欄に保存されているので、再試行できます。 | thread-and-compose (description) | `src/bb-0.51-03.json` |
-| Italic | 斜体 | core, plugin tasks (label, text) | `src/bb-0.51-08.json` |
+| Italic | 斜体 | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source. | カタログとキャッシュされたアイコンは削除されます。そこからインストールされたプラグインは直接インストールとして実行され続け、記録されたソースからの更新をチェックし続けます。 | SettingsView (description) | `src/bb-0.51-03.json` |
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | どのブランチやタグにも含まれないコミットは到達不能になり、後のクリーンアップで Git が削除します。 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-08.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | 開発サーバーが実行中です。BB はサーバーを停止してから、データベース、ログ、スレッドのファイルを削除します。ソースの作業コピーは残ります。この操作は元に戻せません。 | plugin storage-retention (detail) | `src/bb-0.51-08.json` |
@@ -706,7 +706,7 @@
 | No usage sources available. | 利用できる使用量のソースがありません。 | plugin provider-usage (noSources) | `src/bb-0.51-08.json` |
 | No workflow runs were found for this thread. | このスレッドのワークフローの実行は見つかりませんでした。 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Nobody until switched on | オンにするまで誰も使えない | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | なし | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/bb-0.51-04.json` |
+| None | なし | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/bb-0.51-04.json` |
 | none active | アクティブなものはありません | plugin tasks (text) | `src/bb-0.51-09.json` |
 | None detected | 検出されませんでした | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | インストールなし | MachineSettingsView (text) | `src/bb-0.51-04.json` |

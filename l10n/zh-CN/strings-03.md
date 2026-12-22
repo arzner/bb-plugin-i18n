@@ -548,7 +548,7 @@
 | It says: | 服务器消息： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 它是在另一台计算机上的 bb 中打开的。 | BrowserTabDeck (body) | `src/bb-0.51-05.json` |
 | It's saved in its composer so you can retry. | 它已保存在其输入框中，你可以重试。 | thread-and-compose (description) | `src/bb-0.51-08.json` |
-| Italic | 斜体 | core, plugin tasks (label, text) | `src/bb-0.51-11.json` |
+| Italic | 斜体 | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source. | 其目录和缓存的图标将被删除。从中安装的插件会作为直接安装继续运行，并继续从记录的来源检查更新。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | 它上面不属于任何分支或标签的提交将变得不可达，git 会在之后的清理中删除它们。 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | 其开发服务器正在运行。BB 会先停止它，然后删除其数据库、日志和对话文件。源工作副本会保留。此操作无法撤销。 | plugin storage-retention (detail) | `src/bb-0.51-10.json` |

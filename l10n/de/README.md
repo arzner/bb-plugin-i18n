@@ -52,7 +52,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 | translated | 6063 |
 | kept in English on purpose | 30 |
-| same as English | 131 |
+| same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 384 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Collapse environment unavailable |
 | [2](strings-02.md) | Collapse finished turns | Failed to restore archived threads |
 | [3](strings-03.md) | Failed to restore environment. | Mixed |
-| [4](strings-04.md) | Mobile | Provider-independent durable memory for… |
-| [5](strings-05.md) | Providers | Singleton context-management group has n… |
-| [6](strings-06.md) | Size | Waiting for the machine to reconnect… |
-| [7](strings-07.md) | Waiting for the sign-in to finish… | 🧠 Extended |
+| [4](strings-04.md) | Mobile | Providers settings |
+| [5](strings-05.md) | Provisioned thread | Size preset |
+| [6](strings-06.md) | Skill | Waiting for this computer to connect… |
+| [7](strings-07.md) | Waiting for turn to start | 🧠 Extended |
 
 ## Templates
 

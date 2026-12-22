@@ -586,7 +586,7 @@
 | It says: | Antwort: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Er wurde in bb auf einem anderen Computer geöffnet. | BrowserTabDeck (body) | `src/bb-0.50-01.json` |
 | It's saved in its composer so you can retry. | Die Nachricht ist in ihrem Eingabefeld gespeichert, du kannst es also erneut versuchen. | thread-and-compose (description) | `src/bb-0.50-16.json` |
-| Italic | Kursiv | core, plugin tasks (label, text) | `src/bb-0.50-34.json` |
+| Italic | Kursiv | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source. | Sein Katalog und die zwischengespeicherten Symbole werden gelöscht. Daraus installierte Plugins laufen als Direktinstallationen weiter und suchen weiterhin in ihrer gespeicherten Quelle nach Updates. | SettingsView (description) | `src/bb-0.50-20.json` |
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Seine Commits, die auf keinem Branch oder Tag liegen, werden unerreichbar, und git löscht sie bei einer späteren Bereinigung. | plugin storage-retention (unsavedCommits) | `src/bb-0.50-33.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | Sein Entwicklungsserver läuft. BB stoppt ihn und löscht dann seine Datenbank, Protokolle und Thread-Dateien. Der Quell-Checkout bleibt erhalten. Das lässt sich nicht rückgängig machen. | plugin storage-retention (detail) | `src/bb-0.50-33.json` |

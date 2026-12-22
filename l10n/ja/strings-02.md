@@ -518,7 +518,7 @@
 | Failed subagent: | サブエージェントが失敗しました： | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | フォルダーを追加できませんでした。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | ローカルのソースを追加できませんでした。 | index (errorMessage) | `src/bb-0.51-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | コードテーマを Pierre のワーカープールに適用できませんでした | pierre-worker-pool (text) | `src/bb-0.51-02.json` |
+| Failed to apply the code theme to the Pierre worker pool | コードテーマを Pierre のワーカープールに適用できませんでした |  | `src/bb-0.51-02.json` |
 | Failed to archive environment threads | 環境のスレッドをアーカイブできませんでした | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive some threads | 一部のスレッドをアーカイブできませんでした | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive thread | スレッドをアーカイブできませんでした | index (text) | `src/bb-0.51-02.json` |

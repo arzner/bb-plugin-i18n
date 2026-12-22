@@ -1105,10 +1105,11 @@ not tell a number from a name, so the shape has no placeholder kind.
 `npm run strings` and `npm run dict` warn about a template that no
 language's template covers and `dict/source/templates-excluded.json` does
 not exclude. That file lists the templates without a template on purpose,
-in groups, each with its reason (errors of libraries and of bb's plugin
-SDK, CSS and URLs, labels translated by an exact entry for each value bb
-puts in the slot or by templates that spell that value out, bb 0.52.0's
-templates not looked at yet, #273).
+in groups, each with its reason (translated in a way the check does not
+see, by an exact entry for each value bb puts in the slot or by templates
+that spell that value out; rendered in pieces; errors of bb's plugin SDK
+and of the libraries it bundles, CSS and URLs; bb 0.52.0's templates not
+looked at yet, #273).
 
 ```sh
 npm run strings                      # bb-app@latest from npm, report only
@@ -1131,7 +1132,14 @@ stays English in every language on purpose (#160) and is listed only so
 that the list is complete. A string is ranked by its most visible place: one
 a developer plugin shares with bb is tier 1 and gets translated. The snapshot
 is a superset: it also holds literals that never reach the screen (log lines,
-library errors). Those are simply left untranslated.
+library errors). Those are simply left untranslated. The chunks of the
+syntax highlighters and of the diff library's worker pool in the app bundle
+(Shiki's `core`, `shiki`, `tokensToHtml` and `themes`, its regular
+expression engines, Highlights, @pierre/diffs' `pierre-worker-pool`:
+`LIBRARY_CHUNK`) are skipped like other vendor code: their literals are the
+libraries' errors and names, and nothing in them reaches bb 0.52's screens
+(the code themes' display names, bb's own `console.error` in the worker
+pool's chunk, #274).
 
 A plugin's server reaches the interface only through a few properties
 (`label`, `description`, `title`, `message`, …), and the labels of a

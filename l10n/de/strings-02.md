@@ -892,7 +892,7 @@
 | Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden | pierre-worker-pool (text) | `src/bb-0.50-16.json` |
+| Failed to apply the code theme to the Pierre worker pool | Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden |  | `src/bb-0.50-16.json` |
 | Failed to archive environment threads | Threads der Umgebung konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to archive some threads | Einige Threads konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to archive thread | Thread konnte nicht archiviert werden | index (text) | `src/bb-0.50-02.json` |

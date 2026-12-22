@@ -33,7 +33,7 @@
 | It says: | Відповідь: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Її відкрили в bb на іншому комп’ютері. | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | Його збережено в полі введення, тож можна повторити. | thread-and-compose (description) | `src/bb-0.51-03.json` |
-| Italic | Курсив | core, plugin tasks (label, text) | `src/bb-0.51-09.json` |
+| Italic | Курсив | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source. | Його каталог і кешовані значки видаляються. Встановлені з нього плагіни працюють далі як прямі встановлення й перевіряють оновлення із записаного джерела. | SettingsView (description) | `src/bb-0.51-03.json` |
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Його коміти, що не належать жодній гілці чи тегу, стають недосяжними, і git видалить їх під час пізнішого очищення. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | Його сервер розробки працює. BB зупинить його, а потім видалить його базу даних, журнали й файли тредів. Робоча копія вихідного коду лишається. Цю дію не можна скасувати. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
@@ -672,7 +672,7 @@
 | No usage sources available. | Немає доступних джерел даних про використання. | plugin provider-usage (noSources) | `src/bb-0.51-09.json` |
 | No workflow runs were found for this thread. | Для цього треду не знайдено запусків робочих процесів. | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Nobody until switched on | Ніхто, доки не ввімкнуть | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | Немає | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/bb-0.51-04.json` |
+| None | Немає | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/bb-0.51-04.json` |
 | none active | немає активних | plugin tasks (text) | `src/bb-0.51-11.json` |
 | None detected | Не виявлено | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | Нічого не встановлено | MachineSettingsView (text) | `src/bb-0.51-04.json` |

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6171 |
+| translated | 6169 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Code expired |
 | [2](strings-02.md) | Code expired, start again. | Failed to load file diff |
 | [3](strings-03.md) | Failed to load git diff | Markdown formatting in prompt box |
-| [4](strings-04.md) | Markdown view mode | Prevent idle sleep |
-| [5](strings-05.md) | Preview | Show a warning in the sidebar while this… |
-| [6](strings-06.md) | Show a warning in the sidebar while this… | Update needs attention |
-| [7](strings-07.md) | Update now | 🧠 Extended |
+| [4](strings-04.md) | Markdown view mode | Preview and validate bb themes across re… |
+| [5](strings-05.md) | Preview PDF files with the browser's bui… | Show again |
+| [6](strings-06.md) | Show all | Update or reinstall bb. |
+| [7](strings-07.md) | Update outside the version range | 🧠 Extended |
 
 ## Templates
 

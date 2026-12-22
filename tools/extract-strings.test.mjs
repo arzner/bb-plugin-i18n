@@ -172,6 +172,41 @@ describe("extract", () => {
       "app/dist/assets/flowDiagram-HODETNUW.js",
       "export const m={label:`Mermaid label`};",
     );
+    // The syntax highlighters' chunks (bb 0.52.0, #274): the libraries'
+    // errors and names, and bb's own console error, none of them on screen.
+    file(
+      "app/dist/assets/engine-javascript-C4Jk_eU2.js",
+      'export const r=()=>{throw Error(`Atomic group cannot have flags`)};export const f=x=>{throw Error(`Invalid flag "${x}"`)};export const u={label:`Uppercase`};',
+    );
+    file(
+      "app/dist/assets/core-DKhjabc3.js",
+      "export const s=[`Bold`,`Strikethrough`];export const p={title:`Pierre Dark Tritanopia`};",
+    );
+    file(
+      "app/dist/assets/themes-C4k_u07F.js",
+      'var h={"pierre-dark":`Pierre Dark`,"pierre-dark-tritanopia":`Pierre Dark Tritanopia`,"pierre-light-tritanopia":`Pierre Light Tritanopia`};' +
+        'function n(t){throw Error(`Theme collection already contains theme "${t.name}"`)}',
+    );
+    file(
+      "app/dist/assets/pierre-worker-pool-BhifcMOl.js",
+      [
+        "function Q(e,n){e.setRenderOptions({theme:n}).catch(e=>{console.error(`Failed to apply the code theme to the Pierre worker pool`,e)})}",
+        "function W(t){console.error(`Worker error:`,t);throw Error(`WorkerPoolManager: worker initialization timed out after ${t}ms`)}",
+        "export const o={title:`Worker slot failures`};",
+      ].join("\n"),
+    );
+    file("app/dist/assets/highlights-CbKOiZZz.js", "export const h={message:`Expected CSS palette`};");
+    file(
+      "app/dist/assets/shiki-BgFdntj_.js",
+      'export const g=l=>{throw Error(`Grammar for language "${l}" not loaded`)};export const t={title:`A theme or themes option is required`};',
+    );
+    file(
+      "app/dist/assets/tokensToHtml-DVFSmuPo.js",
+      "export const d=()=>{throw Error(`Highlighter is disposed`)};export const i=t=>{throw Error(`Cannot assign to read only array index '${t}'`)};",
+    );
+    file("app/dist/assets/engine-oniguruma-D--T0LcV.js", "throw Error(`Must invoke loadWasm first.`);");
+    // A chunk of bb's whose name only starts like one of them.
+    file("app/dist/assets/core-settings-AbCd1234.js", "export const c={label:`Core settings label`,title:`Bold`};");
     file("server/dist/builtin-plugins/marketplace.json", {
       categories: [
         { id: "security", displayName: "Security", description: "Protect credentials." },
@@ -482,6 +517,37 @@ describe("extract", () => {
     ]) {
       expect(texts.has(absent), absent).toBe(false);
     }
+  });
+
+  it("skips the syntax highlighters' chunks (#274)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    // The libraries' errors and names, in text and in text properties
+    // alike, and bb's own console error in the worker pool's chunk.
+    for (const absent of [
+      "Atomic group cannot have flags",
+      "Uppercase",
+      "Strikethrough",
+      "Pierre Dark",
+      "Pierre Dark Tritanopia",
+      "Pierre Light Tritanopia",
+      "Failed to apply the code theme to the Pierre worker pool",
+      "Worker error:",
+      "Worker slot failures",
+      "Expected CSS palette",
+      "Must invoke loadWasm first.",
+      "A theme or themes option is required",
+      "Highlighter is disposed",
+    ]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    // A string bb has elsewhere too keeps that place; a chunk whose name
+    // only starts like a library's is bb's.
+    expect(byText.get("Bold")).toEqual({ en: "Bold", where: ["core-settings"], as: ["title"] });
+    expect(byText.get("Core settings label")?.where).toEqual(["core-settings"]);
+    // No template of theirs.
+    const libraries = new Set(["core", "engine-javascript", "engine-oniguruma", "highlights", "pierre-worker-pool", "shiki", "themes", "tokensToHtml"]);
+    const where = [...extract(dir), ...extractTemplates(dir)].flatMap((entry) => entry.where);
+    expect(where.filter((name) => libraries.has(name))).toEqual([]);
   });
 
   it("reads the chunks a plugin's entries reach, under the entry's name", () => {

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Preview | Предпросмотр | FilePreview, plugin theme-preview (text, mock) | `src/batch3.json` |
-| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | Проверяй темы bb на типичных экранах приложения, компонентах, оверлеях, токенах стилей и контрасте. | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Preview PDF files with the browser's built-in viewer. | Просматривай PDF-файлы во встроенном просмотрщике браузера. | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Previous | Назад | plugin automations, plugin plugin-api-docs (text) | `src/batch2.json` |
 | Previous image | Предыдущее изображение | plugin-sdk-thread-members (aria-label) | `src/batch2.json` |
@@ -1007,5 +1005,7 @@
 | Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ПК: включено. |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ноутбуков: выключено. |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для машин неизвестного типа: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для серверов: включено. |  | `src/bb-0.52-02.json` |
+| Show again | Показать снова |  | `src/wave2-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

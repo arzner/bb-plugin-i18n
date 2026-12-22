@@ -484,7 +484,7 @@
 | Failed subagent: | Subagente com falha: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | Falha ao adicionar a pasta. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | Falha ao adicionar a origem local. | index (errorMessage) | `src/bb-0.51-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | Falha ao aplicar o tema de código ao pool de workers do Pierre | pierre-worker-pool (text) | `src/bb-0.51-02.json` |
+| Failed to apply the code theme to the Pierre worker pool | Falha ao aplicar o tema de código ao pool de workers do Pierre |  | `src/bb-0.51-02.json` |
 | Failed to archive environment threads | Falha ao arquivar as conversas do ambiente | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive some threads | Falha ao arquivar algumas conversas | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive thread | Falha ao arquivar a conversa | index (text) | `src/bb-0.51-02.json` |

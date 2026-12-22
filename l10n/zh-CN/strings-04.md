@@ -291,7 +291,7 @@
 | No worktrees in this project yet | 此项目还没有工作树 |  | `src/bb-0.51-03.json` |
 | No worktrees in this project yet. | 此项目还没有工作树。 |  | `src/bb-0.51-03.json` |
 | Nobody until switched on | 开启前无人可用 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | 无 | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/bb-0.51-07.json` |
+| None | 无 | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/bb-0.51-07.json` |
 | none active | 无活跃项 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | None detected | 未检测到 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
 | None installed | 未安装 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
@@ -706,8 +706,6 @@
 | Pick them. | 请选择项目。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pick up skills added or changed on disk during this session | 载入本次会话期间在磁盘上新增或修改的技能 |  | `src/bb-0.51-03.json` |
 | Pick your address | 选择你的地址 |  | `src/bb-0.51-03.json` |
-| Pierre Dark Tritanopia | *same as English* | themes (pierre-dark-tritanopia) | `src/bb-0.51-03.json` |
-| Pierre Light Tritanopia | *same as English* | themes (pierre-light-tritanopia) | `src/bb-0.51-03.json` |
 | Pin | 置顶 | index (label, title) | `src/bb-0.51-06.json` |
 | Pin or unpin the focused thread. | 置顶或取消置顶当前聚焦的对话。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Pin or unpin thread | 置顶或取消置顶对话 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -1012,5 +1010,7 @@
 | Ran background command: | 已运行后台命令： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran command | 已运行命令 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
 | Ran headroom\_status | 已运行 headroom\_status |  | `src/bb-0.51-04.json` |
+| Ran JavaScript | 已运行 JavaScript | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Ran progressive\_skill\_used | 已运行 progressive\_skill\_used |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

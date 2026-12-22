@@ -485,7 +485,7 @@
 | Failed subagent: | 子代理程式失敗： | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | 無法新增資料夾。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | 無法新增本機來源。 | index (errorMessage) | `src/bb-0.51-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | 無法將程式碼主題套用到 Pierre 工作池 | pierre-worker-pool (text) | `src/bb-0.51-02.json` |
+| Failed to apply the code theme to the Pierre worker pool | 無法將程式碼主題套用到 Pierre 工作池 |  | `src/bb-0.51-02.json` |
 | Failed to archive environment threads | 無法封存環境中的對話 | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive some threads | 部分對話無法封存 | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive thread | 無法封存對話 | index (text) | `src/bb-0.51-02.json` |

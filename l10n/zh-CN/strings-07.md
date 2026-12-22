@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Work with repositories, builds, changes, pull requests, issues, and reviews. | 处理仓库、构建、更改、Pull Request、Issue 和审阅。 | index, marketplace (description) | `src/bb-0.51-07.json` |
-| Work with shells and command-line programs inside bb. | 在 bb 中使用 shell 和命令行程序。 | index, marketplace (description) | `src/bb-0.51-07.json` |
 | Work › Q3 | 工作 › Q3 |  | `src/bb-0.51-05.json` |
 | Work, Personal… | 工作、个人… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
 | Worked | 已工作 | thread-detail (text, verb) | `src/bb-0.51-13.json` |

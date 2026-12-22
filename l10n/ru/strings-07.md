@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Update now | Обновить сейчас | SettingsView (label) | `src/bb-0.50.json` |
-| Update or reinstall bb. | Обнови или переустанови bb. | ToolsView (text) | `src/bb-0.50.json` |
 | Update outside the version range | Обновление вне диапазона версий | ToolsView (aria-label) | `src/bb-0.50.json` |
 | Update preferences | Настройки обновлений | SettingsView (title) | `src/bb-0.51.json` |
 | Update project path | Обновить путь к проекту | ProjectPathDialog (text) | `src/wave2-11.json` |

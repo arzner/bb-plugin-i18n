@@ -605,7 +605,7 @@
 | Blog — bb | Блог — bb |  | `src/wave2-02.json` |
 | Blue | Синий | SettingsView, plugin tasks (blue, label) | `core.json` |
 | Board | Доска | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Bold | Жирный | core, plugin tasks (label, text) | `src/bb-0.50-plugins.json` |
+| Bold | Жирный | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | boolean, ): ResolvedReplacement | *same as English* |  | `src/wave2-11.json` |
 | boolean; const PluginThreadPanelNavigationContext = createContext | *same as English* |  | `src/wave2-11.json` |
 | boolean; selectedThreadId?: string; status: ConnectionAwareQueryStatus; threads: ThreadListEntry\[\]; threadsSection: Omit | *kept in English on purpose* |  | `src/wave2-07.json` |

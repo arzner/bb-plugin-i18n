@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Size | Größe | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Size preset | Größenvoreinstellung | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | Skill | *same as English* | index, plugin skills (text) | `src/bb-0.50-04.json` |
 | Skill creator skill | Skill zum Erstellen von Skills | plugin bb-guide (label) | `src/bb-0.50-35.json` |
 | Skill install did not finish | Skill-Installation wurde nicht abgeschlossen | index (text) | `src/bb-0.50-04.json` |
@@ -1007,5 +1005,7 @@
 | Waiting for reconnection | Warte auf erneute Verbindung |  | `src/bb-0.50-14.json` |
 | Waiting for the machine to connect… | Warte, bis sich der Rechner verbindet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Waiting for the machine to reconnect… | Warte, bis sich der Rechner wieder verbindet… | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| Waiting for the sign-in to finish… | Warte auf den Abschluss der Anmeldung… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | Warte, bis sich dieser Computer verbindet… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)
