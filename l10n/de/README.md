@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 131 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 393 |
+| templates | 384 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 104 |
+| sentences translated as one unit | 105 |
 | window titles | 37 |
 
 ## Strings
@@ -370,7 +370,6 @@ examples of the numbers it is used for.
 | Send queued message `{n}` now | Nachricht `{n}` aus der Warteschlange jetzt senden |
 | Steer queued message `{n}` when ready | Mit Nachricht `{n}` aus der Warteschlange lenken, sobald bereit |
 | Queued message `{n}` actions | Aktionen für Nachricht `{n}` in der Warteschlange |
-| From `{name}` | Von `{name}` |
 | `{n}` attachment<br>`{n}` attachments | **1:** `{n}` Anhang<br>**0, 2, 3:** `{n}` Anhänge |
 | Sending today at `{name}` | Wird heute um `{name}` gesendet |
 | Sending tomorrow at `{name}` | Wird morgen um `{name}` gesendet |
@@ -412,6 +411,7 @@ examples of the numbers it is used for.
 | Loading the `{name}` form | Formular von `{name}` wird geladen |
 | Waiting for `{name}` to load. | Warte, bis `{name}` geladen ist. |
 | `{name}` didn't load. | `{name}` wurde nicht geladen. |
+| Show `{name}` with | `{name}` anzeigen mit |
 | Collapse workflow `{name}` | Workflow „`{name}`“ einklappen |
 | Workflow: `{name}` | Workflow: `{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | **1:** `{n}` Workflow einklappen<br>**0, 2, 3:** `{n}` Workflows einklappen |
@@ -432,7 +432,6 @@ examples of the numbers it is used for.
 | Retry failed turn from {label} | Fehlgeschlagene Runde von {label} wiederholen |
 | Scheduled for {label} | Geplant für {label} |
 | Scheduled for Tomorrow `{name}` | Geplant für morgen, `{name}` |
-| Tomorrow `{name}` | Morgen `{name}` |
 | Held by `{name}` · {message} | Von `{name}` zurückgehalten · {message} |
 | Waiting for `{name}` to be ready | Warte, bis `{name}` bereit ist |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | **1:** Zuständigkeit für `{n}` Thread geändert<br>**0, 2, 3:** Zuständigkeit für `{n}` Threads geändert |
@@ -451,13 +450,10 @@ examples of the numbers it is used for.
 | Open `{name}` in editor | `{name}` im Editor öffnen |
 | `{name}` has no changes to expand | `{name}` hat keine Änderungen zum Aufklappen |
 | `{name}` image preview | Bildvorschau von `{name}` |
-| Open with `{name}` | Mit `{name}` öffnen |
-| Open in `{name}` | In `{name}` öffnen |
 | Open in editor (`{name}`) | Im Editor öffnen (`{name}`) |
 | detached `{name}` | detached `{name}` |
 | `{name}` (empty) | `{name}` (leer) |
 | Unknown checkout: {message} | Unbekannter Checkout: {message} |
-| `{name}` disconnected | `{name}` getrennt |
 | Could not load models for `{name}`. | Modelle für `{name}` konnten nicht geladen werden. |
 | `{name}` (current thread) | `{name}` (aktueller Thread) |
 | Provider, model and reasoning (`{name}`) | Anbieter, Modell und Denkaufwand (`{name}`) |
@@ -469,7 +465,6 @@ examples of the numbers it is used for.
 | Attachment only (`{name}`) | Nur Anhang (`{name}`) |
 | Failed to attach: `{name}` | Anhängen fehlgeschlagen: `{name}` |
 | Failed to attach `{name}`: {message} | `{name}` konnte nicht angehängt werden: {message} |
-| `{name}` answer | Antwort: `{name}` |
 | Question `{n}` answer | Antwort auf Frage `{n}` |
 | Filter and sort: {label}, {label2} | Filter und Sortierung: {label}, {label2} |
 | Filter and sort: {label}, {label2}, ascending | Filter und Sortierung: {label}, {label2}, aufsteigend |
@@ -478,14 +473,10 @@ examples of the numbers it is used for.
 | {label}, descending. Sort ascending | {label}, absteigend. Aufsteigend sortieren |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | `{name}`+Enter öffnet in geteilter Ansicht. Escape kehrt zu den Befehlen zurück. |
 | {label} (Esc) | {label} (Esc) |
-| Switch to `{name}` | Zu `{name}` wechseln |
-| Close `{name}` | `{name}` schließen |
 | `{name}` tab actions | Aktionen für Tab „`{name}`“ |
-| Collapse `{name}` | `{name}` einklappen |
 | Thread details: `{name}` | Thread-Details: `{name}` |
 | Thread: `{name}` | Thread: `{name}` |
 | `{n}`+ results | `{n}`+ Ergebnisse |
-| Running `{name}` | Läuft: `{name}` |
 
 ## Hints with the name their place shows
 
@@ -776,6 +767,7 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | Wird │ heute um `{name}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | Wird │ morgen um `{name}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Wird │ am `{name}` um `{name2}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | Immer │ \[…\] │ anzeigen mit | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

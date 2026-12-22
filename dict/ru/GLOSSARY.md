@@ -863,9 +863,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | prompt cache (a thread idle past it; the composer's card and the send button) | кэш промпта: «Кэш промпта истёк: …» |
 | &lt;n&gt; tokens of a thread's history, the count as bb writes it ("950", "12k", "1m") | «950 токенов», «12k токенов»: after "k" or "m" the plural of many, one form; where a verb or an adjective would have to agree, the count goes in parentheses or after a colon («Сохранить всю историю (950 токенов)», «будет сжато токенов: 12k») |
 | queued message &lt;n&gt; (the hints of a queued message's buttons) | «сообщение 2 в очереди», «Удалить сообщение 2 из очереди» |
-| From &lt;sender&gt; (a queued message's sender) | «От: …», the sender as written |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; (a send time; the time in the browser's format) | «Отправится сегодня в 17:30», «… завтра в …», «… Dec 5 в …» |
 | Split left, right, top, bottom (a dragged tab's drop zones, next to "Move left": «Влево») | «Разделить: слева», «Разделить: справа», «Разделить: сверху», «Разделить: снизу» |
-| Close &lt;tab&gt;, Collapse &lt;card&gt; (a tab's label or a card's title, possibly a file's name) | «Закрыть: Terminal», «Свернуть: …»: after a colon, as written; bb's own cards that fold have exact entries («Свернуть: не удалось очистить машину», «Свернуть фоновые агенты») |
-| &lt;short label&gt; answer (the question card's answer field) | «Ответ: …», the label kept whole |
 | Question &lt;n&gt; answer (bb's short label of the n-th question, when the agent gave none) | «Ответ на вопрос 2» |

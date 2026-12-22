@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 395 |
+| templates | 386 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 97 |
+| sentences translated as one unit | 98 |
 | window titles | 40 |
 
 ## Strings
@@ -369,7 +369,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Send queued message `{n}` now | 立即发送排队消息 `{n}` |
 | Steer queued message `{n}` when ready | 就绪时用排队消息 `{n}` 引导 |
 | Queued message `{n}` actions | 排队消息 `{n}` 的操作 |
-| From `{name}` | 来自 `{name}` |
 | `{n}` attachment<br>`{n}` attachments | `{n}` 个附件 |
 | Sending today at `{name}` | 将于今天 `{name}` 发送 |
 | Sending tomorrow at `{name}` | 将于明天 `{name}` 发送 |
@@ -411,6 +410,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Loading the `{name}` form | 正在加载 `{name}` 表单 |
 | Waiting for `{name}` to load. | 正在等待 `{name}` 加载。 |
 | `{name}` didn't load. | `{name}` 未能加载。 |
+| Show `{name}` with | 显示 `{name}` 时使用 |
 | Collapse workflow `{name}` | 收起工作流“`{name}`” |
 | Workflow: `{name}` | 工作流：`{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | 收起 `{n}` 个工作流 |
@@ -431,7 +431,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Retry failed turn from {label} | 重试 {label} 失败的轮次 |
 | Scheduled for {label} | 已计划于 {label} |
 | Scheduled for Tomorrow `{name}` | 已计划于明天 `{name}` |
-| Tomorrow `{name}` | 明天 `{name}` |
 | Held by `{name}` · {message} | 被 `{name}` 暂留 · {message} |
 | Waiting for `{name}` to be ready | 正在等待 `{name}` 就绪 |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | 已更改 `{n}` 个对话的负责人 |
@@ -450,13 +449,10 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Open `{name}` in editor | 在编辑器中打开 `{name}` |
 | `{name}` has no changes to expand | `{name}` 没有可展开的更改 |
 | `{name}` image preview | `{name}` 的图片预览 |
-| Open with `{name}` | 用 `{name}` 打开 |
-| Open in `{name}` | 在 `{name}` 中打开 |
 | Open in editor (`{name}`) | 在编辑器中打开（`{name}`） |
 | detached `{name}` | 分离的 `{name}` |
 | `{name}` (empty) | `{name}`（空） |
 | Unknown checkout: {message} | 未知工作副本：{message} |
-| `{name}` disconnected | `{name}` 已断开连接 |
 | Could not load models for `{name}`. | 无法加载 `{name}` 的模型。 |
 | `{name}` (current thread) | `{name}`（当前对话） |
 | Provider, model and reasoning (`{name}`) | 提供商、模型和推理（`{name}`） |
@@ -468,7 +464,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Attachment only (`{name}`) | 仅附件（`{name}`） |
 | Failed to attach: `{name}` | 无法附加：`{name}` |
 | Failed to attach `{name}`: {message} | 无法附加 `{name}`：{message} |
-| `{name}` answer | 回答：`{name}` |
 | Question `{n}` answer | 问题 `{n}` 的回答 |
 | Filter and sort: {label}, {label2} | 筛选和排序：{label}，{label2} |
 | Filter and sort: {label}, {label2}, ascending | 筛选和排序：{label}，{label2}，升序 |
@@ -477,14 +472,10 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | {label}, descending. Sort ascending | {label}，降序。改为升序排序 |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | 按 `{name}`+Enter 在分屏中打开。按 Escape 返回命令。 |
 | {label} (Esc) | {label}（Esc） |
-| Switch to `{name}` | 切换到 `{name}` |
-| Close `{name}` | 关闭 `{name}` |
 | `{name}` tab actions | “`{name}`”标签页的操作 |
-| Collapse `{name}` | 收起 `{name}` |
 | Thread details: `{name}` | 对话详情：`{name}` |
 | Thread: `{name}` | 对话：`{name}` |
 | `{n}`+ results | `{n}`+ 个结果 |
-| Running `{name}` | 正在运行 `{name}` |
 
 ## Hints with the name their place shows
 
@@ -752,6 +743,7 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | 将于 │ 今天 `{name}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | 将于 │ 明天 `{name}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 将于 │ `{name}` `{name2}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | 始终在显示 │ \[…\] │ 时使用 | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

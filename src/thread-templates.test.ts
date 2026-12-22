@@ -36,7 +36,6 @@ const LABELS: readonly Label[] = [
   { english: "Send queued message 2 now", keep: ["2"], words: ["Send", "queued"] },
   { english: "Steer queued message 2 when ready", keep: ["2"], words: ["Steer", "when ready"] },
   { english: "Queued message 2 actions", keep: ["2"], words: ["Queued", "actions"] },
-  { english: `From ${NAME}`, keep: [NAME], words: ["From "] },
   { english: "3 attachments", keep: ["3"], words: ["attachments"] },
   // The toast after a send time changes and the dialog's time zone (`rt`, `Je`, `Ye`).
   { english: "Sending today at 5:30 PM", keep: ["5:30 PM"], words: ["Sending", "today"] },
@@ -71,6 +70,7 @@ const LABELS: readonly Label[] = [
   { english: "Loading the Tasks form", keep: ["Tasks"], words: ["Loading the", "Tasks form"] },
   { english: "Waiting for Tasks to load.", keep: ["Tasks"], words: ["Waiting for", "to load"] },
   { english: "Tasks didn't load.", keep: ["Tasks"], words: ["didn't load"] },
+  { english: "Show ::chart with", keep: ["::chart"], words: ["Show", " with"] },
   // Workflows and background work (`zX`, `RX`, `tZ`, `iZ`, `$X`).
   { english: "Collapse workflow Release 0.12", keep: ["Release 0.12"], words: ["Collapse workflow"] },
   { english: "Workflow: Release 0.12", keep: ["Release 0.12"], words: [] },
@@ -86,7 +86,6 @@ const LABELS: readonly Label[] = [
   { english: "Stop background script: build.sh", keep: ["build.sh"], words: ["Stop", "background"] },
   { english: "What Explore the repo is doing", keep: ["Explore the repo"], words: ["What", "is doing"] },
   { english: "Model: sonnet", keep: ["sonnet"], words: ["Model:"] },
-  { english: "Running mcp__tasks__create", keep: ["mcp__tasks__create"], words: ["Running"] },
   // The to-do card and the plan's row (`jX`, `xp`).
   { english: "To-do list: 2 of 5 items complete", keep: ["2", "5"], words: ["To-do list", "complete"] },
   { english: "3/5 complete", keep: ["3/5"], words: ["complete"] },
@@ -95,7 +94,6 @@ const LABELS: readonly Label[] = [
   { english: "Retry failed turn from Dec 5 5:30 PM", keep: ["Dec 5 5:30 PM"], words: ["Retry failed turn"] },
   { english: "Scheduled for 5:30 PM", keep: ["5:30 PM"], words: ["Scheduled for"] },
   { english: "Scheduled for Tomorrow 5:30 PM", keep: ["5:30 PM"], words: ["Scheduled for", "Tomorrow"] },
-  { english: "Tomorrow 5:30 PM", keep: ["5:30 PM"], words: ["Tomorrow"] },
   { english: "Held by Tasks · Waiting for a reviewer", keep: ["Tasks", "Waiting for a reviewer"], words: ["Held by"] },
   { english: "Waiting for studio-mac to be ready", keep: ["studio-mac"], words: ["Waiting for", "to be ready"] },
   { english: "Ownership changed for 3 threads", keep: ["3"], words: ["Ownership changed"] },
@@ -124,13 +122,10 @@ const LABELS: readonly Label[] = [
   { english: `Open ${FILE} in editor`, keep: [FILE], words: ["Open", "in editor"] },
   { english: `${FILE} has no changes to expand`, keep: [FILE], words: ["has no changes"] },
   { english: "cat.png image preview", keep: ["cat.png"], words: ["image preview"] },
-  { english: "Open with Markdown PRO", keep: ["Markdown PRO"], words: ["Open with"] },
-  { english: "Open in VS Code", keep: ["VS Code"], words: ["Open in"] },
   { english: "Open in editor (⌘ E)", keep: ["⌘ E"], words: ["Open in editor"] },
   // The checkout's label (`SN`) and the composer's machine.
   { english: "feature/login (empty)", keep: ["feature/login"], words: ["(empty)"] },
   { english: "Unknown checkout: path_not_found", keep: ["path_not_found"], words: ["Unknown checkout"] },
-  { english: "studio-mac disconnected", keep: ["studio-mac"], words: ["disconnected"] },
   // The composer: the model menu, the microphone, attachments (thread-and-compose, workspace-route `xa`, plugin-sdk-thread-members).
   { english: "Could not load models for Codex.", keep: ["Codex"], words: ["Could not load"] },
   { english: "Codex (current thread)", keep: ["Codex"], words: ["current thread"] },
@@ -145,7 +140,6 @@ const LABELS: readonly Label[] = [
   { english: "Failed to attach: cat.png, notes.txt", keep: ["cat.png, notes.txt"], words: ["Failed to attach"] },
   { english: "Failed to attach cat.png: quota exceeded", keep: ["cat.png", "quota exceeded"], words: ["Failed to attach"] },
   // The question card's answer field: the short label kept whole (README).
-  { english: "Release answer", keep: ["Release"], words: [" answer"] },
   // The thread search palette (`ke`, `Ze`) and the command palette's servers.
   { english: "Filter and sort: All, Relevance", keep: [], words: ["Filter and sort", "Relevance"] },
   { english: "Filter and sort: Archived, Updated at, descending", keep: [], words: ["Filter and sort", "descending"] },
@@ -154,10 +148,8 @@ const LABELS: readonly Label[] = [
   { english: "Created at, ascending. Sort descending", keep: [], words: ["ascending", "Sort descending"] },
   { english: "Use ⌘+Enter to open in split. Use Escape to return to commands.", keep: ["⌘+"], words: ["open in split"] },
   { english: "Use Ctrl+Enter to open in split. Use Escape to return to commands.", keep: ["Ctrl+"], words: ["open in split"] },
-  { english: "Switch to Home server", keep: ["Home server"], words: ["Switch to"] },
   { english: "3+ results", keep: ["3"], words: ["results"] },
   // The panel's tabs and the thread outline (ThreadSecondaryPanel, ThreadOutline, the thread details' row).
-  { english: `Close ${FILE}`, keep: [FILE], words: ["Close"] },
   { english: `${FILE} tab actions`, keep: [FILE], words: ["tab actions"] },
   { english: "Terminal tab actions", keep: ["Terminal"], words: ["tab actions"] },
   { english: `Thread: ${NAME}`, keep: [NAME], words: [] },
@@ -177,12 +169,9 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Scheduled for Tomorrow 5:30 PM": "Запланировано на завтра, 5:30 PM",
     "Sending tomorrow at 17:30": "Отправится завтра в 17:30",
     "Terminal tab actions": "Действия с вкладкой «Terminal»",
-    "Close Terminal": "Закрыть: Terminal",
     "Question 2 answer": "Ответ на вопрос 2",
     "Collapse machine cleanup failed": "Свернуть: не удалось очистить машину",
     "Retry failed turn from Dec 5 5:30 PM": "Повторить неудавшийся ход (Dec 5 5:30 PM)",
-    "Release answer": "Ответ: Release",
-    "studio-mac disconnected": "Машина «studio-mac» отключена",
   },
   de: {
     "Delete queued message 2": "Nachricht 2 aus der Warteschlange löschen",
@@ -192,7 +181,6 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "1/1 agents": "1/1 Agent",
     "1/1 steps done": "1/1 Schritt erledigt",
     "Sending Dec 5 at 5:30 PM": "Wird am Dec 5 um 5:30 PM gesendet",
-    "Open in VS Code": "In VS Code öffnen",
     "Updated at, descending. Sort ascending": "Aktualisiert am, absteigend. Aufsteigend sortieren",
   },
   "zh-CN": {
@@ -324,12 +312,8 @@ describe("labels of a thread's screen around a number or a name (#273)", () => {
 
     it(`${locale}: keeps a name that reads like a label or a template as written`, () => {
       for (const [english, name] of [
-        ["From Settings", "Settings"],
-        ["From Delete queued message 2", "Delete queued message 2"],
         ["Workflow: Show all", "Show all"],
-        ["Open in Settings", "Settings"],
         ["Model: Default", "Default"],
-        ["Switch to Show 12 more lines", "Show 12 more lines"],
       ] as const) {
         expect(translate(english) ?? english, english).toContain(name);
       }
@@ -351,6 +335,24 @@ describe("labels of a thread's screen around a number or a name (#273)", () => {
       // The sort's field is one of bb's labels and is translated in the slot.
       expect(translate("Updated at, descending. Sort ascending")).toContain(translate("Updated at")!);
       expect(templates.match("Zebra stripes, descending. Sort ascending")).toBeNull();
+    });
+
+    it(`${locale}: leaves a person's or an agent's sentence alone where it reads like a label around a word (#353)`, () => {
+      // A queued message's preview and a background task's description are not protected yet:
+      // no template of this slice reads such a sentence.
+      for (const english of [
+        "Close the database connection",
+        "Running tests",
+        "From now on use pnpm",
+        "Open in VS Code and fix the import",
+        "Switch to the main branch",
+        "Tomorrow we ship it",
+        "Collapse the two migrations",
+        "Give me a short answer",
+        "The VPN got disconnected",
+      ]) {
+        expect(translate(english), english).toBeNull();
+      }
     });
 
     it(`${locale}: folds bb's cards by an exact entry, never by a template around a lowercased label`, () => {
@@ -381,10 +383,9 @@ describe("labels of a thread's screen around a number or a name (#273)", () => {
       translator = new Translator({ dictionary: dictionaryFor(locale), templates, root: document.body, editorPlaceholders: [] });
       translator.start();
       expect(document.getElementById("second")!.getAttribute("aria-label")).toBe(translate("Question 2 answer"));
-      // On the first question "Question 2" is the agent's short label: kept whole.
-      const first = document.getElementById("first")!.getAttribute("aria-label")!;
-      expect(first).toContain("Question 2");
-      expect(first).toBe(templates.translate("Question 2 answer".replace("Question 2", "\uE000"))!.replace("\uE000", "Question 2"));
+      // On the first question "Question 2" is the agent's short label: kept whole, the hint as bb wrote it
+      // until a language has "{name} answer" (#353).
+      expect(document.getElementById("first")!.getAttribute("aria-label")).toBe("Question 2 answer");
     });
 
     it(`${locale}: has an exact entry for each value bb puts in the slots it excludes`, () => {

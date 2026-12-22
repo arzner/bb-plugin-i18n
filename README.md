@@ -419,7 +419,7 @@ named "section"): both places at once and each place alone are tried,
 also places that overlap ("Collapse Collapse Collapse threads" of a thread
 titled "Collapse Collapse"), and the reading whose template has the most
 words of its own wins, the first of equals: "Collapse {name} section",
-not "Collapse {name}" with the name and bb's word as one name (#273). A
+not a shorter "Collapse {name}" with the name and bb's word as one name (#273). A
 name on several lines is no template's `{name}`. A hint no template
 covers that way
 stays English there. The one entry for the whole hint that does apply is
@@ -2283,6 +2283,12 @@ npm run dict      # rebuild src/dictionaries/ and l10n/ from dict/
 npm run build
 ```
 
+`vitest.setup.ts` lets each test worker's event loop turn before every test
+(#322): vitest's worker reads the answers to its own RPC calls, which time
+out after 60 s, only when its loop turns, and a file's synchronous tests run
+back to back without one. Under host load such a file would end the run with
+`Timeout calling "onTaskUpdate"` though every test passed.
+
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
@@ -2711,19 +2717,19 @@ section.
   machine named "Open workspace in QA" its alert as «Открыть рабочую
   область в QA is offline», as a file named "pi update available" did
   with "{name} update available" before.
-  The plain templates of a thread's screen (#273) read any label of their
-  shape that has no entry of its own, also one a developer plugin keeps
-  English on purpose (#160): the Plugin API docs' "Running & reacting"
-  reads «Выполняется: & reacting» ("Running {name}", a provider's tool
-  while it runs), Theme Preview's "Close navigation preview" «Закрыть:
-  navigation preview» ("Close {name}", a panel tab's close button, #350).
-  A queued message's send time on a later day keeps the date as the
-  browser writes it («Отправится Dec 5 в 17:30»), and a tab's label stays
-  as written in its hints, bb's own ("Terminal") too: the panel's strip
-  does not tell a file named "Settings" from a tab of bb's. bb's status of
-  a queued message (its time, a retry after bb restarted) is translated
-  above the queue but stays English in the message's own row, whose text
-  is protected (#352).
+  A few labels of a thread's screen around one free value next to one
+  common word stay English for now ("Close <tab>", "Running <tool>",
+  "From <sender>", "Open in <app>", "Switch to <server>", "<short label>
+  answer", #273): bb shows a person's and an agent's own words unprotected
+  in a few places (a queued message's `title`, the queue while it loads, a
+  background task's description), and a plain template would translate a
+  sentence there that starts the same way (#353). A queued message's send
+  time on a later day keeps the date as the browser writes it
+  («Отправится Dec 5 в 17:30»), and a tab's label stays as written in its
+  hints, bb's own ("Terminal") too: the panel's strip does not tell a file
+  named "Settings" from a tab of bb's. bb's status of a queued message (its
+  time, a retry after bb restarted) is translated above the queue but
+  stays English in the message's own row, whose text is protected (#352).
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs

@@ -3,13 +3,12 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.81 (bb 0.52.0)
+## 0.12.82 (bb 0.52.0)
 
 - Templates for the labels of a thread's screen that bb 0.52.0 builds
   around a number or a name, in all nine languages (#273, tier 1, the
   first part): the hints of a queued message's buttons ("Delete queued
-  message 2", "Steer queued message 2 when ready"), its sender and
-  attachments, the toast and the dialog of a send time ("Sending tomorrow
+  message 2", "Steer queued message 2 when ready") and its attachments, the toast and the dialog of a send time ("Sending tomorrow
   at 17:30", a row for "Sends" + "today at 17:30"), the prompt cache's
   card and the send button with a thread's tokens ("Compact 48k tokens
   before sending", "Keep all 950 tokens of history", the count as bb
@@ -21,15 +20,18 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   for …", "Open … in editor"), the checkout's label ("main (empty)",
   "detached 21332a9"), the composer's model menu, microphone and
   attachments ("Turn on … to use this model", "Attachment only (3
-  files)"), the question card's answer field ("<label> answer", bb's own
-  "Question 2 answer"), the
-  thread search palette's filter and sort, the panel's tabs ("Close …",
-  "… tab actions") and a provider's tool while it runs ("Running …", next
-  to "Ran {name}"). Names, paths, times and counts stay as bb wrote them,
+  files)"), the question card's answer field for bb's own "Question 2",
+  the thread search palette's filter and sort, a directive's plugin menu
+  ("Show ::chart with", a row for "Always show" + the directive + "with")
+  and the panel's tabs ("… tab actions"). Names, paths, times and counts stay as bb wrote them,
   and so do a tab's label and a card's title, which may be a file's or a
   branch's name; bb's own label in a slot that holds only bb's is
   translated (the palette's sort field). bb's status of a queued message
   stays English inside the message's row, whose text is protected (#352).
+  Ten labels around one free value next to one common word ("Close …",
+  "Running …", "From …", "Open in …", "Switch to …", "… answer") wait for
+  the places where bb shows a person's or an agent's own words unprotected
+  (#353): a plain template would translate such a sentence there.
 - Exact entries for the values bb puts in a slot: a dragged tab's drop
   zones ("Split left", …), a paused cloud machine's card ("Machine is
   paused", …), a turn retried after bb restarted ("Resume after bb
@@ -37,7 +39,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Ultrafast mode") and bb's cards that fold with their label lowercased
   ("Collapse machine cleanup failed", "Collapse background agents", …).
 - `dict/source/templates-excluded.json`: 267 of bb 0.52.0's 549 tier 1
-  templates leave the group "Not looked at yet": 78 have a template now,
+  templates leave the group "Not looked at yet": 69 have a template now,
   the others go to groups with their reason (an exact entry for each
   value, templates that spell a helper's value out, the approval card's
   data, hints inside a command's output or a message's Markdown, text bb
@@ -49,10 +51,20 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - A hint with a name a person gave ("Collapse section section" of a
   section named "section") is read by the template with the most words of
   its own among the readings of the name, not by the first that puts the
-  name back: a general "Collapse {name}" no longer takes it from
-  "Collapse {name} section".
+  name back: a shorter template around the hint ("Collapse {name}") can no
+  longer take it from "Collapse {name} section".
 - Glossaries: the prompt cache, a thread's tokens, a queued message's
   number, a send time, the drop zones of a tab.
+
+## 0.12.81 (bb 0.52.0)
+
+- Tests only, nothing changes for the user (#322). A full `npm test` run
+  under host load no longer ends with vitest's unhandled `Timeout calling
+  "onTaskUpdate"` while every test passes: `vitest.setup.ts`, the setup file
+  of the new `vitest.config.ts`, lets the test worker's event loop turn
+  before every test, so a file's synchronous tests no longer run for over a
+  minute without the worker reading the answers to its RPC calls. The
+  row entries' cases drop their own such hook (#301).
 
 ## 0.12.80 (bb 0.52.0)
 

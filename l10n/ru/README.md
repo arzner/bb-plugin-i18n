@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 394 |
+| templates | 385 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
-| sentences translated as one unit | 102 |
+| sentences translated as one unit | 103 |
 | window titles | 40 |
 
 ## Strings
@@ -371,7 +371,6 @@ examples of the numbers it is used for.
 | Send queued message `{n}` now | Отправить сообщение `{n}` из очереди сейчас |
 | Steer queued message `{n}` when ready | Направить сообщение `{n}` из очереди, когда будет готово |
 | Queued message `{n}` actions | Действия с сообщением `{n}` в очереди |
-| From `{name}` | От: `{name}` |
 | `{n}` attachment<br>`{n}` attachments | **1, 21, 31:** `{n}` вложение<br>**2, 3, 4:** `{n}` вложения<br>**0, 5, 6, 0.5:** `{n}` вложений |
 | Sending today at `{name}` | Отправится сегодня в `{name}` |
 | Sending tomorrow at `{name}` | Отправится завтра в `{name}` |
@@ -413,6 +412,7 @@ examples of the numbers it is used for.
 | Loading the `{name}` form | Загрузка формы `{name}` |
 | Waiting for `{name}` to load. | Ожидание загрузки `{name}`. |
 | `{name}` didn't load. | `{name}` не загрузился. |
+| Show `{name}` with | Показывать `{name}` с помощью |
 | Collapse workflow `{name}` | Свернуть воркфлоу «`{name}`» |
 | Workflow: `{name}` | Воркфлоу: `{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | Свернуть воркфлоу (`{n}`) |
@@ -433,7 +433,6 @@ examples of the numbers it is used for.
 | Retry failed turn from {label} | Повторить неудавшийся ход ({label}) |
 | Scheduled for {label} | Запланировано на {label} |
 | Scheduled for Tomorrow `{name}` | Запланировано на завтра, `{name}` |
-| Tomorrow `{name}` | Завтра `{name}` |
 | Held by `{name}` · {message} | Удерживает `{name}` · {message} |
 | Waiting for `{name}` to be ready | Ожидание готовности `{name}` |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | Владелец изменён у тредов: `{n}` |
@@ -452,13 +451,10 @@ examples of the numbers it is used for.
 | Open `{name}` in editor | Открыть `{name}` в редакторе |
 | `{name}` has no changes to expand | В `{name}` нет изменений для показа |
 | `{name}` image preview | Превью изображения `{name}` |
-| Open with `{name}` | Открыть с помощью `{name}` |
-| Open in `{name}` | Открыть в `{name}` |
 | Open in editor (`{name}`) | Открыть в редакторе (`{name}`) |
 | detached `{name}` | отделенный `{name}` |
 | `{name}` (empty) | `{name}` (пустая) |
 | Unknown checkout: {message} | Неизвестная рабочая копия: {message} |
-| `{name}` disconnected | Машина «`{name}`» отключена |
 | Could not load models for `{name}`. | Не удалось загрузить модели `{name}`. |
 | `{name}` (current thread) | `{name}` (текущий тред) |
 | Provider, model and reasoning (`{name}`) | Провайдер, модель и рассуждение (`{name}`) |
@@ -470,7 +466,6 @@ examples of the numbers it is used for.
 | Attachment only (`{name}`) | Только вложение (`{name}`) |
 | Failed to attach: `{name}` | Не удалось вложить: `{name}` |
 | Failed to attach `{name}`: {message} | Не удалось вложить `{name}`: {message} |
-| `{name}` answer | Ответ: `{name}` |
 | Question `{n}` answer | Ответ на вопрос `{n}` |
 | Filter and sort: {label}, {label2} | Фильтр и сортировка: {label}, {label2} |
 | Filter and sort: {label}, {label2}, ascending | Фильтр и сортировка: {label}, {label2}, по возрастанию |
@@ -479,14 +474,10 @@ examples of the numbers it is used for.
 | {label}, descending. Sort ascending | {label}, по убыванию. Сортировать по возрастанию |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | Нажми `{name}`+Enter, чтобы открыть рядом. Нажми Escape, чтобы вернуться к командам. |
 | {label} (Esc) | {label} (Esc) |
-| Switch to `{name}` | Переключиться на `{name}` |
-| Close `{name}` | Закрыть: `{name}` |
 | `{name}` tab actions | Действия с вкладкой «`{name}`» |
-| Collapse `{name}` | Свернуть: `{name}` |
 | Thread details: `{name}` | Сведения о треде: `{name}` |
 | Thread: `{name}` | Тред: `{name}` |
 | `{n}`+ results | Результатов: `{n}`+ |
-| Running `{name}` | Выполняется: `{name}` |
 
 ## Hints with the name their place shows
 
@@ -779,6 +770,7 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | Отправится │ сегодня в `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | Отправится │ завтра в `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Отправится │ `{name}` в `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | Всегда показывать │ \[…\] │ с помощью | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

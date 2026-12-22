@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 394 |
+| templates | 385 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 100 |
+| sentences translated as one unit | 101 |
 | window titles | 40 |
 
 ## Strings
@@ -369,7 +369,6 @@ examples of the numbers it is used for.
 | Send queued message `{n}` now | Надіслати повідомлення `{n}` з черги зараз |
 | Steer queued message `{n}` when ready | Скерувати повідомлення `{n}` з черги, коли буде готово |
 | Queued message `{n}` actions | Дії з повідомленням `{n}` у черзі |
-| From `{name}` | Від: `{name}` |
 | `{n}` attachment<br>`{n}` attachments | **1, 21, 31:** `{n}` вкладення<br>**2, 3, 4:** `{n}` вкладення<br>**0, 5, 6, 0.5:** `{n}` вкладень |
 | Sending today at `{name}` | Надішлеться сьогодні о `{name}` |
 | Sending tomorrow at `{name}` | Надішлеться завтра о `{name}` |
@@ -411,6 +410,7 @@ examples of the numbers it is used for.
 | Loading the `{name}` form | Завантаження форми `{name}` |
 | Waiting for `{name}` to load. | Очікування завантаження `{name}`. |
 | `{name}` didn't load. | `{name}` не завантажився. |
+| Show `{name}` with | Показувати `{name}` за допомогою |
 | Collapse workflow `{name}` | Згорнути робочий процес «`{name}`» |
 | Workflow: `{name}` | Робочий процес: `{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | Згорнути робочі процеси (`{n}`) |
@@ -431,7 +431,6 @@ examples of the numbers it is used for.
 | Retry failed turn from {label} | Повторити невдалий хід ({label}) |
 | Scheduled for {label} | Заплановано на {label} |
 | Scheduled for Tomorrow `{name}` | Заплановано на завтра, `{name}` |
-| Tomorrow `{name}` | Завтра `{name}` |
 | Held by `{name}` · {message} | Утримує `{name}` · {message} |
 | Waiting for `{name}` to be ready | Очікування готовності `{name}` |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | Власника змінено для тредів: `{n}` |
@@ -450,13 +449,10 @@ examples of the numbers it is used for.
 | Open `{name}` in editor | Відкрити `{name}` у редакторі |
 | `{name}` has no changes to expand | У `{name}` немає змін для показу |
 | `{name}` image preview | Перегляд зображення `{name}` |
-| Open with `{name}` | Відкрити за допомогою `{name}` |
-| Open in `{name}` | Відкрити в `{name}` |
 | Open in editor (`{name}`) | Відкрити в редакторі (`{name}`) |
 | detached `{name}` | від’єднаний `{name}` |
 | `{name}` (empty) | `{name}` (порожня) |
 | Unknown checkout: {message} | Невідома робоча копія: {message} |
-| `{name}` disconnected | `{name}` від’єднано |
 | Could not load models for `{name}`. | Не вдалося завантажити моделі `{name}`. |
 | `{name}` (current thread) | `{name}` (поточний тред) |
 | Provider, model and reasoning (`{name}`) | Провайдер, модель і міркування (`{name}`) |
@@ -468,7 +464,6 @@ examples of the numbers it is used for.
 | Attachment only (`{name}`) | Лише вкладення (`{name}`) |
 | Failed to attach: `{name}` | Не вдалося вкласти: `{name}` |
 | Failed to attach `{name}`: {message} | Не вдалося вкласти `{name}`: {message} |
-| `{name}` answer | Відповідь: `{name}` |
 | Question `{n}` answer | Відповідь на запитання `{n}` |
 | Filter and sort: {label}, {label2} | Фільтр і сортування: {label}, {label2} |
 | Filter and sort: {label}, {label2}, ascending | Фільтр і сортування: {label}, {label2}, за зростанням |
@@ -477,14 +472,10 @@ examples of the numbers it is used for.
 | {label}, descending. Sort ascending | {label}, за спаданням. Сортувати за зростанням |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | Натисни `{name}`+Enter, щоб відкрити поруч. Натисни Escape, щоб повернутися до команд. |
 | {label} (Esc) | {label} (Esc) |
-| Switch to `{name}` | Перемкнутися на `{name}` |
-| Close `{name}` | Закрити: `{name}` |
 | `{name}` tab actions | Дії з вкладкою «`{name}`» |
-| Collapse `{name}` | Згорнути: `{name}` |
 | Thread details: `{name}` | Подробиці треду: `{name}` |
 | Thread: `{name}` | Тред: `{name}` |
 | `{n}`+ results | Результатів: `{n}`+ |
-| Running `{name}` | Виконується: `{name}` |
 
 ## Hints with the name their place shows
 
@@ -774,6 +765,7 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | Надішлеться │ сьогодні о `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | Надішлеться │ завтра о `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Надішлеться │ `{name}` о `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | Завжди показувати │ \[…\] │ за допомогою | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

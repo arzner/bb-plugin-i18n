@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 390 |
+| templates | 381 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 99 |
+| sentences translated as one unit | 100 |
 | window titles | 40 |
 
 ## Strings
@@ -362,7 +362,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Send queued message `{n}` now | キュー内のメッセージ`{n}`を今すぐ送信 |
 | Steer queued message `{n}` when ready | 準備ができたらキュー内のメッセージ`{n}`で割り込み |
 | Queued message `{n}` actions | キュー内のメッセージ`{n}`の操作 |
-| From `{name}` | 送信元：`{name}` |
 | `{n}` attachment<br>`{n}` attachments | `{n}`件の添付ファイル |
 | Sending today at `{name}` | 今日 `{name}` に送信します |
 | Sending tomorrow at `{name}` | 明日 `{name}` に送信します |
@@ -404,6 +403,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Loading the `{name}` form | `{name}` のフォームを読み込み中 |
 | Waiting for `{name}` to load. | `{name}` の読み込みを待っています。 |
 | `{name}` didn't load. | `{name}` を読み込めませんでした。 |
+| Show `{name}` with | `{name}` の表示に使う |
 | Collapse workflow `{name}` | ワークフロー「`{name}`」を折りたたむ |
 | Workflow: `{name}` | ワークフロー：`{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | `{n}`件のワークフローを折りたたむ |
@@ -424,7 +424,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Retry failed turn from {label} | {label} に失敗したターンを再試行 |
 | Scheduled for {label} | {label} に予定 |
 | Scheduled for Tomorrow `{name}` | 明日 `{name}` に予定 |
-| Tomorrow `{name}` | 明日 `{name}` |
 | Held by `{name}` · {message} | `{name}` が保留中 · {message} |
 | Waiting for `{name}` to be ready | `{name}` の準備完了を待機中 |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | `{n}`件のスレッドの担当者が変わりました |
@@ -443,13 +442,10 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Open `{name}` in editor | `{name}` をエディターで開く |
 | `{name}` has no changes to expand | `{name}` に展開できる変更はありません |
 | `{name}` image preview | `{name}` の画像プレビュー |
-| Open with `{name}` | `{name}` で開く |
-| Open in `{name}` | `{name}` で開く |
 | Open in editor (`{name}`) | エディターで開く（`{name}`） |
 | detached `{name}` | 切り離された `{name}` |
 | `{name}` (empty) | `{name}`（空） |
 | Unknown checkout: {message} | 不明な作業コピー：{message} |
-| `{name}` disconnected | `{name}` が切断されました |
 | Could not load models for `{name}`. | `{name}` のモデルを読み込めませんでした。 |
 | `{name}` (current thread) | `{name}`（現在のスレッド） |
 | Provider, model and reasoning (`{name}`) | プロバイダー、モデル、推論（`{name}`） |
@@ -461,7 +457,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Attachment only (`{name}`) | 添付ファイルのみ（`{name}`） |
 | Failed to attach: `{name}` | 添付できませんでした：`{name}` |
 | Failed to attach `{name}`: {message} | `{name}` を添付できませんでした：{message} |
-| `{name}` answer | 回答：`{name}` |
 | Question `{n}` answer | 質問 `{n}` への回答 |
 | Filter and sort: {label}, {label2} | 絞り込みと並べ替え：{label}、{label2} |
 | Filter and sort: {label}, {label2}, ascending | 絞り込みと並べ替え：{label}、{label2}、昇順 |
@@ -470,14 +465,10 @@ of the same label. ja has no plural forms: a translation is a single line.
 | {label}, descending. Sort ascending | {label}、降順。昇順に並べ替え |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | `{name}`+Enter で分割して開きます。Escape でコマンドに戻ります。 |
 | {label} (Esc) | {label}（Esc） |
-| Switch to `{name}` | `{name}` に切り替え |
-| Close `{name}` | `{name}` を閉じる |
 | `{name}` tab actions | タブ「`{name}`」の操作 |
-| Collapse `{name}` | `{name}` を折りたたむ |
 | Thread details: `{name}` | スレッドの詳細：`{name}` |
 | Thread: `{name}` | スレッド：`{name}` |
 | `{n}`+ results | `{n}`件以上の結果 |
-| Running `{name}` | `{name}` を実行中 |
 
 ## Hints with the name their place shows
 
@@ -747,6 +738,7 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | 送信予定： │ 今日 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | 送信予定： │ 明日 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 送信予定： │ `{name}` `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | 常に │ \[…\] │ の表示に使う | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

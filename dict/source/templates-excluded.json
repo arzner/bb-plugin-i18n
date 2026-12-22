@@ -422,11 +422,25 @@
     ]
   },
   {
-    "why": "Hints on elements inside a part of the page the plugin never translates (README \"What is never translated\"), so no template of them is ever read (#273): the `aria-label` of a background script's output, a `pre` (thread-detail `$X`: \"Output of build.sh\"), and the plugin menu of a Markdown directive in a message (thread-detail `dO`, in `[data-markdown-preview]`: \"Choose a plugin to show ::chart\", \"Always show\" + the directive + \"with\").",
+    "why": "Hints on elements inside a part of the page the plugin never translates (README \"What is never translated\"), so no template of them is ever read (#273): the `aria-label` of a background script's output, a `pre` (thread-detail `$X`: \"Output of build.sh\"), and the button of a Markdown directive's plugin menu in a message (thread-detail `dO`, in `[data-markdown-preview]`: \"Choose a plugin to show ::chart\"; the menu itself is a portal outside the message and is translated).",
     "shapes": [
       "Choose a plugin to show {}",
-      "Output of {}",
-      "Show {} with"
+      "Output of {}"
+    ]
+  },
+  {
+    "why": "Labels around one free value next to one common word (#273): a panel tab's close button \"Close <tab>\", a provider's tool while it runs \"Running <tool>\", a queued message's sender \"From <sender>\", \"Open in <app>\", \"Open with <viewer>\", the command palette's \"Switch to <server>\", a plugin's card \"Collapse <title>\" (bb's own cards have exact entries), \"Tomorrow <time>\", the question card's \"<short label> answer\" (bb's own \"Question {n} answer\" has a template) and \"<machine> disconnected\". A plain template would also read a person's or an agent's own words where bb shows them unprotected (a queued message's `title`, the queue while it loads, a background task's description) and developer plugins' labels; they wait for those places to be protected (#353).",
+    "shapes": [
+      "Close {}",
+      "Collapse {}",
+      "From {}",
+      "Open in {}",
+      "Open with {}",
+      "Running {}",
+      "Switch to {}",
+      "Tomorrow {}",
+      "{} answer",
+      "{} disconnected"
     ]
   },
   {
