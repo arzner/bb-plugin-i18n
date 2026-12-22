@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.78 (bb 0.52.0)
+## 0.12.80 (bb 0.52.0)
 
 - Live check: throwaway bb directories no longer pile up in the temp
   directory (#200). A run removes its `bb-livecheck-XXXXXX` directory at
