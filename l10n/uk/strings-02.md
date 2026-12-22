@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not save the keys. | Не вдалося зберегти ключі. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not save the name. Try again. | Не вдалося зберегти назву. Спробуй ще раз. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
+| Could not save this setting | Не вдалося зберегти це налаштування | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not save — unsaved changes | Не вдалося зберегти — є незбережені зміни | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Could not scan this machine. | Не вдалося просканувати цю машину. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | Не вдалося надіслати цю відповідь. Спробуй ще раз або зупини хід. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Could not start the download. | Не вдалося почати завантаження. | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | Не вдалося зупинити цей хід. Спробуй ще раз. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
@@ -1007,10 +1012,5 @@
 | Inline visualizations | Вбудовані візуалізації | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Вбудовані візуалізації HTML-файлів несуть із собою зображення, стилі, скрипти й медіа, на які посилаються, тож вони завантажуються, коли ти користуєшся bb через bb connect. Сторінка з багатьма або великими файлами з’являється довше. | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | Блоки коду inline-vis |  | `src/bb-0.51-12.json` |
-| Input device | Пристрій введення | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | Вставити | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
-| Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage an environment's GitHub pull request | Переглядати пул-реквест GitHub середовища й керувати ним | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage automations (scheduled agent/script runs) | Переглядати автоматизації (заплановані запуски агентів і скриптів) і керувати ними | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

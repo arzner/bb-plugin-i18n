@@ -52,6 +52,7 @@
 | A newer version is required. | Потрібна новіша версія. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | Одноразовий код, дійсний 10 хвилин. | SettingsView (description) | `src/bb-0.52-01.json` |
 | A persistent second-model reviewer for bb coding threads. | Постійний рецензент на основі другої моделі для тредів bb із кодом. |  | `src/bb-0.51-12.json` |
+| A picture was not shown to the model | Зображення не показано моделі |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Місце, де агент може зберігати те, чому не місце в репозиторії: плани, звіти й чернеткові файли, які не хочеться комітити. Очищення назавжди видаляє ці файли. Історія розмови й вивантажені вкладення зберігаються окремо. | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | Приватна вебадреса твого сервера bb, як-от me.getbb.app, щоб користуватися bb з будь-якого браузера або телефона. Твої проєкти й файли залишаються на твоїх машинах. | plugin connect (text) | `src/bb-0.52-04.json` |
 | A project needs at least one checkout. | Проєкту потрібна принаймні одна робоча копія. | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
@@ -369,6 +370,7 @@
 | Auto-merge on | Автозлиття ввімкнено | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Autocompact buffer | Буфер автостиснення |  | `src/claude-code-context.json` |
 | Automatic | Автоматично | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
+| Automatic context compaction was interrupted | Автоматичне стиснення контексту перервано |  | `src/bb-0.52-notices.json` |
 | Automatic GH\_TOKEN | Автоматичний GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | Значення автоматичного GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic retention | Автоматичне зберігання | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -421,6 +423,7 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (вбудований) |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent without you | bb відповів агенту за тебе |  | `src/bb-0.52-notices.json` |
 | bb app update | Оновлення застосунку bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB питає, перш ніж відкривати посилання на кшталт linear:// в іншому застосунку. Дозволи зберігаються на цьому пристрої й не синхронізуються. | SettingsView (description) | `src/bb-0.51-01.json` |
 | bb checks the address when you add it. | bb перевіряє адресу під час додавання. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -842,6 +845,8 @@
 | Command finished without reporting success. | Команда завершилася, не повідомивши про успіх. | root-compose (text) | `src/bb-0.51-02.json` |
 | Command Line | Командний рядок | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Command line | Командний рядок | SettingsView (title) | `src/bb-0.51-02.json` |
+| Command thread.start failed | Збій команди thread.start |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | Збій команди turn.submit |  | `src/bb-0.52-notices.json` |
 | Command used | Використана команда | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command: | Команда: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Commands | Команди | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-02.json` |
@@ -1012,10 +1017,5 @@
 | Could not refresh: | Не вдалося оновити: | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | Не вдалося відновити машину. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | Не вдалося відкликати цей пристрій. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not save the keys. | Не вдалося зберегти ключі. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not save the name. Try again. | Не вдалося зберегти назву. Спробуй ще раз. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | Не вдалося зберегти це налаштування | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not save — unsaved changes | Не вдалося зберегти — є незбережені зміни | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
-| Could not scan this machine. | Не вдалося просканувати цю машину. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

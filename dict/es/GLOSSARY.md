@@ -752,7 +752,8 @@ context entry of its markup; bb's general "Active" of lists and filters stays «
 
 | English | Spanish |
 |---|---|
-| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | «En curso: mcp__notes», «Ejecutado: mcp__notes», as «Ejecutado: {name}» before; the tool's name as written |
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | «En curso: mcp__notes», «Ejecutado: mcp__notes», as «Ejecutado: {name}» before; the tool's name as written |
+| Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | «Modelo alternativo: a → b», like «Modelo alternativo»; «Reconectando... 2/5»; «Advertencia»; the values as written, a server's name in «» |
 | Permission granted for this turn: / …for this session: | Permiso concedido para este turno: / para esta sesión: |
 | Failed to create / delete / rename / edit (the path after it) | No se pudo crear / eliminar / renombrar / editar |
 | Interrupted while creating / deleting / renaming / editing | Interrumpido al crear / eliminar / renombrar / editar |

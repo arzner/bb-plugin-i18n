@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Minor | 轻微 |  | `src/bb-0.51-03.json` |
+| Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
+| Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
+| Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
+| Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
+| missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-06.json` |
 | Mobile | 移动端 | index (label) | `src/bb-0.51-06.json` |
 | Mobile app | 移动应用 |  | `src/bb-0.51-03.json` |
@@ -26,6 +33,7 @@
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供商接受的模型 ID；默认取自调用对话、项目或提供商默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | 模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。 |  | `src/bb-0.51-03.json` |
 | Model providers | 模型提供商 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | 模型拒绝了请求 | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
@@ -744,6 +752,8 @@
 | Pi Gateways settings | Pi Gateways 设置 |  | `src/bb-0.51-03.json` |
 | Pi provider | Pi 提供商 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | pi reserves this name for itself. It cannot be edited here. | pi 为自身保留了此名称，无法在此编辑。 |  | `src/bb-0.51-03.json` |
+| Pi run failed | Pi 运行失败 |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 运行意外中断；未尝试自动恢复 |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi 有可用更新 |  | `src/bb-0.51-03.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | 未找到 pi 自身的目录 — 在可以检查之前无法保存。 |  | `src/bb-0.51-03.json` |
 | Pi: Loading models... | Pi：正在加载模型… |  | `src/bb-0.51-03.json` |
@@ -1003,14 +1013,5 @@
 | Provisioning thread failed | 对话初始化失败 |  | `src/bb-0.51-03.json` |
 | Provisioning thread interrupted | 对话初始化被中断 |  | `src/bb-0.51-03.json` |
 | Provisioning thread... | 正在初始化对话… |  | `src/bb-0.51-03.json` |
-| Proxied | 已代理 | plugin account-pool (label) | `src/bb-0.51-08.json` |
-| Public on the internet (Funnel is on) | 在互联网上公开（Funnel 已开启） | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Published | 发布时间 | ToolsView (recently-added) | `src/bb-0.51-14.json` |
-| Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.51-09.json` |
-| Pull request actions | Pull Request 操作 | plugin github-pr-status (aria-label) | `src/bb-0.51-09.json` |
-| Pull request was not merged | Pull Request 未合并 | plugin github-pr-status (fallback) | `src/bb-0.51-09.json` |
-| Pull request was not updated | Pull Request 未更新 | plugin github-pr-status (fallback) | `src/bb-0.51-09.json` |
-| Pull requests | Pull Request | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.51-09.json` |
-| Purple | 紫色 | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

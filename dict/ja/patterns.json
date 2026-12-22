@@ -695,5 +695,14 @@
   { "en": "Source: {n} selected", "ja": "ソース：{n}件選択" },
   { "en": "{n} updates available", "ja": "{n}件のアップデートがあります" },
   { "en": "Enter a value of at least -{n}.", "ja": "-{n}以上の値を入力してください。" },
-  { "en": "Enter a value of at most -{n}.", "ja": "-{n}以下の値を入力してください。" }
+  { "en": "Enter a value of at most -{n}.", "ja": "-{n}以下の値を入力してください。" },
+  { "en": "Model fallback: {name} → {name2}", "ja": "フォールバック：{name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "ja": "再接続しています… {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "ja": "{name} は自動的に拒否されました", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "ja": "MCP サーバー「{name}」に再度サインインする必要があります", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "ja": "エージェントは {name} を適用しませんでした", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "ja": "{name} は前のセッションを復元できませんでした。エージェント内の履歴なしで新しいセッションを続行します。", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "ja": "{name} はモデルに表示されませんでした", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "ja": "UserPromptSubmit フックによってプロンプトがブロックされました：{name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "ja": "プランモードを終了できませんでした：{name}", "place": "notice-row" }
 ]

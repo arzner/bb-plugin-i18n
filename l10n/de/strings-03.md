@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load timeline | Verlauf konnte nicht geladen werden | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load turn details. | Details der Runde konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | thread-detail (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to load your bb account: | Dein bb-Konto konnte nicht geladen werden: | plugin bb-account (text) | `src/bb-0.50-28.json` |
+| Failed to mark thread read | Thread konnte nicht als gelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to mark thread read. | Thread konnte nicht als gelesen markiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to mark thread unread | Thread konnte nicht als ungelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to mark thread unread. | Thread konnte nicht als ungelesen markiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
@@ -764,6 +769,7 @@
 | Live microphone preview | Live-Vorschau des Mikrofons | MicrophonePreferences (aria-label) | `src/bb-0.50-15.json` |
 | Live model choices from each enrolled bb machine. | Verfügbare Modelle jedes registrierten bb-Rechners. |  | `src/bb-0.50-09.json` |
 | Live preview | Live-Vorschau | MicrophonePreferences (text) | `src/bb-0.50-15.json` |
+| Live runtime work failed because the provider stopped sending progress | Laufende Arbeit fehlgeschlagen, weil der Anbieter keinen Fortschritt mehr gesendet hat |  | `src/bb-0.52-notices.json` |
 | live updates are about 4x smaller. | Live-Updates sind etwa 4-mal kleiner. |  | `src/bb-0.50-09.json` |
 | Load diff | Diff laden | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.50-24.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | Das Stylesheet jedes Plugins separat laden, damit der Browser es in der Oberfläche anderer Plugins wie Seitenleiste und Eingabefeld überspringen kann; das macht Style-Updates dort günstiger. bb markiert Plugin-Oberflächen, die ein Plugin auf die alte Art gekennzeichnet hat, damit ihre Styles weiter greifen. Wirkt nach einem Neuladen. |  | `src/bb-0.50-20.json` |
@@ -1003,11 +1009,5 @@
 | Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
 | Memory importance | Wichtigkeit der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Memory kind | Art der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
-| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
-| Menu | Menü | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.50-04.json` |
-| Merge | *same as English* | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.50-30.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

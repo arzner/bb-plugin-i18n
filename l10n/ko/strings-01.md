@@ -54,6 +54,7 @@
 | A newer version is required. | 더 새로운 버전이 필요합니다. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 10분 동안 유효한 일회용 코드입니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | A persistent second-model reviewer for bb coding threads. | bb 코딩 스레드를 위한 상주형 두 번째 모델 검토자입니다. |  | `src/bb-0.51-12.json` |
+| A picture was not shown to the model | 이미지가 모델에 표시되지 않음 |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | 계획, 보고서, 커밋하고 싶지 않은 임시 파일처럼 리포지토리에 넣지 않을 것들을 에이전트가 보관하는 곳입니다. 지우면 해당 파일이 영구적으로 삭제됩니다. 대화 기록과 업로드한 첨부 파일은 별도로 보관됩니다. | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | 어떤 브라우저나 휴대폰에서든 bb를 사용할 수 있는 bb 서버용 비공개 웹 주소(예: me.getbb.app)입니다. 프로젝트와 파일은 머신에 그대로 남습니다. | plugin connect (text) | `src/bb-0.52-04.json` |
 | A project needs at least one checkout. | 프로젝트에는 작업 사본이 하나 이상 필요합니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
@@ -367,6 +368,7 @@
 | Auto-merge on | 자동 병합 켜짐 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Autocompact buffer | 자동 압축 버퍼 |  | `src/claude-code-context.json` |
 | Automatic | 자동 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
+| Automatic context compaction was interrupted | 자동 컨텍스트 압축이 중단됨 |  | `src/bb-0.52-notices.json` |
 | Automatic GH\_TOKEN | 자동 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | 자동 GH\_TOKEN 값 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic retention | 자동 보존 | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -419,6 +421,7 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (기본 제공) |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent without you | bb가 사용자 대신 에이전트에 답함 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 앱 업데이트 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | bb는 linear:// 같은 링크를 다른 앱에서 열기 전에 묻습니다. 승인은 이 기기에만 저장되며 동기화되지 않습니다. | SettingsView (description) | `src/bb-0.51-01.json` |
 | bb checks the address when you add it. | bb가 추가할 때 주소를 확인합니다. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -840,6 +843,8 @@
 | Command finished without reporting success. | 명령이 성공을 보고하지 않고 끝났습니다. | root-compose (text) | `src/bb-0.51-02.json` |
 | Command Line | 명령줄 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Command line | 명령줄 | SettingsView (title) | `src/bb-0.51-02.json` |
+| Command thread.start failed | thread.start 명령 실패 |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | turn.submit 명령 실패 |  | `src/bb-0.52-notices.json` |
 | Command used | 사용한 명령 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command: | 명령: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Commands | 명령 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-02.json` |
@@ -1008,10 +1013,5 @@
 | Could not read image | 이미지를 읽을 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not read the folder's branch | 폴더의 브랜치를 읽을 수 없습니다 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 | Could not refresh: | 새로 고칠 수 없음: | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Could not resume the machine. | 머신을 재개할 수 없습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not revoke that device. | 해당 기기를 해지할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not save the keys. | 키를 저장할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not save the name. Try again. | 이름을 저장할 수 없습니다. 다시 시도하세요. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | 이 설정을 저장할 수 없습니다 | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission granted for this session | Permissão concedida para esta sessão |  | `core.json` |
+| Permission granted for this turn | Permissão concedida para este turno |  | `core.json` |
+| Permission granted: | Permissão concedida: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission limit | Limite de permissão | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | Modo de permissão | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | Pedido de permissão | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | Permissão: acesso à rede |  | `core.json` |
 | Permissions | Permissões | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Persistent DevBrowser desktop and headless sessions | Sessões persistentes do DevBrowser no desktop e headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | Pessoal | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
@@ -16,6 +23,8 @@
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Celular pareado | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pi provider | Provedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | A execução do Pi falhou |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | A execução do Pi foi interrompida inesperadamente; nenhuma retomada automática foi tentada |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Escolha outro destino, ou use a opção de pasta existente para apontar para o que já está lá. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Escolha um horário no futuro. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Escolha um horário dentro do próximo ano. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -997,14 +1006,5 @@
 | Skill creator skill | Habilidade de criação de habilidades | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Skill install did not finish | A instalação da habilidade não terminou | index (text) | `src/bb-0.51-06.json` |
 | Skill name | Nome da habilidade | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | Habilidade não encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | Habilidade que este plugin adiciona aos seus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | Pular | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | Pular anexos e abrir tarefa | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | Pular esta versão | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | Pulado | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | Pulada até uma versão mais nova | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Tirar um snapshot e parar um sandbox ocioso depois desse tempo. Use 0 para mantê-lo rodando até o limite de 24 horas de sandbox do Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -1,0 +1,102 @@
+[
+ {
+  "en": "Warning",
+  "zh-CN": "警告"
+ },
+ {
+  "en": "Command thread.start failed",
+  "zh-CN": "命令 thread.start 失败"
+ },
+ {
+  "en": "Command turn.submit failed",
+  "zh-CN": "命令 turn.submit 失败"
+ },
+ {
+  "en": "Thread start was interrupted",
+  "zh-CN": "对话启动已中断"
+ },
+ {
+  "en": "Thread interrupted because bb restarted",
+  "zh-CN": "对话已中断，因为 bb 已重启"
+ },
+ {
+  "en": "Thread interrupted because the connection to the host was lost",
+  "zh-CN": "对话已中断，因为与主机的连接已丢失"
+ },
+ {
+  "en": "Thread interrupted because the bb server restarted",
+  "zh-CN": "对话已中断，因为 bb 服务器已重启"
+ },
+ {
+  "en": "Live runtime work failed because the provider stopped sending progress",
+  "zh-CN": "运行中的工作失败，因为提供商已停止发送进度"
+ },
+ {
+  "en": "Stopped — connection to host was lost",
+  "zh-CN": "已停止 — 与主机的连接已丢失"
+ },
+ {
+  "en": "Stopped because the machine was removed",
+  "zh-CN": "已停止，因为机器已被移除"
+ },
+ {
+  "en": "Stopped because the bb server restarted",
+  "zh-CN": "已停止，因为 bb 服务器已重启"
+ },
+ {
+  "en": "Model refused the request",
+  "zh-CN": "模型拒绝了请求"
+ },
+ {
+  "en": "The agent stopped at its output limit",
+  "zh-CN": "智能体在输出上限处停止"
+ },
+ {
+  "en": "The agent stopped at its request limit",
+  "zh-CN": "智能体在请求上限处停止"
+ },
+ {
+  "en": "The agent declined to continue",
+  "zh-CN": "智能体拒绝继续"
+ },
+ {
+  "en": "The agent stopped the turn",
+  "zh-CN": "智能体停止了本轮次"
+ },
+ {
+  "en": "The agent ended the turn without replying",
+  "zh-CN": "智能体未回复就结束了本轮次"
+ },
+ {
+  "en": "bb answered the agent without you",
+  "zh-CN": "bb 已代你回复智能体"
+ },
+ {
+  "en": "The agent reported that context compaction failed",
+  "zh-CN": "智能体报告上下文压缩失败"
+ },
+ {
+  "en": "The agent cancelled context compaction",
+  "zh-CN": "智能体取消了上下文压缩"
+ },
+ {
+  "en": "Pi run failed",
+  "zh-CN": "Pi 运行失败"
+ },
+ {
+  "en": "Pi run interrupted unexpectedly; no automatic resume was attempted",
+  "zh-CN": "Pi 运行意外中断；未尝试自动恢复"
+ },
+ {
+  "en": "Automatic context compaction was interrupted",
+  "zh-CN": "自动上下文压缩被中断"
+ },
+ {
+  "en": "A picture was not shown to the model",
+  "zh-CN": "一张图片未展示给模型"
+ },
+ {
+  "en": "unknown error",
+  "zh-CN": "未知错误"
+ }
+]

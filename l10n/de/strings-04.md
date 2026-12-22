@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
+| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
+| Menu | Menü | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.50-04.json` |
+| Merge | *same as English* | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.50-30.json` |
 | Merge base | Merge-Basis | plugin git (text, label) | `src/bb-0.50-30.json` |
 | Merge pull request | Pull Request mergen | plugin github-pr-status (mobileTitle) | `src/bb-0.50-30.json` |
 | Merge the environment's pull request with the given method. | Den Pull Request der Umgebung mit der angegebenen Methode mergen. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
@@ -73,6 +79,7 @@
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | Modell-ID, die der Anbieter akzeptiert; standardmäßig vom aufrufenden Thread, Projekt oder Anbieter | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Spielraum der Modell-Lanes: Claude, Codex, OpenCode Go und OpenRouter an einem Ort. |  | `src/bb-0.50-10.json` |
 | Model providers | Modellanbieter | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | Das Modell hat die Anfrage abgelehnt | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
@@ -812,6 +819,8 @@
 | Pi provider | Pi-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Pi provider plugin details | Details zum Plugin Pi provider |  | `src/bb-0.50-11.json` |
 | pi reserves this name for itself. It cannot be edited here. | pi reserviert diesen Namen für sich. Er kann hier nicht bearbeitet werden. |  | `src/bb-0.50-11.json` |
+| Pi run failed | Pi-Lauf fehlgeschlagen |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi-Lauf unerwartet unterbrochen; keine automatische Fortsetzung versucht |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi-Update verfügbar |  | `src/bb-0.50-11.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Der eigene Katalog von pi wurde nicht gefunden – Speichern ist blockiert, bis er geprüft werden kann. |  | `src/bb-0.50-11.json` |
 | Pi: Loading models... | Pi: Modelle werden geladen… |  | `src/bb-0.50-11.json` |
@@ -1005,14 +1014,5 @@
 | Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
 | Project: Personal | Projekt: Persönlich |  | `core.json` |
 | Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
-| Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
-| Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
-| Projects unavailable | Projekte nicht verfügbar |  | `src/bb-0.50-11.json` |
-| Projects, sections, and nested threads. | Projekte, Abschnitte und verschachtelte Threads. |  | `src/bb-0.50-11.json` |
-| Prompt | *same as English* | plugin automations (text) | `src/bb-0.50-28.json` |
-| Prompt actions | Prompt-Aktionen | plugin composer (aria-label, mobileTitle) | `src/bb-0.50-28.json` |
-| Prompt cache expired | Prompt-Cache abgelaufen | thread-detail (label) | `src/bb-0.50-23.json` |
-| Prompt Library | Prompt-Bibliothek | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.50-27.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

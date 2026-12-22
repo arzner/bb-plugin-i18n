@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pane arrangement | ペインの配置 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Pane IDs must be unique | ペインの ID は重複できません | index (message) | `src/bb-0.51-04.json` |
+| Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
+| Panel tab | パネルタブ | ThreadSecondaryPanel (text) | `src/bb-0.51-04.json` |
+| Parent | 親 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-04.json` |
+| parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | 親の Account Pooler を利用可能 | plugin account-pool (label) | `src/bb-0.52-03.json` |
+| Parent thread | 親スレッド | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Parent thread unavailable | 親スレッドを利用できません | index (text) | `src/bb-0.51-04.json` |
 | Pass --origin with the address you open bb at. | bb を開くアドレスを --origin で指定してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Passing | 成功 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
@@ -49,6 +57,8 @@
 | Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
+| Pi run failed | Pi の実行に失敗しました |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi の実行が予期せず中断されました。自動再開は試行されていません |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
 | Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
 | Pick a time within the next year. | 1年以内の時刻を選んでください。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-04.json` |
@@ -997,14 +1007,5 @@
 | Shows information above the thread composer. | スレッドの入力欄の上に情報を表示します。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Shows the directive's source text. | ディレクティブのソーステキストを表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
 | Side chat | サイドチャット | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-09.json` |
-| Sidebar | サイドバー | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-05.json` |
-| Sidebar footer | サイドバーフッター | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
-| Sidebar footer actions moved into the More menu. | サイドバーのフッターの操作は「その他」メニューに移動しました。 | index (text) | `src/bb-0.51-05.json` |
-| Sidebar header plugin crashed | サイドバーのヘッダーのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
-| Sidebar navigation | サイドバーナビゲーション | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-05.json` |
-| Sidebar navigation plugin crashed | サイドバーのナビゲーションのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
-| Sidebar pagination | サイドバーのページ分割 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | サイドバーのペイン ID は重複できません | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar split sizes must be normalized | サイドバーの分割サイズは正規化されている必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,30 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use the parent Account Pooler | Übergeordneten Account Pooler verwenden | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
+| Use the repository's default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
+| Use the repository’s default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
+| Use theirs | Andere Version übernehmen | plugin docs (text) | `src/bb-0.50-29.json` |
+| Use this bb from any device, anywhere — powered by getbb.app. | Nutze dieses bb von jedem Gerät, überall – ermöglicht durch getbb.app. | plugin connect (description) | `src/bb-0.50-29.json` |
+| Use this destination | Dieses Ziel verwenden | root-compose (aria-label) | `src/bb-0.50-19.json` |
+| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Die private Tailnet-Adresse dieses Servers nutzen (Tailscale Serve). Rechner müssen im selben Tailnet sein. | plugin tailscale (description) | `src/bb-0.51.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | Der Agent nutzt dieses Tool nur, wenn er bei einer Entscheidung feststeckt, die wirklich der Nutzer treffen muss: einer, die er weder aus der Anfrage noch aus dem Code noch aus sinnvollen Standardwerten ableiten kann. Hinweise zur Nutzung: - Der Nutzer kann immer „Sonstiges“ wählen, um eine eigene Antwort einzugeben - Mit multiSelect: true lassen sich mehrere Antworten auf eine Frage auswählen - Empfiehlt der Agent eine bestimmte Option, setzt er sie an die erste Stelle der Liste und hängt „(Recommended)“ an ihr Label an. Gedacht ist das Tool für Entscheidungen, bei denen die Antwort des Nutzers den nächsten Schritt des Agents ändert — nicht für Entscheidungen mit einem üblichen Standard oder für Fakten, die der Agent selbst in der Codebasis prüfen kann. In solchen Fällen wählt der Agent die naheliegende Option, erwähnt sie in seiner Antwort und macht weiter. Vorschau: Das optionale Feld \`preview\` einer Option dient konkreten Artefakten, die der Nutzer visuell vergleichen muss: - ASCII-Mockups von Oberflächen oder Komponenten - Code-Snippets mit verschiedenen Implementierungen - Varianten von Diagrammen - Konfigurationsbeispiele. Der Inhalt der Vorschau wird als Markdown in einem Feld mit Festbreitenschrift dargestellt. Mehrzeiliger Text mit Zeilenumbrüchen wird unterstützt. Die Vorschau erscheint unter einer Option, sobald sie ausgewählt ist. Für einfache Fragen nach Vorlieben, bei denen Labels und Beschreibungen genügen, verwendet der Agent keine Vorschau. Hinweis: Vorschauen gibt es nur bei Fragen mit Einfachauswahl (nicht multiSelect). | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | Gibt die endgültige Antwort des Agents im angeforderten strukturierten Format zurück. Der Agent MUSS dieses Tool am Ende seiner Antwort genau einmal mit {"value": ...} aufrufen, um die strukturierte Ausgabe zu liefern. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Verwende Großbuchstaben, Ziffern und Unterstriche; beginne mit einem Buchstaben oder Unterstrich. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Verwende deine eigene Domain oder eine Adresse im gemeinsamen Netzwerk. Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht. |  | `src/bb-0.50-01.json` |
+| Use your own OAuth app in Settings | Eigene OAuth-App in den Einstellungen verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by builders at | Genutzt von Entwicklern bei |  | `src/bb-0.50-14.json` |
+| Used for prompt voice input. | Wird für die Spracheingabe von Prompts verwendet. | SettingsView (text) | `src/bb-0.50-21.json` |
+| used just now | gerade eben verwendet |  | `core.json` |
+| User | Nutzer | plugin skills, thread-detail (text) | `src/bb-0.50-26.json` |
+| User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |
+| User commands | Benutzerbefehle | plugin-frontend (user-command) | `src/bb-0.50-17.json` |
+| User decided | Vom Nutzer entschieden |  | `src/bb-0.50-14.json` |
+| User messages | Nachrichten des Nutzers |  | `src/bb-0.50-14.json` |
+| using a terminal? | lieber im Terminal? |  | `src/bb-0.50-14.json` |
+| Using the parent Account Pooler | Übergeordneter Account Pooler wird verwendet | plugin account-pool (label) | `src/bb-0.50-27.json` |
+| Utilities | Hilfsmittel | marketplace (displayName) | `src/bb-0.50-26.json` |
+| Value | Wert | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50-18.json` |
 | Value copied | Wert kopiert | plugin git, thread-detail (successMessage) | `src/bb-0.50-18.json` |
 | Variable | *same as English* |  | `src/bb-0.50-14.json` |
 | Variable name already exists. | Der Variablenname existiert bereits. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
@@ -94,6 +118,7 @@
 | Warm worktrees | Vorbereitete Worktrees | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
 | Warm worktrees, multi-folder projects, and new agents | Vorbereitete Worktrees, Projekte mit mehreren Ordnern und neue Agents | SettingsView (headline) | `src/bb-0.51.json` |
 | Warn when offline | Warnen, wenn offline | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Warnung |  | `src/bb-0.52-notices.json` |
 | Warnings | Warnungen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | unterbrochen |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit. |  | `src/bb-0.50-14.json` |

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Zeigt in der Nachricht eine Plugin-Auswahl mit dem Text der Direktive, bis du ein Plugin wählst. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
+| Shows information above the thread composer. | Zeigt Informationen über dem Eingabefeld des Threads. | ToolsView (text) | `src/bb-0.50-26.json` |
+| Shows the directive's source text. | Zeigt den Quelltext der Direktive. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
+| Side chat | Nebenchat | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
+| Side chat and plugin thread chats match the main thread view: interactions, editing and forking messages, context usage, and the cards above the composer. | Nebenchat und Plugin-Thread-Chats entsprechen der Ansicht des Haupt-Threads: Interaktionen, Bearbeiten und Forken von Nachrichten, Kontextnutzung und die Karten über dem Eingabefeld. |  | `src/bb-0.50-13.json` |
+| Side chat of | Nebenchat von |  | `src/bb-0.50-13.json` |
+| Side chat of … | Nebenchat von … |  | `src/bb-0.50-13.json` |
+| Side chat plugin details | Details zum Plugin Side chat |  | `src/bb-0.50-13.json` |
+| Sidebar | Seitenleiste | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.50-05.json` |
 | Sidebar Collapse | *same as English* |  | `src/bb-0.50-13.json` |
 | Sidebar Collapse settings | Einstellungen von Sidebar Collapse |  | `src/bb-0.50-13.json` |
 | Sidebar display options | Anzeigeoptionen der Seitenleiste |  | `src/bb-0.50-13.json` |
@@ -230,9 +239,12 @@
 | Stop turn | Runde stoppen | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.50-18.json` |
 | Stop workflow | Workflow stoppen | plugin workflows (text) | `src/bb-0.50-35.json` |
 | Stopped | Gestoppt | ToolsView (label) | `src/bb-0.50-26.json` |
+| Stopped because the bb server restarted | Gestoppt, weil der bb-Server neu gestartet wurde |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | Gestoppt, weil der Rechner entfernt wurde |  | `src/bb-0.52-notices.json` |
 | Stopped manually | Manuell gestoppt |  | `src/bb-0.50-13.json` |
 | Stopped shell | Shell gestoppt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Stopped task | Aufgabe gestoppt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Stopped — connection to host was lost | Gestoppt – Verbindung zum Host verloren |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | Gestoppt – Host-Daemon neu gestartet |  | `src/bb-0.50-13.json` |
 | Stopped — provider turn stopped responding | Gestoppt – die Runde beim Anbieter reagierte nicht mehr |  | `src/bb-0.50-13.json` |
 | Stopping run... | Lauf wird gestoppt… |  | `src/bb-0.50-13.json` |
@@ -378,8 +390,15 @@
 | The advisor found something it thinks must be fixed before this work is finished. | Advisor hat etwas gefunden, das seiner Meinung nach behoben werden muss, bevor diese Arbeit fertig ist. |  | `src/bb-0.50-14.json` |
 | The advisor reviewed this turn and found nothing actionable. | Advisor hat diese Runde geprüft und nichts Handlungsbedürftiges gefunden. |  | `src/bb-0.50-14.json` |
 | The agent asks through | Der Agent fragt über |  | `src/bb-0.50-14.json` |
+| The agent cancelled context compaction | Der Agent hat die Komprimierung des Kontexts abgebrochen |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | Der Agent hat das Weitermachen abgelehnt | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | Agent beendete die Runde ohne Antwort | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Der Agent hat diese Nachricht nie erhalten. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | Der Agent meldet, dass die Komprimierung des Kontexts fehlgeschlagen ist |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | Der Agent hat am Ausgabelimit angehalten | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | Der Agent hat am Anfragelimit angehalten | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | Der Agent hat vor dem Ende dieser Runde gestoppt. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | Der Agent hat die Runde gestoppt | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent was told this before and did not resolve it. | Der Agent wurde schon einmal darauf hingewiesen und hat es nicht behoben. |  | `src/bb-0.50-14.json` |
 | The app asks for the camera, the microphone, and the photo library only when you attach an image or dictate a prompt. That content goes to your bb server. It does not go to us. | Die App fragt nur dann nach Kamera, Mikrofon und Fotomediathek, wenn du ein Bild anhängst oder einen Prompt diktierst. Diese Inhalte gehen an deinen bb-Server, nicht an uns. |  | `src/bb-0.50-14.json` |
 | The app name must not be blank. | Der Name der App darf nicht leer sein. | plugin environment-modal-sandbox (message) | `src/bb-0.50-35.json` |
@@ -654,6 +673,9 @@
 | Thread ids whose child threads are collapsed. | IDs der Threads, deren Unter-Threads eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Thread info | Thread-Info | index (tooltip) | `src/bb-0.50-04.json` |
 | Thread integration | Thread-Integration |  | `src/bb-0.50-14.json` |
+| Thread interrupted because bb restarted | Thread unterbrochen, weil bb neu gestartet wurde |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | Thread unterbrochen, weil der bb-Server neu gestartet wurde |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | Thread unterbrochen, weil die Verbindung zum Host verloren ging |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | Thread unterbrochen, weil der Host-Daemon getrennt wurde |  | `src/bb-0.50-14.json` |
 | Thread interrupted because the host daemon disconnected (error) | Thread unterbrochen, weil der Host-Daemon getrennt wurde (Fehler) |  | `src/bb-0.50-14.json` |
 | Thread is archived | Thread ist archiviert | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -673,6 +695,7 @@
 | Thread restored | Thread wiederhergestellt | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Zurücksetzen des Threads fehlgeschlagen |  | `src/bb-0.50-14.json` |
 | Thread search results | Ergebnisse der Thread-Suche |  | `src/bb-0.50-14.json` |
+| Thread start was interrupted | Start des Threads unterbrochen |  | `src/bb-0.52-notices.json` |
 | Thread starting | Thread wird gestartet | index (title) | `src/bb-0.50-04.json` |
 | Thread stopping | Thread wird gestoppt | index (title) | `src/bb-0.50-04.json` |
 | Thread storage | Thread-Speicher | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.50-16.json` |
@@ -864,6 +887,7 @@
 | Unknown checkout | Unbekannter Checkout | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | unknown checkout | unbekannter Checkout | plugin git, thread-detail (label) | `src/bb-0.50-18.json` |
 | Unknown error | Unbekannter Fehler | SettingsView (text) | `src/bb-0.50-21.json` |
+| unknown error | unbekannter Fehler |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | Unbekannter Fehler beim Auflösen des Ordners | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | Unbekannter Rechner | plugin thread-list (label) | `src/bb-0.50-35.json` |
 | Unknown project | Unbekanntes Projekt | SettingsView, plugin storage-retention (text) | `src/bb-0.50-21.json` |
@@ -984,29 +1008,5 @@
 | Use template | Vorlage verwenden | plugin automations (tooltipLabel) | `src/bb-0.50-28.json` |
 | Use Test to check this server. | Prüfe diesen Server mit „Testen“. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use the collapsed sidebar list | Eingeklappte Liste der Seitenleiste verwenden |  | `src/bb-0.50-14.json` |
-| Use the parent Account Pooler | Übergeordneten Account Pooler verwenden | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
-| Use the repository's default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
-| Use the repository’s default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
-| Use theirs | Andere Version übernehmen | plugin docs (text) | `src/bb-0.50-29.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | Nutze dieses bb von jedem Gerät, überall – ermöglicht durch getbb.app. | plugin connect (description) | `src/bb-0.50-29.json` |
-| Use this destination | Dieses Ziel verwenden | root-compose (aria-label) | `src/bb-0.50-19.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Die private Tailnet-Adresse dieses Servers nutzen (Tailscale Serve). Rechner müssen im selben Tailnet sein. | plugin tailscale (description) | `src/bb-0.51.json` |
-| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | Der Agent nutzt dieses Tool nur, wenn er bei einer Entscheidung feststeckt, die wirklich der Nutzer treffen muss: einer, die er weder aus der Anfrage noch aus dem Code noch aus sinnvollen Standardwerten ableiten kann. Hinweise zur Nutzung: - Der Nutzer kann immer „Sonstiges“ wählen, um eine eigene Antwort einzugeben - Mit multiSelect: true lassen sich mehrere Antworten auf eine Frage auswählen - Empfiehlt der Agent eine bestimmte Option, setzt er sie an die erste Stelle der Liste und hängt „(Recommended)“ an ihr Label an. Gedacht ist das Tool für Entscheidungen, bei denen die Antwort des Nutzers den nächsten Schritt des Agents ändert — nicht für Entscheidungen mit einem üblichen Standard oder für Fakten, die der Agent selbst in der Codebasis prüfen kann. In solchen Fällen wählt der Agent die naheliegende Option, erwähnt sie in seiner Antwort und macht weiter. Vorschau: Das optionale Feld \`preview\` einer Option dient konkreten Artefakten, die der Nutzer visuell vergleichen muss: - ASCII-Mockups von Oberflächen oder Komponenten - Code-Snippets mit verschiedenen Implementierungen - Varianten von Diagrammen - Konfigurationsbeispiele. Der Inhalt der Vorschau wird als Markdown in einem Feld mit Festbreitenschrift dargestellt. Mehrzeiliger Text mit Zeilenumbrüchen wird unterstützt. Die Vorschau erscheint unter einer Option, sobald sie ausgewählt ist. Für einfache Fragen nach Vorlieben, bei denen Labels und Beschreibungen genügen, verwendet der Agent keine Vorschau. Hinweis: Vorschauen gibt es nur bei Fragen mit Einfachauswahl (nicht multiSelect). | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
-| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | Gibt die endgültige Antwort des Agents im angeforderten strukturierten Format zurück. Der Agent MUSS dieses Tool am Ende seiner Antwort genau einmal mit {"value": ...} aufrufen, um die strukturierte Ausgabe zu liefern. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
-| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Verwende Großbuchstaben, Ziffern und Unterstriche; beginne mit einem Buchstaben oder Unterstrich. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Verwende deine eigene Domain oder eine Adresse im gemeinsamen Netzwerk. Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht. |  | `src/bb-0.50-01.json` |
-| Use your own OAuth app in Settings | Eigene OAuth-App in den Einstellungen verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Used by builders at | Genutzt von Entwicklern bei |  | `src/bb-0.50-14.json` |
-| Used for prompt voice input. | Wird für die Spracheingabe von Prompts verwendet. | SettingsView (text) | `src/bb-0.50-21.json` |
-| used just now | gerade eben verwendet |  | `core.json` |
-| User | Nutzer | plugin skills, thread-detail (text) | `src/bb-0.50-26.json` |
-| User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |
-| User commands | Benutzerbefehle | plugin-frontend (user-command) | `src/bb-0.50-17.json` |
-| User decided | Vom Nutzer entschieden |  | `src/bb-0.50-14.json` |
-| User messages | Nachrichten des Nutzers |  | `src/bb-0.50-14.json` |
-| using a terminal? | lieber im Terminal? |  | `src/bb-0.50-14.json` |
-| Using the parent Account Pooler | Übergeordneter Account Pooler wird verwendet | plugin account-pool (label) | `src/bb-0.50-27.json` |
-| Utilities | Hilfsmittel | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Value | Wert | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50-18.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

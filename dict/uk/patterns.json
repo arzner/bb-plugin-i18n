@@ -702,5 +702,14 @@
   { "en": "Source: {n} selected", "uk": "Джерело: вибрано {n}" },
   { "en": "{n} updates available", "uk": "Доступне {n} оновлення|Доступні {n} оновлення|Доступно {n} оновлень" },
   { "en": "Enter a value of at least -{n}.", "uk": "Введи значення не менше ніж -{n}." },
-  { "en": "Enter a value of at most -{n}.", "uk": "Введи значення не більше ніж -{n}." }
+  { "en": "Enter a value of at most -{n}.", "uk": "Введи значення не більше ніж -{n}." },
+  { "en": "Model fallback: {name} → {name2}", "uk": "Резервна модель: {name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "uk": "Повторне під’єднання... {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "uk": "{name} автоматично відхилено", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "uk": "MCP-сервер «{name}»: потрібно знову увійти", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "uk": "Агент не застосував {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "uk": "{name}: не вдалося відновити попередній сеанс, робота триватиме в новому сеансі без історії агента.", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "uk": "{name}: не показано моделі", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "uk": "Промпт заблоковано хуком UserPromptSubmit: {name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "uk": "Не вдалося вийти з режиму плану: {name}", "place": "notice-row" }
 ]

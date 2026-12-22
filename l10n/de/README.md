@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6138 |
+| translated | 6163 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 593 |
-| hints with the name their place shows | 96 |
+| hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex update available |
-| [2](strings-02.md) | Codex upstream base URL | Failed to mark thread read |
-| [3](strings-03.md) | Failed to mark thread read. | Merge |
-| [4](strings-04.md) | Merge base | Prompt Library |
-| [5](strings-05.md) | Prompt mentions | Sidebar |
-| [6](strings-06.md) | Sidebar Collapse | Value |
-| [7](strings-07.md) | Value copied | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex receives the skills you pick as sk… |
+| [2](strings-02.md) | Codex threads route through these ChatGP… | Failed to load thread. |
+| [3](strings-03.md) | Failed to load timeline | Memory kind |
+| [4](strings-04.md) | Memory summary | Project: Work in a project |
+| [5](strings-05.md) | Projects | Showing variables for |
+| [6](strings-06.md) | Shows a plugin picker in the message, wi… | Use the collapsed sidebar list |
+| [7](strings-07.md) | Use the parent Account Pooler | 🧠 Extended |
 
 ## Templates
 
@@ -793,8 +793,17 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Mit `{name}` öffnen |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Zu `{name}` wechseln |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` getrennt |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | `{name}` läuft |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | `{name}` ausgeführt |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` läuft |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` ausgeführt |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Ersatzmodell: `{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Verbindung wird wiederhergestellt... `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` wurde automatisch abgelehnt |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP-Server „`{name}`“ erfordert eine erneute Anmeldung |
+| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Der Agent hat `{name}` nicht angewendet |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` konnte die vorherige Sitzung nicht wiederherstellen; es geht in einer neuen Sitzung ohne Verlauf im Agenten weiter. |
+| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` wurde dem Modell nicht gezeigt |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Prompt durch einen UserPromptSubmit-Hook blockiert: `{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Planmodus konnte nicht verlassen werden: `{name}` |
 
 ## The sidebar's usage panel
 

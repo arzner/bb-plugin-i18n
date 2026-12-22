@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not resume the machine. | 無法恢復機器。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | 無法撤銷該裝置。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not save the keys. | 無法儲存金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not save the name. Try again. | 無法儲存名稱，請重試。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
+| Could not save this setting | 無法儲存此設定 | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not save — unsaved changes | 無法儲存 — 有未儲存的變更 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | 無法掃描這台機器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | 無法傳送此回覆。請重試或停止本回合。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
@@ -1007,10 +1012,5 @@
 | Inline code | 行內程式碼 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Inline visualization page | 內嵌視覺化頁面 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Inline visualizations | 內嵌視覺化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 檔案的內嵌視覺化會帶上其參照的圖片、樣式表、指令碼和媒體，因此透過 bb connect 使用 bb 時也能載入。檔案多或大的頁面需要更長時間才會顯示。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | inline-vis 程式碼區塊 |  | `src/bb-0.51-12.json` |
-| Input device | 輸入裝置 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | 插入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
-| Inspect and change the sidebar thread list's layout preferences | 檢視和變更側邊欄對話清單的版面配置偏好設定 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

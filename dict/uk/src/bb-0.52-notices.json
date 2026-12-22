@@ -1,0 +1,102 @@
+[
+ {
+  "en": "Warning",
+  "uk": "Попередження"
+ },
+ {
+  "en": "Command thread.start failed",
+  "uk": "Збій команди thread.start"
+ },
+ {
+  "en": "Command turn.submit failed",
+  "uk": "Збій команди turn.submit"
+ },
+ {
+  "en": "Thread start was interrupted",
+  "uk": "Запуск треда перервано"
+ },
+ {
+  "en": "Thread interrupted because bb restarted",
+  "uk": "Тред перервано: bb перезапущено"
+ },
+ {
+  "en": "Thread interrupted because the connection to the host was lost",
+  "uk": "Тред перервано: втрачено з’єднання з хостом"
+ },
+ {
+  "en": "Thread interrupted because the bb server restarted",
+  "uk": "Тред перервано: сервер bb перезапущено"
+ },
+ {
+  "en": "Live runtime work failed because the provider stopped sending progress",
+  "uk": "Робота не вдалася: провайдер перестав повідомляти про перебіг виконання"
+ },
+ {
+  "en": "Stopped — connection to host was lost",
+  "uk": "Зупинено — втрачено з’єднання з хостом"
+ },
+ {
+  "en": "Stopped because the machine was removed",
+  "uk": "Зупинено — машину видалено"
+ },
+ {
+  "en": "Stopped because the bb server restarted",
+  "uk": "Зупинено — сервер bb перезапущено"
+ },
+ {
+  "en": "Model refused the request",
+  "uk": "Модель відмовилася виконати запит"
+ },
+ {
+  "en": "The agent stopped at its output limit",
+  "uk": "Агент зупинився на ліміті виводу"
+ },
+ {
+  "en": "The agent stopped at its request limit",
+  "uk": "Агент зупинився на ліміті запитів"
+ },
+ {
+  "en": "The agent declined to continue",
+  "uk": "Агент відмовився продовжувати"
+ },
+ {
+  "en": "The agent stopped the turn",
+  "uk": "Агент зупинив хід"
+ },
+ {
+  "en": "The agent ended the turn without replying",
+  "uk": "Агент завершив хід без відповіді"
+ },
+ {
+  "en": "bb answered the agent without you",
+  "uk": "bb відповів агенту за тебе"
+ },
+ {
+  "en": "The agent reported that context compaction failed",
+  "uk": "Агент повідомив, що стиснення контексту не вдалося"
+ },
+ {
+  "en": "The agent cancelled context compaction",
+  "uk": "Агент скасував стиснення контексту"
+ },
+ {
+  "en": "Pi run failed",
+  "uk": "Запуск Pi не вдався"
+ },
+ {
+  "en": "Pi run interrupted unexpectedly; no automatic resume was attempted",
+  "uk": "Запуск Pi несподівано перервано; автоматичне відновлення не виконувалося"
+ },
+ {
+  "en": "Automatic context compaction was interrupted",
+  "uk": "Автоматичне стиснення контексту перервано"
+ },
+ {
+  "en": "A picture was not shown to the model",
+  "uk": "Зображення не показано моделі"
+ },
+ {
+  "en": "unknown error",
+  "uk": "невідома помилка"
+ }
+]

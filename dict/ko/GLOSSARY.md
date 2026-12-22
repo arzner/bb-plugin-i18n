@@ -795,7 +795,8 @@ entry; it needs no entry of its own.
 
 | English | Korean |
 |---|---|
-| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | "mcp__notes 실행 중", "mcp__notes 실행함", as "{name} 실행함" before; the tool's name as written |
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | "mcp__notes 실행 중", "mcp__notes 실행함", as "{name} 실행함" before; the tool's name as written |
+| Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | “모델 대체: a → b”, like “모델 대체”; “다시 연결하는 중… 2/5”; “경고”; the values as written; where a particle would follow a value, a colon before it: “에이전트가 적용하지 않음: {name}” |
 | Permission granted for this turn: / …for this session: | 이번 턴 권한 부여됨: / 이번 세션 권한 부여됨: |
 | Failed to create / delete / rename / edit (the path after it) | 생성 / 삭제 / 이름 변경 / 편집 실패 |
 | Interrupted while creating / deleting / renaming / editing | 생성 / 삭제 / 이름 변경 / 편집 중 중단됨 |

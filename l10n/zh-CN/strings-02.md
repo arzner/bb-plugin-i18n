@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
+| Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Collapse machine cleanup failed | 收起“机器清理失败” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removal in progress | 收起“正在移除机器” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removed | 收起“机器已移除” |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | 收起机器状态 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
@@ -33,6 +36,8 @@
 | Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
 | Command Line | 命令行 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Command line | 命令行 | SettingsView (title) | `src/bb-0.51-12.json` |
+| Command thread.start failed | 命令 thread.start 失败 |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | 命令 turn.submit 失败 |  | `src/bb-0.52-notices.json` |
 | Command used | 已使用的命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command: | 命令： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-05.json` |
@@ -1006,10 +1011,5 @@
 | Failed to rename section. | 无法重命名分区。 |  | `src/bb-0.51-02.json` |
 | Failed to rename terminal. | 无法重命名终端。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to rename thread. | 无法重命名对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to reorder pinned thread. | 调整置顶对话顺序失败。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-11.json` |
-| Failed to reorder pinned threads. | 无法重新排序置顶对话。 |  | `src/bb-0.51-02.json` |
-| Failed to reorder project. | 无法重新排序项目。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to reorder queued message | 无法重新排序排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to reorder queued message. | 无法调整排队消息的顺序。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

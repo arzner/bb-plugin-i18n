@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission limit | Límite de permisos | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | Modo de permisos | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | Solicitud de permiso | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | Permiso: acceso a la red |  | `core.json` |
+| Permissions | Permisos | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | Sesiones persistentes de DevBrowser en el escritorio y headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | *same as English* | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
 | Personal actions | Acciones de la sección «Personal» |  | `core.json` |
 | Personal folder | Carpeta personal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | Espacio personal |  | `src/bb-0.51-09.json` |
@@ -13,6 +20,8 @@
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Teléfono vinculado | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Elige una hora futura. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Elige una hora dentro del próximo año. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -1000,14 +1009,5 @@
 | Skip attachments and open task | Omitir adjuntos y abrir tarea | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Skip this version | Omitir esta versión | SettingsView (label) | `src/bb-0.51-06.json` |
 | Skipped | Omitido | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | Omitida hasta una versión más reciente | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Hace una instantánea y detiene un sandbox inactivo tras este tiempo. Usa 0 para mantenerlo en marcha hasta el límite de 24 horas de Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Snapshotting the filesystem… | Creando una instantánea del sistema de archivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | Algunos cambios no se pudieron guardar. Tus ediciones se conservan; vuelve a guardar. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Some plugins did not start | Algunos plugins no se iniciaron | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | Parte de la salida de la terminal no estaba disponible tras reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
-| Some threads are limited by a parent thread | Algunos hilos están limitados por un hilo padre | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Something went wrong. Please close this window and try again. | Algo salió mal. Cierra esta ventana y vuelve a intentarlo. | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet 7 días | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

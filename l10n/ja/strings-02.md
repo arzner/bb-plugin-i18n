@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy the upgrade command | アップグレードコマンドをコピー | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
+| Copy the whole address from the browser's address bar, starting with http. | ブラウザーのアドレスバーから、http で始まるアドレス全体をコピーしてください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Copy this key from the scan (repeat or give additional keys) | スキャン結果からこのキーをコピー（繰り返すか、追加のキーを指定） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy to clipboard | クリップボードにコピー | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
+| Copy update log | 更新ログをコピー | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
 | Copy URL | URL をコピー | plugin connect (aria-label) | `src/bb-0.52-03.json` |
 | Could not change provider availability. | プロバイダーの利用可否を変更できませんでした。 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | bb でサインインを必須にするかどうかを変更できませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
@@ -1006,10 +1011,5 @@
 | Import | インポート | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
 | Import failed. | インポートに失敗しました。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import from .env | .env からインポート | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | 一度に50件までインポートできます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Importance | 重要度 | plugin memory (text) | `src/bb-0.51-08.json` |
-| Imported | インポート済み | plugin skills (label) | `src/bb-0.51-03.json` |
-| Importing from this browser isn't possible on this platform. | このプラットフォームでは、このブラウザーからインポートできません。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
-| Importing… | インポート中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

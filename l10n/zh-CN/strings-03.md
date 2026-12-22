@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to reorder pinned thread. | 调整置顶对话顺序失败。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-11.json` |
+| Failed to reorder pinned threads. | 无法重新排序置顶对话。 |  | `src/bb-0.51-02.json` |
+| Failed to reorder project. | 无法重新排序项目。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to reorder queued message | 无法重新排序排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to reorder queued message. | 无法调整排队消息的顺序。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to resolve pending interaction | 无法处理待处理的交互 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to resolve pending interaction. | 无法处理待处理的交互。 | thread-detail (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to resolve plan review | 无法完成计划审阅 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
@@ -722,6 +727,7 @@
 | Live microphone preview | 实时麦克风预览 | MicrophonePreferences (aria-label) | `src/bb-0.51-07.json` |
 | Live model choices from each enrolled bb machine. | 每台已注册 bb 机器的实时模型选项。 |  | `src/bb-0.51-02.json` |
 | Live preview | 实时预览 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
+| Live runtime work failed because the provider stopped sending progress | 运行中的工作失败，因为提供商已停止发送进度 |  | `src/bb-0.52-notices.json` |
 | Load diff | 加载差异 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-14.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | 单独加载每个插件的样式表，使浏览器可以在其他插件的界面（如侧边栏和输入框）中跳过它，从而降低那里的样式更新开销。bb 会标记以旧方式标注的插件界面，使其样式仍然生效。重新加载后生效。 |  | `src/bb-0.51-02.json` |
 | Load earlier activity | 加载更早的活动 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1004,12 +1010,5 @@
 | Microphone is not providing audio. Check your microphone or choose another. | 麦克风没有输出声音。请检查麦克风或选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone is unavailable or already in use | 麦克风不可用或已被占用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone permission denied | 麦克风权限被拒绝 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Minor | 轻微 |  | `src/bb-0.51-03.json` |
-| Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
-| Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
-| Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
-| Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
-| missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

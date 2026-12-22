@@ -201,7 +201,21 @@ row, that the providers still build "Running <tool>"/"Ran <tool>"
 (`toolPresentation`, Codex's collab tools, ACP's `toolKindPresentation`)
 with the glyphs of `TOOL_ROW_ICONS` and that a command's row still has
 `Terminal`, and that the ongoing indicator (`SG`, `xG`) still is a `kL` in
-`div.mt-4` with the header `min-h-7` and bb's "Thinking…" and "Working...". The places of #184 are read by markup as
+`div.mt-4` with the header `min-h-7` and bb's "Thinking…" and "Working...".
+A work summary's row is told by its id (#378, `src/one-piece-followups.test.ts`):
+check that `Ld` still builds `<thread>:<turn>:work-summary:<id>`, that a
+closed step's summary is still in the subtle tone (`uL("summary")`), and
+what bb harness's rollup (`wp`, `xG`) shows in one piece. A warning's and
+an error's row are told by their ids (#380): check that `op` still builds
+`<thread>:op:warning:<seq>` and `…:op:deprecation:<seq>`, and
+`parseErrorMessage` `<thread>:error:<seq>`; look up the titles bb builds
+there (`parseOperationMessage`, `buildTimelineErrorDisplay` and its
+80-character limit, the provider plugins' `provider.warning` summaries and
+`provider.error` messages and details, the server's system errors) and give
+a new sentence of bb's an exact entry or a `notice-row` name hint in every
+language. The approval card of a tool call (#379) still titles a call
+without a reason with `presentation.label.pending` (`Cm`) and names the
+tool in its ask (`YJ`). The places of #184 are read by markup as
 well: a machine's "Projects" row (`MachineSettingsView-*.js`), the dialog
 that installs bb's CLI skills (`SettingsView-*.js`, "Install bb CLI
 skills") and a child thread's title above its card (`thread-detail-*.js`,

@@ -701,5 +701,14 @@
   { "en": "Source: {n} selected", "de": "Quelle: {n} ausgewählt" },
   { "en": "{n} updates available", "de": "{n} Update verfügbar|{n} Updates verfügbar" },
   { "en": "Enter a value of at least -{n}.", "de": "Gib einen Wert von mindestens -{n} ein." },
-  { "en": "Enter a value of at most -{n}.", "de": "Gib einen Wert von höchstens -{n} ein." }
+  { "en": "Enter a value of at most -{n}.", "de": "Gib einen Wert von höchstens -{n} ein." },
+  { "en": "Model fallback: {name} → {name2}", "de": "Ersatzmodell: {name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "de": "Verbindung wird wiederhergestellt... {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "de": "{name} wurde automatisch abgelehnt", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "de": "MCP-Server „{name}“ erfordert eine erneute Anmeldung", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "de": "Der Agent hat {name} nicht angewendet", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "de": "{name} konnte die vorherige Sitzung nicht wiederherstellen; es geht in einer neuen Sitzung ohne Verlauf im Agenten weiter.", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "de": "{name} wurde dem Modell nicht gezeigt", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "de": "Prompt durch einen UserPromptSubmit-Hook blockiert: {name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "de": "Planmodus konnte nicht verlassen werden: {name}", "place": "notice-row" }
 ]

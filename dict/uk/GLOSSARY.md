@@ -728,7 +728,8 @@ The lead "Delivering answers to" reads «Передавання відповід
 
 | English | Ukrainian |
 |---|---|
-| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | «Запуск: mcp__notes» (short: a phone's row has no room for «Виконується:»), «Виконано: mcp__notes», as «Виконано: {name}» before; the tool's name as written |
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | «Запуск: mcp__notes» (short: a phone's row has no room for «Виконується:»), «Виконано: mcp__notes», as «Виконано: {name}» before; the tool's name as written |
+| Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | «Резервна модель: a → b», like «Резервна модель»; «Повторне під’єднання... 2/5»; «Попередження»; the values as written; where a value would need a case, a colon after it: «{name}: не показано моделі» |
 | Permission granted for this turn: / …for this session: (a row's lead, the permission after it; without a colon when there is none) | Доступ надано на цей хід: / на цей сеанс: |
 | Failed to create / delete / rename / edit (a file change's lead, the path after it) | Не вдалося створити / видалити / перейменувати / відредагувати |
 | Interrupted while creating / deleting / renaming / editing | Перервано під час створення / видалення / перейменування / редагування |

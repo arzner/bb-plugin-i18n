@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| inline-vis code blocks | Blocos de código inline-vis |  | `src/bb-0.51-12.json` |
+| Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | Inserir | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | Ver e alterar as preferências de layout da lista de conversas da barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Ver e gerenciar o pull request do GitHub de um ambiente | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | Ver e gerenciar automações (execuções agendadas de agentes ou scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Inspecionar e gerenciar o BB pela CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecionar o armazenamento das máquinas e arquivar, mover para o armazenamento frio ou excluir conversas antigas automaticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
@@ -194,6 +199,7 @@
 | Live dashboard | Painel ao vivo | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | Prévia ao vivo do microfone | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | Prévia ao vivo | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | O trabalho em andamento falhou porque o provedor parou de enviar progresso |  | `src/bb-0.52-notices.json` |
 | Load diff | Carregar diff | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | Carregar atividade anterior | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | Falha ao carregar |  | `src/bb-0.52-04.json` |
@@ -458,6 +464,7 @@
 | Model fallback | Modelo alternativo | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID do modelo que o provedor aceita; por padrão, o da conversa que chama, do projeto ou do provedor | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | Provedores de modelos | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | O modelo recusou a solicitação | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Logins de modelos | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Modificado | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1009,12 +1016,5 @@
 | Permission grant interrupted | Concessão de permissão interrompida | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | Concessão de permissão interrompida: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | Permissão concedida | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | Permissão concedida para esta sessão |  | `core.json` |
-| Permission granted for this turn | Permissão concedida para este turno |  | `core.json` |
-| Permission granted: | Permissão concedida: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | Limite de permissão | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | Modo de permissão | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | Pedido de permissão | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | Permissão: acesso à rede |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

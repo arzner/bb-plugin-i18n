@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
+| Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
+| Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission limit | 권한 한도 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | 권한 모드 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | 권한 요청 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | 권한: 네트워크 액세스 |  | `core.json` |
 | Permissions | 권한 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
 | Persistent DevBrowser desktop and headless sessions | 지속되는 DevBrowser 데스크톱 및 헤드리스 세션 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | 개인 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
@@ -16,6 +23,8 @@
 | Phases | 단계 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | 휴대폰 페어링됨 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Pi 실행 실패 |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -997,14 +1006,5 @@
 | Skill creator skill | 스킬 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Skill install did not finish | 스킬 설치가 끝나지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
 | Skill name | 스킬 이름 | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | 스킬을 찾을 수 없습니다. | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | 이 플러그인이 에이전트에 추가하는 스킬 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | 스킬 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | 건너뛰기 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | 첨부 파일 건너뛰고 작업 열기 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | 이 버전 건너뛰기 | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | 건너뜀 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | 새 버전이 나올 때까지 건너뜀 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 유휴 상태가 이 시간만큼 지속되면 샌드박스의 스냅샷을 만들고 중지합니다. 0이면 Modal의 24시간 샌드박스 한도까지 계속 실행합니다. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

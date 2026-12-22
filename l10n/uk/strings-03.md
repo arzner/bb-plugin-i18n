@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Input device | Пристрій введення | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | Вставити | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Переглядати пул-реквест GitHub середовища й керувати ним | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | Переглядати автоматизації (заплановані запуски агентів і скриптів) і керувати ними | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Досліджуй BB і керуй ним через CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
@@ -193,6 +198,7 @@
 | Live dashboard | Жива панель | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | Живий перегляд мікрофона | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | Живий перегляд | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | Робота не вдалася: провайдер перестав повідомляти про перебіг виконання |  | `src/bb-0.52-notices.json` |
 | Load diff | Завантажити диф | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | Завантажити попередню активність | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | Не вдалося завантажити |  | `src/bb-0.52-05.json` |
@@ -457,6 +463,7 @@
 | Model fallback | Резервна модель | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID моделі, який приймає провайдер; типово від треду, що викликає, проєкту або провайдера | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | Провайдери моделей | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | Модель відмовилася виконати запит | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Вхід до провайдерів моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Моделі | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Змінено | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1009,12 +1016,5 @@
 | Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
 | Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
-| Permission granted: | Доступ надано: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | Режим доступу | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | Запит доступу | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
-| Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | Постійні сеанси DevBrowser на ПК і без інтерфейсу | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

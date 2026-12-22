@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not save the keys. | No se pudieron guardar las claves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not save the name. Try again. | No se pudo guardar el nombre. Inténtalo de nuevo. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
+| Could not save this setting | No se pudo guardar este ajuste | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not save — unsaved changes | No se pudo guardar: hay cambios sin guardar | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
+| Could not scan this machine. | No se pudo escanear esta máquina. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | No se pudo enviar esta respuesta. Inténtalo de nuevo o detén el turno. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Could not start the download. | No se pudo iniciar la descarga. | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | No se pudo detener este turno. Inténtalo de nuevo. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
@@ -1007,10 +1012,5 @@
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Las visualizaciones integradas de archivos HTML llevan consigo las imágenes, hojas de estilo, scripts y medios a los que hacen referencia, para que se carguen al usar bb a través de bb connect. Una página con muchos archivos o archivos grandes tarda más en aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | Bloques de código inline-vis |  | `src/bb-0.51-12.json` |
 | Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | Insertar | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
-| Inspect and change the sidebar thread list's layout preferences | Ver y cambiar las preferencias de diseño de la lista de hilos de la barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage an environment's GitHub pull request | Ver y gestionar la pull request de GitHub de un entorno | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage automations (scheduled agent/script runs) | Ver y gestionar automatizaciones (ejecuciones programadas de agentes o scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage BB through the CLI. | Inspecciona y gestiona BB desde la CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

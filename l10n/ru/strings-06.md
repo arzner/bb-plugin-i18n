@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
+| Session Mode: Plan | Режим сессии: План |  | `core.json` |
+| Set a goal — keep working until the condition is met | Поставить цель — работать, пока условие не выполнено |  | `src/wave5.json` |
+| Set a subdirectory when the repository keeps marketplace.json outside its root. | Укажи подпапку, если marketplace.json лежит не в корне репозитория. | SettingsView (text) | `src/bb-0.50.json` |
+| Set due date | Задать срок | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Set how many warm worktrees a project keeps | Задать, сколько готовых рабочих деревьев держит проект | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
+| Set priority | Задать приоритет | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.50-plugins.json` |
+| Set priority to… | Задать приоритет… | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| Set priority… | Задать приоритет… | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | Задать число только для рабочей копии одной машины — ID из вывода \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | Задай агента по умолчанию и порядок провайдеров в списках выбора. Каждый провайдер настраивается на странице его плагина в разделе «Плагины». |  | `src/wave2-07.json` |
 | Set up | Настроить | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.50.json` |
@@ -385,9 +394,12 @@
 | Stop turn | Остановить ход | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/wave2-04.json` |
 | Stop workflow | Остановить воркфлоу | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Stopped | Остановлено | ToolsView (label) | `src/batch4.json` |
+| Stopped because the bb server restarted | Остановлено — сервер bb перезапущен |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | Остановлено — машина удалена |  | `src/bb-0.52-notices.json` |
 | Stopped manually | Остановлен вручную |  | `src/wave2-02.json` |
 | Stopped shell | Оболочка остановлена | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Stopped task | Задача остановлена | plugin provider-claude-code (completed) | `src/wave5.json` |
+| Stopped — connection to host was lost | Остановлено — потеряно соединение с хостом |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | Остановлено — демон хоста перезапущен |  | `src/wave2-11.json` |
 | Stopped — provider turn stopped responding | Остановлено — ход провайдера перестал отвечать |  | `src/wave2-11.json` |
 | Stopping run... | Остановка запуска... |  | `src/wave2-11.json` |
@@ -550,8 +562,15 @@
 | The advisor found something it thinks must be fixed before this work is finished. | Advisor нашёл то, что нужно исправить до завершения работы. |  | `core.json` |
 | The advisor reviewed this turn and found nothing actionable. | Advisor проверил этот ход и не нашёл ничего требующего действий. |  | `core.json` |
 | The agent asks through | Агент спрашивает через |  | `src/wave2-11.json` |
+| The agent cancelled context compaction | Агент отменил сжатие контекста |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | Агент отказался продолжать | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | Агент завершил ход без ответа | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Агент не получил это сообщение. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | Агент сообщил, что сжатие контекста не удалось |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | Агент остановился на лимите вывода | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | Агент остановился на лимите запросов | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | Агент остановился, не закончив этот ход. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | Агент остановил ход | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent was told this before and did not resolve it. | Агент уже получал это замечание и не исправил его. |  | `core.json` |
 | The app asks for the camera, the microphone, and the photo library only when you attach an image or dictate a prompt. That content goes to your bb server. It does not go to us. | Приложение запрашивает доступ к камере, микрофону и медиатеке, только когда ты прикрепляешь изображение или диктуешь промпт. Этот контент отправляется на твой сервер bb. К нам он не поступает. |  | `src/wave2-11.json` |
 | The app name must not be blank. | Имя приложения не может быть пустым. | plugin environment-modal-sandbox (message) | `src/bb-0.50-plugins.json` |
@@ -827,6 +846,9 @@
 | Thread ids whose child threads are collapsed. | Треды со свёрнутыми дочерними тредами (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Thread info | Информация о треде | index (tooltip) | `src/batch2.json` |
 | Thread integration | Интеграция с тредами |  | `src/wave2-11.json` |
+| Thread interrupted because bb restarted | Тред прерван: bb перезапущен |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | Тред прерван: сервер bb перезапущен |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | Тред прерван: потеряно соединение с хостом |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | Тред прерван: демон хоста отключился |  | `src/wave5.json` |
 | Thread interrupted because the host daemon disconnected (error) | Тред прерван: демон хоста отключился (ошибка) |  | `src/wave5.json` |
 | Thread is archived | Тред в архиве | thread-detail (text) | `src/wave2-01.json` |
@@ -846,6 +868,7 @@
 | Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
 | Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
+| Thread start was interrupted | Запуск треда прерван |  | `src/bb-0.52-notices.json` |
 | Thread starting | Запуск треда | index (title) | `src/wave2-01.json` |
 | Thread stopping | Тред останавливается | index (title) | `src/wave2-02.json` |
 | Thread storage | Хранилище треда | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/batch4.json` |
@@ -985,28 +1008,5 @@
 | Unable to check for updates. You can still download the latest APK. | Не удалось проверить обновления. Последний APK всё равно можно скачать. |  | `src/bb-0.50.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | Не удалось прочитать буфер обмена. Используй вставку с клавиатуры. | ThreadTerminalView (text) | `src/bb-0.50.json` |
 | Unarchive | Из архива | index, thread-detail, thread-unarchive-button (label, text) | `core.json` |
-| Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
-| Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
-| Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |
-| Unarchiving... | Возврат из архива... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
-| Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
-| Unassigned | Не назначено | SettingsView (text) | `core.json` |
-| unassigned | назначение снято |  | `core.json` |
-| Unattributed | Без категории |  | `src/claude-code-context.json` |
-| Unavailable | Недоступен | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/pi-gateways.json` |
-| Unavailable for this version of BB. | Недоступно для этой версии BB. | ToolsView (text) | `src/bb-0.50.json` |
-| Unavailable method | Недоступный способ |  | `src/bb-0.50.json` |
-| Unavailable microphone | Недоступный микрофон |  | `src/wave2-07.json` |
-| Unavailable plugin | Недоступный плагин | SettingsView (title) | `src/bb-0.50.json` |
-| Unavailable thread | Недоступный тред | index, root-compose (label, text) | `src/bb-0.50.json` |
-| Unavailable while offline | Недоступно в автономном режиме | MachineSettingsView (text) | `src/batch4.json` |
-| Unavailable — machine removed | Недоступно — машина удалена | plugin-frontend (text) | `src/bb-0.50.json` |
-| Uncommitted | Незакоммиченные | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/wave5.json` |
-| Uncommitted changes | Незакоммиченные изменения | plugin git (label) | `src/wave2-01.json` |
-| Uncommitted files | Незакоммиченные файлы | plugin git (label) | `src/wave5.json` |
-| Understand or control token, context-window, and provider-quota use. | Разбирайся в расходе токенов, контекстного окна и квот провайдеров и управляй им. | index, marketplace (description) | `src/bb-0.50.json` |
-| Understand, inspect, build, or debug bb and its plugin surfaces. | Изучай, исследуй, создавай и отлаживай bb и его точки расширения для плагинов. | index, marketplace (description) | `src/bb-0.50.json` |
-| Undo | Отменить | index, plugin docs, plugin monaco-editor (text, label) | `src/batch4.json` |
-| Unexpected cleanup result | Неожиданный результат очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

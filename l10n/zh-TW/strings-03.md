@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 檔案的內嵌視覺化會帶上其參照的圖片、樣式表、指令碼和媒體，因此透過 bb connect 使用 bb 時也能載入。檔案多或大的頁面需要更長時間才會顯示。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | inline-vis 程式碼區塊 |  | `src/bb-0.51-12.json` |
+| Input device | 輸入裝置 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | 插入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | 檢視和變更側邊欄對話清單的版面配置偏好設定 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage an environment's GitHub pull request | 檢視和管理環境的 GitHub Pull Request | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | 檢視和管理自動化（排程的代理程式/指令碼執行） | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | 透過 CLI 檢查和管理 BB。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
@@ -194,6 +199,7 @@
 | Live dashboard | 即時儀表板 | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | 即時麥克風預覽 | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | 即時預覽 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | 提供者停止傳送進度，執行中的工作失敗 |  | `src/bb-0.52-notices.json` |
 | Load diff | 載入差異 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | 載入更早的活動 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | 載入失敗 |  | `src/bb-0.52-05.json` |
@@ -458,6 +464,7 @@
 | Model fallback | 備用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供者接受的模型 ID；預設取自呼叫對話、專案或提供者預設值 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | 模型提供者 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | 模型拒絕了請求 | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | 模型登入 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1009,12 +1016,5 @@
 | Permission grant interrupted | 權限授予被中斷 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
-| Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
-| Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | 權限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | 權限請求 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | 權限：網路存取 |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -54,6 +54,7 @@
 | A newer version is required. | 需要較新的版本。 | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 一次性代碼，10 分鐘內有效。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | A persistent second-model reviewer for bb coding threads. | 為 bb 程式設計對話提供的常駐第二模型審閱者。 |  | `src/bb-0.51-12.json` |
+| A picture was not shown to the model | 一張圖片未顯示給模型 |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | 供代理程式存放不屬於存放庫內容的地方，例如計畫、報告以及你不想提交的草稿檔案。清空會永久移除這些檔案。對話歷史和上傳的附件單獨儲存。 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | 為你的 bb 伺服器提供一個私人網址（例如 me.getbb.app），讓你在任何瀏覽器或手機上使用 bb。專案和檔案仍保留在你的機器上。 | plugin connect (text) | `src/bb-0.52-04.json` |
 | A project needs at least one checkout. | 專案至少需要一個工作副本。 | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
@@ -367,6 +368,7 @@
 | Auto-merge on | 自動合併已開啟 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Autocompact buffer | 自動壓縮緩衝區 |  | `src/claude-code-context.json` |
 | Automatic | 自動 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
+| Automatic context compaction was interrupted | 自動上下文壓縮被中斷 |  | `src/bb-0.52-notices.json` |
 | Automatic GH\_TOKEN | 自動 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | 自動 GH\_TOKEN 的值 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic retention | 自動保留 | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -419,6 +421,7 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb（內建） |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent without you | bb 已代你回覆代理程式 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 應用程式更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | 在其他應用程式中開啟 linear:// 之類的連結前，BB 會先詢問。核准記錄儲存在此裝置上，不會同步。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | bb checks the address when you add it. | bb 會在新增時檢查位址。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -840,6 +843,8 @@
 | Command finished without reporting success. | 命令已結束，但未回報成功。 | root-compose (text) | `src/bb-0.51-02.json` |
 | Command Line | 命令列 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Command line | 命令列 | SettingsView (title) | `src/bb-0.51-02.json` |
+| Command thread.start failed | 命令 thread.start 失敗 |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | 命令 turn.submit 失敗 |  | `src/bb-0.52-notices.json` |
 | Command used | 已使用的命令 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command: | 命令： | thread-detail (text) | `src/bb-0.51-02.json` |
 | Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-02.json` |
@@ -1008,10 +1013,5 @@
 | Could not read image | 無法讀取圖片 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not read the folder's branch | 無法讀取資料夾的分支 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 | Could not refresh: | 重新整理失敗： | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Could not resume the machine. | 無法恢復機器。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not revoke that device. | 無法撤銷該裝置。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not save the keys. | 無法儲存金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not save the name. Try again. | 無法儲存名稱，請重試。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | 無法儲存此設定 | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

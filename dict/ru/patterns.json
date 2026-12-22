@@ -702,5 +702,14 @@
   { "en": "Source: {n} selected", "ru": "Источник: выбрано {n}" },
   { "en": "{n} updates available", "ru": "Доступно {n} обновление|Доступно {n} обновления|Доступно {n} обновлений" },
   { "en": "Enter a value of at least -{n}.", "ru": "Введи значение не меньше -{n}." },
-  { "en": "Enter a value of at most -{n}.", "ru": "Введи значение не больше -{n}." }
+  { "en": "Enter a value of at most -{n}.", "ru": "Введи значение не больше -{n}." },
+  { "en": "Model fallback: {name} → {name2}", "ru": "Резервная модель: {name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "ru": "Переподключение... {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "ru": "{name} был автоматически отклонён", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "ru": "MCP-сервер «{name}»: нужно снова войти", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "ru": "Агент не применил {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "ru": "{name}: не удалось восстановить прошлую сессию, работа продолжится в новой сессии без истории агента.", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "ru": "{name}: не показано модели", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "ru": "Промпт заблокирован хуком UserPromptSubmit: {name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "ru": "Не удалось выйти из режима плана: {name}", "place": "notice-row" }
 ]

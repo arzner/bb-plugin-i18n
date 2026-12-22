@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not resume the machine. | 머신을 재개할 수 없습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | 해당 기기를 해지할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not save the keys. | 키를 저장할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not save the name. Try again. | 이름을 저장할 수 없습니다. 다시 시도하세요. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
+| Could not save this setting | 이 설정을 저장할 수 없습니다 | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not save — unsaved changes | 저장할 수 없음 — 저장하지 않은 변경 사항 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | 이 머신을 스캔할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | 이 응답을 보낼 수 없습니다. 다시 시도하거나 턴을 중지하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
@@ -1007,10 +1012,5 @@
 | Inline code | 인라인 코드 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Inline visualization page | 인라인 시각화 페이지 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Inline visualizations | 인라인 시각화 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 파일의 인라인 시각화는 참조하는 이미지, 스타일시트, 스크립트, 미디어를 함께 가져가므로 bb connect로 bb를 사용할 때도 불러옵니다. 파일이 많거나 큰 페이지는 표시되는 데 시간이 더 걸립니다. | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
-| Input device | 입력 장치 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | 삽입 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
-| Inspect and change the sidebar thread list's layout preferences | 사이드바 스레드 목록의 레이아웃 환경설정 확인 및 변경 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

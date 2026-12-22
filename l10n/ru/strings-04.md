@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
+| Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
+| machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
+| Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
+| Machine updates | Обновления машин |  | `src/wave5.json` |
+| Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, чью рабочую копию настроить, — ID из вывода \`bb host list\`; можно не указывать, если у проекта одна рабочая копия | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Machine: Loading… | Машина: Загрузка… |  | `core.json` |
 | Machine: No machines | Машина: Нет машин |  | `core.json` |
 | Machines | Машины | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `core.json` |
@@ -168,6 +174,7 @@
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID модели, который принимает провайдер; по умолчанию от вызывающего треда, проекта или провайдера | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Запас лимитов моделей: Claude, Codex, OpenCode Go и OpenRouter в одном месте. |  | `src/wave4-plugins.json` |
 | Model providers | Провайдеры моделей | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | Модель отказалась выполнить запрос | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Вход к провайдерам моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | model.isDefault) ?? availableModels\[0\]; const reasoningOptions: PickerOption | *same as English* |  | `src/wave2-12.json` |
 | MODEL\_SEARCH\_MIN\_OPTIONS; return ( | *kept in English on purpose* |  | `src/wave2-09.json` |
@@ -933,6 +940,8 @@
 | Pi Gateways settings | Настройки шлюзов Pi |  | `src/wave6.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `core.json` |
 | pi reserves this name for itself. It cannot be edited here. | Это имя pi занял под себя. Здесь его редактировать нельзя. |  | `src/pi-gateways.json` |
+| Pi run failed | Запуск Pi не удался |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
 | Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
 | Pi: Loading models... | Pi: Загрузка моделей... |  | `src/wave6.json` |
@@ -1006,14 +1015,5 @@
 | Plugin safe mode is on | Безопасный режим плагинов включён | index (text) | `src/bb-0.50.json` |
 | Plugin settings | Настройки плагинов | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50.json` |
 | Plugin settings saved | Настройки плагина сохранены |  | `src/wave2-10.json` |
-| Plugin source | Источник плагина | ToolsView (aria-label) | `src/batch2.json` |
-| Plugin submission skill | Навык публикации плагинов |  | `src/bb-0.50-plugins.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин «Поле ввода». Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. Если ни один плагин поля ввода не включён, поле ввода не показывается. | index (text) | `src/bb-0.51.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Если ни один плагин поля ввода не включён, поле ввода не показывается. |  | `src/bb-0.50.json` |
-| Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or \_\_automatic\_\_ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy \_\_builtin\_\_ and navigation/navigation resolve to \_\_automatic\_\_. | Плагин, который рисует навигацию в боковой панели: navigation/rail (полоса иконок встроенного плагина Navigation у левого края боковой панели), navigation/top-list (его подписанные строки над списком тредов), ключ другого плагина или \_\_automatic\_\_ — первая навигация из плагина, кроме встроенного, иначе navigation/rail. Устаревшие \_\_builtin\_\_ и navigation/navigation означают \_\_automatic\_\_. |  | `src/bb-0.50.json` |
-| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. | Плагин, который рисует список тредов в боковой панели, или \_\_automatic\_\_ — первый установленный плагин списка тредов, кроме встроенного thread-list/thread-list, иначе он сам. Устаревший \_\_builtin\_\_ означает thread-list/thread-list. |  | `src/bb-0.50.json` |
-| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Плагин, который рисует список тредов в боковой панели, или \_\_automatic\_\_ — первый установленный плагин списка тредов, кроме встроенного thread-list/thread-list, иначе он сам. Устаревший \_\_builtin\_\_ означает thread-list/thread-list. Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. | index (text) | `src/bb-0.51.json` |
-| Plugin uninstall failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
-| Plugin uninstalled | Плагин удалён | ToolsView (text) | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skipped until a newer version | Omitida hasta una versión más reciente | SettingsView (text) | `src/bb-0.51-06.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Hace una instantánea y detiene un sandbox inactivo tras este tiempo. Usa 0 para mantenerlo en marcha hasta el límite de 24 horas de Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | Creando una instantánea del sistema de archivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | Algunos cambios no se pudieron guardar. Tus ediciones se conservan; vuelve a guardar. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some plugins did not start | Algunos plugins no se iniciaron | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | Parte de la salida de la terminal no estaba disponible tras reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | Algunos hilos están limitados por un hilo padre | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | Algo salió mal. Cierra esta ventana y vuelve a intentarlo. | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet 7 días | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
 | Soothing pastel — Latte light, Mocha dark | Pastel relajante: Latte claro, Mocha oscuro | index (description) | `src/bb-0.51-06.json` |
 | Sort | Ordenar | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort by | Ordenar por | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
@@ -111,9 +120,12 @@
 | Stop turn | Detener turno | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
 | Stop workflow | Detener flujo de trabajo | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Stopped | Detenido | ToolsView (label) | `src/bb-0.51-06.json` |
+| Stopped because the bb server restarted | Detenido porque se reinició el servidor de bb |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | Detenido porque se eliminó la máquina |  | `src/bb-0.52-notices.json` |
 | Stopped manually | Detenido manualmente |  | `src/bb-0.52-05.json` |
 | Stopped shell | Shell detenido | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Stopped task | Tarea detenida | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Stopped — connection to host was lost | Detenido: se perdió la conexión con el host |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | Detenido: se reinició el daemon del host |  | `src/bb-0.52-05.json` |
 | Stopped — provider turn stopped responding | Detenido: el turno del proveedor dejó de responder |  | `src/bb-0.52-05.json` |
 | Stopping running work | Deteniendo el trabajo en curso | server-move (text) | `src/bb-0.51-06.json` |
@@ -227,8 +239,15 @@
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | El agente ACP terminó mientras se restauraba su sesión; la sesión se restauró antes de continuar. | plugin provider-acp (reason) | `src/bb-0.51-11.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | La dirección en la que abres bb, a la que vuelve el inicio de sesión, como https://you.getbb.app. Por defecto, la dirección pública de bb o esta máquina | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| The agent cancelled context compaction | El agente canceló la compactación del contexto |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | El agente se negó a continuar | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | El agente terminó el turno sin responder | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | El agente nunca recibió este mensaje. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | El agente informó que falló la compactación del contexto |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | El agente alcanzó su límite de salida | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | El agente alcanzó su límite de solicitudes | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | El agente se detuvo antes de terminar este turno. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | El agente detuvo el turno | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The app name must not be blank. | El nombre de la app no puede estar en blanco. | plugin environment-modal-sandbox (message) | `src/bb-0.51-11.json` |
 | The author catalog is not available. | El catálogo de autores no está disponible. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | El plugin bb account está desactivado. | plugin connect (lead) | `src/bb-0.52-04.json` |
@@ -466,6 +485,9 @@
 | Thread ids whose child threads are collapsed. | IDs de hilos cuyos hilos hijo están contraídos. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread info | Info del hilo | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread integration | Integración con hilos |  | `src/bb-0.52-05.json` |
+| Thread interrupted because bb restarted | Hilo interrumpido porque bb se reinició |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | Hilo interrumpido porque se reinició el servidor de bb |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | Hilo interrumpido porque se perdió la conexión con el host |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | Hilo interrumpido porque se desconectó el daemon del host |  | `src/bb-0.52-05.json` |
 | Thread is archived | El hilo está archivado | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de hilos que muestra la lista: activos, archivados o ambos. Se necesita al menos uno. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -483,6 +505,7 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Hilo restaurado | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | No se pudo revertir el hilo |  | `src/bb-0.52-05.json` |
+| Thread start was interrupted | Se interrumpió el inicio del hilo |  | `src/bb-0.52-notices.json` |
 | Thread starting | Iniciando el hilo | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Deteniendo el hilo | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Almacenamiento del hilo | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
@@ -630,6 +653,7 @@
 | Unknown checkout | Copia de trabajo desconocida | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
 | unknown checkout | copia de trabajo desconocida | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | Error desconocido | SettingsView (text) | `src/bb-0.51-07.json` |
+| unknown error | error desconocido |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | Error desconocido al resolver la carpeta | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | Máquina desconocida | plugin thread-list (label) | `src/bb-0.51-10.json` |
 | Unknown project | Proyecto desconocido | SettingsView, plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -820,6 +844,7 @@
 | Warm worktrees | Worktrees listos | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
 | Warm worktrees, multi-folder projects, and new agents | Worktrees listos, proyectos con varias carpetas y agentes nuevos | SettingsView (headline) | `src/bb-0.51-07.json` |
 | Warn when offline | Avisar cuando esté sin conexión | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Advertencia |  | `src/bb-0.52-notices.json` |
 | Warnings | Advertencias | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | se interrumpió |  | `core.json` |
 | Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |

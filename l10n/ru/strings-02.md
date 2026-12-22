@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
+| Close the active panel tab or terminal. | Закрыть активную вкладку панели или терминал. | app-command-metadata (text) | `src/wave2-02.json` |
 | Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
 | Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
 | Close video preview | Закрыть превью видео | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
@@ -94,6 +97,8 @@
 | Command finished without reporting success. | Команда завершилась, не сообщив об успехе. | root-compose (text) | `src/wave2-08.json` |
 | Command Line | Командная строка | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Command line | Командная строка | SettingsView (title) | `src/wave5.json` |
+| Command thread.start failed | Сбой команды thread.start |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | Сбой команды turn.submit |  | `src/bb-0.52-notices.json` |
 | Command used | Использованная команда | AddMachineDialog (text) | `src/bb-0.50.json` |
 | command, and a skill that teaches every agent to use it. | команду, а также навык, который научит каждого агента им пользоваться. |  | `src/wave2-12.json` |
 | Command: | Команда: | thread-detail (text) | `src/wave2-08.json` |
@@ -1010,10 +1015,5 @@
 | Failed to copy directory | Не удалось скопировать каталог | ThreadInfoEntries (text) | `src/wave2-08.json` |
 | Failed to copy file contents | Не удалось скопировать содержимое файла | FilePreview (errorMessage) | `src/bb-0.50.json` |
 | Failed to copy file name | Не удалось скопировать имя файла | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/wave2-05.json` |
-| Failed to copy file path | Не удалось скопировать путь к файлу | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/wave2-03.json` |
-| Failed to copy marketplace link. | Не удалось скопировать ссылку на маркетплейс. | ToolsView (errorMessage) | `src/bb-0.50.json` |
-| Failed to copy message link | Не удалось скопировать ссылку на сообщение | thread-detail (text) | `src/bb-0.50.json` |
-| Failed to copy path. | Не удалось скопировать путь. | ToolsView, plugin skills (errorMessage, text) | `src/wave2-05.json` |
-| Failed to copy selection | Не удалось скопировать выделение | ThreadTerminalView (errorMessage) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

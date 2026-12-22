@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy file path | Не удалось скопировать путь к файлу | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/wave2-03.json` |
+| Failed to copy marketplace link. | Не удалось скопировать ссылку на маркетплейс. | ToolsView (errorMessage) | `src/bb-0.50.json` |
+| Failed to copy message link | Не удалось скопировать ссылку на сообщение | thread-detail (text) | `src/bb-0.50.json` |
+| Failed to copy path. | Не удалось скопировать путь. | ToolsView, plugin skills (errorMessage, text) | `src/wave2-05.json` |
+| Failed to copy selection | Не удалось скопировать выделение | ThreadTerminalView (errorMessage) | `src/bb-0.50.json` |
 | Failed to copy thread link | Не удалось скопировать ссылку на тред | index (text) | `src/bb-0.50.json` |
 | Failed to copy value | Не удалось скопировать значение | plugin git, thread-detail (errorMessage) | `src/wave2-05.json` |
 | Failed to create | Не удалось создать |  | `core.json` |
@@ -852,6 +857,7 @@
 | Live microphone preview | Живое превью микрофона | MicrophonePreferences (aria-label) | `src/bb-0.50.json` |
 | Live model choices from each enrolled bb machine. | Доступные модели каждой подключённой машины bb. |  | `core.json` |
 | Live preview | Живое превью | MicrophonePreferences (text) | `src/bb-0.50.json` |
+| Live runtime work failed because the provider stopped sending progress | Работа не удалась: провайдер перестал сообщать о ходе выполнения |  | `src/bb-0.52-notices.json` |
 | live updates are about 4x smaller. | живые обновления примерно в 4 раза меньше. |  | `src/wave5.json` |
 | Load diff | Загрузить дифф | TimelineFileDiffBlock, plugin git (text) | `src/batch1.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | Загружать таблицу стилей каждого плагина отдельно, чтобы браузер мог пропускать её внутри интерфейса других плагинов, например в боковой панели и поле ввода. Так обновление стилей там становится дешевле. bb помечает интерфейс плагинов, размеченный по-старому, чтобы их стили продолжали применяться. Применяется после перезагрузки. |  | `src/bb-0.50.json` |
@@ -1003,11 +1009,5 @@
 | Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Machine status | Статус машины | thread-detail (ariaLabel) | `src/bb-0.50.json` |
 | Machine storage | Хранилище машины | plugin storage-retention (text, title) | `src/bb-0.50-plugins.json` |
-| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
-| machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
-| Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
-| Machine updates | Обновления машин |  | `src/wave5.json` |
-| Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, чью рабочую копию настроить, — ID из вывода \`bb host list\`; можно не указывать, если у проекта одна рабочая копия | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

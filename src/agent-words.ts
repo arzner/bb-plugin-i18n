@@ -24,7 +24,9 @@
  * - The prompt beside a child thread's card in its parent (`Fm`): the
  *   question, the reason the provider gives for an approval, a command, a
  *   tool's name; or bb's own words when there is none ("User answer
- *   requested", "File changes pending approval"), one per kind of card.
+ *   requested", "File changes pending approval"), one per kind of card,
+ *   and a tool's running label built from the tool the card asks for
+ *   ("Running <tool>", #379: the translator reads it with the card's ask).
  */
 
 import { isBbApprovalTitle, type ApprovalKind } from "./approval-card.js";

@@ -700,5 +700,14 @@
   { "en": "Source: {n} selected", "ko": "소스: {n}개 선택됨" },
   { "en": "{n} updates available", "ko": "업데이트 {n}개 사용 가능" },
   { "en": "Enter a value of at least -{n}.", "ko": "-{n} 이상의 값을 입력하세요." },
-  { "en": "Enter a value of at most -{n}.", "ko": "-{n} 이하의 값을 입력하세요." }
+  { "en": "Enter a value of at most -{n}.", "ko": "-{n} 이하의 값을 입력하세요." },
+  { "en": "Model fallback: {name} → {name2}", "ko": "모델 대체: {name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "ko": "다시 연결하는 중… {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "ko": "{name} 자동 거부됨", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "ko": "MCP 서버 \"{name}\"에 다시 로그인해야 함", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "ko": "에이전트가 적용하지 않음: {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "ko": "{name}: 이전 세션을 복원하지 못해 에이전트 내 기록 없이 새 세션으로 계속합니다.", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "ko": "{name}: 모델에 표시되지 않음", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "ko": "UserPromptSubmit 후크가 프롬프트를 차단함: {name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "ko": "계획 모드를 종료하지 못함: {name}", "place": "notice-row" }
 ]

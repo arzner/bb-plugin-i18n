@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
+| Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
+| Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |
+| Unarchiving... | Возврат из архива... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
+| Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Unassigned | Не назначено | SettingsView (text) | `core.json` |
+| unassigned | назначение снято |  | `core.json` |
+| Unattributed | Без категории |  | `src/claude-code-context.json` |
+| Unavailable | Недоступен | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/pi-gateways.json` |
+| Unavailable for this version of BB. | Недоступно для этой версии BB. | ToolsView (text) | `src/bb-0.50.json` |
+| Unavailable method | Недоступный способ |  | `src/bb-0.50.json` |
+| Unavailable microphone | Недоступный микрофон |  | `src/wave2-07.json` |
+| Unavailable plugin | Недоступный плагин | SettingsView (title) | `src/bb-0.50.json` |
+| Unavailable thread | Недоступный тред | index, root-compose (label, text) | `src/bb-0.50.json` |
+| Unavailable while offline | Недоступно в автономном режиме | MachineSettingsView (text) | `src/batch4.json` |
+| Unavailable — machine removed | Недоступно — машина удалена | plugin-frontend (text) | `src/bb-0.50.json` |
+| Uncommitted | Незакоммиченные | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/wave5.json` |
+| Uncommitted changes | Незакоммиченные изменения | plugin git (label) | `src/wave2-01.json` |
+| Uncommitted files | Незакоммиченные файлы | plugin git (label) | `src/wave5.json` |
+| Understand or control token, context-window, and provider-quota use. | Разбирайся в расходе токенов, контекстного окна и квот провайдеров и управляй им. | index, marketplace (description) | `src/bb-0.50.json` |
+| Understand, inspect, build, or debug bb and its plugin surfaces. | Изучай, исследуй, создавай и отлаживай bb и его точки расширения для плагинов. | index, marketplace (description) | `src/bb-0.50.json` |
+| Undo | Отменить | index, plugin docs, plugin monaco-editor (text, label) | `src/batch4.json` |
+| Unexpected cleanup result | Неожиданный результат очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Unexpected status payload. | Неожиданный ответ о статусе. | plugin connect, plugin tailscale (text) | `src/bb-0.50-plugins.json` |
 | Unidentified sources | Нераспознанные источники | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
 | Unified | Единый | plugin git (text) | `src/bb-0.50-plugins.json` |
@@ -39,6 +62,7 @@
 | Unknown checkout | Неизвестная рабочая копия | plugin environment-project-checkout (text) | `src/wave2-04.json` |
 | unknown checkout | неизвестное состояние | plugin git, thread-detail (label) | `src/wave2-07.json` |
 | Unknown error | Неизвестная ошибка | SettingsView (text) | `src/wave2-11.json` |
+| unknown error | неизвестная ошибка |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | Неизвестная ошибка определения папки | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | Неизвестная машина | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 | Unknown project | Неизвестный проект | SettingsView, plugin storage-retention (text) | `src/wave2-11.json` |
@@ -322,6 +346,7 @@
 | Warm worktrees | Готовые рабочие деревья | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
 | Warm worktrees, multi-folder projects, and new agents | Готовые рабочие деревья, проекты из нескольких папок и новые агенты | SettingsView (headline) | `src/bb-0.51.json` |
 | Warn when offline | Предупреждать, когда не в сети | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Предупреждение |  | `src/bb-0.52-notices.json` |
 | Warnings | Предупреждения | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | прервано |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Мы не читаем и не храним твои промпты, код и разговоры с агентами, а также не обучаемся на них. |  | `src/wave2-11.json` |

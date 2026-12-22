@@ -164,9 +164,24 @@
  *   is that label alone; `{name}` is the tool's name, read from the label
  *   itself. Only the row's first piece is read, and only where it is a
  *   tool's: before the provider's title of the call, or alone in a row
- *   whose icon is the glyph bb's providers give such a tool. A command's
- *   description in the same markup ("Running tests"), a Codex agent's
- *   reasoning heading and the same words anywhere else are no such label.
+ *   whose icon is the glyph bb's providers give such a tool. The same
+ *   running label titles the approval card of the tool's call when the
+ *   provider gives no reason (#379, `Cm`: its `h3`, text and `title`), and
+ *   the prompt beside that card in a parent's panel of its child (`Fm`):
+ *   there it is read where it names the tool the card's ask names. A
+ *   command's description in the same markup ("Running tests"), a Codex
+ *   agent's reasoning heading, a provider's reason and the same words
+ *   anywhere else are no such label.
+ * - `notice-row`: the title of a warning's or an error's row in a thread's
+ *   timeline (#380, bb 0.52 thread-detail `Ap`; the server's
+ *   `parseOperationMessage` and `buildTimelineErrorDisplay`): one of bb's
+ *   sentences, or a provider plugin's, around a provider's values ("Model
+ *   fallback: <model> → <model>", "<tool> was denied automatically",
+ *   Codex's "Reconnecting... 2/5"), and the row's `title`, the message with
+ *   bb's status after it. The names are read from the message itself
+ *   (`TEXT_NAMES`): an entry holds only where its words split the message
+ *   one way, and a reconnect's only around digits. No other template reads
+ *   such a row: what else it shows is the provider's own message.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -216,6 +231,7 @@ export const NAME_PLACES = [
   "host-notice",
   "menu-item",
   "tool-row",
+  "notice-row",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -248,6 +264,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   "host-notice": 1,
   "menu-item": 1,
   "tool-row": 1,
+  "notice-row": 2,
 };
 
 /**
@@ -260,6 +277,15 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
  * (`readingsIn`).
  */
 export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage-machine"]);
+
+/**
+ * The places whose names the translator reads from the hint itself, not
+ * from the page: a warning's or an error's message (`notice-row`). Two
+ * names there may stand with a mark of bb's between them and no word
+ * ("<model> → <model>", "2/5"): the translator takes an entry only where
+ * its words split the message one way (`readingsIn`).
+ */
+export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row"]);
 
 /**
  * The names a place shows, in the order of its hints' `{name}`, `{name2}`,
@@ -415,7 +441,9 @@ export function describePlace(place: NamePlace): string {
     case "menu-item":
       return "the label of a menu's item or a palette's option that names an app, a viewer or a server";
     case "tool-row":
-      return "the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name)";
+      return "the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name)";
+    case "notice-row":
+      return "the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message)";
   }
 }
 
@@ -454,7 +482,9 @@ export function checkNameHintEntry(
   // Words between two names tell where one ends: "Pool {name} {name2}"
   // could split "Pool A B C" two ways. Where the page gives the first name
   // (`ADJACENT_NAMES`), something between them is enough, a space.
-  const between = ADJACENT_NAMES.has(place) ? /\S|^ $/ : /[A-Za-z]{2}/;
+  // Where the names are read from the hint itself (`TEXT_NAMES`), a mark
+  // of bb's between them is enough ("{name} → {name2}").
+  const between = ADJACENT_NAMES.has(place) ? /\S|^ $/ : TEXT_NAMES.has(place) ? /\S/ : /[A-Za-z]{2}/;
   const named = en.replace(LABEL_SLOT, "\u0000");
   if (
     named.split(PLACEHOLDER).some((piece, index, parts) => index % 2 === 0 && index > 0 && index < parts.length - 1 && !between.test(piece))
@@ -637,6 +667,96 @@ export function readingsIn(en: string, hint: string): readonly (readonly string[
   };
   walk(1, pieces[0]!.length, []);
   return readings;
+}
+
+/**
+ * Codex's progress of a reconnect as bb shows it as an error row's title
+ * (#380, thread-view `reconnectProgressPattern`, spaces and all), and the
+ * `notice-row` entry that reads it, its two counts as the names.
+ */
+const RECONNECT_PROGRESS = /^Reconnecting\.\.\.\s+(\d+)\/(\d+)$/u;
+export const RECONNECT_ENTRY = "Reconnecting... {name}/{name2}";
+
+/**
+ * The entries of `notice-row` by the row bb shows their sentence in (#380):
+ * an error's (`ERROR_NOTICES`: the server's reconnect progress, Claude
+ * Code's errors) or a warning's (`WARNING_NOTICES`: the server's model
+ * fallback, the provider plugins' warnings). An entry in neither reads
+ * both. So a warning's file named like an error's sentence ("Prompt
+ * blocked by a UserPromptSubmit hook: demo.png was not shown to the
+ * model") is read by the warning's entry.
+ */
+const ERROR_NOTICES: ReadonlySet<string> = new Set([
+  RECONNECT_ENTRY,
+  "Prompt blocked by a UserPromptSubmit hook: {name}",
+  "Failed to leave Plan mode: {name}",
+]);
+const WARNING_NOTICES: ReadonlySet<string> = new Set([
+  "Model fallback: {name} \u2192 {name2}",
+  "{name} was denied automatically",
+  'MCP server "{name}" needs you to sign in again',
+  "The agent did not apply {name}",
+  "{name} could not restore the previous session; continuing in a fresh session without in-agent history.",
+  "{name} was not shown to the model",
+]);
+
+/** The row a warning's or an error's message stands in (`readNotice`). */
+export type NoticeRow = "warning" | "error";
+
+/** Whether the entry `en` of `notice-row` reads a message in `row` (`ERROR_NOTICES`, `WARNING_NOTICES`); any row without one. */
+function readsIn(en: string, row: NoticeRow | undefined): boolean {
+  if (row === undefined) return true;
+  return row === "error" ? !WARNING_NOTICES.has(en) : !ERROR_NOTICES.has(en);
+}
+
+/** A message as the entries of `notice-row` read it (`readNotice`). */
+export interface NoticeReading {
+  /** The entry's English. */
+  readonly en: string;
+  /** The message as the entry spells it, the names in their places (a reconnect's spaces as one). */
+  readonly hint: string;
+  /** The provider's values in the entry's slots, as the message holds them. */
+  readonly names: readonly string[];
+}
+
+/**
+ * How the entries of `notice-row` (`entries`, a language's, any place
+ * left out) read `message`, a warning's or an error's message in the
+ * timeline (#380), its names read from the message itself (`TEXT_NAMES`):
+ * Codex's reconnect progress by bb's own pattern, its counts digits only;
+ * any other by the entry whose words split the message one way
+ * (`readingsIn`), and of several the one with the most words of its own
+ * ("Prompt blocked by a UserPromptSubmit hook: {name}" before "{name} was
+ * denied automatically" in "Prompt blocked by a UserPromptSubmit hook:
+ * Bash was denied automatically": the hook's reason is the provider's).
+ * `row`, where the page tells it, leaves out the entries of the other row
+ * (`ERROR_NOTICES`, `WARNING_NOTICES`). `null` where none reads it, or two
+ * read it with as many words.
+ */
+export function readNotice(entries: readonly NameHintEntry[], message: string, row?: NoticeRow): NoticeReading | null {
+  const progress = RECONNECT_PROGRESS.exec(message);
+  if (progress !== null && readsIn(RECONNECT_ENTRY, row)) {
+    const names = [progress[1]!, progress[2]!];
+    return entries.some((entry) => entry.place === "notice-row" && entry.en === RECONNECT_ENTRY)
+      ? { en: RECONNECT_ENTRY, hint: `Reconnecting... ${names[0]}/${names[1]}`, names }
+      : null;
+  }
+  let best: NoticeReading | null = null;
+  let bestWords = -1;
+  let tied = false;
+  for (const entry of entries) {
+    if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY || !readsIn(entry.en, row)) continue;
+    const readings = readingsIn(entry.en, message);
+    if (readings.length !== 1) continue;
+    const words = entry.en.replace(PLACEHOLDER, "").length;
+    if (words < bestWords) continue;
+    tied = words === bestWords;
+    if (!tied) {
+      best = { en: entry.en, hint: message, names: readings[0]! };
+      bestWords = words;
+    }
+  }
+  return tied ? null : best;
 }
 
 /**

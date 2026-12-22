@@ -52,6 +52,7 @@
 | A newer version is required. | Se requiere una versión más reciente. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | Un código de un solo uso, válido durante 10 minutos. | SettingsView (description) | `src/bb-0.52-01.json` |
 | A persistent second-model reviewer for bb coding threads. | Un revisor persistente con un segundo modelo para los hilos de programación de bb. |  | `src/bb-0.51-12.json` |
+| A picture was not shown to the model | Una imagen no se mostró al modelo |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Un lugar para que tu agente guarde lo que no pertenece al repo, como planes, informes y archivos temporales que no quieres incluir en un commit. Al vaciarlo, esos archivos se eliminan para siempre. El historial de la conversación y los adjuntos subidos se guardan por separado. | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | Una dirección web privada para tu servidor de bb, como me.getbb.app, para usar bb desde cualquier navegador o tu teléfono. Tus proyectos y archivos se quedan en tus máquinas. | plugin connect (text) | `src/bb-0.52-04.json` |
 | A project needs at least one checkout. | Un proyecto necesita al menos una copia de trabajo. | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
@@ -369,6 +370,7 @@
 | Auto-merge on | Fusión automática activada | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Autocompact buffer | Búfer de compactación automática |  | `src/claude-code-context.json` |
 | Automatic | Automático | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
+| Automatic context compaction was interrupted | Se interrumpió la compactación automática del contexto |  | `src/bb-0.52-notices.json` |
 | Automatic GH\_TOKEN | GH\_TOKEN automático | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | Valor automático de GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic retention | Retención automática | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -421,6 +423,7 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (integrado) |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent without you | bb respondió al agente sin ti |  | `src/bb-0.52-notices.json` |
 | bb app update | Actualización de la app de bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB pregunta antes de abrir enlaces como linear:// en otra app. Las aprobaciones se quedan en este dispositivo y no se sincronizan. | SettingsView (description) | `src/bb-0.51-01.json` |
 | bb checks the address when you add it. | bb comprueba la dirección al añadirla. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -842,6 +845,8 @@
 | Command finished without reporting success. | El comando terminó sin informar de éxito. | root-compose (text) | `src/bb-0.51-02.json` |
 | Command Line | Línea de comandos | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Command line | Línea de comandos | SettingsView (title) | `src/bb-0.51-02.json` |
+| Command thread.start failed | Falló el comando thread.start |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | Falló el comando turn.submit |  | `src/bb-0.52-notices.json` |
 | Command used | Comando usado | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command: | Comando: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Commands | Comandos | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-02.json` |
@@ -1012,10 +1017,5 @@
 | Could not refresh: | No se pudo actualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | No se pudo reanudar la máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | No se pudo revocar ese dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not save the keys. | No se pudieron guardar las claves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not save the name. Try again. | No se pudo guardar el nombre. Inténtalo de nuevo. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | No se pudo guardar este ajuste | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not save — unsaved changes | No se pudo guardar: hay cambios sin guardar | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
-| Could not scan this machine. | No se pudo escanear esta máquina. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

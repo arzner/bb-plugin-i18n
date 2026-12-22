@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import up to 50 at a time. | 一度に50件までインポートできます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | 重要度 | plugin memory (text) | `src/bb-0.51-08.json` |
+| Imported | インポート済み | plugin skills (label) | `src/bb-0.51-03.json` |
+| Importing from this browser isn't possible on this platform. | このプラットフォームでは、このブラウザーからインポートできません。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
+| Importing… | インポート中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import… | インポート… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | In 1 hour | 1時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 10 minutes | 10分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
@@ -228,6 +233,7 @@
 | Live dashboard | ライブダッシュボード | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | マイクのライブプレビュー | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | ライブプレビュー | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | プロバイダーが進捗の送信を停止したため、実行中の作業に失敗しました |  | `src/bb-0.52-notices.json` |
 | Load diff | 差分を読み込む | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | 以前のアクティビティを読み込む | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | 読み込みに失敗しました |  | `src/bb-0.52-04.json` |
@@ -492,6 +498,7 @@
 | Model fallback | モデルのフォールバック | thread-detail (ariaLabel, text) | `src/bb-0.51-03.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | プロバイダーが受け付けるモデル ID。デフォルトは呼び出し元のスレッド、プロジェクト、またはプロバイダーの既定値です | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | モデルプロバイダー | plugin bb-harness (title) | `src/bb-0.52-03.json` |
+| Model refused the request | モデルがリクエストを拒否しました | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | モデルのサインイン | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | モデル | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | Modified | 変更済み | plugin git (label) | `src/bb-0.51-08.json` |
@@ -1008,13 +1015,5 @@
 | Pairing code | ペアリングコード | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-08.json` |
 | Palette | パレット | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-04.json` |
 | Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | パレットは、差分やファイルプレビューのシンタックスカラーを含む bb の配色を変更します。組み込みのパレットを選ぶか、プロンプトから作成できます。 | SettingsView, plugin theme-preview (text) | `src/bb-0.51-04.json` |
-| Pane arrangement | ペインの配置 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Pane IDs must be unique | ペインの ID は重複できません | index (message) | `src/bb-0.51-04.json` |
-| Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
-| Panel tab | パネルタブ | ThreadSecondaryPanel (text) | `src/bb-0.51-04.json` |
-| Parent | 親 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-04.json` |
-| parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
-| Parent Account Pooler available | 親の Account Pooler を利用可能 | plugin account-pool (label) | `src/bb-0.52-03.json` |
-| Parent thread | 親スレッド | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

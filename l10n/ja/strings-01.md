@@ -54,6 +54,7 @@
 | A newer version is required. | より新しいバージョンが必要です。 | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 1回限りのコードで、10分間有効です。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | A persistent second-model reviewer for bb coding threads. | bb のコーディングスレッドを常駐の別モデルがレビューします。 |  | `src/bb-0.51-11.json` |
+| A picture was not shown to the model | 画像はモデルに表示されませんでした |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | リポジトリに入れないもの（プラン、レポート、コミットしたくない作業用ファイルなど）をエージェントが置いておく場所です。クリアすると、これらのファイルは完全に削除されます。会話の履歴とアップロードした添付ファイルは別に保存されています。 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | bb サーバー用のプライベートな Web アドレス（me.getbb.app など）で、どのブラウザーやスマートフォンからでも bb を使えます。プロジェクトとファイルはマシンに残ります。 | plugin connect (text) | `src/bb-0.52-03.json` |
 | A project needs at least one checkout. | プロジェクトには少なくとも1つの作業コピーが必要です。 | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
@@ -367,6 +368,7 @@
 | Auto-merge on | 自動マージ有効 | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
 | Autocompact buffer | 自動圧縮バッファ |  | `src/claude-code-context.json` |
 | Automatic | 自動 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
+| Automatic context compaction was interrupted | 自動のコンテキスト圧縮が中断されました |  | `src/bb-0.52-notices.json` |
 | Automatic GH\_TOKEN | 自動 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic GH\_TOKEN value | 自動 GH\_TOKEN の値 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-01.json` |
 | Automatic retention | 自動保持 | plugin storage-retention (title) | `src/bb-0.51-07.json` |
@@ -419,6 +421,7 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb（組み込み） |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| bb answered the agent without you | bb が代わりに回答しました |  | `src/bb-0.52-notices.json` |
 | bb app update | bb アプリの更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | bb は linear:// のようなリンクを別のアプリで開く前に確認します。許可はこのデバイスに保存され、同期されません。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | bb checks the address when you add it. | bb は追加時にアドレスを確認します。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -873,6 +876,8 @@
 | Command finished without reporting success. | コマンドは成功を報告せずに終了しました。 | root-compose (text) | `src/bb-0.51-01.json` |
 | Command Line | コマンドライン | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Command line | コマンドライン | SettingsView (title) | `src/bb-0.51-01.json` |
+| Command thread.start failed | コマンド thread.start に失敗しました |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | コマンド turn.submit に失敗しました |  | `src/bb-0.52-notices.json` |
 | Command used | 使用コマンド | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Command: | コマンド： | thread-detail (text) | `src/bb-0.51-01.json` |
 | Commands | コマンド | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-01.json` |
@@ -1008,10 +1013,5 @@
 | Copy relative path | 相対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
 | Copy setup log | セットアップログをコピー | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | ソースの作業コピーのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
-| Copy the upgrade command | アップグレードコマンドをコピー | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | ブラウザーのアドレスバーから、http で始まるアドレス全体をコピーしてください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Copy this key from the scan (repeat or give additional keys) | スキャン結果からこのキーをコピー（繰り返すか、追加のキーを指定） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy to clipboard | クリップボードにコピー | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
-| Copy update log | 更新ログをコピー | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 파일의 인라인 시각화는 참조하는 이미지, 스타일시트, 스크립트, 미디어를 함께 가져가므로 bb connect로 bb를 사용할 때도 불러옵니다. 파일이 많거나 큰 페이지는 표시되는 데 시간이 더 걸립니다. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
+| Input device | 입력 장치 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | 삽입 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | 사이드바 스레드 목록의 레이아웃 환경설정 확인 및 변경 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage an environment's GitHub pull request | 환경의 GitHub 풀 리퀘스트 확인 및 관리 | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | 자동화(예약된 에이전트/스크립트 실행) 확인 및 관리 | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | CLI로 BB를 살펴보고 관리합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
@@ -194,6 +199,7 @@
 | Live dashboard | 실시간 대시보드 | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | 실시간 마이크 미리 보기 | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | 실시간 미리 보기 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | 공급자가 진행 상황 전송을 멈춰 실행 중인 작업이 실패함 |  | `src/bb-0.52-notices.json` |
 | Load diff | diff 불러오기 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | 이전 활동 불러오기 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | 불러오지 못함 |  | `src/bb-0.52-04.json` |
@@ -458,6 +464,7 @@
 | Model fallback | 모델 대체 | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | 공급자가 허용하는 모델 ID. 기본값은 호출한 스레드, 프로젝트 또는 공급자 기본값입니다 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | 모델 공급자 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | 모델이 요청을 거부함 | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | 모델 로그인 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 모델 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | 수정됨 | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1009,12 +1016,5 @@
 | Permission grant interrupted | 권한 부여 중단됨 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
-| Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
-| Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | 권한 한도 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | 권한 모드 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | 권한 요청 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | 권한: 네트워크 액세스 |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
