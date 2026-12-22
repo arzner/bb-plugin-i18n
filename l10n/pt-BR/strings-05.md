@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skip attachments and open task | Pular anexos e abrir tarefa | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | Pular esta versão | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | Pulado | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
+| Skipped until a newer version | Pulada até uma versão mais nova | SettingsView (text) | `src/bb-0.51-06.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Tirar um snapshot e parar um sandbox ocioso depois desse tempo. Use 0 para mantê-lo rodando até o limite de 24 horas de sandbox do Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | Criando um snapshot do sistema de arquivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | Algumas alterações não puderam ser salvas. Suas edições foram mantidas; tente salvar de novo. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some plugins did not start | Alguns plugins não iniciaram | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | Parte da saída do terminal ficou indisponível após reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | Algumas conversas são limitadas por uma conversa mãe | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | Algo deu errado. Feche esta janela e tente de novo. | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet 7 dias | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | Pastel suave — Latte claro, Mocha escuro | index (description) | `src/bb-0.51-06.json` |
 | Sort | Ordenar | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort by | Ordenar por | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort field for the chronological organization. | Campo de ordenação da organização cronológica. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -242,6 +255,7 @@
 | The author catalog is not available. | O catálogo do autor não está disponível. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | O plugin bb account está desativado. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | O plugin bb account está desativado. Ative-o em Plugins e tente de novo. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | O servidor do bb reiniciou antes de a conversa começar. Envie uma mensagem para tentar de novo. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | O navegador não consegue converter a imagem da área de transferência | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | O navegador não consegue codificar a imagem da área de transferência | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | O navegador não conseguiu carregar esta página. Tente recarregar ou abrir externamente. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -252,6 +266,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | O ID do cliente de um app OAuth que você registrou no serviço de login do servidor, para serviços que não deixam o bb se registrar sozinho | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | Não foi possível carregar a caixa de mensagem. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Os recursos computacionais e seus snapshots salvos são excluídos. Os ambientes permanecem como histórico somente leitura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | A conversa não tem nada a responder |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Não foi possível anexar a imagem copiada | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | A conta atual do Account Pooler está temporariamente limitada. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | A definição mudou ou não está mais disponível. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -341,6 +356,7 @@
 | The unified diff, file list and shortstat for one environment and target. | O diff unificado, a lista de arquivos e o shortstat de um ambiente e destino. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | A verificação de atualizações não foi concluída. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | Não foi possível concluir a atualização. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | Não foi possível dar continuidade ao trabalho em andamento. Envie uma mensagem para continuar. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | O worktree tem commits que não estão em nenhuma branch | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | O worktree tem alterações sem commit | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |

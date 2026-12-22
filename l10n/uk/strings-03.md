@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Переглядати пул-реквест GitHub середовища й керувати ним | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | Переглядати автоматизації (заплановані запуски агентів і скриптів) і керувати ними | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | Досліджуй BB і керуй ним через CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | Переглядати сховище й керувати зберіганням тредів (виведення в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Install | Встановити | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | Встанови сумісну версію. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | Встановити навички bb CLI | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | Дата встановлення недоступна | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -311,6 +319,7 @@
 | Machine name | Назва машини | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Назва або ID машини (типово сервер або перша машина в мережі) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Операційна система машини | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Збереження машини перериває цей хід. Його результат не вважається успішним. Продовж у новому ході, коли машина відновить роботу. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Машина видаляється | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | Машину видалено | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | Налаштування машини скасовано | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -660,6 +669,7 @@
 | No microphone was found | Мікрофон не знайдено | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | Немає доступних мікрофонів. Під’єднай мікрофон або перевір доступ до мікрофона. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | Мікрофонів не знайдено | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | Модель не налаштовано |  | `src/bb-0.52-notices.json` |
 | No models available | Немає доступних моделей | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | Моделей за запитом не знайдено | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | Не ввімкнено жодного плагіна навігації. | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Permission granted: | Доступ надано: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | Режим доступу | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | Запит доступу | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
-| Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | Постійні сеанси DevBrowser на ПК і без інтерфейсу | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | Особисте | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | Дії з розділом «Особисте» |  | `core.json` |
-| Personal folder | Особиста тека | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | Особистий робочий простір |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

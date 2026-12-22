@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Singleton context-management group has no message | 单例上下文管理组没有消息 |  | `src/bb-0.51-04.json` |
+| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | 规格预设 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | 技能创建技能 | plugin bb-guide (label) | `src/bb-0.51-08.json` |
+| Skill install did not finish | 技能安装未完成 | index (text) | `src/bb-0.51-06.json` |
+| Skill name | 技能名称 | plugin skills (label) | `src/bb-0.51-14.json` |
+| Skill not found. | 未找到技能。 | plugin skills (message) | `src/bb-0.51-14.json` |
+| Skill this plugin adds to your agents | 此插件为你的智能体添加的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-13.json` |
+| Skills options | 技能选项 |  | `src/bb-0.51-04.json` |
+| Skip | 跳过 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | 跳过附件并打开任务 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Skip notifications for the thread you're viewing | 正在查看的对话不发送通知 |  | `src/bb-0.51-04.json` |
 | Skip this version | 跳过此版本 | SettingsView (label) | `src/bb-0.51-13.json` |
 | Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
@@ -314,6 +327,7 @@
 | The bb account plugin is off. | bb account 插件已关闭。 | plugin connect (lead) | `src/bb-0.51-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | bb account 插件已关闭。请在“插件”中开启它，然后重试。 | plugin connect (text) | `src/bb-0.51-04.json` |
 | The bb apps | bb 应用 |  | `src/bb-0.51-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | bb 服务器在对话启动前重启。发送一条消息以重试。 |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | 浏览器无法转换剪贴板中的图片 | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | 浏览器无法编码剪贴板中的图片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 浏览器无法加载此页面。请尝试重新加载或在外部打开。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
@@ -327,6 +341,7 @@
 | The composer is ready sooner: | 输入框更快就绪： |  | `src/bb-0.51-04.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | 计算资源及其保存的快照将被删除。其环境会作为只读历史记录保留。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere. | Connect 插件已停用，因此远程访问已关闭。请启用它，然后回到这里获取可在任何地方使用的配对命令。 |  | `src/bb-0.51-04.json` |
+| The conversation has nothing to answer | 对话没有需要回答的内容 |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | 无法附加复制的图片 | plugin composer (text) | `src/bb-0.51-08.json` |
 | The current Account Pooler account is temporarily rate limited. | 当前的 Account Pooler 账号暂时受到速率限制。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | The definition changed or is no longer available. | 定义已更改或不再可用。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -429,6 +444,7 @@
 | The update check did not complete. | 更新检查未完成。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | The update couldn’t be completed. | 更新无法完成。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | The user overruled or accepted the latest finding. Advisor did not verify a fix. | 用户否决或接受了最新的发现。Advisor 未验证修复。 |  | `src/bb-0.51-04.json` |
+| The work in progress could not be carried on. Send a message to continue. | 无法继续进行中的工作。发送一条消息以继续。 |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | 此工作树有不在任何分支上的提交 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | The worktree has uncommitted changes | 此工作树有未提交的更改 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
 | The worktree is locked | 此工作树已被锁定 | plugin storage-retention (locked) | `src/bb-0.51-10.json` |
@@ -992,21 +1008,5 @@
 | Waiting for answers to | 正在等待以下问题的回答： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for approval | 正在等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for approval to edit | 正在等待编辑批准 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for completed turn | 正在等待轮次完成 |  | `src/bb-0.51-05.json` |
-| Waiting for environment | 正在等待环境 | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for host to reconnect... | 正在等待主机重新连接… |  | `src/bb-0.51-05.json` |
-| Waiting for it to connect… | 正在等待连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Waiting for it to connect… this dialog closes itself. | 正在等待连接… 此对话框会自动关闭。 |  | `src/bb-0.51-05.json` |
-| Waiting for it to connect… this page updates automatically. | 正在等待连接… 此页面会自动更新。 |  | `src/bb-0.51-05.json` |
-| Waiting for machine connection | 正在等待机器连接 | server (report.step) | `src/bb-0.52-03.json` |
-| Waiting for permission | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for permissions | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for reconnection | 正在等待重新连接 |  | `src/bb-0.51-05.json` |
-| Waiting for the machine to connect… | 正在等待机器连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Waiting for the machine to reconnect… | 正在等待机器重新连接… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Waiting for the sign-in to finish… | 正在等待登录完成… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Waiting for this computer to connect… | 正在等待此计算机连接… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
-| Waiting for turn to start | 正在等待轮次开始 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for workspace | 正在等待工作区 |  | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

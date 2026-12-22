@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
+| Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
+| Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
+| Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Collapse machine cleanup failed | 收起“机器清理失败” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removal in progress | 收起“正在移除机器” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removed | 收起“机器已移除” |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | 收起机器状态 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
@@ -779,6 +785,7 @@
 | Environment archived | 环境已归档 |  | `src/bb-0.51-02.json` |
 | Environment cleanup failed | 环境清理失败 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 环境创建失败 | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | 环境目录已更新 |  | `src/bb-0.52-notices.json` |
 | Environment file contents | 环境文件内容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-12.json` |
 | Environment ids whose rows are collapsed. | 已折叠行的环境 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Environment is not available yet. | 环境尚不可用。 | index (body) | `src/bb-0.52-01.json` |
@@ -1004,12 +1011,5 @@
 | Failed to reorder pinned thread. | 调整置顶对话顺序失败。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-11.json` |
 | Failed to reorder pinned threads. | 无法重新排序置顶对话。 |  | `src/bb-0.51-02.json` |
 | Failed to reorder project. | 无法重新排序项目。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to reorder queued message | 无法重新排序排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to reorder queued message. | 无法调整排队消息的顺序。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to resolve pending interaction | 无法处理待处理的交互 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to resolve pending interaction. | 无法处理待处理的交互。 | thread-detail (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to resolve plan review | 无法完成计划审阅 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to restore archived threads | 无法恢复已归档的对话 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to restore environment. | 无法恢复环境。 | index (errorMessage) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

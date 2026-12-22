@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Some plugins did not start | Algunos plugins no se iniciaron | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | Parte de la salida de la terminal no estaba disponible tras reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | Algunos hilos están limitados por un hilo padre | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | Algo salió mal. Cierra esta ventana y vuelve a intentarlo. | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet 7 días | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | Pastel relajante: Latte claro, Mocha oscuro | index (description) | `src/bb-0.51-06.json` |
+| Sort | Ordenar | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort by | Ordenar por | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort field for the chronological organization. | Campo de orden para la organización cronológica. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Sort order for the chronological sidebar organization. | Orden de la organización cronológica de la barra lateral. | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | Ordenar tareas | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
+| Source | Origen | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
+| Source access denied. Check repository permissions. | Acceso al origen denegado. Revisa los permisos del repositorio. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | Copia del código fuente | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | No se pudo determinar la copia del código fuente | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Source checkout path | Ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -235,6 +248,7 @@
 | The author catalog is not available. | El catálogo de autores no está disponible. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | El plugin bb account está desactivado. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | El plugin bb account está desactivado. Actívalo en Plugins e inténtalo de nuevo. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | El servidor de bb se reinició antes de que empezara el hilo. Envía un mensaje para volver a intentarlo. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | El navegador no puede convertir la imagen del portapapeles | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | El navegador no puede codificar la imagen del portapapeles | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | El navegador no pudo cargar esta página. Prueba a recargarla o a abrirla externamente. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -245,6 +259,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | El ID de cliente de una app OAuth que registraste en el servicio de inicio de sesión del servidor, para servicios que no permiten que bb se registre solo | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | No se pudo cargar el cuadro de mensaje. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Se eliminan los recursos de cómputo y sus instantáneas guardadas. Sus entornos quedan como historial de solo lectura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | La conversación no tiene nada que responder |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | No se pudo adjuntar la imagen copiada | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | La cuenta actual de Account Pooler tiene temporalmente limitadas las solicitudes. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | La definición cambió o ya no está disponible. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -333,6 +348,7 @@
 | The unified diff, file list and shortstat for one environment and target. | El diff unificado, la lista de archivos y el shortstat de un entorno y destino. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | La búsqueda de actualizaciones no terminó. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | No se pudo completar la actualización. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | No se pudo retomar el trabajo en curso. Envía un mensaje para continuar. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | El worktree tiene commits que no están en ninguna rama | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | El worktree tiene cambios sin commit | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |

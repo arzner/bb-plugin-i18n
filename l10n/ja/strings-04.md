@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Panel tab | パネルタブ | ThreadSecondaryPanel (text) | `src/bb-0.51-04.json` |
+| Parent | 親 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-04.json` |
+| parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | 親の Account Pooler を利用可能 | plugin account-pool (label) | `src/bb-0.52-03.json` |
+| Parent thread | 親スレッド | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| Parent thread unavailable | 親スレッドを利用できません | index (text) | `src/bb-0.51-04.json` |
+| Pass --origin with the address you open bb at. | bb を開くアドレスを --origin で指定してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Passing | 成功 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Paste | 貼り付け | ThreadTerminalView (text, label) | `src/bb-0.51-04.json` |
+| Paste code#state here | ここに code#state を貼り付け | plugin account-pool (placeholder) | `src/bb-0.52-03.json` |
+| Paste the address the browser ended on | ブラウザーが最後に表示したアドレスを貼り付け | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | コードを貼り付け | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code Anthropic shows after you sign in: | サインイン後に Anthropic が表示するコードを貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code here | ここにコードを貼り付け | AddMachineDialog (placeholder) | `src/bb-0.51-04.json` |
@@ -70,6 +81,7 @@
 | Plan usage | プランの使用量 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
 | Plan, track, route, schedule, or automate work. | 作業を計画・追跡・振り分け・スケジュール・自動化します。 | index, marketplace (description) | `src/bb-0.51-04.json` |
 | Plans, mockups, and files you open will show up here. | 開いたプラン、モックアップ、ファイルがここに表示されます。 | NewTabPage (text) | `src/bb-0.51-04.json` |
+| Please retry the thread to continue. | 続けるにはスレッドを再試行してください。 |  | `src/bb-0.52-notices.json` |
 | Please try again | もう一度お試しください | index (description) | `src/bb-0.51-04.json` |
 | Please try again. | もう一度お試しください。 | thread-and-compose (description) | `src/bb-0.51-04.json` |
 | Please try opening the link again. | リンクをもう一度開いてみてください。 | thread-detail (description) | `src/bb-0.51-04.json` |
@@ -214,6 +226,7 @@
 | Provider CLI install did not finish | プロバイダー CLI のインストールが完了しませんでした | index, root-compose (text) | `src/bb-0.51-04.json` |
 | Provider CLIs | プロバイダー CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Provider connection failed | プロバイダーに接続できませんでした |  | `src/bb-0.52-04.json` |
+| Provider environment resolved | プロバイダーの環境を解決しました |  | `src/bb-0.52-notices.json` |
 | Provider error | プロバイダーのエラー | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-10.json` |
 | Provider failed after too many attempts | 試行回数が多すぎるため、プロバイダーの処理が失敗しました |  | `src/bb-0.52-04.json` |
 | Provider icons | プロバイダーのアイコン | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -228,6 +241,7 @@
 | Provider retry | プロバイダーの再試行 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Provider sandbox error | プロバイダーのサンドボックスエラー |  | `src/bb-0.52-04.json` |
 | Provider session was replaced; provider-side context was lost. | プロバイダーのセッションが置き換えられたため、プロバイダー側のコンテキストは失われました。 |  | `src/bb-0.52-04.json` |
+| Provider stopped sending progress while the thread was running | スレッドの実行中にプロバイダーが進捗の送信を停止しました |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | プロバイダーのストリームが切断されました |  | `src/bb-0.52-04.json` |
 | Provider turn stopped responding | プロバイダーのターンが応答しなくなりました |  | `src/bb-0.52-04.json` |
 | Provider unavailable | プロバイダーを利用できません | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
@@ -993,18 +1007,5 @@
 | Sidebar footer | サイドバーフッター | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
 | Sidebar footer actions moved into the More menu. | サイドバーのフッターの操作は「その他」メニューに移動しました。 | index (text) | `src/bb-0.51-05.json` |
 | Sidebar header plugin crashed | サイドバーのヘッダーのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
-| Sidebar navigation | サイドバーナビゲーション | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-05.json` |
-| Sidebar navigation plugin crashed | サイドバーのナビゲーションのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
-| Sidebar pagination | サイドバーのページ分割 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | サイドバーのペイン ID は重複できません | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar split sizes must be normalized | サイドバーの分割サイズは正規化されている必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar tab group keys must match their IDs | サイドバーのタブグループのキーは ID と一致する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar tab groups must map one-to-one to panes | サイドバーのタブグループはペインと1対1で対応する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
-| Sidebar thread list | サイドバーのスレッド一覧 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
-| Sign in | サインイン | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-05.json` |
-| Sign in again | もう一度サインイン | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Sign in again from the app | アプリからもう一度サインインしてください | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in again… | 再度サインイン… | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Sign in another device | 他のデバイスをサインイン | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Some changes could not be saved. Your edits are retained; try saving again. | Деякі зміни не вдалося зберегти. Твої правки залишилися у формі; спробуй зберегти ще раз. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some plugins did not start | Деякі плагіни не запустилися | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | Частина виводу термінала була недоступна після повторного під’єднання | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | Деякі треди обмежено батьківським тредом | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | Щось пішло не так. Закрий це вікно й спробуй ще раз. | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet за 7 днів | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | Заспокійлива пастель — Latte світла, Mocha темна | index (description) | `src/bb-0.51-06.json` |
+| Sort | Сортування | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort by | Сортування | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort field for the chronological organization. | Поле сортування для хронологічної організації. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Sort order for the chronological sidebar organization. | Порядок сортування для хронологічної організації бічної панелі. | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | Сортування завдань | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
+| Source | Джерело | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
 | Source access denied. Check repository permissions. | Доступ до джерела заборонено. Перевір дозволи репозиторію. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | Робоча копія вихідного коду | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | Не вдалося визначити робочу копію вихідного коду | plugin storage-retention (description) | `src/bb-0.51-10.json` |
@@ -236,6 +249,7 @@
 | The author catalog is not available. | Каталог автора недоступний. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | Плагін bb account вимкнено. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | Плагін bb account вимкнено. Увімкни його в розділі «Плагіни» й спробуй ще раз. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | Сервер bb перезапустився до запуску треда. Надішли повідомлення, щоб спробувати знову. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | Браузер не може перетворити зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | Браузер не може закодувати зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузер не зміг завантажити цю сторінку. Спробуй перезавантажити її або відкрити в зовнішній програмі. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -246,6 +260,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | ID клієнта OAuth-застосунку, який ти зареєстрував у службі входу сервера, — для служб, які не дають bb зареєструватися самому | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | Не вдалося завантажити поле введення. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Обчислювальний ресурс і його збережені знімки видаляються. Його середовища лишаються як історія лише для читання. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | У розмові немає на що відповідати |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Не вдалося вкласти скопійоване зображення | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | Поточний обліковий запис Account Pooler тимчасово обмежено лімітом запитів. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | Визначення змінилося або більше недоступне. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -334,6 +349,7 @@
 | The unified diff, file list and shortstat for one environment and target. | Уніфікований диф, список файлів і shortstat для одного середовища й цілі. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | Перевірка оновлень не завершилася. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | Не вдалося завершити оновлення. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | Незавершену роботу не вдалося продовжити. Надішли повідомлення, щоб відновити. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | Робоче дерево має коміти, що не належать жодній гілці | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | У робочому дереві є незакомічені зміни | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |

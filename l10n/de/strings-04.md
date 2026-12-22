@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
+| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
+| Menu | Menü | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.50-04.json` |
+| Merge | *same as English* | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.50-30.json` |
+| Merge base | Merge-Basis | plugin git (text, label) | `src/bb-0.50-30.json` |
+| Merge pull request | Pull Request mergen | plugin github-pr-status (mobileTitle) | `src/bb-0.50-30.json` |
+| Merge the environment's pull request with the given method. | Den Pull Request der Umgebung mit der angegebenen Methode mergen. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
+| Mergeability unknown | Mergebarkeit unbekannt |  | `src/bb-0.50-09.json` |
 | Mergeable | Mergebar |  | `src/bb-0.50-09.json` |
 | MERGED | GEMERGT | plugin github (merged) | `src/bb-0.50-31.json` |
 | Merged | Gemergt | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.50-31.json` |
@@ -313,6 +322,7 @@
 | No microphones are available. Connect a microphone or check microphone access. | Keine Mikrofone verfügbar. Schließe ein Mikrofon an oder prüfe den Mikrofonzugriff. | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | No microphones found | Keine Mikrofone gefunden | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | No microphones found. | Keine Mikrofone gefunden. |  | `src/bb-0.50-10.json` |
+| No model is configured | Kein Modell konfiguriert |  | `src/bb-0.52-notices.json` |
 | No models available | Keine Modelle verfügbar | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.50-16.json` |
 | No models match your search | Keine Modelle passen zu deiner Suche | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | no models yet | noch keine Modelle |  | `src/bb-0.50-10.json` |
@@ -844,6 +854,7 @@
 | Plan, track, route, schedule, or automate work. | Arbeit planen, verfolgen, zuweisen, terminieren oder automatisieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Plans, mockups, and files you open will show up here. | Pläne, Mockups und geöffnete Dateien erscheinen hier. | NewTabPage (text) | `src/bb-0.50-16.json` |
 | Please continue. | Bitte mach weiter. |  | `src/bb-0.50-11.json` |
+| Please retry the thread to continue. | Wiederhole den Thread, um fortzufahren. |  | `src/bb-0.52-notices.json` |
 | Please try again | Bitte versuche es erneut | index (description) | `src/bb-0.50-03.json` |
 | Please try again. | Bitte versuche es erneut. | thread-and-compose (description) | `src/bb-0.50-22.json` |
 | Please try opening the link again. | Versuche bitte, den Link erneut zu öffnen. | thread-detail (description) | `src/bb-0.50-23.json` |
@@ -1003,16 +1014,5 @@
 | Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
 | Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
 | Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
-| Projects unavailable | Projekte nicht verfügbar |  | `src/bb-0.50-11.json` |
-| Projects, sections, and nested threads. | Projekte, Abschnitte und verschachtelte Threads. |  | `src/bb-0.50-11.json` |
-| Prompt | *same as English* | plugin automations (text) | `src/bb-0.50-28.json` |
-| Prompt actions | Prompt-Aktionen | plugin composer (aria-label, mobileTitle) | `src/bb-0.50-28.json` |
-| Prompt cache expired | Prompt-Cache abgelaufen | thread-detail (label) | `src/bb-0.50-23.json` |
-| Prompt Library | Prompt-Bibliothek | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.50-27.json` |
-| Prompt mentions | Erwähnungen im Prompt | thread-detail (label) | `src/bb-0.50-25.json` |
-| Prompt mode | Prompt-Modus |  | `src/bb-0.50-11.json` |
-| Prompt preview | Prompt-Vorschau | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
-| Prompt required | Prompt erforderlich | plugin automations (text) | `src/bb-0.50-28.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

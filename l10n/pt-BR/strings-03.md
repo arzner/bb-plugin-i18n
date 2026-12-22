@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Insert | Inserir | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | Ver e alterar as preferências de layout da lista de conversas da barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Ver e gerenciar o pull request do GitHub de um ambiente | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | Ver e gerenciar automações (execuções agendadas de agentes ou scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | Inspecionar e gerenciar o BB pela CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecionar o armazenamento das máquinas e arquivar, mover para o armazenamento frio ou excluir conversas antigas automaticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | Inspecionar ou controlar os computadores onde o bb roda. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | Inspecionar o armazenamento e gerenciar a retenção de conversas (saída em JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | Instale uma versão compatível. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | Instalar habilidades da CLI do bb | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -312,6 +320,7 @@
 | Machine name | Nome da máquina | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Nome ou ID da máquina (por padrão, o servidor ou a primeira máquina online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Sistema operacional da máquina | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | A preservação da máquina está interrompendo este turno. O resultado não é uma conclusão bem-sucedida. Continue com um novo turno quando a máquina for retomada. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Remoção da máquina em andamento | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | Máquina removida | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | Configuração da máquina cancelada | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -661,6 +670,7 @@
 | No microphone was found | Nenhum microfone foi encontrado | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | Nenhum microfone disponível. Conecte um microfone ou verifique o acesso ao microfone. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | Nenhum microfone encontrado | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | Nenhum modelo configurado |  | `src/bb-0.52-notices.json` |
 | No models available | Nenhum modelo disponível | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | Nenhum modelo corresponde à sua busca | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | Nenhum plugin de navegação está ativado. | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Permission granted for this session | Permissão concedida para esta sessão |  | `core.json` |
 | Permission granted for this turn | Permissão concedida para este turno |  | `core.json` |
 | Permission granted: | Permissão concedida: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | Limite de permissão | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | Modo de permissão | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | Pedido de permissão | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | Permissão: acesso à rede |  | `core.json` |
-| Permissions | Permissões | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | Sessões persistentes do DevBrowser no desktop e headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | Pessoal | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | Ações da seção “Pessoal” |  | `core.json` |
-| Personal folder | Pasta pessoal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | Espaço pessoal |  | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

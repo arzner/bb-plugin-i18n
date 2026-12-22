@@ -552,6 +552,7 @@
 | BB is retrying the cleanup | BB versucht die Bereinigung erneut | plugin storage-retention (text) | `src/bb-0.50-32.json` |
 | bb keeps the token; the agent never sees it. | bb verwahrt das Token; der Agent sieht es nie. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb läuft weiter mit der bisherigen Version. | AppUpdateHostViews (text) | `src/bb-0.50-02.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb hat die Antwort auf den Start des Threads verloren, und der Rechner führt ihn nicht aus. Sende eine Nachricht, um es erneut zu versuchen. |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | bb-MCP-Verbindungen | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | bb-Benachrichtigungen funktionieren | plugin push-notifications (title) | `src/bb-0.50-37.json` |
 | BB Official | *same as English* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.50-16.json` |
@@ -567,6 +568,7 @@
 | bb update | bb-Update | SidebarUpdatesBadge (aria-label) | `src/bb-0.50-02.json` |
 | bb update available | bb-Update verfügbar |  | `src/bb-0.50-06.json` |
 | bb watches only the threads you're viewing instead of every thread's files, so macOS file watching stays quiet on machines running many agents. | bb beobachtet nur die Threads, die du gerade ansiehst, statt der Dateien aller Threads, sodass die Dateiüberwachung von macOS auch auf Rechnern mit vielen Agents ruhig bleibt. |  | `src/bb-0.50-06.json` |
+| bb will resume the thread shortly. | bb setzt den Thread gleich fort. |  | `src/bb-0.52-notices.json` |
 | BB worktrees | BB-Worktrees | plugin storage-retention (text) | `src/bb-0.50-32.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | BB-Worktrees sind die verwalteten Checkouts, die BB verfolgt. Andere Worktrees wurden denselben Repositorys außerhalb von BB hinzugefügt, etwa von Agents per git worktree add. Projekte mit einer Quelle hier sind auch dann enthalten, wenn sie keine Worktrees haben. Diese Zahlen sind von den Thread-Dateien getrennt. | plugin storage-retention (description) | `src/bb-0.50-33.json` |
 | bb · project | bb · Projekt | plugin skills (bb-project) | `src/bb-0.50-25.json` |
@@ -863,12 +865,16 @@
 | Claude Code and Pi updates available | Updates für Claude Code und Pi verfügbar |  | `src/bb-0.50-06.json` |
 | Claude Code could not read this account's plan usage. | Claude Code konnte die Tarifnutzung dieses Kontos nicht lesen. | plugin provider-claude-code (message) | `src/bb-0.50-36.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code konnte die Tarifnutzung dieses Kontos nicht lesen. Der letzte Stand wird angezeigt. |  | `core.json` |
+| Claude Code exceeded the configured budget. | Claude Code hat das festgelegte Budget überschritten. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code hat die Wiederholungen für strukturierte Ausgabe aufgebraucht. |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | Claude Code ist bei der Ausführung fehlgeschlagen. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code ist mit einem API-Schlüssel, einem Cloud-Anbieter oder einem Token aus \`claude setup-token\` angemeldet, damit lässt sich die Tarifnutzung nicht lesen. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code ist mit einem API-Schlüssel, einem Cloud-Anbieter oder einem Token aus \`claude setup-token\` angemeldet, damit lässt sich die Tarifnutzung nicht lesen. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Claude Code memory | Erinnerungen von Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Claude Code permissions changed | Berechtigungen von Claude Code geändert | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Claude Code provider | Claude-Code-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
 | Claude Code provider plugin details | Details zum Plugin Claude Code provider |  | `src/bb-0.50-06.json` |
+| Claude Code reached the maximum number of turns. | Claude Code hat die maximale Anzahl an Runden erreicht. |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Sandbox von Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Claude Code sandbox turned off | Claude-Code-Sandbox ausgeschaltet | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Subagent-Einstellung von Claude Code geändert | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
@@ -1006,11 +1012,5 @@
 | Codex memory | Erinnerungen von Codex | plugin provider-codex (label) | `src/bb-0.50-37.json` |
 | Codex Parent | Übergeordneter Codex |  | `src/bb-0.50-07.json` |
 | Codex provider | Codex-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Codex provider plugin details | Details zum Plugin Codex provider |  | `src/bb-0.50-07.json` |
-| Codex provider routing changed; conversation history was preserved. | Routing des Codex-Anbieters geändert; der Verlauf der Unterhaltung bleibt erhalten. | plugin provider-codex (reason) | `src/bb-0.51.json` |
-| Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol. |  | `src/bb-0.50-07.json` |
-| Codex threads route through these ChatGPT accounts. | Codex-Threads laufen über diese ChatGPT-Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
-| Codex token exchange returned an invalid response. Start again. | Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Codex update available | Codex-Update verfügbar |  | `src/bb-0.50-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

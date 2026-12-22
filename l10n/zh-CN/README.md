@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6187 |
+| translated | 6203 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 541 |
-| hints with the name their place shows | 105 |
+| hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
 | sentences translated as one unit | 102 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse machine cleanup failed |
-| [2](strings-02.md) | Collapse machine removal in progress | Failed to restore environment. |
-| [3](strings-03.md) | Failed to restore workspace. | Mobile app downloads |
-| [4](strings-04.md) | Mobile apps | Pushed timeline updates |
-| [5](strings-05.md) | Put the numbers your team actually check… | Skip attachments and open task |
-| [6](strings-06.md) | Skip notifications for the thread you're… | Waiting for workspace |
-| [7](strings-07.md) | Waiting for you to approve it. You can a… | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse background agents |
+| [2](strings-02.md) | Collapse background commands | Failed to reorder project. |
+| [3](strings-03.md) | Failed to reorder queued message | Microphone warning: open voice preferenc… |
+| [4](strings-04.md) | Minor | Provisioning thread... |
+| [5](strings-05.md) | Proxied | Signs this bb in to your getbb.app accou… |
+| [6](strings-06.md) | Singleton context-management group has n… | Waiting for approval to edit |
+| [7](strings-07.md) | Waiting for completed turn | 🧠 Extended |
 
 ## Templates
 
@@ -740,15 +740,46 @@ in its place, never for another label of the same shape.
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 已断开连接 |
 | Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | 正在运行 `{name}` |
 | Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | 已运行 `{name}` |
-| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 备用模型：`{name}` → `{name2}` |
-| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 正在重新连接… `{name}`/`{name2}` |
-| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 已被自动拒绝 |
-| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP 服务器“`{name}`”需要你重新登录 |
-| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 智能体未应用 `{name}` |
-| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 无法恢复上一个会话；将在不含智能体内历史记录的新会话中继续。 |
-| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 未展示给模型 |
-| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 提示词被 UserPromptSubmit 钩子阻止：`{name}` |
-| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 无法退出计划模式：`{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 备用模型：`{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 正在重新连接… `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` 已被自动拒绝 |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP 服务器“`{name}`”需要你重新登录 |
+| The agent did not apply `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 智能体未应用 `{name}` |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` 无法恢复上一个会话；将在不含智能体内历史记录的新会话中继续。 |
+| `{name}` was not shown to the model | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` 未展示给模型 |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提示词被 UserPromptSubmit 钩子阻止：`{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 无法退出计划模式：`{name}` |
+| Unhandled `{name}` event | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 未处理的 `{name}` 事件 |
+| Provider "`{name}`" exited unexpectedly with code `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供商“`{name}`”意外退出，代码 `{name2}` |
+| Provider "`{name}`" exited unexpectedly with signal `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供商“`{name}`”意外退出，信号 `{name2}` |
+| Provider "`{name}`" exited unexpectedly with unknown status | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供商“`{name}`”意外退出，状态未知 |
+| The provider failed to start the turn after its request timed out: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 请求超时后，提供商未能开始轮次：`{name}` |
+| The provider accepted a turn but did not start it within `{name}`s. The request may be stalled; stopping the thread interrupts it. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供商已接受轮次，但未在 `{name}` 秒内开始。请求可能已卡住；停止对话会中断它。 |
+| ACP agent "`{name}`" exited unexpectedly | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP 智能体“`{name}`”意外退出 |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP 智能体“`{name}`”意外退出（代码 `{name2}`） |
+| ACP agent "`{name}`" exited unexpectedly: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP 智能体“`{name}`”意外退出：`{name2}` |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`): `{name3}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP 智能体“`{name}`”意外退出（代码 `{name2}`）：`{name3}` |
+| Model "`{name}`" has no `{name2}` reasoning variant; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型“`{name}`”没有 `{name2}` 推理变体；将以默认强度启动。 |
+| Reasoning level "`{name}`" is not supported by this ACP agent's launch flag; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 此 ACP 智能体的启动标志不支持推理级别“`{name}`”；将以默认强度启动。 |
+| Cannot read `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 无法读取 `{name}`.mcp.json：`{name2}` |
+| Ignored `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已忽略 `{name}`.mcp.json：`{name2}` |
+| Skipped MCP server "`{name}`" from `{name2}`: name is reserved by bb | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已跳过 `{name2}` 中的 MCP 服务器“`{name}`”：该名称由 bb 保留 |
+| Skipped MCP server "`{name}`" from `{name2}`: unsupported configuration | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已跳过 `{name2}` 中的 MCP 服务器“`{name}`”：配置不受支持 |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise http MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已跳过 `{name2}` 中的 MCP 服务器“`{name}`”：智能体未声明支持 http MCP |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise sse MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已跳过 `{name2}` 中的 MCP 服务器“`{name}`”：智能体未声明支持 sse MCP |
+| Skipped MCP server "`{name}`" from `{name2}`: environment variable `{name3}` is not set | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 已跳过 `{name2}` 中的 MCP 服务器“`{name}`”：未设置环境变量 `{name3}` |
+| The provider did not start the turn within `{name}` minutes, so bb stopped it. Send a message to try again. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 提供商未在 `{name}` 分钟内开始轮次，因此 bb 已将其停止。发送一条消息以重试。 |
+| The server is moving to `{name}`, so this turn was stopped. Continue with a new turn after the move. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 服务器正在迁移到 `{name}`，因此本轮已停止。迁移后请在新的轮次中继续。 |
+| Model `{name}` is not available | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型 `{name}` 不可用 |
+| The run ended without an answer (`{name}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 运行结束，没有回答（`{name}`） |
+| The agent's storage failed and could not be reopened: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 智能体的存储出错，且无法重新打开：`{name}` |
+| The host stopped while the model was answering, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型回答时主机已停止，第 `{name}` 次尝试 |
+| The host stopped while the deferred answer was fetched, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 获取延迟回答时主机已停止，第 `{name}` 次尝试 |
+| The generation was interrupted once in its `{name}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 生成在 `{name}` 阶段中断了一次 |
+| The generation was interrupted `{name}` times in a row in its `{name2}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 生成在 `{name2}` 阶段连续中断了 `{name}` 次 |
+| Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型响应以停止原因 `{name}` 结束 |
+| Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code 结果失败：`{name}` |
+| Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API 重试 `{name}`/`{name2}`，`{name3}` 毫秒后：`{name4}` |
 
 ## The sidebar's usage panel
 

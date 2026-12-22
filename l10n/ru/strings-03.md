@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy path. | Не удалось скопировать путь. | ToolsView, plugin skills (errorMessage, text) | `src/wave2-05.json` |
+| Failed to copy selection | Не удалось скопировать выделение | ThreadTerminalView (errorMessage) | `src/bb-0.50.json` |
+| Failed to copy thread link | Не удалось скопировать ссылку на тред | index (text) | `src/bb-0.50.json` |
+| Failed to copy value | Не удалось скопировать значение | plugin git, thread-detail (errorMessage) | `src/wave2-05.json` |
+| Failed to create | Не удалось создать |  | `core.json` |
+| Failed to create project. | Не удалось создать проект. | index (errorMessage) | `src/wave2-08.json` |
+| Failed to create section. | Не удалось создать раздел. | plugin thread-list (text) | `src/wave2-05.json` |
 | Failed to create thread | Не удалось создать тред | index, thread-detail (fallbackMessage, text) | `src/wave2-08.json` |
 | Failed to create thread. | Не удалось создать тред. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
 | Failed to delete | Не удалось удалить |  | `core.json` |
@@ -280,6 +287,7 @@
 | Folder worktrees | Рабочие деревья папок | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Рабочие деревья папок: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Папки | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-plugins.json` |
+| Folders missing on this machine | Папки не найдены на этой машине |  | `src/bb-0.52-notices.json` |
 | Follow primary thread | Перейти в основной тред |  | `core.json` |
 | Follow-up started | Ход исправления запущен |  | `core.json` |
 | Footer icons | Иконки в подвале | SidebarFooterCustomize (aria-label) | `src/wave6.json` |
@@ -993,6 +1001,7 @@
 | Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
 | Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Сохранение машины прерывает этот ход. Его результат не считается успешным. Продолжи в новом ходе, когда машина возобновит работу. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
 | Machine removed | Машина удалена | plugin-frontend, plugin git (removed, text) | `src/bb-0.50.json` |
 | Machine setup cancelled | Настройка машины отменена | AddMachineDialog (text) | `src/bb-0.50.json` |
@@ -1000,14 +1009,5 @@
 | Machine status | Статус машины | thread-detail (ariaLabel) | `src/bb-0.50.json` |
 | Machine storage | Хранилище машины | plugin storage-retention (text, title) | `src/bb-0.50-plugins.json` |
 | Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
-| machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
-| Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
-| Machine updates | Обновления машин |  | `src/wave5.json` |
-| Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, чью рабочую копию настроить, — ID из вывода \`bb host list\`; можно не указывать, если у проекта одна рабочая копия | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Machine: Loading… | Машина: Загрузка… |  | `core.json` |
-| Machine: No machines | Машина: Нет машин |  | `core.json` |
-| Machines | Машины | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `core.json` |
-| Machines and apps use this address to reach the server on | Машины и приложения используют этот адрес, чтобы достучаться до сервера на | MachineRenameDialog (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

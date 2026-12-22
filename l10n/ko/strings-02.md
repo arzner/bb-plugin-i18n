@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not resume the machine. | 머신을 재개할 수 없습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | 해당 기기를 해지할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not save the keys. | 키를 저장할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not save the name. Try again. | 이름을 저장할 수 없습니다. 다시 시도하세요. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
+| Could not save this setting | 이 설정을 저장할 수 없습니다 | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not save — unsaved changes | 저장할 수 없음 — 저장하지 않은 변경 사항 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | 이 머신을 스캔할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | 이 응답을 보낼 수 없습니다. 다시 시도하거나 턴을 중지하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Could not start the download. | 다운로드를 시작할 수 없습니다. | plugin-frontend (description) | `src/bb-0.51-02.json` |
@@ -424,6 +430,7 @@
 | Environment actions | 환경 작업 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | 환경 정리 실패 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 환경 만들기 실패 | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | 환경 디렉터리 업데이트 완료 |  | `src/bb-0.52-notices.json` |
 | Environment file contents | 환경 파일 내용 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | 행이 접혀 있는 환경 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | 환경을 아직 사용할 수 없습니다. | index (body) | `src/bb-0.52-01.json` |
@@ -789,6 +796,7 @@
 | Folder worktrees | 폴더 워크트리 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | 폴더 워크트리: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | 폴더 | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | 이 머신에 폴더가 없음 |  | `src/bb-0.52-notices.json` |
 | Footer icons | 바닥글 아이콘 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | 각주 | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | 따로 설정하지 않은 하위 스레드에 적용됩니다. 스레드의 수준은 그 하위 스레드도 제한합니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -1004,13 +1012,5 @@
 | Inline visualizations | 인라인 시각화 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 파일의 인라인 시각화는 참조하는 이미지, 스타일시트, 스크립트, 미디어를 함께 가져가므로 bb connect로 bb를 사용할 때도 불러옵니다. 파일이 많거나 큰 페이지는 표시되는 데 시간이 더 걸립니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
-| Input device | 입력 장치 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | 삽입 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
-| Inspect and change the sidebar thread list's layout preferences | 사이드바 스레드 목록의 레이아웃 환경설정 확인 및 변경 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage an environment's GitHub pull request | 환경의 GitHub 풀 리퀘스트 확인 및 관리 | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage automations (scheduled agent/script runs) | 자동화(예약된 에이전트/스크립트 실행) 확인 및 관리 | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage BB through the CLI. | CLI로 BB를 살펴보고 관리합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 머신 저장 공간을 살펴보고, 오래된 스레드를 자동으로 보관하거나 콜드 스토리지로 옮기거나 삭제합니다. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
-| Inspect or control the computers bb runs on. | bb가 실행되는 컴퓨터를 살펴보거나 제어합니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

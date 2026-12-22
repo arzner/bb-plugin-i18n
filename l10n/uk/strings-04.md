@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission request | Запит доступу | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
+| Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | Постійні сеанси DevBrowser на ПК і без інтерфейсу | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | Особисте | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
+| Personal actions | Дії з розділом «Особисте» |  | `core.json` |
+| Personal folder | Особиста тека | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | Особистий робочий простір |  | `src/bb-0.51-09.json` |
+| Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Телефон сполучено | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Запуск Pi не вдався |  | `src/bb-0.52-notices.json` |
@@ -35,6 +45,7 @@
 | Plan usage | Використання тарифу | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | Плануй, відстежуй, маршрутизуй, розкладай або автоматизуй роботу. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | Тут з’являтимуться плани, макети й файли, які ти відкриваєш. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | Повтори тред, щоб продовжити. |  | `src/bb-0.52-notices.json` |
 | Please try again | Спробуй ще раз | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | Спробуй ще раз. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | Спробуй відкрити посилання ще раз. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -179,6 +190,7 @@
 | Provider CLI install did not finish | Встановлення CLI провайдера не завершилося | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLI провайдерів | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | Не вдалося під’єднатися до провайдера |  | `src/bb-0.52-05.json` |
+| Provider environment resolved | Середовище провайдера визначено |  | `src/bb-0.52-notices.json` |
 | Provider error | Помилка провайдера | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | Помилка провайдера після надто багатьох спроб |  | `src/bb-0.52-05.json` |
 | Provider icons | Значки провайдерів | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -193,6 +205,7 @@
 | Provider retry | Повтор у провайдера | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | Помилка пісочниці провайдера |  | `src/bb-0.52-05.json` |
 | Provider session was replaced; provider-side context was lost. | Сеанс провайдера замінено; контекст на боці провайдера втрачено. |  | `src/bb-0.52-05.json` |
+| Provider stopped sending progress while the thread was running | Провайдер перестав повідомляти про перебіг виконання, поки тред працював |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Потік провайдера розірвано |  | `src/bb-0.52-05.json` |
 | Provider turn stopped responding | Хід провайдера перестав відповідати |  | `src/bb-0.52-05.json` |
 | Provider unavailable | Провайдер недоступний | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -994,18 +1007,5 @@
 | Skipped until a newer version | Пропущено до новішої версії | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Робити знімок і зупиняти пісочницю, що простоює, через цей час. 0 — тримати її запущеною до 24-годинного ліміту пісочниць Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
 | Snapshotting the filesystem… | Створення знімка файлової системи… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | Деякі зміни не вдалося зберегти. Твої правки залишилися у формі; спробуй зберегти ще раз. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Some plugins did not start | Деякі плагіни не запустилися | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | Частина виводу термінала була недоступна після повторного під’єднання | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
-| Some threads are limited by a parent thread | Деякі треди обмежено батьківським тредом | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Something went wrong. Please close this window and try again. | Щось пішло не так. Закрий це вікно й спробуй ще раз. | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet за 7 днів | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
-| Soothing pastel — Latte light, Mocha dark | Заспокійлива пастель — Latte світла, Mocha темна | index (description) | `src/bb-0.51-06.json` |
-| Sort | Сортування | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort by | Сортування | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort field for the chronological organization. | Поле сортування для хронологічної організації. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Sort order for the chronological sidebar organization. | Порядок сортування для хронологічної організації бічної панелі. | index (text) | `src/bb-0.51-06.json` |
-| Sort tasks | Сортування завдань | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
-| Source | Джерело | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

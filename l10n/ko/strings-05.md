@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skip attachments and open task | 첨부 파일 건너뛰고 작업 열기 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | 이 버전 건너뛰기 | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | 건너뜀 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
+| Skipped until a newer version | 새 버전이 나올 때까지 건너뜀 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 유휴 상태가 이 시간만큼 지속되면 샌드박스의 스냅샷을 만들고 중지합니다. 0이면 Modal의 24시간 샌드박스 한도까지 계속 실행합니다. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | 파일 시스템 스냅샷을 만드는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | 일부 변경 사항을 저장하지 못했습니다. 편집한 내용은 유지되니 다시 저장해 보세요. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some plugins did not start | 일부 플러그인이 시작되지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | 다시 연결한 후 일부 터미널 출력을 사용할 수 없었습니다 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | 일부 스레드가 상위 스레드에 의해 제한됩니다 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | 문제가 발생했습니다. 이 창을 닫고 다시 시도하세요. | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet 7일 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | 부드러운 파스텔 — 라이트는 Latte, 다크는 Mocha | index (description) | `src/bb-0.51-06.json` |
 | Sort | 정렬 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort by | 정렬 기준 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort field for the chronological organization. | 시간순 구성의 정렬 기준 필드입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -242,6 +255,7 @@
 | The author catalog is not available. | 작성자 카탈로그를 사용할 수 없습니다. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | bb account 플러그인이 꺼져 있습니다. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | bb account 플러그인이 꺼져 있습니다. ‘플러그인’에서 켠 다음 다시 시도하세요. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | 스레드가 시작되기 전에 bb 서버가 다시 시작되었습니다. 다시 시도하려면 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | 브라우저가 클립보드 이미지를 변환할 수 없습니다 | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | 브라우저가 클립보드 이미지를 인코딩할 수 없습니다 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 브라우저가 이 페이지를 불러오지 못했습니다. 다시 불러오거나 외부에서 열어 보세요. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -252,6 +266,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | 서버의 로그인 서비스에 등록한 OAuth 앱의 클라이언트 ID. bb가 직접 등록할 수 없는 서비스용입니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | 입력창을 불러올 수 없습니다. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | 컴퓨팅 리소스와 저장된 스냅샷이 삭제됩니다. 환경은 읽기 전용 기록으로 남습니다. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | 대화에 응답할 내용이 없음 |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | 복사한 이미지를 첨부할 수 없습니다 | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | 현재 Account Pooler 계정이 일시적으로 속도 제한되었습니다. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | 정의가 변경되었거나 더 이상 사용할 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -341,6 +356,7 @@
 | The unified diff, file list and shortstat for one environment and target. | 하나의 환경과 비교 대상에 대한 통합 diff, 파일 목록, shortstat입니다. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | 업데이트 확인이 끝나지 않았습니다. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | 업데이트를 완료할 수 없습니다. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | 진행 중이던 작업을 이어 가지 못했습니다. 계속하려면 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | 워크트리에 어떤 브랜치에도 없는 커밋이 있습니다 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | 워크트리에 커밋하지 않은 변경 사항이 있습니다 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |

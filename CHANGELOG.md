@@ -3,6 +3,37 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.96 (bb 0.52.0)
+
+- A diagnostic event's row (Settings' "Show diagnostic events") and a
+  generic operation's row in a thread's timeline are told by their ids
+  (#385) and read by exact entries only, no template: bb's "Unhandled
+  <provider> event" («Необработанное событие Codex», a `notice-row` entry
+  of that row, the provider's name as written), "Provider environment
+  resolved", "Folders missing on this machine" with bb's status after it,
+  "Environment directory update completed"; an operation's "<Operation>
+  <status>" that bb builds from a raw name without an entry stays English.
+- bb's own sentences around a provider's values in an error's and a
+  warning's row get `notice-row` entries in all nine languages (#385): the
+  host daemon's "Provider "<id>" exited unexpectedly with code 1" (and
+  with a signal, an unknown status), its turns that did not start, ACP's
+  "ACP agent "<command>" exited unexpectedly (code 1): <stderr>", its
+  warnings about a model's reasoning variant and its launch flag, and
+  about the workspace's `.mcp.json` ("Cannot read …", "Ignored …",
+  "Skipped MCP server "<name>" from <file>: …", five reasons). An entry
+  reads the messages of its own row only.
+- An error's body, its detail, is read whole as its title is (#385): bb's
+  "Please retry the thread to continue.", "bb will resume the thread
+  shortly.", two more details of an interrupted thread and a title over
+  80 characters that bb moved there; the provider's detail (stderr, a
+  reconnect's cause) stays as written, and every other `pre` stays
+  protected.
+- A waiting child's "Running <tool>" in the child threads card's list and
+  in its folded toggle is translated once the child's card in the
+  parent's panel showed that prompt to be the tool's label (#384), by the
+  `tool-row` entry; before that, and for a reason that reads so, it stays
+  as written.
+
 ## 0.12.95 (bb 0.52.0)
 
 - The rows of a warning and of an error in a thread's timeline keep the

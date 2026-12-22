@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for completed turn | 正在等待轮次完成 |  | `src/bb-0.51-05.json` |
+| Waiting for environment | 正在等待环境 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for host to reconnect... | 正在等待主机重新连接… |  | `src/bb-0.51-05.json` |
+| Waiting for it to connect… | 正在等待连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Waiting for it to connect… this dialog closes itself. | 正在等待连接… 此对话框会自动关闭。 |  | `src/bb-0.51-05.json` |
+| Waiting for it to connect… this page updates automatically. | 正在等待连接… 此页面会自动更新。 |  | `src/bb-0.51-05.json` |
+| Waiting for machine connection | 正在等待机器连接 | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for permissions | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for reconnection | 正在等待重新连接 |  | `src/bb-0.51-05.json` |
+| Waiting for the machine to connect… | 正在等待机器连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Waiting for the machine to reconnect… | 正在等待机器重新连接… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | 正在等待登录完成… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | 正在等待此计算机连接… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | 正在等待轮次开始 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for workspace | 正在等待工作区 |  | `src/bb-0.51-13.json` |
 | Waiting for you to approve it. You can approve from any device. | 正在等待你批准，你可以在任意设备上批准。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | Waiting for you to authorize… expires in | 正在等待你授权… 剩余有效期 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Waiting for your reply | 等待你的回复 | thread-detail (text) | `src/bb-0.51-13.json` |

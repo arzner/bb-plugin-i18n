@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Imported | インポート済み | plugin skills (label) | `src/bb-0.51-03.json` |
+| Importing from this browser isn't possible on this platform. | このプラットフォームでは、このブラウザーからインポートできません。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
+| Importing… | インポート中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import… | インポート… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| In 1 hour | 1時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 10 minutes | 10分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 2 hours | 2時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 30 minutes | 30分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 5 minutes | 5分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In another project | 別のプロジェクト | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | In context | コンテキスト内 | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -346,6 +354,7 @@
 | Machine name | マシン名 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-03.json` |
 | Machine name or id (defaults to the server, or first online machine) | マシン名または ID（デフォルトはサーバー、または最初のオンラインのマシン） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | マシンの OS | AddMachineDialog (aria-label) | `src/bb-0.51-03.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | マシンの保全によってこのターンは中断されます。その結果は正常な完了ではありません。マシンが再開したら新しいターンで続けてください。 |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | マシンを削除しています | plugin-frontend (removing, text) | `src/bb-0.51-03.json` |
 | Machine removed | マシンを削除しました | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-03.json` |
 | Machine setup cancelled | マシンのセットアップをキャンセルしました | AddMachineDialog (text) | `src/bb-0.51-03.json` |
@@ -694,6 +703,7 @@
 | No microphone was found | マイクが見つかりませんでした | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 利用できるマイクがありません。マイクを接続するか、マイクへのアクセスを確認してください。 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | マイクが見つかりません | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | モデルが設定されていません |  | `src/bb-0.52-notices.json` |
 | No models available | 利用できるモデルがありません | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 検索に一致するモデルはありません | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | ナビゲーションプラグインが有効になっていません。 | index (text) | `src/bb-0.51-04.json` |
@@ -1005,16 +1015,5 @@
 | Pane arrangement | ペインの配置 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
 | Pane IDs must be unique | ペインの ID は重複できません | index (message) | `src/bb-0.51-04.json` |
 | Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
-| Panel tab | パネルタブ | ThreadSecondaryPanel (text) | `src/bb-0.51-04.json` |
-| Parent | 親 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-04.json` |
-| parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
-| Parent Account Pooler available | 親の Account Pooler を利用可能 | plugin account-pool (label) | `src/bb-0.52-03.json` |
-| Parent thread | 親スレッド | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-04.json` |
-| Parent thread unavailable | 親スレッドを利用できません | index (text) | `src/bb-0.51-04.json` |
-| Pass --origin with the address you open bb at. | bb を開くアドレスを --origin で指定してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | 成功 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
-| Paste | 貼り付け | ThreadTerminalView (text, label) | `src/bb-0.51-04.json` |
-| Paste code#state here | ここに code#state を貼り付け | plugin account-pool (placeholder) | `src/bb-0.52-03.json` |
-| Paste the address the browser ended on | ブラウザーが最後に表示したアドレスを貼り付け | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | 權限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | 權限請求 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | 權限：網路存取 |  | `core.json` |
+| Permissions | 權限 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | 持久的 DevBrowser 桌面和無頭工作階段 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | 個人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
+| Personal actions | 「個人」區段操作 |  | `core.json` |
+| Personal folder | 個人資料夾 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | 個人工作區 |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | 個人化 bb 的外觀和操作體驗。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | 階段 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | 手機已配對 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -37,6 +47,7 @@
 | Plan usage | 方案用量 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | 規劃、追蹤、分派、排程或自動化工作。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | 你開啟的計畫、原型和檔案將顯示在這裡。 | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | 請重試對話以繼續。 |  | `src/bb-0.52-notices.json` |
 | Please try again | 請重試 | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | 請重試。 | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | 請再次嘗試開啟連結。 | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -181,6 +192,7 @@
 | Provider CLI install did not finish | 提供者 CLI 安裝未完成 | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | 提供者 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | 提供者連線失敗 |  | `src/bb-0.52-05.json` |
+| Provider environment resolved | 已解析提供者環境 |  | `src/bb-0.52-notices.json` |
 | Provider error | 提供者錯誤 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | 提供者嘗試次數過多後失敗 |  | `src/bb-0.52-05.json` |
 | Provider icons | 提供者圖示 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -195,6 +207,7 @@
 | Provider retry | 提供者重試 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | 提供者沙箱錯誤 |  | `src/bb-0.52-05.json` |
 | Provider session was replaced; provider-side context was lost. | 提供者工作階段已被取代；提供者端的上下文已遺失。 |  | `src/bb-0.52-05.json` |
+| Provider stopped sending progress while the thread was running | 對話執行期間提供者停止傳送進度 |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | 提供者串流已中斷連線 |  | `src/bb-0.52-05.json` |
 | Provider turn stopped responding | 提供者回合停止回應 |  | `src/bb-0.52-05.json` |
 | Provider unavailable | 提供者無法使用 | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -993,18 +1006,5 @@
 | Skill this plugin adds to your agents | 此外掛為你的代理程式新增的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
 | Skip | 略過 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | 略過附件並開啟任務 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | 略過此版本 | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | 已略過 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | 已略過，直到有較新的版本 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱閒置達到此時長後建立快照並停止。設為 0 則持續執行，直到達到 Modal 的 24 小時沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Snapshotting the filesystem… | 正在為檔案系統建立快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | 部分變更無法儲存。你的編輯已保留，請再次嘗試儲存。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Some plugins did not start | 部分外掛未能啟動 | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | 重新連線後，部分終端機輸出無法使用 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
-| Some threads are limited by a parent thread | 部分對話受父對話限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Something went wrong. Please close this window and try again. | 出了點問題。請關閉此視窗後重試。 | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
-| Soothing pastel — Latte light, Mocha dark | 舒緩的柔和色調 — Latte 淺色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

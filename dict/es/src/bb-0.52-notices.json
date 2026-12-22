@@ -98,5 +98,69 @@
  {
   "en": "unknown error",
   "es": "error desconocido"
+ },
+ {
+  "en": "Provider environment resolved",
+  "es": "Entorno del proveedor resuelto"
+ },
+ {
+  "en": "Folders missing on this machine",
+  "es": "Faltan carpetas en esta máquina"
+ },
+ {
+  "en": "Environment directory update completed",
+  "es": "Actualización del directorio del entorno completada"
+ },
+ {
+  "en": "Please retry the thread to continue.",
+  "es": "Reintenta el hilo para continuar."
+ },
+ {
+  "en": "bb will resume the thread shortly.",
+  "es": "bb reanudará el hilo en breve."
+ },
+ {
+  "en": "Provider stopped sending progress while the thread was running",
+  "es": "El proveedor dejó de enviar progreso mientras el hilo se ejecutaba"
+ },
+ {
+  "en": "The work in progress could not be carried on. Send a message to continue.",
+  "es": "No se pudo retomar el trabajo en curso. Envía un mensaje para continuar."
+ },
+ {
+  "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
+  "es": "bb perdió la respuesta al inicio del hilo y la máquina no lo está ejecutando. Envía un mensaje para volver a intentarlo."
+ },
+ {
+  "en": "The bb server restarted before the thread started. Send a message to try again.",
+  "es": "El servidor de bb se reinició antes de que empezara el hilo. Envía un mensaje para volver a intentarlo."
+ },
+ {
+  "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
+  "es": "La preservación de la máquina está interrumpiendo este turno. Su resultado no es una finalización correcta. Continúa con un turno nuevo cuando la máquina se reanude."
+ },
+ {
+  "en": "Claude Code failed during execution.",
+  "es": "Claude Code falló durante la ejecución."
+ },
+ {
+  "en": "Claude Code exceeded the configured budget.",
+  "es": "Claude Code superó el presupuesto configurado."
+ },
+ {
+  "en": "Claude Code exhausted structured output retries.",
+  "es": "Claude Code agotó los reintentos de salida estructurada."
+ },
+ {
+  "en": "Claude Code reached the maximum number of turns.",
+  "es": "Claude Code alcanzó el número máximo de turnos."
+ },
+ {
+  "en": "No model is configured",
+  "es": "No hay ningún modelo configurado"
+ },
+ {
+  "en": "The conversation has nothing to answer",
+  "es": "La conversación no tiene nada que responder"
  }
 ]

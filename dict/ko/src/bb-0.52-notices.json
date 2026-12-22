@@ -98,5 +98,69 @@
  {
   "en": "unknown error",
   "ko": "알 수 없는 오류"
+ },
+ {
+  "en": "Provider environment resolved",
+  "ko": "공급자 환경 확인됨"
+ },
+ {
+  "en": "Folders missing on this machine",
+  "ko": "이 머신에 폴더가 없음"
+ },
+ {
+  "en": "Environment directory update completed",
+  "ko": "환경 디렉터리 업데이트 완료"
+ },
+ {
+  "en": "Please retry the thread to continue.",
+  "ko": "계속하려면 스레드를 다시 시도하세요."
+ },
+ {
+  "en": "bb will resume the thread shortly.",
+  "ko": "bb가 곧 스레드를 다시 시작합니다."
+ },
+ {
+  "en": "Provider stopped sending progress while the thread was running",
+  "ko": "스레드가 실행되는 동안 공급자가 진행 상황 전송을 멈춤"
+ },
+ {
+  "en": "The work in progress could not be carried on. Send a message to continue.",
+  "ko": "진행 중이던 작업을 이어 가지 못했습니다. 계속하려면 메시지를 보내세요."
+ },
+ {
+  "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
+  "ko": "bb가 스레드 시작에 대한 응답을 잃었고 머신에서 스레드를 실행하고 있지 않습니다. 다시 시도하려면 메시지를 보내세요."
+ },
+ {
+  "en": "The bb server restarted before the thread started. Send a message to try again.",
+  "ko": "스레드가 시작되기 전에 bb 서버가 다시 시작되었습니다. 다시 시도하려면 메시지를 보내세요."
+ },
+ {
+  "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
+  "ko": "머신 보존으로 이번 턴이 중단됩니다. 이 결과는 성공적인 완료가 아닙니다. 머신이 다시 시작되면 새 턴으로 계속하세요."
+ },
+ {
+  "en": "Claude Code failed during execution.",
+  "ko": "Claude Code 실행 중 실패했습니다."
+ },
+ {
+  "en": "Claude Code exceeded the configured budget.",
+  "ko": "Claude Code가 설정된 예산을 초과했습니다."
+ },
+ {
+  "en": "Claude Code exhausted structured output retries.",
+  "ko": "Claude Code가 구조화된 출력 재시도를 모두 사용했습니다."
+ },
+ {
+  "en": "Claude Code reached the maximum number of turns.",
+  "ko": "Claude Code가 최대 턴 수에 도달했습니다."
+ },
+ {
+  "en": "No model is configured",
+  "ko": "구성된 모델 없음"
+ },
+ {
+  "en": "The conversation has nothing to answer",
+  "ko": "대화에 응답할 내용이 없음"
  }
 ]

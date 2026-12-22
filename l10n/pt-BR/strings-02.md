@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not resume the machine. | Não foi possível retomar a máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | Não foi possível revogar esse dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not save the keys. | Não foi possível salvar as chaves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not save the name. Try again. | Não foi possível salvar o nome. Tente de novo. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
+| Could not save this setting | Não foi possível salvar este ajuste | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not save — unsaved changes | Não foi possível salvar — alterações não salvas | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | Não foi possível escanear esta máquina. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | Não foi possível enviar esta resposta. Tente de novo ou pare o turno. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Could not start the download. | Não foi possível iniciar o download. | plugin-frontend (description) | `src/bb-0.51-02.json` |
@@ -424,6 +430,7 @@
 | Environment actions | Ações do ambiente | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | Falha na limpeza do ambiente | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Falha ao criar o ambiente | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | Atualização do diretório do ambiente concluída |  | `src/bb-0.52-notices.json` |
 | Environment file contents | Conteúdo do arquivo de ambiente | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | IDs dos ambientes cujas linhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | O ambiente ainda não está disponível. | index (body) | `src/bb-0.52-01.json` |
@@ -788,6 +795,7 @@
 | Folder worktrees | Worktrees de pastas | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | Worktrees de pastas: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | Pastas | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | Pastas ausentes nesta máquina |  | `src/bb-0.52-notices.json` |
 | Footer icons | Ícones do rodapé | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | Notas de rodapé | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | Para conversas filhas que você não definiu. O nível de uma conversa também limita as filhas dela. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -1004,13 +1012,5 @@
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Visualizações embutidas de arquivos HTML levam junto as imagens, folhas de estilo, scripts e mídias que referenciam, para que carreguem quando você usa o bb pelo bb connect. Uma página com muitos arquivos ou arquivos grandes demora mais para aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | Blocos de código inline-vis |  | `src/bb-0.51-12.json` |
 | Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | Inserir | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
-| Inspect and change the sidebar thread list's layout preferences | Ver e alterar as preferências de layout da lista de conversas da barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage an environment's GitHub pull request | Ver e gerenciar o pull request do GitHub de um ambiente | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage automations (scheduled agent/script runs) | Ver e gerenciar automações (execuções agendadas de agentes ou scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Inspect and manage BB through the CLI. | Inspecionar e gerenciar o BB pela CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecionar o armazenamento das máquinas e arquivar, mover para o armazenamento frio ou excluir conversas antigas automaticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
-| Inspect or control the computers bb runs on. | Inspecionar ou controlar os computadores onde o bb roda. | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | Inspecionar o armazenamento e gerenciar a retenção de conversas (saída em JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

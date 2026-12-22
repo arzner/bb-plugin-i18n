@@ -98,5 +98,69 @@
  {
   "en": "unknown error",
   "ja": "不明なエラー"
+ },
+ {
+  "en": "Provider environment resolved",
+  "ja": "プロバイダーの環境を解決しました"
+ },
+ {
+  "en": "Folders missing on this machine",
+  "ja": "このマシンにフォルダーがありません"
+ },
+ {
+  "en": "Environment directory update completed",
+  "ja": "環境のディレクトリを更新しました"
+ },
+ {
+  "en": "Please retry the thread to continue.",
+  "ja": "続けるにはスレッドを再試行してください。"
+ },
+ {
+  "en": "bb will resume the thread shortly.",
+  "ja": "bb がまもなくスレッドを再開します。"
+ },
+ {
+  "en": "Provider stopped sending progress while the thread was running",
+  "ja": "スレッドの実行中にプロバイダーが進捗の送信を停止しました"
+ },
+ {
+  "en": "The work in progress could not be carried on. Send a message to continue.",
+  "ja": "進行中の作業を引き継げませんでした。続けるにはメッセージを送信してください。"
+ },
+ {
+  "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
+  "ja": "bb がスレッド開始の応答を失い、マシンはそのスレッドを実行していません。もう一度試すにはメッセージを送信してください。"
+ },
+ {
+  "en": "The bb server restarted before the thread started. Send a message to try again.",
+  "ja": "スレッドの開始前に bb サーバーが再起動しました。もう一度試すにはメッセージを送信してください。"
+ },
+ {
+  "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
+  "ja": "マシンの保全によってこのターンは中断されます。その結果は正常な完了ではありません。マシンが再開したら新しいターンで続けてください。"
+ },
+ {
+  "en": "Claude Code failed during execution.",
+  "ja": "Claude Code の実行中に失敗しました。"
+ },
+ {
+  "en": "Claude Code exceeded the configured budget.",
+  "ja": "Claude Code が設定された予算を超えました。"
+ },
+ {
+  "en": "Claude Code exhausted structured output retries.",
+  "ja": "Claude Code が構造化出力の再試行を使い切りました。"
+ },
+ {
+  "en": "Claude Code reached the maximum number of turns.",
+  "ja": "Claude Code がターン数の上限に達しました。"
+ },
+ {
+  "en": "No model is configured",
+  "ja": "モデルが設定されていません"
+ },
+ {
+  "en": "The conversation has nothing to answer",
+  "ja": "会話に応答するものがありません"
  }
 ]

@@ -168,8 +168,10 @@
  *   running label titles the approval card of the tool's call when the
  *   provider gives no reason (#379, `Cm`: its `h3`, text and `title`), and
  *   the prompt beside that card in a parent's panel of its child (`Fm`):
- *   there it is read where it names the tool the card's ask names. A
- *   command's description in the same markup ("Running tests"), a Codex
+ *   there it is read where it names the tool the card's ask names; and
+ *   the same prompt beside the child's title without its card once that
+ *   card showed it so (#384, `mY`: the child threads card's list and its
+ *   folded toggle). A command's description in the same markup ("Running tests"), a Codex
  *   agent's reasoning heading, a provider's reason and the same words
  *   anywhere else are no such label.
  * - `notice-row`: the title of a warning's or an error's row in a thread's
@@ -177,11 +179,15 @@
  *   `parseOperationMessage` and `buildTimelineErrorDisplay`): one of bb's
  *   sentences, or a provider plugin's, around a provider's values ("Model
  *   fallback: <model> → <model>", "<tool> was denied automatically",
- *   Codex's "Reconnecting... 2/5"), and the row's `title`, the message with
- *   bb's status after it. The names are read from the message itself
- *   (`TEXT_NAMES`): an entry holds only where its words split the message
- *   one way, and a reconnect's only around digits. No other template reads
- *   such a row: what else it shows is the provider's own message.
+ *   Codex's "Reconnecting... 2/5", the host daemon's "Provider "<id>"
+ *   exited unexpectedly with code 1", ACP's "Skipped MCP server "<name>"
+ *   from <file>: …"), and the row's `title`, the message with bb's status
+ *   after it; also the title of a diagnostic row ("Unhandled <provider>
+ *   event", #385) and the body of an error's row, its detail whole (#385).
+ *   The names are read from the message itself (`TEXT_NAMES`): an entry
+ *   holds only where its words split the message one way, and a
+ *   reconnect's only around digits. No other template reads such a row:
+ *   what else it shows is the provider's own message.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -264,7 +270,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   "host-notice": 1,
   "menu-item": 1,
   "tool-row": 1,
-  "notice-row": 2,
+  "notice-row": 4,
 };
 
 /**
@@ -327,7 +333,8 @@ export interface NameHintRules {
     label?: (value: string) => string | null,
   ): string | null;
   /**
-   * Whether `hint` has the words of an entry around some name. A hint the
+   * Whether `hint` has the words of an entry around some name, of any
+   * place but `notice-row` (whose messages `readNotice` reads). A hint the
    * translator gave such a translation is looked at again where bb puts it:
    * moved out of its place, it gets its English back.
    */
@@ -443,7 +450,7 @@ export function describePlace(place: NamePlace): string {
     case "tool-row":
       return "the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name)";
     case "notice-row":
-      return "the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message)";
+      return "the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message)";
   }
 }
 
@@ -554,7 +561,9 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
   }
   // An entry without a `{label}` goes first: it spells the whole hint.
   for (const shapes of byPlace.values()) shapes.sort((left, right) => Number(left.slots.includes(LABEL)) - Number(right.slots.includes(LABEL)));
-  const all = [...byPlace.values()].flat();
+  // The prefilter of the places whose names the page gives: a warning's
+  // or an error's message is read by `readNotice`, never through `fits`.
+  const all = [...byPlace.entries()].flatMap(([place, shapes]) => (place === "notice-row" ? [] : shapes));
   return {
     size: entries.length,
     entries: () => entries,
@@ -643,16 +652,26 @@ function holdsPieces(pieces: readonly string[], hint: string): boolean {
  * readings are as many as the places the words between them fit (`bb
  * i18n translate` lists the first few and counts the rest).
  */
-export function readingsIn(en: string, hint: string): readonly (readonly string[])[] {
+export function readingsIn(
+  en: string,
+  hint: string,
+  accept: (slot: number, value: string) => boolean = () => true,
+  most = Infinity,
+): readonly (readonly string[])[] {
   const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
   const slots = slotsOf(en);
   if (!holdsPieces(pieces, hint)) return [];
   const readings: string[][] = [];
   const end = hint.length - pieces[pieces.length - 1]!.length;
+  // A value a slot does not take (`accept`) ends that way at once, and the
+  // walk stops at `most` readings.
+  const takes = (position: number, value: string) => slots[position] === LABEL || accept(slots[position]!, value);
   const walk = (index: number, at: number, values: string[]) => {
     if (index === pieces.length - 1) {
       if (end - at < 1) return;
-      const all = [...values, hint.slice(at, end)];
+      const last = hint.slice(at, end);
+      if (!takes(values.length, last)) return;
+      const all = [...values, last];
       const names: string[] = [];
       slots.forEach((slot, position) => {
         if (slot !== LABEL) names[slot] = all[position]!;
@@ -663,7 +682,11 @@ export function readingsIn(en: string, hint: string): readonly (readonly string[
     const piece = pieces[index]!;
     const starts: number[] = [];
     for (let found = hint.indexOf(piece, at + 1); found >= 0 && found <= end; found = hint.indexOf(piece, found + 1)) starts.push(found);
-    for (const start of starts.reverse()) walk(index + 1, start + piece.length, [...values, hint.slice(at, start)]);
+    for (const start of starts.reverse()) {
+      if (readings.length >= most) return;
+      const value = hint.slice(at, start);
+      if (takes(values.length, value)) walk(index + 1, start + piece.length, [...values, value]);
+    }
   };
   walk(1, pieces[0]!.length, []);
   return readings;
@@ -678,18 +701,51 @@ const RECONNECT_PROGRESS = /^Reconnecting\.\.\.\s+(\d+)\/(\d+)$/u;
 export const RECONNECT_ENTRY = "Reconnecting... {name}/{name2}";
 
 /**
- * The entries of `notice-row` by the row bb shows their sentence in (#380):
- * an error's (`ERROR_NOTICES`: the server's reconnect progress, Claude
- * Code's errors) or a warning's (`WARNING_NOTICES`: the server's model
- * fallback, the provider plugins' warnings). An entry in neither reads
- * both. So a warning's file named like an error's sentence ("Prompt
- * blocked by a UserPromptSubmit hook: demo.png was not shown to the
- * model") is read by the warning's entry.
+ * The entries of `notice-row` by the row bb shows their sentence in (#380,
+ * #385): an error's (`ERROR_NOTICES`: the server's reconnect progress,
+ * the host daemon's system errors, Claude Code's and ACP's errors), a
+ * warning's (`WARNING_NOTICES`: the server's model fallback, the provider
+ * plugins' warnings) or a diagnostic event's (`DIAGNOSTIC_NOTICES`: the
+ * server's "Unhandled <provider> event"). An entry in none reads a
+ * warning's and an error's. So a warning's file named like an error's
+ * sentence ("Prompt blocked by a UserPromptSubmit hook: demo.png was not
+ * shown to the model") is read by the warning's entry.
  */
 const ERROR_NOTICES: ReadonlySet<string> = new Set([
   RECONNECT_ENTRY,
   "Prompt blocked by a UserPromptSubmit hook: {name}",
   "Failed to leave Plan mode: {name}",
+  // The host daemon (`daemon-bundle.mjs`): a provider's process that
+  // exited, and a turn that did not start (the long one bb shows as the
+  // body of a "System error").
+  'Provider "{name}" exited unexpectedly with code {name2}',
+  'Provider "{name}" exited unexpectedly with signal {name2}',
+  'Provider "{name}" exited unexpectedly with unknown status',
+  "The provider failed to start the turn after its request timed out: {name}",
+  "The provider accepted a turn but did not start it within {name}s. The request may be stalled; stopping the thread interrupts it.",
+  // ACP's agent that exited (`emitSessionError`): its command line, its
+  // exit code, the tail of what it wrote to stderr.
+  'ACP agent "{name}" exited unexpectedly',
+  'ACP agent "{name}" exited unexpectedly (code {name2})',
+  'ACP agent "{name}" exited unexpectedly: {name2}',
+  'ACP agent "{name}" exited unexpectedly (code {name2}): {name3}',
+  // The server's errors that bb shows as the body of a "System error",
+  // over 80 characters: a turn that did not start in time, a server's move.
+  "The provider did not start the turn within {name} minutes, so bb stopped it. Send a message to try again.",
+  "The server is moving to {name}, so this turn was stopped. Continue with a new turn after the move.",
+  // bb harness's run that failed (`outcomeOf`, its run's failure).
+  "Model {name} is not available",
+  "The run ended without an answer ({name})",
+  "The agent's storage failed and could not be reopened: {name}",
+  "The host stopped while the model was answering, on attempt {name}",
+  "The host stopped while the deferred answer was fetched, on attempt {name}",
+  "The generation was interrupted once in its {name} phase",
+  "The generation was interrupted {name} times in a row in its {name2} phase",
+  "Model response ended with stop reason {name}",
+  // Claude Code's result that failed and its API's retry (a provider
+  // error's detail, the title where bb knows no category).
+  "Claude Code result failed: {name}",
+  "Claude Code API retry {name}/{name2} after {name3}ms: {name4}",
 ]);
 const WARNING_NOTICES: ReadonlySet<string> = new Set([
   "Model fallback: {name} \u2192 {name2}",
@@ -698,14 +754,54 @@ const WARNING_NOTICES: ReadonlySet<string> = new Set([
   "The agent did not apply {name}",
   "{name} could not restore the previous session; continuing in a fresh session without in-agent history.",
   "{name} was not shown to the model",
+  // ACP's launch of an agent (`resolveAgentLaunchArgs`) and its read of
+  // the workspace's MCP servers (`readWorkspaceMcpServers`, the file
+  // always `<folder>/.mcp.json`).
+  'Model "{name}" has no {name2} reasoning variant; launching it at its default effort.',
+  'Reasoning level "{name}" is not supported by this ACP agent\'s launch flag; launching it at its default effort.',
+  "Cannot read {name}.mcp.json: {name2}",
+  "Ignored {name}.mcp.json: {name2}",
+  'Skipped MCP server "{name}" from {name2}: name is reserved by bb',
+  'Skipped MCP server "{name}" from {name2}: unsupported configuration',
+  'Skipped MCP server "{name}" from {name2}: the agent does not advertise http MCP support',
+  'Skipped MCP server "{name}" from {name2}: the agent does not advertise sse MCP support',
+  'Skipped MCP server "{name}" from {name2}: environment variable {name3} is not set',
+]);
+const DIAGNOSTIC_NOTICES: ReadonlySet<string> = new Set(["Unhandled {name} event"]);
+
+/**
+ * The slots of a `notice-row` entry that hold a number only (`readNotice`):
+ * an exit code, seconds, minutes, an attempt, a retry's counts and its
+ * delay. A reading that puts other words there ("1): boom (code 2") is
+ * none.
+ */
+const NOTICE_NUMBERS: ReadonlyMap<string, readonly number[]> = new Map([
+  ['Provider "{name}" exited unexpectedly with code {name2}', [1]],
+  ['ACP agent "{name}" exited unexpectedly (code {name2})', [1]],
+  ['ACP agent "{name}" exited unexpectedly (code {name2}): {name3}', [1]],
+  ["The provider accepted a turn but did not start it within {name}s. The request may be stalled; stopping the thread interrupts it.", [0]],
+  ["The provider did not start the turn within {name} minutes, so bb stopped it. Send a message to try again.", [0]],
+  ["The host stopped while the model was answering, on attempt {name}", [0]],
+  ["The host stopped while the deferred answer was fetched, on attempt {name}", [0]],
+  ["The generation was interrupted {name} times in a row in its {name2} phase", [0]],
+  ["Claude Code API retry {name}/{name2} after {name3}ms: {name4}", [0, 1, 2]],
 ]);
 
-/** The row a warning's or an error's message stands in (`readNotice`). */
-export type NoticeRow = "warning" | "error";
+/** A number as bb writes one there: digits, an exit code's minus sign before them. */
+const NOTICE_NUMBER = /^-?\d+$/;
 
-/** Whether the entry `en` of `notice-row` reads a message in `row` (`ERROR_NOTICES`, `WARNING_NOTICES`); any row without one. */
+/** The row a warning's, an error's or a diagnostic event's message stands in (`readNotice`). */
+export type NoticeRow = "warning" | "error" | "diagnostic";
+
+/**
+ * Whether the entry `en` of `notice-row` reads a message in `row`
+ * (`ERROR_NOTICES`, `WARNING_NOTICES`, `DIAGNOSTIC_NOTICES`); any row
+ * without one. A diagnostic row reads its own entries only.
+ */
 function readsIn(en: string, row: NoticeRow | undefined): boolean {
   if (row === undefined) return true;
+  if (row === "diagnostic") return DIAGNOSTIC_NOTICES.has(en);
+  if (DIAGNOSTIC_NOTICES.has(en)) return false;
   return row === "error" ? !WARNING_NOTICES.has(en) : !ERROR_NOTICES.has(en);
 }
 
@@ -729,9 +825,9 @@ export interface NoticeReading {
  * ("Prompt blocked by a UserPromptSubmit hook: {name}" before "{name} was
  * denied automatically" in "Prompt blocked by a UserPromptSubmit hook:
  * Bash was denied automatically": the hook's reason is the provider's).
- * `row`, where the page tells it, leaves out the entries of the other row
- * (`ERROR_NOTICES`, `WARNING_NOTICES`). `null` where none reads it, or two
- * read it with as many words.
+ * `row`, where the page tells it, leaves out the entries of the other rows
+ * (`ERROR_NOTICES`, `WARNING_NOTICES`, `DIAGNOSTIC_NOTICES`). `null` where
+ * none reads it, or two read it with as many words.
  */
 export function readNotice(entries: readonly NameHintEntry[], message: string, row?: NoticeRow): NoticeReading | null {
   const progress = RECONNECT_PROGRESS.exec(message);
@@ -746,7 +842,10 @@ export function readNotice(entries: readonly NameHintEntry[], message: string, r
   let tied = false;
   for (const entry of entries) {
     if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY || !readsIn(entry.en, row)) continue;
-    const readings = readingsIn(entry.en, message);
+    const numbers = NOTICE_NUMBERS.get(entry.en);
+    const accept = numbers === undefined ? undefined : (slot: number, value: string) => !numbers.includes(slot) || NOTICE_NUMBER.test(value);
+    // Two readings are enough to know there is no one way.
+    const readings = readingsIn(entry.en, message, accept, 2);
     if (readings.length !== 1) continue;
     const words = entry.en.replace(PLACEHOLDER, "").length;
     if (words < bestWords) continue;

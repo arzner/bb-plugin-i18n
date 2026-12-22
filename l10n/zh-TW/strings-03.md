@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Input device | 輸入裝置 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | 插入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | 檢視和變更側邊欄對話清單的版面配置偏好設定 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | 檢視和管理環境的 GitHub Pull Request | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | 檢視和管理自動化（排程的代理程式/指令碼執行） | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | 透過 CLI 檢查和管理 BB。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 檢查機器儲存空間，並自動封存舊對話、將其移至冷儲存或刪除。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | 檢視或控制執行 bb 的電腦。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -312,6 +320,7 @@
 | Machine name | 機器名稱 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 機器名稱或 ID（預設為伺服器或第一台線上機器） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 機器作業系統 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 機器保留正在中斷本回合。其結果不屬於成功完成。機器恢復後請在新的回合中繼續。 |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 正在移除機器 | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | 機器已移除 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | 機器設定已取消 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -661,6 +670,7 @@
 | No microphone was found | 找不到麥克風 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 沒有可用的麥克風。請連線麥克風或檢查麥克風存取權限。 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | 找不到麥克風 | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | 未設定模型 |  | `src/bb-0.52-notices.json` |
 | No models available | 沒有可用的模型 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 沒有符合搜尋條件的模型 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | 未啟用任何導覽外掛。 | index (text) | `src/bb-0.51-04.json` |
@@ -1006,15 +1016,5 @@
 | Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
 | Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
 | Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | 權限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | 權限請求 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | 權限：網路存取 |  | `core.json` |
-| Permissions | 權限 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | 持久的 DevBrowser 桌面和無頭工作階段 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | 個人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | 「個人」區段操作 |  | `core.json` |
-| Personal folder | 個人資料夾 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | 個人工作區 |  | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

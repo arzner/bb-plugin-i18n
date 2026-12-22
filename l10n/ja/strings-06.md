@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| XHigh | 最高 | ModelReasoningMenu (text) | `src/bb-0.51-06.json` |
+| Yellow | 黄 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-06.json` |
+| Yes | はい | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-06.json` |
+| Yesterday | 昨日 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-06.json` |
+| You | 自分 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-09.json` |
+| You can close this window. | このウィンドウは閉じてかまいません。 | index (message) | `src/bb-0.51-06.json` |
+| You do not have permission to rename this item. | この項目の名前を変更する権限がありません。 | index, plugin thread-list (error) | `src/bb-0.51-06.json` |
+| Your bb will be reachable again at: | bb には再び次のアドレスで接続できます： | plugin connect (text) | `src/bb-0.52-03.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | ブラウザーがこのデバイス上の bb へのアクセスをブロックしました。ブラウザーの設定でこのサイトにローカルネットワークへのアクセスを許可してから、bb を再読み込みしてください。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | ブラウザーがコピーをブロックしました。コードを選択済みなので、手動でコピーしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | ブラウザーがコピーをブロックしました。URL を選択済みなので、手動でコピーしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Codex のセッションが期限切れになりました。サインインするには、メインのマシンで \`codex login\` を実行してください | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| Your devices must be able to reach this address; localhost won’t work. | デバイスからこのアドレスに到達できる必要があります。localhost は使用できません。 | AddMachineDialog (text) | `src/bb-0.51-06.json` |
+| Your enabled plugins are running again. | 有効にしたプラグインが再び実行されています。 | index (description) | `src/bb-0.51-06.json` |
+| Your message edit is in the composer | メッセージの編集内容は入力欄にあります | thread-detail (text) | `src/bb-0.51-06.json` |
+| Your messages | 自分のメッセージ | ThreadOutline (label) | `src/bb-0.51-06.json` |
 | Your phone reaches bb over the same routes as your machines. | スマートフォンは、マシンと同じルートで bb に接続します。 | AddMachineDialog (text) | `src/bb-0.51-06.json` |
 | Your provider subscription usage. | プロバイダーのサブスクリプションの使用量。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | Your queued message edit is in the composer | キュー内のメッセージの編集内容は入力欄にあります | thread-detail (text) | `src/bb-0.51-06.json` |

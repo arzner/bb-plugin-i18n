@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to reorder queued message | 无法重新排序排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to reorder queued message. | 无法调整排队消息的顺序。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to resolve pending interaction | 无法处理待处理的交互 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
+| Failed to resolve pending interaction. | 无法处理待处理的交互。 | thread-detail (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to resolve plan review | 无法完成计划审阅 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
+| Failed to restore archived threads | 无法恢复已归档的对话 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to restore environment. | 无法恢复环境。 | index (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to restore workspace. | 无法恢复工作区。 |  | `src/bb-0.51-06.json` |
 | Failed to retry the turn. | 无法重试该轮次。 | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to run environment action. | 无法运行环境操作。 |  | `src/bb-0.51-02.json` |
@@ -193,6 +200,7 @@
 | Folder worktrees | 文件夹工作树 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Folder worktrees: | 文件夹工作树： | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
 | Folders | 文件夹 | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-11.json` |
+| Folders missing on this machine | 此机器上缺少文件夹 |  | `src/bb-0.52-notices.json` |
 | Follow primary thread | 跟随主对话 |  | `src/bb-0.51-02.json` |
 | Follow-up started | 追问已开始 |  | `src/bb-0.51-02.json` |
 | Footer icons | 底部图标 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
@@ -862,6 +870,7 @@
 | Machine name | 机器名称 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-07.json` |
 | Machine name or id (defaults to the server, or first online machine) | 机器名称或 ID（默认为服务器或第一台在线机器） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 机器操作系统 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 机器保留正在中断本轮。其结果不属于成功完成。机器恢复后请在新的轮次中继续。 |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 正在移除机器 | plugin-frontend (removing, text) | `src/bb-0.51-08.json` |
 | Machine removed | 机器已移除 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-08.json` |
 | Machine setup cancelled | 机器设置已取消 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
@@ -1001,15 +1010,5 @@
 | Microphone is unavailable or already in use | 麦克风不可用或已被占用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone permission denied | 麦克风权限被拒绝 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Minor | 轻微 |  | `src/bb-0.51-03.json` |
-| Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
-| Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
-| Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
-| Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
-| missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-06.json` |
-| Mobile | 移动端 | index (label) | `src/bb-0.51-06.json` |
-| Mobile app | 移动应用 |  | `src/bb-0.51-03.json` |
-| Mobile app downloads | 移动应用下载 | SettingsView (aria-label) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

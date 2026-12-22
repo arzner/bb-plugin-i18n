@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skip attachments and open task | 略過附件並開啟任務 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | 略過此版本 | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | 已略過 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
+| Skipped until a newer version | 已略過，直到有較新的版本 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱閒置達到此時長後建立快照並停止。設為 0 則持續執行，直到達到 Modal 的 24 小時沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | 正在為檔案系統建立快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | 部分變更無法儲存。你的編輯已保留，請再次嘗試儲存。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some plugins did not start | 部分外掛未能啟動 | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | 重新連線後，部分終端機輸出無法使用 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | 部分對話受父對話限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | 出了點問題。請關閉此視窗後重試。 | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | 舒緩的柔和色調 — Latte 淺色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
 | Sort | 排序 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort by | 排序方式 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort field for the chronological organization. | 依時間順序整理時使用的排序欄位。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -242,6 +255,7 @@
 | The author catalog is not available. | 作者目錄無法使用。 | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | bb account 外掛已關閉。 | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | bb account 外掛已關閉。請在「外掛」中開啟它，然後重試。 | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | bb 伺服器在對話啟動前重新啟動。傳送一則訊息以重試。 |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | 瀏覽器無法轉換剪貼簿中的圖片 | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | 瀏覽器無法編碼剪貼簿中的圖片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 瀏覽器無法載入此頁面。請嘗試重新載入或在外部開啟。 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -252,6 +266,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | 你在伺服器登入服務中註冊的 OAuth 應用程式的用戶端 ID，適用於不允許 bb 自行註冊的服務 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | 無法載入輸入框。 | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | 計算資源及其儲存的快照將被刪除。其環境會作為唯讀歷史記錄保留。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | 對話沒有需要回答的內容 |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | 無法附加複製的圖片 | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | 目前的 Account Pooler 帳號暫時受到速率限制。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | 定義已變更或無法再使用。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -341,6 +356,7 @@
 | The unified diff, file list and shortstat for one environment and target. | 一個環境和目標的統一差異、檔案清單和 shortstat。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | 更新檢查未完成。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | 更新無法完成。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | 無法繼續進行中的工作。傳送一則訊息以繼續。 |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | 此工作樹有不在任何分支上的提交 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | 此工作樹有未提交的變更 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission limit | Limite de permissão | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | Modo de permissão | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | Pedido de permissão | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | Permissão: acesso à rede |  | `core.json` |
+| Permissions | Permissões | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | Sessões persistentes do DevBrowser no desktop e headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | Pessoal | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
+| Personal actions | Ações da seção “Pessoal” |  | `core.json` |
+| Personal folder | Pasta pessoal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | Espaço pessoal |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | Personalize a aparência e o jeito do bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Celular pareado | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -37,6 +47,7 @@
 | Plan usage | Uso do plano | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Plan, track, route, schedule, or automate work. | Planejar, acompanhar, rotear, agendar ou automatizar trabalho. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Plans, mockups, and files you open will show up here. | Planos, mockups e arquivos que você abrir aparecem aqui. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please retry the thread to continue. | Tente a conversa de novo para continuar. |  | `src/bb-0.52-notices.json` |
 | Please try again | Tente de novo | index (description) | `src/bb-0.51-05.json` |
 | Please try again. | Tente de novo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | Tente abrir o link de novo. | thread-detail (description) | `src/bb-0.51-05.json` |
@@ -181,6 +192,7 @@
 | Provider CLI install did not finish | A instalação da CLI do provedor não terminou | index, root-compose (text) | `src/bb-0.51-05.json` |
 | Provider CLIs | CLIs dos provedores | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | Falha na conexão com o provedor |  | `src/bb-0.52-04.json` |
+| Provider environment resolved | Ambiente do provedor resolvido |  | `src/bb-0.52-notices.json` |
 | Provider error | Erro do provedor | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
 | Provider failed after too many attempts | O provedor falhou após tentativas demais |  | `src/bb-0.52-04.json` |
 | Provider icons | Ícones dos provedores | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -195,6 +207,7 @@
 | Provider retry | Nova tentativa do provedor | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Provider sandbox error | Erro no sandbox do provedor |  | `src/bb-0.52-04.json` |
 | Provider session was replaced; provider-side context was lost. | A sessão do provedor foi substituída; o contexto do lado do provedor foi perdido. |  | `src/bb-0.52-04.json` |
+| Provider stopped sending progress while the thread was running | O provedor parou de enviar progresso enquanto a conversa estava em execução |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | Stream do provedor desconectado |  | `src/bb-0.52-04.json` |
 | Provider turn stopped responding | O turno do provedor parou de responder |  | `src/bb-0.52-04.json` |
 | Provider unavailable | Provedor indisponível | plugin provider-retry (reason) | `src/bb-0.51-11.json` |
@@ -993,18 +1006,5 @@
 | Skill this plugin adds to your agents | Habilidade que este plugin adiciona aos seus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
 | Skip | Pular | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | Pular anexos e abrir tarefa | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | Pular esta versão | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | Pulado | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | Pulada até uma versão mais nova | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Tirar um snapshot e parar um sandbox ocioso depois desse tempo. Use 0 para mantê-lo rodando até o limite de 24 horas de sandbox do Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Snapshotting the filesystem… | Criando um snapshot do sistema de arquivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | Algumas alterações não puderam ser salvas. Suas edições foram mantidas; tente salvar de novo. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Some plugins did not start | Alguns plugins não iniciaram | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | Parte da saída do terminal ficou indisponível após reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
-| Some threads are limited by a parent thread | Algumas conversas são limitadas por uma conversa mãe | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Something went wrong. Please close this window and try again. | Algo deu errado. Feche esta janela e tente de novo. | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet 7 dias | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
-| Soothing pastel — Latte light, Mocha dark | Pastel suave — Latte claro, Mocha escuro | index (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

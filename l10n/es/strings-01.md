@@ -444,6 +444,7 @@
 | BB is retrying the cleanup | BB está reintentando la limpieza | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | bb guarda el token; el agente nunca lo ve. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb siguió ejecutando la versión que tenía antes. | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb perdió la respuesta al inicio del hilo y la máquina no lo está ejecutando. Envía un mensaje para volver a intentarlo. |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | Conexiones MCP de bb | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | Las notificaciones de bb funcionan | plugin push-notifications (title) | `src/bb-0.51-11.json` |
 | BB Official | *kept in English on purpose* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.51-01.json` |
@@ -453,6 +454,7 @@
 | bb reads this worktree's changes once the machine is resumed. | bb leerá los cambios de este worktree en cuanto se reanude la máquina. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb guardó la vinculación, pero getbb.app aún no ha devuelto tu cuenta. bb sigue reintentando. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | Actualización de bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
+| bb will resume the thread shortly. | bb reanudará el hilo en breve. |  | `src/bb-0.52-notices.json` |
 | BB worktrees | Worktrees de BB | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | Los worktrees de BB son las copias de trabajo gestionadas que BB sigue. Otros worktrees se añadieron a los mismos repositorios fuera de BB, por ejemplo por agentes que ejecutan git worktree add. Los proyectos con un origen aquí se incluyen aunque no tengan worktrees. Estos recuentos son independientes de los archivos de los hilos. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | bb · project | bb · proyecto | plugin skills (bb-project) | `src/bb-0.51-07.json` |
@@ -699,11 +701,15 @@
 | Claude Code 1M context setting changed | Cambió el ajuste de contexto de 1M de Claude Code | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code no pudo leer el uso del plan de esta cuenta. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code no pudo leer el uso del plan de esta cuenta. Se muestra la última actualización. |  | `core.json` |
+| Claude Code exceeded the configured budget. | Claude Code superó el presupuesto configurado. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code agotó los reintentos de salida estructurada. |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | Claude Code falló durante la ejecución. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code inició sesión con una clave de API, un proveedor en la nube o un token de \`claude setup-token\`, con lo que no puede leer el uso del plan. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code inició sesión con una clave de API, un proveedor en la nube o un token de \`claude setup-token\`, con lo que no puede leer el uso del plan. Se muestra la última actualización. |  | `core.json` |
 | Claude Code memory | Memoria de Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Cambiaron los permisos de Claude Code | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Proveedor Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
+| Claude Code reached the maximum number of turns. | Claude Code alcanzó el número máximo de turnos. |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Sandbox de Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code sandbox turned off | Sandbox de Claude Code desactivado | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Cambió el ajuste de subagentes de Claude Code | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
@@ -1011,11 +1017,5 @@
 | Could not refresh: | No se pudo actualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | No se pudo reanudar la máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | No se pudo revocar ese dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not save the keys. | No se pudieron guardar las claves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not save the name. Try again. | No se pudo guardar el nombre. Inténtalo de nuevo. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | No se pudo guardar este ajuste | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not save — unsaved changes | No se pudo guardar: hay cambios sin guardar | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
-| Could not scan this machine. | No se pudo escanear esta máquina. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not send this response. Try again or stop the turn. | No se pudo enviar esta respuesta. Inténtalo de nuevo o detén el turno. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

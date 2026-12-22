@@ -802,6 +802,38 @@ export const NOTICE_ROW_ID = /:(?:op:(?:warning|deprecation)|error):\d+$/;
 export const ERROR_ROW_ID = /:error:\d+$/;
 
 /**
+ * A timeline row's id (nearest) of a diagnostic event's row (#385, bb 0.52
+ * server `parseOperationMessage`, shown only with Settings' "Show
+ * diagnostic events"; no icon, `hW`): `<thread>:op:provider-unhandled:<seq>`
+ * ("Unhandled <provider> event", the provider's display name or id) and
+ * `<thread>:op:provider-environment:<seq>` ("Provider environment
+ * resolved"); the detail is the provider's raw event or its environment.
+ */
+export const DIAGNOSTIC_ROW_ID = /:op:provider-(?:unhandled|environment):\d+$/;
+
+/**
+ * A timeline row's id (nearest) of a generic operation's row (#385, bb
+ * 0.52 server `parseOperationMessage`, `operationKindForMessage`
+ * "generic", no icon): `<thread>:op:operation:<seq>` (`system/operation`,
+ * `threadOperationTitle`: "Folders missing on this machine", "Context
+ * cleared", "Ownership change completed", "Operation interrupted", or
+ * "<Operation> <status>" built from an operation's raw name and status,
+ * "Environment directory update completed") and
+ * `<thread>:op:provider-turn-watchdog:<seq>` ("Provider turn stopped
+ * responding"). A parent change's row has the first id too, with an icon
+ * and three pieces.
+ */
+export const OPERATION_ROW_ID = /:op:(?:operation|provider-turn-watchdog):\d+$/;
+
+/**
+ * The detail of a system row in the row's body (bb 0.52 thread-detail
+ * `QU`, in the card `aV`): a `pre`, the detail whole as one text. Protected
+ * like any `pre`, but in an error's row (`ERROR_ROW_ID`), where it is read
+ * as the row's title is (#385, translator.ts `errorDetail`).
+ */
+export const ROW_DETAIL_SELECTOR = 'pre[class~="whitespace-pre-wrap"][class~="font-mono"]';
+
+/**
  * bb's status in a row of a thread's timeline (bb 0.52 thread-detail `yL`,
  * `mL`): the last span of a decoration right in the row's title, mono and
  * dimmed (`ml-px opacity-75`): "error" or "interrupted" after a single row

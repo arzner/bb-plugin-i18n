@@ -442,6 +442,7 @@
 | BB is retrying the cleanup | BB가 정리를 다시 시도하는 중입니다 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | 토큰은 bb가 보관하며 에이전트는 볼 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb는 이전 버전을 계속 실행했습니다. | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb가 스레드 시작에 대한 응답을 잃었고 머신에서 스레드를 실행하고 있지 않습니다. 다시 시도하려면 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | bb MCP 연결 | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | bb 알림이 작동합니다 | plugin push-notifications (title) | `src/bb-0.51-11.json` |
 | BB Official | *kept in English on purpose* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.51-01.json` |
@@ -451,6 +452,7 @@
 | bb reads this worktree's changes once the machine is resumed. | 머신이 재개되면 bb가 이 워크트리의 변경 사항을 읽습니다. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb가 페어링을 저장했지만 getbb.app이 아직 계정을 반환하지 않았습니다. bb가 계속 다시 시도합니다. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | bb 업데이트 | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
+| bb will resume the thread shortly. | bb가 곧 스레드를 다시 시작합니다. |  | `src/bb-0.52-notices.json` |
 | BB worktrees | BB 워크트리 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | BB 워크트리는 BB가 추적하는 관리형 작업 사본입니다. 기타 워크트리는 에이전트가 git worktree add를 실행하는 식으로 BB 밖에서 같은 리포지토리에 추가된 것입니다. 여기에 소스가 있는 프로젝트는 워크트리가 없어도 포함됩니다. 이 개수는 스레드 파일과 별개입니다. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | bb · project | bb · 프로젝트 | plugin skills (bb-project) | `src/bb-0.51-07.json` |
@@ -697,11 +699,15 @@
 | Claude Code 1M context setting changed | Claude Code 1M 컨텍스트 설정 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code가 이 계정의 요금제 사용량을 읽을 수 없습니다. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code가 이 계정의 요금제 사용량을 읽을 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Claude Code exceeded the configured budget. | Claude Code가 설정된 예산을 초과했습니다. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code가 구조화된 출력 재시도를 모두 사용했습니다. |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | Claude Code 실행 중 실패했습니다. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code가 API 키, 클라우드 공급자 또는 \`claude setup-token\` 토큰으로 로그인되어 있어 요금제 사용량을 읽을 수 없습니다. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code가 API 키, 클라우드 공급자 또는 \`claude setup-token\` 토큰으로 로그인되어 있어 요금제 사용량을 읽을 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Claude Code memory | Claude Code 메모리 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Claude Code 권한 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Claude Code 공급자 | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
+| Claude Code reached the maximum number of turns. | Claude Code가 최대 턴 수에 도달했습니다. |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Claude Code 샌드박스 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code sandbox turned off | Claude Code 샌드박스 꺼짐 | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Claude Code 하위 에이전트 설정 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
@@ -1007,11 +1013,5 @@
 | Could not read image | 이미지를 읽을 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not read the folder's branch | 폴더의 브랜치를 읽을 수 없습니다 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 | Could not refresh: | 새로 고칠 수 없음: | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Could not resume the machine. | 머신을 재개할 수 없습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not revoke that device. | 해당 기기를 해지할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not save the keys. | 키를 저장할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not save the name. Try again. | 이름을 저장할 수 없습니다. 다시 시도하세요. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | 이 설정을 저장할 수 없습니다 | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not save — unsaved changes | 저장할 수 없음 — 저장하지 않은 변경 사항 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
