@@ -375,6 +375,56 @@ function summaryJoinOf(locale: string): SummaryJoin {
 }
 
 /**
+ * How the matcher of `locale` tells a work summary of several concepts and
+ * joins its translation (#263): what `compilePatterns` reads, and what the
+ * live check reads to count the joined text as a translation of its
+ * English (tools/livecheck-screens.mjs `summarySources`, #280).
+ *
+ * - `next`: where a later concept starts (`NEXT_CONCEPT`), the split;
+ * - `head`: the English of a summary's first concept (`SUMMARY_HEAD`),
+ *   which a template of counts translates, or `countless`;
+ * - `rest`: the English of the rest of a group's header after its verb
+ *   (`SUMMARY_REST`), which a template of counts or a row's last slot
+ *   translates;
+ * - `concept`: the English of a later concept after a `head`, as bb
+ *   lowercased it (`SUMMARY_CONCEPT`), which a template of counts reads
+ *   with bb's capital again, or `countless`; `restConcept` the same after
+ *   a `rest`, bb's own verbs and counts only (`BB_CONCEPT`);
+ * - `countless`: bb's one concept without a count, "Updating plan", which
+ *   its exact entry translates;
+ * - `separator` and `lowercase`: what the language writes before each
+ *   later concept's translation, and that translation as it stands there.
+ */
+export interface WorkSummaryRules {
+  readonly next: RegExp;
+  readonly head: RegExp;
+  readonly rest: RegExp;
+  readonly concept: RegExp;
+  readonly restConcept: RegExp;
+  readonly countless: string;
+  readonly separator: string;
+  lowercase(text: string): string;
+}
+
+export function workSummaryRules(locale: string): WorkSummaryRules {
+  const join = summaryJoinOf(locale);
+  return {
+    next: NEXT_CONCEPT,
+    head: SUMMARY_HEAD,
+    rest: SUMMARY_REST,
+    concept: SUMMARY_CONCEPT,
+    restConcept: BB_CONCEPT,
+    countless: COUNTLESS_CONCEPT,
+    separator: join.separator,
+    lowercase: (text: string): string => {
+      const lower =
+        join.lowercase === "first" ? LEADING_CAPITAL.test(text) : join.lowercase === "verb" && LEADING_VERB.test(text);
+      return lower ? `${text.charAt(0).toLocaleLowerCase(locale)}${text.slice(1)}` : text;
+    },
+  };
+}
+
+/**
  * A number as bb writes it: thousands separated ("1,024"), or digits with
  * a decimal part up to JavaScript's shortest form of a double (the Account
  * Pooler's `${minutes / 60} hour limit`: "0.3333333333333333").
@@ -790,12 +840,7 @@ export function compilePatterns(
     return text;
   };
 
-  const join = summaryJoinOf(locale);
-  const lowercase = (text: string): string => {
-    const lower =
-      join.lowercase === "first" ? LEADING_CAPITAL.test(text) : join.lowercase === "verb" && LEADING_VERB.test(text);
-    return lower ? `${text.charAt(0).toLocaleLowerCase(locale)}${text.slice(1)}` : text;
-  };
+  const join = workSummaryRules(locale);
 
   /**
    * A work summary of several concepts as bb wrote it: what comes before
@@ -838,7 +883,7 @@ export function compilePatterns(
     for (const concept of concepts) {
       const found = translatePart(`${concept.charAt(0).toUpperCase()}${concept.slice(1)}`, translateLabel);
       if (found === null) return null;
-      text += join.separator + lowercase(found.text);
+      text += join.separator + join.lowercase(found.text);
       templates.push(found.template);
     }
     return { text, templates };

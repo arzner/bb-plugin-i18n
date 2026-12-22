@@ -30,6 +30,35 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   of its child, by the `tool-row` entry; a reason that reads so ("Running
   tests") stays the provider's.
 
+## 0.12.94 (bb 0.52.0)
+
+- The live check reads a work summary of several concepts (#263) as the
+  plugin writes it (#280): a closed step's header («Исследовано: 3 файла, 1
+  поиск; изменено: 2 файла; выполнено: 1 команда») and the rest of a
+  group's header after bb's verb («2 команды; исследовано: 1 файл») count
+  as translated and as a translation of their English, so the
+  clipped-label check measures them against the English. Before, such a
+  summary was missed, counted as English left where its translation holds
+  Latin letters (every German, Spanish and Portuguese one; Japanese web
+  research, «…1件の Web ページ…»), or read by another template by chance
+  ("Ran {name}"). `summarySources` in `tools/livecheck-screens.mjs` builds
+  the regexes that tell a translated summary from the language's templates
+  of counts, its rows and the entry of "Updating plan", with the matcher's
+  own split, shapes, separator and casing (`workSummaryRules`, now
+  exported by `src/patterns.ts` and read by the matcher too; what it
+  translates does not change). Whether a summary translates the English
+  it replaced, the plugin's own engine says: the new
+  `tools/livecheck-engine.mjs` inlines `src/patterns.ts` and `src/rows.ts`
+  in the checked page (transpiled by TypeScript), and `summaryMatcher`
+  takes only what they write for that English, as one node or as the rest
+  after a row's verb (an exact entry of that English wins, as in the
+  plugin), so another noun, a wrong plural form or a list's numbers
+  swapped are no translation of it, and no template's pair stands in for
+  the engine there. Coverage, as for every template, tells a translated
+  summary from English only: "Erkundet: 2 Datei; …" counts as
+  translated. `pageInputs` builds a language's page script inputs for
+  the live check and its tests alike.
+
 ## 0.12.93 (bb 0.52.0)
 
 - Templates in all nine languages for the labels of Settings, the Plugins
