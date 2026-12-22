@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin update failed | Не вдалося оновити плагін | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
 | Plugin update queued | Оновлення плагіна в черзі | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updated | Плагін оновлено | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | Оновлення плагінів | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -1008,5 +1007,6 @@
 | Stop and add to draft | Зупинити й додати в чернетку | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Stop and remove | Зупинити й видалити | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Stop annotating | Припинити анотування | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| Stop editing queued message | Завершити редагування повідомлення в черзі | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

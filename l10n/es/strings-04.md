@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin update queued | Actualización del plugin en cola | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updated | Plugin actualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | Actualizaciones de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
@@ -1010,5 +1009,6 @@
 | Stop and remove | Detener y quitar | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Stop annotating | Dejar de anotar | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
 | Stop editing queued message | Dejar de editar el mensaje en cola | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
+| Stop editing sent message | Dejar de editar el mensaje enviado | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

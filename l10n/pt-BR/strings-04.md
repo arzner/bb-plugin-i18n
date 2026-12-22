@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin uninstall failed | Falha ao desinstalar o plugin | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin uninstalled | Plugin desinstalado | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin update failed | Falha ao atualizar o plugin | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
 | Plugin update queued | Atualização do plugin na fila | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
@@ -1007,5 +1006,6 @@
 | Steer when ready | Guiar quando pronto | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | Guiar quando pronto (Enter) |  | `core.json` |
 | Stop | Parar | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Parar agentes ociosos por esse tempo para liberar memória. As conversas mantêm o histórico e retomam na sua próxima mensagem. Verificado a cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

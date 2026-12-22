@@ -3,6 +3,30 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.77 (bb 0.52.0)
+
+- bb's labels around a branch's or a machine's name are templates in all
+  nine languages, the name kept as written (#165): the branch's tooltip
+  under the composer and in the Info panel ("Copy branch name: <branch>",
+  "Detached HEAD: <sha>", "Empty branch: <branch>"), the branch picker's
+  hint ("Current: <branch>", "Checkout branch: <branch>", "Create a new
+  branch from <branch>"), the Info panel's Git status ("Even with
+  <branch>", "2 ahead of <branch>", "1 behind <branch>", "2 ahead, 1
+  behind <branch>"), the sidebar's machine alert ("<machine> is offline",
+  "<machine> cleanup failed"), Settings → Updates with one machine
+  ("<machine> is offline.") and the description of the dialog that
+  installs bb's CLI skills on one machine (with an exact entry for its
+  fallback "the selected machine").
+- The keys captured with a branch's name in them are gone: "Copy branch
+  name: master", "Current: master", "Current (main)" (bb renders that
+  label in pieces), "Even with main" and "Even with master" (ru, de,
+  zh-CN; "Even with main" in all nine). bb's "Host is offline" keeps its
+  exact entry.
+- Glossaries: ahead / behind / even with, a branch against its merge base.
+- `templates-excluded.json`: the branch picker's "Current ({})",
+  "Checkout: {}" and "New branch from: {}" move to a group of their own,
+  labels bb renders in pieces with an exact entry for the prefix.
+
 ## 0.12.76 (bb 0.52.0)
 
 - The developer plugins (Plugin API docs, Theme Preview, Plugin API

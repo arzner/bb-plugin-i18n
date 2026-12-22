@@ -202,7 +202,7 @@ Korean use.
 | push / pull | 푸시 / 풀 |
 | committed (changes) | 커밋됨 |
 | untracked | 추적 안 됨 |
-| ahead / behind (a branch against its merge base) | 앞섬 / 뒤처짐 |
+| ahead / behind / even with (a branch against its merge base; the Git status row of the thread details, "2 ahead of main") | 앞섬 / 뒤처짐 / 같음: "main보다 2개 앞섬", "main보다 1개 뒤처짐", "main 브랜치와 같음" (보다 never changes; 와/과 follows 브랜치, not the name: rule 4) |
 | unified / split (the diff view) | 통합 / 분할 |
 | whitespace | 공백 |
 

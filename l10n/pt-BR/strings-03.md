@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Invalid parent directory. | Diretório superior inválido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Diretório raiz inválido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | Origem inválida. Verifique a listagem no marketplace. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Invalid task link. Expected a task key like TSK-4. | Link de tarefa inválido. Esperada uma chave de tarefa como TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -1015,5 +1014,6 @@
 | Plugin source | Origem do plugin | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin que desenha o campo da caixa de mensagem: uma chave de plugin como bb--composer/composer, ou \_\_automatic\_\_ para a primeira caixa de mensagem de um plugin que você instalou e, depois, o plugin Composer incluído. Uma chave de plugin cujo plugin está desativado ou desinstalado se comporta como \_\_automatic\_\_. Sem nenhum plugin de caixa de mensagem ativado, nenhuma caixa de mensagem é mostrada. | index (text) | `src/bb-0.51-05.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Plugin que renderiza a lista de conversas da barra lateral, ou \_\_automatic\_\_ para o primeiro plugin de lista de conversas instalado que não seja o thread-list/thread-list incluído, usando este como alternativa. O antigo \_\_builtin\_\_ resolve para thread-list/thread-list. Uma chave de plugin cujo plugin está desativado ou desinstalado se comporta como \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
+| Plugin uninstall failed | Falha ao desinstalar o plugin | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Invalid root directory. | Неприпустима коренева тека. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | Неприпустиме джерело. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Invalid task link. Expected a task key like TSK-4. | Неприпустиме посилання на завдання. Очікувався ключ завдання на кшталт TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Invalid voice recording | Недійсний голосовий запис | thread-and-compose (text) | `src/bb-0.52-01.json` |
@@ -1015,5 +1014,6 @@
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Плагін, що відображає список тредів на бічній панелі, або \_\_automatic\_\_ для першого встановленого плагіна списку тредів, окрім вбудованого thread-list/thread-list, з поверненням до нього. Застаріле \_\_builtin\_\_ відповідає thread-list/thread-list. Ключ вимкненого або видаленого плагіна поводиться як \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
 | Plugin uninstall failed | Не вдалося видалити плагін | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin uninstalled | Плагін видалено | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin update failed | Не вдалося оновити плагін | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

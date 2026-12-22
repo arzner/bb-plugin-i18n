@@ -139,7 +139,6 @@
 | Copy absolute path | 复制绝对路径 | plugin monaco-editor (label) | `src/bb-0.51-09.json` |
 | Copy address | 复制地址 | plugin tailscale (label) | `src/bb-0.51-11.json` |
 | Copy branch name | 复制分支名 | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-09.json` |
-| Copy branch name: master | 复制分支名：master |  | `src/bb-0.51-01.json` |
 | Copy checkout value | 复制工作副本值 | plugin git (label) | `src/bb-0.51-09.json` |
 | Copy code | 复制代码 | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-05.json` |
 | Copy code login (headless) | 复制代码登录（无界面） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -364,12 +363,10 @@
 | Current ( | 当前（ | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | Current (detached) | 当前（分离） | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | Current (empty repo) | 当前（空仓库） | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Current (main) | 当前（main） |  | `src/bb-0.51-02.json` |
 | Current checkout | 当前工作副本 |  | `src/bb-0.51-02.json` |
 | Current server | 当前服务器 | plugin server-switcher (aria-label) | `src/bb-0.51-10.json` |
 | Current session | 当前会话 |  | `core.json` |
 | Current: | 当前： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Current: master | 当前：master |  | `src/bb-0.51-02.json` |
 | Custom | 自定义 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-12.json` |
 | Custom agents | 自定义智能体 | plugin provider-acp (label) | `src/bb-0.51-09.json` |
 | Custom date and time | 自定义日期和时间 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-12.json` |
@@ -771,8 +768,6 @@
 | Error details | 错误详情 | index (text) | `src/bb-0.51-06.json` |
 | Error event | 错误事件 |  | `src/bb-0.51-02.json` |
 | Estimated context | 估计上下文 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Even with main | 与 main 同步 |  | `src/bb-0.51-02.json` |
-| Even with master | 与 master 同步 |  | `src/bb-0.51-02.json` |
 | Every 10 min | 每 10 分钟 |  | `src/bb-0.51-02.json` |
 | Every 15 min | 每 15 分钟 |  | `src/bb-0.51-02.json` |
 | Every 5 min | 每 5 分钟 |  | `src/bb-0.51-02.json` |
@@ -1010,5 +1005,10 @@
 | Failed to update queued message | 无法更新排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to update queued message. | 无法更新排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to update thread. | 无法更新对话。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
+| Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
+| Failed turn | 失败的轮次 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
+| Failed workflow: | 工作流失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

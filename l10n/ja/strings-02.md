@@ -443,7 +443,6 @@
 | Error details | エラーの詳細 | index (text) | `src/bb-0.51-02.json` |
 | Error event | エラーイベント |  | `src/bb-0.52-04.json` |
 | Estimated context | 推定コンテキスト | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | main と同期済み |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | すべてのプロジェクトのすべてのエージェント。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | 完了したターン、失敗、ブロッカーのすべて | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 関連するすべてのスレッドがアーカイブ済み | plugin storage-retention (description) | `src/bb-0.51-07.json` |
@@ -1011,5 +1010,6 @@
 | Install Tailscale on this server's machine to reach bb over your tailnet | tailnet 経由で bb に接続するには、このサーバーのマシンに Tailscale をインストールしてください | plugin tailscale (message) | `src/bb-0.51-10.json` |
 | Install the bb app on your phone: | スマートフォンに bb アプリをインストール： | plugin connect (text) | `src/bb-0.52-03.json` |
 | Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb の外で使うために bb CLI をインストールします。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。bb 内のスレッドには最初から入っています。 | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | \~/.agents/skills と \~/.claude/skills にインストールし、bb 外のエージェントも bb CLI を使えるようにします。 | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

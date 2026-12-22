@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Invalid source. Check the marketplace listing. | Origen no válido. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Invalid task link. Expected a task key like TSK-4. | Enlace de tarea no válido. Se esperaba una clave de tarea como TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Invalid voice recording | Grabación de voz no válida | thread-and-compose (text) | `src/bb-0.52-01.json` |
 | Issue created | Incidencia creada | plugin github (text) | `src/bb-0.51-09.json` |
@@ -1015,5 +1014,6 @@
 | Plugin uninstall failed | No se pudo desinstalar el plugin | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin uninstalled | Plugin desinstalado | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin update failed | No se pudo actualizar el plugin | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
+| Plugin update queued | Actualización del plugin en cola | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

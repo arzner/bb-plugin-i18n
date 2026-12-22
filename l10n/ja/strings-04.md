@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Please try opening the link again. | リンクをもう一度開いてみてください。 | thread-detail (description) | `src/bb-0.51-04.json` |
 | Plugin | プラグイン | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-04.json` |
 | Plugin action failed | プラグインの操作に失敗しました | plugin-frontend (text) | `src/bb-0.51-04.json` |
 | Plugin API Tester | プラグイン API テスター | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
@@ -1006,5 +1005,6 @@
 | Speak to check your microphone. | 話してマイクを確認してください。 | MicrophonePreferences (text) | `src/bb-0.51-05.json` |
 | Specific hosts | 特定のホスト | plugin keep-awake (aria-label, text) | `src/bb-0.51-09.json` |
 | Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-05.json` |
+| Spend control | 支出の管理 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

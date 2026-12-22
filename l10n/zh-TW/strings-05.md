@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止閒置達到此時長的代理程式以釋放記憶體。對話會保留歷史，並在你傳送下一則訊息時繼續。每 5 分鐘檢查一次。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Stop all and move | 全部停止並遷移 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | Stop and add text | 停止並新增文字 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
 | Stop and add to draft | 停止並新增到草稿 | plugin-frontend (text) | `src/bb-0.51-06.json` |
@@ -217,6 +216,7 @@
 | The sign-in did not finish | 登入未完成 | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | 登入未完成。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | 登入已結束。請重新登入。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | 技能會安裝到所選機器上的 \~/.agents/skills 和 \~/.claude/skills 中，並取代已有的副本。 |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | 此 bb 主機上的技能——你的、提供者的，以及外掛附帶的。它們適用於你在 bb 中使用的每個代理程式。 | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | 來源中不包含 SKILL.md 內容。 | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | 標準的 bb 外觀 | index (description) | `src/bb-0.51-06.json` |

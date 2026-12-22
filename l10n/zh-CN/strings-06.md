@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Start a new thread | 开始新对话 |  | `src/bb-0.51-04.json` |
-| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 在办公桌前开始任务，然后随时随地查看进度。稍后可在设置中更改。 | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
-| Start a thread in the active project. | 在活动项目中开始一个对话。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Start again | 重新开始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
-| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 启动 Claude Code 时附带 Claude in Chrome 浏览器工具。需要在主机上安装 Chrome 扩展并登录 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Start fresh context in this thread | 在此对话中开始全新的上下文 |  | `src/bb-0.51-04.json` |
 | Start from an example | 从示例开始 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -309,6 +304,7 @@
 | The sign-in did not finish | 登录未完成 | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | 登录未完成。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | 登录已结束。请重新登录。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | 技能将安装到所选机器上的 \~/.agents/skills 和 \~/.claude/skills 中，并替换已有的副本。 |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | 此 bb 主机上的技能——你的、提供商的，以及插件附带的。它们适用于你在 bb 中使用的每个智能体。 | plugin skills (text) | `src/bb-0.51-14.json` |
 | The source does not include SKILL.md content. | 来源中不包含 SKILL.md 内容。 | plugin skills (message) | `src/bb-0.51-14.json` |
 | The standard bb look | 标准的 bb 外观 | index (description) | `src/bb-0.51-06.json` |
@@ -1007,5 +1003,9 @@
 | Working for you | 为你工作 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Working locally | 本地 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Working remotely | 远程 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Working tree | 工作目录 |  | `src/bb-0.51-05.json` |
+| Working with agents | 与智能体协作 |  | `src/bb-0.51-05.json` |
+| Working... | 正在工作… | thread-detail (text) | `src/bb-0.51-13.json` |
+| Works with | 兼容 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

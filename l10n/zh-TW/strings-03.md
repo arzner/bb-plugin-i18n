@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Invalid git branch name | Git 分支名稱無效 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 上層目錄無效。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | 根目錄無效。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | 來源無效。請檢查外掛市集中的項目。 | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -1015,5 +1014,6 @@
 | Plugin source | 外掛來源 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | 繪製輸入框的外掛：外掛鍵，例如 bb--composer/composer，或 \_\_automatic\_\_（優先使用你安裝的外掛中的第一個輸入框，其次是內建的 Composer 外掛）。如果外掛鍵對應的外掛已停用或已解除安裝，則依 \_\_automatic\_\_ 處理。如果未啟用任何輸入框外掛，則不顯示輸入框。 | index (text) | `src/bb-0.51-05.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | 渲染側邊欄對話清單的外掛，或 \_\_automatic\_\_（使用內建 thread-list/thread-list 以外第一個已安裝的對話清單外掛，否則退回到它）。舊值 \_\_builtin\_\_ 會解析為 thread-list/thread-list。如果外掛鍵對應的外掛已停用或已解除安裝，則依 \_\_automatic\_\_ 處理。 | index (text) | `src/bb-0.51-05.json` |
+| Plugin uninstall failed | 解除安裝外掛失敗 | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

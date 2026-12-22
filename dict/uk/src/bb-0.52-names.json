@@ -1,0 +1,6 @@
+[
+  {
+    "en": "The skills go in ~/.agents/skills and ~/.claude/skills on the selected machine, replacing any copy already there.",
+    "uk": "Навички з’являться в ~/.agents/skills і ~/.claude/skills на вибраній машині із заміною наявних копій."
+  }
+]

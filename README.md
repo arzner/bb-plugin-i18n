@@ -357,6 +357,18 @@ header bb writes for a column the file leaves unnamed ("Column 3", its
 word of bb's: the label a person gave it, its e-mail, or the provider's
 name, a product's name that every glossary keeps as written, so it is
 kept whichever of the three it is.
+bb's labels that hold a branch's or a machine's name in one text are
+[templates](#templates-with-numbers-and-names), the name as written
+(#165): the branch's tooltip under the composer and in the Info panel
+("Copy branch name: main", "Detached HEAD: <sha>", "Empty branch: main"),
+the branch picker's hint ("Current: main", "Checkout branch: main",
+"Create a new branch from main"), the Info panel's Git status ("Even with
+main", "2 ahead of main", "1 behind main", "2 ahead, 1 behind main"), the
+sidebar's machine alert ("Studio is offline", "Studio cleanup failed"),
+Settings → Updates with one machine ("Studio is offline.") and the dialog
+that installs bb's CLI skills on one machine. The branch picker's button
+shows "Current (", "Checkout:" or "New branch from:" in a span of its own
+before the name, an exact entry each.
 Where bb 0.51 shows a name without such a marker, the name is still
 translated when it equals a key (see [Known limitations](#known-limitations)).
 

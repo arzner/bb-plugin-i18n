@@ -168,7 +168,7 @@ Japanese VS Code. "PR" stays as it is.
 | Git status (the row label of the thread details) | Git 状態: Git ステータス is clipped to Git ステータ… in the thread-details label column (#116); sentences keep Git ステータス (Git ステータスを取得できません) |
 | staged / unstaged | ステージ済み / 未ステージ |
 | untracked | 未追跡 |
-| ahead / behind (a branch against its base) | 先行 / 遅れ |
+| ahead / behind / even with (a branch against its base; the Git status row of the thread details, "2 ahead of main") | 先行 / 遅れ / 同期済み: main より 2 コミット先行, main より 1 コミット遅れ, main と同期済み |
 | unified / split (diff layout) | 統合 / 分割 |
 | whitespace (in a diff) | 空白 |
 | remote | リモート |
