@@ -12,8 +12,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   hint ("Current: <branch>", "Checkout branch: <branch>", "Create a new
   branch from <branch>"), the Info panel's Git status ("Even with
   <branch>", "2 ahead of <branch>", "1 behind <branch>", "2 ahead, 1
-  behind <branch>"), the sidebar's machine alert ("<machine> is offline",
-  "<machine> cleanup failed"), Settings → Updates with one machine
+  behind <branch>") and the Commit changes dialog's ("2 ahead, 1 behind
+  relative to <branch>", "2 ahead", "1 behind" without a base), the
+  sidebar's machine alert ("<machine> is offline", "<machine> cleanup
+  failed", the name quoted like the sidebar's other hints), Settings → Updates with one machine
   ("<machine> is offline.") and the description of the dialog that
   installs bb's CLI skills on one machine (with an exact entry for its
   fallback "the selected machine").

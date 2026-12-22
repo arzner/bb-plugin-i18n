@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 267 |
+| templates | 271 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -198,9 +198,13 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Even with `{name}` | 與 `{name}` 一致 |
 | `{n}` ahead of `{name}` | 領先 `{name}` `{n}` 個提交 |
 | `{n}` behind `{name}` | 落後 `{name}` `{n}` 個提交 |
-| `{n}` ahead, `{n2}` behind `{name}` | 領先 `{name}` `{n}` 個提交，落後 `{n2}` 個提交 |
-| `{name}` is offline | `{name}` 已離線 |
-| `{name}` cleanup failed | `{name}` 清理失敗 |
+| `{n}` ahead, `{n2}` behind `{name}` | 領先 `{name}` `{n}` 個、落後 `{n2}` 個提交 |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | 領先 `{name}` `{n}` 個、落後 `{n2}` 個提交 |
+| `{n}` ahead | 領先 `{n}` 個提交 |
+| `{n}` behind | 落後 `{n}` 個提交 |
+| `{n}` ahead, `{n2}` behind | 領先 `{n}` 個、落後 `{n2}` 個提交 |
+| `{name}` is offline | 機器「`{name}`」已離線 |
+| `{name}` cleanup failed | 機器「`{name}`」清理失敗 |
 | `{name}` is offline. | `{name}` 已離線。 |
 | The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | 技能會安裝到 `{name}` 上的 \~/.agents/skills 和 \~/.claude/skills 中，並取代已有的副本。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台機器上都沒有需要更新的項目。 |

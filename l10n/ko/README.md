@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 267 |
+| templates | 271 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -199,6 +199,10 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` ahead of `{name}` | `{name}`보다 `{n}`개 앞섬 |
 | `{n}` behind `{name}` | `{name}`보다 `{n}`개 뒤처짐 |
 | `{n}` ahead, `{n2}` behind `{name}` | `{name}`보다 `{n}`개 앞섬, `{n2}`개 뒤처짐 |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | `{name}`보다 `{n}`개 앞섬, `{n2}`개 뒤처짐 |
+| `{n}` ahead | `{n}`개 앞섬 |
+| `{n}` behind | `{n}`개 뒤처짐 |
+| `{n}` ahead, `{n2}` behind | `{n}`개 앞섬, `{n2}`개 뒤처짐 |
 | `{name}` is offline | “`{name}`” 머신 오프라인 |
 | `{name}` cleanup failed | “`{name}`” 머신 정리 실패 |
 | `{name}` is offline. | “`{name}`” 머신이 오프라인입니다. |

@@ -363,12 +363,15 @@ bb's labels that hold a branch's or a machine's name in one text are
 ("Copy branch name: main", "Detached HEAD: <sha>", "Empty branch: main"),
 the branch picker's hint ("Current: main", "Checkout branch: main",
 "Create a new branch from main"), the Info panel's Git status ("Even with
-main", "2 ahead of main", "1 behind main", "2 ahead, 1 behind main"), the
+main", "2 ahead of main", "1 behind main", "2 ahead, 1 behind main") and
+the Commit changes dialog's ("2 ahead, 1 behind relative to main", "2
+ahead" without a base), the
 sidebar's machine alert ("Studio is offline", "Studio cleanup failed"),
 Settings → Updates with one machine ("Studio is offline.") and the dialog
 that installs bb's CLI skills on one machine. The branch picker's button
 shows "Current (", "Checkout:" or "New branch from:" in a span of its own
-before the name, an exact entry each.
+before the name, an exact entry each (the name there is still translated
+when it equals a key, see [Known limitations](#known-limitations)).
 Where bb 0.51 shows a name without such a marker, the name is still
 translated when it equals a key (see [Known limitations](#known-limitations)).
 
@@ -2612,12 +2615,17 @@ section.
   0.52 renders it with nothing that tells a machine apart (#185): a cloud
   machine (its provider's logo) under a thread's composer when no project
   is shown before it; the row there holds only optional chips in a
-  container without a marker. The machine of the dialog that installs bb's
-  CLI skills, when there is only one, is named in bb's sentence "The
-  skills go in … on <name>, replacing any copy already there.", which no
-  language translates yet (#165). A sentence of bb's that
-  holds a machine's name in one string ("Nothing to update on Server.",
-  "Server is offline.") keeps the name only through a template.
+  container without a marker. A sentence of bb's that
+  holds a machine's or a branch's name in one string ("Nothing to update
+  on Server.", "Server is offline.", "Even with main", #165) keeps the
+  name only through a template, and only while no other template reads
+  the label: the template with the longer words wins, so a name made of
+  bb's words around another template's slot is read by that one. A file
+  named "DB cleanup failed" shows its upload status as the machine alert
+  «Uploading DB: очистка не удалась» (not «Загрузка DB cleanup failed»), a
+  machine named "Open workspace in QA" its alert as «Открыть рабочую
+  область в QA is offline», as a file named "pi update available" did
+  with "{name} update available" before.
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs

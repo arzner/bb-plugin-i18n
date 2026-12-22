@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 265 |
+| templates | 269 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -199,8 +199,12 @@ examples of the numbers it is used for.
 | `{n}` ahead of `{name}` | `{n}` à frente de `{name}` |
 | `{n}` behind `{name}` | `{n}` atrás de `{name}` |
 | `{n}` ahead, `{n2}` behind `{name}` | `{n}` à frente e `{n2}` atrás de `{name}` |
-| `{name}` is offline | `{name}` está offline |
-| `{name}` cleanup failed | Falha na limpeza de `{name}` |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | `{n}` à frente e `{n2}` atrás de `{name}` |
+| `{n}` ahead | `{n}` à frente |
+| `{n}` behind | `{n}` atrás |
+| `{n}` ahead, `{n2}` behind | `{n}` à frente e `{n2}` atrás |
+| `{name}` is offline | A máquina “`{name}`” está offline |
+| `{name}` cleanup failed | Falha na limpeza da máquina “`{name}`” |
 | `{name}` is offline. | `{name}` está offline. |
 | The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | As habilidades vão para \~/.agents/skills e \~/.claude/skills em `{name}`, substituindo qualquer cópia já existente. |
 | Nothing to update on all `{n}` machines. | Nada a atualizar nas `{n}` máquinas. |

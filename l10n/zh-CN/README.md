@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 267 |
+| templates | 271 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -196,9 +196,13 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Even with `{name}` | 与 `{name}` 同步 |
 | `{n}` ahead of `{name}` | 领先 `{name}` `{n}` 个提交 |
 | `{n}` behind `{name}` | 落后 `{name}` `{n}` 个提交 |
-| `{n}` ahead, `{n2}` behind `{name}` | 领先 `{name}` `{n}` 个提交，落后 `{n2}` 个提交 |
-| `{name}` is offline | `{name}` 已离线 |
-| `{name}` cleanup failed | `{name}` 清理失败 |
+| `{n}` ahead, `{n2}` behind `{name}` | 领先 `{name}` `{n}` 个、落后 `{n2}` 个提交 |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | 领先 `{name}` `{n}` 个、落后 `{n2}` 个提交 |
+| `{n}` ahead | 领先 `{n}` 个提交 |
+| `{n}` behind | 落后 `{n}` 个提交 |
+| `{n}` ahead, `{n2}` behind | 领先 `{n}` 个、落后 `{n2}` 个提交 |
+| `{name}` is offline | 机器“`{name}`”已离线 |
+| `{name}` cleanup failed | 机器“`{name}`”清理失败 |
 | `{name}` is offline. | `{name}` 已离线。 |
 | The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | 技能将安装到 `{name}` 上的 \~/.agents/skills 和 \~/.claude/skills 中，并替换已有的副本。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台机器上都没有需要更新的内容。 |

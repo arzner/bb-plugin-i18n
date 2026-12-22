@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 262 |
+| templates | 266 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -190,11 +190,15 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Checkout branch: `{name}` | ブランチをチェックアウト：`{name}` |
 | Create a new branch from `{name}` | `{name}` から新しいブランチを作成 |
 | Even with `{name}` | `{name}` と同期済み |
-| `{n}` ahead of `{name}` | `{name}` より `{n}` コミット先行 |
-| `{n}` behind `{name}` | `{name}` より `{n}` コミット遅れ |
-| `{n}` ahead, `{n2}` behind `{name}` | `{name}` より `{n}` コミット先行、`{n2}` コミット遅れ |
-| `{name}` is offline | `{name}` はオフラインです |
-| `{name}` cleanup failed | `{name}` のクリーンアップに失敗しました |
+| `{n}` ahead of `{name}` | `{name}` より `{n}`件先行 |
+| `{n}` behind `{name}` | `{name}` より `{n}`件遅れ |
+| `{n}` ahead, `{n2}` behind `{name}` | `{name}` より `{n}`件先行、`{n2}`件遅れ |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | `{name}` より `{n}`件先行、`{n2}`件遅れ |
+| `{n}` ahead | `{n}`件先行 |
+| `{n}` behind | `{n}`件遅れ |
+| `{n}` ahead, `{n2}` behind | `{n}`件先行、`{n2}`件遅れ |
+| `{name}` is offline | マシン「`{name}`」はオフラインです |
+| `{name}` cleanup failed | マシン「`{name}`」のクリーンアップに失敗しました |
 | `{name}` is offline. | `{name}` はオフラインです。 |
 | The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | スキルは `{name}` の \~/.agents/skills と \~/.claude/skills に配置され、既存のコピーは置き換えられます。 |
 | Nothing to update on all `{n}` machines. | `{n}` 台すべてのマシンに更新がありません。 |

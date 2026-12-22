@@ -246,7 +246,7 @@ English (capitalized at the start of a label: "Rebase 並合併"), as does
 | branch | 分支 |
 | merge (noun and verb) | 合併 |
 | merge base | 合併基底 |
-| ahead / behind / even with (a branch against its merge base: the Git status row of the thread details, "2 ahead of main") | 領先 / 落後 / 一致: 領先 main 2 個提交, 落後 main 1 個提交, 與 main 一致 (the count takes 個提交) |
+| ahead / behind / even with (a branch against its merge base: the Git status row of the thread details, "2 ahead of main") | 領先 / 落後 / 一致: 領先 main 2 個提交, 落後 main 1 個提交, 領先 main 2 個、落後 1 個提交, 與 main 一致 (the count takes 個提交, once when there are two) |
 | diff | 差異 |
 | pull request | Pull Request (short: PR) |
 | fork | 分叉 |

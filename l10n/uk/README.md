@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 266 |
+| templates | 270 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -196,8 +196,12 @@ examples of the numbers it is used for.
 | `{n}` ahead of `{name}` | Попереду `{name}` на `{n}` |
 | `{n}` behind `{name}` | Позаду `{name}` на `{n}` |
 | `{n}` ahead, `{n2}` behind `{name}` | Попереду `{name}` на `{n}`, позаду на `{n2}` |
-| `{name}` is offline | `{name}` не в мережі |
-| `{name}` cleanup failed | `{name}`: не вдалося очистити |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | Попереду `{name}` на `{n}`, позаду на `{n2}` |
+| `{n}` ahead | Попереду на `{n}` |
+| `{n}` behind | Позаду на `{n}` |
+| `{n}` ahead, `{n2}` behind | Попереду на `{n}`, позаду на `{n2}` |
+| `{name}` is offline | Машина «`{name}`» не в мережі |
+| `{name}` cleanup failed | Машина «`{name}`»: не вдалося очистити |
 | `{name}` is offline. | `{name}` не в мережі. |
 | The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | Навички з’являться в \~/.agents/skills і \~/.claude/skills на `{name}` із заміною наявних копій. |
 | Nothing to update on all `{n}` machines. | На всіх машинах (`{n}`) нічого оновлювати. |

@@ -1663,6 +1663,11 @@ describe("labels around a branch's or a machine's name (#165)", () => {
     { english: `2 ahead of ${BRANCH}`, name: BRANCH, words: ["ahead"] },
     { english: `1 behind ${BRANCH}`, name: BRANCH, words: ["behind"] },
     { english: `2 ahead, 13 behind ${BRANCH}`, name: BRANCH, words: ["ahead", "behind"] },
+    // The Commit changes dialog's form of the same counts (git `No`).
+    { english: `2 ahead, 13 behind relative to ${BRANCH}`, name: BRANCH, words: ["ahead", "behind", "relative to"] },
+    { english: "2 ahead", name: "2", words: ["ahead"] },
+    { english: "13 behind", name: "13", words: ["behind"] },
+    { english: "2 ahead, 13 behind", name: "13", words: ["ahead", "behind"] },
     { english: `${MACHINE} is offline`, name: MACHINE, words: ["is offline"] },
     { english: `${MACHINE} cleanup failed`, name: MACHINE, words: ["cleanup failed"] },
     { english: `${MACHINE} is offline.`, name: MACHINE, words: ["is offline"] },
@@ -1674,7 +1679,9 @@ describe("labels around a branch's or a machine's name (#165)", () => {
       [`Copy branch name: ${BRANCH}`]: `Копировать имя ветки: ${BRANCH}`,
       [`Even with ${BRANCH}`]: `На уровне ${BRANCH}`,
       [`2 ahead, 13 behind ${BRANCH}`]: `Впереди ${BRANCH} на 2, позади на 13`,
-      [`${MACHINE} is offline`]: `${MACHINE} не в сети`,
+      [`${MACHINE} is offline`]: `Машина «${MACHINE}» не в сети`,
+      [`${MACHINE} is offline.`]: `${MACHINE} не в сети.`,
+      [`2 ahead, 13 behind relative to ${BRANCH}`]: `Впереди ${BRANCH} на 2, позади на 13`,
       ["Detached HEAD: 21332a9c0ffee"]: "Отсоединённый HEAD: 21332a9c0ffee",
     },
     de: {
@@ -1686,11 +1693,12 @@ describe("labels around a branch's or a machine's name (#165)", () => {
     "zh-CN": {
       [`Even with ${BRANCH}`]: `与 ${BRANCH} 同步`,
       [`2 ahead of ${BRANCH}`]: `领先 ${BRANCH} 2 个提交`,
-      [`${MACHINE} is offline`]: `${MACHINE} 已离线`,
+      [`${MACHINE} is offline`]: `机器“${MACHINE}”已离线`,
+      [`2 ahead, 13 behind ${BRANCH}`]: `领先 ${BRANCH} 2 个、落后 13 个提交`,
     },
     ja: {
       [`Current: ${BRANCH}`]: `現在：${BRANCH}`,
-      [`1 behind ${BRANCH}`]: `${BRANCH} より 1 コミット遅れ`,
+      [`1 behind ${BRANCH}`]: `${BRANCH} より 1件遅れ`,
     },
     ko: {
       [`Even with ${BRANCH}`]: `${BRANCH} 브랜치와 같음`,
@@ -1699,7 +1707,7 @@ describe("labels around a branch's or a machine's name (#165)", () => {
     "zh-TW": { [`Copy branch name: ${BRANCH}`]: `複製分支名稱：${BRANCH}` },
     uk: { [`1 behind ${BRANCH}`]: `Позаду ${BRANCH} на 1` },
     es: { [`Even with ${BRANCH}`]: `Al día con ${BRANCH}` },
-    "pt-BR": { [`${MACHINE} cleanup failed`]: `Falha na limpeza de ${MACHINE}` },
+    "pt-BR": { [`${MACHINE} cleanup failed`]: `Falha na limpeza da máquina “${MACHINE}”` },
   };
 
   it("covers every language", () => {
@@ -1755,11 +1763,20 @@ describe("labels around a branch's or a machine's name (#165)", () => {
         expect(translate(english), english).toBe(dictionary[english]);
       }
       expect(translate(SKILLS("the selected machine"))).not.toContain("the selected machine");
-      // The branch picker's label pieces bb renders apart (`jr`) keep their
-      // entries ("Checkout:" reads as bb's English in German).
-      for (const piece of ["Current (", "Current:", "New branch from:"]) {
-        expect(Object.hasOwn(dictionary, piece), piece).toBe(true);
+      // The branch picker's label pieces bb renders apart (`jr`, `q`): the
+      // prefix "Current" before a text node " (" (bb 0.52) or "Current ("
+      // as one, "Current:", "Checkout:" and "New branch from:" a span each.
+      for (const piece of ["Current", "Current (", "Current:", "Checkout:", "New branch from:"]) {
+        expect(translate(piece), piece).not.toBeNull();
       }
+    });
+
+    it(`${locale}: leaves an attachment's upload status to its own template for an ordinary file`, () => {
+      // "Uploading {name}" and the machine alert's templates never meet on
+      // a file's name that holds none of the alert's words (README "Known
+      // limitations" for one that does).
+      const upload = translate("Uploading offline-notes.pdf");
+      expect(upload).toBe(translate("Uploading report.pdf")!.replace("report.pdf", "offline-notes.pdf"));
     });
 
     it(`${locale}: reads no longer sentence of bb's about a machine with the plain templates`, () => {

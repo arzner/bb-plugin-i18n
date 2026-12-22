@@ -154,7 +154,7 @@
     ]
   },
   {
-    "why": "Rendered in pieces, never as one text (environment-project-checkout `q` through `jr`, #165): the branch picker's button and its \"Start from\" option show the prefix (\"Current (\", \"Checkout:\", \"New branch from:\") in a span of its own, which an exact entry translates, and the branch's name in another, kept as written. The same states as a whole sentence are the `title` hints \"Current: {name}\", \"Checkout branch: {name}\" and \"Create a new branch from {name}\", which are templates.",
+    "why": "Rendered in pieces, never as one text (environment-project-checkout `q` through `jr`, #165): the branch picker's button and its \"Start from\" option show the prefix (\"Current (\", \"Checkout:\", \"New branch from:\") in a span of its own, which an exact entry translates, and the branch's name in another (a name that equals a key is still translated there, README \"Known limitations\"). The same states as a whole sentence are the `title` hints \"Current: {name}\", \"Checkout branch: {name}\" and \"Create a new branch from {name}\", which are templates.",
     "shapes": [
       "Checkout: {}",
       "Current ({})",
@@ -1096,9 +1096,6 @@
       "{} account",
       "{} agents",
       "{} agents working",
-      "{} ahead",
-      "{} ahead, {} behind",
-      "{} ahead, {} behind relative to {}",
       "{} and {}",
       "{} and {} more",
       "{} annotation: {}",
@@ -1109,7 +1106,6 @@
       "{} authorization URL",
       "{} authorization code",
       "{} automation",
-      "{} behind",
       "{} cannot be a SharedArrayBuffer.",
       "{} cannot be a resizable ArrayBuffer.",
       "{} cannot be a resizable SharedArrayBuffer.",

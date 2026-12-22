@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 270 |
+| templates | 274 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -203,9 +203,13 @@ examples of the numbers it is used for.
 | Even with `{name}` | Al día con `{name}` |
 | `{n}` ahead of `{name}` | `{n}` por delante de `{name}` |
 | `{n}` behind `{name}` | `{n}` por detrás de `{name}` |
-| `{n}` ahead, `{n2}` behind `{name}` | `{n}` por delante y `{n2}` por detrás de `{name}` |
-| `{name}` is offline | `{name}` está sin conexión |
-| `{name}` cleanup failed | Error al limpiar `{name}` |
+| `{n}` ahead, `{n2}` behind `{name}` | `{n}` por delante, `{n2}` por detrás de `{name}` |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | `{n}` por delante, `{n2}` por detrás de `{name}` |
+| `{n}` ahead | `{n}` por delante |
+| `{n}` behind | `{n}` por detrás |
+| `{n}` ahead, `{n2}` behind | `{n}` por delante, `{n2}` por detrás |
+| `{name}` is offline | La máquina «`{name}`» está sin conexión |
+| `{name}` cleanup failed | Error al limpiar la máquina «`{name}`» |
 | `{name}` is offline. | `{name}` está sin conexión. |
 | The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | Las habilidades van a \~/.agents/skills y \~/.claude/skills en `{name}`, y sustituyen cualquier copia existente. |
 | Nothing to update on all `{n}` machines. | No hay nada que actualizar en las `{n}` máquinas. |
