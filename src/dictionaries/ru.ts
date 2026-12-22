@@ -6260,6 +6260,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "Выполняются фоновые агенты: {n}" },
   { en: "Running {n} background command|Running {n} background commands", text: "Выполняются фоновые команды: {n}" },
   { en: "Running {n} background activities", text: "Выполняются фоновые действия: {n}" },
+  { en: "Running {n} background script: {name}|Running {n} background scripts: {name}", text: "Выполняются фоновые скрипты ({n}): {name}" },
+  { en: "Running {n} background agent: {name}|Running {n} background agents: {name}", text: "Выполняются фоновые агенты ({n}): {name}" },
+  { en: "Running {n} background command: {name}|Running {n} background commands: {name}", text: "Выполняются фоновые команды ({n}): {name}" },
+  { en: "Running {n} background activities: {name}", text: "Выполняются фоновые действия ({n}): {name}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "Отправить в треды: {n} (Enter)" },
   { en: "Sign in to {name}", text: "Войти в {name}" },
   { en: "Sign in as {name}.", text: "Войди как {name}." },
@@ -6661,6 +6665,14 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Turn off {name}", text: "Выключить плагин «{name}»", place: "plugin" },
   { en: "Added {name}", text: "Маркетплейс «{name}» добавлен", place: "marketplace" },
   { en: "Remove {name}?", text: "Убрать маркетплейс «{name}»?", place: "marketplace" },
+  { en: "Close {name}", text: "Закрыть вкладку «{name}»", place: "panel-tab" },
+  { en: "Collapse {name}", text: "Свернуть «{name}»", place: "card" },
+  { en: "From {name}", text: "Отправитель: {name}", place: "queued-sender" },
+  { en: "{name} answer", text: "Ответ на вопрос «{name}»", place: "answer-field" },
+  { en: "Open in {name}", text: "Открыть в {name}", place: "menu-item" },
+  { en: "Open with {name}", text: "Открыть с помощью {name}", place: "menu-item" },
+  { en: "Switch to {name}", text: "Переключиться на {name}", place: "menu-item" },
+  { en: "{name} disconnected", text: "Машина «{name}» отключена", place: "host-notice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

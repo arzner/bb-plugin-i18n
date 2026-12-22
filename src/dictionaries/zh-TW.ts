@@ -4929,6 +4929,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "正在執行 {n} 個背景代理程式" },
   { en: "Running {n} background command|Running {n} background commands", text: "正在執行 {n} 個背景命令" },
   { en: "Running {n} background activities", text: "正在執行 {n} 項背景活動" },
+  { en: "Running {n} background script: {name}|Running {n} background scripts: {name}", text: "正在執行 {n} 個背景指令碼：{name}" },
+  { en: "Running {n} background agent: {name}|Running {n} background agents: {name}", text: "正在執行 {n} 個背景代理程式：{name}" },
+  { en: "Running {n} background command: {name}|Running {n} background commands: {name}", text: "正在執行 {n} 個背景命令：{name}" },
+  { en: "Running {n} background activities: {name}", text: "正在執行 {n} 項背景活動：{name}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "傳送到 {n} 個對話（Enter）" },
   { en: "Sign in to {name}", text: "登入 {name}" },
   { en: "Sign in as {name}.", text: "以 {name} 身分登入。" },
@@ -5323,6 +5327,14 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Turn off {name}", text: "關閉外掛「{name}」", place: "plugin" },
   { en: "Added {name}", text: "已新增外掛市集「{name}」", place: "marketplace" },
   { en: "Remove {name}?", text: "要移除外掛市集「{name}」嗎？", place: "marketplace" },
+  { en: "Close {name}", text: "關閉「{name}」分頁", place: "panel-tab" },
+  { en: "Collapse {name}", text: "收合「{name}」", place: "card" },
+  { en: "From {name}", text: "來自 {name}", place: "queued-sender" },
+  { en: "{name} answer", text: "問題「{name}」的回答", place: "answer-field" },
+  { en: "Open in {name}", text: "在 {name} 中開啟", place: "menu-item" },
+  { en: "Open with {name}", text: "用 {name} 開啟", place: "menu-item" },
+  { en: "Switch to {name}", text: "切換到 {name}", place: "menu-item" },
+  { en: "{name} disconnected", text: "{name} 已中斷連線", place: "host-notice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

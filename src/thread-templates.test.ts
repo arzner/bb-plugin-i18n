@@ -11,7 +11,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { DICTIONARIES, type DictionaryLocale } from "./dictionaries/index.js";
-import { dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
 
@@ -338,8 +338,8 @@ describe("labels of a thread's screen around a number or a name (#273)", () => {
     });
 
     it(`${locale}: leaves a person's or an agent's sentence alone where it reads like a label around a word (#353)`, () => {
-      // A queued message's preview and a background task's description are not protected yet:
-      // no template of this slice reads such a sentence.
+      // The labels around one free value next to one common word are name hints of their places
+      // (thread-places.test.ts), "Running {name}" waits for #358: no template reads such a sentence by shape.
       for (const english of [
         "Close the database connection",
         "Running tests",
@@ -380,12 +380,16 @@ describe("labels of a thread's screen around a number or a name (#273)", () => {
         labels.map((label, index) => `<div><button type="button" aria-pressed="${index === at}"><span>${label}</span></button></div>`).join("") +
         `</div><fieldset><textarea id="${id}" aria-label="${labels[at]} answer"></textarea></fieldset></section>`;
       document.body.innerHTML = field(["Settings", "Question 2"], 1, "second") + field(["Question 2"], 0, "first");
-      translator = new Translator({ dictionary: dictionaryFor(locale), templates, root: document.body, editorPlaceholders: [] });
+      const hints = nameHintsFor(locale)!;
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, nameHints: hints, root: document.body, editorPlaceholders: [] });
       translator.start();
       expect(document.getElementById("second")!.getAttribute("aria-label")).toBe(translate("Question 2 answer"));
-      // On the first question "Question 2" is the agent's short label: kept whole, the hint as bb wrote it
-      // until a language has "{name} answer" (#353).
-      expect(document.getElementById("first")!.getAttribute("aria-label")).toBe("Question 2 answer");
+      // On the first question "Question 2" is the agent's short label: kept whole by the answer
+      // field's name hint, "{name} answer" (#353).
+      const first = hints.translate("answer-field", "Question 2 answer", "Question 2");
+      expect(first).not.toBeNull();
+      expect(first).not.toBe(translate("Question 2 answer"));
+      expect(document.getElementById("first")!.getAttribute("aria-label")).toBe(first);
     });
 
     it(`${locale}: has an exact entry for each value bb puts in the slots it excludes`, () => {

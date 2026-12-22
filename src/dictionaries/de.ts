@@ -6153,6 +6153,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background agent|Running {n} background agents", text: "{n} Hintergrund-Agent läuft|{n} Hintergrund-Agents laufen" },
   { en: "Running {n} background command|Running {n} background commands", text: "{n} Hintergrundbefehl läuft|{n} Hintergrundbefehle laufen" },
   { en: "Running {n} background activities", text: "{n} Hintergrundaktivitäten laufen" },
+  { en: "Running {n} background script: {name}|Running {n} background scripts: {name}", text: "{n} Hintergrundskript läuft: {name}|{n} Hintergrundskripte laufen: {name}" },
+  { en: "Running {n} background agent: {name}|Running {n} background agents: {name}", text: "{n} Hintergrund-Agent läuft: {name}|{n} Hintergrund-Agents laufen: {name}" },
+  { en: "Running {n} background command: {name}|Running {n} background commands: {name}", text: "{n} Hintergrundbefehl läuft: {name}|{n} Hintergrundbefehle laufen: {name}" },
+  { en: "Running {n} background activities: {name}", text: "{n} Hintergrundaktivitäten laufen: {name}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "An {n} Thread senden (Enter)|An {n} Threads senden (Enter)" },
   { en: "Sign in to {name}", text: "Bei {name} anmelden" },
   { en: "Sign in as {name}.", text: "Melde dich als {name} an." },
@@ -6554,6 +6558,14 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Turn off {name}", text: "Plugin „{name}“ ausschalten", place: "plugin" },
   { en: "Added {name}", text: "Marktplatz „{name}“ hinzugefügt", place: "marketplace" },
   { en: "Remove {name}?", text: "Marktplatz „{name}“ entfernen?", place: "marketplace" },
+  { en: "Close {name}", text: "Tab „{name}“ schließen", place: "panel-tab" },
+  { en: "Collapse {name}", text: "„{name}“ einklappen", place: "card" },
+  { en: "From {name}", text: "Von {name}", place: "queued-sender" },
+  { en: "{name} answer", text: "Antwort auf Frage „{name}“", place: "answer-field" },
+  { en: "Open in {name}", text: "In {name} öffnen", place: "menu-item" },
+  { en: "Open with {name}", text: "Mit {name} öffnen", place: "menu-item" },
+  { en: "Switch to {name}", text: "Zu {name} wechseln", place: "menu-item" },
+  { en: "{name} disconnected", text: "{name} getrennt", place: "host-notice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

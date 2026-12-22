@@ -70,6 +70,10 @@
   { "en": "Running {n} background agent|Running {n} background agents", "de": "{n} Hintergrund-Agent läuft|{n} Hintergrund-Agents laufen" },
   { "en": "Running {n} background command|Running {n} background commands", "de": "{n} Hintergrundbefehl läuft|{n} Hintergrundbefehle laufen" },
   { "en": "Running {n} background activities", "de": "{n} Hintergrundaktivitäten laufen" },
+  { "en": "Running {n} background script: {name}|Running {n} background scripts: {name}", "de": "{n} Hintergrundskript läuft: {name}|{n} Hintergrundskripte laufen: {name}" },
+  { "en": "Running {n} background agent: {name}|Running {n} background agents: {name}", "de": "{n} Hintergrund-Agent läuft: {name}|{n} Hintergrund-Agents laufen: {name}" },
+  { "en": "Running {n} background command: {name}|Running {n} background commands: {name}", "de": "{n} Hintergrundbefehl läuft: {name}|{n} Hintergrundbefehle laufen: {name}" },
+  { "en": "Running {n} background activities: {name}", "de": "{n} Hintergrundaktivitäten laufen: {name}" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "de": "An {n} Thread senden (Enter)|An {n} Threads senden (Enter)" },
   { "en": "Sign in to {name}", "de": "Bei {name} anmelden" },
   { "en": "Sign in as {name}.", "de": "Melde dich als {name} an." },
@@ -481,5 +485,13 @@
   { "en": "{name} tab actions", "de": "Aktionen für Tab „{name}“" },
   { "en": "Thread details: {name}", "de": "Thread-Details: {name}" },
   { "en": "Thread: {name}", "de": "Thread: {name}" },
-  { "en": "{n}+ results", "de": "{n}+ Ergebnisse" }
+  { "en": "{n}+ results", "de": "{n}+ Ergebnisse" },
+  { "en": "Close {name}", "de": "Tab „{name}“ schließen", "place": "panel-tab" },
+  { "en": "Collapse {name}", "de": "„{name}“ einklappen", "place": "card" },
+  { "en": "From {name}", "de": "Von {name}", "place": "queued-sender" },
+  { "en": "{name} answer", "de": "Antwort auf Frage „{name}“", "place": "answer-field" },
+  { "en": "Open in {name}", "de": "In {name} öffnen", "place": "menu-item" },
+  { "en": "Open with {name}", "de": "Mit {name} öffnen", "place": "menu-item" },
+  { "en": "Switch to {name}", "de": "Zu {name} wechseln", "place": "menu-item" },
+  { "en": "{name} disconnected", "de": "{name} getrennt", "place": "host-notice" }
 ]

@@ -1058,3 +1058,6 @@ otherwise (#102).
 | queued message &lt;n&gt; | 已排入佇列的訊息 2：「刪除已排入佇列的訊息 2」 |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | 「將於今天 17:30 傳送」、「將於 Dec 5 …… 傳送」 |
 | Split left, right, top, bottom (drop zones, next to "Move left": 移到左側) | 向左分割、向右分割、向上分割、向下分割 |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | 關閉「README.md」分頁，收合「計畫」 |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 來自 Fix the login，問題「Database」的回答 |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac 已中斷連線 |

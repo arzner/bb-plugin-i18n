@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 386 |
-| hints with the name their place shows | 85 |
+| templates | 390 |
+| hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
 | sentences translated as one unit | 100 |
@@ -168,6 +168,10 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Running `{n}` background agent<br>Running `{n}` background agents | 正在執行 `{n}` 個背景代理程式 |
 | Running `{n}` background command<br>Running `{n}` background commands | 正在執行 `{n}` 個背景命令 |
 | Running `{n}` background activities | 正在執行 `{n}` 項背景活動 |
+| Running `{n}` background script: `{name}`<br>Running `{n}` background scripts: `{name}` | 正在執行 `{n}` 個背景指令碼：`{name}` |
+| Running `{n}` background agent: `{name}`<br>Running `{n}` background agents: `{name}` | 正在執行 `{n}` 個背景代理程式：`{name}` |
+| Running `{n}` background command: `{name}`<br>Running `{n}` background commands: `{name}` | 正在執行 `{n}` 個背景命令：`{name}` |
+| Running `{n}` background activities: `{name}` | 正在執行 `{n}` 項背景活動：`{name}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | 傳送到 `{n}` 個對話（Enter） |
 | Sign in to `{name}` | 登入 `{name}` |
 | Sign in as `{name}`. | 以 `{name}` 身分登入。 |
@@ -572,6 +576,14 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 關閉外掛「`{name}`」 |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 已新增外掛市集「`{name}`」 |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 要移除外掛市集「`{name}`」嗎？ |
+| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | 關閉「`{name}`」分頁 |
+| Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | 收合「`{name}`」 |
+| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 來自 `{name}` |
+| `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | 問題「`{name}`」的回答 |
+| Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 在 `{name}` 中開啟 |
+| Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 用 `{name}` 開啟 |
+| Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 切換到 `{name}` |
+| `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 已中斷連線 |
 
 ## The sidebar's usage panel
 

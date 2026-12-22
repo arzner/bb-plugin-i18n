@@ -71,6 +71,10 @@
   { "en": "Running {n} background agent|Running {n} background agents", "ru": "Выполняются фоновые агенты: {n}" },
   { "en": "Running {n} background command|Running {n} background commands", "ru": "Выполняются фоновые команды: {n}" },
   { "en": "Running {n} background activities", "ru": "Выполняются фоновые действия: {n}" },
+  { "en": "Running {n} background script: {name}|Running {n} background scripts: {name}", "ru": "Выполняются фоновые скрипты ({n}): {name}" },
+  { "en": "Running {n} background agent: {name}|Running {n} background agents: {name}", "ru": "Выполняются фоновые агенты ({n}): {name}" },
+  { "en": "Running {n} background command: {name}|Running {n} background commands: {name}", "ru": "Выполняются фоновые команды ({n}): {name}" },
+  { "en": "Running {n} background activities: {name}", "ru": "Выполняются фоновые действия ({n}): {name}" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "ru": "Отправить в треды: {n} (Enter)" },
   { "en": "Sign in to {name}", "ru": "Войти в {name}" },
   { "en": "Sign in as {name}.", "ru": "Войди как {name}." },
@@ -482,5 +486,13 @@
   { "en": "{name} tab actions", "ru": "Действия с вкладкой «{name}»" },
   { "en": "Thread details: {name}", "ru": "Сведения о треде: {name}" },
   { "en": "Thread: {name}", "ru": "Тред: {name}" },
-  { "en": "{n}+ results", "ru": "Результатов: {n}+" }
+  { "en": "{n}+ results", "ru": "Результатов: {n}+" },
+  { "en": "Close {name}", "ru": "Закрыть вкладку «{name}»", "place": "panel-tab" },
+  { "en": "Collapse {name}", "ru": "Свернуть «{name}»", "place": "card" },
+  { "en": "From {name}", "ru": "Отправитель: {name}", "place": "queued-sender" },
+  { "en": "{name} answer", "ru": "Ответ на вопрос «{name}»", "place": "answer-field" },
+  { "en": "Open in {name}", "ru": "Открыть в {name}", "place": "menu-item" },
+  { "en": "Open with {name}", "ru": "Открыть с помощью {name}", "place": "menu-item" },
+  { "en": "Switch to {name}", "ru": "Переключиться на {name}", "place": "menu-item" },
+  { "en": "{name} disconnected", "ru": "Машина «{name}» отключена", "place": "host-notice" }
 ]

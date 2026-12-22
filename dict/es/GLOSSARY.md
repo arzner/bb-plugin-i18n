@@ -982,3 +982,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | queued message &lt;n&gt; | «el mensaje en cola 2»: «Eliminar el mensaje en cola 2» |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Se enviará hoy a las 17:30», «… el Dec 5 a las …» |
 | Split left, right, top, bottom (drop zones, next to "Move left": «Mover a la izquierda») | «Dividir a la izquierda», «… a la derecha», «Dividir arriba», «Dividir abajo» |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | «Cerrar la pestaña «README.md»», «Contraer «Plan»» |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «De Fix the login», «Respuesta a la pregunta «Database»» |
+| &lt;machine&gt; disconnected (the timeline's notice, #353) | «studio-mac desconectado», as bb's own «Host desconectado» |

@@ -29,7 +29,11 @@ The developer plugins (Plugin API docs, Theme Preview, Plugin API Tester)
 stay English in every language, on purpose (#160): they are for plugin
 authors, and most of their text is API documentation around code. A label
 they share with bb or another plugin ("Color", "Submit") is translated there
-too.
+too, by its exact entry (also with bb's trailing punctuation after it,
+"Rename…"); no template, row or name hint reads a label of theirs (#350:
+"Running & reacting" is no "Running <tool>", "Close annotation" no tab's
+close button). bb names each plugin on the root of its pages and panels
+(`data-bb-plugin`).
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -159,7 +163,7 @@ Matches are exact and only outside protected subtrees:
 |---|---|
 | message bodies, yours and the agent's | `[data-markdown-preview]`, `[data-message-column]` |
 | diffs in the timeline | `[data-timeline-file-diff]` |
-| queued messages | `[data-queued-message-row]` |
+| queued messages | `[data-queued-message-row]`; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
 | code and command output | `pre`, `code`, `kbd`, `samp` |
 | what you type | `textarea`, `input`, `contenteditable` |
 | `@` mentions | `[data-prompt-mention]` |
@@ -168,6 +172,7 @@ Matches are exact and only outside protected subtrees:
 | names you gave: a thread's title, a section's, a project's, a branch's or a machine's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 | an agent's question and options, a provider's reason for an approval | the question card and the approval card of a waiting thread; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
+| a background task's description, a script's call and notice; the thread's outline, the to-do list, the plan's steps and prompt, an answered question's history, a child's question (bb 0.52, #353) | the background work's card, the cards above the composer and the thread's outline; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
 | the plan a provider names for an account ("Max", "Team") | its badge on Settings → Usage: `section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child` (`PROVIDER_PLAN_SELECTOR`), and beside the account in the sidebar's usage panel: `[data-provider-usage-header] ~ [role="tabpanel"] section[aria-label] > div:first-child > h3 + span` (`USAGE_PANEL_PLAN_SELECTOR`); and an account's plan in the Account Pooler ("Max", "Ultra", "Pro", #307), the first badge after the label (and the e-mail) in an account's row and the first badge of its details dialog: `span.rounded-sm` in the row's first line and in `[role="dialog"][data-bb-plugin="account-pool"] div.flex.items-center.gap-2` (`ACCOUNT_PLAN_SELECTOR`); bb's own "API key" and "OAuth" there, for an account without a plan, are labels |
 | a CSV file's cells in its preview (bb 0.52) | the text of a body cell (`tr[data-index] > td[title]`) and of a column's header (`th[scope="col"]` with a `title` that is not empty), bb's `span.block.max-w-full.truncate` there, a span no other place of bb's has (`CSV_CELL_SELECTOR`); the cell's `title` with it |
 
@@ -535,6 +540,12 @@ is one of the entries for that place with exactly that name in place of
 | `provider-notice`: the compose area's notice for the chosen provider when its CLI is missing or too old (root-compose `dl`, #294; its button only when bb has an install action for the provider: a `section` named by the notice's title, around a `[role="alert"]` with the title and the description in two `p`s and the action's button in a wrapper after them) | the title and the section's `aria-label` "{name} not installed", "{name} update required"; the button "Install {name}", "Update {name}" | the provider's display name as written: the title without bb's " not installed" or " update required", read only where the description's first text says the same name ("Install {name} before starting a thread.", "Update {name} before starting a thread.", ordinary templates), so the title of the notice that `to()` builds ("Pi CLI not installed", #244) and the same words anywhere else ("Task deploy is not installed") are not the place's. The button's "Installing…" is bb's exact entry |
 | `csv`: the table of a CSV file's preview (bb's FilePreview: the `table.table-fixed.border-separate.border-spacing-0.font-mono` in its `div.persistent-scrollbar`, an `aria-label` that ends in " CSV preview"; any other table, a plugin's too, is not the place) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
 | `machine-token`: the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (#320): the button in the row's control (`[data-settings-control]`) | "Rotate the token for {name}" | the title of the row (`MACHINE_TOKEN_NAME_SELECTOR`), the machine's name or else its id, kept as written there too |
+| `panel-tab`: the close button of a tab in a thread's panel (#353, bb 0.52 tab-pill, `[data-tab-pill] > button[data-tab-pill-close]`) | "Close {name}" | the tab's label in the button beside it, as the tab shows it: a file's name as written, bb's own tab ("Terminal") in the language's words. A file named "disconnected", "README (empty)" or "search" stays the tab's name; no exact entry ("Close search") or longer template reads the hint |
+| `card`: the button that folds a card's body (#353, plugin-frontend `m3`: the last button of a `section[role="region"]`, its `aria-controls` the region, the region named by its toggle) | "Collapse {name}" | the card's title in its toggle (a `span.truncate` of the toggle's own), as the toggle shows it; bb's own cards fold with their title lowercased or a count ("Collapse to-do list", "Collapse 3 workflows"), which is no such reading, and keep their entries |
+| `queued-sender`: the sender of a queued message, the `title` of `[data-queued-message-sender]` (#353) | "From {name}" | the thread that sent it as its mention shows it, as written; bb's own "Agent" (a span of its own, for an agent without a thread) in the language's words |
+| `answer-field`: the answer field of an agent's question (#353, the question card's `textarea`) | "{name} answer" | the question's short label, the agent's, as written; bb's own "Question 2" keeps "Question {n} answer" |
+| `host-notice`: the notice at the end of a thread's timeline while its machine is disconnected (#353, thread-detail `yG`: `div.px-2.mt-4.text-destructive`, a text) | "{name} disconnected" | the machine's name, read from the notice itself, also where the whole notice reads like an entry of bb's (a machine named "Terminal"); bb's own "Host disconnected" for a thread without a machine keeps its exact entry |
+| `menu-item`: the whole label of a menu's item (`[role="menuitem"]`, "Open in …", "Open with …") or of the command palette's action (`[role="option"][data-palette-action-kind]`, "Switch to …") (#353, a text) | "Open in {name}", "Open with {name}", "Switch to {name}" | the app's, the viewer's or the server's name, read from the item's English; a label an exact entry knows keeps it ("Open with built-in preview"), and so does one a template of bb's own label reads that starts with the same words ("Open in editor ({name})"). The same words anywhere else (a thread's title in a plugin's picker of threads, "Switch to the main branch" as an agent's description of a command) are no such label. While the palette highlights a search, bb splits the label into pieces and it stays English |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
@@ -591,7 +602,11 @@ language:
 | a question's row in the timeline | the question after "Waiting for answer", "Delivering answer", "Answered" or "Asked"; after "Answered" the answer ("— Red, Blue"); the row's `title`, which reads the row whole | the lead; "2 questions", which bb writes for several questions (a question that reads so after "Answered" without an answer, or after "Asked", reads as bb's) | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`src/agent-words.ts`) |
 | the timeline's other rows of an agent's work (#186) | the piece after bb's lead: the permission after "Permission granted for this session:" (and "…for this turn:", "Permission granted:", "Permission denied:", "Permission grant interrupted:"), the command after "Running" or "Ran", the tool after "Ran tool" or "Running tool:", a subagent's, a background command's or a workflow's task, a subagent's type after its task ("(Explore)") and the reason an interrupted permission gives ("(offline)"), the path after "Read", "Edited", "Failed to edit" (and "create", "delete", "rename") or "Interrupted while editing" (and "creating", "deleting", "renaming"), the queries after "Ran web search:", the address after "Fetched:", the plan's step after "Updated plan"; a file the agent changed, the one piece bb marks with the timeline's accent (`.text-timeline-accent`: "Permission denied: <file>", "Edited <file>", "Waiting for approval to edit <file>"), also one named like bb's "file changes"; the piece after a provider's label of a tool ("Read file", "Ran command"; `BB_TOOL_LABELS`, `BB_TOOL_DONE_LABELS`), also a search's ("Searched" "<title>" where bb reads no query); the third piece after "Waiting for approval" "to run" ("to use", "to edit"), "Waiting for permission" or "Delivering permission" "to use"; the row's `title`, also a search's that holds the query | the lead and the label (Russian and German read "Read" there as a file the agent has read, a [context entry](#context-dependent-translations) of its own, and "Waiting for approval" "to edit" as a [row](#sentences-split-into-pieces) around the path); what bb writes in that place itself: "file changes" after "Permission denied:" (without the accent), "web search" for a search without queries, "2/5 steps done", a provider's label of a tool in the background without a title, a duration ("3s", an empty timer in its first second), and bb's summary of several pieces of work, read whole with the count each verb starts with ("Ran" "2 commands", "Edited" "3 files, ran 1 tool"); a search's row ("Searched files" "for <query>", "matching …", "in …", "files"), which is a [row](#sentences-split-into-pieces) of its own | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`AGENT_PIECE_LEADS` in `src/agent-words.ts`), not by bb's emphasized style, which a summary's rows do not show |
 | a child thread's card in its parent | the prompt after the child's title: the question (also one that reads like bb's prompt, where the card's `legend` asks it), the reason, the command, the tool | bb's prompt for a card without one: "User answer requested" beside a question card, "Plan ready for review" beside a plan, "File changes pending approval" or "Permission request" beside detail lines, a running tool's label beside a tool call; a plugin's card keeps its title translated as before; with several children waiting, the counter "1 of 3" between "Previous question" and "Next question" and the screen readers' "Question 2 of 3" | `div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child`, told by the card next to it |
-| the answer field's hint ("<short label> answer") | the question's short label, once a language has a template `{name} answer`: the hint is translated by a template that keeps the label whole or not at all, even where "<label> answer" is a label of bb's ("Submit answer") | "Question {n}", the short label bb writes for the n-th question when the agent gave none | the `aria-label` of `section[data-testid="user-question-banner"] textarea` |
+| the answer field's hint ("<short label> answer") | the question's short label: the hint is translated by the answer field's name hint (`answer-field`, #353) around the label kept whole, even where "<label> answer" is a label of bb's ("Submit answer") | bb's own "Question 2" on the second question ("Question {n} answer") | the question card's `textarea` |
+| a queued message (bb 0.52, #353) | the message in its row, with its cell's `title` (a system notice's too, which the row shows English, #352); the queue's rows while its list loads | the hints of the row's buttons, the sender's "From <sender>" (a name hint, `queued-sender`), the queue's header | `[data-queued-message-row] div[title].overflow-hidden.text-foreground`; `section > header + div[aria-busy="true"] > div > span.truncate` (`QUEUED_MESSAGE_SELECTOR`) |
+| the background work's card (bb 0.52, #353) | a task's description in the card's single row, beside the toggle's count and in its list, with its `title`; a script's call after "Waiting for" and its last notice after "Said"; the description where the card's hints hold it ("Stop background command: <description>"), read whole | "Running background command:", the count, "Stop", "Said", "Waiting for", "Nothing printed yet", "Model: <id>" | `div.min-h-8.cursor-default > span.flex-1 > span.truncate[title]`, `#thread-background-commands-card-toggle span[title]`, `#thread-background-commands-card-body` (`BACKGROUND_TASK_SELECTOR`); the output is a `pre` |
+| the thread's outline, the to-do list, the plan, a question's history (bb 0.52, #353) | each message's preview in the outline and the title of the thread that sent one (read whole in its `title` "Thread: <title>"); a to-do item and a plan's step with its `title`, the plan's explanation; Plan mode's prompt with its `title`; an answered question as the agent asked it and the answer | "Agent messages", "Your messages", the to-do card's count, "No prompt text.", "No answer" | `[data-thread-toc] li span.line-clamp-2`, `#thread-todo-card-body li > span[title]`, `li[data-plan-step-status] > span[title]`, the `p` before `ul[data-testid="plan-steps-body"]`, the plan card's `p.whitespace-pre-wrap[title]`, `div.space-y-3.leading-snug` (`THREAD_WORDS_SELECTOR`) |
+| a child's question in the child threads card (bb 0.52, #353) | the prompt after the child's title in the card's toggle and in the child's row, text and `title` | bb's own prompts there ("User answer requested", "Plan ready for review", a running tool's label) | `span.items-baseline > span.whitespace-pre + span[title].flex-1` |
 
 The question, its options and its tabs are user content like
 [names you gave](#names-you-gave): never translated, a label of ours that bb
@@ -1727,6 +1742,19 @@ lists the places):
 - `"machine-token"`: the Rotate button of a machine's row in the Account
   Pooler's "Machine tokens" list, "Rotate the token for {name}" (#320);
   `{name}` is the machine's name (else its id) in the row's title.
+- `"panel-tab"`, `"card"`, `"queued-sender"`, `"answer-field"` (#353): a
+  panel tab's close button ("Close {name}", the tab's label as the tab
+  shows it), a card's fold button ("Collapse {name}", the card's title as
+  its toggle shows it), a queued message's sender ("From {name}") and the
+  answer field of an agent's question ("{name} answer", its short label).
+  A preview in the thread's outline that reads exactly like bb's own words
+  for a message without text ("Message", "Image attachment", "3
+  attachments") is taken for bb's and translated.
+- `"host-notice"` and `"menu-item"` (#353) are texts, the name read from
+  the text itself: the timeline's notice of a disconnected machine
+  ("{name} disconnected") and the whole label of a menu's item or a
+  palette's option ("Open in {name}", "Open with {name}", "Switch to
+  {name}"). The same words anywhere else are read by no entry.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
@@ -2730,22 +2758,23 @@ section.
   machine named "Open workspace in QA" its alert as «Открыть рабочую
   область в QA is offline», as a file named "pi update available" did
   with "{name} update available" before.
-  A few labels of a thread's screen around one free value next to one
-  common word stay English for now ("Close <tab>", "Running <tool>",
-  "From <sender>", "Open in <app>", "Switch to <server>", "<short label>
-  answer", #273): bb shows a person's and an agent's own words unprotected
-  in a few places (a queued message's `title`, the queue while it loads, a
-  background task's description and last notice), and a plain template
-  would translate a sentence there that starts the same way (#353); the
-  templates that are in, like main's ("Ran {name}"), still read such a
-  sentence where it has their shape ("The preview didn't load."). A queued message's send
+  The labels of a thread's screen around one free value next to one
+  common word ("Close <tab>", "Collapse <card>", "From <sender>", "<short
+  label> answer", "<machine> disconnected", "Open in <app>", "Switch to
+  <server>") are read in their places only (#353, name hints); a provider's
+  tool while it runs, "Running <tool>", stays English: an agent's words in a
+  timeline row of one piece read the same (see below, #358). bb still shows
+  a person's or an agent's words outside a protected area in a few places,
+  where the templates read them when they have their shape: a workflow's
+  name or description, Codex's goal, the question forms of the plugins
+  that ask the agent's questions, and a file's name in its tab's context
+  menu hint ("<tab> tab actions", #359). A queued message's send
   time on a later day keeps the date as the browser writes it
   («Отправится Dec 5 в 17:30»). A tab's label is no template's `{label}`
   in its hints, bb's own ("Terminal") included, since the panel's strip
-  does not tell a file named "Settings" from a tab of bb's; but the close
-  button's hint "Close <tab>" is read like any label, so a file named
-  like the end of another template ("README (empty)") gets that
-  template's words (#353). bb's status of a queued message (its
+  does not tell a file named "Settings" from a tab of bb's; the close
+  button's hint "Close <tab>" says the tab's label as the tab shows it
+  (#353). bb's status of a queued message (its
   time, a retry after bb restarted) is translated above the queue but
   stays English in the message's own row, whose text is protected (#352).
   A file's name (#204) is still translated when it equals a key where bb
@@ -2765,7 +2794,11 @@ section.
   what it shows is translated when it equals a key: a command shown by the
   description the agent gave it, a form's title, a provider's label of a
   tool that holds the tool's name ("Ran mcp__notes", read by the template
-  "Ran {name}"); and so is the piece after such a label. A
+  "Ran {name}"); and so is the piece after such a label. A template around
+  a name reads such a row too when the agent's words have its shape ("Open
+  README.md in editor" as a command's description, #358); so would
+  "Running {name}" the heading of a Codex agent's reasoning ("Running
+  tests"), which is why it is left out. A
   search's row reads bb's "for <query> in <folder>" as one sentence (see
   above), not as the agent's. A question that reads exactly like bb's "2 questions" is
   taken for bb's in an "Asked" row and in an "Answered" row without an

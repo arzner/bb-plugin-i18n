@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 384 |
-| hints with the name their place shows | 85 |
+| templates | 388 |
+| hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
@@ -164,6 +164,10 @@ examples of the numbers it is used for.
 | Running `{n}` background agent<br>Running `{n}` background agents | **1:** `{n}` Hintergrund-Agent läuft<br>**0, 2, 3:** `{n}` Hintergrund-Agents laufen |
 | Running `{n}` background command<br>Running `{n}` background commands | **1:** `{n}` Hintergrundbefehl läuft<br>**0, 2, 3:** `{n}` Hintergrundbefehle laufen |
 | Running `{n}` background activities | `{n}` Hintergrundaktivitäten laufen |
+| Running `{n}` background script: `{name}`<br>Running `{n}` background scripts: `{name}` | **1:** `{n}` Hintergrundskript läuft: `{name}`<br>**0, 2, 3:** `{n}` Hintergrundskripte laufen: `{name}` |
+| Running `{n}` background agent: `{name}`<br>Running `{n}` background agents: `{name}` | **1:** `{n}` Hintergrund-Agent läuft: `{name}`<br>**0, 2, 3:** `{n}` Hintergrund-Agents laufen: `{name}` |
+| Running `{n}` background command: `{name}`<br>Running `{n}` background commands: `{name}` | **1:** `{n}` Hintergrundbefehl läuft: `{name}`<br>**0, 2, 3:** `{n}` Hintergrundbefehle laufen: `{name}` |
+| Running `{n}` background activities: `{name}` | `{n}` Hintergrundaktivitäten laufen: `{name}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | **1:** An `{n}` Thread senden (Enter)<br>**0, 2, 3:** An `{n}` Threads senden (Enter) |
 | Sign in to `{name}` | Bei `{name}` anmelden |
 | Sign in as `{name}`. | Melde dich als `{name}` an. |
@@ -575,6 +579,14 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Plugin „`{name}`“ ausschalten |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Marktplatz „`{name}`“ hinzugefügt |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Marktplatz „`{name}`“ entfernen? |
+| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | Tab „`{name}`“ schließen |
+| Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | „`{name}`“ einklappen |
+| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | Von `{name}` |
+| `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Antwort auf Frage „`{name}`“ |
+| Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | In `{name}` öffnen |
+| Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Mit `{name}` öffnen |
+| Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Zu `{name}` wechseln |
+| `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` getrennt |
 
 ## The sidebar's usage panel
 

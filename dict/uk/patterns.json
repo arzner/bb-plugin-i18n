@@ -71,6 +71,10 @@
   { "en": "Running {n} background agent|Running {n} background agents", "uk": "Виконуються фонові агенти: {n}" },
   { "en": "Running {n} background command|Running {n} background commands", "uk": "Виконуються фонові команди: {n}" },
   { "en": "Running {n} background activities", "uk": "Виконуються фонові дії: {n}" },
+  { "en": "Running {n} background script: {name}|Running {n} background scripts: {name}", "uk": "Виконуються фонові скрипти ({n}): {name}" },
+  { "en": "Running {n} background agent: {name}|Running {n} background agents: {name}", "uk": "Виконуються фонові агенти ({n}): {name}" },
+  { "en": "Running {n} background command: {name}|Running {n} background commands: {name}", "uk": "Виконуються фонові команди ({n}): {name}" },
+  { "en": "Running {n} background activities: {name}", "uk": "Виконуються фонові дії ({n}): {name}" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "uk": "Надіслати в треди: {n} (Enter)" },
   { "en": "Sign in to {name}", "uk": "Увійти в {name}" },
   { "en": "Sign in as {name}.", "uk": "Увійди як {name}." },
@@ -482,5 +486,13 @@
   { "en": "{name} tab actions", "uk": "Дії з вкладкою «{name}»" },
   { "en": "Thread details: {name}", "uk": "Подробиці треду: {name}" },
   { "en": "Thread: {name}", "uk": "Тред: {name}" },
-  { "en": "{n}+ results", "uk": "Результатів: {n}+" }
+  { "en": "{n}+ results", "uk": "Результатів: {n}+" },
+  { "en": "Close {name}", "uk": "Закрити вкладку «{name}»", "place": "panel-tab" },
+  { "en": "Collapse {name}", "uk": "Згорнути «{name}»", "place": "card" },
+  { "en": "From {name}", "uk": "Відправник: {name}", "place": "queued-sender" },
+  { "en": "{name} answer", "uk": "Відповідь на запитання «{name}»", "place": "answer-field" },
+  { "en": "Open in {name}", "uk": "Відкрити в {name}", "place": "menu-item" },
+  { "en": "Open with {name}", "uk": "Відкрити за допомогою {name}", "place": "menu-item" },
+  { "en": "Switch to {name}", "uk": "Перемкнутися на {name}", "place": "menu-item" },
+  { "en": "{name} disconnected", "uk": "Машину «{name}» від’єднано", "place": "host-notice" }
 ]

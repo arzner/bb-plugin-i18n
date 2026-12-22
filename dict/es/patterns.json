@@ -79,6 +79,10 @@
   { "en": "Running {n} background agent|Running {n} background agents", "es": "{n} agente en segundo plano en curso|{n} agentes en segundo plano en curso" },
   { "en": "Running {n} background command|Running {n} background commands", "es": "{n} comando en segundo plano en curso|{n} comandos en segundo plano en curso" },
   { "en": "Running {n} background activities", "es": "{n} actividades en segundo plano en curso" },
+  { "en": "Running {n} background script: {name}|Running {n} background scripts: {name}", "es": "{n} script en segundo plano en curso: {name}|{n} scripts en segundo plano en curso: {name}" },
+  { "en": "Running {n} background agent: {name}|Running {n} background agents: {name}", "es": "{n} agente en segundo plano en curso: {name}|{n} agentes en segundo plano en curso: {name}" },
+  { "en": "Running {n} background command: {name}|Running {n} background commands: {name}", "es": "{n} comando en segundo plano en curso: {name}|{n} comandos en segundo plano en curso: {name}" },
+  { "en": "Running {n} background activities: {name}", "es": "{n} actividades en segundo plano en curso: {name}" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "es": "Enviar a {n} hilo (Intro)|Enviar a {n} hilos (Intro)" },
   { "en": "Sign in to {name}", "es": "Iniciar sesión en {name}" },
   { "en": "Sign in as {name}.", "es": "Inicia sesión como {name}." },
@@ -486,5 +490,13 @@
   { "en": "{name} tab actions", "es": "Acciones de la pestaña «{name}»" },
   { "en": "Thread details: {name}", "es": "Detalles del hilo: {name}" },
   { "en": "Thread: {name}", "es": "Hilo: {name}" },
-  { "en": "{n}+ results", "es": "{n}+ resultados" }
+  { "en": "{n}+ results", "es": "{n}+ resultados" },
+  { "en": "Close {name}", "es": "Cerrar la pestaña «{name}»", "place": "panel-tab" },
+  { "en": "Collapse {name}", "es": "Contraer «{name}»", "place": "card" },
+  { "en": "From {name}", "es": "De {name}", "place": "queued-sender" },
+  { "en": "{name} answer", "es": "Respuesta a la pregunta «{name}»", "place": "answer-field" },
+  { "en": "Open in {name}", "es": "Abrir en {name}", "place": "menu-item" },
+  { "en": "Open with {name}", "es": "Abrir con {name}", "place": "menu-item" },
+  { "en": "Switch to {name}", "es": "Cambiar a {name}", "place": "menu-item" },
+  { "en": "{name} disconnected", "es": "{name} desconectado", "place": "host-notice" }
 ]
