@@ -193,7 +193,14 @@ const { port } = target;
 const external = Boolean(target.base);
 let { base } = target;
 
-const { PROTECTED_SELECTOR, TRAILING_PUNCTUATION, TRANSLATE_NO, TRANSLATE_YES, USER_CONTENT_SELECTOR } = await import(
+const {
+  ATTRIBUTE_PROTECTED_SELECTOR,
+  PROTECTED_SELECTOR,
+  TRAILING_PUNCTUATION,
+  TRANSLATE_NO,
+  TRANSLATE_YES,
+  USER_CONTENT_SELECTOR,
+} = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
 
@@ -900,13 +907,16 @@ async function settle(page) {
  * whose words sit in child elements are not yet (issue #72).
  *
  * The placeholders the plugin translated are measured too, where a field
- * shows one (`placeholders`, #336): the same rules, the English measured
- * beside the translation (`clippedPlaceholder` of
- * tools/livecheck-screens.mjs). They are reported apart from the clipped
- * labels and the CI gate does not count them yet.
+ * shows one (`placeholders`, #336), by the same rule: a cut one counts when
+ * bb's English placeholder fits the field with bb's English back on the
+ * whole page (every translated text node, for one synchronous layout; the
+ * buttons beside a field take its room), measured with the placeholder's
+ * font (`clippedPlaceholder` of tools/livecheck-screens.mjs). Only a page
+ * with a cut one is swapped. They are reported apart from the clipped
+ * labels, and the CI gate does not count them yet.
  */
 function scan(page, unclipped = null, scope = null) {
-  return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped, scope, fields]) => {
+  return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped, scope, fields, hintProtected]) => {
     // What the check does not score: the plugin's protected subtrees, the
     // names a person gave (a thread's title: the check's own threads are
     // titled in English), and where the nearest valid `translate` attribute
@@ -1006,23 +1016,63 @@ function scan(page, unclipped = null, scope = null) {
       if (englishFits(element, style)) clipped.push({ text: own, width, needed });
     }
     // The placeholders the plugin translated, of the fields that show them
-    // (empty and rendered), cut where the English was not (#336).
+    // (empty and rendered), cut where the English was not (#336). A cut one
+    // is measured again with bb's English back on the whole page for one
+    // synchronous layout (every translated text, and the placeholders
+    // measured): translated buttons beside a field take the room its
+    // English placeholder had. Then the translations are restored.
     const placeholders = [];
     const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+    const cut = [];
     for (const root of roots) {
       for (const field of [...(root.matches(fields) ? [root] : []), ...root.querySelectorAll(fields)]) {
         if (!field.matches(":placeholder-shown") || !shown(field) || field.clientWidth < 4) continue;
         if (!field.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
-        if (unscored(field) || (unclipped && field.closest(unclipped))) continue;
+        // A hint is protected as the plugin protects hints: an input's own
+        // text is protected, its placeholder is not.
+        if (field.closest(hintProtected) || field.closest(userContentSelector) || translationOff(field)) continue;
+        if (unclipped && field.closest(unclipped)) continue;
         const written = field.getAttribute("placeholder");
         const record = window.__i18nPlaceholderOriginals.get(field);
         if (!record || record.written !== written) continue;
-        const cut = window.__i18nClippedPlaceholder(field, record.original);
-        if (cut) placeholders.push({ text: squeeze(written), english: squeeze(record.original), ...cut });
+        const measured = window.__i18nClippedPlaceholder(field);
+        if (measured) cut.push({ field, written, english: record.original, measured });
       }
     }
+    if (cut.length) {
+      const swaps = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        const original = originalOf(textNode);
+        if (original !== undefined) swaps.push([textNode, textNode.data, original]);
+      }
+      let boxes;
+      try {
+        for (const [node, , original] of swaps) node.data = original;
+        for (const { field, english } of cut) field.setAttribute("placeholder", english);
+        boxes = cut.map(({ field }) => ({ clientWidth: field.clientWidth, clientHeight: field.clientHeight }));
+      } finally {
+        for (const [node, saved] of swaps) if (node.data !== saved) node.data = saved;
+        for (const { field, written } of cut) if (field.getAttribute("placeholder") !== written) field.setAttribute("placeholder", written);
+      }
+      cut.forEach(({ field, written, english, measured }, index) => {
+        if (window.__i18nClippedPlaceholder(field, english, boxes[index])) {
+          placeholders.push({ text: squeeze(written), english: squeeze(english), ...measured });
+        }
+      });
+    }
     return { left, translated, clipped, placeholders };
-  }, [PROTECTED_SELECTOR, USER_CONTENT_SELECTOR, TRANSLATE_NO.source, TRANSLATE_YES.source, unclipped, scope, PLACEHOLDER_FIELDS]);
+  }, [
+    PROTECTED_SELECTOR,
+    USER_CONTENT_SELECTOR,
+    TRANSLATE_NO.source,
+    TRANSLATE_YES.source,
+    unclipped,
+    scope,
+    PLACEHOLDER_FIELDS,
+    ATTRIBUTE_PROTECTED_SELECTOR,
+  ]);
 }
 
 /** For the log line of a screen: its clipped placeholders, when there are any. */

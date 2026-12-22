@@ -266,6 +266,7 @@
 | Anyone on this network can use bb; only add it on a network you trust. | Cualquiera en esta red puede usar bb; añádela solo en una red de confianza. |  | `src/bb-0.51-01.json` |
 | Apex origin, e.g. https://getbb.app | Origen principal, p. ej., https://getbb.app | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | API key | Clave de API | plugin account-pool, plugin bb-harness, plugin plugin-api-docs (text, placeholder) | `src/bb-0.52-04.json` |
+| API key | Clave<br>*only next to "Save"* | bb harness: the placeholder of a model provider's API key form, one row with Save and Cancel that does not wrap; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (Account Pooler's account kind, the plugin API docs) keeps the general entry | `context.json` |
 | App links | Enlaces a apps | SettingsView, thread-detail (label, title) | `src/bb-0.51-01.json` |
 | App surface | Superficie de la app |  | `src/bb-0.52-05.json` |
 | Appearance | Apariencia | index, plugin theme-preview (text, label) | `src/bb-0.51-01.json` |

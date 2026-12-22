@@ -148,5 +148,11 @@
     "pt-BR": "Ativa",
     "markup": "account-active",
     "note": "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («conta», as «usada» in its row); bb's general \"Active\" («Ativo») names several things in bb's lists and filters (threads, automations, tasks)"
+  },
+  {
+    "en": "API key",
+    "pt-BR": "Chave",
+    "siblingText": "Save",
+    "note": "bb harness: the placeholder of a model provider's API key form, one row with Save and Cancel that does not wrap; the general entry does not fit the field on a 390 px phone (#336). Elsewhere \"API key\" (Account Pooler's account kind, the plugin API docs) keeps the general entry"
   }
 ]

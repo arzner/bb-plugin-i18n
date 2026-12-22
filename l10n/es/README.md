@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 28 |
+| context-dependent translations | 29 |
 | sentences translated as one unit | 110 |
 | window titles | 39 |
 
@@ -544,6 +544,7 @@ else the string's own row applies.
 | Refresh usage | next to "Disable" | Actualizar | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) |
 | Refresh usage | next to "Enable" | Actualizar | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) |
 | Sign in again | next to "Refresh usage" | Entrar | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161); «Entrar», the glossary's short sign-in |
+| API key | next to "Save" | Clave | bb harness: the placeholder of a model provider's API key form, one row with Save and Cancel that does not wrap; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (Account Pooler's account kind, the plugin API docs) keeps the general entry |
 
 ## Sentences translated as one unit
 

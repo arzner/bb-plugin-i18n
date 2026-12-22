@@ -510,13 +510,16 @@ export function recordOriginals(isTranslation, attribute = null) {
 export const PLACEHOLDER_FIELDS = "input[placeholder], textarea[placeholder]";
 
 /**
- * In the page: whether the placeholder an input or a textarea shows is cut
- * where bb's English (`english`) would not have been. Null when it fits, or
- * when the English is cut as well (bb's own layout). Otherwise what was
- * measured, rounded: for an input the width of its content box and the
- * width the placeholder needs on one line (`width`, `needed`, in px); for a
- * textarea the lines its content box holds and the lines the placeholder
- * wraps into (`rows`, `lines`).
+ * In the page: whether the placeholder an input or a textarea shows is cut.
+ * Null when it fits. With `english`, bb's English placeholder, also null
+ * when that is cut as well (bb's own layout): measured in `box`, the
+ * field's `{ clientWidth, clientHeight }` with bb's English back on the
+ * page (tools/livecheck.mjs `scan`: translated buttons beside a field take
+ * its room), else in the field's own box. Otherwise what was measured of
+ * the translation, rounded: for an input the width of its content box and
+ * the width the placeholder needs on one line (`width`, `needed`, in px);
+ * for a textarea the lines its content box holds and the lines the
+ * placeholder wraps into (`rows`, `lines`).
  *
  * Measured with the placeholder's font (`::placeholder`, else the field's)
  * on a canvas, so nothing in the page changes: the plugin never sees it.
@@ -527,7 +530,7 @@ export const PLACEHOLDER_FIELDS = "input[placeholder], textarea[placeholder]";
  * text without spaces, such as Chinese). Uses nothing outside its
  * arguments.
  */
-export function clippedPlaceholder(element, english, measure = null) {
+export function clippedPlaceholder(element, english = null, box = null, measure = null) {
   const view = element.ownerDocument.defaultView;
   const own = view.getComputedStyle(element);
   const pseudo = view.getComputedStyle(element, "::placeholder");
@@ -548,15 +551,20 @@ export function clippedPlaceholder(element, english, measure = null) {
   const shown = (text) =>
     transform === "uppercase" ? text.toUpperCase() : transform === "lowercase" ? text.toLowerCase() : text;
   const text = shown(element.getAttribute("placeholder") ?? "");
-  const room = element.clientWidth - px(own.paddingLeft) - px(own.paddingRight);
-  const fits = (value) => width(value, style) <= room + 1;
+  const { clientWidth, clientHeight } = element;
+  const roomOf = (field) => field.clientWidth - px(own.paddingLeft) - px(own.paddingRight);
+  const fitsIn = (room) => (value) => width(value, style) <= room + 1;
+  const room = roomOf({ clientWidth });
+  const fits = fitsIn(room);
+  const englishFits = fitsIn(roomOf(box ?? { clientWidth }));
   if (element.localName !== "textarea") {
-    if (fits(text) || !fits(shown(english))) return null;
+    if (fits(text) || (english !== null && !englishFits(shown(english)))) return null;
     return { width: Math.round(room), needed: Math.ceil(width(text, style)) };
   }
   const lineHeight = px(own.lineHeight) || 1.2 * px(style.fontSize);
-  const rows = Math.max(1, Math.floor((element.clientHeight - px(own.paddingTop) - px(own.paddingBottom) + 1) / lineHeight));
-  const linesOf = (value) => {
+  const rowsOf = (field) =>
+    Math.max(1, Math.floor((field.clientHeight - px(own.paddingTop) - px(own.paddingBottom) + 1) / lineHeight));
+  const linesIn = (fits) => (value) => {
     let lines = 0;
     for (const paragraph of value.split("\n")) {
       lines += 1;
@@ -584,8 +592,10 @@ export function clippedPlaceholder(element, english, measure = null) {
     }
     return lines;
   };
-  const lines = linesOf(text);
-  if (lines <= rows || linesOf(shown(english)) > rows) return null;
+  const rows = rowsOf({ clientHeight });
+  const lines = linesIn(fits)(text);
+  if (lines <= rows) return null;
+  if (english !== null && linesIn(englishFits)(shown(english)) > rowsOf(box ?? { clientHeight })) return null;
   return { rows, lines };
 }
 

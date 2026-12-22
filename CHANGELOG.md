@@ -3,6 +3,27 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.81 (bb 0.52.0)
+
+- Live check: the translated placeholders of empty inputs and textareas are
+  measured for clipping (#336). A placeholder the plugin translated counts
+  as clipped when it does not fit the field's content box, measured with
+  the placeholder's font on a canvas (an input's width, a textarea's lines
+  as it wraps them), and bb's English placeholder fits the field with bb's
+  English back on the whole page for one synchronous layout (translated
+  buttons beside a field take its room; only a page with a cut placeholder
+  is swapped). They are reported apart from the clipped labels: report.json
+  has `clippedPlaceholders` per layout, report.md a column and a list of
+  their own, and the CI gate notes the rows with some without failing.
+  `node tools/livecheck-gate.mjs --fail-on-placeholders` makes them fail
+  like clipped labels; CI does not pass it yet.
+- bb harness's API key form: its placeholder is «Clave» in Spanish and
+  «Chave» in Brazilian Portuguese (context entries next to "Save"), which
+  fit the field on a 390 px phone; «Clave de API» and «Chave de API» stay
+  everywhere else. In Russian, Ukrainian and German no wording fits the
+  room the translated Save and Cancel leave there (34, 24 and 19 px), so
+  they keep the general entry; zh-TW already shows «API 金鑰», which fits.
+
 ## 0.12.80 (bb 0.52.0)
 
 - Live check: throwaway bb directories no longer pile up in the temp

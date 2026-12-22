@@ -534,20 +534,35 @@ describe("clippedPlaceholder (#336)", () => {
 
   it("passes a placeholder that fits its content box, give or take a pixel", () => {
     // 8 characters, 64px, in a content box of 64px; 65px is rounding.
-    expect(clippedPlaceholder(input("Ключ API", 88), "API key", measure)).toBeNull();
-    expect(clippedPlaceholder(input("Ключ API", 87), "API key", measure)).toBeNull();
+    expect(clippedPlaceholder(input("Ключ API", 88), "API key", null, measure)).toBeNull();
+    expect(clippedPlaceholder(input("Ключ API", 87), "API key", null, measure)).toBeNull();
   });
 
   it("finds a translation cut where the English fits, with the widths", () => {
-    expect(clippedPlaceholder(input("API-Schlüssel", 80), "API key", measure)).toEqual({ width: 56, needed: 104 });
-    expect(clippedPlaceholder(input("Ключ API", 82.4, "padding: 0 12.2px"), "API key", measure)).toEqual({
+    expect(clippedPlaceholder(input("API-Schlüssel", 80), "API key", null, measure)).toEqual({ width: 56, needed: 104 });
+    expect(clippedPlaceholder(input("Ключ API", 82.4, "padding: 0 12.2px"), "API key", null, measure)).toEqual({
       width: 58,
       needed: 64,
     });
   });
 
   it("leaves a placeholder alone that bb cuts in English too", () => {
-    expect(clippedPlaceholder(input("API-Schlüssel", 40), "API key", measure)).toBeNull();
+    expect(clippedPlaceholder(input("API-Schlüssel", 40), "API key", null, measure)).toBeNull();
+  });
+
+  it("measures the English in the field's box of the English page, where given", () => {
+    // Translated buttons beside it leave 19px; with bb's English, 86px.
+    const narrow = input("API-Schlüssel", 43);
+    expect(clippedPlaceholder(narrow, "API key", null, measure)).toBeNull();
+    expect(clippedPlaceholder(narrow, "API key", { clientWidth: 110, clientHeight: 36 }, measure)).toEqual({
+      width: 19,
+      needed: 104,
+    });
+    // The English page cuts the English too: bb's own.
+    expect(clippedPlaceholder(narrow, "API key", { clientWidth: 60, clientHeight: 36 }, measure)).toBeNull();
+    // Without the English, only the translation counts.
+    expect(clippedPlaceholder(narrow, null, null, measure)).toEqual({ width: 19, needed: 104 });
+    expect(clippedPlaceholder(input("Ключ API", 88), null, null, measure)).toBeNull();
   });
 
   it("measures with the font of ::placeholder and its text-transform", () => {
@@ -559,11 +574,11 @@ describe("clippedPlaceholder (#336)", () => {
     const element = field('<input placeholder="Ключ" style="font-size: 16px">', { clientWidth: 100 }, {
       pseudo: { fontSize: "12px", textTransform: "uppercase" },
     });
-    expect(clippedPlaceholder(element, "Key", fonts)).toBeNull();
+    expect(clippedPlaceholder(element, "Key", null, fonts)).toBeNull();
     expect(new Set(seen)).toEqual(new Set(["12px"]));
     const shown = [];
     const upper = field('<input placeholder="Ключ" style="text-transform: uppercase">', { clientWidth: 10 });
-    clippedPlaceholder(upper, "key", (text) => (shown.push(text), 100));
+    clippedPlaceholder(upper, "key", null, (text) => (shown.push(text), 100));
     expect(shown).toEqual(["КЛЮЧ", "KEY"]);
   });
 
@@ -576,21 +591,27 @@ describe("clippedPlaceholder (#336)", () => {
 
   it("wraps a textarea's placeholder at spaces and counts its lines against the rows", () => {
     // "Ваш ответ на вопрос" wraps as "Ваш ответ " / "на вопрос": 2 lines.
-    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос", 2), "Answer", measure)).toBeNull();
-    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос", 1), "Answer", measure)).toEqual({ rows: 1, lines: 2 });
+    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос", 2), "Answer", null, measure)).toBeNull();
+    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос", 1), "Answer", null, measure)).toEqual({ rows: 1, lines: 2 });
     // The English needs two lines as well: bb's own.
-    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос", 1), "Type your answer", measure)).toBeNull();
+    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос", 1), "Type your answer", null, measure)).toBeNull();
+    // Unless the English page gives the textarea a line more.
+    const english = { clientWidth: 88, clientHeight: 48 };
+    expect(clippedPlaceholder(textarea("Ваш ответ на вопрос", 1), "Type your answer", english, measure)).toEqual({
+      rows: 1,
+      lines: 2,
+    });
   });
 
   it("breaks a word wider than the box, text without spaces too, and keeps the line breaks", () => {
     // 23 characters: 10 + 10 + 3.
-    expect(clippedPlaceholder(textarea("Antwortmöglichkeitentext", 2), "Answer", measure)).toEqual({ rows: 2, lines: 3 });
+    expect(clippedPlaceholder(textarea("Antwortmöglichkeitentext", 2), "Answer", null, measure)).toEqual({ rows: 2, lines: 3 });
     // Eight Han characters of 16px: 5 + 3.
-    expect(clippedPlaceholder(textarea("輸入您自己的答案", 1), "Answer", measure)).toEqual({ rows: 1, lines: 2 });
+    expect(clippedPlaceholder(textarea("輸入您自己的答案", 1), "Answer", null, measure)).toEqual({ rows: 1, lines: 2 });
     // The next word goes on after the last piece of a broken one ("lichkeit a").
-    expect(clippedPlaceholder(textarea("Antwortmöglichkeit a", 2), "Answer", measure)).toBeNull();
-    expect(clippedPlaceholder(textarea("Antwortmöglichkeit ab", 2), "Answer", measure)).toEqual({ rows: 2, lines: 3 });
-    expect(clippedPlaceholder(textarea("Antwort\nund mehr", 1), "Answer", measure)).toEqual({ rows: 1, lines: 2 });
+    expect(clippedPlaceholder(textarea("Antwortmöglichkeit a", 2), "Answer", null, measure)).toBeNull();
+    expect(clippedPlaceholder(textarea("Antwortmöglichkeit ab", 2), "Answer", null, measure)).toEqual({ rows: 2, lines: 3 });
+    expect(clippedPlaceholder(textarea("Antwort\nund mehr", 1), "Answer", null, measure)).toEqual({ rows: 1, lines: 2 });
   });
 
   it("takes 1.2 times the font size for a normal line height, and at least one row", () => {
@@ -599,12 +620,12 @@ describe("clippedPlaceholder (#336)", () => {
       clientWidth: 80,
       clientHeight: 5,
     });
-    expect(clippedPlaceholder(element, "Two", measure)).toEqual({ rows: 1, lines: 2 });
+    expect(clippedPlaceholder(element, "Two", null, measure)).toEqual({ rows: 1, lines: 2 });
     const roomy = field('<textarea placeholder="Zwei Zeilen" style="font-size: 10px; padding: 0"></textarea>', {
       clientWidth: 80,
       clientHeight: 24,
     });
-    expect(clippedPlaceholder(roomy, "Two", measure)).toBeNull();
+    expect(clippedPlaceholder(roomy, "Two", null, measure)).toBeNull();
   });
 
   it("is measured on a canvas in the page, without this module", () => {
@@ -626,6 +647,7 @@ describe("clippedPlaceholder (#336)", () => {
     );
     const inPage = runInNewContext(`(${clippedPlaceholder})`, {});
     expect(inPage(element, "Key")).toEqual({ width: 26, needed: 64 });
+    expect(inPage(element)).toEqual({ width: 26, needed: 64 });
     expect(fonts[0]).toBe("normal 400  Inter");
     expect(context.letterSpacing).toBe("0px");
     expect(PLACEHOLDER_FIELDS).toBe("input[placeholder], textarea[placeholder]");
