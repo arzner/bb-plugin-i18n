@@ -3,6 +3,16 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.81 (bb 0.52.0)
+
+- Tests only, nothing changes for the user (#322). A full `npm test` run
+  under host load no longer ends with vitest's unhandled `Timeout calling
+  "onTaskUpdate"` while every test passes: `vitest.setup.ts`, the setup file
+  of the new `vitest.config.ts`, lets the test worker's event loop turn
+  before every test, so a file's synchronous tests no longer run for over a
+  minute without the worker reading the answers to its RPC calls. The
+  row entries' cases drop their own such hook (#301).
+
 ## 0.12.80 (bb 0.52.0)
 
 - Live check: throwaway bb directories no longer pile up in the temp

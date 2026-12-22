@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ROWS, type DictionaryLocale } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
@@ -123,10 +123,6 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
   });
 
   // One case per entry: a case stays small under host load, and a failure names the entry (#301).
-  // The cases await nothing, so the worker's event loop turns before each one:
-  // vitest's worker reads the answers to its RPC calls (60 s timeout) only
-  // then, and these cases alone run for half a minute or more under load.
-  beforeEach(() => new Promise<void>((resolve) => setImmediate(resolve)));
   // A plain `it` per entry: `it.each` would read `%` and `$5` in an entry's English as its own placeholders.
   for (const entry of entries) {
     it(`${titleOf(entry.en)} fills its slots on bb's DOM and nothing else, and is restored`, () => {

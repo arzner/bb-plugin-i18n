@@ -29,6 +29,8 @@
     "components",
     "lib",
     "hooks",
-    "server.test.ts"
+    "server.test.ts",
+    "vitest.config.ts",
+    "vitest.setup.ts"
   ]
 }
