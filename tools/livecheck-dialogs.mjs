@@ -250,7 +250,11 @@ export const AGENT_TEXT_PLACES = [
   "[data-timeline-row-id]",
   'section[data-testid="approval-banner"] h3',
   'section[data-testid="plan-review-banner"] h3',
-  'div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child',
+  // bb's card, or a plugin's request in bb's wrapper (#359): one entry, as in src/translate.ts.
+  [
+    'div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child',
+    'div:has(> div > div[data-testid="plugin-request-banner"] > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child',
+  ].join(","),
   '[data-testid="tool-use-ask"] > p',
 ].join(", ");
 

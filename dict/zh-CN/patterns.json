@@ -481,7 +481,7 @@
   { "en": "{label}, descending. Sort ascending", "zh-CN": "{label}，降序。改为升序排序" },
   { "en": "Use {name}+Enter to open in split. Use Escape to return to commands.", "zh-CN": "按 {name}+Enter 在分屏中打开。按 Escape 返回命令。" },
   { "en": "{label} (Esc)", "zh-CN": "{label}（Esc）" },
-  { "en": "{name} tab actions", "zh-CN": "“{name}”标签页的操作" },
+  { "en": "{name} tab actions", "zh-CN": "“{name}”标签页的操作", "place": "panel-tab" },
   { "en": "Thread details: {name}", "zh-CN": "对话详情：{name}" },
   { "en": "Thread: {name}", "zh-CN": "对话：{name}" },
   { "en": "{n}+ results", "zh-CN": "{n}+ 个结果" },

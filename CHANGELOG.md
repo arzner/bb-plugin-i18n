@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.87 (bb 0.52.0)
+## 0.12.88 (bb 0.52.0)
 
 - Live check: the translated placeholders of empty inputs and textareas are
   measured for clipping (#336). A placeholder the plugin translated counts
@@ -48,6 +48,36 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   elsewhere. In German no wording fits the 43 px there («Schlüssel» needs
   72), so it keeps the general entry; zh-TW already shows «API 金鑰», which
   fits.
+
+## 0.12.87 (bb 0.52.0)
+
+- More of a person's and an agent's own words stay as written where bb
+  0.52.0 shows them outside a protected area (#359), bb's words around
+  them translated:
+  - a workflow's name (or description) in its card above the composer and
+    in the workflows plugin's card, with its `title`; the name and the
+    description in the plugin's panel of a run, and the run's tab (its
+    label, `title` and, in the compact strip, `aria-label`). The card's
+    hints read the name whole ("Workflow: <name>", "Collapse workflow
+    <name>"); the card's "2/5 agents", "Phases", "Run details" and the
+    plugin's own page in a tab ("Workflows") stay translated (the
+    plugin's own card writes its count in pieces, English as before, #366);
+  - Codex's goal above the composer ("No goal objective." stays bb's);
+  - the question forms of ask-user-question, Codex and Pi: the question,
+    the options, the tabs and the short label in the answer field's hint,
+    as in bb's own question card, and the request's title in its shell
+    and beside it in a parent's panel of its child; a Pi extension's
+    request that is no choice (its title, message and placeholder). The
+    plugins' own "{n} questions" is translated while the form shows as
+    many tabs (read again when the form comes after its shell), and so is
+    Codex's "Question {n}"; ask-user-question's short label is the agent's
+    header, also one that reads "Question 2".
+- A panel tab's context menu, "<tab> tab actions", is read with the tab's
+  label whole, as the tab shows it, like its close button (`panel-tab`, in
+  all nine languages, same translations): a file named "Open workspace in
+  QA" stays the file's name; no template reads the hint anywhere else.
+- A workflow's progress (phase titles, agent labels and errors) is left
+  for #364, the workflows plugin's count of agents for #366.
 
 ## 0.12.86 (bb 0.52.0)
 

@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 393 |
-| hints with the name their place shows | 93 |
+| templates | 392 |
+| hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 30 |
@@ -480,7 +480,6 @@ examples of the numbers it is used for.
 | {label}, descending. Sort ascending | {label}, descendente. Ordenar de forma ascendente |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | Usa `{name}`+Intro para abrir en división. Usa Escape para volver a los comandos. |
 | {label} (Esc) | {label} (Esc) |
-| `{name}` tab actions | Acciones de la pestaña «`{name}`» |
 | Thread details: `{name}` | Detalles del hilo: `{name}` |
 | Thread: `{name}` | Hilo: `{name}` |
 | `{n}`+ results | `{n}`+ resultados |
@@ -582,7 +581,8 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Desactivar el plugin «`{name}`» |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Marketplace «`{name}`» añadido |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | ¿Quitar el marketplace «`{name}`»? |
-| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | Cerrar la pestaña «`{name}`» |
+| `{name}` tab actions | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | Acciones de la pestaña «`{name}`» |
+| Close `{name}` | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | Cerrar la pestaña «`{name}`» |
 | Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | Contraer «`{name}`» |
 | From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | De `{name}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Respuesta a la pregunta «`{name}`» |
