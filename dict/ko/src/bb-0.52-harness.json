@@ -1,0 +1,30 @@
+[
+ {
+  "en": "Code mode only",
+  "ko": "코드 모드만"
+ },
+ {
+  "en": "Code mode and direct tools",
+  "ko": "코드 모드와 직접 호출"
+ },
+ {
+  "en": "Direct tools only",
+  "ko": "직접 호출만"
+ },
+ {
+  "en": "A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread.",
+  "ko": "마지막 요청이 이 크기 이상이었던 스레드는 마지막 응답 후 약 10분 뒤, 공급자의 캐시에 아직 남아 있을 때 요약되어 다음 메시지가 작은 컨텍스트에서 시작됩니다. 캐시가 충분히 오래 유지되는 모델에서만 적용됩니다. 창이 더 작은 모델에서는 이 크기가 창의 최대 70%입니다. 0이면 꺼지며, 그 밖에는 아무것도 바뀌지 않습니다. 변경 사항은 스레드의 다음 응답부터 적용됩니다."
+ },
+ {
+  "en": "Claude through Account Pooler",
+  "ko": "Claude(Account Pooler 경유)"
+ },
+ {
+  "en": "ChatGPT through Account Pooler",
+  "ko": "ChatGPT(Account Pooler 경유)"
+ },
+ {
+  "en": "Google AI Ultra plan",
+  "ko": "Google AI Ultra 요금제"
+ }
+]

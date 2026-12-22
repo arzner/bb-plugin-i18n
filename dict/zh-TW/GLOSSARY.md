@@ -1036,3 +1036,13 @@ the space between the two sentences of the pairing note as text of its own,
 and a row never removes them (README, "Sentences split into pieces"). An
 exception to Typography rules 1 and 3, until a native reviewer chooses
 otherwise (#102).
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | zh-TW |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | 專案（已略過） |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | 輪替機器「studio-mac」的權杖, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（透過 Account Pooler）: the product first, both names kept as written |
+| Google AI Ultra plan (a model provider) | Google AI Ultra 方案 |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 僅程式碼模式、程式碼模式和直接呼叫、僅直接呼叫 |

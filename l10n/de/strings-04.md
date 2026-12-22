@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Modal token secret | Modal-Token-Secret | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
+| Model | Modell | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.50-16.json` |
+| Model fallback | Ersatzmodell | thread-detail (ariaLabel, text) | `src/bb-0.50-23.json` |
+| Model id the provider accepts; defaults to the calling thread, project, or provider default | Modell-ID, die der Anbieter akzeptiert; standardmäßig vom aufrufenden Thread, Projekt oder Anbieter | plugin automations (description) | `src/bb-0.52-02.json` |
+| Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Spielraum der Modell-Lanes: Claude, Codex, OpenCode Go und OpenRouter an einem Ort. |  | `src/bb-0.50-10.json` |
+| Model providers | Modellanbieter | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
 | Monitored | Überwacht | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
@@ -781,7 +788,6 @@
 | Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.50-26.json` |
 | Plugin action failed | Plugin-Aktion fehlgeschlagen | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Plugin API Tester | Plugin-API-Tester | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/plugin-names.json` |
-| Plugin API Tester is active | Plugin-API-Tester ist aktiv | plugin plugin-api-tester (text) | `src/plugin-names.json` |
 | Plugin authoring skill | Skill zum Erstellen von Plugins | plugin bb-guide (label) | `src/bb-0.50-35.json` |
 | Plugin cache is already clean | Der Plugin-Cache ist bereits sauber | index (text) | `src/bb-0.50-03.json` |
 | Plugin categories | Plugin-Kategorien | ToolsView (aria-label) | `src/bb-0.50-25.json` |
@@ -1006,11 +1012,5 @@
 | Pull request actions | Aktionen für den Pull Request | plugin github-pr-status (aria-label) | `src/bb-0.50-30.json` |
 | Pull request was not merged | Pull Request wurde nicht gemergt | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
 | Pull request was not updated | Pull Request wurde nicht aktualisiert | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
-| Pull requests | Pull Requests | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.50-31.json` |
-| Purple | Lila | SettingsView, plugin tasks (label, purple) | `src/bb-0.50-21.json` |
-| Push notifications | Push-Benachrichtigungen | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Push to your phone via ntfy.sh when a thread needs your attention. | Per ntfy.sh eine Push-Nachricht ans Handy senden, wenn ein Thread deine Aufmerksamkeit braucht. |  | `src/bb-0.50-11.json` |
-| Pushed the guard and a follow-up. Re-running the suite. | Den Guard und eine Nachfrage gepusht. Testsuite läuft erneut. |  | `src/bb-0.50-11.json` |
-| Pushed timeline updates | Gepushte Verlaufs-Updates |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

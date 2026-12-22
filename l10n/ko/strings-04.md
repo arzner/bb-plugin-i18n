@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin uninstall failed | 플러그인 제거 실패 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin uninstalled | 플러그인 제거됨 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin update failed | 플러그인 업데이트 실패 | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
+| Plugin update queued | 플러그인 업데이트가 대기열에 추가됨 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updated | 플러그인 업데이트됨 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updates | 플러그인 업데이트 | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugins | 플러그인 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 플러그인은 컴퓨터에 접근할 수 있는 완전히 신뢰된 코드로 실행됩니다. 신뢰하는 소스에서만 설치하세요. | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | bb와 함께 제공되는 플러그인입니다. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -1000,12 +1007,5 @@
 | Steer when ready | 준비되면 끼어들기 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | 준비되면 끼어들기(Enter) |  | `core.json` |
 | Stop | 중지 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 이 시간 동안 유휴 상태였던 에이전트를 중지해 메모리를 확보합니다. 스레드는 기록을 유지하며 다음 메시지에서 이어집니다. 5분마다 확인합니다. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Stop all and move | 모두 중지하고 이전 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| Stop and add text | 중지하고 텍스트 추가 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
-| Stop and add to draft | 중지하고 임시 메시지에 추가 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Stop and remove | 중지 후 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop annotating | 주석 달기 중지 | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| Stop editing queued message | 대기 중인 메시지 편집 중지 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

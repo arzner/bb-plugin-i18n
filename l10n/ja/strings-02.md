@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
+| Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
+| Could not start the download. | ダウンロードを開始できませんでした。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | このターンを停止できませんでした。もう一度お試しください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
 | Couldn't cancel the move. | 移行をキャンセルできませんでした。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 予定されていた bb のアップデートをキャンセルできませんでした。 | index (text) | `src/bb-0.51-02.json` |
@@ -265,6 +270,7 @@
 | Direct download for Android phones | Android スマートフォン向け直接ダウンロード |  | `src/bb-0.51-02.json` |
 | Direct download for Android phones. | Android スマートフォン向けの直接ダウンロードです。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | 直接インストール | ToolsView (label) | `src/bb-0.51-02.json` |
+| Direct tools only | 直接呼び出しのみ | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | ディレクトリ | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-02.json` |
 | Directory copied | ディレクトリをコピーしました | ThreadInfoEntries (text) | `src/bb-0.51-02.json` |
 | Directory default | ディレクトリのデフォルト | SettingsView (label) | `src/bb-0.51-02.json` |
@@ -862,6 +868,7 @@
 | Goal paused | 目標は一時停止中です | plugin provider-codex (paused) | `src/bb-0.51-08.json` |
 | Goal usage limited | 目標が使用量の上限に達しました | plugin provider-codex (usageLimited) | `src/bb-0.51-08.json` |
 | Good to know | 知っておくこと | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
+| Google AI Ultra plan | Google AI Ultra プラン |  | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play での公開は審査中です。当面は、アップデートをここから入手してください。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | アクセスを許可… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | グレー | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -1004,12 +1011,5 @@
 | Install Tailscale on this server's machine to reach bb over your tailnet | tailnet 経由で bb に接続するには、このサーバーのマシンに Tailscale をインストールしてください | plugin tailscale (message) | `src/bb-0.51-10.json` |
 | Install the bb app on your phone: | スマートフォンに bb アプリをインストール： | plugin connect (text) | `src/bb-0.52-03.json` |
 | Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb の外で使うために bb CLI をインストールします。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。bb 内のスレッドには最初から入っています。 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | \~/.agents/skills と \~/.claude/skills にインストールし、bb 外のエージェントも bb CLI を使えるようにします。 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install this plugin, bundled with BB. | BB に同梱されているこのプラグインをインストールします。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Installed | インストール済み | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
-| Installed by | インストール元 | ToolsView (label) | `src/bb-0.52-01.json` |
-| Installed plugins | インストール済みプラグイン | index (label) | `src/bb-0.51-03.json` |
-| Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
-| Installed version unknown; newer release available | インストール済みのバージョンは不明です（新しいリリースがあります） |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

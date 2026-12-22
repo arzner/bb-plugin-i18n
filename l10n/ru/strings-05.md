@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| price unknown | цена неизвестна |  | `src/pi-gateways.json` |
+| Prices appear once the connection is tested — the list above is what models.json holds today. | Цены появятся после проверки подключения — выше показано то, что сейчас лежит в models.json. |  | `src/pi-gateways.json` |
+| Primary | Основная |  | `src/batch3.json` |
+| Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Вывести адрес и короткоживущий токен, чтобы вручную направить MCP-клиент на шлюз | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Print the address to open in a browser to sign in to a connection's server | Вывести адрес, который нужно открыть в браузере для входа на сервер подключения | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Priority | Приоритет | plugin account-pool, plugin tasks (text, label, priority) | `src/wave6.json` |
 | Privacy | Конфиденциальность |  | `src/wave2-06.json` |
 | Privacy \& diagnostics | Приватность и диагностика | SettingsView (title) | `src/wave5.json` |
 | Privacy Blur | Размытие приватности |  | `src/wave6.json` |
@@ -1001,11 +1007,5 @@
 | Show details | Показать подробности | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/pi-gateways.json` |
 | Show diagnostic events | Показывать диагностические события | SettingsView, thread-detail (text, title) | `src/wave5.json` |
 | Show diff | Показать дифф | plugin git (text) | `src/bb-0.52-02.json` |
-| Show diff panel | Показать панель диффа |  | `src/wave2-01.json` |
-| Show diff panel (Ctrl + D) | Показать панель диффа (Ctrl + D) |  | `core.json` |
-| Show diff panel (⌘ D) | Показать панель диффа (⌘ D) |  | `src/wave5.json` |
-| Show each thread's agent provider icon before its title. | Показывать иконку провайдера агента перед названием каждого треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show fewer | Показать меньше | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Show fewer machines | Показать меньше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

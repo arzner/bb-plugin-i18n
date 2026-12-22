@@ -966,3 +966,13 @@ Kept English on purpose, so that a line does not mix languages: bb connect's
 line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | ko |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | 프로젝트(건너뜀), ASCII parentheses without a space |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | “studio-mac” 머신 토큰 교체, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude(Account Pooler 경유): the product first, both names kept as written |
+| Google AI Ultra plan (a model provider) | Google AI Ultra 요금제 |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 코드 모드만, 코드 모드와 직접 호출, 직접 호출만 |

@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | \~/.agents/skills と \~/.claude/skills にインストールし、bb 外のエージェントも bb CLI を使えるようにします。 | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install this plugin, bundled with BB. | BB に同梱されているこのプラグインをインストールします。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Installed | インストール済み | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
+| Installed by | インストール元 | ToolsView (label) | `src/bb-0.52-01.json` |
+| Installed plugins | インストール済みプラグイン | index (label) | `src/bb-0.51-03.json` |
+| Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | インストール済みのバージョンは不明です（新しいリリースがあります） |  | `src/bb-0.51-03.json` |
 | Installed version unknown; requires a newer version | インストール済みのバージョンは不明です（より新しいバージョンが必要です） |  | `src/bb-0.51-03.json` |
 | Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
 | Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
@@ -1008,12 +1015,5 @@
 | Plans, mockups, and files you open will show up here. | 開いたプラン、モックアップ、ファイルがここに表示されます。 | NewTabPage (text) | `src/bb-0.51-04.json` |
 | Please try again | もう一度お試しください | index (description) | `src/bb-0.51-04.json` |
 | Please try again. | もう一度お試しください。 | thread-and-compose (description) | `src/bb-0.51-04.json` |
-| Please try opening the link again. | リンクをもう一度開いてみてください。 | thread-detail (description) | `src/bb-0.51-04.json` |
-| Plugin | プラグイン | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-04.json` |
-| Plugin action failed | プラグインの操作に失敗しました | plugin-frontend (text) | `src/bb-0.51-04.json` |
-| Plugin API Tester | プラグイン API テスター | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | プラグイン作成のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
-| Plugin cache is already clean | プラグインのキャッシュはすでにクリーンです | index (text) | `src/bb-0.51-04.json` |
-| Plugin categories | プラグインのカテゴリ | ToolsView (aria-label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

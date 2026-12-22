@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止閒置達到此時長的代理程式以釋放記憶體。對話會保留歷史，並在你傳送下一則訊息時繼續。每 5 分鐘檢查一次。 | SettingsView (description) | `src/bb-0.51-06.json` |
+| Stop all and move | 全部停止並遷移 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| Stop and add text | 停止並新增文字 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
+| Stop and add to draft | 停止並新增到草稿 | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Stop and remove | 停止並移除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop annotating | 停止註解 | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| Stop editing queued message | 停止編輯已排入佇列的訊息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop editing sent message | 停止編輯已傳送的訊息 | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安裝的所有外掛，並保留每個外掛的啟用設定。bb 內建的外掛會繼續執行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Stop loading | 停止載入 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |

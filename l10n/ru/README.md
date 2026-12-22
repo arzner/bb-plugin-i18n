@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6147 |
+| translated | 6151 |
 | kept in English on purpose | 87 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 251 |
-| hints with the name their place shows | 84 |
+| templates | 252 |
+| hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code theme names may use letters, digits… |
-| [2](strings-02.md) | Codex | Failed to load this file's diff. |
-| [3](strings-03.md) | Failed to load thread storage | Maximum agent calls |
-| [4](strings-04.md) | Maximum automatic wait | Priority |
-| [5](strings-05.md) | Privacy | Show fewer machines |
-| [6](strings-06.md) | Show footer | Updating plan |
-| [7](strings-07.md) | Updating plugin… | 🧠 Extended |
+| [1](strings-01.md) | % left | Code expires in |
+| [2](strings-02.md) | Code mode and direct tools | Failed to load remote-access status: |
+| [3](strings-03.md) | Failed to load subagent activity. | Math.abs(previous - nextMargin) |
+| [4](strings-04.md) | Max | price not listed\* |
+| [5](strings-05.md) | price unknown | Show diff |
+| [6](strings-06.md) | Show diff panel | Updating |
+| [7](strings-07.md) | Updating bb | 🧠 Extended |
 
 ## Templates
 
@@ -211,6 +211,7 @@ examples of the numbers it is used for.
 | Signed in, `{n}` model<br>Signed in, `{n}` models | **1, 21, 31:** Вход выполнен, `{n}` модель<br>**2, 3, 4:** Вход выполнен, `{n}` модели<br>**0, 5, 6, 0.5:** Вход выполнен, `{n}` моделей |
 | Uploading `{name}` | Загрузка `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb добавляет его в начало каждой ветки, которую создаёт для рабочего дерева, например `{name}`. Оставь поле пустым, чтобы обойтись без префикса. |
+| {label} (skipped) | {label} (шаг пропущен) |
 | {label} · paired {label2} | {label} · сопряжена {label2} |
 | {label} · paired Yesterday | {label} · сопряжена вчера |
 | last seen {label} | была в сети {label} |
@@ -366,6 +367,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Действия с разделом «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Открыть машину «`{name}`» |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Действия с машиной «`{name}`» |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | Сменить токен машины «`{name}`» |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Открыть настройки проекта «`{name}`» |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Действия с проектом «`{name}`» |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Переместить проект «`{name}`» |

@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop editing queued message | Завершити редагування повідомлення в черзі | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
+| Stop editing sent message | Завершити редагування надісланого повідомлення | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
+| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | Зупинити всі встановлені тобою плагіни, зберігши налаштування ввімкнення кожного. Плагіни, що входять до bb, працюють далі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Stop loading | Зупинити завантаження | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
+| Stop offering a connection's tools without removing it | Припинити пропонувати інструменти підключення, не видаляючи його | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Stop requested | Запитано зупинку | thread-detail (title) | `src/bb-0.51-06.json` |
+| Stop run | Зупинити виконання | plugin composer (aria-label) | `src/bb-0.51-10.json` |
 | Stop turn | Зупинити хід | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
 | Stop workflow | Зупинити робочий процес | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Stopped | Зупинено | ToolsView (label) | `src/bb-0.51-06.json` |

@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 이 시간 동안 유휴 상태였던 에이전트를 중지해 메모리를 확보합니다. 스레드는 기록을 유지하며 다음 메시지에서 이어집니다. 5분마다 확인합니다. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Stop all and move | 모두 중지하고 이전 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| Stop and add text | 중지하고 텍스트 추가 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
+| Stop and add to draft | 중지하고 임시 메시지에 추가 | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Stop and remove | 중지 후 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop annotating | 주석 달기 중지 | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| Stop editing queued message | 대기 중인 메시지 편집 중지 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop editing sent message | 보낸 메시지 편집 중지 | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 설치한 모든 플러그인을 각 플러그인의 사용 설정을 유지한 채 중지합니다. bb에 포함된 플러그인은 계속 실행됩니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Stop loading | 불러오기 중지 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |

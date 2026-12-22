@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spend control | 支出の管理 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Split | 分割 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-03.json` |
+| Split sizes must match its child count | 分割サイズの数は子の数と一致する必要があります | index (message) | `src/bb-0.51-05.json` |
+| Split sizes must sum to 1 | 分割サイズの合計は1である必要があります | index (message) | `src/bb-0.51-05.json` |
+| Splits for everyone | すべての人に分割表示を | SettingsView (headline) | `src/bb-0.51-05.json` |
+| Spread load | 負荷を分散 | plugin account-pool (spread) | `src/bb-0.52-03.json` |
+| Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
 | Stale worktrees | 古いワークツリー | plugin automations (label) | `src/bb-0.52-03.json` |

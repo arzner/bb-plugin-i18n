@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin update queued | Actualización del plugin en cola | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updated | Plugin actualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updates | Actualizaciones de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Los plugins se ejecutan como código de plena confianza con acceso a tu equipo. Instala solo desde orígenes de confianza. | plugin-ui (text) | `src/bb-0.51-05.json` |
+| Plugins that ship with bb. | Plugins que vienen con bb. | marketplace (description) | `src/bb-0.51-09.json` |
+| Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
 | Port | Puerto | plugin connect (placeholder) | `src/bb-0.52-04.json` |
 | Port must be an integer between 1 and 65535 | El puerto debe ser un número entero entre 1 y 65535 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Port to share | Puerto que compartir | plugin connect (aria-label) | `src/bb-0.52-04.json` |
@@ -1003,12 +1010,5 @@
 | Stop and remove | Detener y quitar | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Stop annotating | Dejar de anotar | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
 | Stop editing queued message | Dejar de editar el mensaje en cola | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
-| Stop editing sent message | Dejar de editar el mensaje enviado | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
-| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | Detiene todos los plugins que instalaste, conservando el ajuste de activación de cada uno. Los plugins incluidos con bb siguen funcionando. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Stop loading | Detener carga | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
-| Stop offering a connection's tools without removing it | Dejar de ofrecer las herramientas de una conexión sin quitarla | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Stop requested | Detención solicitada | thread-detail (title) | `src/bb-0.51-06.json` |
-| Stop run | Detener ejecución | plugin composer (aria-label) | `src/bb-0.51-10.json` |
-| Stop turn | Detener turno | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -338,6 +338,24 @@ function literalText(node) {
   return null;
 }
 
+/**
+ * The property of a settings schema's select that maps an option's value to
+ * its label (bb's plugin SDK). Its values are recorded under this name: no
+ * string is ever its own value, so a plain property cannot pass for one.
+ */
+const OPTION_LABELS = "experimental_optionLabels";
+
+/**
+ * Whether `object` is the value of `experimental_optionLabels`, also behind
+ * parentheses, a branch of `a ? {…} : {…}` or a fallback (`valueOf`).
+ */
+function isOptionLabels(object) {
+  if (!object || !ts.isObjectLiteralExpression(object)) return false;
+  const value = valueOf(object);
+  const holder = value.parent;
+  return holder !== undefined && ts.isPropertyAssignment(holder) && holder.initializer === value && propertyName(holder) === OPTION_LABELS;
+}
+
 /** Where a literal sits: the property it is assigned to, or `text`. */
 function positionOf(node) {
   let current = node;
@@ -360,7 +378,13 @@ function positionOf(node) {
       continue;
     }
     if (ts.isPropertyAssignment(parent) && parent.initializer === current) {
-      return propertyName(parent) ?? "text";
+      // A settings select's labels of its options, keyed by the option's
+      // value: `experimental_optionLabels: { "code-only": "Code mode only" }`.
+      if (isOptionLabels(parent.parent)) return OPTION_LABELS;
+      // That property itself holds an object, never a label.
+      const name = propertyName(parent);
+      if (name === OPTION_LABELS) return null;
+      return name ?? "text";
     }
     if (
       ts.isCaseClause(parent) ||
@@ -402,6 +426,7 @@ const VENDOR_CHUNK =
  */
 const BACKEND_TEXT_PROPS = new Set([
   "label",
+  OPTION_LABELS,
   "description",
   "title",
   "placeholder",
@@ -1013,8 +1038,10 @@ export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (l
         .map((entry) => ({ tier: tierOf(entry), ...entry }))
         .sort((left, right) => left.tier - right.tier || (left.en < right.en ? -1 : 1));
       const tiers = Object.entries(Object.groupBy(todo, (entry) => entry.tier));
+      // Tier 4 stays English on purpose (#160): listed, not open work.
+      const note = (tier) => (tier === "4" ? " (developer plugins, English on purpose)" : "");
       log(
-        `todo ${values.todo}: ${tiers.map(([tier, rows]) => `tier ${tier}: ${rows.length}`).join(", ")}`,
+        `todo ${values.todo}: ${tiers.map(([tier, rows]) => `tier ${tier}: ${rows.length}${note(tier)}`).join(", ")}`,
       );
       const body = JSON.stringify(todo, null, 1) + "\n";
       if (values.out) writeFileSync(values.out, body);

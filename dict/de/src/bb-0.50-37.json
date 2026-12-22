@@ -158,9 +158,5 @@
  {
   "en": "Total run timeout (milliseconds)",
   "de": "Gesamtzeitlimit des Laufs (Millisekunden)"
- },
- {
-  "en": "Thread row metadata",
-  "de": "Metadaten der Thread-Zeile"
  }
 ]

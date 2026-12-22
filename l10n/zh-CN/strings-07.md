@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Working tree | 工作目录 |  | `src/bb-0.51-05.json` |
+| Working with agents | 与智能体协作 |  | `src/bb-0.51-05.json` |
+| Working... | 正在工作… | thread-detail (text) | `src/bb-0.51-13.json` |
+| Works with | 兼容 |  | `src/bb-0.51-05.json` |
 | Workspace | 工作区 |  | `src/bb-0.51-07.json` |
 | Workspace and navigation | 工作区与导航 |  | `src/bb-0.51-05.json` |
 | Workspace cleaning up | 工作区正在清理 |  | `src/bb-0.51-05.json` |

@@ -1544,10 +1544,6 @@
   "ru": "Подтверждение архивирования треда"
  },
  {
-  "en": "Thread context card",
-  "ru": "Карточка контекста треда"
- },
- {
   "en": "Thread history",
   "ru": "История треда"
  },
@@ -1566,10 +1562,6 @@
  {
   "en": "Thread needs user input",
   "ru": "Тред ждёт ввода"
- },
- {
-  "en": "Thread row metadata",
-  "ru": "Метаданные строки треда"
  },
  {
   "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",

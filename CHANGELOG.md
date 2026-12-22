@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.75 (bb 0.52.0)
+## 0.12.77 (bb 0.52.0)
 
 - The live check opens the settings of two experiments, Settings →
   Plugins → Account Pooler and → bb harness, on desktop and on a 390 px
@@ -27,6 +27,50 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   say so.
 - Japanese: Account Pooler's "Expiring quota first" is «リセットが早い順»;
   «期限が近いクォータを優先» was cut in the account selection's trigger.
+
+## 0.12.76 (bb 0.52.0)
+
+- The developer plugins (Plugin API docs, Theme Preview, Plugin API
+  Tester, tier 4 of `npm run strings -- --todo`) stay English in every
+  language, on purpose (#160). The README and `docs/RELEASE.md` say so,
+  and the `--todo` summary and the template warning mark tier 4 as English
+  on purpose, so a release does not treat it as open work. ru, de and
+  zh-CN drop the three entries they had only for those plugins ("Thread
+  context card" and "Thread row metadata", headings of the Plugin API
+  docs, and "Plugin API Tester is active"); the other languages never had
+  them. A label the developer plugins share with bb or another plugin is
+  translated there as before, and "On this page" stays in all nine
+  languages: without it the template "On {name}" would give Theme Preview
+  a half-English heading.
+
+## 0.12.75 (bb 0.52.0)
+
+- The Account Pooler's Rotate button of a machine's token, "Rotate the
+  token for <machine>", is read in all nine languages (#320): a name hint
+  of a new place `machine-token`, the machine's name read from its row in
+  the "Machine tokens" list and kept as written, read again when bb
+  changes the name or the hint. A hint that does not hold the row's name,
+  or the same hint outside the list (also in a machine's row of Settings
+  → Machines), gets nothing from this entry; in the list no other
+  template reads it.
+- The first-run guide's hint of a skipped step, "Projects (skipped)", is a
+  template `{label} (skipped)` in all nine languages (#318), the step's
+  label in the language's words («Проекты (шаг пропущен)», „Projekte
+  (übersprungen)“, 项目（已跳过）).
+- bb harness's settings (#335), in all nine languages: the options of "How
+  the agent calls tools" ("Code mode only", "Code mode and direct tools",
+  "Direct tools only"), the description of "Compact a resting thread above
+  this many tokens", and the model providers "Claude through Account
+  Pooler", "ChatGPT through Account Pooler" and "Google AI Ultra plan",
+  the products' names kept as written («Claude через Account Pooler»).
+  The options are worded short, like the setting's description («Код и
+  напрямую», «Solo directo»): the select is 176 px wide.
+  `npm run strings` now reads a settings select's option labels in a
+  plugin's server (`experimental_optionLabels`), which adds the three
+  options to the bb 0.52.0 snapshot; the description (over the snapshot's
+  400 characters) and the providers' display names are runtime strings.
+- Glossaries: the skipped step's suffix, the Rotate hint, the pooled
+  providers and the tool modes, in every language.
 
 ## 0.12.74 (bb 0.52.0)
 

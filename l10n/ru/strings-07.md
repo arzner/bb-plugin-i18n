@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updating bb | Обновление bb | SettingsView (text) | `src/bb-0.50.json` |
+| Updating bb to | Обновление bb до | AppUpdateHostViews (text) | `src/bb-0.50.json` |
+| Updating document… | Обновление документа… | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Updating plan | Обновление плана | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/wave2-07.json` |
 | Updating plugin… | Обновление плагина… | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
 | Updating results | Обновление результатов | plugin composer (aria-label) | `src/wave5.json` |
 | Updating task | Обновляет задачу | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |

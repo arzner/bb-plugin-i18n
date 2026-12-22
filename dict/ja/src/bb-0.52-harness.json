@@ -1,0 +1,30 @@
+[
+ {
+  "en": "Code mode only",
+  "ja": "コードモードのみ"
+ },
+ {
+  "en": "Code mode and direct tools",
+  "ja": "コードと直接呼び出し"
+ },
+ {
+  "en": "Direct tools only",
+  "ja": "直接呼び出しのみ"
+ },
+ {
+  "en": "A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread.",
+  "ja": "最後のリクエストがこのサイズ以上だったスレッドは、最後の応答から約10分後、プロバイダーのキャッシュにまだ残っているうちに要約され、次のメッセージが小さなコンテキストから始まるようになります。キャッシュが十分に長く保持されるモデルでのみ有効です。ウィンドウが小さいモデルでは、サイズはウィンドウの最大70%です。0 でオフになります。それ以外は何も変わりません。変更はスレッドの次の応答から適用されます。"
+ },
+ {
+  "en": "Claude through Account Pooler",
+  "ja": "Claude（Account Pooler 経由）"
+ },
+ {
+  "en": "ChatGPT through Account Pooler",
+  "ja": "ChatGPT（Account Pooler 経由）"
+ },
+ {
+  "en": "Google AI Ultra plan",
+  "ja": "Google AI Ultra プラン"
+ }
+]

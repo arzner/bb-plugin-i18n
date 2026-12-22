@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse queued messages | Nachrichten in der Warteschlange einklappen | QueuedMessagesList (label) | `src/bb-0.50-19.json` |
+| Collapse Threads section | Abschnitt „Threads“ einklappen |  | `core.json` |
+| Collapse to-do list | To-do-Liste einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
+| Collapsed thread list | Eingeklappte Thread-Liste |  | `src/bb-0.50-07.json` |
+| collapsing a tool call, resizing, restoring a thread, or an idle scroll no longer leaves you just above the latest message with the jump-to-bottom button showing. | Einklappen eines Tool-Aufrufs, Größenänderung, Wiederherstellen eines Threads oder Scrollen im Leerlauf lassen dich nicht mehr knapp über der neuesten Nachricht mit sichtbarer Schaltfläche „Nach unten“ stehen. |  | `src/bb-0.50-07.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | CPU-Profile und detaillierte Leistungsprotokolle erfassen, solange der Server mit --perf-diagnostics gestartet wurde. Ausschalten beendet die Erfassung; gespeicherte Profile bleiben erhalten. | SettingsView (description) | `src/bb-0.50-20.json` |
 | Collect untranslated strings | Nicht übersetzte Texte sammeln |  | `src/bb-0.50-07.json` |
 | collects logs, recent deploys, and failing checks before proposing the smallest fix | sammelt Protokolle, aktuelle Deployments und fehlschlagende Checks, bevor es die kleinste Korrektur vorschlägt | plugin skills (description) | `src/bb-0.50-25.json` |
@@ -564,6 +569,7 @@
 | Direct download for Android phones | Direkter Download für Android-Handys |  | `src/bb-0.50-20.json` |
 | Direct download for Android phones. | Direkter Download für Android-Handys. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | Direktinstallation | ToolsView (label) | `src/bb-0.50-25.json` |
+| Direct tools only | Nur direkte Tools | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | Verzeichnis | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.50-18.json` |
 | Directory copied | Verzeichnis kopiert | ThreadInfoEntries (text) | `src/bb-0.50-22.json` |
 | Directory default | Verzeichnis-Standard | SettingsView (label) | `src/bb-0.50-20.json` |
@@ -1004,11 +1010,5 @@
 | Failed to send message | Nachricht konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to send message. | Nachricht konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to start git action | Git-Aktion konnte nicht gestartet werden | plugin git (text) | `src/bb-0.50-30.json` |
-| Failed to start terminal. | Terminal konnte nicht gestartet werden. | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to start voice recording | Sprachaufnahme konnte nicht gestartet werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Failed to stop background task. | Hintergrundaufgabe konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.51.json` |
-| Failed to stop thread | Thread konnte nicht gestoppt werden | index (text) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

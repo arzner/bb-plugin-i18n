@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4799 |
+| translated | 4806 |
 | kept in English on purpose | 49 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 252 |
-| hints with the name their place shows | 84 |
+| templates | 253 |
+| hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
 | sentences translated as one unit | 96 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't open application link |
-| [2](strings-02.md) | Couldn't prepare a reconnect command. | Issue created |
-| [3](strings-03.md) | issued just now | Plugins |
-| [4](strings-04.md) | Plugins run as full-trust code with acce… | Stop editing queued message |
-| [5](strings-05.md) | Stop editing sent message | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load the changelog. |
+| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid Docs link. Expected a vault and… |
+| [3](strings-03.md) | Invalid git branch name | Plugin that renders the sidebar thread l… |
+| [4](strings-04.md) | Plugin uninstall failed | Stop |
+| [5](strings-05.md) | Stop agents that have been idle this lon… | ⚡ agent |
 
 ## Templates
 
@@ -208,6 +208,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Signed in, `{n}` model<br>Signed in, `{n}` models | 로그인됨, 모델 `{n}`개 |
 | Uploading `{name}` | `{name}` 업로드하는 중 |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb가 워크트리용으로 만드는 모든 브랜치 이름 앞에 붙입니다(예: `{name}`). 비워 두면 접두사를 붙이지 않습니다. |
+| {label} (skipped) | {label}(건너뜀) |
 | {label} · paired {label2} | {label} · {label2} 페어링 |
 | last seen {label} | 마지막 접속: {label} |
 | `{n}` question<br>`{n}` questions | 질문 `{n}`개 |
@@ -362,6 +363,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션 작업 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 열기 |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 작업 |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | “`{name}`” 머신 토큰 교체 |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 설정 열기 |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 작업 |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 순서 변경 |

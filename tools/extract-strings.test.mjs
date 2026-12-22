@@ -159,6 +159,16 @@ describe("extract", () => {
       [
         "export const s={label:`Show Commit button`,detail:`Internal detail`};throw new Error(`Spawn failed badly`);",
         "export const s2={label:`Show ${n} commits`,detail:`Internal ${d} detail`};throw new Error(`Spawn ${c} failed badly`);",
+        // A settings select's option labels, keyed by the option's value (bb-harness `toolMode`, #335).
+        'export const s3={toolMode:{type:"select",label:"How tools run",options:["code-only","both"],' +
+          'experimental_optionLabels:{"code-only":"Code mode only",both:"Code and direct tools"}},' +
+          'other:{"code-only":"Not an option label"},optionLabels:{all:"Not in the SDK"},' +
+          'optionLabel:"Internal option label",experimental_optionLabel:"Singular name label",' +
+          'plain:{experimental_optionLabels:"Reserved name string"},' +
+          'wrapped:{experimental_optionLabels:({low:"Wrapped option label"})},' +
+          'branches:{experimental_optionLabels:flag?{a:"First branch label"}:{a:"Second branch label"}},' +
+          'fallback:{experimental_optionLabels:given??{a:"Fallback option label"}},' +
+          'keyed:{experimental_optionLabels:{["Computed key label"]:"Computed value label",Spelled:At.muted}}};',
       ].join("\n"),
     );
     // Since bb 0.51 a built-in plugin's interface may live in shared chunks
@@ -286,6 +296,22 @@ describe("extract", () => {
     expect(byText.get("open")).toEqual({ en: "open", where: ["SettingsView"], as: ["children"] });
     // A state, an array of words alone, a single letter: no text beside an element.
     for (const absent of ["closed", "draft", "merged", "pending", "queued", "x"]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+  });
+
+  it("reads a settings select's option labels in a plugin's server (#335)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    const OPTION = ["experimental_optionLabels"];
+    expect(byText.get("Code mode only")).toEqual({ en: "Code mode only", where: ["plugin:git/server"], as: OPTION });
+    expect(byText.get("Code and direct tools")?.as).toEqual(OPTION);
+    // Behind parentheses, in either branch of a condition, as a fallback.
+    for (const label of ["Wrapped option label", "First branch label", "Second branch label", "Fallback option label", "Computed value label"]) {
+      expect(byText.get(label)?.as, label).toEqual(OPTION);
+    }
+    // An object of another name, a plain property of a similar name, an
+    // option's value written as a capitalized key: no labels.
+    for (const absent of ["Not an option label", "Not in the SDK", "Internal option label", "Singular name label", "Reserved name string", "Computed key label", "Spelled"]) {
       expect(byText.has(absent), absent).toBe(false);
     }
   });

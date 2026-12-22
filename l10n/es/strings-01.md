@@ -66,6 +66,7 @@
 | A star on GitHub helps bb grow. | Una estrella en GitHub ayuda a que bb crezca. | plugin github-star (text) | `src/bb-0.51-08.json` |
 | A thread cannot be its own parent. | Un hilo no puede ser su propio padre. | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | Un hilo al que enviar; repítelo para cada hilo | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Un hilo cuya última solicitud fue al menos así de grande se resume unos diez minutos después de su última respuesta, mientras el proveedor aún lo tiene en caché, para que su siguiente mensaje empiece con un contexto pequeño. Solo con un modelo cuya caché se conserva lo suficiente. En un modelo con una ventana más pequeña, el tamaño es como máximo el 70 % de la ventana. 0 lo desactiva; nada más cambia con ello. Un cambio se aplica desde la siguiente respuesta de un hilo. |  | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | Una herramienta desactivada está oculta para todos los agentes. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | Abandonar traslado | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | Abandonar traslado… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -566,6 +567,7 @@
 | Changing the AI service failed | No se pudo cambiar el servicio de IA | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | Los ajustes del canal se aplican a este servidor de bb. Cada navegador necesita permiso. Haz clic en una notificación para abrir su hilo. | plugin push-notifications (text) | `src/bb-0.51-08.json` |
 | Chat with other bb users and follow development on GitHub. | Chatea con otros usuarios de bb y sigue el desarrollo en GitHub. |  | `src/bb-0.51-01.json` |
+| ChatGPT through Account Pooler | ChatGPT a través de Account Pooler |  | `src/bb-0.52-harness.json` |
 | Check | Comprobar | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | Comprobar dirección | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | Comprobar de nuevo | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -690,6 +692,7 @@
 | Claude Code writable folders changed | Cambiaron las carpetas con escritura de Claude Code | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | No se pudo inicializar la sesión de Claude | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude through Account Pooler | Claude a través de Account Pooler |  | `src/bb-0.52-harness.json` |
 | Clean up | Limpiar | plugin storage-retention (action, title) | `src/bb-0.51-08.json` |
 | Clean up plugin cache | Limpiar caché de plugins | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | Error al limpiar | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -763,6 +766,8 @@
 | Code expired | El código caducó | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | El código caducó; empieza de nuevo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Code expires in | El código caduca en | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
+| Code mode and direct tools | Código y directo | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | Solo modo código | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Solo modo código: el agente escribe scripts que llaman a las herramientas. Ambos: también puede llamar a cada herramienta directamente. Solo directo: sin scripts. Un cambio se aplica desde el siguiente mensaje de un hilo. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | El JSON del tema de código debe incluir un nombre no vacío | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Los nombres de temas de código pueden usar letras, dígitos, '.', '\_', ':' y '-' y no pueden empezar por '.' | index (text) | `src/bb-0.51-01.json` |
@@ -1010,10 +1015,5 @@
 | Couldn't load the changelog. | No se pudieron cargar las novedades. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | No se pudo cargar el plugin instalado. | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load this project. | No se pudo cargar este proyecto. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load this task | No se pudo cargar esta tarea | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Couldn't load thread defaults. | No se pudieron cargar los valores por defecto de los hilos. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't open application link | No se pudo abrir el enlace de la app | index (text) | `src/bb-0.51-02.json` |
-| Couldn't prepare a reconnect command. | No se pudo preparar un comando de reconexión. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't prepare an enrollment command. | No se pudo preparar un comando de registro. | AddMachineDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

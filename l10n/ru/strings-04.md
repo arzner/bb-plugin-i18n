@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Max | Максимальное | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `core.json` |
+| Max effort plus automatic task delegation. | Максимальные усилия плюс автоматическое делегирование задач. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
+| max-h-\[240px\] | *kept in English on purpose* | thread-detail (summary) | `src/wave3.json` |
+| Maximize pane | Развернуть область | workspace-route (text) | `src/wave5.json` |
+| Maximize the focused chat pane or restore its split layout. | Развернуть активную область чата или восстановить её разделение. | app-command-metadata (text) | `src/wave2-03.json` |
+| Maximum active runs | Максимум активных запусков | plugin workflows (label) | `src/bb-0.50-plugins.json` |
+| Maximum agent calls | Максимум вызовов агентов | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Maximum automatic wait | Максимальное автоматическое ожидание | plugin provider-retry (label) | `src/bb-0.50-plugins.json` |
 | Maximum notification bytes | Максимум байт в уведомлении | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Maximum turns reached | Достигнут лимит ходов |  | `src/wave2-09.json` |
@@ -904,7 +911,6 @@
 | Plugin | Плагин | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `core.json` |
 | Plugin action failed | Не удалось выполнить действие плагина | plugin-frontend (text) | `src/bb-0.50.json` |
 | Plugin API Tester | Тестер API плагинов | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `core.json` |
-| Plugin API Tester is active | Тестер API плагинов активен | plugin plugin-api-tester (text) | `core.json` |
 | Plugin authoring skill | Навык создания плагинов | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
 | Plugin cache is already clean | Кеш плагинов уже чист | index (text) | `src/bb-0.50.json` |
 | Plugin categories | Категории плагинов | ToolsView (aria-label) | `src/bb-0.50.json` |
@@ -1009,11 +1015,5 @@
 | Previous task | Предыдущая задача | plugin tasks (aria-label) | `src/wave5.json` |
 | Previous thread | Предыдущий тред | app-command-metadata (text) | `src/wave2-03.json` |
 | price not listed\* | цена не указана\* |  | `src/pi-gateways.json` |
-| price unknown | цена неизвестна |  | `src/pi-gateways.json` |
-| Prices appear once the connection is tested — the list above is what models.json holds today. | Цены появятся после проверки подключения — выше показано то, что сейчас лежит в models.json. |  | `src/pi-gateways.json` |
-| Primary | Основная |  | `src/batch3.json` |
-| Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Вывести адрес и короткоживущий токен, чтобы вручную направить MCP-клиент на шлюз | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Print the address to open in a browser to sign in to a connection's server | Вывести адрес, который нужно открыть в браузере для входа на сервер подключения | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Priority | Приоритет | plugin account-pool, plugin tasks (text, label, priority) | `src/wave6.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
