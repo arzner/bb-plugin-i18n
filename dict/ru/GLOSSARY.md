@@ -923,4 +923,6 @@ again." after the link "Get a new code" of a rejected pairing.
 | uncommitted change, commit on no branch | незакоммиченное изменение, коммит вне веток |
 | storage action | действие с хранилищем |
 | two counts in one sentence | each count after a colon or in parentheses, so no noun agrees with the first (the plural form follows the last): «Файлов от 10 МБ: 5, тредов из архива: 1.» |
+| a retention policy's option "After 1 week" | «Через 1 неделю», «Через 30 дней» (a row, the period in the accusative) |
+| a count and a size in one short line (cold storage's badge "5 threads · 1.2 GB") | the count after a colon: «Тредов: 5 · 1.2 ГБ» (the size is the last number) |
 | a period in "not used in {period}" | as the option's name in quotes: «не использовавшиеся дольше срока «1 неделя»» |

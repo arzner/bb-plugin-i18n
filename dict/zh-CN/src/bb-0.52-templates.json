@@ -232,6 +232,10 @@
     "zh-CN": "刚刚已扫描"
   },
   {
+    "en": "Offline · last seen just now",
+    "zh-CN": "离线 · 上次在线：刚刚"
+  },
+  {
     "en": "Active threads",
     "zh-CN": "活跃对话"
   },
@@ -314,9 +318,5 @@
   {
     "en": "not scanned",
     "zh-CN": "未扫描"
-  },
-  {
-    "en": "Offline · last seen just now",
-    "zh-CN": "离线 · 上次在线：刚刚"
   }
 ]

@@ -1014,3 +1014,4 @@ again." after the link "Get a new code" of a rejected pairing.
 | uncommitted change, commit on no branch | незакомічена зміна, коміт поза гілками |
 | storage action | дія зі сховищем |
 | two counts in one sentence | each count after a colon or in parentheses, so no noun agrees with the first: «Файлів від 10 МБ: 5, в архівованих тредах: 1.» |
+| a retention policy's option "After 1 week" | Через 1 тиждень (a row) |

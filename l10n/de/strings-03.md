@@ -629,7 +629,7 @@
 | issued just now | gerade eben ausgestellt |  | `core.json` |
 | Issues | *same as English* | plugin github (text) | `src/bb-0.50-31.json` |
 | It did not come back to bb | Es kam nicht zu bb zurück | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Es hat nicht committete Änderungen, die beim Entfernen verloren gehen. Die Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden. |  | `src/bb-0.52-templates.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Er hat nicht committete Änderungen, die beim Entfernen verloren gehen. Die Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Er ist gesperrt, was meist bedeutet, dass ein Tool oder Agent noch darauf angewiesen ist. | plugin storage-retention (locked) | `src/bb-0.50-33.json` |
 | It is no longer a worktree of this repository | Er ist kein Worktree dieses Repositorys mehr | plugin storage-retention (notWorktree) | `src/bb-0.50-33.json` |
 | It may have been removed by an edit or hidden by a context clear. | Die Nachricht wurde möglicherweise durch eine Bearbeitung entfernt oder durch das Leeren des Kontexts ausgeblendet. | thread-detail (description) | `src/bb-0.50-23.json` |

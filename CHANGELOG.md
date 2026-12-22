@@ -11,7 +11,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "40 GB free", "scanned 5m ago", "Offline · last seen 3h ago"), the
   retention policy's last run, cold storage ("Last moved 2d ago · 3
   moving", "Moved 1d ago · 12 MB", "5 threads · 1.2 GB", a search without
-  results), the cleanup rows and their confirmations ("Delete 21 large
+  results, both short lines spelled per unit of size and time), the cleanup rows and their confirmations ("Delete 21 large
   files (1.2 GB)?", "Remove 4 worktrees not used in 30 days (2.1 GB)?",
   "Remove “feat-login” anyway (12 MB)?", the sentences about archived
   files, dev instances and uncommitted changes), a thread that holds a
@@ -21,16 +21,25 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   takes the size or the time as a `{label}`, which the new size templates
   ("{n} MB", …) and the existing time templates translate. Periods and
   counts on their own ("30 days", "3 worktrees").
+- Rows for the panel's sentences bb splits into text nodes: "3 worktrees
+  found", "2 checkouts awaiting removal", "Also linked to 2 other
+  threads", "4 instances selected · 1.2 GB" and a retention policy's
+  options ("After 1 week", "After 30 days": «Через 1 неделю», „Nach 30
+  Tagen“).
+- The panel keeps a thread's title as written (the list of the threads
+  that use the most storage, a worktree's thread, cold storage's rows):
+  a title "30 days" or "Active threads" is no label there. bb's "Untitled
+  thread" stays translated.
 - Exact entries for the values bb puts in the slots: "Active threads", the
   notices after a path is copied, the dev storage groups' "Select all …"
   and "Remove all …", the large files' limit, "Last used just now" and
   the other "just now" forms, and the machine row's scan states.
 - Templates that start with a count are only tried for a label that
   starts with a digit (src/patterns.ts): a label that starts otherwise
-  skips them. About a fifth less time per label no template reads, more
+  skips them. About a quarter less time per label no template reads, more
   than this release's templates add.
 - templates-excluded.json: tier 2, part 1. 154 shapes leave "Not looked
-  at yet": storage-retention's (15 covered, 36 in groups with their
+  at yet": storage-retention's (14 covered, 37 in groups with their
   reason: a helper's value per template, an exact entry per value, longer
   than 240 characters, a detail never shown, and three that stay English
   in the #375 group) and every tier 2 shape that is no label (the YAML

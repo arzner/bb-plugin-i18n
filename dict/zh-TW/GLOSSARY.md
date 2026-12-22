@@ -1113,3 +1113,4 @@ otherwise (#102).
 | orphaned storage | 孤立儲存 |
 | uncommitted change, commit on no branch | 未提交的變更、不在任何分支上的提交 |
 | storage action | 儲存操作 |
+| a retention policy's option "After 1 week" | 1 週後 (a row) |

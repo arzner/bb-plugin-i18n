@@ -248,6 +248,10 @@
     "uk": "проскановано щойно"
   },
   {
+    "en": "Offline · last seen just now",
+    "uk": "Не в мережі · була в мережі щойно"
+  },
+  {
     "en": "Active threads",
     "uk": "Активні треди"
   },
@@ -313,7 +317,7 @@
   },
   {
     "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
-    "uk": "У ньому є незакомічені зміни, їх буде втрачено під час видалення. Гілки збережуться. Це не можна скасувати."
+    "uk": "У ній є незакомічені зміни, їх буде втрачено під час видалення. Гілки збережуться. Це не можна скасувати."
   },
   {
     "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
@@ -330,9 +334,5 @@
   {
     "en": "not scanned",
     "uk": "не проскановано"
-  },
-  {
-    "en": "Offline · last seen just now",
-    "uk": "Не в мережі · була в мережі щойно"
   }
 ]

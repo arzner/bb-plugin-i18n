@@ -248,6 +248,10 @@
     "es": "analizado hace un momento"
   },
   {
+    "en": "Offline · last seen just now",
+    "es": "Sin conexión · última conexión hace un momento"
+  },
+  {
     "en": "Active threads",
     "es": "Hilos activos"
   },
@@ -313,11 +317,11 @@
   },
   {
     "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
-    "es": "Tiene cambios sin commit, que se pierden al quitarlo. Sus ramas se conservan. No se puede deshacer."
+    "es": "Tiene cambios sin commit, que se pierden al quitarla. Sus ramas se conservan. No se puede deshacer."
   },
   {
     "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
-    "es": "Todos tienen cambios sin commit, que se pierden al quitarlos. Sus ramas se conservan. No se puede deshacer."
+    "es": "Todas tienen cambios sin commit, que se pierden al quitarlas. Sus ramas se conservan. No se puede deshacer."
   },
   {
     "en": "scanning…",
@@ -330,9 +334,5 @@
   {
     "en": "not scanned",
     "es": "sin analizar"
-  },
-  {
-    "en": "Offline · last seen just now",
-    "es": "Sin conexión · última conexión hace un momento"
   }
 ]

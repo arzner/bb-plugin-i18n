@@ -248,6 +248,10 @@
     "ko": "방금 검사함"
   },
   {
+    "en": "Offline · last seen just now",
+    "ko": "오프라인 · 마지막 접속: 방금"
+  },
+  {
     "en": "Active threads",
     "ko": "활성 스레드"
   },
@@ -330,9 +334,5 @@
   {
     "en": "not scanned",
     "ko": "검사 안 함"
-  },
-  {
-    "en": "Offline · last seen just now",
-    "ko": "오프라인 · 마지막 접속: 방금"
   }
 ]

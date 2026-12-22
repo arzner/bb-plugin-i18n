@@ -232,6 +232,10 @@
     "de": "gerade eben gescannt"
   },
   {
+    "en": "Offline · last seen just now",
+    "de": "Offline · zuletzt online gerade eben"
+  },
+  {
     "en": "Active threads",
     "de": "Aktive Threads"
   },
@@ -297,7 +301,7 @@
   },
   {
     "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
-    "de": "Es hat nicht committete Änderungen, die beim Entfernen verloren gehen. Die Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden."
+    "de": "Er hat nicht committete Änderungen, die beim Entfernen verloren gehen. Die Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden."
   },
   {
     "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
@@ -314,9 +318,5 @@
   {
     "en": "not scanned",
     "de": "nicht gescannt"
-  },
-  {
-    "en": "Offline · last seen just now",
-    "de": "Offline · zuletzt online gerade eben"
   }
 ]

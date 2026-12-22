@@ -248,6 +248,10 @@
     "zh-TW": "剛剛已掃描"
   },
   {
+    "en": "Offline · last seen just now",
+    "zh-TW": "離線 · 上次上線：剛剛"
+  },
+  {
     "en": "Active threads",
     "zh-TW": "使用中的對話"
   },
@@ -330,9 +334,5 @@
   {
     "en": "not scanned",
     "zh-TW": "未掃描"
-  },
-  {
-    "en": "Offline · last seen just now",
-    "zh-TW": "離線 · 上次上線：剛剛"
   }
 ]

@@ -36,17 +36,22 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
     [`{n} ${unit} in {n2} thread|{n} ${unit} in {n2} threads`, `12 ${unit} in 3 threads`, ["12", "3"]] as const,
     [`{n} ${unit} in {n2} dev instance|{n} ${unit} in {n2} dev instances`, `1.2 ${unit} in 2 dev instances`, ["1.2", "2"]] as const,
   ]),
+  // Cold storage's rows and badge: the time and the size, or the count and the size, spelled.
+  ...UNITS.flatMap((unit) => [
+    ...TIMES.map(([time, value]) => [`Moved ${time} · {n2} ${unit}`, `Moved ${value} · 12 ${unit}`, [value.replace(/\D+/g, ""), "12"]] as const),
+    [`Moved just now · {n} ${unit}`, `Moved just now · 512 ${unit}`, ["512"]] as const,
+    [`{n} thread · {n2} ${unit}|{n} threads · {n2} ${unit}`, `5 threads · 1.2 ${unit}`, ["5", "1.2"]] as const,
+    [`{n} match · {n2} ${unit}|{n} matches · {n2} ${unit}`, `2 matches · 300 ${unit}`, ["2", "300"]] as const,
+  ]),
   // Relative times in short frames, one template per unit of time.
   ...TIMES.flatMap(([time, value]) => [
     [`Last used ${time}`, `Last used ${value}`, [value.replace(/\D+/g, "")]] as const,
     [`Last moved ${time}`, `Last moved ${value}`, [value.replace(/\D+/g, "")]] as const,
     [`Last moved ${time} · {n2} moving`, `Last moved ${value} · 7 moving`, [value.replace(/\D+/g, ""), "7"]] as const,
-    [`Moved ${time} · {label}`, `Moved ${value} · 12 MB`, [value.replace(/\D+/g, ""), "12"]] as const,
     [`scanned ${time}`, `scanned ${value}`, [value.replace(/\D+/g, "")]] as const,
     [`Offline · last seen ${time}`, `Offline · last seen ${value}`, [value.replace(/\D+/g, "")]] as const,
   ]),
   ["Last moved just now · {n} moving", "Last moved just now · 2 moving", ["2"]],
-  ["Moved just now · {label}", "Moved just now · 512 B", ["512 B"]],
   ["Nothing moved yet · {n} moving", "Nothing moved yet · 4 moving", ["4"]],
   ["Last checked {label} · {n} archived · {n2} moved to cold storage · {n3} deleted", "Last checked 2h ago · 4 archived · 1 moved to cold storage · 6 deleted", ["4", "1", "6"]],
   ["Last checked {label} · {n} archived · {n2} moved to cold storage · {n3} deleted · {n4} failed", "Last checked just now · 4 archived · 1 moved to cold storage · 6 deleted · 2 failed", ["4", "1", "6", "2"]],
@@ -64,8 +69,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
     "3 uncommitted changes · 1 commit on no branch",
     ["3", "1"],
   ],
-  ["{n} thread · {label}|{n} threads · {label}", "5 threads · 1.2 GB", ["5", "1.2"]],
-  ["{n} match · {label}|{n} matches · {label}", "2 matches · 300 KB", ["2", "300"]],
   ["Remove {n} checkout|Remove {n} checkouts", "Remove 3 checkouts", ["3"]],
   ["Remove {n} worktree|Remove {n} worktrees", "Remove 4 worktrees", ["4"]],
   ["Remove all {n}", "Remove all 5", ["5"]],
@@ -157,7 +160,8 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Last moved 2d ago · 21 moving": "Последний перенос: 2 дн. назад · переносится: 21",
     "Remove “feat-login” anyway (12 MB)?": "Всё равно удалить «feat-login» (12 МБ)?",
     "Remove 4 worktrees not used in 1 week (2.1 GB)?": "Удалить рабочие деревья, не использовавшиеся дольше срока «1 неделя» (4, 2.1 ГБ)?",
-    "Moved just now · 512 B": "Перенесён только что · 512 B",
+    "Moved just now · 512 B": "Перенесён только что · 512 Б",
+    "1 thread · 12 MB": "Тредов: 1 · 12 МБ",
     "21 days": "21 день",
     "Remove 22 checkouts": "Удалить 22 рабочие копии",
   },
@@ -178,9 +182,13 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "1 GB free": "1 GB libre",
     "Delete 1 large file (12 MB)?": "¿Eliminar 1 archivo grande (12 MB)?",
     "2 instances removed · 1.2 GB freed": "2 instancias quitadas · espacio liberado: 1.2 GB",
+    "Remove all 1": "Quitar todo (1)",
+    "Keep the 1 with changes": "Mantener con cambios (1)",
+    "1 of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.": "1 de ellas tiene cambios sin commit, que se pierden al quitarlas. Sus ramas se conservan. No se puede deshacer.",
   },
   "pt-BR": {
     "40 GB free": "40 GB livres",
+    "Remove all 1": "Remover tudo (1)",
     "Remove 1 checkout": "Remover 1 cópia local",
   },
   ja: {
@@ -190,6 +198,8 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
   },
   ko: {
     "12 MB in 3 threads": "스레드 3개에 12MB",
+    "12 MB": "12MB",
+    "Remove “feat-login” anyway (12 MB)?": "그래도 “feat-login”(12MB) 제거할까요?",
     "Last used 5m ago": "마지막 사용: 5분 전",
   },
   "zh-CN": {
@@ -246,6 +256,9 @@ const LEFT_OUT: readonly string[] = [
   "Keep the old one with changes",
   "Delete the cache from cold storage",
 ];
+
+/** An agent's words in a one-piece timeline row that start like cold storage's badge or row (review round 2): no template reads them. */
+const AGENT_ROWS: readonly string[] = ["2 matches · Settings", "2 matches · README.md", "3 threads · Fix build", "Moved 3d ago · Settings", "Moved just now · done"];
 
 let translator: Translator | null = null;
 afterEach(() => {
@@ -326,6 +339,88 @@ describe("labels of the Storage & retention plugin (#273, tier 2, part 1)", () =
       expect(templates.match("Project: 3 threads · 12 MB")?.template).toBe("Project: {name}");
       // bb's own machine status line, which holds more after the time, keeps its template (Settings → Machines).
       expect(templates.match("Offline · last seen 3h ago · macOS · paired Yesterday")?.template).toMatch(/^\{label\} · paired /);
+    });
+
+    it(`${locale}: leaves an agent's one-piece timeline row that starts like a short frame as written, text and hint`, () => {
+      for (const text of AGENT_ROWS) expect(translate(text), text).toBeNull();
+      document.body.innerHTML = AGENT_ROWS.map(
+        (text, index) =>
+          `<div data-timeline-row-id="r${index}"><div class="flex min-w-0 items-center gap-2">` +
+          `<span id="t${index}" class="min-w-0 max-w-full text-sm leading-5 inline-flex items-baseline gap-1 overflow-hidden whitespace-nowrap" title="${text}">` +
+          `<span id="p${index}" class="shrink-0 whitespace-pre">${text}</span></span></div></div>`,
+      ).join("");
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
+      translator.start();
+      AGENT_ROWS.forEach((text, index) => {
+        expect(document.getElementById(`p${index}`)!.textContent, text).toBe(text);
+        expect(document.getElementById(`t${index}`)!.getAttribute("title"), text).toBe(text);
+      });
+    });
+
+    it(`${locale}: keeps a thread's title in the plugin's panel as written, and bb's "Untitled thread" translated`, () => {
+      const titles = ["30 days", "Active threads", "2 weeks"];
+      document.body.innerHTML =
+        `<div data-bb-plugin="bb--storage-retention">` +
+        titles
+          .map(
+            (title, index) =>
+              `<button id="b${index}" class="group min-w-0 break-words text-left text-sm font-normal" title="${title}"><span class="group-hover:underline">${title}</span></button>` +
+              `<p><button id="w${index}" class="hover:text-foreground hover:underline">${title}</button></p>` +
+              `<div class="min-w-0 flex-1"><span id="c${index}" class="block truncate text-sm">${title}</span><span class="mt-0.5 block truncate text-xs text-subtle-foreground">Moved 2d ago · 12 MB</span></div>`,
+          )
+          .join("") +
+        `<div class="min-w-0 flex-1"><span id="untitled" class="block truncate text-sm">Untitled thread</span></div>` +
+        `<span id="period">30 days</span></div>`;
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
+      translator.start();
+      titles.forEach((title, index) => {
+        expect(document.getElementById(`b${index}`)!.textContent, title).toBe(title);
+        expect(document.getElementById(`b${index}`)!.getAttribute("title"), title).toBe(title);
+        expect(document.getElementById(`w${index}`)!.textContent, title).toBe(title);
+        expect(document.getElementById(`c${index}`)!.textContent, title).toBe(title);
+      });
+      expect(document.getElementById("untitled")!.textContent).toBe(dictionary["Untitled thread"]);
+      // The same words outside a title are bb's period.
+      expect(document.getElementById("period")!.textContent).toBe(translate("30 days"));
+      expect(document.body.textContent).toContain(translate("Moved 2d ago · 12 MB")!);
+    });
+
+    it(`${locale}: translates the panel's sentences that bb splits into text nodes, as one row`, () => {
+      const rows = rowsFor(locale);
+      document.body.innerHTML =
+        `<div data-bb-plugin="bb--storage-retention">` +
+        `<details><summary id="found">3 worktrees<!-- --> found</summary></details>` +
+        `<details><summary id="awaiting">2 checkouts<!-- --> <!-- -->awaiting removal</summary></details>` +
+        `<p id="linked">Also linked to<!-- --> <!-- -->2 other threads</p>` +
+        `<p id="selected">4 instances<!-- --> selected ·<!-- --> <!-- -->1.2 GB</p>` +
+        `<span id="after1">After <!-- -->1 week</span><span id="after30">After <!-- -->30 days</span><span id="after1y">After <!-- -->1 year</span>` +
+        `</div>`;
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows, root: document.body, editorPlaceholders: [] });
+      translator.start();
+      const text = (id: string) => document.getElementById(id)!.textContent!;
+      for (const [id, english] of [
+        ["found", "3 worktrees found"],
+        ["awaiting", "2 checkouts awaiting removal"],
+        ["linked", "Also linked to 2 other threads"],
+        ["selected", "4 instances selected · 1.2 GB"],
+        ["after1", "After 1 week"],
+        ["after30", "After 30 days"],
+        ["after1y", "After 1 year"],
+      ] as const) {
+        expect(text(id), english).not.toBe(english);
+        for (const word of ["found", "awaiting", "linked", "selected", "After", "week", "days", "year"]) {
+          expect(text(id), english).not.toContain(word);
+        }
+      }
+      expect(text("selected")).toContain("1.2 GB");
+      const expected: Partial<Record<DictionaryLocale, Record<string, string>>> = {
+        ru: { found: "3 рабочих дерева найдено", after1: "Через 1 неделю", after30: "Через 30 дней", linked: "Также связан ещё с 2 тредами" },
+        de: { after30: "Nach 30 Tagen", after1: "Nach 1 Woche", awaiting: "2 Checkouts warten auf Entfernung" },
+        // bb writes " found" with its space, which stays at the piece's edge.
+        ja: { after30: "30日後", found: "3個のワークツリーが 見つかりました" },
+      };
+      // A slot left empty keeps the space bb wrote after "After ", which the line collapses.
+      for (const [id, value] of Object.entries(expected[locale] ?? {})) expect(text(id).trim(), id).toBe(value);
     });
 
     it(`${locale}: translates the machine row's pieces on bb's DOM`, () => {

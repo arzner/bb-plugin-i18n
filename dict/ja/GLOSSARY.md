@@ -991,3 +991,4 @@ full-width colon above
 | orphaned storage | 孤立したストレージ |
 | uncommitted change, commit on no branch | 未コミットの変更、どのブランチにもないコミット |
 | storage action | ストレージ操作 |
+| a retention policy's option "After 1 week" | 1週間後 (a row) |

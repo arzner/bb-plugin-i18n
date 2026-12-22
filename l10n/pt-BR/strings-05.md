@@ -393,7 +393,7 @@
 | Then reload. | Depois recarregue. | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | Não há mensagem nova para agendar ou anexar dados. | thread-detail (text) | `src/bb-0.51-06.json` |
 | There is nothing to send right now. | Não há nada para enviar agora. | thread-detail (text) | `src/bb-0.51-06.json` |
-| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Todos têm alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer. |  | `src/bb-0.52-templates.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Todas têm alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer. |  | `src/bb-0.52-templates.json` |
 | Thinking | Pensando | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | Pensando… | thread-detail (text) | `src/bb-0.51-06.json` |
 | This action cannot be undone. | Esta ação não pode ser desfeita. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |

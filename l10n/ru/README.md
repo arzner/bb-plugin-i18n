@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 683 |
+| templates | 707 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 31 |
-| sentences translated as one unit | 107 |
+| sentences translated as one unit | 114 |
 | window titles | 40 |
 
 ## Strings
@@ -696,13 +696,12 @@ examples of the numbers it is used for.
 | Last moved `{n}`m ago · `{n2}` moving | Последний перенос: `{n}` мин назад · переносится: `{n2}` |
 | Last moved `{n}`h ago · `{n2}` moving | Последний перенос: `{n}` ч назад · переносится: `{n2}` |
 | Last moved `{n}`d ago · `{n2}` moving | Последний перенос: `{n}` дн. назад · переносится: `{n2}` |
-| Moved `{n}`m ago · {label} | Перенесён `{n}` мин назад · {label} |
-| Moved `{n}`h ago · {label} | Перенесён `{n}` ч назад · {label} |
-| Moved `{n}`d ago · {label} | Перенесён `{n}` дн. назад · {label} |
-| Moved just now · {label} | Перенесён только что · {label} |
 | scanned `{n}`m ago | просканировано `{n}` мин назад |
 | scanned `{n}`h ago | просканировано `{n}` ч назад |
 | scanned `{n}`d ago | просканировано `{n}` дн. назад |
+| Offline · last seen `{n}`m ago | Не в сети · была в сети `{n}` мин назад |
+| Offline · last seen `{n}`h ago | Не в сети · была в сети `{n}` ч назад |
+| Offline · last seen `{n}`d ago | Не в сети · была в сети `{n}` дн. назад |
 | Last moved just now · `{n}` moving | Последний перенос: только что · переносится: `{n}` |
 | `{n}` KB | `{n}` КБ |
 | `{n}` MB | `{n}` МБ |
@@ -728,6 +727,36 @@ examples of the numbers it is used for.
 | `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **1, 21, 31:** `{n}` МБ в `{n2}` экземпляре разработки<br>**2, 3, 4:** `{n}` МБ в `{n2}` экземплярах разработки<br>**0, 5, 6, 0.5:** `{n}` МБ в `{n2}` экземплярах разработки |
 | `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **1, 21, 31:** `{n}` ГБ в `{n2}` экземпляре разработки<br>**2, 3, 4:** `{n}` ГБ в `{n2}` экземплярах разработки<br>**0, 5, 6, 0.5:** `{n}` ГБ в `{n2}` экземплярах разработки |
 | `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **1, 21, 31:** `{n}` ТБ в `{n2}` экземпляре разработки<br>**2, 3, 4:** `{n}` ТБ в `{n2}` экземплярах разработки<br>**0, 5, 6, 0.5:** `{n}` ТБ в `{n2}` экземплярах разработки |
+| Moved `{n}`m ago · `{n2}` B | Перенесён `{n}` мин назад · `{n2}` Б |
+| Moved `{n}`h ago · `{n2}` B | Перенесён `{n}` ч назад · `{n2}` Б |
+| Moved `{n}`d ago · `{n2}` B | Перенесён `{n}` дн. назад · `{n2}` Б |
+| Moved just now · `{n}` B | Перенесён только что · `{n}` Б |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | Тредов: `{n}` · `{n2}` Б |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | Совпадений: `{n}` · `{n2}` Б |
+| Moved `{n}`m ago · `{n2}` KB | Перенесён `{n}` мин назад · `{n2}` КБ |
+| Moved `{n}`h ago · `{n2}` KB | Перенесён `{n}` ч назад · `{n2}` КБ |
+| Moved `{n}`d ago · `{n2}` KB | Перенесён `{n}` дн. назад · `{n2}` КБ |
+| Moved just now · `{n}` KB | Перенесён только что · `{n}` КБ |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | Тредов: `{n}` · `{n2}` КБ |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | Совпадений: `{n}` · `{n2}` КБ |
+| Moved `{n}`m ago · `{n2}` MB | Перенесён `{n}` мин назад · `{n2}` МБ |
+| Moved `{n}`h ago · `{n2}` MB | Перенесён `{n}` ч назад · `{n2}` МБ |
+| Moved `{n}`d ago · `{n2}` MB | Перенесён `{n}` дн. назад · `{n2}` МБ |
+| Moved just now · `{n}` MB | Перенесён только что · `{n}` МБ |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | Тредов: `{n}` · `{n2}` МБ |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | Совпадений: `{n}` · `{n2}` МБ |
+| Moved `{n}`m ago · `{n2}` GB | Перенесён `{n}` мин назад · `{n2}` ГБ |
+| Moved `{n}`h ago · `{n2}` GB | Перенесён `{n}` ч назад · `{n2}` ГБ |
+| Moved `{n}`d ago · `{n2}` GB | Перенесён `{n}` дн. назад · `{n2}` ГБ |
+| Moved just now · `{n}` GB | Перенесён только что · `{n}` ГБ |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | Тредов: `{n}` · `{n2}` ГБ |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | Совпадений: `{n}` · `{n2}` ГБ |
+| Moved `{n}`m ago · `{n2}` TB | Перенесён `{n}` мин назад · `{n2}` ТБ |
+| Moved `{n}`h ago · `{n2}` TB | Перенесён `{n}` ч назад · `{n2}` ТБ |
+| Moved `{n}`d ago · `{n2}` TB | Перенесён `{n}` дн. назад · `{n2}` ТБ |
+| Moved just now · `{n}` TB | Перенесён только что · `{n}` ТБ |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | Тредов: `{n}` · `{n2}` ТБ |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | Совпадений: `{n}` · `{n2}` ТБ |
 | `{n}` day<br>`{n}` days | **1, 21, 31:** `{n}` день<br>**2, 3, 4:** `{n}` дня<br>**0, 5, 6, 0.5:** `{n}` дней |
 | `{n}` week<br>`{n}` weeks | **1, 21, 31:** `{n}` неделя<br>**2, 3, 4:** `{n}` недели<br>**0, 5, 6, 0.5:** `{n}` недель |
 | `{n}` year<br>`{n}` years | **1, 21, 31:** `{n}` год<br>**2, 3, 4:** `{n}` года<br>**0, 5, 6, 0.5:** `{n}` лет |
@@ -737,8 +766,6 @@ examples of the numbers it is used for.
 | `{n}` uncommitted change<br>`{n}` uncommitted changes | **1, 21, 31:** `{n}` незакоммиченное изменение<br>**2, 3, 4:** `{n}` незакоммиченных изменения<br>**0, 5, 6, 0.5:** `{n}` незакоммиченных изменений |
 | `{n}` commit on no branch<br>`{n}` commits on no branch | **1, 21, 31:** `{n}` коммит вне веток<br>**2, 3, 4:** `{n}` коммита вне веток<br>**0, 5, 6, 0.5:** `{n}` коммитов вне веток |
 | `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | Незакоммиченных изменений: `{n}` · коммитов вне веток: `{n2}` |
-| `{n}` thread · {label}<br>`{n}` threads · {label} | **1, 21, 31:** `{n}` тред · {label}<br>**2, 3, 4:** `{n}` треда · {label}<br>**0, 5, 6, 0.5:** `{n}` тредов · {label} |
-| `{n}` match · {label}<br>`{n}` matches · {label} | **1, 21, 31:** `{n}` совпадение · {label}<br>**2, 3, 4:** `{n}` совпадения · {label}<br>**0, 5, 6, 0.5:** `{n}` совпадений · {label} |
 | Remove `{n}` checkout<br>Remove `{n}` checkouts | **1, 21, 31:** Удалить `{n}` рабочую копию<br>**2, 3, 4:** Удалить `{n}` рабочие копии<br>**0, 5, 6, 0.5:** Удалить `{n}` рабочих копий |
 | Remove `{n}` worktree<br>Remove `{n}` worktrees | **1, 21, 31:** Удалить `{n}` рабочее дерево<br>**2, 3, 4:** Удалить `{n}` рабочих дерева<br>**0, 5, 6, 0.5:** Удалить `{n}` рабочих деревьев |
 | Remove all `{n}` | Удалить все (`{n}`) |
@@ -746,9 +773,6 @@ examples of the numbers it is used for.
 | `{n}` storage action completed<br>`{n}` storage actions completed | Выполнено действий с хранилищем: `{n}` |
 | `{n}` instance deleted<br>`{n}` instances deleted | Удалено экземпляров: `{n}` |
 | `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | Удалено экземпляров: `{n}` · освобождено {label} |
-| Offline · last seen `{n}`m ago | Не в сети · была в сети `{n}` мин назад |
-| Offline · last seen `{n}`h ago | Не в сети · была в сети `{n}` ч назад |
-| Offline · last seen `{n}`d ago | Не в сети · была в сети `{n}` дн. назад |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | Последняя проверка: {label} · в архив: `{n}` · в холодное хранилище: `{n2}` · удалено: `{n3}` |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | Последняя проверка: {label} · в архив: `{n}` · в холодное хранилище: `{n2}` · удалено: `{n3}` · с ошибкой: `{n4}` |
 | Nothing moved yet · `{n}` moving | Пока ничего не перенесено · переносится: `{n}` |
@@ -1097,6 +1121,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | Агенты: `{n}`/`{n2}` · │ \[…\] │ с запуска | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | Агенты: `{n}`/`{n2}` · │ \[…\] │ всего | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | Агенты: `{n}`/`{n2}` · │ Не начато | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | **1, 21, 31:** `{n}` рабочее дерево │ найдено<br>**2, 3, 4:** `{n}` рабочих дерева │ найдено<br>**0, 5, 6, 0.5:** `{n}` рабочих деревьев │ найдено | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | Выбрано экземпляров: `{n}` │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | **1, 21, 31:** Через │ `{n}` день<br>**2, 3, 4:** Через │ `{n}` дня<br>**0, 5, 6, 0.5:** Через │ `{n}` дней | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | **1, 21, 31:** Через │ `{n}` неделю<br>**2, 3, 4:** Через │ `{n}` недели<br>**0, 5, 6, 0.5:** Через │ `{n}` недель | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | **1, 21, 31:** Через │ `{n}` год<br>**2, 3, 4:** Через │ `{n}` года<br>**0, 5, 6, 0.5:** Через │ `{n}` лет | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | **1, 21, 31:** `{n}` рабочая копия │ ожидает удаления<br>**2, 3, 4:** `{n}` рабочие копии │ ожидают удаления<br>**0, 5, 6, 0.5:** `{n}` рабочих копий │ ожидают удаления | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | **1, 21, 31:** Также связан ещё с │ `{n}` тредом<br>**2, 3, 4:** Также связан ещё с │ `{n}` тредами<br>**0, 5, 6, 0.5:** Также связан ещё с │ `{n}` тредами | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

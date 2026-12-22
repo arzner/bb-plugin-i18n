@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 684 |
+| templates | 708 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 102 |
+| sentences translated as one unit | 109 |
 | window titles | 40 |
 
 ## Strings
@@ -694,13 +694,12 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Last moved `{n}`m ago · `{n2}` moving | 上次移动：`{n}` 分钟前 · 正在移动 `{n2}` 个 |
 | Last moved `{n}`h ago · `{n2}` moving | 上次移动：`{n}` 小时前 · 正在移动 `{n2}` 个 |
 | Last moved `{n}`d ago · `{n2}` moving | 上次移动：`{n}` 天前 · 正在移动 `{n2}` 个 |
-| Moved `{n}`m ago · {label} | `{n}` 分钟前移动 · {label} |
-| Moved `{n}`h ago · {label} | `{n}` 小时前移动 · {label} |
-| Moved `{n}`d ago · {label} | `{n}` 天前移动 · {label} |
-| Moved just now · {label} | 刚刚移动 · {label} |
 | scanned `{n}`m ago | `{n}` 分钟前已扫描 |
 | scanned `{n}`h ago | `{n}` 小时前已扫描 |
 | scanned `{n}`d ago | `{n}` 天前已扫描 |
+| Offline · last seen `{n}`m ago | 离线 · 上次在线：`{n}` 分钟前 |
+| Offline · last seen `{n}`h ago | 离线 · 上次在线：`{n}` 小时前 |
+| Offline · last seen `{n}`d ago | 离线 · 上次在线：`{n}` 天前 |
 | Last moved just now · `{n}` moving | 上次移动：刚刚 · 正在移动 `{n}` 个 |
 | `{n}` KB | `{n}` KB |
 | `{n}` MB | `{n}` MB |
@@ -726,6 +725,36 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | `{n2}` 个开发实例共 `{n}` MB |
 | `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | `{n2}` 个开发实例共 `{n}` GB |
 | `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | `{n2}` 个开发实例共 `{n}` TB |
+| Moved `{n}`m ago · `{n2}` B | `{n}` 分钟前移动 · `{n2}` B |
+| Moved `{n}`h ago · `{n2}` B | `{n}` 小时前移动 · `{n2}` B |
+| Moved `{n}`d ago · `{n2}` B | `{n}` 天前移动 · `{n2}` B |
+| Moved just now · `{n}` B | 刚刚移动 · `{n}` B |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | `{n}` 个对话 · `{n2}` B |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | `{n}` 个匹配 · `{n2}` B |
+| Moved `{n}`m ago · `{n2}` KB | `{n}` 分钟前移动 · `{n2}` KB |
+| Moved `{n}`h ago · `{n2}` KB | `{n}` 小时前移动 · `{n2}` KB |
+| Moved `{n}`d ago · `{n2}` KB | `{n}` 天前移动 · `{n2}` KB |
+| Moved just now · `{n}` KB | 刚刚移动 · `{n}` KB |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | `{n}` 个对话 · `{n2}` KB |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | `{n}` 个匹配 · `{n2}` KB |
+| Moved `{n}`m ago · `{n2}` MB | `{n}` 分钟前移动 · `{n2}` MB |
+| Moved `{n}`h ago · `{n2}` MB | `{n}` 小时前移动 · `{n2}` MB |
+| Moved `{n}`d ago · `{n2}` MB | `{n}` 天前移动 · `{n2}` MB |
+| Moved just now · `{n}` MB | 刚刚移动 · `{n}` MB |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | `{n}` 个对话 · `{n2}` MB |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | `{n}` 个匹配 · `{n2}` MB |
+| Moved `{n}`m ago · `{n2}` GB | `{n}` 分钟前移动 · `{n2}` GB |
+| Moved `{n}`h ago · `{n2}` GB | `{n}` 小时前移动 · `{n2}` GB |
+| Moved `{n}`d ago · `{n2}` GB | `{n}` 天前移动 · `{n2}` GB |
+| Moved just now · `{n}` GB | 刚刚移动 · `{n}` GB |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | `{n}` 个对话 · `{n2}` GB |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | `{n}` 个匹配 · `{n2}` GB |
+| Moved `{n}`m ago · `{n2}` TB | `{n}` 分钟前移动 · `{n2}` TB |
+| Moved `{n}`h ago · `{n2}` TB | `{n}` 小时前移动 · `{n2}` TB |
+| Moved `{n}`d ago · `{n2}` TB | `{n}` 天前移动 · `{n2}` TB |
+| Moved just now · `{n}` TB | 刚刚移动 · `{n}` TB |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | `{n}` 个对话 · `{n2}` TB |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | `{n}` 个匹配 · `{n2}` TB |
 | `{n}` day<br>`{n}` days | `{n}` 天 |
 | `{n}` week<br>`{n}` weeks | `{n}` 周 |
 | `{n}` year<br>`{n}` years | `{n}` 年 |
@@ -735,8 +764,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` uncommitted change<br>`{n}` uncommitted changes | `{n}` 处未提交的更改 |
 | `{n}` commit on no branch<br>`{n}` commits on no branch | `{n}` 个不在任何分支上的提交 |
 | `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | `{n}` 处未提交的更改 · `{n2}` 个不在任何分支上的提交 |
-| `{n}` thread · {label}<br>`{n}` threads · {label} | `{n}` 个对话 · {label} |
-| `{n}` match · {label}<br>`{n}` matches · {label} | `{n}` 个匹配 · {label} |
 | Remove `{n}` checkout<br>Remove `{n}` checkouts | 删除 `{n}` 个工作副本 |
 | Remove `{n}` worktree<br>Remove `{n}` worktrees | 删除 `{n}` 个工作树 |
 | Remove all `{n}` | 全部删除（`{n}` 个） |
@@ -744,9 +771,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` storage action completed<br>`{n}` storage actions completed | 已完成 `{n}` 项存储操作 |
 | `{n}` instance deleted<br>`{n}` instances deleted | 已删除 `{n}` 个实例 |
 | `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | 已删除 `{n}` 个实例 · 已释放 {label} |
-| Offline · last seen `{n}`m ago | 离线 · 上次在线：`{n}` 分钟前 |
-| Offline · last seen `{n}`h ago | 离线 · 上次在线：`{n}` 小时前 |
-| Offline · last seen `{n}`d ago | 离线 · 上次在线：`{n}` 天前 |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | 上次检查：{label} · 归档 `{n}` 个 · 移至冷存储 `{n2}` 个 · 删除 `{n3}` 个 |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | 上次检查：{label} · 归档 `{n}` 个 · 移至冷存储 `{n2}` 个 · 删除 `{n3}` 个 · 失败 `{n4}` 个 |
 | Nothing moved yet · `{n}` moving | 尚未移动任何内容 · 正在移动 `{n}` 个 |
@@ -1068,6 +1092,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | `{n}`/`{n2}` 个智能体 · 已运行 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | `{n}`/`{n2}` 个智能体 · 共用时 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | `{n}`/`{n2}` 个智能体 · │ 未开始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | `{n}` 个工作树 │ 已找到 | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | 已选择 `{n}` 个实例 │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | ∅ │ `{n}` 天后 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | ∅ │ `{n}` 周后 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}` 年后 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | `{n}` 个工作副本 │ 等待删除 | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | 还关联了 │ 另外 `{n}` 个对话 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

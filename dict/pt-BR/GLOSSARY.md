@@ -1085,10 +1085,11 @@ again." after the link "Get a new code" of a rejected pairing.
 |---|---|
 | B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them: «40 GB livres»; a size in bytes has no template («512 B») |
 | a relative time after a label | «Último uso: há 5 min», «Última movimentação: há 2 d»; the row's status in lowercase: «varrido há 3 h» |
-| development instance, dev instance | instância de desenvolvimento |
+| development instance, dev instance | instância de desenvolvimento; in a machine's short row of sizes instância de dev («1.2 GB em 2 instâncias de dev») |
 | dev server | servidor de dev |
 | leftover checkout | cópia local restante |
 | orphaned storage | armazenamento órfão |
 | uncommitted change, commit on no branch | alteração sem commit, commit fora de qualquer branch |
 | storage action | ação de armazenamento |
 | a size freed after a count | «espaço liberado: 1.2 GB», no agreement with the count before it |
+| a retention policy's option "After 1 week" | Após 1 semana (a row) |

@@ -1043,3 +1043,5 @@ again." after the link "Get a new code" of a rejected pairing.
 | orphaned storage | 분리된 저장 공간 |
 | uncommitted change, commit on no branch | 커밋하지 않은 변경, 브랜치에 없는 커밋 |
 | storage action | 저장 공간 작업 |
+| a retention policy's option "After 1 week" | 1주 후 (a row) |
+| a name in the plugin's sentences | no particle after it (rule 4): «작업 사본 {name} — …», «콜드 스토리지에서 “{name}” 영구 삭제», a size in parentheses after its noun: «저장된 파일({label})을» |

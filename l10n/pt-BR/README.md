@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 682 |
+| templates | 706 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 29 |
-| sentences translated as one unit | 114 |
+| sentences translated as one unit | 121 |
 | window titles | 39 |
 
 ## Strings
@@ -694,13 +694,12 @@ examples of the numbers it is used for.
 | Last moved `{n}`m ago · `{n2}` moving | Última movimentação: há `{n}` min · em andamento: `{n2}` |
 | Last moved `{n}`h ago · `{n2}` moving | Última movimentação: há `{n}` h · em andamento: `{n2}` |
 | Last moved `{n}`d ago · `{n2}` moving | Última movimentação: há `{n}` d · em andamento: `{n2}` |
-| Moved `{n}`m ago · {label} | Movida há `{n}` min · {label} |
-| Moved `{n}`h ago · {label} | Movida há `{n}` h · {label} |
-| Moved `{n}`d ago · {label} | Movida há `{n}` d · {label} |
-| Moved just now · {label} | Movida agora mesmo · {label} |
 | scanned `{n}`m ago | varrido há `{n}` min |
 | scanned `{n}`h ago | varrido há `{n}` h |
 | scanned `{n}`d ago | varrido há `{n}` d |
+| Offline · last seen `{n}`m ago | Offline · última conexão há `{n}` min |
+| Offline · last seen `{n}`h ago | Offline · última conexão há `{n}` h |
+| Offline · last seen `{n}`d ago | Offline · última conexão há `{n}` d |
 | Last moved just now · `{n}` moving | Última movimentação: agora mesmo · em andamento: `{n}` |
 | `{n}` KB | `{n}` KB |
 | `{n}` MB | `{n}` MB |
@@ -721,11 +720,41 @@ examples of the numbers it is used for.
 | `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | **0, 1:** `{n}` MB em `{n2}` conversa<br>**1000000, 2, 3, 4:** `{n}` MB em `{n2}` conversas |
 | `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | **0, 1:** `{n}` GB em `{n2}` conversa<br>**1000000, 2, 3, 4:** `{n}` GB em `{n2}` conversas |
 | `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | **0, 1:** `{n}` TB em `{n2}` conversa<br>**1000000, 2, 3, 4:** `{n}` TB em `{n2}` conversas |
-| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | **0, 1:** `{n}` B em `{n2}` instância de desenvolvimento<br>**1000000, 2, 3, 4:** `{n}` B em `{n2}` instâncias de desenvolvimento |
-| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | **0, 1:** `{n}` KB em `{n2}` instância de desenvolvimento<br>**1000000, 2, 3, 4:** `{n}` KB em `{n2}` instâncias de desenvolvimento |
-| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **0, 1:** `{n}` MB em `{n2}` instância de desenvolvimento<br>**1000000, 2, 3, 4:** `{n}` MB em `{n2}` instâncias de desenvolvimento |
-| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **0, 1:** `{n}` GB em `{n2}` instância de desenvolvimento<br>**1000000, 2, 3, 4:** `{n}` GB em `{n2}` instâncias de desenvolvimento |
-| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **0, 1:** `{n}` TB em `{n2}` instância de desenvolvimento<br>**1000000, 2, 3, 4:** `{n}` TB em `{n2}` instâncias de desenvolvimento |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | **0, 1:** `{n}` B em `{n2}` instância de dev<br>**1000000, 2, 3, 4:** `{n}` B em `{n2}` instâncias de dev |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | **0, 1:** `{n}` KB em `{n2}` instância de dev<br>**1000000, 2, 3, 4:** `{n}` KB em `{n2}` instâncias de dev |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **0, 1:** `{n}` MB em `{n2}` instância de dev<br>**1000000, 2, 3, 4:** `{n}` MB em `{n2}` instâncias de dev |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **0, 1:** `{n}` GB em `{n2}` instância de dev<br>**1000000, 2, 3, 4:** `{n}` GB em `{n2}` instâncias de dev |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **0, 1:** `{n}` TB em `{n2}` instância de dev<br>**1000000, 2, 3, 4:** `{n}` TB em `{n2}` instâncias de dev |
+| Moved `{n}`m ago · `{n2}` B | Movida há `{n}` min · `{n2}` B |
+| Moved `{n}`h ago · `{n2}` B | Movida há `{n}` h · `{n2}` B |
+| Moved `{n}`d ago · `{n2}` B | Movida há `{n}` d · `{n2}` B |
+| Moved just now · `{n}` B | Movida agora mesmo · `{n}` B |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | Conversas: `{n}` · `{n2}` B |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | Correspondências: `{n}` · `{n2}` B |
+| Moved `{n}`m ago · `{n2}` KB | Movida há `{n}` min · `{n2}` KB |
+| Moved `{n}`h ago · `{n2}` KB | Movida há `{n}` h · `{n2}` KB |
+| Moved `{n}`d ago · `{n2}` KB | Movida há `{n}` d · `{n2}` KB |
+| Moved just now · `{n}` KB | Movida agora mesmo · `{n}` KB |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | Conversas: `{n}` · `{n2}` KB |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | Correspondências: `{n}` · `{n2}` KB |
+| Moved `{n}`m ago · `{n2}` MB | Movida há `{n}` min · `{n2}` MB |
+| Moved `{n}`h ago · `{n2}` MB | Movida há `{n}` h · `{n2}` MB |
+| Moved `{n}`d ago · `{n2}` MB | Movida há `{n}` d · `{n2}` MB |
+| Moved just now · `{n}` MB | Movida agora mesmo · `{n}` MB |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | Conversas: `{n}` · `{n2}` MB |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | Correspondências: `{n}` · `{n2}` MB |
+| Moved `{n}`m ago · `{n2}` GB | Movida há `{n}` min · `{n2}` GB |
+| Moved `{n}`h ago · `{n2}` GB | Movida há `{n}` h · `{n2}` GB |
+| Moved `{n}`d ago · `{n2}` GB | Movida há `{n}` d · `{n2}` GB |
+| Moved just now · `{n}` GB | Movida agora mesmo · `{n}` GB |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | Conversas: `{n}` · `{n2}` GB |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | Correspondências: `{n}` · `{n2}` GB |
+| Moved `{n}`m ago · `{n2}` TB | Movida há `{n}` min · `{n2}` TB |
+| Moved `{n}`h ago · `{n2}` TB | Movida há `{n}` h · `{n2}` TB |
+| Moved `{n}`d ago · `{n2}` TB | Movida há `{n}` d · `{n2}` TB |
+| Moved just now · `{n}` TB | Movida agora mesmo · `{n}` TB |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | Conversas: `{n}` · `{n2}` TB |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | Correspondências: `{n}` · `{n2}` TB |
 | `{n}` day<br>`{n}` days | **0, 1:** `{n}` dia<br>**1000000, 2, 3, 4:** `{n}` dias |
 | `{n}` week<br>`{n}` weeks | **0, 1:** `{n}` semana<br>**1000000, 2, 3, 4:** `{n}` semanas |
 | `{n}` year<br>`{n}` years | **0, 1:** `{n}` ano<br>**1000000, 2, 3, 4:** `{n}` anos |
@@ -735,18 +764,13 @@ examples of the numbers it is used for.
 | `{n}` uncommitted change<br>`{n}` uncommitted changes | **0, 1:** `{n}` alteração sem commit<br>**1000000, 2, 3, 4:** `{n}` alterações sem commit |
 | `{n}` commit on no branch<br>`{n}` commits on no branch | **0, 1:** `{n}` commit fora de qualquer branch<br>**1000000, 2, 3, 4:** `{n}` commits fora de qualquer branch |
 | `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | Alterações sem commit: `{n}` · commits fora de qualquer branch: `{n2}` |
-| `{n}` thread · {label}<br>`{n}` threads · {label} | **0, 1:** `{n}` conversa · {label}<br>**1000000, 2, 3, 4:** `{n}` conversas · {label} |
-| `{n}` match · {label}<br>`{n}` matches · {label} | **0, 1:** `{n}` correspondência · {label}<br>**1000000, 2, 3, 4:** `{n}` correspondências · {label} |
 | Remove `{n}` checkout<br>Remove `{n}` checkouts | **0, 1:** Remover `{n}` cópia local<br>**1000000, 2, 3, 4:** Remover `{n}` cópias locais |
 | Remove `{n}` worktree<br>Remove `{n}` worktrees | **0, 1:** Remover `{n}` worktree<br>**1000000, 2, 3, 4:** Remover `{n}` worktrees |
-| Remove all `{n}` | Remover os `{n}` |
-| Keep the `{n}` with changes | Manter os `{n}` com alterações |
+| Remove all `{n}` | Remover tudo (`{n}`) |
+| Keep the `{n}` with changes | Manter com alterações (`{n}`) |
 | `{n}` storage action completed<br>`{n}` storage actions completed | **0, 1:** `{n}` ação de armazenamento concluída<br>**1000000, 2, 3, 4:** `{n}` ações de armazenamento concluídas |
 | `{n}` instance deleted<br>`{n}` instances deleted | **0, 1:** `{n}` instância excluída<br>**1000000, 2, 3, 4:** `{n}` instâncias excluídas |
 | `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | **0, 1:** `{n}` instância removida · espaço liberado: {label}<br>**1000000, 2, 3, 4:** `{n}` instâncias removidas · espaço liberado: {label} |
-| Offline · last seen `{n}`m ago | Offline · última conexão há `{n}` min |
-| Offline · last seen `{n}`h ago | Offline · última conexão há `{n}` h |
-| Offline · last seen `{n}`d ago | Offline · última conexão há `{n}` d |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | Última verificação: {label} · arquivadas: `{n}` · movidas para o armazenamento frio: `{n2}` · excluídas: `{n3}` |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | Última verificação: {label} · arquivadas: `{n}` · movidas para o armazenamento frio: `{n2}` · excluídas: `{n3}` · com falha: `{n4}` |
 | Nothing moved yet · `{n}` moving | Nada movido ainda · em andamento: `{n}` |
@@ -772,7 +796,7 @@ examples of the numbers it is used for.
 | `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | **0, 1:** `{n}` instância de desenvolvimento em \~/.bb-dev cuja cópia local de origem não existe mais. Servidores ainda rodando a partir dela são parados antes da remoção.<br>**1000000, 2, 3, 4:** `{n}` instâncias de desenvolvimento em \~/.bb-dev cuja cópia local de origem não existe mais. Servidores ainda rodando a partir delas são parados antes da remoção. |
 | `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | Arquivos de 10 MB ou mais: `{n}`, em conversas arquivadas: `{n2}`. Arquivos menores e o histórico são mantidos. |
 | `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | Arquivos de 10 MB ou mais no armazenamento de conversas arquivadas: `{n}` (conversas: `{n2}`). Ao excluí-los, arquivos menores como relatórios são mantidos, e o histórico não é afetado. |
-| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | **0, 1:** `{n}` deles tem alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer.<br>**1000000, 2, 3, 4:** `{n}` deles têm alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer. |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | **0, 1:** `{n}` delas tem alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer.<br>**1000000, 2, 3, 4:** `{n}` delas têm alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer. |
 | · `{n}` with uncommitted changes | · com alterações sem commit: `{n}` |
 
 ## Hints with the name their place shows
@@ -1100,6 +1124,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | **0, 1:** `{n}`/`{n2}` agente · │ \[…\] │ de execução<br>**1000000, 2, 3, 4:** `{n}`/`{n2}` agentes · │ \[…\] │ de execução | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | **0, 1:** `{n}`/`{n2}` agente · │ \[…\] │ no total<br>**1000000, 2, 3, 4:** `{n}`/`{n2}` agentes · │ \[…\] │ no total | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | **0, 1:** `{n}`/`{n2}` agente · │ Não iniciado<br>**1000000, 2, 3, 4:** `{n}`/`{n2}` agentes · │ Não iniciado | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | **0, 1:** `{n}` worktree │ encontrado<br>**1000000, 2, 3, 4:** `{n}` worktrees │ encontrados | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | **0, 1:** `{n}` instância │ selecionada · │ \[…\]<br>**1000000, 2, 3, 4:** `{n}` instâncias │ selecionadas · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | **0, 1:** Após │ `{n}` dia<br>**1000000, 2, 3, 4:** Após │ `{n}` dias | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | **0, 1:** Após │ `{n}` semana<br>**1000000, 2, 3, 4:** Após │ `{n}` semanas | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | **0, 1:** Após │ `{n}` ano<br>**1000000, 2, 3, 4:** Após │ `{n}` anos | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | **0, 1:** `{n}` cópia local │ aguardando remoção<br>**1000000, 2, 3, 4:** `{n}` cópias locais │ aguardando remoção | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | **0, 1:** Também vinculada a │ mais `{n}` conversa<br>**1000000, 2, 3, 4:** Também vinculada a │ mais `{n}` conversas | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

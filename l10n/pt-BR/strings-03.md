@@ -79,7 +79,7 @@
 | issued just now | emitido agora mesmo |  | `core.json` |
 | Issues | *same as English* | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | Não voltou para o bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Ele tem alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer. |  | `src/bb-0.52-templates.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Ela tem alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Está bloqueado, o que geralmente significa que uma ferramenta ou agente ainda depende dele. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | Não é mais um worktree deste repositório | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Pode ter sido removido por uma edição ou ocultado por uma limpeza de contexto. | thread-detail (description) | `src/bb-0.51-03.json` |

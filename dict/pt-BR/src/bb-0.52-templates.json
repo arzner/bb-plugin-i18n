@@ -248,6 +248,10 @@
     "pt-BR": "varrido agora mesmo"
   },
   {
+    "en": "Offline · last seen just now",
+    "pt-BR": "Offline · última conexão agora mesmo"
+  },
+  {
     "en": "Active threads",
     "pt-BR": "Conversas ativas"
   },
@@ -313,11 +317,11 @@
   },
   {
     "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
-    "pt-BR": "Ele tem alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer."
+    "pt-BR": "Ela tem alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer."
   },
   {
     "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
-    "pt-BR": "Todos têm alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer."
+    "pt-BR": "Todas têm alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer."
   },
   {
     "en": "scanning…",
@@ -330,9 +334,5 @@
   {
     "en": "not scanned",
     "pt-BR": "não varrido"
-  },
-  {
-    "en": "Offline · last seen just now",
-    "pt-BR": "Offline · última conexão agora mesmo"
   }
 ]

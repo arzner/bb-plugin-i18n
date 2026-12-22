@@ -232,6 +232,10 @@
     "ru": "просканировано только что"
   },
   {
+    "en": "Offline · last seen just now",
+    "ru": "Не в сети · была в сети только что"
+  },
+  {
     "en": "Active threads",
     "ru": "Активные треды"
   },
@@ -297,7 +301,7 @@
   },
   {
     "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
-    "ru": "В нём есть незакоммиченные изменения, они будут потеряны при удалении. Ветки сохранятся. Это нельзя отменить."
+    "ru": "В ней есть незакоммиченные изменения, они будут потеряны при удалении. Ветки сохранятся. Это нельзя отменить."
   },
   {
     "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
@@ -314,9 +318,5 @@
   {
     "en": "not scanned",
     "ru": "не просканировано"
-  },
-  {
-    "en": "Offline · last seen just now",
-    "ru": "Не в сети · была в сети только что"
   }
 ]

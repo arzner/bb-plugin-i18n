@@ -907,3 +907,4 @@ full-width colon above
 | orphaned storage | 孤立存储 |
 | uncommitted change, commit on no branch | 未提交的更改、不在任何分支上的提交 |
 | storage action | 存储操作 |
+| a retention policy's option "After 1 week" | 1 周后 (a row) |

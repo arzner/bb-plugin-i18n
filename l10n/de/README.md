@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 682 |
+| templates | 706 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 109 |
+| sentences translated as one unit | 116 |
 | window titles | 37 |
 
 ## Strings
@@ -695,13 +695,12 @@ examples of the numbers it is used for.
 | Last moved `{n}`m ago · `{n2}` moving | Zuletzt verschoben vor `{n}` Min. · wird verschoben: `{n2}` |
 | Last moved `{n}`h ago · `{n2}` moving | Zuletzt verschoben vor `{n}` Std. · wird verschoben: `{n2}` |
 | Last moved `{n}`d ago · `{n2}` moving | **1:** Zuletzt verschoben vor `{n}` Tg. · wird verschoben: `{n2}`<br>**0, 2, 3:** Zuletzt verschoben vor `{n}` Tg. · wird verschoben: `{n2}` |
-| Moved `{n}`m ago · {label} | Verschoben vor `{n}` Min. · {label} |
-| Moved `{n}`h ago · {label} | Verschoben vor `{n}` Std. · {label} |
-| Moved `{n}`d ago · {label} | **1:** Verschoben vor `{n}` Tag · {label}<br>**0, 2, 3:** Verschoben vor `{n}` Tagen · {label} |
-| Moved just now · {label} | Gerade eben verschoben · {label} |
 | scanned `{n}`m ago | gescannt vor `{n}` Min. |
 | scanned `{n}`h ago | gescannt vor `{n}` Std. |
 | scanned `{n}`d ago | **1:** gescannt vor `{n}` Tag<br>**0, 2, 3:** gescannt vor `{n}` Tagen |
+| Offline · last seen `{n}`m ago | Offline · zuletzt online vor `{n}` Min. |
+| Offline · last seen `{n}`h ago | Offline · zuletzt online vor `{n}` Std. |
+| Offline · last seen `{n}`d ago | **1:** Offline · zuletzt online vor `{n}` Tag<br>**0, 2, 3:** Offline · zuletzt online vor `{n}` Tagen |
 | Last moved just now · `{n}` moving | Zuletzt verschoben: gerade eben · wird verschoben: `{n}` |
 | `{n}` KB | `{n}` KB |
 | `{n}` MB | `{n}` MB |
@@ -722,11 +721,41 @@ examples of the numbers it is used for.
 | `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | **1:** `{n}` MB in `{n2}` Thread<br>**0, 2, 3:** `{n}` MB in `{n2}` Threads |
 | `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | **1:** `{n}` GB in `{n2}` Thread<br>**0, 2, 3:** `{n}` GB in `{n2}` Threads |
 | `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | **1:** `{n}` TB in `{n2}` Thread<br>**0, 2, 3:** `{n}` TB in `{n2}` Threads |
-| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | **1:** `{n}` B in `{n2}` Entwicklungsinstanz<br>**0, 2, 3:** `{n}` B in `{n2}` Entwicklungsinstanzen |
-| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | **1:** `{n}` KB in `{n2}` Entwicklungsinstanz<br>**0, 2, 3:** `{n}` KB in `{n2}` Entwicklungsinstanzen |
-| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **1:** `{n}` MB in `{n2}` Entwicklungsinstanz<br>**0, 2, 3:** `{n}` MB in `{n2}` Entwicklungsinstanzen |
-| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **1:** `{n}` GB in `{n2}` Entwicklungsinstanz<br>**0, 2, 3:** `{n}` GB in `{n2}` Entwicklungsinstanzen |
-| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **1:** `{n}` TB in `{n2}` Entwicklungsinstanz<br>**0, 2, 3:** `{n}` TB in `{n2}` Entwicklungsinstanzen |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | **1:** `{n}` B in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` B in `{n2}` Dev-Instanzen |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | **1:** `{n}` KB in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` KB in `{n2}` Dev-Instanzen |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **1:** `{n}` MB in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` MB in `{n2}` Dev-Instanzen |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **1:** `{n}` GB in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` GB in `{n2}` Dev-Instanzen |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **1:** `{n}` TB in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` TB in `{n2}` Dev-Instanzen |
+| Moved `{n}`m ago · `{n2}` B | Verschoben vor `{n}` Min. · `{n2}` B |
+| Moved `{n}`h ago · `{n2}` B | Verschoben vor `{n}` Std. · `{n2}` B |
+| Moved `{n}`d ago · `{n2}` B | Verschoben vor `{n}` Tg. · `{n2}` B |
+| Moved just now · `{n}` B | Gerade eben verschoben · `{n}` B |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | Threads: `{n}` · `{n2}` B |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | Treffer: `{n}` · `{n2}` B |
+| Moved `{n}`m ago · `{n2}` KB | Verschoben vor `{n}` Min. · `{n2}` KB |
+| Moved `{n}`h ago · `{n2}` KB | Verschoben vor `{n}` Std. · `{n2}` KB |
+| Moved `{n}`d ago · `{n2}` KB | Verschoben vor `{n}` Tg. · `{n2}` KB |
+| Moved just now · `{n}` KB | Gerade eben verschoben · `{n}` KB |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | Threads: `{n}` · `{n2}` KB |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | Treffer: `{n}` · `{n2}` KB |
+| Moved `{n}`m ago · `{n2}` MB | Verschoben vor `{n}` Min. · `{n2}` MB |
+| Moved `{n}`h ago · `{n2}` MB | Verschoben vor `{n}` Std. · `{n2}` MB |
+| Moved `{n}`d ago · `{n2}` MB | Verschoben vor `{n}` Tg. · `{n2}` MB |
+| Moved just now · `{n}` MB | Gerade eben verschoben · `{n}` MB |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | Threads: `{n}` · `{n2}` MB |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | Treffer: `{n}` · `{n2}` MB |
+| Moved `{n}`m ago · `{n2}` GB | Verschoben vor `{n}` Min. · `{n2}` GB |
+| Moved `{n}`h ago · `{n2}` GB | Verschoben vor `{n}` Std. · `{n2}` GB |
+| Moved `{n}`d ago · `{n2}` GB | Verschoben vor `{n}` Tg. · `{n2}` GB |
+| Moved just now · `{n}` GB | Gerade eben verschoben · `{n}` GB |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | Threads: `{n}` · `{n2}` GB |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | Treffer: `{n}` · `{n2}` GB |
+| Moved `{n}`m ago · `{n2}` TB | Verschoben vor `{n}` Min. · `{n2}` TB |
+| Moved `{n}`h ago · `{n2}` TB | Verschoben vor `{n}` Std. · `{n2}` TB |
+| Moved `{n}`d ago · `{n2}` TB | Verschoben vor `{n}` Tg. · `{n2}` TB |
+| Moved just now · `{n}` TB | Gerade eben verschoben · `{n}` TB |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | Threads: `{n}` · `{n2}` TB |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | Treffer: `{n}` · `{n2}` TB |
 | `{n}` day<br>`{n}` days | **1:** `{n}` Tag<br>**0, 2, 3:** `{n}` Tage |
 | `{n}` week<br>`{n}` weeks | **1:** `{n}` Woche<br>**0, 2, 3:** `{n}` Wochen |
 | `{n}` year<br>`{n}` years | **1:** `{n}` Jahr<br>**0, 2, 3:** `{n}` Jahre |
@@ -736,8 +765,6 @@ examples of the numbers it is used for.
 | `{n}` uncommitted change<br>`{n}` uncommitted changes | **1:** `{n}` nicht committete Änderung<br>**0, 2, 3:** `{n}` nicht committete Änderungen |
 | `{n}` commit on no branch<br>`{n}` commits on no branch | **1:** `{n}` Commit auf keinem Branch<br>**0, 2, 3:** `{n}` Commits auf keinem Branch |
 | `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | Nicht committete Änderungen: `{n}` · Commits auf keinem Branch: `{n2}` |
-| `{n}` thread · {label}<br>`{n}` threads · {label} | **1:** `{n}` Thread · {label}<br>**0, 2, 3:** `{n}` Threads · {label} |
-| `{n}` match · {label}<br>`{n}` matches · {label} | `{n}` Treffer · {label} |
 | Remove `{n}` checkout<br>Remove `{n}` checkouts | **1:** `{n}` Checkout entfernen<br>**0, 2, 3:** `{n}` Checkouts entfernen |
 | Remove `{n}` worktree<br>Remove `{n}` worktrees | **1:** `{n}` Worktree entfernen<br>**0, 2, 3:** `{n}` Worktrees entfernen |
 | Remove all `{n}` | Alle `{n}` entfernen |
@@ -745,9 +772,6 @@ examples of the numbers it is used for.
 | `{n}` storage action completed<br>`{n}` storage actions completed | **1:** `{n}` Speicheraktion abgeschlossen<br>**0, 2, 3:** `{n}` Speicheraktionen abgeschlossen |
 | `{n}` instance deleted<br>`{n}` instances deleted | **1:** `{n}` Instanz gelöscht<br>**0, 2, 3:** `{n}` Instanzen gelöscht |
 | `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | **1:** `{n}` Instanz entfernt · {label} freigegeben<br>**0, 2, 3:** `{n}` Instanzen entfernt · {label} freigegeben |
-| Offline · last seen `{n}`m ago | Offline · zuletzt online vor `{n}` Min. |
-| Offline · last seen `{n}`h ago | Offline · zuletzt online vor `{n}` Std. |
-| Offline · last seen `{n}`d ago | **1:** Offline · zuletzt online vor `{n}` Tag<br>**0, 2, 3:** Offline · zuletzt online vor `{n}` Tagen |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | Zuletzt geprüft: {label} · archiviert: `{n}` · in den Kaltspeicher verschoben: `{n2}` · gelöscht: `{n3}` |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | Zuletzt geprüft: {label} · archiviert: `{n}` · in den Kaltspeicher verschoben: `{n2}` · gelöscht: `{n3}` · fehlgeschlagen: `{n4}` |
 | Nothing moved yet · `{n}` moving | Noch nichts verschoben · wird verschoben: `{n}` |
@@ -1092,6 +1116,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | **1:** `{n}`/`{n2}` Agent · │ \[…\] │ vergangen<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ \[…\] │ vergangen | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | **1:** `{n}`/`{n2}` Agent · │ \[…\] │ insgesamt<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ \[…\] │ insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | **1:** `{n}`/`{n2}` Agent · │ Nicht gestartet<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ Nicht gestartet | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | **1:** `{n}` Worktree │ gefunden<br>**0, 2, 3:** `{n}` Worktrees │ gefunden | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | **1:** `{n}` Instanz │ ausgewählt · │ \[…\]<br>**0, 2, 3:** `{n}` Instanzen │ ausgewählt · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | **1:** Nach │ `{n}` Tag<br>**0, 2, 3:** Nach │ `{n}` Tagen | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | **1:** Nach │ `{n}` Woche<br>**0, 2, 3:** Nach │ `{n}` Wochen | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | **1:** Nach │ `{n}` Jahr<br>**0, 2, 3:** Nach │ `{n}` Jahren | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | **1:** `{n}` Checkout │ wartet auf Entfernung<br>**0, 2, 3:** `{n}` Checkouts │ warten auf Entfernung | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | **1:** Auch verknüpft mit │ `{n}` weiteren Thread<br>**0, 2, 3:** Auch verknüpft mit │ `{n}` weiteren Threads | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

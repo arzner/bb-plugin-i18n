@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 679 |
+| templates | 703 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 104 |
+| sentences translated as one unit | 111 |
 | window titles | 40 |
 
 ## Strings
@@ -688,13 +688,12 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Last moved `{n}`m ago · `{n2}` moving | 最終移動：`{n}`分前 · 移動中：`{n2}`件 |
 | Last moved `{n}`h ago · `{n2}` moving | 最終移動：`{n}`時間前 · 移動中：`{n2}`件 |
 | Last moved `{n}`d ago · `{n2}` moving | 最終移動：`{n}`日前 · 移動中：`{n2}`件 |
-| Moved `{n}`m ago · {label} | `{n}`分前に移動 · {label} |
-| Moved `{n}`h ago · {label} | `{n}`時間前に移動 · {label} |
-| Moved `{n}`d ago · {label} | `{n}`日前に移動 · {label} |
-| Moved just now · {label} | たった今移動 · {label} |
 | scanned `{n}`m ago | `{n}`分前にスキャン済み |
 | scanned `{n}`h ago | `{n}`時間前にスキャン済み |
 | scanned `{n}`d ago | `{n}`日前にスキャン済み |
+| Offline · last seen `{n}`m ago | オフライン · 最終オンライン：`{n}`分前 |
+| Offline · last seen `{n}`h ago | オフライン · 最終オンライン：`{n}`時間前 |
+| Offline · last seen `{n}`d ago | オフライン · 最終オンライン：`{n}`日前 |
 | Last moved just now · `{n}` moving | 最終移動：たった今 · 移動中：`{n}`件 |
 | `{n}` KB | `{n}` KB |
 | `{n}` MB | `{n}` MB |
@@ -720,6 +719,36 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | `{n2}`個の開発インスタンスに `{n}` MB |
 | `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | `{n2}`個の開発インスタンスに `{n}` GB |
 | `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | `{n2}`個の開発インスタンスに `{n}` TB |
+| Moved `{n}`m ago · `{n2}` B | `{n}`分前に移動 · `{n2}` B |
+| Moved `{n}`h ago · `{n2}` B | `{n}`時間前に移動 · `{n2}` B |
+| Moved `{n}`d ago · `{n2}` B | `{n}`日前に移動 · `{n2}` B |
+| Moved just now · `{n}` B | たった今移動 · `{n}` B |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | `{n}`件のスレッド · `{n2}` B |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | `{n}`件一致 · `{n2}` B |
+| Moved `{n}`m ago · `{n2}` KB | `{n}`分前に移動 · `{n2}` KB |
+| Moved `{n}`h ago · `{n2}` KB | `{n}`時間前に移動 · `{n2}` KB |
+| Moved `{n}`d ago · `{n2}` KB | `{n}`日前に移動 · `{n2}` KB |
+| Moved just now · `{n}` KB | たった今移動 · `{n}` KB |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | `{n}`件のスレッド · `{n2}` KB |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | `{n}`件一致 · `{n2}` KB |
+| Moved `{n}`m ago · `{n2}` MB | `{n}`分前に移動 · `{n2}` MB |
+| Moved `{n}`h ago · `{n2}` MB | `{n}`時間前に移動 · `{n2}` MB |
+| Moved `{n}`d ago · `{n2}` MB | `{n}`日前に移動 · `{n2}` MB |
+| Moved just now · `{n}` MB | たった今移動 · `{n}` MB |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | `{n}`件のスレッド · `{n2}` MB |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | `{n}`件一致 · `{n2}` MB |
+| Moved `{n}`m ago · `{n2}` GB | `{n}`分前に移動 · `{n2}` GB |
+| Moved `{n}`h ago · `{n2}` GB | `{n}`時間前に移動 · `{n2}` GB |
+| Moved `{n}`d ago · `{n2}` GB | `{n}`日前に移動 · `{n2}` GB |
+| Moved just now · `{n}` GB | たった今移動 · `{n}` GB |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | `{n}`件のスレッド · `{n2}` GB |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | `{n}`件一致 · `{n2}` GB |
+| Moved `{n}`m ago · `{n2}` TB | `{n}`分前に移動 · `{n2}` TB |
+| Moved `{n}`h ago · `{n2}` TB | `{n}`時間前に移動 · `{n2}` TB |
+| Moved `{n}`d ago · `{n2}` TB | `{n}`日前に移動 · `{n2}` TB |
+| Moved just now · `{n}` TB | たった今移動 · `{n}` TB |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | `{n}`件のスレッド · `{n2}` TB |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | `{n}`件一致 · `{n2}` TB |
 | `{n}` day<br>`{n}` days | `{n}`日 |
 | `{n}` week<br>`{n}` weeks | `{n}`週間 |
 | `{n}` year<br>`{n}` years | `{n}`年 |
@@ -729,8 +758,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` uncommitted change<br>`{n}` uncommitted changes | `{n}`件の未コミットの変更 |
 | `{n}` commit on no branch<br>`{n}` commits on no branch | どのブランチにもないコミット `{n}`件 |
 | `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | 未コミットの変更 `{n}`件 · どのブランチにもないコミット `{n2}`件 |
-| `{n}` thread · {label}<br>`{n}` threads · {label} | `{n}`件のスレッド · {label} |
-| `{n}` match · {label}<br>`{n}` matches · {label} | `{n}`件一致 · {label} |
 | Remove `{n}` checkout<br>Remove `{n}` checkouts | `{n}`個の作業コピーを削除 |
 | Remove `{n}` worktree<br>Remove `{n}` worktrees | `{n}`個のワークツリーを削除 |
 | Remove all `{n}` | `{n}`件すべて削除 |
@@ -738,9 +765,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` storage action completed<br>`{n}` storage actions completed | `{n}`件のストレージ操作が完了しました |
 | `{n}` instance deleted<br>`{n}` instances deleted | `{n}`個のインスタンスを削除しました |
 | `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | `{n}`個のインスタンスを削除 · {label} を解放 |
-| Offline · last seen `{n}`m ago | オフライン · 最終オンライン：`{n}`分前 |
-| Offline · last seen `{n}`h ago | オフライン · 最終オンライン：`{n}`時間前 |
-| Offline · last seen `{n}`d ago | オフライン · 最終オンライン：`{n}`日前 |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | 最終確認：{label} · アーカイブ `{n}`件 · コールドストレージへ移動 `{n2}`件 · 削除 `{n3}`件 |
 | Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | 最終確認：{label} · アーカイブ `{n}`件 · コールドストレージへ移動 `{n2}`件 · 削除 `{n3}`件 · 失敗 `{n4}`件 |
 | Nothing moved yet · `{n}` moving | まだ何も移動されていません · 移動中：`{n}`件 |
@@ -1064,6 +1088,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | エージェント `{n}`/`{n2}` · │ \[…\] │ 経過 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | エージェント `{n}`/`{n2}` · 合計 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | エージェント `{n}`/`{n2}` · │ 未開始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | `{n}`個のワークツリーが │ 見つかりました | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | `{n}`個のインスタンスを │ 選択中 · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | ∅ │ `{n}`日後 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | ∅ │ `{n}`週間後 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}`年後 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | `{n}`個の作業コピーが │ 削除待ち | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | ほかに │ `{n}`件のスレッドにも関連付けられています | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

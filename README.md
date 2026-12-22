@@ -2975,8 +2975,13 @@ section.
   first shows the other way round.
 - Storage & retention (#273, tier 2, part 1) writes a size in bytes
   without a template ("512 B": a template needs two letters of English),
-  so it stays as written, also inside a sentence («Перенесён только что ·
-  512 B»). A development instance's checkbox ("Select <thread or
+  so it stays as written where the size is a `{label}` of a longer
+  sentence («Всё равно удалить «feat-login» (512 B)?»); the short lines
+  spell every unit, bytes too. The panel keeps a thread's title as written
+  (`STORAGE_THREAD_TITLE_SELECTOR`), and with it what the plugin puts in
+  the same button: its badges in the list of threads ("pinned",
+  "archived", which no entry translated before either) and the
+  " (archived)" after a worktree's thread (translated before). A development instance's checkbox ("Select <thread or
   folder>") and the toast after a worktree or an instance is removed
   ("<path> · 12 MB freed") stay English (#375): a template around the
   free name would read "Project: SDK · 12 MB freed" before "Project:
