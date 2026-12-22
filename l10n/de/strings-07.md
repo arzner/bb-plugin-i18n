@@ -6,6 +6,34 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Viewing image | Sieht Bild an | thread-detail (pending) | `src/bb-0.50-36.json` |
+| Viewing image: | Bild wird angesehen: |  | `src/bb-0.50-24.json` |
+| Voice capture was aborted | Sprachaufnahme abgebrochen | thread-and-compose (text) | `src/bb-0.50-17.json` |
+| Voice Input | Spracheingabe |  | `src/bb-0.50-21.json` |
+| Voice input | Spracheingabe | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
+| Voice input failed | Spracheingabe fehlgeschlagen | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.50-17.json` |
+| Voice input is not supported in this browser | Spracheingabe wird in diesem Browser nicht unterstützt | plugin-frontend (text) | `src/bb-0.50-17.json` |
+| Voice input needs an HTTPS connection to this server | Spracheingabe braucht eine HTTPS-Verbindung zu diesem Server | plugin-frontend (text) | `src/bb-0.50-17.json` |
+| Voice preferences | Spracheinstellungen | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.50-17.json` |
+| Voice recording failed | Sprachaufnahme fehlgeschlagen | thread-and-compose (text) | `src/bb-0.50-17.json` |
+| Voice transcription returned an empty result. | Die Sprachtranskription hat ein leeres Ergebnis geliefert. |  | `src/bb-0.50-14.json` |
+| Voice transcription was cancelled | Die Sprachtranskription wurde abgebrochen |  | `src/bb-0.50-14.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51.json` |
+| Wait a moment, then reload the plugin. | Warte einen Moment und lade das Plugin dann neu. |  | `src/bb-0.50-14.json` |
+| Wait, then reload. | Warte und lade dann neu. | ToolsView (text) | `src/bb-0.50-04.json` |
+| Waited for agents | Auf Agents gewartet | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Waiting | Wartet | ServerMoveOverlayController (label) | `src/bb-0.50-19.json` |
+| Waiting for | Wartet auf | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for a bb account sign-in | Warte auf Anmeldung beim bb-Konto |  | `src/bb-0.50-29.json` |
+| Waiting for agents | Wartet auf Agents | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Waiting for another install to finish. Click to cancel. | Warte, bis eine andere Installation abgeschlossen ist. Klicke zum Abbrechen. | ToolsView (text) | `src/bb-0.50-26.json` |
+| Waiting for answer | Warte auf Antwort | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting for answers to | Warte auf Antworten auf | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting for approval | Warte auf Freigabe | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting for approval to edit | Warte auf Freigabe zum Bearbeiten | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting for completed turn | Warte auf abgeschlossene Runde |  | `src/bb-0.50-14.json` |
+| Waiting for environment | Warte auf Umgebung | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for host to reconnect... | Warte, bis sich der Host wieder verbindet… |  | `src/bb-0.50-14.json` |
 | Waiting for it to connect… | Warte auf Verbindung… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Waiting for it to connect… this dialog closes itself. | Warte auf Verbindung… dieser Dialog schließt sich von selbst. |  | `src/bb-0.50-14.json` |
 | Waiting for it to connect… this page updates automatically. | Warte auf Verbindung… diese Seite aktualisiert sich automatisch. |  | `src/bb-0.50-14.json` |

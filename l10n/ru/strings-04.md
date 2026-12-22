@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Manage | Управление | plugin mcp-gateway, plugin tasks (text) | `src/wave5.json` |
+| Manage bb and provider CLI updates across all machines. | Управление обновлениями bb и CLI провайдеров на всех машинах. |  | `src/wave5.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | Управлять bb cloud AI для названий, сообщений коммитов и голосового ввода | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Управлять аккаунтами Claude и Codex и просматривать хаб Account Pooler | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage machines in bb | Управление машинами в bb |  | `src/wave2-09.json` |
+| Manage mobile, web, and desktop notifications | Управлять уведомлениями на мобильном, в вебе и на ПК | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | Управлять ожидающими автоматическими повторами у провайдера | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Управление запланированными задачами bb по проектам и папкам. Автоматизации выполняют регулярные или разовые задачи без ручного ввода промптов. | plugin automations (description) | `src/wave3.json` |
+| Managed in | Управляется в | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Manual | Вручную | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-plugins.json` |
+| Manual compact buffer | Буфер ручного сжатия |  | `src/claude-code-context.json` |
+| Manual install | Ручная установка | plugin provider-acp (manual-install) | `src/bb-0.50-plugins.json` |
+| Manually | Вручную |  | `src/batch1.json` |
+| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | Многие встроенные возможности bb созданы с помощью тех же инструментов, что доступны и тебе. Интеграция с GitHub, память агента, задачи по расписанию и даже удалённый доступ — всё это плагины. |  | `src/wave2-09.json` |
+| Marius Nouchet | *kept in English on purpose* |  | `src/wave2-03.json` |
+| Mark a file Viewed at a revision returned by files. | Отметить файл как просмотренный на ревизии, которую вернул files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
+| Mark as unread | Отметить непрочитанным |  | `src/wave5.json` |
+| Mark read | Пометить прочитанным | index (label) | `src/wave2-09.json` |
 | Mark read / unread | Отметить прочитанным / непрочитанным | index (title) | `src/bb-0.50.json` |
 | Mark read and Pin can be bound to keyboard shortcuts. | Действия «Отметить прочитанным» и «Закрепить» можно назначить на горячие клавиши. |  | `src/wave5.json` |
 | Mark ready | Пометить готовым | plugin github-pr-status (text) | `src/wave2-09.json` |
@@ -874,6 +892,7 @@
 | Permission: Network access | Разрешение: доступ к сети |  | `core.json` |
 | permissionModeRank(mode) | *same as English* |  | `src/wave2-12.json` |
 | Permissions | Разрешения | plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
+| Persistent DevBrowser desktop and headless sessions | Постоянные сессии DevBrowser на ПК и в безголовом режиме | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | Личное | plugin automations, plugin docs (placeholder, text) | `src/bb-0.50-plugins.json` |
 | Personal actions | Действия с разделом «Личное» |  | `core.json` |
 | Personal folder | Личная папка | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -996,24 +1015,5 @@
 | PR review | Ревью PR | plugin skills (label) | `src/batch3.json` |
 | PR unavailable | PR недоступен | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Предпочитать аккаунты ниже этой доли квоты. Аккаунты выше неё продолжают обслуживать, пока провайдер их принимает. |  | `src/bb-0.50-plugins.json` |
-| Preferences and drafts | Настройки и черновики |  | `src/wave2-10.json` |
-| Preferred microphone (unavailable) | Предпочитаемый микрофон (недоступен) | MicrophonePreferences (label) | `src/bb-0.50.json` |
-| Preferred microphone is disconnected. Using another input until it reconnects. | Предпочитаемый микрофон отключён. Пока он не подключится, используется другой вход. | SettingsView (text) | `src/bb-0.50.json` |
-| Preferred microphone unavailable. Using another input until it returns. | Предпочитаемый микрофон недоступен. Пока он не вернётся, используется другой вход. | MicrophonePreferences (text) | `src/bb-0.50.json` |
-| Prefix | Префикс | plugin tasks (label) | `src/bb-0.50-plugins.json` |
-| Prefix must start a valid git branch name | Префикс должен быть началом допустимого имени git-ветки | index (message) | `src/bb-0.50.json` |
-| Prepare and submit a BB plugin to the Community marketplace when publication or a marketplace PR is requested. | Подготовка и отправка плагина BB в Community маркетплейс при публикации или создании PR. |  | `src/wave6.json` |
-| Prepare and submit a BB plugin to the Community marketplace. | Подготовь и опубликуй плагин BB в маркетплейсе Community. |  | `src/bb-0.50-plugins.json` |
-| Preparing a command… | Подготовка команды… | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Preparing a reconnect command… | Подготовка команды переподключения… | MachineRenameDialog (text) | `src/bb-0.50.json` |
-| Preparing an enrollment command… | Подготовка команды подключения… | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Preparing machine enrollment | Подготовка подключения машины | server (report.step) | `src/bb-0.52-03.json` |
-| Presented plan | План представлен | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Presenting plan | Представляет план | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Сохранение машины. Активные ходы будут прерваны, а открытые терминалы закрыты, прежде чем файловая система будет сохранена. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Preset | Пресет | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
-| Presets | Пресеты | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Presets available when dispatching a task to an agent. | Пресеты, доступные при отправке задачи агенту. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Presets pick the provider, model, and guardrails for dispatched threads. | Пресеты задают провайдера, модель и ограничения для отправляемых тредов. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

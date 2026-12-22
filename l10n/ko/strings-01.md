@@ -109,6 +109,7 @@
 | Add a prompt before running this automation. | 이 자동화를 실행하기 전에 프롬프트를 추가하세요. | plugin automations (runDisabledReason) | `src/bb-0.52-04.json` |
 | Add a route | 경로 추가 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add account | 계정 추가 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Add ACP agents from the official registry | 공식 레지스트리에서 ACP 에이전트 추가 | plugin provider-acp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Add address | 주소 추가 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | 계정 추가 대상 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Anthropic API 키 추가 | plugin account-pool (title) | `src/bb-0.52-04.json` |
@@ -432,6 +433,7 @@
 | BB development storage | BB 개발 저장 공간 | plugin storage-retention (title) | `src/bb-0.51-08.json` |
 | bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness는 얼리 어답터용 기능이며 꺼져 있습니다. 로그인해서 사용하려면 설정 → 실험 기능에서 bb harness를 켜세요. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb에 오류가 발생해 중지되었습니다 | index (text) | `src/bb-0.51-07.json` |
+| bb interface translation: dictionary state and untranslated strings | bb 인터페이스 번역: 사전 상태와 번역되지 않은 문자열 |  | `core.json` |
 | BB is retrying the cleanup | BB가 정리를 다시 시도하는 중입니다 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | 토큰은 bb가 보관하며 에이전트는 볼 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb는 이전 버전을 계속 실행했습니다. | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
@@ -485,6 +487,7 @@
 | Browse plugins | 플러그인 찾아보기 | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | 스킬 찾아보기 | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | bb 플러그인 API를 주석이 달린 제품 지도로 살펴봅니다. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse tracked GitHub repos, issues, and PRs | 추적 중인 GitHub 리포지토리, 이슈, PR 찾아보기 | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | 파일과 문서 보관소를 찾아보고, 열고, 미리 보고, 편집합니다. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | 브라우저 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | 브라우저 주석 | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
@@ -872,7 +875,10 @@
 | Configuration | 구성 | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Configuration warning | 구성 경고 |  | `src/bb-0.52-04.json` |
 | Configure | 구성 | root-compose (text) | `src/bb-0.51-02.json` |
+| Configure global and per-host thread limits | 전역 및 호스트별 스레드 한도 설정 | plugin concurrency-limit (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure how machines should connect to this bb server. | 머신이 이 bb 서버에 연결하는 방식을 구성합니다. | root-compose (text) | `src/bb-0.51-02.json` |
+| Configure idle-sleep prevention | 유휴 절전 방지 설정 | plugin keep-awake (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Configure, build and debug Modal images | Modal 이미지 설정, 빌드 및 디버그 | plugin environment-modal-sandbox (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configured folder unavailable. | 구성된 폴더를 사용할 수 없습니다. | ToolsView (text) | `src/bb-0.51-02.json` |
 | Confirm cleanup | 정리 확인 | plugin storage-retention (aria-label) | `src/bb-0.51-08.json` |
 | Confirm this code on | 다음에서 이 코드를 확인하세요: | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
@@ -883,7 +889,7 @@
 | Connect a remote MCP server | 원격 MCP 서버 연결 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Connect an MCP server once. Every agent in bb can use its tools. | MCP 서버를 한 번 연결하세요. bb의 모든 에이전트가 그 도구를 사용할 수 있습니다. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | MCP 서버를 bb에 한 번 연결하면 에이전트가 그 도구를 사용할 수 있습니다. 연결은 bb mcp-gateway로 관리합니다. API 키 같은 헤더 값은 이 서버에 암호화되어 저장되며 다시 표시되지 않습니다. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Connect MCP servers to bb once and use them from every agent | MCP 서버를 bb에 한 번 연결하고 모든 에이전트에서 사용 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | MCP 서버를 bb에 한 번 연결하고 모든 에이전트에서 사용 | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | MCP 서버를 bb에 한 번 연결하고 모든 에이전트에서 사용합니다. | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | Tailscale 연결 | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | 설치된 편집기를 찾을 수 있도록 이 브라우저를 이 기기의 bb에 연결합니다. bb는 사용을 선택한 후에만 로컬 도우미에 연결합니다. 브라우저가 로컬 네트워크 액세스를 요청할 수 있습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1007,11 +1013,5 @@
 | Couldn't change automatic bb updates. | bb 자동 업데이트 설정을 변경할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | 업데이트를 확인할 수 없음 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | npm에서 새 릴리스를 확인할 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't check this agent | 이 에이전트를 확인할 수 없음 | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
-| Couldn't check this thread's pull request | 이 스레드의 풀 리퀘스트를 확인할 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't copy upgrade command | 업그레이드 명령을 복사할 수 없음 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Couldn't create that folder. | 해당 폴더를 만들 수 없습니다. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't determine the latest desktop release. | 최신 데스크톱 릴리스를 확인할 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't dismiss the update result | 업데이트 결과를 닫을 수 없음 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -736,6 +736,11 @@ key form (`…-key`; see the README,
 relabels a menu, the run says so under "Not checked" (an experiment not
 turned on, "nothing to expand", a menu or an option that did not open):
 update `EXPERIMENTS` and `ROUTE_STEPS` in `tools/livecheck-screens.mjs`.
+The same holds for the plugin pages (`plugins_workflows`,
+`plugins_agent_annotations`, `plugins_bb_mcp_gateway`, #363): only the
+plugin's details are scored, also in the phone layout where they open as a
+shelf; a moved panel shows as "no label in …", a plugin that did not turn
+on as `"Capabilities" is not shown`.
 When bb ships an experiment for everyone, drop it from `EXPERIMENTS` and keep
 its route and steps.
 

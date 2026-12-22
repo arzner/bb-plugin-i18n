@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4789 |
+| translated | 4817 |
 | kept in English on purpose | 56 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 388 |
+| templates | 389 |
 | hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't dismiss the update result |
-| [2](strings-02.md) | Couldn't install. Check your connection… | Installs itself when you're idle |
-| [3](strings-03.md) | Installs when bb restarts | Plugin authoring skill |
-| [4](strings-04.md) | Plugin cache is already clean | Start side chat |
-| [5](strings-05.md) | Start terminal | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't check npm for a newer release. |
+| [2](strings-02.md) | Couldn't check this agent | Install them into \~/.agents/skills and \~… |
+| [3](strings-03.md) | Install this plugin, bundled with BB. | Pinned actions |
+| [4](strings-04.md) | Pinned memory | Split left |
+| [5](strings-05.md) | Split right | ⚡ agent |
 
 ## Templates
 
@@ -265,6 +265,7 @@ examples of the numbers it is used for.
 | Showing the first `{n}` rows. | Mostrando as primeiras `{n}` linhas. |
 | Showing the first `{n}` columns. | Mostrando as primeiras `{n}` colunas. |
 | Showing the first `{n}` rows and `{n2}` columns. | Mostrando as primeiras `{n}` linhas e `{n2}` colunas. |
+| Mentions with `{name}` | Menções com `{name}` |
 | Show `{name}` panel | Mostrar painel “`{name}`” |
 | `{n}` processor<br>`{n}` processors | **0, 1:** `{n}` processador<br>**1000000, 2, 3, 4:** `{n}` processadores |
 | Auto (`{n}`) | Auto (`{n}`) |

@@ -12,6 +12,7 @@ import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
   EXPERIMENTS,
+  FULL_DESCRIPTION,
   OPEN_MENUS,
   ROUTE_STEPS,
   cssString,
@@ -24,6 +25,7 @@ import {
   countsAsEnglish,
   LAYOUTS,
   OVERLAYS,
+  PLUGIN_DETAILS,
   PHONE_WIDTH,
   coveringOverlay,
   isClipped,
@@ -44,14 +46,27 @@ describe("screenRoutes", () => {
   it("checks every default route when none is given", () => {
     const routes = screenRoutes([]);
     expect(routes).toEqual(DEFAULT_ROUTES);
-    expect(routes).toHaveLength(22);
+    expect(routes).toHaveLength(25);
     expect(routes).toContain("/settings/plugins/i18n");
   });
 
   it("checks the settings of the experiments the throwaway bb turns on (#328)", () => {
     expect(DEFAULT_ROUTES).toContain("/settings/plugins/account-pool");
     expect(DEFAULT_ROUTES).toContain("/settings/plugins/bb--harness");
-    expect(EXPERIMENTS).toEqual({ experiments: ["bbHarness"], plugins: ["account-pool"] });
+    expect(EXPERIMENTS).toEqual({
+      experiments: ["bbHarness", "mcpGateway"],
+      plugins: ["account-pool", "workflows", "agent-annotations"],
+    });
+  });
+
+  it("checks the pages of the plugins it turns on, with their Capabilities (#363)", () => {
+    for (const route of ["/plugins/workflows", "/plugins/agent-annotations", "/plugins/bb--mcp-gateway"]) {
+      expect(DEFAULT_ROUTES).toContain(route);
+      expect(ROUTE_STEPS[route].screen, route).toBe(PLUGIN_DETAILS);
+      expect(ROUTE_STEPS[route].shows, route).toContain("Capabilities");
+    }
+    expect(EXPERIMENTS.plugins).toEqual(expect.arrayContaining(["workflows", "agent-annotations"]));
+    expect(EXPERIMENTS.experiments).toContain("mcpGateway");
   });
 
   it("checks only the routes given, in their order", () => {
@@ -577,6 +592,25 @@ describe("coveringOverlay", () => {
     expect(coveringOverlay(overlaysFor(true), page(app + drawer('data-state="open"')))).toBe("a dialog (Seitenleiste)");
   });
 
+  it("leaves the route's screen alone when it is a dialog or inside one (#363)", () => {
+    // bb 0.52's phone layout opens a plugin's details as a shelf over the catalog.
+    const shelf = '<div role="dialog" aria-modal="true" aria-labelledby="h" data-testid="secondary-panel-shelf" data-state="full"><h2 id="h">Plugin-Details</h2></div>';
+    expect(coveringOverlay(overlaysFor(true), page(app + shelf))).toBe("a dialog (Plugin-Details)");
+    expect(coveringOverlay(overlaysFor(true, PLUGIN_DETAILS), page(app + shelf))).toBeNull();
+    // A dialog that holds the screen is the screen too.
+    const holder = `<div role="dialog" aria-label="Halter"><div id="thread-detail-secondary-panel">Fähigkeiten</div></div>`;
+    expect(coveringOverlay(overlaysFor(true, PLUGIN_DETAILS), page(app + holder))).toBeNull();
+    // Any other dialog still covers it, also one on top of the shelf.
+    expect(coveringOverlay(overlaysFor(true, PLUGIN_DETAILS), page(app + shelf + dialog))).toBe("a dialog (Neue Version verfügbar)");
+    // And the first-run guide covers every screen.
+    expect(coveringOverlay(overlaysFor(true, PLUGIN_DETAILS), page(guide + shelf))).toBe("the first-run guide (Projekte)");
+    expect(overlaysFor(true, PLUGIN_DETAILS).filter(({ except }) => except).map(({ name }) => name)).toEqual(["a dialog"]);
+    expect(overlaysFor(false, PLUGIN_DETAILS).some(({ except }) => except)).toBe(false);
+    // In the page too, from the function's source.
+    const inPage = runInNewContext(`(${coveringOverlay})`, { document: page(app + shelf) });
+    expect(inPage(overlaysFor(true, PLUGIN_DETAILS))).toBeNull();
+  });
+
   it("keeps the guide checked on every screen and runs in the page without this module", () => {
     expect(OVERLAYS.filter(({ always }) => always).map(({ name }) => name)).toEqual([
       "the first-run guide",
@@ -613,7 +647,8 @@ describe("ROUTE_STEPS (#328)", () => {
 
   it("give every select and panel the labels and selectors they need", () => {
     const { document } = new JSDOM("<!doctype html><body></body>").window;
-    for (const [, { expand, selects = [], panels = [] }] of steps) {
+    for (const [, { screen, expand, selects = [], panels = [] }] of steps) {
+      if (screen) expect(() => document.querySelectorAll(screen)).not.toThrow();
       if (expand) expect(() => document.querySelectorAll(expand)).not.toThrow();
       for (const { label, name } of selects) {
         expect(label).toMatch(/^[A-Z]/);
@@ -628,15 +663,14 @@ describe("ROUTE_STEPS (#328)", () => {
     }
   });
 
-  it("look for bb's English labels, and for shown labels only in a section they expand", () => {
+  it("look for bb's English labels", () => {
     const snapshot = new Set(
       readFileSync(new URL("../dict/source/bb-app.jsonl", import.meta.url), "utf8")
         .split("\n")
         .filter(Boolean)
         .map((line) => JSON.parse(line).en),
     );
-    for (const [, { expand, shows = [], seeded = [], selects = [], panels = [] }] of steps) {
-      if (shows.length || seeded.length) expect(expand).toBeTruthy();
+    for (const [, { shows = [], seeded = [], selects = [], panels = [] }] of steps) {
       const labels = [...shows, ...seeded, ...selects.map(({ label }) => label), ...panels.flatMap(({ open, close }) => [open, close])];
       for (const label of labels) expect(snapshot.has(label), label).toBe(true);
     }
@@ -656,6 +690,26 @@ describe("ROUTE_STEPS (#328)", () => {
     </body>`).window;
     const { expand } = ROUTE_STEPS["/settings/plugins/account-pool"];
     expect([...document.querySelectorAll(expand)].map(({ id }) => id)).toEqual(["advanced"]);
+  });
+});
+
+describe("PLUGIN_DETAILS and FULL_DESCRIPTION (#363)", () => {
+  // A plugin's page as bb 0.52 renders it: the catalog, and its details in
+  // the secondary panel (desktop) or the shelf (phone).
+  const details = (root) => `
+    <main><button id="catalog" aria-expanded="false" aria-controls="c">Kategorie</button></main>
+    ${root}
+      <button id="actions" aria-label="Workflows actions" aria-haspopup="menu" aria-expanded="false"></button>
+      <button id="full" aria-expanded="false" aria-controls="d1">Show full description</button>
+      <button id="less" aria-expanded="true" aria-controls="d2">Show less</button>
+    </div>`;
+
+  it("find the details in either layout, and only their collapsed descriptions", () => {
+    for (const root of ['<div id="thread-detail-secondary-panel">', '<div role="dialog" data-testid="secondary-panel-shelf">']) {
+      const { document } = new JSDOM(`<!doctype html><body>${details(root)}</body>`).window;
+      expect(document.querySelectorAll(PLUGIN_DETAILS)).toHaveLength(1);
+      expect([...document.querySelectorAll(FULL_DESCRIPTION)].map(({ id }) => id)).toEqual(["full"]);
+    }
   });
 });
 

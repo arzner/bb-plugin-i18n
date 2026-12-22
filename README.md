@@ -1206,6 +1206,29 @@ the tool's names, parameters and commands as written. The mcp plugin's
 `search`, `read` and `run` are tools of bb's own MCP server for an outside
 client (the MCP SDK's `server.registerTool`), which no page of bb lists.
 
+The same Capabilities list a plugin's command, "bb workflows", with the
+summary its server registers (`<x>.cli.register(<helper>({ name, summary,
+commands, … }))`), and bb's own detail of a skill ("Skill this plugin adds
+to your agents") and of a mention provider ("Mentions with @, #", built
+from the provider's triggers) (#363). The summary has a rule of its own
+(`as: cli.register.summary`): the `summary` of an object with a `name` and
+`commands`, the shape of every built-in plugin's command (29 in bb 0.52.0,
+also where the object is built apart from the call, as git's and secrets'
+are); a subcommand's object has no `name`, and its summary is the CLI's
+help, which bb shows nowhere (those stay in `dict/source/not-ui.json`). bb's
+details come from `capabilitySummary` of bb's server (`as:
+capabilitySummary.detail`): the `detail` of an object whose `kind` is a
+capability's kind written as a literal (`skill`, `theme`, `agent-tool`,
+`thread-integration`), with an `id` and a `label` beside it; the server's
+other details (a plugin update's outcome, the checks of a server move) name
+no such kind. Both are read as one line of up to 600 characters with two
+Latin letters, without the markup filter: connect's summary has
+`https://<handle>.getbb.app`, tailscale's `https://<machine>.<tailnet>.ts.net`.
+A test fails until every language translates every one of them, and
+"Mentions with {name}" is a template with the triggers as written. A
+theme's detail is the description of its plugin's manifest; no built-in
+plugin of bb 0.52.0 ships a theme.
+
 ### Strings seen at runtime
 
 The plugin can collect strings its dictionary does not know, per language.
@@ -2397,6 +2420,23 @@ one with the provider), and the early-adopter note, which bb shows only while
 the experiment is off. The other menus of these pages are left to the
 popover pass (#132), and the placeholders of the key form, like every
 placeholder, are not measured for clipping (#336).
+
+Three more screens are plugin pages with their Capabilities (#363):
+`/plugins/workflows`, `/plugins/agent-annotations` and
+`/plugins/bb--mcp-gateway`, which the throwaway bb gets by turning on the
+Workflows and Agent Annotations plugins and the MCP connections experiment
+(`mcpGateway`; MCP connections registers its agent tools and its command only
+with it on). Between them they show every kind of row: agent tools with
+long descriptions, a command with its summary, a skill, a mention provider
+("Mentions with @"), app surfaces. bb opens a plugin's details in the
+secondary panel beside the plugin catalog, and in the phone layout as a
+shelf over it, a dialog; there the details are the screen (`screen` in
+`ROUTE_STEPS`, `PLUGIN_DETAILS`): only what is inside them counts, in both
+layouts, and the shelf is not taken for a dialog covering the screen (any
+other dialog still is). The catalog beside them is the screen of
+`/extensions/plugins`. Before scoring, the check waits for "Capabilities"
+(bb loads them about three seconds after the page) and opens every "Show
+full description".
 
 The throwaway bb's directory (`bb-livecheck-XXXXXX` in the temp directory:
 its data, its log and the demo repository, some 60 MB) goes at the end of

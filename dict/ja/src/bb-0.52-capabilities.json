@@ -1,0 +1,137 @@
+[
+ {
+  "en": "Add ACP agents from the official registry",
+  "ja": "公式レジストリから ACP エージェントを追加",
+  "context": "plugin:provider-acp/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Browse tracked GitHub repos, issues, and PRs",
+  "ja": "追跡中の GitHub のリポジトリ、Issue、PR を参照",
+  "context": "plugin:github/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure global and per-host thread limits",
+  "ja": "全体とホストごとのスレッド数の上限を設定",
+  "context": "plugin:concurrency-limit/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure idle-sleep prevention",
+  "ja": "アイドルスリープの防止を設定",
+  "context": "plugin:keep-awake/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure, build and debug Modal images",
+  "ja": "Modal のイメージを設定、ビルド、デバッグ",
+  "context": "plugin:environment-modal-sandbox/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Create and manage task-tracker projects, tasks, labels, and comments",
+  "ja": "タスクトラッカーのプロジェクト、タスク、ラベル、コメントを作成・管理",
+  "context": "plugin:tasks/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Discover and safely sync Docs vaults",
+  "ja": "ドキュメントの保管庫を検出し、安全に同期",
+  "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Expose this bb at https://<handle>.getbb.app once it is signed in to your bb account",
+  "ja": "この bb が bb アカウントにサインインしたら、https://<handle>.getbb.app で公開",
+  "context": "plugin:connect/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and change the sidebar thread list's layout preferences",
+  "ja": "サイドバーのスレッド一覧のレイアウト設定を確認・変更",
+  "context": "plugin:thread-list/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and manage an environment's GitHub pull request",
+  "ja": "環境の GitHub プルリクエストを確認・管理",
+  "context": "plugin:github-pr-status/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and manage automations (scheduled agent/script runs)",
+  "ja": "オートメーション（スケジュールされたエージェントやスクリプトの実行）を確認・管理",
+  "context": "plugin:automations/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect storage and manage thread retention (JSON output)",
+  "ja": "ストレージを確認し、スレッドの保持を管理（JSON 出力）",
+  "context": "plugin:storage-retention/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Let ChatGPT, Claude and other MCP clients control this bb",
+  "ja": "ChatGPT、Claude などの MCP クライアントにこの bb を操作させる",
+  "context": "plugin:mcp/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage Claude and Codex accounts and inspect the Account Pooler hub",
+  "ja": "Claude と Codex のアカウントを管理し、Account Pooler のハブを確認",
+  "context": "plugin:account-pool/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage bb cloud AI for titles, commit messages, and voice input",
+  "ja": "タイトル、コミットメッセージ、音声入力に使う bb cloud AI を管理",
+  "context": "plugin:bb-ai/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage mobile, web, and desktop notifications",
+  "ja": "モバイル、Web、デスクトップの通知を管理",
+  "context": "plugin:push-notifications/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage pending automatic provider retries",
+  "ja": "保留中のプロバイダーの自動再試行を管理",
+  "context": "plugin:provider-retry/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Persistent DevBrowser desktop and headless sessions",
+  "ja": "DevBrowser の永続的なデスクトップセッションとヘッドレスセッション",
+  "context": "plugin:browser-automation/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve",
+  "ja": "Tailscale Serve を通じて https://<machine>.<tailnet>.ts.net でこの bb にプライベートに接続",
+  "context": "plugin:tailscale/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read an environment's git status, changed files and diffs",
+  "ja": "環境の git ステータス、変更されたファイル、差分を読み取る",
+  "context": "plugin:git/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read and maintain durable global and project memories",
+  "ja": "グローバルとプロジェクトの永続的なメモリを読み取り・管理",
+  "context": "plugin:memory/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read and update the custom instructions injected into agents",
+  "ja": "エージェントに注入されるカスタム指示を読み取り・更新",
+  "context": "plugin:custom-instructions/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Run and inspect durable BB workflows",
+  "ja": "BB の永続的なワークフローを実行・確認",
+  "context": "plugin:workflows/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Search previous prompts and manage starred prompts",
+  "ja": "以前のプロンプトを検索し、スター付きのプロンプトを管理",
+  "context": "plugin:prompt-library/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Securely request credentials and write them to a dotenv file.",
+  "ja": "認証情報を安全に要求し、dotenv ファイルに書き込みます。",
+  "context": "plugin:secrets/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Sign this bb in to your getbb.app account",
+  "ja": "この bb を getbb.app のアカウントにサインイン",
+  "context": "plugin:bb-account/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Skill this plugin adds to your agents",
+  "ja": "このプラグインがエージェントに追加するスキル",
+  "context": "server · capabilitySummary.detail (a skill's row under Capabilities on a plugin's page, #363)"
+ }
+]

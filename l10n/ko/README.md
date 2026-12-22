@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4841 |
+| translated | 4869 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 390 |
+| templates | 391 |
 | hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't dismiss the update result |
-| [2](strings-02.md) | Couldn't install. Check your connection… | Installs |
-| [3](strings-03.md) | Installs itself when you're idle | Plugin authoring skill |
-| [4](strings-04.md) | Plugin cache is already clean | Start side chat |
-| [5](strings-05.md) | Start terminal | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't check npm for a newer release. |
+| [2](strings-02.md) | Couldn't check this agent | Install the bb CLI for use outside bb. Y… |
+| [3](strings-03.md) | Install them into \~/.agents/skills and \~… | Pinned actions |
+| [4](strings-04.md) | Pinned memory | Split left |
+| [5](strings-05.md) | Split right | ⚡ agent |
 
 ## Templates
 
@@ -264,6 +264,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Showing the first `{n}` rows. | 행 `{n}`개까지만 표시합니다. |
 | Showing the first `{n}` columns. | 열 `{n}`개까지만 표시합니다. |
 | Showing the first `{n}` rows and `{n2}` columns. | 행 `{n}`개, 열 `{n2}`개까지만 표시합니다. |
+| Mentions with `{name}` | `{name}` 입력으로 멘션 |
 | Show `{name}` panel | ‘`{name}`’ 패널 표시 |
 | `{n}` processor<br>`{n}` processors | 프로세서 `{n}`개 |
 | Auto (`{n}`) | 자동(`{n}`) |

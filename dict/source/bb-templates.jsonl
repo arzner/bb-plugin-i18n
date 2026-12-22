@@ -477,6 +477,7 @@
 {"shape":"Mention \"{}\" has an empty id.","where":["index"],"as":["text"]}
 {"shape":"Mention \"{}\" has no kind and no plugin to resolve it.","where":["index"],"as":["text"]}
 {"shape":"Mention {} threads","where":["index"],"as":["label"]}
+{"shape":"Mentions with {}","where":["server"],"as":["capabilitySummary.detail"]}
 {"shape":"Meta device token request failed with status {}{}","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"Meta-{}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"shape":"Microphone {}","where":["thread-and-compose"],"as":["text"]}

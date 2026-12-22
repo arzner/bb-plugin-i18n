@@ -1,0 +1,137 @@
+[
+ {
+  "en": "Add ACP agents from the official registry",
+  "pt-BR": "Adicionar agentes ACP do registro oficial",
+  "context": "plugin:provider-acp/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Browse tracked GitHub repos, issues, and PRs",
+  "pt-BR": "Navegar pelos repositórios, issues e PRs do GitHub acompanhados",
+  "context": "plugin:github/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure global and per-host thread limits",
+  "pt-BR": "Configurar limites de conversas globais e por host",
+  "context": "plugin:concurrency-limit/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure idle-sleep prevention",
+  "pt-BR": "Configurar a prevenção de repouso por inatividade",
+  "context": "plugin:keep-awake/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure, build and debug Modal images",
+  "pt-BR": "Configurar, criar e depurar imagens do Modal",
+  "context": "plugin:environment-modal-sandbox/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Create and manage task-tracker projects, tasks, labels, and comments",
+  "pt-BR": "Criar e gerenciar projetos, tarefas, etiquetas e comentários do rastreador de tarefas",
+  "context": "plugin:tasks/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Discover and safely sync Docs vaults",
+  "pt-BR": "Descobrir e sincronizar com segurança os cofres de Documentos",
+  "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Expose this bb at https://<handle>.getbb.app once it is signed in to your bb account",
+  "pt-BR": "Tornar este bb acessível em https://<handle>.getbb.app depois que ele fizer login na sua conta bb",
+  "context": "plugin:connect/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and change the sidebar thread list's layout preferences",
+  "pt-BR": "Ver e alterar as preferências de layout da lista de conversas da barra lateral",
+  "context": "plugin:thread-list/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and manage an environment's GitHub pull request",
+  "pt-BR": "Ver e gerenciar o pull request do GitHub de um ambiente",
+  "context": "plugin:github-pr-status/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and manage automations (scheduled agent/script runs)",
+  "pt-BR": "Ver e gerenciar automações (execuções agendadas de agentes ou scripts)",
+  "context": "plugin:automations/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect storage and manage thread retention (JSON output)",
+  "pt-BR": "Inspecionar o armazenamento e gerenciar a retenção de conversas (saída em JSON)",
+  "context": "plugin:storage-retention/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Let ChatGPT, Claude and other MCP clients control this bb",
+  "pt-BR": "Deixar o ChatGPT, o Claude e outros clientes MCP controlarem este bb",
+  "context": "plugin:mcp/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage Claude and Codex accounts and inspect the Account Pooler hub",
+  "pt-BR": "Gerenciar contas do Claude e do Codex e ver o hub do Account Pooler",
+  "context": "plugin:account-pool/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage bb cloud AI for titles, commit messages, and voice input",
+  "pt-BR": "Gerenciar o bb cloud AI para títulos, mensagens de commit e entrada de voz",
+  "context": "plugin:bb-ai/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage mobile, web, and desktop notifications",
+  "pt-BR": "Gerenciar notificações no celular, na web e no desktop",
+  "context": "plugin:push-notifications/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage pending automatic provider retries",
+  "pt-BR": "Gerenciar as novas tentativas automáticas pendentes do provedor",
+  "context": "plugin:provider-retry/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Persistent DevBrowser desktop and headless sessions",
+  "pt-BR": "Sessões persistentes do DevBrowser no desktop e headless",
+  "context": "plugin:browser-automation/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve",
+  "pt-BR": "Acessar este bb de forma privada em https://<machine>.<tailnet>.ts.net pelo Tailscale Serve",
+  "context": "plugin:tailscale/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read an environment's git status, changed files and diffs",
+  "pt-BR": "Ler o status do git, os arquivos alterados e os diffs de um ambiente",
+  "context": "plugin:git/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read and maintain durable global and project memories",
+  "pt-BR": "Ler e manter memórias persistentes globais e de projeto",
+  "context": "plugin:memory/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read and update the custom instructions injected into agents",
+  "pt-BR": "Ler e atualizar as instruções próprias injetadas nos agentes",
+  "context": "plugin:custom-instructions/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Run and inspect durable BB workflows",
+  "pt-BR": "Rodar e inspecionar fluxos de trabalho persistentes do BB",
+  "context": "plugin:workflows/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Search previous prompts and manage starred prompts",
+  "pt-BR": "Buscar prompts anteriores e gerenciar os marcados com estrela",
+  "context": "plugin:prompt-library/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Securely request credentials and write them to a dotenv file.",
+  "pt-BR": "Solicitar credenciais com segurança e gravá-las em um arquivo dotenv.",
+  "context": "plugin:secrets/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Sign this bb in to your getbb.app account",
+  "pt-BR": "Fazer login deste bb na sua conta getbb.app",
+  "context": "plugin:bb-account/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Skill this plugin adds to your agents",
+  "pt-BR": "Habilidade que este plugin adiciona aos seus agentes",
+  "context": "server · capabilitySummary.detail (a skill's row under Capabilities on a plugin's page, #363)"
+ }
+]

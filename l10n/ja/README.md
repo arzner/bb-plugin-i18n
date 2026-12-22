@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4902 |
+| translated | 4930 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 385 |
+| templates | 386 |
 | hints with the name their place shows | 93 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load the project's execution d… |
-| [2](strings-02.md) | Could not load vaults: | Inline visualizations |
-| [3](strings-03.md) | Inline visualizations of HTML files carr… | Phone paired |
-| [4](strings-04.md) | Pi provider | Snapshotting the filesystem… |
-| [5](strings-05.md) | Some changes could not be saved. Your ed… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not list files |
+| [2](strings-02.md) | Could not list the machines. | Included with |
+| [3](strings-03.md) | Included with BB | Permission denied: |
+| [4](strings-04.md) | Permission grant interrupted | Sign-in failed. Try again. |
+| [5](strings-05.md) | Signed in | ⚡ agent |
 
 ## Templates
 
@@ -259,6 +259,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Showing the first `{n}` rows. | 最初の`{n}`行を表示しています。 |
 | Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 最初の`{n}`行と`{n2}`列を表示しています。 |
+| Mentions with `{name}` | `{name}` でメンション |
 | Show `{name}` panel | 「`{name}`」パネルを表示 |
 | `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |
 | Auto (`{n}`) | 自動（`{n}`） |

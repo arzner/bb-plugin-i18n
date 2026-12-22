@@ -3,6 +3,37 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.87 (bb 0.52.0)
+
+- The rest of a plugin's Capabilities is translated in all nine languages
+  (#363): the summary of each built-in plugin's command ("bb workflows":
+  "Run and inspect durable BB workflows"; 29 commands, 26 of them new,
+  24 taken out of `dict/source/not-ui.json`, where they were filed as CLI
+  help), bb's detail of a skill ("Skill this plugin adds to your agents")
+  and of a mention provider (the template "Mentions with {name}", the
+  triggers as written), and this plugin's own command summary. Commands,
+  names and addresses with placeholders (`https://<handle>.getbb.app`)
+  stay as written; a new glossary row in every language.
+- `npm run strings` reads a plugin's command summary by a rule of its own
+  (`as: cli.register.summary`: the `summary` of an object with a `name` and
+  `commands` in a plugin's server; a subcommand's summary is CLI help and
+  stays a plain `summary`) and bb's details of a plugin's capabilities in
+  bb's server (`as: capabilitySummary.detail`: the `detail` of an object
+  whose `kind` is a capability's kind, with an `id` and a `label`), both
+  one line of up to 600 characters without the markup filter. The bb
+  0.52.0 snapshot gains connect's and tailscale's summaries and the skill's
+  detail (7194 strings) and the template "Mentions with {}" (1449
+  templates); the other 27 summaries are filed under the new `as`. A
+  dictionary test requires every one in every language.
+- The live check opens three plugin pages, `/plugins/workflows`,
+  `/plugins/agent-annotations` and `/plugins/bb--mcp-gateway` (the throwaway
+  bb turns on Workflows, Agent Annotations and the `mcpGateway`
+  experiment), at every width. Only the plugin's details are scored
+  (`ROUTE_STEPS` `screen`): beside the catalog on a desktop, and in the
+  phone layout, where they open as a shelf, a dialog that is no longer
+  taken for one covering the screen. The check waits for the Capabilities
+  and opens every "Show full description" first.
+
 ## 0.12.86 (bb 0.52.0)
 
 - The descriptions of bb's built-in plugins' agent tools are translated in

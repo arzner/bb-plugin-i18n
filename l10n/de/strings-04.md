@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Messaged agent | Nachricht an Agent gesendet | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Messages | Nachrichten |  | `src/claude-code-context.json` |
+| Messages above send together | Die Nachrichten oben werden zusammen gesendet | QueuedMessagesList (aria-label, text) | `src/bb-0.50-19.json` |
+| messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing. | Nachrichten, die nach dem Drücken von „Stoppen“ in die Warteschlange kommen, werden gesendet statt zurückgehalten, eine Nachricht in der Warteschlange kann keine noch sendende mehr überholen, und Nachrichten und Hinweise von Unter-Threads, die während des Komprimierens eines Threads eintreffen, warten, statt fehlzuschlagen. |  | `src/bb-0.50-09.json` |
+| Messaging agent | Schreibt Agent | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Meta (Muse subscription) | Meta (Abo für Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| Meta device authorization expired. Please restart login. | Geräteautorisierung für Meta abgelaufen. Starte die Anmeldung neu. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Meta login was denied. | Anmeldung bei Meta wurde abgelehnt. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Metadata | Metadaten | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Metered fallback stored in the Account Pooler's protected secret directory. | Kostenpflichtiger Ersatz, gespeichert im geschützten Secret-Verzeichnis von Account Pooler. | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Metered fallback, never routes first | Kostenpflichtiger Ersatz, wird nie zuerst verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Method not allowed. | Methode nicht erlaubt. | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.50-35.json` |
+| Microphone | Mikrofon | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.50-16.json` |
+| Microphone devices unavailable | Mikrofongeräte nicht verfügbar | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Microphone disconnected during recording. Choose another microphone. | Das Mikrofon wurde während der Aufnahme getrennt. Wähle ein anderes Mikrofon. | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Microphone disconnected. Switching to an available microphone… | Mikrofon getrennt. Wechsel zu einem verfügbaren Mikrofon… | thread-and-compose (text) | `src/bb-0.50-16.json` |
+| Microphone is already in use | Das Mikrofon wird bereits verwendet |  | `src/bb-0.50-09.json` |
+| Microphone is not providing audio. Check your microphone or choose another. | Das Mikrofon liefert keinen Ton. Prüfe dein Mikrofon oder wähle ein anderes. | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Microphone is unavailable or already in use | Das Mikrofon ist nicht verfügbar oder wird bereits verwendet | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Microphone permission denied | Mikrofonzugriff verweigert | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Microphone warning: open voice preferences | Mikrofonwarnung: Spracheinstellungen öffnen | plugin-frontend (text) | `src/bb-0.50-16.json` |
@@ -753,6 +771,7 @@
 | Permission request | Berechtigungsanfrage | thread-detail (text) | `src/bb-0.50-23.json` |
 | Permission: Network access | Berechtigung: Netzwerkzugriff |  | `core.json` |
 | Permissions | Berechtigungen | plugin tasks (text, label) | `src/bb-0.50-34.json` |
+| Persistent DevBrowser desktop and headless sessions | Dauerhafte Desktop- und Headless-Sitzungen von DevBrowser | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | Persönlich | plugin automations, plugin docs (placeholder, text) | `src/bb-0.50-28.json` |
 | Personal actions | Aktionen für Abschnitt „Persönlich“ |  | `core.json` |
 | Personal folder | Persönlicher Ordner | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -994,24 +1013,5 @@
 | Provider failed after too many attempts | Anbieter nach zu vielen Versuchen fehlgeschlagen |  | `src/bb-0.50-11.json` |
 | Provider icon | Anbietersymbol |  | `src/bb-0.50-11.json` |
 | Provider icons | Anbietersymbole | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | Anbieter-ID, zum Beispiel claude-code oder codex; standardmäßig vom aufrufenden Thread, Projekt oder Nutzer | plugin automations (description) | `src/bb-0.52-02.json` |
-| Provider internal error | Interner Fehler des Anbieters |  | `src/bb-0.50-11.json` |
-| Provider logo | Anbieterlogo |  | `src/bb-0.50-11.json` |
-| Provider output token limit reached | Limit für Ausgabe-Tokens des Anbieters erreicht |  | `src/bb-0.50-11.json` |
-| Provider overloaded | Anbieter überlastet | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
-| Provider plugin failed to load | Anbieter-Plugin konnte nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-17.json` |
-| Provider policy blocked request | Richtlinie des Anbieters hat die Anfrage blockiert |  | `src/bb-0.50-11.json` |
-| Provider rate limit reached | Rate-Limit des Anbieters erreicht |  | `src/bb-0.50-11.json` |
-| Provider rate limit reached (error) | Rate-Limit des Anbieters erreicht (Fehler) |  | `src/bb-0.50-11.json` |
-| Provider rejected request | Anbieter hat die Anfrage abgelehnt |  | `src/bb-0.50-11.json` |
-| Provider retry | Anbieter-Wiederholung | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Provider sandbox error | Sandbox-Fehler des Anbieters |  | `src/bb-0.50-11.json` |
-| Provider session was replaced; provider-side context was lost. | Die Anbieter-Sitzung wurde ersetzt; der Kontext auf Anbieterseite ging verloren. |  | `src/bb-0.50-11.json` |
-| Provider stream disconnected | Stream des Anbieters getrennt |  | `src/bb-0.50-11.json` |
-| Provider turn stopped responding | Die Runde beim Anbieter reagiert nicht mehr |  | `src/bb-0.50-11.json` |
-| Provider unavailable | Anbieter nicht verfügbar | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
-| Provider usage | Anbieter-Nutzung | marketplace, plugin plugin-api-docs, plugin provider-usage (aria-label, displayName, firstParty +2) | `src/bb-0.50-27.json` |
-| Provider usage (Pro) | Anbieter-Nutzung (Pro) |  | `src/bb-0.50-11.json` |
-| Provider usage (Pro) settings | Einstellungen von Provider usage (Pro) |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

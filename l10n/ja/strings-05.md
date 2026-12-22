@@ -6,6 +6,34 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in | サインイン済み | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | 再サインインしました： | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Signed in with a subscription | サブスクリプションでサインイン済み | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Signed in with an API key | API キーでサインイン済み | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Signed in · a tool needs more access | サインイン済み · ツールに追加のアクセス権が必要 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | サインイン済み · 自動で更新 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in. Remote access is starting… | サインインしました。リモートアクセスを開始しています… | plugin connect (text) | `src/bb-0.52-03.json` |
+| Signed in. Turning on bb connect… | サインインしました。bb connect をオンにしています… | plugin connect (text) | `src/bb-0.52-03.json` |
+| Signed-in devices | サインイン済みのデバイス | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | サインイン中… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | サインアウトしています… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | この bb を getbb.app のアカウントにサインインさせ、リモートアクセスとホスト型サービス用のサーバー認証情報を保持します。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-09.json` |
+| Size | サイズ | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Size preset | サイズのプリセット | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Skill | スキル | index, plugin skills (text) | `src/bb-0.51-05.json` |
+| Skill creator skill | スキル作成のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
+| Skill install did not finish | スキルのインストールが完了しませんでした | index (text) | `src/bb-0.51-05.json` |
+| Skill name | スキル名 | plugin skills (label) | `src/bb-0.51-05.json` |
+| Skill not found. | スキルが見つかりません。 | plugin skills (message) | `src/bb-0.51-05.json` |
+| Skill this plugin adds to your agents | このプラグインがエージェントに追加するスキル | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | スキル | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-05.json` |
+| Skip | スキップ | SidebarUpdatesBadge (text) | `src/bb-0.51-05.json` |
+| Skip attachments and open task | 添付ファイルをスキップしてタスクを開く | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Skip this version | このバージョンをスキップ | SettingsView (label) | `src/bb-0.51-05.json` |
+| Skipped | スキップ済み | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-05.json` |
+| Skipped until a newer version | 新しいバージョンまでスキップ | SettingsView (text) | `src/bb-0.51-05.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | アイドル状態がこの時間続いたら、サンドボックスのスナップショットを作成して停止します。0 にすると、Modal のサンドボックスの上限である24時間まで実行し続けます。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
+| Snapshotting the filesystem… | ファイルシステムのスナップショットを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | 一部の変更を保存できませんでした。編集内容は残っています。もう一度保存してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Some plugins did not start | 一部のプラグインが起動しませんでした | index (text) | `src/bb-0.51-05.json` |
 | Some terminal output was unavailable after reconnect | 再接続後、ターミナルの出力の一部を取得できませんでした | ThreadTerminalView (text) | `src/bb-0.51-05.json` |

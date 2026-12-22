@@ -34,6 +34,13 @@ export const DEFAULT_ROUTES = Object.freeze([
   "/extensions/plugins?view=installed",
   "/extensions/skills",
   "/automations",
+  // A plugin's page, its details with Capabilities (#363; ROUTE_STEPS
+  // below): an agent tool's description, a command's summary, bb's detail
+  // of a skill and of a mention provider. Workflows and Agent Annotations
+  // are turned on, MCP connections is an experiment (EXPERIMENTS).
+  "/plugins/workflows",
+  "/plugins/agent-annotations",
+  "/plugins/bb--mcp-gateway",
 ]);
 
 /**
@@ -42,24 +49,55 @@ export const DEFAULT_ROUTES = Object.freeze([
  * bb given with --base none of it is turned on and no pool token is minted.
  * `experiments`: keys of `bb settings experiment <key> true` (Settings →
  * Experiments); `plugins`: built-in plugins bb ships switched off
- * (`bb plugin enable <id>`).
+ * (`bb plugin enable <id>`). MCP connections (`mcpGateway`), Workflows and
+ * Agent Annotations for their plugin pages (#363): a plugin that is off
+ * lists no capabilities, and MCP connections registers its agent tools and
+ * its command only with the experiment on.
  */
 export const EXPERIMENTS = Object.freeze({
-  experiments: Object.freeze(["bbHarness"]),
-  plugins: Object.freeze(["account-pool"]),
+  experiments: Object.freeze(["bbHarness", "mcpGateway"]),
+  plugins: Object.freeze(["account-pool", "workflows", "agent-annotations"]),
 });
+
+/**
+ * A plugin's details on its page (`/plugins/<id>`, #363). bb 0.52 opens
+ * them in the secondary panel beside the plugin catalog, and in the phone
+ * layout in the shelf that panel becomes there: a dialog
+ * (`data-testid="secondary-panel-shelf"`) over the catalog. The catalog
+ * itself is the screen of `/extensions/plugins`.
+ */
+export const PLUGIN_DETAILS = '#thread-detail-secondary-panel, [data-testid="secondary-panel-shelf"]';
+
+/** `inner` inside each part of the selector list `outer`, as one selector. */
+const inside = (outer, inner) =>
+  outer
+    .split(", ")
+    .map((part) => `${part} ${inner}`)
+    .join(", ");
+
+/**
+ * "Show full description" under a plugin's Capabilities: bb cuts an agent
+ * tool's description past 180 characters to three lines.
+ */
+export const FULL_DESCRIPTION = inside(PLUGIN_DETAILS, 'button[aria-expanded="false"][aria-controls]:not([aria-haspopup])');
 
 /**
  * What tools/livecheck.mjs does on a route besides scoring it as it loads
  * (#328), in every layout. Labels are bb's English; the check looks for
  * them in the language's words too, as the plugin writes them.
  *
+ * - `screen`: the part of the page that is the route's screen (a
+ *   selector), in every layout: only what is inside it counts, and a dialog
+ *   that is it or holds it is the screen, not something that covers it
+ *   (`coveringOverlay`). A plugin's details (`PLUGIN_DETAILS`, #363) are a
+ *   panel beside the catalog, and a dialog over it in the phone layout. A
+ *   screen without a label is a problem.
  * - `expand`: collapsed sections opened before the route is scored (a
  *   selector of their triggers), so their labels count with the screen.
- * - `shows`: labels that must be on the screen once it is expanded, so an
- *   empty section is a problem and not a pass; `seeded`: the same for what
- *   the check's own throwaway bb was given in setup (not on a bb given with
- *   --base).
+ * - `shows`: labels that must be on the screen once it settled and is
+ *   expanded, so an empty section is a problem and not a pass; `seeded`:
+ *   the same for what the check's own throwaway bb was given in setup (not
+ *   on a bb given with --base).
  * - `selects`: single-select menus, each found by its trigger's
  *   `aria-label`. The open menu is scored as a screen of its own,
  *   `<screen>-<name>`, with only what is in the menu. On the check's own
@@ -98,6 +136,23 @@ export const ROUTE_STEPS = Object.freeze({
         name: "key",
       }),
     ]),
+  }),
+  // A plugin's details with Capabilities (#363), every long description
+  // in full. Agent Annotations has a mention provider ("Mentions with @",
+  // a template, not looked for here) and no long description.
+  "/plugins/workflows": Object.freeze({
+    screen: PLUGIN_DETAILS,
+    expand: FULL_DESCRIPTION,
+    shows: Object.freeze(["Capabilities", "Run and inspect durable BB workflows", "Skill this plugin adds to your agents"]),
+  }),
+  "/plugins/agent-annotations": Object.freeze({
+    screen: PLUGIN_DETAILS,
+    shows: Object.freeze(["Capabilities", "Skill this plugin adds to your agents"]),
+  }),
+  "/plugins/bb--mcp-gateway": Object.freeze({
+    screen: PLUGIN_DETAILS,
+    expand: FULL_DESCRIPTION,
+    shows: Object.freeze(["Capabilities", "Connect MCP servers to bb once and use them from every agent"]),
   }),
 });
 
@@ -198,7 +253,8 @@ export const PHONE_HEADER_SELECTOR = '[data-testid="app-page-header-content-row"
  * is `[data-testid="onboarding"]` in bb 0.51. Neither depends on the language
  * (the plugin translates the nav's aria-label). A dialog open on a route that
  * was just opened is something bb showed on its own (a prompt, a notice) and
- * covers the route as well.
+ * covers the route as well, unless it is the route's screen or holds it
+ * (`overlaysFor`): the shelf of a plugin's details in the phone layout.
  */
 export const OVERLAYS = Object.freeze([
   { name: "the first-run guide", selector: 'nav button[aria-current="step"]', always: true },
@@ -206,8 +262,15 @@ export const OVERLAYS = Object.freeze([
   { name: "a dialog", selector: '[role="dialog"], [role="alertdialog"]', always: false },
 ]);
 
-/** The overlays to look for on a screen: every one, or only the `always` ones. */
-export const overlaysFor = (justOpened) => OVERLAYS.filter(({ always }) => justOpened || always);
+/**
+ * The overlays to look for on a screen: every one, or only the `always`
+ * ones. With `screen` (a selector, ROUTE_STEPS `screen`) a dialog that is the
+ * screen or holds it covers nothing (`except`).
+ */
+export const overlaysFor = (justOpened, screen = null) =>
+  OVERLAYS.filter(({ always }) => justOpened || always).map((overlay) =>
+    screen && !overlay.always ? { ...overlay, except: screen } : overlay,
+  );
 
 /**
  * In the page (also passed to `page.evaluate` as is): the first overlay of
@@ -215,8 +278,9 @@ export const overlaysFor = (justOpened) => OVERLAYS.filter(({ always }) => justO
  * null when the screen is free. Shown: rendered, visible (not
  * `visibility: hidden`, not fully transparent), inside the window, and not
  * put away (bb keeps the phone's closed sidebar drawer mounted as an inert
- * dialog, `data-state="closed"`, beside the screen). Uses nothing outside its
- * arguments.
+ * dialog, `data-state="closed"`, beside the screen). An overlay's `except`
+ * (a selector) leaves the elements alone that match it or hold one that
+ * does. Uses nothing outside its arguments.
  */
 export function coveringOverlay(overlays, root = document) {
   const view = root.defaultView;
@@ -233,8 +297,9 @@ export function coveringOverlay(overlays, root = document) {
       box.left < view.innerWidth && box.top < view.innerHeight
     );
   };
-  for (const { name, selector } of overlays) {
-    const element = [...root.querySelectorAll(selector)].find(shown);
+  const excepted = (node, except) => Boolean(except) && (node.matches(except) || node.querySelector(except) !== null);
+  for (const { name, selector, except } of overlays) {
+    const element = [...root.querySelectorAll(selector)].find((node) => shown(node) && !excepted(node, except));
     if (!element) continue;
     const label = (
       element.getAttribute("aria-label") ||

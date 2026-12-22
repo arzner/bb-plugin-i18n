@@ -6,6 +6,34 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Split right | 오른쪽으로 분할 |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | 분할 크기는 하위 항목 수와 일치해야 합니다 | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | 분할 크기의 합은 1이어야 합니다 | index (message) | `src/bb-0.51-06.json` |
+| Split top | 위쪽으로 분할 |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | 모두를 위한 분할 화면 | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | 부하 분산 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | 스쿼시 병합 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | 풀 리퀘스트를 스쿼시 병합하는 중 | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | 스쿼시 병합 확인이 완료되지 않았습니다. 개수에 이미 병합된 커밋이 포함될 수 있습니다. | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | 오래된 워크트리 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | 별표 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star current draft | 현재 임시 메시지에 별표 표시 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | 임시 메시지에 별표 표시 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | GitHub에서 스타 누르기 | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | 프롬프트에 별표 표시 | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | 별표 표시됨 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | 시작 | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 환경 리포지토리의 origin(origin이 없으면 유일한 원격)을 백그라운드에서 가져오며, 리포지토리마다 최대 30초에 한 번입니다. 새로 고친 브랜치는 branches로 전달됩니다. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 책상에서 작업을 시작하고 어디서든 확인하세요. 나중에 설정에서 바꿀 수 있습니다. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | 활성 프로젝트에서 스레드를 시작합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | 처음부터 다시 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome 브라우저 도구와 함께 Claude Code를 시작합니다. 호스트에 Chrome 확장 프로그램과 claude.ai 로그인이 필요합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | 이 스레드에서 새 컨텍스트 시작 | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | 예시로 시작 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | 시작 기준: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 주간 할당량이 가장 먼저 초기화되는 계정부터 시작하여 사라지기 전에 사용합니다. 초기화 시점을 알 수 없는 계정은 마지막입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 활성 대화가 가장 적은 계정부터 시작하고, 그다음은 남은 주간 할당량이 가장 많은 계정입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | 사이드 채팅 시작 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | 터미널 시작 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
 | Start thread | 스레드 시작 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | bb 사용 시작 | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
