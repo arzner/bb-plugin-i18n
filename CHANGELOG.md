@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.81 (bb 0.52.0)
+## 0.12.82 (bb 0.52.0)
 
 - Live check: the translated placeholders of empty inputs and textareas are
   measured for clipping (#336). A placeholder the plugin translated counts
@@ -23,6 +23,16 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   everywhere else. In Russian, Ukrainian and German no wording fits the
   room the translated Save and Cancel leave there (34, 24 and 19 px), so
   they keep the general entry; zh-TW already shows «API 金鑰», which fits.
+
+## 0.12.81 (bb 0.52.0)
+
+- Tests only, nothing changes for the user (#322). A full `npm test` run
+  under host load no longer ends with vitest's unhandled `Timeout calling
+  "onTaskUpdate"` while every test passes: `vitest.setup.ts`, the setup file
+  of the new `vitest.config.ts`, lets the test worker's event loop turn
+  before every test, so a file's synchronous tests no longer run for over a
+  minute without the worker reading the answers to its RPC calls. The
+  row entries' cases drop their own such hook (#301).
 
 ## 0.12.80 (bb 0.52.0)
 
