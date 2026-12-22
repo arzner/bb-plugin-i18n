@@ -1134,7 +1134,12 @@ expression engines, Highlights, @pierre/diffs' `pierre-worker-pool`:
 `LIBRARY_CHUNK`) are skipped like other vendor code: their literals are the
 libraries' errors and names, and nothing in them reaches bb 0.52's screens
 (the code themes' display names, bb's own `console.error` in the worker
-pool's chunk, #274).
+pool's chunk, #274). So are the chunks of @pierre/diffs' React components
+(`plugin-pierre-runtime`, `FileDiff`: "CodeView.getEditor: no valid
+instance exists") and of Markdown's HTML parser (`markdown-html`: parse5's
+"Parser was already resumed", #355). SVG path data, bb's icons drawn in
+code ("M0 0h11.377v11.372H0z…", the marks of a machine's operating system),
+is no text either.
 
 A plugin's server reaches the interface only through a few properties
 (`label`, `description`, `title`, `message`, …), and the labels of a

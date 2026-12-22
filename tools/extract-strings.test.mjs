@@ -28,6 +28,10 @@ describe("looksLikeText", () => {
     // A percent sign before a word is prose, not a format specifier (#338).
     "On a model with a smaller window the size is at most 70% of the window.",
     "Up to 30%off on every plan",
+    // Not SVG path data (#355): a command without a number, a letter that
+    // is no command.
+    "M1 Mac",
+    "M1 Max",
   ])("keeps %j", (value) => {
     expect(looksLikeText(value)).toBe(true);
   });
@@ -66,6 +70,13 @@ describe("looksLikeText", () => {
     "Took %f seconds",
     "Object %o here",
     "Object %O here",
+    // SVG path data (#355): bb 0.52's Windows mark, relative commands with
+    // arcs, commas, and one path over several lines. Each has two letters
+    // in a row (a closepath, then a moveto), as the paths of bb 0.52 do.
+    "M0 0h11.377v11.372H0zM12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zM12.623 12.623H24V24H12.623z",
+    "m12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 4a6 6 0 1 1 0 12A6 6 0 0 1 12 6z",
+    "M10,20 L30,40 ZM50,60 L70,80 Z",
+    "M4 6h16zm0 6h16z\n  M4 18h16z",
   ])("drops %j", (value) => {
     expect(looksLikeText(value)).toBe(false);
   });
@@ -207,6 +218,36 @@ describe("extract", () => {
     file("app/dist/assets/engine-oniguruma-D--T0LcV.js", "throw Error(`Must invoke loadWasm first.`);");
     // A chunk of bb's whose name only starts like one of them.
     file("app/dist/assets/core-settings-AbCd1234.js", "export const c={label:`Core settings label`,title:`Bold`};");
+    // @pierre/diffs' React components and Markdown's HTML parser (bb 0.52.0,
+    // #355): their errors and the names of their enums.
+    file(
+      "app/dist/assets/plugin-pierre-runtime-D6jRxmcP.js",
+      [
+        "function g(){throw Error(`CodeView.getEditor: no valid instance exists`)}",
+        "function c(t){throw Error(`CodeView.${t} cannot be used when CodeView is controlled. Use initialItems for imperative item updates.`)}",
+        "function $(e,t){function n(){}return n.displayName=`PierreWorkerPoolGated(${t})`,n}",
+        "export const s={title:`Search with CodeView`};",
+      ].join("\n"),
+    );
+    file("app/dist/assets/FileDiff-RpXsa2Tr.js", "function X(F){if(F==null)throw Error(`FileDiff: EditContext is not attached`)}");
+    file(
+      "app/dist/assets/markdown-html-Dsh_aFNm.js",
+      [
+        "function r(){if(!this.paused)throw Error(`Parser was already resumed`)}",
+        "var Yt={TEXT_HTML:`text/html`,APPLICATION_XML:`application/xhtml+xml`};",
+        "(function(e){e[e.Marker=0]=`Marker`,e[e.Element=1]=`Element`})(H||={});",
+        "function f(n){throw Error(`Cannot compile ${n.type} node`)}",
+      ].join("\n"),
+    );
+    // bb's chunks whose names hold one of them, and another place of "Marker".
+    file("app/dist/assets/TimelineFileDiffBlock-BmZx91Qa.js", "export const t={title:`Load diff`};");
+    file("app/dist/assets/markdown-html-preview-Q1w2E3r4.js", "export const p={label:`Marker`};");
+    // The marks of a machine's operating system: SVG path data (#355).
+    file(
+      "app/dist/assets/machine-os-mark-paths-DbE34Kaq.js",
+      "var e={windows:`M0 0h11.377v11.372H0zM12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zM12.623 12.623H24V24H12.623z`,zorin:`M4 18.944L5.995 22.4h12.01L20 18.944H4zM24 12l-2.013 3.488H9.216l12.771-6.976L24 12z`};" +
+        "export const m={title:`M1 Max`,children:`Windows`};",
+    );
     file("server/dist/builtin-plugins/marketplace.json", {
       categories: [
         { id: "security", displayName: "Security", description: "Protect credentials." },
@@ -548,6 +589,37 @@ describe("extract", () => {
     const libraries = new Set(["core", "engine-javascript", "engine-oniguruma", "highlights", "pierre-worker-pool", "shiki", "themes", "tokensToHtml"]);
     const where = [...extract(dir), ...extractTemplates(dir)].flatMap((entry) => entry.where);
     expect(where.filter((name) => libraries.has(name))).toEqual([]);
+  });
+
+  it("skips the chunks of @pierre/diffs' React components and of Markdown's HTML parser (#355)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    for (const absent of [
+      "CodeView.getEditor: no valid instance exists",
+      "Search with CodeView",
+      "FileDiff: EditContext is not attached",
+      "Parser was already resumed",
+      "application/xhtml+xml",
+      "Element",
+    ]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    // A string bb has elsewhere too keeps that place; a chunk whose name
+    // holds a library's is bb's.
+    expect(byText.get("Marker")).toEqual({ en: "Marker", where: ["markdown-html-preview"], as: ["label"] });
+    expect(byText.get("Load diff")?.where).toEqual(["TimelineFileDiffBlock"]);
+    // No template of theirs.
+    const libraries = new Set(["FileDiff", "markdown-html", "plugin-pierre-runtime"]);
+    const where = [...extract(dir), ...extractTemplates(dir)].flatMap((entry) => entry.where);
+    expect(where.filter((name) => libraries.has(name))).toEqual([]);
+    const shapes = extractTemplates(dir).map((entry) => entry.shape);
+    expect(shapes.filter((shape) => /CodeView|PierreWorkerPoolGated|Cannot compile/.test(shape))).toEqual([]);
+  });
+
+  it("skips SVG path data and keeps the labels beside it (#355)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    expect([...byText.keys()].filter((text) => /^M\d/.test(text) && text !== "M1 Max")).toEqual([]);
+    expect(byText.get("M1 Max")).toEqual({ en: "M1 Max", where: ["machine-os-mark-paths"], as: ["title"] });
+    expect(byText.get("Windows")?.where).toEqual(["machine-os-mark-paths"]);
   });
 
   it("reads the chunks a plugin's entries reach, under the entry's name", () => {
