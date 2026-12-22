@@ -4,10 +4,11 @@ import { runInNewContext } from "node:vm";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 
-import { TRAILING_PUNCTUATION } from "../src/translate.ts";
+import { TRAILING_PUNCTUATION, translateValue } from "../src/translate.ts";
 import { DATA_LINE_LABELS } from "../src/approval-card.ts";
 import { PATTERNS, ROWS } from "../src/dictionaries/index.ts";
-import { patternsFor } from "../src/engine.ts";
+import { dictionaryFor, patternsFor, rowsFor } from "../src/engine.ts";
+import { workSummaryRules } from "../src/patterns.ts";
 import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
@@ -41,6 +42,7 @@ import {
   recordOriginals,
   listSources,
   rowSlotEntries,
+  summarySources,
   templatePairSources,
   translationMatcher,
   screenRoutes,
@@ -444,6 +446,173 @@ describe("list slots of the shipped dictionaries (#122)", () => {
       const piece = matcher.translateList(counts);
       expect(isTranslated(piece), piece).toBe(true);
       expect(isTranslation(counts, piece), piece).toBe(true);
+    }
+  });
+});
+
+describe("summarySources (#280)", () => {
+  const patterns = [
+    { en: "{n} file|{n} files", text: "{n} Datei|{n} Dateien" },
+    { en: "{n} search|{n} searches", text: "{n} Suche|{n} Suchen" },
+    { en: "{n} command|{n} commands", text: "{n} Befehl|{n} Befehle" },
+    { en: "{list}", text: "{list}" },
+    { en: "Explored {list}", text: "Erkundet: {list}" },
+    { en: "Edited {n} file|Edited {n} files", text: "Bearbeitet: {n} Datei|Bearbeitet: {n} Dateien" },
+    { en: "Ran {n} command|Ran {n} commands", text: "Ausgeführt: {n} Befehl|Ausgeführt: {n} Befehle" },
+    { en: "Updated plan {n} time|Updated plan {n} times", text: "Plan {n}-mal aktualisiert" },
+    // No part of a summary: a name, and an approval group's header (bb's `Sd`).
+    { en: "Ran {name}", text: "Ausgeführt: {name}" },
+    { en: "Denied {list}", text: "Abgelehnt: {list}" },
+  ];
+  const rows = [
+    {
+      en: "__BB_NODE_A__Updated __BB_NODE_B__plan {n} time|__BB_NODE_A__Updated __BB_NODE_B__plan {n} times",
+      text: "__BB_NODE_A__Plan __BB_NODE_B__{n}-mal aktualisiert",
+    },
+    { en: "__BB_NODE_A__Updating __BB_NODE_B__plan", text: "__BB_NODE_A__Plan __BB_NODE_B__wird aktualisiert" },
+    // Its last slot holds a name: it takes no later concepts (rows.ts `takesTail`).
+    { en: "__BB_NODE_A__Ran __BB_NODE_B__{n} command in {name}", text: "__BB_NODE_A__Ausgeführt: __BB_NODE_B__{n} Befehl in {name}" },
+  ];
+  const dictionary = { "Updating plan": "Plan wird aktualisiert" };
+  const { sources, pairs } = summarySources({ patterns, rows, dictionary, rules: workSummaryRules("de") });
+  const isTranslated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources });
+  const isTranslation = translationMatcher({ entries: [], punctuation: TRAILING_PUNCTUATION.source, templatePairs: pairs });
+
+  it("counts a summary of several concepts as one node and as a group header's rest as translated", () => {
+    expect(isTranslated("Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl")).toBe(true);
+    expect(isTranslated("Plan 2-mal aktualisiert; ausgeführt: 1 Befehl")).toBe(true);
+    // "Updating plan", without a count, by its entry; a German noun keeps its capital.
+    expect(isTranslated("Ausgeführt: 1 Befehl; Plan wird aktualisiert")).toBe(true);
+    expect(isTranslated("Plan wird aktualisiert; erkundet: 1 Datei")).toBe(true);
+    // The rest after bb's verb: counts by a count template, a lone {list} or a row's last slot.
+    expect(isTranslated("2 Befehle; erkundet: 1 Datei")).toBe(true);
+    expect(isTranslated("3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl")).toBe(true);
+    expect(isTranslated("2-mal aktualisiert; ausgeführt: 1 Befehl")).toBe(true);
+    expect(isTranslated("wird aktualisiert; erkundet: 1 Datei")).toBe(true);
+  });
+
+  it("takes no English, half-translated or otherwise joined summary for a translation", () => {
+    expect(isTranslated("Explored 3 files, 1 search, edited 2 files")).toBe(false);
+    expect(isTranslated("Erkundet: 3 Dateien, 1 Suche; edited 2 files")).toBe(false);
+    // German joins concepts with "; ", the verb of a later one lowercased.
+    expect(isTranslated("Erkundet: 3 Dateien, bearbeitet: 2 Dateien")).toBe(false);
+    expect(isTranslated("Erkundet: 3 Dateien; Bearbeitet: 2 Dateien")).toBe(false);
+    // One concept alone is a template's, no summary of several.
+    expect(isTranslated("Erkundet: 3 Dateien")).toBe(false);
+    // Only templates of counts read a concept; an approval group joins none.
+    expect(isTranslated("Ausgeführt: npm test; bearbeitet: 2 Dateien")).toBe(false);
+    expect(isTranslated("Erkundet: 1 Datei; ausgeführt: npm test")).toBe(false);
+    expect(isTranslated("Abgelehnt: 1 Befehl; ausgeführt: 1 Befehl")).toBe(false);
+    // A row's last slot with a name takes no later concepts.
+    expect(isTranslated("2 Befehl in src; erkundet: 1 Datei")).toBe(false);
+  });
+
+  it("pairs a summary with its English for the clipping check, with the same numbers", () => {
+    expect(isTranslation("Explored 3 files, 1 search, edited 2 files, ran 1 command", "Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl")).toBe(true);
+    expect(isTranslation("3 files, 1 search, edited 2 files", "3 Dateien, 1 Suche; bearbeitet: 2 Dateien")).toBe(true);
+    expect(isTranslation("plan 2 times, ran 1 command", "2-mal aktualisiert; ausgeführt: 1 Befehl")).toBe(true);
+    expect(isTranslation("Running 1 command, updating plan", "Ausgeführt: 1 Befehl; Plan wird aktualisiert")).toBe(false);
+    expect(isTranslation("Ran 1 command, updating plan", "Ausgeführt: 1 Befehl; Plan wird aktualisiert")).toBe(true);
+    expect(isTranslation("Explored 3 files, edited 2 files", "Erkundet: 3 Dateien; bearbeitet: 3 Dateien")).toBe(false);
+    // A whole summary is no group header's rest, nor the other way round.
+    expect(isTranslation("Explored 3 files, edited 2 files", "3 Dateien; bearbeitet: 2 Dateien")).toBe(false);
+    expect(isTranslation("3 files, edited 2 files", "Erkundet: 3 Dateien; bearbeitet: 2 Dateien")).toBe(false);
+  });
+
+  it("joins as the language joins: Japanese concepts with 、, as the items of a list", () => {
+    const ja = summarySources({
+      patterns: [
+        { en: "{n} file|{n} files", text: "{n}個のファイル" },
+        { en: "{n} search|{n} searches", text: "{n}回の検索" },
+        { en: "{list}", text: "{list}" },
+        { en: "Explored {list}", text: "探索しました：{list}" },
+        { en: "Edited {n} file|Edited {n} files", text: "編集しました：{n}個のファイル" },
+      ],
+      rules: workSummaryRules("ja"),
+    });
+    const translated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: ja.sources });
+    expect(translated("探索しました：3個のファイル、1回の検索、編集しました：2個のファイル")).toBe(true);
+    expect(translated("3個のファイル、1回の検索、編集しました：2個のファイル")).toBe(true);
+    expect(translated("探索しました：3個のファイル、1回の検索; 編集しました：2個のファイル")).toBe(false);
+  });
+
+  it("gives nothing for a language without templates of counts", () => {
+    expect(summarySources({ patterns: [], rules: workSummaryRules("de") })).toEqual({ sources: [], pairs: [] });
+  });
+
+  it("lets the page record a summary's English for the clipping check", async () => {
+    const { window } = new JSDOM('<!doctype html><body><span id="step">Explored 3 files, 1 search, edited 2 files</span><span id="rest">2 commands, explored 1 file</span></body>');
+    const { document, MutationObserver } = window;
+    runInNewContext(
+      pageScript({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources, entries: [], templatePairs: pairs }),
+      { window, document, MutationObserver, WeakMap },
+    );
+    const step = document.getElementById("step").firstChild;
+    const rest = document.getElementById("rest").firstChild;
+    step.data = "Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2 Dateien";
+    rest.data = "2 Befehle; erkundet: 1 Datei";
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(window.__i18nTranslated(step.data)).toBe(true);
+    expect(window.__i18nOriginals.get(step)).toEqual({ original: "Explored 3 files, 1 search, edited 2 files", written: step.data });
+    expect(window.__i18nOriginals.get(rest)).toEqual({ original: "2 commands, explored 1 file", written: rest.data });
+  });
+});
+
+describe("summarySources of the shipped dictionaries (#280)", () => {
+  /** Summaries of several concepts as bb 0.52 builds them (thread-detail `Od`, `kd`, `Ad`); see src/work-summaries.test.ts. */
+  const SUMMARIES = [
+    "Explored 3 files, 1 search, edited 2 files, ran 1 command",
+    "Ran 2 commands, explored 1 file",
+    "Edited 1 file, ran 3 commands, explored 2 files, 1 search, 4 lists",
+    "Renamed 2 files, ran 1 command",
+    "Deleted 1 file, explored 2 files",
+    "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images",
+    "Updated plan 2 times, ran 1 command",
+    "Ran 1 subagent, ran 2 tools, ran 1 plugin step",
+    "Ran 1 plugin step, edited 2 files",
+    "Exploring 2 files, running 1 command",
+    "Running 1 command, updating plan",
+    "Deleting 2 files, exploring 1 file",
+    "Researching 1 search query, viewing 2 images, generating 1 image",
+    "Running 2 subagents, running 1 tool, running 1 plugin step",
+    "Updating plan, exploring 1 file",
+  ];
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+
+  it.each(Object.keys(PATTERNS))("counts what the plugin writes for a summary as a translation of its English in %s", (locale) => {
+    // As tools/livecheck.mjs builds the page's matchers.
+    const patterns = PATTERNS[locale];
+    const dictionary = dictionaryFor(locale);
+    const slots = rowSlotEntries(ROWS[locale]);
+    const lists = listSources(patterns);
+    const summaries = summarySources({ patterns, rows: ROWS[locale], dictionary, rules: workSummaryRules(locale), lists });
+    const isTranslated = translatedMatcher({
+      list: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      sources: [...templateSources([...patterns, ...slots], lists.text), ...summaries.sources],
+    });
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: [...templatePairSources([...patterns, ...slots], lists), ...summaries.pairs],
+    });
+    const templates = patternsFor(locale);
+    const rows = rowsFor(locale);
+    for (const summary of SUMMARIES) {
+      // A closed step's header: one text node.
+      const step = translateValue(dictionary, summary, templates);
+      expect(step, summary).not.toBeNull();
+      expect(isTranslated(step), step).toBe(true);
+      expect(isTranslation(summary, step), step).toBe(true);
+      // A group's header: bb's verb and the rest (`Fd`), by the first concept's row or as a label.
+      const verb = summary.slice(0, summary.indexOf(" "));
+      const rest = summary.slice(verb.length + 1);
+      const row = rows?.match([{ text: verb, locked: false }, { text: rest, locked: false }], 0) ?? null;
+      const piece = row === null ? translateValue(dictionary, rest, templates) : squeeze(row.texts[1]);
+      expect(piece, rest).not.toBeNull();
+      expect(piece, rest).not.toBe(rest);
+      expect(isTranslated(piece), piece).toBe(true);
+      expect(isTranslation(rest, piece), piece).toBe(true);
     }
   });
 });

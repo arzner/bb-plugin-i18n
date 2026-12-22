@@ -395,6 +395,9 @@ export function listSources(patterns) {
   return { en: listSource(english), text: listSource(translated) };
 }
 
+/** Text as regex source that matches it literally. */
+const escapeSource = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 /** One form of a template as regex source, unanchored; `list` stands for a `{list}`. */
 function formSource(form, list) {
   return form
@@ -412,7 +415,7 @@ function formSource(form, list) {
             : // A {list} holds counts, each translated by a count template.
               /^\{list\d*\}$/.test(part)
               ? list
-              : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+              : escapeSource(part),
     )
     .join("");
 }
@@ -428,6 +431,13 @@ export function templateSources(patterns, list = listSources(patterns).text) {
   return patterns.flatMap(({ text }) => text.split("|").map((form) => `^${formSource(form, list)}$`));
 }
 
+/** The slots of one spelling or form of a row entry: kind and text, spaces squeezed. */
+function slotsOf(value) {
+  const kinds = [...value.matchAll(/__BB_(NODE|FIXED)_[A-Z]__/g)].map((match) => match[1]);
+  const texts = value.split(/__BB_(?:NODE|FIXED)_[A-Z]__/).slice(1);
+  return kinds.map((kind, index) => ({ kind, text: (texts[index] ?? "").replace(/\s+/g, " ").trim() }));
+}
+
 /**
  * The translated slots of row entries (dict/<lang>/rows.json, see
  * src/rows.ts) as `{ en, text }` pairs in the shape of templates: one per
@@ -440,11 +450,6 @@ export function templateSources(patterns, list = listSources(patterns).text) {
  * stays: it matches only the language's translated counts.
  */
 export function rowSlotEntries(rows) {
-  const slotsOf = (value) => {
-    const kinds = [...value.matchAll(/__BB_(NODE|FIXED)_[A-Z]__/g)].map((match) => match[1]);
-    const texts = value.split(/__BB_(?:NODE|FIXED)_[A-Z]__/).slice(1);
-    return kinds.map((kind, index) => ({ kind, text: (texts[index] ?? "").replace(/\s+/g, " ").trim() }));
-  };
   const pairs = new Map();
   for (const { en, text } of rows) {
     for (const english of en.split("|")) {
@@ -489,11 +494,108 @@ export function approvalLineEntries(patterns) {
   });
 }
 
+/** The slots a part of a work summary holds: counts and lists, no name or label (src/patterns.ts `countsOnly`). */
+const COUNT_SLOT = /^(?:n|list)\d*$/;
+
+/** Whether every placeholder of a spelling is a count or a list. */
+const countsOnly = (spelling) => [...spelling.matchAll(/\{([a-z][a-z0-9]*)\}/g)].every((match) => COUNT_SLOT.test(match[1]));
+
+/**
+ * A spelling with a value in each slot as bb writes one, a count for `{n}`
+ * and one count for `{list}` ("Explored {list}": "Explored 1 file"), for
+ * the engine's shapes of a work summary's parts to read
+ * (`WorkSummaryRules` of src/patterns.ts).
+ */
+const sampleOf = (spelling) => spelling.replace(/\{n\d*\}/g, "1").replace(/\{list\d*\}/g, "1 file");
+
+/** bb's casing of a later concept of a work summary (thread-detail `gd`): its first character lowercased. */
+const lowerFirst = (text) => `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+
+/**
+ * The regex sources of a work summary of several concepts (#263) as the
+ * plugin writes it (#280). bb joins one summary per concept with ", ",
+ * each after the first lowercased ("Explored 3 files, 1 search, edited 2
+ * files, ran 1 command"); the plugin translates each concept by a template
+ * of counts and joins the translations as the language does («Исследовано:
+ * 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда»). No template
+ * has that form, so without these the check counts such a text neither as
+ * translated nor as English, and the clipped-label check has no English to
+ * put back.
+ *
+ * `rules` is `workSummaryRules(locale)` of src/patterns.ts, the engine's
+ * own: its shapes of a summary's parts tell which entry reads which part
+ * (each spelling with a count in its slots, `sampleOf`), its separator and
+ * casing join them. A template of counts (slots `{n}` and `{list}` only)
+ * reads the first concept, and a later one with bb's capital again;
+ * "Updating plan", without a count, its exact entry in `dictionary`. The
+ * rest of a group's header after bb's verb ("Explored" + "3 files, 1
+ * search, edited 2 files") starts with what a template of counts ("{n}
+ * file", a lone `{list}`) or the last slot of a row of `rows` reads ("plan
+ * {n} times" after "Updated", rows.ts `takesTail`); its later concepts
+ * follow as in the whole summary.
+ *
+ * Returns `sources`, the translated summary as one node and as such a
+ * rest, anchored, for `translatedMatcher`, and `pairs`, each with its
+ * English, for `translationMatcher` (both as `templateSources` and
+ * `templatePairSources` give them); none for a language without such
+ * templates. `lists` as `templatePairSources` takes them.
+ */
+export function summarySources({ patterns, rows = [], dictionary = {}, rules, lists = listSources(patterns) }) {
+  const parts = { head: { en: [], text: [] }, rest: { en: [], text: [] }, concept: { en: [], text: [] } };
+  const add = (part, spellings, forms) => {
+    parts[part].en.push(...spellings.map((spelling) => formSource(spelling, lists.en)));
+    parts[part].text.push(...forms.map((form) => formSource(form, lists.text)));
+  };
+  for (const { en, text } of patterns) {
+    const spellings = en.split("|").map((spelling) => spelling.trim()).filter(countsOnly);
+    if (spellings.length === 0) continue;
+    const forms = text.split("|").map((form) => form.trim());
+    const heads = spellings.filter((spelling) => rules.head.test(sampleOf(spelling)));
+    if (heads.length > 0) add("head", heads, forms);
+    const rests = spellings.filter((spelling) => rules.rest.test(sampleOf(spelling)));
+    if (rests.length > 0) add("rest", rests, forms);
+    const concepts = spellings.map(lowerFirst).filter((spelling) => rules.concept.test(sampleOf(spelling)));
+    if (concepts.length > 0) add("concept", concepts, forms.map((form) => rules.lowercase(form)));
+  }
+  for (const { en, text } of rows) {
+    for (const spelling of en.split("|")) {
+      const slots = slotsOf(spelling);
+      const last = slots.length - 1;
+      const slot = slots[last];
+      if (slot?.kind !== "NODE" || !countsOnly(slot.text) || !rules.rest.test(sampleOf(slot.text))) continue;
+      const forms = text
+        .split("|")
+        .map((form) => slotsOf(form)[last])
+        .filter((translated) => translated?.kind === "NODE");
+      add("rest", [slot.text], forms.map((translated) => translated.text));
+    }
+  }
+  const countless = dictionary[rules.countless];
+  if (countless && countless !== rules.countless) {
+    add("head", [rules.countless], [countless]);
+    add("concept", [lowerFirst(rules.countless)], [rules.lowercase(countless)]);
+  }
+  const anyOf = (sources) => `(?:${[...new Set(sources)].join("|")})`;
+  const later = (side, separator) => `(?:${escapeSource(separator)}${anyOf(parts.concept[side])})+`;
+  const sources = [];
+  const pairs = [];
+  if (parts.concept.text.length === 0) return { sources, pairs };
+  for (const first of [parts.head, parts.rest]) {
+    if (first.text.length === 0) continue;
+    const translated = `^${anyOf(first.text)}${later("text", rules.separator)}$`;
+    sources.push(translated);
+    pairs.push([`^${anyOf(first.en)}${later("en", ", ")}$`, translated]);
+  }
+  return { sources, pairs };
+}
+
 /**
  * In the page: whether a text is a translation. `list` holds the dictionary
  * values, `punctuation` the source of TRAILING_PUNCTUATION (src/translate.ts),
- * `sources` the template regexes. Same matching as the plugin: "Settings:" is
- * "Settings" plus a mark, "12 Projekte" comes from a template.
+ * `sources` the template regexes, a work summary's (`summarySources`)
+ * among them. Same matching as the plugin: "Settings:" is "Settings" plus a
+ * mark, "12 Projekte" comes from a template, «Исследовано: 3 файла;
+ * выполнено: 1 команда» from two, joined.
  */
 export function translatedMatcher({ list, punctuation, sources }) {
   const set = new Set(list);
@@ -529,7 +631,8 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * `entries` are the dictionary's [English, translation] pairs, context
  * entries included (a key may appear more than once). A dictionary
  * entry; an entry plus its trailing mark, kept or carried over full-width
- * after Chinese; or both sides of one template with the same numbers.
+ * after Chinese; or both sides of one template with the same numbers,
+ * a work summary's concepts joined (`summarySources`) among them.
  */
 export function translationMatcher({ entries, punctuation, templatePairs }) {
   // One English key may have several translations: the exact entry and its

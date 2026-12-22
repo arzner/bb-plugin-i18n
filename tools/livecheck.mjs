@@ -171,6 +171,7 @@ import {
   approvalLineEntries,
   listSources,
   rowSlotEntries,
+  summarySources,
   templatePairSources,
   templateSources,
 } from "./livecheck-screens.mjs";
@@ -209,6 +210,9 @@ const {
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
 
+// How the engine tells and joins a work summary of several concepts (#280).
+const { workSummaryRules } = await import(pathToFileURL(join(root, "src", "patterns.ts")).href);
+
 const locales = selectLocales(values.locale, registryLocales());
 
 const dictionaries = {};
@@ -230,8 +234,11 @@ for (const code of locales) {
   const lines = approvalLineEntries(patterns);
   // A {list} takes the counts of the language's templates, as the plugin does.
   const lists = listSources(patterns);
-  templates[code] = templateSources([...patterns, ...slots, ...lines], lists.text);
-  templatePairs[code] = templatePairSources([...patterns, ...slots, ...lines], lists);
+  // A work summary of several concepts, translated concept by concept and
+  // joined as the language joins them: one node, or a group header's rest.
+  const summaries = summarySources({ patterns, rows, dictionary, rules: workSummaryRules(code), lists });
+  templates[code] = [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries.sources];
+  templatePairs[code] = [...templatePairSources([...patterns, ...slots, ...lines], lists), ...summaries.pairs];
 }
 
 const bbVersion =

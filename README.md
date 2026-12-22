@@ -1680,6 +1680,13 @@ the rest, counts first, as above («Выполнено» + «2 команды; �
 header, with the [status of its steps](#templates-with-numbers-and-names)
 after it where there is one.
 
+The [live check](docs/RELEASE.md) counts such a summary, as one node and as
+a group header's rest, as a translation of its English and checks it for
+clipped labels (#280): `summarySources` in `tools/livecheck-screens.mjs`
+builds its regexes from the language's templates of counts and rows with
+the matcher's own shapes of a summary's parts and its way of joining them
+(`workSummaryRules` in `src/patterns.ts`).
+
 Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
 "Auf …". Prefer a number slot or a longer literal context when there is a
 choice.
