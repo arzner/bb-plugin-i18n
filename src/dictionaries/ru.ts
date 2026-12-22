@@ -4341,7 +4341,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Route Claude Code through CLI-style traffic.": "Маршрутизировать Claude Code через CLI-трафик.",
   "Routed through the Account Pooler hub": "Через хаб Account Pooler",
   "Routes": "Маршруты",
-  "Routes Claude and Codex API traffic across provider account pools.": "Маршрутизирует API-трафик Claude и Codex через пулы аккаунтов провайдеров.",
+  "Routes Claude and Codex API traffic across provider account pools.": "Маршрутизирует API-трафик Claude и Codex через пулы аккаунтов.",
   "Routes to add": "Маршруты для добавления",
   "Row actions": "Действия со строкой",
   "Rows": "Строки",

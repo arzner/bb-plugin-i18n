@@ -154,7 +154,7 @@ import {
   menuItems,
   readSelect,
   spellingsOf,
-  PHONE_HEADER_SELECTOR,
+  unclippedIn,
   coveringOverlay,
   overlaysFor,
   PHONE_WIDTH,
@@ -1045,7 +1045,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
         const marked = await page.evaluate(markAgentText, [agent, AGENT_TEXT_PLACES]);
         if (marked) log(`${code} ${name}@${width}: ${marked} text(s) of the agent not counted`);
       }
-      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null, scope);
+      const scanned = await scan(page, unclippedIn(phone), scope);
       if (scope && !scanned.translated && !scanned.left.length) {
         problem(`${code} ${name}@${width}: no label in ${scope}`);
         return false;
@@ -1060,7 +1060,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
      * measured.
      */
     const clipsOf = async (name, scope) => {
-      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null, scope);
+      const scanned = await scan(page, unclippedIn(phone), scope);
       if (!scanned.translated && !scanned.left.length) throw new Error(`no label to measure in ${scope}`);
       noteClipped(target, shots ? `${name}${suffix}` : `${name}@${width}`, scanned.clipped);
       return scanned.clipped.length;

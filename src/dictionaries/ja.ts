@@ -3471,7 +3471,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Rotate": "ローテーション",
   "Routed through the Account Pooler hub": "Account Pooler のハブ経由で振り分け",
   "Routes": "ルート",
-  "Routes Claude and Codex API traffic across provider account pools.": "Claude と Codex の API トラフィックを、プロバイダーのアカウントプール間で振り分けます。",
+  "Routes Claude and Codex API traffic across provider account pools.": "Claude と Codex の API トラフィックをアカウントプール間で振り分けます。",
   "Routes to add": "追加するルート",
   "Row actions": "行の操作",
   "Rows": "行",

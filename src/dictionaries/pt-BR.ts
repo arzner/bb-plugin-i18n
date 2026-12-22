@@ -3364,7 +3364,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Rotate": "Renovar",
   "Routed through the Account Pooler hub": "Roteado pelo hub do Account Pooler",
   "Routes": "Rotas",
-  "Routes Claude and Codex API traffic across provider account pools.": "Roteia o tráfego da API do Claude e do Codex entre pools de contas de provedores.",
+  "Routes Claude and Codex API traffic across provider account pools.": "Roteia o tráfego da API do Claude e do Codex entre pools de contas.",
   "Routes to add": "Rotas a adicionar",
   "Row actions": "Ações da linha",
   "Rows": "Linhas",

@@ -651,7 +651,7 @@
 | Route Claude Code through CLI-style traffic. | Маршрутизировать Claude Code через CLI-трафик. |  | `src/wave3.json` |
 | Routed through the Account Pooler hub | Через хаб Account Pooler | plugin account-pool (reason) | `src/bb-0.50-plugins.json` |
 | Routes | Маршруты | AddMachineDialog (text) | `src/bb-0.51.json` |
-| Routes Claude and Codex API traffic across provider account pools. | Маршрутизирует API-трафик Claude и Codex через пулы аккаунтов провайдеров. | marketplace, plugin account-pool (description, manifest.description) | `src/wave5.json` |
+| Routes Claude and Codex API traffic across provider account pools. | Маршрутизирует API-трафик Claude и Codex через пулы аккаунтов. | marketplace, plugin account-pool (description, manifest.description) | `src/wave5.json` |
 | Routes to add | Маршруты для добавления | AddMachineDialog (aria-label) | `src/bb-0.51.json` |
 | Row actions | Действия со строкой | plugin thread-list (aria-label) | `src/bb-0.50-plugins.json` |
 | Rows | Строки | plugin thread-list (aria-label, text) | `src/bb-0.50-plugins.json` |

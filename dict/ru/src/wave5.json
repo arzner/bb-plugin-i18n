@@ -1137,7 +1137,7 @@
  },
  {
   "en": "Routes Claude and Codex API traffic across provider account pools.",
-  "ru": "Маршрутизирует API-трафик Claude и Codex через пулы аккаунтов провайдеров."
+  "ru": "Маршрутизирует API-трафик Claude и Codex через пулы аккаунтов."
  },
  {
   "en": "Running bash",

@@ -586,7 +586,7 @@
 | Rotate | ローテーション | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Routed through the Account Pooler hub | Account Pooler のハブ経由で振り分け | plugin account-pool (reason) | `src/bb-0.51-10.json` |
 | Routes | ルート | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Routes Claude and Codex API traffic across provider account pools. | Claude と Codex の API トラフィックを、プロバイダーのアカウントプール間で振り分けます。 | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-09.json` |
+| Routes Claude and Codex API traffic across provider account pools. | Claude と Codex の API トラフィックをアカウントプール間で振り分けます。 | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-09.json` |
 | Routes to add | 追加するルート | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | 行の操作 | plugin thread-list (aria-label) | `src/bb-0.51-09.json` |
 | Rows | 行 | plugin thread-list (aria-label, text) | `src/bb-0.51-09.json` |

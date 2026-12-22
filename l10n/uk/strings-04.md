@@ -520,7 +520,7 @@
 | Rotate | Замінити | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Routed through the Account Pooler hub | Через хаб Account Pooler | plugin account-pool (reason) | `src/bb-0.51-11.json` |
 | Routes | Маршрути | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Routes Claude and Codex API traffic across provider account pools. | Розподіляє API-трафік Claude і Codex між пулами облікових записів провайдерів. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
+| Routes Claude and Codex API traffic across provider account pools. | Розподіляє API-трафік Claude і Codex між пулами облікових записів. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
 | Routes to add | Маршрути для додавання | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | Дії з рядком | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Рядки | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |

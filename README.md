@@ -2436,7 +2436,11 @@ layouts, and the shelf is not taken for a dialog covering the screen (any
 other dialog still is). The catalog beside them is the screen of
 `/extensions/plugins`. Before scoring, the check waits for "Capabilities"
 (bb loads them about three seconds after the page) and opens every "Show
-full description".
+full description". bb cuts two labels there by design, so they are not
+held to the English length (`UNCLIPPED_SELECTOR`, in every layout): a panel
+tab's title (the plugin's name over the shelf, whole in its tooltip) and the
+category link beside the publisher, which bb lets give way first (at 390 px
+it cuts "BB Official" too).
 
 The throwaway bb's directory (`bb-livecheck-XXXXXX` in the temp directory:
 its data, its log and the demo repository, some 60 MB) goes at the end of

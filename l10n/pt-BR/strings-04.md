@@ -522,7 +522,7 @@
 | Rotate | Renovar | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Routed through the Account Pooler hub | Roteado pelo hub do Account Pooler | plugin account-pool (reason) | `src/bb-0.51-11.json` |
 | Routes | Rotas | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Routes Claude and Codex API traffic across provider account pools. | Roteia o tráfego da API do Claude e do Codex entre pools de contas de provedores. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
+| Routes Claude and Codex API traffic across provider account pools. | Roteia o tráfego da API do Claude e do Codex entre pools de contas. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
 | Routes to add | Rotas a adicionar | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | Ações da linha | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Linhas | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |

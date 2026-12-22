@@ -3402,7 +3402,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Rotate": "Замінити",
   "Routed through the Account Pooler hub": "Через хаб Account Pooler",
   "Routes": "Маршрути",
-  "Routes Claude and Codex API traffic across provider account pools.": "Розподіляє API-трафік Claude і Codex між пулами облікових записів провайдерів.",
+  "Routes Claude and Codex API traffic across provider account pools.": "Розподіляє API-трафік Claude і Codex між пулами облікових записів.",
   "Routes to add": "Маршрути для додавання",
   "Row actions": "Дії з рядком",
   "Rows": "Рядки",

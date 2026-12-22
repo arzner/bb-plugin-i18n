@@ -243,6 +243,23 @@ export const PHONE_WIDTH = LAYOUTS.find((layout) => layout.kind === "phone").vie
 export const PHONE_HEADER_SELECTOR = '[data-testid="app-page-header-content-row"]';
 
 /**
+ * Labels that bb cuts with an ellipsis by design in every layout, so that a
+ * translation there is not held to the English length either (#363):
+ *
+ * - a panel tab's title (`[data-tab-pill]`, the plugin's name over its
+ *   details in the phone layout's shelf), `truncate`, its whole name in the
+ *   tab's `title`;
+ * - the category link beside the publisher in a plugin's details
+ *   ("Tasks & Workflows", a link to the catalog's shelf of the category),
+ *   which bb lets give way first (`shrink-[100]`): at 390 px it cuts the
+ *   English publisher "BB Official" too.
+ */
+export const UNCLIPPED_SELECTOR = '[data-tab-pill], a[href*="shelf=category"]';
+
+/** What a layout does not check for clipped labels. */
+export const unclippedIn = (phone) => (phone ? `${PHONE_HEADER_SELECTOR}, ${UNCLIPPED_SELECTOR}` : UNCLIPPED_SELECTOR);
+
+/**
  * What may cover a screen so that scoring it would count the wrong labels.
  * `always`: checked on every screen; otherwise only right after a route is
  * opened, before the check itself opens a menu or the drawer.

@@ -26,6 +26,9 @@ import {
   LAYOUTS,
   OVERLAYS,
   PLUGIN_DETAILS,
+  PHONE_HEADER_SELECTOR,
+  UNCLIPPED_SELECTOR,
+  unclippedIn,
   PHONE_WIDTH,
   coveringOverlay,
   isClipped,
@@ -710,6 +713,24 @@ describe("PLUGIN_DETAILS and FULL_DESCRIPTION (#363)", () => {
       expect(document.querySelectorAll(PLUGIN_DETAILS)).toHaveLength(1);
       expect([...document.querySelectorAll(FULL_DESCRIPTION)].map(({ id }) => id)).toEqual(["full"]);
     }
+  });
+});
+
+describe("UNCLIPPED_SELECTOR (#363)", () => {
+  it("leaves a panel tab's title and a plugin's category link to bb's ellipsis, nothing else", () => {
+    const { document } = new JSDOM(`<!doctype html><body>
+      <div data-tab-pill=""><span id="tab" class="truncate" title="Fluxos de trabalho">Fluxos de trabalho</span></div>
+      <span class="flex min-w-0 items-center gap-2"><span id="publisher" class="min-w-0 truncate">BB Official</span>
+        <span class="flex min-w-0 shrink-[100] items-center gap-1">
+          <a id="category" href="/extensions/plugins?shelf=category%3Atasks-and-workflows" class="min-w-0 truncate">Aufgaben &amp; Workflows</a></span></span>
+      <a id="other" href="/extensions/plugins?shelf=new">Neu</a>
+      <div data-testid="app-page-header-content-row"><span id="crumb">Plugins</span></div>
+    </body>`).window;
+    const off = (selector) => ["tab", "category", "publisher", "other", "crumb"].filter((id) => document.getElementById(id).closest(selector));
+    expect(off(UNCLIPPED_SELECTOR)).toEqual(["tab", "category"]);
+    expect(off(unclippedIn(false))).toEqual(["tab", "category"]);
+    expect(off(unclippedIn(true))).toEqual(["tab", "category", "crumb"]);
+    expect(unclippedIn(true)).toContain(PHONE_HEADER_SELECTOR);
   });
 });
 
