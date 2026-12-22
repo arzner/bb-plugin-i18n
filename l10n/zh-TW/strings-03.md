@@ -732,6 +732,7 @@
 | Not signed in | 未登入 | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | 尚未登入任何模型提供者，因此 bb harness 沒有可用的模型。請在下方登入一個。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | 未開始 | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | 未開始 |  | `src/bb-0.52-templates.json` |
 | Not tested | 未測試 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | 筆記 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -1015,6 +1016,5 @@
 | Pin thread context | 釘選對話上下文 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Pink | 粉紅色 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
 | Pinned | 已釘選 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | 「已釘選」區段操作 |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

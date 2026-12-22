@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Queue for after the stop (Enter) | 排队到停止后（Enter） | thread-detail (text) | `src/bb-0.51-13.json` |
 | Queue for when the host is back | 排队到主机恢复后 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Queued | 已排队 | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.51-14.json` |
 | Queued message | 排队的消息 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1005,6 +1006,5 @@
 | Sort: Automation name, ascending | 排序：自动化名称，升序 |  | `src/bb-0.51-04.json` |
 | Sort: Plugin name, ascending | 排序：插件名称，升序 |  | `src/bb-0.51-04.json` |
 | Source | 来源 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-14.json` |
-| Source access denied. Check repository permissions. | 无权访问来源。请检查仓库权限。 | ToolsView (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

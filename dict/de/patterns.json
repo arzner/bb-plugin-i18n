@@ -424,6 +424,8 @@
   { "en": "Show {name} with", "de": "{name} anzeigen mit" },
   { "en": "Collapse workflow {name}", "de": "Workflow „{name}“ einklappen" },
   { "en": "Workflow: {name}", "de": "Workflow: {name}" },
+  { "en": "Workflow controls: {name}", "de": "Steuerung des Workflows „{name}“" },
+  { "en": "Open workflow {name} in side panel", "de": "Workflow „{name}“ im Seitenbereich öffnen" },
   { "en": "Collapse {n} workflow|Collapse {n} workflows", "de": "{n} Workflow einklappen|{n} Workflows einklappen" },
   { "en": "{n} workflow running. Show all|{n} workflows running. Show all", "de": "{n} Workflow läuft. Alle anzeigen|{n} Workflows laufen. Alle anzeigen" },
   { "en": "{n}/{n2} agents", "de": "{n}/{n2} Agent|{n}/{n2} Agents" },

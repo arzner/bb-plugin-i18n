@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Squash merge | Fusión con squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
 | Squash merging pull request | Fusionando la pull request con squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | La comprobación de squash merges está incompleta; los recuentos pueden incluir commits ya fusionados. | plugin git (text) | `src/bb-0.52-04.json` |
 | Stale worktrees | Worktrees obsoletos | plugin automations (label) | `src/bb-0.52-04.json` |
@@ -508,6 +509,7 @@
 | Top-level section order when the sidebar is organized by project. | Orden de las secciones superiores cuando la barra lateral se organiza por proyecto. | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | Orden de las secciones superiores cuando la barra lateral se organiza cronológicamente. | index (text) | `src/bb-0.51-07.json` |
 | Total | *same as English* | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | en total<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | Tiempo límite total de ejecución | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | Tiempo límite total de ejecución (milisegundos) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Los repositorios seguidos salen de los remotos de GitHub de los proyectos vinculados más el ajuste extraRepos. | plugin github (description) | `src/bb-0.51-11.json` |

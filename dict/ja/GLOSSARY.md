@@ -942,3 +942,13 @@ full-width colon above
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | タブ「README.md」を閉じる、「プラン」を折りたたむ |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 送信元：Fix the login、質問「Database」への回答 |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac が切断されました |
+
+## A workflow's card and panel: progress, count of agents (#364, #366)
+
+| English | ja |
+|---|---|
+| side panel ("Open workflow &lt;name&gt; in side panel", the workflows plugin's card) | サイドパネル：ワークフロー「release-checks」をサイドパネルで開く；its controls ワークフロー「release-checks」のコントロール |
+| &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | エージェント 2/5, as thread-detail's card; the panel エージェント 2/5 · 1m 34s 経過 |
+| &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 1m 34s 経過 while it runs, 合計 1m 34s once it is over; where the time comes first (no agent yet) 1m 34s 経過, 1m 34s （合計） |
+| not started (a phase's count before its first agent) | 未開始 |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is その他の作業 |

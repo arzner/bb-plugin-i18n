@@ -1405,6 +1405,11 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
   // account-pool `vl`), right after the plan's badge in the account's row
   // and in its details dialog.
   "account-active": ACCOUNT_ACTIVE_SELECTOR,
+  // The line under a run's name in the workflows plugin's panel of a run
+  // (#366, workflows `Or`): its first span holds the count of agents and
+  // " · " (read by rows.json), the time, a space and "elapsed" or "total",
+  // as text nodes of its own; the run's id follows in a span of its own.
+  "workflow-run-time": '[data-detail-scroll-area="workflow-panel"] > div[class~="mt-2"][class~="tabular-nums"] > span:first-child',
 };
 
 /**
@@ -1593,6 +1598,90 @@ export const WORKFLOW_NAME_SELECTOR = [
   WORKFLOW_TAB_SELECTOR,
 ].join(",");
 
+/**
+ * The column of a workflow's progress (#364, bb 0.52 thread-detail `HV`,
+ * the workflows plugin's copy `se`): a group per phase with its agents
+ * (`IV`, `LV`; the plugin's `sr`, `ir`), one for the agents of no phase,
+ * then the run's error. Its classes tell it from what else bb puts in its
+ * scroll areas (a subagent's details are `gap-3`): `gap-1.5` where the
+ * phases fold, `gap-1 py-1` where they do not.
+ *
+ * - thread-detail's `qV` puts it in the content wrapper of `aV`'s scroll
+ *   area: the card above the composer (`BX`, `base`, phases that fold) and a
+ *   timeline row's details (`delegation`, phases that do not);
+ * - the plugin puts it straight into a scroll area of its own: its card
+ *   above the composer (`_r`) and in a message (`Er`, a message's anyway),
+ *   both `base`, and its panel of a run (`Or`, under "Phases").
+ */
+const BB_WORKFLOW_PROGRESS = [
+  '[data-detail-scroll-area="base"] > div > div[class~="flex-col"][class~="gap-1.5"]',
+  '[data-detail-scroll-area="delegation"] > div > div[class~="flex-col"][class~="gap-1"][class~="py-1"]',
+];
+const PLUGIN_WORKFLOW_PROGRESS = [
+  '[data-detail-scroll-area="base"] > div[class~="flex-col"][class~="gap-1.5"]',
+  '[data-detail-scroll-area="workflow-panel"] > div[class~="-mx-2"] > div[class~="flex-col"][class~="gap-1.5"]',
+];
+
+/**
+ * A phase's title, from its group: right in a phase without agents that
+ * folds (`LV`'s row), or in the phase's header, a button where the phase
+ * folds and has agents, a `div` where phases do not fold (`IV`). An
+ * agent's label is `truncate`, a phase's title never.
+ */
+const PHASE_TITLE_TAILS = [' > span[class~="font-medium"]', ' > :is(button, div) > span[class~="font-medium"]:not([class~="truncate"])'];
+
+/** `PHASE_TITLE_TAILS` from a group itself. */
+export const PHASE_TITLE_IN_GROUP = PHASE_TITLE_TAILS.map((tail) => `:scope${tail}`).join(",");
+
+/**
+ * The workflows plugin's title of the phase it gathers a run's calls of no
+ * phase in (`de`): its own words, added only for such calls, so always a
+ * phase with agents, and always its last. A phase a workflow's author
+ * named so reads the same; only a last one with agents is the plugin's
+ * (translator.ts `workflowPhaseByBb`).
+ */
+export const WORKFLOW_UNPHASED_TITLE = "Other work";
+
+/** A group of the plugin's progress (`PLUGIN_WORKFLOW_PROGRESS`): a phase, or the agents of none. */
+export const PLUGIN_WORKFLOW_GROUP = PLUGIN_WORKFLOW_PROGRESS.map((root) => `${root} > div`).join(",");
+
+/**
+ * The title of a phase with agents in the plugin's progress: in the header
+ * button of a phase that folds (the plugin's phases always do, `ir`).
+ */
+export const PLUGIN_AGENTS_PHASE_TITLE_SELECTOR = PLUGIN_WORKFLOW_PROGRESS.map(
+  (root) => `${root} > div > button[aria-expanded] > span[class~="font-medium"]:not([class~="truncate"])`,
+).join(",");
+
+/**
+ * The words of a workflow's author and of its agents in the workflow's
+ * progress (#364), bb 0.52, as they gave them: a phase's title
+ * (`PHASE_TITLE_TAILS`), an agent's label with its `title` and, for a
+ * failed agent, its error after bb's "— " (both `truncate`, in the agent's
+ * row `OV`, the plugin's `bt`: a group's own row, or one in a phase that
+ * folds, unfolded), and the run's error below the groups. bb's words there
+ * stay labels: a phase's count ("2/5", "not started"), an agent's time and
+ * its line of metadata, and the plugin's own "Other work"
+ * (`WORKFLOW_UNPHASED_TITLE`, translator.ts `namedByBb`).
+ *
+ * And the run's summary (or its error) where bb has no progress of it to
+ * show (`qV`'s `div.px-2.py-1`): in the body of the workflow's card above
+ * the composer (`BX`, beside its toggle with bb's `Workflow` icon, in its
+ * region) and in a timeline row's details (`aH`, after the presentation's
+ * detail). Part of `USER_CONTENT_SELECTOR`.
+ */
+export const WORKFLOW_PROGRESS_WORDS_SELECTOR = [
+  ...[...BB_WORKFLOW_PROGRESS, ...PLUGIN_WORKFLOW_PROGRESS].flatMap((root) => [
+    ...PHASE_TITLE_TAILS.slice(0, 1).map((tail) => `${root} > div${tail}`),
+    `${root} > div > :is(button, div) > span:is([class~="font-medium"], [class~="truncate"])`,
+    `${root} > div > div[class~="mt-1"] > :is(button, div) > span[class~="truncate"]`,
+    `${root} > div[class~="text-destructive/80"]`,
+  ]),
+  'section:has(> button > span [data-icon="Workflow"], > button > span[data-icon="Workflow"], > button > svg[data-icon="Workflow"]) > ' +
+    'section[role="region"] > div > div[class~="px-2"][class~="py-1"][class~="text-muted-foreground"]',
+  '[data-timeline-row-id] div[class~="space-y-2"] > div[class~="px-2"][class~="py-1"][class~="text-muted-foreground"]',
+].join(",");
+
 /** What bb writes for a Codex goal without an objective (`GOAL_OBJECTIVE_SELECTOR`): bb's label. */
 export const GOAL_OBJECTIVE_FALLBACK = "No goal objective.";
 
@@ -1657,7 +1746,8 @@ export const QUESTION_REQUEST_WORDS_SELECTOR = [
  * a background task's words where bb shows them outside a protected area
  * (`QUEUED_MESSAGE_SELECTOR`, `BACKGROUND_TASK_SELECTOR`), and in a thread's
  * outline, to-do list, plan and question history (`THREAD_WORDS_SELECTOR`);
- * a workflow's name and description (`WORKFLOW_NAME_SELECTOR`), Codex's
+ * a workflow's name and description (`WORKFLOW_NAME_SELECTOR`) and the
+ * words of its progress (`WORKFLOW_PROGRESS_WORDS_SELECTOR`), Codex's
  * goal (`GOAL_OBJECTIVE_SELECTOR`), the title of a plugin's question and a
  * Pi extension's words (`QUESTION_REQUEST_WORDS_SELECTOR`);
  * and the plan and the account a
@@ -1799,6 +1889,9 @@ export const USER_CONTENT_SELECTOR = [
   WORKFLOW_NAME_SELECTOR,
   GOAL_OBJECTIVE_SELECTOR,
   QUESTION_REQUEST_WORDS_SELECTOR,
+  // A workflow's phases, its agents' labels and errors, the run's error or
+  // summary (#364).
+  WORKFLOW_PROGRESS_WORDS_SELECTOR,
 ].join(",");
 
 /**

@@ -111,6 +111,12 @@ export type TimelineRowPart = (typeof TIMELINE_ROW_PARTS)[number];
  *   row and in its details dialog. bb's general "Active" names several
  *   things (threads, automations, tasks) and reads plural in some
  *   languages.
+ * - `workflow-run-time`: bb's word after a run's time on the line under
+ *   the run's name in the workflows plugin's panel of a run ("elapsed",
+ *   "total", #366, bb 0.52 workflows `Or`), for a run without agents; with
+ *   agents the count comes first and rows.json reads the line. A row of the
+ *   time and the word alone would read any value before such a word, a
+ *   GitHub login "@elapsed" too.
  *
  * The same words elsewhere (the GitHub plugin's search suggestions `is:open`
  * and `state:closed`, which are inserted into the query) hold no condition.
@@ -126,6 +132,7 @@ export const CONTEXT_MARKUPS = [
   "timeline-row-status",
   "mention-relation",
   "account-active",
+  "workflow-run-time",
 ] as const;
 
 export type ContextMarkup = (typeof CONTEXT_MARKUPS)[number];

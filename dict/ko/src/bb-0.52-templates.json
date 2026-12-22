@@ -74,5 +74,9 @@
   {
     "en": "Collapse background activity",
     "ko": "백그라운드 활동 접기"
+  },
+  {
+    "en": "not started",
+    "ko": "시작되지 않음"
   }
 ]

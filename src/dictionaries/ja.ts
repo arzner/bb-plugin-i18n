@@ -4898,6 +4898,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "not resolved": "未解決",
   "not running": "停止中",
   "not shown": "非表示",
+  "not started": "未開始",
   "notified the last responding agent": "最後に応答したエージェントに通知しました",
   "npm package": "npm パッケージ",
   "offline": "オフライン",
@@ -5272,6 +5273,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Show {name} with", text: "{name} の表示に使う" },
   { en: "Collapse workflow {name}", text: "ワークフロー「{name}」を折りたたむ" },
   { en: "Workflow: {name}", text: "ワークフロー：{name}" },
+  { en: "Workflow controls: {name}", text: "ワークフロー「{name}」のコントロール" },
+  { en: "Open workflow {name} in side panel", text: "ワークフロー「{name}」をサイドパネルで開く" },
   { en: "Collapse {n} workflow|Collapse {n} workflows", text: "{n}件のワークフローを折りたたむ" },
   { en: "{n} workflow running. Show all|{n} workflows running. Show all", text: "{n}件のワークフローを実行中。すべて表示" },
   { en: "{n}/{n2} agents", text: "エージェント {n}/{n2}" },
@@ -5472,6 +5475,8 @@ export const context: readonly ContextEntry[] = [
   { en: "error", text: "エラー", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "中断", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
   { en: "parent", text: "親スレッド", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
+  { en: "elapsed", text: "経過", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents: bb's time (\"12s\"), a space and \"elapsed\" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login \"@elapsed\"" },
+  { en: "total", text: "（合計）", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
 ];
 
 export const titles: readonly TitleEntry[] = [
@@ -5618,4 +5623,8 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Sends__BB_NODE_B__tomorrow at {name}", text: "__BB_NODE_A__送信予定：__BB_NODE_B__明日 {name}", note: "send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList `Je`), the time in the browser's format" },
   { en: "__BB_NODE_A__Sends__BB_NODE_B__{name} at {name2}", text: "__BB_NODE_A__送信予定：__BB_NODE_B__{name} {name2}", note: "send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList `Je`), the time in the browser's format; a later day's date, as the browser writes it" },
   { en: "__BB_NODE_A__Always show__BB_FIXED_B____BB_NODE_C__with", text: "__BB_NODE_A__常に __BB_FIXED_B__ __BB_NODE_C__の表示に使う", note: "a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail `dO`)" },
+  { en: "__BB_NODE_A__{n}__BB_FIXED_B____BB_NODE_C__{n2}__BB_NODE_D__agents", text: "__BB_NODE_A__エージェント {n}__BB_FIXED_B____BB_NODE_C__{n2}__BB_NODE_D__", note: "the workflows plugin's card of a run above the composer (`Mt`) and in a message (`Er`): the count of the run's agents as four text nodes, the finished ones, \"/\", all of them and \" agents\" (#366); thread-detail's card writes it as one text, read by the template \"{n}/{n2} agents\"" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_FIXED_B____BB_NODE_C__elapsed", text: "__BB_NODE_A__エージェント {n}/{n2} · __BB_FIXED_B__ __BB_NODE_C__経過", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name while it runs: the count of its agents and \" · \" as one text, the time (a fixed slot, as bb writes it: \"1m 34s\"), a space and \"elapsed\" (#366)" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_FIXED_B____BB_NODE_C__total", text: "__BB_NODE_A__エージェント {n}/{n2} · 合計 __BB_FIXED_B____BB_NODE_C__", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name once it is over: the count of its agents and \" · \", the run's whole time (a fixed slot), a space and \"total\" (#366)" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_NODE_B__Not started", text: "__BB_NODE_A__エージェント {n}/{n2} · __BB_NODE_B__未開始", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name before it starts: the count of its agents and \" · \", then bb's \"Not started\" (#366)" },
 ];

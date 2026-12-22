@@ -505,6 +505,7 @@
 | Not signed in | Вход не выполнен | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.50.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Ни у одного провайдера моделей ещё не выполнен вход, поэтому у bb harness нет моделей. Выбери провайдера ниже и войди. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Не начато | plugin workflows (text) | `src/bb-0.50-plugins.json` |
+| not started | не начато |  | `src/bb-0.52-templates.json` |
 | Not tested | Не проверено | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | Не используется в | plugin storage-retention (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Note (optional) | Заметка (необязательно) |  | `core.json` |
@@ -1014,6 +1015,5 @@
 | Posting… | Публикация… | plugin github (text) | `src/bb-0.50-plugins.json` |
 | PR review | Ревью PR | plugin skills (label) | `src/batch3.json` |
 | PR unavailable | PR недоступен | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Предпочитать аккаунты ниже этой доли квоты. Аккаунты выше неё продолжают обслуживать, пока провайдер их принимает. |  | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

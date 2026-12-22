@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Предпочитать аккаунты ниже этой доли квоты. Аккаунты выше неё продолжают обслуживать, пока провайдер их принимает. |  | `src/bb-0.50-plugins.json` |
 | Preferences and drafts | Настройки и черновики |  | `src/wave2-10.json` |
 | Preferred microphone (unavailable) | Предпочитаемый микрофон (недоступен) | MicrophonePreferences (label) | `src/bb-0.50.json` |
 | Preferred microphone is disconnected. Using another input until it reconnects. | Предпочитаемый микрофон отключён. Пока он не подключится, используется другой вход. | SettingsView (text) | `src/bb-0.50.json` |
@@ -1006,6 +1007,5 @@
 | Settings (Ctrl + ,) | Настройки (Ctrl + ,) |  | `src/wave5.json` |
 | Settings (⌘ ,) | Настройки (⌘ ,) |  | `src/wave5.json` |
 | Settings search results | Результаты поиска по настройкам | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
-| Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

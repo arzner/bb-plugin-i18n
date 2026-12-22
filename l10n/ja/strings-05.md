@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign-in failed. Try again. | サインインに失敗しました。もう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Signed in | サインイン済み | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
 | Signed in again to | 再サインインしました： | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Signed in with a subscription | サブスクリプションでサインイン済み | plugin bb-harness (text) | `src/bb-0.52-03.json` |
@@ -577,6 +578,7 @@
 | Top-level section order when the sidebar is organized by project. | サイドバーをプロジェクト別に整理するときの、最上位のセクションの順序。 | index (text) | `src/bb-0.51-06.json` |
 | Top-level section order when the sidebar is organized chronologically. | サイドバーを時系列で整理するときの、最上位のセクションの順序。 | index (text) | `src/bb-0.51-06.json` |
 | Total | 合計 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| total | （合計）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | 実行全体のタイムアウト | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Total run timeout (milliseconds) | 合計実行タイムアウト（ミリ秒） | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | 追跡するリポジトリは、関連付けたプロジェクトの GitHub リモートと extraRepos の設定から取得されます。 | plugin github (description) | `src/bb-0.51-10.json` |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Viewing | Sieht an | thread-detail (text) | `src/bb-0.50-24.json` |
 | Viewing image | Sieht Bild an | thread-detail (pending) | `src/bb-0.50-36.json` |
 | Viewing image: | Bild wird angesehen: |  | `src/bb-0.50-24.json` |
 | Voice capture was aborted | Sprachaufnahme abgebrochen | thread-and-compose (text) | `src/bb-0.50-17.json` |

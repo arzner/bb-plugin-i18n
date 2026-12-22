@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pinned threads, custom sections, projects, machines, and nested threads. | Hilos fijados, secciones personalizadas, proyectos, máquinas e hilos anidados. | plugin thread-list (description) | `src/bb-0.51-09.json` |
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planifica y sigue el trabajo en BB, delega tareas a agentes y mantén el contexto de las tareas conectado con los hilos que las ejecutan. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
 | Plan Mode | Modo plan | thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -1008,6 +1009,5 @@
 | Split top | Dividir arriba |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | Divisiones para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
 | Spread load | Repartir la carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
-| Squash merge | Fusión con squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

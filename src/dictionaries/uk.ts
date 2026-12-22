@@ -4828,6 +4828,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "not resolved": "не визначено",
   "not running": "не запущено",
   "not shown": "не показано",
+  "not started": "не почато",
   "notified the last responding agent": "сповіщено агента, що відповів останнім",
   "npm package": "пакет npm",
   "offline": "не в мережі",
@@ -5207,6 +5208,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Show {name} with", text: "Показувати {name} за допомогою" },
   { en: "Collapse workflow {name}", text: "Згорнути робочий процес «{name}»" },
   { en: "Workflow: {name}", text: "Робочий процес: {name}" },
+  { en: "Workflow controls: {name}", text: "Керування робочим процесом «{name}»" },
+  { en: "Open workflow {name} in side panel", text: "Відкрити робочий процес «{name}» у бічній панелі" },
   { en: "Collapse {n} workflow|Collapse {n} workflows", text: "Згорнути робочі процеси ({n})" },
   { en: "{n} workflow running. Show all|{n} workflows running. Show all", text: "Виконуються робочі процеси: {n}. Показати всі" },
   { en: "{n}/{n2} agents", text: "Агенти: {n}/{n2}" },
@@ -5417,6 +5420,8 @@ export const context: readonly ContextEntry[] = [
   { en: "Sign in again", text: "Увійти", condition: "siblingText", value: "Refresh usage", note: "Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161)" },
   { en: "API key", text: "Ключ", condition: "ancestorAriaLabel", value: "Model providers", note: "bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list \"Model providers\"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere \"API key\" (the Account Pooler's account kind, the plugin API docs) keeps the general entry" },
   { en: "API key", text: "Ключ", condition: "ancestorAriaLabel", value: "Signed in", note: "bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list \"Signed in\"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere \"API key\" (the Account Pooler's account kind, the plugin API docs) keeps the general entry" },
+  { en: "elapsed", text: "від запуску", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents: bb's time (\"12s\"), a space and \"elapsed\" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login \"@elapsed\"" },
+  { en: "total", text: "загалом", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
 ];
 
 export const titles: readonly TitleEntry[] = [
@@ -5564,4 +5569,8 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Sends__BB_NODE_B__tomorrow at {name}", text: "__BB_NODE_A__Надішлеться __BB_NODE_B__завтра о {name}", note: "send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList `Je`), the time in the browser's format" },
   { en: "__BB_NODE_A__Sends__BB_NODE_B__{name} at {name2}", text: "__BB_NODE_A__Надішлеться __BB_NODE_B__{name} о {name2}", note: "send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList `Je`), the time in the browser's format; a later day's date, as the browser writes it" },
   { en: "__BB_NODE_A__Always show__BB_FIXED_B____BB_NODE_C__with", text: "__BB_NODE_A__Завжди показувати __BB_FIXED_B__ __BB_NODE_C__за допомогою", note: "a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail `dO`)" },
+  { en: "__BB_NODE_A__{n}__BB_FIXED_B____BB_NODE_C__{n2}__BB_NODE_D__agents", text: "__BB_NODE_A__Агенти: {n}__BB_FIXED_B____BB_NODE_C__{n2}__BB_NODE_D__", note: "the workflows plugin's card of a run above the composer (`Mt`) and in a message (`Er`): the count of the run's agents as four text nodes, the finished ones, \"/\", all of them and \" agents\" (#366); thread-detail's card writes it as one text, read by the template \"{n}/{n2} agents\"" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_FIXED_B____BB_NODE_C__elapsed", text: "__BB_NODE_A__Агенти: {n}/{n2} · __BB_FIXED_B__ __BB_NODE_C__від запуску", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name while it runs: the count of its agents and \" · \" as one text, the time (a fixed slot, as bb writes it: \"1m 34s\"), a space and \"elapsed\" (#366)" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_FIXED_B____BB_NODE_C__total", text: "__BB_NODE_A__Агенти: {n}/{n2} · __BB_FIXED_B__ __BB_NODE_C__загалом", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name once it is over: the count of its agents and \" · \", the run's whole time (a fixed slot), a space and \"total\" (#366)" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_NODE_B__Not started", text: "__BB_NODE_A__Агенти: {n}/{n2} · __BB_NODE_B__Не почато", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name before it starts: the count of its agents and \" · \", then bb's \"Not started\" (#366)" },
 ];

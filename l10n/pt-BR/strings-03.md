@@ -732,6 +732,7 @@
 | Not signed in | Sem login | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Ainda não há login em nenhum provedor de modelos, então o bb harness não tem modelo para usar. Entre em um deles abaixo. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Não iniciado | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | não iniciado |  | `src/bb-0.52-templates.json` |
 | Not tested | Não testado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | Notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -1015,6 +1016,5 @@
 | Pin thread context | Fixar contexto da conversa | thread-detail (text) | `src/bb-0.51-05.json` |
 | Pink | Rosa | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
 | Pinned | Fixada | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | Ações da seção “Fixada” |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -989,3 +989,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | «Cerrar la pestaña «README.md»», «Contraer «Plan»» |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «De Fix the login», «Respuesta a la pregunta «Database»» |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | «studio-mac desconectado», as bb's own «Host desconectado» |
+
+## A workflow's card and panel: progress, count of agents (#364, #366)
+
+| English | es |
+|---|---|
+| side panel ("Open workflow &lt;name&gt; in side panel", the workflows plugin's card) | panel lateral: «Abrir el flujo de trabajo «release-checks» en el panel lateral»; «Controles del flujo de trabajo «release-checks»» for its controls |
+| &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | «2/5 agentes», «0/1 agente», as thread-detail's card; the panel «2/5 agentes · 1m 34s de ejecución» |
+| &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | «1m 34s de ejecución» while it runs (no agreement with the time), «1m 34s en total» once it is over |
+| not started (a phase's count before its first agent) | «sin empezar», lowercase as bb writes it; bb's capitalized «Sin empezar» elsewhere |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is «Otro trabajo» |

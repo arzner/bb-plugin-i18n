@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4817 |
+| translated | 4818 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 393 |
+| templates | 395 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 30 |
-| sentences translated as one unit | 114 |
+| context-dependent translations | 32 |
+| sentences translated as one unit | 118 |
 | window titles | 39 |
 
 ## Strings
@@ -71,9 +71,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't check this thread's pull reques… |
 | [2](strings-02.md) | Couldn't copy upgrade command | Installed |
-| [3](strings-03.md) | Installed by | Pinned threads, custom sections, project… |
-| [4](strings-04.md) | Plan | Squash merge |
-| [5](strings-05.md) | Squash merging pull request | ⚡ agent |
+| [3](strings-03.md) | Installed by | Pinned threads are never archived, moved… |
+| [4](strings-04.md) | Pinned threads, custom sections, project… | Spread load |
+| [5](strings-05.md) | Squash merge | ⚡ agent |
 
 ## Templates
 
@@ -422,6 +422,8 @@ examples of the numbers it is used for.
 | Show `{name}` with | Mostrar `{name}` con |
 | Collapse workflow `{name}` | Contraer el flujo de trabajo «`{name}`» |
 | Workflow: `{name}` | Flujo de trabajo: `{name}` |
+| Workflow controls: `{name}` | Controles del flujo de trabajo «`{name}`» |
+| Open workflow `{name}` in side panel | Abrir el flujo de trabajo «`{name}`» en el panel lateral |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | **1:** Contraer `{n}` flujo de trabajo<br>**1000000, 0, 2, 3:** Contraer `{n}` flujos de trabajo |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | **1:** `{n}` flujo de trabajo en curso. Mostrar todos<br>**1000000, 0, 2, 3:** `{n}` flujos de trabajo en curso. Mostrar todos |
 | `{n}`/`{n2}` agents | **1:** `{n}`/`{n2}` agente<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` agentes |
@@ -674,6 +676,8 @@ else the string's own row applies.
 | Sign in again | next to "Refresh usage" | Entrar | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161); «Entrar», the glossary's short sign-in |
 | API key | inside an element with aria-label "Model providers" | Clave | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Model providers"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry |
 | API key | inside an element with aria-label "Signed in" | Clave | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Signed in"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry |
+| elapsed | as the word of bb's markup "workflow-run-time" | de ejecución | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
+| total | as the word of bb's markup "workflow-run-time" | en total | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 
@@ -800,6 +804,10 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | Se enviará │ mañana a las `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Se enviará │ el `{name}` a las `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | Mostrar siempre │ \[…\] │ con | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | **1:** `{n}` │ \[…\] │ `{n2}` │ agente<br>**1000000, 0, 2, 3:** `{n}` │ \[…\] │ `{n2}` │ agentes | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | **1:** `{n}`/`{n2}` agente · │ \[…\] │ de ejecución<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` agentes · │ \[…\] │ de ejecución | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | **1:** `{n}`/`{n2}` agente · │ \[…\] │ en total<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` agentes · │ \[…\] │ en total | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | **1:** `{n}`/`{n2}` agente · │ Sin empezar<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` agentes · │ Sin empezar | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
 
 ## Window titles
 

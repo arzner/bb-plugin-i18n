@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Split left | Dividir à esquerda |  | `src/bb-0.52-templates.json` |
 | Split right | Dividir à direita |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | Os tamanhos da divisão devem corresponder ao número de filhos | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | Os tamanhos da divisão devem somar 1 | index (message) | `src/bb-0.51-06.json` |
@@ -516,6 +517,7 @@
 | Top-level section order when the sidebar is organized by project. | Ordem das seções de nível superior quando a barra lateral é organizada por projeto. | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | Ordem das seções de nível superior quando a barra lateral é organizada cronologicamente. | index (text) | `src/bb-0.51-07.json` |
 | Total | *same as English* | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | no total<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | Tempo limite total da execução | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | Tempo limite total da execução (milissegundos) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Os repositórios acompanhados vêm dos remotos do GitHub dos projetos vinculados mais o ajuste extraRepos. | plugin github (description) | `src/bb-0.51-11.json` |

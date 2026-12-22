@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pinned actions | ‘고정됨’ 섹션 작업 |  | `core.json` |
 | Pinned memory | 고정된 메모리 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 고정된 스레드는 보관되거나, 콜드 스토리지로 옮겨지거나, 삭제되지 않습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 고정된 스레드, 사용자 지정 섹션, 프로젝트, 머신, 중첩된 스레드입니다. | plugin thread-list (description) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Spend control | 지출 관리 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Split | 분할 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
 | Split bottom | 아래쪽으로 분할 |  | `src/bb-0.52-templates.json` |
-| Split left | 왼쪽으로 분할 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -731,6 +731,7 @@
 | Not signed in | Вхід не виконано | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Вхід ще не виконано в жодного провайдера моделей, тож bb harness не має моделі для роботи. Увійди в одного з них нижче. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Не почато | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | не почато |  | `src/bb-0.52-templates.json` |
 | Not tested | Не перевірено | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | Нотатки | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -1015,6 +1016,5 @@
 | Pinned | Закріплені | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 | Pinned actions | Дії з розділом «Закріплені» |  | `core.json` |
 | Pinned memory | Закріплений спогад | plugin memory (aria-label) | `src/bb-0.51-09.json` |
-| Pinned threads are never archived, moved to cold storage or deleted. | Закріплені треди ніколи не архівуються, не переносяться в холодне сховище й не видаляються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

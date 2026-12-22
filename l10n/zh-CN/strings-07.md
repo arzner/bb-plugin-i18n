@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| When stuck | 卡住时 | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-14.json` |
 | When to send | 发送时间 | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-12.json` |
 | When you open a thread whose turn finished while you were away, place the NEW divider before the turn's final assistant message, or the error that ended it, instead of before its first tool call. The turn's work stays above the divider. | 打开一个在你离开期间已完成轮次的对话时，将“新”分隔线放在该轮次最终助手消息（或结束该轮次的错误）之前，而不是第一个工具调用之前。该轮次的工作内容保留在分隔线上方。 |  | `src/bb-0.51-05.json` |
 | When you sign in to bb connect, we store: | 当你登录 bb connect 时，我们会存储： |  | `src/bb-0.51-05.json` |

@@ -764,6 +764,7 @@
 | Not signed in | サインインしていません | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | まだどのモデルプロバイダーにもサインインしていないため、bb harness が使えるモデルがありません。下のいずれかにサインインしてください。 | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | Not started | 未開始 | plugin workflows (text) | `src/bb-0.51-08.json` |
+| not started | 未開始 |  | `src/bb-0.52-templates.json` |
 | Not tested | 未テスト | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-08.json` |
 | Notes | メモ | plugin docs (aria-label) | `src/bb-0.51-08.json` |
@@ -1014,6 +1015,5 @@
 | Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | アーカイブ後にファイルを完全に削除します。すでにアーカイブ済みのスレッドも対象です。会話とアップロードした添付ファイルは残ります。ピン留めしたスレッドは対象外です。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Permanently, after this long in the archive. | アーカイブされてからこの期間が過ぎたら、完全に削除します。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Permission denied | 権限が拒否されました | thread-detail (text) | `src/bb-0.51-04.json` |
-| Permission denied: | 権限が拒否されました： | thread-detail (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

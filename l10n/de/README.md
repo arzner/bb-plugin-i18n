@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6102 |
+| translated | 6103 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 388 |
+| templates | 390 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 23 |
-| sentences translated as one unit | 105 |
+| context-dependent translations | 25 |
+| sentences translated as one unit | 109 |
 | window titles | 37 |
 
 ## Strings
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Collaborate with agents on editing Markd… |
 | [2](strings-02.md) | Collapse | Failed to remove project. |
 | [3](strings-03.md) | Failed to remove section. | Message this thread |
-| [4](strings-04.md) | Messaged agent | Provider icons |
-| [5](strings-05.md) | Provider id, for example claude-code or… | Sign in to Tailscale on the machine runn… |
-| [6](strings-06.md) | Sign in to this bb | Viewing |
-| [7](strings-07.md) | Viewing image | 🧠 Extended |
+| [4](strings-04.md) | Messaged agent | Provider icon |
+| [5](strings-05.md) | Provider icons | Sign in to Tailscale |
+| [6](strings-06.md) | Sign in to Tailscale on the machine runn… | Viewed image: |
+| [7](strings-07.md) | Viewing | 🧠 Extended |
 
 ## Templates
 
@@ -419,6 +419,8 @@ examples of the numbers it is used for.
 | Show `{name}` with | `{name}` anzeigen mit |
 | Collapse workflow `{name}` | Workflow „`{name}`“ einklappen |
 | Workflow: `{name}` | Workflow: `{name}` |
+| Workflow controls: `{name}` | Steuerung des Workflows „`{name}`“ |
+| Open workflow `{name}` in side panel | Workflow „`{name}`“ im Seitenbereich öffnen |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | **1:** `{n}` Workflow einklappen<br>**0, 2, 3:** `{n}` Workflows einklappen |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | **1:** `{n}` Workflow läuft. Alle anzeigen<br>**0, 2, 3:** `{n}` Workflows laufen. Alle anzeigen |
 | `{n}`/`{n2}` agents | **1:** `{n}`/`{n2}` Agent<br>**0, 2, 3:** `{n}`/`{n2}` Agents |
@@ -664,6 +666,8 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | Fehler | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | unterbrochen | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | übergeordneter Thread | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
+| elapsed | as the word of bb's markup "workflow-run-time" | vergangen | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
+| total | as the word of bb's markup "workflow-run-time" | insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 
@@ -781,6 +785,10 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | Wird │ morgen um `{name}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Wird │ am `{name}` um `{name2}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | Immer │ \[…\] │ anzeigen mit | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | **1:** `{n}` │ \[…\] │ `{n2}` │ Agent<br>**0, 2, 3:** `{n}` │ \[…\] │ `{n2}` │ Agents | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | **1:** `{n}`/`{n2}` Agent · │ \[…\] │ vergangen<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ \[…\] │ vergangen | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | **1:** `{n}`/`{n2}` Agent · │ \[…\] │ insgesamt<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ \[…\] │ insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | **1:** `{n}`/`{n2}` Agent · │ Nicht gestartet<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ Nicht gestartet | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
 
 ## Window titles
 
