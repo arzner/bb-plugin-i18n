@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
 | Modal Sandbox \[Experimental\] | Modal Sandbox \[实验性\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Modal sandbox options | Modal 沙箱选项 | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
 | Modal token id | Modal 令牌 ID | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
@@ -1011,6 +1012,5 @@
 | Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
 | Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
-| Questions | 问题 | app-command-metadata (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

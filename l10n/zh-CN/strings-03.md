@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to send queued message | 无法发送排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to send queued message. | 无法发送排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to start git action | 无法启动 Git 操作 | plugin git (text) | `src/bb-0.51-02.json` |
 | Failed to start terminal. | 无法启动终端。 | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.51-13.json` |
@@ -1010,6 +1011,5 @@
 | Mobile pairing code | 移动设备配对码 | plugin connect (aria-label, label) | `src/bb-0.51-03.json` |
 | Mock CLI Traffic | 模拟 CLI 流量 |  | `src/bb-0.51-03.json` |
 | Modal app name | Modal 应用名称 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
-| Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

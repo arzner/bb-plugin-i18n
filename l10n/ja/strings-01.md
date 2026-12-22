@@ -16,6 +16,7 @@
 | (offline) | （オフライン） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （利用不可） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （自分） | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | .markdown, .md, .mdx ファイル |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf ファイル |  | `src/bb-0.51-11.json` |
 | 1 attachment | 1件の添付ファイル | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1日 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1012,6 +1013,5 @@
 | Could not check installed browsers. | インストール済みのブラウザーを確認できませんでした。 | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | 作業コピーが存在するか確認できませんでした | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Could not check which keys to re-enter. | 再入力が必要なキーを確認できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not copy the document | ドキュメントをコピーできませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

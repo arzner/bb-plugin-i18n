@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6227 |
+| translated | 6228 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 541 |
+| templates | 540 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close voice preferences |
-| [2](strings-02.md) | CLOSED | Failed to delete queued message. |
-| [3](strings-03.md) | Failed to delete skill. | Main |
-| [4](strings-04.md) | Make bb yours | Port module to TS |
-| [5](strings-05.md) | Port must be an integer between 1 and 65… | Sets the machine's icon and whether it w… |
-| [6](strings-06.md) | setShouldAutoFocusNewTab(false), \[\], );… | Uninstall Inline visualizations |
-| [7](strings-07.md) | Uninstall Keep Awake | 🧠 Extended |
+| [1](strings-01.md) | % left | Close video preview |
+| [2](strings-02.md) | Close voice preferences | Failed to delete queued message |
+| [3](strings-03.md) | Failed to delete queued message. | macOS or Linux |
+| [4](strings-04.md) | Main | Port |
+| [5](strings-05.md) | Port module to TS | Set which project folders get worktrees… |
+| [6](strings-06.md) | Sets the machine's icon and whether it w… | Uninstall Headroom |
+| [7](strings-07.md) | Uninstall Inline visualizations | 🧠 Extended |
 
 ## Templates
 
@@ -632,7 +632,6 @@ examples of the numbers it is used for.
 | {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} Плагин `{name}` не загружен. Проверка не удалась: {message} |
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | Сервер перенесён с `{name}` на `{name2}`. Старые данные сервера остались на `{name}` и заблокированы, чтобы bb не запустил из них сервер. Оставь их как резервную копию или удали, когда новый сервер заработает. Чтобы удалить их, машина `{name}` должна быть в сети. |
 | Plugin for `{name}` code blocks | Плагин для блоков кода `{name}` |
-| .`{name}` files | Файлы .`{name}` |
 | Plugin for .`{name}` files | Плагин для файлов .`{name}` |
 
 ## Hints with the name their place shows

@@ -23,6 +23,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "(no description)": "(sem descrição)",
   "(unavailable)": "(indisponível)",
   "(you)": "(você)",
+  ".markdown, .md, .mdx files": "Arquivos .markdown, .md, .mdx",
   ".pdf files": "Arquivos .pdf",
   "1 attachment": "1 anexo",
   "1 day": "1 dia",
@@ -5393,7 +5394,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} The {name} plugin is not loaded. Test failed: {message}", text: "{label} O plugin {name} não está carregado. Falha no teste: {message}" },
   { en: "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", text: "O servidor mudou de {name} para {name2}. Os dados antigos do servidor continuam em {name}, bloqueados para que o bb não inicie um servidor a partir deles. Guarde-os como backup ou exclua-os quando o novo servidor funcionar. Para excluí-los, {name} precisa estar online." },
   { en: "Plugin for {name} code blocks", text: "Plugin para blocos de código {name}" },
-  { en: ".{name} files", text: "Arquivos .{name}" },
   { en: "Plugin for .{name} files", text: "Plugin para arquivos .{name}" },
 ];
 

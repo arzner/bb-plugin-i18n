@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't cancel the scheduled bb update. | 예약된 bb 업데이트를 취소할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | bb 자동 업데이트 설정을 변경할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | 업데이트를 확인할 수 없음 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | npm에서 새 릴리스를 확인할 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | bb CLI 스킬 설치 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | 설치 날짜를 알 수 없음 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | 설치 위치: | ToolsView (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

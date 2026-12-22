@@ -30,6 +30,7 @@
 | . The old "Show Git changes and Commit button" setting is now | . Старая настройка «Show Git changes and Commit button» теперь |  | `src/wave5.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Старые члены продолжают работать, а сборка плагина предупреждает о замене. |  | `src/wave5.json` |
 | .markdown files | файлы .markdown |  | `core.json` |
+| .markdown, .md, .mdx files | Файлы .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .md files | файлы .md |  | `core.json` |
 | .mdx files | файлы .mdx |  | `core.json` |
 | .not.toThrow(); | *kept in English on purpose* |  | `src/wave2-07.json` |
@@ -1012,6 +1013,5 @@
 | Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
 | Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
 | Close video preview | Закрыть превью видео | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
-| Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to open terminal | Terminal konnte nicht geöffnet werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to pin thread. | Thread konnte nicht angeheftet werden. | index (fallbackMessage, text) | `src/bb-0.50-02.json` |
 | Failed to pin threads. | Threads konnten nicht angeheftet werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to queue message | Nachricht konnte nicht in die Warteschlange gestellt werden | index, thread-detail (text) | `src/bb-0.50-05.json` |
@@ -1009,6 +1010,5 @@
 | Merged Pull Request | Gemergter Pull Request |  | `src/bb-0.50-09.json` |
 | Merging pull request | Pull Request wird gemergt | plugin github-pr-status (merge) | `src/bb-0.50-30.json` |
 | Mermaid diagram | Mermaid-Diagramm | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |
-| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

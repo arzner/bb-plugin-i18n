@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't check for updates | No se pudieron buscar actualizaciones | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | No se pudo buscar una versión más reciente en npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | No se pudo comprobar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | No se pudo comprobar la pull request de este hilo | plugin tasks (title) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Install from | Instalar desde | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install from npm, a Git repository, or a local path. | Instala desde npm, un repositorio Git o una ruta local. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | Instalar desde el código fuente | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | Enlace de instalación copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

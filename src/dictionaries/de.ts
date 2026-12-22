@@ -36,6 +36,7 @@ const dictionary: Readonly<Record<string, string>> = {
   ". The old \"Show Git changes and Commit button\" setting is now": ". Die alte Einstellung „Show Git changes and Commit button“ ist jetzt",
   ". The old members keep working, and the plugin build warns with the replacement.": ". Die alten Member funktionieren weiter, und der Plugin-Build warnt mit dem Ersatz.",
   ".markdown files": ".markdown-Dateien",
+  ".markdown, .md, .mdx files": "Dateien .markdown, .md, .mdx",
   ".md files": ".md-Dateien",
   ".mdx files": ".mdx-Dateien",
   ".pdf files": ".pdf-Dateien",
@@ -6678,7 +6679,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} The {name} plugin is not loaded. Test failed: {message}", text: "{label} Das Plugin {name} ist nicht geladen. Test fehlgeschlagen: {message}" },
   { en: "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", text: "Der Server ist von {name} zu {name2} umgezogen. Die alten Serverdaten liegen noch auf {name}, gesperrt, damit bb daraus keinen Server startet. Behalte sie als Sicherung oder lösche sie, sobald der neue Server läuft. Um sie zu löschen, muss {name} online sein." },
   { en: "Plugin for {name} code blocks", text: "Plugin für Codeblöcke {name}" },
-  { en: ".{name} files", text: "Dateien .{name}" },
   { en: "Plugin for .{name} files", text: "Plugin für Dateien .{name}" },
 ];
 

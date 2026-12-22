@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Port module to TS | Перевести модуль на TS |  | `src/wave2-10.json` |
 | Port must be an integer between 1 and 65535 | Порт должен быть целым числом от 1 до 65535 | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Port the settings panel | Перенести панель настроек |  | `src/wave2-06.json` |
 | Port to share | Порт для общего доступа | plugin connect (aria-label) | `src/bb-0.50-plugins.json` |
@@ -1006,6 +1007,5 @@
 | Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Настроить Tailscale Serve для этого bb (порт 443 или собственный порт bb, если 443 занят) | plugin tailscale (summary) | `src/bb-0.51.json` |
 | Set up, but not answering yet | Настроено, но пока не отвечает | plugin tailscale (title) | `src/bb-0.51.json` |
 | Set which project folders get worktrees in a machine's warm worktrees | Задать, для каких папок проекта создаются рабочие деревья среди готовых рабочих деревьев машины | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задаёт значок машины и предупреждение, когда она не в сети. bb определяет тип по оборудованию. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

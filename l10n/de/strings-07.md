@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View details for tdd | Details zu tdd anzeigen |  | `src/bb-0.50-14.json` |
 | View details for teach | Details zu teach anzeigen |  | `src/bb-0.50-14.json` |
 | View details for triage | Details zu triage anzeigen |  | `src/bb-0.50-14.json` |
 | View details for wayfinder | Details zu wayfinder anzeigen |  | `src/bb-0.50-14.json` |

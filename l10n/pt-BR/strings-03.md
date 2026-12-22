@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install from npm, a Git repository, or a local path. | Instale do npm, de um repositório Git ou de um caminho local. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | Instalar da origem | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install link copied | Link de instalação copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 | Install Tailscale | Instalar Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -1015,6 +1016,5 @@
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Escolha outro destino, ou use a opção de pasta existente para apontar para o que já está lá. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Escolha um horário no futuro. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Escolha um horário dentro do próximo ano. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
-| Pick an environment | Escolha um ambiente | root-compose (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

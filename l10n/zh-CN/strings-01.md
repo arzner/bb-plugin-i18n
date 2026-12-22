@@ -29,6 +29,7 @@
 | . The old "Show Git changes and Commit button" setting is now | 。旧的“Show Git changes and Commit button”设置现在是 |  | `src/bb-0.51-01.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | 。旧成员仍可使用，插件构建时会提示替代项。 |  | `src/bb-0.51-01.json` |
 | .markdown files | .markdown 文件 |  | `src/bb-0.51-01.json` |
+| .markdown, .md, .mdx files | .markdown, .md, .mdx 文件 |  | `src/bb-0.52-templates.json` |
 | .md files | .md 文件 |  | `src/bb-0.51-01.json` |
 | .mdx files | .mdx 文件 |  | `src/bb-0.51-01.json` |
 | .pdf files | .pdf 文件 |  | `src/bb-0.51-01.json` |
@@ -1011,6 +1012,5 @@
 | Collapse machine removal in progress | 收起“正在移除机器” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removed | 收起“机器已移除” |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | 收起机器状态 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
-| Collapse parent thread | 收起父对话 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4888 |
+| translated | 4889 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 542 |
+| templates | 541 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
-| [2](strings-02.md) | Couldn't change automatic bb updates. | Install from |
-| [3](strings-03.md) | Install from npm, a Git repository, or a… | Pick an environment |
-| [4](strings-04.md) | Pick exactly one schedule flag and one e… | Source checkout path |
-| [5](strings-05.md) | Source code | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't cancel the move. |
+| [2](strings-02.md) | Couldn't cancel the scheduled bb update. | Install date unavailable |
+| [3](strings-03.md) | Install from | Pick a time within the next year. |
+| [4](strings-04.md) | Pick an environment | Source checkout could not be determined |
+| [5](strings-05.md) | Source checkout path | ⚡ agent |
 
 ## Templates
 
@@ -628,7 +628,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} 未載入 `{name}` 外掛。測試失敗：{message} |
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 伺服器已從 `{name}` 遷移到 `{name2}`。舊的伺服器資料仍在 `{name}` 上，並已鎖定，以免 bb 用它啟動伺服器。可以保留它作為備份，或在新伺服器正常運作後刪除它。要刪除它，`{name}` 必須在線上。 |
 | Plugin for `{name}` code blocks | `{name}` 程式碼區塊的外掛 |
-| .`{name}` files | .`{name}` 檔案 |
 | Plugin for .`{name}` files | .`{name}` 檔案的外掛 |
 
 ## Hints with the name their place shows

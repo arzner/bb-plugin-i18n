@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
 | Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
 | Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
 | Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
@@ -1012,6 +1013,5 @@
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | Protokollgeneration: auto prüft den Server, modern ist 2026-07-28, legacy ist 2025-11-25 und älter | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | Prototyping-Labor | thread-detail (title) | `src/bb-0.50-25.json` |
 | Provider | Anbieter | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.50-18.json` |
-| Provider authorization failed | Autorisierung beim Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

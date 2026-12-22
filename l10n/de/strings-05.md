@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider authorization failed | Autorisierung beim Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
 | Provider billing issue | Abrechnungsproblem beim Anbieter |  | `src/bb-0.50-11.json` |
 | Provider budget exceeded | Budget des Anbieters überschritten |  | `src/bb-0.50-11.json` |
 | Provider CLI install did not finish | Installation der Anbieter-CLI wurde nicht abgeschlossen | index, root-compose (text) | `src/bb-0.50-03.json` |
@@ -1006,6 +1007,5 @@
 | Sidebar plugin crashed | Plugin der Seitenleiste ist abgestürzt |  | `src/bb-0.50-13.json` |
 | Sidebar split sizes must be normalized | Die Größen der Seitenleisten-Aufteilung müssen normalisiert sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 | Sidebar tab group keys must match their IDs | Schlüssel der Tab-Gruppen in der Seitenleiste müssen ihren IDs entsprechen | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
-| Sidebar tab groups must map one-to-one to panes | Tab-Gruppen der Seitenleiste müssen eins zu eins den Bereichen zugeordnet sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

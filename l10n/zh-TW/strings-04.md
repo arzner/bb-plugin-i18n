@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick an environment | 選擇環境 | root-compose (label) | `src/bb-0.51-05.json` |
 | Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 請恰好選擇一個排程旗標和一種執行模式：代理程式（--prompt）或指令碼（--script 或 --script-file）。省略的 --provider 和 --model 會繼承呼叫對話、專案或使用者／提供者的預設值。 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Pick them. | 請選擇專案。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pin | 釘選 | index (label, title) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Source access denied. Check repository permissions. | 無權存取來源。請檢查存放庫權限。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | 來源工作副本 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | 無法確定來源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | 來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

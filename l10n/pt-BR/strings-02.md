@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't cancel the scheduled bb update. | Não foi possível cancelar a atualização agendada do bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | Não foi possível alterar as atualizações automáticas do bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | Não foi possível procurar atualizações | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | Não foi possível procurar uma versão mais nova no npm. | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Install bb CLI skills | Instalar habilidades da CLI do bb | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | Data de instalação indisponível | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from | Instalar de | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | Instale do npm, de um repositório Git ou de um caminho local. | ToolsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

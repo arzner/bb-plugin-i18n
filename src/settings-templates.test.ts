@@ -163,7 +163,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["{label} The {name} plugin is not loaded. Test failed: {message}", "Branch names follow the title. The studio-mac plugin is not loaded. Test failed: ENOENT: no such file", ["studio-mac", "ENOENT: no such file"]],
   ["The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "The server moved from studio-mac to 0.53.1. The old server data is still on studio-mac, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. studio-mac has to be online to delete it.", ["studio-mac", "0.53.1"]],
   ["Plugin for {name} code blocks", "Plugin for studio-mac code blocks", ["studio-mac"]],
-  [".{name} files", ".studio-mac files", ["studio-mac"]],
   ["Plugin for .{name} files", "Plugin for .studio-mac files", ["studio-mac"]],
 ];
 
@@ -288,6 +287,10 @@ const LEFT_OUT: readonly string[] = [
   "Opening the server at localhost…",
   "Fix handling of fenced code blocks",
   "View all code blocks",
+  // Review round 2: a file renderer's extensions, the frame of an agent's sentence too.
+  ".env and other config files",
+  "./scripts/check files",
+  ".github workflows and config files",
 ];
 
 /** The note on an old server copy (MachineSettingsView `Ne`), with the machine offline when `offline`. */
@@ -353,7 +356,6 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
         ["Plugin for inline-vis code blocks", "Plugin for {name} code blocks"],
         ["Plugin for mermaid, js code blocks", "Plugin for {name} code blocks"],
         ["Plugin for .markdown, .md, .mdx files", "Plugin for .{name} files"],
-        [".markdown, .md, .mdx files", ".{name} files"],
       ] as const) {
         expect(templates.match(english)?.template, english).toBe(template);
         expect(translate(english), english).not.toBeNull();
@@ -363,8 +365,11 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
       expect(translate("Plugin for ::vis, ::chart directives")).toContain(translate("::vis, ::chart directives")!);
       expect(translate("Plugin for inline-vis code blocks")).toContain("inline-vis");
       expect(translate("Plugin for .markdown, .md, .mdx files")).toContain(".markdown, .md, .mdx");
-      // bb's own renderer keeps its exact entry.
-      expect(translate("inline-vis code blocks")).toBe(dictionary["inline-vis code blocks"]);
+      // bb's own renderers keep their exact entries.
+      for (const english of ["inline-vis code blocks", ".markdown, .md, .mdx files", ".pdf files"]) {
+        expect(Object.hasOwn(dictionary, english), english).toBe(true);
+        expect(translate(english), english).toBe(dictionary[english]);
+      }
     });
 
     it(`${locale}: keeps the AI services' test output as the service wrote it, and reads every combination bb joins`, () => {
@@ -382,6 +387,11 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
           }
         }
       }
+      // A test's output that holds bb's ". Test failed: " is read by the failure's template (README, "Known limitations");
+      // the output's words stay as written either way.
+      expect(
+        templates.match("Branch names follow the title. Using bb cloud. Test: “Fix tests. Test failed: Update” from bb cloud in 120 ms.")?.template,
+      ).toBe("{label} Using {name}. Test failed: {message}");
       for (const english of [
         "Branch names follow the title. Nothing is ready, so bb falls back. Test failed: No AI service is available",
         'Branch names follow the title. The demo plugin is not loaded. Test failed: The selected AI service "quick" is not loaded',
@@ -462,7 +472,7 @@ describe("labels of Settings, the Plugins page, machines and the server's move (
     });
 
     it(`${locale}: leaves an agent's one-piece timeline row of such a shape as written, text and hint (#358)`, () => {
-      const rows = LEFT_OUT.slice(-10);
+      const rows = LEFT_OUT;
       document.body.innerHTML = rows
         .map(
           (text, index) =>

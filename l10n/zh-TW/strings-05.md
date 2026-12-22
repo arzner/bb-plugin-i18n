@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source checkout path | 來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Source code | 原始碼 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | bb 專案的原始碼、Issue 和版本。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | 檔案預覽和外掛檢視中的原始檔。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |

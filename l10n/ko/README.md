@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4888 |
+| translated | 4889 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 542 |
+| templates | 541 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
-| [2](strings-02.md) | Couldn't change automatic bb updates. | Install from |
-| [3](strings-03.md) | Install from npm, a Git repository, or a… | Pick an environment |
-| [4](strings-04.md) | Pick exactly one schedule flag and one e… | Source checkout path |
-| [5](strings-05.md) | Source code | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't cancel the move. |
+| [2](strings-02.md) | Couldn't cancel the scheduled bb update. | Install date unavailable |
+| [3](strings-03.md) | Install from | Pick a time within the next year. |
+| [4](strings-04.md) | Pick an environment | Source checkout could not be determined |
+| [5](strings-05.md) | Source checkout path | ⚡ agent |
 
 ## Templates
 
@@ -628,7 +628,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} `{name}` 플러그인이 로드되지 않았습니다. 테스트 실패: {message} |
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 서버가 `{name}`에서 `{name2}` 머신으로 이전되었습니다. 이전 서버 데이터는 `{name}`에 남아 있으며, bb가 그 데이터로 서버를 시작하지 않도록 잠겨 있습니다. 백업으로 보관하거나 새 서버가 작동하면 삭제하세요. 삭제하려면 `{name}` 머신이 온라인이어야 합니다. |
 | Plugin for `{name}` code blocks | `{name}` 코드 블록 플러그인 |
-| .`{name}` files | .`{name}` 파일 |
 | Plugin for .`{name}` files | .`{name}` 파일 플러그인 |
 
 ## Hints with the name their place shows

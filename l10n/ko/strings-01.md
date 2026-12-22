@@ -16,6 +16,7 @@
 | (offline) | (오프라인) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (사용할 수 없음) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (나) | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | .markdown, .md, .mdx 파일 |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf 파일 |  | `src/bb-0.51-12.json` |
 | 1 attachment | 첨부 파일 1개 | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1일 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1012,6 +1013,5 @@
 | Could not start the download. | 다운로드를 시작할 수 없습니다. | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | 이 턴을 중지할 수 없습니다. 다시 시도하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | 이전을 취소할 수 없습니다. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't cancel the scheduled bb update. | 예약된 bb 업데이트를 취소할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

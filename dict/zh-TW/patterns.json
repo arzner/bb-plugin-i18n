@@ -644,6 +644,5 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "zh-TW": "{label} 未載入 {name} 外掛。測試失敗：{message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "zh-TW": "伺服器已從 {name} 遷移到 {name2}。舊的伺服器資料仍在 {name} 上，並已鎖定，以免 bb 用它啟動伺服器。可以保留它作為備份，或在新伺服器正常運作後刪除它。要刪除它，{name} 必須在線上。" },
   { "en": "Plugin for {name} code blocks", "zh-TW": "{name} 程式碼區塊的外掛" },
-  { "en": ".{name} files", "zh-TW": ".{name} 檔案" },
   { "en": "Plugin for .{name} files", "zh-TW": ".{name} 檔案的外掛" }
 ]

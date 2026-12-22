@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source checkout path | 소스 작업 사본 경로 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Source code | 소스 코드 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | bb 프로젝트의 소스 코드, 이슈, 릴리스입니다. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | 파일 미리 보기와 플러그인 보기에 표시되는 소스 파일입니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |

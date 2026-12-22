@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6121 |
+| translated | 6122 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 540 |
+| templates | 539 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex: Loading models... |
-| [2](strings-02.md) | Cold storage | Failed to open terminal |
-| [3](strings-03.md) | Failed to pin thread. | Message |
-| [4](strings-04.md) | Message actions | Provider authorization failed |
-| [5](strings-05.md) | Provider billing issue | Sidebar tab groups must map one-to-one t… |
-| [6](strings-06.md) | Sidebar thread list | View details for tdd |
-| [7](strings-07.md) | View details for teach | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex, Claude Code and Pi updates availa… |
+| [2](strings-02.md) | Codex: Loading models... | Failed to open file locally |
+| [3](strings-03.md) | Failed to open terminal | Mermaid diagram |
+| [4](strings-04.md) | Message | Provider |
+| [5](strings-05.md) | Provider authorization failed | Sidebar tab group keys must match their… |
+| [6](strings-06.md) | Sidebar tab groups must map one-to-one t… | View details for research |
+| [7](strings-07.md) | View details for tdd | 🧠 Extended |
 
 ## Templates
 
@@ -631,7 +631,6 @@ examples of the numbers it is used for.
 | {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} Das Plugin `{name}` ist nicht geladen. Test fehlgeschlagen: {message} |
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | Der Server ist von `{name}` zu `{name2}` umgezogen. Die alten Serverdaten liegen noch auf `{name}`, gesperrt, damit bb daraus keinen Server startet. Behalte sie als Sicherung oder lösche sie, sobald der neue Server läuft. Um sie zu löschen, muss `{name}` online sein. |
 | Plugin for `{name}` code blocks | Plugin für Codeblöcke `{name}` |
-| .`{name}` files | Dateien .`{name}` |
 | Plugin for .`{name}` files | Plugin für Dateien .`{name}` |
 
 ## Hints with the name their place shows

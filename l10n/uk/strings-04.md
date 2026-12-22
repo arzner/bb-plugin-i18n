@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick them. | Вибери їх. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pin | Закріпити | index (label, title) | `src/bb-0.51-05.json` |
 | Pin or unpin the focused thread. | Закріпити або відкріпити тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Pin or unpin thread | Закріпити або відкріпити тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1006,6 +1007,5 @@
 | Source files in the file preview and plugin views. | Вихідні файли в перегляді файлів і поданнях плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Source not found. Check the marketplace listing. | Джерело не знайдено. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
-| Source unavailable. Try again. | Джерело недоступне. Спробуй ще раз. | ToolsView (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

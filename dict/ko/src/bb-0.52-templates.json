@@ -150,5 +150,9 @@
   {
     "en": "Settings are unavailable while the plugin is missing.",
     "ko": "플러그인이 없는 동안에는 설정을 사용할 수 없습니다."
+  },
+  {
+    "en": ".markdown, .md, .mdx files",
+    "ko": ".markdown, .md, .mdx 파일"
   }
 ]

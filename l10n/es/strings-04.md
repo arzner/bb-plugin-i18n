@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pin | Fijar | index (label, title) | `src/bb-0.51-05.json` |
 | Pin or unpin the focused thread. | Fija o desfija el hilo enfocado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Pin or unpin thread | Fijar o desfijar hilo | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Pin thread context | Fijar contexto del hilo | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -1008,6 +1009,5 @@
 | Source not found. Check the marketplace listing. | Origen no encontrado. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source profile | Perfil de origen | SettingsView (aria-label) | `src/bb-0.51-06.json` |
 | Source unavailable. Try again. | Origen no disponible. Inténtalo de nuevo. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | Agente creado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

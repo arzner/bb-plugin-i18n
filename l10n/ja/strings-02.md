@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not copy the document | ドキュメントをコピーできませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
 | Could not copy the link | リンクをコピーできませんでした | plugin github (text) | `src/bb-0.51-07.json` |
 | Could not derive a project name from that path. | そのパスからプロジェクト名を判別できませんでした。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
 | Could not list files | ファイルを一覧表示できませんでした | plugin monaco-editor (error) | `src/bb-0.51-07.json` |
@@ -1011,6 +1012,5 @@
 | In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-08.json` |
 | In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
 | in repository | リポジトリ内<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
-| In Review | レビュー中 | plugin tasks (in\_review) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

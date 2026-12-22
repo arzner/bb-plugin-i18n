@@ -16,6 +16,7 @@
 | (offline) | （離線） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （無法使用） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （你） | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | .markdown, .md, .mdx 檔案 |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf 檔案 |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 個附件 | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1 天 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1012,6 +1013,5 @@
 | Could not start the download. | 無法開始下載。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | 無法停止本回合，請重試。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | 無法取消遷移。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't cancel the scheduled bb update. | 無法取消已排程的 bb 更新。 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

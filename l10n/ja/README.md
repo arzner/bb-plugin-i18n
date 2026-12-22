@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4949 |
+| translated | 4950 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 537 |
+| templates | 536 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not copy the document |
-| [2](strings-02.md) | Could not copy the link | In Review |
-| [3](strings-03.md) | Inbox | Pausing |
-| [4](strings-04.md) | Pay as you go | Sign in to Tailscale on the machine runn… |
-| [5](strings-05.md) | Sign in to this bb | → rendering first cut |
-| [6](strings-06.md) | ⚡ agent | ⚡ agent |
+| [1](strings-01.md) | % left | Could not check which keys to re-enter. |
+| [2](strings-02.md) | Could not copy the document | in repository |
+| [3](strings-03.md) | In Review | Paused |
+| [4](strings-04.md) | Pausing | Sign in to Tailscale |
+| [5](strings-05.md) | Sign in to Tailscale on the machine runn… | → fix thread opened |
+| [6](strings-06.md) | → rendering first cut | ⚡ agent |
 
 ## Templates
 
@@ -624,7 +624,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} `{name}` プラグインが読み込まれていません。テストに失敗しました：{message} |
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | サーバーは `{name}` から `{name2}` に移行しました。古いサーバーのデータは `{name}` に残っており、bb がそこからサーバーを起動しないようロックされています。バックアップとして残すか、新しいサーバーが動作したら削除してください。削除するには `{name}` がオンラインである必要があります。 |
 | Plugin for `{name}` code blocks | `{name}` コードブロックのプラグイン |
-| .`{name}` files | .`{name}` ファイル |
 | Plugin for .`{name}` files | .`{name}` ファイルのプラグイン |
 
 ## Hints with the name their place shows

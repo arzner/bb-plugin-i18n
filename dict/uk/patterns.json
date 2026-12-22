@@ -646,6 +646,5 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "uk": "{label} Плагін {name} не завантажено. Перевірка не вдалася: {message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "uk": "Сервер перенесено з {name} на {name2}. Старі дані сервера залишилися на {name} і заблоковані, щоб bb не запустив із них сервер. Залиш їх як резервну копію або видали, коли новий сервер запрацює. Щоб видалити їх, машина {name} має бути в мережі." },
   { "en": "Plugin for {name} code blocks", "uk": "Плагін для блоків коду {name}" },
-  { "en": ".{name} files", "uk": "Файли .{name}" },
   { "en": "Plugin for .{name} files", "uk": "Плагін для файлів .{name}" }
 ]

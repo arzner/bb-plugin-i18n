@@ -24,6 +24,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "(offline)": "(오프라인)",
   "(unavailable)": "(사용할 수 없음)",
   "(you)": "(나)",
+  ".markdown, .md, .mdx files": ".markdown, .md, .mdx 파일",
   ".pdf files": ".pdf 파일",
   "1 attachment": "첨부 파일 1개",
   "1 day": "1일",
@@ -5447,7 +5448,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} The {name} plugin is not loaded. Test failed: {message}", text: "{label} {name} 플러그인이 로드되지 않았습니다. 테스트 실패: {message}" },
   { en: "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", text: "서버가 {name}에서 {name2} 머신으로 이전되었습니다. 이전 서버 데이터는 {name}에 남아 있으며, bb가 그 데이터로 서버를 시작하지 않도록 잠겨 있습니다. 백업으로 보관하거나 새 서버가 작동하면 삭제하세요. 삭제하려면 {name} 머신이 온라인이어야 합니다." },
   { en: "Plugin for {name} code blocks", text: "{name} 코드 블록 플러그인" },
-  { en: ".{name} files", text: ".{name} 파일" },
   { en: "Plugin for .{name} files", text: ".{name} 파일 플러그인" },
 ];
 

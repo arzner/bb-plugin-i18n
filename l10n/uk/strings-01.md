@@ -16,6 +16,7 @@
 | (offline) | (не в мережі) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (недоступно) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (ти) | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | Файли .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | файли .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 вкладення | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1 день | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1016,6 +1017,5 @@
 | Couldn't cancel the move. | Не вдалося скасувати перенесення. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | Не вдалося скасувати заплановане оновлення bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | Не вдалося змінити автоматичні оновлення bb. | index (text) | `src/bb-0.51-02.json` |
-| Couldn't check for updates | Не вдалося перевірити оновлення | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

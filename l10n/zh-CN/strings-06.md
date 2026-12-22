@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 | Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Some ticked models are in no catalogue seen here. They will be saved by name only. | 部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。 |  | `src/bb-0.51-04.json` |
@@ -1007,6 +1008,5 @@
 | Web Push Notify settings | Web Push Notify 设置 |  | `src/bb-0.51-05.json` |
 | web search | 网页搜索 |  | `core.json` |
 | Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
-| Weekly limit | 每周限额 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

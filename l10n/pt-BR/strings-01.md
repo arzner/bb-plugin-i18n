@@ -16,6 +16,7 @@
 | (offline) | *same as English* | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (indisponível) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (você) | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | Arquivos .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | Arquivos .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 anexo | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1 dia | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1016,6 +1017,5 @@
 | Could not start the download. | Não foi possível iniciar o download. | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | Não foi possível parar este turno. Tente de novo. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | Não foi possível cancelar a mudança. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't cancel the scheduled bb update. | Não foi possível cancelar a atualização agendada do bb. | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

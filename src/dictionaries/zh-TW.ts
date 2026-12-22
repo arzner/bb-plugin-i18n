@@ -24,6 +24,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "(offline)": "（離線）",
   "(unavailable)": "（無法使用）",
   "(you)": "（你）",
+  ".markdown, .md, .mdx files": ".markdown, .md, .mdx 檔案",
   ".pdf files": ".pdf 檔案",
   "1 attachment": "1 個附件",
   "1 day": "1 天",
@@ -5447,7 +5448,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} The {name} plugin is not loaded. Test failed: {message}", text: "{label} 未載入 {name} 外掛。測試失敗：{message}" },
   { en: "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", text: "伺服器已從 {name} 遷移到 {name2}。舊的伺服器資料仍在 {name} 上，並已鎖定，以免 bb 用它啟動伺服器。可以保留它作為備份，或在新伺服器正常運作後刪除它。要刪除它，{name} 必須在線上。" },
   { en: "Plugin for {name} code blocks", text: "{name} 程式碼區塊的外掛" },
-  { en: ".{name} files", text: ".{name} 檔案" },
   { en: "Plugin for .{name} files", text: ".{name} 檔案的外掛" },
 ];
 

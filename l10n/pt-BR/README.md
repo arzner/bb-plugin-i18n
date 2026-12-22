@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4836 |
+| translated | 4837 |
 | kept in English on purpose | 56 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 540 |
+| templates | 539 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
-| [2](strings-02.md) | Couldn't change automatic bb updates. | Install from npm, a Git repository, or a… |
-| [3](strings-03.md) | Install from source | Pick an environment |
-| [4](strings-04.md) | Pick exactly one schedule flag and one e… | Source checkout path |
-| [5](strings-05.md) | Source code | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't cancel the move. |
+| [2](strings-02.md) | Couldn't cancel the scheduled bb update. | Install from |
+| [3](strings-03.md) | Install from npm, a Git repository, or a… | Pick a time within the next year. |
+| [4](strings-04.md) | Pick an environment | Source checkout could not be determined |
+| [5](strings-05.md) | Source checkout path | ⚡ agent |
 
 ## Templates
 
@@ -629,7 +629,6 @@ examples of the numbers it is used for.
 | {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} O plugin `{name}` não está carregado. Falha no teste: {message} |
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | O servidor mudou de `{name}` para `{name2}`. Os dados antigos do servidor continuam em `{name}`, bloqueados para que o bb não inicie um servidor a partir deles. Guarde-os como backup ou exclua-os quando o novo servidor funcionar. Para excluí-los, `{name}` precisa estar online. |
 | Plugin for `{name}` code blocks | Plugin para blocos de código `{name}` |
-| .`{name}` files | Arquivos .`{name}` |
 | Plugin for .`{name}` files | Plugin para arquivos .`{name}` |
 
 ## Hints with the name their place shows

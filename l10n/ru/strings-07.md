@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
 | Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
 | Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
 | Uninstall Memory | Удалить «Память» |  | `src/wave2-04.json` |

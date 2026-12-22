@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4836 |
+| translated | 4837 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 545 |
+| templates | 544 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't check for updates |
-| [2](strings-02.md) | Couldn't check npm for a newer release. | Install link copied |
-| [3](strings-03.md) | Install Tailscale | Pin |
-| [4](strings-04.md) | Pin or unpin the focused thread. | Spawned agent |
-| [5](strings-05.md) | Spawning agent | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't change automatic bb updates. |
+| [2](strings-02.md) | Couldn't check for updates | Install from source |
+| [3](strings-03.md) | Install link copied | Pick them. |
+| [4](strings-04.md) | Pin | Source unavailable. Try again. |
+| [5](strings-05.md) | Spawned agent | ⚡ agent |
 
 ## Templates
 
@@ -634,7 +634,6 @@ examples of the numbers it is used for.
 | {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} El plugin `{name}` no está cargado. Falló la prueba: {message} |
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | El servidor se trasladó de `{name}` a `{name2}`. Los datos antiguos del servidor siguen en `{name}`, bloqueados para que bb no inicie un servidor desde ellos. Consérvalos como copia de seguridad o elimínalos cuando el nuevo servidor funcione. Para eliminarlos, `{name}` tiene que estar en línea. |
 | Plugin for `{name}` code blocks | Plugin para bloques de código `{name}` |
-| .`{name}` files | Archivos .`{name}` |
 | Plugin for .`{name}` files | Plugin para archivos .`{name}` |
 
 ## Hints with the name their place shows

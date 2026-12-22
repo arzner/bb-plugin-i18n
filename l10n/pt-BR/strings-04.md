@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick an environment | Escolha um ambiente | root-compose (label) | `src/bb-0.51-05.json` |
 | Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Escolha exatamente uma opção de agendamento e um modo de execução: agente (--prompt) ou script (--script ou --script-file). Sem --provider e --model, valem os padrões da conversa que chama, do projeto ou do usuário/provedor. | plugin automations (description) | `src/bb-0.52-02.json` |
 | Pick them. | Escolha-os. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pin | Fixar | index (label, title) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Source access denied. Check repository permissions. | Acesso à origem negado. Verifique as permissões do repositório. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | Cópia local do código-fonte | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | Não foi possível determinar a cópia local de origem | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | Caminho da cópia local de origem | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

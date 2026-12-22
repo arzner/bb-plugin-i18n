@@ -150,5 +150,9 @@
   {
     "en": "Settings are unavailable while the plugin is missing.",
     "zh-TW": "外掛遺失期間無法使用設定。"
+  },
+  {
+    "en": ".markdown, .md, .mdx files",
+    "zh-TW": ".markdown, .md, .mdx 檔案"
   }
 ]

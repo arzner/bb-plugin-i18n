@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't check for updates | Не вдалося перевірити оновлення | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | Не вдалося знайти новіший випуск у npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | Не вдалося перевірити цього агента | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | Не вдалося перевірити пул-реквест цього треду | plugin tasks (title) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Install date unavailable | Дата встановлення недоступна | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from | Встановити з | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install from npm, a Git repository, or a local path. | Встановлюй з npm, Git-репозиторію або локального шляху. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | Встановити з вихідного коду | ToolsView (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -150,5 +150,9 @@
   {
     "en": "Settings are unavailable while the plugin is missing.",
     "uk": "Налаштування недоступні, поки плагін відсутній."
+  },
+  {
+    "en": ".markdown, .md, .mdx files",
+    "uk": "Файли .markdown, .md, .mdx"
   }
 ]

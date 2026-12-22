@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 | Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
 | Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
 | Make prompt box larger | Увеличить поле ввода |  | `core.json` |
@@ -1014,6 +1015,5 @@
 | Plus | *kept in English on purpose* | settings-section (text) | `src/wave2-06.json` |
 | Point localhost links at this host. | Направляй localhost-ссылки на этот хост. |  | `src/wave2-02.json` |
 | Port | Порт | plugin connect (placeholder) | `src/bb-0.50-plugins.json` |
-| Port module to TS | Перевести модуль на TS |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

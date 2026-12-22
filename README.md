@@ -2911,7 +2911,8 @@ section.
   <machine>", "Checking <browser>…", "Import from <browser>", "Set up on
   <machine>", "Sending data to <machine>", "Starting the server on
   <machine>…", "View all <shelf>", "Value for <NAME>", "Currently
-  <version>", "<languages> code blocks", "<machine> suspended" and the
+  <version>", "<languages> code blocks", "<extensions> files",
+  "<machine> suspended" and the
   like (#375). A plain template
   would read a person's or an agent's sentence of the same shape where bb
   shows one unprotected ("Update the README to mention pnpm"); they wait
@@ -2921,7 +2922,10 @@ section.
   services' description with a service's own status message, a plugin's
   failed update or range offer with the server's reason ("Requires bb
   0.53. 1.2.0 remains installed."), a renderer's description that follows
-  the plugin's id with the plugin's own words. Several categories picked in the plugin catalog's filter are
+  the plugin's id with the plugin's own words. A test's output in the AI
+  services' description that itself holds ". Test failed: " is read as a
+  failed test, its words as written and bb's around them partly English.
+  Several categories picked in the plugin catalog's filter are
   joined with ", " and stay as written in its hint ("Category: Design,
   Productivity").
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)

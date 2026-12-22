@@ -37,6 +37,7 @@ const dictionary: Readonly<Record<string, string>> = {
   ". The old \"Show Git changes and Commit button\" setting is now": "。旧的“Show Git changes and Commit button”设置现在是",
   ". The old members keep working, and the plugin build warns with the replacement.": "。旧成员仍可使用，插件构建时会提示替代项。",
   ".markdown files": ".markdown 文件",
+  ".markdown, .md, .mdx files": ".markdown, .md, .mdx 文件",
   ".md files": ".md 文件",
   ".mdx files": ".mdx 文件",
   ".pdf files": ".pdf 文件",
@@ -6720,7 +6721,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{label} The {name} plugin is not loaded. Test failed: {message}", text: "{label} 未加载 {name} 插件。测试失败：{message}" },
   { en: "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", text: "服务器已从 {name} 迁移到 {name2}。旧的服务器数据仍在 {name} 上，并已锁定，以免 bb 用它启动服务器。可以保留它作为备份，或在新服务器正常工作后删除它。要删除它，{name} 必须在线。" },
   { en: "Plugin for {name} code blocks", text: "{name} 代码块的插件" },
-  { en: ".{name} files", text: ".{name} 文件" },
   { en: "Plugin for .{name} files", text: ".{name} 文件的插件" },
 ];
 

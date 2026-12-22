@@ -639,6 +639,5 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "ja": "{label} {name} プラグインが読み込まれていません。テストに失敗しました：{message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "ja": "サーバーは {name} から {name2} に移行しました。古いサーバーのデータは {name} に残っており、bb がそこからサーバーを起動しないようロックされています。バックアップとして残すか、新しいサーバーが動作したら削除してください。削除するには {name} がオンラインである必要があります。" },
   { "en": "Plugin for {name} code blocks", "ja": "{name} コードブロックのプラグイン" },
-  { "en": ".{name} files", "ja": ".{name} ファイル" },
   { "en": "Plugin for .{name} files", "ja": ".{name} ファイルのプラグイン" }
 ]

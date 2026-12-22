@@ -16,6 +16,7 @@
 | (offline) | (sin conexión) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (no disponible) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (tú) | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | Archivos .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | Archivos .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 adjunto | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1 día | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1016,6 +1017,5 @@
 | Couldn't cancel the move. | No se pudo cancelar el traslado. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | No se pudo cancelar la actualización programada de bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | No se pudieron cambiar las actualizaciones automáticas de bb. | index (text) | `src/bb-0.51-02.json` |
-| Couldn't check for updates | No se pudieron buscar actualizaciones | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

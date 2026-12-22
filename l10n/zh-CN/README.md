@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6161 |
+| translated | 6162 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 542 |
+| templates | 541 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse parent thread |
-| [2](strings-02.md) | Collapse Personal section | Failed to send queued message |
-| [3](strings-03.md) | Failed to send queued message. | Modal image ID |
-| [4](strings-04.md) | Modal Sandbox \[Experimental\] | Questions |
-| [5](strings-05.md) | Queue | Some plugins did not start |
-| [6](strings-06.md) | Some terminal output was unavailable aft… | Weekly limit |
-| [7](strings-07.md) | Weekly usage | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse machine status |
+| [2](strings-02.md) | Collapse parent thread | Failed to send message. |
+| [3](strings-03.md) | Failed to send queued message | Modal app name |
+| [4](strings-04.md) | Modal image ID | Question timeout |
+| [5](strings-05.md) | Questions | Some changes could not be saved. Your ed… |
+| [6](strings-06.md) | Some plugins did not start | Weekly |
+| [7](strings-07.md) | Weekly limit | 🧠 Extended |
 
 ## Templates
 
@@ -630,7 +630,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} 未加载 `{name}` 插件。测试失败：{message} |
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 服务器已从 `{name}` 迁移到 `{name2}`。旧的服务器数据仍在 `{name}` 上，并已锁定，以免 bb 用它启动服务器。可以保留它作为备份，或在新服务器正常工作后删除它。要删除它，`{name}` 必须在线。 |
 | Plugin for `{name}` code blocks | `{name}` 代码块的插件 |
-| .`{name}` files | .`{name}` 文件 |
 | Plugin for .`{name}` files | .`{name}` 文件的插件 |
 
 ## Hints with the name their place shows

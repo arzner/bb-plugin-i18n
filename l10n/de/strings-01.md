@@ -29,6 +29,7 @@
 | . The old "Show Git changes and Commit button" setting is now | . Die alte Einstellung „Show Git changes and Commit button“ ist jetzt |  | `src/bb-0.50-05.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Die alten Member funktionieren weiter, und der Plugin-Build warnt mit dem Ersatz. |  | `src/bb-0.50-05.json` |
 | .markdown files | .markdown-Dateien |  | `src/bb-0.50-05.json` |
+| .markdown, .md, .mdx files | Dateien .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .md files | .md-Dateien |  | `src/bb-0.50-05.json` |
 | .mdx files | .mdx-Dateien |  | `src/bb-0.50-05.json` |
 | .pdf files | .pdf-Dateien |  | `src/bb-0.50-05.json` |
@@ -1011,6 +1012,5 @@
 | Codex upstream base URL | Upstream-Basis-URL für Codex |  | `src/bb-0.50-27.json` |
 | Codex user code | Codex-Nutzercode | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
 | Codex, Claude Code and Pi updates available | Updates für Codex, Claude Code und Pi verfügbar |  | `src/bb-0.50-07.json` |
-| Codex: Loading models... | Codex: Modelle werden geladen… |  | `src/bb-0.50-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
