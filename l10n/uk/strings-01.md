@@ -81,7 +81,7 @@
 | Accept Edits | Приймати правки | plugin tasks, thread-and-compose (accept-edits, label) | `src/bb-0.51-01.json` |
 | Account id | ID облікового запису | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Account Pooler | *kept in English on purpose* | plugin account-pool (label) | `src/bb-0.51-11.json` |
-| Account Pooler \[Experimental\] | Account Pooler \[Експериментально\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
+| Account Pooler \[Experimental\] | Account Pooler \[Експеримент\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler, push-сповіщення та новий каталог плагінів | SettingsView (headline) | `src/bb-0.51-01.json` |
 | Account priority | Пріоритет облікового запису | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Account selection | Вибір облікового запису | plugin account-pool (label, triggerAriaLabel) | `src/bb-0.52-04.json` |

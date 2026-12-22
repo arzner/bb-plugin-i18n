@@ -442,7 +442,7 @@
 | Expanded image | Розгорнуте зображення | thread-detail (imageAlt) | `src/bb-0.51-02.json` |
 | Expanded image preview | Розгорнутий перегляд зображення | thread-detail (title) | `src/bb-0.51-02.json` |
 | Expanded Mermaid diagram preview with zoom and pan controls. | Розгорнутий перегляд діаграми Mermaid із масштабуванням і прокручуванням. | thread-detail (text) | `src/bb-0.51-02.json` |
-| Experimental | Експериментально | plugin-display-name (label) | `src/bb-0.51-02.json` |
+| Experimental | Експеримент | plugin-display-name (label) | `src/bb-0.51-02.json` |
 | experimental\_popups\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-07.json` |
 | Experiments | Експерименти | index (label) | `src/bb-0.51-02.json` |
 | Expired automation; edit to reschedule | Прострочена автоматизація; відредагуй, щоб запланувати знову | plugin automations (label) | `src/bb-0.52-04.json` |
