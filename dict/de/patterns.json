@@ -483,7 +483,7 @@
   { "en": "{label}, descending. Sort ascending", "de": "{label}, absteigend. Aufsteigend sortieren" },
   { "en": "Use {name}+Enter to open in split. Use Escape to return to commands.", "de": "{name}+Enter öffnet in geteilter Ansicht. Escape kehrt zu den Befehlen zurück." },
   { "en": "{label} (Esc)", "de": "{label} (Esc)" },
-  { "en": "{name} tab actions", "de": "Aktionen für Tab „{name}“" },
+  { "en": "{name} tab actions", "de": "Aktionen für Tab „{name}“", "place": "panel-tab" },
   { "en": "Thread details: {name}", "de": "Thread-Details: {name}" },
   { "en": "Thread: {name}", "de": "Thread: {name}" },
   { "en": "{n}+ results", "de": "{n}+ Ergebnisse" },
