@@ -475,7 +475,9 @@ export function translationMatcher({ entries, punctuation, templatePairs }) {
  *
  * With `attribute` ("placeholder") the same for that attribute of every
  * element, keyed by the element: the clipped-placeholder check measures
- * the English beside the translation (#336).
+ * the English beside the translation (#336). A node that turns from one
+ * translation of its English into another (a context entry that holds in
+ * one place and not in the next) keeps its English.
  */
 export function recordOriginals(isTranslation, attribute = null) {
   const originals = new WeakMap();
@@ -491,9 +493,14 @@ export function recordOriginals(isTranslation, attribute = null) {
       const before = squeeze(record.oldValue);
       const after = squeeze(value ?? "");
       if (value !== null && before === after) continue;
+      const known = originals.get(node);
       if (value !== null && before && isTranslation(before, after)) {
         originals.set(node, { original: record.oldValue, written: value });
-      } else if (originals.get(node)?.written !== value) {
+      } else if (value !== null && known && isTranslation(squeeze(known.original), after)) {
+        // Another translation of the same English: a context entry of
+        // another place ("Clave" next to Save, "Clave de API" elsewhere).
+        originals.set(node, { original: known.original, written: value });
+      } else if (known?.written !== value) {
         originals.delete(node);
       }
     }
@@ -510,27 +517,55 @@ export function recordOriginals(isTranslation, attribute = null) {
 export const PLACEHOLDER_FIELDS = "input[placeholder], textarea[placeholder]";
 
 /**
- * In the page: whether the placeholder an input or a textarea shows is cut.
- * Null when it fits. With `english`, bb's English placeholder, also null
- * when that is cut as well (bb's own layout): measured in `box`, the
- * field's `{ clientWidth, clientHeight }` with bb's English back on the
- * page (tools/livecheck.mjs `scan`: translated buttons beside a field take
- * its room), else in the field's own box. Otherwise what was measured of
- * the translation, rounded: for an input the width of its content box and
- * the width the placeholder needs on one line (`width`, `needed`, in px);
- * for a textarea the lines its content box holds and the lines the
- * placeholder wraps into (`rows`, `lines`).
- *
- * Measured with the placeholder's font (`::placeholder`, else the field's)
- * on a canvas, so nothing in the page changes: the plugin never sees it.
- * `measure(text, style)` stands in for the canvas (the unit tests: jsdom
- * has none). One pixel is rounding, as in `isClipped`. A textarea wraps the
- * placeholder at spaces and at its line breaks, and breaks a word wider
- * than the box where it no longer fits (`overflow-wrap: break-word`; so is
- * text without spaces, such as Chinese). Uses nothing outside its
- * arguments.
+ * In the page: the room of the placeholder an input or a textarea shows, as
+ * Chrome lays it out, in px: `width`, the placeholder's box (`::placeholder`;
+ * less than the content box where Chrome puts a number's spin buttons or a
+ * search's clear button), `height`, the field's content box, and
+ * `placeholderHeight`, the placeholder's box as it wraps (a textarea), or
+ * null. Where Chrome gives no size of `::placeholder` (not Chrome, the
+ * unit tests: jsdom), the content box from `offsetWidth`: an input's
+ * `clientWidth` leaves its padding out in Chrome, a textarea's does not.
+ * Uses nothing outside its arguments.
  */
-export function clippedPlaceholder(element, english = null, box = null, measure = null) {
+export function placeholderBox(element) {
+  const view = element.ownerDocument.defaultView;
+  const own = view.getComputedStyle(element);
+  const pseudo = view.getComputedStyle(element, "::placeholder");
+  const px = (value) => Number.parseFloat(value) || 0;
+  const sized = (value) => (/^[\d.]+px$/.test(value ?? "") ? px(value) : null);
+  const inner = (outer, sides) => outer - sides.reduce((sum, side) => sum + px(own[side]), 0);
+  return {
+    width:
+      sized(pseudo?.width) ??
+      inner(element.offsetWidth, ["borderLeftWidth", "borderRightWidth", "paddingLeft", "paddingRight"]),
+    height: inner(element.offsetHeight, ["borderTopWidth", "borderBottomWidth", "paddingTop", "paddingBottom"]),
+    placeholderHeight: element.localName === "textarea" ? sized(pseudo?.height) : null,
+  };
+}
+
+/**
+ * In the page: whether the placeholder an input or a textarea shows is cut
+ * in `box` (`placeholderBox` of the field). Null when it fits. With
+ * `english`, bb's English placeholder, also null when that is cut as well
+ * (bb's own layout): in `englishBox`, the box of the field in bb's English
+ * layout with the English placeholder (tools/livecheck.mjs `scan`:
+ * translated buttons beside a field take its room), else in `box`.
+ * Otherwise what was measured of the translation, rounded: for an input
+ * the width of the placeholder's box and the width the placeholder needs
+ * on its one line (`width`, `needed`, in px); for a textarea the lines its
+ * content box holds and the lines the placeholder takes (`rows`, `lines`).
+ *
+ * An input's text is measured with the placeholder's font (`::placeholder`,
+ * else the field's) on a canvas, so nothing in the page changes; one pixel
+ * is rounding, as in `isClipped`. A textarea's lines are Chrome's
+ * (`placeholderHeight`); without them the canvas wraps the text at spaces
+ * and line breaks and breaks a word wider than the box where it no longer
+ * fits (`overflow-wrap: break-word`; so is text without spaces, such as
+ * Chinese), wrapping as soon as a line is wider than the box. `measure(text,
+ * style)` stands in for the canvas (the unit tests: jsdom has none). Uses
+ * nothing outside its arguments.
+ */
+export function clippedPlaceholder(element, box, english = null, englishBox = null, measure = null) {
   const view = element.ownerDocument.defaultView;
   const own = view.getComputedStyle(element);
   const pseudo = view.getComputedStyle(element, "::placeholder");
@@ -551,20 +586,18 @@ export function clippedPlaceholder(element, english = null, box = null, measure 
   const shown = (text) =>
     transform === "uppercase" ? text.toUpperCase() : transform === "lowercase" ? text.toLowerCase() : text;
   const text = shown(element.getAttribute("placeholder") ?? "");
-  const { clientWidth, clientHeight } = element;
-  const roomOf = (field) => field.clientWidth - px(own.paddingLeft) - px(own.paddingRight);
-  const fitsIn = (room) => (value) => width(value, style) <= room + 1;
-  const room = roomOf({ clientWidth });
-  const fits = fitsIn(room);
-  const englishFits = fitsIn(roomOf(box ?? { clientWidth }));
+  const englishText = english === null ? null : shown(english);
   if (element.localName !== "textarea") {
-    if (fits(text) || (english !== null && !englishFits(shown(english)))) return null;
-    return { width: Math.round(room), needed: Math.ceil(width(text, style)) };
+    const fits = (value, room) => width(value, style) <= room + 1;
+    if (fits(text, box.width)) return null;
+    if (englishText !== null && !fits(englishText, (englishBox ?? box).width)) return null;
+    return { width: Math.round(box.width), needed: Math.ceil(width(text, style)) };
   }
   const lineHeight = px(own.lineHeight) || 1.2 * px(style.fontSize);
-  const rowsOf = (field) =>
-    Math.max(1, Math.floor((field.clientHeight - px(own.paddingTop) - px(own.paddingBottom) + 1) / lineHeight));
-  const linesIn = (fits) => (value) => {
+  // The lines `value` takes in `room` px, as the canvas wraps them.
+  const wrapped = (value, room) => {
+    // Chrome lays text out in 1/64 px.
+    const fits = (line) => width(line, style) <= room + 1 / 64;
     let lines = 0;
     for (const paragraph of value.split("\n")) {
       lines += 1;
@@ -590,13 +623,89 @@ export function clippedPlaceholder(element, english = null, box = null, measure 
         line = piece + word.slice(word.trimEnd().length);
       }
     }
-    return lines;
+    return lines * lineHeight;
   };
-  const rows = rowsOf({ clientHeight });
-  const lines = linesIn(fits)(text);
-  if (lines <= rows) return null;
-  if (english !== null && linesIn(englishFits)(shown(english)) > rowsOf(box ?? { clientHeight })) return null;
-  return { rows, lines };
+  const needed = box.placeholderHeight ?? wrapped(text, box.width);
+  if (needed <= box.height + 1) return null;
+  if (englishText !== null) {
+    const room = englishBox ?? box;
+    const englishNeeded = englishBox?.placeholderHeight ?? wrapped(englishText, room.width);
+    if (englishNeeded > room.height + 1) return null;
+  }
+  const rows = Math.max(1, Math.floor((box.height + 1) / lineHeight));
+  return { rows, lines: Math.max(rows + 1, Math.round(needed / lineHeight)) };
+}
+
+/**
+ * In the page: the box (`boxOf`, `placeholderBox`) of each of `fields` in
+ * bb's English layout, as a Map; a field without one is left out. A
+ * translated button beside a field takes the room its English placeholder
+ * had, so the clipped-placeholder check measures the English there (#336).
+ *
+ * Each field's block, the nearest ancestor whose width does not come from
+ * its content (a block-level box that is no flex or grid item, in the
+ * flow; at most six up, never the body), is copied with bb's English in
+ * every text the plugin translated (`textOriginal(node)`, else undefined)
+ * and in every placeholder of `fields` (a selector) it translated
+ * (`placeholderOriginal(field)`). The copy is laid out in the block's
+ * place while the block is hidden by its `style`, which the plugin does
+ * not observe, measured and taken away in one synchronous step. No node of
+ * the page changes: the plugin sees a copy come and go, never a write over
+ * one of its translations, which it would take for bb's and forget.
+ */
+export function englishLayoutBoxes(list, { textOriginal, placeholderOriginal, boxOf, fields }) {
+  const document = list[0]?.ownerDocument;
+  const boxes = new Map();
+  if (!document) return boxes;
+  const view = document.defaultView;
+  const blockOf = (field) => {
+    let block = field.parentElement;
+    for (let up = 0; up < 6 && block && block.parentElement && block.parentElement !== document.body; up += 1) {
+      const style = view.getComputedStyle(block);
+      const parent = view.getComputedStyle(block.parentElement).display;
+      const sized =
+        ["block", "flex", "grid", "flow-root", "list-item", "table"].includes(style.display) &&
+        !/flex|grid/.test(parent) &&
+        !["absolute", "fixed"].includes(style.position) &&
+        ["none", ""].includes(style.float);
+      if (sized) break;
+      block = block.parentElement;
+    }
+    return block && block !== document.body && block !== document.documentElement ? block : null;
+  };
+  const blocks = new Map();
+  for (const field of list) {
+    const block = blockOf(field);
+    if (block) blocks.set(block, [...(blocks.get(block) ?? []), field]);
+  }
+  for (const [block, measured] of blocks) {
+    const copy = block.cloneNode(true);
+    const twins = new Map();
+    const kinds = view.NodeFilter.SHOW_ELEMENT | view.NodeFilter.SHOW_TEXT;
+    const nodes = document.createTreeWalker(block, kinds);
+    const copies = document.createTreeWalker(copy, kinds);
+    for (let node = nodes.nextNode(), twin = copies.nextNode(); node && twin; node = nodes.nextNode(), twin = copies.nextNode()) {
+      if (node.nodeType === 3) {
+        const original = textOriginal(node);
+        if (original !== undefined) twin.data = original;
+      } else if (node.matches(fields)) {
+        const original = placeholderOriginal(node);
+        if (original !== undefined) twin.setAttribute("placeholder", original);
+        if (measured.includes(node)) twins.set(node, twin);
+      }
+    }
+    const style = block.getAttribute("style");
+    try {
+      block.style.setProperty("display", "none", "important");
+      block.after(copy);
+      for (const [field, twin] of twins) boxes.set(field, boxOf(twin));
+    } finally {
+      copy.remove();
+      if (style === null) block.removeAttribute("style");
+      else block.setAttribute("style", style);
+    }
+  }
+  return boxes;
 }
 
 /**
@@ -629,7 +738,8 @@ export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight
 /**
  * The init script of every checked page: `window.__i18nTranslated`,
  * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nTranslation`,
- * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals` and
+ * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals`,
+ * `window.__i18nPlaceholderBox`, `window.__i18nEnglishBoxes` and
  * `window.__i18nClippedPlaceholder` from the functions above.
  */
 export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [] }) {
@@ -640,6 +750,8 @@ export function pageScript({ list, punctuation, sources, entries = [], templateP
     `window.__i18nTranslation = (${translationMatcher})(${JSON.stringify({ entries, punctuation, templatePairs })});`,
     `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`,
     `window.__i18nPlaceholderOriginals = (${recordOriginals})(window.__i18nTranslation, "placeholder");`,
+    `window.__i18nPlaceholderBox = (${placeholderBox});`,
+    `window.__i18nEnglishBoxes = (${englishLayoutBoxes});`,
     `window.__i18nClippedPlaceholder = (${clippedPlaceholder});`,
   ].join("\n");
 }

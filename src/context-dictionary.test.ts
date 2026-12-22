@@ -212,20 +212,23 @@ describe.each(REGISTRY)("context entries of %s", (locale) => {
 });
 
 describe("bb harness's API key form (#336)", () => {
-  // bb 0.52 bb-harness `Cr`: the key field, Save and Cancel in one row that
-  // does not wrap, and the note under it. Beside it, "API key" where the
-  // general entry stays: a field without Save, and the Account Pooler's
-  // account kind.
-  const markup =
-    `<div data-bb-plugin="bb--harness" data-bb-plugin-root=""><form class="space-y-2 pt-2">` +
+  // bb 0.52 bb-harness `Cr` in one of its lists (`cr`, a role="list" with
+  // its section's title as aria-label): the key field, Save and Cancel in
+  // one row that does not wrap, and the note under it. Beside it, "API key"
+  // where the general entry stays: a field outside bb harness's lists, and
+  // the Account Pooler's account kind beside an account a person named
+  // "Save".
+  const form = (section: string) =>
+    `<div role="list" aria-label="${section}" data-bb-plugin="bb--harness"><form class="space-y-2 pt-2">` +
     `<div class="flex max-w-md items-center gap-2"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="API key" aria-label="Anthropic API key" value="">` +
     `<button type="submit" disabled="">Save</button><button type="button">Cancel</button></div>` +
-    `<p class="text-xs text-muted-foreground">The key is kept sealed on this bb server and is not shown again.</p></form></div>` +
-    `<div><input id="other" placeholder="API key"><button type="button">Remove</button></div>` +
-    `<dl data-bb-plugin="account-pool"><dt>Kind</dt><dd id="kind">API key</dd></dl>`;
+    `<p class="text-xs text-muted-foreground">The key is kept sealed on this bb server and is not shown again.</p></form></div>`;
+  const others =
+    `<div><input id="other" placeholder="API key"><button type="button">Save</button></div>` +
+    `<div data-bb-plugin="account-pool"><span class="truncate">Save</span><span id="kind">API key</span></div>`;
 
-  const translated = (locale: DictionaryLocale) => {
-    document.body.innerHTML = `<main>${markup}</main>`;
+  const translated = (locale: DictionaryLocale, section: string) => {
+    document.body.innerHTML = `<main>${form(section)}${others}</main>`;
     translator = new Translator({
       dictionary: dictionaryFor(locale),
       templates: patternsFor(locale),
@@ -245,27 +248,28 @@ describe("bb harness's API key form (#336)", () => {
     translator = null;
     return seen;
   };
+  const SHORT: Partial<Record<DictionaryLocale, string>> = { ru: "Ключ", uk: "Ключ", es: "Clave", "pt-BR": "Chave" };
 
-  it("gives the form's placeholder the short word where it fits a 390 px phone (es, pt-BR)", () => {
-    for (const [locale, short] of [
-      ["es", "Clave"],
-      ["pt-BR", "Chave"],
-    ] as const) {
+  it("gives the form's placeholder a word that fits a 390 px phone, in both of bb harness's lists", () => {
+    for (const [locale, short] of Object.entries(SHORT) as [DictionaryLocale, string][]) {
       const general = translateValue(dictionaryFor(locale), "API key", patternsFor(locale));
       expect(general, locale).not.toBe(short);
-      expect(translated(locale), locale).toEqual({
-        key: short,
-        other: general,
-        kind: general,
-        save: translateValue(dictionaryFor(locale), "Save", patternsFor(locale)),
-      });
+      for (const section of ["Model providers", "Signed in"]) {
+        expect(translated(locale, section), `${locale} ${section}`).toEqual({
+          key: short,
+          other: general,
+          kind: general,
+          save: translateValue(dictionaryFor(locale), "Save", patternsFor(locale)),
+        });
+      }
     }
   });
 
-  it("keeps the general entry in the other languages: nothing shorter fits there", () => {
-    for (const locale of REGISTRY.filter((code) => code !== "es" && code !== "pt-BR")) {
+  it("keeps the general entry in the other languages and in other lists", () => {
+    for (const locale of REGISTRY) {
       const general = translateValue(dictionaryFor(locale), "API key", patternsFor(locale)) ?? "API key";
-      expect(translated(locale).key, locale).toBe(general);
+      if (!(locale in SHORT)) expect(translated(locale, "Model providers").key, locale).toBe(general);
+      expect(translated(locale, "Accounts").key, locale).toBe(general);
     }
   });
 });

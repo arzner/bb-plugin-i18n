@@ -708,8 +708,10 @@ drawer and a thread's long-press menu). Both follow the same rules:
   page header of the phone layout is not checked for clipping: bb cuts its
   breadcrumb with an ellipsis by design.
 - **Clipped placeholders**: the same for the translated placeholder of an
-  empty input or textarea, measured with its font against the field's
-  content box (an input's width, a textarea's lines), and listed apart in
+  empty input or textarea, measured with its font against the room Chrome
+  gives it (an input's width, a textarea's lines), counted only where the
+  English placeholder fits a copy of the field's block in bb's English
+  (translated buttons beside a field take its room), and listed apart in
   report.md and `clippedPlaceholders` of report.json. CI does not fail on
   them yet (#336), but fix them like clipped labels; where no shorter
   wording fits, say so in the pull request.

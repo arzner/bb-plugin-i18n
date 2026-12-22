@@ -152,7 +152,13 @@
   {
     "en": "API key",
     "pt-BR": "Chave",
-    "siblingText": "Save",
-    "note": "bb harness: the placeholder of a model provider's API key form, one row with Save and Cancel that does not wrap; the general entry does not fit the field on a 390 px phone (#336). Elsewhere \"API key\" (Account Pooler's account kind, the plugin API docs) keeps the general entry"
+    "ancestorAriaLabel": "Model providers",
+    "note": "bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list \"Model providers\"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere \"API key\" (the Account Pooler's account kind, the plugin API docs) keeps the general entry"
+  },
+  {
+    "en": "API key",
+    "pt-BR": "Chave",
+    "ancestorAriaLabel": "Signed in",
+    "note": "bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list \"Signed in\"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere \"API key\" (the Account Pooler's account kind, the plugin API docs) keeps the general entry"
   }
 ]
