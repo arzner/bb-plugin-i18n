@@ -822,7 +822,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Confirm this code on": "Підтверди цей код на",
   "Conflict": "Конфлікт",
   "Conflicts": "Конфлікти",
-  "Connect MCP servers to bb once and use them from every agent": "Під’єднувати MCP-сервери до bb один раз і використовувати їх з будь-якого агента",
+  "Connect MCP servers to bb once and use them from every agent": "Один раз під’єднати MCP-сервери до bb і використовувати їх з будь-якого агента",
   "Connect MCP servers to bb once and use them from every agent.": "Під’єднай MCP-сервери до bb один раз і використовуй їх з будь-якого агента.",
   "Connect Tailscale": "Під’єднати Tailscale",
   "Connect a coding agent": "Під’єднай агента для коду",

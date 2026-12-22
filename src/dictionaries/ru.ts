@@ -1045,7 +1045,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Confirm this code on": "Подтверди этот код на",
   "Conflict": "Конфликт",
   "Conflicts": "Конфликты",
-  "Connect MCP servers to bb once and use them from every agent": "Подключать MCP-серверы к bb один раз и использовать их из любого агента",
+  "Connect MCP servers to bb once and use them from every agent": "Один раз подключить MCP-серверы к bb и использовать их из любого агента",
   "Connect MCP servers to bb once and use them from every agent.": "Подключи MCP-серверы к bb один раз и используй их из любого агента.",
   "Connect Tailscale": "Подключить Tailscale",
   "Connect a coding agent": "Подключи агента для кода",

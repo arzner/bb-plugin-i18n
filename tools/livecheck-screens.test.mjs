@@ -68,6 +68,11 @@ describe("screenRoutes", () => {
       expect(ROUTE_STEPS[route].screen, route).toBe(PLUGIN_DETAILS);
       expect(ROUTE_STEPS[route].shows, route).toContain("Capabilities");
     }
+    // Agent Annotations' mention provider: its row's label, beside "Mentions with @".
+    expect(ROUTE_STEPS["/plugins/agent-annotations"].shows).toEqual(["Capabilities", "Skill this plugin adds to your agents", "Browser annotations"]);
+    expect(ROUTE_STEPS["/plugins/workflows"].shows).toContain("Run and inspect durable BB workflows");
+    expect(ROUTE_STEPS["/plugins/workflows"].expand).toBe(FULL_DESCRIPTION);
+    expect(ROUTE_STEPS["/plugins/bb--mcp-gateway"].expand).toBe(FULL_DESCRIPTION);
     expect(EXPERIMENTS.plugins).toEqual(expect.arrayContaining(["workflows", "agent-annotations"]));
     expect(EXPERIMENTS.experiments).toContain("mcpGateway");
   });
