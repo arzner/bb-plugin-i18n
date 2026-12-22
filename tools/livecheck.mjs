@@ -909,11 +909,13 @@ async function settle(page) {
  * The placeholders the plugin translated are measured too, where a field
  * shows one (`placeholders`, #336), by the same rule: a cut one counts when
  * bb's English placeholder fits the field in bb's English layout (the
- * buttons beside a field take its room): a copy of the field's block with
- * bb's English, laid out in its place for one synchronous step while the
- * block is hidden, so no node of the page changes (`placeholderBox` and
- * `clippedPlaceholder` of tools/livecheck-screens.mjs). They are reported
- * apart from the clipped labels, and the CI gate does not count them yet.
+ * buttons beside a field take its room): on its twin in a copy of the
+ * page's part around it with bb's English, laid out beside it for one
+ * synchronous step, so nothing of the page changes, or, where the copy has
+ * no twin of the field, in the field itself (`placeholderBox`,
+ * `clippedPlaceholder` and `inEnglishLayout` of
+ * tools/livecheck-screens.mjs). They are reported apart from the clipped
+ * labels, and the CI gate does not count them yet.
  */
 function scan(page, unclipped = null, scope = null) {
   return page.evaluate(([protectedSelector, userContentSelector, translateNo, translateYes, unclipped, scope, fields, hintProtected]) => {
@@ -1041,17 +1043,25 @@ function scan(page, unclipped = null, scope = null) {
         if (measured) cut.push({ field, english, box, measured });
       }
     }
-    // A cut one is measured again in bb's English layout, on a copy of its
-    // block: no text of the page changes (`englishLayoutBoxes`). One the
-    // copy cannot stand in for keeps its own box.
-    const englishBoxes = cut.length
-      ? window.__i18nEnglishBoxes(
+    // A cut one counts where bb's English placeholder fits its twin in a
+    // copy of the page in bb's English layout (`inEnglishLayout`: nothing
+    // of the page changes), else, without a twin, where it fits the field.
+    const fitsInEnglish = cut.length
+      ? window.__i18nInEnglish(
           cut.map(({ field }) => field),
-          { textOriginal: originalOf, placeholderOriginal: recorded, boxOf: window.__i18nPlaceholderBox, fields },
+          {
+            textOriginal: originalOf,
+            placeholderOriginal: recorded,
+            measure: (twin) => window.__i18nClippedPlaceholder(twin, window.__i18nPlaceholderBox(twin)) === null,
+            fields,
+          },
         )
       : new Map();
     for (const { field, english, box, measured } of cut) {
-      if (window.__i18nClippedPlaceholder(field, box, english, englishBoxes.get(field) ?? null)) {
+      const fits = fitsInEnglish.has(field)
+        ? fitsInEnglish.get(field)
+        : window.__i18nClippedPlaceholder(field, box, english) !== null;
+      if (fits) {
         placeholders.push({ text: squeeze(field.getAttribute("placeholder")), english: squeeze(english), ...measured });
       }
     }

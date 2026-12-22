@@ -141,8 +141,9 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * `compact: { width, locales }`, which tools/livecheck-gate.mjs reports as
  * `<code>@<width>`. Every layout lists its clipped labels (`clipped`) and,
  * apart from them, its clipped placeholders (`clippedPlaceholders`, #336:
- * `{ text, english, screen }` with `width` and `needed` of an input, or
- * `rows` and `lines` of a textarea), which the gate does not fail on yet.
+ * `{ text, english, screen }` with `width` and `needed` of an input or of
+ * a textarea's line that does not wrap, or `rows` and `lines` of a
+ * textarea), which the gate does not fail on yet.
  *
  * `dialogs` (`{ width, planned, threads, problems }`, given when the local
  * run with agent threads opened bb's dialogs and menus, see

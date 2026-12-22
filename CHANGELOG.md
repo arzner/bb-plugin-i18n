@@ -11,15 +11,19 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   `::placeholder` box: an input's width, a textarea's lines, or the widest
   line of one that does not wrap), measured with the placeholder's font on
   a canvas, and bb's English placeholder fits the field in bb's English
-  layout: translated buttons beside a field take its room, so the block
-  that holds every translation the field's width depends on is copied with
-  bb's English in it for one synchronous layout, in place of the block
-  (no text or translated attribute of the page changes, so the plugin
-  forgets none of its translations; the copy keeps radio groups, values
-  and selections of the page as they are). They are reported apart from
-  the clipped labels: report.json has `clippedPlaceholders` per layout,
-  report.md a column and a list of their own, and the CI gate notes the
-  rows with some without failing.
+  layout: translated buttons beside a field take its room, so the field's
+  root (its ancestor right in the body or in an open dialog's or popover's
+  box) is copied with bb's English in it, laid out beside the root at its
+  width for one synchronous step, and the English is measured on the
+  field's twin there, with the twin's own font. Nothing of the page
+  changes: the plugin forgets none of its translations, no scroll position
+  moves, radio groups, values and selections stay; in the copy nothing
+  loads and no custom element runs (images, frames, media and custom
+  elements are empty boxes of their size). Where the copy has no twin of a
+  field (in a custom element), the English is measured in the field itself.
+  They are reported apart from the clipped labels: report.json has
+  `clippedPlaceholders` per layout, report.md a column and a list of their
+  own, and the CI gate notes the rows with some without failing.
   `node tools/livecheck-gate.mjs --fail-on-placeholders` makes them fail
   like clipped labels; CI does not pass it yet.
 - bb harness's API key form (Settings → Plugins → bb harness, "Use an API

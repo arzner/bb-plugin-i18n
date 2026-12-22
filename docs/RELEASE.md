@@ -718,8 +718,9 @@ drawer and a thread's long-press menu). Both follow the same rules:
 - **Clipped placeholders**: the same for the translated placeholder of an
   empty input or textarea, measured with its font against the room Chrome
   gives it (an input's width, a textarea's lines), counted only where the
-  English placeholder fits a copy of the field's block in bb's English
-  (translated buttons beside a field take its room), and listed apart in
+  English placeholder fits the field's twin in a copy of the page's part
+  around it in bb's English (translated buttons beside a field take its
+  room; where the copy has no twin, the field itself), and listed apart in
   report.md and `clippedPlaceholders` of report.json. CI does not fail on
   them yet (#336), but fix them like clipped labels; where no shorter
   wording fits, say so in the pull request.
