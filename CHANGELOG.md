@@ -48,6 +48,16 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the labels stays comparable. A thread's title, a name a person gave, is
   not counted; on the screen of a thread the check knows, a title that is
   not the thread's own is a problem (#106).
+- The live check opens the sidebar's usage panel (#206, bb 0.52's
+  `provider-usage` in the main sidebar's footer): on the home screen at
+  desktop widths (`home-usage`) and in the phone's drawer
+  (`drawer-usage`), each scored inside the panel only and closed again.
+  The throwaway bb signs in to no provider and stores no key: without
+  provider logins (CI) the panel shows its own labels and Account
+  Pooler's empty state, with the agent threads' logins also their
+  accounts' windows. An account's name and plan are not scored, as
+  before, and the screenshots now mask the names of a provider's
+  accounts. Two new screens: the coverage of a language moves with them.
 
 ## 0.12.115 (bb 0.52.0)
 

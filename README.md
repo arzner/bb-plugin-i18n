@@ -2690,7 +2690,14 @@ English layout; where the copy has no twin of the field, the field
 itself), and listed apart as clipped placeholders (#336). It looks at desktop widths and at
 the compact phone layout of the bb mobile apps (390×844, with the drawer and a
 thread's long-press menu open); the phone numbers are reported apart as
-`<language>@390`. The window title of each route's screen is read too
+`<language>@390`. It opens the sidebar's usage panel (#206, bb 0.52's
+`provider-usage` in the sidebar's footer) on the home screen at desktop
+widths (`home-usage`) and in the phone's drawer (`drawer-usage`), each
+scored inside the panel only: the throwaway bb signs in to no provider and
+stores no key, so without provider logins (CI) it shows its own labels and
+Account Pooler's empty state, and with the agent threads' logins also
+their accounts' windows (an account's name and plan are not scored, and
+the screenshots mask the names). The window title of each route's screen is read too
 (#110): counted apart from the labels as translated (the plugin's
 translation of bb's title, by the language's title entries at that address)
 or left English (with "no entry" where none covers it there), and a thread's

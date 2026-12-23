@@ -805,7 +805,9 @@ throwaway bb's directory stayed, if it did.
 Read `report.md`, then look at `report.json` and the screenshots. Each
 language has two rows: the desktop layout (`ru`) and the compact phone layout
 of the bb mobile apps (`ru@390`, screenshots `<screen>@390.png`, including the
-drawer and a thread's long-press menu). Both follow the same rules:
+drawer, its usage panel and a thread's long-press menu; the desktop rows
+have the usage panel on the home screen, `home-usage`, #206). Both follow
+the same rules:
 
 - **Clipped labels**: shorten the translation and run the check again. A
   label counts as clipped only where its English text would have fitted. The

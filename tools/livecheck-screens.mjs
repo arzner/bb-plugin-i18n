@@ -159,6 +159,31 @@ export const ROUTE_STEPS = Object.freeze({
 });
 
 /**
+ * The usage panel of the sidebar (#206): bb 0.52's `provider-usage`
+ * registers it as a disclosure of the main sidebar's footer
+ * (`experimental_sidebarFooter`, "Provider usage" with a chart icon), closed
+ * on every screen. The check opens it with its trigger in the sidebar
+ * (`within`): on the home screen at desktop widths (`home-usage`), and in
+ * the phone's drawer (`drawer-usage`); each is scored inside the panel
+ * only, then closed again. The throwaway bb signs in to no provider and
+ * stores no key for it: without logins (CI, `--no-threads`) the panel shows
+ * its own labels and the Account Pooler's empty state; with the agent
+ * threads' provider logins, also their accounts' windows, whose names and
+ * plan badges are no labels of bb's (`ACCOUNT_NAME_SELECTOR` and the plan
+ * badge are not scored, and the screenshots mask the names).
+ */
+export const USAGE_PANEL = Object.freeze({
+  trigger: 'button[id^="plugin-sidebar-footer-trigger-bb--provider-usage-"]',
+  panel: 'section[id^="plugin-sidebar-footer-disclosure-bb--provider-usage-"]',
+  /** The main sidebar at desktop widths, and the one in the phone's drawer. */
+  desktop: '[data-sidebar="sidebar"]',
+  phone: '[role="dialog"] [data-sidebar="sidebar"]',
+  /** Its screens: on the home screen, and in the phone's drawer. */
+  home: "home-usage",
+  drawer: "drawer-usage",
+});
+
+/**
  * An open single-select menu: a Radix menu at desktop widths, and in the
  * phone layout the drawer bb opens instead (`data-persistent-drawer-content`;
  * the sidebar drawer bb keeps mounted is no such drawer). Both hold the

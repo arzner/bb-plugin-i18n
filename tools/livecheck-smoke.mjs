@@ -85,8 +85,8 @@ export const REDIRECTS = {
 };
 /** The window sizes the check opens every screen in (tools/livecheck.mjs). */
 export const WIDTHS = LAYOUTS.map(({ viewport }) => viewport.width);
-/** Phone-only screens after the routes: the drawer and a thread's long-press menu. */
-export const PHONE_SCREENS = ["drawer", "thread-menu"];
+/** Phone-only screens after the routes: the drawer, its usage panel (#206) and a thread's long-press menu. */
+export const PHONE_SCREENS = ["drawer", "drawer-usage", "thread-menu"];
 /** Pages of the stand-in server: what each one does. */
 export const NO_PAGE_ROUTES = {
   "/blank": "no translated label",

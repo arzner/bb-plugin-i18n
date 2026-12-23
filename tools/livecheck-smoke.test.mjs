@@ -197,7 +197,7 @@ describe("screen scenario", () => {
       "bbApp 0.51.0, expected 0.52.0",
       "report.md does not start with its heading",
       "no screenshot of the screen",
-      "no phone screenshot of settings_appearance, drawer, thread-menu",
+      "no phone screenshot of settings_appearance, drawer, drawer-usage, thread-menu",
     ]);
   });
 
@@ -215,10 +215,10 @@ describe("screen scenario", () => {
       "screens are not just settings_appearance",
       "no translated label counted",
       'the window title is not counted as translated: {"checked":0,"translated":0,"english":[]}',
-      "phone screens are not settings_appearance, drawer, thread-menu",
+      "phone screens are not settings_appearance, drawer, drawer-usage, thread-menu",
       "no translated label counted on the phone",
       'the window title is not counted as translated on the phone: {"checked":0,"translated":0,"english":[]}',
-      "no phone screenshot of settings_appearance, drawer, thread-menu",
+      "no phone screenshot of settings_appearance, drawer, drawer-usage, thread-menu",
     ]);
   });
 
@@ -281,7 +281,7 @@ describe("screen scenario", () => {
     run.files = run.files.filter((file) => !file.includes("@"));
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
       "no translated label counted on the phone",
-      "no phone screenshot of settings_appearance, drawer, thread-menu",
+      "no phone screenshot of settings_appearance, drawer, drawer-usage, thread-menu",
     ]);
   });
 
@@ -291,7 +291,7 @@ describe("screen scenario", () => {
       if (entry.screen !== `${slug(SCREEN)}@${PHONE_WIDTH}`) entry.translated = 0;
     }
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
-      "no translated label counted on the phone: drawer@390, thread-menu@390",
+      "no translated label counted on the phone: drawer@390, drawer-usage@390, thread-menu@390",
     ]);
   });
 
@@ -300,7 +300,7 @@ describe("screen scenario", () => {
     delete run.report.compact;
     run.markdown = renderMarkdown(run.report);
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
-      "phone screens are not settings_appearance, drawer, thread-menu",
+      "phone screens are not settings_appearance, drawer, drawer-usage, thread-menu",
       "no translated label counted on the phone",
       "the window title is not counted as translated on the phone: undefined",
       "report.md has no row for de@390",

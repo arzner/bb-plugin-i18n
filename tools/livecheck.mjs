@@ -29,6 +29,11 @@
  * a thread's title is not counted, and on the screen of a thread the check
  * knows it must be the thread's own title (#106).
  *
+ * The sidebar's usage panel (#206) is opened on the home screen at desktop
+ * widths (`home-usage`) and in the phone's drawer (`drawer-usage`), each
+ * scored inside the panel only (USAGE_PANEL of tools/livecheck-screens.mjs).
+ * The screenshots mask the names of a provider's accounts.
+ *
  * Before the screens the throwaway bb gets what the settings of two
  * experiments need (EXPERIMENTS in tools/livecheck-screens.mjs, #328): the
  * bb harness experiment, the Account Pooler plugin and a token of the
@@ -210,6 +215,7 @@ import {
   overlaysFor,
   PHONE_WIDTH,
   PLACEHOLDER_FIELDS,
+  USAGE_PANEL,
   pageScript,
   routeSteps,
   scanPage,
@@ -257,6 +263,7 @@ const GUARDED = guardedPorts(process.env.LIVECHECK_BLOCK_PORTS);
 guardNet(GUARDED);
 
 const {
+  ACCOUNT_NAME_SELECTOR,
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_BESIDES_QUEUED_ROW,
   PROTECTED_SELECTOR,
@@ -1189,7 +1196,8 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      * behind it; a scope without a label is not scored either.
      */
     const record = async (name, justOpened = false, agent = [], scope = null) => {
-      if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
+      // The names of a provider's accounts (an e-mail) stay out of the screenshots.
+      if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`), mask: [page.locator(ACCOUNT_NAME_SELECTOR)] });
       const overlay = await page.evaluate(coveringOverlay, overlaysFor(justOpened, scope));
       if (overlay) {
         problem(`${code} ${name}@${width}: ${overlay} covers the screen`);
@@ -1273,6 +1281,9 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
             }
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
+      // The sidebar's usage panel, on the home screen (#206); the phone's
+      // is in its drawer (`checkPhoneMenus`).
+      if (route === "/" && !phone) await checkUsagePanel(page, USAGE_PANEL.desktop, USAGE_PANEL.home, { code, width, record });
       // A select's reopen that failed leaves a fresh, empty page (a dropped
       // connection, `open`, #85) or one without the app (no translated
       // label): the route's steps after it are not checked, each a problem
@@ -1372,6 +1383,38 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
   return result;
 }
 
+/**
+ * The sidebar's usage panel (#206, USAGE_PANEL): opened with its trigger in
+ * the sidebar `within`, scored as the screen `name` inside the panel only
+ * (`record`; in the layout that only measures clipped labels, measured),
+ * then closed again. What fails is a problem of that screen.
+ */
+async function checkUsagePanel(page, within, name, { code, width, record }) {
+  const trigger = page.locator(`${within} ${USAGE_PANEL.trigger}`).filter({ visible: true }).first();
+  const panel = page.locator(`${within} ${USAGE_PANEL.panel}`).first();
+  try {
+    await trigger.scrollIntoViewIfNeeded({ timeout: 10000 });
+    if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click({ timeout: 5000 });
+    await panel.waitFor({ state: "visible", timeout: 5000 });
+    // It grows open, then bb loads the usage into it and the plugin
+    // translates what came.
+    await page.waitForTimeout(1500);
+    await settle(page);
+    await record(name, false, [], `${within} ${USAGE_PANEL.panel}`);
+  } catch (error) {
+    problem(`${code} ${name}@${width}: ${stepFailure(error)}`);
+  } finally {
+    try {
+      if ((await trigger.getAttribute("aria-expanded", { timeout: 2000 })) === "true") {
+        await trigger.click({ timeout: 5000 });
+        await panel.waitFor({ state: "hidden", timeout: 5000 });
+      }
+    } catch (error) {
+      problem(`${code} ${name}@${width}: the usage panel did not close: ${stepFailure(error)}`);
+    }
+  }
+}
+
 /** Presses and holds like a finger: bb opens the thread menu on a long press. */
 async function longPress(page, locator) {
   const box = await locator.boundingBox();
@@ -1406,6 +1449,8 @@ async function checkPhoneMenus(page, code, menuThread, record) {
     problem(`${code} drawer@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
     return;
   }
+  // The usage panel in the drawer's footer (#206), closed again before the row's menu.
+  await checkUsagePanel(page, USAGE_PANEL.phone, USAGE_PANEL.drawer, { code, width, record });
   try {
     const titles = sidebar.locator(".bb-thread-title");
     const row = menuThread
