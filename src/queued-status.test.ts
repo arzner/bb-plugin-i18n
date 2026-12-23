@@ -4,12 +4,14 @@
  * 0.52.0's markup (QueuedMessagesList `Ut`, `Pt`, `At`, `Ht`): the row is
  * protected for the message it holds, but its wait, a retry's cell and the
  * label while bb sends the message are bb's words, read as the queue's
- * header reads them. A failed turn's reason, a retry's status (it starts
- * with the failed turn's reason, #390), the countdown, the message and the
- * sender's line stay as written.
+ * header reads them. bb's words of a retry's status and the countdown are
+ * read by their place (#390), the sender's "From" and "Agent" too (#389,
+ * queued-rows.test.ts). A failed turn's reason, a retry's reason and the
+ * message stay as written.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
+import { CONTEXT } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { QUEUED_ROW, queuedArea, queuedStatus } from "./queued-status.js";
 import { PROTECTED_BESIDES_QUEUED_ROW, PROTECTED_SELECTOR, translateValue } from "./translate.js";
@@ -119,8 +121,18 @@ const header = (status: string) => `<header class="shrink-0"><div class="flex it
 describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)", (locale) => {
   const dictionary = dictionaryFor(locale);
   const templates = patternsFor(locale);
+  const hints = nameHintsFor(locale)!;
   const translate = (english: string) => translateValue(dictionary, english, templates);
   const byId = (id: string) => document.getElementById(id)!;
+  /** bb's words of a wait by the place's entries (#390): "in 5m", "attempt 2", "retrying at 5:30 PM". */
+  const waitWords = (english: string, ...names: string[]) => {
+    const output = hints.translate("queued-wait", english, names);
+    expect(output, english).not.toBeNull();
+    return output!;
+  };
+  /** The sender's "From" in the row (#389): its context entry. */
+  const from = CONTEXT[locale].find((entry) => entry.en === "From" && entry.value === "queued-sender")?.text;
+  const agent = translate("Agent") ?? "Agent";
 
   function start(markup: string) {
     document.body.innerHTML = markup;
@@ -145,11 +157,13 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
     );
     expect(byId("in-header").textContent).toBe(expected);
     expect(byId("in-row").textContent).toBe(expected);
-    // The countdown, the message and the sender's line stay as bb wrote them (#389, #390).
-    expect(byId("in-row-countdown").textContent).toBe("· in 5m");
+    // The countdown by its place (#390), the sender's line in the words of
+    // its hint (#389); the message as bb wrote it.
+    expect(byId("in-row-countdown").textContent).toBe(`· ${waitWords("in 5m", "5")}`);
     expect(byId("cell").textContent).toBe("Fix the login");
-    expect(byId("from").textContent).toBe("From");
-    expect(byId("agent").textContent).toBe("Agent");
+    expect(from).toBeDefined();
+    expect(byId("from").textContent).toBe(from);
+    expect(byId("agent").textContent).toBe(agent);
   });
 
   it("keeps a machine's and a plugin's name and reads the plugin's reason as a {message}", () => {
@@ -206,14 +220,21 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
     },
   );
 
+  it("reads bb's words of a retry's status in the row and keeps the failed turn's reason (#390)", () => {
+    const status = "Waiting for your reply · retrying at 5:30 PM · attempt 2";
+    start(
+      `<ul>${queuedRow(0, retryCell("retry", "Retry failed turn from 5:00 PM"), wait("retry-wait", status, { icon: "RotateCcw" }))}</ul>`,
+    );
+    expect(byId("retry-wait").textContent).toBe(
+      ["Waiting for your reply", waitWords("retrying at 5:30 PM", "5:30 PM"), waitWords("attempt 2", "2")].join(" · "),
+    );
+  });
+
   it.each([
-    "Waiting for your reply · retrying at 5:30 PM · attempt 2",
-    "held by Tasks · Waiting for a reviewer · resuming at 5:30 PM · attempt 1",
-    "attempt 1",
     // Not what bb writes, but what a template would read: the reason stays the provider's.
     "Waiting for your reply",
     "Held by Tasks · Waiting for a reviewer · attempt 1",
-  ])("keeps a retry's status %j in the row", (status) => {
+  ])("keeps a retry's status %j of no shape of bb's in the row", (status) => {
     start(
       `<ul>${queuedRow(0, retryCell("retry", "Resume after bb restarted"), wait("retry-wait", status, { icon: "RotateCcw" }))}</ul>`,
     );
@@ -243,7 +264,7 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
     start(`<ul>${queuedRow(0, messageCell("cell", "Sending… the report"), sender + processing("processing", label))}</ul>`);
     expect(byId("processing").textContent).toBe(expected);
     expect(byId("cell").textContent).toBe("Sending… the report");
-    expect(byId("from").textContent).toBe("From");
+    expect(byId("from").textContent).toBe(from);
   });
 
   it.each(["Scheduled for Tomorrow 5:30 PM", "Resume after bb restarted", "Sending…", "Waiting for your reply"])(
@@ -401,16 +422,19 @@ describe("queuedStatus and queuedArea (#352)", () => {
     for (const [markup, id, status] of [
       [row(wait("s", "Scheduled")), "s", true],
       [row(wait("s", "Waiting for your reply", { failed: true })), "s", false],
-      [row(wait("s", "attempt 1", { icon: "RotateCcw" }), retryCell("r", "Resume after bb restarted")), "s", false],
-      [row(wait("s", "attempt 1", { icon: null }), retryCell("r", "Resume after bb restarted")), "s", false],
+      // A retry's status: read by its place (#390), its reason kept.
+      [row(wait("s", "attempt 1", { icon: "RotateCcw" }), retryCell("r", "Resume after bb restarted")), "s", true],
+      [row(wait("s", "attempt 1", { icon: null }), retryCell("r", "Resume after bb restarted")), "s", true],
+      [row(wait("s", "attempt 1", { icon: "RotateCcw", failed: true }), retryCell("r", "Resume after bb restarted")), "s", false],
       [row(wait("s", "Not sent · a newer message was sent after it", { icon: "AlertCircle" }), retryCell("r", "Resume after bb restarted")), "s", true],
       // A plugin's hold with bb's retry icon as the plugin's own.
       [row(wait("s", "Held by Tasks · Waiting for a reviewer", { icon: "RotateCcw" })), "s", true],
-      [row(wait("s", "Scheduled", { countdown: "in 5m" })), "s-countdown", false],
+      [row(wait("s", "Scheduled", { countdown: "in 5m" })), "s-countdown", true],
+      [row(wait("s", "Waiting for your reply", { failed: true, countdown: "in 5m" })), "s-countdown", true],
       [row(processing("p", "Sending…")), "p", true],
       [row("", retryCell("r", "Resume after bb restarted")), "r", true],
-      [row(sender), "from", false],
-      [row(sender), "agent", false],
+      [row(sender), "from", true],
+      [row(sender), "agent", true],
       [row(""), "cell", false],
       // The same wait outside a row: no place of the row's.
       [header(wait("s", "Scheduled")), "s", false],

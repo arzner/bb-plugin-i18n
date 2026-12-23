@@ -347,6 +347,7 @@
 | Free, open source, and local-first. Install in under a minute. | Бесплатно, с открытым исходным кодом и упором на локальную работу. Установка меньше чем за минуту. |  | `src/wave3.json` |
 | Fresher models, cross-provider questions | Более свежие модели, вопросы между провайдерами | SettingsView (headline) | `src/wave3.json` |
 | From | С | QueuedMessagesList (text) | `src/bb-0.50.json` |
+| From | От:<br>*only as the word of bb's markup "queued-sender"* | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word | `context.json` |
 | From a terminal: | Из терминала: | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | Frontend Parent | Родительский Frontend |  | `src/wave2-01.json` |
 | Full | Полный | thread-and-compose (text) | `core.json` |

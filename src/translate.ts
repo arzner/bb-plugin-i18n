@@ -1577,6 +1577,10 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
   // " · " (read by rows.json), the time, a space and "elapsed" or "total",
   // as text nodes of its own; the run's id follows in a span of its own.
   "workflow-run-time": '[data-detail-scroll-area="workflow-panel"] > div[class~="mt-2"][class~="tabular-nums"] > span:first-child',
+  // bb's "From" before a queued message's sender in its row (#389,
+  // QueuedMessagesList `Ut`): the first span of the sender's line, then the
+  // sending thread's mention or bb's "Agent".
+  "queued-sender": '[data-queued-message-row] [data-queued-message-sender] > span[class~="shrink-0"]:first-child',
 };
 
 /**
@@ -1695,13 +1699,14 @@ export const HARNESS_ACCOUNT_TITLE_SELECTOR =
  * text (#353), bb 0.52:
  *
  * - The cell of a queued message's row (QueuedMessagesList `Nt`), its
- *   `title` the message as typed; the cell of a system notice in the queue
- *   (`Mt`, `data-queued-message-system-notice`), its `title` the notice's
- *   text, a thread's title, a path or a tool's name with bb's words ("<title>
- *   finished", "Continued in <path>"), read as the row shows it, English
- *   (#389). A retry's cell has no `title` of its own: bb's "Retry failed
- *   turn from …" in the `title` of its span stays a label, and so do the
- *   hints of the row's buttons.
+ *   `title` the message as typed. Not the cell of a system notice in the
+ *   queue (`Mt`, `data-queued-message-system-notice`): its `title` is the
+ *   notice's text, bb's words around a thread's title, a path or a tool's
+ *   name ("<title> finished", "Continued in <path>"), read as the row
+ *   reads its text (#389, translator.ts `queuedText`, queued-status.ts
+ *   `queuedNotice`). A retry's cell has no `title` of its own: bb's "Retry
+ *   failed turn from …" in the `title` of its span stays a label, and so
+ *   do the hints of the row's buttons.
  * - The queue while its list loads (thread-detail `eQ`): bb's card with
  *   its header, then a busy list, one row per message, its text the message
  *   (or bb's retry sentence, kept English there while it loads).
@@ -1709,7 +1714,7 @@ export const HARNESS_ACCOUNT_TITLE_SELECTOR =
  * Part of `USER_CONTENT_SELECTOR`.
  */
 export const QUEUED_MESSAGE_SELECTOR = [
-  '[data-queued-message-row] div[title][class~="overflow-hidden"][class~="text-foreground"]',
+  '[data-queued-message-row] div[title][class~="overflow-hidden"][class~="text-foreground"]:not([data-queued-message-system-notice])',
   'section > header + div[aria-busy="true"][class~="overflow-hidden"] > div[class~="px-3.5"] > span.truncate:only-child',
 ].join(",");
 

@@ -169,7 +169,7 @@
  },
  {
   "en": "Sending after bb restarts to update",
-  "ko": "bb가 업데이트를 위해 다시 시작한 후 전송"
+  "ko": "bb 업데이트 후 전송"
  },
  {
   "en": "Sending when the thread stops",
