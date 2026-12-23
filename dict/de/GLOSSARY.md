@@ -40,6 +40,7 @@ interface.
 | terminal | Terminal | |
 | sandbox | Sandbox | die Sandbox |
 | filesystem | Dateisystem | |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | falten / auffalten | |
 | snapshot (of a sandbox or a filesystem) | Snapshot | der Snapshot |
 | compute (a cloud machine's running resource) | Rechenressource | |
 | panel | Bereich | |

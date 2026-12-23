@@ -61,6 +61,7 @@ end. The dictionary awaits a review by a native speaker.
 | memory (agent memory) | memoria | RAM is also «memoria» |
 | terminal | terminal | la terminal |
 | filesystem | sistema de archivos | |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | plegar / desplegar | |
 | snapshot (of a sandbox or a filesystem) | instantánea | |
 | compute (a cloud machine's running resource) | recursos de cómputo | plural: «detener los recursos de cómputo» |
 | panel / pane | panel | |

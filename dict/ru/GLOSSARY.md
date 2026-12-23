@@ -34,6 +34,7 @@ across the whole interface.
 | terminal | терминал |
 | sandbox | песочница |
 | filesystem | файловая система |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | свернуть / развернуть |
 | snapshot (of a sandbox or a filesystem) | снимок; «создание снимка файловой системы» |
 | compute (a cloud machine's running resource) | вычислительный ресурс |
 | panel | панель |

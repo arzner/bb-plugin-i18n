@@ -81,6 +81,7 @@ conectar», «Ela se fecha sozinha».
 | memory (agent memory) | memória | RAM is also «memória» |
 | terminal | terminal | o terminal |
 | filesystem | sistema de arquivos | |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | dobrar / desdobrar | |
 | snapshot (of a sandbox or a filesystem) | snapshot | o snapshot |
 | compute (a cloud machine's running resource) | recursos computacionais | plural: «encerrar os recursos computacionais» |
 | panel / pane | painel | |

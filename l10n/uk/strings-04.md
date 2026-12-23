@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 8 | Відкрити тред 8 |  | `src/bb-0.51-12.json` |
+| Open thread 9 | Відкрити тред 9 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | Відкрити 1-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | Відкрити 2-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 3. | Відкрити 3-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 4. | Відкрити 4-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 5. | Відкрити 5-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 6. | Відкрити 6-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 7. | Відкрити 7-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 8. | Відкрити 8-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 9. | Відкрити 9-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
@@ -1000,13 +1008,5 @@
 | Set priority, currently High | Задати пріоритет, зараз: Високий |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Low | Задати пріоритет, зараз: Низький |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | Задати пріоритет, зараз: Середній |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | Задати пріоритет, зараз: Без пріоритету |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | Задати пріоритет, зараз: Терміновий |  | `src/bb-0.52-templates.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Задати кількість лише для робочої копії однієї машини, з ID, як його виводить \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set tokenId and tokenSecret in the plugin's settings. | Вкажи tokenId і tokenSecret у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
-| Set tokenId in the plugin's settings. | Вкажи tokenId у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
-| Set tokenSecret in the plugin's settings. | Вкажи tokenSecret у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
-| Set up | Налаштувати | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
-| Set up by bb | Налаштовано bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

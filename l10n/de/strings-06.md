@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server move | Serverumzug | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
+| Server move abandoned | Serverumzug aufgegeben | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
+| Server move cancelled | Serverumzug abgebrochen | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
+| Server move stopped | Serverumzug gestoppt | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
+| Server not reachable | Server nicht erreichbar | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
+| Server performance diagnostics | Leistungsdiagnose des Servers | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
+| Server profiles | Serverprofile |  | `src/bb-0.50-13.json` |
+| Server Switcher | *same as English* |  | `src/bb-0.50-13.json` |
 | Server switcher | Serverwechsler | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
 | Servers | Server | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.50-01.json` |
 | Service | Dienst | ToolsView (text) | `src/bb-0.50-26.json` |
@@ -1000,13 +1008,5 @@
 | Turn bb into … | Mach aus bb … |  | `src/bb-0.50-14.json` |
 | Turn didn't start · sends on the next turn | Nicht gestartet · in der nächsten Runde | thread-detail (text) | `src/bb-0.50-23.json` |
 | Turn failed | Runde fehlgeschlagen | thread-detail (text) | `src/bb-0.52-01.json` |
-| Turn finished — reply needed | Runde beendet – Antwort nötig |  | `src/bb-0.50-14.json` |
-| Turn is not steerable | Die Runde lässt sich nicht lenken |  | `src/bb-0.50-14.json` |
-| Turn off | Ausschalten | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50-16.json` |
-| Turn off plugin safe mode | Plugin-Sicherheitsmodus ausschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Turn off remote access? | Fernzugriff ausschalten? | plugin connect (text) | `src/bb-0.50-29.json` |
-| Turn on | Einschalten | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50-16.json` |
-| Turn on HTTPS certificates | HTTPS-Zertifikate aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
-| Turn on MagicDNS | MagicDNS aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

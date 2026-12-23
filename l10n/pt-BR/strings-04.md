@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 6 | Abrir conversa 6 |  | `src/bb-0.51-12.json` |
+| Open thread 7 | Abrir conversa 7 |  | `src/bb-0.51-12.json` |
+| Open thread 8 | Abrir conversa 8 |  | `src/bb-0.51-12.json` |
+| Open thread 9 | Abrir conversa 9 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | Abrir a conversa visível 1 da barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | Abrir a conversa visível 2 da barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 3. | Abrir a conversa visível 3 da barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 4. | Abrir a conversa visível 4 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 5. | Abrir a conversa visível 5 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 6. | Abrir a conversa visível 6 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 7. | Abrir a conversa visível 7 da barra lateral. |  | `src/bb-0.51-12.json` |
@@ -1000,13 +1008,5 @@
 | Set priority | Definir prioridade | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | Definir prioridade como… | plugin tasks (label) | `src/bb-0.51-10.json` |
 | Set priority, currently High | Definir prioridade, atual: Alta |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | Definir prioridade, atual: Baixa |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | Definir prioridade, atual: Média |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | Definir prioridade, atual: Sem prioridade |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | Definir prioridade, atual: Urgente |  | `src/bb-0.52-templates.json` |
-| Set priority… | Definir prioridade… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Definir a quantidade só para a cópia local de uma máquina, com o id que \`bb host list\` mostra | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set tokenId and tokenSecret in the plugin's settings. | Defina tokenId e tokenSecret nos ajustes do plugin. |  | `src/bb-0.52-templates.json` |
-| Set tokenId in the plugin's settings. | Defina tokenId nos ajustes do plugin. |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

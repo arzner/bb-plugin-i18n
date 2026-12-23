@@ -540,11 +540,19 @@
 | Model sign-ins | 모델 로그인 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 모델 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | 수정됨 | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: copy path of current file | Monaco: 현재 파일의 경로 복사 | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: 현재 파일의 상대 경로 복사 | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: 수준 1까지 접기 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: 수준 2까지 접기 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: 수준 3까지 접기 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: 수준 4까지 접기 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: 수준 5까지 접기 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: 재귀적으로 접기 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: 선택한 줄을 오름차순으로 정렬 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: 선택한 줄을 내림차순으로 정렬 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: 모두 펼치기 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: 커서 위치에서 펼치기 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: 재귀적으로 펼치기 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | 모니터링함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | 모니터링 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | 월간 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1007,13 +1015,5 @@
 | Open thread 3 | 스레드 3 열기 |  | `src/bb-0.51-12.json` |
 | Open thread 4 | 스레드 4 열기 |  | `src/bb-0.51-12.json` |
 | Open thread 5 | 스레드 5 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 6 | 스레드 6 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 7 | 스레드 7 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 8 | 스레드 8 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 9 | 스레드 9 열기 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 1. | 사이드바에 보이는 1번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 2. | 사이드바에 보이는 2번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 3. | 사이드바에 보이는 3번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 4. | 사이드바에 보이는 4번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

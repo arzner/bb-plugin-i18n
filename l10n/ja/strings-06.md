@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updating plugin… | プラグインを更新しています… | PluginUpdateJobsHost (text) | `src/bb-0.51-06.json` |
+| Updating results | 結果を更新中 | plugin composer (aria-label) | `src/bb-0.51-09.json` |
+| Updating task | タスクを更新中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Updating todos | ToDo を更新中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Updating… | 更新しています… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-06.json` |
+| Upgrade command copied | アップグレードコマンドをコピーしました | SettingsView (successMessage) | `src/bb-0.51-06.json` |
+| Uploading | アップロード中 | plugin composer (text) | `src/bb-0.51-09.json` |
+| Uploading attachments... | 添付ファイルをアップロードしています… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-06.json` |
 | Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-09.json` |
 | Usage | 使用量 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | Usage could not be collected for this account. Try refreshing usage. | このアカウントの使用量を収集できませんでした。使用量を更新してみてください。 |  | `core.json` |

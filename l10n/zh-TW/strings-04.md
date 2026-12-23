@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 6 | 開啟對話 6 |  | `src/bb-0.51-12.json` |
+| Open thread 7 | 開啟對話 7 |  | `src/bb-0.51-12.json` |
+| Open thread 8 | 開啟對話 8 |  | `src/bb-0.51-12.json` |
+| Open thread 9 | 開啟對話 9 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | 開啟側邊欄中第 1 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | 開啟側邊欄中第 2 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 3. | 開啟側邊欄中第 3 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 4. | 開啟側邊欄中第 4 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 5. | 開啟側邊欄中第 5 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 6. | 開啟側邊欄中第 6 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 7. | 開啟側邊欄中第 7 個可見對話。 |  | `src/bb-0.51-12.json` |
@@ -1000,13 +1008,5 @@
 | Set priority | 設定優先順序 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | 將優先順序設為… | plugin tasks (label) | `src/bb-0.51-10.json` |
 | Set priority, currently High | 設定優先順序，目前為「高」 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | 設定優先順序，目前為「低」 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | 設定優先順序，目前為「中」 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | 設定優先順序，目前為「無優先順序」 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | 設定優先順序，目前為「緊急」 |  | `src/bb-0.52-templates.json` |
-| Set priority… | 設定優先順序… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | 僅為某台機器的工作副本設定數量，使用 \`bb host list\` 輸出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set tokenId and tokenSecret in the plugin's settings. | 請在外掛設定中設定 tokenId 和 tokenSecret。 |  | `src/bb-0.52-templates.json` |
-| Set tokenId in the plugin's settings. | 請在外掛設定中設定 tokenId。 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -150,11 +150,19 @@
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
+| Monaco: copy path of current file | Monaco: Pfad der aktuellen Datei kopieren | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: relativen Pfad der aktuellen Datei kopieren | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: bis Ebene 1 falten |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: bis Ebene 2 falten |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: bis Ebene 3 falten |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: bis Ebene 4 falten |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: bis Ebene 5 falten |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: rekursiv falten | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: ausgewählte Zeilen aufsteigend sortieren | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: ausgewählte Zeilen absteigend sortieren | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: alle auffalten | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: an der Cursorposition auffalten | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: rekursiv auffalten | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | Überwacht | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Monitoring | Überwacht gerade | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Monthly | Monatlich | plugin provider-acp (label) | `src/bb-0.50-36.json` |
@@ -1006,13 +1014,5 @@
 | Plugin update failed | Plugin-Update fehlgeschlagen | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.50-26.json` |
 | Plugin update queued | Plugin-Update in der Warteschlange | PluginUpdateJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin updated | Plugin aktualisiert | PluginUpdateJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin updates | Plugin-Updates | SettingsView (label) | `src/bb-0.50-20.json` |
-| Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.50-01.json` |
-| Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | Plugins fügen bb Oberflächen, Befehle, Dienste, Zeitpläne und Skills hinzu. Installiere ein offizielles Plugin oder beschreibe dein eigenes und baue es aus einem Prompt. |  | `src/bb-0.50-11.json` |
-| Plugins options | Plugin-Optionen |  | `src/bb-0.50-11.json` |
-| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Plugins laufen als voll vertrauenswürdiger Code mit Zugriff auf deinen Computer. Installiere nur aus Quellen, denen du vertraust. | plugin-ui (text) | `src/bb-0.50-17.json` |
-| Plugins that ship with bb. | Plugins, die mit bb ausgeliefert werden. | marketplace (description) | `src/bb-0.50-26.json` |
-| Plugins → connect | *same as English* |  | `src/bb-0.50-11.json` |
-| Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

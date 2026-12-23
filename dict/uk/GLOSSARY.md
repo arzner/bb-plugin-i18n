@@ -49,6 +49,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | memory (agent memory) | пам’ять | RAM is also пам’ять |
 | terminal | термінал | |
 | filesystem | файлова система | |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | згорнути / розгорнути | |
 | snapshot (of a sandbox or a filesystem) | знімок | «створення знімка файлової системи» |
 | compute (a cloud machine's running resource) | обчислювальний ресурс | |
 | panel | панель | |
