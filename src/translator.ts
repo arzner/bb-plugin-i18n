@@ -123,6 +123,10 @@ import {
   MACHINE_NAME_FALLBACKS,
   MACHINE_NAME_LABEL_SELECTOR,
   MACHINE_NAME_SELECTOR,
+  MEDIA_VIEWER_DIFF_TITLE,
+  MEDIA_VIEWER_LEADS,
+  MEDIA_VIEWER_SELECTOR,
+  MEDIA_VIEWER_WORDS,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
   MACHINE_TOKEN_NAME_SELECTOR,
@@ -174,6 +178,8 @@ import {
   STORAGE_COLD_TITLE_SELECTOR,
   STORAGE_TITLE_FALLBACKS,
   SUMMARY_TONE_SELECTOR,
+  TASK_ATTACHMENT_TITLE_SELECTOR,
+  TASK_VIEWER_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
   TIMELINE_THREAD_LINK_SELECTOR,
@@ -6787,6 +6793,35 @@ export class Translator {
   }
 
   /**
+   * Whether `element`, the media viewer's title or its image or video
+   * (`MEDIA_VIEWER_SELECTOR`, #440), shows bb's words, read in English:
+   * the viewer's own (`MEDIA_VIEWER_WORDS`), a viewed or generated image's
+   * name (`MEDIA_VIEWER_LEADS`), a title that names no medium (a plugin's
+   * screenshots, a diff's image: bb's words around the name, read by
+   * their templates), and the media of such a title (a plugin's
+   * screenshot). The rest is a name or an agent's words, kept as written:
+   * a title that repeats its medium's name (a file preview's path), and
+   * the medium of an attachment ("Attached media preview"), of the
+   * timeline's Markdown ("Timeline image preview"), of a file preview (the
+   * path, also its title) and of a diff (the path its title holds).
+   */
+  private mediaViewerByBb(element: Element): boolean {
+    // A viewer's children may be forms (`dom`).
+    const viewer = dom.parent(element);
+    if (viewer === null) return true;
+    const heading = dom.querySelector(viewer, ":scope > h2");
+    const medium = dom.querySelector(viewer, ":scope > img, :scope > video");
+    const title = heading === null ? null : this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
+    const name = medium === null ? null : this.originalAttribute(medium, dom.localName(medium) === "img" ? "alt" : "aria-label");
+    const value = element === heading ? title : name;
+    if (value === null || MEDIA_VIEWER_WORDS.includes(value)) return true;
+    if (title === name && MEDIA_VIEWER_LEADS.some((lead) => value.startsWith(lead))) return true;
+    if (element === heading) return value !== name;
+    if (title === null || title === name || title === "Attached media preview" || title === "Timeline image preview") return false;
+    return !(title.endsWith(MEDIA_VIEWER_DIFF_TITLE) && value.startsWith(title.slice(0, -MEDIA_VIEWER_DIFF_TITLE.length)));
+  }
+
+  /**
    * Whether `element`, a place of `USER_CONTENT_SELECTOR`, holds bb's own
    * words: the name of a machine's group that bb gives a machine it no
    * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), the name of
@@ -6822,6 +6857,8 @@ export class Translator {
    */
   private namedByBb(element: Element): boolean {
     if (dom.matches(element, MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
+    // The media viewer's title and media: names, or bb's words (#440).
+    if (dom.matches(element, MEDIA_VIEWER_SELECTOR)) return this.mediaViewerByBb(element);
     if (dom.matches(element, OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
     // Codex's goal without an objective, a plugin's question shell titled
     // with its count, a run's panel tab without the run's name (#359).
@@ -8041,13 +8078,17 @@ export class Translator {
    * header, also on the button that shows bb's "Open file"), a commit or a
    * CSV file's cell around which bb writes the `title` (`commitOrCell`), or the
    * provider's reason for an approval (the `title` of the card's title;
-   * "Click to collapse" on the unfolded title is bb's).
+   * "Click to collapse" on the unfolded title is bb's), or an attachment's
+   * name in the Tasks app (the `title` of a comment's image button, the
+   * `aria-label` of the app's image viewer, #440).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
     // Any element with a hint: it may be a form (`dom`).
     if (attribute === "aria-label") {
       return (
         (dom.matches(element, QUESTION_SHELL_SELECTOR) && !this.questionShellByBb(element)) ||
+        // The Tasks app's image viewer, named by the file (#440).
+        this.taskViewer(element) ||
         this.workflowTabHint(element, english) ||
         dom.matches(element, MACHINE_NAME_LABEL_SELECTOR) ||
         dom.matches(element, USAGE_PANEL_ACCOUNT_SELECTOR) ||
@@ -8066,9 +8107,23 @@ export class Translator {
     // The ongoing indicator's heading (#358): its `title` is the heading.
     if (dom.matches(element, ONGOING_TITLE_SELECTOR)) return this.headingRow(element, "ongoing");
     if (dom.matches(element, FILE_PATH_TITLE_SELECTOR)) return true;
+    // A comment's image in the Tasks app: its button's `title` is the file's name (#440).
+    if (dom.matches(element, TASK_ATTACHMENT_TITLE_SELECTOR)) return true;
     if (this.commitOrCell(element)) return true;
     if (dom.matches(element, PATH_TITLE_SELECTOR) && showsPath(element)) return true;
     return dom.attribute(element, "aria-expanded") !== "true" && this.providerTitle(element, english);
+  }
+
+  /**
+   * Whether `element` is the Tasks app's image viewer (`TASK_VIEWER_SELECTOR`,
+   * bb 0.52 `tp`): the dialog whose first child is the image, its
+   * `aria-label` the file's name (#440).
+   */
+  private taskViewer(element: Element): boolean {
+    if (!dom.matches(element, TASK_VIEWER_SELECTOR)) return false;
+    // A dialog's first child may be a form (`dom`).
+    const first = dom.firstElementChild(element);
+    return first !== null && dom.localName(first) === "img";
   }
 
   /**

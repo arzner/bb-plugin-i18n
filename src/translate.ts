@@ -934,6 +934,11 @@ export const MONACO_FILE_ROW_SELECTOR = '[data-bb-plugin="monaco-editor"] button
  *   all kinds of them, are no such place.
  * - The Monaco editor's file list (#225): a row's button, the name and the
  *   path in its `title` (`MONACO_FILE_ROW_SELECTOR`).
+ * - A file preview of an image (#440, FilePreview `Ie`): the image's `alt`,
+ *   the file's path, in the button that opens it in full screen (its
+ *   `aria-label` "Open <path> in full screen preview" is bb's template
+ *   around the path). A viewed image's row in the timeline has a button of
+ *   the same classes, its image's `alt` empty.
  *
  * Elsewhere bb shows a path through its path component, between two
  * left-to-right marks (`‎`), which no key matches: the timeline's diffs
@@ -956,6 +961,7 @@ export const FILE_NAME_SELECTOR = [
   'div:has(> button [data-icon="ArrowUp"]):has(> button [data-icon="Edit"]) > div > span > button',
   '[data-tab-pill] > button[class~="max-md:pointer-coarse:pl-3.5"]:not([class~="max-md:pointer-coarse:pl-9"]) > span.truncate',
   MONACO_FILE_ROW_SELECTOR,
+  'button[class~="block"][class~="w-full"][class~="cursor-zoom-in"] > img',
 ].join(",");
 
 /**
@@ -2073,11 +2079,107 @@ export const MCP_CARD_REASON_SELECTOR = '[data-bb-plugin="bb--mcp-gateway"] sect
  *   remove button is bb's.
  * The remove buttons' "Remove <name>" is the table place `attachment`
  * (name-hints.ts `LABEL_PLACES`), the name as written there too.
+ *
+ * And a message's attachments where no message column protects them (bb
+ * 0.52 thread-detail `zF` in `ZL`, a message from another thread, an
+ * agent or an automation, #440): an image's or a video's button (its
+ * `aria-label` the name or the file's base name, the image's `alt` inside
+ * it) in the images' row, and a file's chip in the files' row, a span, a
+ * link or a button whose one `truncate` span holds the name and bb's size
+ * after it (" · 12 KB", as bb writes it).
  */
 export const ATTACHMENT_NAME_SELECTOR = [
   'div.relative > button[class~="block"][class~="cursor-zoom-in"][class~="rounded-md"][class~="bg-surface-recessed"]:first-child',
   'span[class~="max-w-full"][class~="rounded-full"][class~="bg-surface-recessed"][class~="px-2"] > [class~="truncate"]:first-child',
+  'div[class~="flex-wrap"][class~="gap-2"] > button[class~="cursor-zoom-in"][class~="overflow-hidden"][class~="rounded-md"][class~="border"]',
+  'div[class~="flex-wrap"][class~="gap-1.5"] > [class~="inline-flex"][class~="max-w-full"][class~="rounded-full"][class~="px-2"][class~="py-0.5"] > span[class~="truncate"]:only-child',
 ].join(", ");
+
+/**
+ * An attachment's name in the Tasks app (bb 0.52 `tasks/dist/app.js`,
+ * #440), which reads like a label of bb's where a file is named so
+ * ("Settings", "Machine"):
+ * - every image of the app: its `alt` is the file's name (an image
+ *   attached to a comment, `ez`; to a task, `Ty`; in the app's viewer,
+ *   `tp`) or empty (a staged upload's thumbnail, `DN`);
+ * - a comment's image (`ez`): its caption (`figcaption`), the text and its
+ *   `title`. The image's button has the name as its `title` too, kept by
+ *   the translator (`TASK_ATTACHMENT_TITLE_SELECTOR`); its `aria-label`
+ *   "View <name>" is bb's;
+ * - a file's link in a comment (`QB`) and among a task's attachments
+ *   (`Ty`): the name above the size (bb's "12 KB", translated);
+ * - an image among a task's attachments (`Ty`): the name it shows on
+ *   hover, in its button;
+ * - the app's viewer (`tp`): the name beside the size; the viewer's
+ *   `aria-label` is the name too (`TASK_VIEWER_SELECTOR`), its "Close"
+ *   is bb's;
+ * - a staged upload of a new task or a comment (`qs`): the name in its
+ *   chip; the chip's buttons ("Retry upload of <name>", "Remove <name>")
+ *   and its error are bb's.
+ * Part of `USER_CONTENT_SELECTOR`.
+ */
+export const TASK_ATTACHMENT_NAME_SELECTOR = [
+  '[data-bb-plugin="tasks"] img',
+  '[data-bb-plugin="tasks"] figure > figcaption',
+  '[data-bb-plugin="tasks"] a[download] > span[class~="min-w-0"] > span[class~="block"][class~="truncate"]:first-child',
+  '[data-bb-plugin="tasks"] button[title] > span[class~="absolute"][class~="truncate"]',
+  '[data-bb-plugin="tasks"] div[role="dialog"] > div > span[class~="max-w-72"][class~="truncate"]:first-child',
+  '[data-bb-plugin="tasks"] span[class~="inline-flex"][class~="rounded-md"][class~="border"] > span[class~="max-w-40"][class~="truncate"]',
+].join(", ");
+
+/**
+ * The Tasks app's hints that are an attachment's name on an element that
+ * holds bb's words too (#440): the `title` of a comment's image button
+ * (`ez`, its `aria-label` "View <name>" is bb's), and the `aria-label` of
+ * the app's viewer (`tp`, a dialog whose first child is the image; its
+ * "Close" button is bb's). The translator keeps them (`keptHint`).
+ */
+export const TASK_ATTACHMENT_TITLE_SELECTOR = '[data-bb-plugin="tasks"] figure > button[title]';
+export const TASK_VIEWER_SELECTOR = '[data-bb-plugin="tasks"] div[role="dialog"][aria-label]';
+
+/**
+ * The plugin SDK's media viewer (bb 0.52 `plugin-sdk-thread-members`
+ * `ct`, in a portal on the page's body, #440): its title for a screen
+ * reader (`h2`, `sr-only`), its image (the `alt`) or its video (the
+ * `aria-label`). bb opens it on
+ * - a composer's or a message's attachment: titled "Attached media
+ *   preview", the media named by the attachment's name (bb's "Attached
+ *   image" without one);
+ * - an image in the timeline's Markdown: "Timeline image preview", the
+ *   image's alt as the agent wrote it (bb's "Image" without one);
+ * - an image of a file preview: titled and named by the file's path (bb's
+ *   "Image preview" without one);
+ * - an image of a diff: "<path> image preview", the image named by the
+ *   path (and bb's caption in brackets);
+ * - bb's: "Expanded image preview" and "Expanded image", a viewed or
+ *   generated image ("Viewed image: <name>" both), a plugin's screenshots
+ *   ("<plugin> screenshots", "<plugin> screenshot 2").
+ * The names and the agent's words stay as written; bb's words are
+ * translated (translator.ts `mediaViewerByBb`). Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+export const MEDIA_VIEWER_SELECTOR = [
+  'div[role="dialog"][class~="cursor-zoom-out"] > h2',
+  'div[role="dialog"][class~="cursor-zoom-out"] > img',
+  'div[role="dialog"][class~="cursor-zoom-out"] > video',
+].join(", ");
+
+/** The media viewer's own words (`MEDIA_VIEWER_SELECTOR`): its titles and the names it gives media without one. */
+export const MEDIA_VIEWER_WORDS: readonly string[] = [
+  "Attached media preview",
+  "Attached image",
+  "Timeline image preview",
+  "Image",
+  "Image preview",
+  "Expanded image preview",
+  "Expanded image",
+];
+
+/** How bb names a viewed or a generated image in the media viewer, its title and its image alike (`MEDIA_VIEWER_SELECTOR`). */
+export const MEDIA_VIEWER_LEADS: readonly string[] = ["Viewed image: ", "Generated image: "];
+
+/** The end of the media viewer's title over a diff's image, after the path (`MEDIA_VIEWER_SELECTOR`). */
+export const MEDIA_VIEWER_DIFF_TITLE = " image preview";
 
 export const USER_CONTENT_SELECTOR = [
   // bb's ThreadTitle: sidebar rows, the thread header, the command palette,
@@ -2212,8 +2314,12 @@ export const USER_CONTENT_SELECTOR = [
   // A prompt's text and a starred prompt's title in the Prompt Library's
   // list (#273, tier 2, part 4).
   PROMPT_SNIPPET_SELECTOR,
-  // An attachment's name in the composer's chips (#343).
+  // An attachment's name in the composer's chips (#343) and a message's
+  // outside its column (#440).
   ATTACHMENT_NAME_SELECTOR,
+  // An attachment's name in the Tasks app, the media viewer's names (#440).
+  TASK_ATTACHMENT_NAME_SELECTOR,
+  MEDIA_VIEWER_SELECTOR,
   // The agent's reason that an MCP gateway's card quotes (#427).
   MCP_CARD_REASON_SELECTOR,
 ].join(",");
