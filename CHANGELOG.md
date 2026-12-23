@@ -41,6 +41,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   never act (none of them may reach the stand-in), and whose stubborn menu
   must end as a problem of the pass, not of the run.
 
+## 0.12.120 (bb 0.52.0)
+
+- A row bb changes off the page and puts back behind a custom element
+  that removes itself, or the element around it, when the plugin writes
+  its hint reads as a first render (#251): the plugin's walk through what
+  bb put back ends at that element, so the element it was taken out of is
+  read again in the next update, as one bb moved in (not the rest of the
+  walk further out: README → Known limitations). Only a write in a walk
+  that sets off code of someone else's that takes the written element off
+  the page does anything new; bb 0.52 renders no such element.
+- The rows engine's other gaps on synthetic pages stay, by decision
+  (#311, #317, #252): no row of the shipped dictionaries reaches them on
+  bb 0.52's screens, or they cost microseconds there. README → Known
+  limitations says what they are; each issue's repro is a test that runs
+  with `ROWS_KNOWN_LIMITS=1`.
+
 ## 0.12.119 (bb 0.52.0)
 
 - The live check's throwaway bb gets bb's plugin build toolchain before it
