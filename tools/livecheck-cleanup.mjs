@@ -68,7 +68,7 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { LIVE_PORT } from "./livecheck-report.mjs";
+import { LIVE_PORTS } from "./livecheck-report.mjs";
 
 /** The temp directory of a bare-host run. */
 export const WORK_PREFIX = "bb-livecheck-";
@@ -462,14 +462,15 @@ const kindOf = (path) => {
 /**
  * The entries the live check puts in its directories, and what each is: a
  * throwaway bb's (`bb.log`, `data/`, and the demo repository of the agent
- * threads with the file outside it), a --base run's (the demo repository),
- * an image build's scratch (its image ID). A MARKER that says nothing
+ * threads with the file outside it), a --base run's (the demo repository
+ * and the bb CLI's data directory, `cli`), an image build's scratch (its
+ * image ID). A MARKER that says nothing
  * (`readMarker`: null, a run killed while it wrote it) may be there too.
  */
 const SHAPES = {
   [WORK_PREFIX]: [
     { entries: { "bb.log": "file", data: "dir", demo: "dir", outside: "dir", [MARKER]: "file" }, needs: ["bb.log", "data"] },
-    { entries: { demo: "dir", outside: "dir", [MARKER]: "file" }, needs: ["demo"], git: true },
+    { entries: { demo: "dir", outside: "dir", cli: "dir", [MARKER]: "file" }, needs: ["demo"], git: true },
   ],
   [BUILD_PREFIX]: [{ entries: { "image-id": "file", [MARKER]: "file" }, needs: [] }],
 };
@@ -563,7 +564,7 @@ export async function answers(base, { timeout = 2000 } = {}) {
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return false;
   const port = Number(url.port || (url.protocol === "https:" ? 443 : 80));
-  if (port === LIVE_PORT || port === LIVE_PORT + 1) return true;
+  if (LIVE_PORTS.includes(port)) return true;
   try {
     await fetch(url.origin, { redirect: "manual", signal: AbortSignal.timeout(timeout) });
     return true;

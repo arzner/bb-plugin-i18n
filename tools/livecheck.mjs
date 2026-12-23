@@ -6,7 +6,14 @@
  * data directory, installs the plugin from this checkout, clicks through the
  * first-run guide (without importing any project), creates a demo project with
  * a few agent threads, and then, for every language, opens bb's routes and the
- * thread screens in a headless Chrome. It never touches the bb you work in.
+ * thread screens in a headless Chrome. It never touches the bb you work in
+ * (#346): ports 38886 and 38887 are refused for --port, its next port and
+ * --base; every bb command gets a data directory of the run's own, so the
+ * CLI never reads the user's bb config (with --base an empty `cli/` in the
+ * run's temp directory, and the port after --base's as its host daemon's);
+ * Chrome cannot reach either port at any address, by a redirect neither
+ * (`browserArgs` of tools/livecheck-report.mjs; LIVECHECK_BLOCK_PORTS adds
+ * ports, for the smoke); and a route that leaves the bb's origin is refused.
  *
  * Every language is checked at desktop widths and in the compact phone layout
  * of the bb mobile apps (390×844, touch), where it also opens the sidebar
@@ -133,12 +140,17 @@ import {
   writeMarker,
 } from "./livecheck-cleanup.mjs";
 import {
+  browserArgs,
   buildReport,
+  cliEnv,
   coverage,
+  guardedPorts,
   newLocaleResult,
   noteClipped,
   notePlaceholders,
   noteScan,
+  pageUrl,
+  portOf,
   registryLocales,
   renderMarkdown,
   resolveTarget,
@@ -206,6 +218,11 @@ const { port } = target;
 /** --base: the bb is not this run's, and the demo repository it gets stays its. */
 const external = Boolean(target.base);
 let { base } = target;
+/**
+ * The ports the browser can never reach (`browserArgs`, #346): the bb you
+ * work in, and the smoke's stand-in for it (LIVECHECK_BLOCK_PORTS).
+ */
+const GUARDED = guardedPorts(process.env.LIVECHECK_BLOCK_PORTS);
 
 const {
   ATTRIBUTE_PROTECTED_SELECTOR,
@@ -279,6 +296,8 @@ const bbVersion =
   JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8")).bbApp;
 
 const ROUTES = screenRoutes(positionals);
+// A route of the command line must stay on the bb it is opened on (#346).
+for (const route of ROUTES) pageUrl(base ?? `http://127.0.0.1:${port}`, route);
 
 const THREADS = [
   {
@@ -370,21 +389,25 @@ function makeWork(extra) {
 }
 
 /**
- * Environment for every bb command: none of the BB_* variables of the thread
- * this may run in (BB_CLI would re-exec into the working bb's CLI, BB_THREAD_ID
- * and friends point at it), only the test instance.
+ * The bb CLI's data directory with --base: `cli` in this run's directory,
+ * made with it (`demoProject`), so that the CLI never reads the user's bb
+ * config (`cliEnv`). There is no CLI command before it.
+ */
+function baseCliDir() {
+  if (!work) throw new Error("no directory of this run's own for the bb CLI yet");
+  const dir = join(work, "cli");
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+/**
+ * Environment for every bb command (`cliEnv`, #346): only the test
+ * instance, with a data directory of this run's: the throwaway bb's, or
+ * with --base `baseCliDir`.
  */
 function testEnv() {
-  const env = {};
-  for (const [key, value] of Object.entries(process.env)) {
-    if (!key.startsWith("BB_")) env[key] = value;
-  }
-  env.BB_SERVER_URL = base;
-  if (bb) {
-    env.BB_DATA_DIR = bb.dataDir;
-    env.BB_HOST_DAEMON_PORT = String(port + 1);
-  }
-  return env;
+  const dataDir = bb ? bb.dataDir : external ? baseCliDir() : null;
+  return cliEnv(process.env, { base, dataDir, daemonPort: target.daemonPort });
 }
 
 function bbCommand(args) {
@@ -436,7 +459,11 @@ async function startBb() {
     ],
     // RUN_ENV: every process of this bb inherits it, so the end of the run
     // knows its own processes (tools/livecheck-cleanup.mjs stopRun).
-    { stdio: ["ignore", logFile, logFile], detached: true, env: { ...testEnv(), [RUN_ENV]: work } },
+    {
+      stdio: ["ignore", logFile, logFile],
+      detached: true,
+      env: { ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1 }), [RUN_ENV]: work },
+    },
   );
   // Its start time tells the launcher from a later process with its pid.
   bb = { app, dataDir, pid: child.pid, start: startOf(child.pid), exited: null };
@@ -584,6 +611,29 @@ function finish() {
 }
 
 // ---------------------------------------------------------------------------
+// The browser
+// ---------------------------------------------------------------------------
+
+/**
+ * A browser context of the check. The browser never reaches the ports of
+ * GUARDED (`browserArgs`); a request of its pages that went there failed,
+ * and the log says which (#346).
+ */
+async function newContext(browser, options) {
+  const context = await browser.newContext(options);
+  context.on("requestfailed", (request) => {
+    let port;
+    try {
+      port = portOf(request.url());
+    } catch {
+      return;
+    }
+    if (GUARDED.includes(port)) log(`kept the browser off ${request.url()} (${request.failure()?.errorText ?? "failed"})`);
+  });
+  return context;
+}
+
+// ---------------------------------------------------------------------------
 // First-run guide, demo project and threads
 // ---------------------------------------------------------------------------
 
@@ -605,7 +655,7 @@ const SCANNING = /Looking for git repos/;
 
 /** Opens bb and waits until it shows the first-run guide or its sidebar (`want`). */
 async function openApp(page, want = `${GUIDE.map(({ selector }) => selector).join(", ")}, ${SIDEBAR}`) {
-  await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
+  await page.goto(pageUrl(base, "/"), { waitUntil: "domcontentloaded", timeout: 25000 });
   await page.locator(want).first().waitFor({ state: "visible", timeout: 30000 });
 }
 
@@ -701,7 +751,7 @@ async function walkGuide(page) {
  * sure it is gone: a guide left open covers every screen, so the run stops.
  */
 async function finishOnboarding(browser) {
-  const context = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
+  const context = await newContext(browser, { viewport: { width: 1500, height: 1000 } });
   await context.addInitScript(() => localStorage.setItem("bb-plugin-i18n:language", "en"));
   const page = await context.newPage();
   try {
@@ -1201,7 +1251,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
     const target = phone ? result.compact : result;
     const suffix = phone ? `@${width}` : "";
     const shots = kind !== "clip";
-    const context = await browser.newContext(options);
+    const context = await newContext(browser, options);
     await prepareContext(context, code);
     const page = await context.newPage();
     /**
@@ -1250,7 +1300,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      */
     const visit = async (route, name, agent = [], prepare = null, screen = null) => {
       try {
-        await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+        await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
         if (!(await settle(page))) {
           problem(`${code} ${name}@${width}: no translated label appeared`);
           if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
@@ -1280,7 +1330,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
       const reopen = async () => {
-        await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+        await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
         if (!(await settle(page))) throw new Error("no translated label appeared");
       };
       for (const select of selects) await checkSelect(page, select, name, { ...steps, reopen });
@@ -1381,7 +1431,7 @@ async function checkPhoneMenus(page, code, menuThread, record) {
   const sidebar = page.locator('[role="dialog"] [data-sidebar="sidebar"]');
   try {
     // Home was recorded already; only open it again.
-    await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await page.goto(pageUrl(base, "/"), { waitUntil: "domcontentloaded", timeout: 25000 });
     if (!(await settle(page))) {
       problem(`${code} drawer@${width}: no translated label appeared`);
       return;
@@ -1752,7 +1802,7 @@ async function checkLocaleDialogs(browser, code, fixtures) {
   const dir = join(values.out, code);
   mkdirSync(dir, { recursive: true });
   const result = newLocaleResult();
-  const context = await browser.newContext({ viewport: { ...DIALOG_VIEWPORT } });
+  const context = await newContext(browser, { viewport: { ...DIALOG_VIEWPORT } });
   await prepareContext(context, code);
   const page = await context.newPage();
   const record = async (name) => {
@@ -1778,7 +1828,7 @@ async function checkLocaleDialogs(browser, code, fixtures) {
     return true;
   };
   const goto = async (route) => {
-    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
     if (!(await settle(page))) throw new Error(`no translated label appeared on ${route}`);
   };
   try {
@@ -1849,10 +1899,10 @@ async function marketplaceShots(browser, threads) {
     ...threads.slice(0, 1).map(({ id }) => ({ code: "de", route: `/threads/${id}`, file: "thread-de.png" })),
   ].filter((shot) => dictionaries[shot.code]);
   for (const shot of shots) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const context = await newContext(browser, { viewport: { width: 1440, height: 900 } });
     await prepareContext(context, shot.code);
     const page = await context.newPage();
-    await page.goto(`${base}${shot.route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await page.goto(pageUrl(base, shot.route), { waitUntil: "domcontentloaded", timeout: 25000 });
     if (!(await settle(page))) problem(`marketplace screenshot ${shot.file}: no translated label appeared`);
     await page.screenshot({ path: join(values.shots, shot.file) });
     log(`marketplace screenshot ${shot.file}`);
@@ -1915,9 +1965,11 @@ try {
   }
   // Playwright's own signal handlers would exit before finish() is done
   // (its SIGINT handler exits once the browser is closed); it still kills
-  // Chrome when this process exits.
+  // Chrome when this process exits. The browser can never reach the bb you
+  // work in, not even by a redirect (`browserArgs`, #346).
   browser = await chromium.launch({
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
+    args: browserArgs(GUARDED),
     handleSIGINT: false,
     handleSIGTERM: false,
     handleSIGHUP: false,

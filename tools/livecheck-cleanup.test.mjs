@@ -480,6 +480,8 @@ describe("madeByCheck", () => {
     expect(madeByCheck(make(["bb.log", "data/", "demo/", "outside/", MARKER]), WORK_PREFIX)).toBe(true);
     expect(madeByCheck(make(["demo/.git/"]), WORK_PREFIX)).toBe(true);
     expect(madeByCheck(make(["demo/.git/", "outside/"]), WORK_PREFIX)).toBe(true);
+    // With the bb CLI's own data directory of a --base run (#346).
+    expect(madeByCheck(make(["demo/.git/", "cli/"]), WORK_PREFIX)).toBe(true);
     expect(madeByCheck(make([]), WORK_PREFIX)).toBe(true);
   });
 
@@ -494,6 +496,8 @@ describe("madeByCheck", () => {
       ["bb.log", "data/", "notes.txt"],
       ["bb.log", "data", "demo/"],
       [`${MARKER}/`, "bb.log", "data/"],
+      ["cli/"],
+      ["demo/.git/", "cli"],
     ]) {
       expect(madeByCheck(make(entries), WORK_PREFIX), entries.join(",")).toBe(false);
     }

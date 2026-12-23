@@ -2545,9 +2545,24 @@ queue only when asked for with the word `queue` among them. With agent threads i
 in every language (a thread's delete and archive dialogs, the same for two
 threads, the Monaco editor's prompts, an agent's approval and question
 cards; `tools/livecheck-dialogs.mjs`) and reports them in a table of their
-own that CI never sees. It never touches the bb you work in. `--base <url>` uses a
-running test bb instead, `--no-threads` skips the agent threads and the
-dialogs. See the header of `tools/livecheck.mjs` for all options.
+own that CI never sees. `--base <url>` uses a running test bb instead,
+`--no-threads` skips the agent threads and the dialogs. See the header of
+`tools/livecheck.mjs` for all options.
+
+It never touches the bb you work in, at ports 38886 (its server) and 38887
+(its host daemon) (#346). It refuses either one as `--port`, as the
+throwaway bb's host daemon on the next port, and as the port of `--base`.
+Every bb command it runs gets a data directory of the run's own: the
+throwaway bb's, or with `--base` an empty `cli/` in the run's temp
+directory, so the bb CLI never reads your bb's config (whose `serverUrl`
+would win over the test bb's address) or its token. With `--base` the CLI
+is told that the host daemon listens on the port after `--base`'s, as bb
+lays them out; its default would be 38887. Chrome is kept off both ports
+at any address (`--host-resolver-rules`, without a proxy): a page, the next
+hop of a redirect, a fetch, an image or a WebSocket that goes there fails as
+`net::ERR_NAME_NOT_RESOLVED` before a connection is made, and the log names
+it ("kept the browser off …"). A route of the command line that leaves the
+origin of the bb it is opened on is refused.
 
 Two of its screens are the settings of experiments, Settings → Plugins →
 Account Pooler and → bb harness (#328): the throwaway bb turns on the bb
@@ -2655,13 +2670,16 @@ later runs reuse it, and a new bb version only adds its own layers.
 
 `npm run livecheck:smoke` tests the live check itself, so that a broken tool
 does not read as a broken translation. In the same image and isolation as
-`livecheck:docker` it runs the check three times: one screen in one language
+`livecheck:docker` it runs the check four times: one screen in one language
 (it must pass, with a report of the documented shape and a screenshot), with
-something already answering on the throwaway bb's port, and against a stand-in
+something already answering on the throwaway bb's port, against a stand-in
 server with a page that shows no translation, one whose connection drops, and
-two translated pages covered by bb's first-run guide and by a dialog. The last
-two runs must end in "Not checked" entries of the report, not in a crash, and
-no covered page may be scored. No run may leave a temp directory of the check
+two translated pages covered by bb's first-run guide and by a dialog, and
+against a stand-in server whose page redirects on its own origin and then to
+a stand-in port of the bb you work in, which the browser is kept off like
+38886 and 38887 (`LIVECHECK_BLOCK_PORTS`, #346): nothing may reach that port.
+Those three runs must end in "Not checked" entries of the report, not in a
+crash, and no covered page may be scored. No run may leave a temp directory of the check
 behind, and before the first-screen run the smoke plants six leftovers next
 to it: that run must remove the two that may go (two days old, nothing uses
 them) and keep the four that may not (changed an hour ago, in a process's

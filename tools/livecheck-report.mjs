@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * Pieces of the live check that need no browser: which languages there are,
- * which ports a run may use, the CI matrix, counting a language's screens,
- * report.json and report.md, and merging the reports of single-language runs
- * into one.
+ * which ports and addresses a run may use, the environment of its bb CLI
+ * commands, the browser's arguments that keep it off the bb you work in,
+ * the CI matrix, counting a language's screens, report.json and report.md,
+ * and merging the reports of single-language runs into one.
  *
  * Usage (CI):
  *   node tools/livecheck-report.mjs matrix
@@ -48,27 +49,137 @@ export function selectLocales(value, known) {
   return list;
 }
 
-/** The bb you work in. Nothing in the live check may talk to it. */
-export const LIVE_PORT = 38886;
+/**
+ * The bb you work in: its server and its host daemon. Nothing in the live
+ * check may talk to either (#346).
+ */
+export const LIVE_PORTS = Object.freeze([38886, 38887]);
+/** Its server's port. */
+export const LIVE_PORT = LIVE_PORTS[0];
+
+/** The port of an address: the one it names, else its scheme's (443 for https and wss). */
+export function portOf(address) {
+  const url = new URL(address);
+  return Number(url.port || (url.protocol === "https:" || url.protocol === "wss:" ? 443 : 80));
+}
+
+const isPort = (value) => Number.isInteger(value) && value >= 1 && value <= 65535;
 
 /**
  * The server port of the throwaway bb (`--port`; its host daemon gets the
- * next one) and the origin of `--base`. Refuses an invalid port and any
- * target that is the bb you work in.
+ * next one), the origin of `--base`, and the port the bb CLI is told the
+ * host daemon of this machine listens on (`daemonPort`): the throwaway bb's,
+ * or with --base the one after its port, as bb lays them out. Without it the
+ * CLI would ask the working bb's daemon (38887, its default). Refuses an
+ * invalid port or address, and every one of these ports that is the bb you
+ * work in (LIVE_PORTS).
  */
 export function resolveTarget({ port: portValue, base: baseValue }) {
   const port = Number(portValue);
   if (!Number.isInteger(port) || port < 1024 || port > 65534) {
     throw new Error(`invalid --port: ${portValue}`);
   }
-  const base = baseValue ? new URL(baseValue).origin : undefined;
-  const basePort = base
-    ? Number(new URL(base).port || (new URL(base).protocol === "https:" ? 443 : 80))
-    : port;
-  if ([port, port + 1, basePort].includes(LIVE_PORT)) {
-    throw new Error(`port ${LIVE_PORT} is the bb you work in; use a test instance`);
+  let base;
+  if (baseValue) {
+    let url;
+    try {
+      url = new URL(baseValue);
+    } catch {
+      throw new Error(`invalid --base: ${baseValue}`);
+    }
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      throw new Error(`invalid --base: ${baseValue} is no http or https address`);
+    }
+    base = url.origin;
   }
-  return { port, base };
+  const daemonPort = base ? portOf(base) + 1 : port + 1;
+  if (!isPort(daemonPort)) throw new Error(`invalid --base: ${baseValue} leaves no port for its host daemon`);
+  const ports = [
+    ["--port", port],
+    ["the host daemon of --port", port + 1],
+    ...(base ? [["--base", portOf(base)], ["the host daemon of --base", daemonPort]] : []),
+  ];
+  for (const [what, value] of ports) {
+    if (LIVE_PORTS.includes(value)) {
+      throw new Error(`${what} is port ${value}, the bb you work in; use a test instance`);
+    }
+  }
+  return { port, base, daemonPort };
+}
+
+/**
+ * The environment of every bb CLI command of a run (#346): none of the BB_*
+ * variables of the thread this may run in (BB_CLI would re-exec into the
+ * working bb's CLI, BB_THREAD_ID and friends point at it), the test bb's
+ * address, the host daemon port of `resolveTarget`, and `dataDir`, a data
+ * directory of the run's own: the throwaway bb's, or with --base an empty
+ * one in the run's temp directory. bb's launcher reads config.json there,
+ * whose `serverUrl` wins over BB_SERVER_URL, and the CLI the token it sends
+ * a bb on this machine: without BB_DATA_DIR both would be the user's own
+ * bb's (~/.bb). Throws without any of the three.
+ */
+export function cliEnv(env, { base, dataDir, daemonPort }) {
+  if (!base || !dataDir || !isPort(daemonPort)) {
+    throw new Error("a bb CLI command needs the test bb's address, a data directory of the run's own and a host daemon port");
+  }
+  if (LIVE_PORTS.includes(portOf(base)) || LIVE_PORTS.includes(daemonPort)) {
+    throw new Error(`a bb CLI command of the live check never goes to ports ${LIVE_PORTS.join(" or ")}`);
+  }
+  const result = {};
+  for (const [key, value] of Object.entries(env)) {
+    if (!key.startsWith("BB_")) result[key] = value;
+  }
+  result.BB_SERVER_URL = base;
+  result.BB_DATA_DIR = dataDir;
+  result.BB_HOST_DAEMON_PORT = String(daemonPort);
+  return result;
+}
+
+/**
+ * The address of `route` on `base`, as the check opens it
+ * (`${base}${route}`). Refuses one that leaves base's origin (#346): a
+ * route like `@127.0.0.1:38886/` makes base a user name.
+ */
+export function pageUrl(base, route) {
+  let url;
+  try {
+    url = new URL(`${base}${route}`);
+  } catch {
+    throw new Error(`route ${route}: no address on ${base}`);
+  }
+  if (url.origin !== base) throw new Error(`route ${route} leads to ${url.origin}, not ${base}`);
+  return url.href;
+}
+
+/**
+ * The ports the browser is kept off (`browserArgs`): LIVE_PORTS and those
+ * of `extra` (LIVECHECK_BLOCK_PORTS, separated by commas: the smoke's
+ * stand-in for them). Never fewer than LIVE_PORTS.
+ */
+export function guardedPorts(extra = "") {
+  const more = extra
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .map((value) => {
+      const port = Number(value);
+      if (!/^\d+$/.test(value) || !isPort(port)) throw new Error(`LIVECHECK_BLOCK_PORTS: ${value} is no port`);
+      return port;
+    });
+  return [...new Set([...LIVE_PORTS, ...more])];
+}
+
+/**
+ * Chrome's arguments that keep the browser off `ports` (#346), at any
+ * address: a request to one of them fails as net::ERR_NAME_NOT_RESOLVED
+ * before a connection is made, whatever makes it: a page, the next hop of
+ * a redirect (which a route handler of Playwright never sees), a fetch, an
+ * image, a WebSocket. Chrome resolves every host itself, so no proxy: one
+ * would resolve the host out of the rule's reach.
+ */
+export function browserArgs(ports = LIVE_PORTS) {
+  if (!ports.length || !ports.every(isPort)) throw new Error(`no ports to keep the browser off: ${ports}`);
+  return ["--no-proxy-server", `--host-resolver-rules=${ports.map((port) => `MAP *:${port} ~NOTFOUND`).join(", ")}`];
 }
 
 /** Share of translated text nodes in percent; 0 when there is no text at all. */

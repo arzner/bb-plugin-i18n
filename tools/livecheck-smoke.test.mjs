@@ -1,22 +1,27 @@
 import { describe, expect, it } from "vitest";
 
 import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
-import { buildReport, newLocaleResult, noteScan, renderMarkdown } from "./livecheck-report.mjs";
+import { LIVE_PORTS, buildReport, guardedPorts, newLocaleResult, noteScan, pageUrl, renderMarkdown } from "./livecheck-report.mjs";
 import { PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 import { STALE_MS, keepReason } from "./livecheck-cleanup.mjs";
 import {
   ANSWERING_PORT,
   COVERED,
+  FAKE_PORT,
   GONE_PID,
+  GUARD_ROUTE,
+  GUARDED_PORT,
   LEFTOVERS,
   NO_PAGE_ROUTES,
   PHONE_SCREENS,
   PORT,
+  REDIRECTS,
   SCREEN,
   SILENT_PORT,
   WIDTHS,
   cleanupErrors,
   fakePage,
+  guardErrors,
   noPageErrors,
   portTakenErrors,
   screenErrors,
@@ -316,6 +321,61 @@ describe("no-page scenario", () => {
       expect.stringMatching(/^12 problems, expected 13/),
       "drop@1100 is not reported as a failed navigation",
     ]);
+  });
+});
+
+/** A run of the `guard` scenario as it should end: the redirect fails at each width, the drawer finds no bb. */
+function guardRun() {
+  const problems = WIDTHS.map(
+    (width) => `de hop@${width}: Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:${FAKE_PORT}/hop`,
+  );
+  problems.push(`de drawer@${PHONE_WIDTH}: no translated label appeared`);
+  const run = asRun(report({ problems, results: { de: withPhone(newLocaleResult()) } }), 1);
+  run.log = `[livecheck] kept the browser off http://127.0.0.1:${GUARDED_PORT}/ (net::ERR_NAME_NOT_RESOLVED)\n`;
+  return run;
+}
+
+describe("guard scenario (#346)", () => {
+  it("redirects on the stand-in's own origin first, then to a stand-in port of the bb you work in", () => {
+    expect(REDIRECTS[GUARD_ROUTE]).toBe("/redirect");
+    expect(REDIRECTS["/redirect"]).toBe(`http://127.0.0.1:${GUARDED_PORT}/`);
+    // A port of its own: never the bb you work in, nor another port of the smoke.
+    expect(LIVE_PORTS).not.toContain(GUARDED_PORT);
+    expect([PORT, PORT + 1, FAKE_PORT, ANSWERING_PORT, SILENT_PORT]).not.toContain(GUARDED_PORT);
+    expect(guardedPorts(String(GUARDED_PORT))).toEqual([...LIVE_PORTS, GUARDED_PORT]);
+    expect(pageUrl(`http://127.0.0.1:${FAKE_PORT}`, GUARD_ROUTE)).toBe(`http://127.0.0.1:${FAKE_PORT}/hop`);
+  });
+
+  it("passes when every window size was kept off the stand-in and nothing reached it", () => {
+    expect(guardErrors(guardRun(), { locale: "de", hits: [] })).toEqual([]);
+  });
+
+  it("fails when anything reached the stand-in, or the log does not name it", () => {
+    const run = guardRun();
+    run.log = "";
+    expect(guardErrors(run, { locale: "de", hits: ["/"] })).toEqual([
+      "the browser reached the stand-in of the bb you work in: /",
+      `the log does not say the browser was kept off http://127.0.0.1:${GUARDED_PORT}/`,
+    ]);
+  });
+
+  it("fails a redirect that failed otherwise, or was followed", () => {
+    const run = guardRun();
+    run.report.problems[1] = run.report.problems[1].replace("ERR_NAME_NOT_RESOLVED", "ERR_CONNECTION_REFUSED");
+    run.markdown = renderMarkdown(run.report);
+    expect(guardErrors(run, { locale: "de" })).toEqual([expect.stringMatching(/^hop@1100 is not reported as kept off the stand-in/)]);
+    const followed = guardRun();
+    followed.report.problems = followed.report.problems.filter((item) => !item.startsWith("de hop@390"));
+    followed.markdown = renderMarkdown(followed.report);
+    expect(guardErrors(followed, { locale: "de" })).toEqual([
+      expect.stringMatching(/^hop@390 is not reported as kept off the stand-in/),
+      expect.stringMatching(/^3 problems, expected one per window size/),
+    ]);
+  });
+
+  it("fails a crash instead of a report", () => {
+    const run = { code: 1, timedOut: false, files: [], reportError: "missing", log: guardRun().log };
+    expect(guardErrors(run, { locale: "de" })).toEqual(["no readable report.json (missing)"]);
   });
 });
 

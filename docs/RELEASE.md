@@ -713,7 +713,8 @@ It starts a throwaway bb X.Y.Z on port 39886 with its own data directory,
 installs the plugin from the worktree, creates three demo agent threads
 (Claude Code and Codex must be logged in) and checks every language. It needs
 the network and Chrome, so run it outside the command sandbox. Never point it
-at the bb you work in (port 38886); the tool refuses to. The report goes to
+at the bb you work in (ports 38886 and 38887); the tool refuses to, and its
+browser cannot reach them, not even through a redirect. The report goes to
 `livecheck-report/` in the worktree (ignored by git), and the throwaway bb's
 directory goes at the end of the run; with `--keep` it stays, and the run
 prints how to stop the bb and remove the directory: do both when you are done
