@@ -447,13 +447,17 @@ export function listTriggers([selector, mark, within = null, context = false, on
  * Whether the trigger `now` (`listTriggers` with `only`) is still the one
  * `planned` was: the same element, role, popup, labels (its whole text, what
  * `aria-labelledby` names) and the same answers to what keeps a trigger
- * closed, and a click at its centre lands on it (`hit`). React may have
+ * closed, and a click at its centre lands on it (`hit`; for a context
+ * menu's element, also on a control inside it: a right click activates
+ * nothing). React may have
  * given the element another purpose since it was listed (also on the
  * hover right before the click); then it is not clicked. The caller also
  * runs `skipReason` on `now` again.
  */
 export function sameTrigger(planned, now) {
-  if (!now || now.hit !== "self") return false;
+  // A right click activates nothing: on a row it may land on the link or the button inside.
+  const lands = now?.hit === "self" || (Boolean(planned.signature) && now?.hit === "a control inside");
+  if (!now || !lands) return false;
   const fields = [
     "tag", "role", "haspopup", "aria", "fullText", "title", "named", "href", "submit", "reset", "toggle", "item",
     "editable", "inside", "disabled", "region",

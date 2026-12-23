@@ -492,6 +492,10 @@ describe("the pass in the page", () => {
       const [covered] = await again();
       expect(covered.hit).toBe("covered");
       expect(sameTrigger(planned, covered)).toBe(false);
+      // A right click on a row may land on a control inside it, not on a cover.
+      expect(sameTrigger({ ...planned, signature: "div" }, { ...planned, hit: "a control inside" })).toBe(true);
+      expect(sameTrigger(planned, { ...planned, hit: "a control inside" })).toBe(false);
+      expect(sameTrigger({ ...planned, signature: "div" }, { ...planned, hit: "covered" })).toBe(false);
     });
   });
 
