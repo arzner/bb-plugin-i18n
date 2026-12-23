@@ -258,6 +258,38 @@ describe.each(REGISTRY)("the composer's project button in %s (#282, #283)", (loc
       expect(shown()).toEqual(["All projects", "All projects", hintOf("All projects")]);
     });
 
+    it("notes the pick a write of ours sets off in the middle of the first walk, before the menu goes (#402)", () => {
+      // An element at the end of the compact label answers our translation
+      // of its hint: the person's pick of a project named like bb's "All
+      // projects" shows, and the menu closes. Only the look at the empty
+      // element after it, still in that walk, reads the closing menu.
+      const named: Item = { value: "proj_named", label: "All projects" };
+      const pickOnWrite = `x-pick-on-write-${locale.toLowerCase()}`;
+      if (customElements.get(pickOnWrite) === undefined) {
+        customElements.define(
+          pickOnWrite,
+          class extends HTMLElement {
+            static observedAttributes = ["title"];
+            attributeChangedCallback(_attribute: string, _old: string | null, value: string | null) {
+              if (value === null || value === "Settings" || this.dataset.done !== undefined) return;
+              this.dataset.done = "";
+              this.classList.add("bb-thread-title");
+              pick(ALL, named);
+            }
+          },
+        );
+      }
+      start(
+        archivedFilters(
+          projectButton("All projects", `All projects<${pickOnWrite} title="Settings"></${pickOnWrite}><i></i>`, "Folder", false, true),
+        ) + menu([named, ALL], ALL.value),
+      );
+      expect(document.querySelector(pickOnWrite)!.hasAttribute("data-done")).toBe(true);
+      menuGone();
+      translator!.flush();
+      expect(shown()).toEqual(["All projects", "All projects", hintOf("All projects")]);
+    });
+
     it.each([
       ["bb's Personal", PERSONAL, true],
       ["a person's project named Personal", NAMED_PERSONAL, false],

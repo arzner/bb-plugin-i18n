@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.106 (bb 0.52.0)
+## 0.12.108 (bb 0.52.0)
 
 - Every one of bb 0.52.0's label templates is now looked at (#273, tier
   3, the plugin servers and host daemons): the group "Not looked at yet"
@@ -41,6 +41,23 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   groups (#375, outside bb's page, no screen). Filed: #418 (a thread's
   setup steps stay English in the setup row's body), #419 (the MCP
   gateway's card rows are not in the snapshot).
+
+## 0.12.106 (bb 0.52.0)
+
+- The translator asks whether a place is a name a person gave once per
+  element it walks, no longer for every text and hint again on each of
+  their ancestors (#402): a text or a hint the walk reaches knows from the
+  walk that none above it is one, and an element the walk knows so that
+  holds no hint of bb's or of ours is not looked up at all (other elements
+  still are: the look also notes what the project filter's menu shows).
+  Knowledge stops at a form, whose controls can hide its properties. Any
+  change of the page in the middle of a walk that could change the answer
+  makes the walk ask again: a hint written (a custom element may answer
+  it), a text turned empty, bb's changes taken in. A text bb changes in
+  place, or adds alone, still asks every ancestor, as before. What is kept
+  and what is translated stays the same; in Chrome the plugin's first pass
+  over the plugin catalog takes a quarter of its time (1.4 s to 0.35 s on
+  a busy host).
 
 ## 0.12.105 (bb 0.52.0)
 
