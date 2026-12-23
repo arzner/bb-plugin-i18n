@@ -956,8 +956,8 @@ in its place, never for another label of the same shape.
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | “`{name}`” CSV 미리 보기 |
 | `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | “`{name}`” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다. |
 | `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | “`{name}`” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다. |
-| Open `{name}` | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기 |
-| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기(제출하지 않은 임시 메시지) |
+| Open `{name}` | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | “`{name}`” 스레드 열기 |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | “`{name}`” 스레드 열기(제출하지 않은 임시 메시지) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션에 새 스레드 |
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션 작업 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 열기 |
@@ -1187,8 +1187,8 @@ in its place, never for another label of the same shape.
 | Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 전환 중: `{name}` |
 | Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 전환됨: `{name}` |
 | Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 이미 이 브랜치에 있음: `{name}` |
-| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림 |
-| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림; {label} |
+| `{name}` — open in split | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — 분할 창에서 열림 |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — 분할 창에서 열림; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 분할 창에서 열린 스레드 있음 |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 80% 이상 사용되었습니다. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 95% 이상 사용되었습니다. |
@@ -1264,7 +1264,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | “`{name}`” 플러그인이 호환되지 않음: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | “`{name}`” 프로젝트에 있음 |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 검색: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기 — {label} |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | “`{name}`” 스레드 열기 — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | “`{name}`” 지우기 |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 이 스레드의 `{name}` |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 에이전트용 `{name}` 켜짐 |

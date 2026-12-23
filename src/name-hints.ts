@@ -25,7 +25,10 @@
  * The places (`NAME_PLACES`; the translator finds them in bb's markup):
  *
  * - `thread`: the link over a thread's row in the sidebar; `{name}` is the
- *   thread's title as the row shows it.
+ *   thread's title as the row shows it. Also (#375, part 3) a recent
+ *   thread's link on a phone's home screen ("Open <title> — <status>"),
+ *   its title the link's text, bb's own status by its exact entry in the
+ *   `{label}`, a plugin's as written.
  * - `group`: the header of a sidebar group a person named, a project's or a
  *   machine's, the tooltip of its new-thread button, and the sheet of a
  *   project's or a machine's group's actions on a touch screen; `{name}` is
@@ -216,7 +219,13 @@
  *   `ai-service`, `provider-setup`, `machine-setup`, `worktree-paused`,
  *   `pull-request-status`; part 2: `plugin-schedule`, `cookie-import`,
  *   `server-move`, `task-prefix`, `renderer-choice`, `plugin-crash`,
- *   `provider-cli-job`.
+ *   `provider-cli-job`; part 3: `tasks`, `provider-row`,
+ *   `project-variable`, `project-machine`, `machine-route`,
+ *   `settings-button`, `plugin-page`, `updates-failed`, `automation-next`,
+ *   `bb-update`, `compose-blocked`, `diff-file`, `plugin-warning`,
+ *   `thread-project`, `resource-search`, and of rarer plugins
+ *   `plugin-form`, `mcp`, `harness`, `branch-picker`, `pdf-preview`,
+ *   `acp-registry`, `storage`, `shared-ports`.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -1623,7 +1632,7 @@ export function describePlace(place: NamePlace): string {
   if (isLabelPlace(place)) return [...new Set(labelRows(place).map((row) => row.where))].join("; ");
   switch (place as CodePlace) {
     case "thread":
-      return "the link over a thread's row in the sidebar";
+      return "the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen";
     case "group":
       return (
         "the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button " +

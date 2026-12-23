@@ -962,8 +962,8 @@ in its place, never for another label of the same shape.
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | Vista previa CSV de «`{name}`» |
 | `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` está sin conexión. Se muestra la última actualización. |
 | `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` está sin conexión. El uso se actualizará cuando se vuelva a conectar. |
-| Open `{name}` | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» |
-| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» (borrador sin enviar) |
+| Open `{name}` | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Abrir el hilo «`{name}`» |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Abrir el hilo «`{name}`» (borrador sin enviar) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Nuevo hilo en la sección «`{name}`» |
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Acciones de la sección «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Abrir la máquina «`{name}`» |
@@ -1193,8 +1193,8 @@ in its place, never for another label of the same shape.
 | Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Cambiando a la rama `{name}` |
 | Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Se cambió a la rama `{name}` |
 | Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Ya en la rama `{name}` |
-| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — abierto en división |
-| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — abierto en división; {label} |
+| `{name}` — open in split | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — abierto en división |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — abierto en división; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — contiene un hilo abierto en división |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: una ventana de uso de una cuenta está al 80% o más. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: una ventana de uso de una cuenta está al 95% o más. |
@@ -1270,7 +1270,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | El plugin «`{name}`» es incompatible: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | En el proyecto «`{name}`» |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | Buscar: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» — {label} |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Abrir el hilo «`{name}`» — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | Borrar «`{name}`» |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` en este hilo |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` activado para agentes |

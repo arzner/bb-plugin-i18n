@@ -956,8 +956,8 @@ in its place, never for another label of the same shape.
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | 「`{name}`」的 CSV 預覽 |
 | `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 已離線，顯示上次更新的資料。 |
 | `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` 已離線，重新連線後將重新整理用量。 |
-| Open `{name}` | the link over a thread's row in the sidebar | 開啟對話「`{name}`」 |
-| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | 開啟對話「`{name}`」（有未送出的草稿） |
+| Open `{name}` | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | 開啟對話「`{name}`」 |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | 開啟對話「`{name}`」（有未送出的草稿） |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 在「`{name}`」區段中建立新對話 |
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」區段操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | 開啟機器「`{name}`」 |
@@ -1187,8 +1187,8 @@ in its place, never for another label of the same shape.
 | Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在切換到分支 `{name}` |
 | Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已切換到分支 `{name}` |
 | Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已在分支 `{name}` 上 |
-| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 已在分割畫面中開啟 |
-| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 已在分割畫面中開啟；{label} |
+| `{name}` — open in split | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — 已在分割畫面中開啟 |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — 已在分割畫面中開啟；{label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 包含已在分割畫面中開啟的對話 |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：某個帳號的用量視窗已用至少 80%。 |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：某個帳號的用量視窗已用至少 95%。 |
@@ -1264,7 +1264,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | 外掛「`{name}`」不相容：`{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | 在專案「`{name}`」中 |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 搜尋：`{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | 開啟對話「`{name}`」 — {label} |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | 開啟對話「`{name}`」 — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | 清除「`{name}`」 |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 此對話中的 `{name}` |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 為代理程式啟用 `{name}` |

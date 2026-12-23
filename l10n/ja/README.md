@@ -951,8 +951,8 @@ in its place, never for another label of the same shape.
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | 「`{name}`」の CSV プレビュー |
 | `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` はオフラインです。前回の更新内容を表示しています。 |
 | `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` はオフラインです。再接続すると使用量が更新されます。 |
-| Open `{name}` | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く |
-| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く（未送信の下書きあり） |
+| Open `{name}` | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | スレッド「`{name}`」を開く |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | スレッド「`{name}`」を開く（未送信の下書きあり） |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」セクションに新しいスレッド |
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」セクションの操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | マシン「`{name}`」を開く |
@@ -1182,8 +1182,8 @@ in its place, never for another label of the same shape.
 | Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` に切り替えています |
 | Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` に切り替えました |
 | Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | すでにブランチ `{name}` にいます |
-| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 分割で開いています |
-| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 分割で開いています；{label} |
+| `{name}` — open in split | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — 分割で開いています |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — 分割で開いています；{label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 分割で開いているスレッドがあります |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：アカウントの使用量ウィンドウのいずれかが 80% 以上使用されています。 |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：アカウントの使用量ウィンドウのいずれかが 95% 以上使用されています。 |
@@ -1259,7 +1259,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | プラグイン「`{name}`」は互換性がありません: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | プロジェクト「`{name}`」 |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 検索: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く — {label} |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | スレッド「`{name}`」を開く — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | 「`{name}`」をクリア |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | このスレッドの `{name}` |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` をエージェントに有効化 |

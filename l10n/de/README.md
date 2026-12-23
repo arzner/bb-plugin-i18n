@@ -957,8 +957,8 @@ in its place, never for another label of the same shape.
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | CSV-Vorschau von „`{name}`“ |
 | `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` ist offline. Der letzte Stand wird angezeigt. |
 | `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` ist offline. Die Nutzung wird aktualisiert, sobald der Rechner wieder verbunden ist. |
-| Open `{name}` | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen |
-| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen (nicht gesendeter Entwurf) |
+| Open `{name}` | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Thread „`{name}`“ öffnen |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Thread „`{name}`“ öffnen (nicht gesendeter Entwurf) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Neuer Thread im Abschnitt „`{name}`“ |
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Aktionen für Abschnitt „`{name}`“ |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Rechner „`{name}`“ öffnen |
@@ -1188,8 +1188,8 @@ in its place, never for another label of the same shape.
 | Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Wechsel zu Branch `{name}` |
 | Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Zu Branch `{name}` gewechselt |
 | Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Bereits auf Branch `{name}` |
-| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet |
-| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet; {label} |
+| `{name}` — open in split | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — in geteilter Ansicht geöffnet |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — in geteilter Ansicht geöffnet; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — enthält einen Thread in geteilter Ansicht |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: Ein Nutzungsfenster eines Kontos ist zu mindestens 80 % ausgeschöpft. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: Ein Nutzungsfenster eines Kontos ist zu mindestens 95 % ausgeschöpft. |
@@ -1265,7 +1265,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Plugin „`{name}`“ ist inkompatibel: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | Im Projekt „`{name}`“ |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | Suche: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | Thread „`{name}`“ öffnen — {label} |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Thread „`{name}`“ öffnen — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | „`{name}`“ leeren |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` in diesem Thread |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` für Agenten aktiviert |

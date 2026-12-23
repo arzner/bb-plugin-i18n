@@ -958,8 +958,8 @@ in its place, never for another label of the same shape.
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | Перегляд CSV-файлу «`{name}`» |
 | `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` не в мережі. Показано останнє оновлення. |
 | `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` не в мережі. Дані про використання оновляться, коли машина знову під’єднається. |
-| Open `{name}` | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» |
-| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» (ненадіслана чернетка) |
+| Open `{name}` | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Відкрити тред «`{name}`» |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Відкрити тред «`{name}`» (ненадіслана чернетка) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Новий тред у розділі «`{name}`» |
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Дії з розділом «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Відкрити машину «`{name}`» |
@@ -1189,8 +1189,8 @@ in its place, never for another label of the same shape.
 | Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Перехід на гілку `{name}` |
 | Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Виконано перехід на гілку `{name}` |
 | Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Уже на гілці `{name}` |
-| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — відкритий поруч |
-| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — відкритий поруч; {label} |
+| `{name}` — open in split | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — відкритий поруч |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — відкритий поруч; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — є тред, відкритий поруч |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: в одному з вікон ліміту облікового запису використано щонайменше 80%. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: в одному з вікон ліміту облікового запису використано щонайменше 95%. |
@@ -1266,7 +1266,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» несумісний: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | У проєкті «`{name}`» |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | Пошук: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» — {label} |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Відкрити тред «`{name}`» — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | Очистити «`{name}`» |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` у цьому треді |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}`: увімкнено для агентів |
