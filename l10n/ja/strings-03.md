@@ -207,7 +207,7 @@
 | It is no longer a worktree of this repository | このリポジトリのワークツリーではなくなっています | plugin storage-retention (notWorktree) | `src/bb-0.51-08.json` |
 | It may have been removed by an edit or hidden by a context clear. | 編集で削除されたか、コンテキストクリアで非表示になった可能性があります。 | thread-detail (description) | `src/bb-0.51-03.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | 互換性のない変更が含まれている可能性があるため、確認するまで bb はインストールしません。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| It says: | サーバーからのメッセージ： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | 理由： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 別のコンピューターの bb で開かれたタブです。 | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | 入力欄に保存されているので、再試行できます。 | thread-and-compose (description) | `src/bb-0.51-03.json` |
 | Italic | 斜体 | plugin tasks (label) | `src/bb-0.51-08.json` |

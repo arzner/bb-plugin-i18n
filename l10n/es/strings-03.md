@@ -169,7 +169,7 @@
 | It is no longer a worktree of this repository | Ya no es un worktree de este repositorio | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Puede que se eliminara con una edición o se ocultara al limpiar el contexto. | thread-detail (description) | `src/bb-0.51-03.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | Puede incluir cambios incompatibles, así que bb no lo instalará hasta que lo revises. | ToolsView (text) | `src/bb-0.51-03.json` |
-| It says: | Respuesta: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | Motivo: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Se abrió en bb en otro equipo. | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | Se guardó en su cuadro de mensaje para que puedas reintentar. | thread-and-compose (description) | `src/bb-0.51-03.json` |
 | Italic | Cursiva | plugin tasks (label) | `src/bb-0.51-09.json` |

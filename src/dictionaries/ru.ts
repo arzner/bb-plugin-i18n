@@ -2601,7 +2601,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "It may have been removed by an edit or hidden by a context clear.": "Возможно, оно было удалено правкой или скрыто очисткой контекста.",
   "It may include breaking changes, so bb won’t install it until you review it.": "Она может содержать несовместимые изменения, поэтому bb не установит её, пока ты её не проверишь.",
   "It runs on your machine, and is waiting for you when you’re back.": "Он работает на твоей машине и ждёт твоего возвращения.",
-  "It says:": "Ответ:",
+  "It says:": "Причина:",
   "It was opened in bb on a different computer.": "Она была открыта в bb на другом компьютере.",
   "It's saved in its composer so you can retry.": "Оно сохранено в поле ввода, так что можно повторить.",
   "Italic": "Курсив",

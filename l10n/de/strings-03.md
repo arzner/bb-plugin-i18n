@@ -719,7 +719,7 @@
 | It may have been removed by an edit or hidden by a context clear. | Die Nachricht wurde möglicherweise durch eine Bearbeitung entfernt oder durch das Leeren des Kontexts ausgeblendet. | thread-detail (description) | `src/bb-0.50-23.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | Das Update kann inkompatible Änderungen enthalten, daher installiert bb es erst, wenn du es geprüft hast. | ToolsView (text) | `src/bb-0.50-25.json` |
 | It runs on your machine, and is waiting for you when you’re back. | Es läuft auf deinem Rechner und wartet auf dich, wenn du zurück bist. |  | `src/bb-0.50-09.json` |
-| It says: | Antwort: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | Begründung: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Er wurde in bb auf einem anderen Computer geöffnet. | BrowserTabDeck (body) | `src/bb-0.50-01.json` |
 | It's saved in its composer so you can retry. | Die Nachricht ist in ihrem Eingabefeld gespeichert, du kannst es also erneut versuchen. | thread-and-compose (description) | `src/bb-0.50-16.json` |
 | Italic | Kursiv | plugin tasks (label) | `src/bb-0.50-34.json` |

@@ -2554,7 +2554,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "It may have been removed by an edit or hidden by a context clear.": "Die Nachricht wurde möglicherweise durch eine Bearbeitung entfernt oder durch das Leeren des Kontexts ausgeblendet.",
   "It may include breaking changes, so bb won’t install it until you review it.": "Das Update kann inkompatible Änderungen enthalten, daher installiert bb es erst, wenn du es geprüft hast.",
   "It runs on your machine, and is waiting for you when you’re back.": "Es läuft auf deinem Rechner und wartet auf dich, wenn du zurück bist.",
-  "It says:": "Antwort:",
+  "It says:": "Begründung:",
   "It was opened in bb on a different computer.": "Er wurde in bb auf einem anderen Computer geöffnet.",
   "It's saved in its composer so you can retry.": "Die Nachricht ist in ihrem Eingabefeld gespeichert, du kannst es also erneut versuchen.",
   "Italic": "Kursiv",

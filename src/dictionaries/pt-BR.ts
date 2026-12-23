@@ -2056,7 +2056,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "It is no longer a worktree of this repository": "Não é mais um worktree deste repositório",
   "It may have been removed by an edit or hidden by a context clear.": "Pode ter sido removido por uma edição ou ocultado por uma limpeza de contexto.",
   "It may include breaking changes, so bb won’t install it until you review it.": "Pode incluir mudanças incompatíveis, então o bb não vai instalá-la até você revisar.",
-  "It says:": "Resposta:",
+  "It says:": "Motivo:",
   "It was opened in bb on a different computer.": "Foi aberta no bb em outro computador.",
   "It's saved in its composer so you can retry.": "Ela fica salva na caixa de mensagem para você tentar de novo.",
   "Italic": "Itálico",

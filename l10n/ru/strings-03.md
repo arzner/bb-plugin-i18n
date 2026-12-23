@@ -798,7 +798,7 @@
 | It may have been removed by an edit or hidden by a context clear. | Возможно, оно было удалено правкой или скрыто очисткой контекста. | thread-detail (description) | `src/bb-0.50.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | Она может содержать несовместимые изменения, поэтому bb не установит её, пока ты её не проверишь. | ToolsView (text) | `src/bb-0.50.json` |
 | It runs on your machine, and is waiting for you when you’re back. | Он работает на твоей машине и ждёт твоего возвращения. |  | `src/wave2-09.json` |
-| It says: | Ответ: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | Причина: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Она была открыта в bb на другом компьютере. | BrowserTabDeck (body) | `src/bb-0.50.json` |
 | It's saved in its composer so you can retry. | Оно сохранено в поле ввода, так что можно повторить. | thread-and-compose (description) | `src/bb-0.50.json` |
 | Italic | Курсив | plugin tasks (label) | `src/bb-0.50-plugins.json` |

@@ -710,8 +710,10 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       expect(asked("command")).toBe(label("A bb mcp-gateway command run in this thread asks."));
       // bb's command keeps its name.
       expect(asked("command")).toContain("bb mcp-gateway");
-      // The agent's reason, quoted, is the agent's words.
+      // The agent's reason, quoted, is the agent's words; bb's words before it name it the reason.
       expect(text("tool-reason")).toBe("Drop the old Linear server");
+      expect(byId("tool-asked").textContent).toContain(label("It says:"));
+      expect(byId("tool-asked").textContent).not.toContain("It says:");
     });
 
     it("keeps the agent's quoted reason as written where it reads like bb's words, the line around it bb's (review of #427)", () => {

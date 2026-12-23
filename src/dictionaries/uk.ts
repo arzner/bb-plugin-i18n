@@ -2079,7 +2079,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "It is no longer a worktree of this repository": "Воно більше не є робочим деревом цього репозиторію",
   "It may have been removed by an edit or hidden by a context clear.": "Можливо, його прибрало редагування або приховало очищення контексту.",
   "It may include breaking changes, so bb won’t install it until you review it.": "Він може містити несумісні зміни, тому bb не встановить його, доки ти його не переглянеш.",
-  "It says:": "Відповідь:",
+  "It says:": "Причина:",
   "It was opened in bb on a different computer.": "Її відкрили в bb на іншому комп’ютері.",
   "It's saved in its composer so you can retry.": "Його збережено в полі введення, тож можна повторити.",
   "Italic": "Курсив",

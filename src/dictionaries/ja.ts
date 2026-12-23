@@ -2115,7 +2115,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "It is no longer a worktree of this repository": "このリポジトリのワークツリーではなくなっています",
   "It may have been removed by an edit or hidden by a context clear.": "編集で削除されたか、コンテキストクリアで非表示になった可能性があります。",
   "It may include breaking changes, so bb won’t install it until you review it.": "互換性のない変更が含まれている可能性があるため、確認するまで bb はインストールしません。",
-  "It says:": "サーバーからのメッセージ：",
+  "It says:": "理由：",
   "It was opened in bb on a different computer.": "別のコンピューターの bb で開かれたタブです。",
   "It's saved in its composer so you can retry.": "入力欄に保存されているので、再試行できます。",
   "Italic": "斜体",

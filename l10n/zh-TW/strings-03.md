@@ -173,7 +173,7 @@
 | It is no longer a worktree of this repository | 它已不再是此存放庫的工作樹 | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | 它可能已被編輯移除，或因清空上下文而被隱藏。 | thread-detail (description) | `src/bb-0.51-03.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | 它可能包含不相容的變更，因此在你審閱之前 bb 不會安裝它。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| It says: | 伺服器訊息： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | 理由： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 它是在另一台電腦上的 bb 中開啟的。 | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | 它已儲存在其輸入框中，你可以重試。 | thread-and-compose (description) | `src/bb-0.51-03.json` |
 | Italic | 斜體 | plugin tasks (label) | `src/bb-0.51-09.json` |

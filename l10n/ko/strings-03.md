@@ -172,7 +172,7 @@
 | It is no longer a worktree of this repository | 더 이상 이 리포지토리의 워크트리가 아닙니다 | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | 편집으로 제거되었거나 컨텍스트 지우기로 숨겨졌을 수 있습니다. | thread-detail (description) | `src/bb-0.51-03.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | 호환성을 깨는 변경이 있을 수 있으므로 검토하기 전까지 bb가 설치하지 않습니다. | ToolsView (text) | `src/bb-0.51-03.json` |
-| It says: | 서버 메시지: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | 이유: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 다른 컴퓨터의 bb에서 연 탭입니다. | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | 입력창에 저장되어 있으므로 다시 시도할 수 있습니다. | thread-and-compose (description) | `src/bb-0.51-03.json` |
 | Italic | 기울임꼴 | plugin tasks (label) | `src/bb-0.51-09.json` |

@@ -2084,7 +2084,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "It is no longer a worktree of this repository": "它已不再是此存放庫的工作樹",
   "It may have been removed by an edit or hidden by a context clear.": "它可能已被編輯移除，或因清空上下文而被隱藏。",
   "It may include breaking changes, so bb won’t install it until you review it.": "它可能包含不相容的變更，因此在你審閱之前 bb 不會安裝它。",
-  "It says:": "伺服器訊息：",
+  "It says:": "理由：",
   "It was opened in bb on a different computer.": "它是在另一台電腦上的 bb 中開啟的。",
   "It's saved in its composer so you can retry.": "它已儲存在其輸入框中，你可以重試。",
   "Italic": "斜體",

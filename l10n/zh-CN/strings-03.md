@@ -681,7 +681,7 @@
 | It may have been removed by an edit or hidden by a context clear. | 它可能已被编辑删除，或因清空上下文而被隐藏。 | thread-detail (description) | `src/bb-0.51-13.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | 它可能包含不兼容的更改，因此在你审阅之前 bb 不会安装它。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | It runs on your machine, and is waiting for you when you’re back. | 它运行在你的机器上，你回来时它仍在等你。 |  | `src/bb-0.51-02.json` |
-| It says: | 服务器消息： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | 理由： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 它是在另一台计算机上的 bb 中打开的。 | BrowserTabDeck (body) | `src/bb-0.51-05.json` |
 | It's saved in its composer so you can retry. | 它已保存在其输入框中，你可以重试。 | thread-and-compose (description) | `src/bb-0.51-08.json` |
 | Italic | 斜体 | plugin tasks (label) | `src/bb-0.51-11.json` |

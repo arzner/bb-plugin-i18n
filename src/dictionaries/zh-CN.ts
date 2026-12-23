@@ -2584,7 +2584,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "It may have been removed by an edit or hidden by a context clear.": "它可能已被编辑删除，或因清空上下文而被隐藏。",
   "It may include breaking changes, so bb won’t install it until you review it.": "它可能包含不兼容的更改，因此在你审阅之前 bb 不会安装它。",
   "It runs on your machine, and is waiting for you when you’re back.": "它运行在你的机器上，你回来时它仍在等你。",
-  "It says:": "服务器消息：",
+  "It says:": "理由：",
   "It was opened in bb on a different computer.": "它是在另一台计算机上的 bb 中打开的。",
   "It's saved in its composer so you can retry.": "它已保存在其输入框中，你可以重试。",
   "Italic": "斜体",
