@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5025 |
+| translated | 5028 |
 | kept in English on purpose | 57 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 802 |
+| templates | 800 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -72,9 +72,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not list the machines. |
 | [2](strings-02.md) | Could not load machine variables. Try re… | Importance |
 | [3](strings-03.md) | Imported | Other instances |
-| [4](strings-04.md) | Other machines and your phone connect to… | Show details |
-| [5](strings-05.md) | Show diagnostic events | Where the connection exists: "global" fo… |
-| [6](strings-06.md) | Where the connection exists: "global" fo… | ⚡ agent |
+| [4](strings-04.md) | Other machines and your phone connect to… | Show Claude Code's own approval prompts… |
+| [5](strings-05.md) | Show Commit button | When you use BB remotely, tell agents to… |
+| [6](strings-06.md) | Where agent threads spawn for repos that… | ⚡ agent |
 
 ## Templates
 
@@ -877,8 +877,6 @@ examples of the numbers it is used for.
 | Agents in `{name}`, and nowhere else. | Agentes en `{name}` y en ningún otro sitio. |
 | Imported `{n}`. | Importados: `{n}`. |
 | `{n}` of `{n2}` tools. | **1:** `{n}` de `{n2}` herramienta.<br>**1000000:** `{n}` de `{n2}` herramientas.<br>**0, 2, 3:** `{n}` de `{n2}` herramientas. |
-| Sign in to another `{name}` account | Iniciar sesión en otra cuenta de `{name}` |
-| Sign in to `{name}` again | Volver a iniciar sesión en `{name}` |
 | The sign-ins could not be read: {message} | No se pudieron leer los inicios de sesión: {message} |
 | Threads that use this account switch to `{name}`. | Los hilos que usan esta cuenta pasan a `{name}`. |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | Este servidor se inició desde un hilo en `{name}`. Actívalo para enviar las solicitudes de Claude y Codex a su pool en lugar de usar las cuentas de abajo. |

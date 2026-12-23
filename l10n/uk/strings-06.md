@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Коли користуєшся BB віддалено, кажи агентам ділитися серверами через Connect. Діє для нових сеансів агентів. | plugin connect (description) | `src/bb-0.51-11.json` |
+| Where agent threads spawn for repos that are not attached to a BB project. | Де запускаються треди агентів для репозиторіїв, не прив’язаних до проєкту BB. | plugin github (description) | `src/bb-0.51-11.json` |
+| Where agents run | Де працюють агенти | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Де існує підключення: "global" — для всіх проєктів (типово) або ID проєкту — лише для нього. З треду "project" — це проєкт треду, і людина може змінити це в картці | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | Де існує підключення: "global" — для всіх проєктів або ID проєкту — лише для нього | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | Де цей проєкт розташований на кожній машині, а також додаткові теки, які його треди там можуть читати й змінювати. Машині потрібна основна тека, перш ніж вона зможе виконувати треди цього проєкту. Зміни тек застосовуються з наступного ходу кожного треду. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |

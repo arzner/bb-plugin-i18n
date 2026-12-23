@@ -951,8 +951,6 @@
   { "en": "Agents in {name}, and nowhere else.", "uk": "Агенти в проєкті «{name}» і більше ніде." },
   { "en": "Imported {n}.", "uk": "Імпортовано: {n}." },
   { "en": "{n} of {n2} tools.", "uk": "{n} з {n2} інструмента.|{n} з {n2} інструментів.|{n} з {n2} інструментів.|{n} з {n2} інструмента." },
-  { "en": "Sign in to another {name} account", "uk": "Увійти в інший обліковий запис {name}" },
-  { "en": "Sign in to {name} again", "uk": "Знову увійти в {name}" },
   { "en": "The sign-ins could not be read: {message}", "uk": "Не вдалося прочитати список входів: {message}" },
   { "en": "Threads that use this account switch to {name}.", "uk": "Треди, що використовують цей обліковий запис, перейдуть на {name}." },
   { "en": "This server was started from a thread on {name}. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below.", "uk": "Цей сервер запущено з треду на {name}. Увімкни, щоб надсилати запити Claude і Codex до його пулу замість облікових записів нижче." },

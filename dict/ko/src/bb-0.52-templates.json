@@ -592,6 +592,10 @@
     "ko": "행 작업 1: 스레드에 답장"
   },
   {
+    "en": "Row action 1: Notifications",
+    "ko": "행 작업 1: 알림"
+  },
+  {
     "en": "Row action 2: Empty",
     "ko": "행 작업 2: 비어 있음"
   },
@@ -644,6 +648,10 @@
     "ko": "행 작업 2: 스레드에 답장"
   },
   {
+    "en": "Row action 2: Notifications",
+    "ko": "행 작업 2: 알림"
+  },
+  {
     "en": "Row action 3: Empty",
     "ko": "행 작업 3: 비어 있음"
   },
@@ -694,6 +702,10 @@
   {
     "en": "Row action 3: Reply to threads",
     "ko": "행 작업 3: 스레드에 답장"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "ko": "행 작업 3: 알림"
   },
   {
     "en": "Pinned — contains a thread open in split",

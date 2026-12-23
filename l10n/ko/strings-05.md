@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show an environment's git status | 환경의 Git 상태 표시 | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | 텍스트로 표시 | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
+| Show changed files and the merge base above the composer. | 입력창 위에 변경된 파일과 병합 베이스를 표시합니다. | plugin git (description) | `src/bb-0.51-11.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | 전체 액세스에서도 Claude Code 자체 승인 프롬프트(permissions.ask 규칙, ask로 응답하는 PreToolUse 후크, Claude Code 기본 안전 검사)를 표시합니다. 끄면 모든 요청을 승인하므로 무인 스레드가 기다리지 않습니다. 다음 턴부터 적용됩니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Show Commit button | 커밋 버튼 표시 | plugin git (label) | `src/bb-0.51-11.json` |
 | Show Commit in the thread header and actions menu. | 스레드 헤더와 작업 메뉴에 커밋을 표시합니다. | plugin git (description) | `src/bb-0.51-11.json` |
@@ -1005,8 +1008,5 @@
 | What is thread storage? | 스레드 저장소란? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
 | What new threads in this project start with. bb remembers the last options you used here. | 이 프로젝트의 새 스레드가 시작할 때의 설정입니다. bb는 여기서 마지막으로 사용한 옵션을 기억합니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
 | What should change? | 무엇을 바꿀까요? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| What you can build with bb plugins | bb 플러그인으로 만들 수 있는 것 | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
-| What's new in bb | bb의 새로운 기능 | SettingsView (text) | `src/bb-0.51-07.json` |
-| When | 시기 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

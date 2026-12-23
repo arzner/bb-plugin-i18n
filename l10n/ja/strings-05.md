@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Session Mode: Bypass Permissions | セッションモード：権限をバイパス |  | `core.json` |
+| Session Mode: Code | セッションモード：コード |  | `core.json` |
+| Session Mode: Plan | セッションモード：プラン |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Set due date | 期日を設定 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Set how many warm worktrees a project keeps | プロジェクトが用意しておく準備済みワークツリーの数を設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
@@ -1005,8 +1008,5 @@
 | View on GitHub | GitHub で見る | SettingsView (openLabel) | `src/bb-0.51-06.json` |
 | view on GitHub ↗ | GitHub で見る ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | View provider usage in plugin settings and an optional sidebar footer card. | プラグインの設定と、任意のサイドバーのフッターカードで、プロバイダーの使用量を確認します。 | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-09.json` |
-| View the failed bb update | 失敗した bb のアップデートを表示 | SettingsView (openLabel) | `src/bb-0.51-06.json` |
-| Viewed | 確認済み | plugin git, thread-detail (text) | `src/bb-0.51-06.json` |
-| Viewed files | 確認済みのファイル | plugin git (text) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -637,6 +637,7 @@
 | Row action 1: Mark read / unread | Ação da linha 1: Marcar como lida / não lida |  | `src/bb-0.52-templates.json` |
 | Row action 1: Move to section | Ação da linha 1: Mover para seção |  | `src/bb-0.52-templates.json` |
 | Row action 1: New thread in environment | Ação da linha 1: Nova conversa no ambiente |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | Ação da linha 1: Notificações |  | `src/bb-0.52-templates.json` |
 | Row action 1: Notify parent | Ação da linha 1: Notificar a mãe |  | `src/bb-0.52-templates.json` |
 | Row action 1: Open in split | Ação da linha 1: Abrir em divisão |  | `src/bb-0.52-templates.json` |
 | Row action 1: Pin | Ação da linha 1: Fixar |  | `src/bb-0.52-templates.json` |
@@ -650,6 +651,7 @@
 | Row action 2: Mark read / unread | Ação da linha 2: Marcar como lida / não lida |  | `src/bb-0.52-templates.json` |
 | Row action 2: Move to section | Ação da linha 2: Mover para seção |  | `src/bb-0.52-templates.json` |
 | Row action 2: New thread in environment | Ação da linha 2: Nova conversa no ambiente |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | Ação da linha 2: Notificações |  | `src/bb-0.52-templates.json` |
 | Row action 2: Notify parent | Ação da linha 2: Notificar a mãe |  | `src/bb-0.52-templates.json` |
 | Row action 2: Open in split | Ação da linha 2: Abrir em divisão |  | `src/bb-0.52-templates.json` |
 | Row action 2: Pin | Ação da linha 2: Fixar |  | `src/bb-0.52-templates.json` |
@@ -663,6 +665,7 @@
 | Row action 3: Mark read / unread | Ação da linha 3: Marcar como lida / não lida |  | `src/bb-0.52-templates.json` |
 | Row action 3: Move to section | Ação da linha 3: Mover para seção |  | `src/bb-0.52-templates.json` |
 | Row action 3: New thread in environment | Ação da linha 3: Nova conversa no ambiente |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | Ação da linha 3: Notificações |  | `src/bb-0.52-templates.json` |
 | Row action 3: Notify parent | Ação da linha 3: Notificar a mãe |  | `src/bb-0.52-templates.json` |
 | Row action 3: Open in split | Ação da linha 3: Abrir em divisão |  | `src/bb-0.52-templates.json` |
 | Row action 3: Pin | Ação da linha 3: Fixar |  | `src/bb-0.52-templates.json` |
@@ -1004,8 +1007,5 @@
 | Show all | Mostrar tudo | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Show all machines | Mostrar todas as máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show all notifications | Mostrar todas as notificações | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show an environment's git status | Mostrar o status do Git de um ambiente | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | Mostrar como texto | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
-| Show changed files and the merge base above the composer. | Mostrar os arquivos alterados e a base de mesclagem acima da caixa de mensagem. | plugin git (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show Commit button | Mostrar botón Commit | plugin git (label) | `src/bb-0.51-11.json` |
+| Show Commit in the thread header and actions menu. | Muestra Commit en la cabecera del hilo y en el menú de acciones. | plugin git (description) | `src/bb-0.51-11.json` |
+| Show details | Mostrar detalles | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
 | Show diagnostic events | Mostrar eventos de diagnóstico | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
 | Show diff | Mostrar diff | plugin git (text) | `src/bb-0.52-02.json` |
 | Show diff panel | Mostrar panel de diff |  | `core.json` |
@@ -1006,8 +1009,5 @@
 | When stuck | Si se atasca | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
 | When to send | Cuándo enviar | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Cuando usas BB en remoto, indica a los agentes que compartan servidores mediante Connect. Se aplica a las sesiones de agente nuevas. | plugin connect (description) | `src/bb-0.51-11.json` |
-| Where agent threads spawn for repos that are not attached to a BB project. | Dónde se crean los hilos de agentes para los repos que no están vinculados a un proyecto de BB. | plugin github (description) | `src/bb-0.51-11.json` |
-| Where agents run | Dónde se ejecutan los agentes | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
-| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Dónde existe la conexión: "global" para todos los proyectos (por defecto) o un ID de proyecto solo para ese proyecto. Desde un hilo, "project" es el proyecto del hilo, y la persona puede cambiarlo en la tarjeta | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

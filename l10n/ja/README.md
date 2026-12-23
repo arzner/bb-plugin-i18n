@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5138 |
+| translated | 5141 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 794 |
+| templates | 792 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -71,9 +71,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Copy file path |
 | [2](strings-02.md) | Copy filename | Host is offline. |
 | [3](strings-03.md) | Host is paused. | Open with |
-| [4](strings-04.md) | Open with built-in preview | Session Mode: Plan |
-| [5](strings-05.md) | Set a subdirectory when the repository k… | Viewed files |
-| [6](strings-06.md) | Viewed image | ⚡ agent |
+| [4](strings-04.md) | Open with built-in preview | Session Mode: build |
+| [5](strings-05.md) | Session Mode: Bypass Permissions | View provider usage in plugin settings a… |
+| [6](strings-06.md) | View the failed bb update | ⚡ agent |
 
 ## Templates
 
@@ -866,8 +866,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Agents in `{name}`, and nowhere else. | `{name}` のエージェントのみ。 |
 | Imported `{n}`. | `{n}`件をインポートしました。 |
 | `{n}` of `{n2}` tools. | `{n2}`個中`{n}`個のツール。 |
-| Sign in to another `{name}` account | 別の `{name}` アカウントにサインイン |
-| Sign in to `{name}` again | `{name}` にもう一度サインイン |
 | The sign-ins could not be read: {message} | サインイン情報を読み取れませんでした：{message} |
 | Threads that use this account switch to `{name}`. | このアカウントを使うスレッドは `{name}` に切り替わります。 |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | このサーバーは `{name}` 上のスレッドから起動されました。オンにすると、下のアカウントを使う代わりに Claude と Codex のリクエストをそのプールに送ります。 |

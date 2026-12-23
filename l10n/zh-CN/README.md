@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6336 |
+| translated | 6339 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 799 |
+| templates | 797 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -72,9 +72,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Codex, Claude Code and Pi updates availa… | Failed to mark thread unread |
 | [3](strings-03.md) | Failed to mark thread unread. | Mergeability unknown |
 | [4](strings-04.md) | Mergeable | Prompt mentions |
-| [5](strings-05.md) | Prompt mode | Show messages from before a context clea… |
-| [6](strings-06.md) | Show more | Usage could not be collected. |
-| [7](strings-07.md) | Usage could not be collected. Showing la… | 🧠 Extended |
+| [5](strings-05.md) | Prompt mode | Show less |
+| [6](strings-06.md) | Show machines | Usage |
+| [7](strings-07.md) | Usage could not be collected for this ac… | 🧠 Extended |
 
 ## Templates
 
@@ -872,8 +872,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Agents in `{name}`, and nowhere else. | 仅限 `{name}` 中的智能体。 |
 | Imported `{n}`. | 已导入 `{n}` 个。 |
 | `{n}` of `{n2}` tools. | 共 `{n2}` 个工具，显示 `{n}` 个。 |
-| Sign in to another `{name}` account | 登录另一个 `{name}` 账号 |
-| Sign in to `{name}` again | 重新登录 `{name}` |
 | The sign-ins could not be read: {message} | 无法读取登录信息：{message} |
 | Threads that use this account switch to `{name}`. | 使用此账号的对话将切换到 `{name}`。 |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | 此服务器是从 `{name}` 上的对话启动的。开启后，Claude 和 Codex 请求会发送到其池，而不是使用下方的账号。 |

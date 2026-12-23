@@ -637,6 +637,7 @@
 | Row action 1: Mark read / unread | 행 작업 1: 읽음/읽지 않음으로 표시 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Move to section | 행 작업 1: 섹션으로 이동 |  | `src/bb-0.52-templates.json` |
 | Row action 1: New thread in environment | 행 작업 1: 환경에 새 스레드 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | 행 작업 1: 알림 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Notify parent | 행 작업 1: 상위 스레드에 알림 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Open in split | 행 작업 1: 분할 창에서 열기 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Pin | 행 작업 1: 고정 |  | `src/bb-0.52-templates.json` |
@@ -650,6 +651,7 @@
 | Row action 2: Mark read / unread | 행 작업 2: 읽음/읽지 않음으로 표시 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Move to section | 행 작업 2: 섹션으로 이동 |  | `src/bb-0.52-templates.json` |
 | Row action 2: New thread in environment | 행 작업 2: 환경에 새 스레드 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | 행 작업 2: 알림 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Notify parent | 행 작업 2: 상위 스레드에 알림 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Open in split | 행 작업 2: 분할 창에서 열기 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Pin | 행 작업 2: 고정 |  | `src/bb-0.52-templates.json` |
@@ -663,6 +665,7 @@
 | Row action 3: Mark read / unread | 행 작업 3: 읽음/읽지 않음으로 표시 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Move to section | 행 작업 3: 섹션으로 이동 |  | `src/bb-0.52-templates.json` |
 | Row action 3: New thread in environment | 행 작업 3: 환경에 새 스레드 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | 행 작업 3: 알림 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Notify parent | 행 작업 3: 상위 스레드에 알림 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Open in split | 행 작업 3: 분할 창에서 열기 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Pin | 행 작업 3: 고정 |  | `src/bb-0.52-templates.json` |
@@ -1004,8 +1007,5 @@
 | Show all | 모두 표시 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Show all machines | 모든 머신 표시 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show all notifications | 모든 알림 표시 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show an environment's git status | 환경의 Git 상태 표시 | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | 텍스트로 표시 | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
-| Show changed files and the merge base above the composer. | 입력창 위에 변경된 파일과 병합 베이스를 표시합니다. | plugin git (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

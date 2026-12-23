@@ -40,10 +40,8 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   // MCP gateway
   ["Agents in {name}, and nowhere else.", "Agents in bb-plugin-i18n, and nowhere else.", ["bb-plugin-i18n"]],
   ["Imported {n}.", "Imported 3.", ["3"]],
-  ["{n} of {n2} tools.", "50 of 120 tools.", ["50", "120"]],
+  ["{n} of {n2} tools.", "6 of 120 tools.", ["6", "120"]],
   // bb harness
-  ["Sign in to another {name} account", "Sign in to another Kimi Code account", ["Kimi Code"]],
-  ["Sign in to {name} again", "Sign in to Work again", ["Work"]],
   ["The sign-ins could not be read: {message}", `The sign-ins could not be read: ${ERROR}`, [ERROR]],
   ["Threads that use this account switch to {name}.", "Threads that use this account switch to Personal.", ["Personal"]],
   // Account Pooler
@@ -95,20 +93,19 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "1 env var": "1 переменная окружения",
     "5 env vars": "5 переменных окружения",
     "3 environment variables: A, B, C": "3 переменные окружения: A, B, C",
-    "50 of 121 tools.": "50 из 121 инструмента.",
+    "6 of 121 tools.": "6 из 121 инструмента.",
     "Row action 3: Empty": "Действие со строкой 3: Пусто",
-    "Filters: Status: Active, Paused": "Фильтры: Статус: Активные, Приостановлено",
+    "Filters: Status: Active, Paused": "Фильтры: Статус: Активные, приостановленные",
     "Working directory: ~": "Рабочая папка: ~",
     "21–40 of 45": "21–40 из 45",
   },
   de: {
     "1 env var": "1 Umgebungsvariable",
     "3 env vars": "3 Umgebungsvariablen",
-    "Sign in to another Kimi Code account": "Bei einem weiteren Kimi Code-Konto anmelden",
   },
   "zh-CN": {
     "3 env vars": "3 个环境变量",
-    "50 of 120 tools.": "共 120 个工具，显示 50 个。",
+    "6 of 120 tools.": "共 120 个工具，显示 6 个。",
   },
   ja: {
     "3 env vars": "3個の環境変数",
@@ -117,11 +114,11 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
   uk: {
     "1 env var": "1 змінна середовища",
     "3 env vars": "3 змінні середовища",
-    "50 of 120 tools.": "50 з 120 інструментів.",
+    "6 of 120 tools.": "6 з 120 інструментів.",
   },
   es: {
     "1 env var": "1 variable de entorno",
-    "50 of 120 tools.": "50 de 120 herramientas.",
+    "6 of 120 tools.": "6 de 120 herramientas.",
   },
   "pt-BR": {
     "1 env var": "1 variável de ambiente",
@@ -129,7 +126,6 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
   },
   ko: {
     "3 env vars": "환경 변수 3개",
-    "Sign in to Work again": "Work에 다시 로그인",
   },
   "zh-TW": {
     "3 env vars": "3 個環境變數",
@@ -163,7 +159,7 @@ const EXACT_PER_VALUE: readonly string[] = [
   ...[1, 2, 3].flatMap((slot) =>
     [
       "Empty", "Open in split", "Copy link", "New thread in environment", "Pin", "Mark read / unread", "Notify parent",
-      "Rename", "Regenerate title", "Move to section", "Archive", "Delete", "Reply to threads",
+      "Rename", "Regenerate title", "Move to section", "Archive", "Delete", "Reply to threads", "Notifications",
     ].map((title) => `Row action ${slot}: ${title}`),
   ),
   ...["Pinned", "Threads", "Personal", "Unknown machine", "No machine"].map((group) => `${group} — contains a thread open in split`),
@@ -220,7 +216,7 @@ const LEFT_OUT: readonly string[] = [
   "Row action 2: Deploy to staging",
   "Row action 3: Team · Retry",
   "Fix the login bug — open in split",
-  "Fix the login bug — open in split; Needs input",
+  "Fix the login bug — open in split; Thread needs user input",
   "Roadmap — contains a thread open in split",
   "QA · off until turned on",
   "github-mcp-server 0.9.1 · protocol 2025-06-18 · 42 tools",
@@ -310,9 +306,9 @@ describe("labels of the automations, thread list, MCP gateway, Modal, bb harness
       expect(open).not.toBe("Fix the login bug — open in split");
       translator!.stop();
       // The row's status after "; " is bb's label, translated.
-      start(threadRow("Fix the login bug", "Fix the login bug — open in split; Needs input"));
+      start(threadRow("Fix the login bug", "Fix the login bug — open in split; Thread needs user input"));
       expect(map("threadMap")).toContain("Fix the login bug");
-      expect(map("threadMap")).toContain(dictionary["Needs input"]!);
+      expect(map("threadMap")).toContain(dictionary["Thread needs user input"]!);
       translator!.stop();
       // A title that reads like the hint with a status is the title, whole (review round 1).
       const title = "Settings — open in split; Retry";
@@ -328,6 +324,40 @@ describe("labels of the automations, thread list, MCP gateway, Modal, bb harness
       expect(map("pinned-map")).toBe(dictionary["Pinned — contains a thread open in split"]);
     });
 
+    it(`${locale}: reads a section's split mini-map again when its name comes back after a rename (review round 2)`, async () => {
+      const hints = nameHintsFor(locale)!;
+      const map = (id: string) => document.getElementById(id)!.getAttribute("aria-label")!;
+      const settle = async () => {
+        await Promise.resolve();
+        translator!.flush();
+      };
+      // A section a person named, and one a person named like bb's own group.
+      for (const name of ["Roadmap", "Threads"]) {
+        document.body.innerHTML = sectionHeader(name, "s1").replace(` aria-label="${name} — contains a thread open in split"`, "");
+        translator = new Translator({ dictionary: dictionaryFor(locale), templates, nameHints: hints, context: contextFor(locale), rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
+        translator.start();
+        // While the name is being edited, bb shows an input in its place; the mini-map comes then.
+        const holder = document.querySelector('[data-sidebar-section-id="s1"] span[title]')!.parentElement!;
+        holder.innerHTML = `<input value="${name}">`;
+        document.getElementById("s1-map")!.setAttribute("aria-label", `${name} — contains a thread open in split`);
+        await settle();
+        // The rename given up: the name returns, the hint stays as it is.
+        holder.innerHTML = `<span title="${name}">${name}</span>`;
+        await settle();
+        expect(map("s1-map"), name).toBe(hints.translate("group", `${name} — contains a thread open in split`, name));
+        expect(map("s1-map"), name).toContain(name);
+        if ((dictionary.Threads ?? "Threads") !== "Threads") expect(map("s1-map"), name).not.toBe(dictionary["Threads — contains a thread open in split"]);
+        // Renamed: bb writes the new name into the title and the hint.
+        holder.firstElementChild!.setAttribute("title", "Backlog");
+        holder.firstElementChild!.textContent = "Backlog";
+        document.getElementById("s1-map")!.setAttribute("aria-label", "Backlog — contains a thread open in split");
+        await settle();
+        expect(map("s1-map"), name).toBe(hints.translate("group", "Backlog — contains a thread open in split", "Backlog"));
+        translator.stop();
+        translator = null;
+      }
+    });
+
     it(`${locale}: keeps a name that reads like one of bb's labels as written`, () => {
       for (const [english, name] of [
         ["Agents in Settings, and nowhere else.", "Settings"],
@@ -336,6 +366,14 @@ describe("labels of the automations, thread list, MCP gateway, Modal, bb harness
         const translated = translate(english) ?? english;
         expect(translated, english).toContain(name);
         if (dictionary[name] !== undefined && dictionary[name] !== name) expect(translated, english).not.toContain(dictionary[name]!);
+      }
+    });
+
+    it(`${locale}: keeps an MCP connection's name whole in its sign-in button, also one that reads like bb harness's (review round 2)`, () => {
+      for (const name of ["Studio again", "another QA account"]) {
+        const english = `Sign in to ${name}`;
+        expect(templates.match(english)?.template, english).toBe("Sign in to {name}");
+        expect(translate(english), english).toContain(name);
       }
     });
 

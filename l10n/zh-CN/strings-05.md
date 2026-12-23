@@ -553,6 +553,7 @@
 | Row action 1: Mark read / unread | 行操作 1：标记为已读 / 未读 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Move to section | 行操作 1：移到分区 |  | `src/bb-0.52-templates.json` |
 | Row action 1: New thread in environment | 行操作 1：在环境中新建对话 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | 行操作 1：通知 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Notify parent | 行操作 1：通知父对话 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Open in split | 行操作 1：在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Pin | 行操作 1：置顶 |  | `src/bb-0.52-templates.json` |
@@ -566,6 +567,7 @@
 | Row action 2: Mark read / unread | 行操作 2：标记为已读 / 未读 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Move to section | 行操作 2：移到分区 |  | `src/bb-0.52-templates.json` |
 | Row action 2: New thread in environment | 行操作 2：在环境中新建对话 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | 行操作 2：通知 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Notify parent | 行操作 2：通知父对话 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Open in split | 行操作 2：在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Pin | 行操作 2：置顶 |  | `src/bb-0.52-templates.json` |
@@ -579,6 +581,7 @@
 | Row action 3: Mark read / unread | 行操作 3：标记为已读 / 未读 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Move to section | 行操作 3：移到分区 |  | `src/bb-0.52-templates.json` |
 | Row action 3: New thread in environment | 行操作 3：在环境中新建对话 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | 行操作 3：通知 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Notify parent | 行操作 3：通知父对话 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Open in split | 行操作 3：在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Pin | 行操作 3：置顶 |  | `src/bb-0.52-templates.json` |
@@ -1003,8 +1006,5 @@
 | Show in sidebar | 在侧边栏中显示 |  | `src/bb-0.51-04.json` |
 | Show keyboard hints when holding CMD / Control | 按住 CMD / Control 时显示键盘提示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-12.json` |
 | Show less | 收起 | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-07.json` |
-| Show machines | 显示机器 | SettingsView (text) | `src/bb-0.51-12.json` |
-| Show Mermaid source | 显示 Mermaid 源码 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
-| Show messages from before a context clear | 显示上下文清空前的消息 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

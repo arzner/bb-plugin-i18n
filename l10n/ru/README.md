@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6401 |
+| translated | 6404 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 798 |
+| templates | 796 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -73,9 +73,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Close focused chat pane | Failed to archive thread |
 | [3](strings-03.md) | Failed to archive thread and children | Local host daemon is unavailable. |
 | [4](strings-04.md) | Local UTF-8 file containing the complete… | Pink |
-| [5](strings-05.md) | Pinned | Section name already exists. |
-| [6](strings-06.md) | Section name cannot be empty. | Thread working |
-| [7](strings-07.md) | Thread working with unsubmitted draft | 🧠 Extended |
+| [5](strings-05.md) | Pinned | Secrets will be written directly to |
+| [6](strings-06.md) | Section | Thread timeline turn-state context is mi… |
+| [7](strings-07.md) | Thread titles | 🧠 Extended |
 
 ## Templates
 
@@ -874,8 +874,6 @@ examples of the numbers it is used for.
 | Agents in `{name}`, and nowhere else. | Агенты в проекте «`{name}`» и больше нигде. |
 | Imported `{n}`. | Импортировано: `{n}`. |
 | `{n}` of `{n2}` tools. | **1, 21, 31:** `{n}` из `{n2}` инструмента.<br>**2, 3, 4:** `{n}` из `{n2}` инструментов.<br>**0, 5, 6, 0.5:** `{n}` из `{n2}` инструментов. |
-| Sign in to another `{name}` account | Войти в другой аккаунт `{name}` |
-| Sign in to `{name}` again | Снова войти в `{name}` |
 | The sign-ins could not be read: {message} | Не удалось прочитать список входов: {message} |
 | Threads that use this account switch to `{name}`. | Треды, которые используют этот аккаунт, переключатся на `{name}`. |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | Этот сервер запущен из треда на `{name}`. Включи, чтобы отправлять запросы Claude и Codex в его пул вместо аккаунтов ниже. |

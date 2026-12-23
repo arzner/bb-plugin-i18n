@@ -592,6 +592,10 @@
     "es": "Acción de la fila 1: Responder a hilos"
   },
   {
+    "en": "Row action 1: Notifications",
+    "es": "Acción de la fila 1: Notificaciones"
+  },
+  {
     "en": "Row action 2: Empty",
     "es": "Acción de la fila 2: Vacío"
   },
@@ -644,6 +648,10 @@
     "es": "Acción de la fila 2: Responder a hilos"
   },
   {
+    "en": "Row action 2: Notifications",
+    "es": "Acción de la fila 2: Notificaciones"
+  },
+  {
     "en": "Row action 3: Empty",
     "es": "Acción de la fila 3: Vacío"
   },
@@ -694,6 +702,10 @@
   {
     "en": "Row action 3: Reply to threads",
     "es": "Acción de la fila 3: Responder a hilos"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "es": "Acción de la fila 3: Notificaciones"
   },
   {
     "en": "Pinned — contains a thread open in split",

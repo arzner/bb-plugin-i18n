@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5077 |
+| translated | 5080 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 799 |
+| templates | 797 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -71,9 +71,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not derive a project name from tha… |
 | [2](strings-02.md) | Could not list files | Import failed. |
 | [3](strings-03.md) | Import from .env | Other |
-| [4](strings-04.md) | Other 7 day | Show changed files and the merge base ab… |
-| [5](strings-05.md) | Show Claude Code's own approval prompts… | When |
-| [6](strings-06.md) | When a turn finishes, fold its work into… | ⚡ agent |
+| [4](strings-04.md) | Other 7 day | Show all notifications |
+| [5](strings-05.md) | Show an environment's git status | What should change? |
+| [6](strings-06.md) | What you can build with bb plugins | ⚡ agent |
 
 ## Templates
 
@@ -871,8 +871,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Agents in `{name}`, and nowhere else. | 僅限 `{name}` 中的代理程式。 |
 | Imported `{n}`. | 已匯入 `{n}` 個。 |
 | `{n}` of `{n2}` tools. | 共 `{n2}` 個工具，顯示 `{n}` 個。 |
-| Sign in to another `{name}` account | 登入另一個 `{name}` 帳號 |
-| Sign in to `{name}` again | 重新登入 `{name}` |
 | The sign-ins could not be read: {message} | 無法讀取登入資訊：{message} |
 | Threads that use this account switch to `{name}`. | 使用此帳號的對話將切換到 `{name}`。 |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | 此伺服器是從 `{name}` 上的對話啟動的。開啟後，Claude 和 Codex 要求會傳送到其池，而不是使用下方的帳號。 |

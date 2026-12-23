@@ -949,8 +949,6 @@
   { "en": "Agents in {name}, and nowhere else.", "zh-TW": "僅限 {name} 中的代理程式。" },
   { "en": "Imported {n}.", "zh-TW": "已匯入 {n} 個。" },
   { "en": "{n} of {n2} tools.", "zh-TW": "共 {n2} 個工具，顯示 {n} 個。" },
-  { "en": "Sign in to another {name} account", "zh-TW": "登入另一個 {name} 帳號" },
-  { "en": "Sign in to {name} again", "zh-TW": "重新登入 {name}" },
   { "en": "The sign-ins could not be read: {message}", "zh-TW": "無法讀取登入資訊：{message}" },
   { "en": "Threads that use this account switch to {name}.", "zh-TW": "使用此帳號的對話將切換到 {name}。" },
   { "en": "This server was started from a thread on {name}. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below.", "zh-TW": "此伺服器是從 {name} 上的對話啟動的。開啟後，Claude 和 Codex 要求會傳送到其池，而不是使用下方的帳號。" },

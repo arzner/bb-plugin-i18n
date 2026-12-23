@@ -637,6 +637,7 @@
 | Row action 1: Mark read / unread | 列操作 1：標記為已讀 / 未讀 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Move to section | 列操作 1：移到區段 |  | `src/bb-0.52-templates.json` |
 | Row action 1: New thread in environment | 列操作 1：在環境中建立新對話 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | 列操作 1：通知 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Notify parent | 列操作 1：通知父對話 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Open in split | 列操作 1：在分割畫面中開啟 |  | `src/bb-0.52-templates.json` |
 | Row action 1: Pin | 列操作 1：釘選 |  | `src/bb-0.52-templates.json` |
@@ -650,6 +651,7 @@
 | Row action 2: Mark read / unread | 列操作 2：標記為已讀 / 未讀 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Move to section | 列操作 2：移到區段 |  | `src/bb-0.52-templates.json` |
 | Row action 2: New thread in environment | 列操作 2：在環境中建立新對話 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | 列操作 2：通知 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Notify parent | 列操作 2：通知父對話 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Open in split | 列操作 2：在分割畫面中開啟 |  | `src/bb-0.52-templates.json` |
 | Row action 2: Pin | 列操作 2：釘選 |  | `src/bb-0.52-templates.json` |
@@ -663,6 +665,7 @@
 | Row action 3: Mark read / unread | 列操作 3：標記為已讀 / 未讀 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Move to section | 列操作 3：移到區段 |  | `src/bb-0.52-templates.json` |
 | Row action 3: New thread in environment | 列操作 3：在環境中建立新對話 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | 列操作 3：通知 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Notify parent | 列操作 3：通知父對話 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Open in split | 列操作 3：在分割畫面中開啟 |  | `src/bb-0.52-templates.json` |
 | Row action 3: Pin | 列操作 3：釘選 |  | `src/bb-0.52-templates.json` |
@@ -1004,8 +1007,5 @@
 | Show all | 全部顯示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Show all machines | 顯示所有機器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show all notifications | 顯示所有通知 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show an environment's git status | 顯示環境的 Git 狀態 | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | 顯示為文字 | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
-| Show changed files and the merge base above the composer. | 在輸入框上方顯示已變更的檔案和合併基底。 | plugin git (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

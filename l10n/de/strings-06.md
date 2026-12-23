@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Settings are unavailable while the plugin is error. | Einstellungen sind nicht verfügbar, solange das Plugin einen Fehler hat. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Einstellungen sind nicht verfügbar, solange das Plugin inkompatibel ist. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Einstellungen sind nicht verfügbar, solange das Plugin fehlt. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is starting. | Einstellungen sind nicht verfügbar, solange das Plugin startet. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Suchergebnisse in den Einstellungen | SettingsSidebar (aria-label) | `src/bb-0.50-19.json` |
 | Settings… | Einstellungen… | thread-detail (text) | `src/bb-0.51.json` |
@@ -1005,8 +1008,5 @@
 | Uninstall Remote access | Remote access deinstallieren |  | `src/bb-0.50-14.json` |
 | Uninstall Secrets | Secrets deinstallieren |  | `src/bb-0.50-14.json` |
 | Uninstall Side chat | Side chat deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Tasks | Tasks deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Workflows | Workflows deinstallieren |  | `src/bb-0.50-14.json` |
-| Unknown | Unbekannt | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.50-30.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

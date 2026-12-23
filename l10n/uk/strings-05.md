@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показувати власні запити схвалення Claude Code у режимі «Повний доступ»: правила permissions.ask, хуки PreToolUse, що відповідають ask, і вбудовані перевірки безпеки Claude Code. Вимкнення схвалює кожен запит, тож треди без нагляду ніколи не чекають. Діє з наступного ходу. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Show Commit button | Показувати кнопку коміту | plugin git (label) | `src/bb-0.51-11.json` |
+| Show Commit in the thread header and actions menu. | Показувати «Коміт» у заголовку треду й меню дій. | plugin git (description) | `src/bb-0.51-11.json` |
 | Show details | Показати подробиці | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
 | Show diagnostic events | Показувати діагностичні події | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
 | Show diff | Показати диф | plugin git (text) | `src/bb-0.52-02.json` |
@@ -222,7 +225,7 @@
 | Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | Статус недоступний | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Status: Active | Статус: Активні |  | `src/bb-0.52-templates.json` |
-| Status: Active, Paused | Статус: Активні, Призупинено |  | `src/bb-0.52-templates.json` |
+| Status: Active, Paused | Статус: Активні, призупинені |  | `src/bb-0.52-templates.json` |
 | Status: Paused | Статус: Призупинено |  | `src/bb-0.52-templates.json` |
 | Stay until limit | До ліміту | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Лишається ввімкненим, якщо bb зупиниться або цей плагін вимкнуть. «Прибрати» вимикає його. | plugin tailscale (text) | `src/bb-0.51-10.json` |
@@ -1006,8 +1009,5 @@
 | When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | Коли тред, що простоює, містить щонайменше 100 тис. токенів і його кеш промпту застарів, поле введення пропонує стиснути контекст перед наступним надсиланням. Працює з підтримуваними провайдерами (напр., Claude Code, Pi). | SettingsView (description) | `src/bb-0.51-07.json` |
 | When stuck | Коли застряг | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
 | When to send | Коли надіслати | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
-| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Коли користуєшся BB віддалено, кажи агентам ділитися серверами через Connect. Діє для нових сеансів агентів. | plugin connect (description) | `src/bb-0.51-11.json` |
-| Where agent threads spawn for repos that are not attached to a BB project. | Де запускаються треди агентів для репозиторіїв, не прив’язаних до проєкту BB. | plugin github (description) | `src/bb-0.51-11.json` |
-| Where agents run | Де працюють агенти | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

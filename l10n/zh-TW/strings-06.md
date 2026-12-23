@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| What you can build with bb plugins | 你可以用 bb 外掛建置什麼 | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
+| What's new in bb | bb 新功能 | SettingsView (text) | `src/bb-0.51-07.json` |
+| When | 時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 | When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 回合結束後，將其工作摺疊為一列「已工作」，並保持最終回答可見。關閉摺疊可讓已完成回合的每一步都保持可見。 | SettingsView (text) | `src/bb-0.51-07.json` |
 | When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 當閒置對話至少佔用 100k 個 token 且其提示詞快取已過期時，輸入框會在你下次傳送前提議先壓縮。適用於受支援的提供者（例如 Claude Code、Pi）。 | SettingsView (description) | `src/bb-0.51-07.json` |
 | When stuck | 卡住時 | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |

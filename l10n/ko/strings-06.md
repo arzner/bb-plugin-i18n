@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| What you can build with bb plugins | bb 플러그인으로 만들 수 있는 것 | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
+| What's new in bb | bb의 새로운 기능 | SettingsView (text) | `src/bb-0.51-07.json` |
+| When | 시기 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 | When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 턴이 끝나면 그 작업을 작업 시간 행 하나로 접고 최종 답변은 계속 표시합니다. 접기를 끄면 끝난 턴의 모든 단계가 계속 표시됩니다. | SettingsView (text) | `src/bb-0.51-07.json` |
 | When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 유휴 스레드가 10만 토큰 이상을 보유하고 프롬프트 캐시가 만료되면, 다음에 보내기 전에 입력창에서 압축을 제안합니다. 지원되는 공급자(예: Claude Code, Pi)에서 작동합니다. | SettingsView (description) | `src/bb-0.51-07.json` |
 | When stuck | 막혔을 때 | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |

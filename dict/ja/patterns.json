@@ -944,8 +944,6 @@
   { "en": "Agents in {name}, and nowhere else.", "ja": "{name} のエージェントのみ。" },
   { "en": "Imported {n}.", "ja": "{n}件をインポートしました。" },
   { "en": "{n} of {n2} tools.", "ja": "{n2}個中{n}個のツール。" },
-  { "en": "Sign in to another {name} account", "ja": "別の {name} アカウントにサインイン" },
-  { "en": "Sign in to {name} again", "ja": "{name} にもう一度サインイン" },
   { "en": "The sign-ins could not be read: {message}", "ja": "サインイン情報を読み取れませんでした：{message}" },
   { "en": "Threads that use this account switch to {name}.", "ja": "このアカウントを使うスレッドは {name} に切り替わります。" },
   { "en": "This server was started from a thread on {name}. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below.", "ja": "このサーバーは {name} 上のスレッドから起動されました。オンにすると、下のアカウントを使う代わりに Claude と Codex のリクエストをそのプールに送ります。" },

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View the failed bb update | 失敗した bb のアップデートを表示 | SettingsView (openLabel) | `src/bb-0.51-06.json` |
+| Viewed | 確認済み | plugin git, thread-detail (text) | `src/bb-0.51-06.json` |
+| Viewed files | 確認済みのファイル | plugin git (text) | `src/bb-0.52-03.json` |
 | Viewed image | 画像を表示しました | thread-detail (completed) | `src/bb-0.51-06.json` |
 | Viewing | 表示中 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Viewing image | 画像を表示中 | thread-detail (pending) | `src/bb-0.51-06.json` |

@@ -951,8 +951,6 @@
   { "en": "Agents in {name}, and nowhere else.", "ru": "Агенты в проекте «{name}» и больше нигде." },
   { "en": "Imported {n}.", "ru": "Импортировано: {n}." },
   { "en": "{n} of {n2} tools.", "ru": "{n} из {n2} инструмента.|{n} из {n2} инструментов.|{n} из {n2} инструментов." },
-  { "en": "Sign in to another {name} account", "ru": "Войти в другой аккаунт {name}" },
-  { "en": "Sign in to {name} again", "ru": "Снова войти в {name}" },
   { "en": "The sign-ins could not be read: {message}", "ru": "Не удалось прочитать список входов: {message}" },
   { "en": "Threads that use this account switch to {name}.", "ru": "Треды, которые используют этот аккаунт, переключатся на {name}." },
   { "en": "This server was started from a thread on {name}. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below.", "ru": "Этот сервер запущен из треда на {name}. Включи, чтобы отправлять запросы Claude и Codex в его пул вместо аккаунтов ниже." },

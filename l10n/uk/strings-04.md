@@ -635,6 +635,7 @@
 | Row action 1: Mark read / unread | Дія з рядком 1: Позначити прочитаним / непрочитаним |  | `src/bb-0.52-templates.json` |
 | Row action 1: Move to section | Дія з рядком 1: Перемістити в розділ |  | `src/bb-0.52-templates.json` |
 | Row action 1: New thread in environment | Дія з рядком 1: Новий тред у середовищі |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | Дія з рядком 1: Сповіщення |  | `src/bb-0.52-templates.json` |
 | Row action 1: Notify parent | Дія з рядком 1: Сповіщати батьківський тред |  | `src/bb-0.52-templates.json` |
 | Row action 1: Open in split | Дія з рядком 1: Відкрити поруч |  | `src/bb-0.52-templates.json` |
 | Row action 1: Pin | Дія з рядком 1: Закріпити |  | `src/bb-0.52-templates.json` |
@@ -648,6 +649,7 @@
 | Row action 2: Mark read / unread | Дія з рядком 2: Позначити прочитаним / непрочитаним |  | `src/bb-0.52-templates.json` |
 | Row action 2: Move to section | Дія з рядком 2: Перемістити в розділ |  | `src/bb-0.52-templates.json` |
 | Row action 2: New thread in environment | Дія з рядком 2: Новий тред у середовищі |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | Дія з рядком 2: Сповіщення |  | `src/bb-0.52-templates.json` |
 | Row action 2: Notify parent | Дія з рядком 2: Сповіщати батьківський тред |  | `src/bb-0.52-templates.json` |
 | Row action 2: Open in split | Дія з рядком 2: Відкрити поруч |  | `src/bb-0.52-templates.json` |
 | Row action 2: Pin | Дія з рядком 2: Закріпити |  | `src/bb-0.52-templates.json` |
@@ -661,6 +663,7 @@
 | Row action 3: Mark read / unread | Дія з рядком 3: Позначити прочитаним / непрочитаним |  | `src/bb-0.52-templates.json` |
 | Row action 3: Move to section | Дія з рядком 3: Перемістити в розділ |  | `src/bb-0.52-templates.json` |
 | Row action 3: New thread in environment | Дія з рядком 3: Новий тред у середовищі |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | Дія з рядком 3: Сповіщення |  | `src/bb-0.52-templates.json` |
 | Row action 3: Notify parent | Дія з рядком 3: Сповіщати батьківський тред |  | `src/bb-0.52-templates.json` |
 | Row action 3: Open in split | Дія з рядком 3: Відкрити поруч |  | `src/bb-0.52-templates.json` |
 | Row action 3: Pin | Дія з рядком 3: Закріпити |  | `src/bb-0.52-templates.json` |
@@ -1004,8 +1007,5 @@
 | Show an environment's git status | Показати статус Git середовища | plugin git (summary) | `src/bb-0.52-02.json` |
 | Show as text | Показати як текст | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
 | Show changed files and the merge base above the composer. | Показувати змінені файли й базу злиття над полем введення. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показувати власні запити схвалення Claude Code у режимі «Повний доступ»: правила permissions.ask, хуки PreToolUse, що відповідають ask, і вбудовані перевірки безпеки Claude Code. Вимкнення схвалює кожен запит, тож треди без нагляду ніколи не чекають. Діє з наступного ходу. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Show Commit button | Показувати кнопку коміту | plugin git (label) | `src/bb-0.51-11.json` |
-| Show Commit in the thread header and actions menu. | Показувати «Коміт» у заголовку треду й меню дій. | plugin git (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

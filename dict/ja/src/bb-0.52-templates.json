@@ -592,6 +592,10 @@
     "ja": "行の操作 1：スレッドに返信"
   },
   {
+    "en": "Row action 1: Notifications",
+    "ja": "行の操作 1：通知"
+  },
+  {
     "en": "Row action 2: Empty",
     "ja": "行の操作 2：空"
   },
@@ -644,6 +648,10 @@
     "ja": "行の操作 2：スレッドに返信"
   },
   {
+    "en": "Row action 2: Notifications",
+    "ja": "行の操作 2：通知"
+  },
+  {
     "en": "Row action 3: Empty",
     "ja": "行の操作 3：空"
   },
@@ -694,6 +702,10 @@
   {
     "en": "Row action 3: Reply to threads",
     "ja": "行の操作 3：スレッドに返信"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "ja": "行の操作 3：通知"
   },
   {
     "en": "Pinned — contains a thread open in split",

@@ -592,6 +592,10 @@
     "zh-TW": "列操作 1：回覆對話"
   },
   {
+    "en": "Row action 1: Notifications",
+    "zh-TW": "列操作 1：通知"
+  },
+  {
     "en": "Row action 2: Empty",
     "zh-TW": "列操作 2：空"
   },
@@ -644,6 +648,10 @@
     "zh-TW": "列操作 2：回覆對話"
   },
   {
+    "en": "Row action 2: Notifications",
+    "zh-TW": "列操作 2：通知"
+  },
+  {
     "en": "Row action 3: Empty",
     "zh-TW": "列操作 3：空"
   },
@@ -694,6 +702,10 @@
   {
     "en": "Row action 3: Reply to threads",
     "zh-TW": "列操作 3：回覆對話"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "zh-TW": "列操作 3：通知"
   },
   {
     "en": "Pinned — contains a thread open in split",

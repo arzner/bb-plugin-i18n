@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5069 |
+| translated | 5072 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 798 |
+| templates | 796 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -72,9 +72,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not list the machines. |
 | [2](strings-02.md) | Could not load machine variables. Try re… | Import up to 50 at a time. |
 | [3](strings-03.md) | Importance | Other devices sign in once with a pairin… |
-| [4](strings-04.md) | Other instances | Show Commit in the thread header and act… |
-| [5](strings-05.md) | Show details | Where agents run |
-| [6](strings-06.md) | Where the connection exists: "global" fo… | ⚡ agent |
+| [4](strings-04.md) | Other instances | Show changed files and the merge base ab… |
+| [5](strings-05.md) | Show Claude Code's own approval prompts… | When to send |
+| [6](strings-06.md) | When you use BB remotely, tell agents to… | ⚡ agent |
 
 ## Templates
 
@@ -873,8 +873,6 @@ examples of the numbers it is used for.
 | Agents in `{name}`, and nowhere else. | Агенти в проєкті «`{name}`» і більше ніде. |
 | Imported `{n}`. | Імпортовано: `{n}`. |
 | `{n}` of `{n2}` tools. | **1, 21, 31:** `{n}` з `{n2}` інструмента.<br>**2, 3, 4:** `{n}` з `{n2}` інструментів.<br>**0, 5, 6:** `{n}` з `{n2}` інструментів.<br>**0.5:** `{n}` з `{n2}` інструмента. |
-| Sign in to another `{name}` account | Увійти в інший обліковий запис `{name}` |
-| Sign in to `{name}` again | Знову увійти в `{name}` |
 | The sign-ins could not be read: {message} | Не вдалося прочитати список входів: {message} |
 | Threads that use this account switch to `{name}`. | Треди, що використовують цей обліковий запис, перейдуть на `{name}`. |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | Цей сервер запущено з треду на `{name}`. Увімкни, щоб надсилати запити Claude і Codex до його пулу замість облікових записів нижче. |

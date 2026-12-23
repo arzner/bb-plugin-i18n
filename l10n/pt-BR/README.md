@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5025 |
+| translated | 5028 |
 | kept in English on purpose | 55 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 797 |
+| templates | 795 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -72,9 +72,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not derive a project name from tha… |
 | [2](strings-02.md) | Could not list files | Import from .env |
 | [3](strings-03.md) | Import up to 50 at a time. | Other |
-| [4](strings-04.md) | Other 7 day | Show changed files and the merge base ab… |
-| [5](strings-05.md) | Show Claude Code's own approval prompts… | When |
-| [6](strings-06.md) | When a turn finishes, fold its work into… | ⚡ agent |
+| [4](strings-04.md) | Other 7 day | Show all notifications |
+| [5](strings-05.md) | Show an environment's git status | What should change? |
+| [6](strings-06.md) | What you can build with bb plugins | ⚡ agent |
 
 ## Templates
 
@@ -872,8 +872,6 @@ examples of the numbers it is used for.
 | Agents in `{name}`, and nowhere else. | Agentes em `{name}` e em nenhum outro lugar. |
 | Imported `{n}`. | Importados: `{n}`. |
 | `{n}` of `{n2}` tools. | **0, 1:** `{n}` de `{n2}` ferramenta.<br>**1000000:** `{n}` de `{n2}` ferramentas.<br>**2, 3, 4:** `{n}` de `{n2}` ferramentas. |
-| Sign in to another `{name}` account | Entrar em outra conta do `{name}` |
-| Sign in to `{name}` again | Entrar de novo em `{name}` |
 | The sign-ins could not be read: {message} | Não foi possível ler os logins: {message} |
 | Threads that use this account switch to `{name}`. | As conversas que usam esta conta passam para `{name}`. |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | Este servidor foi iniciado a partir de uma conversa em `{name}`. Ative para enviar as solicitações do Claude e do Codex ao pool dele em vez de usar as contas abaixo. |

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show an environment's git status | 顯示環境的 Git 狀態 | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | 顯示為文字 | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
+| Show changed files and the merge base above the composer. | 在輸入框上方顯示已變更的檔案和合併基底。 | plugin git (description) | `src/bb-0.51-11.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | 在「完整存取」中顯示 Claude Code 自身的核准提示：permissions.ask 規則、回答 ask 的 PreToolUse hook，以及 Claude Code 內建的安全檢查。關閉則核准所有請求，無人值守的對話永遠不會等待。從下一回合開始生效。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Show Commit button | 顯示「提交」按鈕 | plugin git (label) | `src/bb-0.51-11.json` |
 | Show Commit in the thread header and actions menu. | 在對話標題列和操作選單中顯示「提交」。 | plugin git (description) | `src/bb-0.51-11.json` |
@@ -1005,8 +1008,5 @@
 | What is thread storage? | 什麼是對話儲存？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
 | What new threads in this project start with. bb remembers the last options you used here. | 此專案中新對話的初始設定。bb 會記住你在這裡最後使用的選項。 | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
 | What should change? | 需要改什麼？ | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| What you can build with bb plugins | 你可以用 bb 外掛建置什麼 | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
-| What's new in bb | bb 新功能 | SettingsView (text) | `src/bb-0.51-07.json` |
-| When | 時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

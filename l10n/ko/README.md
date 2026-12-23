@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5077 |
+| translated | 5080 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 799 |
+| templates | 797 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -71,9 +71,9 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not derive a project name from tha… |
 | [2](strings-02.md) | Could not list files | Import failed. |
 | [3](strings-03.md) | Import from .env | Other |
-| [4](strings-04.md) | Other 7 day | Show changed files and the merge base ab… |
-| [5](strings-05.md) | Show Claude Code's own approval prompts… | When |
-| [6](strings-06.md) | When a turn finishes, fold its work into… | ⚡ agent |
+| [4](strings-04.md) | Other 7 day | Show all notifications |
+| [5](strings-05.md) | Show an environment's git status | What should change? |
+| [6](strings-06.md) | What you can build with bb plugins | ⚡ agent |
 
 ## Templates
 
@@ -871,8 +871,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Agents in `{name}`, and nowhere else. | `{name}`의 에이전트만 사용할 수 있습니다. |
 | Imported `{n}`. | `{n}`개를 가져왔습니다. |
 | `{n}` of `{n2}` tools. | 도구 `{n2}`개 중 `{n}`개. |
-| Sign in to another `{name}` account | 다른 `{name}` 계정에 로그인 |
-| Sign in to `{name}` again | `{name}`에 다시 로그인 |
 | The sign-ins could not be read: {message} | 로그인 정보를 읽을 수 없습니다: {message} |
 | Threads that use this account switch to `{name}`. | 이 계정을 사용하는 스레드는 `{name}` 계정으로 전환됩니다. |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | 이 서버는 `{name}`의 스레드에서 시작되었습니다. 켜면 아래 계정 대신 Claude 및 Codex 요청을 해당 풀로 보냅니다. |

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uninstall Tasks | Tasks deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Workflows | Workflows deinstallieren |  | `src/bb-0.50-14.json` |
+| Unknown | Unbekannt | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.50-30.json` |
 | Unknown (detected) | Unbekannt (erkannt) |  | `src/bb-0.52-02.json` |
 | Unknown checkout | Unbekannter Checkout | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | unknown checkout | unbekannter Checkout | plugin git, thread-detail (label) | `src/bb-0.50-18.json` |

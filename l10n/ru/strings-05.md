@@ -758,6 +758,7 @@
 | Row action 1: Mark read / unread | Действие со строкой 1: Отметить прочитанным / непрочитанным |  | `src/bb-0.52-templates.json` |
 | Row action 1: Move to section | Действие со строкой 1: Перенести в раздел |  | `src/bb-0.52-templates.json` |
 | Row action 1: New thread in environment | Действие со строкой 1: Новый тред в окружении |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | Действие со строкой 1: Уведомления |  | `src/bb-0.52-templates.json` |
 | Row action 1: Notify parent | Действие со строкой 1: Уведомить родителя |  | `src/bb-0.52-templates.json` |
 | Row action 1: Open in split | Действие со строкой 1: Открыть рядом |  | `src/bb-0.52-templates.json` |
 | Row action 1: Pin | Действие со строкой 1: Закрепить |  | `src/bb-0.52-templates.json` |
@@ -771,6 +772,7 @@
 | Row action 2: Mark read / unread | Действие со строкой 2: Отметить прочитанным / непрочитанным |  | `src/bb-0.52-templates.json` |
 | Row action 2: Move to section | Действие со строкой 2: Перенести в раздел |  | `src/bb-0.52-templates.json` |
 | Row action 2: New thread in environment | Действие со строкой 2: Новый тред в окружении |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | Действие со строкой 2: Уведомления |  | `src/bb-0.52-templates.json` |
 | Row action 2: Notify parent | Действие со строкой 2: Уведомить родителя |  | `src/bb-0.52-templates.json` |
 | Row action 2: Open in split | Действие со строкой 2: Открыть рядом |  | `src/bb-0.52-templates.json` |
 | Row action 2: Pin | Действие со строкой 2: Закрепить |  | `src/bb-0.52-templates.json` |
@@ -784,6 +786,7 @@
 | Row action 3: Mark read / unread | Действие со строкой 3: Отметить прочитанным / непрочитанным |  | `src/bb-0.52-templates.json` |
 | Row action 3: Move to section | Действие со строкой 3: Перенести в раздел |  | `src/bb-0.52-templates.json` |
 | Row action 3: New thread in environment | Действие со строкой 3: Новый тред в окружении |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | Действие со строкой 3: Уведомления |  | `src/bb-0.52-templates.json` |
 | Row action 3: Notify parent | Действие со строкой 3: Уведомить родителя |  | `src/bb-0.52-templates.json` |
 | Row action 3: Open in split | Действие со строкой 3: Открыть рядом |  | `src/bb-0.52-templates.json` |
 | Row action 3: Pin | Действие со строкой 3: Закрепить |  | `src/bb-0.52-templates.json` |
@@ -1004,8 +1007,5 @@
 | Secondary limit | Вторичный лимит | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Secrets | Секреты | marketplace, plugin plugin-api-docs, plugin secrets (displayName, firstParty, manifest.name) | `core.json` |
 | Secrets will be written directly to | Секреты будут записаны прямо в | plugin secrets (text) | `src/bb-0.50-plugins.json` |
-| Section | Раздел | index (text) | `src/bb-0.50.json` |
-| Section name | Название раздела | plugin thread-list (aria-label, label) | `src/batch2.json` |
-| Section name already exists. | Раздел с таким названием уже есть. | plugin thread-list (text) | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

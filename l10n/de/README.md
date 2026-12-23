@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6295 |
+| translated | 6298 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 796 |
+| templates | 794 |
 | hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -73,9 +73,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Codex and Claude Code updates available | Failed to group queued messages. |
 | [3](strings-03.md) | Failed to install the bb CLI skills. | Marketplace refreshed |
 | [4](strings-04.md) | Marketplace removed | Previous match |
-| [5](strings-05.md) | Previous New tab item | Settings are unavailable while the plugi… |
-| [6](strings-06.md) | Settings are unavailable while the plugi… | Unknown |
-| [7](strings-07.md) | Unknown (detected) | 🧠 Extended |
+| [5](strings-05.md) | Previous New tab item | Settings (⌘ ,) |
+| [6](strings-06.md) | Settings are unavailable while the plugi… | Uninstall Side chat |
+| [7](strings-07.md) | Uninstall Tasks | 🧠 Extended |
 
 ## Templates
 
@@ -873,8 +873,6 @@ examples of the numbers it is used for.
 | Agents in `{name}`, and nowhere else. | Agents in `{name}` und nirgendwo sonst. |
 | Imported `{n}`. | Importiert: `{n}`. |
 | `{n}` of `{n2}` tools. | **1:** `{n}` von `{n2}` Tool.<br>**0, 2, 3:** `{n}` von `{n2}` Tools. |
-| Sign in to another `{name}` account | Bei einem weiteren `{name}`-Konto anmelden |
-| Sign in to `{name}` again | Erneut bei `{name}` anmelden |
 | The sign-ins could not be read: {message} | Die Anmeldungen konnten nicht gelesen werden: {message} |
 | Threads that use this account switch to `{name}`. | Threads, die dieses Konto nutzen, wechseln zu `{name}`. |
 | This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | Dieser Server wurde aus einem Thread auf `{name}` gestartet. Schalte dies ein, um Claude- und Codex-Anfragen an dessen Pool zu senden, statt die Konten unten zu verwenden. |

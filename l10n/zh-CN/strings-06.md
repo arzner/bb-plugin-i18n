@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show machines | 显示机器 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Show Mermaid source | 显示 Mermaid 源码 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
+| Show messages from before a context clear | 显示上下文清空前的消息 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-13.json` |
 | Show more | 显示更多 | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.51-14.json` |
 | Show more archived threads | 显示更多已归档的对话 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-14.json` |
 | Show more threads | 显示更多对话 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-14.json` |
@@ -1005,8 +1008,5 @@
 | Urgent | 紧急 | plugin tasks (urgent) | `src/bb-0.51-11.json` |
 | Usability | 易用性 |  | `src/bb-0.51-05.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage could not be collected for this account. Try refreshing usage. | 无法收集此账号的用量。请尝试刷新用量。 |  | `core.json` |
-| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。 |  | `core.json` |
-| Usage could not be collected. | 无法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

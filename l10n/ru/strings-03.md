@@ -230,7 +230,7 @@
 | Filters | Фильтры | plugin automations, plugin skills (mobileTitle, text) | `core.json` |
 | Filters: All | Фильтры: все | plugin automations, plugin skills (tooltip) | `src/bb-0.50.json` |
 | Filters: Status: Active | Фильтры: Статус: Активные |  | `src/bb-0.52-templates.json` |
-| Filters: Status: Active, Paused | Фильтры: Статус: Активные, Приостановлено |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | Фильтры: Статус: Активные, приостановленные |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Paused | Фильтры: Статус: Приостановлено |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | Находи и восстанавливай архивные треды из всех своих проектов. |  | `src/batch3.json` |
 | Find in page | Найти на странице | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/batch1.json` |

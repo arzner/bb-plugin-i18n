@@ -621,6 +621,7 @@
 | Row action 1: Mark read / unread | Zeilenaktion 1: Als gelesen / ungelesen markieren |  | `src/bb-0.52-templates.json` |
 | Row action 1: Move to section | Zeilenaktion 1: In Abschnitt verschieben |  | `src/bb-0.52-templates.json` |
 | Row action 1: New thread in environment | Zeilenaktion 1: Neuer Thread in der Umgebung |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | Zeilenaktion 1: Benachrichtigungen |  | `src/bb-0.52-templates.json` |
 | Row action 1: Notify parent | Zeilenaktion 1: Übergeordneten Thread benachrichtigen |  | `src/bb-0.52-templates.json` |
 | Row action 1: Open in split | Zeilenaktion 1: In geteilter Ansicht öffnen |  | `src/bb-0.52-templates.json` |
 | Row action 1: Pin | Zeilenaktion 1: Anheften |  | `src/bb-0.52-templates.json` |
@@ -634,6 +635,7 @@
 | Row action 2: Mark read / unread | Zeilenaktion 2: Als gelesen / ungelesen markieren |  | `src/bb-0.52-templates.json` |
 | Row action 2: Move to section | Zeilenaktion 2: In Abschnitt verschieben |  | `src/bb-0.52-templates.json` |
 | Row action 2: New thread in environment | Zeilenaktion 2: Neuer Thread in der Umgebung |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | Zeilenaktion 2: Benachrichtigungen |  | `src/bb-0.52-templates.json` |
 | Row action 2: Notify parent | Zeilenaktion 2: Übergeordneten Thread benachrichtigen |  | `src/bb-0.52-templates.json` |
 | Row action 2: Open in split | Zeilenaktion 2: In geteilter Ansicht öffnen |  | `src/bb-0.52-templates.json` |
 | Row action 2: Pin | Zeilenaktion 2: Anheften |  | `src/bb-0.52-templates.json` |
@@ -647,6 +649,7 @@
 | Row action 3: Mark read / unread | Zeilenaktion 3: Als gelesen / ungelesen markieren |  | `src/bb-0.52-templates.json` |
 | Row action 3: Move to section | Zeilenaktion 3: In Abschnitt verschieben |  | `src/bb-0.52-templates.json` |
 | Row action 3: New thread in environment | Zeilenaktion 3: Neuer Thread in der Umgebung |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | Zeilenaktion 3: Benachrichtigungen |  | `src/bb-0.52-templates.json` |
 | Row action 3: Notify parent | Zeilenaktion 3: Übergeordneten Thread benachrichtigen |  | `src/bb-0.52-templates.json` |
 | Row action 3: Open in split | Zeilenaktion 3: In geteilter Ansicht öffnen |  | `src/bb-0.52-templates.json` |
 | Row action 3: Pin | Zeilenaktion 3: Anheften |  | `src/bb-0.52-templates.json` |
@@ -1004,8 +1007,5 @@
 | Settings | Einstellungen | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.50-01.json` |
 | Settings (Ctrl + ,) | Einstellungen (Ctrl + ,) |  | `src/bb-0.50-13.json` |
 | Settings (⌘ ,) | Einstellungen (⌘ ,) |  | `src/bb-0.50-13.json` |
-| Settings are unavailable while the plugin is error. | Einstellungen sind nicht verfügbar, solange das Plugin einen Fehler hat. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is incompatible. | Einstellungen sind nicht verfügbar, solange das Plugin inkompatibel ist. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is missing. | Einstellungen sind nicht verfügbar, solange das Plugin fehlt. |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

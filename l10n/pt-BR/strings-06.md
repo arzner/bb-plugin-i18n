@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| What you can build with bb plugins | O que você pode criar com plugins do bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
+| What's new in bb | Novidades do bb | SettingsView (text) | `src/bb-0.51-07.json` |
+| When | Quando | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 | When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | Quando um turno termina, agrupar o trabalho numa linha Trabalhou por e manter a resposta final visível. Desative o agrupamento para manter visíveis todas as etapas de um turno concluído. | SettingsView (text) | `src/bb-0.51-07.json` |
 | When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | Quando uma conversa ociosa tem pelo menos 100k tokens e o cache do prompt expirou, a caixa de mensagem oferece compactar antes do próximo envio. Funciona com provedores suportados (ex.: Claude Code, Pi). | SettingsView (description) | `src/bb-0.51-07.json` |
 | When stuck | Quando travada | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |

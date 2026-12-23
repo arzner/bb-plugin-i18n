@@ -592,6 +592,10 @@
     "pt-BR": "Ação da linha 1: Responder a conversas"
   },
   {
+    "en": "Row action 1: Notifications",
+    "pt-BR": "Ação da linha 1: Notificações"
+  },
+  {
     "en": "Row action 2: Empty",
     "pt-BR": "Ação da linha 2: Vazio"
   },
@@ -644,6 +648,10 @@
     "pt-BR": "Ação da linha 2: Responder a conversas"
   },
   {
+    "en": "Row action 2: Notifications",
+    "pt-BR": "Ação da linha 2: Notificações"
+  },
+  {
     "en": "Row action 3: Empty",
     "pt-BR": "Ação da linha 3: Vazio"
   },
@@ -694,6 +702,10 @@
   {
     "en": "Row action 3: Reply to threads",
     "pt-BR": "Ação da linha 3: Responder a conversas"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "pt-BR": "Ação da linha 3: Notificações"
   },
   {
     "en": "Pinned — contains a thread open in split",

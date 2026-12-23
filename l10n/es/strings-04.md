@@ -636,6 +636,7 @@
 | Row action 1: Mark read / unread | Acción de la fila 1: Marcar como leído / no leído |  | `src/bb-0.52-templates.json` |
 | Row action 1: Move to section | Acción de la fila 1: Mover a una sección |  | `src/bb-0.52-templates.json` |
 | Row action 1: New thread in environment | Acción de la fila 1: Nuevo hilo en el entorno |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | Acción de la fila 1: Notificaciones |  | `src/bb-0.52-templates.json` |
 | Row action 1: Notify parent | Acción de la fila 1: Notificar al padre |  | `src/bb-0.52-templates.json` |
 | Row action 1: Open in split | Acción de la fila 1: Abrir en división |  | `src/bb-0.52-templates.json` |
 | Row action 1: Pin | Acción de la fila 1: Fijar |  | `src/bb-0.52-templates.json` |
@@ -649,6 +650,7 @@
 | Row action 2: Mark read / unread | Acción de la fila 2: Marcar como leído / no leído |  | `src/bb-0.52-templates.json` |
 | Row action 2: Move to section | Acción de la fila 2: Mover a una sección |  | `src/bb-0.52-templates.json` |
 | Row action 2: New thread in environment | Acción de la fila 2: Nuevo hilo en el entorno |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | Acción de la fila 2: Notificaciones |  | `src/bb-0.52-templates.json` |
 | Row action 2: Notify parent | Acción de la fila 2: Notificar al padre |  | `src/bb-0.52-templates.json` |
 | Row action 2: Open in split | Acción de la fila 2: Abrir en división |  | `src/bb-0.52-templates.json` |
 | Row action 2: Pin | Acción de la fila 2: Fijar |  | `src/bb-0.52-templates.json` |
@@ -662,6 +664,7 @@
 | Row action 3: Mark read / unread | Acción de la fila 3: Marcar como leído / no leído |  | `src/bb-0.52-templates.json` |
 | Row action 3: Move to section | Acción de la fila 3: Mover a una sección |  | `src/bb-0.52-templates.json` |
 | Row action 3: New thread in environment | Acción de la fila 3: Nuevo hilo en el entorno |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | Acción de la fila 3: Notificaciones |  | `src/bb-0.52-templates.json` |
 | Row action 3: Notify parent | Acción de la fila 3: Notificar al padre |  | `src/bb-0.52-templates.json` |
 | Row action 3: Open in split | Acción de la fila 3: Abrir en división |  | `src/bb-0.52-templates.json` |
 | Row action 3: Pin | Acción de la fila 3: Fijar |  | `src/bb-0.52-templates.json` |
@@ -1006,8 +1009,5 @@
 | Show as text | Mostrar como texto | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
 | Show changed files and the merge base above the composer. | Muestra los archivos cambiados y la base de fusión encima del cuadro de mensaje. | plugin git (description) | `src/bb-0.51-11.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Muestra las solicitudes de aprobación propias de Claude Code en Acceso total: reglas permissions.ask, hooks PreToolUse que responden ask y las comprobaciones de seguridad integradas de Claude Code. Desactivado aprueba todas las solicitudes, así que los hilos desatendidos nunca esperan. Se aplica en el siguiente turno. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Show Commit button | Mostrar botón Commit | plugin git (label) | `src/bb-0.51-11.json` |
-| Show Commit in the thread header and actions menu. | Muestra Commit en la cabecera del hilo y en el menú de acciones. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show details | Mostrar detalles | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

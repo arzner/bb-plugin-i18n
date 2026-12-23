@@ -3119,23 +3119,32 @@ section.
   <provider>" and "Use an API key for <provider>", and the Modal plugin's
   fields of a preset or an image a person named ("Large CPU", "Python
   Dockerfile"; the fallback names "Preset 1 CPU", "Image 2 Dockerfile" are
-  translated). Labels that start with a free name before bb's words stay
-  English too, so that "Project: {name}" keeps reading the composer's
-  project button ("Project: SDK · off until turned on"): the MCP gateway's
-  "<project> · off until turned on" and its server's probe line "<server>
-  <version> · protocol <version> · 3 tools", and the Modal size preset
-  "<preset> · 2 CPU · 4096 MiB" in Russian and Ukrainian (the other
-  languages write it as English does). The split mini-map in a thread's
-  row and in a section's header is read by the `thread` and `group`
-  places only, around the title or name the row shows. A row action's
-  slot on the thread list's customize screen is translated for bb's own
-  actions ("Row action 1: Archive"); a plugin's action keeps its English
-  whole. An automation script's working directory is translated where it
-  is a path bb wrote from the home folder ("~/…") or the root ("/…"); a
-  Windows folder outside the home folder ("D:\ci") stays English. The MCP
-  gateway's import notice is translated only as "Imported 3."; with a
-  server it skipped or values to re-enter it stays English whole. German
-  writes a Modal image's fallback name "Image 2" as English does.
+  translated). bb harness's sign-in buttons ("Sign in to another
+  <provider> account", "Sign in to <account> again") get no template of
+  their own: one would take the MCP gateway's "Sign in to <connection>"
+  for a connection named "Studio again"; "Sign in to {name}" reads them as
+  it did, with the rest as the name. Labels that start with a free name
+  before bb's words stay English too, so that "Project: {name}" keeps
+  reading the composer's project button ("Project: SDK · off until turned
+  on"): the MCP gateway's "<project> · off until turned on" and its
+  server's probe line "<server> <version> · protocol <version> · 3 tools",
+  and the Modal size preset "<preset> · 2 CPU · 4096 MiB" in Russian and
+  Ukrainian (the other languages write it as English does). The split
+  mini-map in a thread's row and in a section's header is read by the
+  `thread` and `group` places only, around the title or name the row
+  shows; bb's own groups ("Pinned", "Threads", "Personal", "Unknown
+  machine", "No machine") have exact entries, also for a section a person
+  named so where the header shows no name (while it is being renamed). A
+  row action's slot on the thread list's customize screen is translated
+  for the actions of bb and its built-in plugins ("Row action 1: Archive",
+  "Row action 3: Notifications"); another plugin's action keeps its
+  English whole, unless its title is one of theirs. An automation script's
+  working directory is translated where it is a path bb wrote from the
+  home folder ("~/…") or the root ("/…"); a Windows folder outside the
+  home folder ("D:\ci") stays English. The MCP gateway's import notice is
+  translated only as "Imported 3."; with a server it skipped or values to
+  re-enter it stays English whole. German writes a Modal image's fallback
+  name "Image 2" as English does.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by

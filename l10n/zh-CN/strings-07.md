@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be collected for this account. Try refreshing usage. | 无法收集此账号的用量。请尝试刷新用量。 |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。 |  | `core.json` |
+| Usage could not be collected. | 无法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
 | Usage could not be collected. Showing last update. | 无法收集用量，显示上次更新的数据。 |  | `core.json` |
 | Usage could not be refreshed. | 无法刷新用量。 |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 无法刷新用量，显示上次更新的数据。 |  | `core.json` |

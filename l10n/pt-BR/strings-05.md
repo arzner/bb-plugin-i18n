@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show an environment's git status | Mostrar o status do Git de um ambiente | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | Mostrar como texto | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
+| Show changed files and the merge base above the composer. | Mostrar os arquivos alterados e a base de mesclagem acima da caixa de mensagem. | plugin git (description) | `src/bb-0.51-11.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Mostrar os pedidos de aprovação do próprio Claude Code no Acesso total: regras permissions.ask, hooks PreToolUse que respondem ask e as checagens de segurança integradas do Claude Code. Desativado aprova todos os pedidos, então conversas sem supervisão nunca esperam. Vale no próximo turno. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Show Commit button | Mostrar o botão Commit | plugin git (label) | `src/bb-0.51-11.json` |
 | Show Commit in the thread header and actions menu. | Mostrar Commit no cabeçalho da conversa e no menu de ações. | plugin git (description) | `src/bb-0.51-11.json` |
@@ -1005,8 +1008,5 @@
 | What is thread storage? | O que é o armazenamento da conversa? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
 | What new threads in this project start with. bb remembers the last options you used here. | Com o que as novas conversas deste projeto começam. O bb lembra as últimas opções que você usou aqui. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
 | What should change? | O que deve mudar? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| What you can build with bb plugins | O que você pode criar com plugins do bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
-| What's new in bb | Novidades do bb | SettingsView (text) | `src/bb-0.51-07.json` |
-| When | Quando | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

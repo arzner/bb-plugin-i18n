@@ -950,8 +950,6 @@
   { "en": "Agents in {name}, and nowhere else.", "de": "Agents in {name} und nirgendwo sonst." },
   { "en": "Imported {n}.", "de": "Importiert: {n}." },
   { "en": "{n} of {n2} tools.", "de": "{n} von {n2} Tool.|{n} von {n2} Tools." },
-  { "en": "Sign in to another {name} account", "de": "Bei einem weiteren {name}-Konto anmelden" },
-  { "en": "Sign in to {name} again", "de": "Erneut bei {name} anmelden" },
   { "en": "The sign-ins could not be read: {message}", "de": "Die Anmeldungen konnten nicht gelesen werden: {message}" },
   { "en": "Threads that use this account switch to {name}.", "de": "Threads, die dieses Konto nutzen, wechseln zu {name}." },
   { "en": "This server was started from a thread on {name}. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below.", "de": "Dieser Server wurde aus einem Thread auf {name} gestartet. Schalte dies ein, um Claude- und Codex-Anfragen an dessen Pool zu senden, statt die Konten unten zu verwenden." },

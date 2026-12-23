@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Section | Раздел | index (text) | `src/bb-0.50.json` |
+| Section name | Название раздела | plugin thread-list (aria-label, label) | `src/batch2.json` |
+| Section name already exists. | Раздел с таким названием уже есть. | plugin thread-list (text) | `src/wave2-10.json` |
 | Section name cannot be empty. | Название раздела не может быть пустым. | plugin thread-list (emptyMessage) | `src/wave2-10.json` |
 | section.id === "archived") ? ( | *same as English* |  | `src/wave2-12.json` |
 | section.pluginId === plugin.id, ); const settingsAvailable = plugin.enabled \&\& PLUGIN\_STATUSES\_WITH\_SETTINGS.includes(plugin.status); if (!plugin.hasSettings \&\& !hasSettingsSections) return null; return ( | *same as English* |  | `src/wave2-12.json` |
@@ -484,7 +487,7 @@
 | Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/batch4.json` |
 | Status unavailable | Статус недоступен | MachineSettingsView (text) | `src/batch4.json` |
 | Status: Active | Статус: Активные |  | `src/bb-0.52-templates.json` |
-| Status: Active, Paused | Статус: Активные, Приостановлено |  | `src/bb-0.52-templates.json` |
+| Status: Active, Paused | Статус: Активные, приостановленные |  | `src/bb-0.52-templates.json` |
 | Status: Paused | Статус: Приостановлено |  | `src/bb-0.52-templates.json` |
 | STATUS\_SORT\_RANK\[a.status\] - STATUS\_SORT\_RANK\[b.status\], ); return ( | *kept in English on purpose* |  | `src/wave2-10.json` |
 | Stay in the loop. | Будь в курсе. |  | `src/wave2-02.json` |
@@ -1004,8 +1007,5 @@
 | Thread timeline renderer context is missing | Отсутствует контекст рендерера ленты треда | thread-detail (text) | `src/wave2-11.json` |
 | Thread timeline sender metadata context is missing | Отсутствует контекст метаданных отправителя ленты треда |  | `src/wave2-11.json` |
 | Thread timeline turn-state context is missing | Отсутствует контекст состояния хода в ленте треда | thread-detail (text) | `src/wave3.json` |
-| Thread titles | Названия тредов | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Названия тредов, сообщения коммитов и голосовой ввод от bb cloud, включённые в твой аккаунт bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/wave5.json` |
-| Thread working | Тред работает | plugin-frontend (runtime) | `core.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

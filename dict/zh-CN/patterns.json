@@ -949,8 +949,6 @@
   { "en": "Agents in {name}, and nowhere else.", "zh-CN": "仅限 {name} 中的智能体。" },
   { "en": "Imported {n}.", "zh-CN": "已导入 {n} 个。" },
   { "en": "{n} of {n2} tools.", "zh-CN": "共 {n2} 个工具，显示 {n} 个。" },
-  { "en": "Sign in to another {name} account", "zh-CN": "登录另一个 {name} 账号" },
-  { "en": "Sign in to {name} again", "zh-CN": "重新登录 {name}" },
   { "en": "The sign-ins could not be read: {message}", "zh-CN": "无法读取登录信息：{message}" },
   { "en": "Threads that use this account switch to {name}.", "zh-CN": "使用此账号的对话将切换到 {name}。" },
   { "en": "This server was started from a thread on {name}. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below.", "zh-CN": "此服务器是从 {name} 上的对话启动的。开启后，Claude 和 Codex 请求会发送到其池，而不是使用下方的账号。" },

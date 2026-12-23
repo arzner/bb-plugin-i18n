@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Where agent threads spawn for repos that are not attached to a BB project. | Dónde se crean los hilos de agentes para los repos que no están vinculados a un proyecto de BB. | plugin github (description) | `src/bb-0.51-11.json` |
+| Where agents run | Dónde se ejecutan los agentes | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Dónde existe la conexión: "global" para todos los proyectos (por defecto) o un ID de proyecto solo para ese proyecto. Desde un hilo, "project" es el proyecto del hilo, y la persona puede cambiarlo en la tarjeta | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | Dónde existe la conexión: "global" para todos los proyectos o un ID de proyecto solo para ese proyecto | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | Dónde está este proyecto en cada máquina, más carpetas extra que sus hilos allí también pueden leer y escribir. Una máquina necesita una carpeta principal para poder ejecutar hilos de este proyecto. Los cambios de carpeta se aplican desde el siguiente turno de cada hilo. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
 | Where you use bb | Dónde usas bb | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |

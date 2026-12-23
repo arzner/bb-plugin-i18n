@@ -572,6 +572,10 @@
     "de": "Zeilenaktion 1: Threads antworten"
   },
   {
+    "en": "Row action 1: Notifications",
+    "de": "Zeilenaktion 1: Benachrichtigungen"
+  },
+  {
     "en": "Row action 2: Empty",
     "de": "Zeilenaktion 2: Leer"
   },
@@ -624,6 +628,10 @@
     "de": "Zeilenaktion 2: Threads antworten"
   },
   {
+    "en": "Row action 2: Notifications",
+    "de": "Zeilenaktion 2: Benachrichtigungen"
+  },
+  {
     "en": "Row action 3: Empty",
     "de": "Zeilenaktion 3: Leer"
   },
@@ -674,6 +682,10 @@
   {
     "en": "Row action 3: Reply to threads",
     "de": "Zeilenaktion 3: Threads antworten"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "de": "Zeilenaktion 3: Benachrichtigungen"
   },
   {
     "en": "Pinned — contains a thread open in split",
