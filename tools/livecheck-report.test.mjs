@@ -1,25 +1,40 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, it } from "vitest";
 
 import { evaluate, readReports } from "./livecheck-gate.mjs";
 import {
+  BAD_PORTS,
   LIVE_PORT,
+  LIVE_PORTS,
+  browserArgs,
   buildReport,
+  cliEnv,
+  commandFailure,
   coverage,
+  guardEnv,
+  guardedPorts,
   mergeReports,
   newLocaleResult,
   noteClipped,
   notePlaceholders,
   noteScan,
+  pageUrl,
+  portOf,
   registryLocales,
   renderMarkdown,
   resolveTarget,
   selectLocales,
 } from "./livecheck-report.mjs";
+
+const { GUARD_ENV } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
+/** NODE_OPTIONS' preload of the guard, as guardEnv writes it. */
+const preload = `--require=${JSON.stringify(fileURLToPath(new URL("./livecheck-netguard.cjs", import.meta.url)))}`;
 
 const entry = (locale = {}) => ({
   coverage: 90,
@@ -84,14 +99,17 @@ describe("selectLocales", () => {
 });
 
 describe("resolveTarget", () => {
-  it("takes the default port and no base", () => {
-    expect(resolveTarget({ port: "39886" })).toEqual({ port: 39886, base: undefined });
+  it("takes the default port and no base; the CLI's host daemon is the throwaway bb's", () => {
+    expect(resolveTarget({ port: "39886" })).toEqual({ port: 39886, base: undefined, daemonPort: 39887 });
   });
 
-  it("keeps only the origin of --base", () => {
-    expect(resolveTarget({ port: "39886", base: "http://127.0.0.1:40000/settings?x=1" }).base).toBe(
-      "http://127.0.0.1:40000",
-    );
+  it("keeps only the origin of --base, and gives the CLI the port after it as its host daemon's", () => {
+    expect(resolveTarget({ port: "39886", base: "http://127.0.0.1:40000/settings?x=1" })).toEqual({
+      port: 39886,
+      base: "http://127.0.0.1:40000",
+      daemonPort: 40001,
+    });
+    expect(resolveTarget({ port: "39886", base: "https://test.example" }).daemonPort).toBe(444);
   });
 
   it("refuses a port that is not one, or one a user process may not take", () => {
@@ -100,13 +118,230 @@ describe("resolveTarget", () => {
     }
   });
 
-  it("refuses every way to reach the bb you work in", () => {
+  it("refuses a --base that is no http or https address, or leaves no port for its host daemon", () => {
+    for (const base of ["not an address", "file:///tmp/x", "ftp://127.0.0.1:40000/", "ws://127.0.0.1:40000/"]) {
+      expect(() => resolveTarget({ port: "39886", base }), base).toThrow(/invalid --base/);
+    }
+    expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:65535" })).toThrow(/no port for its host daemon/);
+  });
+
+  it("refuses an empty --base rather than start a bb of its own, and a --base at port 0", () => {
+    expect(() => resolveTarget({ port: "39886", base: "" })).toThrow("invalid --base: no address given");
+    expect(() => resolveTarget({ port: "39886", base: "http://localhost:0" })).toThrow(
+      "invalid --base: http://localhost:0 has no port a server can listen on",
+    );
+  });
+
+  it("refuses a port that fetch and browsers refuse to use, for --port, its next port and --base", () => {
+    expect(() => resolveTarget({ port: "6000" })).toThrow("--port is port 6000, one that fetch and browsers refuse to use; take another");
+    expect(() => resolveTarget({ port: "5999" })).toThrow(/^the host daemon of --port is port 6000, one that fetch and browsers refuse/);
+    expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:10080/" })).toThrow(/^--base is port 10080, one that fetch/);
+    expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:10079/" })).toThrow(
+      /^the host daemon of --base is port 10080, one that fetch/,
+    );
+    // An address without a port: http's and https's are no bad ports.
+    expect(resolveTarget({ port: "39886", base: "http://test.example" }).daemonPort).toBe(81);
+  });
+
+  it("knows the ports Node's fetch refuses to use", async () => {
+    for (const port of BAD_PORTS) {
+      const error = await fetch(`http://127.0.0.1:${port}/`).then(
+        () => null,
+        (failure) => failure,
+      );
+      expect(error?.cause?.message, String(port)).toBe("bad port");
+    }
+  });
+
+  it("refuses the server and the host daemon of the bb you work in, for --port, its next port and --base (#346)", () => {
+    expect(LIVE_PORTS).toEqual([38886, 38887]);
     expect(LIVE_PORT).toBe(38886);
-    expect(() => resolveTarget({ port: "38886" })).toThrow(/bb you work in/);
-    // Its host daemon would take 38886.
-    expect(() => resolveTarget({ port: "38885" })).toThrow(/bb you work in/);
-    expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:38886/" })).toThrow(/bb you work in/);
-    expect(() => resolveTarget({ port: "39886", base: "http://localhost:38886" })).toThrow(/bb you work in/);
+    // --port itself, and the throwaway bb's host daemon on the next one.
+    expect(() => resolveTarget({ port: "38886" })).toThrow(/--port is port 38886, the bb you work in/);
+    expect(() => resolveTarget({ port: "38887" })).toThrow(/--port is port 38887, the bb you work in/);
+    expect(() => resolveTarget({ port: "38885" })).toThrow(/host daemon of --port is port 38886/);
+    // --base at either port, by any name of the address.
+    for (const host of ["127.0.0.1", "localhost", "[::1]", "0.0.0.0", "bb.test"]) {
+      for (const port of [38886, 38887]) {
+        expect(() => resolveTarget({ port: "39886", base: `http://${host}:${port}/` }), `${host}:${port}`).toThrow(
+          new RegExp(`--base is port ${port}, the bb you work in`),
+        );
+      }
+    }
+    // The CLI's host daemon of a --base at 38885 would be the working bb's server.
+    expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:38885" })).toThrow(
+      /host daemon of --base is port 38886/,
+    );
+    // Next to it, but none of its ports.
+    expect(resolveTarget({ port: "38888" }).daemonPort).toBe(38889);
+    expect(resolveTarget({ port: "39886", base: "http://127.0.0.1:38888" }).daemonPort).toBe(38889);
+  });
+});
+
+describe("cliEnv (#346)", () => {
+  // The environment of a thread of the bb you work in, with the user's own bb config.
+  const user = {
+    HOME: "/home/someone",
+    PATH: "/usr/bin",
+    BB_CLI: "/home/someone/.bb/app-versions/0.52.0/node_modules/bb-app/host-daemon/dist/bb",
+    BB_DATA_DIR: "/home/someone/.bb",
+    BB_SERVER_URL: "http://127.0.0.1:38886",
+    BB_HOST_DAEMON_PORT: "38887",
+    BB_THREAD_ID: "thr_abc",
+    BB_PROJECT_ID: "proj_abc",
+  };
+
+  it("gives a --base run's CLI the test bb, a data directory of the run's own and the host daemon after --base", () => {
+    const { base, daemonPort } = resolveTarget({ port: "39886", base: "http://127.0.0.1:40000/" });
+    const dataDir = "/tmp/bb-livecheck-Abc123/cli";
+    const env = cliEnv(user, { base, dataDir, daemonPort });
+    expect(env).toEqual({
+      HOME: "/home/someone",
+      PATH: "/usr/bin",
+      BB_SERVER_URL: "http://127.0.0.1:40000",
+      BB_DATA_DIR: dataDir,
+      BB_HOST_DAEMON_PORT: "40001",
+      [GUARD_ENV]: "38886,38887",
+      NODE_OPTIONS: preload,
+    });
+  });
+
+  it("loads the guard into every Node process it starts, after NODE_OPTIONS of its own, keeping it off LIVE_PORTS and `guarded`", () => {
+    const { base, daemonPort } = resolveTarget({ port: "39886", base: "http://127.0.0.1:40000/" });
+    const env = cliEnv(
+      { ...user, NODE_OPTIONS: "--max-old-space-size=4096", [GUARD_ENV]: "1234" },
+      { base, dataDir: "/tmp/bb-livecheck-Abc123/cli", daemonPort, guarded: [38887, 39894] },
+    );
+    expect(env[GUARD_ENV]).toBe("38886,38887,39894");
+    expect(env.NODE_OPTIONS).toBe(`--max-old-space-size=4096 ${preload}`);
+  });
+
+  it("guards a Node process of the run that is no bb command the same way, its BB_* untouched (guardEnv)", () => {
+    const env = guardEnv({ PATH: "/usr/bin", BB_DATA_DIR: "/kept" }, [39894]);
+    expect(env).toEqual({ PATH: "/usr/bin", BB_DATA_DIR: "/kept", [GUARD_ENV]: "38886,38887,39894", NODE_OPTIONS: preload });
+    expect(guardEnv({}).LIVECHECK_GUARDED_PORTS).toBe("38886,38887");
+  });
+
+  it("names no data directory of the user's, and neither port of the bb you work in", () => {
+    const { base, daemonPort } = resolveTarget({ port: "39886", base: "http://localhost:40000" });
+    const env = cliEnv({ ...user, BB_DATA_DIR: undefined }, { base, dataDir: "/tmp/bb-livecheck-Abc123/cli", daemonPort });
+    // Only the guard names them: as the ports to keep off.
+    const values = Object.entries(env)
+      .filter(([key]) => key !== GUARD_ENV)
+      .map(([, value]) => value)
+      .join("\n");
+    expect(values).not.toMatch(/\/home\/someone\/\.bb/);
+    expect(values).not.toMatch(/3888[67]/);
+    expect(Object.keys(env).filter((key) => key.startsWith("BB_")).sort()).toEqual([
+      "BB_DATA_DIR",
+      "BB_HOST_DAEMON_PORT",
+      "BB_SERVER_URL",
+    ]);
+  });
+
+  it("gives the throwaway bb's CLI its data directory and host daemon", () => {
+    const { port, daemonPort } = resolveTarget({ port: "39886" });
+    const env = cliEnv(user, { base: `http://127.0.0.1:${port}`, dataDir: "/tmp/bb-livecheck-Abc123/data", daemonPort });
+    expect([env.BB_SERVER_URL, env.BB_DATA_DIR, env.BB_HOST_DAEMON_PORT]).toEqual([
+      "http://127.0.0.1:39886",
+      "/tmp/bb-livecheck-Abc123/data",
+      "39887",
+    ]);
+  });
+
+  it("refuses a command without a data directory of the run's own, or one that would reach the bb you work in", () => {
+    const base = "http://127.0.0.1:40000";
+    expect(() => cliEnv(user, { base, dataDir: null, daemonPort: 40001 })).toThrow(/data directory of the run's own/);
+    expect(() => cliEnv(user, { base, dataDir: "/tmp/x", daemonPort: undefined })).toThrow(/host daemon port/);
+    expect(() => cliEnv(user, { base: undefined, dataDir: "/tmp/x", daemonPort: 40001 })).toThrow(/test bb's address/);
+    expect(() => cliEnv(user, { base: "http://127.0.0.1:38886", dataDir: "/tmp/x", daemonPort: 40001 })).toThrow(/never goes/);
+    expect(() => cliEnv(user, { base, dataDir: "/tmp/x", daemonPort: 38887 })).toThrow(/never goes/);
+  });
+});
+
+describe("pageUrl (#346)", () => {
+  const base = "http://127.0.0.1:39886";
+
+  it("opens a route on base", () => {
+    expect(pageUrl(base, "/settings/appearance")).toBe("http://127.0.0.1:39886/settings/appearance");
+    expect(pageUrl(base, "/")).toBe("http://127.0.0.1:39886/");
+    expect(pageUrl("https://test.example", "/threads/thr_1?x=1")).toBe("https://test.example/threads/thr_1?x=1");
+  });
+
+  it("refuses a route that leads off base", () => {
+    expect(() => pageUrl(base, "@127.0.0.1:38886/")).toThrow(/leads to http:\/\/127\.0\.0\.1:38886, not/);
+    expect(() => pageUrl(base, "@localhost/")).toThrow(/leads to http:\/\/localhost/);
+    expect(() => pageUrl(base, ":38886/")).toThrow(/no address on/);
+    expect(() => pageUrl(base, ".example.com/")).toThrow(/no address on/);
+  });
+});
+
+describe("the browser's guard (#346)", () => {
+  it("keeps the browser off both ports of the bb you work in, without a proxy", () => {
+    expect(guardedPorts()).toEqual([38886, 38887]);
+    expect(browserArgs()).toEqual([
+      "--no-proxy-server",
+      "--host-resolver-rules=MAP *:38886 ~NOTFOUND, MAP *:38887 ~NOTFOUND",
+    ]);
+  });
+
+  it("adds the ports of LIVECHECK_BLOCK_PORTS, never takes one away", () => {
+    expect(guardedPorts("39894, 39895,38886")).toEqual([38886, 38887, 39894, 39895]);
+    expect(guardedPorts("")).toEqual([38886, 38887]);
+    for (const value of ["abc", "0", "65536", "39894.5", "-1", "0x10"]) {
+      expect(() => guardedPorts(value), value).toThrow(/LIVECHECK_BLOCK_PORTS/);
+    }
+    expect(browserArgs(guardedPorts("39894"))[1]).toBe(
+      "--host-resolver-rules=MAP *:38886 ~NOTFOUND, MAP *:38887 ~NOTFOUND, MAP *:39894 ~NOTFOUND",
+    );
+  });
+
+  it("refuses to launch without a port to keep it off", () => {
+    expect(() => browserArgs([])).toThrow(/no ports/);
+    expect(() => browserArgs([70000])).toThrow(/no ports/);
+  });
+
+  it("reads the port of an address as the browser does", () => {
+    expect(portOf("http://127.0.0.1:38886/x")).toBe(38886);
+    expect(portOf("http://localhost/")).toBe(80);
+    expect(portOf("https://test.example/")).toBe(443);
+    expect(portOf("wss://test.example/socket")).toBe(443);
+    expect(portOf("ws://[::1]:38887/socket")).toBe(38887);
+  });
+});
+
+describe("commandFailure (#347)", () => {
+  // What bb 0.52's CLI wrote when the plugin's frontend did not build.
+  const esbuild = [
+    'Error: install failed: frontend bundle build for "i18n" failed: The package "@esbuild/linux-x64" could not be found, and is needed by esbuild.',
+    "",
+    "If you are installing esbuild with npm, make sure that you don't specify the",
+    '"--no-optional" or "--omit=optional" flags. The "optionalDependencies" feature',
+    'of "package.json" is used by esbuild to install the correct binary executable',
+    "for your current platform.",
+    "",
+  ].join("\n");
+
+  it("says how the command ended and the last lines of its stderr, in one line", () => {
+    const text = commandFailure("bb plugin install", { status: 1, signal: null, stderr: esbuild });
+    expect(text).toMatch(/^bb plugin install failed \(exit code 1\): Error: install failed: frontend bundle build/);
+    expect(text).toContain('is needed by esbuild. | If you are installing esbuild');
+    expect(text).toMatch(/for your current platform\.$/);
+    expect(text).not.toContain("\n");
+  });
+
+  it("keeps the end of a long stderr, and says so", () => {
+    const stderr = Array.from({ length: 40 }, (_, i) => `line ${i} ${"x".repeat(150)}`).join("\n");
+    const text = commandFailure("bb thread create", { status: 2, stderr });
+    expect(text).toMatch(/^bb thread create failed \(exit code 2\): …/);
+    expect(text).toMatch(/line 39 x+$/);
+    expect(text).not.toContain("line 33");
+    expect(text.length).toBeLessThan(560);
+  });
+
+  it("says how it ended when it wrote nothing", () => {
+    expect(commandFailure("git", { status: null, signal: "SIGKILL", stderr: "" })).toBe("git failed (killed by SIGKILL)");
+    expect(commandFailure("bb machine list", { status: 3 })).toBe("bb machine list failed (exit code 3)");
   });
 });
 

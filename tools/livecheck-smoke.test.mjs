@@ -1,22 +1,28 @@
 import { describe, expect, it } from "vitest";
 
 import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
-import { buildReport, newLocaleResult, noteScan, renderMarkdown } from "./livecheck-report.mjs";
+import { LIVE_PORTS, buildReport, guardedPorts, newLocaleResult, noteScan, pageUrl, renderMarkdown } from "./livecheck-report.mjs";
 import { PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 import { STALE_MS, keepReason } from "./livecheck-cleanup.mjs";
 import {
   ANSWERING_PORT,
   COVERED,
+  FAKE_PORT,
   GONE_PID,
+  GUARD_ROUTE,
+  GUARDED_PORT,
   LEFTOVERS,
   NO_PAGE_ROUTES,
   PHONE_SCREENS,
   PORT,
+  REDIRECTS,
+  SCORED,
   SCREEN,
   SILENT_PORT,
   WIDTHS,
   cleanupErrors,
   fakePage,
+  guardErrors,
   noPageErrors,
   portTakenErrors,
   screenErrors,
@@ -74,8 +80,13 @@ function noPageRun() {
     problems.push(`de dialog@${width}: a dialog (Smoke notice) covers the screen`);
   }
   problems.push(`de drawer@${PHONE_WIDTH}: TimeoutError: locator.click: Timeout 5000ms exceeded.`);
-  const files = ["blank", "guide", "dialog"].flatMap((name) => [`de/${name}.png`, `de/${name}@${PHONE_WIDTH}.png`]);
-  return asRun(report({ problems, routes: 4, results: { de: withPhone(newLocaleResult()) } }), 1, files);
+  // The page after the dropped connection is scored (#85).
+  const desktop = newLocaleResult();
+  noteScan(desktop, "after", { translated: 1, left: [], clipped: [] });
+  const phone = newLocaleResult();
+  noteScan(phone, `after@${PHONE_WIDTH}`, { translated: 1, left: [], clipped: [] });
+  const files = ["blank", "guide", "dialog", "after"].flatMap((name) => [`de/${name}.png`, `de/${name}@${PHONE_WIDTH}.png`]);
+  return asRun(report({ problems, routes: 5, results: { de: withPhone(desktop, phone) } }), 1, files);
 }
 
 describe("shapeErrors", () => {
@@ -247,9 +258,14 @@ describe("port-taken scenario", () => {
 });
 
 describe("no-page scenario", () => {
-  it("has a blank page, a dropped connection and two covered pages", () => {
-    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "guide", "dialog", "drop"]);
+  it("has a blank page, two covered pages, a dropped connection and a page right after it", () => {
+    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "guide", "dialog", "drop", "after"]);
     expect(Object.keys(COVERED)).toEqual(["/guide", "/dialog"]);
+    // Right after the dropped connection (#85).
+    const routes = Object.keys(NO_PAGE_ROUTES);
+    expect(routes.indexOf(SCORED)).toBe(routes.indexOf("/drop") + 1);
+    expect(fakePage(SCORED, "Einstellungen")).toContain("<h1>Einstellungen</h1>");
+    expect(fakePage(SCORED, "Einstellungen")).not.toMatch(/role="dialog"|aria-current/);
   });
 
   it("serves the covered pages with a translated label, the page the check reports as covered", () => {
@@ -262,12 +278,12 @@ describe("no-page scenario", () => {
   });
 
   it("passes one Not checked entry per page and window size", () => {
-    expect(noPageErrors(noPageRun(), { locale: "de" })).toEqual([]);
+    expect(noPageErrors(noPageRun(), { locale: "de", visits: WIDTHS.length })).toEqual([]);
   });
 
   it("fails an abort instead of entries per page", () => {
     const run = asRun(report({ problems: ["aborted: TypeError: x is not a function"] }), 1);
-    const errors = noPageErrors(run, { locale: "de" });
+    const errors = noPageErrors(run, { locale: "de", visits: WIDTHS.length });
     expect(errors).toContain("0 problems for de blank@1500:, expected 1");
     expect(errors).toContain("the check aborted");
   });
@@ -275,7 +291,7 @@ describe("no-page scenario", () => {
   it("fails a dropped connection reported as a page without translation", () => {
     const run = noPageRun();
     const json = { ...run.report, problems: run.report.problems.map((item) => item.replace(/drop@(\d+): .*/, "drop@$1: no translated label appeared")) };
-    expect(noPageErrors(asRun(json, 1, run.files), { locale: "de" })).toEqual([
+    expect(noPageErrors(asRun(json, 1, run.files), { locale: "de", visits: WIDTHS.length })).toEqual([
       "drop@1500 is not reported as a failed navigation",
       "drop@1100 is not reported as a failed navigation",
       "drop@390 is not reported as a failed navigation",
@@ -285,7 +301,7 @@ describe("no-page scenario", () => {
   it("fails a report.md that does not list every problem under Not checked", () => {
     const run = noPageRun();
     run.markdown = run.markdown.replace(/\n- de drop@1100: [^\n]*/, "");
-    expect(noPageErrors(run, { locale: "de" })).toEqual([
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
       expect.stringMatching(/^report\.md does not list under Not checked: de drop@1100: /),
     ]);
   });
@@ -295,7 +311,7 @@ describe("no-page scenario", () => {
     run.report.problems = run.report.problems.filter((item) => !item.startsWith("de guide@"));
     run.report.compact.locales.de.screens = [{ screen: `guide@${PHONE_WIDTH}`, translated: 3, english: 0 }];
     run.report.compact.locales.de.translatedNodes = 3;
-    expect(noPageErrors(run, { locale: "de" })).toEqual([
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
       "0 problems for de guide@1500:, expected 1",
       "0 problems for de guide@1100:, expected 1",
       "0 problems for de guide@390:, expected 1",
@@ -303,7 +319,7 @@ describe("no-page scenario", () => {
       "guide@1500 is not reported as covered",
       "guide@1100 is not reported as covered",
       "guide@390 is not reported as covered",
-      "a phone screen was counted although none loaded or was free",
+      expect.stringMatching(/^the phone screens counted are not just after@390: /),
     ]);
   });
 
@@ -311,11 +327,104 @@ describe("no-page scenario", () => {
     const run = noPageRun();
     run.report.problems = run.report.problems.filter((item) => !item.startsWith("de drop@1100"));
     run.code = 1;
-    expect(noPageErrors(run, { locale: "de" })).toEqual([
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
       "0 problems for de drop@1100:, expected 1",
       expect.stringMatching(/^12 problems, expected 13/),
       "drop@1100 is not reported as a failed navigation",
     ]);
+  });
+});
+
+/** A run of the `guard` scenario as it should end: the redirect fails at each width, the drawer finds no bb. */
+function guardRun() {
+  const problems = WIDTHS.map(
+    (width) => `de hop@${width}: Error: page.goto: net::ERR_NAME_NOT_RESOLVED at http://127.0.0.1:${FAKE_PORT}/hop`,
+  );
+  problems.push(`de drawer@${PHONE_WIDTH}: no translated label appeared`);
+  const run = asRun(report({ problems, results: { de: withPhone(newLocaleResult()) } }), 1);
+  run.log = `[livecheck] kept the browser off http://127.0.0.1:${GUARDED_PORT}/ (net::ERR_NAME_NOT_RESOLVED)\n`;
+  return run;
+}
+
+describe("no-page scenario: the page after a dropped connection (#85)", () => {
+  it("fails when its navigation was interrupted by the error page of the one before", () => {
+    const run = noPageRun();
+    run.report.problems.push(
+      'de after@1100: Error: page.goto: Navigation to "http://127.0.0.1:39890/after" is interrupted by another navigation to "chrome-error://chromewebdata/"',
+    );
+    run.markdown = renderMarkdown(run.report);
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
+      expect.stringMatching(/^14 problems, expected 13/),
+      expect.stringMatching(/^after@1100, right after the dropped connection, was not checked: /),
+    ]);
+  });
+
+  it("fails when it was not scored, or other pages were", () => {
+    const run = noPageRun();
+    run.report.locales.de.screens = [];
+    run.report.locales.de.translatedNodes = 0;
+    run.files = run.files.filter((file) => file !== "de/after@390.png");
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
+      "the screens counted are not just after: []",
+      "no phone screenshot of after",
+    ]);
+    const more = noPageRun();
+    more.report.compact.locales.de.screens.push({ screen: `blank@${PHONE_WIDTH}`, translated: 1, english: 0 });
+    expect(noPageErrors(more, { locale: "de", visits: WIDTHS.length })).toEqual([expect.stringMatching(/^the phone screens counted are not just/)]);
+  });
+
+  it("fails when it was not opened at every window size: the one between desktop and phone keeps no screen of its own", () => {
+    expect(WIDTHS).toHaveLength(3);
+    expect(noPageErrors(noPageRun(), { locale: "de", visits: 2 })).toEqual([
+      "/after was opened 2 times, expected once per window size (3)",
+    ]);
+    expect(noPageErrors(noPageRun(), { locale: "de", visits: 4 })).toEqual([
+      "/after was opened 4 times, expected once per window size (3)",
+    ]);
+  });
+});
+
+describe("guard scenario (#346)", () => {
+  it("redirects on the stand-in's own origin first, then to a stand-in port of the bb you work in", () => {
+    expect(REDIRECTS[GUARD_ROUTE]).toBe("/redirect");
+    expect(REDIRECTS["/redirect"]).toBe(`http://127.0.0.1:${GUARDED_PORT}/`);
+    // A port of its own: never the bb you work in, nor another port of the smoke.
+    expect(LIVE_PORTS).not.toContain(GUARDED_PORT);
+    expect([PORT, PORT + 1, FAKE_PORT, ANSWERING_PORT, SILENT_PORT]).not.toContain(GUARDED_PORT);
+    expect(guardedPorts(String(GUARDED_PORT))).toEqual([...LIVE_PORTS, GUARDED_PORT]);
+    expect(pageUrl(`http://127.0.0.1:${FAKE_PORT}`, GUARD_ROUTE)).toBe(`http://127.0.0.1:${FAKE_PORT}/hop`);
+  });
+
+  it("passes when every window size was kept off the stand-in and nothing reached it", () => {
+    expect(guardErrors(guardRun(), { locale: "de", hits: [] })).toEqual([]);
+  });
+
+  it("fails when anything reached the stand-in, or the log does not name it", () => {
+    const run = guardRun();
+    run.log = "";
+    expect(guardErrors(run, { locale: "de", hits: ["/"] })).toEqual([
+      "the browser reached the stand-in of the bb you work in: /",
+      `the log does not say the browser was kept off http://127.0.0.1:${GUARDED_PORT}/`,
+    ]);
+  });
+
+  it("fails a redirect that failed otherwise, or was followed", () => {
+    const run = guardRun();
+    run.report.problems[1] = run.report.problems[1].replace("ERR_NAME_NOT_RESOLVED", "ERR_CONNECTION_REFUSED");
+    run.markdown = renderMarkdown(run.report);
+    expect(guardErrors(run, { locale: "de" })).toEqual([expect.stringMatching(/^hop@1100 is not reported as kept off the stand-in/)]);
+    const followed = guardRun();
+    followed.report.problems = followed.report.problems.filter((item) => !item.startsWith("de hop@390"));
+    followed.markdown = renderMarkdown(followed.report);
+    expect(guardErrors(followed, { locale: "de" })).toEqual([
+      expect.stringMatching(/^hop@390 is not reported as kept off the stand-in/),
+      expect.stringMatching(/^3 problems, expected one per window size/),
+    ]);
+  });
+
+  it("fails a crash instead of a report", () => {
+    const run = { code: 1, timedOut: false, files: [], reportError: "missing", log: guardRun().log };
+    expect(guardErrors(run, { locale: "de" })).toEqual(["no readable report.json (missing)"]);
   });
 });
 

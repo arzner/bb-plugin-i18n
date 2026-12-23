@@ -717,7 +717,9 @@ It starts a throwaway bb X.Y.Z on port 39886 with its own data directory,
 installs the plugin from the worktree, creates three demo agent threads
 (Claude Code and Codex must be logged in) and checks every language. It needs
 the network and Chrome, so run it outside the command sandbox. Never point it
-at the bb you work in (port 38886); the tool refuses to. The report goes to
+at the bb you work in (ports 38886 and 38887); the tool refuses to, and
+neither its browser nor the bb CLI and the throwaway bb can reach them,
+not even through a redirect. The report goes to
 `livecheck-report/` in the worktree (ignored by git), and the throwaway bb's
 directory goes at the end of the run; with `--keep` it stays, and the run
 prints how to stop the bb and remove the directory: do both when you are done
@@ -731,17 +733,18 @@ nothing, install `fonts-noto-cjk` or point `FONTCONFIG_FILE` at a fontconfig
 file that adds a directory with Noto Sans SC and Noto Sans JP.
 CI installs `fonts-noto-cjk` in the live check job of every language: the
 language menu names each language in its own script. It is the package of
-the runner's Ubuntu 26.04, pinned by version and SHA-256, kept in the
-Actions cache and installed with `dpkg -i` (`.github/actions/cjk-font`): no
-apt, so a run needs no package lists and, on a cache hit, no network for it
-(#121). A new font version is a change of that pin, and its pull request
-says how the clipped labels moved.
+the runner's Ubuntu 26.04, pinned by version and SHA-256 in
+`.github/actions/cjk-font/fonts-noto-cjk.env`, kept in the Actions cache and
+installed with `dpkg -i` (`.github/actions/cjk-font`): no apt, so a run needs
+no package lists and, on a cache hit, no network for it (#121). The Docker
+image below installs the same file (#417). A new font version is a change of
+that pin, and its pull request says how the clipped labels moved.
 
 Where Docker is available, `npm run livecheck:docker -- --bb-version X.Y.Z`
 (report in `livecheck-report-docker/`) runs the same check without agent
-threads in a container with Google Chrome and Debian's `fonts-noto-cjk`
-(close to CI, not the same: an older font version, fewer other fonts and
-the Chrome of the day the image was built, #417), cut off from the host (see the README, "Development"). It has no port conflict with a
+threads in a container with Google Chrome and CI's pinned `fonts-noto-cjk`
+(close to CI, not the same: fewer other fonts and the Chrome of the day the
+image was built, #69), cut off from the host (see the README, "Development"). It has no port conflict with a
 bare-host `npm run livecheck`, so both can run at the same time. It does not
 replace the run above: only the bare-host run sees the agent-thread screens.
 Where Docker is available, also run `npm run livecheck:smoke -- --bb-version
@@ -750,10 +753,27 @@ container, so that a tool broken by the release does not read as a broken
 translation. CI runs it on every pull request and on `main`, and the release
 job waits for it.
 
+A run of the throwaway bb downloads bb's plugin build toolchain (esbuild and
+Tailwind) with npm when it installs the plugin. When the download of
+esbuild's binary for the platform fails (a slow or reset connection, more
+likely in a container on a busy host), npm drops it without an error and
+bb 0.52 takes the toolchain anyway, so the run ends in `aborted: Error: bb
+plugin install failed (exit code 1): … The package "@esbuild/linux-x64" could
+not be found, and is needed by esbuild …` (#347). Nothing of the plugin is
+wrong: run it again, at a quieter moment; every run downloads the toolchain
+anew.
+
 Exit code 1 means some screen or scenario could not be checked: the report
-lists it under "Not checked" and its numbers are incomplete. Find the cause
-(a port in use, a provider not logged in, a page that did not load, the
-first-run guide or a dialog covering a screen) and run again. A covered screen
+lists it under "Not checked" and its numbers are incomplete. A run that
+stopped early says so in its `aborted:` line; where a command of the setup
+failed (`bb plugin install`, a project or a thread not created), that line
+and every other problem end with the last lines the command wrote to stderr
+(#347). Find the cause
+(a port in use, or one that did not refuse or answer within 10 s on a busy
+machine, a provider not logged in, a page that did not load (only
+that one: the next route opens in a fresh page, #85), the first-run guide or
+a dialog covering a screen; a select's route that did not load again
+leaves the steps after it on that route not checked) and run again. A covered screen
 is never scored: its labels are not the screen's. If a provider cannot be used at all, run with `--no-threads` and say so
 in the pull request. Exit code 1 with no new report means the report could
 not be written (a full disk): the log says so. The log also says why the
