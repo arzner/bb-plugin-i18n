@@ -1146,5 +1146,7 @@
   { "en": "Pull request {name}: {label}", "de": "Pull Request {name}: {label}", "place": "pull-request-label" },
   { "en": "Worktree {name}", "de": "Worktree {name}", "place": "pull-request-label" },
   { "en": "conflicts with {name}", "de": "Konflikte mit {name}", "place": "pull-request-label" },
-  { "en": "behind {name}", "de": "hinter {name}", "place": "pull-request-label" }
+  { "en": "behind {name}", "de": "hinter {name}", "place": "pull-request-label" },
+  { "en": "Retry {name} on {name2}", "de": "Update von {name} auf {name2} wiederholen", "place": "update-action" },
+  { "en": "Update {name} to {name2}", "de": "{name} auf {name2} aktualisieren", "place": "update-action" }
 ]

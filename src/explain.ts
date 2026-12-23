@@ -43,6 +43,7 @@ import {
   translatePullRequestLabel,
 } from "./pull-request-labels.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
+import { readUpdateAction, readUpdateHint, translateUpdateHint, UPDATE_ACTION_PLACE, UPDATE_HINT_SHAPE } from "./update-hints.js";
 import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
 
 /**
@@ -282,7 +283,9 @@ export function explain(
     resolveValue(dictionary, english, null, (key) =>
       contextRules?.entriesFor(key).find((entry) => entry.condition === "plugin" && entry.value === PULL_REQUEST_PLUGIN)?.text,
     ).output;
-  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label, known, exact, bundled, pullRequestWord);
+  // Settings → Updates' hints (#437): bb's words by their exact entries.
+  const exactWord = (english: string): string | null => resolveValue(dictionary, english, null).output ?? null;
+  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label, known, exact, bundled, pullRequestWord, exactWord);
   const usagePanel = usagePanelOf(locale, text, overrides);
   const listTime = githubListTimeFor(locale, overrides)?.(text) ?? null;
   const githubListTime = listTime === null ? {} : { githubListTime: { translation: listTime, file: `dict/${locale}/patterns.json` } };
@@ -403,6 +406,7 @@ function nameHintsOf(
   exact: boolean,
   bundled: (name: string) => string = (name) => name,
   pullRequestWord: (english: string) => string | null = () => null,
+  exactWord: (english: string) => string | null = () => null,
 ): NameHintExplanation[] {
   const rules = nameHintsFor(locale);
   if (rules === null) return [];
@@ -424,6 +428,29 @@ function nameHintsOf(
       file: `dict/${locale}/patterns.json`,
       pieces: PULL_REQUEST_LABEL_SHAPES[kind],
     });
+  }
+  // Settings → Updates' action hints (#437), by the page's reader: the
+  // state and bb's actions by their entries, the names read from the hint
+  // (the CLI has no row to tell the machine).
+  const update = readUpdateHint(text);
+  if (update !== null) {
+    const translation = translateUpdateHint(text, {
+      word: exactWord,
+      hint: (english, names) => rules.translate(UPDATE_ACTION_PLACE as NamePlace, english, names),
+      template: known,
+    });
+    if (translation !== null) {
+      const action = exactWord(update.action) === null ? readUpdateAction(update.action, null) : null;
+      found.push({
+        translation,
+        place: UPDATE_ACTION_PLACE as NamePlace,
+        name: action?.names[0] ?? "",
+        ...(action !== null && action.names.length > 1 ? { names: action.names } : {}),
+        template: action?.shape ?? "",
+        file: `dict/${locale}/patterns.json`,
+        pieces: UPDATE_HINT_SHAPE,
+      });
+    }
   }
   const notice = exact ? null : readNotice(rules.entries(), text);
   const noticeTranslation = notice === null ? null : translateNotice(rules, rules.entries(), notice);

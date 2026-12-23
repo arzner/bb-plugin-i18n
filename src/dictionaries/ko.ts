@@ -6383,6 +6383,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Worktree {name}", text: "워크트리 {name}", place: "pull-request-label" },
   { en: "conflicts with {name}", text: "{name} 브랜치와 충돌", place: "pull-request-label" },
   { en: "behind {name}", text: "{name} 브랜치보다 뒤처짐", place: "pull-request-label" },
+  { en: "Retry {name} on {name2}", text: "{name2}에서 {name} 업데이트 다시 시도", place: "update-action" },
+  { en: "Update {name} to {name2}", text: "{name} 업데이트: {name2}", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

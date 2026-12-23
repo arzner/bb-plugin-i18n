@@ -36,6 +36,7 @@ import {
 } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { mayBePullRequestLabel, pullRequestLabelKind, translatePullRequestLabel, type PullRequestWords } from "./pull-request-labels.js";
+import { isUpdateHint, mayBeUpdateHint, translateUpdateHint, UPDATE_ACTION_PLACE, updateMachine, type UpdateHintWords } from "./update-hints.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import * as dom from "./dom.js";
@@ -3490,8 +3491,9 @@ export class Translator {
         !this.dependsOnPlace(english) &&
         this.nameHints?.fits(english) !== true &&
         // So is a joined label of GitHub PR Status (#404): moved out of the
-        // plugin's element, it is bb's again.
+        // plugin's element, it is bb's again; and an update's hint (#437).
         !mayBePullRequestLabel(english) &&
+        !mayBeUpdateHint(english) &&
         this.hintName(element, attribute, english) === null &&
         // The project button's hint is read again too: it may have held a
         // person's project's name before, which now is bb's choice with
@@ -3685,6 +3687,12 @@ export class Translator {
     if (attribute === "aria-label" || attribute === "title") {
       const kind = pullRequestLabelKind(element, attribute, english);
       if (kind !== null) return translatePullRequestLabel(kind, english, this.pullRequestWords(element));
+    }
+    // Settings → Updates: an action's button named by bb's state and the
+    // action (#437), read piece by piece, or English whole.
+    if (attribute === "aria-label" && isUpdateHint(element, english)) {
+      const machine = updateMachine(element, (name) => this.englishTextOf(name, true, NAME_TEXT_LENGTH));
+      return translateUpdateHint(english, this.updateHintWords(element), machine);
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
@@ -4121,6 +4129,21 @@ export class Translator {
    * entry where they stand ("Open" there is the state), the heads and the
    * attention labels around a branch by their name hints.
    */
+  /**
+   * How the language says the pieces of an update's hint on `element`
+   * (update-hints.ts, #437): bb's words by their exact or context entry
+   * there, the actions around names by the place's entries, the others by
+   * bb's templates.
+   */
+  private updateHintWords(element: Element): UpdateHintWords {
+    const context = this.contextAt(element, element);
+    return {
+      word: (english) => resolveValue(this.dictionary, english, null, context).output,
+      hint: (english, names) => this.nameHints?.translate(UPDATE_ACTION_PLACE as NamePlace, english, names) ?? null,
+      template: (english) => resolveValue(this.dictionary, english, this.templates, context).output,
+    };
+  }
+
   private pullRequestWords(element: Element): PullRequestWords {
     const context = this.contextAt(element, element);
     return {

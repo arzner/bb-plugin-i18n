@@ -1148,5 +1148,7 @@
   { "en": "Pull request {name}: {label}", "uk": "Пул-реквест {name}: {label}", "place": "pull-request-label" },
   { "en": "Worktree {name}", "uk": "Робоче дерево {name}", "place": "pull-request-label" },
   { "en": "conflicts with {name}", "uk": "конфлікти з {name}", "place": "pull-request-label" },
-  { "en": "behind {name}", "uk": "позаду {name}", "place": "pull-request-label" }
+  { "en": "behind {name}", "uk": "позаду {name}", "place": "pull-request-label" },
+  { "en": "Retry {name} on {name2}", "uk": "Повторити оновлення {name} на {name2}", "place": "update-action" },
+  { "en": "Update {name} to {name2}", "uk": "Оновити {name} до {name2}", "place": "update-action" }
 ]

@@ -6335,6 +6335,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Worktree {name}", text: "Worktree {name}", place: "pull-request-label" },
   { en: "conflicts with {name}", text: "conflictos con {name}", place: "pull-request-label" },
   { en: "behind {name}", text: "por detrás de {name}", place: "pull-request-label" },
+  { en: "Retry {name} on {name2}", text: "Reintentar la actualización de {name} en {name2}", place: "update-action" },
+  { en: "Update {name} to {name2}", text: "Actualizar {name} a {name2}", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

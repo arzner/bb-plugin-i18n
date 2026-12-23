@@ -1152,5 +1152,7 @@
   { "en": "Pull request {name}: {label}", "es": "Pull request {name}: {label}", "place": "pull-request-label" },
   { "en": "Worktree {name}", "es": "Worktree {name}", "place": "pull-request-label" },
   { "en": "conflicts with {name}", "es": "conflictos con {name}", "place": "pull-request-label" },
-  { "en": "behind {name}", "es": "por detrás de {name}", "place": "pull-request-label" }
+  { "en": "behind {name}", "es": "por detrás de {name}", "place": "pull-request-label" },
+  { "en": "Retry {name} on {name2}", "es": "Reintentar la actualización de {name} en {name2}", "place": "update-action" },
+  { "en": "Update {name} to {name2}", "es": "Actualizar {name} a {name2}", "place": "update-action" }
 ]

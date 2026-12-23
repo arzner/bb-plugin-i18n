@@ -1148,5 +1148,7 @@
   { "en": "Pull request {name}: {label}", "ru": "Пул-реквест {name}: {label}", "place": "pull-request-label" },
   { "en": "Worktree {name}", "ru": "Рабочее дерево {name}", "place": "pull-request-label" },
   { "en": "conflicts with {name}", "ru": "конфликты с {name}", "place": "pull-request-label" },
-  { "en": "behind {name}", "ru": "позади {name}", "place": "pull-request-label" }
+  { "en": "behind {name}", "ru": "позади {name}", "place": "pull-request-label" },
+  { "en": "Retry {name} on {name2}", "ru": "Повторить обновление {name} на {name2}", "place": "update-action" },
+  { "en": "Update {name} to {name2}", "ru": "Обновить {name} до {name2}", "place": "update-action" }
 ]

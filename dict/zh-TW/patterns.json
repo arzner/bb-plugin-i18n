@@ -1146,5 +1146,7 @@
   { "en": "Pull request {name}: {label}", "zh-TW": "Pull Request {name}：{label}", "place": "pull-request-label" },
   { "en": "Worktree {name}", "zh-TW": "工作樹 {name}", "place": "pull-request-label" },
   { "en": "conflicts with {name}", "zh-TW": "與 {name} 衝突", "place": "pull-request-label" },
-  { "en": "behind {name}", "zh-TW": "落後於 {name}", "place": "pull-request-label" }
+  { "en": "behind {name}", "zh-TW": "落後於 {name}", "place": "pull-request-label" },
+  { "en": "Retry {name} on {name2}", "zh-TW": "在 {name2} 上重試更新 {name}", "place": "update-action" },
+  { "en": "Update {name} to {name2}", "zh-TW": "將 {name} 更新到 {name2}", "place": "update-action" }
 ]

@@ -2032,6 +2032,23 @@ lists the places):
   "12" + " · Draft", bb 0.52 `Qt`, #434): that last text reads the state
   by the same word, bb's " · " kept ("PR #12 · Черновик"); bb writes no
   " · Open" there.
+- `"update-action"` (#437) holds two actions of Settings → Updates that
+  only an action's button holds: "Retry {name} on {name2}" (a provider's
+  CLI on a machine) and "Update {name} to {name2}" (a plugin and its
+  version). bb names each action's button there by its state and the
+  action in one screen-reader label (bb 0.52 SettingsView `Fo`: "Failed ·
+  Retry Codex on Studio", "Update available · Update Tasks to 1.2.0"),
+  which `src/update-hints.ts` reads piece by piece on that button only
+  (`Fo`'s span in a `[data-updates-domain]`): the state by its entry (one
+  of bb's nine, "Failed", "Update available", …), the action by its exact
+  entry ("Retry the download"), by an entry of this place or by bb's
+  template of the same words ("Retry on {name} now", "Check {name}'s CLIs
+  again", "Retry failed updates on {name}", "Retry {name} update to
+  {name2}"), the one with the most words of bb's; the names as written,
+  bb's " · " kept. A machine's name that holds " on " is told by the row
+  the button is in; a hint with a piece none of these reads stays English
+  whole. The button's visible tooltip ("Retry") and label ("Update") are
+  bb's words alone.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb

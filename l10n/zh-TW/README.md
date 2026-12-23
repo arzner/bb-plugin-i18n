@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 278 |
+| hints with the name their place shows | 280 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 126 |
@@ -1239,6 +1239,8 @@ in its place, never for another label of the same shape.
 | Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 工作樹 `{name}` |
 | conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 與 `{name}` 衝突 |
 | behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 落後於 `{name}` |
+| Retry `{name}` on `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a provider's update on a machine, a plugin's update (the provider and the machine, the plugin and its version, read from the label) | 在 `{name2}` 上重試更新 `{name}` |
+| Update `{name}` to `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a provider's update on a machine, a plugin's update (the provider and the machine, the plugin and its version, read from the label) | 將 `{name}` 更新到 `{name2}` |
 
 ## The sidebar's usage panel
 

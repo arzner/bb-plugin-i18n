@@ -1146,5 +1146,7 @@
   { "en": "Pull request {name}: {label}", "ko": "풀 리퀘스트 {name}: {label}", "place": "pull-request-label" },
   { "en": "Worktree {name}", "ko": "워크트리 {name}", "place": "pull-request-label" },
   { "en": "conflicts with {name}", "ko": "{name} 브랜치와 충돌", "place": "pull-request-label" },
-  { "en": "behind {name}", "ko": "{name} 브랜치보다 뒤처짐", "place": "pull-request-label" }
+  { "en": "behind {name}", "ko": "{name} 브랜치보다 뒤처짐", "place": "pull-request-label" },
+  { "en": "Retry {name} on {name2}", "ko": "{name2}에서 {name} 업데이트 다시 시도", "place": "update-action" },
+  { "en": "Update {name} to {name2}", "ko": "{name} 업데이트: {name2}", "place": "update-action" }
 ]
