@@ -61,7 +61,7 @@ generated from the dictionary files named in the column File by
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 38 |
 | sentences translated as one unit | 127 |
-| window titles | 40 |
+| window titles | 45 |
 
 ## Strings
 
@@ -1591,6 +1591,11 @@ screen is the thread's title, which is never translated.
 | My skills · Skills | `/skills !shelf` | Мої навички · Навички | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · Навички | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · Навички | a skill of the catalog: its name |
+| Browse · Skills | `/plugins/bb--skills/library` | Огляд · Навички | bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here) |
+| Browse · Skills | `/plugins/bb--skills/library/registry` | Огляд · Навички | bb 0.52: the skill catalog, the Skills plugin's panel |
+| My skills · Skills | `/plugins/bb--skills/library/my-skills` | Мої навички · Навички | bb 0.52: the skill library, the Skills plugin's panel |
+| `{name}` · Skills | `/plugins/bb--skills/library/skill/:skillId` | `{name}` · Навички | bb 0.52: a skill of the library: its name |
+| `{name}` · Skills | `/plugins/bb--skills/library/registry/:registrySkillId` | `{name}` · Навички | bb 0.52: a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | Встановлені · Автоматизації | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | Огляд · Автоматизації | the Automations panel, catalog |
 | `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · Автоматизації | an automation, also in its editor: its name, or its id while it loads |

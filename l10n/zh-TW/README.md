@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 126 |
-| window titles | 40 |
+| window titles | 45 |
 
 ## Strings
 
@@ -1567,6 +1567,11 @@ screen is the thread's title, which is never translated.
 | My skills · Skills | `/skills !shelf` | 我的技能 · 技能 | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · 技能 | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · 技能 | a skill of the catalog: its name |
+| Browse · Skills | `/plugins/bb--skills/library` | 瀏覽 · 技能 | bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here) |
+| Browse · Skills | `/plugins/bb--skills/library/registry` | 瀏覽 · 技能 | bb 0.52: the skill catalog, the Skills plugin's panel |
+| My skills · Skills | `/plugins/bb--skills/library/my-skills` | 我的技能 · 技能 | bb 0.52: the skill library, the Skills plugin's panel |
+| `{name}` · Skills | `/plugins/bb--skills/library/skill/:skillId` | `{name}` · 技能 | bb 0.52: a skill of the library: its name |
+| `{name}` · Skills | `/plugins/bb--skills/library/registry/:registrySkillId` | `{name}` · 技能 | bb 0.52: a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | 已安裝 · 自動化 | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | 瀏覽 · 自動化 | the Automations panel, catalog |
 | `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · 自動化 | an automation, also in its editor: its name, or its id while it loads |

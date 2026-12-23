@@ -1218,10 +1218,11 @@ Screens and titles of bb 0.52.0:
 | `/settings/projects/:projectId`, `/settings/machines/:hostId` | `<project or machine name>` · Settings | the part after the name |
 | `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
 | `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | yes, where the category is one of bb's labels; a name keeps the whole title English: bb's collection "BB Official", a third-party marketplace's own category |
-| `/plugins/:pluginId` | `<plugin name>` · Plugins | yes for a built-in plugin's name (as the glossary has it); a third-party plugin's name stays as bb wrote it, the part after it is translated |
+| `/plugins/:pluginId` | `<plugin name>` · Plugins | yes for a built-in plugin's name (as the glossary has it); a third-party plugin's name stays as bb wrote it, the part after it is translated (in German, Spanish and Brazilian Portuguese, where "Plugins" reads the same, the title stays as it is) |
 | `/skills`, `/skills/registry` without `?shelf=` (bb 0.51) | Browse · Skills, My skills · Skills | yes |
-| `/plugins/bb--skills/library` (bb 0.52: `/extensions/skills` leads there) | Browse · Skills | not yet: no entry for this address (#444) |
-| `/skills/library/:id`, `/skills/registry/:id` | `<skill name>` · Skills | the part after the name |
+| `/skills/library/:id`, `/skills/registry/:id` (bb 0.51) | `<skill name>` · Skills | the part after the name |
+| `/plugins/bb--skills/library`, `…/library/registry`, `…/library/my-skills` (bb 0.52: `/skills` and `/extensions/skills` lead there) | Browse · Skills, My skills · Skills | yes |
+| `/plugins/bb--skills/library/skill/:id`, `…/library/registry/:id` (bb 0.52) | `<skill name>` · Skills | the part after the name (in German, where "Skills" reads the same, the title stays as it is) |
 | `/plugins/automations/automations` (also `/automations`) | Installed · Automations, Browse · Automations | yes |
 | `/plugins/automations/automations/:project/:automation`, its editor `…/edit` | `<automation name>` · Automations | the part after the name |
 | `/plugins/automations/automations/:project/:automation/<anything else>` | Installed · Automations (bb lists the automations) | no |

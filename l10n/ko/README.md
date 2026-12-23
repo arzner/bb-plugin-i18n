@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 126 |
-| window titles | 40 |
+| window titles | 45 |
 
 ## Strings
 
@@ -1567,6 +1567,11 @@ screen is the thread's title, which is never translated.
 | My skills · Skills | `/skills !shelf` | 내 스킬 · 스킬 | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · 스킬 | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · 스킬 | a skill of the catalog: its name |
+| Browse · Skills | `/plugins/bb--skills/library` | 찾아보기 · 스킬 | bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here) |
+| Browse · Skills | `/plugins/bb--skills/library/registry` | 찾아보기 · 스킬 | bb 0.52: the skill catalog, the Skills plugin's panel |
+| My skills · Skills | `/plugins/bb--skills/library/my-skills` | 내 스킬 · 스킬 | bb 0.52: the skill library, the Skills plugin's panel |
+| `{name}` · Skills | `/plugins/bb--skills/library/skill/:skillId` | `{name}` · 스킬 | bb 0.52: a skill of the library: its name |
+| `{name}` · Skills | `/plugins/bb--skills/library/registry/:registrySkillId` | `{name}` · 스킬 | bb 0.52: a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | 설치됨 · 자동화 | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | 찾아보기 · 자동화 | the Automations panel, catalog |
 | `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · 자동화 | an automation, also in its editor: its name, or its id while it loads |
