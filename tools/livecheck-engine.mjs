@@ -13,17 +13,31 @@ import { join } from "node:path";
 
 import ts from "typescript";
 
-/** A module of src/ as JavaScript with CommonJS exports (`exports.compilePatterns = …`). */
+/**
+ * The modules of src/ a module run in the page may import, each without
+ * imports of its own: src/dom.ts, the DOM as the prototypes have it (#414,
+ * which src/queued-status.ts reads through).
+ */
+const PAGE_IMPORTS = new Map([["./dom.js", "dom.ts"]]);
+
+/**
+ * A module of src/ as JavaScript with CommonJS exports (`exports.compilePatterns = …`),
+ * a module of `PAGE_IMPORTS` it imports inlined in its place.
+ */
 function transpile(root, file) {
   const source = readFileSync(join(root, "src", file), "utf8");
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
     fileName: file,
   });
-  // The page has no modules to load: a module that came to import one
+  const output = outputText.replace(/\brequire\("([^"]+)"\)/g, (call, id) => {
+    const imported = PAGE_IMPORTS.get(id);
+    return imported === undefined || imported === file ? call : scoped(root, imported);
+  });
+  // The page has no modules to load: a module that came to import another
   // needs it inlined here too.
-  if (/\brequire\(/.test(outputText)) throw new Error(`src/${file} imports a module: the live check's page cannot load it`);
-  return outputText;
+  if (/\brequire\(/.test(output)) throw new Error(`src/${file} imports a module: the live check's page cannot load it`);
+  return output;
 }
 
 /**
@@ -45,6 +59,15 @@ export function engineSource(root) {
  */
 export function queuedSource(root) {
   return scoped(root, "queued-status.ts");
+}
+
+/**
+ * The source of an expression whose value is the exports of src/dom.ts of
+ * the checkout at `root`: the DOM as the prototypes have it, which a form's
+ * named fields cannot cover (#361). `pageScript` inlines it for `scanPage`.
+ */
+export function domSource(root) {
+  return scoped(root, "dom.ts");
 }
 
 /**

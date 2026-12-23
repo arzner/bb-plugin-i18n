@@ -176,6 +176,22 @@ describe("resolveTarget", () => {
     expect(resolveTarget({ port: "38888" }).daemonPort).toBe(38889);
     expect(resolveTarget({ port: "39886", base: "http://127.0.0.1:38888" }).daemonPort).toBe(38889);
   });
+
+  it("checks --base alone for a tool that starts no bb of its own (tools/repo-images.mjs, #424)", () => {
+    expect(resolveTarget({ base: "http://127.0.0.1:40000/settings" })).toEqual({
+      port: null,
+      base: "http://127.0.0.1:40000",
+      daemonPort: 40001,
+    });
+    for (const port of [38886, 38887]) {
+      expect(() => resolveTarget({ base: `http://localhost:${port}` })).toThrow(new RegExp(`^--base is port ${port}, the bb you work in`));
+    }
+    expect(() => resolveTarget({ base: "http://127.0.0.1:38885" })).toThrow(/^the host daemon of --base is port 38886/);
+    expect(() => resolveTarget({ base: "" })).toThrow("invalid --base: no address given");
+    expect(() => resolveTarget({ base: "file:///tmp" })).toThrow(/no http or https address/);
+    // Neither: no run.
+    expect(() => resolveTarget({})).toThrow("invalid --port: undefined");
+  });
 });
 
 describe("cliEnv (#346)", () => {

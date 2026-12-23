@@ -88,11 +88,14 @@ export const BAD_PORTS = Object.freeze([
  * CLI would ask the working bb's daemon (38887, its default). Refuses an
  * invalid port or address (an empty --base too: it is no run without one),
  * every one of these ports that is the bb you work in (LIVE_PORTS), and one
- * that fetch and browsers refuse to use (BAD_PORTS).
+ * that fetch and browsers refuse to use (BAD_PORTS). A tool that starts no
+ * bb of its own (tools/repo-images.mjs, #424) gives `base` alone: `port` is
+ * then `null`, and only --base and its host daemon's port are checked.
  */
 export function resolveTarget({ port: portValue, base: baseValue }) {
-  const port = Number(portValue);
-  if (!Number.isInteger(port) || port < 1024 || port > 65534) {
+  const own = portValue !== undefined || baseValue === undefined;
+  const port = own ? Number(portValue) : null;
+  if (own && (!Number.isInteger(port) || port < 1024 || port > 65534)) {
     throw new Error(`invalid --port: ${portValue}`);
   }
   let base;
@@ -113,8 +116,7 @@ export function resolveTarget({ port: portValue, base: baseValue }) {
   const daemonPort = base ? portOf(base) + 1 : port + 1;
   if (!isPort(daemonPort)) throw new Error(`invalid --base: ${baseValue} leaves no port for its host daemon`);
   const ports = [
-    ["--port", port],
-    ["the host daemon of --port", port + 1],
+    ...(own ? [["--port", port], ["the host daemon of --port", port + 1]] : []),
     ...(base ? [["--base", portOf(base)], ["the host daemon of --base", daemonPort]] : []),
   ];
   for (const [what, value] of ports) {

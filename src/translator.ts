@@ -37,6 +37,7 @@ import {
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
+import * as dom from "./dom.js";
 import { installLayoutStyle } from "./layout-style.js";
 import type { TitleRules } from "./titles.js";
 import {
@@ -1326,9 +1327,10 @@ const ROW_FILE_PIECE = ".text-timeline-accent";
  */
 function rowPieces(row: Element): Element[] {
   const pieces: Element[] = [];
-  for (const child of row.children) {
+  // Its children as the prototypes have them: one may be a form (`dom`).
+  for (const child of dom.children(row)) {
     if (pieces.length === ROW_PIECES_READ) break;
-    if (!child.matches(ROW_STATUS_DECORATION)) pieces.push(child);
+    if (!dom.matches(child, ROW_STATUS_DECORATION)) pieces.push(child);
   }
   return pieces;
 }
@@ -1344,9 +1346,10 @@ const ROW_DECORATION = [ROW_STATUS_DECORATION, SUMMARY_STATUS_SELECTOR, ROW_DURA
 
 /** Whether `piece` is the one piece of the timeline row `row`: its first element, every element after it a decoration. */
 function onlyPiece(row: Element, piece: Element): boolean {
-  if (row.firstElementChild !== piece) return false;
-  for (let next = piece.nextElementSibling; next !== null; next = next.nextElementSibling) {
-    if (!next.matches(ROW_DECORATION)) return false;
+  if (dom.firstElementChild(row) !== piece) return false;
+  // The siblings as the prototypes have them: one may be a form (`dom`).
+  for (let next = dom.nextElementSibling(piece); next !== null; next = dom.nextElementSibling(next)) {
+    if (!dom.matches(next, ROW_DECORATION)) return false;
   }
   return true;
 }
@@ -1395,10 +1398,11 @@ function noticeRowOf(kind: OnePieceRow | null): NoticeRow | null {
 
 /** Which kind of a row of one piece `row`, a span with a `title`, is the title of (`OnePieceRow`), or `null`. */
 function onePieceRowOf(row: Element): OnePieceRow | null {
-  const piece = row.firstElementChild;
+  // Any text's parent's parent with a `title`: it may be a form (`dom`).
+  const piece = dom.firstElementChild(row);
   if (piece === null) return null;
-  if (row.matches(ICON_ROW_TITLE_SELECTOR)) return onlyPiece(row, piece) ? "icon" : null;
-  if (!row.matches(ROW_HEADER_TITLE_SELECTOR) || !onlyPiece(row, piece)) return null;
+  if (dom.matches(row, ICON_ROW_TITLE_SELECTOR)) return onlyPiece(row, piece) ? "icon" : null;
+  if (!dom.matches(row, ROW_HEADER_TITLE_SELECTOR) || !onlyPiece(row, piece)) return null;
   const id = timelineRowId(row);
   if (id === null) return null;
   if (NOTICE_ROW_ID.test(id)) return ERROR_ROW_ID.test(id) ? "error" : "warning";
@@ -1416,14 +1420,15 @@ function onePieceRowOf(row: Element): OnePieceRow | null {
  * anywhere else.
  */
 function headingPlace(row: Element, piece: Element): "row" | "ongoing" | null {
-  if (row.firstElementChild !== piece || !row.hasAttribute("title")) return null;
-  if (row.matches(REASONING_TITLE_SELECTOR)) return "row";
-  return row.matches(ONGOING_TITLE_SELECTOR) ? "ongoing" : null;
+  // Any text's parent's parent: it may be a form (`dom`).
+  if (dom.firstElementChild(row) !== piece || !dom.hasAttribute(row, "title")) return null;
+  if (dom.matches(row, REASONING_TITLE_SELECTOR)) return "row";
+  return dom.matches(row, ONGOING_TITLE_SELECTOR) ? "ongoing" : null;
 }
 
 function isRowLead(piece: Element): boolean {
-  const row = piece.parentElement;
-  return row !== null && row.firstElementChild === piece && row.matches(TIMELINE_TITLE_SELECTOR) && !piece.matches(ROW_LINK);
+  const row = dom.parent(piece);
+  return row !== null && dom.firstElementChild(row) === piece && dom.matches(row, TIMELINE_TITLE_SELECTOR) && !piece.matches(ROW_LINK);
 }
 
 /**
@@ -1446,7 +1451,8 @@ function pluginSubtitle(label: Element): boolean {
 function inMarkup(self: Node, element: Element | null, markup: ContextMarkup): boolean {
   if (element === null || self === element || self.nodeType !== Node.TEXT_NODE) return false;
   const selector = CONTEXT_MARKUP_SELECTORS[markup];
-  return selector !== undefined && element.matches(selector);
+  // Any text's parent: it may be a form (`dom`).
+  return selector !== undefined && dom.matches(element, selector);
 }
 
 /**
@@ -1456,7 +1462,8 @@ function inMarkup(self: Node, element: Element | null, markup: ContextMarkup): b
  * <parent>"), so the hint stays as bb wrote it.
  */
 function linksThread(row: Element): boolean {
-  for (const piece of row.children) if (piece.matches(TIMELINE_THREAD_LINK_SELECTOR)) return true;
+  // Its children as the prototypes have them: one may be a form (`dom`).
+  for (const piece of dom.children(row)) if (dom.matches(piece, TIMELINE_THREAD_LINK_SELECTOR)) return true;
   return false;
 }
 
@@ -1466,7 +1473,7 @@ function linksThread(row: Element): boolean {
  * marks, which no label of bb's is.
  */
 function showsPath(element: Element): boolean {
-  const path = element.matches("button") ? element.firstElementChild : element;
+  const path = dom.matches(element, "button") ? dom.firstElementChild(element) : element;
   const text = path?.textContent ?? "";
   return text.length > 2 && text.startsWith(PATH_MARK) && text.endsWith(PATH_MARK);
 }
@@ -1701,7 +1708,8 @@ function rowTexts({ found, match }: FoundRow): Text[] {
 const PLUGIN_UI = `[${PLUGIN_UI_ATTRIBUTE}]`;
 
 function isPluginUi(node: Node): boolean {
-  return node.nodeType === Node.ELEMENT_NODE && (node as Element).matches(PLUGIN_UI);
+  // Any node of a walk: it may be a form (`dom`).
+  return dom.isElement(node) && dom.matches(node, PLUGIN_UI);
 }
 
 /** Elements that are never seen (`INVISIBLE`), by name: a row's walk skips them whole. */
@@ -1718,16 +1726,17 @@ const INVISIBLE_NAMES = new Set(INVISIBLE.split(","));
 function rowTextsOf(element: Element): Text[] | null {
   const texts: Text[] = [];
   let elements = 0;
-  const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  const walker = dom.ownerDocument(element)!.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
   let current = walker.nextNode();
   while (current !== null) {
-    if (current.nodeType === Node.TEXT_NODE) {
+    if (dom.isText(current)) {
       if (texts.length === ROW_NODES) return null;
       texts.push(current as Text);
     } else {
       if (++elements > ROW_ELEMENTS) return null;
+      // Any element in a row: it may be a form (`dom`).
       const inner = current as Element;
-      if (INVISIBLE_NAMES.has(inner.localName) || inner.hasAttribute(PLUGIN_UI_ATTRIBUTE)) {
+      if (INVISIBLE_NAMES.has(dom.localName(inner)) || dom.hasAttribute(inner, PLUGIN_UI_ATTRIBUTE)) {
         // Past it: its next sibling, or the next sibling of the nearest
         // element above it that has one.
         current = walker.nextSibling();
@@ -1742,13 +1751,13 @@ function rowTextsOf(element: Element): Text[] | null {
 
 /** The text nodes inside `node` that are bb's: the plugin's own elements are left out. */
 function bbTextWalker(node: Node): TreeWalker {
-  const doc = node.ownerDocument!;
-  if (node.nodeType !== Node.ELEMENT_NODE || (node as Element).querySelector(PLUGIN_UI) === null) {
+  const doc = dom.ownerDocument(node)!;
+  if (!dom.isElement(node) || dom.querySelector(node, PLUGIN_UI) === null) {
     return doc.createTreeWalker(node, NodeFilter.SHOW_TEXT);
   }
   return doc.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
     acceptNode: (current) =>
-      current.nodeType === Node.TEXT_NODE
+      dom.isText(current)
         ? NodeFilter.FILTER_ACCEPT
         : isPluginUi(current)
           ? NodeFilter.FILTER_REJECT
@@ -1796,12 +1805,15 @@ const SLOT_TEXT_LENGTH = 200;
  * ASCII case-insensitively.
  */
 export function translationOff(element: Element | null): boolean {
-  let current = element?.closest("[translate]") ?? null;
+  // Read as the prototypes have it (`dom`): the element with the attribute
+  // may be a form.
+  let current = element === null ? null : dom.closest(element, "[translate]");
   while (current !== null) {
-    const value = current.getAttribute("translate") ?? "";
+    const value = dom.attribute(current, "translate") ?? "";
     if (TRANSLATE_NO.test(value)) return true;
     if (TRANSLATE_YES.test(value)) return false;
-    current = current.parentElement?.closest("[translate]") ?? null;
+    const parent = dom.parent(current);
+    current = parent === null ? null : dom.closest(parent, "[translate]");
   }
   return false;
 }
@@ -1814,7 +1826,7 @@ export function translationOff(element: Element | null): boolean {
  * a label of theirs ("Running & reacting" as "Running <tool>").
  */
 function developerPlugin(element: Element | null): boolean {
-  return element?.closest(DEVELOPER_PLUGIN_SURFACE) != null;
+  return element !== null && dom.closest(element, DEVELOPER_PLUGIN_SURFACE) !== null;
 }
 
 /**
@@ -1826,10 +1838,8 @@ function developerPlugin(element: Element | null): boolean {
  * spaces.
  */
 function closestOf(element: Element, selector: string): Element | null {
-  for (let current: Element | null = element; current !== null; current = current.parentElement) {
-    if (current.matches(selector)) return current;
-  }
-  return null;
+  // Each ancestor as the prototypes have it: one may be a form (`dom`).
+  return dom.closestByMatches(element, selector);
 }
 
 /**
@@ -1839,11 +1849,13 @@ function closestOf(element: Element, selector: string): Element | null {
  * in a form, marks nothing.
  */
 function marksShown(element: Element): boolean {
-  if (element.getAttribute("aria-current") === "page") return true;
-  if (element.getAttribute("aria-pressed") !== "true" && element.getAttribute("aria-selected") !== "true") {
+  if (dom.attribute(element, "aria-current") === "page") return true;
+  if (dom.attribute(element, "aria-pressed") !== "true" && dom.attribute(element, "aria-selected") !== "true") {
     return false;
   }
-  return element.parentElement?.closest('[role="toolbar"],[role="tablist"]') != null;
+  // The parent may be a form (`dom`).
+  const parent = dom.parent(element);
+  return parent !== null && dom.closest(parent, '[role="toolbar"],[role="tablist"]') !== null;
 }
 
 /** A commit's short sha in the Diff tab's picker, before its subject (`COMMIT_SELECTOR`). */
@@ -1852,27 +1864,16 @@ const PICKER_SHA = 'span[class~="font-mono"][class~="text-muted-foreground"]';
 /** bb's row of an installed plugin (Plugins → Installed) carries its id. */
 const PLUGIN_ROW = "plugin-row-";
 
-/**
- * Whether `element` is a form, whose controls named like its properties
- * (`localName`, `parentElement`) hide them: what the walk knows of names
- * does not pass through it (#402).
- */
-function hidesProperties(element: Element): boolean {
-  const name: unknown = element.localName;
-  return typeof name !== "string" || name.toLowerCase() === "form";
-}
-
 /** Whether `element` has a hint the translator reads (`TRANSLATABLE_ATTRIBUTES`). */
 function hasTranslatableAttribute(element: Element): boolean {
-  // Element's own method: a form's control named `hasAttribute` hides the form's.
-  const has = Element.prototype.hasAttribute;
-  for (const attribute of TRANSLATABLE_ATTRIBUTES) if (has.call(element, attribute)) return true;
+  // As the prototype has it: a form's control named `hasAttribute` hides the form's.
+  for (const attribute of TRANSLATABLE_ATTRIBUTES) if (dom.hasAttribute(element, attribute)) return true;
   return false;
 }
 
 /** Translation is off for `element` and nothing inside can turn it back on. */
 function translationOffThroughout(element: Element): boolean {
-  return translationOff(element) && element.querySelector("[translate]") === null;
+  return translationOff(element) && dom.querySelector(element, "[translate]") === null;
 }
 
 /**
@@ -2240,13 +2241,19 @@ export class Translator {
           seen.add(target);
         }
         last = target;
-        this.rowTextChanged(target as Text, record, seen !== null);
+        try {
+          this.rowTextChanged(target as Text, record, seen !== null);
+        } catch (error) {
+          this.survive(error, target);
+        }
       }
       if (this.waitsSeen.size > 0) this.waitsSeen.clear();
     }
     this.forgetOverwritten(records);
     const places = this.nameHints === null ? null : new NamedPlaces(this.root);
-    for (const record of records) {
+    // Each record on its own: what goes wrong for one on a page with a form
+    // whose controls hide its members ends with it (`survive`).
+    for (const record of records) try {
       if (record.type === "characterData") {
         this.queue.add(record.target);
         this.queueMentionRow(record.target);
@@ -2263,16 +2270,16 @@ export class Translator {
           places?.linked(record.target, record.oldValue);
           // A dialog described by another text: its title may name a
           // marketplace there or no longer (#246).
-          if (places !== null && (record.target as Element).matches(DIALOG)) this.queueDialogTitle(record.target as Element, null);
+          if (places !== null && dom.matches(record.target as Element, DIALOG)) this.queueDialogTitle(record.target as Element, null);
           continue;
         }
         // A menu labelled now, or by another label: its items are read
         // again (a machine's name in a menu labelled "Machine").
         if (record.attributeName === "aria-labelledby") {
-          if ((record.target as Element).matches('[role="menu"],[role="dialog"]')) this.queue.add(record.target);
+          if (dom.matches(record.target as Element, '[role="menu"],[role="dialog"]')) this.queue.add(record.target);
           // A dialog titled by another heading, or by none now: the old and
           // the new titles may name a marketplace there or no longer (#246).
-          if (places !== null && (record.target as Element).matches(DIALOG)) {
+          if (places !== null && dom.matches(record.target as Element, DIALOG)) {
             this.queueDialogTitle(record.target as Element, null, record.oldValue);
           }
           continue;
@@ -2284,13 +2291,14 @@ export class Translator {
         // there), nowhere else.
         if (record.attributeName === "data-icon") {
           const target = record.target as Element;
-          const control = target.closest(PROJECT_CONTROL);
+          const control = dom.closest(target, PROJECT_CONTROL);
           if (control !== null) this.queue.add(control);
           else if (!this.queueIconRow(target)) this.queueMentionRow(target);
-          this.queueQueuedWait(target.parentElement);
+          const parent = dom.parent(target);
+          this.queueQueuedWait(parent);
           // Above the queue a retry's wait is told by its icon (#390), and a
           // system notice's kind anywhere (#389).
-          if (target.parentElement?.matches(QUEUED_CHANGES) === true) this.queue.add(target.parentElement);
+          if (parent !== null && dom.matches(parent, QUEUED_CHANGES)) this.queue.add(parent);
           if (places !== null) this.queueGlyphRow(target);
           continue;
         }
@@ -2310,12 +2318,12 @@ export class Translator {
           // show is read again (`projectFilterByBb`). A menu that opened
           // and closed since the last reading may have changed the
           // selection: it counts as open until read.
-          if (target.matches(PROJECT_CONTROL)) {
+          if (dom.matches(target, PROJECT_CONTROL)) {
             const filter = PROJECT_FILTERS.get(target);
             if (filter !== undefined) filter.open = true;
             this.queue.add(target);
           }
-          if (places !== null && target.getAttribute("aria-expanded") === "true" && target.closest(MACHINE_GROUP) !== null) {
+          if (places !== null && dom.attribute(target, "aria-expanded") === "true" && dom.closest(target, MACHINE_GROUP) !== null) {
             places.groups = true;
           }
           continue;
@@ -2325,9 +2333,9 @@ export class Translator {
           this.queueThreadLink(record.target);
           // A mention row's hint tells whose its group's words are (#312).
           // Also one that lost its hint, no `button[title]` any more.
-          if ((record.target as Element).matches(MENTION_ROW_BUTTON)) this.queueMentionRow(record.target);
+          if (dom.matches(record.target as Element, MENTION_ROW_BUTTON)) this.queueMentionRow(record.target);
           // A retry's cell's sentence tells its wait's kind (#390).
-          if ((record.target as Element).matches(QUEUED_RETRY_SENTENCE)) this.queueQueuedWait(record.target as Element);
+          if (dom.matches(record.target as Element, QUEUED_RETRY_SENTENCE)) this.queueQueuedWait(record.target as Element);
         }
         this.queueUsagePanel(record.target);
         // A sortable row's handle names another label now: the row's
@@ -2335,12 +2343,12 @@ export class Translator {
         if (places !== null && record.attributeName === "aria-label") this.queueSortRowControls(record.target as Element, true);
         // A provider's notice named again: its title and button read the
         // section's notice (#294).
-        if (places !== null && record.attributeName === "aria-label" && (record.target as Element).localName === "section") {
+        if (places !== null && record.attributeName === "aria-label" && dom.localName(record.target as Element) === "section") {
           this.queueProviderNotice(record.target, true);
         }
         // A machine group's name (`title`) or open menu button's hint
         // changed: a touch sheet it titles is read again.
-        if (places !== null && !places.groups && (record.target as Element).matches(MACHINE_SHEET_NAMERS)) places.groups = true;
+        if (places !== null && !places.groups && dom.matches(record.target as Element, MACHINE_SHEET_NAMERS)) places.groups = true;
       } else {
         for (const added of record.addedNodes) {
           this.queue.add(added);
@@ -2352,11 +2360,11 @@ export class Translator {
           if (places !== null) this.queueProviderNotice(added, true);
           if (places !== null) this.queueToldLabels(added);
           // A timeline row's leading icon bb added beside its title (#358).
-          if (added.nodeType === Node.ELEMENT_NODE) this.queueIconRow(added as Element);
+          if (dom.isElement(added)) this.queueIconRow(added as Element);
           // A schedule's glyph bb drew anew (#375).
-          if (places !== null && added.nodeType === Node.ELEMENT_NODE && (added as Element).matches(GLYPH)) this.queueGlyphRow(added as Element);
+          if (places !== null && dom.isElement(added) && dom.matches(added, GLYPH)) this.queueGlyphRow(added);
           // A tool card's ask bb put in place of another (#379).
-          if (places !== null && added.nodeType === Node.ELEMENT_NODE && (added as Element).matches(APPROVAL_TOOL_SELECTOR)) {
+          if (places !== null && dom.isElement(added) && dom.matches(added, APPROVAL_TOOL_SELECTOR)) {
             this.queueToolCard(added);
           }
         }
@@ -2368,17 +2376,17 @@ export class Translator {
             places?.removed(removed, record.target);
             // A provider's notice lost its alert: the section's hint is
             // read again, no longer the place's (#294).
-            if (places !== null && removed.nodeType === Node.ELEMENT_NODE && (removed as Element).matches('[role="alert"]')) {
+            if (places !== null && dom.isElement(removed) && dom.matches(removed, '[role="alert"]')) {
               this.queueProviderNoticeSection(record.target);
             }
             this.queueUsagePanelWithout(removed, record.target);
             // A schedule's glyph bb took away (#375).
-            if (places !== null && removed.nodeType === Node.ELEMENT_NODE && (removed as Element).matches(GLYPH)) {
+            if (places !== null && dom.isElement(removed) && dom.matches(removed, GLYPH)) {
               this.queueGlyphRow(record.target as Element);
             }
             // A sortable row lost its handle: its controls name no label
             // of the place any more (#243).
-            if (places !== null && removed.nodeType === Node.ELEMENT_NODE && (removed as Element).matches(SORT_HANDLE)) {
+            if (places !== null && dom.isElement(removed) && dom.matches(removed, SORT_HANDLE)) {
               this.queueSortRowControls(record.target as Element, false);
             }
           }
@@ -2393,20 +2401,28 @@ export class Translator {
         this.queueChildToggle(record.target);
         // A text added to or removed from a row's body: its text is read
         // whole again (#385, #394, `rowDetail`).
-        if (record.target.nodeType === Node.ELEMENT_NODE && (record.target as Element).tagName === "PRE" && this.rowDetail(record.target as Element) !== null) {
+        if (dom.isElement(record.target) && dom.tagName(record.target) === "PRE" && this.rowDetail(record.target) !== null) {
           this.queue.add(record.target);
         }
         this.queueUsagePanel(record.target);
         // A piece replaced, added or removed: the rows around are read
         // again, and so are the row words that wait there.
-        if (record.target.nodeType === Node.ELEMENT_NODE) {
+        if (dom.isElement(record.target)) {
           this.touch(record.target as Element, true);
           this.queueQueuedWait(record.target as Element);
           this.queueQueuedChange(record.target as Element);
         }
       }
+    } catch (error) {
+      this.survive(error, record.target, ...record.addedNodes, ...record.removedNodes);
     }
-    if (places !== null) this.queueNamedPlaces(places);
+    if (places !== null) {
+      try {
+        this.queueNamedPlaces(places);
+      } catch (error) {
+        this.survive(error, this.root);
+      }
+    }
     if (this.queue.size > 0 || this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
   }
 
@@ -2418,8 +2434,8 @@ export class Translator {
    * (`askedToolLabel`). A card bb adds or replaces is read whole anyway.
    */
   private queueToolCard(node: Node): void {
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    const card = element?.closest(APPROVAL_TOOL_SELECTOR)?.closest(APPROVAL_CARD_SELECTOR) ?? null;
+    const element = dom.elementOf(node);
+    const card = (element === null ? null : dom.closest(element, APPROVAL_TOOL_SELECTOR))?.closest(APPROVAL_CARD_SELECTOR) ?? null;
     if (card === null) return;
     const title = card.querySelector("h3");
     if (title !== null) this.queue.add(title);
@@ -2434,8 +2450,8 @@ export class Translator {
    * wrote the two in.
    */
   private queueMachineCheckbox(node: Node): void {
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    const checkbox = element?.closest("label")?.querySelector(':scope > button[role="checkbox"]');
+    const element = dom.elementOf(node);
+    const checkbox = (element === null ? null : dom.closest(element, "label"))?.querySelector(':scope > button[role="checkbox"]');
     if (checkbox != null && checkbox !== element && checkbox.matches(MACHINE_CHECKBOX_SELECTOR)) this.queue.add(checkbox);
   }
 
@@ -2449,15 +2465,17 @@ export class Translator {
    * "Coast Codex", then of "East Coast" and "Codex").
    */
   private queueUsagePanel(node: Node, added = false): void {
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    const element = dom.elementOf(node);
     if (element == null) return;
-    const header = element.closest(USAGE_PANEL_HEADER) ?? (added ? element.querySelector(USAGE_PANEL_HEADER) : null);
+    const header = dom.closest(element, USAGE_PANEL_HEADER) ?? (added ? dom.querySelector(element, USAGE_PANEL_HEADER) : null);
     if (header === null) return;
     // The picker's own hint too: bb may write its `aria-label` before the
     // name it shows (`usagePanelMachine` reads the two together).
     const picker = header.querySelector('button[aria-haspopup="menu"]');
     if (picker !== null) this.queue.add(picker);
-    const panel = header.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER} ~ [role="tabpanel"]`);
+    // The header's parent may be a form (`dom`).
+    const above = dom.parent(header);
+    const panel = above === null ? null : dom.querySelector(above, `:scope > ${USAGE_PANEL_HEADER} ~ [role="tabpanel"]`);
     if (panel != null) this.queue.add(panel);
   }
 
@@ -2473,15 +2491,17 @@ export class Translator {
    * below it.
    */
   private queueProviderNotice(node: Node, added = false): void {
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    const element = dom.elementOf(node);
     if (element == null) return;
-    const own = element.closest(PROVIDER_NOTICE);
-    const alerts = own !== null ? [own] : added ? element.querySelectorAll(PROVIDER_NOTICE) : [];
+    const own = dom.closest(element, PROVIDER_NOTICE);
+    const alerts = own !== null ? [own] : added ? dom.querySelectorAll(element, PROVIDER_NOTICE) : [];
     for (const alert of alerts) {
-      this.queue.add(alert.parentElement!);
-      const title = alert.querySelector(PROVIDER_NOTICE_OWN_TITLE);
+      // The alert may be a form (`dom`).
+      const section = dom.parent(alert);
+      if (section !== null) this.queue.add(section);
+      const title = dom.querySelector(alert, PROVIDER_NOTICE_OWN_TITLE);
       if (title !== null) this.requeueTexts(title);
-      const button = alert.querySelector(PROVIDER_NOTICE_OWN_BUTTON);
+      const button = dom.querySelector(alert, PROVIDER_NOTICE_OWN_BUTTON);
       if (button !== null) this.requeueTexts(button);
     }
   }
@@ -2493,9 +2513,9 @@ export class Translator {
    * not for any change in a labelled section (bb's side panel is one).
    */
   private queueProviderNoticeSection(parent: Node): void {
-    if (parent.nodeType !== Node.ELEMENT_NODE) return;
+    if (!dom.isElement(parent)) return;
     const section = parent as Element;
-    if (section.localName === "section" && section.hasAttribute("aria-label")) this.queue.add(section);
+    if (dom.localName(section) === "section" && dom.hasAttribute(section, "aria-label")) this.queue.add(section);
   }
 
   /**
@@ -2503,11 +2523,11 @@ export class Translator {
    * left without it is read again, its hint no longer read with a machine.
    */
   private queueUsagePanelWithout(removed: Node, parent: Node): void {
-    if (removed.nodeType !== Node.ELEMENT_NODE || parent.nodeType !== Node.ELEMENT_NODE) return;
-    const panel = (parent as Element).querySelector(':scope > [role="tabpanel"]');
+    if (!dom.isElement(removed) || !dom.isElement(parent)) return;
+    const panel = dom.querySelector(parent as Element, ':scope > [role="tabpanel"]');
     if (panel === null) return;
     const element = removed as Element;
-    if (element.matches(USAGE_PANEL_HEADER) || element.querySelector(USAGE_PANEL_HEADER) !== null) this.queue.add(panel);
+    if (dom.matches(element, USAGE_PANEL_HEADER) || dom.querySelector(element, USAGE_PANEL_HEADER) !== null) this.queue.add(panel);
   }
 
   /**
@@ -2517,12 +2537,13 @@ export class Translator {
    * order bb rendered them in.
    */
   private queueAccountDialog(node: Node): void {
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    const dialog = element?.closest(ACCOUNT_DIALOG_SELECTOR);
-    const ids = dialog?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
+    const element = dom.elementOf(node);
+    const dialog = element === null ? null : dom.closest(element, ACCOUNT_DIALOG_SELECTOR);
+    // The dialog, and the title its id names: either may be a form (`dom`).
+    const ids = (dialog === null ? null : dom.attribute(dialog, "aria-labelledby"))?.split(/\s+/) ?? [];
     for (const id of ids) {
-      const title = id.length === 0 ? null : dialog!.ownerDocument.getElementById(id);
-      if (title !== null && dialog!.contains(title) && !title.contains(element!)) this.requeueTexts(title);
+      const title = id.length === 0 ? null : dom.ownerDocument(dialog!)!.getElementById(id);
+      if (title !== null && dom.contains(dialog!, title) && !dom.contains(title, element!)) this.requeueTexts(title);
     }
   }
 
@@ -2533,14 +2554,14 @@ export class Translator {
    * the two in.
    */
   private queueToldTitle(node: Node): void {
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    const element = dom.elementOf(node);
     if (element == null) return;
-    const toast = element.closest("[data-sonner-toast]");
+    const toast = dom.closest(element, "[data-sonner-toast]");
     if (toast !== null) {
       for (const title of toast.querySelectorAll(TOAST_TITLE)) if (!title.contains(element)) this.requeueTexts(title);
       return;
     }
-    const dialog = element.closest(DIALOG);
+    const dialog = dom.closest(element, DIALOG);
     if (dialog !== null) this.queueDialogTitle(dialog, element);
   }
 
@@ -2558,12 +2579,18 @@ export class Translator {
    * (`queueProviderNotice`).
    */
   private queueToldLabels(node: Node): void {
-    const changed = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    if (changed == null) return;
-    for (let scope = changed.closest(TOLD_SCOPES); scope !== null; scope = scope.parentElement?.closest(TOLD_SCOPES) ?? null) {
+    // What bb changed, and each scope above it, as the prototypes have them:
+    // any may be a form (`dom`).
+    const changed = dom.elementOf(node);
+    if (changed === null) return;
+    const above = (scope: Element): Element | null => {
+      const parent = dom.parent(scope);
+      return parent === null ? null : dom.closest(parent, TOLD_SCOPES);
+    };
+    for (let scope = dom.closest(changed, TOLD_SCOPES); scope !== null; scope = above(scope)) {
       for (const row of TOLD_TEXT_ROWS) {
-        if (!toldOf(row).some((told) => scope.matches(told.scope))) continue;
-        for (const label of scope.querySelectorAll(row.reread ?? row.element)) {
+        if (!toldOf(row).some((told) => dom.matches(scope, told.scope))) continue;
+        for (const label of dom.querySelectorAll(scope, row.reread ?? row.element)) {
           if (!label.contains(changed)) this.requeueTexts(label);
         }
       }
@@ -2577,9 +2604,11 @@ export class Translator {
    * the row's cells are read again.
    */
   private queueGlyphRow(element: Element): void {
-    const row = element.closest('th[scope="row"]')?.parentElement;
-    if (row?.localName !== "tr") return;
-    for (const cell of row.children) if (cell.localName === "td") this.requeueTexts(cell);
+    // What bb changed, the cell's row and its cells: any may be a form (`dom`).
+    const header = dom.closest(element, 'th[scope="row"]');
+    const row = header === null ? null : dom.parent(header);
+    if (row === null || dom.localName(row) !== "tr") return;
+    for (const cell of dom.children(row)) if (dom.localName(cell) === "td") this.requeueTexts(cell);
   }
 
   /**
@@ -2587,9 +2616,10 @@ export class Translator {
    * read again, but one that holds `changed`, bb's own change.
    */
   private queueDialogTitle(dialog: Element, changed: Element | null, before: string | null = null): void {
-    for (const id of `${dialog.getAttribute("aria-labelledby") ?? ""} ${before ?? ""}`.split(/\s+/)) {
-      const title = id.length === 0 ? null : dialog.ownerDocument.getElementById(id);
-      if (title !== null && dialog.contains(title) && (changed === null || !title.contains(changed))) this.requeueTexts(title);
+    for (const id of `${dom.attribute(dialog, "aria-labelledby") ?? ""} ${before ?? ""}`.split(/\s+/)) {
+      // The dialog, and the title its id names: either may be a form (`dom`).
+      const title = id.length === 0 ? null : dom.ownerDocument(dialog)!.getElementById(id);
+      if (title !== null && dom.contains(dialog, title) && (changed === null || !dom.contains(title, changed))) this.requeueTexts(title);
     }
   }
 
@@ -2602,10 +2632,10 @@ export class Translator {
    * translation.
    */
   private queueCommitSubject(record: MutationRecord): void {
-    if (record.target.nodeType !== Node.ELEMENT_NODE) return;
+    if (!dom.isElement(record.target)) return;
     const target = record.target as Element;
-    const label = target.lastElementChild;
-    if (label === null || !target.matches(PICKER_COMMIT) || !label.matches('span[class~="truncate"]')) return;
+    const label = dom.lastElementChild(target);
+    if (label === null || !dom.matches(target, PICKER_COMMIT) || !label.matches('span[class~="truncate"]')) return;
     const shaGone = [...record.removedNodes].some(
       (node) => node.nodeType === Node.ELEMENT_NODE && (node as Element).matches(PICKER_SHA),
     );
@@ -2621,10 +2651,10 @@ export class Translator {
    * translation (#273, tier 2, part 2).
    */
   private queueLabelButton(record: MutationRecord): void {
-    if (record.target.nodeType !== Node.ELEMENT_NODE) return;
+    if (!dom.isElement(record.target)) return;
     const dots = record.target as Element;
-    const button = dots.parentElement;
-    if (button === null || button.tagName !== "BUTTON" || !dots.matches(LABEL_DOTS)) return;
+    const button = dom.parent(dots);
+    if (button === null || dom.tagName(button) !== "BUTTON" || !dom.matches(dots, LABEL_DOTS)) return;
     this.queue.add(button);
   }
 
@@ -2638,9 +2668,9 @@ export class Translator {
    * while the editor stood in the name's place was read without the name.
    */
   private queueThreadLink(node: Node): void {
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (!dom.isElement(node)) return;
     const element = node as Element;
-    const title = element.matches(THREAD_TITLE) ? element : element.querySelector(THREAD_TITLE);
+    const title = dom.matches(element, THREAD_TITLE) ? element : dom.querySelector(element, THREAD_TITLE);
     const row = title?.closest(SIDEBAR_ROW);
     if (row == null) {
       if (this.nameHints !== null) this.queueGroupSplitMap(element);
@@ -2648,17 +2678,17 @@ export class Translator {
     }
     const hints = this.nameHints === null ? THREAD_TOGGLE : `${THREAD_LINK}, ${THREAD_TOGGLE}, ${THREAD_SPLIT_MAP}`;
     for (const found of row.querySelectorAll(hints)) {
-      if (found.closest(SIDEBAR_ROW) === row && !element.contains(found)) this.queue.add(found);
+      if (found.closest(SIDEBAR_ROW) === row && !dom.contains(element, found)) this.queue.add(found);
     }
   }
 
   /** The split mini-maps of the group header whose name `element` is or holds (`queueThreadLink`). */
   private queueGroupSplitMap(element: Element): void {
-    const name = element.matches(GROUP_NAME) ? element : element.querySelector(GROUP_NAME);
+    const name = dom.matches(element, GROUP_NAME) ? element : dom.querySelector(element, GROUP_NAME);
     const row = name?.closest(SIDEBAR_ROW);
     if (row == null || [...row.querySelectorAll(THREAD_LINK)].some((link) => link.closest(SIDEBAR_ROW) === row)) return;
     for (const map of row.querySelectorAll(GROUP_SPLIT_MAP)) {
-      if (map.closest(SIDEBAR_ROW) === row && !element.contains(map)) this.queue.add(map);
+      if (map.closest(SIDEBAR_ROW) === row && !dom.contains(element, map)) this.queue.add(map);
     }
   }
 
@@ -2670,7 +2700,7 @@ export class Translator {
    */
   private queueNamedPlaces(places: NamedPlaces): void {
     for (const [container, selector] of places.hints) {
-      for (const hint of container.querySelectorAll(selector)) this.queue.add(hint);
+      for (const hint of dom.querySelectorAll(container, selector)) this.queue.add(hint);
     }
     for (const element of places.own) this.queue.add(element);
     for (const row of places.rows) this.queue.add(row);
@@ -2705,7 +2735,7 @@ export class Translator {
     if (rows.size === 0) return;
     const seen = new Set<Element>();
     for (const element of changed) {
-      for (let at: Element | null = element; at !== null && !seen.has(at); at = at.parentElement) {
+      for (let at: Element | null = element; at !== null && !seen.has(at); at = dom.parent(at)) {
         seen.add(at);
         const handles = rows.get(at);
         if (handles === undefined) continue;
@@ -2713,7 +2743,7 @@ export class Translator {
         // The row's controls name its label too (#243).
         // Each of them, also one that no longer reads a label (a second
         // handle came), which gets its usual reading back.
-        for (const control of at.querySelectorAll(SORT_ROW_CONTROLS)) this.queue.add(control);
+        for (const control of dom.querySelectorAll(at, SORT_ROW_CONTROLS)) this.queue.add(control);
       }
     }
   }
@@ -2725,9 +2755,9 @@ export class Translator {
    * handful of elements, the row's children and grandchildren.
    */
   private queueSortRowControls(element: Element, handle: boolean): void {
-    const row = handle ? (element.matches(SORT_HANDLE) ? element.parentElement : null) : element;
+    const row = handle ? (dom.matches(element, SORT_HANDLE) ? dom.parent(element) : null) : element;
     if (row === null) return;
-    for (const control of row.querySelectorAll(SORT_ROW_CONTROLS)) {
+    for (const control of dom.querySelectorAll(row, SORT_ROW_CONTROLS)) {
       if (control !== element) this.queue.add(control);
     }
   }
@@ -2738,14 +2768,15 @@ export class Translator {
    * again (`machineInPicker`), a machine's name given its English back.
    */
   private queueLabelledMenus(node: Node): void {
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (!dom.isElement(node)) return;
     const element = node as Element;
-    const ids = [...(element.matches(MENU_LABEL) ? [element] : []), ...element.querySelectorAll(MENU_LABEL)].map((label) => label.id);
+    const ids = [...(dom.matches(element, MENU_LABEL) ? [element] : []), ...dom.querySelectorAll(element, MENU_LABEL)].map((label) => dom.id(label));
     if (ids.length === 0) return;
     const document = this.root.ownerDocument ?? globalThis.document;
     for (const menu of document.querySelectorAll(LABELLED_MENU)) {
-      const labels = menu.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
-      if (!element.contains(menu) && labels.some((id) => ids.includes(id))) this.queue.add(menu);
+      // A labelled menu or dialog may be a form (`dom`).
+      const labels = dom.attribute(menu, "aria-labelledby")?.split(/\s+/) ?? [];
+      if (!dom.contains(element, menu) && labels.some((id) => ids.includes(id))) this.queue.add(menu);
     }
   }
 
@@ -2755,7 +2786,7 @@ export class Translator {
    */
   private requeueTexts(element: Element): void {
     this.queue.add(element);
-    const walker = (element.ownerDocument ?? document).createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const walker = (dom.ownerDocument(element) ?? document).createTreeWalker(element, NodeFilter.SHOW_TEXT);
     for (let text = walker.nextNode(); text !== null; text = walker.nextNode()) this.placedTexts.add(text as Text);
   }
 
@@ -2817,11 +2848,16 @@ export class Translator {
     try {
       // First the rows around bb's changes, so that a new piece joins its
       // row instead of being translated alone.
-      this.rereadRows(stale, touched);
+      this.rereadRowsSurviving(stale, touched);
       touched.clear();
       for (const node of queued) {
-        if (!node.isConnected) continue;
-        this.translateSubtree(node, true, added.has(node));
+        try {
+          // As the prototype has it: it may be a form (`dom`).
+          if (!dom.isConnected(node)) continue;
+          this.translateSubtree(node, true, added.has(node));
+        } catch (error) {
+          this.survive(error, node);
+        }
       }
       // A text bb changed that fits other row slots now, a row word that
       // would take a piece of a row after it (`translateRow`), a row bb
@@ -2832,7 +2868,7 @@ export class Translator {
         this.spareTouched = late;
         const lateStale = this.staleRows;
         this.staleRows = new Set();
-        this.rereadRows(lateStale, late);
+        this.rereadRowsSurviving(lateStale, late);
       }
     } finally {
       this.spareTouched.clear();
@@ -2846,6 +2882,19 @@ export class Translator {
     if (this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
     this.pruneTouched();
     this.flushMissingSoon();
+  }
+
+  /**
+   * `rereadRows`; what goes wrong there on a page with a form whose
+   * controls hide its members ends that reading, and the flush goes on
+   * (`survive`).
+   */
+  private rereadRowsSurviving(stale: ReadonlySet<RowState>, touched: Touched): void {
+    try {
+      this.rereadRows(stale, touched);
+    } catch (error) {
+      this.survive(error, this.root);
+    }
   }
 
   /** Forgets what a pass knew of the page: the next one reads it as bb left it. */
@@ -2907,92 +2956,152 @@ export class Translator {
     }
   }
 
-  /** `translateSubtree`, inside its walk. */
+  /**
+   * `translateSubtree`, inside its walk. The walk reads every node it goes
+   * by as the prototypes have it (`dom`): any of them may be a form whose
+   * controls hide its members (#414). Code of bb's markup it calls for a
+   * node may still read one directly; what goes wrong there on a page with
+   * such a form ends with that node (`survive`).
+   */
   private walkSubtree(node: Node, protectedAreas: boolean, moved: boolean): void {
     const look: RowLook = moved ? "moved" : "no";
-    if (node.nodeType === Node.TEXT_NODE) {
-      this.translateTextNode(node as Text, look);
+    if (dom.isText(node)) {
+      try {
+        this.translateTextNode(node, look);
+      } catch (error) {
+        this.survive(error, node);
+      }
       return;
     }
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (!dom.isElement(node)) return;
 
-    const element = node as Element;
-    // A weak boundary: inside an input there are still hints to translate,
-    // and its content is cut off by the check on every text node. A label
-    // of ours that bb moved in here gets its English back. An editor's
-    // placeholder there is read for the stylesheet. A row's body is
-    // read (#385, #394, `rowDetail`).
-    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null && !(element.tagName === "PRE" && this.rowDetail(element) !== null)) {
-      this.notePlaceholders(element);
-      this.restoreWithin(element, moved);
+    const element = node;
+    try {
+      // A weak boundary: inside an input there are still hints to translate,
+      // and its content is cut off by the check on every text node. A label
+      // of ours that bb moved in here gets its English back. An editor's
+      // placeholder there is read for the stylesheet. A row's body is
+      // read (#385, #394, `rowDetail`).
+      if (dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null && !(dom.tagName(element) === "PRE" && this.rowDetail(element) !== null)) {
+        this.notePlaceholders(element);
+        this.restoreWithin(element, moved);
+        return;
+      }
+      // translate="no" may hold a translate="yes" further in; only a subtree
+      // without one is skipped whole, the rest is decided node by node. A
+      // name a person gave is skipped whole.
+      if (this.keptThroughout(element)) {
+        // bb's editor is translate="no" itself; its placeholder is read.
+        if (dom.matches(element, EDITOR_SELECTOR)) this.notePlaceholders(element);
+        this.restoreWithin(element, moved);
+        return;
+      }
+    } catch (error) {
+      // Whether it is kept as written is not known: what it holds is left as it is.
+      this.survive(error, element);
       return;
     }
-    // translate="no" may hold a translate="yes" further in; only a subtree
-    // without one is skipped whole, the rest is decided node by node. A
-    // name a person gave is skipped whole.
-    if (this.keptThroughout(element)) {
-      // bb's editor is translate="no" itself; its placeholder is read.
-      if (element.matches(EDITOR_SELECTOR)) this.notePlaceholders(element);
-      this.restoreWithin(element, moved);
-      return;
+    try {
+      this.translateAttributes(element);
+      this.rereadChildPrompt(element);
+      this.rereadQuestionShell(element);
+      this.rereadWorkflowPhases(element);
+    } catch (error) {
+      // Its own hints and what it reads again: what it holds is walked still.
+      this.survive(error, element);
     }
 
-    this.translateAttributes(element);
-    this.rereadChildPrompt(element);
-    this.rereadQuestionShell(element);
-    this.rereadWorkflowPhases(element);
-
-    const walker = element.ownerDocument.createTreeWalker(
+    const walker = dom.ownerDocument(element)!.createTreeWalker(
       element,
       NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
       {
         acceptNode: (candidate: Node) => {
-          if (candidate.nodeType !== Node.ELEMENT_NODE) return NodeFilter.FILTER_ACCEPT;
-          const candidateElement = candidate as Element;
-          if (
-            candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR) &&
-            // A row's body is read whole (#385, #394, `rowDetail`).
-            !(candidateElement.tagName === "PRE" && this.rowDetail(candidateElement) !== null)
-          ) {
-            this.notePlaceholders(candidateElement);
-            if (protectedAreas) this.restoreWithin(candidateElement, moved);
+          if (!dom.isElement(candidate)) return NodeFilter.FILTER_ACCEPT;
+          try {
+            return this.acceptInWalk(candidate, protectedAreas, moved);
+          } catch (error) {
+            // What it holds is left as it is.
+            this.survive(error, candidate);
             return NodeFilter.FILTER_REJECT;
           }
-          // bb's editor is translate="no" itself, for what is typed there;
-          // its placeholder is bb's and is read before the check below.
-          if (candidateElement.matches(EDITOR_SELECTOR)) this.notePlaceholders(candidateElement);
-          const epoch = this.pageEpoch;
-          if (
-            (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) ||
-            (candidateElement.matches(USER_CONTENT_SELECTOR) && !this.namedByBb(candidateElement)) ||
-            (candidateElement.matches(PICKER_NAMES) && this.pickerShowsName(candidateElement)) ||
-            this.accountDetailsTitle(candidateElement, false)
-          ) {
-            this.restoreWithin(candidateElement, moved);
-            return NodeFilter.FILTER_REJECT;
-          }
-          // No name itself, in a parent known to be none and not inside
-          // one: neither is it inside one (`inPersonsName`; an account's
-          // title is looked for in the closest `h2`, itself or the
-          // parent's). A form's parent is not read: a control may hide it.
-          const parent = hidesProperties(candidateElement) ? null : candidateElement.parentElement;
-          if (parent !== null && this.pageEpoch === epoch && this.clearOfNames.get(parent) === epoch) {
-            this.clearOfNames.set(candidateElement, epoch);
-          }
-          return NodeFilter.FILTER_ACCEPT;
         },
       },
     );
 
     let current = walker.nextNode();
     while (current !== null) {
-      if (current.nodeType === Node.TEXT_NODE) {
-        this.translateTextNode(current as Text, look);
-      } else {
-        this.translateAttributes(current as Element);
+      try {
+        if (dom.isText(current)) this.translateTextNode(current, look);
+        else this.translateAttributes(current as Element);
+      } catch (error) {
+        this.survive(error, current);
       }
       current = walker.nextNode();
     }
+  }
+
+  /** Whether the walk of `walkSubtree` takes `candidate` in (`NodeFilter`). */
+  private acceptInWalk(candidate: Element, protectedAreas: boolean, moved: boolean): number {
+    if (
+      dom.matches(candidate, ATTRIBUTE_PROTECTED_SELECTOR) &&
+      // A row's body is read whole (#385, #394, `rowDetail`).
+      !(dom.tagName(candidate) === "PRE" && this.rowDetail(candidate) !== null)
+    ) {
+      this.notePlaceholders(candidate);
+      if (protectedAreas) this.restoreWithin(candidate, moved);
+      return NodeFilter.FILTER_REJECT;
+    }
+    // bb's editor is translate="no" itself, for what is typed there;
+    // its placeholder is bb's and is read before the check below.
+    if (dom.matches(candidate, EDITOR_SELECTOR)) this.notePlaceholders(candidate);
+    const epoch = this.pageEpoch;
+    if (
+      (dom.hasAttribute(candidate, "translate") && translationOffThroughout(candidate)) ||
+      (dom.matches(candidate, USER_CONTENT_SELECTOR) && !this.namedByBb(candidate)) ||
+      (dom.matches(candidate, PICKER_NAMES) && this.pickerShowsName(candidate)) ||
+      this.accountDetailsTitle(candidate, false)
+    ) {
+      this.restoreWithin(candidate, moved);
+      return NodeFilter.FILTER_REJECT;
+    }
+    // No name itself, in a parent known to be none and not inside
+    // one: neither is it inside one (`inPersonsName`; an account's
+    // title is looked for in the closest `h2`, itself or the
+    // parent's).
+    const parent = dom.parent(candidate);
+    if (parent !== null && this.pageEpoch === epoch && this.clearOfNames.get(parent) === epoch) {
+      this.clearOfNames.set(candidate, epoch);
+    }
+    return NodeFilter.FILTER_ACCEPT;
+  }
+
+  /**
+   * What went wrong while the translator read `node` (or `others`, what bb
+   * added or removed there) (#414). Where the page of one of them holds a
+   * form whose controls hide its members (`dom.hidingFormOnPage`: a row, a
+   * place or a card around `node` may reach it, also one bb took off the
+   * page), code of bb's markup may have read one of those members directly
+   * and taken a control for it: the work on `node` ends here, the error is
+   * reported (`reportError`: the console, a test's unhandled errors), and
+   * the walk, the batch of bb's changes or the flush goes on. On any other
+   * page the error goes on, as before.
+   */
+  private survive(error: unknown, node: Node, ...others: Node[]): void {
+    // Something that is no node (a control a form's member was taken for) came from such a form too.
+    const near = (candidate: Node) => {
+      try {
+        return dom.hidingFormOnPage(candidate);
+      } catch {
+        return true;
+      }
+    };
+    if (!near(node) && !others.some(near)) throw error;
+    const report = (globalThis as { reportError?: (error: unknown) => void }).reportError;
+    if (typeof report === "function") report(error);
+    else
+      setTimeout(() => {
+        throw error;
+      }, 0);
   }
 
   private translateTextNode(node: Text, look: RowLook = "no"): void {
@@ -3011,7 +3120,7 @@ export class Translator {
     // The body of an error's, a warning's or an operation's row (#385,
     // #394): its detail, a protected `pre`, read whole (`rowDetail`), or
     // kept as written.
-    const detailRow = node.parentElement.tagName === "PRE" ? this.rowDetail(node.parentElement) : null;
+    const detailRow = dom.tagName(node.parentElement) === "PRE" ? this.rowDetail(node.parentElement) : null;
     if (detailRow !== null) {
       const output = this.keptAsWritten(node.parentElement) ? null : this.rowDetailText(node, english, detailRow);
       if (output !== null) {
@@ -3069,7 +3178,7 @@ export class Translator {
       // A piece bb moved out of its row's element after it took the
       // element off the page (a change `rereadRows` never saw): the row
       // comes apart, and the piece reads where it is now (`leftRow`).
-      if (!row.container.contains(node)) {
+      if (!dom.contains(row.container, node)) {
         this.leftRow(node, row, null);
         return;
       }
@@ -3310,7 +3419,7 @@ export class Translator {
    */
   private usageNote(element: Element | null): boolean {
     // Every note place is a paragraph: anything else is told without a selector.
-    if (element?.localName !== "p") return false;
+    if (element === null || dom.localName(element) !== "p") return false;
     return element.matches(USAGE_ACCOUNT_NOTE_SELECTOR) || element.matches(USAGE_NOTICE_043_SELECTOR);
   }
 
@@ -3343,13 +3452,13 @@ export class Translator {
     }
     // Hints of ours in a protected area, under translate="no" or on a name
     // a person gave get their English back (never in the prompt editor).
-    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
+    if (dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
       this.restoreAttributes(element);
       return;
     }
 
     for (const attribute of TRANSLATABLE_ATTRIBUTES) {
-      const value = element.getAttribute(attribute);
+      const value = dom.attribute(element, attribute);
       // As for text: a hint bb wrote over (or removed) is bb's, and our own
       // value is looked at again only for a key with context entries or a
       // plugin name.
@@ -3377,10 +3486,10 @@ export class Translator {
         // The project button's hint is read again too: it may have held a
         // person's project's name before, which now is bb's choice with
         // the same English (`projectHintName`).
-        !element.matches(PROJECT_CONTROL) &&
+        !dom.matches(element, PROJECT_CONTROL) &&
         // So is a row's of the composer's mention menu: its icon tells
         // which label is a name, and bb may turn it in place.
-        !element.matches(MENTION_ROW) &&
+        !dom.matches(element, MENTION_ROW) &&
         this.usageHinted.get(element)?.has(attribute) !== true &&
         !this.inUsageWindow(element, attribute) &&
         !developerPlugin(element) &&
@@ -3390,7 +3499,7 @@ export class Translator {
         !(attribute === "title" && (this.onePieceRow(element) !== null || this.rowHinted.has(element))) &&
         // So is a queued message's system notice: its `title` reads as its
         // text, by its icon (#389), and moved out of one it is bb's again.
-        !(attribute === "title" && (this.noticeHinted.has(element) || element.matches(QUEUED_NOTICE)))
+        !(attribute === "title" && (this.noticeHinted.has(element) || dom.matches(element, QUEUED_NOTICE)))
       ) {
         continue;
       }
@@ -3519,7 +3628,7 @@ export class Translator {
       // editor, a message), or marked it, ends this pass over it and puts
       // back what is still ours: a marker's change is not queued.
       this.writeAttribute(element, attribute, next);
-      if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
+      if (dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
         this.restoreAttributes(element);
         return;
       }
@@ -3552,11 +3661,11 @@ export class Translator {
    */
   private nameHint(element: Element, attribute: string, english: string): string | null | undefined {
     if (this.userLabel(element, element, english) || developerPlugin(element)) return undefined;
-    if (element.matches(THREAD_LINK)) {
+    if (dom.matches(element, THREAD_LINK)) {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title) ?? null);
     }
-    if (element.matches(THREAD_SPLIT_MAP)) {
+    if (dom.matches(element, THREAD_SPLIT_MAP)) {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title, title, this.labelValue) ?? null);
     }
@@ -3622,7 +3731,8 @@ export class Translator {
    */
   private tooltipHint(node: Text, english: string): string | null | undefined {
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
-    const content = node.parentElement?.closest(TOOLTIP_CONTENT);
+    const parent = node.parentElement;
+    const content = parent === null ? null : dom.closest(parent, TOOLTIP_CONTENT);
     const id = content?.querySelector(TOOLTIP)?.id;
     if (id == null || id.length === 0) return undefined;
     const trigger = (this.root.ownerDocument ?? document).querySelector(
@@ -3694,8 +3804,9 @@ export class Translator {
   ): { readonly texts: readonly Text[]; readonly english: readonly string[]; readonly translation: string | null } | null {
     if (this.nameHints === null) return null;
     const title = node.parentElement;
-    const sheet = title?.closest(GROUP_SHEET);
-    if (title == null || sheet == null || title.id.length === 0 || sheet.getAttribute("aria-labelledby") !== title.id) {
+    // Any text's parent: it may be a form (`dom`).
+    const sheet = title === null ? null : dom.closest(title, GROUP_SHEET);
+    if (title === null || sheet === null || dom.id(title).length === 0 || sheet.getAttribute("aria-labelledby") !== dom.id(title)) {
       return null;
     }
     const texts: Text[] = [];
@@ -3780,7 +3891,7 @@ export class Translator {
    * translation of ours, or the value itself.
    */
   private englishAttribute(element: Element, attribute: string): string | null {
-    const value = element.getAttribute(attribute);
+    const value = dom.attribute(element, attribute);
     if (value === null) return null;
     const ours = this.writtenAttributes.get(element)?.get(attribute) === value;
     return ours ? (this.originalAttributes.get(element)?.get(attribute) ?? value) : value;
@@ -3853,7 +3964,7 @@ export class Translator {
       if (tab !== null) return { place: "panel-tab", names: [tab.name], shown: (name) => this.shownLabel(name, tab.label) };
       // A tab's context menu whose tab is not on the page: still the
       // place's, so no other entry reads its hint (`ONLY_NAME_HINTS`).
-      if (english.endsWith(TAB_ACTIONS_SUFFIX) && element.matches(TAB_ACTIONS_MENU)) return { place: "panel-tab", names: [] };
+      if (english.endsWith(TAB_ACTIONS_SUFFIX) && dom.matches(element, TAB_ACTIONS_MENU)) return { place: "panel-tab", names: [] };
       const card = this.cardTitle(element, english);
       if (card !== null) return { place: "card", names: [card.name], shown: (name) => this.shownLabel(name, card.label) };
       const answer = this.answerFieldLabel(element, english);
@@ -3867,29 +3978,29 @@ export class Translator {
       // A provider's tab in the usage panel with bb's warning in its
       // `title` (provider-usage `ft`): the provider's name is the tab's
       // `aria-label`, as bb wrote it.
-      if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) {
+      if (dom.matches(element, USAGE_PROVIDER_TAB_SELECTOR)) {
         const provider = this.originalAttribute(element, "aria-label");
         return provider === null ? { place: "usage-tab", names: [] } : { place: "usage-tab", names: [provider] };
       }
     }
     // A provider's notice in the compose area: the section bb names by the
     // notice's title, "<provider> not installed".
-    if (attribute === "aria-label" && element.localName === "section") {
-      const alert = element.querySelector(':scope > [role="alert"]');
+    if (attribute === "aria-label" && dom.localName(element) === "section") {
+      const alert = dom.querySelector(element, ':scope > [role="alert"]');
       const notice = alert === null ? null : this.providerNoticeName(alert);
       if (notice !== null && english === notice.title) return { place: "provider-notice", names: [notice.name] };
     }
     // A CSV file's table: bb's hint is the file's name and its own words
     // after it, so the name is the hint without them.
-    if (attribute === "aria-label" && english.endsWith(CSV_TABLE_HINT) && element.matches(CSV_TABLE)) {
+    if (attribute === "aria-label" && english.endsWith(CSV_TABLE_HINT) && dom.matches(element, CSV_TABLE)) {
       const name = english.slice(0, -CSV_TABLE_HINT.length);
       return name.trim().length === 0 ? null : { place: "csv", names: [name] };
     }
     const group = personNamedGroup(element);
     if (group !== null) return this.namedByBb(group.label) ? null : { place: "group", names: [group.name] };
-    const sheet = element.parentElement?.matches(GROUP_SHEET) === true ? this.groupSheetName(element.parentElement) : null;
+    const sheet = dom.parentMatches(element, GROUP_SHEET) ? this.groupSheetName(dom.parent(element)!) : null;
     if (sheet !== null) return { place: "group", names: [sheet] };
-    if (element.closest(MACHINE_ROW) !== null) {
+    if (dom.closest(element, MACHINE_ROW) !== null) {
       const machine = machineRowName(element, attribute);
       return machine === null || this.namedByBb(machine.label) ? null : { place: "machine", names: [machine.name] };
     }
@@ -3964,8 +4075,9 @@ export class Translator {
   private labelPlace(self: Node, element: Element, holder: LabelHolder, english: string): string | null | undefined {
     if (this.nameHints === null) return undefined;
     for (const row of this.nameHints.labelRows(english, holder)) {
-      if (holder === "text" && row.piece !== true && element.childNodes.length !== 1) continue;
-      if (!element.matches(row.element)) continue;
+      // Any text's parent: it may be a form (`dom`).
+      if (holder === "text" && row.piece !== true && dom.childNodes(element).length !== 1) continue;
+      if (!dom.matches(element, row.element)) continue;
       const reading = readLabel(row, english);
       if (!toldOf(row).every((told) => this.labelTold(element, told, reading?.names ?? []))) continue;
       if (this.userLabel(self, element, english)) return undefined;
@@ -4005,10 +4117,11 @@ export class Translator {
    * `told.absent`, whether none is.
    */
   private labelTold(element: Element, told: LabelTold, names: readonly string[]): boolean {
-    const scope = element.closest(told.scope);
+    const scope = dom.closest(element, told.scope);
     if (scope === null) return told.absent === true;
-    for (const candidate of scope.querySelectorAll(told.at)) {
-      if (candidate.contains(element)) continue;
+    // The scope and what bb's words stand in may be forms (`dom`).
+    for (const candidate of dom.querySelectorAll(scope, told.at)) {
+      if (dom.contains(candidate, element)) continue;
       const text = this.englishTextOf(candidate, true, TOLD_TEXT_LENGTH).trim();
       if (text.length > 0 && told.english.some((english) => toldHolds(english, names, text))) return told.absent !== true;
     }
@@ -4087,11 +4200,12 @@ export class Translator {
    * `null` for any other text.
    */
   private namedTextPlace(node: Text, parent: Element, english: string): { readonly place: NamePlace; readonly name: string } | null {
-    if (english.endsWith(HOST_DISCONNECTED) && parent.childNodes.length === 1 && parent.matches(HOST_NOTICE)) {
+    // Any text's parent: it may be a form (`dom`).
+    if (english.endsWith(HOST_DISCONNECTED) && dom.childNodes(parent).length === 1 && dom.matches(parent, HOST_NOTICE)) {
       const name = english.slice(0, -HOST_DISCONNECTED.length);
       return name.trim().length === 0 || name === HOST_FALLBACK ? null : { place: "host-notice", name };
     }
-    if (parent.childNodes.length === 1) {
+    if (dom.childNodes(parent).length === 1) {
       const tool = this.toolRowName(parent, english) ?? this.cardToolName(parent, english);
       if (tool !== null) return { place: "tool-row", name: tool };
     }
@@ -4150,13 +4264,14 @@ export class Translator {
   private onePieceRowHint(element: Element, attribute: string, english: string): string | null | undefined {
     const kind = attribute === "title" ? this.onePieceRow(element) : null;
     if (kind === null || this.userLabel(element, element, english)) return undefined;
-    const piece = element.firstElementChild!;
+    // Its children: any may be a form (`dom`).
+    const piece = dom.firstElementChild(element)!;
     const label = this.englishTextOf(piece, true, NAME_TEXT_LENGTH);
     let after: string | null = null;
     if (english !== label) {
-      const decoration = piece.nextElementSibling;
-      if (decoration === null || decoration.nextElementSibling !== null) return undefined;
-      if (decoration.matches(ROW_DURATION)) {
+      const decoration = dom.nextElementSibling(piece);
+      if (decoration === null || dom.nextElementSibling(decoration) !== null) return undefined;
+      if (dom.matches(decoration, ROW_DURATION)) {
         after = this.englishTextOf(decoration, true, NAME_TEXT_LENGTH);
         if (after.length === 0 || english !== `${label} (${after})`) return undefined;
       } else {
@@ -4203,7 +4318,7 @@ export class Translator {
    * `onePieceRowOf`), read once a pass; `null` for any other.
    */
   private onePieceRow(row: Element): OnePieceRow | null {
-    if (!row.hasAttribute("title")) return null;
+    if (!dom.hasAttribute(row, "title")) return null;
     let kind = this.onePieceRows.get(row);
     if (kind === undefined) {
       kind = onePieceRowOf(row);
@@ -4214,8 +4329,9 @@ export class Translator {
 
   /** The kind of the row whose one piece `piece` is (`onePieceRow`), or `null`. */
   private onePiece(piece: Element | null): OnePieceRow | null {
-    const row = piece?.parentElement ?? null;
-    return row === null || row.firstElementChild !== piece ? null : this.onePieceRow(row);
+    // Any text's parent, and its parent: either may be a form (`dom`).
+    const row = piece === null ? null : dom.parent(piece);
+    return row === null || dom.firstElementChild(row) !== piece ? null : this.onePieceRow(row);
   }
 
   /**
@@ -4247,9 +4363,10 @@ export class Translator {
             : null;
     if (row === null) return null;
     // Inside another protected area (a message, `data-bb-i18n-skip`, an
-    // editor), or marked so itself, it stays protected.
-    const outer = element.parentElement;
-    return outer === null || (outer.closest(PROTECTED_SELECTOR) === null && outer.closest(ATTRIBUTE_PROTECTED_SELECTOR) === null)
+    // editor), or marked so itself, it stays protected. The parent may be
+    // a form (`dom`).
+    const outer = dom.parent(element);
+    return outer === null || (dom.closest(outer, PROTECTED_SELECTOR) === null && dom.closest(outer, ATTRIBUTE_PROTECTED_SELECTOR) === null)
       ? row
       : null;
   }
@@ -4384,16 +4501,17 @@ export class Translator {
    */
   private backgroundTaskName(element: Element): string | null {
     let description: Element | null = null;
-    if (element.matches(BACKGROUND_TASK_ROW) || element.matches(BACKGROUND_TOGGLE)) {
-      description = element.querySelector(BACKGROUND_DESCRIPTION);
-    } else if (element.matches(BACKGROUND_DETAILS)) {
-      description = element.previousElementSibling?.querySelector(BACKGROUND_DESCRIPTION) ?? null;
-    } else if (element.matches(BACKGROUND_STOP)) {
-      const row = element.closest(`${BACKGROUND_TASK_ROW}, ${BACKGROUND_LIST_ROW}`);
+    // Any element with a hint: it may be a form (`dom`).
+    if (dom.matches(element, BACKGROUND_TASK_ROW) || dom.matches(element, BACKGROUND_TOGGLE)) {
+      description = dom.querySelector(element, BACKGROUND_DESCRIPTION);
+    } else if (dom.matches(element, BACKGROUND_DETAILS)) {
+      description = dom.previousElementSibling(element)?.querySelector(BACKGROUND_DESCRIPTION) ?? null;
+    } else if (dom.matches(element, BACKGROUND_STOP)) {
+      const row = dom.closest(element, `${BACKGROUND_TASK_ROW}, ${BACKGROUND_LIST_ROW}`);
       description =
         row !== null
           ? row.querySelector(BACKGROUND_DESCRIPTION)
-          : (element.closest(BACKGROUND_TOGGLE_ROW)?.querySelector(`${BACKGROUND_TOGGLE} ${BACKGROUND_DESCRIPTION}`) ?? null);
+          : (dom.closest(element, BACKGROUND_TOGGLE_ROW)?.querySelector(`${BACKGROUND_TOGGLE} ${BACKGROUND_DESCRIPTION}`) ?? null);
     }
     if (description === null) return null;
     const name = this.englishTextOf(description, true, NAME_TEXT_LENGTH);
@@ -4407,8 +4525,8 @@ export class Translator {
    * and hint.
    */
   private panelTabLabel(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
-    if (!english.startsWith(CLOSE_LEAD) || !element.matches(PANEL_TAB_CLOSE)) return null;
-    const label = element.parentElement!.querySelector(PANEL_TAB_LABEL);
+    if (!english.startsWith(CLOSE_LEAD) || !dom.matches(element, PANEL_TAB_CLOSE)) return null;
+    const label = dom.parent(element)!.querySelector(PANEL_TAB_LABEL);
     if (label === null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 || english !== `${CLOSE_LEAD}${name}` ? null : { name, label };
@@ -4423,7 +4541,7 @@ export class Translator {
    * tab's label makes the whole hint.
    */
   private tabActionsLabel(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
-    if (!english.endsWith(TAB_ACTIONS_SUFFIX) || !element.matches(TAB_ACTIONS_MENU)) return null;
+    if (!english.endsWith(TAB_ACTIONS_SUFFIX) || !dom.matches(element, TAB_ACTIONS_MENU)) return null;
     for (const tab of (this.root.ownerDocument ?? document).querySelectorAll(OPEN_TAB_TRIGGER)) {
       const label = tab.querySelector(PANEL_TAB_LABEL);
       if (label === null) continue;
@@ -4445,17 +4563,19 @@ export class Translator {
    */
   private workflowName(element: Element): string | null {
     let toggle: Element | null = null;
-    if (element.matches(WORKFLOW_TOGGLE_SELECTOR)) {
+    // Any element with a hint, and its parent: either may be a form (`dom`).
+    const parent = dom.parent(element);
+    if (dom.matches(element, WORKFLOW_TOGGLE_SELECTOR)) {
       // One card's toggle; the stack's ("<n> workflows running. Show all")
       // controls nothing and its hint holds no name.
-      toggle = element.hasAttribute("aria-controls") ? element : null;
-    } else if (element.matches(WORKFLOW_GROUP) || element.parentElement?.matches(WORKFLOW_GROUP) === true) {
-      const group = element.matches(WORKFLOW_GROUP) ? element : element.parentElement!;
+      toggle = dom.hasAttribute(element, "aria-controls") ? element : null;
+    } else if (dom.matches(element, WORKFLOW_GROUP) || (parent !== null && dom.matches(parent, WORKFLOW_GROUP))) {
+      const group = dom.matches(element, WORKFLOW_GROUP) ? element : parent!;
       toggle = [...group.children].find((child) => child.matches(WORKFLOW_TOGGLE_SELECTOR)) ?? null;
-    } else if (element.matches("button[aria-controls]")) {
-      const body = element.closest(WORKFLOW_BODY);
+    } else if (dom.matches(element, "button[aria-controls]")) {
+      const body = dom.closest(element, WORKFLOW_BODY);
       const named =
-        body !== null && body.id === element.getAttribute("aria-controls")
+        body !== null && body.id === dom.attribute(element, "aria-controls")
           ? (this.root.ownerDocument ?? document).getElementById(body.getAttribute("aria-labelledby")!)
           : null;
       toggle = named?.matches(WORKFLOW_TOGGLE_SELECTOR) === true && named.getAttribute("aria-controls") === body!.id ? named : null;
@@ -4473,8 +4593,8 @@ export class Translator {
    * kept as the label is (#359): the run's name, but bb's "Workflow run".
    */
   private workflowTabHint(element: Element, english: string): boolean {
-    if (!element.matches(PANEL_TAB_SELECT) || !element.matches(WORKFLOW_TAB_BUTTON_SELECTOR)) return false;
-    const label = element.parentElement!.querySelector(PANEL_TAB_LABEL);
+    if (!dom.matches(element, PANEL_TAB_SELECT) || !dom.matches(element, WORKFLOW_TAB_BUTTON_SELECTOR)) return false;
+    const label = dom.parent(element)!.querySelector(PANEL_TAB_LABEL);
     return label !== null && english !== WORKFLOW_TAB_FALLBACK && this.englishTextOf(label, true) === english;
   }
 
@@ -4490,11 +4610,11 @@ export class Translator {
    * read so.
    */
   private questionShellByBb(shell: Element | null): boolean {
-    if (shell === null || shell.parentElement?.getAttribute("data-request-kind") === PI_EXTENSION_REQUEST) return false;
+    if (shell === null || dom.parent(shell)?.getAttribute("data-request-kind") === PI_EXTENSION_REQUEST) return false;
     const count = SEVERAL_QUESTIONS.exec(this.englishAttribute(shell, "aria-label") ?? "");
     if (count === null || Number(count[1]) < 2) return false;
-    const form = shell.querySelector(QUESTION_FORM);
-    return form === null || form.querySelectorAll(":scope [data-question-tabs] button").length === Number(count[1]);
+    const form = dom.querySelector(shell, QUESTION_FORM);
+    return form === null || dom.querySelectorAll(form, ":scope [data-question-tabs] button").length === Number(count[1]);
   }
 
   /**
@@ -4505,9 +4625,9 @@ export class Translator {
    * says their title lowercased or a count.
    */
   private cardTitle(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
-    if (!english.startsWith(COLLAPSE_LEAD) || !element.matches(CARD_FOLD)) return null;
-    const body = element.closest(CARD_BODY);
-    if (body === null || body.id !== element.getAttribute("aria-controls")) return null;
+    if (!english.startsWith(COLLAPSE_LEAD) || !dom.matches(element, CARD_FOLD)) return null;
+    const body = dom.closest(element, CARD_BODY);
+    if (body === null || body.id !== dom.attribute(element, "aria-controls")) return null;
     const toggle = (this.root.ownerDocument ?? document).getElementById(body.getAttribute("aria-labelledby")!);
     const label = toggle?.getAttribute("aria-controls") === body.id ? toggle.querySelector(CARD_TITLE) : null;
     if (label == null) return null;
@@ -4523,7 +4643,7 @@ export class Translator {
    * (`questionTabFallback`), which its template reads.
    */
   private answerFieldLabel(element: Element, english: string): string | null {
-    if (!english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
+    if (!english.endsWith(ANSWER_SUFFIX) || !dom.matches(element, ANSWER_FIELD)) return null;
     const label = english.slice(0, -ANSWER_SUFFIX.length);
     return label.trim().length === 0 || this.questionLabelByBb(element, label, questionPosition(element)) ? null : label;
   }
@@ -4540,10 +4660,10 @@ export class Translator {
     element: Element,
     english: string,
   ): { readonly name: string; readonly shown?: (name: string) => string } | null {
-    if (!english.startsWith(QUEUED_SENDER_LEAD) || !element.matches(QUEUED_SENDER)) return null;
+    if (!english.startsWith(QUEUED_SENDER_LEAD) || !dom.matches(element, QUEUED_SENDER)) return null;
     const name = english.slice(QUEUED_SENDER_LEAD.length);
-    const last = element.lastElementChild;
-    if (name.trim().length === 0 || last === null || last === element.firstElementChild) return null;
+    const last = dom.lastElementChild(element);
+    if (name.trim().length === 0 || last === null || last === dom.firstElementChild(element)) return null;
     if (normalizeKey(this.englishTextOf(last, true, NAME_TEXT_LENGTH)) !== normalizeKey(name)) return null;
     if (last.querySelector(MENTION) !== null) return { name };
     return { name, shown: (value) => resolveValue(this.dictionary, value, null).output ?? value };
@@ -4629,7 +4749,7 @@ export class Translator {
    * one the user's own entries translate as a whole.
    */
   private queuedHint(element: Element, attribute: string, english: string): string | null | undefined {
-    if (attribute !== "title" || !element.matches(QUEUED_NOTICE) || element.closest(QUEUED_ROW) === null) return undefined;
+    if (attribute !== "title" || !dom.matches(element, QUEUED_NOTICE) || dom.closest(element, QUEUED_ROW) === null) return undefined;
     if (this.userEntry(resolveValue(this.dictionary, english, null, this.contextAt(element, element)).entry)) return undefined;
     return this.queuedNoticeText(element, english, element);
   }
@@ -4700,10 +4820,10 @@ export class Translator {
    * other element.
    */
   private machineTokenName(element: Element): string | null {
-    const holder = element.parentElement;
-    if (element.localName !== "button" || holder === null || !holder.matches(SETTINGS_CONTROL)) return null;
+    const holder = dom.parent(element);
+    if (dom.localName(element) !== "button" || holder === null || !dom.matches(holder, SETTINGS_CONTROL)) return null;
     const row = machineTokenRowOf(element);
-    if (row === null || holder.parentElement !== row.firstElementChild) return null;
+    if (row === null || dom.parent(holder) !== row.firstElementChild) return null;
     const name = this.englishTextOf(row.querySelector(MACHINE_TOKEN_TITLE)!, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
   }
@@ -4718,10 +4838,10 @@ export class Translator {
    */
   private terminalMachine(element: Element, attribute: string): string | null {
     if (attribute !== "title") return null;
-    const name = element.matches("[data-option-display]")
-      ? element.querySelector(`:scope > span > [data-promptbox-full-label]`)
-      : element.parentElement?.matches('button[aria-haspopup="menu"]') === true && element.parentElement.firstElementChild === element
-        ? element.querySelector(":scope > span:last-child")
+    const name = dom.matches(element, "[data-option-display]")
+      ? dom.querySelector(element, `:scope > span > [data-promptbox-full-label]`)
+      : dom.parentMatches(element, 'button[aria-haspopup="menu"]') && dom.parent(element)!.firstElementChild === element
+        ? dom.querySelector(element, ":scope > span:last-child")
         : null;
     if (name == null || !name.matches(PICKER_NAME_SELECTOR) || !this.machineInPicker(name)) return null;
     const text = this.englishTextOf(name, true, NAME_TEXT_LENGTH);
@@ -4739,16 +4859,16 @@ export class Translator {
    */
   private warmWorktreeNames(element: Element, attribute: string): readonly string[] | null {
     if (attribute !== "aria-label") return null;
-    const row = element.closest(LIST_ITEM);
+    const row = dom.closest(element, LIST_ITEM);
     const grid = row?.firstElementChild;
-    const holder = element.parentElement;
-    if (row == null || grid == null || holder == null || holder.parentElement !== grid) return null;
-    const control = holder.matches(SETTINGS_CONTROL) && element.matches('[role="combobox"]');
-    const checkbox = holder === grid.firstElementChild && element.matches('[role="checkbox"]');
+    const holder = dom.parent(element);
+    if (row == null || grid == null || holder == null || dom.parent(holder) !== grid) return null;
+    const control = dom.matches(holder, SETTINGS_CONTROL) && dom.matches(element, '[role="combobox"]');
+    const checkbox = holder === grid.firstElementChild && dom.matches(element, '[role="checkbox"]');
     if (!control && !checkbox) return null;
     // The rows from the element's own up to the project's.
     const rows = [row];
-    for (let current: Element = row; current.parentElement?.matches(WARM_WORKTREE_PROJECTS) !== true; ) {
+    for (let current: Element = row; !dom.parentMatches(current, WARM_WORKTREE_PROJECTS); ) {
       const outer = current.parentElement?.closest(LIST_ITEM);
       if (outer == null || rows.length === 3) return null;
       rows.push(outer);
@@ -4813,9 +4933,9 @@ export class Translator {
    */
   private pickerShowsName(element: Element): boolean {
     return (
-      (element.matches(PICKER_NAME_SELECTOR) && this.machineInPicker(element)) ||
-      (element.matches(USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element)) ||
-      (element.matches(MCP_CARD_PIECE) && this.mcpCardShowsName(element))
+      (dom.matches(element, PICKER_NAME_SELECTOR) && this.machineInPicker(element)) ||
+      (dom.matches(element, USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element)) ||
+      (dom.matches(element, MCP_CARD_PIECE) && this.mcpCardShowsName(element))
     );
   }
 
@@ -4911,12 +5031,12 @@ export class Translator {
    * not start with the machine's name (bb's "Provider usage").
    */
   private usageMachineNames(element: Element, english: string): PlaceNames[] | null {
-    if (element.matches(USAGE_PANEL_PICKER)) {
+    if (dom.matches(element, USAGE_PANEL_PICKER)) {
       const machine = this.usagePanelMachine(element);
       return machine === null ? null : [machine];
     }
-    if (!element.matches(USAGE_PANEL_SELECTOR)) return null;
-    const header = element.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER}`);
+    if (!dom.matches(element, USAGE_PANEL_SELECTOR)) return null;
+    const header = dom.parent(element)?.querySelector(`:scope > ${USAGE_PANEL_HEADER}`);
     const picker = header?.querySelector('button[aria-haspopup="menu"]');
     const machine = header == null || picker == null ? null : this.usagePanelMachine(picker);
     if (machine === null || english === PROVIDER_USAGE || !english.startsWith(`${machine} `)) return null;
@@ -4930,8 +5050,11 @@ export class Translator {
    * element.
    */
   private accountDialogOf(title: Element): Element | null {
-    if (!title.matches("h2") || title.id.length === 0) return null;
-    const dialog = title.parentElement?.closest(ACCOUNT_DIALOG_SELECTOR) ?? null;
+    // Asked of every element the walk takes in (`accountDetailsTitle`): it
+    // may be a form (`dom`); an `h2` is none.
+    if (!dom.matches(title, "h2") || title.id.length === 0) return null;
+    const above = dom.parent(title);
+    const dialog = above === null ? null : dom.closest(above, ACCOUNT_DIALOG_SELECTOR);
     const ids = dialog?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
     return ids.includes(title.id) ? dialog : null;
   }
@@ -4949,7 +5072,7 @@ export class Translator {
    * Claude") or a sentence around a label (`accountDialogTitle`).
    */
   private accountDetailsTitle(element: Element, inside = true): boolean {
-    const title = inside ? element.closest("h2") : element;
+    const title = inside ? dom.closest(element, "h2") : element;
     const dialog = title === null ? null : this.accountDialogOf(title);
     if (dialog === null || dialog.querySelector("dl") === null) return false;
     return this.englishTextOf(title!, true, NAME_TEXT_LENGTH).trim().length > 0;
@@ -4970,7 +5093,7 @@ export class Translator {
    */
   private accountDialogTitle(node: Text, english: string): string | null | undefined {
     const title = node.parentElement;
-    if (title === null || title.childNodes.length !== 1 || this.accountDialogOf(title) === null) return undefined;
+    if (title === null || dom.childNodes(title).length !== 1 || this.accountDialogOf(title) === null) return undefined;
     const form = ACCOUNT_DIALOG_TITLES.find(
       ([before, after]) => english.length > before.length + after.length && english.startsWith(before) && english.endsWith(after),
     );
@@ -5009,7 +5132,8 @@ export class Translator {
    * of the plugin.
    */
   private lastUsedValue(element: Element | null): element is Element {
-    if (element?.localName !== "dd" || element.childNodes.length !== 1) return false;
+    // Any text's parent: it may be a form (`dom`); a `dd` is none.
+    if (element === null || dom.localName(element) !== "dd" || element.childNodes.length !== 1) return false;
     const term = element.previousElementSibling;
     if (term?.localName !== "dt" || element.parentElement?.localName !== "dl") return false;
     return element.closest(ACCOUNT_DIALOG_SELECTOR) !== null && this.englishTextOf(term) === ACCOUNT_LAST_USED;
@@ -5037,8 +5161,9 @@ export class Translator {
   private usageNotice(node: Text, english: string): string | null | undefined {
     const notice = node.parentElement;
     if (notice === null) return undefined;
-    if (notice.matches(USAGE_NOTICE_043_SELECTOR)) return this.usageNotice043(node, notice, english);
-    if (notice.childNodes.length !== 1 || !notice.matches(USAGE_NOTICE_SELECTOR)) return undefined;
+    // Any text's parent: it may be a form (`dom`).
+    if (dom.matches(notice, USAGE_NOTICE_043_SELECTOR)) return this.usageNotice043(node, notice, english);
+    if (dom.childNodes(notice).length !== 1 || !dom.matches(notice, USAGE_NOTICE_SELECTOR)) return undefined;
     const ending = USAGE_NOTICE_ENDINGS.find((end) => english.length > end.length && english.endsWith(end));
     if (ending === undefined) return undefined;
     const name = english.slice(0, english.length - ending.length);
@@ -5059,7 +5184,7 @@ export class Translator {
    */
   private providerNotice(node: Text, english: string): string | null | undefined {
     const parent = node.parentElement;
-    if (parent === null || (parent.localName !== "p" && parent.localName !== "button")) return undefined;
+    if (parent === null || (dom.localName(parent) !== "p" && dom.localName(parent) !== "button")) return undefined;
     const title = parent.matches(PROVIDER_NOTICE_TITLE);
     if (!title && !parent.matches(PROVIDER_NOTICE_BUTTON)) return undefined;
     if (!title && this.setupNoticeProvider(node, parent, english)) return null;
@@ -5082,7 +5207,9 @@ export class Translator {
     const verb = node.previousSibling;
     if (button.childNodes.length !== 2 || button.lastChild !== node || verb?.nodeType !== Node.TEXT_NODE) return false;
     if (this.englishOf(verb as Text) !== SETUP_NOTICE_VERB || english.trim().length === 0) return false;
-    const heading = button.closest('[role="alert"]')?.querySelector(PROVIDER_NOTICE_OWN_TITLE);
+    // The alert may be a form (`dom`).
+    const alert = dom.closest(button, '[role="alert"]');
+    const heading = alert === null ? null : dom.querySelector(alert, PROVIDER_NOTICE_OWN_TITLE);
     return heading != null && this.englishTextOf(heading, true).trim() === `${english}${SETUP_NOTICE_TITLE_ENDING}`;
   }
 
@@ -5096,12 +5223,12 @@ export class Translator {
    * starting a thread."). `null` for any other notice.
    */
   private providerNoticeName(alert: Element): { name: string; title: string; verb: string } | null {
-    const heading = alert.querySelector(PROVIDER_NOTICE_OWN_TITLE);
+    const heading = dom.querySelector(alert, PROVIDER_NOTICE_OWN_TITLE);
     const description = heading?.nextElementSibling;
     if (heading == null || description?.localName !== "p") return null;
-    const title = heading.firstChild;
-    const first = description.firstChild;
-    if (heading.childNodes.length !== 1 || title?.nodeType !== Node.TEXT_NODE || first?.nodeType !== Node.TEXT_NODE) return null;
+    const title = dom.firstChild(heading);
+    const first = dom.firstChild(description);
+    if (dom.childNodes(heading).length !== 1 || title?.nodeType !== Node.TEXT_NODE || first?.nodeType !== Node.TEXT_NODE) return null;
     const english = this.englishOf(title as Text);
     const shape = PROVIDER_NOTICE_TITLES.find(({ ending }) => english.length > ending.length && english.endsWith(ending));
     if (shape === undefined) return null;
@@ -5127,8 +5254,9 @@ export class Translator {
     if (parent === null) return undefined;
     // The name in the placeholder card's words for screen readers ("Loading
     // " and the name, two texts): kept as written, as in the card's hint.
-    if (parent.childNodes.length === 2 && parent.lastChild === node && this.skillLoadingWords(parent)) return null;
-    if (parent.childNodes.length !== 1) return undefined;
+    // Any text's parent: it may be a form (`dom`).
+    if (dom.childNodes(parent).length === 2 && dom.lastChild(parent) === node && this.skillLoadingWords(parent)) return null;
+    if (dom.childNodes(parent).length !== 1) return undefined;
     const name = this.skillCardByline(parent, english) ?? this.skillFileError(parent, english);
     if (name === null || this.userLabel(node, parent, english)) return undefined;
     return this.nameHints?.translate("skill", english, name) ?? null;
@@ -5163,7 +5291,7 @@ export class Translator {
    */
   private skillTooltipName(element: Element, english: string): string | null {
     const name = skillTextName(english, SKILL_TEXT_FORMS.slice(2));
-    if (name === null || !element.matches(`[role="tooltip"]${SKILLS}`) || element.parentElement?.matches(TOOLTIP_CONTENT) !== true) return null;
+    if (name === null || !element.matches(`[role="tooltip"]${SKILLS}`) || !dom.parentMatches(element, TOOLTIP_CONTENT)) return null;
     return name;
   }
 
@@ -5177,7 +5305,7 @@ export class Translator {
    */
   private skillTooltip(node: Text, english: string): string | null | undefined {
     const parent = node.parentElement;
-    if (parent === null || parent.childNodes.length !== 1) return undefined;
+    if (parent === null || dom.childNodes(parent).length !== 1) return undefined;
     // The provider in the "Imported" badge's tooltip ("Discovered from",
     // its icon, its name): a name, kept as written.
     if (this.discoveredProvider(parent)) return null;
@@ -5197,10 +5325,14 @@ export class Translator {
    * span bb's "Discovered from".
    */
   private discoveredProvider(element: Element): boolean {
-    const icon = element.previousElementSibling;
-    const tooltip = element.parentElement?.parentElement;
-    if (element.localName !== "span" || icon?.matches("[data-provider-icon]") !== true || element.nextElementSibling !== null) return false;
-    if (tooltip == null || !tooltip.matches(`[role="tooltip"]${SKILLS}`)) return false;
+    // Any text's parent, its siblings and the parent above: any may be a form (`dom`).
+    const icon = dom.previousElementSibling(element);
+    const parent = dom.parent(element);
+    const tooltip = parent === null ? null : dom.parent(parent);
+    if (dom.localName(element) !== "span" || icon === null || !dom.matches(icon, "[data-provider-icon]") || dom.nextElementSibling(element) !== null) {
+      return false;
+    }
+    if (tooltip === null || !dom.matches(tooltip, `[role="tooltip"]${SKILLS}`)) return false;
     const lead = icon.previousElementSibling;
     return lead !== null && this.englishTextOf(lead, true, 40).trim() === SKILL_DISCOVERED_FROM;
   }
@@ -5212,8 +5344,8 @@ export class Translator {
    * else.
    */
   private skillPathName(element: Element, english: string): string | null {
-    if (!element.matches("button[aria-label], a[href][aria-label]") || element.closest(SKILLS) === null) return null;
-    return skillTextName(english, SKILL_TEXT_FORMS.slice(element.localName === "a" ? 1 : 0, 1 + Number(element.localName === "a")));
+    if (!dom.matches(element, "button[aria-label], a[href][aria-label]") || dom.closest(element, SKILLS) === null) return null;
+    return skillTextName(english, SKILL_TEXT_FORMS.slice(dom.localName(element) === "a" ? 1 : 0, 1 + Number(dom.localName(element) === "a")));
   }
 
   /**
@@ -5225,7 +5357,7 @@ export class Translator {
   private skillFileError(element: Element, english: string): string | null {
     const [before, after] = SKILL_FILE_ERROR;
     if (english.length <= before.length + after.length || !english.startsWith(before) || !english.endsWith(after)) return null;
-    if (element.localName !== "p" || element.parentElement?.matches('[role="alert"]') !== true || element.closest(SKILLS) === null) {
+    if (element.localName !== "p" || !dom.parentMatches(element, '[role="alert"]') || element.closest(SKILLS) === null) {
       return null;
     }
     const name = english.slice(before.length, english.length - after.length);
@@ -5244,7 +5376,7 @@ export class Translator {
    */
   private marketplaceText(node: Text, english: string): string | null | undefined {
     const parent = node.parentElement;
-    if (parent === null || parent.childNodes.length !== 1) return undefined;
+    if (parent === null || dom.childNodes(parent).length !== 1) return undefined;
     const name = this.marketplaceToastName(parent, english) ?? this.marketplaceDialogName(parent, english);
     if (name === null || this.userLabel(node, parent, english)) return undefined;
     return this.nameHints?.translate("marketplace", english, name) ?? null;
@@ -5322,8 +5454,8 @@ export class Translator {
    * bb's own project, whose hints are bb's labels.
    */
   private projectRowName(element: Element): string | null {
-    const next = element.nextElementSibling;
-    const row = element.matches(SORT_HANDLE) && next?.matches(PROJECT_ROW) === true ? next : element.closest(PROJECT_ROW);
+    const next = dom.nextElementSibling(element);
+    const row = dom.matches(element, SORT_HANDLE) && next?.matches(PROJECT_ROW) === true ? next : dom.closest(element, PROJECT_ROW);
     const label = row?.querySelector(PROJECT_ROW_NAME);
     if (label?.closest("a")?.getAttribute("href")?.endsWith(`/${PERSONAL_PROJECT}`) === true) return null;
     if (label == null) return null;
@@ -5339,7 +5471,7 @@ export class Translator {
    * anywhere else.
    */
   private settingsPageName(element: Element): { readonly place: "machine" | "project"; readonly name: string } | null {
-    const header = element.closest(PAGE_HEADER_ACTIONS)?.closest(PAGE_HEADER);
+    const header = dom.closest(element, PAGE_HEADER_ACTIONS)?.closest(PAGE_HEADER);
     if (header == null) return null;
     for (const [place, crumb] of PAGE_CRUMBS) {
       const label = header.querySelector(crumb);
@@ -5357,9 +5489,9 @@ export class Translator {
    * its path, exactly as bb wrote it; `null` anywhere else.
    */
   private folderRowPath(element: Element): string | null {
-    const path = element.ownerDocument.defaultView?.location.pathname ?? "";
-    if (!PROJECT_SETTINGS_PATH.test(path) || element.closest(SETTINGS_CONTROL) === null) return null;
-    const row = element.closest(LIST_ITEM);
+    const path = dom.ownerDocument(element)!.defaultView?.location.pathname ?? "";
+    if (!PROJECT_SETTINGS_PATH.test(path) || dom.closest(element, SETTINGS_CONTROL) === null) return null;
+    const row = dom.closest(element, LIST_ITEM);
     if (row === null || row.querySelector(CHECKOUT_BADGE) !== null) return null;
     const own = [...row.querySelectorAll(FOLDER_PATH)].filter((found) => found.closest(LIST_ITEM) === row);
     if (own.length !== 1) return null;
@@ -5378,10 +5510,10 @@ export class Translator {
    * folder's path, not the machine (`folderRowPath`).
    */
   private checkoutMachine(element: Element): string | null {
-    const path = element.ownerDocument.defaultView?.location.pathname ?? "";
-    if (!PROJECT_SETTINGS_PATH.test(path) || !element.matches('button[aria-haspopup="menu"]')) return null;
-    if (element.parentElement?.matches(SETTINGS_CONTROL) !== true) return null;
-    const row = element.closest(LIST_ITEM);
+    const path = dom.ownerDocument(element)!.defaultView?.location.pathname ?? "";
+    if (!PROJECT_SETTINGS_PATH.test(path) || !dom.matches(element, 'button[aria-haspopup="menu"]')) return null;
+    if (!dom.parentMatches(element, SETTINGS_CONTROL)) return null;
+    const row = dom.closest(element, LIST_ITEM);
     if (row === null || row.querySelector(CHECKOUT_BADGE) === null) return null;
     const machineRow = row.parentElement?.closest(LIST_ITEM);
     if (machineRow == null) return null;
@@ -5409,31 +5541,31 @@ export class Translator {
     element: Element,
     hint: string,
   ): { readonly heading: Element; readonly names: readonly string[]; readonly id?: string } | null {
-    if (!element.matches("button")) return null;
-    const holder = element.parentElement;
+    if (!dom.matches(element, "button")) return null;
+    const holder = dom.parent(element);
     // The first-run guide's plugin step shows the catalog's cards too
     // ("Turn on <plugin>", "Enable <plugin>", #246).
-    const catalog = element.closest(CATALOG_RESULTS) !== null || element.closest(ONBOARDING) !== null;
+    const catalog = dom.closest(element, CATALOG_RESULTS) !== null || dom.closest(element, ONBOARDING) !== null;
     let name: Element | null = null;
     // Any other button of a card names the card's plugin: its switch, its
     // install button (also while it installs), in the card's footer. The
     // banner of plugins that are not running stands in the same list, above
     // the cards.
     const card = catalog ? catalogCardOf(element) : null;
-    if (catalog && holder !== null && holder.querySelector(CATALOG_CARD_OPEN) === element) {
-      name = holder.querySelector(CATALOG_CARD_NAME);
+    if (catalog && holder !== null && dom.querySelector(holder, CATALOG_CARD_OPEN) === element) {
+      name = dom.querySelector(holder, CATALOG_CARD_NAME);
     } else if (card !== null) {
-      name = card.querySelector(CATALOG_CARD_NAME);
+      name = dom.querySelector(card, CATALOG_CARD_NAME);
       // An installed plugin's card names the plugin's id in its wrapper:
       // its switch's hint holds the id, not the name ("Enable
       // account-pool", "Disable acme (error, not running)", #246).
-      const id = name === null || !element.matches('button[role="switch"]') ? null : installedPluginId(card);
+      const id = name === null || !dom.matches(element, 'button[role="switch"]') ? null : installedPluginId(card);
       if (id !== null) return { heading: name!, names: [], id };
-    } else if (holder?.parentElement?.matches(RESOURCE_ROW) === true && holder.firstElementChild === element) {
+    } else if ((holder != null && dom.parentMatches(holder, RESOURCE_ROW)) && dom.firstElementChild(holder) === element) {
       // Only in bb's section "More from this author" (a plugin's page, its
       // pane among the installed plugins): a plugin's own panel or settings
       // may list its own records in the same rows.
-      name = this.inAuthorSection(holder.parentElement) ? element.querySelector(PLUGIN_ROW_NAME) : null;
+      name = this.inAuthorSection(dom.parent(holder)!) ? dom.querySelector(element, PLUGIN_ROW_NAME) : null;
     } else {
       // The banner's row shows the name with no tag beside it: the
       // condition after the name is no tag.
@@ -5455,10 +5587,11 @@ export class Translator {
    * anywhere else.
    */
   private notRunningName(element: Element): Element | null {
-    const item = element.parentElement;
-    if (item?.localName !== "li" || item.lastElementChild !== element || item.childElementCount !== 2) return null;
-    const name = item.firstElementChild!.firstElementChild;
-    if (name?.localName !== "p") return null;
+    // The parent and its children: any may be a form (`dom`).
+    const item = dom.parent(element);
+    if (item === null || dom.localName(item) !== "li" || dom.lastElementChild(item) !== element || dom.children(item).length !== 2) return null;
+    const name = dom.firstElementChild(dom.firstElementChild(item)!);
+    if (name === null || dom.localName(name) !== "p") return null;
     const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
     return heading != null && isPluginCaption(this.englishTextOf(heading)) ? name : null;
   }
@@ -5497,11 +5630,11 @@ export class Translator {
    * anywhere else.
    */
   private accountRowName(element: Element): string | null {
-    if (!element.matches("button") || element.closest(ACCOUNT_POOL) === null) return null;
-    const handle = element.matches(SORT_HANDLE) ? element : element.parentElement?.previousElementSibling;
+    if (!dom.matches(element, "button") || dom.closest(element, ACCOUNT_POOL) === null) return null;
+    const handle = dom.matches(element, SORT_HANDLE) ? element : dom.parent(element)?.previousElementSibling;
     const body = handle?.nextElementSibling;
     if (handle == null || body == null || !handle.matches(SORT_HANDLE) || handle.parentElement?.childElementCount !== 2) return null;
-    if (element !== handle && element.parentElement !== body) return null;
+    if (element !== handle && dom.parent(element) !== body) return null;
     const open = body.firstElementChild;
     const label = open?.matches("button[aria-label]") === true ? open.querySelector(ACCOUNT_LABEL) : null;
     if (label == null) return null;
@@ -5515,8 +5648,8 @@ export class Translator {
    * it above the address, exactly as bb wrote it; `null` anywhere else.
    */
   private connectionRowName(element: Element): string | null {
-    if (!element.matches("li > button:only-child") || element.closest(MCP_GATEWAY) === null) return null;
-    const label = element.querySelector(CONNECTION_NAME);
+    if (!dom.matches(element, "li > button:only-child") || dom.closest(element, MCP_GATEWAY) === null) return null;
+    const label = dom.querySelector(element, CONNECTION_NAME);
     if (label === null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -5532,8 +5665,8 @@ export class Translator {
   private automationName(element: Element): string | null {
     const page = this.resourcePageName(element, AUTOMATIONS);
     if (page !== null) return page;
-    if (!(element.matches("button") || lifecycleWrapper(element)) || automationRowAction(element) === null) return null;
-    const row = element.closest(RESOURCE_ROW);
+    if (!(dom.matches(element, "button") || lifecycleWrapper(element)) || automationRowAction(element) === null) return null;
+    const row = dom.closest(element, RESOURCE_ROW);
     if (row === null || row.closest(AUTOMATIONS) === null) return null;
     const label = row.querySelector(AUTOMATION_ROW_NAME);
     if (label === null) return null;
@@ -5553,7 +5686,7 @@ export class Translator {
    */
   private lifecycleReason(element: Element, english: string): string | null {
     if (!lifecycleWrapper(element)) return null;
-    const own = this.englishAttribute(element.firstElementChild!, "aria-label");
+    const own = this.englishAttribute(dom.firstElementChild(element)!, "aria-label");
     if (own === null || !english.startsWith(`${own}. `)) return null;
     const reason = english.slice(own.length + 2);
     return reason.length === 0 ? null : reason;
@@ -5570,8 +5703,8 @@ export class Translator {
    * `null` anywhere else.
    */
   private resourcePageName(element: Element, root: string): string | null {
-    if (!element.matches('button[aria-haspopup="menu"]') || element.closest(root) === null) return null;
-    const controls = element.parentElement;
+    if (!dom.matches(element, 'button[aria-haspopup="menu"]') || dom.closest(element, root) === null) return null;
+    const controls = dom.parent(element);
     const header = controls?.parentElement;
     if (controls == null || header == null || header.lastElementChild !== controls || header.firstElementChild === controls) {
       return null;
@@ -5592,11 +5725,13 @@ export class Translator {
    * anywhere else.
    */
   private marketplaceRowName(element: Element): string | null {
-    if (!element.matches("button")) return null;
-    const controls = element.parentElement;
-    const row = controls?.parentElement;
-    if (row == null || row.localName !== "li" || row.childElementCount !== 2 || row.lastElementChild !== controls) return null;
-    const text = row.firstElementChild!.firstElementChild?.firstChild;
+    if (!dom.matches(element, "button")) return null;
+    const controls = dom.parent(element);
+    const row = controls === null ? null : dom.parent(controls);
+    if (row === null || dom.localName(row) !== "li" || dom.children(row).length !== 2 || dom.lastElementChild(row) !== controls) return null;
+    const details = dom.firstElementChild(row)!;
+    const title = dom.firstElementChild(details);
+    const text = title === null ? null : dom.firstChild(title);
     if (text == null || !isMarketplaceTitle(text)) return null;
     const name = this.englishOf(text as Text);
     return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
@@ -5621,7 +5756,7 @@ export class Translator {
    * row shows it the same way.
    */
   private sortableLabel(element: Element, english: string): { readonly name: string; readonly label: Element | null } | null {
-    const handle = element.matches(SORT_HANDLE) ? element : sortRowHandle(element);
+    const handle = dom.matches(element, SORT_HANDLE) ? element : sortRowHandle(element);
     if (handle === null) return null;
     const hint = handle === element ? english : this.englishAttribute(handle, "aria-label");
     if (hint === null || !hint.startsWith(REORDER_HINT)) return null;
@@ -5631,7 +5766,7 @@ export class Translator {
     const row = handle.parentElement;
     if (row === null) return null;
     for (const candidate of row.querySelectorAll("span,p")) {
-      if (candidate.childElementCount > 0 || handle.contains(candidate) || element.contains(candidate)) continue;
+      if (candidate.childElementCount > 0 || handle.contains(candidate) || dom.contains(element, candidate)) continue;
       if (this.englishTextOf(candidate, true, NAME_TEXT_LENGTH) === name) return { name, label: candidate };
     }
     return null;
@@ -5661,9 +5796,9 @@ export class Translator {
    * it, exactly as bb wrote it; `null` anywhere else.
    */
   private skillCardName(element: Element): string | null {
-    if (!element.matches("button")) return null;
-    const holder = element.parentElement;
-    const card = holder?.matches(ROW_ACTION) === true ? holder.parentElement : holder;
+    if (!dom.matches(element, "button")) return null;
+    const holder = dom.parent(element);
+    const card = holder !== null && dom.matches(holder, ROW_ACTION) ? dom.parent(holder) : holder;
     if (card == null || skillCardOf(element) !== card) return null;
     const title = card.querySelector(SKILL_CARD_NAME);
     if (title === null) return null;
@@ -5686,8 +5821,8 @@ export class Translator {
   }
 
   private skillLoadingName(element: Element): string | null {
-    if (!element.matches("[aria-label]")) return null;
-    const words = element.firstElementChild;
+    if (!dom.matches(element, "[aria-label]")) return null;
+    const words = dom.firstElementChild(element);
     if (words === null || !this.skillLoadingWords(words)) return null;
     const name = this.englishOf(words.lastChild as Text);
     return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
@@ -5708,13 +5843,13 @@ export class Translator {
    * beside; `null` for any other element.
    */
   private skillBadgeNames(element: Element, hint: string): PlaceNames[] | null {
-    const meta = element.parentElement;
-    if (meta == null || !element.matches("span[aria-label]") || meta.childElementCount !== 1 || meta.localName !== "span") return null;
+    const meta = dom.parent(element);
+    if (meta == null || !dom.matches(element, "span[aria-label]") || meta.childElementCount !== 1 || meta.localName !== "span") return null;
     const name = meta.previousElementSibling;
     if (name === null || !name.matches(SKILL_BADGE_NAME) || meta.parentElement?.childElementCount !== 2) {
       // A badge whose name went (bb took its heading off first) says no
       // name the place shows: English, never another template's reading.
-      return element.closest(SKILLS) !== null && SKILL_BADGE_WORDS.some((words) => hint.includes(words)) ? [] : null;
+      return dom.closest(element, SKILLS) !== null && SKILL_BADGE_WORDS.some((words) => hint.includes(words)) ? [] : null;
     }
     const skill = this.englishTextOf(name, true, NAME_TEXT_LENGTH);
     if (skill.trim().length === 0 || !hint.startsWith(`${skill} is `)) return [];
@@ -5742,10 +5877,10 @@ export class Translator {
   private pluginSettingsSwitch(
     element: Element,
   ): { readonly heading: Element; readonly names: readonly string[]; readonly id: string } | null {
-    if (!element.matches('button[role="switch"]')) return null;
-    const header = element.parentElement;
+    if (!dom.matches(element, 'button[role="switch"]')) return null;
+    const header = dom.parent(element);
     if (header?.localName !== "header" || header.lastElementChild !== element) return null;
-    const path = element.ownerDocument.defaultView?.location.pathname ?? "";
+    const path = dom.ownerDocument(element)!.defaultView?.location.pathname ?? "";
     const id = pluginIdOfPath(path);
     if (id === null || !isPluginSettingsPath(path)) return null;
     const headings = header.querySelectorAll("h1");
@@ -5766,10 +5901,11 @@ export class Translator {
     element: Element,
     hint: string,
   ): { readonly heading: Element; readonly names: readonly string[]; readonly id?: string } | null {
-    const controls = element.parentElement;
-    const header = controls?.parentElement;
-    const heading = header?.querySelector("h1");
-    if (controls == null || heading == null || pluginHeaderControls(heading) !== controls) return null;
+    // The parent and theirs: either may be a form (`dom`).
+    const controls = dom.parent(element);
+    const header = controls === null ? null : dom.parent(controls);
+    const heading = header === null ? null : dom.querySelector(header, "h1");
+    if (controls === null || heading === null || pluginHeaderControls(heading) !== controls) return null;
     return this.pluginNamesAt(heading, hint);
   }
 
@@ -5800,8 +5936,8 @@ export class Translator {
    */
   private pathLabel(node: Text, english: string): string | null {
     const span = node.parentElement;
-    const button = span?.parentElement;
-    if (span == null || button == null || span.childNodes.length !== 1 || !span.matches(PATH_LABEL_SELECTOR)) return null;
+    const button = span === null ? null : dom.parent(span);
+    if (span === null || button === null || dom.childNodes(span).length !== 1 || !dom.matches(span, PATH_LABEL_SELECTOR)) return null;
     const label = pathComponentLabel(english, button.getAttribute("title") ?? "");
     if (label === null || resolveValue(this.dictionary, english, null, this.contextAt(node, span)).hit !== undefined) return null;
     return label;
@@ -5894,7 +6030,7 @@ export class Translator {
    */
   private searchRow(node: Text): { readonly row: FoundRow | null; readonly searched: readonly Element[] } {
     const rows = this.rows!;
-    let container = node.parentElement;
+    let container: Element | null = node.parentElement;
     let smaller: Element | null = null;
     const searched: Element[] = [];
     for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
@@ -5915,12 +6051,12 @@ export class Translator {
         const shape =
           (match.entry.trailingSibling === true
             ? smaller !== null && trailingSiblingRow(found, match, smaller)
-            : smaller === null || !this.translatedMembers(found, match).every((member) => smaller!.contains(member))) &&
+            : smaller === null || !this.translatedMembers(found, match).every((member) => dom.contains(smaller!, member))) &&
           keepsToControls(found, match);
         return { row: shape ? { found, match } : null, searched };
       }
       smaller = container;
-      container = container === this.root ? null : container.parentElement;
+      container = container === this.root ? null : dom.parent(container);
     }
     return { row: null, searched };
   }
@@ -6074,7 +6210,8 @@ export class Translator {
     const blank: boolean[] = [];
     let count = 0;
     // What is never seen inside was not walked; an element in it has no piece.
-    const unseen = container.closest(INVISIBLE) !== null;
+    // Any element above a row word: it may be a form (`dom`).
+    const unseen = dom.closest(container, INVISIBLE) !== null;
     for (const text of walked) {
       if (unseen || text.parentElement === null) continue;
       const space = this.rowBlank(text, this.englishOf(text));
@@ -6248,7 +6385,7 @@ export class Translator {
     const seen = this.waitsSeen;
     let waits = false;
     let stop: Element | null = null;
-    for (let current: Element | null = element; current !== null; current = current === this.root ? null : current.parentElement) {
+    for (let current: Element | null = element; current !== null; current = current === this.root ? null : dom.parent(current)) {
       const known = memo ? seen.get(current) : undefined;
       if (known !== undefined || this.rowWaits.has(current)) {
         waits = known ?? true;
@@ -6257,7 +6394,7 @@ export class Translator {
       }
     }
     if (memo) {
-      for (let current: Element | null = element; current !== null && current !== stop; current = current === this.root ? null : current.parentElement) {
+      for (let current: Element | null = element; current !== null && current !== stop; current = current === this.root ? null : dom.parent(current)) {
         seen.set(current, waits);
       }
     }
@@ -6301,7 +6438,8 @@ export class Translator {
    * order holds with it then, and it reads the text no more.
    */
   private rowHolds(row: RowState, text: Text): boolean {
-    return row.container.contains(text) && row.container.contains(row.lead);
+    // A row's element may be a form (`dom`).
+    return dom.contains(row.container, text) && dom.contains(row.container, row.lead);
   }
 
   /**
@@ -6353,7 +6491,7 @@ export class Translator {
     const walked = touched.size > 1 ? new Map<Element, boolean>() : null;
     for (let index = 0; index < touched.size; index += 1) {
       const structural = touched.structural(index);
-      for (let current: Element | null = touched.element(index); current !== null; current = current === this.root ? null : current.parentElement) {
+      for (let current: Element | null = touched.element(index); current !== null; current = current === this.root ? null : dom.parent(current)) {
         const before = walked?.get(current);
         // The elements above were walked through already, at least as far.
         if (before === true || (before === false && !structural)) break;
@@ -6395,7 +6533,7 @@ export class Translator {
     /** The elements walked through for a row word that waits there. */
     const climbed = new Set<Element>();
     const climb = (from: Element | null) => {
-      for (let current = from; current !== null && !climbed.has(current); current = current === this.root ? null : current.parentElement) {
+      for (let current = from; current !== null && !climbed.has(current); current = current === this.root ? null : dom.parent(current)) {
         climbed.add(current);
         if (this.rowWaits.has(current)) pending.push(current);
       }
@@ -6414,46 +6552,79 @@ export class Translator {
       pending.push(row.container);
       // A row word that waits above may take a piece the row held (a
       // thread's name that "New branch" held, for "assigned to parent").
-      climb(row.container === this.root ? null : row.container.parentElement);
+      climb(row.container === this.root ? null : dom.parent(row.container));
     };
-    for (const row of apart) takeApart(row);
+    // Each row, element and word on its own: what goes wrong for one on a
+    // page with a form whose controls hide its members ends with it
+    // (`survive`).
+    for (const row of apart) {
+      try {
+        takeApart(row);
+      } catch (error) {
+        this.survive(error, row.container);
+      }
+    }
     const read = new Set<Element>();
     let next = 0;
     while (pending.length > 0 || next < words.length) {
       const element = pending.pop();
       if (element !== undefined) {
-        if (read.has(element) || !element.isConnected) continue;
+        if (read.has(element) || !dom.isConnected(element)) continue;
         read.add(element);
-        this.rowWordsIn(element, list);
+        try {
+          this.rowWordsIn(element, list);
+        } catch (error) {
+          this.survive(error, element);
+        }
         continue;
       }
       const word = words[next]!;
       next += 1;
       looked.add(word);
       if (!word.isConnected || this.rowTranslates(word)) continue;
-      const { row, searched } = this.searchRow(word);
-      if (row === null) {
-        this.missRow(word, searched);
-        continue;
+      try {
+        this.readRowWord(word, again, yielded, takeApart);
+      } catch (error) {
+        this.survive(error, word);
       }
-      again.add(word);
-      // A row read before it holds a piece of its row: it waits, and looks
-      // again if that row is taken apart later in this flush (#250).
-      const holder = this.holderBefore(word, row, this.rowOf.get(word) ?? null);
-      if (holder !== null) {
-        this.waitIn(searched);
-        const waiting = yielded.get(holder);
-        if (waiting === undefined) yielded.set(holder, [word]);
-        else waiting.push(word);
-      }
-      for (const other of this.laterRows(word, row)) takeApart(other);
     }
     const ordered = [...again]
       .filter((word) => word.isConnected)
       .sort((left, right) => (left.compareDocumentPosition(right) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
     for (const word of ordered) {
-      if (word.isConnected && !this.rowOf.has(word)) this.translateTextNode(word, "row");
+      if (word.isConnected && !this.rowOf.has(word)) {
+        try {
+          this.translateTextNode(word, "row");
+        } catch (error) {
+          this.survive(error, word);
+        }
+      }
     }
+  }
+
+  /** `rereadRows` for the row word `word`: its row, read as on a first render. */
+  private readRowWord(
+    word: Text,
+    again: Set<Text>,
+    yielded: Map<RowState, Text[]>,
+    takeApart: (row: RowState) => void,
+  ): void {
+    const { row, searched } = this.searchRow(word);
+    if (row === null) {
+      this.missRow(word, searched);
+      return;
+    }
+    again.add(word);
+    // A row read before it holds a piece of its row: it waits, and looks
+    // again if that row is taken apart later in this flush (#250).
+    const holder = this.holderBefore(word, row, this.rowOf.get(word) ?? null);
+    if (holder !== null) {
+      this.waitIn(searched);
+      const waiting = yielded.get(holder);
+      if (waiting === undefined) yielded.set(holder, [word]);
+      else waiting.push(word);
+    }
+    for (const other of this.laterRows(word, row)) takeApart(other);
   }
 
   /**
@@ -6474,7 +6645,7 @@ export class Translator {
       if (this.rowTranslates(text)) continue;
       const parent = text.parentElement;
       if (parent === null || !this.rowWord(this.englishOf(text))) continue;
-      if (parent.closest(INVISIBLE) !== null || parent.closest(PROTECTED_SELECTOR) !== null) continue;
+      if (dom.closest(parent, INVISIBLE) !== null || dom.closest(parent, PROTECTED_SELECTOR) !== null) continue;
       found.push(text);
     }
     for (const text of found) list(text);
@@ -6503,7 +6674,8 @@ export class Translator {
 
   /** `lockedPiece`, read from the page; `key` is the text's key. */
   private locksPiece(text: Text, parent: Element, key: string | null): boolean {
-    if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
+    // A row piece's parent: it may be a form (`dom`).
+    if (dom.closest(parent, PROTECTED_SELECTOR) !== null || dom.closest(parent, ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
       return true;
     }
     // A developer plugin's words: no row reads them, also one that starts
@@ -6553,11 +6725,13 @@ export class Translator {
     if (this.walkDepth > 0 && this.clearOfNames.get(element) === epoch) return false;
     for (let name = closestOf(element, USER_CONTENT_SELECTOR); name !== null; ) {
       if (!this.namedByBb(name)) return true;
-      name = name.parentElement === null ? null : closestOf(name.parentElement, USER_CONTENT_SELECTOR);
+      const above = dom.parent(name);
+      name = above === null ? null : closestOf(above, USER_CONTENT_SELECTOR);
     }
     for (let picked = closestOf(element, PICKER_NAMES); picked !== null; ) {
       if (this.pickerShowsName(picked)) return true;
-      picked = picked.parentElement === null ? null : closestOf(picked.parentElement, PICKER_NAMES);
+      const above = dom.parent(picked);
+      picked = above === null ? null : closestOf(above, PICKER_NAMES);
     }
     if (this.accountDetailsTitle(element)) return true;
     if (this.walkDepth > 0 && this.pageEpoch === epoch) this.knowClearOfNames(element, epoch);
@@ -6568,16 +6742,15 @@ export class Translator {
    * Notes that `element` is no name a person gave nor inside one
    * (`inPersonsName` false at `epoch`), and so are its ancestors, up to the
    * closest `h2`: an account's title is looked for there only
-   * (`accountDetailsTitle`), so nothing is known of the ancestors above it;
-   * nor above a form (`hidesProperties`).
+   * (`accountDetailsTitle`), so nothing is known of the ancestors above it.
+   * Each ancestor as the prototypes have it: one may be a form (`dom`).
    */
   private knowClearOfNames(element: Element, epoch: number): void {
-    for (let current: Element | null = element; current !== null; current = current.parentElement) {
+    for (let current: Element | null = element; current !== null; current = dom.parent(current)) {
       if (this.clearOfNames.get(current) === epoch) return;
       this.clearOfNames.set(current, epoch);
-      // Any element `closest("h2")` can stop at (an HTML one of any case),
-      // and a form, whose parent a control may hide (`hidesProperties`).
-      if (hidesProperties(current) || current.localName.toLowerCase() === "h2") return;
+      // Any element `closest("h2")` can stop at (an HTML one of any case).
+      if (dom.localName(current).toLowerCase() === "h2") return;
     }
   }
 
@@ -6616,44 +6789,44 @@ export class Translator {
    * (`workflowPhaseByBb`).
    */
   private namedByBb(element: Element): boolean {
-    if (element.matches(MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
-    if (element.matches(OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
+    if (dom.matches(element, MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
+    if (dom.matches(element, OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
     // Codex's goal without an objective, a plugin's question shell titled
     // with its count, a run's panel tab without the run's name (#359).
-    if (element.matches(GOAL_OBJECTIVE_SELECTOR)) return this.englishTextOf(element, true) === GOAL_OBJECTIVE_FALLBACK;
-    if (element.matches(QUESTION_REQUEST_WORDS_SELECTOR)) {
-      return element.localName === "button" && this.questionShellByBb(element.closest(QUESTION_SHELL_SELECTOR));
+    if (dom.matches(element, GOAL_OBJECTIVE_SELECTOR)) return this.englishTextOf(element, true) === GOAL_OBJECTIVE_FALLBACK;
+    if (dom.matches(element, QUESTION_REQUEST_WORDS_SELECTOR)) {
+      return dom.localName(element) === "button" && this.questionShellByBb(dom.closest(element, QUESTION_SHELL_SELECTOR));
     }
-    if (element.matches(WORKFLOW_NAME_SELECTOR)) {
-      return element.closest("[data-tab-pill]") !== null && this.englishTextOf(element, true) === WORKFLOW_TAB_FALLBACK;
+    if (dom.matches(element, WORKFLOW_NAME_SELECTOR)) {
+      return dom.closest(element, "[data-tab-pill]") !== null && this.englishTextOf(element, true) === WORKFLOW_TAB_FALLBACK;
     }
-    if (element.matches(WORKFLOW_PROGRESS_WORDS_SELECTOR)) return this.workflowPhaseByBb(element);
-    if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
-      const control = element.closest(PROJECT_CONTROL);
+    if (dom.matches(element, WORKFLOW_PROGRESS_WORDS_SELECTOR)) return this.workflowPhaseByBb(element);
+    if (dom.matches(element, PROJECT_CONTROL_LABEL_SELECTOR)) {
+      const control = dom.closest(element, PROJECT_CONTROL);
       return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
     }
-    if (element.matches(COMMIT_SELECTOR)) {
-      const sha = element.parentElement?.firstElementChild;
+    if (dom.matches(element, COMMIT_SELECTOR)) {
+      const sha = dom.parent(element)?.firstElementChild;
       return sha == null || !SHORT_SHA.test(this.englishTextOf(sha, true));
     }
-    if (element.matches(MACHINE_GROUP_NAME_SELECTOR) || element.matches(MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
+    if (dom.matches(element, MACHINE_GROUP_NAME_SELECTOR) || dom.matches(element, MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.matches(STORAGE_COLD_TITLE_SELECTOR)) {
+    if (dom.matches(element, STORAGE_COLD_TITLE_SELECTOR)) {
       return STORAGE_TITLE_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.matches(ARCHIVED_GROUP_NAME_SELECTOR)) {
+    if (dom.matches(element, ARCHIVED_GROUP_NAME_SELECTOR)) {
       return PROJECT_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.matches(ACCOUNT_PLAN_SELECTOR)) {
+    if (dom.matches(element, ACCOUNT_PLAN_SELECTOR)) {
       return ACCOUNT_PLAN_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.closest(TERMINAL_HOST_SELECTOR) !== null) {
-      return element.closest(TERMINAL_HOST_DISPLAY) !== null && TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));
+    if (dom.closest(element, TERMINAL_HOST_SELECTOR) !== null) {
+      return dom.closest(element, TERMINAL_HOST_DISPLAY) !== null && TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (!element.matches(QUESTION_TAB_LABEL_SELECTOR)) return false;
-    const tab = element.closest("button");
-    const tabs = element.closest("[data-question-tabs]");
+    if (!dom.matches(element, QUESTION_TAB_LABEL_SELECTOR)) return false;
+    const tab = dom.closest(element, "button") as HTMLButtonElement | null;
+    const tabs = dom.closest(element, "[data-question-tabs]");
     if (tab === null || tabs === null) return false;
     const position = [...tabs.querySelectorAll("button")].indexOf(tab) + 1;
     return position > 0 && this.questionLabelByBb(element, this.englishTextOf(element, true), position);
@@ -6679,8 +6852,8 @@ export class Translator {
     }
     const group = element.closest(PLUGIN_WORKFLOW_GROUP);
     if (group === null) return false;
-    for (let later = group.nextElementSibling; later !== null; later = later.nextElementSibling) {
-      if (later.querySelector(PHASE_TITLE_IN_GROUP) !== null) return false;
+    for (let later = dom.nextElementSibling(group); later !== null; later = dom.nextElementSibling(later)) {
+      if (dom.querySelector(later, PHASE_TITLE_IN_GROUP) !== null) return false;
     }
     return true;
   }
@@ -6692,9 +6865,11 @@ export class Translator {
    * "Other work" that was the last is the author's now (`workflowPhaseByBb`).
    */
   private rereadWorkflowPhases(element: Element): void {
-    if (!element.matches(PLUGIN_WORKFLOW_GROUP)) return;
-    for (let earlier = element.previousElementSibling; earlier !== null; earlier = earlier.previousElementSibling) {
-      const title = earlier.querySelector(PHASE_TITLE_IN_GROUP);
+    // Any walk's root and its siblings, as the prototypes have them: one
+    // may be a form (`dom`).
+    if (!dom.matches(element, PLUGIN_WORKFLOW_GROUP)) return;
+    for (let earlier = dom.previousElementSibling(element); earlier !== null; earlier = dom.previousElementSibling(earlier)) {
+      const title = dom.querySelector(earlier, PHASE_TITLE_IN_GROUP);
       if (title === null) continue;
       for (const child of title.childNodes) {
         if (child.nodeType === Node.TEXT_NODE) this.translateTextNode(child as Text);
@@ -6713,9 +6888,11 @@ export class Translator {
    */
   private questionLabelByBb(element: Element, label: string, position: number): boolean {
     if (label !== questionTabFallback(position)) return false;
-    const form = element.closest(QUESTION_FORM_SELECTOR);
+    const form = dom.closest(element, QUESTION_FORM_SELECTOR);
     if (form === null) return false;
-    return form.matches(QUESTION_CARD_SELECTOR) || form.closest(PLUGIN_REQUEST)?.getAttribute("data-request-kind") === CODEX_QUESTION_REQUEST;
+    if (dom.matches(form, QUESTION_CARD_SELECTOR)) return true;
+    const request = dom.closest(form, PLUGIN_REQUEST);
+    return request !== null && dom.attribute(request, "data-request-kind") === CODEX_QUESTION_REQUEST;
   }
 
   /**
@@ -6727,9 +6904,10 @@ export class Translator {
    * for, `cardToolName`), read exactly as written.
    */
   private providerTitle(element: Element, english: string): boolean {
-    if (!element.matches(APPROVAL_TITLE_SELECTOR)) return false;
-    if (element.closest(PLAN_REVIEW_CARD_SELECTOR) !== null) return english !== PLAN_REVIEW_TITLE;
-    const card = element.closest(APPROVAL_CARD_SELECTOR);
+    // Any text's parent or element with a hint: it may be a form (`dom`).
+    if (!dom.matches(element, APPROVAL_TITLE_SELECTOR)) return false;
+    if (dom.closest(element, PLAN_REVIEW_CARD_SELECTOR) !== null) return english !== PLAN_REVIEW_TITLE;
+    const card = dom.closest(element, APPROVAL_CARD_SELECTOR);
     return card !== null && !isBbApprovalTitle(english, approvalKind(card)) && this.askedToolLabel(card, english) === null;
   }
 
@@ -6749,8 +6927,8 @@ export class Translator {
   private cardToolName(element: Element, english: string): string | null {
     if (!english.startsWith(RUNNING_TOOL)) return null;
     let card: Element | null = null;
-    if (element.matches(APPROVAL_TITLE_SELECTOR)) card = element.closest(APPROVAL_CARD_SELECTOR);
-    else if (element.matches(CHILD_PROMPT_SELECTOR)) card = childCard(element);
+    if (dom.matches(element, APPROVAL_TITLE_SELECTOR)) card = dom.closest(element, APPROVAL_CARD_SELECTOR);
+    else if (dom.matches(element, CHILD_PROMPT_SELECTOR)) card = childCard(element);
     const tool =
       card === null
         ? this.childToolName(element, english)
@@ -6806,10 +6984,10 @@ export class Translator {
    * tool there.
    */
   private childToolName(element: Element, english: string): string | null {
-    if (!english.startsWith(RUNNING_TOOL) || this.confirmedToolPrompts.size === 0 || !element.matches(CHILD_QUESTION)) return null;
+    if (!english.startsWith(RUNNING_TOOL) || this.confirmedToolPrompts.size === 0 || !dom.matches(element, CHILD_QUESTION)) return null;
     const tool = english.slice(RUNNING_TOOL.length);
     if (tool.trim().length === 0) return null;
-    const row = element.closest(CHILD_QUESTION_ROW);
+    const row = dom.closest(element, CHILD_QUESTION_ROW);
     const child = row !== null ? row.getAttribute("data-child-question-row") : this.toggleChild(element, english);
     return child !== null && this.confirmedToolPrompts.get(child)?.has(english) === true ? tool : null;
   }
@@ -6848,8 +7026,8 @@ export class Translator {
    */
   private queueChildToggle(node: Node): void {
     if (this.confirmedToolPrompts.size === 0) return;
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    const card = element?.closest(`${CHILD_THREADS_TOGGLE}, #${CHILD_THREADS_BODY}`) ?? null;
+    const element = dom.elementOf(node);
+    const card = element === null ? null : dom.closest(element, `${CHILD_THREADS_TOGGLE}, #${CHILD_THREADS_BODY}`);
     if (card === null) return;
     const toggle = card.matches(CHILD_THREADS_TOGGLE) ? card : card.ownerDocument.querySelector(CHILD_THREADS_TOGGLE);
     const prompt = toggle?.querySelector(CHILD_QUESTION) ?? null;
@@ -6903,8 +7081,9 @@ export class Translator {
    * as written.
    */
   private agentWords(element: Element, english: string): boolean {
-    if (element.matches(CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english) && this.childToolName(element, english) === null;
-    if (element.matches(CHILD_PROMPT_SELECTOR)) {
+    // Any text's parent, and its parent below: either may be a form (`dom`).
+    if (dom.matches(element, CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english) && this.childToolName(element, english) === null;
+    if (dom.matches(element, CHILD_PROMPT_SELECTOR)) {
       const card = childCard(element);
       const kind = card === null ? null : childCardKind(card);
       // A tool call's card without a reason: the tool's running label,
@@ -6926,14 +7105,14 @@ export class Translator {
       }
       return !isBbChildPrompt(english, kind);
     }
-    const row = element.parentElement;
+    const row = dom.parent(element);
     if (row === null) return false;
     // A timeline row of one piece has no lead (#358): a reasoning row's
     // heading and the ongoing indicator's are the agent's, but bb's own few
     // words there.
     const heading = headingPlace(row, element);
     if (heading !== null) return isReasoningHeading(english, heading);
-    if (!row.matches(TIMELINE_TITLE_SELECTOR)) return false;
+    if (!dom.matches(row, TIMELINE_TITLE_SELECTOR)) return false;
     const pieces = rowPieces(row);
     const index = pieces.indexOf(element);
     if (index < 1 || pieces[0]!.matches(ROW_LINK)) return false;
@@ -6970,7 +7149,8 @@ export class Translator {
    * kept English beside the card before is translated.
    */
   private rereadChildPrompt(element: Element): void {
-    const card = element.matches(INLINE_CARD) ? element : element.querySelector(CHILD_CARD_IN_BOX);
+    // Any walk's root, as the prototypes have it: it may be a form (`dom`).
+    const card = dom.matches(element, INLINE_CARD) ? element : dom.querySelector(element, CHILD_CARD_IN_BOX);
     // bb's card sits in a box of the panel; a plugin's request in bb's
     // wrapper inside the box (#359).
     let box = card?.parentElement ?? null;
@@ -6994,10 +7174,12 @@ export class Translator {
    */
   private rereadQuestionShell(element: Element): void {
     // Only inside a shell that was there before: a shell bb adds with its
-    // form is read whole anyway.
-    const shell = element.parentElement?.closest(INTERACTION_SHELL);
-    if (shell == null || !shell.matches(QUESTION_SHELL_SELECTOR)) return;
-    if (!element.matches(QUESTION_FORM) && element.querySelector(QUESTION_FORM) === null) return;
+    // form is read whole anyway. Any walk's root, as the prototypes have
+    // it: it may be a form (`dom`).
+    const above = dom.parent(element);
+    const shell = above === null ? null : dom.closest(above, INTERACTION_SHELL);
+    if (shell === null || !shell.matches(QUESTION_SHELL_SELECTOR)) return;
+    if (!dom.matches(element, QUESTION_FORM) && dom.querySelector(element, QUESTION_FORM) === null) return;
     this.translateAttributes(shell);
     const toggle = shell.querySelector(QUESTION_SHELL_TOGGLE);
     if (toggle !== null) {
@@ -7014,8 +7196,10 @@ export class Translator {
    * (its lead, its answer) tells the row's kind.
    */
   private releaseAgentPieces(node: Text): void {
-    const row = node.parentElement?.parentElement;
-    if (row == null || !row.matches(TIMELINE_TITLE_SELECTOR)) return;
+    // Asked of every text: its parent and theirs may be forms (`dom`).
+    const parent = dom.parent(node);
+    const row = parent === null ? null : dom.parent(parent);
+    if (row === null || !dom.matches(row, TIMELINE_TITLE_SELECTOR)) return;
     for (const piece of rowPieces(row).slice(1)) {
       const walker = bbTextWalker(piece);
       for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
@@ -7031,7 +7215,8 @@ export class Translator {
    * (approval-card.ts), outside a protected area.
    */
   private approvalLine(element: Element): boolean {
-    return element.matches(APPROVAL_DETAIL_SELECTOR) && element.closest(PROTECTED_SELECTOR) === null;
+    // Any text's parent: it may be a form (`dom`).
+    return dom.matches(element, APPROVAL_DETAIL_SELECTOR) && element.closest(PROTECTED_SELECTOR) === null;
   }
 
   /**
@@ -7068,11 +7253,11 @@ export class Translator {
     if (task !== null) return task;
     const workflow = attribute === "aria-label" ? this.workflowName(element) : null;
     if (workflow !== null) return workflow;
-    if (attribute === "title" && element.matches(OUTLINE_SENDER)) {
-      const sender = this.englishTextOf(element.querySelector(":scope > span:last-child")!, true, NAME_TEXT_LENGTH);
+    if (attribute === "title" && dom.matches(element, OUTLINE_SENDER)) {
+      const sender = this.englishTextOf(dom.querySelector(element, ":scope > span:last-child")!, true, NAME_TEXT_LENGTH);
       return sender.trim().length === 0 ? null : sender;
     }
-    if (attribute !== "aria-label" || !english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
+    if (attribute !== "aria-label" || !english.endsWith(ANSWER_SUFFIX) || !dom.matches(element, ANSWER_FIELD)) return null;
     const label = english.slice(0, -ANSWER_SUFFIX.length);
     return label.trim().length === 0 || this.questionLabelByBb(element, label, questionPosition(element)) ? null : label;
   }
@@ -7089,13 +7274,13 @@ export class Translator {
    */
   private projectHintName(element: Element, attribute: string): string | null {
     const selector =
-      attribute === "title" && element.matches(PROJECT_DISPLAY)
+      attribute === "title" && dom.matches(element, PROJECT_DISPLAY)
         ? PROJECT_DISPLAY_NAME_SELECTOR
-        : attribute === "aria-label" && element.matches(PROJECT_CONTROL)
+        : attribute === "aria-label" && dom.matches(element, PROJECT_CONTROL)
           ? PROJECT_CONTROL_NAME_SELECTOR
           : null;
     if (selector === null) return null;
-    const value = element.querySelector(PROJECT_VALUE);
+    const value = dom.querySelector(element, PROJECT_VALUE);
     if (value === null || !value.matches(selector) || this.namedByBb(value)) return null;
     const name = this.englishTextOf(value, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
@@ -7188,9 +7373,9 @@ export class Translator {
    * label). Whether it did.
    */
   private queueIconRow(element: Element): boolean {
-    const title = element.nextElementSibling;
-    if (title === null || !element.hasAttribute("data-icon-root") || !title.hasAttribute("title")) return false;
-    if (!title.matches(TIMELINE_TITLE_SELECTOR)) return false;
+    const title = dom.nextElementSibling(element);
+    if (title === null || !dom.hasAttribute(element, "data-icon-root") || !dom.hasAttribute(title, "title")) return false;
+    if (!dom.matches(title, TIMELINE_TITLE_SELECTOR)) return false;
     this.queue.add(title);
     return true;
   }
@@ -7203,7 +7388,8 @@ export class Translator {
    */
   private queueQueuedWait(element: Element | null): void {
     // bb 0.52.0's row (`Ut`) has one wait (`Pt`).
-    const wait = element?.closest(QUEUED_ROW)?.querySelector(QUEUED_WAIT);
+    // What bb changed, or its parent: either may be a form (`dom`).
+    const wait = element === null ? null : dom.closest(element, QUEUED_ROW)?.querySelector(QUEUED_WAIT);
     if (wait != null) this.queue.add(wait);
   }
 
@@ -7213,12 +7399,12 @@ export class Translator {
    * icon tells a retry's wait there and a notice's kind (#389, #390).
    */
   private queueQueuedChange(element: Element): void {
-    if (element.matches(QUEUED_CHANGES)) this.queue.add(element);
+    if (dom.matches(element, QUEUED_CHANGES)) this.queue.add(element);
   }
 
   private queueMentionRow(node: Node): void {
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    const row = element?.closest(MENTION_GROUP) ?? element?.closest(MENTION_ROW) ?? null;
+    const element = dom.elementOf(node);
+    const row = element === null ? null : (dom.closest(element, MENTION_GROUP) ?? dom.closest(element, MENTION_ROW));
     if (row !== null) this.queue.add(row);
   }
 
@@ -7241,8 +7427,8 @@ export class Translator {
    * subtitle reads as bb's path.
    */
   private mentionHintName(element: Element, attribute: string, english: string): string | null {
-    if (attribute !== "title" || !element.matches(MENTION_ROW)) return null;
-    const label = element.querySelector(MENTION_ROW_LABEL);
+    if (attribute !== "title" || !dom.matches(element, MENTION_ROW)) return null;
+    const label = dom.querySelector(element, MENTION_ROW_LABEL);
     if (label === null || !label.matches(MENTION_NAME_LABEL_SELECTOR)) return null;
     if (pluginSubtitle(label)) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
@@ -7260,7 +7446,7 @@ export class Translator {
       // Under bb's heading, a group with one row of no such kind is a
       // plugin's provider named like it ("Folder"): its rows are all the
       // provider's (plugin-frontend `D2` groups by provider).
-      const rows = heading === null ? null : element.closest(MENTION_GROUP);
+      const rows = heading === null ? null : dom.closest(element, MENTION_GROUP);
       return rows === null || this.mentionKindGroup(rows, group) ? value : null;
     }
     return null;
@@ -7312,7 +7498,7 @@ export class Translator {
    * `mentionHintName`).
    */
   private mentionRowHint(element: Element, attribute: string, english: string): string | null | undefined {
-    if (attribute !== "title" || !element.matches(MENTION_ROW)) return undefined;
+    if (attribute !== "title" || !dom.matches(element, MENTION_ROW)) return undefined;
     const thread = this.mentionThreadHint(element, english);
     if (thread !== undefined) return thread;
     const command = this.mentionCommandHint(element, english);
@@ -7333,9 +7519,9 @@ export class Translator {
    * other row.
    */
   private mentionCommandHint(element: Element, english: string): string | null | undefined {
-    const label = element.querySelector(MENTION_ROW_LABEL);
+    const label = dom.querySelector(element, MENTION_ROW_LABEL);
     if (label === null || !label.matches(MENTION_LABEL_SELECTOR)) return undefined;
-    const details = element.querySelector(MENTION_COMMAND_DETAILS);
+    const details = dom.querySelector(element, MENTION_COMMAND_DETAILS);
     // A row with a description has it as its hint, also one that reads
     // as the command's name; without one the hint is the name.
     if (details !== null && details.querySelector(MENTION_COMMAND_DESCRIPTION) !== null) {
@@ -7364,7 +7550,7 @@ export class Translator {
   private mentionPluginHint(element: Element, english: string): string | null | undefined {
     if (!this.mentionProviderItem(element, english) || this.userLabel(element, element, english)) return undefined;
     if (this.mentionProvider(element) === null) return null;
-    const label = this.englishTextOf(element.querySelector(MENTION_ROW_LABEL)!, true, NAME_TEXT_LENGTH);
+    const label = this.englishTextOf(dom.querySelector(element, MENTION_ROW_LABEL)!, true, NAME_TEXT_LENGTH);
     return this.wholeNameTemplate(english, label).output;
   }
 
@@ -7493,7 +7679,7 @@ export class Translator {
    */
   private mentionTaskSubtitle(node: Text, english: string): string | null | undefined {
     const subtitle = node.parentElement;
-    if (subtitle?.localName !== "span" || !subtitle.matches(MENTION_PLUGIN_SUBTITLE_SELECTOR)) return undefined;
+    if (subtitle === null || dom.localName(subtitle) !== "span" || !subtitle.matches(MENTION_PLUGIN_SUBTITLE_SELECTOR)) return undefined;
     const row = subtitle.closest(MENTION_ROW);
     if (row === null || this.mentionProvider(row) !== TASKS_MENTION_PROVIDER) return undefined;
     if (this.userLabel(node, subtitle, english)) return undefined;
@@ -7526,10 +7712,10 @@ export class Translator {
    * whole (#191).
    */
   private mentionThreadHint(element: Element, english: string): string | null | undefined {
-    if (element.querySelector(MENTION_THREAD_TITLE) === null) return undefined;
+    if (dom.querySelector(element, MENTION_THREAD_TITLE) === null) return undefined;
     let rest = english;
-    const badge = element.querySelector(MENTION_THREAD_BADGE);
-    const project = element.querySelector(MENTION_THREAD_PROJECT);
+    const badge = dom.querySelector(element, MENTION_THREAD_BADGE);
+    const project = dom.querySelector(element, MENTION_THREAD_PROJECT);
     // The user's own entry for the whole hint means that label everywhere
     // (#191), a hint with a name too: read the usual way. A hint that is
     // the thread's title alone is never a label.
@@ -7643,7 +7829,7 @@ export class Translator {
 
   /** Whether `attribute` of `element` is a hint of a usage window's button in the sidebar's usage panel. */
   private inUsageWindow(element: Element, attribute: string): boolean {
-    return (attribute === "title" || attribute === "aria-label") && element.matches(USAGE_PANEL_WINDOW_SELECTOR);
+    return (attribute === "title" || attribute === "aria-label") && dom.matches(element, USAGE_PANEL_WINDOW_SELECTOR);
   }
 
   /**
@@ -7655,8 +7841,8 @@ export class Translator {
   private usageText(node: Text, english: string): string | null {
     const parent = node.parentElement;
     if (this.usagePanel === null || parent === null) return null;
-    if (parent.matches(USAGE_WINDOW_LEFT_SELECTOR)) return this.usagePanel.text("left", english, null);
-    if (!parent.matches(USAGE_WINDOW_NAME_SELECTOR)) return null;
+    if (dom.matches(parent, USAGE_WINDOW_LEFT_SELECTOR)) return this.usagePanel.text("left", english, null);
+    if (!dom.matches(parent, USAGE_WINDOW_NAME_SELECTOR)) return null;
     // A short name is bb's only where bb shortened the window's name its
     // button's hints hold: a provider's own "1d usage" is a name.
     const button = parent.closest(USAGE_PANEL_WINDOW_SELECTOR);
@@ -7680,7 +7866,7 @@ export class Translator {
     }
     this.listTimeTexts.add(node);
     const parent = node.parentElement;
-    return parent !== null && parent.matches(GITHUB_LIST_TIME_SELECTOR) ? short : null;
+    return parent !== null && dom.matches(parent, GITHUB_LIST_TIME_SELECTOR) ? short : null;
   }
 
   /**
@@ -7715,14 +7901,14 @@ export class Translator {
     attribute: string,
     english: string,
   ): { readonly output: string | null; readonly summary: string; readonly known: boolean } | null {
-    if (attribute !== "title" || !element.matches(TIMELINE_TITLE_SELECTOR)) return null;
+    if (attribute !== "title" || !dom.matches(element, TIMELINE_TITLE_SELECTOR)) return null;
     const split = splitSummaryStatus(english);
     if (split === null) return null;
     // bb's status is a decoration of its own, the row's last element after
     // its pieces, that reads the same: an agent's one-piece title "Build (1
     // error)" has none and is no summary.
-    const decoration = element.lastElementChild;
-    if (decoration === null || decoration === element.firstElementChild) return null;
+    const decoration = dom.lastElementChild(element);
+    if (decoration === null || decoration === dom.firstElementChild(element)) return null;
     const word = split.single ? this.rowStatusWord(decoration, split.status, split.duration) : null;
     if (split.single ? word === null : !decoration.matches(SUMMARY_STATUS_SELECTOR) || this.pieceEnglish(decoration) !== split.status) {
       return null;
@@ -7773,7 +7959,7 @@ export class Translator {
    * template like any label's).
    */
   private childThreadsHint(element: Element, attribute: string, english: string): string | null | undefined {
-    if (attribute !== "aria-label" || !element.matches(CHILD_THREADS_TOGGLE)) return undefined;
+    if (attribute !== "aria-label" || !dom.matches(element, CHILD_THREADS_TOGGLE)) return undefined;
     const found = CHILD_THREADS_WAITING.exec(english);
     if (found === null) return undefined;
     const resolution = resolveValue(NO_ENTRIES, `${found[1]!}${NAME_STAND_IN}`, this.templates, null);
@@ -7826,13 +8012,14 @@ export class Translator {
    * "Click to collapse" on the unfolded title is bb's).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
+    // Any element with a hint: it may be a form (`dom`).
     if (attribute === "aria-label") {
       return (
-        (element.matches(QUESTION_SHELL_SELECTOR) && !this.questionShellByBb(element)) ||
+        (dom.matches(element, QUESTION_SHELL_SELECTOR) && !this.questionShellByBb(element)) ||
         this.workflowTabHint(element, english) ||
-        element.matches(MACHINE_NAME_LABEL_SELECTOR) ||
-        element.matches(USAGE_PANEL_ACCOUNT_SELECTOR) ||
-        element.matches(USAGE_PROVIDER_TAB_SELECTOR) ||
+        dom.matches(element, MACHINE_NAME_LABEL_SELECTOR) ||
+        dom.matches(element, USAGE_PANEL_ACCOUNT_SELECTOR) ||
+        dom.matches(element, USAGE_PROVIDER_TAB_SELECTOR) ||
         this.machineCheckbox(element, english) ||
         this.usageItemHint(element, english)
       );
@@ -7840,16 +8027,16 @@ export class Translator {
     if (attribute !== "title") return false;
     // A provider's tab: its `title` is the provider's name, or bb's warning
     // around it, which the place `usage-tab` reads (`namePlace`, #273).
-    if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) return english === this.originalAttribute(element, "aria-label");
-    if (element.matches(AGENT_TITLE_SELECTOR)) return true;
-    if (element.matches(CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english) && this.childToolName(element, english) === null;
-    if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
+    if (dom.matches(element, USAGE_PROVIDER_TAB_SELECTOR)) return english === this.originalAttribute(element, "aria-label");
+    if (dom.matches(element, AGENT_TITLE_SELECTOR)) return true;
+    if (dom.matches(element, CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english) && this.childToolName(element, english) === null;
+    if (dom.matches(element, TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
     // The ongoing indicator's heading (#358): its `title` is the heading.
-    if (element.matches(ONGOING_TITLE_SELECTOR)) return this.headingRow(element, "ongoing");
-    if (element.matches(FILE_PATH_TITLE_SELECTOR)) return true;
+    if (dom.matches(element, ONGOING_TITLE_SELECTOR)) return this.headingRow(element, "ongoing");
+    if (dom.matches(element, FILE_PATH_TITLE_SELECTOR)) return true;
     if (this.commitOrCell(element)) return true;
-    if (element.matches(PATH_TITLE_SELECTOR) && showsPath(element)) return true;
-    return element.getAttribute("aria-expanded") !== "true" && this.providerTitle(element, english);
+    if (dom.matches(element, PATH_TITLE_SELECTOR) && showsPath(element)) return true;
+    return dom.attribute(element, "aria-expanded") !== "true" && this.providerTitle(element, english);
   }
 
   /**
@@ -7860,9 +8047,11 @@ export class Translator {
    * `th` around its text).
    */
   private commitOrCell(element: Element): boolean {
-    if (element.firstElementChild?.matches(CSV_CELL_SELECTOR) === true) return true;
-    const subject = element.lastElementChild;
-    return subject !== null && element.matches("span") && subject.matches(COMMIT_SELECTOR) && !this.namedByBb(subject);
+    // Any element with a hint, and its children: any may be a form (`dom`).
+    const cell = dom.firstElementChild(element);
+    if (cell !== null && dom.matches(cell, CSV_CELL_SELECTOR)) return true;
+    const subject = dom.lastElementChild(element);
+    return subject !== null && dom.matches(element, "span") && dom.matches(subject, COMMIT_SELECTOR) && !this.namedByBb(subject);
   }
 
   /**
@@ -7871,8 +8060,8 @@ export class Translator {
    * shows (`usageLocationShown`), kept as written.
    */
   private usageItemHint(element: Element, english: string): boolean {
-    if (!element.matches('[role="menuitemradio"],[role="menuitem"]')) return false;
-    const name = element.querySelector(USAGE_ITEM_NAME);
+    if (!dom.matches(element, '[role="menuitemradio"],[role="menuitem"]')) return false;
+    const name = dom.querySelector(element, USAGE_ITEM_NAME);
     return name !== null && this.usageLocationShown(name) && this.englishTextOf(name, true, NAME_TEXT_LENGTH) === english;
   }
 
@@ -7882,7 +8071,7 @@ export class Translator {
    * name beside it in its `label`, kept as written (`MACHINE_NAME_SELECTOR`).
    */
   private machineCheckbox(element: Element, english: string): boolean {
-    const name = element.matches(MACHINE_CHECKBOX_SELECTOR) ? element.parentElement?.querySelector(MACHINE_CHECKBOX_NAME) : null;
+    const name = dom.matches(element, MACHINE_CHECKBOX_SELECTOR) ? dom.parent(element)?.querySelector(MACHINE_CHECKBOX_NAME) : null;
     return name != null && this.englishTextOf(name, true, NAME_TEXT_LENGTH) === english;
   }
 
@@ -7892,17 +8081,19 @@ export class Translator {
    * its provider wrote it, after bb's lead (agent-words.ts).
    */
   private agentRow(row: Element): boolean {
-    if (row.firstElementChild?.matches(ROW_LINK) === true) return false;
+    // Its first child may be a form (`dom`).
+    const link = row.firstElementChild;
+    if (link !== null && dom.matches(link, ROW_LINK)) return false;
     if (row.matches(REASONING_TITLE_SELECTOR)) return this.headingRow(row, "row");
     // A lead built from a tool's name before a piece of the provider's, told
     // from bb's decorations by its markup (#358).
-    const first = row.firstElementChild;
-    const second = first?.nextElementSibling ?? null;
-    if (first !== null && second !== null && !second.matches(ROW_DECORATION) && isValueToolLead(this.pieceEnglish(first))) {
+    const first = dom.firstElementChild(row);
+    const second = first === null ? null : dom.nextElementSibling(first);
+    if (first !== null && second !== null && !dom.matches(second, ROW_DECORATION) && isValueToolLead(this.pieceEnglish(first))) {
       return true;
     }
     const pieces = rowPieces(row);
-    if (pieces.some((piece, index) => index > 0 && piece.matches(ROW_FILE_PIECE))) return true;
+    if (pieces.some((piece, index) => index > 0 && dom.matches(piece, ROW_FILE_PIECE))) return true;
     return rowHoldsAgentWords(pieces.map((piece) => this.pieceEnglish(piece)));
   }
 
@@ -7912,7 +8103,7 @@ export class Translator {
    * own words there (`isReasoningHeading`): its `title` is the heading.
    */
   private headingRow(row: Element, where: "row" | "ongoing"): boolean {
-    const piece = row.firstElementChild;
+    const piece = dom.firstElementChild(row);
     return piece !== null && isReasoningHeading(this.englishTextOf(piece, true, NAME_TEXT_LENGTH), where);
   }
 
@@ -7929,13 +8120,14 @@ export class Translator {
   private sentenceOf(node: Text): NameSentence | null {
     const parent = node.parentElement;
     if (parent === null || this.englishOf(node).trim().length === 0) return null;
-    if (parent.matches(MACHINE_NAME_TEXT_SELECTOR)) return { texts: [node], names: [true], at: 0 };
-    if (parent.matches(GITHUB_LOGIN_TEXT_SELECTOR) && this.firstOwnText(parent) === node) {
+    // Any text's parent: it may be a form (`dom`).
+    if (dom.matches(parent, MACHINE_NAME_TEXT_SELECTOR)) return { texts: [node], names: [true], at: 0 };
+    if (dom.matches(parent, GITHUB_LOGIN_TEXT_SELECTOR) && this.firstOwnText(parent) === node) {
       return { texts: [node], names: [true], at: 0 };
     }
     if (
       GITHUB_REPOSITORY.test(this.englishOf(node).trim()) &&
-      parent.matches(GITHUB_REPO_TEXT_SELECTOR) &&
+      dom.matches(parent, GITHUB_REPO_TEXT_SELECTOR) &&
       node.nextSibling === null &&
       node.previousSibling === null
     ) {
@@ -7944,7 +8136,7 @@ export class Translator {
     if (node.previousSibling === null && node.nextSibling === null) return null;
     const texts: Text[] = [];
     let read = 0;
-    for (let child = parent.firstChild; child !== null; child = child.nextSibling) {
+    for (let child = dom.firstChild(parent); child !== null; child = dom.nextSibling(child)) {
       read += 1;
       if (read > SENTENCE_NODES) return null;
       if (child.nodeType !== Node.TEXT_NODE || this.englishOf(child as Text).trim().length === 0) continue;
@@ -7959,8 +8151,8 @@ export class Translator {
 
   /** The first text of `element`'s own that is not whitespace only, or `null`. */
   private firstOwnText(element: Element): Text | null {
-    for (let child = element.firstChild; child !== null; child = child.nextSibling) {
-      if (child.nodeType === Node.TEXT_NODE && this.englishOf(child as Text).trim().length > 0) return child as Text;
+    for (let child = dom.firstChild(element); child !== null; child = dom.nextSibling(child)) {
+      if (dom.isText(child) && this.englishOf(child).trim().length > 0) return child;
     }
     return null;
   }
@@ -8087,7 +8279,7 @@ export class Translator {
       rows = new Set();
       this.rowsIn.set(row.container, rows);
     }
-    for (const other of rows) if (other !== row && !row.container.contains(other.lead)) rows.delete(other);
+    for (const other of rows) if (other !== row && !dom.contains(row.container, other.lead)) rows.delete(other);
     rows.add(row);
   }
 
@@ -8189,7 +8381,7 @@ export class Translator {
     for (
       let current: Element | null = element;
       current !== null && chain.length < PLUGIN_ITEM_DEPTH;
-      current = current === this.root ? null : current.parentElement
+      current = current === this.root ? null : dom.parent(current)
     ) {
       chain.push(current);
     }
@@ -8204,7 +8396,7 @@ export class Translator {
       // same and is not a second item.
       if (current !== self) {
         let described = false;
-        for (const child of current.childNodes) {
+        for (const child of dom.childNodes(current)) {
           if (child === inner) continue;
           const read = this.readItem(child, key, plugin, budget);
           if (read.found === "same-name") return false;
@@ -8222,20 +8414,20 @@ export class Translator {
 
   /** Whether `element` names `plugin` outright: a link, a row, its page's mark. */
   private namesPlugin(element: Element, plugin: PluginIdentity): boolean {
-    if (element.localName === "a") {
-      const href = element.getAttribute("href");
-      const id = href === null ? null : pluginIdOfHref(href, element.ownerDocument.baseURI);
+    if (dom.localName(element) === "a") {
+      const href = dom.attribute(element, "href");
+      const id = href === null ? null : pluginIdOfHref(href, dom.ownerDocument(element)!.baseURI);
       if (id !== null && plugin.ids.has(id)) return true;
     }
-    const testId = element.getAttribute("data-testid");
+    const testId = dom.attribute(element, "data-testid");
     if (testId?.startsWith(PLUGIN_ROW) === true && plugin.ids.has(testId.slice(PLUGIN_ROW.length))) return true;
-    const path = element.ownerDocument.defaultView?.location.pathname;
+    const path = dom.ownerDocument(element)!.defaultView?.location.pathname;
     // The header of a plugin's settings (Settings → Plugins → <plugin>):
     // the address names the plugin, the switch at the header's end says
     // its id (#246).
-    if (element.localName === "header" && path !== undefined && isPluginSettingsPath(path)) {
+    if (dom.localName(element) === "header" && path !== undefined && isPluginSettingsPath(path)) {
       const id = pluginIdOfPath(path);
-      if (id !== null && plugin.ids.has(id) && element.lastElementChild?.matches('button[role="switch"]') === true) return true;
+      if (id !== null && plugin.ids.has(id) && dom.lastElementChild(element)?.matches('button[role="switch"]') === true) return true;
     }
     if (!marksShown(element)) return false;
     const here = path === undefined ? null : pluginIdOfPath(path);
@@ -8266,40 +8458,40 @@ export class Translator {
    * another text of the same notice, row or banner, says nothing about it.
    */
   private inPluginSlot(key: string, element: Element, plugin: PluginIdentity): boolean {
-    const parent = element.parentElement;
+    const parent = dom.parent(element);
     if (parent === null || this.englishTextOf(element) !== key) return false;
 
-    if (element.matches(TOAST_DESCRIPTION)) {
+    if (dom.matches(element, TOAST_DESCRIPTION)) {
       let current: Element | null = parent;
       for (let level = 0; current !== null && level < TOAST_TITLE_DEPTH; level += 1) {
-        const titles = current.querySelectorAll(TOAST_TITLE);
+        const titles = dom.querySelectorAll(current, TOAST_TITLE);
         if (titles.length > 0) return titles.length === 1 && isPluginCaption(this.englishTextOf(titles[0]!));
-        current = current.parentElement;
+        current = dom.parent(current);
       }
       return false;
     }
 
-    const texts = parent.children;
-    if (parent.parentElement?.matches(NOTIFICATION_ROW) === true) {
+    const texts = dom.children(parent);
+    if (dom.parentMatches(parent, NOTIFICATION_ROW)) {
       return texts.length === 3 && texts[1] === element && isPluginCaption(this.englishTextOf(texts[0]!));
     }
 
-    if (texts.length === 3 && texts[0]!.matches(ENTRY_ICON) && parent.closest(DIALOG) !== null) {
+    if (texts.length === 3 && dom.matches(texts[0]!, ENTRY_ICON) && dom.closest(parent, DIALOG) !== null) {
       // The entry's source under the row: one bundled with bb is bb's own
       // plugin, whatever third-party entry shares its id.
-      const source = parent.nextElementSibling;
+      const source = dom.nextElementSibling(parent);
       if (source !== null && this.englishTextOf(source).startsWith(BUILTIN_SOURCE)) return false;
       const [, name, id] = texts;
       if (element === name) return plugin.ids.has(this.englishTextOf(id!));
       return element === id && plugin.ids.has(key) && this.englishTextOf(name!) === key;
     }
 
-    const item = parent.parentElement;
-    if (item?.localName !== "li" || texts[0] !== element || element.closest("button") !== null) return false;
+    const item = dom.parent(parent);
+    if (item?.localName !== "li" || texts[0] !== element || dom.closest(element, "button") !== null) return false;
     const label = `${VIEW_DETAILS_FOR}${key}`;
     const named = [...item.querySelectorAll("button")].some(
       (button) =>
-        !parent.contains(button) && normalizeKey(this.originalAttribute(button, "aria-label") ?? "") === label,
+        !dom.contains(parent, button) && normalizeKey(this.originalAttribute(button, "aria-label") ?? "") === label,
     );
     if (!named) return false;
     const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
@@ -8349,9 +8541,9 @@ export class Translator {
       if (plugin.descriptions.has(normalized)) found = "description";
       return false;
     };
-    if (node.nodeType === Node.TEXT_NODE) {
+    if (dom.isText(node)) {
       read(node as Text);
-    } else if (node.nodeType === Node.ELEMENT_NODE && !isPluginUi(node)) {
+    } else if (dom.isElement(node) && !isPluginUi(node)) {
       const walker = bbTextWalker(node);
       for (let current = walker.nextNode(); current !== null && left > 0; current = walker.nextNode()) {
         if (read(current as Text)) break;
@@ -8385,21 +8577,22 @@ export class Translator {
    */
   private probe(self: Node, element: Element | null): ContextProbe {
     return {
-      ancestorAriaLabels: () => this.ancestorAriaLabels(element === self ? element.parentElement : element),
+      // `element`, any text's parent or element with a hint, may be a form (`dom`).
+      ancestorAriaLabels: () => this.ancestorAriaLabels(element === self && element !== null ? dom.parent(element) : element),
       siblingTexts: () => this.siblingTexts(self, element),
       settingsSection: () => {
-        const title = element?.closest(SETTINGS_SECTION)?.getAttribute("data-settings-anchor");
+        const title = (element === null ? null : dom.closest(element, SETTINGS_SECTION))?.getAttribute("data-settings-anchor");
         return title === null || title === undefined ? null : normalizeKey(title);
       },
       timelineRowPart: () => (self !== element && element !== null && isRowLead(element) ? "lead" : null),
       siblingIcons: () => this.siblingIcons(self, element),
       inMarkup: (markup) => inMarkup(self, element, markup),
-      plugin: () => element?.closest("[data-bb-plugin]")?.getAttribute("data-bb-plugin") ?? null,
+      plugin: () => (element === null ? null : dom.closest(element, "[data-bb-plugin]"))?.getAttribute("data-bb-plugin") ?? null,
     };
   }
 
   private *ancestorAriaLabels(from: Element | null): Generator<string> {
-    for (let element = from; element !== null; element = element.parentElement) {
+    for (let element = from; element !== null; element = dom.parent(element)) {
       const label = this.originalAttribute(element, "aria-label");
       if (label !== null) yield normalizeKey(label);
     }
@@ -8412,7 +8605,8 @@ export class Translator {
    */
   private *siblingTexts(self: Node, element: Element | null): Generator<string> {
     if (element === null) return;
-    const levels: [Node, Element | null][] = [[element, element.parentElement]];
+    // Any text's parent, and its parent: either may be a form (`dom`).
+    const levels: [Node, Element | null][] = [[element, dom.parent(element)]];
     if (self !== element) levels.unshift([self, element]);
     for (const [node, container] of levels) {
       if (container === null) continue;
@@ -8432,8 +8626,9 @@ export class Translator {
    */
   private *siblingIcons(self: Node, element: Element | null): Generator<string> {
     if (element === null || self === element) return;
-    for (const sibling of element.children) {
-      const icon = sibling.getAttribute("data-icon");
+    // Any text's parent and its children: any may be a form (`dom`).
+    for (const sibling of dom.children(element)) {
+      const icon = dom.attribute(sibling, "data-icon");
       if (icon !== null && icon.length > 0) yield icon;
     }
   }
@@ -8445,7 +8640,7 @@ export class Translator {
   private childTexts(container: Element): readonly (readonly [ChildNode, string | null])[] {
     let texts = this.childTextCache.get(container);
     if (texts === undefined) {
-      texts = [...container.childNodes].map((child) => [child, this.originalTextOf(child)] as const);
+      texts = [...dom.childNodes(container)].map((child) => [child, this.originalTextOf(child)] as const);
       this.childTextCache.set(container, texts);
     }
     return texts;
@@ -8453,7 +8648,8 @@ export class Translator {
 
   /** An attribute as bb wrote it: our translation reads as its original. */
   private originalAttribute(element: Element, attribute: string): string | null {
-    const value = element.getAttribute(attribute);
+    // Asked of every ancestor (`ancestorAriaLabels`): one may be a form (`dom`).
+    const value = dom.attribute(element, attribute);
     if (value === null) return null;
     if (this.writtenAttributes.get(element)?.get(attribute) === value) {
       return this.originalAttributes.get(element)?.get(attribute) ?? value;
@@ -8466,13 +8662,14 @@ export class Translator {
    * read as their originals. `null` for text too long to be a label.
    */
   private originalTextOf(node: Node): string | null {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const text = node as Text;
+    // Any child of an element: it may be a form (`dom`).
+    if (dom.isText(node)) {
+      const text = node;
       const data =
         this.writtenText.get(text) === text.data ? (this.originalText.get(text) ?? text.data) : text.data;
       return data.length > SIBLING_TEXT_LIMIT ? null : normalizeKey(data);
     }
-    if (node.nodeType !== Node.ELEMENT_NODE || isPluginUi(node)) return null;
+    if (!dom.isElement(node) || isPluginUi(node)) return null;
     let joined = "";
     const walker = bbTextWalker(node);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
@@ -8511,11 +8708,12 @@ export class Translator {
   private notePlaceholders(element: Element): void {
     if (this.editorPlaceholders.length === 0) return;
     // In a kept place every editor is: a long message or diff is not searched.
-    const editor = element.closest(EDITOR_SELECTOR);
-    if (editor !== null ? editorKept(editor) : element.closest(PLACEHOLDER_KEPT_SELECTOR) !== null) return;
-    const own = element.matches(EDITOR_PLACEHOLDER_SELECTOR) ? [element] : [];
+    // `element` as the prototypes have it: it may be a form (`dom`).
+    const editor = dom.closest(element, EDITOR_SELECTOR);
+    if (editor !== null ? editorKept(editor) : dom.closest(element, PLACEHOLDER_KEPT_SELECTOR) !== null) return;
+    const own = dom.matches(element, EDITOR_PLACEHOLDER_SELECTOR) ? [element] : [];
     let added = false;
-    for (const candidate of [...own, ...element.querySelectorAll(EDITOR_PLACEHOLDER_SELECTOR)]) {
+    for (const candidate of [...own, ...dom.querySelectorAll(element, EDITOR_PLACEHOLDER_SELECTOR)]) {
       const value = candidate.getAttribute("data-placeholder");
       if (value === null || this.placeholderRules.has(value) || this.placeholderMisses.has(value)) continue;
       if (editorKept(candidate.closest(EDITOR_SELECTOR)!)) continue;
@@ -8544,7 +8742,7 @@ export class Translator {
     // holds; a piece the row wrote takes it apart, and so does one bb
     // moved out of the row's element (`leftRow`).
     const row = this.rowOf.get(node);
-    if (row !== undefined && !row.container.contains(node)) this.leftRow(node, row, node);
+    if (row !== undefined && !dom.contains(row.container, node)) this.leftRow(node, row, node);
     else if (!this.holdsRow(node)) this.breakRow(node);
     // Our string goes back; one bb wrote over since stays, and the old
     // pair is forgotten either way, so that a name typed later that reads
@@ -8622,8 +8820,9 @@ export class Translator {
 
   /** Writes a hint of ours, or removes it (`null`; `settleWrite`). */
   private writeAttribute(element: Element, attribute: string, value: string | null): void {
-    if (value === null) element.removeAttribute(attribute);
-    else element.setAttribute(attribute, value);
+    // As the prototype has it: it may be a form (`dom`).
+    if (value === null) dom.removeAttribute(element, attribute);
+    else dom.setAttribute(element, attribute, value);
     // After the write, and whatever a custom element's callback did with it (`pageEpoch`).
     this.pageEpoch += 1;
     this.settleWrite(element, "attributes", attribute);
@@ -8659,8 +8858,8 @@ export class Translator {
     if (originals === undefined) return;
     const written = this.writtenAttributes.get(element);
     for (const [attribute, original] of [...originals]) {
-      const ours = element.getAttribute(attribute) === written?.get(attribute);
-      if (ours && element.matches(EDITOR_INSIDE_SELECTOR)) continue;
+      const ours = dom.attribute(element, attribute) === written?.get(attribute);
+      if (ours && dom.matches(element, EDITOR_INSIDE_SELECTOR)) continue;
       this.forgetAttribute(element, attribute);
       if (ours) this.writeAttribute(element, attribute, original);
     }
@@ -8677,10 +8876,10 @@ export class Translator {
    */
   private restoreWithin(element: Element, moved: boolean): void {
     this.restoreAttributes(element);
-    const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    const walker = dom.ownerDocument(element)!.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
-      if (current.nodeType === Node.TEXT_NODE) {
-        const text = current as Text;
+      if (dom.isText(current)) {
+        const text = current;
         if (moved) this.letGo(text);
         if (!this.tracks(text)) continue;
         if (this.keepsEnglish(text.parentElement)) this.giveBack(text);
@@ -8752,7 +8951,8 @@ export class Translator {
    * where we translated it.
    */
   private namedInRow(place: Element, text: string): boolean {
-    const row = place.closest("[data-sidebar-rename-row]");
+    // Any text's parent: it may be a form (`dom`).
+    const row = dom.closest(place, "[data-sidebar-rename-row]");
     if (row === null) return false;
     for (const element of row.querySelectorAll("[aria-label]")) {
       const label = normalizeKey(this.originalAttribute(element, "aria-label") ?? "");
@@ -8809,7 +9009,7 @@ export class Translator {
     }
     if (this.touchedAttributes.size > TOUCHED_PRUNE_THRESHOLD) {
       for (const element of this.touchedAttributes) {
-        if (!element.isConnected) this.touchedAttributes.delete(element);
+        if (!dom.isConnected(element)) this.touchedAttributes.delete(element);
       }
     }
   }
@@ -8821,7 +9021,9 @@ export class Translator {
  * (placeholder-style.ts PLACEHOLDER_KEPT_SELECTOR).
  */
 function editorKept(editor: Element): boolean {
-  return editor.parentElement?.closest(PLACEHOLDER_KEPT_SELECTOR) != null;
+  // The editor's parent may be a form (`dom`).
+  const parent = dom.parent(editor);
+  return parent !== null && dom.closest(parent, PLACEHOLDER_KEPT_SELECTOR) !== null;
 }
 
 /**
@@ -8833,9 +9035,9 @@ function editorKept(editor: Element): boolean {
  * any other element, and for a row with no handle or several.
  */
 function sortRowHandle(element: Element): Element | null {
-  if (!element.matches(":is(button, input)[aria-label]") || element.matches(SORT_HANDLE)) return null;
-  for (let row = element.parentElement, depth = 0; row !== null && depth < 2; row = row.parentElement, depth++) {
-    const handles = [...row.children].filter((child) => child.matches(SORT_HANDLE));
+  if (!dom.matches(element, ":is(button, input)[aria-label]") || dom.matches(element, SORT_HANDLE)) return null;
+  for (let row = dom.parent(element), depth = 0; row !== null && depth < 2; row = dom.parent(row), depth++) {
+    const handles = [...dom.children(row)].filter((child) => dom.matches(child, SORT_HANDLE));
     if (handles.length > 1) return null;
     if (handles.length === 1) return handles[0]!;
   }
@@ -8852,15 +9054,15 @@ function sortRowHandle(element: Element): Element | null {
  * names "Unknown machine" is told apart by the caller.
  */
 function personNamedGroup(element: Element): { readonly name: string; readonly label: Element } | null {
-  const row = element.closest(SIDEBAR_ROW);
+  const row = dom.closest(element, SIDEBAR_ROW);
   if (row === null) return null;
   const own = (found: Element) => found.closest(SIDEBAR_ROW) === row;
   if ([...row.querySelectorAll(THREAD_LINK)].some(own)) return null;
-  const project = row.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id");
+  const project = dom.closest(row, PROJECT_GROUP)?.getAttribute("data-sidebar-project-id");
   if (
-    row.closest(SECTION_GROUP) === null &&
+    dom.closest(row, SECTION_GROUP) === null &&
     (project === undefined || project === PERSONAL_PROJECT) &&
-    row.closest(MACHINE_GROUP) === null
+    dom.closest(row, MACHINE_GROUP) === null
   ) {
     return null;
   }
@@ -8913,47 +9115,48 @@ class NamedPlaces {
    * open tooltip).
    */
   touched(node: Node, added = false): void {
-    const deep = added && node.nodeType === Node.ELEMENT_NODE;
-    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    const deep = added && dom.isElement(node);
+    const element = dom.elementOf(node);
     const seen = deep ? this.seenAdded : this.seen;
     if (element === null || seen.has(element)) return;
     seen.add(element);
     // The machine a terminal starts on: its `title` holds the name.
-    const picker = element.closest(PICKER_TITLE);
+    const picker = dom.closest(element, PICKER_TITLE);
     if (picker !== null && picker !== element) {
       this.own.add(picker);
       return;
     }
     // The composer's project button: its hint holds the name it shows
     // after bb's Folder icon (`projectHintName`).
-    const control = element.closest(PROJECT_CONTROL);
+    const control = dom.closest(element, PROJECT_CONTROL);
     if (control !== null && control !== element) {
       this.own.add(control);
       return;
     }
     // A row of the warm worktrees: its checkbox and the rows nested in it
     // hold its name too.
-    const pool = element.closest(LIST_ITEM);
-    if (pool !== null && pool.closest(WARM_WORKTREE_PROJECTS) !== null) {
+    const pool = dom.closest(element, LIST_ITEM);
+    if (pool !== null && dom.closest(pool, WARM_WORKTREE_PROJECTS) !== null) {
       this.hints.set(pool, "[aria-label]");
       return;
     }
-    const header = element.closest(PAGE_HEADER);
+    const header = dom.closest(element, PAGE_HEADER);
     if (header !== null) {
       this.hints.set(header, `${PAGE_HEADER_ACTIONS} [aria-label]`);
       return;
     }
-    const row = element.closest(PROJECT_ROW) ?? element.closest(MACHINE_ROW);
+    const row = dom.closest(element, PROJECT_ROW) ?? dom.closest(element, MACHINE_ROW);
     if (row !== null) {
       this.hints.set(row, "[aria-label]");
       // The handle before a project's row reads its name too.
-      const handle = row.previousElementSibling;
-      if (row.parentElement !== null && handle?.matches(SORT_HANDLE) === true) {
-        this.hints.set(row.parentElement, `:scope > ${SORT_HANDLE}[aria-label]`);
+      const handle = dom.previousElementSibling(row);
+      const list = dom.parent(row);
+      if (list !== null && handle !== null && dom.matches(handle, SORT_HANDLE)) {
+        this.hints.set(list, `:scope > ${SORT_HANDLE}[aria-label]`);
       }
       return;
     }
-    const sheet = element.closest(GROUP_SHEET);
+    const sheet = dom.closest(element, GROUP_SHEET);
     if (sheet !== null) {
       this.sheets.add(sheet);
       return;
@@ -8961,22 +9164,22 @@ class NamedPlaces {
     // A group's name, or a machine group's name or open menu button (bb
     // added it, or changed it: a touch sheet titled by it,
     // `openMachineSheetName`).
-    if (!this.groups && (element.closest(SHEET_NAMERS) !== null || (deep && element.querySelector(SHEET_NAMERS) !== null))) {
+    if (!this.groups && (dom.closest(element, SHEET_NAMERS) !== null || (deep && dom.querySelector(element, SHEET_NAMERS) !== null))) {
       this.groups = true;
     }
     if (deep) {
-      if (element.matches("[aria-describedby]")) this.linked(element, null);
-      for (const trigger of element.querySelectorAll("[aria-describedby]")) this.linked(trigger, null);
+      if (dom.matches(element, "[aria-describedby]")) this.linked(element, null);
+      for (const trigger of dom.querySelectorAll(element, "[aria-describedby]")) this.linked(trigger, null);
     }
     if (PROJECT_SETTINGS_PATH.test(this.path)) {
-      const item = element.closest(LIST_ITEM);
+      const item = dom.closest(element, LIST_ITEM);
       if (item !== null) this.hints.set(item, `${SETTINGS_CONTROL} [aria-label]`);
     }
     if (pluginIdOfPath(this.path) !== null) {
       const heading =
-        element.closest("h1") ??
-        element.closest("h1 + *")?.previousElementSibling ??
-        (deep ? element.querySelector("h1") : null);
+        dom.closest(element, "h1") ??
+        dom.closest(element, "h1 + *")?.previousElementSibling ??
+        (deep ? dom.querySelector(element, "h1") : null);
       const controls = heading == null ? null : pluginHeaderControls(heading);
       if (controls !== null) this.hints.set(controls, "[aria-label]");
       // A plugin's settings: the switch beside the heading names the plugin
@@ -8988,9 +9191,9 @@ class NamedPlaces {
     // heading is (`namesPlugin`): its heading is read again when bb adds
     // or removes it (#246).
     if (isPluginSettingsPath(this.path)) {
-      const header = element.closest("header");
+      const header = dom.closest(element, "header");
       const heading = header?.querySelector("h1");
-      if (heading != null && !heading.contains(element)) this.texts.add(heading);
+      if (heading != null && !dom.contains(heading, element)) this.texts.add(heading);
       if (header != null) this.read(header, ':scope > button[role="switch"][aria-label]');
     }
     // Something changed in a row whose hints read its name (an account's,
@@ -9004,11 +9207,12 @@ class NamedPlaces {
     if (item !== null) this.hints.set(item.container, item.read);
     // The placeholder card of a skill bb forks: its hint says the name its
     // words for screen readers hold, which bb may write after it (#245).
-    const status = element.closest('[role="status"]');
-    if (status !== null && status.closest(SKILLS) !== null) {
-      if (status.hasAttribute("aria-label")) this.own.add(status);
+    const status = dom.closest(element, '[role="status"]');
+    if (status !== null && dom.closest(status, SKILLS) !== null) {
+      if (dom.hasAttribute(status, "aria-label")) this.own.add(status);
       // Its words too: a name bb moved into the name's place is kept as written.
-      if (status.firstElementChild !== null) this.texts.add(status.firstElementChild);
+      const words = dom.firstElementChild(status);
+      if (words !== null) this.texts.add(words);
     }
     // A marketplace's row in Settings → Plugin marketplaces, the banner's
     // row of a plugin that is not running, a row of a list sorted by
@@ -9017,19 +9221,19 @@ class NamedPlaces {
     // A marketplace's row is read again whole: its title is kept as
     // written only once its id stands beside it (`isMarketplaceTitle`).
     if (MARKETPLACES_PATH.test(this.path)) {
-      const row = element.closest("li");
+      const row = dom.closest(element, "li");
       if (row !== null) this.rows.add(row);
     }
     const banner = notRunningRowOf(element);
     if (banner !== null) this.read(banner, ":scope > button[aria-label]");
     this.changed.add(element);
-    const section = element.closest(AUTHOR_SECTION);
+    const section = dom.closest(element, AUTHOR_SECTION);
     if (section?.firstElementChild?.contains(element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
-    const heading = element.closest("h1") ?? (deep ? element.querySelector("h1") : null);
+    const heading = dom.closest(element, "h1") ?? (deep ? dom.querySelector(element, "h1") : null);
     const controls = heading === null ? null : resourceHeaderControls(heading);
     if (controls !== null) this.hints.set(controls, "[aria-label]");
     // A skill's page: its badge beside the heading names the skill too (#245).
-    const badge = heading?.closest(SKILLS) == null ? null : heading.nextElementSibling;
+    const badge = heading?.closest(SKILLS) == null ? null : dom.nextElementSibling(heading);
     if (badge != null) this.read(badge, "[aria-label]");
   }
 
@@ -9046,7 +9250,7 @@ class NamedPlaces {
    * `parent`, the heading being gone).
    */
   removed(node: Node, parent: Node): void {
-    if (node.nodeType !== Node.ELEMENT_NODE || parent.nodeType !== Node.ELEMENT_NODE) return;
+    if (!dom.isElement(node) || !dom.isElement(parent)) return;
     const element = node as Element;
     const from = parent as Element;
     // The whole group, its header, or the name out of its header (not a
@@ -9054,8 +9258,8 @@ class NamedPlaces {
     if (
       !this.groups &&
       (hasOrIs(element, PROJECT_GROUP_NAME) ||
-        (from.closest(PROJECT_GROUP) !== null && hasOrIs(element, GROUP_HEADER_PARTS)) ||
-        (from.closest(GROUP_LABEL) !== null && hasOrIs(element, "span[title]")))
+        (dom.closest(from, PROJECT_GROUP) !== null && hasOrIs(element, GROUP_HEADER_PARTS)) ||
+        (dom.closest(from, GROUP_LABEL) !== null && hasOrIs(element, "span[title]")))
     ) {
       this.groups = true;
     }
@@ -9063,19 +9267,22 @@ class NamedPlaces {
       const controls = pluginHeaderControlsBeside(from);
       if (controls !== null) this.hints.set(controls, "[aria-label]");
       // A plugin's settings: its switch said the name the heading showed (#246).
-      const header = isPluginSettingsPath(this.path) ? from.closest("header") : null;
+      const header = isPluginSettingsPath(this.path) ? dom.closest(from, "header") : null;
       if (header !== null) this.read(header, ':scope > button[role="switch"][aria-label]');
     }
     // A skill's page lost its heading: the badge beside it said its name (#245).
-    if (from.closest(SKILLS) !== null && hasOrIs(element, "h1")) this.read(from, "span[aria-label]");
+    if (dom.closest(from, SKILLS) !== null && hasOrIs(element, "h1")) this.read(from, "span[aria-label]");
   }
 
   /** `trigger`'s `aria-describedby` changed (it was `before`), or bb added it. */
   linked(trigger: Node, before: string | null): void {
-    if (trigger.nodeType !== Node.ELEMENT_NODE) return;
-    const now = (trigger as Element).getAttribute("aria-describedby") ?? "";
+    // An element bb changed or added: it may be a form (`dom`).
+    if (!dom.isElement(trigger)) return;
+    const now = dom.attribute(trigger, "aria-describedby") ?? "";
     for (const id of `${now} ${before ?? ""}`.split(/\s+/)) {
-      const content = id.length === 0 ? null : this.document.getElementById(id)?.closest(TOOLTIP_CONTENT);
+      // The element named may be a form (`dom`).
+      const named = id.length === 0 ? null : this.document.getElementById(id);
+      const content = named === null ? null : dom.closest(named, TOOLTIP_CONTENT);
       if (content != null) this.tooltips.add(content);
     }
   }
@@ -9099,14 +9306,15 @@ const SHEET_NAMERS = `${PROJECT_GROUP_NAME},${MACHINE_SHEET_NAMERS}`;
  * elsewhere.
  */
 function namedItemOf(element: Element): { readonly container: Element; readonly read: string } | null {
+  // Anything bb changed: it may be a form (`dom`).
   const row =
-    element.closest(RESOURCE_ROW) ??
-    element.closest(`${MCP_GATEWAY} li`) ??
+    dom.closest(element, RESOURCE_ROW) ??
+    dom.closest(element, `${MCP_GATEWAY} li`) ??
     accountRowOf(element) ??
     skillCardOf(element) ??
     machineTokenRowOf(element);
   if (row !== null) return { container: row, read: "[aria-label]" };
-  const card = element.closest(CATALOG_RESULTS) === null && element.closest(ONBOARDING) === null ? null : catalogCardOf(element);
+  const card = dom.closest(element, CATALOG_RESULTS) === null && dom.closest(element, ONBOARDING) === null ? null : catalogCardOf(element);
   return card === null ? null : { container: card, read: `[aria-label],${CATALOG_CARD_NAME}` };
 }
 
@@ -9119,9 +9327,9 @@ const MACHINE_TOKEN_TITLE = ":scope > div:first-child > div:first-child > span:f
  * Rotate button names the machine (#320); `null` elsewhere.
  */
 function machineTokenRowOf(element: Element): Element | null {
-  const row = element.closest(LIST_ITEM);
-  const title = row?.querySelector(MACHINE_TOKEN_TITLE);
-  return row == null || title == null || !title.matches(MACHINE_TOKEN_NAME_SELECTOR) ? null : row;
+  const row = dom.closest(element, LIST_ITEM);
+  const title = row === null ? null : dom.querySelector(row, MACHINE_TOKEN_TITLE);
+  return row === null || title === null || !title.matches(MACHINE_TOKEN_NAME_SELECTOR) ? null : row;
 }
 
 /** A sidebar group's header and the parts of it that hold its name (`PROJECT_GROUP_NAME`). */
@@ -9130,7 +9338,7 @@ const GROUP_HEADER_PARTS = `[data-sidebar-sticky-group], ${GROUP_LABEL}`;
 
 /** Whether `element` matches `selector` or holds an element that does. */
 function hasOrIs(element: Element, selector: string): boolean {
-  return element.matches(selector) || element.querySelector(selector) !== null;
+  return dom.matches(element, selector) || dom.querySelector(element, selector) !== null;
 }
 
 /**
@@ -9141,9 +9349,9 @@ function hasOrIs(element: Element, selector: string): boolean {
  */
 function pluginHeaderControlsBeside(element: Element): Element | null {
   let header: Element | null = element;
-  for (let depth = 0; header !== null && depth < 5; depth += 1, header = header.parentElement) {
-    const last = header.lastElementChild;
-    if (last === null || last.contains(element) || last.querySelector("button[aria-label]") === null) continue;
+  for (let depth = 0; header !== null && depth < 5; depth += 1, header = dom.parent(header)) {
+    const last = dom.lastElementChild(header);
+    if (last === null || dom.contains(last, element) || dom.querySelector(last, "button[aria-label]") === null) continue;
     return last;
   }
   return null;
@@ -9213,9 +9421,9 @@ function splitPluginDisplayName(display: string): { readonly name: string; reado
  */
 function lifecycleWrapper(element: Element): boolean {
   return (
-    element.matches("span[tabindex]") &&
+    dom.matches(element, "span[tabindex]") &&
     element.childElementCount === 1 &&
-    element.firstElementChild!.matches('button[role="switch"]')
+    dom.firstElementChild(element)!.matches('button[role="switch"]')
   );
 }
 
@@ -9227,11 +9435,12 @@ function lifecycleWrapper(element: Element): boolean {
  * (bb 0.52 automations, `LifecycleSwitch`). `null` for anything else.
  */
 function automationRowAction(element: Element): Element | null {
-  const parent = element.parentElement;
+  // The parent and theirs: either may be a form (`dom`).
+  const parent = dom.parent(element);
   if (parent === null) return null;
-  if (parent.matches("[data-row-action]")) return parent;
-  const slot = parent.parentElement;
-  return parent.matches("span[tabindex]") && element.matches('[role="switch"]') && slot?.matches("[data-row-action]") === true
+  if (dom.matches(parent, "[data-row-action]")) return parent;
+  const slot = dom.parent(parent);
+  return dom.matches(parent, "span[tabindex]") && dom.matches(element, '[role="switch"]') && slot !== null && dom.matches(slot, "[data-row-action]")
     ? slot
     : null;
 }
@@ -9242,9 +9451,9 @@ function automationRowAction(element: Element): Element | null {
  * row's button and menus its second (`accountRowName`). `null` elsewhere.
  */
 function accountRowOf(element: Element): Element | null {
-  if (element.closest(ACCOUNT_POOL) === null) return null;
-  for (let row: Element | null = element; row !== null; row = row.parentElement) {
-    if (row.childElementCount === 2 && row.firstElementChild!.matches(SORT_HANDLE)) return row;
+  if (dom.closest(element, ACCOUNT_POOL) === null) return null;
+  for (let row: Element | null = element; row !== null; row = dom.parent(row)) {
+    if (dom.children(row).length === 2 && dom.matches(dom.firstElementChild(row)!, SORT_HANDLE)) return row;
   }
   return null;
 }
@@ -9256,11 +9465,11 @@ function accountRowOf(element: Element): Element | null {
  */
 function resourceHeaderControls(heading: Element): Element | null {
   if (heading.closest(`${AUTOMATIONS},${SKILLS}`) === null) return null;
-  let header = heading.parentElement;
-  for (let depth = 0; header !== null && depth < 5; depth += 1, header = header.parentElement) {
-    const first = header.firstElementChild;
-    const last = header.lastElementChild;
-    if (first !== last && first?.contains(heading) === true && last?.querySelector('button[aria-haspopup="menu"]') != null) return last;
+  let header = dom.parent(heading);
+  for (let depth = 0; header !== null && depth < 5; depth += 1, header = dom.parent(header)) {
+    const first = dom.firstElementChild(header);
+    const last = dom.lastElementChild(header);
+    if (first !== last && first !== null && dom.contains(first, heading) && last !== null && dom.querySelector(last, 'button[aria-haspopup="menu"]') !== null) return last;
   }
   return null;
 }
@@ -9285,8 +9494,10 @@ function skillTextName(english: string, forms: readonly (readonly [string, strin
  * `data-testid="plugin-row-<id>"`; `null` for any other card.
  */
 function installedPluginId(card: Element): string | null {
-  const id = card.parentElement?.getAttribute("data-testid");
-  if (id == null || !id.startsWith(PLUGIN_ROW) || card.parentElement!.firstElementChild !== card) return null;
+  // Its parent as the prototypes have it: it may be a form (`dom`).
+  const parent = dom.parent(card);
+  const id = parent === null ? null : dom.attribute(parent, "data-testid");
+  if (id === null || !id.startsWith(PLUGIN_ROW) || dom.firstElementChild(parent!) !== card) return null;
   const plugin = id.slice(PLUGIN_ROW.length);
   return plugin.length === 0 ? null : plugin;
 }
@@ -9297,10 +9508,11 @@ function installedPluginId(card: Element): string | null {
  * card's button over it and a name; `null` outside a card.
  */
 function catalogCardOf(element: Element): Element | null {
-  let card = element.parentElement;
-  for (let depth = 0; card !== null && depth < 6; depth += 1, card = card.parentElement) {
+  let card = dom.parent(element);
+  for (let depth = 0; card !== null && depth < 6; depth += 1, card = dom.parent(card)) {
     // The card's button is its first child: one look per ancestor.
-    if (card.firstElementChild?.matches(CATALOG_CARD_OPEN_SELF) === true && card.querySelector(CATALOG_CARD_NAME) !== null) {
+    const button = dom.firstElementChild(card);
+    if (button !== null && dom.matches(button, CATALOG_CARD_OPEN_SELF) && dom.querySelector(card, CATALOG_CARD_NAME) !== null) {
       return card;
     }
   }
@@ -9317,13 +9529,14 @@ function catalogCardOf(element: Element): Element | null {
  */
 function isMarketplaceTitle(node: Node): boolean {
   if (node.nodeType !== Node.TEXT_NODE) return false;
+  // Any text's parent and the two above it: any may be a form (`dom`).
   const title = node.parentElement;
-  const details = title?.parentElement;
-  const row = details?.parentElement;
-  if (title == null || details == null || row == null || title.firstChild !== node || details.firstElementChild !== title) return false;
-  if (row.localName !== "li" || row.childElementCount !== 2 || row.firstElementChild !== details) return false;
+  const details = title === null ? null : dom.parent(title);
+  const row = details === null ? null : dom.parent(details);
+  if (title === null || details === null || row === null || dom.firstChild(title) !== node || dom.firstElementChild(details) !== title) return false;
+  if (dom.localName(row) !== "li" || dom.children(row).length !== 2 || dom.firstElementChild(row) !== details) return false;
   const next = node.nextSibling;
-  if (next === null || next.nodeType !== Node.ELEMENT_NODE || !(next as Element).matches(MARKETPLACE_ID)) return false;
+  if (next === null || !dom.isElement(next) || !dom.matches(next, MARKETPLACE_ID)) return false;
   return MARKETPLACES_PATH.test(node.ownerDocument?.defaultView?.location.pathname ?? "");
 }
 
@@ -9334,8 +9547,9 @@ function isMarketplaceTitle(node: Node): boolean {
  * `null` elsewhere.
  */
 function notRunningRowOf(element: Element): Element | null {
-  const item = element.closest("section > ul > li");
-  if (item === null || item.childElementCount !== 2 || !item.lastElementChild!.matches("button")) return null;
+  // Anything bb changed: it may be a form (`dom`).
+  const item = dom.closest(element, "section > ul > li");
+  if (item === null || dom.children(item).length !== 2 || !dom.matches(dom.lastElementChild(item)!, "button")) return null;
   return item.closest(CATALOG_RESULTS) === null ? null : item;
 }
 
@@ -9348,9 +9562,10 @@ function notRunningRowOf(element: Element): Element | null {
  */
 function skillCardOf(element: Element): Element | null {
   let card: Element | null = element;
-  for (let depth = 0; card !== null && depth < 4; depth += 1, card = card.parentElement) {
-    if (card.firstElementChild?.matches(CATALOG_CARD_OPEN_SELF) !== true) continue;
-    if (card.querySelector(`:scope > ${ROW_ACTION}`) === null || card.closest(SKILLS) === null) return null;
+  for (let depth = 0; card !== null && depth < 4; depth += 1, card = dom.parent(card)) {
+    const button = dom.firstElementChild(card);
+    if (button === null || !dom.matches(button, CATALOG_CARD_OPEN_SELF)) continue;
+    if (dom.querySelector(card, `:scope > ${ROW_ACTION}`) === null || dom.closest(card, SKILLS) === null) return null;
     return card;
   }
   return null;
@@ -9365,11 +9580,11 @@ function skillCardOf(element: Element): Element | null {
 function pluginHeaderControls(heading: Element): Element | null {
   const path = heading.ownerDocument.defaultView?.location.pathname;
   if (path === undefined || pluginIdOfPath(path) === null || !heading.matches("h1")) return null;
-  let header = heading.parentElement;
-  for (let depth = 0; header !== null && depth < 4; depth += 1, header = header.parentElement) {
-    const first = header.firstElementChild;
-    const last = header.lastElementChild;
-    if (first === null || last === null || first === last || !first.contains(heading)) continue;
+  let header = dom.parent(heading);
+  for (let depth = 0; header !== null && depth < 4; depth += 1, header = dom.parent(header)) {
+    const first = dom.firstElementChild(header);
+    const last = dom.lastElementChild(header);
+    if (first === null || last === null || first === last || !dom.contains(first, heading)) continue;
     if (last.contains(heading) || last.querySelector("button[aria-label]") === null) continue;
     return header.querySelectorAll("h1").length === 1 ? last : null;
   }
@@ -9388,21 +9603,22 @@ function pluginHeaderControls(heading: Element): Element | null {
  * would take a value from outside `smaller` stays refused.
  */
 function trailingSiblingRow(found: RowPieces, match: RowMatch, smaller: Element): boolean {
-  if (match.entry.trailingSibling !== true || smaller.parentElement !== found.container) return false;
+  if (match.entry.trailingSibling !== true || dom.parent(smaller) !== found.container) return false;
   const count = match.texts.length;
   const members = found.nodes.slice(match.start, match.start + count);
   if (count < 2 || members.length !== count || match.texts[count - 1] !== null) return false;
   if (found.pieces[match.start + count - 1]?.locked !== true) return false;
-  if (!members.slice(0, -1).every((member) => smaller.contains(member))) return false;
-  let next: ChildNode | null = smaller.nextSibling;
-  while (next !== null && next.nodeType !== Node.ELEMENT_NODE) {
-    if (next.nodeType === Node.TEXT_NODE && (next as Text).data.trim().length > 0) return false;
-    next = next.nextSibling;
+  if (!members.slice(0, -1).every((member) => dom.contains(smaller, member))) return false;
+  let next: ChildNode | null = dom.nextSibling(smaller);
+  while (next !== null && !dom.isElement(next)) {
+    if (dom.isText(next) && next.data.trim().length > 0) return false;
+    next = dom.nextSibling(next);
   }
   if (next === null) return false;
   const last = members[count - 1]!;
-  if (!(next as Element).matches(MENTION)) return false;
-  return next.contains(last) && found.nodes.every((node) => node === last || !next.contains(node));
+  // The next element may be a form (`dom`).
+  if (!dom.matches(next as Element, MENTION)) return false;
+  return dom.contains(next, last) && found.nodes.every((node) => node === last || !dom.contains(next, node));
 }
 
 /**
@@ -9420,8 +9636,8 @@ function keepsToControls(found: RowPieces, match: RowMatch): boolean {
   const last = found.nodes[match.start + count - 1]!;
   for (let index = 0; index < count; index += 1) {
     if (match.texts[index] === null) continue;
-    for (let element = found.nodes[match.start + index]!.parentElement; element !== null && element !== found.container; element = element.parentElement) {
-      if (!element.matches(ROW_CONTROL)) continue;
+    for (let element = dom.parent(found.nodes[match.start + index]!); element !== null && element !== found.container; element = dom.parent(element)) {
+      if (!dom.matches(element, ROW_CONTROL)) continue;
       // A control's nodes lie together in document order: holding the
       // first piece and the last, it holds every piece between them.
       if (!element.contains(first) || !element.contains(last)) return false;
@@ -9440,9 +9656,9 @@ function keepsToControls(found: RowPieces, match: RowMatch): boolean {
  * batch (a link that gets its address and the role "link" at once).
  */
 function controlChanged(element: Element, name: "href" | "role", old: string | null): boolean {
-  if (element.localName === "button") return false;
-  if (name === "href") return element.localName === "a" && (old !== null) !== element.hasAttribute("href");
-  const role = element.getAttribute("role");
+  if (dom.localName(element) === "button") return false;
+  if (name === "href") return dom.localName(element) === "a" && (old !== null) !== dom.hasAttribute(element, "href");
+  const role = dom.attribute(element, "role");
   return (old !== null && CONTROL_ROLES.has(old)) !== (role !== null && CONTROL_ROLES.has(role));
 }
 
@@ -9457,9 +9673,9 @@ function controlChanged(element: Element, name: "href" | "role", old: string | n
  * buttons ("Thread actions", "Archive") are bb's own whatever the title.
  */
 function threadToggleTitle(element: Element): string | null {
-  if (!element.matches(THREAD_TOGGLE)) return null;
+  if (!dom.matches(element, THREAD_TOGGLE)) return null;
   // The selector holds the row's link right before the toggle's span.
-  const title = threadTitle(element.parentElement!.previousElementSibling!);
+  const title = threadTitle(dom.parent(element)!.previousElementSibling!);
   return title === null || title.trim().length === 0 ? null : title;
 }
 
@@ -9493,8 +9709,9 @@ function threadTitle(link: Element): string | null {
  */
 function machineRowName(element: Element, attribute: string): { readonly name: string; readonly label: Element } | null {
   const row =
-    element.closest(MACHINE_ROW) ?? (attribute === "aria-label" ? element.closest(CONCURRENCY_HOST_ROW_SELECTOR) : null);
-  const label = row?.querySelector(MACHINE_NAME_SELECTOR);
+    dom.closest(element, MACHINE_ROW) ?? (attribute === "aria-label" ? dom.closest(element, CONCURRENCY_HOST_ROW_SELECTOR) : null);
+  // The row may be a form (`dom`).
+  const label = row === null ? null : dom.querySelector(row, MACHINE_NAME_SELECTOR);
   const name = label?.textContent ?? "";
   return label == null || name.trim().length === 0 ? null : { name, label };
 }
@@ -9594,7 +9811,7 @@ function holdsWord(text: string, word: string): boolean {
 
 /** Whether `hint` repeats the text of a name shown inside `element`. */
 function repeatsName(element: Element, hint: string): boolean {
-  for (const name of element.querySelectorAll(UNCOLLECTED_SELECTOR)) {
+  for (const name of dom.querySelectorAll(element, UNCOLLECTED_SELECTOR)) {
     const text = normalizeKey(name.textContent ?? "");
     if (text.length > 0 && hint.includes(text)) return true;
   }
