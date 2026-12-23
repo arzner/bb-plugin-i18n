@@ -259,8 +259,9 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
     // The hint, the summary whole, reads as the closed step's summary.
     expect(byId("group-title").getAttribute("title"), summary).toBe(label(summary) ?? summary);
     expect(label(summary), summary).not.toBeNull();
-    const known = EXPECTED[locale]?.headers.find(([english]) => english === summary);
-    if (known !== undefined) expect([shownVerb, shownRest], summary).toEqual([known[1], known[2]]);
+    for (const [, verb, expectedRest] of EXPECTED[locale]?.headers.filter(([english]) => english === summary) ?? []) {
+      expect([shownVerb, shownRest], summary).toEqual([verb, expectedRest]);
+    }
   });
 
   it("has every header the language's expectations name among the summaries", () => {

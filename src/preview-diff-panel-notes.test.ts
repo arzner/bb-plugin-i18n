@@ -318,7 +318,7 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       expect(byId("h0-text").textContent).toBe(shown.column("1"));
       expect(byId("h99-text").textContent).toBe(shown.column("100"));
       // bb's 100 header cells in one row, as wide as bb makes it: up to
-      // 2.1 s on a busy host, as each element costs jsdom's selector engine
+      // 2.8 s on a busy host, as each element costs jsdom's selector engine
       // milliseconds (#372).
     }, 15_000);
 
