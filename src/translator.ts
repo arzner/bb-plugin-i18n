@@ -411,6 +411,9 @@ const THREAD_SPLIT_MAP = '[data-sidebar-thread-trailing-indicator] svg[role="img
  * hints only (#375, part 3).
  */
 const PHONE_RECENT_THREAD = "section[data-root-compose-mobile-recents] a[aria-label]";
+/** A project variable's row in Settings → Projects (ProjectsSettingsSection `Ce`, `we`) and its value field. */
+const VARIABLE_ROW = "div.\\@container\\/variable";
+const VARIABLE_VALUE = "div.relative > input[aria-label]";
 /**
  * bb's own statuses of a thread row's indicator (bb 0.52 plugin-frontend
  * `Td`, `kd`); a plugin may set a row status of its own instead
@@ -2298,6 +2301,7 @@ export class Translator {
         this.queueMachineCheckbox(record.target);
         this.queueUsagePanel(record.target);
         if (places !== null) this.queueProviderNotice(record.target);
+        if (places !== null) this.queueRecentThread(record.target);
         if (places !== null) this.queueToldTitle(record.target);
         if (places !== null) this.queueToldLabels(record.target, places);
         if (places !== null) this.queueToolCard(record.target);
@@ -2378,6 +2382,9 @@ export class Translator {
         // A sortable row's handle names another label now: the row's
         // controls read their label through it (#243).
         if (places !== null && record.attributeName === "aria-label") this.queueSortRowControls(record.target as Element, true);
+        // A variable's row named again (its Show and Remove buttons): its
+        // value field reads the name field, bb's fallback or a name (#375).
+        if (places !== null && record.attributeName === "aria-label") this.queueVariableValue(record.target as Element);
         // A provider's notice named again: its title and button read the
         // section's notice (#294).
         if (places !== null && record.attributeName === "aria-label" && dom.localName(record.target as Element) === "section") {
@@ -2387,6 +2394,8 @@ export class Translator {
         // changed: a touch sheet it titles is read again.
         if (places !== null && !places.groups && dom.matches(record.target as Element, MACHINE_SHEET_NAMERS)) places.groups = true;
       } else {
+        // A phone's recent thread whose title bb changed in place (#375, part 3).
+        if (places !== null) this.queueRecentThread(record.target);
         for (const added of record.addedNodes) {
           this.queue.add(added);
           if (this.rows !== null) this.added.add(added);
@@ -2646,6 +2655,31 @@ export class Translator {
         }
       }
     }
+  }
+
+  /**
+   * bb changed something inside a phone's recent thread's link (`node`, a
+   * text, an element, the parent of a removed node): the link reads its
+   * hint by the title in it (`nameHint`), so it is read again (#375, part 3).
+   */
+  private queueRecentThread(node: Node): void {
+    const changed = dom.elementOf(node);
+    const link = changed === null ? null : dom.closest(changed, PHONE_RECENT_THREAD);
+    if (link !== null) this.queue.add(link);
+  }
+
+  /**
+   * A hint in a project variable's row changed (`element`): bb names the
+   * row's buttons by what its name field holds ("Show <name>", "Remove
+   * <name>", bb's "value" and "variable" while it is empty), and its value
+   * field reads that field (`project-variable`), which React fills without
+   * a change bb's markup shows otherwise, so the field is read again (#375,
+   * part 3).
+   */
+  private queueVariableValue(element: Element): void {
+    const row = dom.closest(element, VARIABLE_ROW);
+    if (row === null) return;
+    for (const field of dom.querySelectorAll(row, VARIABLE_VALUE)) if (field !== element) this.queue.add(field);
   }
 
   /**
@@ -3819,7 +3853,7 @@ export class Translator {
     // hint does.
     if (
       this.nameHints.labelRows(english, "tooltip").length > 0 &&
-      trigger.closest(ATTRIBUTE_PROTECTED_SELECTOR) === null &&
+      dom.closest(trigger, ATTRIBUTE_PROTECTED_SELECTOR) === null &&
       !this.keptAsWritten(trigger) &&
       !developerPlugin(trigger)
     ) {

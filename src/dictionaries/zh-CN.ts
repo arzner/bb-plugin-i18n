@@ -7674,12 +7674,12 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Sent as the {name} header.", text: "作为 {name} 请求头发送。", place: "mcp" },
   { en: "Sent as the {name} headers.", text: "作为 {name} 请求头发送。", place: "mcp" },
   { en: "Keys for {name}", text: "{name} 的密钥", place: "mcp" },
-  { en: "Sign in to another {name} account", text: "登录另一个 {name} 账户", place: "harness" },
+  { en: "Sign in to another {name} account", text: "登录另一个 {name} 账号", place: "harness" },
   { en: "Sign in to {name} again", text: "重新登录 {name}", place: "harness" },
   { en: "Add an API key for {name}", text: "为 {name} 添加 API 密钥", place: "harness" },
   { en: "Use an API key for {name}", text: "为 {name} 使用 API 密钥", place: "harness" },
-  { en: "Actions for {name}", text: "账户“{name}”的操作", place: "harness" },
-  { en: "New {name} account", text: "新的 {name} 账户", place: "harness" },
+  { en: "Actions for {name}", text: "账号“{name}”的操作", place: "harness" },
+  { en: "New {name} account", text: "新的 {name} 账号", place: "harness" },
   { en: "{name} API key", text: "{name} API 密钥", place: "harness" },
   { en: "Name of {name}", text: "“{name}”的名称", place: "harness" },
   { en: "Use {name}", text: "使用 {name}", place: "branch-picker" },
@@ -7688,7 +7688,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Select {name}", text: "选择“{name}”", place: "storage" },
   { en: "Actions for {name}", text: "“{name}”的操作", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}，{name2} 个共享的端口", place: "shared-ports" },
-  { en: "{name} files", text: "{name} 文件", place: "renderer-choice" },
+  { en: ".{name} files", text: ".{name} 文件", place: "renderer-choice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

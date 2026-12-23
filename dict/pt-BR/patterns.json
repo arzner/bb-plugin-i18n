@@ -1159,7 +1159,7 @@
   { "en": "{name} screenshots", "pt-BR": "{name}: capturas de tela", "place": "plugin-page" },
   { "en": "Update {name} to {name2}", "pt-BR": "Atualizar {name} para {name2}", "place": "plugin-page" },
   { "en": "{name} failed", "pt-BR": "Falha na atualização: {name}", "place": "updates-failed" },
-  { "en": "Next {name}", "pt-BR": "Próxima execução: {name}", "place": "automation-next" },
+  { "en": "Next {name}", "pt-BR": "Próxima: {name}", "place": "automation-next" },
   { "en": "{name} ({name2}) stopped working.", "pt-BR": "{name} ({name2}) parou de funcionar.", "place": "plugin-crash" },
   { "en": "Update to {name} failed", "pt-BR": "Falha ao atualizar para {name}", "place": "bb-update" },
   { "en": "Configure {name}", "pt-BR": "Configure {name}", "place": "compose-blocked" },
@@ -1198,6 +1198,6 @@
   { "en": "Runs {name}", "pt-BR": "Executa {name}", "place": "acp-registry" },
   { "en": "Select {name}", "pt-BR": "Selecionar “{name}”", "place": "storage" },
   { "en": "Actions for {name}", "pt-BR": "Ações de “{name}”", "place": "storage" },
-  { "en": "{name}, {name2} shared ports", "pt-BR": "{name}, {name2} portas compartilhadas", "place": "shared-ports" },
-  { "en": "{name} files", "pt-BR": "Arquivos {name}", "place": "renderer-choice" }
+  { "en": "{name}, {name2} shared ports", "pt-BR": "{name}, portas compartilhadas: {name2}", "place": "shared-ports" },
+  { "en": ".{name} files", "pt-BR": "Arquivos .{name}", "place": "renderer-choice" }
 ]

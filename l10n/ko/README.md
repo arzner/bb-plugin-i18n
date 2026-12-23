@@ -956,8 +956,8 @@ in its place, never for another label of the same shape.
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | “`{name}`” CSV 미리 보기 |
 | `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | “`{name}`” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다. |
 | `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | “`{name}`” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다. |
-| Open `{name}` | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | “`{name}`” 스레드 열기 |
-| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | “`{name}`” 스레드 열기(제출하지 않은 임시 메시지) |
+| Open `{name}` | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기 |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기(제출하지 않은 임시 메시지) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션에 새 스레드 |
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션 작업 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 열기 |
@@ -1187,8 +1187,8 @@ in its place, never for another label of the same shape.
 | Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 전환 중: `{name}` |
 | Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 전환됨: `{name}` |
 | Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 이미 이 브랜치에 있음: `{name}` |
-| `{name}` — open in split | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — 분할 창에서 열림 |
-| `{name}` — open in split; {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — 분할 창에서 열림; {label} |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림 |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 분할 창에서 열린 스레드 있음 |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 80% 이상 사용되었습니다. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 95% 이상 사용되었습니다. |
@@ -1217,10 +1217,10 @@ in its place, never for another label of the same shape.
 | Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에 다시 연결하는 중… |
 | Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에서 서버를 여는 중… |
 | Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | 이미 “`{name}`” 프로젝트에서 사용 중입니다. |
-| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 코드 블록 |
-| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 플러그인. `{name2}` |
-| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`에서 충돌이 발생했습니다 |
-| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`의 작동이 멈췄습니다. |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | `{name}` 코드 블록 |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | `{name}` 플러그인. `{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}`에서 충돌이 발생했습니다 |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}`의 작동이 멈췄습니다. |
 | `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 설치 실패 |
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 업데이트 실패 |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 설치 로그 |
@@ -1237,7 +1237,7 @@ in its place, never for another label of the same shape.
 | View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 보기 |
 | Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 업로드 다시 시도 |
 | Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 작업 `{name}` 열기: `{name2}` |
-| Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “작업”에서 `{name}` 열기 |
+| Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | ‘작업’에서 `{name}` 열기 |
 | Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | “`{name}`” 공급자 작업 |
 | Override `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | `{name}` 재정의 |
 | Value for `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | `{name}` 값 |
@@ -1248,29 +1248,29 @@ in its place, never for another label of the same shape.
 | Settings (`{name}`) | the sidebar's settings button, with its shortcut | 설정(`{name}`) |
 | View all `{name}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | 모두 보기: `{name}` |
 | `{name}` screenshots | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}` 스크린샷 |
-| Update `{name}` to `{name2}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}`을(를) `{name2}` 버전으로 업데이트 |
+| Update `{name}` to `{name2}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}` 업데이트: `{name2}` |
 | `{name}` failed | Settings → Updates, a machine's status while its provider CLIs failed to update (the provider's name, or their count) | 업데이트 실패: `{name}` |
 | Next `{name}` | a thread's info panel, the automations section: an automation's next run (the time) | 다음 실행: `{name}` |
-| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`(`{name2}`)의 작동이 멈췄습니다. |
+| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}`(`{name2}`)의 작동이 멈췄습니다. |
 | Update to `{name}` failed | the toast of bb's update that failed (the version) | `{name}` 버전으로 업데이트 실패 |
-| Configure `{name}` | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | `{name}`을(를) 구성하세요 |
-| Configure `{name}`. | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | `{name}`을(를) 구성하세요. |
+| Configure `{name}` | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | `{name}` 설정을 완료하세요 |
+| Configure `{name}`. | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | `{name}` 설정을 완료하세요. |
 | Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | 확인함: `{name}` |
 | Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | `{name}` diff 펼치기 |
 | Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | `{name}` diff 접기 |
-| `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | “`{name}`” 플러그인이 실행 중이 아님 |
-| `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | “`{name}`” 플러그인이 호환되지 않음 |
-| `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | “`{name}`” 플러그인이 실행 중이 아님: `{name2}` |
-| `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | “`{name}`” 플러그인이 호환되지 않음: `{name2}` |
+| `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 실행 중이 아님 |
+| `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 호환되지 않음 |
+| `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 실행 중이 아님: `{name2}` |
+| `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 호환되지 않음: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | “`{name}`” 프로젝트에 있음 |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 검색: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | “`{name}`” 스레드 열기 — {label} |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기 — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | “`{name}`” 지우기 |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 이 스레드의 `{name}` |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 에이전트용 `{name}` 켜짐 |
 | `{name}` needs more access | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}`에 추가 액세스 필요 |
-| Add `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}`을(를) 추가할까요? |
-| Change `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}`을(를) 변경할까요? |
+| Add `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | “`{name}`” 연결을 추가할까요? |
+| Change `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | “`{name}`” 연결을 변경할까요? |
 | This project (`{name}`) | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 이 프로젝트(`{name}`) |
 | Project `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 프로젝트 `{name}` |
 | Sent as the `{name}` header. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` 헤더로 전송됩니다. |
@@ -1290,7 +1290,7 @@ in its place, never for another label of the same shape.
 | Select `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | “`{name}`” 선택 |
 | Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | “`{name}`” 작업 |
 | `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`, 공유된 포트 `{name2}`개 |
-| `{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 파일 |
+| .`{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | .`{name}` 파일 |
 
 ## The sidebar's usage panel
 

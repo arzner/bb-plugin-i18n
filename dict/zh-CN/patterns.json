@@ -1184,12 +1184,12 @@
   { "en": "Sent as the {name} header.", "zh-CN": "作为 {name} 请求头发送。", "place": "mcp" },
   { "en": "Sent as the {name} headers.", "zh-CN": "作为 {name} 请求头发送。", "place": "mcp" },
   { "en": "Keys for {name}", "zh-CN": "{name} 的密钥", "place": "mcp" },
-  { "en": "Sign in to another {name} account", "zh-CN": "登录另一个 {name} 账户", "place": "harness" },
+  { "en": "Sign in to another {name} account", "zh-CN": "登录另一个 {name} 账号", "place": "harness" },
   { "en": "Sign in to {name} again", "zh-CN": "重新登录 {name}", "place": "harness" },
   { "en": "Add an API key for {name}", "zh-CN": "为 {name} 添加 API 密钥", "place": "harness" },
   { "en": "Use an API key for {name}", "zh-CN": "为 {name} 使用 API 密钥", "place": "harness" },
-  { "en": "Actions for {name}", "zh-CN": "账户“{name}”的操作", "place": "harness" },
-  { "en": "New {name} account", "zh-CN": "新的 {name} 账户", "place": "harness" },
+  { "en": "Actions for {name}", "zh-CN": "账号“{name}”的操作", "place": "harness" },
+  { "en": "New {name} account", "zh-CN": "新的 {name} 账号", "place": "harness" },
   { "en": "{name} API key", "zh-CN": "{name} API 密钥", "place": "harness" },
   { "en": "Name of {name}", "zh-CN": "“{name}”的名称", "place": "harness" },
   { "en": "Use {name}", "zh-CN": "使用 {name}", "place": "branch-picker" },
@@ -1198,5 +1198,5 @@
   { "en": "Select {name}", "zh-CN": "选择“{name}”", "place": "storage" },
   { "en": "Actions for {name}", "zh-CN": "“{name}”的操作", "place": "storage" },
   { "en": "{name}, {name2} shared ports", "zh-CN": "{name}，{name2} 个共享的端口", "place": "shared-ports" },
-  { "en": "{name} files", "zh-CN": "{name} 文件", "place": "renderer-choice" }
+  { "en": ".{name} files", "zh-CN": ".{name} 文件", "place": "renderer-choice" }
 ]

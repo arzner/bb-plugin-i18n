@@ -962,8 +962,8 @@ in its place, never for another label of the same shape.
 | `{name}` CSV preview | the table of a CSV file's preview (the file's name) | Vista previa CSV de «`{name}`» |
 | `{name}` is offline. Showing last update. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` está sin conexión. Se muestra la última actualización. |
 | `{name}` is offline. Usage will refresh when it reconnects. | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider), and the usage notices of a machine's state | `{name}` está sin conexión. El uso se actualizará cuando se vuelva a conectar. |
-| Open `{name}` | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Abrir el hilo «`{name}`» |
-| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Abrir el hilo «`{name}`» (borrador sin enviar) |
+| Open `{name}` | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» |
+| Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» (borrador sin enviar) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Nuevo hilo en la sección «`{name}`» |
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Acciones de la sección «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Abrir la máquina «`{name}`» |
@@ -1193,8 +1193,8 @@ in its place, never for another label of the same shape.
 | Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Cambiando a la rama `{name}` |
 | Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Se cambió a la rama `{name}` |
 | Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Ya en la rama `{name}` |
-| `{name}` — open in split | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — abierto en división |
-| `{name}` — open in split; {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | `{name}` — abierto en división; {label} |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — abierto en división |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — abierto en división; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — contiene un hilo abierto en división |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: una ventana de uso de una cuenta está al 80% o más. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: una ventana de uso de una cuenta está al 95% o más. |
@@ -1223,10 +1223,10 @@ in its place, never for another label of the same shape.
 | Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Reconectando con `{name}`… |
 | Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Abriendo el servidor en `{name}`… |
 | Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | Ya lo usa el proyecto «`{name}`». |
-| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Bloques de código `{name}` |
-| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Plugin `{name}`. `{name2}` |
-| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | Falló `{name}` |
-| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` dejó de funcionar. |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | Bloques de código `{name}` |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | Plugin `{name}`. `{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | Falló `{name}` |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}` dejó de funcionar. |
 | `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | No se pudo instalar `{name}` |
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | No se pudo actualizar `{name}` |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Registro de instalación de `{name}` |
@@ -1256,8 +1256,8 @@ in its place, never for another label of the same shape.
 | `{name}` screenshots | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}`: capturas de pantalla |
 | Update `{name}` to `{name2}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | Actualizar `{name}` a `{name2}` |
 | `{name}` failed | Settings → Updates, a machine's status while its provider CLIs failed to update (the provider's name, or their count) | Error de actualización: `{name}` |
-| Next `{name}` | a thread's info panel, the automations section: an automation's next run (the time) | Próxima ejecución: `{name}` |
-| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` (`{name2}`) dejó de funcionar. |
+| Next `{name}` | a thread's info panel, the automations section: an automation's next run (the time) | Próxima: `{name}` |
+| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}` (`{name2}`) dejó de funcionar. |
 | Update to `{name}` failed | the toast of bb's update that failed (the version) | Error al actualizar a `{name}` |
 | Configure `{name}` | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | Configura `{name}` |
 | Configure `{name}`. | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | Configura `{name}`. |
@@ -1270,7 +1270,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | El plugin «`{name}`» es incompatible: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | En el proyecto «`{name}`» |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | Buscar: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen | Abrir el hilo «`{name}`» — {label} |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | Borrar «`{name}`» |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` en este hilo |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` activado para agentes |
@@ -1295,8 +1295,8 @@ in its place, never for another label of the same shape.
 | Runs `{name}` | the ACP agent registry, an agent's command (the command) | Ejecuta `{name}` |
 | Select `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | Seleccionar «`{name}`» |
 | Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | Acciones de «`{name}`» |
-| `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`, `{name2}` puertos compartidos |
-| `{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Archivos `{name}` |
+| `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`, puertos compartidos: `{name2}` |
+| .`{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | Archivos .`{name}` |
 
 ## The sidebar's usage panel
 

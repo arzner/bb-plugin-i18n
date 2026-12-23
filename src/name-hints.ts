@@ -805,12 +805,14 @@ export const LABEL_PLACES = [
     },
   },
   // Part 3: the card of the plugins that open files (PluginChoiceSettings
-  // `be`, `ge`), a choice's label for some extensions; bb's own choices
-  // keep their exact entries (".markdown, .md, .mdx files", ".pdf files").
+  // `be`, `ge`), a choice's label for some extensions, each with bb's dot
+  // before it; the same card's choice of file names reads its own template
+  // ("Files named {name}", `pe`). bb's own choices keep their exact entries
+  // (".markdown, .md, .mdx files", ".pdf files").
   {
     place: "renderer-choice",
-    where: "Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description)",
-    shapes: ["{name} files"],
+    where: "Settings, the plugins that open files: a choice's label (the extensions)",
+    shapes: [".{name} files"],
     holds: ["text"],
     element: 'section[data-settings-anchor="File openers"] div.flex-wrap > p.text-sm:first-child',
     told: {
@@ -818,7 +820,7 @@ export const LABEL_PLACES = [
       at: ":scope > div:first-child > div.min-w-0 > p",
       english: ["Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice."],
     },
-    own: [".markdown, .md, .mdx", ".pdf"],
+    own: ["markdown, .md, .mdx", "pdf"],
   },
   {
     place: "renderer-choice",
@@ -976,13 +978,15 @@ export const LABEL_PLACES = [
     holds: ["aria-label"],
     element: '[data-bb-plugin="tasks"] button[role="switch"].mr-auto[aria-checked][aria-disabled][aria-label]',
   },
-  // An attached image (`ez`) and an upload that failed (`qs`, told by the file's name in its chip).
+  // An attached image (`ez`, told by the file's name in its caption) and
+  // an upload that failed (`qs`, told by the file's name in its chip).
   {
     place: "tasks",
     where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
     shapes: ["View {name}"],
     holds: ["aria-label"],
     element: '[data-bb-plugin="tasks"] figure > button[aria-label]',
+    told: { scope: '[data-bb-plugin="tasks"] figure', at: ":scope > figcaption", english: ["{name}"] },
   },
   {
     place: "tasks",
@@ -1014,6 +1018,12 @@ export const LABEL_PLACES = [
     holds: ["aria-label"],
     element: '[data-bb-plugin="tasks"] button.relative.z-10.size-8.shrink-0[aria-label]',
     value: "id",
+    // The task's card in a thread (`Qd`, the key in its button) and the task tab (the key before the button).
+    told: {
+      scope: '[data-bb-plugin="tasks"] div.my-3.h-11, [data-bb-plugin="tasks"] div.h-10.border-b',
+      at: ":scope > button > span.font-mono, :scope > div.font-mono",
+      english: ["{name}"],
+    },
   },
   // Settings → Providers, a provider's row (SettingsView `ea`, `na`;
   // settings-section `d`): its menu, told by the name the row shows.
@@ -1085,14 +1095,15 @@ export const LABEL_PLACES = [
     element: "span.flex.min-w-0.items-center.gap-1 > button[aria-label]",
     told: { scope: "span.flex.min-w-0.items-center.gap-1", at: ":scope > span.truncate", english: ["{name}"] },
   },
-  // The sidebar's settings button (index `Sfe`) with its shortcut, bb's
-  // or the one a person recorded, kept as written; its tooltip repeats it.
+  // The sidebar's settings button (index `Sfe`), or its link in the list
+  // layout (`zfe`, `Rue`), with its shortcut, bb's or the one a person
+  // recorded, kept as written; its tooltip repeats it.
   {
     place: "settings-button",
     where: "the sidebar's settings button, with its shortcut",
     shapes: ["Settings ({name})"],
     holds: ["aria-label"],
-    element: 'button[aria-keyshortcuts][aria-label]:has(> svg[data-icon="Settings"])',
+    element: 'button[aria-keyshortcuts][aria-label]:has(> svg[data-icon="Settings"]), a#sidebar-footer-settings[aria-keyshortcuts][aria-label]',
   },
   // The Plugins page (ToolsView): a catalog shelf's link (`Qo`, the
   // shelf's `browseAction`, resource-list `xt`), told by the shelf's
@@ -1161,12 +1172,12 @@ export const LABEL_PLACES = [
     element: '[data-bb-plugin="automations"] li > span.shrink-0.text-2xs.text-subtle-foreground.tabular-nums',
     value: "time",
   },
-  // A sidebar slot's plugin that crashed (index `Rfe`, `Ife`): the error
+  // A sidebar slot's plugin that crashed (index `Efe`, `qX`): the error
   // toast's description, told by bb's title; the slot's title and the
   // plugin's id.
   {
     place: "plugin-crash",
-    where: "a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title)",
+    where: "a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id)",
     shapes: ["{name} ({name2}) stopped working."],
     holds: ["text"],
     element: '[data-sonner-toast] [data-testid="app-toast-description"]',
@@ -1268,7 +1279,7 @@ export const LABEL_PLACES = [
     where: "a list's folded search button, its tooltip (the query typed)",
     shapes: ["Search: {name}"],
     holds: ["tooltip"],
-    element: 'form[role="search"] button[aria-label]:has([data-icon="Search"])',
+    element: '[data-resource-toolbar] form[role="search"] button[aria-label]:has([data-icon="Search"])',
   },
   // Rank D, cheap rows (#375, part 3). A form field of a plugin's settings
   // or of an MCP server's form (mcp-gateway `Zr`, the same in the Claude
@@ -1632,7 +1643,7 @@ export function describePlace(place: NamePlace): string {
   if (isLabelPlace(place)) return [...new Set(labelRows(place).map((row) => row.where))].join("; ");
   switch (place as CodePlace) {
     case "thread":
-      return "the link over a thread's row in the sidebar, and a recent thread's link on a phone's home screen";
+      return "the link over a thread's row in the sidebar";
     case "group":
       return (
         "the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button " +
@@ -1772,13 +1783,18 @@ export function checkNameHintEntry(
   // (`ADJACENT_NAMES`), something between them is enough, a space.
   // Where the names are read from the hint itself (`TEXT_NAMES`), a mark
   // of bb's between them is enough ("{name} → {name2}"), and so it is in a
-  // table place beside a value that is one word (`id`, `count`): "{name}
-  // ({name2}) stopped working.", "Open {name}: {name2}", "{name}, {name2}
-  // shared ports" split one way, that value holds no space (#375, part 3).
+  // table place beside a value that is one word (`id`, `count`), a mark
+  // with a space: "{name} ({name2}) stopped working.", "Open {name}:
+  // {name2}", "{name}, {name2} shared ports" split one way, that value
+  // holds no space (#375, part 3).
   const between = (next: number): RegExp =>
-    ADJACENT_NAMES.has(place) ? /\S|^ $/ : TEXT_NAMES.has(place) || idValue(place, en, next) || idValue(place, en, next - 1)
-      ? /\S/
-      : /[A-Za-z]{2}/;
+    ADJACENT_NAMES.has(place)
+      ? /\S|^ $/
+      : TEXT_NAMES.has(place)
+        ? /\S/
+        : idValue(place, en, next) || idValue(place, en, next - 1)
+          ? /^(?=[\s\S]*\S)(?=[\s\S]*\s)/
+          : /[A-Za-z]{2}/;
   const named = en.replace(LABEL_SLOT, "\u0000");
   if (
     named

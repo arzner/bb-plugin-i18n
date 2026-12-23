@@ -1193,10 +1193,10 @@
   { "en": "{name} API key", "zh-TW": "{name} API 金鑰", "place": "harness" },
   { "en": "Name of {name}", "zh-TW": "「{name}」的名稱", "place": "harness" },
   { "en": "Use {name}", "zh-TW": "使用 {name}", "place": "branch-picker" },
-  { "en": "Rendering {name}", "zh-TW": "正在渲染 {name}", "place": "pdf-preview" },
+  { "en": "Rendering {name}", "zh-TW": "正在呈現 {name}", "place": "pdf-preview" },
   { "en": "Runs {name}", "zh-TW": "執行 {name}", "place": "acp-registry" },
   { "en": "Select {name}", "zh-TW": "選取「{name}」", "place": "storage" },
   { "en": "Actions for {name}", "zh-TW": "「{name}」的操作", "place": "storage" },
   { "en": "{name}, {name2} shared ports", "zh-TW": "{name}，{name2} 個共用的連接埠", "place": "shared-ports" },
-  { "en": "{name} files", "zh-TW": "{name} 檔案", "place": "renderer-choice" }
+  { "en": ".{name} files", "zh-TW": ".{name} 檔案", "place": "renderer-choice" }
 ]

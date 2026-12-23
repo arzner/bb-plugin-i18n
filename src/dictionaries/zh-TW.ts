@@ -6424,12 +6424,12 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} API key", text: "{name} API 金鑰", place: "harness" },
   { en: "Name of {name}", text: "「{name}」的名稱", place: "harness" },
   { en: "Use {name}", text: "使用 {name}", place: "branch-picker" },
-  { en: "Rendering {name}", text: "正在渲染 {name}", place: "pdf-preview" },
+  { en: "Rendering {name}", text: "正在呈現 {name}", place: "pdf-preview" },
   { en: "Runs {name}", text: "執行 {name}", place: "acp-registry" },
   { en: "Select {name}", text: "選取「{name}」", place: "storage" },
   { en: "Actions for {name}", text: "「{name}」的操作", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}，{name2} 個共用的連接埠", place: "shared-ports" },
-  { en: "{name} files", text: "{name} 檔案", place: "renderer-choice" },
+  { en: ".{name} files", text: ".{name} 檔案", place: "renderer-choice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

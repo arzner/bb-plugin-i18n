@@ -1160,7 +1160,7 @@
   { "en": "{name} screenshots", "ru": "{name}: снимки экрана", "place": "plugin-page" },
   { "en": "Update {name} to {name2}", "ru": "Обновить {name} до {name2}", "place": "plugin-page" },
   { "en": "{name} failed", "ru": "Не удалось обновить: {name}", "place": "updates-failed" },
-  { "en": "Next {name}", "ru": "Следующий запуск: {name}", "place": "automation-next" },
+  { "en": "Next {name}", "ru": "Далее: {name}", "place": "automation-next" },
   { "en": "{name} ({name2}) stopped working.", "ru": "«{name}» ({name2}) больше не работает.", "place": "plugin-crash" },
   { "en": "Update to {name} failed", "ru": "Не удалось обновиться до {name}", "place": "bb-update" },
   { "en": "Configure {name}", "ru": "Настрой {name}", "place": "compose-blocked" },
@@ -1200,5 +1200,5 @@
   { "en": "Select {name}", "ru": "Выбрать «{name}»", "place": "storage" },
   { "en": "Actions for {name}", "ru": "Действия с «{name}»", "place": "storage" },
   { "en": "{name}, {name2} shared ports", "ru": "{name}, общих портов: {name2}", "place": "shared-ports" },
-  { "en": "{name} files", "ru": "Файлы {name}", "place": "renderer-choice" }
+  { "en": ".{name} files", "ru": "Файлы .{name}", "place": "renderer-choice" }
 ]

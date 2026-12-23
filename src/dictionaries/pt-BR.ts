@@ -6335,7 +6335,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} screenshots", text: "{name}: capturas de tela", place: "plugin-page" },
   { en: "Update {name} to {name2}", text: "Atualizar {name} para {name2}", place: "plugin-page" },
   { en: "{name} failed", text: "Falha na atualização: {name}", place: "updates-failed" },
-  { en: "Next {name}", text: "Próxima execução: {name}", place: "automation-next" },
+  { en: "Next {name}", text: "Próxima: {name}", place: "automation-next" },
   { en: "{name} ({name2}) stopped working.", text: "{name} ({name2}) parou de funcionar.", place: "plugin-crash" },
   { en: "Update to {name} failed", text: "Falha ao atualizar para {name}", place: "bb-update" },
   { en: "Configure {name}", text: "Configure {name}", place: "compose-blocked" },
@@ -6374,8 +6374,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Runs {name}", text: "Executa {name}", place: "acp-registry" },
   { en: "Select {name}", text: "Selecionar “{name}”", place: "storage" },
   { en: "Actions for {name}", text: "Ações de “{name}”", place: "storage" },
-  { en: "{name}, {name2} shared ports", text: "{name}, {name2} portas compartilhadas", place: "shared-ports" },
-  { en: "{name} files", text: "Arquivos {name}", place: "renderer-choice" },
+  { en: "{name}, {name2} shared ports", text: "{name}, portas compartilhadas: {name2}", place: "shared-ports" },
+  { en: ".{name} files", text: "Arquivos .{name}", place: "renderer-choice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

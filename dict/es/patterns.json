@@ -1164,7 +1164,7 @@
   { "en": "{name} screenshots", "es": "{name}: capturas de pantalla", "place": "plugin-page" },
   { "en": "Update {name} to {name2}", "es": "Actualizar {name} a {name2}", "place": "plugin-page" },
   { "en": "{name} failed", "es": "Error de actualización: {name}", "place": "updates-failed" },
-  { "en": "Next {name}", "es": "Próxima ejecución: {name}", "place": "automation-next" },
+  { "en": "Next {name}", "es": "Próxima: {name}", "place": "automation-next" },
   { "en": "{name} ({name2}) stopped working.", "es": "{name} ({name2}) dejó de funcionar.", "place": "plugin-crash" },
   { "en": "Update to {name} failed", "es": "Error al actualizar a {name}", "place": "bb-update" },
   { "en": "Configure {name}", "es": "Configura {name}", "place": "compose-blocked" },
@@ -1203,6 +1203,6 @@
   { "en": "Runs {name}", "es": "Ejecuta {name}", "place": "acp-registry" },
   { "en": "Select {name}", "es": "Seleccionar «{name}»", "place": "storage" },
   { "en": "Actions for {name}", "es": "Acciones de «{name}»", "place": "storage" },
-  { "en": "{name}, {name2} shared ports", "es": "{name}, {name2} puertos compartidos", "place": "shared-ports" },
-  { "en": "{name} files", "es": "Archivos {name}", "place": "renderer-choice" }
+  { "en": "{name}, {name2} shared ports", "es": "{name}, puertos compartidos: {name2}", "place": "shared-ports" },
+  { "en": ".{name} files", "es": "Archivos .{name}", "place": "renderer-choice" }
 ]

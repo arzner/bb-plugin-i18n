@@ -62,7 +62,7 @@ const tooltip = (text: string, id = "radix-_r_9_") =>
   `<div data-radix-popper-content-wrapper=""><div data-side="top" data-state="delayed-open" id="tip-content">` +
   `<span id="tip-text">${escape(text)}</span><span role="tooltip" id="${id}" class="sr-only">${escape(text)}</span></div></div>`;
 
-// Tasks (bb--tasks app.js).
+// Tasks (the `tasks` plugin, its app.js).
 
 /** A folder's row in a project's settings (`k$`). */
 const folderRow = (name: string) =>
@@ -104,7 +104,8 @@ const notifySwitch = (label: string) =>
 /** An attached image (`ez`) and a pending upload's chip (`qs`). */
 const attachment = (file: string) =>
   `<figure class="relative m-0 flex min-w-0 max-w-full flex-col"><button type="button" id="view" aria-label="${escape(`View ${file}`)}" title="${escape(file)}" class="block max-w-[211px] rounded-md">` +
-  `<img src="data:image/png;base64,AA" alt="${escape(file)}" class="h-24 w-auto"></button></figure>`;
+  `<img src="data:image/png;base64,AA" alt="${escape(file)}" class="h-24 w-auto"></button>` +
+  `<figcaption title="${escape(file)}" class="mt-0.5 w-0 min-w-full truncate px-1 text-center text-2xs">${escape(file)}</figcaption></figure>`;
 const uploadChip = (file: string) =>
   `<span class="inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs border-destructive/50" title="Upload failed">` +
   `<svg data-icon="File" class="size-3"></svg><span class="max-w-40 truncate">${escape(file)}</span><span class="text-2xs">12 KB</span>` +
@@ -119,6 +120,12 @@ const taskRow = (key: string, title: string) =>
   `<span title="${escape(key)}" class="col-start-2 row-start-2 min-w-0 truncate text-subtle-foreground">${escape(key)}</span>` +
   `<button type="button" class="col-start-1 row-start-1" aria-label="Status"></button>` +
   `<span class="col-start-2 col-span-2 row-start-1 min-w-0 truncate text-sm">${escape(title)}</span></div>`;
+/** The task's card in a thread (`Qd`): its button with the key and the title, then `Hb`. */
+const taskCard = (key: string, shown = key) =>
+  `<div class="relative my-3 flex h-11 items-center gap-1 rounded-lg border px-2 shadow-sm"><button type="button" aria-label="${escape(`${key} — Fix, todo — open in side panel`)}" class="flex min-w-0 flex-1 items-center gap-2">` +
+  `<span aria-hidden="true"><svg data-icon="Circle"></svg></span><span aria-hidden="true" class="shrink-0 font-mono text-xs text-muted-foreground">${escape(shown)}</span>` +
+  `<span aria-hidden="true" class="min-w-0 flex-1 truncate text-sm font-medium">Fix</span></button>` +
+  `<button type="button" id="card-open" aria-label="${escape(`Open ${key} in Tasks`)}" class="relative z-10 size-8 shrink-0"><svg data-icon="ArrowUpRight"></svg></button></div>`;
 const taskTab = (key: string) =>
   `<div class="flex h-10 shrink-0 items-center gap-2 border-b pb-2"><div class="min-w-0 flex-1 truncate font-mono text-xs">${escape(key)}</div>` +
   `<button type="button" id="open-in-tasks" aria-label="${escape(`Open ${key} in Tasks`)}" class="relative z-10 size-8 shrink-0"><svg data-icon="ArrowUpRight"></svg></button></div>`;
@@ -144,7 +151,7 @@ const variableRow = (name: string, index = 1) =>
   `<div class="@container/variable space-y-2"><div class="grid gap-2">` +
   `<input id="key" aria-label="Variable name ${index}" placeholder="KEY" value="${escape(name)}">` +
   `<div class="relative min-w-0"><input id="value" aria-label="${escape(`Value for ${name || `variable ${index}`}`)}" type="password" placeholder="VALUE" value="">` +
-  `<button type="button" aria-label="${escape(`Show ${name || "value"}`)}"><svg data-icon="Eye"></svg></button></div></div></div>`;
+  `<button type="button" id="show" aria-label="${escape(`Show ${name || "value"}`)}"><svg data-icon="Eye"></svg></button></div></div></div>`;
 
 /** A project's settings page, a machine's row without a checkout (ProjectDetailSettingsView `Ie`). */
 const projectMachine = (machine: string) =>
@@ -162,6 +169,12 @@ const routeRow = (route: string) =>
 const addressRow = (url: string) =>
   `<div class="flex min-w-0 flex-wrap gap-x-3 text-xs"><span class="flex min-w-0 items-center gap-1"><span class="truncate">${escape(url)}</span>` +
   `<button type="button" id="copy-address" aria-label="${escape(`Copy ${url}`)}" class="inline-flex size-5 shrink-0"><svg data-icon="Copy"></svg></button></span></div>`;
+
+/** The sidebar's settings link in the list layout (index `zfe`, `Rue`: `ZG` as a link). */
+const settingsLink = (keys: string) =>
+  `<a href="/settings" id="sidebar-footer-settings" aria-label="${escape(`Settings (${keys})`)}" aria-keyshortcuts="Alt+S" data-state="delayed-open" aria-describedby="radix-_r_9_">` +
+  `<svg data-icon="Settings"></svg><span>Settings</span></a>` +
+  tooltip(`Settings (${keys})`);
 
 /** The sidebar's settings button (index `Sfe`), and its tooltip while hovered. */
 const settingsButton = (keys: string, open = true) =>
@@ -283,8 +296,8 @@ const crossProject = (label: string, open = true) =>
   (open ? tooltip(label) : "");
 
 /** A list's folded search button (resource-list `K`) and its tooltip with the query. */
-const searchButton = (label: string, query: string) =>
-  `<div data-resource-toolbar=""><form role="search" aria-label="${escape(label)}" class="flex items-center gap-2">` +
+const searchButton = (label: string, query: string, toolbar = true) =>
+  `<div${toolbar ? ' data-resource-toolbar=""' : ""}><form role="search" aria-label="${escape(label)}" class="flex items-center gap-2">` +
   `<button type="button" id="search" aria-label="${escape(label)}" data-state="delayed-open" aria-describedby="radix-_r_9_" class="h-8 shrink-0 rounded-md size-8 p-0">` +
   `<svg data-icon="Search" class="size-4"></svg></button></form></div>` +
   tooltip(query.length > 0 ? `Search: ${query}` : label);
@@ -457,11 +470,19 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
     });
 
     it.each(NAMES)("reads a thread's, an attachment's and the notify switch's buttons around %j", (name) => {
-      start(plugin("tasks", threadRow(name) + notifySwitch(`Notify ${name}`) + attachment(name) + uploadChip(name)));
+      start(plugin("tasks", threadRow(name) + notifySwitch(`Notify ${name}`) + attachment(name) + uploadChip(name) + taskCard("QA-4")));
       expectPlaced(hint("detach"), "tasks", `Detach ${name}`, name);
       expectPlaced(hint("notify"), "tasks", `Notify ${name}`, name);
       expectPlaced(hint("view"), "tasks", `View ${name}`, name);
       expectPlaced(hint("retry-upload"), "tasks", `Retry upload of ${name}`, name);
+      expectPlaced(hint("card-open"), "tasks", "Open QA-4 in Tasks", "QA-4");
+    });
+
+    it("leaves an image's and a card's button whose caption or key names another", () => {
+      start(plugin("tasks", attachment("a.png").replace(/(<figcaption[^>]*>)a\.png/, "$1b.png") + taskCard("QA-4", "QA-5")));
+      expect(hint("view")).toBe(translate("View a.png") ?? "View a.png");
+      expect(hint("view")).not.toBe(hints.translate("tasks", "View a.png", "a.png"));
+      expect(hint("card-open")).toBe("Open QA-4 in Tasks");
     });
 
     it.each(IDS)("reads a task's row and the task tab's button around the key %j", (key) => {
@@ -558,14 +579,32 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       byId("value").setAttribute("aria-label", "Value for variable 2");
       await settle();
       expectPlaced(hint("value"), "project-variable", "Value for variable 2", "2");
+      // A name typed that reads like bb's fallback: the value's hint stays
+      // as it was, bb renames the row's Show button (`we`).
+      const show = byId("show");
+      byId("key").setAttribute("value", "variable 2");
+      show.setAttribute("aria-label", "Show variable 2");
+      await settle();
+      expectPlaced(hint("value"), "project-variable", "Value for variable 2", "variable 2");
+      byId("key").setAttribute("value", "");
+      show.setAttribute("aria-label", "Show value");
+      await settle();
+      expectPlaced(hint("value"), "project-variable", "Value for variable 2", "2");
       start(globalVariable("MY KEY"));
       expect(hint("override")).toBe("Override MY KEY");
     });
 
     it("reads a file opener's choice around the extensions, bb's own by their exact entries", () => {
-      for (const extensions of [".env, .ini", ".csv", ".settings"]) {
-        start(fileOpeners(`${extensions} files`));
-        expectPlaced(byId("opener").textContent, "renderer-choice", `${extensions} files`, extensions);
+      for (const extensions of ["env, .ini", "csv", "settings"]) {
+        start(fileOpeners(`.${extensions} files`));
+        expectPlaced(byId("opener").textContent, "renderer-choice", `.${extensions} files`, extensions);
+        expect(byId("opener").textContent).toContain(`.${extensions}`);
+      }
+      // The same card's choice of file names reads its own template, the names whole.
+      for (const named of ["Files named build files", "Files named 2 files", "Files named Dockerfile"]) {
+        start(fileOpeners(named));
+        expect(byId("opener").textContent, named).toBe(translate(named) ?? named);
+        expect(byId("opener").textContent, named).toContain(named.slice("Files named ".length));
       }
       for (const own of [".markdown, .md, .mdx files", ".pdf files"]) {
         start(fileOpeners(own));
@@ -593,6 +632,9 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
         expectPlaced(hint("settings"), "settings-button", `Settings (${keys})`, keys);
         expect(byId("tip-text").textContent, keys).toBe(hint("settings"));
       }
+      start(settingsLink("Alt + S"));
+      expectPlaced(hint("sidebar-footer-settings"), "settings-button", "Settings (Alt + S)", "Alt + S");
+      expect(byId("tip-text").textContent).toBe(hint("sidebar-footer-settings"));
       start(`<button type="button" id="free" aria-label="Settings (local overrides)"><svg data-icon="Cog"></svg></button>`);
       expect(hint("free")).toBe("Settings (local overrides)");
     });
@@ -648,7 +690,7 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
         start(updatesMachine(`${count} failed`));
         expectPlaced(byId("status").textContent, "updates-failed", `${count} failed`, count);
         if (locale === "ru") expect(byId("status").textContent).toBe(`Не удалось обновить: ${count}`);
-        if (locale === "ja") expect(byId("status").textContent).toBe(`更新に失敗: ${count}`);
+        if (locale === "ja") expect(byId("status").textContent).toBe(`更新に失敗：${count}`);
       }
     });
 
@@ -661,7 +703,7 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
 
   describe("an automation's next run", () => {
     it("reads the time without the year as the browser wrote it", () => {
-      for (const time of ["Dec 24, 7:15 PM", "24 дек., 19:15", "12月24日 19:15"]) {
+      for (const time of ["Dec 24, 7:15 PM", "24 дек., 19:15", "12月24日 19:15", "٢٤ ديسمبر، ٧:١٥ م"]) {
         start(automationRow(`Next ${time}`));
         expectPlaced(byId("next").textContent, "automation-next", `Next ${time}`, time);
       }
@@ -758,10 +800,16 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       expect(byId("tip-text").textContent).toBe("Configure Modal");
     });
 
-    it("keeps the button English where its hints are a protected area's", () => {
-      start(`<div translate="no">${composer("Modal", "Configure Modal")}</div>`);
-      expect(hint("send")).toBe("Configure Modal");
-      expect(byId("tip-text").textContent).toBe("Configure Modal");
+    it("keeps the button and its tooltip English where its hints are a protected area's or a developer plugin's", () => {
+      const markup = composer("Modal", "Configure Modal");
+      const portal = markup.slice(markup.indexOf("<div data-radix-popper-content-wrapper"));
+      const shell = markup.slice(0, markup.indexOf("<div data-radix-popper-content-wrapper"));
+      for (const wrap of [`<div translate="no">${shell}</div>`, plugin("theme-preview", shell)]) {
+        start(wrap + portal);
+        expect(hint("send")).toBe("Configure Modal");
+        expect(byId("tip-text").textContent).toBe("Configure Modal");
+        expect(document.querySelector('[role="tooltip"]')!.textContent).toBe("Configure Modal");
+      }
     });
   });
 
@@ -822,12 +870,8 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       expect(hint("search")).toBe(translate("Search plugins") ?? "Search plugins");
     });
 
-    it("leaves the same words in another tooltip and elsewhere", () => {
-      start(
-        `<button type="button" id="other" aria-label="Filter" data-state="delayed-open" aria-describedby="radix-_r_9_"><svg data-icon="Filter"></svg></button>` +
-          tooltip("Search: TODO") +
-          `<p id="free">Search: TODO</p>`,
-      );
+    it("leaves the same words in a form of search outside a list's toolbar, and elsewhere", () => {
+      start(searchButton("Search notes", "TODO", false) + `<p id="free">Search: TODO</p>`);
       expect(byId("tip-text").textContent).toBe("Search: TODO");
       expect(byId("free").textContent).toBe("Search: TODO");
     });
@@ -854,6 +898,31 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
         expect(hint("recent"), status).toBe(hints.translate("thread", `Open Fix the login — ${status}`, "Fix the login", "Fix the login", (value) => value));
         expect(hint("recent")).toContain(status);
       }
+    });
+
+    it("reads the link again as bb changes the title's text in place, removes it and puts it back", async () => {
+      start(recentThread("Fix", "Thread working"));
+      const shown = translate("Thread working") ?? "Thread working";
+      expect(hint("recent")).toBe(hints.translate("thread", "Open Fix — Thread working", "Fix", "Fix", () => shown));
+      // bb's title now reads "Fix — Thread working", its link's hint as it was.
+      const title = document.querySelector(".bb-thread-title")!;
+      (title.firstChild as Text).data = "Fix — Thread working";
+      await settle();
+      expectPlaced(hint("recent"), "thread", "Open Fix — Thread working", "Fix — Thread working");
+      // An inner span of the title (a search's highlight) rewritten.
+      title.innerHTML = "<span>Fix</span>";
+      await settle();
+      expect(hint("recent")).toBe(hints.translate("thread", "Open Fix — Thread working", "Fix", "Fix", () => shown));
+      (title.firstChild!.firstChild as Text).data = "Fix — Thread working";
+      await settle();
+      expectPlaced(hint("recent"), "thread", "Open Fix — Thread working", "Fix — Thread working");
+      const parent = title.parentElement!;
+      title.remove();
+      await settle();
+      expect(hint("recent")).toBe("Open Fix — Thread working");
+      parent.append(title);
+      await settle();
+      expectPlaced(hint("recent"), "thread", "Open Fix — Thread working", "Fix — Thread working");
     });
 
     it("leaves a link whose row shows another title, and reads it again as bb writes the title anew", async () => {
@@ -990,6 +1059,18 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       start(storageRow(name, false).replace(`<p class="truncate text-sm">${escape(name)}</p>`, `<p class="truncate text-sm">other</p>`));
       expect(hint("storage-select")).toBe(translate(`Select ${name}`) ?? `Select ${name}`);
       expect(hint("storage-select")).not.toBe(hints.translate("storage", `Select ${name}`, name));
+    });
+
+    it("writes one port as any count", () => {
+      start(sharedPorts("Studio", 1));
+      expectPlaced(hint("ports"), "shared-ports", "Studio, 1 shared ports", ["Studio", "1"]);
+      const expected: Partial<Record<string, string>> = {
+        de: "Studio, geteilte Ports: 1",
+        es: "Studio, puertos compartidos: 1",
+        "pt-BR": "Studio, portas compartilhadas: 1",
+        ru: "Studio, общих портов: 1",
+      };
+      if (expected[locale] !== undefined) expect(hint("ports")).toBe(expected[locale]);
     });
 
     it.each(NAMES)("reads a machine's group of shared ports around %j and the count it shows", (host) => {

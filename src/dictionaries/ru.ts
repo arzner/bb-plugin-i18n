@@ -7712,7 +7712,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} screenshots", text: "{name}: снимки экрана", place: "plugin-page" },
   { en: "Update {name} to {name2}", text: "Обновить {name} до {name2}", place: "plugin-page" },
   { en: "{name} failed", text: "Не удалось обновить: {name}", place: "updates-failed" },
-  { en: "Next {name}", text: "Следующий запуск: {name}", place: "automation-next" },
+  { en: "Next {name}", text: "Далее: {name}", place: "automation-next" },
   { en: "{name} ({name2}) stopped working.", text: "«{name}» ({name2}) больше не работает.", place: "plugin-crash" },
   { en: "Update to {name} failed", text: "Не удалось обновиться до {name}", place: "bb-update" },
   { en: "Configure {name}", text: "Настрой {name}", place: "compose-blocked" },
@@ -7752,7 +7752,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Select {name}", text: "Выбрать «{name}»", place: "storage" },
   { en: "Actions for {name}", text: "Действия с «{name}»", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}, общих портов: {name2}", place: "shared-ports" },
-  { en: "{name} files", text: "Файлы {name}", place: "renderer-choice" },
+  { en: ".{name} files", text: "Файлы .{name}", place: "renderer-choice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
