@@ -2602,7 +2602,8 @@ parent and every element a climb or a loop over children or siblings
 reaches. Code that reads an element a selector of bb's markup found reads
 it directly. jsdom has no named properties: `src/form-controls.test.ts`
 stands in with own getters, `src/form-controls-chrome.test.ts` checks
-every member in Chrome.
+every member in Chrome. The live check's scan reads the page the same way
+(#361).
 
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data

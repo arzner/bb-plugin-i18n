@@ -20,7 +20,8 @@
  * no form is one.
  *
  * The module has no imports: the live check runs it in the page too
- * (tools/livecheck-engine.mjs), inlined in src/queued-status.ts.
+ * (tools/livecheck-engine.mjs), inlined in src/queued-status.ts and for
+ * its scan (`scanPage`), which reads the page this way.
  */
 
 /** A member of `prototype` (its own property `name`), or `undefined` without a DOM where the module loads. */

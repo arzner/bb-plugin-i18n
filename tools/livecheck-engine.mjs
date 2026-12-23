@@ -62,6 +62,15 @@ export function queuedSource(root) {
 }
 
 /**
+ * The source of an expression whose value is the exports of src/dom.ts of
+ * the checkout at `root`: the DOM as the prototypes have it, which a form's
+ * named fields cannot cover (#361). `pageScript` inlines it for `scanPage`.
+ */
+export function domSource(root) {
+  return scoped(root, "dom.ts");
+}
+
+/**
  * A module of src/ in a scope of its own, an expression of its exports.
  * `exports` as a parameter: the module's "use strict" stays the first
  * statement of its function, its directive.

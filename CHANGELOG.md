@@ -17,6 +17,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   node is left as it is and the walk goes on. No measurable cost (Chrome,
   the catalog's, a timeline's and ten timelines' pages, the pages after
   each run identical to main's).
+- The live check's scan reads a screen whose scope is such a form, or a
+  page that holds one, as any other (#361): its page side (`scanPage`,
+  tools/livecheck-screens.mjs) reads through src/dom.ts too, which the page
+  gets inlined (`domSource`), as src/queued-status.ts does.
 
 ## 0.12.112 (bb 0.52.0)
 
