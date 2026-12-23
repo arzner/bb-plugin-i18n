@@ -593,8 +593,9 @@ describe("queuedSource and the page's protected areas (#352)", () => {
     expect(window.__i18nProtected).toBeNull();
   });
 
-  it("is a module without imports, as the page needs", () => {
+  it("is a module without imports, as the page needs: src/dom.ts, its one import, inlined", () => {
     expect(queuedSource(root)).not.toMatch(/\brequire\(/);
+    expect(queuedSource(root)).toContain("exports.hidesMembers = hidesMembers;");
     const queued = runInNewContext(queuedSource(root), {});
     expect(Object.keys(queued)).toEqual(expect.arrayContaining(["queuedArea", "queuedStatus", "QUEUED_STATUS_SELECTOR"]));
   });

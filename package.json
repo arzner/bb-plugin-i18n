@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-i18n",
-  "version": "0.12.113",
+  "version": "0.12.114",
   "description": "Offline translation of the bb interface into Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean and Traditional Chinese with curated dictionaries. Messages, code and input fields stay untouched.",
   "type": "module",
   "license": "MIT",
@@ -101,6 +101,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cron-parser": "^5.10.0",
+    "esbuild": "^0.28.2",
     "hono": "^4.11.9",
     "jsdom": "^26.0.0",
     "playwright-core": "^1.65.2",

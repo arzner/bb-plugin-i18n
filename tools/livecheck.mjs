@@ -196,12 +196,13 @@ import {
   PLACEHOLDER_FIELDS,
   pageScript,
   routeSteps,
+  scanPage,
   screenRoutes,
   cssString,
   slug,
   pageInputs,
 } from "./livecheck-screens.mjs";
-import { engineSource, queuedSource } from "./livecheck-engine.mjs";
+import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
 
 const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
 
@@ -263,6 +264,8 @@ const SCREEN_PLACES = ["queued-notice", "queued-wait"];
 // Where the plugin leaves a text as written, as it reads it: bb's status in
 // a queued message's protected row is translated (#352).
 const protection = { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } };
+// The DOM as the prototypes have it, for the page's scan (`scanPage`, #361).
+const domReads = domSource(root);
 
 const locales = selectLocales(values.locale, registryLocales());
 
@@ -291,6 +294,7 @@ for (const code of locales) {
     locale: code,
     engine,
     protection,
+    dom: domReads,
   });
   // As the plugin reads them in a queued row (`translateValue` with its
   // templates, engine.ts `patternsFor`).
@@ -1073,187 +1077,7 @@ async function settle(page) {
  * labels, and the CI gate does not count them yet.
  */
 function scan(page, unclipped = null, scope = null) {
-  return page.evaluate(([userContentSelector, translateNo, translateYes, unclipped, scope, fields, hintProtected]) => {
-    // What the check does not score: the plugin's protected subtrees (bb's
-    // status in a queued message's row is not one, #352), the
-    // names a person gave (a thread's title: the check's own threads are
-    // titled in English), and where the nearest valid `translate` attribute
-    // says "no", as the translator reads it (a `translate="yes"` inside is
-    // scored again).
-    const off = new RegExp(translateNo, "i");
-    const on = new RegExp(translateYes, "i");
-    // DOM members as the prototypes have them: a form's named fields cover
-    // its own (`<input name="parentElement">`), and so may a subclass.
-    const member = (prototype, name) => {
-      const own = Object.getOwnPropertyDescriptor(prototype, name);
-      return own.get ? (node) => own.get.call(node) : (node, ...args) => own.value.apply(node, args);
-    };
-    const parentOf = member(Node.prototype, "parentElement");
-    const closest = member(Element.prototype, "closest");
-    const attributeOf = member(Element.prototype, "getAttribute");
-    const translationOff = (element) => {
-      let current = closest(element, "[translate]");
-      while (current) {
-        const value = attributeOf(current, "translate") ?? "";
-        if (off.test(value)) return true;
-        if (on.test(value)) return false;
-        const parent = parentOf(current);
-        current = parent ? closest(parent, "[translate]") : null;
-      }
-      return false;
-    };
-    // Nor what an agent or its provider wrote into the cards it waits on
-    // where bb repeats it, on a thread's screen and in a dialog
-    // (livecheck-dialogs.mjs markAgentText): its words, in whatever
-    // language it likes, are no label of bb's.
-    const unscored = (element) =>
-      window.__i18nProtected(element) ||
-      element.closest(userContentSelector) !== null ||
-      translationOff(element);
-    const agent = window.__livecheckAgentText;
-    const roots = scope ? [...document.querySelectorAll(scope)] : [document.body];
-    const shown = scope
-      ? (element) => element.getClientRects().length > 0 && element.checkVisibility({ visibilityProperty: true })
-      : (element) => Boolean(element.offsetParent) || element.tagName === "BODY";
-    const left = [];
-    let translated = 0;
-    for (const root of roots) {
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        const parent = node.parentElement;
-        if (!parent || agent?.has(node) || unscored(parent)) continue;
-        if (!shown(parent)) continue;
-        const text = node.data.replace(/\s+/g, " ").trim();
-        if (window.__i18nTranslated(text)) {
-          translated += 1;
-          continue;
-        }
-        if (window.__i18nEnglish(text)) left.push(text);
-      }
-    }
-    const clipBox = (element, style) => ({
-      clientWidth: element.clientWidth,
-      scrollWidth: element.scrollWidth,
-      clientHeight: element.clientHeight,
-      scrollHeight: element.scrollHeight,
-      overflowX: style.overflowX,
-      textOverflow: style.textOverflow,
-      overflowY: style.overflowY,
-    });
-    const clippedBox = (element, style) => window.__i18nClipped(clipBox(element, style));
-    const originalOf = (textNode) => {
-      const record = window.__i18nOriginals.get(textNode);
-      return record && record.written === textNode.data ? record.original : undefined;
-    };
-    const englishFits = (element, style) => {
-      const swaps = [];
-      const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-      let textNode;
-      while ((textNode = inner.nextNode())) {
-        const original = originalOf(textNode);
-        if (original !== undefined) swaps.push([textNode, textNode.data, original]);
-      }
-      if (!swaps.length) return false;
-      try {
-        for (const [textNode, , original] of swaps) textNode.data = original;
-        return !clippedBox(element, style);
-      } finally {
-        for (const [textNode, saved] of swaps) if (textNode.data !== saved) textNode.data = saved;
-      }
-    };
-    const clipped = [];
-    const elements = scope
-      ? roots.flatMap((root) => [root, ...root.querySelectorAll("*")])
-      : [...document.querySelectorAll("body *")];
-    for (const element of elements) {
-      // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
-      if (element === document.body || !shown(element) || element.clientWidth < 4) continue;
-      if (unscored(element)) continue;
-      if (unclipped && element.closest(unclipped)) continue;
-      const nodes = [...element.childNodes].filter((child) => child.nodeType === 3 && child.data.trim());
-      const own = nodes
-        .map((child) => child.data.trim())
-        .join(" ")
-        .trim();
-      if (!own || nodes.every((child) => originalOf(child) === undefined)) continue;
-      const style = getComputedStyle(element);
-      const box = clipBox(element, style);
-      if (!window.__i18nClipped(box)) continue;
-      // Its size with the translation, before the English is swapped in.
-      if (englishFits(element, style)) clipped.push({ text: own, ...window.__i18nClipSize(box) });
-    }
-    // The placeholders the plugin translated, of the fields that show them
-    // (empty and rendered), cut where the English was not (#336).
-    const placeholders = [];
-    const squeeze = (text) => text.replace(/\s+/g, " ").trim();
-    const matches = member(Element.prototype, "matches");
-    const recorded = (field) => {
-      const record = window.__i18nPlaceholderOriginals.get(field);
-      return record && record.written === attributeOf(field, "placeholder") ? record.original : undefined;
-    };
-    const cut = [];
-    // A scope may be a form, with its named fields over its members.
-    // Only HTML ones: an `<input>` in an `<svg>` is none.
-    const namespaceOf = member(Element.prototype, "namespaceURI");
-    const fieldsIn = (root) =>
-      [...(matches(root, fields) ? [root] : []), ...member(Element.prototype, "querySelectorAll")(root, fields)].filter(
-        (field) => namespaceOf(field) === "http://www.w3.org/1999/xhtml",
-      );
-    const boxOf = member(Element.prototype, "getBoundingClientRect");
-    // Out of the window in a fixed box: a closed drawer moved off screen.
-    const offScreen = (field) => {
-      const box = boxOf(field);
-      if (box.right > 0 && box.bottom > 0 && box.left < innerWidth && box.top < innerHeight) return false;
-      for (let node = field; node; node = parentOf(node)) if (getComputedStyle(node).position === "fixed") return true;
-      return false;
-    };
-    const rectsOf = member(Element.prototype, "getClientRects");
-    const widthOf = member(HTMLElement.prototype, "offsetWidth");
-    const visible = member(Element.prototype, "checkVisibility");
-    for (const root of roots) {
-      for (const field of fieldsIn(root)) {
-        // Rendered, by the same test with a scope and without: a fixed field
-        // has no `offsetParent`.
-        if (!matches(field, ":placeholder-shown") || !rectsOf(field).length || widthOf(field) < 4) continue;
-        if (!visible(field, { visibilityProperty: true, opacityProperty: true })) continue;
-        // Put away by bb (the phone's closed drawers), as `coveringOverlay` has it.
-        if (closest(field, '[inert], [aria-hidden="true"], [data-state="closed"]') || offScreen(field)) continue;
-        // A hint is protected as the plugin protects hints: an input's own
-        // text is protected, its placeholder is not.
-        if (closest(field, hintProtected) || closest(field, userContentSelector) || translationOff(field)) continue;
-        if (unclipped && closest(field, unclipped)) continue;
-        const english = recorded(field);
-        if (english === undefined) continue;
-        const box = window.__i18nPlaceholderBox(field);
-        const measured = window.__i18nClippedPlaceholder(field, box);
-        if (measured) cut.push({ field, english, box, measured });
-      }
-    }
-    // A cut one counts where bb's English placeholder fits its twin in a
-    // copy of the page in bb's English layout (`inEnglishLayout`, in a
-    // second body), else, without a twin, where it fits the field.
-    const fitsInEnglish = cut.length
-      ? window.__i18nInEnglish(
-          cut.map(({ field }) => field),
-          {
-            textOriginal: originalOf,
-            placeholderOriginal: recorded,
-            measure: (twin) => window.__i18nClippedPlaceholder(twin, window.__i18nPlaceholderBox(twin)) === null,
-            fields,
-          },
-        )
-      : new Map();
-    for (const { field, english, box, measured } of cut) {
-      const fits = fitsInEnglish.has(field)
-        ? fitsInEnglish.get(field)
-        : window.__i18nClippedPlaceholder(field, box, english) !== null;
-      if (fits) {
-        placeholders.push({ text: squeeze(attributeOf(field, "placeholder")), english: squeeze(english), ...measured });
-      }
-    }
-    return { left, translated, clipped, placeholders };
-  }, [
+  return page.evaluate(scanPage, [
     USER_CONTENT_SELECTOR,
     TRANSLATE_NO.source,
     TRANSLATE_YES.source,
