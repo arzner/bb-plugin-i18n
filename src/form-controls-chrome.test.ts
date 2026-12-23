@@ -105,7 +105,7 @@ async function run(
         const append = Node.prototype.appendChild;
         /** `html` in `main`, each of its forms with a hidden control of each name (hiding it, or with a prefix). */
         const fill = (main: Element) => {
-          main.innerHTML = html;
+          main.innerHTML = html.replace(/\{(\w+)\}/g, (_, name: string) => (names.length === 0 ? `field-${name}` : name));
           for (const form of Element.prototype.querySelectorAll.call(main, "form")) {
             for (const name of all) {
               const control = document.createElement("input");
@@ -142,6 +142,8 @@ async function run(
         }
         const copy = document.body.cloneNode(true) as Element;
         for (const control of copy.querySelectorAll('input[type="hidden"]')) control.remove();
+        // The page's own controls, by the name they have in either case.
+        for (const control of copy.querySelectorAll('input[name^="field-"]')) control.setAttribute("name", control.getAttribute("name")!.slice(6));
         translator.stop();
         return { page: copy.innerHTML, errors: thrown };
       },
@@ -285,7 +287,16 @@ const PAGE =
   `<input placeholder="${label}" aria-label="Search"><div class="bb-thread-title"><span>${label}</span></div>` +
   `<label>${label} <input type="checkbox"></label><a href="#" aria-current="page">${label}</a>` +
   `<div translate="no"><span>${label}</span></div><section><h2 id="heading">${label}</h2><ul><li>${other}</li><li><span>${label}</span></li></ul></section></form>` +
-  `<p>${other}</p><div role="dialog" aria-label="${label}"><form><h2>${label}</h2><button>${other}</button></form></div></div>`;
+  `<p>${other}</p><div role="dialog" aria-label="${label}"><form><h2>${label}</h2><button>${other}</button></form></div>` +
+  // #432's review, round 3: two controls of one name (a list of them), a
+  // form that is a dialog or an alert, a row's mention after a form, a
+  // machine's name in an option that is a form. `{name}`: a control named
+  // so where the controls hide members, with a prefix where they do not.
+  `<section aria-label="${label}"><form role="alert"><input name="{parentElement}"><input name="{parentElement}"></form></section><p>${other}</p>` +
+  `<form role="dialog" aria-labelledby="any"><input name="{getAttribute}"></form><div><h2 id="any">${other}</h2><p>${label}</p></div>` +
+  `<form role="dialog"><h2>Checking Chrome…</h2><p>This only takes a moment.</p><input name="{querySelectorAll}"></form>` +
+  `<div><form><input name="{parentElement}"><span>Sent to</span></form> <a data-prompt-mention="true" href="/t">Support</a></div>` +
+  `<div role="listbox"><form role="option" data-value="machine:host_1" aria-label="${label}"><input name="{id}"></form></div></div>`;
 
 describe("the form a page's own code reads (#432's review)", () => {
   it("is left as it was: the translator asks no form for a name, which the form would keep after its control is renamed", async (context) => {
@@ -341,6 +352,8 @@ describe.each(["de", "ru"])("a form whose controls hide its members, in Chrome, 
         expect(plain.errors, scenario).toEqual([]);
         expect(plain.page, scenario).toContain(`<p>${settings}</p>${archive}`);
         expect(plain.page, scenario).toContain(`<span>${label}</span></div><label>`);
+        // A machine's name in a picker's option stays as written.
+        expect(plain.page, scenario).toContain(`data-value="machine:host_1" aria-label="${label}"`);
         const hiding = await run(page, PAGE, locale, scenario, "every");
         expect(hiding.errors, scenario).toEqual([]);
         expect(hiding.page, scenario).toBe(plain.page);

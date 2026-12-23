@@ -12,14 +12,14 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   translator now reads every node it walks or climbs by through their
   prototypes (`src/dom.ts`): the nodes of a walk, bb's changes, a text's
   parent and grandparent, every loop over parents, children and siblings.
-  What such a form holds is read as in any other form, its own hints by
-  their words alone; where code of bb's markup is still misled on a page
-  with such a form, that node, change or row is left as it is, the error
-  goes to the console (`reportError`) and the rest goes on. The
-  translator reads no hidden member of such a form: the form would keep
-  the control under that name after a rename (its past names), for the
-  page's own code too; whether a form hides a member is read from its
-  controls' and images' names.
+  What such a form holds, and its own hints, are read as in any other
+  form; where code of bb's markup is still misled on a page with such a
+  form, that node, change or row is left as it is, the error goes to the
+  console (`reportError`) and the rest goes on. The translator reads no
+  hidden member of such a form: the form would keep the control under
+  that name after a rename (its past names), for the page's own code too;
+  whether a form hides a member is read from its controls' and images'
+  names.
   No measurable cost (Chrome, the catalog's, a timeline's and ten
   timelines' pages, the pages after each run identical to main's).
 - The live check's scan reads a screen whose scope is such a form, or a
