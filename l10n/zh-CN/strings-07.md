@@ -6,6 +6,53 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update check failed | 更新检查失败 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Update check incomplete | 更新检查不完整 |  | `src/bb-0.51-05.json` |
+| Update completed without a job; this BB server predates background updates | 更新已完成但没有任务；此 BB 服务器的版本早于后台更新功能 | index (text) | `src/bb-0.51-07.json` |
+| Update didn't finish | 更新未完成 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Update failed | 更新失败 | ToolsView (aria-label, text, label) | `src/bb-0.51-14.json` |
+| Update in terminal | 在终端中更新 | update-state (label) | `src/bb-0.51-14.json` |
+| Update it to keep using bb when sign-in is required. | 更新后，在要求登录时也能继续使用 bb。 | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
+| Update log copied | 更新日志已复制 | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
+| Update needed | 需要更新 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
+| Update needs attention | 更新需要处理 | ToolsView (aria-label) | `src/bb-0.51-14.json` |
+| Update now | 立即更新 | SettingsView (label) | `src/bb-0.51-13.json` |
+| Update or reinstall bb. | 请更新或重新安装 bb。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Update outside the version range | 更新超出版本范围 | ToolsView (aria-label) | `src/bb-0.51-14.json` |
+| Update preferences | 更新偏好设置 | SettingsView (title) | `src/bb-0.51-13.json` |
+| Update project path | 更新项目路径 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
+| Update retry failed | 重试更新失败 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Update the bb app | 更新 bb 应用 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
+| Update the BB desktop app to open application links. | 请更新 BB 桌面应用以打开应用链接。 | index (text) | `src/bb-0.51-07.json` |
+| Update the BB mobile app to open application links. | 请更新 BB 移动应用以打开应用链接。 | index (text) | `src/bb-0.51-07.json` |
+| Update this app to reconnect | 请更新此应用以重新连接 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Update to | 更新到 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Update x.y.z | 更新到 x.y.z |  | `src/bb-0.51-05.json` |
+| Updated | 已更新 | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-13.json` |
+| Updated at | 更新时间 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-14.json` |
+| Updated plan | 已更新计划 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-09.json` |
+| Updated task | 已更新任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Updated todos | 已更新待办事项 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Updates | 更新 | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
+| Updates settings | 更新设置 |  | `src/bb-0.51-05.json` |
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | 从侧边栏更新按钮的卡片中跳过的更新。只要按钮会显示的每个更新都在此列表中，按钮就保持隐藏，有新更新时重新出现；设为 \[\] 会再次显示。“设置 → 更新”和 bb updates 仍会列出已跳过的更新。 | index (text) | `src/bb-0.51-07.json` |
+| Updates with bb | 随 bb 更新 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-14.json` |
+| Updating | 正在更新 | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-13.json` |
+| Updating bb | 正在更新 bb | SettingsView (text) | `src/bb-0.51-13.json` |
+| Updating bb to | 正在将 bb 更新到 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| Updating document… | 正在更新文档… | plugin docs (text) | `src/bb-0.51-08.json` |
+| Updating plan | 正在更新计划 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-09.json` |
+| Updating plugin… | 正在更新插件… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
+| Updating results | 正在更新结果 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
+| Updating task | 正在更新任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Updating todos | 正在更新待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Updating… | 正在更新… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
+| Upgrade command copied | 已复制升级命令 | SettingsView (successMessage) | `src/bb-0.51-13.json` |
+| Uploading | 正在上传 | plugin composer (text) | `src/bb-0.51-08.json` |
+| Uploading attachments... | 正在上传附件… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-08.json` |
+| Urgent | 紧急 | plugin tasks (urgent) | `src/bb-0.51-11.json` |
+| Usability | 易用性 |  | `src/bb-0.51-05.json` |
+| Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected for this account. Try refreshing usage. | 无法收集此账号的用量。请尝试刷新用量。 |  | `core.json` |
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | 无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。 |  | `core.json` |
 | Usage could not be collected. | 无法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
@@ -30,6 +77,7 @@
 | Usage unavailable. | 用量不可用。 | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | 使用 1–10 个大写字母和数字，并以字母开头。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Use a private getbb.app address. | 使用私有的 getbb.app 地址。 | plugin connect (description) | `src/bb-0.51-08.json` |
+| Use a whole number from 0 to 10000, or leave blank. | 请输入 0 到 10000 之间的整数，或留空。 |  | `src/bb-0.52-templates.json` |
 | Use a worktree you already have | 使用你已有的工作树 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
 | Use an API key | 使用 API 密钥 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Use an API key or header | 使用 API 密钥或请求头 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -70,6 +118,7 @@
 | Use your own OAuth app in Settings | 在设置中使用你自己的 OAuth 应用 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | 使用者来自 |  | `src/bb-0.51-05.json` |
 | Used for prompt voice input. | 用于提示词的语音输入。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Used just now | 使用：刚刚 |  | `src/bb-0.52-templates.json` |
 | used just now | 上次使用 刚刚 |  | `core.json` |
 | User | 用户 | plugin skills, thread-detail (text) | `src/bb-0.51-14.json` |
 | User answer requested | 已请求用户回答 | thread-detail (text) | `src/bb-0.51-13.json` |

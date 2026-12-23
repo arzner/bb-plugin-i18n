@@ -931,3 +931,14 @@ full-width colon above
 | a thread open in split (the sidebar's mini-map) | <title> — 已在分屏中打开; a section: <name> — 包含已在分屏中打开的对话 |
 | a row action's slot ("Row action 1: Archive") | 行操作 1：归档 |
 | the Account Pooler's parent pool | 发送到 <host> 上的池; a provider's own credentials: 自己的凭据 |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | zh-CN |
+|---|---|
+| a shared port's URL (bb connect) | 共享端口 5173 的 URL |
+| an account's usage window (the usage panel's warning) | 用量窗口 |
+| a starred prompt's time (Prompt Library) | 收藏：3 分钟前、使用：2 天前 |
+| an in-progress Git operation (the checkout picker) | 进行中的合并、变基、拣选、还原、操作 |
+| a panel open in split (the navigation's mini-map) | 文档，已在分屏中打开 |
+| LLM tokens (Codex's goal) | 800 个 token |

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Nur Code-Modus: Der Agent schreibt Skripte, die die Tools aufrufen. Beides: Er kann jedes Tool auch direkt aufrufen. Nur direkt: keine Skripte. Eine Änderung gilt ab der nächsten Nachricht eines Threads. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| Code theme JSON must include a non-empty name | Das JSON eines Code-Themes muss einen nicht leeren Namen enthalten | index (message) | `src/bb-0.50-02.json` |
+| Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Namen von Code-Themes dürfen Buchstaben, Ziffern, '.', '\_', ':' und '-' enthalten und nicht mit '.' beginnen | index (text) | `src/bb-0.50-02.json` |
+| Codex | *kept in English on purpose* | plugin account-pool (text, label, title) | `src/bb-0.51.json` |
+| Codex account | Codex-Konto | plugin account-pool (label) | `src/bb-0.50-35.json` |
+| Codex account could not be saved. Start again. | Das Codex-Konto konnte nicht gespeichert werden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex and Claude Code updates available | Updates für Codex und Claude Code verfügbar |  | `src/bb-0.50-07.json` |
 | Codex authorization returned an invalid response. Start again. | Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex authorization URL | Codex-Autorisierungs-URL |  | `src/bb-0.52-templates.json` |
@@ -699,7 +705,9 @@
 | Do you want to make these changes? | Möchtest du diese Änderungen vornehmen? | thread-detail (title) | `src/bb-0.50-22.json` |
 | Do you want to run this command? | Möchtest du diesen Befehl ausführen? | thread-detail (title) | `src/bb-0.50-22.json` |
 | Docs | Dokumentation | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.50-27.json` |
+| Docs panel options | Optionen des Dokumentationsbereichs |  | `src/bb-0.52-templates.json` |
 | Docs shows changes from other windows, agents and | Docs zeigt Änderungen aus anderen Fenstern, von Agents und |  | `src/bb-0.50-08.json` |
+| Docs, open in split | Dokumentation, in geteilter Ansicht geöffnet |  | `src/bb-0.52-templates.json` |
 | Document | Dokument | plugin docs (title) | `src/bb-0.50-29.json` |
 | Document actions | Dokumentaktionen | plugin docs (aria-label) | `src/bb-0.50-29.json` |
 | Document content | Dokumentinhalt | plugin docs (aria-label) | `src/bb-0.50-29.json` |
@@ -1003,13 +1011,5 @@
 | Failed to edit | Bearbeiten fehlgeschlagen |  | `core.json` |
 | Failed to edit message | Nachricht konnte nicht bearbeitet werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to edit the message | Die Nachricht konnte nicht bearbeitet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to edit the message. | Die Nachricht konnte nicht bearbeitet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to enable plugin | Plugin konnte nicht aktiviert werden |  | `src/bb-0.52-templates.json` |
-| Failed to exit Plan mode. | Planmodus konnte nicht verlassen werden. | thread-detail (failureMessage) | `src/bb-0.50-22.json` |
-| Failed to fetch | Abruf fehlgeschlagen |  | `src/bb-0.50-08.json` |
-| Failed to fork thread. | Thread konnte nicht geforkt werden. | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to group queued messages | Nachrichten in der Warteschlange konnten nicht gruppiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to group queued messages. | Nachrichten in der Warteschlange konnten nicht gruppiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

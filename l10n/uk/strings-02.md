@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not copy source checkout path | Не вдалося скопіювати шлях до робочої копії вихідного коду |  | `src/bb-0.52-templates.json` |
+| Could not copy the document | Не вдалося скопіювати документ | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not copy the link | Не вдалося скопіювати посилання | plugin github (text) | `src/bb-0.51-08.json` |
+| Could not derive a project name from that path. | Не вдалося визначити назву проєкту з цього шляху. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
+| Could not list files | Не вдалося отримати список файлів | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
+| Could not list the machines. | Не вдалося отримати список машин. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not load machine variables. Try refreshing this page. | Не вдалося завантажити змінні машини. Спробуй оновити сторінку. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Could not load models. | Не вдалося завантажити моделі. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
 | Could not load phone pairing: | Не вдалося завантажити сполучення з телефоном: | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -341,6 +347,8 @@
 | Do you want to make these changes? | Внести ці зміни? | thread-detail (title) | `src/bb-0.51-02.json` |
 | Do you want to run this command? | Виконати цю команду? | thread-detail (title) | `src/bb-0.51-02.json` |
 | Docs | Документи | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.51-08.json` |
+| Docs panel options | Параметри панелі документів |  | `src/bb-0.52-templates.json` |
+| Docs, open in split | Документи, відкрито поруч |  | `src/bb-0.52-templates.json` |
 | Document | Документ | plugin docs (title) | `src/bb-0.51-08.json` |
 | Document actions | Дії з документом | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Document content | Вміст документа | plugin docs (aria-label) | `src/bb-0.51-08.json` |
@@ -757,6 +765,13 @@
 | Filters: Status: Active | Фільтри: Статус: Активні |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Active, Paused | Фільтри: Статус: Активні, призупинені |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Paused | Фільтри: Статус: Призупинено |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official | Фільтри: Тип: BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official, User | Фільтри: Тип: BB Official, користувач |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin | Фільтри: Тип: Входить до плагіна |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official | Фільтри: Тип: Входить до плагіна, BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official, User | Фільтри: Тип: Входить до плагіна, BB Official, користувач |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, User | Фільтри: Тип: Входить до плагіна, користувач |  | `src/bb-0.52-templates.json` |
+| Filters: Type: User | Фільтри: Тип: Користувач |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | Знаходь і відновлюй архівовані треди з усіх проєктів. |  | `src/bb-0.51-03.json` |
 | Find in page | Знайти на сторінці | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | Знайти в терміналі | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -767,6 +782,11 @@
 | Finding files | Шукає файли | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Finish | Завершити | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | Завершити вхід за адресою, на якій зупинився браузер, якщо браузер не зміг зв’язатися з bb | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Finish or abort the cherry-pick to change branches. | Заверши або перерви cherry-pick, щоб змінити гілку. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the merge to change branches. | Заверши або перерви злиття, щоб змінити гілку. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the operation to change branches. | Заверши або перерви операцію, щоб змінити гілку. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the rebase to change branches. | Заверши або перерви ребейз, щоб змінити гілку. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the revert to change branches. | Заверши або перерви revert, щоб змінити гілку. |  | `src/bb-0.52-templates.json` |
 | Finish signing in in the tab that opened. | Заверши вхід у вкладці, що відкрилася. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish signing in on | Заверши вхід на | plugin connect (text) | `src/bb-0.52-04.json` |
 | Finish voice input first. | Спершу заверши голосове введення. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -892,11 +912,13 @@
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | URL або домен GitHub Enterprise (порожньо для github.com) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | Задачі GitHub | plugin github (label) | `src/bb-0.51-11.json` |
+| GitHub panel options | Параметри панелі GitHub |  | `src/bb-0.52-templates.json` |
 | GitHub PR Status | Статус PR на GitHub | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | GitHub pull request status and actions for each environment's branch | Статус пул-реквесту GitHub і дії для гілки кожного середовища | marketplace, plugin github-pr-status (description, manifest.description) | `src/bb-0.51-11.json` |
 | GitHub pull requests | Пул-реквести GitHub | plugin github (label) | `src/bb-0.51-11.json` |
 | GitHub repository URL · npm:package\[@version\] · ./local/path | URL репозиторію GitHub · npm:package\[@version\] · ./local/path | ToolsView (text) | `src/bb-0.51-03.json` |
 | GitHub Star | Зірка GitHub | marketplace, plugin github-star (displayName, manifest.name) | `src/bb-0.51-09.json` |
+| GitHub, open in split | GitHub, відкрито поруч |  | `src/bb-0.52-templates.json` |
 | Give agents extra instructions and context for tasks on this bb host. | Давай агентам додаткові інструкції й контекст для завдань на цьому хості bb. | plugin custom-instructions (description) | `src/bb-0.51-11.json` |
 | Give BB Full Disk Access in System Settings → Privacy \& Security, then try again. | Надай BB повний доступ до диска в Системних параметрах → Конфіденційність і безпека, а потім спробуй ще раз. | plugin-frontend (needsFullDiskAccess) | `src/bb-0.51-03.json` |
 | Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | Дати Claude Code інструменти Artifact для читання, публікації й редагування артефактів claude.ai. Claude може публікувати приватні сторінки на claude.ai без запиту. Потрібен вхід у claude.ai на хості. Діє з наступного ходу. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
@@ -990,27 +1012,5 @@
 | How long the token lasts, from 1s to 24h. Defaults to 1h | Термін дії токена, від 1s до 24h. Типово 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | Як під’єднуються машини | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | Як працюють маркетплейси | SettingsView (title) | `src/bb-0.52-01.json` |
-| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Яку частку будь-якого ліміту використання обліковий запис може витратити, перш ніж нові розмови почнуть надавати перевагу іншим обліковим записам. Після цього порогу обліковий запис і далі обслуговує свої розмови, доки провайдер не відмовить йому. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| How the agent calls tools | Як агент викликає інструменти | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| How the list groups threads: by project, chronologically with custom sections, or by machine. | Як список групує треди: за проєктами, хронологічно з власними розділами або за машинами. | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| How variables apply | Як застосовуються змінні | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
-| HTML view mode | Режим перегляду HTML | FilePreview (text) | `src/bb-0.51-03.json` |
-| HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | HTTP(S)-URL для висхідних ключів; для switchThreshold — число більше 0 і не більше 1 (частка квоти, з якої перевага надається іншим обліковим записам); для accountSelection — stay, first, spread або expiring-first; для parentMode — proxy або isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
-| I have the app | У мене є застосунок | plugin connect (text) | `src/bb-0.52-04.json` |
-| I've quit it | Я закрив його | SettingsView (text) | `src/bb-0.51-03.json` |
-| I've turned it on | Я ввімкнув його | SettingsView (text) | `src/bb-0.51-03.json` |
-| Icons on the left edge | Значки біля лівого краю | plugin navigation (description) | `src/bb-0.51-09.json` |
-| Idle | Простоює | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Ignored invalid realtime message | Проігноровано некоректне повідомлення реального часу | index (text) | `src/bb-0.51-03.json` |
-| Image | Зображення | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
-| Image attachment | Вкладене зображення | ThreadOutline (text) | `src/bb-0.51-03.json` |
-| Image generation failed | Не вдалося згенерувати зображення | thread-detail (text) | `src/bb-0.51-03.json` |
-| Image preview | Перегляд зображення | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
-| Image preview unavailable. | Перегляд зображення недоступний. | thread-detail (text) | `src/bb-0.51-03.json` |
-| Images | Образи | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Import | Імпорт | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
-| Import failed. | Не вдалося імпортувати. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import from .env | Імпорт із .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | Імпортуй до 50 за раз. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

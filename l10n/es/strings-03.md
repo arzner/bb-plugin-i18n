@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How the agent calls tools | Cómo llama el agente a las herramientas | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| How the list groups threads: by project, chronologically with custom sections, or by machine. | Cómo agrupa la lista los hilos: por proyecto, cronológicamente con secciones personalizadas o por máquina. | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| How variables apply | Cómo se aplican las variables | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
+| HTML view mode | Modo de vista HTML | FilePreview (text) | `src/bb-0.51-03.json` |
+| HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | URL HTTP(S) para las claves upstream, un número mayor que 0 y como máximo 1 para switchThreshold (la fracción de cuota a partir de la cual se prefieren otras cuentas), stay, first, spread o expiring-first para accountSelection, proxy o isolate para parentMode | plugin account-pool (description) | `src/bb-0.52-02.json` |
+| I have the app | Ya tengo la app | plugin connect (text) | `src/bb-0.52-04.json` |
+| I've quit it | Ya la he cerrado | SettingsView (text) | `src/bb-0.51-03.json` |
+| I've turned it on | Ya lo he activado | SettingsView (text) | `src/bb-0.51-03.json` |
+| Icons on the left edge | Iconos en el borde izquierdo | plugin navigation (description) | `src/bb-0.51-09.json` |
+| Idle | Inactivo | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Ignored invalid realtime message | Se ignoró un mensaje en tiempo real no válido | index (text) | `src/bb-0.51-03.json` |
+| Image | Imagen | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
+| Image attachment | Imagen adjunta | ThreadOutline (text) | `src/bb-0.51-03.json` |
+| Image generation failed | Error al generar la imagen | thread-detail (text) | `src/bb-0.51-03.json` |
+| Image preview | Vista previa de imagen | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
+| Image preview unavailable. | Vista previa de imagen no disponible. | thread-detail (text) | `src/bb-0.51-03.json` |
+| Images | Imágenes | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Import | Importar | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
+| Import failed. | Error al importar. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import from .env | Importar desde .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Import up to 50 at a time. | Importa hasta 50 a la vez. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | Importancia | plugin memory (text) | `src/bb-0.51-09.json` |
 | Imported | Importado | plugin skills (label) | `src/bb-0.51-03.json` |
 | Importing from this browser isn't possible on this platform. | Importar desde este navegador no es posible en esta plataforma. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
 | Importing… | Importando… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -174,6 +196,7 @@
 | Last update failed | La última actualización falló | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | Último uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Last used just now | Último uso: hace un momento |  | `src/bb-0.52-templates.json` |
+| Last view of Headless browser | Última vista del navegador headless |  | `src/bb-0.52-templates.json` |
 | Later version | Versión posterior | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | No se puede notificar al último agente que respondió | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | Última versión desconocida | update-state (label) | `src/bb-0.51-03.json` |
@@ -236,6 +259,7 @@
 | Live microphone preview | Vista previa del micrófono en vivo | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | Vista previa en vivo | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Live runtime work failed because the provider stopped sending progress | El trabajo en curso falló porque el proveedor dejó de enviar progreso |  | `src/bb-0.52-notices.json` |
+| Live view of Headless browser | Vista en directo del navegador headless |  | `src/bb-0.52-templates.json` |
 | Load diff | Cargar diff | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | Cargar actividad anterior | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | Error al cargar |  | `src/bb-0.52-05.json` |
@@ -505,6 +529,11 @@
 | Model sign-ins | Inicios de sesión de modelos | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Modificado | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: fold level 1 | Monaco: plegar hasta el nivel 1 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 2 | Monaco: plegar hasta el nivel 2 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 3 | Monaco: plegar hasta el nivel 3 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 4 | Monaco: plegar hasta el nivel 4 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 5 | Monaco: plegar hasta el nivel 5 |  | `src/bb-0.52-templates.json` |
 | Monitored | Supervisado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | Supervisando | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | Mensual | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -620,6 +649,7 @@
 | New thread in this environment | Nuevo hilo en este entorno | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | Nuevo hilo en la sección «Hilos» |  | `core.json` |
 | New thread options | Opciones de nuevo hilo |  | `src/bb-0.52-05.json` |
+| New thread, open in split | Nuevo hilo, abierto en división |  | `src/bb-0.52-templates.json` |
 | New Todo task | Nueva tarea: Pendiente |  | `src/bb-0.52-templates.json` |
 | New window | Nueva ventana | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | Nuevo worktree | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
@@ -985,36 +1015,5 @@
 | OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI (ChatGPT subscription) | OpenAI (suscripción a ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI está limitando la frecuencia de las comprobaciones de uso de esta cuenta. |  | `core.json` |
-| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI está limitando la frecuencia de las comprobaciones de uso de esta cuenta. Se muestra la última actualización. |  | `core.json` |
-| opened by | abierta por<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
-| Opening… | Abriendo… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Opens a search view | Abre una vista de búsqueda | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
-| Opens ChatGPT with a device code | Abre ChatGPT con un código de dispositivo | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Opens claude.ai, paste the code back | Abre claude.ai; después pega aquí el código | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Opens files the plugin shows in a plugin-provided viewer. | Abre los archivos que muestra el plugin en un visor propio del plugin. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens in a new tab | Se abre en una pestaña nueva | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens plugin content beside the composer, sharing the mention menu's placement. | Abre contenido del plugin junto al cuadro de mensaje, en el mismo lugar que el menú de menciones. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens supported files in a plugin-provided viewer. | Abre los archivos compatibles en un visor propio del plugin. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens these files in a plugin-provided viewer: | Abre estos archivos en un visor propio del plugin: | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens this plugin's configuration. | Abre la configuración de este plugin. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Operation | Operación | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Operation interrupted | Operación interrumpida |  | `src/bb-0.52-05.json` |
-| Operation update | Actualización de la operación |  | `src/bb-0.52-05.json` |
-| Optional | Opcional | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
-| Optional. Linking a bb project enables dispatching to agents. | Opcional. Vincular un proyecto de bb permite enviar tareas a agentes. | plugin tasks (hint) | `src/bb-0.51-09.json` |
-| Options | Opciones | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
-| Opus 7 day | Opus 7 días | plugin account-pool (opus) | `src/bb-0.52-04.json` |
-| Orange | Naranja | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
-| Order of built-in and plugin sidebar footer actions. | Orden de las acciones integradas y de plugins del pie de la barra lateral. | index (text) | `src/bb-0.51-04.json` |
-| Order of sidebar navigation destinations. | Orden de los destinos de navegación de la barra lateral. | index (text) | `src/bb-0.51-04.json` |
-| Organize | Organizar | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
-| Orphan cleanup started in the background. | La limpieza de huérfanos empezó en segundo plano. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Orphaned | Huérfano | plugin storage-retention (label) | `src/bb-0.51-09.json` |
-| Orphaned files deleted | Archivos huérfanos eliminados | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
-| Orphaned storage | Almacenamiento huérfano | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | Otro | plugin provider-acp (title) | `src/bb-0.51-11.json` |
-| Other 7 day | Otros 7 días | plugin account-pool (other) | `src/bb-0.52-04.json` |
-| Other devices sign in once with a pairing code. | Los demás dispositivos inician sesión una vez con un código de vinculación. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Other instances | Otras instancias | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

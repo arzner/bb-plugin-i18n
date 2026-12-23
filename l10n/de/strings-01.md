@@ -486,6 +486,7 @@
 | Automations | Automatisierungen | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.50-04.json` |
 | Automations panel options | Optionen des Automatisierungsbereichs |  | `src/bb-0.50-06.json` |
 | Automations plugin details | Details zum Plugin Automations |  | `src/bb-0.50-06.json` |
+| Automations, open in split | Automatisierungen, in geteilter Ansicht geöffnet |  | `src/bb-0.52-templates.json` |
 | Available | Verfügbar | ToolsView, plugin workflows (text) | `src/bb-0.50-26.json` |
 | Available in | Verfügbar in | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Bei Bedarf verfügbar | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -769,6 +770,11 @@
 | Checkout | Auschecken | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.50-18.json` |
 | Checkout an existing branch | Einen vorhandenen Branch auschecken | plugin environment-project-checkout (title) | `src/bb-0.50-30.json` |
 | Checkout blocked before the first commit | Checkout vor dem ersten Commit blockiert | plugin environment-project-checkout (reason) | `src/bb-0.50-30.json` |
+| Checkout blocked by an in-progress cherry-pick | Checkout durch laufenden Cherry-Pick blockiert |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | Checkout durch laufenden Merge blockiert |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | Checkout durch laufenden Vorgang blockiert |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | Checkout durch laufenden Rebase blockiert |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | Checkout durch laufenden Revert blockiert |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | Checkout durch nicht committete Änderungen blockiert | plugin environment-project-checkout (reason) | `src/bb-0.50-30.json` |
 | Checkout blocked by unresolved conflicts | Checkout durch ungelöste Konflikte blockiert | plugin environment-project-checkout (reason) | `src/bb-0.50-30.json` |
 | Checkout blocked while HEAD is detached | Checkout blockiert, solange HEAD losgelöst ist | plugin environment-project-checkout (reason) | `src/bb-0.50-30.json` |
@@ -1006,11 +1012,5 @@
 | Code expires in | Code läuft ab in | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
 | Code mode and direct tools | Code und direkt | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only | Nur Code-Modus | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
-| Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Nur Code-Modus: Der Agent schreibt Skripte, die die Tools aufrufen. Beides: Er kann jedes Tool auch direkt aufrufen. Nur direkt: keine Skripte. Eine Änderung gilt ab der nächsten Nachricht eines Threads. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
-| Code theme JSON must include a non-empty name | Das JSON eines Code-Themes muss einen nicht leeren Namen enthalten | index (message) | `src/bb-0.50-02.json` |
-| Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Namen von Code-Themes dürfen Buchstaben, Ziffern, '.', '\_', ':' und '-' enthalten und nicht mit '.' beginnen | index (text) | `src/bb-0.50-02.json` |
-| Codex | *kept in English on purpose* | plugin account-pool (text, label, title) | `src/bb-0.51.json` |
-| Codex account | Codex-Konto | plugin account-pool (label) | `src/bb-0.50-35.json` |
-| Codex account could not be saved. Start again. | Das Codex-Konto konnte nicht gespeichert werden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

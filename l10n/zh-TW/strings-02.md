@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not check which keys to re-enter. | 無法檢查需要重新輸入哪些金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | 無法複製開發資料路徑 |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | 無法複製來源工作副本路徑 |  | `src/bb-0.52-templates.json` |
+| Could not copy the document | 無法複製文件 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not copy the link | 無法複製連結 | plugin github (text) | `src/bb-0.51-08.json` |
+| Could not derive a project name from that path. | 無法從該路徑推導出專案名稱。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
 | Could not list files | 無法列出檔案 | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
 | Could not list the machines. | 無法列出機器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not load machine variables. Try refreshing this page. | 無法載入機器變數。請嘗試重新整理此頁面。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
@@ -343,6 +349,8 @@
 | Do you want to make these changes? | 要進行這些變更嗎？ | thread-detail (title) | `src/bb-0.51-02.json` |
 | Do you want to run this command? | 要執行此命令嗎？ | thread-detail (title) | `src/bb-0.51-02.json` |
 | Docs | 文件 | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.51-08.json` |
+| Docs panel options | 「文件」面板選項 |  | `src/bb-0.52-templates.json` |
+| Docs, open in split | 文件，已在分割畫面中開啟 |  | `src/bb-0.52-templates.json` |
 | Document | 文件 | plugin docs (title) | `src/bb-0.51-08.json` |
 | Document actions | 文件操作 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Document content | 文件內容 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
@@ -759,6 +767,13 @@
 | Filters: Status: Active | 篩選：狀態：使用中 |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Active, Paused | 篩選：狀態：使用中、已暫停 |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Paused | 篩選：狀態：已暫停 |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official | 篩選：類型：BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official, User | 篩選：類型：BB Official、使用者 |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin | 篩選：類型：包含在外掛中 |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official | 篩選：類型：包含在外掛中、BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official, User | 篩選：類型：包含在外掛中、BB Official、使用者 |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, User | 篩選：類型：包含在外掛中、使用者 |  | `src/bb-0.52-templates.json` |
+| Filters: Type: User | 篩選：類型：使用者 |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | 在所有專案中尋找並還原已封存的對話。 |  | `src/bb-0.51-03.json` |
 | Find in page | 在頁面中尋找 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | 在終端機中尋找 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -769,6 +784,11 @@
 | Finding files | 正在尋找檔案 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Finish | 完成 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | 當瀏覽器無法連到 bb 時，透過瀏覽器最後停留的位址完成登入 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Finish or abort the cherry-pick to change branches. | 請完成或中止揀選，以切換分支。 |  | `src/bb-0.52-templates.json` |
+| Finish or abort the merge to change branches. | 請完成或中止合併，以切換分支。 |  | `src/bb-0.52-templates.json` |
+| Finish or abort the operation to change branches. | 請完成或中止操作，以切換分支。 |  | `src/bb-0.52-templates.json` |
+| Finish or abort the rebase to change branches. | 請完成或中止 rebase，以切換分支。 |  | `src/bb-0.52-templates.json` |
+| Finish or abort the revert to change branches. | 請完成或中止還原，以切換分支。 |  | `src/bb-0.52-templates.json` |
 | Finish signing in in the tab that opened. | 請在開啟的分頁中完成登入。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish signing in on | 請在以下網址完成登入： | plugin connect (text) | `src/bb-0.52-04.json` |
 | Finish voice input first. | 請先完成語音輸入。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -894,11 +914,13 @@
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | GitHub Enterprise URL/網域（github.com 留空） | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | GitHub Issue | plugin github (label) | `src/bb-0.51-11.json` |
+| GitHub panel options | 「GitHub」面板選項 |  | `src/bb-0.52-templates.json` |
 | GitHub PR Status | GitHub PR 狀態 | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | GitHub pull request status and actions for each environment's branch | 每個環境分支的 GitHub Pull Request 狀態和操作 | marketplace, plugin github-pr-status (description, manifest.description) | `src/bb-0.51-11.json` |
 | GitHub pull requests | GitHub Pull Request | plugin github (label) | `src/bb-0.51-11.json` |
 | GitHub repository URL · npm:package\[@version\] · ./local/path | GitHub 存放庫 URL · npm:package\[@version\] · ./local/path | ToolsView (text) | `src/bb-0.51-03.json` |
 | GitHub Star | GitHub 星號 | marketplace, plugin github-star (displayName, manifest.name) | `src/bb-0.51-09.json` |
+| GitHub, open in split | GitHub，已在分割畫面中開啟 |  | `src/bb-0.52-templates.json` |
 | Give agents extra instructions and context for tasks on this bb host. | 為此 bb 主機上的任務向代理程式提供額外的指令和上下文。 | plugin custom-instructions (description) | `src/bb-0.51-11.json` |
 | Give BB Full Disk Access in System Settings → Privacy \& Security, then try again. | 請在「系統設定 → 隱私權與安全性」中為 BB 授予完整磁碟取用權限，然後重試。 | plugin-frontend (needsFullDiskAccess) | `src/bb-0.51-03.json` |
 | Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | 為 Claude Code 提供 Artifact 工具，用於讀取、發布和編輯 claude.ai 產物。Claude 可能會在不詢問的情況下將私有頁面發布到 claude.ai。需要在主機上登入 claude.ai。從下一回合開始生效。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
@@ -990,27 +1012,5 @@
 | How devices reach this server | 裝置如何連線到此伺服器 | AddMachineDialog (title) | `src/bb-0.51-03.json` |
 | How long a question card stays open waiting for your answer. | 問題卡片等待你回答時保持開啟的時長。 | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
 | How long the token lasts, from 1s to 24h. Defaults to 1h | 權杖有效期，從 1s 到 24h。預設為 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| How machines connect | 機器如何連線 | SettingsView (title) | `src/bb-0.51-03.json` |
-| How marketplaces work | 市集的運作方式 | SettingsView (title) | `src/bb-0.52-01.json` |
-| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 帳號的任一用量限額達到此比例時，新對話會優先使用其他帳號。超過後，該帳號仍會繼續服務其現有對話，直到提供者拒絕它。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| How the agent calls tools | 代理程式呼叫工具的方式 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| How the list groups threads: by project, chronologically with custom sections, or by machine. | 清單如何將對話分組：依專案、依時間順序搭配自訂區段，或依機器。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| How variables apply | 變數的套用方式 | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
-| HTML view mode | HTML 檢視模式 | FilePreview (text) | `src/bb-0.51-03.json` |
-| HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | 上游金鑰的 HTTP(S) URL；switchThreshold 為大於 0 且不超過 1 的數（從該配額比例起優先使用其他帳號）；accountSelection 為 stay、first、spread 或 expiring-first；parentMode 為 proxy 或 isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
-| I have the app | 我已經有應用程式 | plugin connect (text) | `src/bb-0.52-04.json` |
-| I've quit it | 我已結束 | SettingsView (text) | `src/bb-0.51-03.json` |
-| I've turned it on | 我已開啟 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Icons on the left edge | 左邊緣的圖示 | plugin navigation (description) | `src/bb-0.51-09.json` |
-| Idle | 閒置 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Ignored invalid realtime message | 已忽略無效的即時訊息 | index (text) | `src/bb-0.51-03.json` |
-| Image | 圖片 | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
-| Image attachment | 圖片附件 | ThreadOutline (text) | `src/bb-0.51-03.json` |
-| Image generation failed | 圖片生成失敗 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Image preview | 圖片預覽 | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
-| Image preview unavailable. | 圖片預覽無法使用。 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Images | 映像 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Import | 匯入 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
-| Import failed. | 匯入失敗。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

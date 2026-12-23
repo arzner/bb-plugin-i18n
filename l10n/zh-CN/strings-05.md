@@ -6,6 +6,36 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project id, as \`bb project list\` prints it | 项目 ID，与 \`bb project list\` 输出的一致 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
+| Project ids whose rows are collapsed. | 已折叠行的项目 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Project information | 项目信息 | ProjectDetailSettingsView (title) | `src/bb-0.51-11.json` |
+| Project name | 项目名称 | plugin thread-list (label) | `src/bb-0.51-11.json` |
+| Project name cannot be empty. | 项目名称不能为空。 |  | `src/bb-0.52-templates.json` |
+| Project name: | 项目名称： | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
+| Project path | 项目路径 | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-11.json` |
+| Project path must be an absolute path. | 项目路径必须是绝对路径。 | index (text) | `src/bb-0.51-06.json` |
+| Project path must point to a project directory, not the filesystem root. | 项目路径必须指向项目目录，而不是文件系统根目录。 | index (text) | `src/bb-0.51-06.json` |
+| Project settings | 项目设置 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-06.json` |
+| Project source has no commits. Create an initial commit before creating a worktree | 项目源没有提交。创建工作树前请先创建初始提交 |  | `src/bb-0.51-03.json` |
+| Project source unavailable | 项目源不可用 |  | `src/bb-0.51-03.json` |
+| Project Sources | 项目源 |  | `src/bb-0.51-03.json` |
+| Project worktree counts on this machine | 这台机器上各项目的工作树数量 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Project: Agent chooses | 项目：由智能体选择 |  | `core.json` |
+| Project: All projects | 项目：所有项目 |  | `core.json` |
+| Project: Loading projects… | 项目：正在加载项目… |  | `core.json` |
+| Project: No project | 项目：无项目 |  | `src/bb-0.51-03.json` |
+| Project: Personal | 项目：个人 |  | `core.json` |
+| Project: Work in a project | 项目：在项目中工作 |  | `core.json` |
+| Projects | 项目 | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-07.json` |
+| Projects group tasks under a shared key prefix. | 项目将任务归入同一个编号前缀下。 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Projects settings | 项目设置 |  | `src/bb-0.51-03.json` |
+| Projects unavailable | 项目不可用 |  | `src/bb-0.51-03.json` |
+| Projects, sections, and nested threads. | 项目、分区和嵌套对话。 |  | `src/bb-0.51-03.json` |
+| Prompt | 提示词 | plugin automations (text) | `src/bb-0.51-03.json` |
+| Prompt actions | 提示词操作 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Prompt cache expired | 提示词缓存已过期 | thread-detail (label) | `src/bb-0.51-13.json` |
+| Prompt Library | 提示词库 | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.51-07.json` |
+| Prompt mentions | 提示词提及 | thread-detail (label) | `src/bb-0.51-14.json` |
 | Prompt mode | 提示词模式 |  | `src/bb-0.51-03.json` |
 | Prompt preview | 提示词预览 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
 | Prompt required | 需要提示词 | plugin automations (text) | `src/bb-0.51-03.json` |
@@ -82,6 +112,8 @@
 | Put your agents to work. | 让你的智能体开始工作。 |  | `src/bb-0.51-03.json` |
 | QA override for Anthropic traffic. | Anthropic 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
 | QA override for ChatGPT Codex traffic. | ChatGPT Codex 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
+| QR code to install bb on Android | 在 Android 上安装 bb 的二维码 |  | `src/bb-0.52-templates.json` |
+| QR code to install bb on iPhone | 在 iPhone 上安装 bb 的二维码 |  | `src/bb-0.52-templates.json` |
 | QR code to pair the bb mobile app | 用于配对 bb 移动应用的二维码 | plugin connect (alt) | `src/bb-0.51-03.json` |
 | QR code to sign another device in | 用于登录另一台设备的二维码 | SettingsView (alt) | `src/bb-0.52-01.json` |
 | Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -974,37 +1006,5 @@
 | Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 此机器离线时在侧边栏显示提醒。笔记本电脑默认：关。 |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 此机器离线时在侧边栏显示提醒。未知类型的机器默认：开。 |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for servers: on. | 此机器离线时在侧边栏显示提醒。服务器默认：开。 |  | `src/bb-0.52-02.json` |
-| Show again | 再次显示 |  | `src/bb-0.51-04.json` |
-| Show all | 全部显示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-12.json` |
-| Show all machines | 显示所有机器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-11.json` |
-| Show all notifications | 显示所有通知 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show an environment's git status | 显示环境的 Git 状态 | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | 显示为文本 | PluginChoiceSettings (title) | `src/bb-0.51-11.json` |
-| Show changed files and the merge base above the composer. | 在输入框上方显示已更改的文件和合并基准。 | plugin git (description) | `src/bb-0.51-09.json` |
-| Show changes | 显示更改 |  | `src/bb-0.51-04.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | 在“完全访问”中显示 Claude Code 自身的批准提示：permissions.ask 规则、回答 ask 的 PreToolUse 钩子，以及 Claude Code 内置的安全检查。关闭则批准所有请求，无人值守的对话永远不会等待。从下一轮次开始生效。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Show Commit button | 显示“提交”按钮 | plugin git (label) | `src/bb-0.51-09.json` |
-| Show Commit in the thread header and actions menu. | 在对话标题栏和操作菜单中显示“提交”。 | plugin git (description) | `src/bb-0.51-09.json` |
-| Show current context usage | 显示当前上下文用量 |  | `src/bb-0.51-04.json` |
-| Show details | 显示详情 | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-07.json` |
-| Show diagnostic events | 显示诊断事件 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
-| Show diff | 显示差异 | plugin git (text) | `src/bb-0.52-02.json` |
-| Show diff panel | 显示差异面板 |  | `src/bb-0.51-04.json` |
-| Show diff panel (Ctrl + D) | 显示差异面板（Ctrl + D） |  | `src/bb-0.51-04.json` |
-| Show diff panel (⌘ D) | 显示差异面板（⌘ D） |  | `src/bb-0.51-04.json` |
-| Show each thread's agent provider icon before its title. | 在每个对话标题前显示其智能体提供商的图标。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Show fewer | 收起 | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Show fewer machines | 显示较少机器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-11.json` |
-| Show footer | 显示页脚 | index (text) | `src/bb-0.51-06.json` |
-| Show full description | 显示完整描述 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Show full diff | 显示完整差异 |  | `src/bb-0.51-04.json` |
-| Show full message | 显示完整消息 | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Show Git changes above the composer | 在输入框上方显示 Git 更改 | plugin git (label) | `src/bb-0.51-09.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | 在助手消息中内联显示 HTML 可视化内容（在回复中以围栏代码块编写，或从工作区或对话存储文件中读取），以及来自文件的 Markdown 文档。 | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-07.json` |
-| Show images in remote inline visualizations | 在远程内联可视化中显示图片 | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | 在文件中显示 | plugin monaco-editor (label) | `src/bb-0.51-09.json` |
-| Show in sidebar | 在侧边栏中显示 |  | `src/bb-0.51-04.json` |
-| Show keyboard hints when holding CMD / Control | 按住 CMD / Control 时显示键盘提示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-12.json` |
-| Show less | 收起 | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

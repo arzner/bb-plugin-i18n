@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6339 |
+| translated | 6388 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 797 |
-| hints with the name their place shows | 157 |
+| templates | 818 |
+| hints with the name their place shows | 159 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 25 |
+| context-dependent translations | 26 |
 | sentences translated as one unit | 113 |
 | window titles | 40 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex user code |
-| [2](strings-02.md) | Codex, Claude Code and Pi updates availa… | Failed to mark thread unread |
-| [3](strings-03.md) | Failed to mark thread unread. | Mergeability unknown |
-| [4](strings-04.md) | Mergeable | Prompt mentions |
-| [5](strings-05.md) | Prompt mode | Show less |
-| [6](strings-06.md) | Show machines | Usage |
-| [7](strings-07.md) | Usage could not be collected for this ac… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex provider routing changed; conversa… |
+| [2](strings-02.md) | Codex receives the skills you pick as sk… | Failed to load thread storage |
+| [3](strings-03.md) | Failed to load thread. | MCP HTTP request failed |
+| [4](strings-04.md) | MCP in | Project ID |
+| [5](strings-05.md) | Project id, as \`bb project list\` prints… | Show a warning in the sidebar while this… |
+| [6](strings-06.md) | Show again | Update blocked |
+| [7](strings-07.md) | Update check failed | 🧠 Extended |
 
 ## Templates
 
@@ -887,6 +887,27 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Image `{n}` Dockerfile | 镜像 `{n}` 的 Dockerfile |
 | Image `{n}` Modal image ID | 镜像 `{n}` 的 Modal 镜像 ID |
 | Image `{n}` source | 镜像 `{n}` 来源 |
+| Copy share URL for port `{n}` | 复制共享端口 `{n}` 的 URL |
+| Revoke all (`{n}`) shared ports on `{name}` | 撤销 `{name}` 上的全部共享端口（`{n}` 个） |
+| Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | 你的 `{name}` 账号已达到设备数量上限。要配对这部手机，请在仪表板中撤销一台不再使用的设备。 |
+| · `{n}` viewing remotely | · 远程查看：`{n}` |
+| Failed to send to main thread: {message} | 无法发送到主对话：{message} |
+| Failed to start side chat: {message} | 无法开始侧边对话：{message} |
+| Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | 为 bb 提供私有 HTTPS 地址 `{name}`。只有你 tailnet 中的设备才能打开。 |
+| Give this thread its own worktree of `{name}`, started from that repository's default branch and named like the thread's branch, instead of the shared folder | 为此对话提供 `{name}` 的专用工作树（从该仓库的默认分支创建，并以对话的分支命名），而不是共享文件夹 |
+| History unavailable: {message} | 历史记录不可用：{message} |
+| Starred `{n}`m ago | 收藏：`{n}` 分钟前 |
+| Starred `{n}`h ago | 收藏：`{n}` 小时前 |
+| Starred `{n}`d ago | 收藏：`{n}` 天前 |
+| Used `{n}`m ago | 使用：`{n}` 分钟前 |
+| Used `{n}`h ago | 使用：`{n}` 小时前 |
+| Used `{n}`d ago | 使用：`{n}` 天前 |
+| PDF request failed with status `{n}`. | PDF 请求失败，状态码 `{n}`。 |
+| The registry could not be reached: {message} | 无法连接注册表：{message} |
+| Showing a saved copy. The registry could not be reached: {message} | 显示已保存的副本。无法连接注册表：{message} |
+| `{n}` tokens | `{n}` 个 token |
+| `{n}` / `{n2}` tokens | `{n}` / `{n2}` 个 token |
+| More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | 更多，任务：`{n}` 个未完成任务 |
 
 ## Hints with the name their place shows
 
@@ -1057,6 +1078,8 @@ in its place, never for another label of the same shape.
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 已在分屏中打开 |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 已在分屏中打开；{label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 包含已在分屏中打开的对话 |
+| `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：某个账号的用量窗口已用至少 80%。 |
+| `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：某个账号的用量窗口已用至少 95%。 |
 
 ## The sidebar's usage panel
 
@@ -1120,6 +1143,7 @@ else the string's own row applies.
 | elapsed | as the word of bb's markup "workflow-run-time" | （已运行） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
 | total | as the word of bb's markup "workflow-run-time" | （共用时） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | 来自 | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
+| Image | in the plugin "environment-modal-sandbox" | 镜像 | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
 
 ## Sentences translated as one unit
 

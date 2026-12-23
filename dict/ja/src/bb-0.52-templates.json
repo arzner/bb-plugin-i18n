@@ -750,5 +750,201 @@
   {
     "en": "Filters: Status: Active, Paused",
     "ja": "フィルター：ステータス：アクティブ、一時停止中"
+  },
+  {
+    "en": "QR code to install bb on iPhone",
+    "ja": "iPhone に bb をインストールするための QR コード"
+  },
+  {
+    "en": "QR code to install bb on Android",
+    "ja": "Android に bb をインストールするための QR コード"
+  },
+  {
+    "en": "Checkout blocked by an in-progress merge",
+    "ja": "マージが進行中のため、チェックアウトできません"
+  },
+  {
+    "en": "Finish or abort the merge to change branches.",
+    "ja": "ブランチを変更するには、マージを完了または中止してください。"
+  },
+  {
+    "en": "Checkout blocked by an in-progress rebase",
+    "ja": "リベースが進行中のため、チェックアウトできません"
+  },
+  {
+    "en": "Finish or abort the rebase to change branches.",
+    "ja": "ブランチを変更するには、リベースを完了または中止してください。"
+  },
+  {
+    "en": "Checkout blocked by an in-progress cherry-pick",
+    "ja": "チェリーピックが進行中のため、チェックアウトできません"
+  },
+  {
+    "en": "Finish or abort the cherry-pick to change branches.",
+    "ja": "ブランチを変更するには、チェリーピックを完了または中止してください。"
+  },
+  {
+    "en": "Checkout blocked by an in-progress revert",
+    "ja": "リバートが進行中のため、チェックアウトできません"
+  },
+  {
+    "en": "Finish or abort the revert to change branches.",
+    "ja": "ブランチを変更するには、リバートを完了または中止してください。"
+  },
+  {
+    "en": "Checkout blocked by an in-progress operation",
+    "ja": "操作が進行中のため、チェックアウトできません"
+  },
+  {
+    "en": "Finish or abort the operation to change branches.",
+    "ja": "ブランチを変更するには、操作を完了または中止してください。"
+  },
+  {
+    "en": "Skills panel options",
+    "ja": "「スキル」パネルのオプション"
+  },
+  {
+    "en": "GitHub panel options",
+    "ja": "「GitHub」パネルのオプション"
+  },
+  {
+    "en": "Docs panel options",
+    "ja": "「ドキュメント」パネルのオプション"
+  },
+  {
+    "en": "Storage & retention panel options",
+    "ja": "「ストレージと保持」パネルのオプション"
+  },
+  {
+    "en": "New thread, open in split",
+    "ja": "新しいスレッド、分割で開いています"
+  },
+  {
+    "en": "Automations, open in split",
+    "ja": "オートメーション、分割で開いています"
+  },
+  {
+    "en": "Skills, open in split",
+    "ja": "スキル、分割で開いています"
+  },
+  {
+    "en": "GitHub, open in split",
+    "ja": "GitHub、分割で開いています"
+  },
+  {
+    "en": "Docs, open in split",
+    "ja": "ドキュメント、分割で開いています"
+  },
+  {
+    "en": "Tasks, open in split",
+    "ja": "タスク、分割で開いています"
+  },
+  {
+    "en": "Storage & retention, open in split",
+    "ja": "ストレージと保持、分割で開いています"
+  },
+  {
+    "en": "Use a whole number from 0 to 10000, or leave blank.",
+    "ja": "0〜10000 の整数を入力するか、空欄のままにしてください。"
+  },
+  {
+    "en": "Test sent to connected desktop clients with notification permission.",
+    "ja": "通知の許可がある接続中のデスクトップクライアントにテストを送信しました。"
+  },
+  {
+    "en": "Test sent to connected web clients with notification permission.",
+    "ja": "通知の許可がある接続中の Web クライアントにテストを送信しました。"
+  },
+  {
+    "en": "Live view of Headless browser",
+    "ja": "ヘッドレスブラウザーのライブビュー"
+  },
+  {
+    "en": "Last view of Headless browser",
+    "ja": "ヘッドレスブラウザーの最後の表示"
+  },
+  {
+    "en": "Starred just now",
+    "ja": "スター付き：たった今"
+  },
+  {
+    "en": "Used just now",
+    "ja": "使用：たった今"
+  },
+  {
+    "en": "Monaco: fold level 1",
+    "ja": "Monaco: レベル 1 まで折りたたむ"
+  },
+  {
+    "en": "Monaco: fold level 2",
+    "ja": "Monaco: レベル 2 まで折りたたむ"
+  },
+  {
+    "en": "Monaco: fold level 3",
+    "ja": "Monaco: レベル 3 まで折りたたむ"
+  },
+  {
+    "en": "Monaco: fold level 4",
+    "ja": "Monaco: レベル 4 まで折りたたむ"
+  },
+  {
+    "en": "Monaco: fold level 5",
+    "ja": "Monaco: レベル 5 まで折りたたむ"
+  },
+  {
+    "en": "Type: Included in plugin",
+    "ja": "種類：プラグインに同梱"
+  },
+  {
+    "en": "Filters: Type: Included in plugin",
+    "ja": "フィルター：種類：プラグインに同梱"
+  },
+  {
+    "en": "Type: BB Official",
+    "ja": "種類：BB Official"
+  },
+  {
+    "en": "Filters: Type: BB Official",
+    "ja": "フィルター：種類：BB Official"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official",
+    "ja": "種類：プラグインに同梱、BB Official"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official",
+    "ja": "フィルター：種類：プラグインに同梱、BB Official"
+  },
+  {
+    "en": "Type: User",
+    "ja": "種類：ユーザー"
+  },
+  {
+    "en": "Filters: Type: User",
+    "ja": "フィルター：種類：ユーザー"
+  },
+  {
+    "en": "Type: Included in plugin, User",
+    "ja": "種類：プラグインに同梱、ユーザー"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, User",
+    "ja": "フィルター：種類：プラグインに同梱、ユーザー"
+  },
+  {
+    "en": "Type: BB Official, User",
+    "ja": "種類：BB Official、ユーザー"
+  },
+  {
+    "en": "Filters: Type: BB Official, User",
+    "ja": "フィルター：種類：BB Official、ユーザー"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official, User",
+    "ja": "種類：プラグインに同梱、BB Official、ユーザー"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official, User",
+    "ja": "フィルター：種類：プラグインに同梱、BB Official、ユーザー"
   }
 ]

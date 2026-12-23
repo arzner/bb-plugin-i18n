@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5080 |
+| translated | 5129 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 797 |
-| hints with the name their place shows | 157 |
+| templates | 818 |
+| hints with the name their place shows | 159 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
 | sentences translated as one unit | 115 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not derive a project name from tha… |
-| [2](strings-02.md) | Could not list files | Import failed. |
-| [3](strings-03.md) | Import from .env | Other |
-| [4](strings-04.md) | Other 7 day | Show all notifications |
-| [5](strings-05.md) | Show an environment's git status | What should change? |
-| [6](strings-06.md) | What you can build with bb plugins | ⚡ agent |
+| [1](strings-01.md) | % left | Could not check whether the checkout exi… |
+| [2](strings-02.md) | Could not check which keys to re-enter. | How long the token lasts, from 1s to 24h… |
+| [3](strings-03.md) | How machines connect | Open worktree settings, such as warm wor… |
+| [4](strings-04.md) | OpenAI (ChatGPT Plus/Pro) | Settings (⌘ ,) |
+| [5](strings-05.md) | Settings are unavailable while the plugi… | Voice input needs an HTTPS connection to… |
+| [6](strings-06.md) | Voice preferences | ⚡ agent |
 
 ## Templates
 
@@ -886,6 +886,27 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Image `{n}` Dockerfile | 이미지 `{n}` Dockerfile |
 | Image `{n}` Modal image ID | 이미지 `{n}`의 Modal 이미지 ID |
 | Image `{n}` source | 이미지 `{n}` 소스 |
+| Copy share URL for port `{n}` | 공유된 포트 `{n}`의 URL 복사 |
+| Revoke all (`{n}`) shared ports on `{name}` | `{name}`의 공유된 포트 `{n}`개 모두 해지 |
+| Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | `{name}` 계정의 기기 수가 한도에 도달했습니다. 이 휴대폰을 페어링하려면 대시보드에서 더 이상 사용하지 않는 기기를 해지하세요. |
+| · `{n}` viewing remotely | · 원격으로 보는 중: `{n}` |
+| Failed to send to main thread: {message} | 메인 스레드로 보내지 못함: {message} |
+| Failed to start side chat: {message} | 사이드 채팅을 시작하지 못함: {message} |
+| Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | bb에 `{name}`의 비공개 HTTPS 주소를 제공합니다. tailnet의 기기에서만 열 수 있습니다. |
+| Give this thread its own worktree of `{name}`, started from that repository's default branch and named like the thread's branch, instead of the shared folder | 공유 폴더 대신 이 스레드에 `{name}`의 전용 워크트리를 제공합니다. 해당 리포지토리의 기본 브랜치에서 시작하고 스레드의 브랜치와 같은 이름을 붙입니다 |
+| History unavailable: {message} | 기록을 사용할 수 없음: {message} |
+| Starred `{n}`m ago | 별표 표시: `{n}`분 전 |
+| Starred `{n}`h ago | 별표 표시: `{n}`시간 전 |
+| Starred `{n}`d ago | 별표 표시: `{n}`일 전 |
+| Used `{n}`m ago | 사용: `{n}`분 전 |
+| Used `{n}`h ago | 사용: `{n}`시간 전 |
+| Used `{n}`d ago | 사용: `{n}`일 전 |
+| PDF request failed with status `{n}`. | PDF 요청 실패: 상태 `{n}` |
+| The registry could not be reached: {message} | 레지스트리에 연결할 수 없습니다: {message} |
+| Showing a saved copy. The registry could not be reached: {message} | 저장된 사본을 표시합니다. 레지스트리에 연결할 수 없습니다: {message} |
+| `{n}` tokens | 토큰 `{n}`개 |
+| `{n}` / `{n2}` tokens | 토큰 `{n}` / `{n2}`개 |
+| More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | 더 보기, 작업: 열린 작업 `{n}`개 |
 
 ## Hints with the name their place shows
 
@@ -1056,6 +1077,8 @@ in its place, never for another label of the same shape.
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림 |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 분할 창에서 열린 스레드 있음 |
+| `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 80% 이상 사용되었습니다. |
+| `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 95% 이상 사용되었습니다. |
 
 ## The sidebar's usage panel
 

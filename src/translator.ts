@@ -703,6 +703,7 @@ const ONLY_NAME_HINTS: ReadonlySet<NamePlace> = new Set<NamePlace>([
   "machine-token",
   "panel-tab",
   "queued-sender",
+  "usage-tab",
 ]);
 /**
  * bb 0.52's notice in the compose area about a provider whose CLI it cannot
@@ -3484,6 +3485,13 @@ export class Translator {
       // The approval card's title of a tool call without a reason (#379).
       const tool = this.cardToolName(element, english);
       if (tool !== null) return { place: "tool-row", names: [tool] };
+      // A provider's tab in the usage panel with bb's warning in its
+      // `title` (provider-usage `Le`): the provider's name is the tab's
+      // `aria-label`, as bb wrote it.
+      if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) {
+        const provider = this.originalAttribute(element, "aria-label");
+        return provider === null ? { place: "usage-tab", names: [] } : { place: "usage-tab", names: [provider] };
+      }
     }
     // A provider's notice in the compose area: the section bb names by the
     // notice's title, "<provider> not installed".
@@ -7204,7 +7212,9 @@ export class Translator {
       );
     }
     if (attribute !== "title") return false;
-    if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) return true;
+    // A provider's tab: its `title` is the provider's name, or bb's warning
+    // around it, which the place `usage-tab` reads (`namePlace`, #273).
+    if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) return english === this.originalAttribute(element, "aria-label");
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
     if (element.matches(CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english) && this.childToolName(element, english) === null;
     if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
@@ -7758,6 +7768,7 @@ export class Translator {
       timelineRowPart: () => (self !== element && element !== null && isRowLead(element) ? "lead" : null),
       siblingIcons: () => this.siblingIcons(self, element),
       inMarkup: (markup) => inMarkup(self, element, markup),
+      plugin: () => element?.closest("[data-bb-plugin]")?.getAttribute("data-bb-plugin") ?? null,
     };
   }
 

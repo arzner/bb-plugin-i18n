@@ -6,6 +6,55 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語、韓国語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語、韓国語、繁体字中国語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use Command, Control, or Alt with a key. | Command、Control、Alt のいずれかとキーを組み合わせてください。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Use Escape to close the command palette. | Escape でコマンドパレットを閉じます。 | PaletteInputBand (description) | `src/bb-0.51-06.json` |
+| Use Escape to return to commands. | Esc でコマンドに戻ります。 | ThreadSearchPaletteMode (text) | `src/bb-0.51-06.json` |
+| Use folder \& continue | フォルダーを使って続行 | root-compose (text) | `src/bb-0.51-06.json` |
+| Use my own OAuth app | 独自の OAuth アプリを使う | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use template | テンプレートを使う | plugin automations (tooltipLabel) | `src/bb-0.52-03.json` |
+| Use template: CI failure triage | テンプレートを使う：CI 失敗のトリアージ |  | `src/bb-0.52-templates.json` |
+| Use template: Dependency drift | テンプレートを使う：依存関係のずれ |  | `src/bb-0.52-templates.json` |
+| Use template: Release readiness | テンプレートを使う：リリース準備状況 |  | `src/bb-0.52-templates.json` |
+| Use template: Stale worktrees | テンプレートを使う：古いワークツリー |  | `src/bb-0.52-templates.json` |
+| Use Test to check this server. | このサーバーを確認するには「テスト」を使ってください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use the parent Account Pooler | 親の Account Pooler を使う | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
+| Use the repository's default branch | リポジトリのデフォルトブランチを使う | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| Use the repository’s default branch | リポジトリのデフォルトブランチを使う | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Use theirs | 相手の版を使う | plugin docs (text) | `src/bb-0.51-09.json` |
+| Use this bb from any device, anywhere — powered by getbb.app. | どのデバイスからでも、どこからでもこの bb を使えます — getbb.app によるサービスです。 | plugin connect (description) | `src/bb-0.51-09.json` |
+| Use this destination | この保存先を使う | root-compose (aria-label) | `src/bb-0.51-06.json` |
+| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | このサーバーのプライベートな tailnet アドレス（Tailscale Serve）を使います。マシンは同じ tailnet 上にある必要があります。 | plugin tailscale (description) | `src/bb-0.51-10.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | このツールは、本当にユーザーが下すべき判断でエージェントが行き詰まったときにだけ使います。つまり、依頼内容、コード、妥当なデフォルトのいずれからも決められない判断です。使い方のメモ： - ユーザーはいつでも「その他」を選んで自由に入力できます - multiSelect: true を指定すると、1つの質問で複数の回答を選べます - 特定の選択肢を勧める場合、エージェントはそれをリストの先頭に置き、ラベルの末尾に「(Recommended)」を付けます。これは、ユーザーの回答によってエージェントの次の行動が変わる判断のためのもので、一般的なデフォルトがある選択や、エージェントが自分でコードベースを確認できる事実のためのものではありません。そうした場合、エージェントは妥当な選択肢を選び、応答でそれに触れて先に進みます。プレビュー機能：ユーザーが見比べる必要がある具体的な成果物を示すときは、選択肢の省略可能な \`preview\` フィールドを使います： - UI のレイアウトやコンポーネントの ASCII モックアップ - 異なる実装を示すコードスニペット - 図のバリエーション - 設定の例。プレビューの内容は等幅のボックス内に Markdown として描画されます。改行を含む複数行のテキストに対応しています。プレビューは選択肢が選ばれるとその下に表示されます。ラベルと説明で十分な単純な好みの質問にはプレビューを使いません。注意：プレビューは単一選択の質問でのみ使えます（multiSelect では使えません）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 要求された構造化形式でエージェントの最終的な応答を返します。エージェントは応答の最後に {"value": ...} を指定してこのツールを必ずちょうど1回呼び出し、構造化された出力を渡します。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 英大文字、数字、アンダースコアを使い、英字かアンダースコアで始めてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Use your own OAuth app in Settings | 設定で独自の OAuth アプリを使ってください | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used for prompt voice input. | プロンプトの音声入力に使います。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Used just now | 使用：たった今 |  | `src/bb-0.52-templates.json` |
+| used just now | 最終使用 たった今 |  | `core.json` |
+| User | ユーザー | plugin skills, thread-detail (text) | `src/bb-0.51-06.json` |
+| User answer requested | ユーザーの回答を要求しました | thread-detail (text) | `src/bb-0.51-06.json` |
+| User commands | ユーザーのコマンド | plugin-frontend (user-command) | `src/bb-0.51-06.json` |
+| User messages | ユーザーのメッセージ |  | `src/bb-0.52-04.json` |
+| Using the parent Account Pooler | 親の Account Pooler を使用中 | plugin account-pool (label) | `src/bb-0.52-03.json` |
+| Utilities | ユーティリティ | marketplace (displayName) | `src/bb-0.51-09.json` |
+| Value | 値 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-06.json` |
+| Value copied | 値をコピーしました | plugin git, thread-detail (successMessage) | `src/bb-0.51-06.json` |
+| Variable name already exists. | この変数名はすでに存在します。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Vault | 保管庫 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
+| Vault host | 保管庫のホスト | plugin docs (aria-label) | `src/bb-0.51-09.json` |
+| Version | バージョン | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
+| Video | 動画 | ToolsView, thread-detail (label, text) | `src/bb-0.51-06.json` |
+| Video editor | 動画エディター | thread-detail (title) | `src/bb-0.51-06.json` |
+| View all | すべて表示 | ToolsView (text) | `src/bb-0.51-06.json` |
+| View details | 詳細を見る | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-06.json` |
+| View installed plugin | インストール済みのプラグインを表示 | ToolsView (label) | `src/bb-0.51-06.json` |
+| View listing | 掲載ページを見る | ToolsView (label) | `src/bb-0.51-06.json` |
+| View log | ログを表示 | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-06.json` |
+| View on GitHub | GitHub で見る | SettingsView (openLabel) | `src/bb-0.51-06.json` |
+| view on GitHub ↗ | GitHub で見る ↗ | plugin github (text) | `src/bb-0.51-09.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | プラグインの設定と、任意のサイドバーのフッターカードで、プロバイダーの使用量を確認します。 | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-09.json` |
 | View the failed bb update | 失敗した bb のアップデートを表示 | SettingsView (openLabel) | `src/bb-0.51-06.json` |
 | Viewed | 確認済み | plugin git, thread-detail (text) | `src/bb-0.51-06.json` |
 | Viewed files | 確認済みのファイル | plugin git (text) | `src/bb-0.52-03.json` |

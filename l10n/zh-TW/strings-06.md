@@ -6,6 +6,55 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Voice preferences | 語音偏好設定 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Voice recording failed | 語音錄製失敗 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice transcription was cancelled | 已取消語音轉錄 |  | `src/bb-0.52-05.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
+| Wait, then reload. | 請稍候，然後重新載入。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | 已等待代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Waiting | 等待中 | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
+| Waiting for | 正在等待 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for agents | 正在等待代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Waiting for another install to finish. Click to cancel. | 正在等待另一項安裝完成。按一下即可取消。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waiting for answer | 正在等待回答 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for answers to | 正在等待以下問題的回答： | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval | 正在等待核准 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval to edit | 正在等待編輯核准 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for environment | 正在等待環境 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for it to connect… | 正在等待連線… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | 正在等待機器連線 | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | 正在等待權限 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for permissions | 正在等待權限 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to connect… | 正在等待機器連線… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to reconnect… | 正在等待機器重新連線… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | 正在等待登入完成… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | 正在等待此電腦連線… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | 正在等待回合開始 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for workspace | 正在等待工作區 |  | `src/bb-0.51-07.json` |
+| Waiting for you to approve it. You can approve from any device. | 正在等待你核准，你可以在任意裝置上核准。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Waiting for you to authorize… expires in | 正在等待你授權… 剩餘時間 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Waiting for your reply | 等待你的回覆 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting… | 正在等待… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | 重新走一遍連接代理程式、新增專案、外掛和裝置的流程。 | SettingsView (description) | `src/bb-0.51-07.json` |
+| warm | 已就緒 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
+| Warm retro earth tones | 溫暖的復古大地色調 | index (description) | `src/bb-0.51-07.json` |
+| Warm worktrees | 預熱工作樹 | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
+| Warm worktrees, multi-folder projects, and new agents | 預熱工作樹、多資料夾專案和新的代理程式 | SettingsView (headline) | `src/bb-0.51-07.json` |
+| Warn when offline | 離線時警告 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | 警告 |  | `src/bb-0.52-notices.json` |
+| Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | 已中斷 |  | `core.json` |
+| Web | 網頁 | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web notifications | 網頁通知 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
+| web search | 網頁搜尋 |  | `core.json` |
+| Weekly | 每週 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
+| Weekly limit | 每週限額 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | 每週用量 |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 側邊欄中「新對話」、外掛、技能和外掛頁面由誰繪製。 | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| What Enter does in the prompt box while the thread runs. | 對話執行時在輸入框中按 Enter 的作用。 | SettingsView (description) | `src/bb-0.51-07.json` |
+| What is thread storage? | 什麼是對話儲存？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | 此專案中新對話的初始設定。bb 會記住你在這裡最後使用的選項。 | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| What should change? | 需要改什麼？ | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
 | What you can build with bb plugins | 你可以用 bb 外掛建置什麼 | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
 | What's new in bb | bb 新功能 | SettingsView (text) | `src/bb-0.51-07.json` |
 | When | 時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |

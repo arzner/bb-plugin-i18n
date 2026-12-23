@@ -256,6 +256,7 @@ export const NAME_PLACES = [
   "notice-row",
   "queued-notice",
   "queued-wait",
+  "usage-tab",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -291,6 +292,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   "notice-row": 4,
   "queued-notice": 1,
   "queued-wait": 2,
+  "usage-tab": 1,
 };
 
 /**
@@ -481,6 +483,8 @@ export function describePlace(place: NamePlace): string {
       return "a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind)";
     case "queued-wait":
       return "a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written";
+    case "usage-tab":
+      return "the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label)";
   }
 }
 

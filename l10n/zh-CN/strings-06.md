@@ -6,6 +6,38 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show again | 再次显示 |  | `src/bb-0.51-04.json` |
+| Show all | 全部显示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-12.json` |
+| Show all machines | 显示所有机器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-11.json` |
+| Show all notifications | 显示所有通知 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Show an environment's git status | 显示环境的 Git 状态 | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | 显示为文本 | PluginChoiceSettings (title) | `src/bb-0.51-11.json` |
+| Show changed files and the merge base above the composer. | 在输入框上方显示已更改的文件和合并基准。 | plugin git (description) | `src/bb-0.51-09.json` |
+| Show changes | 显示更改 |  | `src/bb-0.51-04.json` |
+| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | 在“完全访问”中显示 Claude Code 自身的批准提示：permissions.ask 规则、回答 ask 的 PreToolUse 钩子，以及 Claude Code 内置的安全检查。关闭则批准所有请求，无人值守的对话永远不会等待。从下一轮次开始生效。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
+| Show Commit button | 显示“提交”按钮 | plugin git (label) | `src/bb-0.51-09.json` |
+| Show Commit in the thread header and actions menu. | 在对话标题栏和操作菜单中显示“提交”。 | plugin git (description) | `src/bb-0.51-09.json` |
+| Show current context usage | 显示当前上下文用量 |  | `src/bb-0.51-04.json` |
+| Show details | 显示详情 | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-07.json` |
+| Show diagnostic events | 显示诊断事件 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
+| Show diff | 显示差异 | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | 显示差异面板 |  | `src/bb-0.51-04.json` |
+| Show diff panel (Ctrl + D) | 显示差异面板（Ctrl + D） |  | `src/bb-0.51-04.json` |
+| Show diff panel (⌘ D) | 显示差异面板（⌘ D） |  | `src/bb-0.51-04.json` |
+| Show each thread's agent provider icon before its title. | 在每个对话标题前显示其智能体提供商的图标。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Show fewer | 收起 | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Show fewer machines | 显示较少机器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-11.json` |
+| Show footer | 显示页脚 | index (text) | `src/bb-0.51-06.json` |
+| Show full description | 显示完整描述 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Show full diff | 显示完整差异 |  | `src/bb-0.51-04.json` |
+| Show full message | 显示完整消息 | plugin side-chat (title) | `src/bb-0.51-10.json` |
+| Show Git changes above the composer | 在输入框上方显示 Git 更改 | plugin git (label) | `src/bb-0.51-09.json` |
+| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | 在助手消息中内联显示 HTML 可视化内容（在回复中以围栏代码块编写，或从工作区或对话存储文件中读取），以及来自文件的 Markdown 文档。 | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-07.json` |
+| Show images in remote inline visualizations | 在远程内联可视化中显示图片 | SettingsView (label) | `src/bb-0.52-01.json` |
+| Show in files | 在文件中显示 | plugin monaco-editor (label) | `src/bb-0.51-09.json` |
+| Show in sidebar | 在侧边栏中显示 |  | `src/bb-0.51-04.json` |
+| Show keyboard hints when holding CMD / Control | 按住 CMD / Control 时显示键盘提示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-12.json` |
+| Show less | 收起 | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-07.json` |
 | Show machines | 显示机器 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Show Mermaid source | 显示 Mermaid 源码 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
 | Show messages from before a context clear | 显示上下文清空前的消息 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-13.json` |
@@ -137,6 +169,8 @@
 | Skill this plugin adds to your agents | 此插件为你的智能体添加的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-13.json` |
 | Skills options | 技能选项 |  | `src/bb-0.51-04.json` |
+| Skills panel options | 技能面板选项 |  | `src/bb-0.52-templates.json` |
+| Skills, open in split | 技能，已在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | Skip | 跳过 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 | Skip attachments and open task | 跳过附件并打开任务 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Skip notifications for the thread you're viewing | 正在查看的对话不发送通知 |  | `src/bb-0.51-04.json` |
@@ -218,6 +252,7 @@
 | Star on GitHub | 在 GitHub 上加星标 | plugin github-star (text) | `src/bb-0.51-09.json` |
 | Star prompt | 收藏提示词 | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 | Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Starred just now | 收藏：刚刚 |  | `src/bb-0.52-templates.json` |
 | Start | 开始 | plugin github (text) | `src/bb-0.51-09.json` |
 | Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在后台为环境的仓库获取 origin（没有 origin 时获取唯一的远程仓库），每个仓库每 30 秒最多一次。刷新后的分支通过 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
 | Start a corrective turn now, or it will be shared with the agent on your next message. | 立即开始一个纠正轮次，否则它会随你的下一条消息一起发送给智能体。 |  | `src/bb-0.51-04.json` |
@@ -309,6 +344,8 @@
 | Storage | 存储 | index, plugin plugin-api-docs (text, title) | `src/bb-0.51-06.json` |
 | Storage \& retention | 存储与保留 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Storage \& retention \[Experimental\] | 存储与保留 \[实验性\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Storage \& retention panel options | 存储与保留面板选项 |  | `src/bb-0.52-templates.json` |
+| Storage \& retention, open in split | 存储与保留，已在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | Storage breakdown | 存储明细 | plugin storage-retention (aria-label) | `src/bb-0.51-10.json` |
 | Storage by category | 按类别划分的存储 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Storage scan completed | 存储扫描完成 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -376,6 +413,7 @@
 | Tasks panel options | 任务面板选项 |  | `src/bb-0.51-04.json` |
 | Tasks Pro | *same as English* |  | `src/bb-0.51-04.json` |
 | Tasks Pro panel options | Tasks Pro 面板选项 |  | `src/bb-0.51-04.json` |
+| Tasks, open in split | 任务，已在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | Teach bb to … | 教 bb … |  | `src/bb-0.51-04.json` |
 | Teal | 青色 | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-13.json` |
 | Team | 团队 |  | `src/bb-0.51-04.json` |
@@ -397,6 +435,8 @@
 | Test | 测试 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-13.json` |
 | Test \& add | 测试并添加 |  | `src/bb-0.51-04.json` |
 | Test commit messages | 测试提交信息 |  | `src/bb-0.52-templates.json` |
+| Test sent to connected desktop clients with notification permission. | 已向已连接且有通知权限的桌面端客户端发送测试。 |  | `src/bb-0.52-templates.json` |
+| Test sent to connected web clients with notification permission. | 已向已连接且有通知权限的网页端客户端发送测试。 |  | `src/bb-0.52-templates.json` |
 | Test thread titles | 测试对话标题 |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | 已测试 MCP 连接 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight 会安装 bb 应用的新版本。 | SettingsView (text) | `src/bb-0.52-01.json` |
@@ -870,6 +910,13 @@
 | Type to search mentions | 输入以搜索提及项 | plugin composer (text) | `src/bb-0.51-08.json` |
 | Type to search threads. | 输入以搜索对话。 |  | `src/bb-0.51-05.json` |
 | Type your own answer… | 输入你自己的答案… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-08.json` |
+| Type: BB Official | 类型：BB Official |  | `src/bb-0.52-templates.json` |
+| Type: BB Official, User | 类型：BB Official、用户 |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin | 类型：包含在插件中 |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official | 类型：包含在插件中、BB Official |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official, User | 类型：包含在插件中、BB Official、用户 |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, User | 类型：包含在插件中、用户 |  | `src/bb-0.52-templates.json` |
+| Type: User | 类型：用户 |  | `src/bb-0.52-templates.json` |
 | Ultra | *same as English* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-08.json` |
 | Ultrafast mode | Ultrafast 模式 |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | 无法检查更新。你仍然可以下载最新的 APK。 |  | `src/bb-0.51-13.json` |
@@ -961,52 +1008,5 @@
 | Update bb to load a compatible bundled plugin. | 请更新 bb 以加载兼容的内置插件。 |  | `src/bb-0.51-05.json` |
 | Update bb. | 请更新 bb。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | Update blocked | 更新被阻止 | ToolsView (aria-label) | `src/bb-0.51-14.json` |
-| Update check failed | 更新检查失败 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Update check incomplete | 更新检查不完整 |  | `src/bb-0.51-05.json` |
-| Update completed without a job; this BB server predates background updates | 更新已完成但没有任务；此 BB 服务器的版本早于后台更新功能 | index (text) | `src/bb-0.51-07.json` |
-| Update didn't finish | 更新未完成 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Update failed | 更新失败 | ToolsView (aria-label, text, label) | `src/bb-0.51-14.json` |
-| Update in terminal | 在终端中更新 | update-state (label) | `src/bb-0.51-14.json` |
-| Update it to keep using bb when sign-in is required. | 更新后，在要求登录时也能继续使用 bb。 | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
-| Update log copied | 更新日志已复制 | AppUpdateHostViews (successMessage) | `src/bb-0.51-07.json` |
-| Update needed | 需要更新 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-07.json` |
-| Update needs attention | 更新需要处理 | ToolsView (aria-label) | `src/bb-0.51-14.json` |
-| Update now | 立即更新 | SettingsView (label) | `src/bb-0.51-13.json` |
-| Update or reinstall bb. | 请更新或重新安装 bb。 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Update outside the version range | 更新超出版本范围 | ToolsView (aria-label) | `src/bb-0.51-14.json` |
-| Update preferences | 更新偏好设置 | SettingsView (title) | `src/bb-0.51-13.json` |
-| Update project path | 更新项目路径 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
-| Update retry failed | 重试更新失败 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Update the bb app | 更新 bb 应用 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
-| Update the BB desktop app to open application links. | 请更新 BB 桌面应用以打开应用链接。 | index (text) | `src/bb-0.51-07.json` |
-| Update the BB mobile app to open application links. | 请更新 BB 移动应用以打开应用链接。 | index (text) | `src/bb-0.51-07.json` |
-| Update this app to reconnect | 请更新此应用以重新连接 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Update to | 更新到 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Update x.y.z | 更新到 x.y.z |  | `src/bb-0.51-05.json` |
-| Updated | 已更新 | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-13.json` |
-| Updated at | 更新时间 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-14.json` |
-| Updated plan | 已更新计划 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-09.json` |
-| Updated task | 已更新任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Updated todos | 已更新待办事项 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Updates | 更新 | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
-| Updates settings | 更新设置 |  | `src/bb-0.51-05.json` |
-| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | 从侧边栏更新按钮的卡片中跳过的更新。只要按钮会显示的每个更新都在此列表中，按钮就保持隐藏，有新更新时重新出现；设为 \[\] 会再次显示。“设置 → 更新”和 bb updates 仍会列出已跳过的更新。 | index (text) | `src/bb-0.51-07.json` |
-| Updates with bb | 随 bb 更新 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-14.json` |
-| Updating | 正在更新 | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-13.json` |
-| Updating bb | 正在更新 bb | SettingsView (text) | `src/bb-0.51-13.json` |
-| Updating bb to | 正在将 bb 更新到 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
-| Updating document… | 正在更新文档… | plugin docs (text) | `src/bb-0.51-08.json` |
-| Updating plan | 正在更新计划 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-09.json` |
-| Updating plugin… | 正在更新插件… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
-| Updating results | 正在更新结果 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Updating task | 正在更新任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Updating todos | 正在更新待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Updating… | 正在更新… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
-| Upgrade command copied | 已复制升级命令 | SettingsView (successMessage) | `src/bb-0.51-13.json` |
-| Uploading | 正在上传 | plugin composer (text) | `src/bb-0.51-08.json` |
-| Uploading attachments... | 正在上传附件… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-08.json` |
-| Urgent | 紧急 | plugin tasks (urgent) | `src/bb-0.51-11.json` |
-| Usability | 易用性 |  | `src/bb-0.51-05.json` |
-| Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

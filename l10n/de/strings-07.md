@@ -6,6 +6,53 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unarchive thread | Thread aus dem Archiv holen | thread-unarchive-button (aria-label) | `src/bb-0.50-23.json` |
+| Unarchiving... | Wird aus dem Archiv geholt… | thread-detail (pendingLabel) | `src/bb-0.50-23.json` |
+| Unassign me | Mich entfernen | plugin github (text) | `src/bb-0.50-31.json` |
+| Unassigned | Nicht zugewiesen | SettingsView (text) | `src/bb-0.50-21.json` |
+| unassigned | Zuweisung aufgehoben |  | `core.json` |
+| Unattributed | Nicht zugeordnet |  | `src/claude-code-context.json` |
+| Unavailable | Nicht verfügbar | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.50-01.json` |
+| Unavailable for this version of BB. | Für diese Version von BB nicht verfügbar. | ToolsView (text) | `src/bb-0.50-26.json` |
+| Unavailable method | Nicht verfügbare Verbindungsart |  | `src/bb-0.50-01.json` |
+| Unavailable microphone | Nicht verfügbares Mikrofon |  | `src/bb-0.50-14.json` |
+| Unavailable plugin | Nicht verfügbares Plugin | SettingsView (title) | `src/bb-0.50-21.json` |
+| Unavailable thread | Nicht verfügbarer Thread | index, root-compose (label, text) | `src/bb-0.50-04.json` |
+| Unavailable while offline | Offline nicht verfügbar | MachineSettingsView (text) | `src/bb-0.50-15.json` |
+| Unavailable — machine removed | Nicht verfügbar – Rechner entfernt | plugin-frontend (text) | `src/bb-0.50-17.json` |
+| Uncommitted | Nicht committet | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/bb-0.50-30.json` |
+| Uncommitted changes | Nicht committete Änderungen | plugin git (label) | `src/bb-0.50-30.json` |
+| Uncommitted files | Nicht committete Dateien | plugin git (label) | `src/bb-0.50-30.json` |
+| Understand or control token, context-window, and provider-quota use. | Die Nutzung von Tokens, Kontextfenster und Anbieter-Kontingenten verstehen oder steuern. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Understand, inspect, build, or debug bb and its plugin surfaces. | bb und seine Plugin-Schnittstellen verstehen, untersuchen, erweitern oder debuggen. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Undo | Rückgängig | index, plugin docs, plugin monaco-editor (text, label) | `src/bb-0.50-04.json` |
+| Unexpected cleanup result | Unerwartetes Ergebnis der Bereinigung | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Unexpected status payload. | Unerwartete Statusantwort. | plugin connect, plugin tailscale (text) | `src/bb-0.50-29.json` |
+| Unidentified sources | Nicht erkannte Quellen | plugin storage-retention (title) | `src/bb-0.50-33.json` |
+| Unified | Einheitlich | plugin git (text) | `src/bb-0.50-30.json` |
+| Unified and split diffs from the bb code theme. | Einheitliche und geteilte Diffs aus dem bb-Code-Theme. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
+| Uninstall | Deinstallieren | ToolsView (text) | `src/bb-0.50-26.json` |
+| Uninstall ACP providers | ACP providers deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Advisor | Advisor deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Agent Proxy | Agent Proxy deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Ask User Question | „Rückfrage an den Nutzer“ deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Automations | Automations deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Claude Code provider | Claude Code provider deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Codex provider | Codex provider deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Custom instructions | Custom instructions deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Dispatch | Dispatch deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Handoff | Handoff deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Headroom | Headroom deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Inline visualizations | Inline visualizations deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Keep Awake | „Wach halten“ deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Lanes | Lanes deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Memory | „Erinnerungen“ deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Pi provider | Pi provider deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall plugin? | Plugin deinstallieren? | ToolsView (title) | `src/bb-0.50-26.json` |
+| Uninstall Provider retry | „Anbieter-Wiederholung“ deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Remote access | Remote access deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Secrets | Secrets deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Side chat | Side chat deinstallieren |  | `src/bb-0.50-14.json` |
 | Uninstall Tasks | Tasks deinstallieren |  | `src/bb-0.50-14.json` |
 | Uninstall Workflows | Workflows deinstallieren |  | `src/bb-0.50-14.json` |
 | Unknown | Unbekannt | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.50-30.json` |
@@ -114,6 +161,7 @@
 | Usage unavailable. | Nutzung nicht verfügbar. | plugin provider-usage (unavailable) | `src/bb-0.50-32.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | Verwende 1–10 Großbuchstaben und Ziffern, beginnend mit einem Buchstaben. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Use a private getbb.app address. | Eine private getbb.app-Adresse verwenden. | plugin connect (description) | `src/bb-0.50-35.json` |
+| Use a whole number from 0 to 10000, or leave blank. | Gib eine ganze Zahl von 0 bis 10000 ein oder lass das Feld leer. |  | `src/bb-0.52-templates.json` |
 | Use a worktree you already have | Einen vorhandenen Worktree verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
 | Use an API key | API-Schlüssel verwenden | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Use an API key or header | API-Schlüssel oder Header verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -153,6 +201,7 @@
 | Use your own OAuth app in Settings | Eigene OAuth-App in den Einstellungen verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | Genutzt von Entwicklern bei |  | `src/bb-0.50-14.json` |
 | Used for prompt voice input. | Wird für die Spracheingabe von Prompts verwendet. | SettingsView (text) | `src/bb-0.50-21.json` |
+| Used just now | Verwendet: gerade eben |  | `src/bb-0.52-templates.json` |
 | used just now | gerade eben verwendet |  | `core.json` |
 | User | Nutzer | plugin skills, thread-detail (text) | `src/bb-0.50-26.json` |
 | User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |

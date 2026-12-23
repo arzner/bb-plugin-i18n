@@ -2009,6 +2009,16 @@ export const QUESTION_REQUEST_WORDS_SELECTOR = [
  * threads and menus) is never listed whole. README "What is never
  * translated" lists what bb 0.51 renders without such a marker.
  */
+/**
+ * A prompt's text and a starred prompt's title in a row of the Prompt
+ * Library's list (bb 0.52 prompt-library `rt` in `ft`): the person's own
+ * words, with the search's matches in bold spans inside. The row's meta
+ * after them ("Starred 3m ago", a project's name and a time) is bb's, in a
+ * span of its own (`text-2xs`), and translated (#273, tier 2, part 4).
+ */
+export const PROMPT_SNIPPET_SELECTOR =
+  '[data-bb-plugin="bb--prompt-library"] [role="option"] > button > span[class~="w-full"][class~="truncate"]:not([class~="text-2xs"])';
+
 export const USER_CONTENT_SELECTOR = [
   // bb's ThreadTitle: sidebar rows, the thread header, the command palette,
   // the phone's recent threads, child and archived threads. The class is
@@ -2139,6 +2149,9 @@ export const USER_CONTENT_SELECTOR = [
   // A workflow's phases, its agents' labels and errors, the run's error or
   // summary (#364).
   WORKFLOW_PROGRESS_WORDS_SELECTOR,
+  // A prompt's text and a starred prompt's title in the Prompt Library's
+  // list (#273, tier 2, part 4).
+  PROMPT_SNIPPET_SELECTOR,
 ].join(",");
 
 /**

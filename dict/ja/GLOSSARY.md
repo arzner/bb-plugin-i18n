@@ -1014,3 +1014,14 @@ full-width colon above
 | a thread open in split (the sidebar's mini-map) | <title> — 分割で開いています; a section: <name> — 分割で開いているスレッドがあります |
 | a row action's slot ("Row action 1: Archive") | 行の操作 1：アーカイブ |
 | the Account Pooler's parent pool | <host> のプールに送られます; a provider's own credentials: 自身の認証情報 |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | ja |
+|---|---|
+| a shared port's URL (bb connect) | 共有中のポート 5173 の URL |
+| an account's usage window (the usage panel's warning) | 使用量ウィンドウ |
+| a starred prompt's time (Prompt Library) | スター付き：3分前、使用：2日前 |
+| an in-progress Git operation (the checkout picker) | マージ、リベース、チェリーピック、リバート、操作が進行中 |
+| a panel open in split (the navigation's mini-map) | ドキュメント、分割で開いています |
+| LLM tokens (Codex's goal) | 800トークン |

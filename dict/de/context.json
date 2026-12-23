@@ -154,5 +154,11 @@
     "de": "Von",
     "markup": "queued-sender",
     "note": "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word"
+  },
+  {
+    "en": "Image",
+    "de": "Image",
+    "plugin": "environment-modal-sandbox",
+    "note": "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)"
   }
 ]

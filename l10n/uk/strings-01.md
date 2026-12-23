@@ -390,6 +390,7 @@
 | Automation updated | Автоматизацію оновлено | plugin automations (text) | `src/bb-0.52-04.json` |
 | Automations | Автоматизації | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | Параметри панелі автоматизацій |  | `src/bb-0.52-05.json` |
+| Automations, open in split | Автоматизації, відкрито поруч |  | `src/bb-0.52-templates.json` |
 | Available | Доступно | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | Доступно в | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Доступно на запит | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -623,6 +624,11 @@
 | Checkout | Чекаут | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | Перейти на наявну гілку | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | Перехід заблоковано до першого коміту | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
+| Checkout blocked by an in-progress cherry-pick | Перехід заблоковано незавершеним cherry-pick |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | Перехід заблоковано незавершеним злиттям |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | Перехід заблоковано незавершеною операцією |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | Перехід заблоковано незавершеним ребейзом |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | Перехід заблоковано незавершеним revert |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | Перехід заблоковано незакоміченими змінами | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by unresolved conflicts | Перехід заблоковано нерозв’язаними конфліктами | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked while HEAD is detached | Перехід заблоковано, поки HEAD від’єднаний | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
@@ -1011,11 +1017,5 @@
 | Could not check whether the checkout exists | Не вдалося перевірити, чи існує робоча копія | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Не вдалося перевірити, які ключі треба ввести знову. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | Не вдалося скопіювати шлях до даних розробки |  | `src/bb-0.52-templates.json` |
-| Could not copy source checkout path | Не вдалося скопіювати шлях до робочої копії вихідного коду |  | `src/bb-0.52-templates.json` |
-| Could not copy the document | Не вдалося скопіювати документ | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not copy the link | Не вдалося скопіювати посилання | plugin github (text) | `src/bb-0.51-08.json` |
-| Could not derive a project name from that path. | Не вдалося визначити назву проєкту з цього шляху. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | Не вдалося отримати список файлів | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
-| Could not list the machines. | Не вдалося отримати список машин. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

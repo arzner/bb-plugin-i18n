@@ -6,6 +6,37 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (assinatura do ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI is rate-limiting usage checks for this account. | A OpenAI está limitando a frequência das verificações de uso desta conta. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | A OpenAI está limitando a frequência das verificações de uso desta conta. Mostrando a última atualização. |  | `core.json` |
+| opened by | autor<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
+| Opening… | Abrindo… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Opens a search view | Abre uma visualização de busca | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
+| Opens ChatGPT with a device code | Abre o ChatGPT com um código de dispositivo | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens claude.ai, paste the code back | Abre o claude.ai; depois cole o código aqui | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens files the plugin shows in a plugin-provided viewer. | Abre os arquivos que o plugin mostra num visualizador fornecido por ele. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens in a new tab | Abre numa nova aba | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens plugin content beside the composer, sharing the mention menu's placement. | Abre conteúdo do plugin ao lado da caixa de mensagem, na mesma posição do menu de menções. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens supported files in a plugin-provided viewer. | Abre arquivos suportados num visualizador fornecido por um plugin. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens these files in a plugin-provided viewer: | Abre estes arquivos num visualizador fornecido por um plugin: | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens this plugin's configuration. | Abre a configuração deste plugin. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Operation | Operação | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Operation interrupted | Operação interrompida |  | `src/bb-0.52-04.json` |
+| Operation update | Atualização da operação |  | `src/bb-0.52-04.json` |
+| Optional | Opcional | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
+| Optional. Linking a bb project enables dispatching to agents. | Opcional. Vincular um projeto bb permite enviar para agentes. | plugin tasks (hint) | `src/bb-0.51-09.json` |
+| Options | Opções | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
+| Opus 7 day | Opus 7 dias | plugin account-pool (opus) | `src/bb-0.52-04.json` |
+| Orange | Laranja | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
+| Order of built-in and plugin sidebar footer actions. | Ordem das ações do rodapé da barra lateral, integradas e de plugins. | index (text) | `src/bb-0.51-04.json` |
+| Order of sidebar navigation destinations. | Ordem dos destinos de navegação da barra lateral. | index (text) | `src/bb-0.51-04.json` |
+| Organize | Organizar | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Orphan cleanup started in the background. | Limpeza de órfãos iniciada em segundo plano. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Orphaned | Órfão | plugin storage-retention (label) | `src/bb-0.51-09.json` |
+| Orphaned files deleted | Arquivos órfãos excluídos | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
+| Orphaned storage | Armazenamento órfão | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other | Outro | plugin provider-acp (title) | `src/bb-0.51-11.json` |
 | Other 7 day | Outros 7 dias | plugin account-pool (other) | `src/bb-0.52-04.json` |
 | Other devices sign in once with a pairing code. | Outros dispositivos entram uma vez com um código de pareamento. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Other instances | Outras instâncias | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -300,6 +331,8 @@
 | Purple | Roxo | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-05.json` |
 | Push notifications | Notificações push | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Put the numbers your team actually checks on the bb homepage. | Coloque na página inicial do bb os números que seu time realmente confere. | thread-detail (hook) | `src/bb-0.51-05.json` |
+| QR code to install bb on Android | QR code para instalar o bb no Android |  | `src/bb-0.52-templates.json` |
+| QR code to install bb on iPhone | QR code para instalar o bb no iPhone |  | `src/bb-0.52-templates.json` |
 | QR code to pair the bb mobile app | QR code para parear o app bb para celular | plugin connect (alt) | `src/bb-0.52-04.json` |
 | QR code to sign another device in | QR code para conectar outro dispositivo | SettingsView (alt) | `src/bb-0.52-01.json` |
 | Question | Pergunta | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -975,37 +1008,5 @@
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
 | Settings (Ctrl + ,) | Ajustes (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
 | Settings (⌘ ,) | Ajustes (⌘ ,) |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is error. | Os ajustes ficam indisponíveis enquanto o plugin está com erro. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is incompatible. | Os ajustes ficam indisponíveis enquanto o plugin está incompatível. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is missing. | Os ajustes ficam indisponíveis enquanto o plugin está ausente. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is starting. | Os ajustes ficam indisponíveis enquanto o plugin está iniciando. |  | `src/bb-0.52-templates.json` |
-| Settings search results | Resultados da busca nos ajustes | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
-| Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Setup guide | Guia de configuração | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
-| Setup method | Método de configuração | root-compose (aria-label) | `src/bb-0.51-06.json` |
-| Setup runs again in the warm worktree after its folders moved | A configuração roda de novo no worktree pronto porque as pastas dele foram movidas | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
-| Setup steps | Etapas da configuração | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
-| Share anonymous usage data | Compartilhar dados de uso anônimos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Shared | Compartilhado | plugin skills (label, text) | `src/bb-0.51-06.json` |
-| Shared ports | Portas compartilhadas | plugin connect (text) | `src/bb-0.52-04.json` |
-| Shared · project | Compartilhado · projeto | plugin skills (shared-project) | `src/bb-0.51-06.json` |
-| Shared · user | Compartilhado · usuário | plugin skills (shared-user) | `src/bb-0.51-06.json` |
-| Shelf not found. | Prateleira não encontrada. | ToolsView (message) | `src/bb-0.51-06.json` |
-| Ship a board your agents move cards across while they work. | Entregue um quadro onde seus agentes movem os cartões enquanto trabalham. | thread-detail (hook) | `src/bb-0.51-06.json` |
-| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Disponível só como binário para download. Instale você mesmo e depois adicione em Agentes personalizados com o comando dele. | plugin provider-acp (text) | `src/bb-0.51-10.json` |
-| Ships with bb | Vem com o bb | plugin skills (tooltip) | `src/bb-0.51-06.json` |
-| Short name | Nome curto | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Nome curto que prefixa as ferramentas do servidor, como em linear\_\_create\_issue: letras minúsculas, dígitos e sublinhados únicos, no máximo 32 caracteres. Por padrão, um criado a partir do nome | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Shortcut already used by | Atalho já usado por | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show | Mostrar | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
-| Show 1 more line | Mostrar mais 1 linha | thread-detail (text) | `src/bb-0.51-06.json` |
-| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para máquinas na nuvem: ativado. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para desktops: ativado. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para notebooks: desativado. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para máquinas de tipo desconhecido: ativado. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para servidores: ativado. |  | `src/bb-0.52-02.json` |
-| Show all | Mostrar tudo | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
-| Show all machines | Mostrar todas as máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show all notifications | Mostrar todas as notificações | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

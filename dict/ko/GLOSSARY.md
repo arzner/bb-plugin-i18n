@@ -1068,3 +1068,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | a thread open in split (the sidebar's mini-map) | <title> — 분할 창에서 열림; a section: <name> — 분할 창에서 열린 스레드 있음 |
 | a row action's slot ("Row action 1: Archive") | 행 작업 1: … |
 | the Account Pooler's parent pool | <host>의 풀로 보내집니다; a provider's own credentials: 자체 자격 증명 |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | ko |
+|---|---|
+| a shared port's URL (bb connect) | 공유된 포트 5173의 URL |
+| an account's usage window (the usage panel's warning) | 사용량 창 |
+| a starred prompt's time (Prompt Library) | 별표 표시: 3분 전, 사용: 2일 전 |
+| an in-progress Git operation (the checkout picker) | 진행 중인 병합, 리베이스, 체리픽, 되돌리기, 작업 |
+| a panel open in split (the navigation's mini-map) | 문서, 분할 창에서 열림 |
+| LLM tokens (Codex's goal) | 토큰 800개 |

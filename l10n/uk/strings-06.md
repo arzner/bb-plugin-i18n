@@ -6,6 +6,55 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for | Очікує | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for agents | Чекає на агентів | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Waiting for another install to finish. Click to cancel. | Очікування завершення іншого встановлення. Клацни, щоб скасувати. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waiting for answer | Очікування відповіді | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for answers to | Очікування відповідей на | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval | Очікування схвалення | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval to edit | Очікування схвалення редагування | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for environment | Очікування середовища | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for it to connect… | Очікування під’єднання… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Очікування під’єднання машини | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | Очікування дозволу | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for permissions | Очікування дозволів | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to connect… | Очікування під’єднання машини… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to reconnect… | Очікування повторного під’єднання машини… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | Очікування завершення входу… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | Очікування під’єднання цього комп’ютера… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | Очікування початку ходу | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for workspace | Очікування робочого простору |  | `src/bb-0.51-07.json` |
+| Waiting for you to approve it. You can approve from any device. | Чекає на твоє схвалення. Схвалити можна з будь-якого пристрою. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Waiting for you to authorize… expires in | Очікування твоєї авторизації… спливає через | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Waiting for your reply | Чекає на твою відповідь | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting… | Очікування… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | Знову пройди під’єднання агента, додавання проєктів, плагінів і пристроїв. | SettingsView (description) | `src/bb-0.51-07.json` |
+| warm | готові | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
+| Warm retro earth tones | Теплі ретро-відтінки землі | index (description) | `src/bb-0.51-07.json` |
+| Warm worktrees | Готові робочі дерева | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
+| Warm worktrees, multi-folder projects, and new agents | Готові робочі дерева, проєкти з кількома теками й нові агенти | SettingsView (headline) | `src/bb-0.51-07.json` |
+| Warn when offline | Попереджати, коли не в мережі | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Попередження |  | `src/bb-0.52-notices.json` |
+| Warnings | Попередження | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | перервано |  | `core.json` |
+| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web notifications | Вебсповіщення | plugin push-notifications (label) | `src/bb-0.51-11.json` |
+| web search | вебпошук |  | `core.json` |
+| Weekly | Щотижня | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
+| Weekly limit | Тижневий ліміт | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | Використання за тиждень |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Що малює «Новий тред», «Плагіни», «Навички» й сторінки плагінів на бічній панелі. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| What Enter does in the prompt box while the thread runs. | Що робить Enter у полі промпту, поки тред виконується. | SettingsView (description) | `src/bb-0.51-07.json` |
+| What is thread storage? | Що таке сховище треду? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | З чим починаються нові треди в цьому проєкті. bb запам’ятовує останні параметри, які ти тут використовував. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| What should change? | Що треба змінити? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| What you can build with bb plugins | Що можна створити за допомогою плагінів bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
+| What's new in bb | Що нового в bb | SettingsView (text) | `src/bb-0.51-07.json` |
+| When | Коли | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | Коли хід завершується, згортати його роботу в один рядок «Працював» і лишати видимою остаточну відповідь. Вимкни згортання, щоб бачити кожен крок завершеного ходу. | SettingsView (text) | `src/bb-0.51-07.json` |
+| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | Коли тред, що простоює, містить щонайменше 100 тис. токенів і його кеш промпту застарів, поле введення пропонує стиснути контекст перед наступним надсиланням. Працює з підтримуваними провайдерами (напр., Claude Code, Pi). | SettingsView (description) | `src/bb-0.51-07.json` |
+| When stuck | Коли застряг | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
+| When to send | Коли надіслати | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Коли користуєшся BB віддалено, кажи агентам ділитися серверами через Connect. Діє для нових сеансів агентів. | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | Де запускаються треди агентів для репозиторіїв, не прив’язаних до проєкту BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | Де працюють агенти | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |

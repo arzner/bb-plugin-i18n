@@ -167,6 +167,7 @@ Matches are exact and only outside protected subtrees:
 | queued messages | `[data-queued-message-row]`, but for bb's words in it (#352, #389, #390, below): the message's status, a system notice, the sender's "From" and bb's "Agent", the countdown and bb's words of a retry's status; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
 | code and command output | `pre`, `code`, `kbd`, `samp`; but an error's body in a thread's timeline, its detail whole (#385, the `pre` of thread-detail `QU` in a row `…:error:<seq>`, outside any other protected area and without another mark of one on itself), where only bb's own details and its sentences around a provider's values are read, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
 | what you type | `textarea`, `input`, `contenteditable` |
+| your prompts in the Prompt Library's list (bb 0.52, #273): a prompt's text and a starred prompt's title in its row; the row's meta beside them ("Starred 3m ago", "Used 2d ago") is bb's and translated | `span.w-full.truncate` but the meta's `text-2xs` in the row's button, `[data-bb-plugin="bb--prompt-library"] [role="option"] > button` (`PROMPT_SNIPPET_SELECTOR`) |
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
 | anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
@@ -1878,6 +1879,12 @@ lists the places):
   restarted): the failed turn's reason before them, the plugin's name,
   its reason and the time stay as written. A hold whose plugin and reason
   split two ways is read where every split gives one translation.
+- `"usage-tab"` (#273, tier 2, part 4) is the `title` of a provider's tab
+  in the sidebar's usage panel while an account's usage window is nearly
+  used up: "{name}: an account usage window is at least 80% used." and the
+  same with 95%, bb's two thresholds, `{name}` the provider's name as the
+  tab's `aria-label` holds it. A tab's `title` without the warning is the
+  name and stays as written, as does its `aria-label`.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
@@ -1929,7 +1936,8 @@ holds such entries, each with exactly one condition:
   { "en": "Default", "ru": "По умолчанию", "settingsSection": "Providers" },
   { "en": "Read", "ru": "Прочитано", "timelineRow": "lead" },
   { "en": "open", "ru": "открыть", "siblingIcon": "ArrowUpRight" },
-  { "en": "merged", "ru": "влит", "markup": "github-pr-state" }
+  { "en": "merged", "ru": "влит", "markup": "github-pr-state" },
+  { "en": "Image", "ru": "Образ", "plugin": "environment-modal-sandbox" }
 ]
 ```
 
@@ -2042,6 +2050,19 @@ holds such entries, each with exactly one condition:
   (`GITHUB_SUGGESTION_SELECTOR`, `GITHUB_CONTENT_SELECTOR`, see [Names you gave](#names-you-gave)). Every language translates all the words of a shape at once, so
   a badge never mixes languages. A new shape needs code: a markup's name
   is checked by `npm run dict`.
+- `plugin`: the label, a text or a hint, is inside the part of the page
+  that this plugin draws, the nearest element with bb's `data-bb-plugin`,
+  whose value is the plugin's id (bb puts it on a plugin's surfaces and on
+  the menus and dialogs they open). The Modal sandbox plugin
+  (`environment-modal-sandbox`, #407) writes "Image" for a container image:
+  the heading of its menu in the composer's picker and the `aria-label` of
+  the image picker in its settings. bb's general "Image", an image's
+  fallback `alt` in a message, is a picture (Russian «Изображение», German
+  "Bild", Chinese 图片); inside the plugin Russian and Ukrainian read
+  «Образ», German "Image", Japanese イメージ, Chinese 镜像 and 映像, as the
+  plugin's "Images" and "Add image" do. Spanish, Portuguese and Korean use
+  one word for both and have no entry. A part of another plugin inside it
+  is that plugin's.
 
 Every condition compares with bb's English, never with a translation: the
 divider's aria-label already reads «Новые сообщения» when its "New" is
@@ -3145,6 +3166,28 @@ section.
   translated only as "Imported 3."; with a server it skipped or values to
   re-enter it stays English whole. German writes a Modal image's fallback
   name "Image 2" as English does.
+- The remaining built-in plugin apps (#273, tier 2, part 4) leave English
+  the labels that wrap a free value in a few common words (#375): the
+  checkout picker's typed branch ("Use <branch>"), the Monaco editor's
+  stylesheet that did not load ("Failed to load <url>"), the PDF viewer's
+  "Rendering <file>", an ACP registry agent's "Runs <command>" and the
+  browser lightbox's "Live view of <page title>" ("… of Headless browser",
+  bb's fallback, is translated); and bb connect's "<machine>, 2 shared
+  ports", led by a free name. The navigation's split mini-map, the menu of
+  a panel and the More button with hidden items are translated for New
+  thread and the built-in panels ("Docs, open in split", "Skills panel
+  options", "More, Tasks: 3 open tasks"); a third-party panel or badge
+  keeps its English whole. The skills library's filter button is
+  translated with types chosen only ("Filters: Type: User"); with a
+  provider chosen it stays English. A starred prompt's time in the Prompt
+  Library is translated up to 30 days ("Starred 3d ago"); after that bb
+  writes a date and the line stays English. An account's usage note
+  after a failed refresh is translated only where the note is bb's own
+  ("Usage could not be refreshed. Showing last update."). bb connect's
+  "since <time> · 2 viewing remotely" is translated only in its last piece,
+  and its visible "Revoke all (3)" stays English (two text nodes around
+  the count). The memory plugin's confirmation ("Delete memory “<name>”?")
+  is the browser's own dialog and stays English.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by
