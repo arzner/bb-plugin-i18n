@@ -15,7 +15,7 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
-import { readNotice, type NameHintEntry, type NoticeBody, type NoticeRow, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
+import { readNotice, translateNotice, type NameHintEntry, type NoticeBody, type NoticeRow, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
@@ -3963,7 +3963,8 @@ export class Translator {
    * <model>", "<tool> was denied automatically"), the values read from the
    * message itself, as bb wrote them (`readNotice`: one way to split it, the
    * entry with the most words of its own, a reconnect's counts digits
-   * only). `null` where none reads it.
+   * only), bb's own cause of an answer without the person in the language's
+   * words (#410, `translateNotice`). `null` where none reads it.
    */
   private noticeText(english: string, row: NoticeRow | NoticeBody): string | null {
     const hints = this.nameHints;
@@ -3974,7 +3975,7 @@ export class Translator {
     if (read !== undefined) return read;
     this.noticeEntries ??= hints.entries().filter((entry) => entry.place === "notice-row");
     const reading = readNotice(this.noticeEntries, english, row);
-    const output = reading === null ? null : hints.translate("notice-row", reading.hint, reading.names);
+    const output = reading === null ? null : translateNotice(hints, this.noticeEntries, reading);
     this.noticeReads.set(key, output);
     return output;
   }

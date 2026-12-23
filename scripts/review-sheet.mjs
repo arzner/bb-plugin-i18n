@@ -12,7 +12,7 @@
 
 import { describeCondition } from "../src/context.ts";
 import { describeSlots } from "../src/rows.ts";
-import { describePlace } from "../src/name-hints.ts";
+import { describeNameHint } from "../src/name-hints.ts";
 
 /** Strings per page: about 170 KB of Markdown, a third of GitHub's limit. */
 export const PAGE_SIZE = 1000;
@@ -376,7 +376,7 @@ ${nav}
 
   const nameHintRows = nameHints.map(
     (entry) =>
-      `| ${cell(entry.en)} | ${escapeCell(describePlace(entry.place))} | ${cell(entry.text)} |`,
+      `| ${cell(entry.en)} | ${escapeCell(describeNameHint(entry.place, entry.en))} | ${cell(entry.text)} |`,
   );
   const nameHintCount =
     nameHints.length > 0 ? `\n| hints with the name their place shows | ${nameHints.length} |` : "";
