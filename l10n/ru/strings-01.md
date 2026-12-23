@@ -505,6 +505,7 @@
 | Automation updated | Автоматизация обновлена | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Automations | Автоматизации | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `core.json` |
 | Automations panel options | Параметры панели автоматизаций |  | `src/wave2-07.json` |
+| Automations, open in split | Автоматизации, открыто рядом |  | `src/bb-0.52-templates.json` |
 | Available | Доступно | ToolsView, plugin workflows (text) | `src/batch2.json` |
 | Available in | Доступно в | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Доступно по запросу | thread-detail (text) | `src/wave6.json` |
@@ -811,6 +812,11 @@
 | Checkout | Чекаут | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/batch2.json` |
 | Checkout an existing branch | Переключиться на существующую ветку | plugin environment-project-checkout (title) | `src/wave2-08.json` |
 | Checkout blocked before the first commit | Переключение заблокировано до первого коммита | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
+| Checkout blocked by an in-progress cherry-pick | Переключение заблокировано незавершённым cherry-pick |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | Переключение заблокировано незавершённым слиянием |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | Переключение заблокировано незавершённой операцией |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | Переключение заблокировано незавершённым ребейзом |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | Переключение заблокировано незавершённым revert |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | Переключение заблокировано незакоммиченными изменениями | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
 | Checkout blocked by unresolved conflicts | Переключение заблокировано неразрешенными конфликтами | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
 | Checkout blocked while HEAD is detached | Переключение заблокировано при отделенном HEAD | plugin environment-project-checkout (reason) | `src/wave2-01.json` |
@@ -1007,11 +1013,5 @@
 | CLIs and plugins | CLI и плагины | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
 | Clock | Часы | SidebarUpdatesBadge, plugin-frontend (queued-waiting, text) | `src/wave2-02.json` |
 | Clone \& continue | Клонировать и продолжить | root-compose (text) | `src/wave2-01.json` |
-| Clone destination | Папка назначения для клонирования | root-compose (aria-label) | `src/batch1.json` |
-| Clone from the project remote | Клонировать из удалённого репозитория проекта | root-compose (title) | `src/batch2.json` |
-| Cloning onto | Клонирование на | root-compose (text) | `src/bb-0.50.json` |
-| Close | Закрыть | AppUpdateHostViews, OnboardingFirstRun, ServerMoveOverlayController +20 (aria-label, text, tooltip) | `core.json` |
-| Close adding a machine | Закрыть добавление машины | OnboardingFirstRun (label) | `src/bb-0.50.json` |
-| Close Advisor | Закрыть Advisor |  | `src/wave5.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from | 非表示にする場所： | plugin navigation (text) | `src/bb-0.51-08.json` |
+| Hide from footer | フッターから隠す | index (text) | `src/bb-0.51-03.json` |
+| Hide from list | 一覧から隠す | plugin thread-list (label) | `src/bb-0.51-08.json` |
+| Hide from sidebar | サイドバーから隠す | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Hide machines | マシンを隠す | SettingsView (text) | `src/bb-0.51-03.json` |
+| Hide notifications | 通知を隠す | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
+| Hide right panel | 右パネルを非表示 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
+| Hide source | ソースを隠す | plugin inline-vis (text) | `src/bb-0.51-08.json` |
+| Hide terminal | ターミナルを隠す | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Hide the custom models from config.json in every model picker, so a screen share does not show them. | config.json のカスタムモデルをすべてのモデル選択から隠し、画面共有で表示されないようにします。 | SettingsView (description) | `src/bb-0.51-03.json` |
+| Hide value | 値を隠す | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Hide whitespace | 空白を非表示 | plugin git (text) | `src/bb-0.52-03.json` |
+| Hides the microphone. | マイクを非表示にします。 | SettingsView (offDescription) | `src/bb-0.51-03.json` |
+| High | 高 | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
+| High risk | 高リスク | plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 選択したマシン上のスレッドが使える最も高い権限モードです。これより高い権限を求めるスレッドはこのモードに引き下げられ、これほど低いモードに対応していないプロバイダーはここでは実行できません。 | MachineSettingsView (text) | `src/bb-0.51-03.json` |
+| Home | ホーム | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
+| Homepage section | ホームページのセクション | thread-detail (label) | `src/bb-0.51-03.json` |
+| Host | ホスト | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
+| Host disconnected | ホストが切断されました |  | `src/bb-0.52-04.json` |
+| Host file preview target is incomplete | ホストのファイルプレビューの対象が不完全です | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
+| Host holding --script-file or a new/path environment; required when the calling thread has no environment | --script-file または新規/パスの環境があるホスト。呼び出し元のスレッドに環境がない場合は必須です | plugin automations (description) | `src/bb-0.52-02.json` |
 | Host holding the local directory; required for file operations from a thread without an environment | ローカルディレクトリがあるホスト。環境のないスレッドからファイル操作を行う場合は必須です | plugin docs (description) | `src/bb-0.52-02.json` |
 | Host is offline | ホストがオフラインです | root-compose (text) | `src/bb-0.51-03.json` |
 | Host is offline. | ホストがオフラインです。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
@@ -35,6 +57,7 @@
 | Idle | 待機中 | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Ignored invalid realtime message | 無効なリアルタイムメッセージを無視しました | index (text) | `src/bb-0.51-03.json` |
 | Image | 画像 | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
+| Image | イメージ<br>*only in the plugin "environment-modal-sandbox"* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) | `context.json` |
 | Image attachment | 添付画像 | ThreadOutline (text) | `src/bb-0.51-03.json` |
 | Image generation failed | 画像を生成できませんでした | thread-detail (text) | `src/bb-0.51-03.json` |
 | Image preview | 画像プレビュー | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
@@ -212,6 +235,7 @@
 | Last update failed | 前回のアップデートに失敗しました | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | 最終使用 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Last used just now | 最終使用：たった今 |  | `src/bb-0.52-templates.json` |
+| Last view of Headless browser | ヘッドレスブラウザーの最後の表示 |  | `src/bb-0.52-templates.json` |
 | Later version | 今後のバージョン | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | 最後に応答したエージェントに通知できません | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Latest unknown | 最新版は不明 | update-state (label) | `src/bb-0.51-03.json` |
@@ -274,6 +298,7 @@
 | Live microphone preview | マイクのライブプレビュー | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | ライブプレビュー | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Live runtime work failed because the provider stopped sending progress | プロバイダーが進捗の送信を停止したため、実行中の作業に失敗しました |  | `src/bb-0.52-notices.json` |
+| Live view of Headless browser | ヘッドレスブラウザーのライブビュー |  | `src/bb-0.52-templates.json` |
 | Load diff | 差分を読み込む | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | 以前のアクティビティを読み込む | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | 読み込みに失敗しました |  | `src/bb-0.52-04.json` |
@@ -543,6 +568,11 @@
 | Model sign-ins | モデルのサインイン | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | モデル | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | Modified | 変更済み | plugin git (label) | `src/bb-0.51-08.json` |
+| Monaco: fold level 1 | Monaco: レベル 1 まで折りたたむ |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 2 | Monaco: レベル 2 まで折りたたむ |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 3 | Monaco: レベル 3 まで折りたたむ |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 4 | Monaco: レベル 4 まで折りたたむ |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 5 | Monaco: レベル 5 まで折りたたむ |  | `src/bb-0.52-templates.json` |
 | Monitored | 監視しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Monitoring | 監視中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Monthly | 月間 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
@@ -658,6 +688,7 @@
 | New thread in this environment | この環境に新しいスレッド | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | 「スレッド」セクションに新しいスレッド |  | `core.json` |
 | New thread options | 「新しいスレッド」のオプション |  | `src/bb-0.52-04.json` |
+| New thread, open in split | 新しいスレッド、分割で開いています |  | `src/bb-0.52-templates.json` |
 | New Todo task | 新しいタスク（ToDo） |  | `src/bb-0.52-templates.json` |
 | New window | 新しいウィンドウ | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | 新しいワークツリー | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-08.json` |
@@ -984,35 +1015,5 @@
 | Open terminal | ターミナルを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open terminal link? | ターミナルのリンクを開きますか？ | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | Open TestFlight | TestFlight を開く | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
-| Open the bb app and scan this code: | bb アプリを開いて、このコードをスキャンしてください： | plugin connect (text) | `src/bb-0.52-03.json` |
-| Open the bb app download | bb アプリのダウンロードを開く | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
-| Open the bb app in TestFlight | TestFlight で bb アプリを開く | SettingsView (label) | `src/bb-0.52-01.json` |
-| Open the dashboard | ダッシュボードを開く | plugin connect (linkLabel) | `src/bb-0.52-03.json` |
-| Open the find bar for the active embedded browser page. | アクティブな埋め込みブラウザーのページで検索バーを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open the new address | 新しいアドレスを開く | ServerMoveOverlayController (text) | `src/bb-0.51-04.json` |
-| Open the next visible sidebar thread. | サイドバーに表示されている次のスレッドを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open the notification center to read and clear past notifications. | 通知センターを開き、過去の通知を確認・消去します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open the previous visible sidebar thread. | サイドバーに表示されている前のスレッドを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open the sign-in page again | サインインページをもう一度開く | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Open the thread's folder in the preferred editor or terminal. | スレッドのフォルダーを優先エディターまたはターミナルで開きます。 | app-command-metadata (text) | `src/bb-0.52-01.json` |
-| Open the verification page, sign in to ChatGPT, and enter this code. | 確認ページを開いて ChatGPT にサインインし、このコードを入力してください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Open the workspace in the preferred editor or terminal. | 優先するエディターまたはターミナルでワークスペースを開きます。 |  | `src/bb-0.51-04.json` |
-| Open thread | スレッドを開く | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-08.json` |
-| Open thread 1 | スレッド1を開く |  | `src/bb-0.51-11.json` |
-| Open thread 2 | スレッド2を開く |  | `src/bb-0.51-11.json` |
-| Open thread 3 | スレッド3を開く |  | `src/bb-0.51-11.json` |
-| Open thread 4 | スレッド4を開く |  | `src/bb-0.51-11.json` |
-| Open thread 5 | スレッド5を開く |  | `src/bb-0.51-11.json` |
-| Open thread 6 | スレッド6を開く |  | `src/bb-0.51-11.json` |
-| Open thread 7 | スレッド7を開く |  | `src/bb-0.51-11.json` |
-| Open thread 8 | スレッド8を開く |  | `src/bb-0.51-11.json` |
-| Open thread 9 | スレッド9を開く |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 1. | サイドバーに表示されている1番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 2. | サイドバーに表示されている2番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 3. | サイドバーに表示されている3番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 4. | サイドバーに表示されている4番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 5. | サイドバーに表示されている5番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 6. | サイドバーに表示されている6番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 7. | サイドバーに表示されている7番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

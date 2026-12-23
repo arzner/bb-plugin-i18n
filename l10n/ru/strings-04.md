@@ -6,6 +6,30 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading the changelog… | Загрузка списка изменений… | SettingsView (text) | `src/bb-0.50.json` |
+| Loading the connections… | Загрузка подключений… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading the project's execution defaults... | Загрузка параметров запуска проекта по умолчанию... | root-compose (text) | `src/wave2-09.json` |
+| Loading the registry… | Загрузка реестра… | plugin provider-acp (text) | `src/bb-0.50-plugins.json` |
+| Loading the reviewer's work… | Загрузка работы ревьюера… |  | `core.json` |
+| Loading the tools… | Загрузка инструментов… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading thread | Загрузка треда | index (aria-label) | `src/batch1.json` |
+| Loading thread info | Загрузка сведений о треде | index (aria-label) | `src/bb-0.51.json` |
+| Loading threads | Загрузка тредов | CommandPaletteDialog, ThreadSearchPaletteMode (label, text) | `src/bb-0.50.json` |
+| Loading threads... | Загрузка тредов... |  | `src/wave2-09.json` |
+| Loading threads… | Загрузка тредов… | ThreadInfoEntries (label) | `src/batch3.json` |
+| Loading triage | Загрузка triage |  | `src/wave2-06.json` |
+| Loading turn details... | Загрузка деталей хода... | thread-detail (text) | `src/batch3.json` |
+| Loading usage… | Загрузка расхода… | plugin provider-usage (text, loading) | `src/wave2-03.json` |
+| Loading vaults… | Загрузка хранилищ… | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Loading wayfinder | Загрузка wayfinder |  | `src/wave2-06.json` |
+| Loading wizard | Загрузка wizard |  | `src/wave2-06.json` |
+| Loading worktrees... | Загрузка рабочих деревьев... | plugin environment-git-worktree (text) | `src/bb-0.50-plugins.json` |
+| Loading... | Загрузка... | plugin connect, plugin tailscale, plugin tasks +1 (text) | `src/bb-0.50.json` |
+| Loading… | Загрузка… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +15 (text, message, placeholder +1) | `core.json` |
+| Local | Локально | ToolsView, plugin-frontend (category, text) | `core.json` |
+| Local and remote branches to compare an environment against. | Локальные и удалённые ветки, с которыми можно сравнить окружение. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
+| Local command | Локальная команда | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Local commands come in a later version (phase 2). | Локальные команды появятся в следующей версии (этап 2). | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Local commits pending merge. | Локальные коммиты ожидают слияния. | plugin git (text) | `src/wave2-06.json` |
 | Local editor integration | Интеграция с локальным редактором | SettingsView (label) | `src/batch3.json` |
 | Local host daemon is unavailable. | Демон локального хоста недоступен. | plugin-frontend (text) | `src/wave2-09.json` |
@@ -217,6 +241,11 @@
 | MODEL\_SEARCH\_MIN\_OPTIONS; return ( | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Models | Модели | ModelReasoningMenu (text) | `core.json` |
 | Modified | Изменено | plugin git (label) | `src/wave5.json` |
+| Monaco: fold level 1 | Monaco: свернуть до уровня 1 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 2 | Monaco: свернуть до уровня 2 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 3 | Monaco: свернуть до уровня 3 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 4 | Monaco: свернуть до уровня 4 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 5 | Monaco: свернуть до уровня 5 |  | `src/bb-0.52-templates.json` |
 | Monitored | Отслежено | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Monitoring | Отслеживает | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Monthly | Месяц | plugin provider-acp (label) | `src/bb-0.50-plugins.json` |
@@ -363,6 +392,7 @@
 | New thread in Threads | Новый тред в разделе «Треды» |  | `core.json` |
 | New thread options | Опции нового треда |  | `src/wave5.json` |
 | New thread — open in split | Новый тред — открыть рядом |  | `src/batch3.json` |
+| New thread, open in split | Новый тред, открыто рядом |  | `src/bb-0.52-templates.json` |
 | New to this local Cloud? | Впервые в этом локальном облаке? |  | `src/wave2-09.json` |
 | New Todo task | Новая задача: К выполнению |  | `src/bb-0.52-templates.json` |
 | New window | Новое окно | app-command-metadata (text) | `src/wave2-03.json` |
@@ -985,35 +1015,5 @@
 | Personal actions | Действия с разделом «Личное» |  | `core.json` |
 | Personal folder | Личная папка | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | Личное рабочее пространство |  | `src/bb-0.50-plugins.json` |
-| Personal — contains a thread open in split | Личное — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
-| Personalize how bb looks and feels. | Настраивай внешний вид и ощущения от bb. | index, marketplace (description) | `src/bb-0.50.json` |
-| Perspectives | Перспективы |  | `src/wave6.json` |
-| Perspectives plugin details | Сведения о плагине Perspectives |  | `src/wave2-02.json` |
-| Perspectives settings | Настройки «Перспектив» |  | `src/wave6.json` |
-| Phases | Фазы | plugin workflows (text) | `src/bb-0.50-plugins.json` |
-| Phone paired | Телефон сопряжён | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Phosphor | *kept in English on purpose* |  | `src/wave2-03.json` |
-| Pi | *same as English* |  | `src/wave2-03.json` |
-| Pi completes each assistant message on time, Claude Code threads fork when | Pi завершает каждое сообщение ассистента вовремя, треды Claude Code форкаются, когда |  | `src/wave5.json` |
-| Pi Gateways | Шлюзы Pi |  | `src/wave6.json` |
-| Pi Gateways settings | Настройки шлюзов Pi |  | `src/wave6.json` |
-| Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `core.json` |
-| pi reserves this name for itself. It cannot be edited here. | Это имя pi занял под себя. Здесь его редактировать нельзя. |  | `src/pi-gateways.json` |
-| Pi run failed | Запуск Pi не удался |  | `src/bb-0.52-notices.json` |
-| Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
-| Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
-| pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
-| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сессии pi не является корректной сессией pi, поэтому разговор продолжается в новой сессии без прежнего контекста. |  | `src/bb-0.52-notices.json` |
-| pi's session file was missing, so the conversation continues without its earlier context. | Файла сессии pi не было, поэтому разговор продолжается без прежнего контекста. |  | `src/bb-0.52-notices.json` |
-| Pi: Loading models... | Pi: Загрузка моделей... |  | `src/wave6.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | Выбери другое место назначения или используй вариант существующей папки, чтобы указать на то, что там уже есть. | root-compose (text) | `src/wave3.json` |
-| Pick a time in the future. | Выбери время в будущем. | plugin-frontend (text) | `src/bb-0.50.json` |
-| Pick a time within the next year. | Выбери время в пределах следующего года. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.50.json` |
-| Pick a worktree | Выбери рабочее дерево |  | `src/wave2-10.json` |
-| Pick an environment | Выбери окружение | root-compose (label) | `src/bb-0.50.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Выбери ровно один флаг расписания и один режим выполнения: агент (--prompt) или скрипт (--script или --script-file). Без --provider и --model наследуются значения вызывающего треда, проекта или пользователя и провайдера. | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick its address — every bb gets its own URL. | Выбери адрес — у каждого bb свой URL. |  | `src/wave2-10.json` |
-| Pick them. | Выбери их. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pick up skills added or changed on disk during this session | Подхватывать навыки, добавленные или изменённые на диске во время этой сессии |  | `src/wave5.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

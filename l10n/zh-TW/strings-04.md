@@ -6,6 +6,37 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open with | 開啟方式 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open with built-in preview | 用內建預覽開啟 | thread-detail (label) | `src/bb-0.51-04.json` |
+| Open Workspace | 開啟工作區 |  | `src/bb-0.51-04.json` |
+| Open worktree settings, such as warm worktrees | 開啟工作樹設定，例如預熱工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI（ChatGPT 訂閱） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI 正在對此帳號的用量檢查進行速率限制，顯示上次更新的資料。 |  | `core.json` |
+| opened by | 建立者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
+| Opening… | 正在開啟… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Opens a search view | 開啟搜尋檢視 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
+| Opens ChatGPT with a device code | 以裝置代碼開啟 ChatGPT | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens claude.ai, paste the code back | 開啟 claude.ai，再把代碼貼回來 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens files the plugin shows in a plugin-provided viewer. | 在外掛提供的檢視器中開啟外掛顯示的檔案。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens in a new tab | 在新分頁中開啟 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens plugin content beside the composer, sharing the mention menu's placement. | 在輸入框旁開啟外掛內容，位置與提及選單相同。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens supported files in a plugin-provided viewer. | 在外掛提供的檢視器中開啟受支援的檔案。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens these files in a plugin-provided viewer: | 在外掛提供的檢視器中開啟以下檔案： | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens this plugin's configuration. | 開啟此外掛的設定。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Operation | 操作 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Operation interrupted | 操作被中斷 |  | `src/bb-0.52-05.json` |
+| Operation update | 操作更新 |  | `src/bb-0.52-05.json` |
+| Optional | 選用 | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
+| Optional. Linking a bb project enables dispatching to agents. | 選用。關聯 bb 專案後即可將任務派發給代理程式。 | plugin tasks (hint) | `src/bb-0.51-09.json` |
+| Options | 選項 | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
+| Opus 7 day | Opus 7 天 | plugin account-pool (opus) | `src/bb-0.52-04.json` |
+| Orange | 橘色 | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
+| Order of built-in and plugin sidebar footer actions. | 側邊欄頁尾中內建操作和外掛操作的順序。 | index (text) | `src/bb-0.51-04.json` |
+| Order of sidebar navigation destinations. | 側邊欄導覽目標的順序。 | index (text) | `src/bb-0.51-04.json` |
+| Organize | 整理方式 | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Orphan cleanup started in the background. | 已在背景開始清理孤立檔案。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Orphaned | 孤立 | plugin storage-retention (label) | `src/bb-0.51-09.json` |
 | Orphaned files deleted | 已刪除孤立檔案 | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
 | Orphaned storage | 孤立的儲存空間 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -306,6 +337,8 @@
 | Purple | 紫色 | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-05.json` |
 | Push notifications | 推播通知 | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Put the numbers your team actually checks on the bb homepage. | 把團隊真正會看的數字放到 bb 首頁上。 | thread-detail (hook) | `src/bb-0.51-05.json` |
+| QR code to install bb on Android | 在 Android 上安裝 bb 的 QR 碼 |  | `src/bb-0.52-templates.json` |
+| QR code to install bb on iPhone | 在 iPhone 上安裝 bb 的 QR 碼 |  | `src/bb-0.52-templates.json` |
 | QR code to pair the bb mobile app | 用於配對 bb 行動應用程式的 QR 碼 | plugin connect (alt) | `src/bb-0.52-04.json` |
 | QR code to sign another device in | 用於登入另一台裝置的 QR 碼 | SettingsView (alt) | `src/bb-0.52-01.json` |
 | Question | 問題 | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -975,37 +1008,5 @@
 | Set which project folders get worktrees in a machine's warm worktrees | 設定在機器的預熱工作樹中哪些專案資料夾會獲得工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 設定機器的圖示以及離線時是否警告。bb 會依硬體偵測類型。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | 設定中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | 正在設定環境… | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | 正在設定 Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
-| Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings (Ctrl + ,) | 設定（Ctrl + ,） |  | `src/bb-0.52-templates.json` |
-| Settings (⌘ ,) | 設定（⌘ ,） |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is error. | 外掛發生錯誤期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is incompatible. | 外掛不相容期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is missing. | 外掛遺失期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is starting. | 外掛啟動期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
-| Settings search results | 設定搜尋結果 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
-| Settings… | 設定… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Setup guide | 設定指南 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
-| Setup method | 設定方式 | root-compose (aria-label) | `src/bb-0.51-06.json` |
-| Setup runs again in the warm worktree after its folders moved | 預熱工作樹的資料夾已移動，設定將在其中重新執行 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
-| Setup steps | 設定步驟 | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
-| Share anonymous usage data | 分享匿名使用資料 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Shared | 共用 | plugin skills (label, text) | `src/bb-0.51-06.json` |
-| Shared ports | 共用的連接埠 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Shared · project | 共用 · 專案 | plugin skills (shared-project) | `src/bb-0.51-06.json` |
-| Shared · user | 共用 · 使用者 | plugin skills (shared-user) | `src/bb-0.51-06.json` |
-| Shelf not found. | 找不到書架。 | ToolsView (message) | `src/bb-0.51-06.json` |
-| Ship a board your agents move cards across while they work. | 打造一個看板，讓代理程式在工作時移動卡片。 | thread-detail (hook) | `src/bb-0.51-06.json` |
-| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | 僅以可下載的二進位檔案形式提供。請自行安裝，然後在「自訂代理程式」中連同其命令一起新增。 | plugin provider-acp (text) | `src/bb-0.51-10.json` |
-| Ships with bb | 隨 bb 提供 | plugin skills (tooltip) | `src/bb-0.51-06.json` |
-| Short name | 簡短名稱 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 作為伺服器工具名稱前綴的簡短名稱，如 linear\_\_create\_issue：小寫字母、數字和單個底線，最多 32 個字元。預設依名稱產生 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Shortcut already used by | 此快速鍵已被以下項目使用： | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show | 顯示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
-| Show 1 more line | 再顯示 1 行 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 此機器離線時在側邊欄顯示警告。雲端機器預設：開。 |  | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

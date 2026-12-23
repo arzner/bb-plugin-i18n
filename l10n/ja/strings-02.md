@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy commit SHA | コミット SHA をコピー | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
+| Copy CSV | CSV をコピー | FilePreview (text) | `src/bb-0.51-01.json` |
+| Copy dev data path | 開発データのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
+| Copy directory | ディレクトリをコピー | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
+| Copy every importable definition | インポート可能な定義をすべてコピー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy file contents | ファイルの内容をコピー | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy file name | ファイル名をコピー | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
 | Copy file path | ファイルパスをコピー | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 | Copy filename | ファイル名をコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
@@ -378,6 +384,8 @@
 | Do you want to make these changes? | これらの変更を適用しますか？ | thread-detail (title) | `src/bb-0.51-02.json` |
 | Do you want to run this command? | このコマンドを実行しますか？ | thread-detail (title) | `src/bb-0.51-02.json` |
 | Docs | ドキュメント | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.51-07.json` |
+| Docs panel options | 「ドキュメント」パネルのオプション |  | `src/bb-0.52-templates.json` |
+| Docs, open in split | ドキュメント、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Document | ドキュメント | plugin docs (title) | `src/bb-0.51-07.json` |
 | Document actions | ドキュメントの操作 | plugin docs (aria-label) | `src/bb-0.51-07.json` |
 | Document content | ドキュメントの内容 | plugin docs (aria-label) | `src/bb-0.51-07.json` |
@@ -795,6 +803,13 @@
 | Filters: Status: Active | フィルター：ステータス：アクティブ |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Active, Paused | フィルター：ステータス：アクティブ、一時停止中 |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Paused | フィルター：ステータス：一時停止中 |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official | フィルター：種類：BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official, User | フィルター：種類：BB Official、ユーザー |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin | フィルター：種類：プラグインに同梱 |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official | フィルター：種類：プラグインに同梱、BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official, User | フィルター：種類：プラグインに同梱、BB Official、ユーザー |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, User | フィルター：種類：プラグインに同梱、ユーザー |  | `src/bb-0.52-templates.json` |
+| Filters: Type: User | フィルター：種類：ユーザー |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | すべてのプロジェクトからアーカイブ済みスレッドを検索・復元できます。 |  | `src/bb-0.51-03.json` |
 | Find in page | ページ内を検索 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | ターミナル内を検索 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -805,6 +820,11 @@
 | Finding files | ファイルを検索中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Finish | 完了 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | ブラウザーが bb に到達できなかった場合に、ブラウザーが最後に表示したアドレスからサインインを完了する | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Finish or abort the cherry-pick to change branches. | ブランチを変更するには、チェリーピックを完了または中止してください。 |  | `src/bb-0.52-templates.json` |
+| Finish or abort the merge to change branches. | ブランチを変更するには、マージを完了または中止してください。 |  | `src/bb-0.52-templates.json` |
+| Finish or abort the operation to change branches. | ブランチを変更するには、操作を完了または中止してください。 |  | `src/bb-0.52-templates.json` |
+| Finish or abort the rebase to change branches. | ブランチを変更するには、リベースを完了または中止してください。 |  | `src/bb-0.52-templates.json` |
+| Finish or abort the revert to change branches. | ブランチを変更するには、リバートを完了または中止してください。 |  | `src/bb-0.52-templates.json` |
 | Finish signing in in the tab that opened. | 開いたタブでサインインを完了してください。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish signing in on | 次のサイトでサインインを完了： | plugin connect (text) | `src/bb-0.52-03.json` |
 | Finish voice input first. | 先に音声入力を終えてください。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -930,11 +950,13 @@
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | GitHub Enterprise の URL/ドメイン（github.com の場合は空欄） | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | GitHub の Issue | plugin github (label) | `src/bb-0.51-10.json` |
+| GitHub panel options | 「GitHub」パネルのオプション |  | `src/bb-0.52-templates.json` |
 | GitHub PR Status | GitHub PR ステータス | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | GitHub pull request status and actions for each environment's branch | 各環境のブランチの GitHub プルリクエストのステータスと操作 | marketplace, plugin github-pr-status (description, manifest.description) | `src/bb-0.51-11.json` |
 | GitHub pull requests | GitHub のプルリクエスト | plugin github (label) | `src/bb-0.51-10.json` |
 | GitHub repository URL · npm:package\[@version\] · ./local/path | GitHub リポジトリ URL · npm:package\[@version\] · ./local/path | ToolsView (text) | `src/bb-0.51-03.json` |
 | GitHub Star | GitHub スター | marketplace, plugin github-star (displayName, manifest.name) | `src/bb-0.51-08.json` |
+| GitHub, open in split | GitHub、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Give agents extra instructions and context for tasks on this bb host. | この bb ホストのタスクについて、エージェントに追加の指示とコンテキストを与えます。 | plugin custom-instructions (description) | `src/bb-0.51-10.json` |
 | Give BB Full Disk Access in System Settings → Privacy \& Security, then try again. | 「システム設定 → プライバシーとセキュリティ」で BB にフルディスクアクセスを許可してから、もう一度お試しください。 | plugin-frontend (needsFullDiskAccess) | `src/bb-0.51-03.json` |
 | Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | claude.ai のアーティファクトを読み取り・公開・編集する Artifact ツールを Claude Code に与えます。Claude は確認せずにプライベートなページを claude.ai に公開することがあります。ホストで claude.ai へのログインが必要です。次のターンから適用されます。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
@@ -990,27 +1012,5 @@
 | Hide details | 詳細を隠す | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
 | Hide files | ファイルを隠す | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-08.json` |
 | Hide footer | フッターを隠す | index (text) | `src/bb-0.51-03.json` |
-| Hide from | 非表示にする場所： | plugin navigation (text) | `src/bb-0.51-08.json` |
-| Hide from footer | フッターから隠す | index (text) | `src/bb-0.51-03.json` |
-| Hide from list | 一覧から隠す | plugin thread-list (label) | `src/bb-0.51-08.json` |
-| Hide from sidebar | サイドバーから隠す | plugin thread-list (text) | `src/bb-0.51-08.json` |
-| Hide machines | マシンを隠す | SettingsView (text) | `src/bb-0.51-03.json` |
-| Hide notifications | 通知を隠す | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
-| Hide right panel | 右パネルを非表示 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
-| Hide source | ソースを隠す | plugin inline-vis (text) | `src/bb-0.51-08.json` |
-| Hide terminal | ターミナルを隠す | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
-| Hide the custom models from config.json in every model picker, so a screen share does not show them. | config.json のカスタムモデルをすべてのモデル選択から隠し、画面共有で表示されないようにします。 | SettingsView (description) | `src/bb-0.51-03.json` |
-| Hide value | 値を隠す | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Hide whitespace | 空白を非表示 | plugin git (text) | `src/bb-0.52-03.json` |
-| Hides the microphone. | マイクを非表示にします。 | SettingsView (offDescription) | `src/bb-0.51-03.json` |
-| High | 高 | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
-| High risk | 高リスク | plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 選択したマシン上のスレッドが使える最も高い権限モードです。これより高い権限を求めるスレッドはこのモードに引き下げられ、これほど低いモードに対応していないプロバイダーはここでは実行できません。 | MachineSettingsView (text) | `src/bb-0.51-03.json` |
-| Home | ホーム | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
-| Homepage section | ホームページのセクション | thread-detail (label) | `src/bb-0.51-03.json` |
-| Host | ホスト | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
-| Host disconnected | ホストが切断されました |  | `src/bb-0.52-04.json` |
-| Host file preview target is incomplete | ホストのファイルプレビューの対象が不完全です | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
-| Host holding --script-file or a new/path environment; required when the calling thread has no environment | --script-file または新規/パスの環境があるホスト。呼び出し元のスレッドに環境がない場合は必須です | plugin automations (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

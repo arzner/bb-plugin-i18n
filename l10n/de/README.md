@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6318 |
+| translated | 6367 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 794 |
-| hints with the name their place shows | 176 |
+| templates | 815 |
+| hints with the name their place shows | 178 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 26 |
+| context-dependent translations | 27 |
 | sentences translated as one unit | 121 |
 | window titles | 37 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex |
-| [2](strings-02.md) | Codex account | Failed to fetch |
-| [3](strings-03.md) | Failed to fork thread. | Markdown view mode |
-| [4](strings-04.md) | Marketplace | Prevent idle sleep |
-| [5](strings-05.md) | Preview | Setting up |
-| [6](strings-06.md) | Setting up environment... | Uninstall ACP providers |
-| [7](strings-07.md) | Uninstall Advisor | 🧠 Extended |
+| [1](strings-01.md) | % left | Code expires in |
+| [2](strings-02.md) | Code mode and direct tools | Failed to disable plugin |
+| [3](strings-03.md) | Failed to edit | Manage bb cloud AI for titles, commit me… |
+| [4](strings-04.md) | Manage Claude and Codex accounts and ins… | Post must start with --- front matter |
+| [5](strings-05.md) | Posting… | Session Mode: Build |
+| [6](strings-06.md) | Session Mode: build | Type a message first. |
+| [7](strings-07.md) | Type at least 2 characters | 🧠 Extended |
 
 ## Templates
 
@@ -887,6 +887,27 @@ examples of the numbers it is used for.
 | Image `{n}` Dockerfile | Dockerfile von Image `{n}` |
 | Image `{n}` Modal image ID | Modal-Image-ID von Image `{n}` |
 | Image `{n}` source | Quelle von Image `{n}` |
+| Copy share URL for port `{n}` | URL des geteilten Ports `{n}` kopieren |
+| Revoke all (`{n}`) shared ports on `{name}` | Alle geteilten Ports auf `{name}` widerrufen (`{n}`) |
+| Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | Dein Konto bei `{name}` hat sein Gerätelimit erreicht. Widerrufe im Dashboard ein Gerät, das du nicht mehr nutzt, um dieses Handy zu koppeln. |
+| · `{n}` viewing remotely | · `{n}` per Fernzugriff verbunden |
+| Failed to send to main thread: {message} | Senden an den Haupt-Thread fehlgeschlagen: {message} |
+| Failed to start side chat: {message} | Nebenchat konnte nicht gestartet werden: {message} |
+| Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | Gibt bb die private HTTPS-Adresse `{name}`. Nur Geräte in deinem Tailnet können sie öffnen. |
+| Give this thread its own worktree of `{name}`, started from that repository's default branch and named like the thread's branch, instead of the shared folder | Diesem Thread statt des gemeinsamen Ordners einen eigenen Worktree von `{name}` geben, vom Standard-Branch dieses Repositorys aus erstellt und wie der Branch des Threads benannt |
+| History unavailable: {message} | Verlauf nicht verfügbar: {message} |
+| Starred `{n}`m ago | Mit Stern markiert vor `{n}` Min. |
+| Starred `{n}`h ago | Mit Stern markiert vor `{n}` Std. |
+| Starred `{n}`d ago | **1:** Mit Stern markiert vor `{n}` Tag<br>**0, 2, 3:** Mit Stern markiert vor `{n}` Tagen |
+| Used `{n}`m ago | Verwendet vor `{n}` Min. |
+| Used `{n}`h ago | Verwendet vor `{n}` Std. |
+| Used `{n}`d ago | **1:** Verwendet vor `{n}` Tag<br>**0, 2, 3:** Verwendet vor `{n}` Tagen |
+| PDF request failed with status `{n}`. | PDF-Anfrage mit Status `{n}` fehlgeschlagen. |
+| The registry could not be reached: {message} | Die Registry war nicht erreichbar: {message} |
+| Showing a saved copy. The registry could not be reached: {message} | Eine gespeicherte Kopie wird angezeigt. Die Registry war nicht erreichbar: {message} |
+| `{n}` tokens | **1:** `{n}` Token<br>**0, 2, 3:** `{n}` Tokens |
+| `{n}` / `{n2}` tokens | **1:** `{n}` / `{n2}` Token<br>**0, 2, 3:** `{n}` / `{n2}` Tokens |
+| More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | **1:** Mehr, Aufgaben: `{n}` offene Aufgabe<br>**0, 2, 3:** Mehr, Aufgaben: `{n}` offene Aufgaben |
 
 ## Hints with the name their place shows
 
@@ -1076,6 +1097,8 @@ in its place, never for another label of the same shape.
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — enthält einen Thread in geteilter Ansicht |
+| `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: Ein Nutzungsfenster eines Kontos ist zu mindestens 80 % ausgeschöpft. |
+| `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: Ein Nutzungsfenster eines Kontos ist zu mindestens 95 % ausgeschöpft. |
 
 ## The sidebar's usage panel
 
@@ -1155,6 +1178,7 @@ else the string's own row applies.
 | elapsed | as the word of bb's markup "workflow-run-time" | vergangen | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
 | total | as the word of bb's markup "workflow-run-time" | insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | Von | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
+| Image | in the plugin "environment-modal-sandbox" | *kept in English on purpose* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
 
 ## Sentences translated as one unit
 

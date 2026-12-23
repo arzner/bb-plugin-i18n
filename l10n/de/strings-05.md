@@ -6,6 +6,36 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Posting… | Wird gepostet… | plugin github (text) | `src/bb-0.50-31.json` |
+| PR review | PR-Review | plugin skills (label) | `src/bb-0.50-25.json` |
+| PR unavailable | PR nicht verfügbar | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Konten unterhalb dieses Kontingentanteils bevorzugen. Konten darüber werden weiter genutzt, solange der Anbieter sie annimmt. |  | `src/bb-0.50-27.json` |
+| Preferences and drafts | Einstellungen und Entwürfe |  | `src/bb-0.50-11.json` |
+| Preferred microphone (unavailable) | Bevorzugtes Mikrofon (nicht verfügbar) | MicrophonePreferences (label) | `src/bb-0.50-15.json` |
+| Preferred microphone is disconnected. Using another input until it reconnects. | Das bevorzugte Mikrofon ist getrennt. Bis es sich wieder verbindet, wird ein anderer Eingang verwendet. | SettingsView (text) | `src/bb-0.50-20.json` |
+| Preferred microphone unavailable. Using another input until it returns. | Bevorzugtes Mikrofon nicht verfügbar. Bis es zurück ist, wird ein anderer Eingang verwendet. | MicrophonePreferences (text) | `src/bb-0.50-15.json` |
+| Prefix | Präfix | plugin tasks (label) | `src/bb-0.50-34.json` |
+| Prefix must start a valid git branch name | Das Präfix muss ein gültiger Anfang eines Git-Branch-Namens sein | index (message) | `src/bb-0.50-03.json` |
+| Prepare and submit a BB plugin to the Community marketplace when publication or a marketplace PR is requested. | Ein BB-Plugin vorbereiten und beim Community-Marktplatz einreichen, wenn eine Veröffentlichung oder ein Marktplatz-PR gewünscht ist. |  | `src/bb-0.50-11.json` |
+| Prepare and submit a BB plugin to the Community marketplace. | Ein BB-Plugin für den Community-Marktplatz vorbereiten und einreichen. |  | `src/bb-0.50-35.json` |
+| Preparing a command… | Befehl wird vorbereitet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Preparing a reconnect command… | Befehl zum erneuten Verbinden wird vorbereitet… | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| Preparing an enrollment command… | Registrierungsbefehl wird vorbereitet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Preparing machine enrollment | Registrierung des Rechners wird vorbereitet | server (report.step) | `src/bb-0.52-03.json` |
+| Presented plan | Plan vorgelegt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Presenting plan | Legt Plan vor | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Dieser Rechner wird gesichert. Laufende Runden werden unterbrochen und offene Terminals geschlossen, bevor das Dateisystem gespeichert wird. | server (statusMessage) | `src/bb-0.52-03.json` |
+| Preset | Voreinstellung | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
+| Presets | Voreinstellungen | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Presets available when dispatching a task to an agent. | Voreinstellungen, die beim Übergeben einer Aufgabe an einen Agent verfügbar sind. | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Presets pick the provider, model, and guardrails for dispatched threads. | Voreinstellungen legen Anbieter, Modell und Leitplanken für übergebene Threads fest. | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Press a non-modifier key. | Drücke eine Taste, die keine Sondertaste ist. | SettingsView (text) | `src/bb-0.50-20.json` |
+| Press keys | Tasten drücken | SettingsView (text) | `src/bb-0.50-20.json` |
+| Press the question card's Cancel button. | Die Schaltfläche „Abbrechen“ der Fragekarte drücken. | app-command-metadata (text) | `src/bb-0.50-03.json` |
+| Press the question card's Next or Submit button. | Die Schaltfläche „Weiter“ oder „Senden“ der Fragekarte drücken. | app-command-metadata (text) | `src/bb-0.50-03.json` |
+| Press ⌘C | Drücke ⌘C | plugin connect (text) | `src/bb-0.50-29.json` |
+| Prevent Codex from starting native subagents so agents use bb for delegation. | Verhindern, dass Codex eigene Subagents startet, damit Agents über bb delegieren. | plugin provider-codex (description) | `src/bb-0.50-37.json` |
+| Prevent idle sleep | Ruhezustand bei Inaktivität verhindern | plugin keep-awake (title) | `src/bb-0.50-31.json` |
 | Preview | Vorschau | FilePreview, plugin theme-preview (text, mock) | `src/bb-0.50-01.json` |
 | Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | Zeige bb-Themes in der Vorschau und prüfe sie auf typischen App-Bildschirmen, Komponenten, Overlays, Style-Tokens und mit Kontrastprüfungen. | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.50-27.json` |
 | Preview PDF files with the browser's built-in viewer. | Zeigt PDF-Dateien im integrierten Viewer des Browsers an. | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.50-27.json` |
@@ -154,6 +184,8 @@
 | Put your agents to work. | Lass deine Agents arbeiten. |  | `src/bb-0.50-12.json` |
 | QA override for Anthropic traffic. | QA-Überschreibung für Anthropic-Verkehr. |  | `src/bb-0.50-27.json` |
 | QA override for ChatGPT Codex traffic. | QA-Überschreibung für ChatGPT-Codex-Verkehr. |  | `src/bb-0.50-27.json` |
+| QR code to install bb on Android | QR-Code zur Installation von bb auf Android |  | `src/bb-0.52-templates.json` |
+| QR code to install bb on iPhone | QR-Code zur Installation von bb auf dem iPhone |  | `src/bb-0.52-templates.json` |
 | QR code to pair the bb mobile app | QR-Code zum Koppeln der mobilen bb-App | plugin connect (alt) | `src/bb-0.50-29.json` |
 | QR code to sign another device in | QR-Code zum Anmelden eines anderen Geräts | SettingsView (alt) | `src/bb-0.52-01.json` |
 | Question | Frage | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -975,37 +1007,5 @@
 | Session grant | Freigabe für die Sitzung | thread-detail (text) | `src/bb-0.50-23.json` |
 | Session grant: Network access | Freigabe für die Sitzung: Netzwerkzugriff |  | `core.json` |
 | Session Mode: Build | Sitzungsmodus: Build |  | `core.json` |
-| Session Mode: build | Sitzungsmodus: build |  | `src/bb-0.50-13.json` |
-| Session Mode: Bypass Permissions | Sitzungsmodus: Berechtigungen umgehen |  | `src/bb-0.50-13.json` |
-| Session Mode: Code | Sitzungsmodus: Code |  | `src/bb-0.50-13.json` |
-| Session Mode: Plan | Sitzungsmodus: Plan |  | `core.json` |
-| Set a goal — keep working until the condition is met | Ziel setzen – weiterarbeiten, bis die Bedingung erfüllt ist |  | `src/bb-0.50-13.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | Gib ein Unterverzeichnis an, wenn das Repository marketplace.json nicht im Stammverzeichnis hat. | SettingsView (text) | `src/bb-0.50-21.json` |
-| Set due date | Fälligkeitsdatum festlegen | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Set how many warm worktrees a project keeps | Festlegen, wie viele vorbereitete Worktrees ein Projekt bereithält | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
-| Set priority | Priorität festlegen | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.50-27.json` |
-| Set priority to… | Priorität festlegen auf… | plugin tasks (label) | `src/bb-0.50-34.json` |
-| Set priority, currently High | Priorität festlegen, aktuell Hoch |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | Priorität festlegen, aktuell Niedrig |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | Priorität festlegen, aktuell Mittel |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | Priorität festlegen, aktuell Keine Priorität |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | Priorität festlegen, aktuell Dringend |  | `src/bb-0.52-templates.json` |
-| Set priority… | Priorität festlegen… | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Die Anzahl nur für den Checkout eines Rechners festlegen, mit der ID aus \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | Lege den Standard-Agent und seine Reihenfolge in den Anbieterauswahlen fest. Jeden Anbieter konfigurierst du auf seiner Plugin-Seite unter Plugins. |  | `src/bb-0.50-13.json` |
-| Set up | Einrichten | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.50-01.json` |
-| Set up a project on it → | Ein Projekt darauf einrichten → |  | `src/bb-0.50-13.json` |
-| Set up by bb | Von bb eingerichtet | plugin tailscale (text) | `src/bb-0.51.json` |
-| Set up machine access | Rechnerzugriff einrichten | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.50-01.json` |
-| Set up outside bb, so bb won't remove it | Außerhalb von bb eingerichtet, daher entfernt bb es nicht | plugin tailscale (text) | `src/bb-0.51.json` |
-| Set up remote access | Fernzugriff einrichten |  | `src/bb-0.50-13.json` |
-| Set up remote access first, then come back here to get a pairing command that works from anywhere. | Richte zuerst den Fernzugriff ein und komm dann hierher zurück, um einen Kopplungsbefehl zu erhalten, der von überall funktioniert. |  | `src/bb-0.50-13.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Richte Tailscale Serve für bb unter Einstellungen → Tailscale ein oder führe bb tailscale setup aus | plugin tailscale (message) | `src/bb-0.51.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Tailscale Serve für dieses bb einrichten (Port 443 oder der eigene Port von bb, wenn 443 belegt ist) | plugin tailscale (summary) | `src/bb-0.51.json` |
-| Set up, but not answering yet | Eingerichtet, antwortet aber noch nicht | plugin tailscale (title) | `src/bb-0.51.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | Festlegen, welche Projektordner in den vorbereiteten Worktrees eines Rechners eigene Worktrees bekommen | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Legt das Symbol des Rechners fest und ob er warnt, wenn er offline ist. bb erkennt ihn an der Hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| setting to keep being asked about | -Einstellung, um weiterhin gefragt zu werden bei |  | `src/bb-0.50-13.json` |
-| Setting up | Wird eingerichtet | plugin-frontend (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,38 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Search skills | Поиск навыков | plugin skills (searchPlaceholder) | `src/wave2-01.json` |
+| Search tasks | Поиск задач | plugin tasks (aria-label) | `src/bb-0.51.json` |
+| Search the focused terminal scrollback. | Поиск по скроллбэку выбранного терминала. | app-command-metadata (text) | `src/wave5.json` |
+| Search the text shown in the current bb desktop window. | Поиск текста, показанного в текущем окне bb desktop. | app-command-metadata (text) | `src/wave5.json` |
+| Search the thread's files in a new panel tab. | Искать по файлам треда в новой вкладке панели. | app-command-metadata (text) | `src/bb-0.52-01.json` |
+| Search this vault | Поиск по этому хранилищу | plugin docs (placeholder) | `src/bb-0.50-plugins.json` |
+| Search threads | Поиск по тредам | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `core.json` |
+| Search threads (Ctrl + K) | Поиск по тредам (Ctrl + K) |  | `core.json` |
+| Search threads in the quick palette. | Искать треды в быстрой палитре. | app-command-metadata (text) | `src/wave5.json` |
+| Search threads options | Опции поиска тредов |  | `src/wave6.json` |
+| Search threads… | Поиск тредов… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.50.json` |
+| Search title, project, or message… | Поиск по названию, проекту или сообщению… | CommandPaletteDialog (placeholder) | `src/bb-0.50.json` |
+| Search titles | Поиск по названиям | plugin storage-retention (placeholder) | `src/bb-0.51.json` |
+| Search workspace files in a new panel tab. | Искать файлы рабочего пространства в новой вкладке панели. |  | `src/wave2-04.json` |
+| Search worktrees | Поиск рабочих деревьев | plugin environment-git-worktree (ariaLabel, placeholder) | `src/bb-0.50-plugins.json` |
+| SearchBar | *kept in English on purpose* |  | `src/wave2-10.json` |
+| SearchBar.tsx | *kept in English on purpose* |  | `src/wave2-10.json` |
+| Searched | Выполнен поиск | plugin provider-acp, thread-detail (completed, text) | `src/wave2-10.json` |
+| Searched bb tools | Выполнен поиск инструментов bb | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
+| Searched files | Поиск по файлам выполнен | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Searched for y | Выполнен поиск y |  | `src/wave2-10.json` |
+| Searched MCP tools | Выполнен поиск инструментов MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
+| Searched the web | Выполнен поиск в интернете | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/wave5.json` |
+| Searched tools | Поиск по инструментам выполнен | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Searching | Ищет | plugin provider-acp, thread-detail (pending, text) | `src/wave5.json` |
+| Searching bb tools | Поиск инструментов bb | plugin provider-acp (pending) | `src/bb-0.52-02.json` |
+| Searching commands… | Поиск команд… | plugin composer (text) | `src/wave2-10.json` |
+| Searching files | Ищет в файлах | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Searching files... | Поиск файлов… | NewTabPage (message) | `src/wave2-10.json` |
+| Searching MCP tools | Поиск инструментов MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
+| Searching mentions… | Поиск упоминаний… | plugin composer (text) | `src/wave2-10.json` |
+| Searching prompts | Поиск промптов | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | Searching the web | Поиск в вебе | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/wave6.json` |
 | Searching threads | Поиск тредов | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
 | Searching threads... | Поиск тредов… |  | `src/wave2-07.json` |
@@ -368,6 +400,8 @@
 | Skill this plugin adds to your agents | Навык, который этот плагин добавляет твоим агентам | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | Навыки | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `core.json` |
 | Skills options | Опции навыков |  | `src/wave6.json` |
+| Skills panel options | Параметры панели навыков |  | `src/bb-0.52-templates.json` |
+| Skills, open in split | Навыки, открыто рядом |  | `src/bb-0.52-templates.json` |
 | Skip | Пропустить | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
 | Skip attachments and open task | Пропустить вложения и открыть задачу | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Skip notifications for the thread you're viewing | Пропускать уведомления для открытого треда |  | `src/wave5.json` |
@@ -451,6 +485,7 @@
 | Star on GitHub | Поставить звезду на GitHub | plugin github-star (text) | `src/wave6.json` |
 | Star prompt | Добавить промпт в избранное | plugin prompt-library (aria-label, title) | `src/bb-0.50-plugins.json` |
 | Starred | Избранное | plugin prompt-library (text) | `src/bb-0.50-plugins.json` |
+| Starred just now | Добавлен в избранное только что |  | `src/bb-0.52-templates.json` |
 | Start | Начать | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Запустить фоновый fetch из origin (или из единственного ремоута, если origin нет) для репозитория окружения, не чаще раза в 30 секунд на репозиторий. Обновлённые ветки приходят через branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
 | Start a corrective turn now, or it will be shared with the agent on your next message. | Начни ход исправления сейчас, иначе замечание уйдёт агенту со следующим сообщением. |  | `core.json` |
@@ -544,6 +579,8 @@
 | Storage \& retention | Хранилище и сроки хранения | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
 | Storage \& retention (Experimental) finds and removes worktrees created outside bb, also with | Storage \& retention (Experimental) находит и удаляет рабочие деревья, созданные вне bb, а также с |  | `src/wave5.json` |
 | Storage \& retention \[Experimental\] | Хранилище и сроки хранения \[Эксперимент\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.50-plugins.json` |
+| Storage \& retention panel options | Параметры панели «Хранилище и сроки хранения» |  | `src/bb-0.52-templates.json` |
+| Storage \& retention, open in split | Хранилище и сроки хранения, открыто рядом |  | `src/bb-0.52-templates.json` |
 | Storage breakdown | Разбивка хранилища | plugin storage-retention (aria-label) | `src/bb-0.50-plugins.json` |
 | Storage by category | Хранилище по категориям | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Storage scan completed | Сканирование хранилища завершено | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -631,6 +668,7 @@
 | Tasks panel options | Опции панели задач |  | `src/wave5.json` |
 | Tasks Pro | Задачи Pro |  | `src/wave6.json` |
 | Tasks Pro panel options | Опции панели Задач Pro |  | `src/wave6.json` |
+| Tasks, open in split | Задачи, открыто рядом |  | `src/bb-0.52-templates.json` |
 | Teach bb to … | Научить bb … |  | `src/wave2-11.json` |
 | Teal | Бирюзовый | SettingsView, plugin tasks (label, teal) | `core.json` |
 | Team | Команда |  | `src/wave5.json` |
@@ -652,6 +690,8 @@
 | Test | Проверить | SettingsView, plugin mcp-gateway (text) | `src/pi-gateways.json` |
 | Test \& add | Проверить и добавить |  | `src/pi-gateways.json` |
 | Test commit messages | Проверить сообщения коммитов |  | `src/bb-0.52-templates.json` |
+| Test sent to connected desktop clients with notification permission. | Тест отправлен подключённым клиентам для ПК с разрешением на уведомления. |  | `src/bb-0.52-templates.json` |
+| Test sent to connected web clients with notification permission. | Тест отправлен подключённым веб-клиентам с разрешением на уведомления. |  | `src/bb-0.52-templates.json` |
 | Test thread titles | Проверить названия тредов |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-подключение проверено | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight устанавливает новые версии приложения bb. | SettingsView (text) | `src/bb-0.52-01.json` |
@@ -967,45 +1007,5 @@
 | This will stop current work. | Это остановит текущую работу. | ThreadArchiveDialog (text) | `src/bb-0.50.json` |
 | This workflow panel has invalid run parameters. | У этой панели воркфлоу недопустимые параметры запуска. | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Thought | Подумал | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/wave5.json` |
-| Thread | Тред | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `core.json` |
-| Thread actions | Действия с тредом | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `core.json` |
-| Thread already running | Тред уже выполняется | index (title) | `src/wave2-02.json` |
-| Thread archive confirmation | Подтверждение архивирования треда | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
-| Thread Archived | Тред заархивирован |  | `src/wave6.json` |
-| Thread archived | Тред в архиве | index (text, title) | `src/wave2-02.json` |
-| Thread assigned to parent | Тред назначен родительскому треду |  | `src/bb-0.52-notices.json` |
-| Thread Content | Содержимое треда | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Thread context | Контекст треда | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50.json` |
-| Thread context before sending | Контекст треда перед отправкой | thread-detail (ariaLabel) | `core.json` |
-| Thread defaults | Параметры тредов по умолчанию | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
-| Thread deleted | Тред удалён | index (title) | `src/wave2-02.json` |
-| Thread deleted from cold storage | Тред удалён из холодного хранилища | plugin storage-retention (text) | `src/bb-0.51.json` |
-| Thread details | Сведения о треде | thread-detail (drawerLabel) | `src/wave2-11.json` |
-| Thread details: Project checkout | Детали треда: Рабочая копия проекта |  | `src/wave6.json` |
-| Thread failed | Тред завершился с ошибкой | index (title) | `src/wave2-02.json` |
-| Thread file links are only available when the thread has an environment. | Ссылки на файлы треда доступны, только когда у треда есть окружение. | thread-detail (text) | `src/wave2-04.json` |
-| Thread file links must use absolute file paths. | В ссылках на файлы треда нужно указывать абсолютные пути. | thread-detail (text) | `src/wave2-04.json` |
-| Thread files deleted | Файлы треда удалены | plugin storage-retention (completed) | `src/bb-0.50-plugins.json` |
-| Thread has a message waiting to send | В треде есть сообщение, ожидающее отправки | plugin-frontend (queued-waiting) | `src/wave6.json` |
-| Thread has unsubmitted draft | В треде есть неотправленный черновик | plugin-frontend (draft) | `src/wave6.json` |
-| Thread header title | Заголовок треда | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51.json` |
-| Thread history | История треда | thread-detail (ariaLabel) | `src/wave5.json` |
-| Thread ids whose child threads are collapsed. | Треды со свёрнутыми дочерними тредами (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Thread info | Информация о треде | index (tooltip) | `src/batch2.json` |
-| Thread integration | Интеграция с тредами |  | `src/wave2-11.json` |
-| Thread interrupted because bb restarted | Тред прерван: bb перезапущен |  | `src/bb-0.52-notices.json` |
-| Thread interrupted because the bb server restarted | Тред прерван: сервер bb перезапущен |  | `src/bb-0.52-notices.json` |
-| Thread interrupted because the connection to the host was lost | Тред прерван: потеряно соединение с хостом |  | `src/bb-0.52-notices.json` |
-| Thread interrupted because the host daemon disconnected | Тред прерван: демон хоста отключился |  | `src/wave5.json` |
-| Thread interrupted because the host daemon disconnected (error) | Тред прерван: демон хоста отключился (ошибка) |  | `src/wave5.json` |
-| Thread is archived | Тред в архиве | thread-detail (text) | `src/wave2-01.json` |
-| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Какие треды показывать в списке: активные, из архива или оба вида. Нужен хотя бы один. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Thread link copied | Ссылка на тред скопирована | index (text) | `src/wave5.json` |
-| Thread list | Список тредов | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.50.json` |
-| Thread list couldn't load. | Не удалось загрузить список тредов. | index (message) | `src/bb-0.50.json` |
-| Thread list crashed | Список тредов упал |  | `src/bb-0.52-templates.json` |
-| Thread list plugin crashed | Плагин списка тредов упал |  | `src/bb-0.50.json` |
-| Thread list stopped working. | Список тредов перестал работать. |  | `src/bb-0.52-templates.json` |
-| Thread Management | Управление тредами | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

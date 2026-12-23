@@ -6,6 +6,55 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View all | Ver tudo | ToolsView (text) | `src/bb-0.51-07.json` |
+| View details | Ver detalhes | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
+| View installed plugin | Ver plugin instalado | ToolsView (label) | `src/bb-0.51-07.json` |
+| View listing | Ver listagem | ToolsView (label) | `src/bb-0.51-07.json` |
+| View log | Ver log | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
+| View on GitHub | Ver no GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| view on GitHub ↗ | ver no GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | Ver o uso de provedores nos ajustes do plugin e num cartão opcional no rodapé da barra lateral. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
+| View the failed bb update | Ver a atualização do bb que falhou | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | Visto | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | Arquivos vistos | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | Imagem vista | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | Vendo | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | Vendo imagem | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | A captura de voz foi abortada | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | Entrada de voz |  | `src/bb-0.51-07.json` |
+| Voice input | Entrada de voz | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | Falha na entrada de voz | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | A entrada de voz não é suportada neste navegador | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | A entrada de voz precisa de uma conexão HTTPS com este servidor | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice preferences | Preferências de voz | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Voice recording failed | Falha na gravação de voz | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice transcription was cancelled | A transcrição de voz foi cancelada |  | `src/bb-0.52-04.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
+| Wait, then reload. | Espere e recarregue. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | Aguardou agentes | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Waiting | Aguardando | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
+| Waiting for | Aguardando | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for agents | Aguardando agentes | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Waiting for another install to finish. Click to cancel. | Aguardando outra instalação terminar. Clique para cancelar. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waiting for answer | Aguardando resposta | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for answers to | Aguardando respostas para | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval | Aguardando aprovação | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval to edit | Aguardando aprovação para editar | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for environment | Aguardando o ambiente | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for it to connect… | Aguardando a conexão… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Aguardando a conexão da máquina | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | Aguardando permissão | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for permissions | Aguardando permissões | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to connect… | Aguardando a máquina se conectar… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to reconnect… | Aguardando a máquina reconectar… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | Aguardando o login terminar… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | Aguardando este computador se conectar… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | Aguardando o turno começar | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for workspace | Aguardando o espaço de trabalho |  | `src/bb-0.51-07.json` |
+| Waiting for you to approve it. You can approve from any device. | Aguardando sua aprovação. Você pode aprovar de qualquer dispositivo. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Waiting for you to authorize… expires in | Aguardando sua autorização… expira em | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Waiting for your reply | Aguardando sua resposta | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting… | Aguardando… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
 | Walk through connecting an agent, adding projects, plugins, and devices again. | Repassar de novo a conexão de um agente e a adição de projetos, plugins e dispositivos. | SettingsView (description) | `src/bb-0.51-07.json` |
 | warm | de reserva | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | Warm retro earth tones | Tons terrosos quentes e retrô | index (description) | `src/bb-0.51-07.json` |

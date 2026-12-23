@@ -6,6 +6,36 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open the bb app and scan this code: | bb アプリを開いて、このコードをスキャンしてください： | plugin connect (text) | `src/bb-0.52-03.json` |
+| Open the bb app download | bb アプリのダウンロードを開く | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
+| Open the bb app in TestFlight | TestFlight で bb アプリを開く | SettingsView (label) | `src/bb-0.52-01.json` |
+| Open the dashboard | ダッシュボードを開く | plugin connect (linkLabel) | `src/bb-0.52-03.json` |
+| Open the find bar for the active embedded browser page. | アクティブな埋め込みブラウザーのページで検索バーを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the new address | 新しいアドレスを開く | ServerMoveOverlayController (text) | `src/bb-0.51-04.json` |
+| Open the next visible sidebar thread. | サイドバーに表示されている次のスレッドを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the notification center to read and clear past notifications. | 通知センターを開き、過去の通知を確認・消去します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the previous visible sidebar thread. | サイドバーに表示されている前のスレッドを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the sign-in page again | サインインページをもう一度開く | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Open the thread's folder in the preferred editor or terminal. | スレッドのフォルダーを優先エディターまたはターミナルで開きます。 | app-command-metadata (text) | `src/bb-0.52-01.json` |
+| Open the verification page, sign in to ChatGPT, and enter this code. | 確認ページを開いて ChatGPT にサインインし、このコードを入力してください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Open the workspace in the preferred editor or terminal. | 優先するエディターまたはターミナルでワークスペースを開きます。 |  | `src/bb-0.51-04.json` |
+| Open thread | スレッドを開く | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-08.json` |
+| Open thread 1 | スレッド1を開く |  | `src/bb-0.51-11.json` |
+| Open thread 2 | スレッド2を開く |  | `src/bb-0.51-11.json` |
+| Open thread 3 | スレッド3を開く |  | `src/bb-0.51-11.json` |
+| Open thread 4 | スレッド4を開く |  | `src/bb-0.51-11.json` |
+| Open thread 5 | スレッド5を開く |  | `src/bb-0.51-11.json` |
+| Open thread 6 | スレッド6を開く |  | `src/bb-0.51-11.json` |
+| Open thread 7 | スレッド7を開く |  | `src/bb-0.51-11.json` |
+| Open thread 8 | スレッド8を開く |  | `src/bb-0.51-11.json` |
+| Open thread 9 | スレッド9を開く |  | `src/bb-0.51-11.json` |
+| Open visible sidebar thread 1. | サイドバーに表示されている1番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
+| Open visible sidebar thread 2. | サイドバーに表示されている2番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
+| Open visible sidebar thread 3. | サイドバーに表示されている3番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
+| Open visible sidebar thread 4. | サイドバーに表示されている4番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
+| Open visible sidebar thread 5. | サイドバーに表示されている5番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
+| Open visible sidebar thread 6. | サイドバーに表示されている6番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
+| Open visible sidebar thread 7. | サイドバーに表示されている7番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
 | Open visible sidebar thread 8. | サイドバーに表示されている8番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
 | Open visible sidebar thread 9. | サイドバーに表示されている9番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
 | Open web links inside bb. | bb 内で Web リンクを開きます。 | SettingsView (description) | `src/bb-0.51-04.json` |
@@ -340,6 +370,8 @@
 | Purple | 紫 | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-04.json` |
 | Push notifications | プッシュ通知 | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Put the numbers your team actually checks on the bb homepage. | チームが実際に確認している数値を bb のホームページに表示します。 | thread-detail (hook) | `src/bb-0.51-04.json` |
+| QR code to install bb on Android | Android に bb をインストールするための QR コード |  | `src/bb-0.52-templates.json` |
+| QR code to install bb on iPhone | iPhone に bb をインストールするための QR コード |  | `src/bb-0.52-templates.json` |
 | QR code to pair the bb mobile app | bb モバイルアプリをペアリングする QR コード | plugin connect (alt) | `src/bb-0.52-03.json` |
 | QR code to sign another device in | 他のデバイスをサインインさせる QR コード | SettingsView (alt) | `src/bb-0.52-01.json` |
 | Question | 質問 | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -976,37 +1008,5 @@
 | Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | bb の改善のため、アプリの起動、セットアップの進み具合、機能の利用状況などの匿名の利用データを送信します。オフにすると、このサーバーではすぐに反映されます。 | SettingsView (description) | `src/bb-0.51-05.json` |
 | Send BB introduction | BB の紹介を送る | plugin bb-guide (label) | `src/bb-0.51-10.json` |
 | Send later | 後で送信 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-09.json` |
-| Send later… | 後で送信… | plugin scheduled-send (label) | `src/bb-0.51-09.json` |
-| Send now | 今すぐ送信 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Send one message to several threads | 複数のスレッドに1つのメッセージを送信 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | 送信オプション | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-09.json` |
-| Send push messages to your registered phones and tablets. | 登録済みのスマートフォンとタブレットにプッシュメッセージを送信します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
-| Send test notification | テスト通知を送信 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| Send time removed | 送信時刻を削除しました | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Send to main thread | メインのスレッドに送信 | plugin side-chat (label, title) | `src/bb-0.51-09.json` |
-| Send voice input | 音声入力を送信 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Sender thread unavailable | 送信元スレッドを利用できません | index (text) | `src/bb-0.51-05.json` |
-| Sending after bb restarts to update | bb のアップデート後に送信 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Sending response… | 応答を送信しています… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Sending when the thread stops | スレッドの停止時に送信 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Sending… | 送信しています… | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Sends | 送信予定： | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-05.json` |
-| Sent | 送信済み | thread-detail (text) | `src/bb-0.51-05.json` |
-| Sent a BB system message | BB のシステムメッセージを送信しました | thread-detail (text) | `src/bb-0.51-05.json` |
-| Sent an agent message | エージェントのメッセージを送信しました | thread-detail (text) | `src/bb-0.51-05.json` |
-| Sent attachments | 送信した添付ファイル | thread-detail (text) | `src/bb-0.51-05.json` |
-| Sent to main thread | メインのスレッドに送信しました | plugin side-chat (text) | `src/bb-0.51-09.json` |
-| Serve ports are in use | Serve のポートが使用中です | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Server | サーバー | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-05.json` |
-| Server (detected) | サーバー（自動検出） |  | `src/bb-0.52-02.json` |
-| Server address | サーバーアドレス | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
-| Server machine | サーバーのマシン | plugin docs (text) | `src/bb-0.51-09.json` |
-| Server move | サーバー移行 | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
-| Server move abandoned | サーバー移行を中止しました | ServerMoveOverlayController (text) | `src/bb-0.51-05.json` |
-| Server move cancelled | サーバー移行をキャンセルしました | ServerMoveOverlayController (text) | `src/bb-0.51-05.json` |
-| Server move stopped | サーバー移行が停止しました | ServerMoveOverlayController (text) | `src/bb-0.51-05.json` |
-| Server not reachable | サーバーに接続できません | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Server performance diagnostics | サーバーのパフォーマンス診断 | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
-| Server switcher | サーバー切り替え | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

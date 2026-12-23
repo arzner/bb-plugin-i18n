@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5161 |
+| translated | 5210 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 792 |
-| hints with the name their place shows | 176 |
+| templates | 813 |
+| hints with the name their place shows | 178 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 25 |
+| context-dependent translations | 26 |
 | sentences translated as one unit | 116 |
 | window titles | 40 |
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy file contents |
-| [2](strings-02.md) | Copy file name | Host holding --script-file or a new/path… |
-| [3](strings-03.md) | Host holding the local directory; requir… | Open visible sidebar thread 7. |
-| [4](strings-04.md) | Open visible sidebar thread 8. | Server switcher |
-| [5](strings-05.md) | Servers | User answer requested |
-| [6](strings-06.md) | User commands | ⚡ agent |
+| [1](strings-01.md) | % left | Copy command |
+| [2](strings-02.md) | Copy commit SHA | Hide footer |
+| [3](strings-03.md) | Hide from | Open TestFlight |
+| [4](strings-04.md) | Open the bb app and scan this code: | Send later |
+| [5](strings-05.md) | Send later… | Usage machine |
+| [6](strings-06.md) | Usage machine: | ⚡ agent |
 
 ## Templates
 
@@ -881,6 +881,27 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Image `{n}` Dockerfile | イメージ `{n}` の Dockerfile |
 | Image `{n}` Modal image ID | イメージ `{n}` の Modal イメージ ID |
 | Image `{n}` source | イメージ `{n}` のソース |
+| Copy share URL for port `{n}` | 共有中のポート `{n}` の URL をコピー |
+| Revoke all (`{n}`) shared ports on `{name}` | `{name}` の共有中のポートをすべて取り消す（`{n}`） |
+| Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | `{name}` アカウントのデバイス数が上限に達しました。このスマートフォンをペアリングするには、使わなくなったデバイスをダッシュボードで取り消してください。 |
+| · `{n}` viewing remotely | · リモートで閲覧中：`{n}` |
+| Failed to send to main thread: {message} | メインのスレッドに送信できませんでした：{message} |
+| Failed to start side chat: {message} | サイドチャットを開始できませんでした：{message} |
+| Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | bb に `{name}` のプライベートな HTTPS アドレスを割り当てます。開けるのは tailnet 上のデバイスだけです。 |
+| Give this thread its own worktree of `{name}`, started from that repository's default branch and named like the thread's branch, instead of the shared folder | 共有フォルダーの代わりに、`{name}` の専用ワークツリーをこのスレッドに用意します。そのリポジトリのデフォルトブランチから作成し、スレッドのブランチと同じ名前を付けます |
+| History unavailable: {message} | 履歴を利用できません：{message} |
+| Starred `{n}`m ago | スター付き：`{n}`分前 |
+| Starred `{n}`h ago | スター付き：`{n}`時間前 |
+| Starred `{n}`d ago | スター付き：`{n}`日前 |
+| Used `{n}`m ago | 使用：`{n}`分前 |
+| Used `{n}`h ago | 使用：`{n}`時間前 |
+| Used `{n}`d ago | 使用：`{n}`日前 |
+| PDF request failed with status `{n}`. | PDF のリクエストがステータス `{n}` で失敗しました。 |
+| The registry could not be reached: {message} | レジストリに接続できませんでした：{message} |
+| Showing a saved copy. The registry could not be reached: {message} | 保存済みのコピーを表示しています。レジストリに接続できませんでした：{message} |
+| `{n}` tokens | `{n}`トークン |
+| `{n}` / `{n2}` tokens | `{n}` / `{n2}`トークン |
+| More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | その他、タスク：`{n}`件の未完了タスク |
 
 ## Hints with the name their place shows
 
@@ -1070,6 +1091,8 @@ in its place, never for another label of the same shape.
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 分割で開いています |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 分割で開いています；{label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 分割で開いているスレッドがあります |
+| `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：アカウントの使用量ウィンドウのいずれかが 80% 以上使用されています。 |
+| `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：アカウントの使用量ウィンドウのいずれかが 95% 以上使用されています。 |
 
 ## The sidebar's usage panel
 
@@ -1133,6 +1156,7 @@ else the string's own row applies.
 | elapsed | as the word of bb's markup "workflow-run-time" | 経過 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
 | total | as the word of bb's markup "workflow-run-time" | （合計） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | 送信元： | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
+| Image | in the plugin "environment-modal-sandbox" | イメージ | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
 
 ## Sentences translated as one unit
 

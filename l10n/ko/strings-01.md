@@ -388,6 +388,7 @@
 | Automation updated | 자동화 업데이트됨 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Automations | 자동화 | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | ‘자동화’ 패널 옵션 |  | `src/bb-0.52-04.json` |
+| Automations, open in split | 자동화, 분할 창에서 열림 |  | `src/bb-0.52-templates.json` |
 | Available | 사용 가능 | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | 사용 범위 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | 필요할 때 사용 가능 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -623,6 +624,11 @@
 | Checkout | 체크아웃 | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | 기존 브랜치 체크아웃 | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | 첫 커밋 전에는 체크아웃할 수 없음 | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
+| Checkout blocked by an in-progress cherry-pick | 진행 중인 체리픽 때문에 체크아웃할 수 없음 |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | 진행 중인 병합 때문에 체크아웃할 수 없음 |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | 진행 중인 작업 때문에 체크아웃할 수 없음 |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | 진행 중인 리베이스 때문에 체크아웃할 수 없음 |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | 진행 중인 되돌리기 때문에 체크아웃할 수 없음 |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | 커밋하지 않은 변경 사항 때문에 체크아웃할 수 없음 | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by unresolved conflicts | 해결되지 않은 충돌 때문에 체크아웃할 수 없음 | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked while HEAD is detached | HEAD가 분리된 동안에는 체크아웃할 수 없음 | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
@@ -1007,11 +1013,5 @@
 | Copy URL | URL 복사 | plugin connect (aria-label) | `src/bb-0.52-04.json` |
 | Could not change provider availability. | 공급자 사용 여부를 변경할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | bb의 로그인 필수 여부를 변경할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not check installed browsers. | 설치된 브라우저를 확인할 수 없습니다. | SettingsView (message) | `src/bb-0.51-02.json` |
-| Could not check whether the checkout exists | 작업 사본이 있는지 확인할 수 없습니다 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Could not check which keys to re-enter. | 다시 입력할 키를 확인할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not copy dev data path | 개발 데이터 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
-| Could not copy source checkout path | 소스 작업 사본 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
-| Could not copy the document | 문서를 복사할 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

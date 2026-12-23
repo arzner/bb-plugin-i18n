@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5048 |
+| translated | 5097 |
 | kept in English on purpose | 55 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 795 |
-| hints with the name their place shows | 176 |
+| templates | 816 |
+| hints with the name their place shows | 178 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 30 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not copy the document |
-| [2](strings-02.md) | Could not copy the link | Images |
-| [3](strings-03.md) | Import | Orphan cleanup started in the background… |
-| [4](strings-04.md) | Orphaned | Show a warning in the sidebar while this… |
-| [5](strings-05.md) | Show a warning in the sidebar while this… | Waiting… |
-| [6](strings-06.md) | Walk through connecting an agent, adding… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not change whether bb requires sig… |
+| [2](strings-02.md) | Could not check installed browsers. | How devices reach this server |
+| [3](strings-03.md) | How long a question card stays open wait… | Open web links inside bb. |
+| [4](strings-04.md) | Open with | Setting up |
+| [5](strings-05.md) | Setting up environment... | Video editor |
+| [6](strings-06.md) | View all | ⚡ agent |
 
 ## Templates
 
@@ -887,6 +887,27 @@ examples of the numbers it is used for.
 | Image `{n}` Dockerfile | Dockerfile da imagem `{n}` |
 | Image `{n}` Modal image ID | ID da imagem Modal da imagem `{n}` |
 | Image `{n}` source | Origem da imagem `{n}` |
+| Copy share URL for port `{n}` | Copiar a URL da porta compartilhada `{n}` |
+| Revoke all (`{n}`) shared ports on `{name}` | Revogar todas as portas compartilhadas em `{name}` (`{n}`) |
+| Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | Sua conta do `{name}` atingiu o limite de dispositivos. Revogue no painel um dispositivo que você não usa mais para parear este celular. |
+| · `{n}` viewing remotely | · `{n}` vendo remotamente |
+| Failed to send to main thread: {message} | Falha ao enviar para a conversa principal: {message} |
+| Failed to start side chat: {message} | Falha ao iniciar o chat lateral: {message} |
+| Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | Dá ao bb um endereço HTTPS privado em `{name}`. Só dispositivos na sua tailnet podem abri-lo. |
+| Give this thread its own worktree of `{name}`, started from that repository's default branch and named like the thread's branch, instead of the shared folder | Dar a esta conversa um worktree próprio de `{name}`, criado a partir da branch padrão desse repositório e com o nome da branch da conversa, em vez da pasta compartilhada |
+| History unavailable: {message} | Histórico indisponível: {message} |
+| Starred `{n}`m ago | Marcado com estrela há `{n}` min |
+| Starred `{n}`h ago | Marcado com estrela há `{n}` h |
+| Starred `{n}`d ago | Marcado com estrela há `{n}` d |
+| Used `{n}`m ago | Usado há `{n}` min |
+| Used `{n}`h ago | Usado há `{n}` h |
+| Used `{n}`d ago | Usado há `{n}` d |
+| PDF request failed with status `{n}`. | A solicitação do PDF falhou com o status `{n}`. |
+| The registry could not be reached: {message} | Não foi possível acessar o registro: {message} |
+| Showing a saved copy. The registry could not be reached: {message} | Mostrando uma cópia salva. Não foi possível acessar o registro: {message} |
+| `{n}` tokens | **0, 1:** `{n}` token<br>**1000000, 2, 3, 4:** `{n}` tokens |
+| `{n}` / `{n2}` tokens | **0, 1:** `{n}` / `{n2}` token<br>**1000000, 2, 3, 4:** `{n}` / `{n2}` tokens |
+| More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | **0, 1:** Mais, Tarefas: `{n}` tarefa aberta<br>**1000000, 2, 3, 4:** Mais, Tarefas: `{n}` tarefas abertas |
 
 ## Hints with the name their place shows
 
@@ -1076,6 +1097,8 @@ in its place, never for another label of the same shape.
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — aberta em divisão |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — aberta em divisão; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — contém uma conversa aberta em divisão |
+| `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: uma janela de uso de uma conta já está pelo menos 80% usada. |
+| `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: uma janela de uso de uma conta já está pelo menos 95% usada. |
 
 ## The sidebar's usage panel
 

@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5100 |
+| translated | 5149 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 797 |
-| hints with the name their place shows | 176 |
+| templates | 818 |
+| hints with the name their place shows | 178 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 26 |
+| context-dependent translations | 27 |
 | sentences translated as one unit | 116 |
 | window titles | 40 |
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not copy the document |
-| [2](strings-02.md) | Could not copy the link | Image preview unavailable. |
-| [3](strings-03.md) | Images | Orphan cleanup started in the background… |
-| [4](strings-04.md) | Orphaned | Show a warning in the sidebar while this… |
-| [5](strings-05.md) | Show a warning in the sidebar while this… | Waiting… |
-| [6](strings-06.md) | Walk through connecting an agent, adding… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not change whether bb requires sig… |
+| [2](strings-02.md) | Could not check installed browsers. | Hosts |
+| [3](strings-03.md) | How devices reach this server | Open web links inside bb. |
+| [4](strings-04.md) | Open with | Setting up |
+| [5](strings-05.md) | Setting up environment... | Video editor |
+| [6](strings-06.md) | View all | ⚡ agent |
 
 ## Templates
 
@@ -886,6 +886,27 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Image `{n}` Dockerfile | 映像 `{n}` 的 Dockerfile |
 | Image `{n}` Modal image ID | 映像 `{n}` 的 Modal 映像 ID |
 | Image `{n}` source | 映像 `{n}` 來源 |
+| Copy share URL for port `{n}` | 複製共用連接埠 `{n}` 的 URL |
+| Revoke all (`{n}`) shared ports on `{name}` | 撤銷 `{name}` 上的全部共用連接埠（`{n}` 個） |
+| Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | 你的 `{name}` 帳號已達到裝置數量上限。若要配對這支手機，請在儀表板中撤銷一台不再使用的裝置。 |
+| · `{n}` viewing remotely | · 遠端檢視：`{n}` |
+| Failed to send to main thread: {message} | 無法傳送到主對話：{message} |
+| Failed to start side chat: {message} | 無法開始側邊對話：{message} |
+| Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | 為 bb 提供私有 HTTPS 位址 `{name}`。只有你 tailnet 中的裝置才能開啟。 |
+| Give this thread its own worktree of `{name}`, started from that repository's default branch and named like the thread's branch, instead of the shared folder | 為此對話提供 `{name}` 的專用工作樹（從該存放庫的預設分支建立，並以對話的分支命名），而不是共用資料夾 |
+| History unavailable: {message} | 歷史記錄無法使用：{message} |
+| Starred `{n}`m ago | 收藏：`{n}` 分鐘前 |
+| Starred `{n}`h ago | 收藏：`{n}` 小時前 |
+| Starred `{n}`d ago | 收藏：`{n}` 天前 |
+| Used `{n}`m ago | 使用：`{n}` 分鐘前 |
+| Used `{n}`h ago | 使用：`{n}` 小時前 |
+| Used `{n}`d ago | 使用：`{n}` 天前 |
+| PDF request failed with status `{n}`. | PDF 請求失敗，狀態碼 `{n}`。 |
+| The registry could not be reached: {message} | 無法連線到登錄庫：{message} |
+| Showing a saved copy. The registry could not be reached: {message} | 顯示已儲存的副本。無法連線到登錄庫：{message} |
+| `{n}` tokens | `{n}` 個 token |
+| `{n}` / `{n2}` tokens | `{n}` / `{n2}` 個 token |
+| More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | 更多，任務：`{n}` 個未完成任務 |
 
 ## Hints with the name their place shows
 
@@ -1075,6 +1096,8 @@ in its place, never for another label of the same shape.
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 已在分割畫面中開啟 |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 已在分割畫面中開啟；{label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 包含已在分割畫面中開啟的對話 |
+| `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：某個帳號的用量視窗已用至少 80%。 |
+| `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：某個帳號的用量視窗已用至少 95%。 |
 
 ## The sidebar's usage panel
 
@@ -1139,6 +1162,7 @@ else the string's own row applies.
 | elapsed | as the word of bb's markup "workflow-run-time" | （已執行） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
 | total | as the word of bb's markup "workflow-run-time" | （共耗時） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | 來自 | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
+| Image | in the plugin "environment-modal-sandbox" | 映像 | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
 
 ## Sentences translated as one unit
 
