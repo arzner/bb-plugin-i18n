@@ -2345,7 +2345,9 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   its own (a thread's link, a mention) still completes the row around it.
   Where bb gives a link its address or takes it away, or gives an element
   a control's role or takes it away, the rows around it are read again,
-  as where bb adds or removes a node there.
+  as where bb adds or removes a node there; so are they where bb turns a
+  link into a mention (`data-prompt-mention`) or a mention back into a
+  link, and the link's text is read again too (#248).
   One exception, for an entry marked `"trailingSibling": true`: its last
   slot, a fixed one, may be the
   element right after the element of its other pieces ("Sent to" in its

@@ -8,6 +8,10 @@
  *   agent's words ("Ran" + a command) or bb's ("Waiting for approval" +
  *   "to run" + a command, a row). bb changing the lead alone ("Ran" into
  *   "Status") reads the other pieces again, a row among them too.
+ * - #248: the "Sent to" row takes the recipient's link as its last slot
+ *   only where the link is a mention (`data-prompt-mention`). bb turning a
+ *   shown link into a mention, or a mention back into a link, reads the
+ *   row again.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -36,6 +40,10 @@ const timelineRow = (lead: string, rest: readonly string[]) =>
   `<div data-timeline-row-id="r1"><span id="row" title="${escape([lead, ...rest].join(" "))}">` +
   [`<span id="lead">${escape(lead)}</span>`, ...rest.map((piece) => `<span>${escape(piece)}</span>`)].join(" ") +
   `</span></div>`;
+
+/** A coordinator's "Sent to" before the recipient's link, a mention or not (as in the issue). */
+const sentTo = (recipient: string, mention: boolean) =>
+  `<p id="sent"><span>Sent to</span> <a id="to" href="/projects/p1/threads/t1"${mention ? ' data-prompt-mention="true"' : ""}>${escape(recipient)}</a></p>`;
 
 describe.each(REGISTRY)("rows read again where bb changes what tells them, in %s", (locale) => {
   function start(markup: string) {
@@ -125,6 +133,55 @@ describe.each(REGISTRY)("rows read again where bb changes what tells them, in %s
       translator!.stop();
       translator = null;
       expect(byId("row").textContent).toBe(["Status", ...REST].join(" "));
+    });
+  });
+
+  describe("a link bb turns into a mention or back (#248)", () => {
+    it.each([
+      [false, "Settings"],
+      [true, "Settings"],
+      [false, "Coordinator"],
+      [true, "Coordinator"],
+    ])("reads the \"Sent to\" row again when bb turns the link (a mention: %s) %j the other way", async (mention, recipient) => {
+      const expected = firstRender(sentTo(recipient, !mention));
+      start(sentTo(recipient, mention));
+      if (mention) byId("to").removeAttribute("data-prompt-mention");
+      else byId("to").setAttribute("data-prompt-mention", "true");
+      await settle();
+      expect(document.body.innerHTML).toBe(expected);
+    });
+
+    it("leaves the row as it is where bb only changes the attribute's value", async () => {
+      start(sentTo("Settings", true));
+      const before = document.body.innerHTML.replace('data-prompt-mention="true"', 'data-prompt-mention="1"');
+      byId("to").setAttribute("data-prompt-mention", "1");
+      await settle();
+      expect(document.body.innerHTML).toBe(before);
+    });
+
+    it("keeps the text of a link bb turns into a mention outside a row as written, and reads it again as a link", async () => {
+      const asLink = firstRender(`<p><a id="to" href="/t">Settings</a></p>`);
+      const asMention = firstRender(`<p><a id="to" href="/t" data-prompt-mention="true">Settings</a></p>`);
+      expect(asLink).not.toBe(asMention);
+      start(`<p><a id="to" href="/t">Settings</a></p>`);
+      byId("to").setAttribute("data-prompt-mention", "true");
+      await settle();
+      expect(document.body.innerHTML).toBe(asMention);
+      byId("to").removeAttribute("data-prompt-mention");
+      await settle();
+      expect(document.body.innerHTML).toBe(asLink);
+    });
+
+    it("turns a link back and forth, each time as a first render reads it", async () => {
+      const asLink = firstRender(sentTo("Settings", false));
+      const asMention = firstRender(sentTo("Settings", true));
+      start(sentTo("Settings", false));
+      for (const mention of [true, false, true]) {
+        if (mention) byId("to").setAttribute("data-prompt-mention", "true");
+        else byId("to").removeAttribute("data-prompt-mention");
+        await settle();
+        expect(document.body.innerHTML).toBe(mention ? asMention : asLink);
+      }
     });
   });
 });

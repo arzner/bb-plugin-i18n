@@ -2189,6 +2189,8 @@ export class Translator {
       // one, which rows keep to (`keepsToControls`, #164).
       // `data-queued-message-failed`: a queued message's wait turns into a
       // failed turn's or back, its status maybe the same text (#352).
+      // `data-prompt-mention`: a link turns into a mention or back, which
+      // the "Sent to" row keeps to (`trailingSiblingRow`, #248).
       attributeFilter: [
         ...TRANSLATABLE_ATTRIBUTES,
         "aria-describedby",
@@ -2196,6 +2198,7 @@ export class Translator {
         "aria-expanded",
         "data-icon",
         "data-queued-message-failed",
+        "data-prompt-mention",
         "href",
         "role",
       ],
@@ -2314,6 +2317,20 @@ export class Translator {
           // system notice's kind anywhere (#389).
           if (parent !== null && dom.matches(parent, QUEUED_CHANGES)) this.queue.add(parent);
           if (places !== null) this.queueGlyphRow(target);
+          continue;
+        }
+        // A link turned into a mention or back (#248): a row that ends in
+        // a mention takes it as its last slot only so ("Sent to" + a
+        // thread, `trailingSiblingRow`), and a mention's text is bb's
+        // markup of a name, kept as written. The rows around it are read
+        // again, as where bb added or removed a node there, and its texts.
+        // Another value of the attribute changes nothing.
+        if (record.attributeName === "data-prompt-mention") {
+          const target = record.target as Element;
+          if ((record.oldValue !== null) !== dom.hasAttribute(target, "data-prompt-mention")) {
+            this.queue.add(target);
+            this.touch(target, true);
+          }
           continue;
         }
         // A link got or lost its address, an element a control's role: the
