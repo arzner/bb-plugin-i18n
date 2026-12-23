@@ -581,6 +581,9 @@ describe("extract", () => {
         "  if(A){let T=A.on?`Fixture other`:`Fixture another`;rows.push(Px(T,`Fixture not a row`))}",
         "  rows.push(Ot(C.name,C.url,{detail:[`From fixture ${C.agent}, ${C.path}`,...C.needs.length===0?[]:[`You enter fixture next: ${C.needs.join(`, `)}`]].join(`. `)}));",
         "  let label=`Fixture unused label`;",
+        // A name declared again in a block or a function inside, and a local value named like the builder (review of #419).
+        "  {let S=`Fixture outer only`;{let S=`Fixture inner label`;rows.push(Ot(S,`x`))}const f=S=>Ot(S,`x`);f(1)}",
+        "  const local=Ot=>Ot(`Fixture shadowed label`,`Fixture shadowed value`);local(Px);",
         "  return{rows,warnings:[{value:`x`,note:`Fixture value without detail`}],message:`Fixture message`}}",
       ].join("\n"),
     );
@@ -842,7 +845,18 @@ describe("extract", () => {
     // An option's id beside its label, `On` (a value both ways), and what no
     // card's row holds: another builder's, a value without a detail, a local
     // name passed to no builder.
-    for (const absent of ["all", "every", "Fixture not a row", "Fixture other", "Fixture value without detail", "Fixture unused label"]) {
+    expect(byText.get("Fixture inner label"), "Fixture inner label").toEqual({ en: "Fixture inner label", ...as(CARD_ROW_LABEL) });
+    for (const absent of [
+      "all",
+      "every",
+      "Fixture not a row",
+      "Fixture other",
+      "Fixture value without detail",
+      "Fixture unused label",
+      "Fixture outer only",
+      "Fixture shadowed label",
+      "Fixture shadowed value",
+    ]) {
       expect(byText.get(absent)?.as.some((position) => position.startsWith("cardRow.")) ?? false, absent).toBe(false);
     }
     expect(byText.get("All fixture projects")?.as).toEqual(["label"]);

@@ -6030,7 +6030,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Kimi Code device token request failed (status {n})", text: "A solicitação do token de dispositivo do Kimi Code falhou (status {n})" },
   { en: "Meta device token request failed with status {n}", text: "A solicitação do token de dispositivo da Meta falhou com o status {n}" },
   { en: "OpenAI Codex device auth failed with status {n}", text: "A autorização do dispositivo do OpenAI Codex falhou com o status {n}" },
-  { en: "Its tools are named {name}__<tool>.", text: "As ferramentas dela se chamam {name}__<ferramenta>." },
+  { en: "Its tools are named {name}__<tool>.", text: "As ferramentas dela se chamam {name}__<tool>." },
   { en: "Now {name}. Its sign-in is forgotten.", text: "Atualmente {name}. O login dela é esquecido." },
   { en: "Project {name}. Only the definitions are copied: no keys, and nothing runs.", text: "Projeto {name}. Só as definições são copiadas: sem chaves, e nada é executado." },
   { en: "{n} keys, which you enter next", text: "{n} chave, que você informa a seguir|{n} chaves, que você informa a seguir" },

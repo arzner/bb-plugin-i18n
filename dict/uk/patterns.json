@@ -1099,7 +1099,7 @@
   { "en": "Kimi Code device token request failed (status {n})", "uk": "Запит токена пристрою Kimi Code не вдався (статус {n})" },
   { "en": "Meta device token request failed with status {n}", "uk": "Запит токена пристрою Meta не вдався, статус {n}" },
   { "en": "OpenAI Codex device auth failed with status {n}", "uk": "Авторизація пристрою OpenAI Codex не вдалася, статус {n}" },
-  { "en": "Its tools are named {name}__<tool>.", "uk": "Його інструменти називаються {name}__<інструмент>." },
+  { "en": "Its tools are named {name}__<tool>.", "uk": "Його інструменти називаються {name}__<tool>." },
   { "en": "Now {name}. Its sign-in is forgotten.", "uk": "Зараз {name}. Вхід буде забуто." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "uk": "Проєкт {name}. Копіюються лише визначення: без ключів, і нічого не запускається." },
   { "en": "{n} keys, which you enter next", "uk": "{n} ключ — введеш їх наступним кроком|{n} ключі — введеш їх наступним кроком|{n} ключів — введеш їх наступним кроком|{n} ключа — введеш їх наступним кроком" },

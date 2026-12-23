@@ -6084,7 +6084,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Kimi Code device token request failed (status {n})", text: "Kimi Code 裝置權杖請求失敗（狀態 {n}）" },
   { en: "Meta device token request failed with status {n}", text: "Meta 裝置權杖請求失敗，狀態 {n}" },
   { en: "OpenAI Codex device auth failed with status {n}", text: "OpenAI Codex 裝置授權失敗，狀態 {n}" },
-  { en: "Its tools are named {name}__<tool>.", text: "其工具名稱為 {name}__<工具>。" },
+  { en: "Its tools are named {name}__<tool>.", text: "其工具名稱為 {name}__<tool>。" },
   { en: "Now {name}. Its sign-in is forgotten.", text: "目前為 {name}。其登入資訊將被清除。" },
   { en: "Project {name}. Only the definitions are copied: no keys, and nothing runs.", text: "專案 {name}。只複製定義：不複製金鑰，也不執行任何內容。" },
   { en: "{n} keys, which you enter next", text: "{n} 個金鑰（接下來輸入）" },

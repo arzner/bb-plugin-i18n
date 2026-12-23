@@ -311,9 +311,9 @@
 | Folder worktrees: | Ordner-Worktrees: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Ordner | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-34.json` |
 | Folders missing on this machine | Ordner fehlen auf diesem Rechner |  | `src/bb-0.52-notices.json` |
-| Follow its project | Wie ihr Projekt | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Follow its project | Wie im Projekt | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Follow primary thread | Dem Haupt-Thread folgen |  | `src/bb-0.50-08.json` |
-| Follow the default | Wie die Standardeinstellung | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Follow the default | Wie der Standard | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Follow-up started | Nachfrage gestartet |  | `src/bb-0.50-08.json` |
 | Footer icons | Symbole der Fußzeile | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
 | Footnotes | Fußnoten | thread-detail (text) | `src/bb-0.50-22.json` |

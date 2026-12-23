@@ -935,7 +935,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 裝置權杖請求失敗（狀態 `{n}`） |
 | Meta device token request failed with status `{n}` | Meta 裝置權杖請求失敗，狀態 `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 裝置授權失敗，狀態 `{n}` |
-| Its tools are named `{name}`\_\_\<tool\>. | 其工具名稱為 `{name}`\_\_\<工具\>。 |
+| Its tools are named `{name}`\_\_\<tool\>. | 其工具名稱為 `{name}`\_\_\<tool\>。 |
 | Now `{name}`. Its sign-in is forgotten. | 目前為 `{name}`。其登入資訊將被清除。 |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 專案 `{name}`。只複製定義：不複製金鑰，也不執行任何內容。 |
 | `{n}` keys, which you enter next | `{n}` 個金鑰（接下來輸入） |

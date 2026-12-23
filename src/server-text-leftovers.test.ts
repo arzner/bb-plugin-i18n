@@ -150,12 +150,11 @@ const NOTICE_STEPS: readonly (readonly [english: string, values: readonly string
   ["Moved the warm worktree from 0a1b2c3 to 4d5e6f7; setup runs again", ["0a1b2c3", "4d5e6f7"]],
   ["Moved the warm worktree of /work/api from 0a1b2c3 to 4d5e6f7; its setup runs again", ["/work/api", "0a1b2c3", "4d5e6f7"]],
   ["Skipped /work/old-api: it is no longer one of this project's folders", ["/work/old-api"]],
-  ["Fetching main", ["main"]],
-  ["Fetched main", ["main"]],
-  ["Using the last fetched main (0a1b2c3); it may be out of date", ["main", "0a1b2c3"]],
-  ["Using the last fetched main (0a1b2c3d9); it may be out of date", ["main", "0a1b2c3d9"]],
+  ["Fetching origin/main", ["origin/main"]],
+  ["Fetched origin/release-1.2", ["origin/release-1.2"]],
+  ["Using the last fetched origin/main (0a1b2c3); it may be out of date", ["origin/main", "0a1b2c3"]],
+  ["Using the last fetched upstream/main (0a1b2c3d9); it may be out of date", ["upstream/main", "0a1b2c3d9"]],
   ["Copied 3 file(s) from .worktreeinclude", ["3"]],
-  ["Worktree at /home/me/.bb/worktrees/thr_1/api", ["/home/me/.bb/worktrees/thr_1/api"]],
   ["Created branch bb/fix-setup", ["bb/fix-setup"]],
   ["Building the Default Modal image (first launch)\u2026", ["Default"]],
   ["Preparing the Python 3.12 Modal image\u2026", ["Python 3.12"]],
@@ -197,9 +196,14 @@ const NO_STEPS: readonly string[] = [
   "Using branch: main (3s)",
   "Provisioned thread",
   "Environment setup interrupted",
-  "npm: Creating worktree",
   "npm: Creating worktree (3s)",
   "api: Fetching main",
+  // The Worktree plugin's host fetches a remote's branch only ("origin/main"), and says where a worktree is after a folder's label only.
+  "Fetching dependencies...",
+  "Fetched packages",
+  "Fetching main",
+  "Using the last fetched main (0a1b2c3); it may be out of date",
+  "Worktree at /home/me/.bb/worktrees/thr_1/api",
   "api: Provisioned thread (3s)",
   "Creating database\u2026",
   "Creating virtual environment\u2026",
@@ -277,7 +281,7 @@ function mcpCard(title: string, rows: readonly CardRow[], pickers: readonly Pick
     (reason === null ? "" : `<!-- --> <!-- -->It says: <q id="reason" class="text-foreground">${escape(reason)}</q>`) +
     `</p>`;
   return (
-    `<div data-bb-plugin="mcp-gateway"><section class="@container/approval flex min-w-0 flex-col gap-3" aria-label="${escape(title)}">` +
+    `<div data-bb-plugin="bb--mcp-gateway"><section class="@container/approval flex min-w-0 flex-col gap-3" aria-label="${escape(title)}">` +
     `<h3 class="text-sm font-semibold text-foreground">${escape(title)}</h3>` +
     `<dl class="grid grid-cols-[minmax(6rem,auto)_minmax(0,1fr)] gap-x-6 gap-y-2 text-sm">${rowMarkup}${pickerMarkup}</dl>${asked}</section></div>`
   );
@@ -326,7 +330,7 @@ function sharedPorts(reasons: readonly string[]): string {
       (reason, index) =>
         `<li class="flex items-center gap-2"><span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">:${5173 + index}</span>` +
         `<span id="share-${index}" class="min-w-0 flex-1 truncate text-xs text-muted-foreground" title="${escape(reason)}">Unavailable \u2014<!-- --> <!-- -->${escape(reason)}</span>` +
-        `<button type="button" class="text-destructive-text" aria-label="Stop sharing port ${5173 + index}"><svg data-icon="X"></svg></button></li>`,
+        `<button type="button" class="h-7 shrink-0 px-2 text-xs text-destructive-text">Revoke</button></li>`,
     )
     .join("");
   return (
@@ -414,14 +418,24 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       [".bb-env-setup.sh cancelled", " (450ms)"],
       ["Removing the worktree an earlier attempt left behind", ""],
       ["Removed the worktree an earlier attempt left behind", ""],
+      ["Creating worktree", ""],
+      ["Created worktree", ""],
     ])("translates bb's step %j after a folder's label, the label as written", (step, duration) => {
       start(setup("s", "Provisioning thread", [`api: ${step}${duration}`, `web app: ${step}${duration}`]));
       expect(detailOf("s")).toBe([`api: ${exact(step)}${duration}`, `web app: ${exact(step)}${duration}`].join("\n"));
     });
 
-    it("translates a folder's branch after its label by the body's own entry", () => {
-      start(setup("s", "Provisioning thread", ["api: Created branch bb/fix-setup"]));
-      expect(detailOf("s")).toBe(`api: ${notice("Created branch bb/fix-setup", ["bb/fix-setup"])}`);
+    it.each([
+      // A folder's worktree (the Worktree plugin's host, `prefixProgress`) and its branch (`labelledReport`).
+      ["Created branch bb/fix-setup", ["bb/fix-setup"]],
+      ["Fetching origin/main", ["origin/main"]],
+      ["Fetched origin/main", ["origin/main"]],
+      ["Using the last fetched origin/main (0a1b2c3); it may be out of date", ["origin/main", "0a1b2c3"]],
+      ["Copied 3 file(s) from .worktreeinclude", ["3"]],
+      ["Worktree at /home/me/.bb/worktrees/thr_1/api", ["/home/me/.bb/worktrees/thr_1/api"]],
+    ] as const)("translates a folder's step %j after its label by the body's own entry", (english, values) => {
+      start(setup("s", "Provisioning thread", [`api: ${english}`]));
+      expect(detailOf("s")).toBe(`api: ${notice(english, values)}`);
     });
 
     it.each(NOTICE_STEPS)("translates bb's step %j by the body's own entry, its values as written", (english, values) => {
@@ -534,7 +548,7 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       expect(text("sign-in-detail")).toBe(label("If it asks, you sign in next."));
       expect(text("short-value")).toBe("linear");
       expect(text("short-detail")).toBe(label("Its tools are named linear__<tool>."));
-      expect(text("short-detail")).toContain("linear__");
+      expect(text("short-detail")).toContain("linear__<tool>");
       expect(text("projects-detail")).toBe(label("Every project, now and later."));
       expect(text("threads-detail")).toBe(label("Every thread there can use it."));
       expect(text("projects-option-0")).toBe(label("All projects"));
@@ -592,9 +606,11 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
           { id: "server", label: "linear", value: "https://mcp.linear.app/mcp", mono: true, detail: "From Claude Code, ~/.claude.json. You enter next: LINEAR_KEY" },
           { id: "machine", label: "Machine", value: "studio-mac", detail: "Project /work/api. Only the definitions are copied: no keys, and nothing runs." },
           { id: "bare", label: "Machine", value: "studio-mac", detail: "Only the definitions are copied: no keys, and nothing runs." },
-          { id: "used", label: "Used by", value: "Every project", detail: "Every thread in every project can use it." },
-          { id: "deleted", label: "Also deleted", value: "its switches" },
-        ]),
+        ]) +
+          mcpCard("Remove Linear?", [
+            { id: "used", label: "Used by", value: "Every project", detail: "Every thread in every project can use it." },
+            { id: "deleted", label: "Also deleted", value: "its switches" },
+          ]),
       );
       expect(text("server-detail")).toBe("From Claude Code, ~/.claude.json. You enter next: LINEAR_KEY");
       expect(text("machine-detail")).toBe(label("Project /work/api. Only the definitions are copied: no keys, and nothing runs."));
@@ -604,6 +620,37 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       expect(text("deleted-label")).toBe(label("Also deleted"));
       // The joined list of what goes with it is #427's.
       expect(text("deleted-value")).toBe("its switches");
+    });
+
+    it("keeps a connection's names and values that read like bb's words as written (review of #419)", () => {
+      start(
+        mcpCard("Change Linear?", [
+          { id: "name", label: "Name", value: "Key \u2192 Default" },
+          { id: "headers", label: "Headers", value: "Delete every stored header", detail: "Key" },
+          { id: "tools", label: "Turn on tools", value: "Default", mono: true, detail: "Someone switched these off. They come back for every agent." },
+          { id: "short", label: "Short name", value: "Key", mono: true },
+        ]) +
+          mcpCard("Import 2 connections?", [
+            // A server named like one of bb's labels; its transport is no address.
+            { id: "server", label: "Protocol", value: "stdio", detail: "From Codex, ~/.codex/config.toml" },
+            { id: "other", label: "Key", value: "https://mcp.example.com/mcp", mono: true, detail: "From Claude Code, ~/.claude.json" },
+            { id: "machine", label: "Machine", value: "Protocol", detail: "Only the definitions are copied: no keys, and nothing runs." },
+          ]),
+      );
+      expect(text("name-value")).toBe("Key \u2192 Default");
+      expect(text("headers-value")).toBe(label("Delete every stored header"));
+      expect(text("headers-detail")).toBe("Key");
+      expect(text("tools-value")).toBe("Default");
+      expect(text("tools-detail")).toBe(label("Someone switched these off. They come back for every agent."));
+      expect(text("machine-label")).toBe(label("Machine"));
+      expect(text("machine-value")).toBe("Protocol");
+      expect(text("machine-detail")).toBe(label("Only the definitions are copied: no keys, and nothing runs."));
+      expect(text("server-label")).toBe("Protocol");
+      expect(text("server-value")).toBe("stdio");
+      expect(text("server-detail")).toBe("From Codex, ~/.codex/config.toml");
+      expect(text("other-label")).toBe("Key");
+      expect(text("short-label")).toBe(label("Short name"));
+      expect(text("short-value")).toBe("Key");
     });
 
     it.each(["2", "3", "5", "21", "22"])("gives %s keys the language's plural form", (count) => {

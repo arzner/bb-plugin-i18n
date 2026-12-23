@@ -1097,7 +1097,7 @@
   { "en": "Kimi Code device token request failed (status {n})", "ko": "Kimi Code 기기 토큰 요청 실패(상태 {n})" },
   { "en": "Meta device token request failed with status {n}", "ko": "Meta 기기 토큰 요청 실패(상태 {n})" },
   { "en": "OpenAI Codex device auth failed with status {n}", "ko": "OpenAI Codex 기기 인증 실패(상태 {n})" },
-  { "en": "Its tools are named {name}__<tool>.", "ko": "도구 이름은 {name}__<도구> 형식입니다." },
+  { "en": "Its tools are named {name}__<tool>.", "ko": "도구 이름은 {name}__<tool> 형식입니다." },
   { "en": "Now {name}. Its sign-in is forgotten.", "ko": "현재: {name}. 로그인 정보는 삭제됩니다." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "ko": "프로젝트 {name}. 정의만 복사됩니다. 키는 복사되지 않고 아무것도 실행되지 않습니다." },
   { "en": "{n} keys, which you enter next", "ko": "키 {n}개(다음 단계에서 입력)" },

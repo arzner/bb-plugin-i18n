@@ -1095,6 +1095,12 @@ const METHOD: SlotRule = { pattern: /^[\w.-]+(?:\/[\w.-]+)+$/ };
  * a commit as bb shortens it (`slice(0, 7)`).
  */
 const BRANCH: SlotRule = { pattern: /^\S+$/ };
+/**
+ * The branch the Worktree plugin's host fetches (`resolveRemoteBaseBranch`:
+ * a remote's name, "/", a branch), so "Fetching dependencies…" in the
+ * setup's output is no fetch of bb's.
+ */
+const REMOTE_BRANCH: SlotRule = { pattern: /^[^\s/]+\/\S+$/ };
 const COMMIT: SlotRule = { pattern: /^[0-9a-f]{7}$/ };
 /** A commit as git abbreviates it (`git rev-parse --short`: at least four, as many as it takes). */
 const ABBREVIATED_COMMIT: SlotRule = { pattern: /^[0-9a-f]{4,40}$/ };
@@ -1159,9 +1165,9 @@ const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>(
   ["Moved the warm worktree from {name} to {name2}; setup runs again", [COMMIT, COMMIT]],
   ["Moved the warm worktree of {name} from {name2} to {name3}; its setup runs again", [ONE_LINE, COMMIT, COMMIT]],
   ["Skipped {name}: it is no longer one of this project's folders", [ONE_LINE]],
-  ["Fetching {name}", [BRANCH]],
-  ["Fetched {name}", [BRANCH]],
-  ["Using the last fetched {name} ({name2}); it may be out of date", [BRANCH, ABBREVIATED_COMMIT]],
+  ["Fetching {name}", [REMOTE_BRANCH]],
+  ["Fetched {name}", [REMOTE_BRANCH]],
+  ["Using the last fetched {name} ({name2}); it may be out of date", [REMOTE_BRANCH, ABBREVIATED_COMMIT]],
   ["Copied {name} file(s) from .worktreeinclude", [DIGITS]],
   ["Worktree at {name}", [ONE_LINE]],
   ["Created branch {name}", [BRANCH]],

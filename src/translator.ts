@@ -760,8 +760,48 @@ const LABELLED_MENU = '[role="menu"][aria-labelledby],[role="dialog"][aria-label
 const MENU_LABEL = 'button[aria-haspopup="menu"][id],h2[id]';
 /** Where a machine picker's `title` reads "Machine: <name>": its value, or the span of its menu's button. */
 const PICKER_TITLE = '[data-option-display],button[aria-haspopup="menu"] > span[title]:first-child';
-/** Where a picker shows the name of what it picks, a machine's or a usage location's (`pickerShowsName`). */
-const PICKER_NAMES = `${PICKER_NAME_SELECTOR},${USAGE_PICKER_NAME_SELECTOR}`;
+/**
+ * A piece of a row of the MCP gateway's cards in a thread (#419,
+ * mcp-gateway app `oi`, its server's `Ot`): the row's label (`dt`), its
+ * value and the line under it (the spans of `dd`). Where one is a name or
+ * a value of the connection's (`mcpCardShowsName`), it stays as written.
+ */
+const MCP_CARD_ROW = '[data-bb-plugin="bb--mcp-gateway"] section > dl > div[class~="contents"]';
+const MCP_CARD_PIECE = `${MCP_CARD_ROW} > dt, ${MCP_CARD_ROW} > dd > span`;
+/**
+ * bb's labels of a card's rows (bb 0.52 mcp-gateway server `Ot`'s first
+ * argument, the audience picker's `ei`): any other label is a server's
+ * name (the import card's row of a server) or one of bb's around a free
+ * name (`MCP_CARD_LABEL_SHAPES`).
+ */
+const MCP_CARD_LABELS: ReadonlySet<string> = new Set([
+  "Address",
+  "Sign-in",
+  "Short name",
+  "Protocol",
+  "Machine",
+  "Name",
+  "Key",
+  "Headers",
+  "Where it exists",
+  "Default",
+  "This thread",
+  "Turn on tools",
+  "Used by",
+  "Also deleted",
+  "Projects",
+  "Threads",
+]);
+/** The import card's title starts so; its one row of bb's is the machine's (the others are servers'). */
+const MCP_IMPORT_TITLE = "Import ";
+const MCP_IMPORT_LABEL = "Machine";
+/** bb's labels of a row around a free name: a project's and another thread's switch (the change card). */
+const MCP_CARD_LABEL_SHAPES = /^(?:This project \(.+\)|Project .+|Thread .+)$/s;
+/** bb's rows whose value is a name of the connection's (a machine's, the old and the new name) and whose line under it lists names (the headers). */
+const MCP_CARD_NAMED_VALUES: ReadonlySet<string> = new Set(["Machine", "Name"]);
+const MCP_CARD_NAMED_DETAILS: ReadonlySet<string> = new Set(["Headers"]);
+/** Where a picker shows the name of what it picks, a machine's or a usage location's (`pickerShowsName`), or a card's row of the MCP gateway a name (#419). */
+const PICKER_NAMES = `${PICKER_NAME_SELECTOR},${USAGE_PICKER_NAME_SELECTOR},${MCP_CARD_PIECE}`;
 /** The usage panel's picker of a machine or a usage source: the header's one menu button (bb 0.43 to 0.52). */
 const USAGE_PANEL_PICKER = '[data-provider-usage-header] button[aria-haspopup="menu"]';
 /** The usage panel's header (bb 0.52's `provider-usage`), right before its tab panel. */
@@ -1124,10 +1164,12 @@ const SETUP_TIMED_STEPS: ReadonlySet<string> = new Set([
 /**
  * bb's steps that it writes after a folder's label ("api: Running
  * .bb-env-setup.sh"): the host daemon's steps of a folder's setup script
- * (`labelledHookProgress`) and the Worktree plugin's steps of a folder's
- * branch (`labelledReport` around its host's `nameBranch`: the branch, a
- * worktree an earlier attempt left behind). An entry of the body is named
- * by its English (`SETUP_BODY_NOTICES`).
+ * (`labelledHookProgress`) and the Worktree plugin's host's steps of a
+ * folder's worktree (`createFolders` → `prefixProgress`: its fetch, the
+ * worktree, the files `.worktreeinclude` names, where it is) and of a
+ * folder's branch (the server's `labelledReport` around `nameBranch`: the
+ * branch, a worktree an earlier attempt left behind). An entry of the body
+ * is named by its English (`SETUP_BODY_NOTICES`).
  */
 const SETUP_LABELLED_STEPS: ReadonlySet<string> = new Set([
   "Running .bb-env-setup.sh",
@@ -1136,8 +1178,20 @@ const SETUP_LABELLED_STEPS: ReadonlySet<string> = new Set([
   ".bb-env-setup.sh cancelled",
   "Removing the worktree an earlier attempt left behind",
   "Removed the worktree an earlier attempt left behind",
+  "Creating worktree",
+  "Created worktree",
+  "Fetching {name}",
+  "Fetched {name}",
+  "Using the last fetched {name} ({name2}); it may be out of date",
+  "Copied {name} file(s) from .worktreeinclude",
+  "Worktree at {name}",
   "Created branch {name}",
 ]);
+/**
+ * The words of the steps bb writes only after a folder's label: where a
+ * folder's worktree is (the workspace's own is "Using folder: …").
+ */
+const SETUP_LABELLED_ONLY_LEADS: readonly string[] = ["Worktree at "];
 /** The words the labelled entries of the body start with (`SETUP_LABELLED_STEPS`, up to the value). */
 const SETUP_LABELLED_LEADS: readonly string[] = [...SETUP_LABELLED_STEPS].filter((en) => en.includes("{")).map((en) => en.slice(0, en.indexOf("{")));
 /**
@@ -4121,6 +4175,7 @@ export class Translator {
     }
     if (SETUP_STEPS.has(text)) return labelled && !SETUP_LABELLED_STEPS.has(text) ? null : this.detailExact(text, context);
     if (!SETUP_BODY_FIRST_WORDS.has(text.slice(0, text.indexOf(" ")))) return null;
+    if (!labelled && SETUP_LABELLED_ONLY_LEADS.some((lead) => text.startsWith(lead))) return null;
     const leads = labelled ? SETUP_LABELLED_LEADS : SETUP_BODY_LEADS;
     return leads.some((lead) => text.startsWith(lead)) ? this.noticeText(text, "setup-body") : null;
   }
@@ -4593,8 +4648,36 @@ export class Translator {
   private pickerShowsName(element: Element): boolean {
     return (
       (element.matches(PICKER_NAME_SELECTOR) && this.machineInPicker(element)) ||
-      (element.matches(USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element))
+      (element.matches(USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element)) ||
+      (element.matches(MCP_CARD_PIECE) && this.mcpCardShowsName(element))
     );
+  }
+
+  /**
+   * Whether `element`, a piece of a row of the MCP gateway's cards
+   * (`MCP_CARD_PIECE`, #419), shows a name or a value of the connection's,
+   * by the row's label read in English as bb wrote it: a row whose label
+   * is none of bb's (`MCP_CARD_LABELS`, `MCP_CARD_LABEL_SHAPES`; in the
+   * import card, whose title starts with "Import ", every row but the
+   * machine's) is a server's, its label, value and line all its own; a
+   * value in code's font (an address, a short name, tools); the value of a
+   * machine's and a name's row, the line under the headers' (their names).
+   * A header named "Key" or a tool named "Default" stays so.
+   */
+  private mcpCardShowsName(element: Element): boolean {
+    const row = element.parentElement?.localName === "dd" ? element.parentElement.parentElement : element.parentElement;
+    const label = row?.firstElementChild ?? null;
+    if (label === null || label.localName !== "dt") return false;
+    const english = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    // The import card (titled "Import <server>?" or "Import 3 connections?")
+    // has a row per server, labelled by its name, and bb's "Machine".
+    const card = label.closest("section");
+    const importing = card !== null && (this.originalAttribute(card, "aria-label") ?? "").startsWith(MCP_IMPORT_TITLE);
+    const bbs = importing ? english === MCP_IMPORT_LABEL : MCP_CARD_LABELS.has(english) || MCP_CARD_LABEL_SHAPES.test(english);
+    if (element === label) return !bbs;
+    if (!bbs) return true;
+    if (element.previousElementSibling === null) return element.classList.contains("font-mono") || MCP_CARD_NAMED_VALUES.has(english);
+    return MCP_CARD_NAMED_DETAILS.has(english);
   }
 
   /**

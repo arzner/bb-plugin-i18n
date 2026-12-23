@@ -893,13 +893,58 @@ function joinedInto(value) {
   }
 }
 
-/** The index of the argument `name` is in every call of one of `builders` in `scope`, or `-1` (none, or two indexes). */
+/** The names a binding declares (`a`, `{ a, b: [c] }`). */
+function bindingNames(binding, into = []) {
+  if (ts.isIdentifier(binding)) into.push(binding.text);
+  else if (ts.isObjectBindingPattern(binding) || ts.isArrayBindingPattern(binding))
+    for (const element of binding.elements) if (!ts.isOmittedExpression(element)) bindingNames(element.name, into);
+  return into;
+}
+
+/**
+ * Whether `node`, inside the block a name is declared in, declares that
+ * name again for what it holds, so an identifier of the name there is
+ * another value: a function with a parameter or a declaration of it
+ * (outside the functions in it), a block that declares it among its own
+ * statements.
+ */
+function shadows(node, name) {
+  if (ts.isFunctionLike(node)) {
+    if (node.parameters.some((parameter) => bindingNames(parameter.name).includes(name))) return true;
+    let found = false;
+    const visit = (inner) => {
+      if (found) return;
+      if ((ts.isVariableDeclaration(inner) && bindingNames(inner.name).includes(name)) || (ts.isFunctionDeclaration(inner) && inner.name?.text === name)) {
+        found = true;
+      } else if (!ts.isFunctionLike(inner)) ts.forEachChild(inner, visit);
+    };
+    if (node.body !== undefined) ts.forEachChild(node.body, visit);
+    return found;
+  }
+  if (!ts.isBlock(node) && !ts.isCaseClause(node) && !ts.isDefaultClause(node)) return false;
+  return node.statements.some(
+    (statement) =>
+      (ts.isVariableStatement(statement) && statement.declarationList.declarations.some((declaration) => bindingNames(declaration.name).includes(name))) ||
+      (ts.isFunctionDeclaration(statement) && statement.name?.text === name),
+  );
+}
+
+/** Whether `call` calls one of `builders`, the top-level function itself, not a local value of the same name (`boundLocally`). */
+function callsBuilder(call, builders) {
+  return ts.isCallExpression(call) && ts.isIdentifier(call.expression) && builders.has(call.expression.text) && !boundLocally(call.expression);
+}
+
+/**
+ * The index of the argument `name` is in every call of one of `builders`
+ * in `scope`, the block that declares it, or `-1` (none, or two indexes);
+ * never inside what declares the name again (`shadows`).
+ */
 function builderArgument(scope, name, builders) {
   let found = -1;
   let mixed = false;
   const visit = (node) => {
-    if (mixed) return;
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && builders.has(node.expression.text)) {
+    if (mixed || shadows(node, name)) return;
+    if (callsBuilder(node, builders)) {
       node.arguments.forEach((argument, index) => {
         if (!ts.isIdentifier(argument) || argument.text !== name) return;
         if (found !== -1 && found !== index) mixed = true;
@@ -908,7 +953,7 @@ function builderArgument(scope, name, builders) {
     }
     ts.forEachChild(node, visit);
   };
-  visit(scope);
+  ts.forEachChild(scope, visit);
   return mixed ? -1 : found;
 }
 
@@ -921,7 +966,9 @@ function builderArgument(scope, name, builders) {
  * `detail` of its third the line under the value (`CARD_ROW_DETAIL`), each
  * the literal or a branch of it, also the elements of a list joined into
  * it, and also through a variable declared with it and passed to the
- * builder in the same block (`let N = own ? "This thread" : …; Ot(N, T)`).
+ * builder in the same block (`let N = own ? "This thread" : …; Ot(N, T)`),
+ * not where a function or a block in it declares the name again; a
+ * builder is the top-level function, not a local value of its name.
  * Its helpers' objects with both a `value` and a `detail` give them too:
  * `homeLabel`'s (where a connection exists) both, `audienceFor`'s (the
  * audience picker's options, whose `detail` shows under the picker) the
@@ -935,9 +982,7 @@ export function cardRowPosition(node, builders) {
   const parent = value.parent;
   if (parent === undefined) return null;
   const position = (index) => (index === 0 ? CARD_ROW_LABEL : index === 1 ? CARD_ROW_VALUE : null);
-  if (ts.isCallExpression(parent) && ts.isIdentifier(parent.expression) && builders.has(parent.expression.text)) {
-    return position(parent.arguments.indexOf(value));
-  }
+  if (callsBuilder(parent, builders)) return position(parent.arguments.indexOf(value));
   if (ts.isVariableDeclaration(parent) && parent.initializer === value && ts.isIdentifier(parent.name)) {
     const scope = parent.parent?.parent?.parent;
     return scope === undefined ? null : position(builderArgument(scope, parent.name.text, builders));
@@ -947,16 +992,7 @@ export function cardRowPosition(node, builders) {
   const object = parent.parent;
   if (!ts.isObjectLiteralExpression(object) || (name !== "value" && name !== "detail")) return null;
   const call = object.parent;
-  if (
-    name === "detail" &&
-    call !== undefined &&
-    ts.isCallExpression(call) &&
-    ts.isIdentifier(call.expression) &&
-    builders.has(call.expression.text) &&
-    call.arguments[2] === object
-  ) {
-    return CARD_ROW_DETAIL;
-  }
+  if (name === "detail" && call !== undefined && callsBuilder(call, builders) && call.arguments[2] === object) return CARD_ROW_DETAIL;
   // An option's `value` beside its `label` is its id ("all", "every").
   if (!hasProperty(object, "value") || !hasProperty(object, "detail")) return null;
   if (name === "detail") return CARD_ROW_DETAIL;

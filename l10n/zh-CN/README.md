@@ -936,7 +936,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 设备令牌请求失败（状态 `{n}`） |
 | Meta device token request failed with status `{n}` | Meta 设备令牌请求失败，状态 `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 设备授权失败，状态 `{n}` |
-| Its tools are named `{name}`\_\_\<tool\>. | 其工具名称为 `{name}`\_\_\<工具\>。 |
+| Its tools are named `{name}`\_\_\<tool\>. | 其工具名称为 `{name}`\_\_\<tool\>。 |
 | Now `{name}`. Its sign-in is forgotten. | 当前为 `{name}`。其登录信息将被清除。 |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 项目 `{name}`。只复制定义：不复制密钥，也不运行任何内容。 |
 | `{n}` keys, which you enter next | `{n}` 个密钥（接下来输入） |

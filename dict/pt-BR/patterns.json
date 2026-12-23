@@ -1098,7 +1098,7 @@
   { "en": "Kimi Code device token request failed (status {n})", "pt-BR": "A solicitação do token de dispositivo do Kimi Code falhou (status {n})" },
   { "en": "Meta device token request failed with status {n}", "pt-BR": "A solicitação do token de dispositivo da Meta falhou com o status {n}" },
   { "en": "OpenAI Codex device auth failed with status {n}", "pt-BR": "A autorização do dispositivo do OpenAI Codex falhou com o status {n}" },
-  { "en": "Its tools are named {name}__<tool>.", "pt-BR": "As ferramentas dela se chamam {name}__<ferramenta>." },
+  { "en": "Its tools are named {name}__<tool>.", "pt-BR": "As ferramentas dela se chamam {name}__<tool>." },
   { "en": "Now {name}. Its sign-in is forgotten.", "pt-BR": "Atualmente {name}. O login dela é esquecido." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "pt-BR": "Projeto {name}. Só as definições são copiadas: sem chaves, e nada é executado." },
   { "en": "{n} keys, which you enter next", "pt-BR": "{n} chave, que você informa a seguir|{n} chaves, que você informa a seguir" },

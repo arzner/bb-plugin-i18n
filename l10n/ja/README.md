@@ -930,7 +930,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code のデバイストークンの要求に失敗しました（ステータス `{n}`） |
 | Meta device token request failed with status `{n}` | Meta のデバイストークンの要求がステータス `{n}` で失敗しました |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex のデバイス認可がステータス `{n}` で失敗しました |
-| Its tools are named `{name}`\_\_\<tool\>. | ツール名は `{name}`\_\_\<ツール\> になります。 |
+| Its tools are named `{name}`\_\_\<tool\>. | ツール名は `{name}`\_\_\<tool\> になります。 |
 | Now `{name}`. Its sign-in is forgotten. | 現在は `{name}` です。サインイン情報は消去されます。 |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | プロジェクト `{name}`。コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 |
 | `{n}` keys, which you enter next | `{n}` 個のキー（次に入力します） |

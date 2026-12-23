@@ -83,7 +83,7 @@
 | Setup runs again in the warm worktree after its folders moved | Налаштування знову запуститься в готовому робочому дереві після переміщення його папок | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Кроки налаштування | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | Ділитися анонімними даними про використання | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Share URL has not been resolved yet. | Адресу спільного доступу ще не отримано. |  | `src/bb-0.52-connect.json` |
+| Share URL has not been resolved yet. | URL спільного порту ще не отримано. |  | `src/bb-0.52-connect.json` |
 | Shared | Спільний | plugin skills (label, text) | `src/bb-0.51-06.json` |
 | Shared ports | Спільні порти | plugin connect (text) | `src/bb-0.52-04.json` |
 | Shared · project | Спільний · проєкт | plugin skills (shared-project) | `src/bb-0.51-06.json` |

@@ -935,7 +935,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 기기 토큰 요청 실패(상태 `{n}`) |
 | Meta device token request failed with status `{n}` | Meta 기기 토큰 요청 실패(상태 `{n}`) |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 기기 인증 실패(상태 `{n}`) |
-| Its tools are named `{name}`\_\_\<tool\>. | 도구 이름은 `{name}`\_\_\<도구\> 형식입니다. |
+| Its tools are named `{name}`\_\_\<tool\>. | 도구 이름은 `{name}`\_\_\<tool\> 형식입니다. |
 | Now `{name}`. Its sign-in is forgotten. | 현재: `{name}`. 로그인 정보는 삭제됩니다. |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 프로젝트 `{name}`. 정의만 복사됩니다. 키는 복사되지 않고 아무것도 실행되지 않습니다. |
 | `{n}` keys, which you enter next | 키 `{n}`개(다음 단계에서 입력) |

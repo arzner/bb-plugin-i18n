@@ -936,7 +936,7 @@ examples of the numbers it is used for.
 | Kimi Code device token request failed (status `{n}`) | A solicitação do token de dispositivo do Kimi Code falhou (status `{n}`) |
 | Meta device token request failed with status `{n}` | A solicitação do token de dispositivo da Meta falhou com o status `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | A autorização do dispositivo do OpenAI Codex falhou com o status `{n}` |
-| Its tools are named `{name}`\_\_\<tool\>. | As ferramentas dela se chamam `{name}`\_\_\<ferramenta\>. |
+| Its tools are named `{name}`\_\_\<tool\>. | As ferramentas dela se chamam `{name}`\_\_\<tool\>. |
 | Now `{name}`. Its sign-in is forgotten. | Atualmente `{name}`. O login dela é esquecido. |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Projeto `{name}`. Só as definições são copiadas: sem chaves, e nada é executado. |
 | `{n}` keys, which you enter next | **0, 1:** `{n}` chave, que você informa a seguir<br>**1000000, 2, 3, 4:** `{n}` chaves, que você informa a seguir |
