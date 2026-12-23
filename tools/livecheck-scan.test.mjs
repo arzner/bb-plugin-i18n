@@ -165,7 +165,7 @@ const NESTED_PAGE = `<!doctype html><html><body><main>
   <p id="name" style="${CLAMP}"><span class="bb-thread-title">Short description.</span></p>
 </main></body></html>`;
 
-async function scanNested(scope = null) {
+async function scanNested(scope = null, unclipped = null) {
   const page = await browser.newPage();
   try {
     await page.setContent(NESTED_PAGE);
@@ -186,7 +186,7 @@ async function scanNested(scope = null) {
       USER_CONTENT_SELECTOR,
       TRANSLATE_NO.source,
       TRANSLATE_YES.source,
-      null,
+      unclipped,
       scope,
       PLACEHOLDER_FIELDS,
       ATTRIBUTE_PROTECTED_SELECTOR,
@@ -221,6 +221,13 @@ describe("scanPage: labels whose words sit in child elements (#72)", () => {
     expect(clipped.map(({ text }) => text)).toEqual([NESTED_PAIRS[0][1]]);
     expect(shown).toContain(NESTED_PAIRS[1][1]);
     expect(shown).not.toContain("Short description.");
+  });
+
+  it("measures no label bb cuts by design through what holds it", async (context) => {
+    if (browser === null) context.skip();
+    // The span of the clamped description stands for a label of UNCLIPPED_SELECTOR.
+    const { nested } = await scanNested(null, "#clamped > span");
+    expect(nested.map(({ text }) => text)).toEqual([NESTED_PAIRS[3][1]]);
   });
 
   it("measures them inside a scope too", async (context) => {

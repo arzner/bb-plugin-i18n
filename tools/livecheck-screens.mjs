@@ -1856,8 +1856,11 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       if (textNode.data.trim()) texts.push(textNode);
     }
     if (!texts.length || texts.length > NESTED_TEXTS || texts.every((node) => originalOf(node) === undefined)) continue;
-    // What it holds is scored: not one of a person's names, not translate="no".
+    // What it holds is scored, not one of a person's names nor under
+    // translate="no", and held to the English length: no label bb cuts by
+    // design (`unclipped`) is measured through what holds it.
     if (texts.some((node) => !node.parentElement || unscored(node.parentElement))) continue;
+    if (unclipped && texts.some((node) => dom.closest(node.parentElement, unclipped))) continue;
     const style = getComputedStyle(element);
     const box = clipBox(element, style);
     if (!window.__i18nClipped(box) || holdsMeasured(element)) continue;
