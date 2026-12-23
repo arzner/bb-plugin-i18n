@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to install the bb CLI skills. | Die Skills der bb CLI konnten nicht installiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to load | Laden fehlgeschlagen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
+| Failed to load commands | Befehle konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
+| Failed to load connect next status: | Status von connect next konnte nicht geladen werden: |  | `src/bb-0.50-29.json` |
+| Failed to load details. | Details konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load diff | Diff konnte nicht geladen werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to load file | Datei konnte nicht geladen werden | FilePreview (text) | `src/bb-0.50-01.json` |
+| Failed to load file diff | Datei-Diff konnte nicht geladen werden | plugin git (text) | `src/bb-0.50-30.json` |
+| Failed to load git diff | Git-Diff konnte nicht geladen werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to load HTML preview. | HTML-Vorschau konnte nicht geladen werden. | FilePreview (message) | `src/bb-0.50-01.json` |
 | Failed to load message | Nachricht konnte nicht geladen werden | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to load models | Modelle konnten nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
@@ -164,6 +173,9 @@
 | Filter — is:open assignee:@me label:bug, or plain text | Filter – is:open assignee:@me label:bug oder einfacher Text | plugin github (placeholder) | `src/bb-0.50-31.json` |
 | Filters | Filter | plugin automations, plugin skills (mobileTitle, text) | `src/bb-0.50-17.json` |
 | Filters: All | Filter: Alle | plugin automations, plugin skills (tooltip) | `src/bb-0.50-17.json` |
+| Filters: Status: Active | Filter: Status: Aktiv |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | Filter: Status: Aktiv, Pausiert |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Paused | Filter: Status: Pausiert |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | Archivierte Threads aus all deinen Projekten finden und wiederherstellen. |  | `src/bb-0.50-20.json` |
 | Find in page | Auf Seite suchen | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.50-01.json` |
 | Find in terminal | Im Terminal suchen | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.50-24.json` |
@@ -411,6 +423,9 @@
 | Help \& community | Hilfe \& Community | index (label) | `src/bb-0.52-01.json` |
 | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | Dem Nutzer helfen, das aktuelle Thema visuell zu verstehen – mit knappen Diagrammen, Skizzen der Codestruktur und gezielten HTML-Artefakten. |  | `src/bb-0.50-09.json` |
 | Hibernate after idle (minutes) | Nach Inaktivität in den Ruhezustand (Minuten) | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
+| Hidden machines | Ausgeblendete Rechner |  | `src/bb-0.52-templates.json` |
+| Hidden projects | Ausgeblendete Projekte |  | `src/bb-0.52-templates.json` |
+| Hidden sections | Ausgeblendete Abschnitte |  | `src/bb-0.52-templates.json` |
 | Hide | Ausblenden | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.50-19.json` |
 | Hide changes | Änderungen ausblenden |  | `src/bb-0.50-09.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Die eigenen Subagent-Tools von Claude Code ausblenden, damit Agents über bb delegieren. Änderungen starten Claude vor der nächsten Runde neu; die Unterhaltung bleibt erhalten. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
@@ -995,20 +1010,5 @@
 | Marketplace | Marktplatz | ToolsView (label) | `src/bb-0.50-25.json` |
 | Marketplace link copied | Marktplatz-Link kopiert | ToolsView (successMessage) | `src/bb-0.50-25.json` |
 | Marketplace refreshed | Marktplatz aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
-| Marketplace removed | Marktplatz entfernt | SettingsView (text) | `src/bb-0.50-20.json` |
-| Marketplace source | Quelle des Marktplatzes | SettingsView (aria-label) | `src/bb-0.50-20.json` |
-| Marketplace subdirectory | Unterverzeichnis des Marktplatzes | SettingsView (aria-label) | `src/bb-0.50-20.json` |
-| Marking pull request ready | Pull Request wird als bereit markiert | plugin github-pr-status (loading) | `src/bb-0.50-30.json` |
-| Marking... | Wird markiert... | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
-| Match case | Groß-/Kleinschreibung beachten | ThreadTerminalView (aria-label) | `src/bb-0.50-24.json` |
-| Max | *same as English* | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `src/bb-0.50-17.json` |
-| Max effort plus automatic task delegation. | Maximaler Aufwand plus automatische Delegation von Aufgaben. | plugin provider-codex (description) | `src/bb-0.50-37.json` |
-| Maximize pane | Bereich maximieren | workspace-route (text) | `src/bb-0.50-26.json` |
-| Maximize the focused chat pane or restore its split layout. | Den fokussierten Chatbereich maximieren oder die geteilte Ansicht wiederherstellen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Maximum active runs | Maximal aktive Läufe | plugin workflows (label) | `src/bb-0.50-37.json` |
-| Maximum agent calls | Maximale Agent-Aufrufe | plugin workflows (label) | `src/bb-0.50-37.json` |
-| Maximum automatic wait | Maximale automatische Wartezeit | plugin provider-retry (label) | `src/bb-0.50-37.json` |
-| Maximum notification bytes | Maximale Bytes pro Benachrichtigung | plugin workflows (label) | `src/bb-0.50-37.json` |
-| Maximum turns reached | Maximale Anzahl an Runden erreicht |  | `src/bb-0.50-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

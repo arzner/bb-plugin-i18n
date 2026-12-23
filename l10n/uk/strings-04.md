@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Other instances | Інші екземпляри | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other machines and your phone connect to bb over these routes. | Інші машини й твій телефон під’єднуються до bb цими маршрутами. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
+| Other machines cannot reach localhost. Use a domain or shared-network address. | Інші машини не можуть дістатися до localhost. Використай домен або адресу в спільній мережі. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Other requirements | Інші вимоги | ToolsView (summary) | `src/bb-0.51-05.json` |
+| Other work | Інша робота | plugin workflows (title) | `src/bb-0.51-09.json` |
+| Other worktrees | Інші робочі дерева | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Other… | Інше… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
+| Out of date | Застаріло | SettingsView (outdated, text) | `src/bb-0.51-05.json` |
+| Outside of sandbox | Поза пісочницею | plugin provider-claude-code (hint, label) | `src/bb-0.51-11.json` |
+| Overall limit | Загальний ліміт | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
+| Overall thread limit | Загальний ліміт тредів | plugin concurrency-limit (aria-label) | `src/bb-0.51-09.json` |
+| Override | Перевизначити | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Override GH\_TOKEN | Перевизначити GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
+| Overview | Огляд | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
+| Ownership change completed | Зміну власника завершено |  | `src/bb-0.52-05.json` |
+| Ownership change failed | Не вдалося змінити власника |  | `src/bb-0.52-05.json` |
+| Page | Сторінка | plugin automations (text) | `src/bb-0.52-04.json` |
+| Page blocked | Сторінку заблоковано | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Page unavailable | Сторінка недоступна | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Pair | Сполучити | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
 | Pair your phone | Сполучити телефон | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pairing code | Код сполучення | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
 | Palette | Палітра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
@@ -57,6 +77,7 @@
 | Personal actions | Дії з розділом «Особисте» |  | `core.json` |
 | Personal folder | Особиста тека | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | Особистий робочий простір |  | `src/bb-0.51-09.json` |
+| Personal — contains a thread open in split | Особисте — є тред, відкритий поруч |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Телефон сполучено | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -79,6 +100,7 @@
 | Pinned memory | Закріплений спогад | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Закріплені треди ніколи не архівуються, не переносяться в холодне сховище й не видаляються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закріплені треди, власні розділи, проєкти, машини й вкладені треди. | plugin thread-list (description) | `src/bb-0.51-09.json` |
+| Pinned — contains a thread open in split | Закріплені — є тред, відкритий поруч |  | `src/bb-0.52-templates.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Плануй і відстежуй роботу в BB, делегуй завдання агентам і тримай контекст завдань пов’язаним із робочими тредами. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
 | Plan Mode | Режим плану | thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -600,10 +622,54 @@
 | Right panel views | Подання правої панелі | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Right-click or press Shift+F10 for voice preferences | Клацни правою кнопкою або натисни Shift+F10 для налаштувань голосу | plugin-frontend (aria-description) | `src/bb-0.51-05.json` |
 | Rotate | Замінити | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Route Claude threads | Спрямовувати треди Claude через пул |  | `src/bb-0.52-templates.json` |
+| Route Codex threads | Спрямовувати треди Codex через пул |  | `src/bb-0.52-templates.json` |
 | Routed through the Account Pooler hub | Через хаб Account Pooler | plugin account-pool (reason) | `src/bb-0.51-11.json` |
 | Routes | Маршрути | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Routes Claude and Codex API traffic across provider account pools. | Розподіляє API-трафік Claude і Codex між пулами облікових записів. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
 | Routes to add | Маршрути для додавання | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Row action 1: Archive | Дія з рядком 1: Архівувати |  | `src/bb-0.52-templates.json` |
+| Row action 1: Copy link | Дія з рядком 1: Копіювати посилання |  | `src/bb-0.52-templates.json` |
+| Row action 1: Delete | Дія з рядком 1: Видалити |  | `src/bb-0.52-templates.json` |
+| Row action 1: Empty | Дія з рядком 1: Порожньо |  | `src/bb-0.52-templates.json` |
+| Row action 1: Mark read / unread | Дія з рядком 1: Позначити прочитаним / непрочитаним |  | `src/bb-0.52-templates.json` |
+| Row action 1: Move to section | Дія з рядком 1: Перемістити в розділ |  | `src/bb-0.52-templates.json` |
+| Row action 1: New thread in environment | Дія з рядком 1: Новий тред у середовищі |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | Дія з рядком 1: Сповіщення |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notify parent | Дія з рядком 1: Сповіщати батьківський тред |  | `src/bb-0.52-templates.json` |
+| Row action 1: Open in split | Дія з рядком 1: Відкрити поруч |  | `src/bb-0.52-templates.json` |
+| Row action 1: Pin | Дія з рядком 1: Закріпити |  | `src/bb-0.52-templates.json` |
+| Row action 1: Regenerate title | Дія з рядком 1: Згенерувати назву знову |  | `src/bb-0.52-templates.json` |
+| Row action 1: Rename | Дія з рядком 1: Перейменувати |  | `src/bb-0.52-templates.json` |
+| Row action 1: Reply to threads | Дія з рядком 1: Відповісти в треди |  | `src/bb-0.52-templates.json` |
+| Row action 2: Archive | Дія з рядком 2: Архівувати |  | `src/bb-0.52-templates.json` |
+| Row action 2: Copy link | Дія з рядком 2: Копіювати посилання |  | `src/bb-0.52-templates.json` |
+| Row action 2: Delete | Дія з рядком 2: Видалити |  | `src/bb-0.52-templates.json` |
+| Row action 2: Empty | Дія з рядком 2: Порожньо |  | `src/bb-0.52-templates.json` |
+| Row action 2: Mark read / unread | Дія з рядком 2: Позначити прочитаним / непрочитаним |  | `src/bb-0.52-templates.json` |
+| Row action 2: Move to section | Дія з рядком 2: Перемістити в розділ |  | `src/bb-0.52-templates.json` |
+| Row action 2: New thread in environment | Дія з рядком 2: Новий тред у середовищі |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | Дія з рядком 2: Сповіщення |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notify parent | Дія з рядком 2: Сповіщати батьківський тред |  | `src/bb-0.52-templates.json` |
+| Row action 2: Open in split | Дія з рядком 2: Відкрити поруч |  | `src/bb-0.52-templates.json` |
+| Row action 2: Pin | Дія з рядком 2: Закріпити |  | `src/bb-0.52-templates.json` |
+| Row action 2: Regenerate title | Дія з рядком 2: Згенерувати назву знову |  | `src/bb-0.52-templates.json` |
+| Row action 2: Rename | Дія з рядком 2: Перейменувати |  | `src/bb-0.52-templates.json` |
+| Row action 2: Reply to threads | Дія з рядком 2: Відповісти в треди |  | `src/bb-0.52-templates.json` |
+| Row action 3: Archive | Дія з рядком 3: Архівувати |  | `src/bb-0.52-templates.json` |
+| Row action 3: Copy link | Дія з рядком 3: Копіювати посилання |  | `src/bb-0.52-templates.json` |
+| Row action 3: Delete | Дія з рядком 3: Видалити |  | `src/bb-0.52-templates.json` |
+| Row action 3: Empty | Дія з рядком 3: Порожньо |  | `src/bb-0.52-templates.json` |
+| Row action 3: Mark read / unread | Дія з рядком 3: Позначити прочитаним / непрочитаним |  | `src/bb-0.52-templates.json` |
+| Row action 3: Move to section | Дія з рядком 3: Перемістити в розділ |  | `src/bb-0.52-templates.json` |
+| Row action 3: New thread in environment | Дія з рядком 3: Новий тред у середовищі |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | Дія з рядком 3: Сповіщення |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notify parent | Дія з рядком 3: Сповіщати батьківський тред |  | `src/bb-0.52-templates.json` |
+| Row action 3: Open in split | Дія з рядком 3: Відкрити поруч |  | `src/bb-0.52-templates.json` |
+| Row action 3: Pin | Дія з рядком 3: Закріпити |  | `src/bb-0.52-templates.json` |
+| Row action 3: Regenerate title | Дія з рядком 3: Згенерувати назву знову |  | `src/bb-0.52-templates.json` |
+| Row action 3: Rename | Дія з рядком 3: Перейменувати |  | `src/bb-0.52-templates.json` |
+| Row action 3: Reply to threads | Дія з рядком 3: Відповісти в треди |  | `src/bb-0.52-templates.json` |
 | Row actions | Дії з рядком | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Рядки | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Виконай \`bb mcp-gateway add --help\`, щоб побачити допустимі значення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
@@ -633,6 +699,7 @@
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Виконай цю команду на машині, яку хочеш додати. Вона встановлює bb і тримає машину під’єднаною до цього сервера. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | Виконується | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | Агент працює | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Running automation | Автоматизація виконується |  | `src/bb-0.52-templates.json` |
 | Running background agent | Працює фоновий агент | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Running background agent: | Виконується фоновий агент: | thread-detail (runningPrefix, text) | `src/bb-0.51-05.json` |
 | Running background command | Виконує фонову команду | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -940,72 +1007,5 @@
 | Show an environment's git status | Показати статус Git середовища | plugin git (summary) | `src/bb-0.52-02.json` |
 | Show as text | Показати як текст | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
 | Show changed files and the merge base above the composer. | Показувати змінені файли й базу злиття над полем введення. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показувати власні запити схвалення Claude Code у режимі «Повний доступ»: правила permissions.ask, хуки PreToolUse, що відповідають ask, і вбудовані перевірки безпеки Claude Code. Вимкнення схвалює кожен запит, тож треди без нагляду ніколи не чекають. Діє з наступного ходу. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Show Commit button | Показувати кнопку коміту | plugin git (label) | `src/bb-0.51-11.json` |
-| Show Commit in the thread header and actions menu. | Показувати «Коміт» у заголовку треду й меню дій. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show details | Показати подробиці | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
-| Show diagnostic events | Показувати діагностичні події | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
-| Show diff | Показати диф | plugin git (text) | `src/bb-0.52-02.json` |
-| Show diff panel | Показати панель дифу |  | `core.json` |
-| Show each thread's agent provider icon before its title. | Показувати значок провайдера агента перед назвою кожного треду. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show fewer | Показати менше | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Show fewer machines | Показати менше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show footer | Показати нижню панель | index (text) | `src/bb-0.51-06.json` |
-| Show full description | Показати повний опис | ToolsView (text) | `src/bb-0.51-06.json` |
-| Show full diff | Показати повний диф |  | `core.json` |
-| Show full message | Показати повідомлення повністю | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Show Git changes above the composer | Показувати зміни Git над полем введення | plugin git (label) | `src/bb-0.51-11.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Показуй HTML-візуалізації просто в повідомленнях асистента — написані у відповіді як блок коду або прочитані з файлу робочого простору чи сховища треду, — а також документи Markdown із файлу. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-10.json` |
-| Show images in remote inline visualizations | Показувати зображення у віддалених вбудованих візуалізаціях | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | Показати у файлах | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Show keyboard hints when holding CMD / Control | Показувати підказки клавіш, якщо утримувати CMD / Control | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Show less | Показати менше | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-06.json` |
-| Show machines | Показати машини | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show Mermaid source | Показати вихідний код Mermaid | thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Show messages from before a context clear | Показувати повідомлення до очищення контексту | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Show more | Показати ще | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.51-06.json` |
-| Show more archived threads | Показати більше архівованих тредів | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-06.json` |
-| Show more threads | Показати більше тредів | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-06.json` |
-| Show or hide keyboard | Показати або приховати клавіатуру | ThreadTerminalView (label) | `src/bb-0.51-06.json` |
-| Show or hide the app sidebar. | Показати або приховати бічну панель застосунку. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show or hide the secondary panel. | Показати або приховати додаткову панель. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show or replace the Keep Awake host selection | Показати або замінити вибір хостів для «Не засинати» | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show pairing code | Показати код сполучення | plugin connect (text) | `src/bb-0.52-04.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | Показувати метадані плагінів, як-от статус пул-реквесту, у кожному рядку треду. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show project groups that have no visible threads when organized by project. | Показувати групи проєктів без видимих тредів, коли список упорядковано за проєктами. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show projects that keep warm worktrees | Показати проєкти з готовими робочими деревами | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Show provider CLI updates in the sidebar | Показувати оновлення CLI провайдерів на бічній панелі | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show provider environment resolution and unhandled provider events for troubleshooting. | Показувати визначення середовища провайдера й необроблені події провайдера для діагностики. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show pull request above the composer | Показувати пул-реквест над полем введення | plugin github-pr-status (label) | `src/bb-0.51-11.json` |
-| Show right panel | Показати праву панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.51-06.json` |
-| Show setup guide | Показати посібник із налаштування | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показувати короткі підсумки команд, що читають, перелічують або шукають файли. Вимкни, щоб бачити текст команд і розгортати кожну, щоб переглянути її вивід. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show shortcut badges after holding Command or Control. | Показувати значки сполучень клавіш, якщо утримувати Command або Control. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show source | Показати вихідний код | plugin inline-vis (text) | `src/bb-0.51-10.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показувати системні сповіщення, поки bb відкрито в браузері. Кожному браузеру потрібен дозвіл на сповіщення. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Show system notifications while the bb desktop app is running. | Показувати системні сповіщення, поки працює застосунок bb для ПК. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Show terminal | Показати термінал | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
-| Show the next question without submitting. | Показати наступне запитання без надсилання. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show the previous question on a card with several questions. | Показати попереднє запитання на картці з кількома запитаннями. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | Показувати над полем введення статус пул-реквесту, «Позначити готовим» і злиття. | plugin github-pr-status (description) | `src/bb-0.51-11.json` |
-| Show thread info panel | Показати панель відомостей про тред |  | `core.json` |
-| Show value | Показати значення | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| Show whether Keep Awake is enabled and which hosts it uses | Показати, чи ввімкнено «Не засинати» і які хости він використовує | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show whether Tailscale Serve reaches this bb, and its address | Показати, чи дістається Tailscale Serve до цього bb, і його адресу | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Show who can use a connection, or switch it on or off for one project or thread | Показати, хто може користуватися підключенням, або ввімкнути чи вимкнути його для одного проєкту чи треду | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Showing variables for | Показано змінні для | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Показує в повідомленні вибір плагіна з текстом директиви, доки ти не вибереш плагін. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Shows information above the thread composer. | Показує інформацію над полем введення треду. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Shows the directive's source text. | Показує вихідний текст директиви. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Side chat | Бічний чат | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-10.json` |
-| Sidebar | Бічна панель | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-06.json` |
-| Sidebar footer | Нижня частина бічної панелі | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Sidebar footer actions moved into the More menu. | Дії нижньої частини бічної панелі перенесено в меню «Ще». | index (text) | `src/bb-0.51-06.json` |
-| Sidebar header plugin crashed | Збій плагіна заголовка бічної панелі | index (text) | `src/bb-0.51-06.json` |
-| Sidebar navigation | Навігація бічної панелі | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
-| Sidebar navigation plugin crashed | Збій плагіна навігації бічної панелі | index (text) | `src/bb-0.51-06.json` |
-| Sidebar pagination | Посторінкова бічна панель | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | ID областей бічної панелі мають бути унікальними | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar split sizes must be normalized | Розміри розділення бічної панелі мають бути нормалізовані | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

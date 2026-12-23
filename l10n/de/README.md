@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6217 |
+| translated | 6298 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 764 |
-| hints with the name their place shows | 154 |
+| templates | 794 |
+| hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 26 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex authorization was declined. Start… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to load git diff |
-| [3](strings-03.md) | Failed to load HTML preview. | Maximum turns reached |
-| [4](strings-04.md) | Maximum UTF-8 size of a completion notif… | Progressive Skill |
-| [5](strings-05.md) | Progressive Skill plugin details | Show in files |
-| [6](strings-06.md) | Show in sidebar | Updating results |
-| [7](strings-07.md) | Updating task | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex account could not be saved. Start… |
+| [2](strings-02.md) | Codex and Claude Code updates available | Failed to group queued messages. |
+| [3](strings-03.md) | Failed to install the bb CLI skills. | Marketplace refreshed |
+| [4](strings-04.md) | Marketplace removed | Previous match |
+| [5](strings-05.md) | Previous New tab item | Settings (⌘ ,) |
+| [6](strings-06.md) | Settings are unavailable while the plugi… | Uninstall Side chat |
+| [7](strings-07.md) | Uninstall Tasks | 🧠 Extended |
 
 ## Templates
 
@@ -857,6 +857,36 @@ examples of the numbers it is used for.
 | · `{n}` passed, `{n2}` pending | · bestanden: `{n}`, ausstehend: `{n2}` |
 | · `{n}` passed, `{n2}` failed, `{n3}` pending | · bestanden: `{n}`, fehlgeschlagen: `{n2}`, ausstehend: `{n3}` |
 | · `{n}` paused | · pausiert: `{n}` |
+| Couldn't load automation: {message} | Automatisierung konnte nicht geladen werden: {message} |
+| Failed to delete automation: {message} | Automatisierung konnte nicht gelöscht werden: {message} |
+| Failed to run automation: {message} | Automatisierung konnte nicht ausgeführt werden: {message} |
+| Failed to update automation: {message} | Automatisierung konnte nicht aktualisiert werden: {message} |
+| Failed to pause automation: {message} | Automatisierung konnte nicht pausiert werden: {message} |
+| Failed to resume automation: {message} | Automatisierung konnte nicht fortgesetzt werden: {message} |
+| No automations match "`{name}`" | Keine Automatisierungen passen zu „`{name}`“ |
+| No automations match "`{name}`" with these filters. | Keine Automatisierungen passen zu „`{name}`“ mit diesen Filtern. |
+| Working directory: \~`{name}` | Arbeitsverzeichnis: \~`{name}` |
+| Working directory: /`{name}` | Arbeitsverzeichnis: /`{name}` |
+| `{n}` env var<br>`{n}` env vars | **1:** `{n}` Umgebungsvariable<br>**0, 2, 3:** `{n}` Umgebungsvariablen |
+| `{n}` environment variable: `{name}`<br>`{n}` environment variables: `{name}` | **1:** `{n}` Umgebungsvariable: `{name}`<br>**0, 2, 3:** `{n}` Umgebungsvariablen: `{name}` |
+| `{n}`–`{n2}` of `{n3}` | `{n}`–`{n2}` von `{n3}` |
+| Agents in `{name}`, and nowhere else. | Agents in `{name}` und nirgendwo sonst. |
+| Imported `{n}`. | Importiert: `{n}`. |
+| `{n}` of `{n2}` tools. | **1:** `{n}` von `{n2}` Tool.<br>**0, 2, 3:** `{n}` von `{n2}` Tools. |
+| The sign-ins could not be read: {message} | Die Anmeldungen konnten nicht gelesen werden: {message} |
+| Threads that use this account switch to `{name}`. | Threads, die dieses Konto nutzen, wechseln zu `{name}`. |
+| This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | Dieser Server wurde aus einem Thread auf `{name}` gestartet. Schalte dies ein, um Claude- und Codex-Anfragen an dessen Pool zu senden, statt die Konten unten zu verwenden. |
+| `{name}` has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials. | `{name}` hat gerade keine verfügbaren Konten, daher wird nichts dorthin gesendet. Anfragen greifen auf die eigenen Anmeldedaten jedes Anbieters zurück. |
+| Claude and Codex requests are sent to the pool on `{name}`. Accounts on this server are not used while this is on. | Claude- und Codex-Anfragen werden an den Pool auf `{name}` gesendet. Die Konten dieses Servers werden nicht verwendet, solange dies eingeschaltet ist. |
+| Claude requests are sent to the pool on `{name}`. Codex has no accounts there, so those requests fall back to their own credentials. | Claude-Anfragen werden an den Pool auf `{name}` gesendet. Codex hat dort keine Konten, daher greifen diese Anfragen auf ihre eigenen Anmeldedaten zurück. |
+| Codex requests are sent to the pool on `{name}`. Claude has no accounts there, so those requests fall back to their own credentials. | Codex-Anfragen werden an den Pool auf `{name}` gesendet. Claude hat dort keine Konten, daher greifen diese Anfragen auf ihre eigenen Anmeldedaten zurück. |
+| Image `{n}` name | Name von Image `{n}` |
+| Preset `{n}` name | Name von Voreinstellung `{n}` |
+| Preset `{n}` CPU | CPU von Voreinstellung `{n}` |
+| Preset `{n}` memory MiB | Arbeitsspeicher von Voreinstellung `{n}` (MiB) |
+| Image `{n}` Dockerfile | Dockerfile von Image `{n}` |
+| Image `{n}` Modal image ID | Modal-Image-ID von Image `{n}` |
+| Image `{n}` source | Quelle von Image `{n}` |
 
 ## Hints with the name their place shows
 
@@ -1024,6 +1054,9 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Die Antwort des Modells endete mit dem Stoppgrund `{name}` |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Ergebnis von Claude Code fehlgeschlagen: `{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API, Wiederholung `{name}`/`{name2}` nach `{name3}` ms: `{name4}` |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet; {label} |
+| `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — enthält einen Thread in geteilter Ansicht |
 
 ## The sidebar's usage panel
 

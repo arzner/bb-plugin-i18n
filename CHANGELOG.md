@@ -17,6 +17,43 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   same; in Chrome the plugin's first pass over the plugin catalog takes a
   quarter of its time (1.4 s to 0.35 s on a busy host).
 
+## 0.12.103 (bb 0.52.0)
+
+- Templates in all nine languages for the labels that the automations,
+  thread list, MCP gateway, Modal sandbox, bb harness and Account Pooler
+  apps of bb 0.52.0 build around a name, a path or a count (#273, tier 2,
+  part 3): an automation's error state and failed actions ("Failed to
+  pause automation: <error>"), its search ("No automations match
+  “nightly”"), a script's working directory and environment variables ("3
+  env vars"), the list's pagination ("21–40 of 45"); the MCP gateway's
+  "Agents in <project>, and nowhere else.", "Imported 3." and "6 of 120
+  tools."; bb harness's error and the sign-out note; the Account Pooler's
+  notices of a parent pool ("Claude and Codex requests are sent to the
+  pool on <host>. …"); the Modal plugin's fallback names of an image and a
+  size preset and their fields ("Image 2 Dockerfile", "Preset 1 CPU").
+- Name hints of the places `thread` and `group` for the sidebar's split
+  mini-map ("<title> — open in split", "<section> — contains a thread open
+  in split"): the `thread` place now also reads the mini-map in a thread's
+  row, and a group's mini-map is read again when bb puts the group's name
+  back after a rename.
+- Exact entries for the values bb puts in the slots: the thread list's
+  "More sections", "Hidden projects", … and its row actions' slots ("Row
+  action 1: Archive", "Row action 3: Notifications"), bb's own groups with
+  a thread open in split, the automations plugin's template buttons, a
+  one-shot automation's switch ("Completed automation") and its filter by
+  status ("Filters: Status: Active"), bb harness's expired sign-in, the
+  Account Pooler's sign-in URLs and routing switches ("Route Claude
+  threads"), the MCP gateway's "Agents in this project, and nowhere else."
+  and "One project only · off until turned on", the Modal plugin's
+  "Default Dockerfile".
+- templates-excluded.json: the 77 tier 2 shapes of these apps leave "Not
+  looked at yet" (356 shapes of tiers 2–4 left); labels around a free name
+  in a few common words, or led by one, go to the #375 group, the MCP
+  gateway's import notice to a group of its own, the Account Pooler's
+  "Step 1 of 3" to a group of templates with a slot where bb writes a
+  number.
+- Glossaries, README (known limitations), tests.
+
 ## 0.12.102 (bb 0.52.0)
 
 - A queued message's row reads the rest of bb's words in it (#389): a

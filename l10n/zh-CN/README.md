@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6258 |
+| translated | 6339 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 766 |
-| hints with the name their place shows | 154 |
+| templates | 797 |
+| hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
 | sentences translated as one unit | 113 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cold storage moves archived threads out… |
-| [2](strings-02.md) | Collaborate with agents on editing Markd… | Failed to open terminal |
-| [3](strings-03.md) | Failed to pin thread. | Message this thread |
-| [4](strings-04.md) | Messaged agent | Provider failed after too many attempts |
-| [5](strings-05.md) | Provider icon | Sidebar pane IDs must be unique |
-| [6](strings-06.md) | Sidebar plugin crashed | Vault host |
-| [7](strings-07.md) | Verifying the debounce once more. | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex user code |
+| [2](strings-02.md) | Codex, Claude Code and Pi updates availa… | Failed to mark thread unread |
+| [3](strings-03.md) | Failed to mark thread unread. | Mergeability unknown |
+| [4](strings-04.md) | Mergeable | Prompt mentions |
+| [5](strings-05.md) | Prompt mode | Show less |
+| [6](strings-06.md) | Show machines | Usage |
+| [7](strings-07.md) | Usage could not be collected for this ac… | 🧠 Extended |
 
 ## Templates
 
@@ -856,6 +856,37 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | · `{n}` passed, `{n2}` pending | · `{n}` 个通过，`{n2}` 个待定 |
 | · `{n}` passed, `{n2}` failed, `{n3}` pending | · `{n}` 个通过，`{n2}` 个失败，`{n3}` 个待定 |
 | · `{n}` paused | · `{n}` 个已暂停 |
+| Couldn't load automation: {message} | 无法加载自动化：{message} |
+| Failed to delete automation: {message} | 无法删除自动化：{message} |
+| Failed to run automation: {message} | 无法运行自动化：{message} |
+| Failed to update automation: {message} | 无法更新自动化：{message} |
+| Failed to pause automation: {message} | 无法暂停自动化：{message} |
+| Failed to resume automation: {message} | 无法恢复自动化：{message} |
+| No automations match "`{name}`" | 没有与“`{name}`”匹配的自动化 |
+| No automations match "`{name}`" with these filters. | 在这些筛选条件下没有与“`{name}`”匹配的自动化。 |
+| Working directory: \~`{name}` | 工作目录：\~`{name}` |
+| Working directory: /`{name}` | 工作目录：/`{name}` |
+| `{n}` env var<br>`{n}` env vars | `{n}` 个环境变量 |
+| `{n}` environment variable: `{name}`<br>`{n}` environment variables: `{name}` | `{n}` 个环境变量：`{name}` |
+| `{n}`–`{n2}` of `{n3}` | `{n}`–`{n2}` / `{n3}` |
+| Agents in `{name}`, and nowhere else. | 仅限 `{name}` 中的智能体。 |
+| Imported `{n}`. | 已导入 `{n}` 个。 |
+| `{n}` of `{n2}` tools. | 共 `{n2}` 个工具，显示 `{n}` 个。 |
+| The sign-ins could not be read: {message} | 无法读取登录信息：{message} |
+| Threads that use this account switch to `{name}`. | 使用此账号的对话将切换到 `{name}`。 |
+| This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | 此服务器是从 `{name}` 上的对话启动的。开启后，Claude 和 Codex 请求会发送到其池，而不是使用下方的账号。 |
+| `{name}` has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials. | `{name}` 当前没有可用账号，因此不会向其发送任何请求。请求会改用各提供商自己的凭据。 |
+| Claude and Codex requests are sent to the pool on `{name}`. Accounts on this server are not used while this is on. | Claude 和 Codex 请求会发送到 `{name}` 上的池。开启期间，不使用此服务器上的账号。 |
+| Claude requests are sent to the pool on `{name}`. Codex has no accounts there, so those requests fall back to their own credentials. | Claude 请求会发送到 `{name}` 上的池。Codex 在那里没有账号，因此这些请求会改用其自己的凭据。 |
+| Codex requests are sent to the pool on `{name}`. Claude has no accounts there, so those requests fall back to their own credentials. | Codex 请求会发送到 `{name}` 上的池。Claude 在那里没有账号，因此这些请求会改用其自己的凭据。 |
+| Image `{n}` | 镜像 `{n}` |
+| Image `{n}` name | 镜像 `{n}` 名称 |
+| Preset `{n}` name | 预设 `{n}` 名称 |
+| Preset `{n}` CPU | 预设 `{n}` CPU |
+| Preset `{n}` memory MiB | 预设 `{n}` 内存（MiB） |
+| Image `{n}` Dockerfile | 镜像 `{n}` 的 Dockerfile |
+| Image `{n}` Modal image ID | 镜像 `{n}` 的 Modal 镜像 ID |
+| Image `{n}` source | 镜像 `{n}` 来源 |
 
 ## Hints with the name their place shows
 
@@ -1023,6 +1054,9 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型响应以停止原因 `{name}` 结束 |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code 结果失败：`{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API 重试 `{name}`/`{name2}`，`{name3}` 毫秒后：`{name4}` |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 已在分屏中打开 |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 已在分屏中打开；{label} |
+| `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 包含已在分屏中打开的对话 |
 
 ## The sidebar's usage panel
 

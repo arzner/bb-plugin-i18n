@@ -6,6 +6,81 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uninstall Tasks | Tasks deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Workflows | Workflows deinstallieren |  | `src/bb-0.50-14.json` |
+| Unknown | Unbekannt | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.50-30.json` |
+| Unknown (detected) | Unbekannt (erkannt) |  | `src/bb-0.52-02.json` |
+| Unknown checkout | Unbekannter Checkout | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
+| unknown checkout | unbekannter Checkout | plugin git, thread-detail (label) | `src/bb-0.50-18.json` |
+| Unknown error | Unbekannter Fehler | SettingsView (text) | `src/bb-0.50-21.json` |
+| unknown error | unbekannter Fehler |  | `src/bb-0.52-notices.json` |
+| Unknown folder resolution failure | Unbekannter Fehler beim Auflösen des Ordners | plugin git (message) | `src/bb-0.52-02.json` |
+| Unknown machine | Unbekannter Rechner | plugin thread-list (label) | `src/bb-0.50-35.json` |
+| Unknown machine — contains a thread open in split | Unbekannter Rechner — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
+| Unknown project | Unbekanntes Projekt | SettingsView, plugin storage-retention (text) | `src/bb-0.50-21.json` |
+| unknown reason | unbekannter Grund | plugin connect (text) | `src/bb-0.50-29.json` |
+| Unlimited | Unbegrenzt | plugin concurrency-limit (placeholder) | `src/bb-0.50-28.json` |
+| Unlink | Verknüpfung lösen | plugin tasks (text, noneLabel) | `src/bb-0.50-34.json` |
+| Unpaid Services terms | Bedingungen für Unpaid Services | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Unpin | Lösen | index (label) | `src/bb-0.50-04.json` |
+| Unpin thread context | Thread-Kontext lösen | thread-detail (text) | `src/bb-0.50-17.json` |
+| Unread | Ungelesen |  | `src/bb-0.50-14.json` |
+| Unread thread failed | Ungelesener Thread fehlgeschlagen | plugin-frontend (unread-error) | `src/bb-0.50-17.json` |
+| Unread thread succeeded | Ungelesener Thread erfolgreich | plugin-frontend (unread-success) | `src/bb-0.50-17.json` |
+| Unsaved changes | Ungespeicherte Änderungen | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.50-30.json` |
+| Unstar | Stern entfernen | plugin prompt-library (aria-label, title) | `src/bb-0.50-32.json` |
+| Unsupported | Nicht unterstützt | SettingsView (text) | `src/bb-0.50-21.json` |
+| Untitled thread | Unbenannter Thread | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/bb-0.50-28.json` |
+| Untracked | Nicht verfolgt | plugin git (label, text, untracked) | `src/bb-0.50-30.json` |
+| Up to date | Aktuell | MachineSettingsView, plugin git, update-state (label, text) | `src/bb-0.50-15.json` |
+| Update | Aktualisieren | OnboardingFirstRun, SettingsView, ToolsView +7 (buttonLabel, text, label) | `src/bb-0.50-16.json` |
+| Update all | Alle aktualisieren | SettingsView (tooltipLabel, visibleLabel) | `src/bb-0.50-21.json` |
+| Update and restart | Aktualisieren und neu starten | sidebar-update-preferences (confirmLabel) | `src/bb-0.50-04.json` |
+| Update available | Update verfügbar | ToolsView, plugin provider-acp, update-state (label, text, update-available) | `src/bb-0.50-22.json` |
+| Update bb | bb aktualisieren | SettingsView (mobileTitle) | `src/bb-0.50-21.json` |
+| Update bb now? | bb jetzt aktualisieren? | sidebar-update-preferences (title) | `src/bb-0.50-04.json` |
+| Update bb to install this plugin | Aktualisiere bb, um dieses Plugin zu installieren | ToolsView (title) | `src/bb-0.50-26.json` |
+| Update bb to load a compatible bundled plugin. | Aktualisiere bb, um ein kompatibles mitgeliefertes Plugin zu laden. |  | `src/bb-0.50-14.json` |
+| Update bb. | Aktualisiere bb. | ToolsView (text) | `src/bb-0.50-04.json` |
+| Update blocked | Update blockiert | ToolsView (aria-label) | `src/bb-0.50-26.json` |
+| Update check failed | Update-Prüfung fehlgeschlagen | SettingsView (text) | `src/bb-0.50-21.json` |
+| Update check incomplete | Update-Prüfung unvollständig |  | `src/bb-0.50-14.json` |
+| Update completed without a job; this BB server predates background updates | Update ohne Job abgeschlossen; dieser BB-Server ist älter als Hintergrund-Updates | index (text) | `src/bb-0.50-04.json` |
+| Update didn't finish | Update nicht abgeschlossen | SettingsView (text) | `src/bb-0.50-21.json` |
+| Update failed | Update fehlgeschlagen | ToolsView (aria-label, text, label) | `src/bb-0.50-26.json` |
+| Update in terminal | Im Terminal aktualisieren | update-state (label) | `src/bb-0.50-26.json` |
+| Update it to keep using bb when sign-in is required. | Aktualisiere sie, um bb weiter zu nutzen, wenn eine Anmeldung verlangt wird. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
+| Update log copied | Update-Protokoll kopiert | AppUpdateHostViews (successMessage) | `src/bb-0.50-04.json` |
+| Update needed | Update erforderlich | OnboardingFirstRun (updateNeeded) | `src/bb-0.50-16.json` |
+| Update needs attention | Update braucht Aufmerksamkeit | ToolsView (aria-label) | `src/bb-0.50-26.json` |
+| Update now | Jetzt aktualisieren | SettingsView (label) | `src/bb-0.50-21.json` |
+| Update or reinstall bb. | Aktualisiere oder installiere bb neu. | ToolsView (text) | `src/bb-0.50-04.json` |
+| Update outside the version range | Update außerhalb des Versionsbereichs | ToolsView (aria-label) | `src/bb-0.50-26.json` |
+| Update preferences | Update-Einstellungen | SettingsView (title) | `src/bb-0.51.json` |
+| Update project path | Projektpfad aktualisieren | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
+| Update retry failed | Wiederholung des Updates fehlgeschlagen | SettingsView (text) | `src/bb-0.50-21.json` |
+| Update the bb app | bb-App aktualisieren | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
+| Update the BB desktop app to open application links. | Aktualisiere die BB-Desktop-App, um App-Links zu öffnen. | index (text) | `src/bb-0.50-04.json` |
+| Update the BB mobile app to open application links. | Aktualisiere die BB-App auf dem Mobilgerät, um App-Links zu öffnen. | index (text) | `src/bb-0.50-04.json` |
+| Update this app to reconnect | Aktualisiere diese App, um dich wieder zu verbinden | SettingsView (text) | `src/bb-0.50-21.json` |
+| Update to | Aktualisieren auf | ToolsView (text) | `src/bb-0.50-26.json` |
+| Update x.y.z | Auf x.y.z aktualisieren |  | `src/bb-0.50-14.json` |
+| Updated | Aktualisiert | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.50-21.json` |
+| Updated at | Aktualisiert am | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.50-24.json` |
+| Updated plan | Plan aktualisiert | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.50-18.json` |
+| Updated task | Aufgabe aktualisiert | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Updated todos | To-dos aktualisiert | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Updates | *same as English* | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.50-15.json` |
+| Updates settings | Update-Einstellungen |  | `src/bb-0.50-14.json` |
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | In der Karte des Update-Buttons der Seitenleiste übersprungene Updates. Der Button bleibt verborgen, solange jedes Update, das er zeigen würde, in dieser Liste steht, und erscheint wieder, wenn ein neues kommt; \[\] zeigt ihn wieder. Einstellungen → Updates und bb updates listen übersprungene Updates weiterhin. | index (text) | `src/bb-0.51.json` |
+| Updates with bb | Wird mit bb aktualisiert | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.50-26.json` |
+| Updating | Wird aktualisiert | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.50-21.json` |
+| Updating bb | bb wird aktualisiert | SettingsView (text) | `src/bb-0.50-21.json` |
+| Updating bb to | bb wird aktualisiert auf | AppUpdateHostViews (text) | `src/bb-0.50-04.json` |
+| Updating document… | Dokument wird aktualisiert… | plugin docs (text) | `src/bb-0.50-29.json` |
+| Updating plan | Plan wird aktualisiert | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.50-18.json` |
+| Updating plugin… | Plugin wird aktualisiert… | PluginUpdateJobsHost (text) | `src/bb-0.50-04.json` |
+| Updating results | Ergebnisse werden aktualisiert | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Updating task | Aktualisiert Aufgabe | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Updating todos | Aktualisiert To-dos | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Updating… | Wird aktualisiert… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.50-16.json` |
@@ -58,6 +133,10 @@
 | Use folder \& continue | Ordner verwenden \& weiter | root-compose (text) | `src/bb-0.50-19.json` |
 | Use my own OAuth app | Eigene OAuth-App verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use template | Vorlage verwenden | plugin automations (tooltipLabel) | `src/bb-0.50-28.json` |
+| Use template: CI failure triage | Vorlage verwenden: Triage von CI-Fehlern |  | `src/bb-0.52-templates.json` |
+| Use template: Dependency drift | Vorlage verwenden: Abweichende Abhängigkeiten |  | `src/bb-0.52-templates.json` |
+| Use template: Release readiness | Vorlage verwenden: Release-Bereitschaft |  | `src/bb-0.52-templates.json` |
+| Use template: Stale worktrees | Vorlage verwenden: Veraltete Worktrees |  | `src/bb-0.52-templates.json` |
 | Use Test to check this server. | Prüfe diesen Server mit „Testen“. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use the collapsed sidebar list | Eingeklappte Liste der Seitenleiste verwenden |  | `src/bb-0.50-14.json` |
 | Use the parent Account Pooler | Übergeordneten Account Pooler verwenden | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
@@ -264,6 +343,8 @@
 | Workflows settings | Einstellungen von Workflows |  | `src/bb-0.50-15.json` |
 | Working | Arbeitet | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.50-18.json` |
 | Working directory unavailable | Arbeitsverzeichnis nicht verfügbar | plugin automations (text) | `src/bb-0.50-28.json` |
+| Working directory: / | Arbeitsverzeichnis: / |  | `src/bb-0.52-templates.json` |
+| Working directory: \~ | Arbeitsverzeichnis: \~ |  | `src/bb-0.52-templates.json` |
 | Working for you | Arbeitet für dich | ToolsView (text) | `src/bb-0.50-26.json` |
 | Working locally | Lokal | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Working remotely | Remote | plugin-frontend (text) | `src/bb-0.50-17.json` |

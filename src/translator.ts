@@ -375,6 +375,21 @@ const THREAD_LINK = "a[data-sidebar-thread-id]";
 /** bb's ThreadTitle: its `title` is the thread's title as the row shows it. */
 const THREAD_TITLE = ".bb-thread-title";
 /**
+ * The split mini-map in a thread's row (bb 0.52 thread-list `$r` in the
+ * row's trailing indicator, while the thread is open in a split pane): its
+ * `aria-label` "<title> — open in split", with the row's status after "; "
+ * where the row has one ("…; Needs input", #273). Read by the `thread`
+ * place's name hints only, around the title the row shows.
+ */
+const THREAD_SPLIT_MAP = '[data-sidebar-thread-trailing-indicator] svg[role="img"]';
+/**
+ * The split mini-map in a sidebar group's header (the same `$r`, while the
+ * folded group holds a thread open in a split pane): its `aria-label`
+ * "<name> — contains a thread open in split", read by the `group` place's
+ * name hints around the name the header shows (`personNamedGroup`).
+ */
+const GROUP_SPLIT_MAP = 'svg[role="img"][aria-label]';
+/**
  * The button that folds a thread's child rows in the sidebar (bb 0.52
  * thread-list's `Ur` in a thread's row): its `aria-label` "Expand <title>
  * threads" or "Collapse <title> threads" holds the thread's title (#154).
@@ -2309,17 +2324,32 @@ export class Translator {
    * row shows (`threadTitle`, `threadToggleTitle`): when bb puts a title
    * back (a rename given up: the input goes, the title returns, the hints
    * stay) or changes its `title`, the row's link and toggle are looked at
-   * again.
+   * again. So is the split mini-map of a group's header when bb puts the
+   * group's name back or renames it (`GROUP_SPLIT_MAP`): one that came
+   * while the editor stood in the name's place was read without the name.
    */
   private queueThreadLink(node: Node): void {
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     const element = node as Element;
     const title = element.matches(THREAD_TITLE) ? element : element.querySelector(THREAD_TITLE);
     const row = title?.closest(SIDEBAR_ROW);
-    if (row == null) return;
-    const hints = this.nameHints === null ? THREAD_TOGGLE : `${THREAD_LINK}, ${THREAD_TOGGLE}`;
+    if (row == null) {
+      if (this.nameHints !== null) this.queueGroupSplitMap(element);
+      return;
+    }
+    const hints = this.nameHints === null ? THREAD_TOGGLE : `${THREAD_LINK}, ${THREAD_TOGGLE}, ${THREAD_SPLIT_MAP}`;
     for (const found of row.querySelectorAll(hints)) {
       if (found.closest(SIDEBAR_ROW) === row && !element.contains(found)) this.queue.add(found);
+    }
+  }
+
+  /** The split mini-maps of the group header whose name `element` is or holds (`queueThreadLink`). */
+  private queueGroupSplitMap(element: Element): void {
+    const name = element.matches(GROUP_NAME) ? element : element.querySelector(GROUP_NAME);
+    const row = name?.closest(SIDEBAR_ROW);
+    if (row == null || [...row.querySelectorAll(THREAD_LINK)].some((link) => link.closest(SIDEBAR_ROW) === row)) return;
+    for (const map of row.querySelectorAll(GROUP_SPLIT_MAP)) {
+      if (map.closest(SIDEBAR_ROW) === row && !element.contains(map)) this.queue.add(map);
     }
   }
 
@@ -3206,6 +3236,10 @@ export class Translator {
     if (element.matches(THREAD_LINK)) {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title) ?? null);
+    }
+    if (element.matches(THREAD_SPLIT_MAP)) {
+      const title = threadTitle(element);
+      return title === null ? null : (this.nameHints?.translate("thread", english, title, title, this.labelValue) ?? null);
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;

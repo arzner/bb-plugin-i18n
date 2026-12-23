@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4999 |
+| translated | 5080 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 766 |
-| hints with the name their place shows | 154 |
+| templates | 797 |
+| hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
 | sentences translated as one unit | 115 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load the project's execution d… |
-| [2](strings-02.md) | Could not load vaults: | In Progress |
-| [3](strings-03.md) | In progress | Page blocked |
-| [4](strings-04.md) | Page unavailable | Sidebar navigation plugin crashed |
-| [5](strings-05.md) | Sidebar pagination | Writing files |
-| [6](strings-06.md) | Writing plan | ⚡ agent |
+| [1](strings-01.md) | % left | Could not derive a project name from tha… |
+| [2](strings-02.md) | Could not list files | Import failed. |
+| [3](strings-03.md) | Import from .env | Other |
+| [4](strings-04.md) | Other 7 day | Show all notifications |
+| [5](strings-05.md) | Show an environment's git status | What should change? |
+| [6](strings-06.md) | What you can build with bb plugins | ⚡ agent |
 
 ## Templates
 
@@ -855,6 +855,37 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | · `{n}` passed, `{n2}` pending | · `{n}` 個通過，`{n2}` 個待定 |
 | · `{n}` passed, `{n2}` failed, `{n3}` pending | · `{n}` 個通過，`{n2}` 個失敗，`{n3}` 個待定 |
 | · `{n}` paused | · `{n}` 個已暫停 |
+| Couldn't load automation: {message} | 無法載入自動化：{message} |
+| Failed to delete automation: {message} | 無法刪除自動化：{message} |
+| Failed to run automation: {message} | 無法執行自動化：{message} |
+| Failed to update automation: {message} | 無法更新自動化：{message} |
+| Failed to pause automation: {message} | 無法暫停自動化：{message} |
+| Failed to resume automation: {message} | 無法繼續自動化：{message} |
+| No automations match "`{name}`" | 沒有與「`{name}`」相符的自動化 |
+| No automations match "`{name}`" with these filters. | 在這些篩選條件下沒有與「`{name}`」相符的自動化。 |
+| Working directory: \~`{name}` | 工作目錄：\~`{name}` |
+| Working directory: /`{name}` | 工作目錄：/`{name}` |
+| `{n}` env var<br>`{n}` env vars | `{n}` 個環境變數 |
+| `{n}` environment variable: `{name}`<br>`{n}` environment variables: `{name}` | `{n}` 個環境變數：`{name}` |
+| `{n}`–`{n2}` of `{n3}` | `{n}`–`{n2}` / `{n3}` |
+| Agents in `{name}`, and nowhere else. | 僅限 `{name}` 中的代理程式。 |
+| Imported `{n}`. | 已匯入 `{n}` 個。 |
+| `{n}` of `{n2}` tools. | 共 `{n2}` 個工具，顯示 `{n}` 個。 |
+| The sign-ins could not be read: {message} | 無法讀取登入資訊：{message} |
+| Threads that use this account switch to `{name}`. | 使用此帳號的對話將切換到 `{name}`。 |
+| This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | 此伺服器是從 `{name}` 上的對話啟動的。開啟後，Claude 和 Codex 要求會傳送到其池，而不是使用下方的帳號。 |
+| `{name}` has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials. | `{name}` 目前沒有可用帳號，因此不會傳送任何要求。要求會改用各提供者自己的憑證。 |
+| Claude and Codex requests are sent to the pool on `{name}`. Accounts on this server are not used while this is on. | Claude 和 Codex 要求會傳送到 `{name}` 上的池。開啟期間，不會使用此伺服器上的帳號。 |
+| Claude requests are sent to the pool on `{name}`. Codex has no accounts there, so those requests fall back to their own credentials. | Claude 要求會傳送到 `{name}` 上的池。Codex 在那裡沒有帳號，因此這些要求會改用其自己的憑證。 |
+| Codex requests are sent to the pool on `{name}`. Claude has no accounts there, so those requests fall back to their own credentials. | Codex 要求會傳送到 `{name}` 上的池。Claude 在那裡沒有帳號，因此這些要求會改用其自己的憑證。 |
+| Image `{n}` | 映像 `{n}` |
+| Image `{n}` name | 映像 `{n}` 名稱 |
+| Preset `{n}` name | 預設組合 `{n}` 名稱 |
+| Preset `{n}` CPU | 預設組合 `{n}` CPU |
+| Preset `{n}` memory MiB | 預設組合 `{n}` 記憶體（MiB） |
+| Image `{n}` Dockerfile | 映像 `{n}` 的 Dockerfile |
+| Image `{n}` Modal image ID | 映像 `{n}` 的 Modal 映像 ID |
+| Image `{n}` source | 映像 `{n}` 來源 |
 
 ## Hints with the name their place shows
 
@@ -1022,6 +1053,9 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 模型回應以停止原因 `{name}` 結束 |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code 結果失敗：`{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API 重試 `{name}`/`{name2}`，`{name3}` 毫秒後：`{name4}` |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 已在分割畫面中開啟 |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 已在分割畫面中開啟；{label} |
+| `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 包含已在分割畫面中開啟的對話 |
 
 ## The sidebar's usage panel
 

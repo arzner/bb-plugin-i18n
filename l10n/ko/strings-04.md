@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Other 7 day | 기타 7일 | plugin account-pool (other) | `src/bb-0.52-04.json` |
+| Other devices sign in once with a pairing code. | 다른 기기는 페어링 코드로 한 번만 로그인합니다. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Other instances | 기타 인스턴스 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other machines and your phone connect to bb over these routes. | 다른 머신과 휴대폰은 이 경로로 bb에 연결합니다. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
+| Other machines cannot reach localhost. Use a domain or shared-network address. | 다른 머신은 localhost에 접속할 수 없습니다. 도메인이나 공유 네트워크 주소를 사용하세요. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Other requirements | 기타 요구 사항 | ToolsView (summary) | `src/bb-0.51-05.json` |
+| Other work | 기타 작업 | plugin workflows (title) | `src/bb-0.51-09.json` |
+| Other worktrees | 기타 워크트리 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Other… | 기타… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
+| Out of date | 오래된 버전 | SettingsView (outdated, text) | `src/bb-0.51-05.json` |
+| Outside of sandbox | 샌드박스 외부 | plugin provider-claude-code (hint, label) | `src/bb-0.51-11.json` |
+| Overall limit | 전체 한도 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
+| Overall thread limit | 전체 스레드 한도 | plugin concurrency-limit (aria-label) | `src/bb-0.51-09.json` |
+| Override | 재정의 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Override GH\_TOKEN | GH\_TOKEN 재정의 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
+| Overview | 개요 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
+| Ownership change completed | 소유권 변경 완료 |  | `src/bb-0.52-04.json` |
+| Ownership change failed | 소유권 변경 실패 |  | `src/bb-0.52-04.json` |
+| Page | 페이지 | plugin automations (text) | `src/bb-0.52-04.json` |
+| Page blocked | 페이지 차단됨 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Page unavailable | 페이지를 사용할 수 없음 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Pair | 페어링 | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
 | Pair your phone | 휴대폰 페어링 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -59,6 +79,7 @@
 | Personal actions | ‘개인’ 섹션 작업 |  | `core.json` |
 | Personal folder | 개인 폴더 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | 개인 작업 영역 |  | `src/bb-0.51-09.json` |
+| Personal — contains a thread open in split | 개인 — 분할 창에서 열린 스레드 있음 |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | bb의 모양과 느낌을 내 취향에 맞춥니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | 단계 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | 휴대폰 페어링됨 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -81,6 +102,7 @@
 | Pinned memory | 고정된 메모리 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 고정된 스레드는 보관되거나, 콜드 스토리지로 옮겨지거나, 삭제되지 않습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 고정된 스레드, 사용자 지정 섹션, 프로젝트, 머신, 중첩된 스레드입니다. | plugin thread-list (description) | `src/bb-0.51-09.json` |
+| Pinned — contains a thread open in split | 고정됨 — 분할 창에서 열린 스레드 있음 |  | `src/bb-0.52-templates.json` |
 | Plan | 계획 | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | BB에서 작업을 계획하고 추적하며, 에이전트에게 작업을 맡기고, 작업 컨텍스트를 작업 스레드와 연결해 둡니다. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
 | Plan Mode | 계획 모드 | thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -602,10 +624,54 @@
 | Right panel views | 오른쪽 패널 보기 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Right-click or press Shift+F10 for voice preferences | 음성 설정을 열려면 마우스 오른쪽 단추를 클릭하거나 Shift+F10을 누르세요 | plugin-frontend (aria-description) | `src/bb-0.51-05.json` |
 | Rotate | 교체 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Route Claude threads | Claude 스레드를 풀로 라우팅 |  | `src/bb-0.52-templates.json` |
+| Route Codex threads | Codex 스레드를 풀로 라우팅 |  | `src/bb-0.52-templates.json` |
 | Routed through the Account Pooler hub | Account Pooler 허브를 통해 라우팅됨 | plugin account-pool (reason) | `src/bb-0.51-11.json` |
 | Routes | 경로 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Routes Claude and Codex API traffic across provider account pools. | Claude와 Codex API 트래픽을 공급자 계정 풀에 분산합니다. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
 | Routes to add | 추가할 경로 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Row action 1: Archive | 행 작업 1: 보관 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Copy link | 행 작업 1: 링크 복사 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Delete | 행 작업 1: 삭제 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Empty | 행 작업 1: 비어 있음 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Mark read / unread | 행 작업 1: 읽음/읽지 않음으로 표시 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Move to section | 행 작업 1: 섹션으로 이동 |  | `src/bb-0.52-templates.json` |
+| Row action 1: New thread in environment | 행 작업 1: 환경에 새 스레드 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | 행 작업 1: 알림 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notify parent | 행 작업 1: 상위 스레드에 알림 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Open in split | 행 작업 1: 분할 창에서 열기 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Pin | 행 작업 1: 고정 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Regenerate title | 행 작업 1: 제목 다시 생성 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Rename | 행 작업 1: 이름 변경 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Reply to threads | 행 작업 1: 스레드에 답장 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Archive | 행 작업 2: 보관 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Copy link | 행 작업 2: 링크 복사 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Delete | 행 작업 2: 삭제 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Empty | 행 작업 2: 비어 있음 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Mark read / unread | 행 작업 2: 읽음/읽지 않음으로 표시 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Move to section | 행 작업 2: 섹션으로 이동 |  | `src/bb-0.52-templates.json` |
+| Row action 2: New thread in environment | 행 작업 2: 환경에 새 스레드 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | 행 작업 2: 알림 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notify parent | 행 작업 2: 상위 스레드에 알림 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Open in split | 행 작업 2: 분할 창에서 열기 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Pin | 행 작업 2: 고정 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Regenerate title | 행 작업 2: 제목 다시 생성 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Rename | 행 작업 2: 이름 변경 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Reply to threads | 행 작업 2: 스레드에 답장 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Archive | 행 작업 3: 보관 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Copy link | 행 작업 3: 링크 복사 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Delete | 행 작업 3: 삭제 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Empty | 행 작업 3: 비어 있음 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Mark read / unread | 행 작업 3: 읽음/읽지 않음으로 표시 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Move to section | 행 작업 3: 섹션으로 이동 |  | `src/bb-0.52-templates.json` |
+| Row action 3: New thread in environment | 행 작업 3: 환경에 새 스레드 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | 행 작업 3: 알림 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notify parent | 행 작업 3: 상위 스레드에 알림 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Open in split | 행 작업 3: 분할 창에서 열기 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Pin | 행 작업 3: 고정 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Regenerate title | 행 작업 3: 제목 다시 생성 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Rename | 행 작업 3: 이름 변경 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Reply to threads | 행 작업 3: 스레드에 답장 |  | `src/bb-0.52-templates.json` |
 | Row actions | 행 작업 | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | 행 | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 허용되는 값은 \`bb mcp-gateway add --help\`를 실행해 확인하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
@@ -635,6 +701,7 @@
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 추가할 머신에서 이 명령을 실행하세요. bb를 설치하고 머신이 이 서버에 계속 연결되도록 합니다. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 실행 중 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | 에이전트 실행 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Running automation | 실행 중인 자동화 |  | `src/bb-0.52-templates.json` |
 | Running background agent | 백그라운드 에이전트 실행 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Running background agent: | 백그라운드 에이전트 실행 중: | thread-detail (runningPrefix, text) | `src/bb-0.51-05.json` |
 | Running background command | 백그라운드 명령 실행 중 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -940,72 +1007,5 @@
 | Show all | 모두 표시 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Show all machines | 모든 머신 표시 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
 | Show all notifications | 모든 알림 표시 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show an environment's git status | 환경의 Git 상태 표시 | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | 텍스트로 표시 | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
-| Show changed files and the merge base above the composer. | 입력창 위에 변경된 파일과 병합 베이스를 표시합니다. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | 전체 액세스에서도 Claude Code 자체 승인 프롬프트(permissions.ask 규칙, ask로 응답하는 PreToolUse 후크, Claude Code 기본 안전 검사)를 표시합니다. 끄면 모든 요청을 승인하므로 무인 스레드가 기다리지 않습니다. 다음 턴부터 적용됩니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Show Commit button | 커밋 버튼 표시 | plugin git (label) | `src/bb-0.51-11.json` |
-| Show Commit in the thread header and actions menu. | 스레드 헤더와 작업 메뉴에 커밋을 표시합니다. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show details | 세부 정보 표시 | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
-| Show diagnostic events | 진단 이벤트 표시 | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
-| Show diff | diff 표시 | plugin git (text) | `src/bb-0.52-02.json` |
-| Show diff panel | diff 패널 표시 |  | `core.json` |
-| Show each thread's agent provider icon before its title. | 각 스레드 제목 앞에 에이전트 공급자 아이콘을 표시합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show fewer | 적게 표시 | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Show fewer machines | 머신 적게 표시 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show footer | 바닥글 표시 | index (text) | `src/bb-0.51-06.json` |
-| Show full description | 전체 설명 표시 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Show full diff | 전체 diff 표시 |  | `core.json` |
-| Show full message | 전체 메시지 표시 | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Show Git changes above the composer | 입력창 위에 Git 변경 사항 표시 | plugin git (label) | `src/bb-0.51-11.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | 답장에 펜스 블록으로 작성하거나 작업 영역 또는 스레드 저장소 파일에서 읽은 HTML 시각화와 파일의 Markdown 문서를 어시스턴트 메시지 안에 인라인으로 표시합니다. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-10.json` |
-| Show images in remote inline visualizations | 원격 인라인 시각화에 이미지 표시 | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | 파일에서 표시 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Show keyboard hints when holding CMD / Control | CMD / Control을 누르고 있으면 키보드 힌트 표시 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Show less | 간단히 보기 | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-06.json` |
-| Show machines | 머신 표시 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show Mermaid source | Mermaid 소스 표시 | thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Show messages from before a context clear | 컨텍스트 지우기 이전 메시지 표시 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Show more | 더 보기 | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.51-06.json` |
-| Show more archived threads | 보관된 스레드 더 보기 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-06.json` |
-| Show more threads | 스레드 더 보기 | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-06.json` |
-| Show or hide keyboard | 키보드 표시/숨기기 | ThreadTerminalView (label) | `src/bb-0.51-06.json` |
-| Show or hide the app sidebar. | 앱 사이드바를 표시하거나 숨깁니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show or hide the secondary panel. | 보조 패널을 표시하거나 숨깁니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show or replace the Keep Awake host selection | 절전 방지 호스트 선택 표시 또는 바꾸기 | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show pairing code | 페어링 코드 표시 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | 각 스레드 행에 풀 리퀘스트 상태 같은 플러그인 메타데이터를 표시합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show project groups that have no visible threads when organized by project. | 프로젝트별로 구성할 때 보이는 스레드가 없는 프로젝트 그룹도 표시합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show projects that keep warm worktrees | 준비된 워크트리를 유지하는 프로젝트 표시 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Show provider CLI updates in the sidebar | 사이드바에 공급자 CLI 업데이트 표시 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show provider environment resolution and unhandled provider events for troubleshooting. | 문제 해결을 위해 공급자 환경 확인 과정과 처리되지 않은 공급자 이벤트를 표시합니다. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show pull request above the composer | 입력창 위에 풀 리퀘스트 표시 | plugin github-pr-status (label) | `src/bb-0.51-11.json` |
-| Show right panel | 오른쪽 패널 표시 | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.51-06.json` |
-| Show setup guide | 설정 가이드 표시 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | 파일을 읽거나, 나열하거나, 검색하는 명령을 짧은 요약으로 표시합니다. 끄면 명령 텍스트를 표시하고 각 명령을 펼쳐 출력을 볼 수 있습니다. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show shortcut badges after holding Command or Control. | Command 또는 Control을 누르고 있으면 바로 가기 배지를 표시합니다. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show source | 소스 표시 | plugin inline-vis (text) | `src/bb-0.51-10.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | 브라우저에서 bb가 열려 있는 동안 시스템 알림을 표시합니다. 브라우저마다 알림 권한이 필요합니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Show system notifications while the bb desktop app is running. | bb 데스크톱 앱이 실행되는 동안 시스템 알림을 표시합니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Show terminal | 터미널 표시 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
-| Show the next question without submitting. | 제출하지 않고 다음 질문을 표시합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show the previous question on a card with several questions. | 질문이 여러 개인 카드에서 이전 질문을 표시합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | 입력창 위에 풀 리퀘스트 상태, 준비 완료로 표시, 병합을 표시합니다. | plugin github-pr-status (description) | `src/bb-0.51-11.json` |
-| Show thread info panel | 스레드 정보 패널 표시 |  | `core.json` |
-| Show value | 값 표시 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| Show whether Keep Awake is enabled and which hosts it uses | 절전 방지 사용 여부와 사용하는 호스트 표시 | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show whether Tailscale Serve reaches this bb, and its address | Tailscale Serve가 이 bb에 연결되는지와 그 주소 표시 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Show who can use a connection, or switch it on or off for one project or thread | 연결을 사용할 수 있는 대상을 표시하거나, 한 프로젝트나 스레드에서 켜거나 끄기 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Showing variables for | 다음의 변수 표시: | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | 플러그인을 선택할 때까지 메시지에 디렉티브 텍스트와 함께 플러그인 선택기를 표시합니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Shows information above the thread composer. | 스레드 입력창 위에 정보를 표시합니다. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Shows the directive's source text. | 디렉티브의 소스 텍스트를 표시합니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Side chat | 사이드 채팅 | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-10.json` |
-| Sidebar | 사이드바 | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-06.json` |
-| Sidebar footer | 사이드바 바닥글 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Sidebar footer actions moved into the More menu. | 사이드바 바닥글 작업이 더 보기 메뉴로 이동했습니다. | index (text) | `src/bb-0.51-06.json` |
-| Sidebar header plugin crashed | 사이드바 헤더 플러그인이 충돌했습니다 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar navigation | 사이드바 탐색 | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
-| Sidebar navigation plugin crashed | 사이드바 탐색 플러그인이 충돌했습니다 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

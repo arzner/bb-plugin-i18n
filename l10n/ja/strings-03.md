@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host is paused. | ホストは一時停止中です。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host limits | ホストごとの上限 | plugin concurrency-limit (title) | `src/bb-0.51-08.json` |
+| Host offline | ホストがオフライン | index (title) | `src/bb-0.51-03.json` |
+| Host paused | ホストが一時停止中 | index (title) | `src/bb-0.51-03.json` |
+| Host removed | ホストが削除されました | index (title) | `src/bb-0.51-03.json` |
+| Host unavailable | ホストを利用できません | plugin docs (text) | `src/bb-0.51-08.json` |
+| Host was removed. | ホストは削除されました。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Hosts | ホスト | plugin keep-awake (title) | `src/bb-0.51-08.json` |
+| How devices reach this server | デバイスがこのサーバーに到達する方法 | AddMachineDialog (title) | `src/bb-0.51-03.json` |
+| How long a question card stays open waiting for your answer. | 質問カードが回答を待って開いたままになる時間。 | plugin ask-user-question (description) | `src/bb-0.51-10.json` |
+| How long the token lasts, from 1s to 24h. Defaults to 1h | トークンの有効期間（1s〜24h）。デフォルトは 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| How machines connect | マシンの接続方法 | SettingsView (title) | `src/bb-0.51-03.json` |
+| How marketplaces work | マーケットプレイスの仕組み | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 新しい会話がほかのアカウントを優先し始めるまでに、アカウントが各使用量の上限をどこまで使えるかを指定します。これを超えても、プロバイダーに拒否されるまでは、そのアカウントは担当中の会話を処理し続けます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| How the agent calls tools | エージェントのツール呼び出し方法 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | 一覧でスレッドをまとめる方法：プロジェクト別、カスタムセクション付きの時系列、マシン別。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | How variables apply | 変数の適用方法 | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
 | HTML view mode | HTML の表示モード | FilePreview (text) | `src/bb-0.51-03.json` |
@@ -535,13 +550,16 @@
 | More footer actions | フッターのその他の操作 | index (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | More from this author | この作成者のほかのプラグイン | ToolsView (label) | `src/bb-0.51-03.json` |
 | More keys to copy with --apply | --apply でコピーする追加のキー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines | その他のマシン |  | `src/bb-0.52-templates.json` |
 | More machines options | その他のマシンのオプション |  | `src/bb-0.52-templates.json` |
 | More menu | その他のメニュー | SidebarFooterCustomize (label) | `src/bb-0.51-03.json` |
 | More menu items | その他のメニュー項目 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | More models | 他のモデル | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | More plugin actions | プラグインのその他の操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | More plugins | その他のプラグイン | index (label) | `src/bb-0.51-03.json` |
+| More projects | その他のプロジェクト |  | `src/bb-0.52-templates.json` |
 | More projects options | その他のプロジェクトのオプション |  | `src/bb-0.52-templates.json` |
+| More sections | その他のセクション |  | `src/bb-0.52-templates.json` |
 | More sections options | その他のセクションのオプション |  | `src/bb-0.52-templates.json` |
 | More terminal keys | その他のターミナルキー | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | More update options | その他の更新オプション | SettingsView (triggerLabel) | `src/bb-0.51-03.json` |
@@ -719,6 +737,7 @@
 | No machine | マシンなし | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | No machine has a token yet. | まだトークンを持っているマシンはありません。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | No machine is online. Start one to choose a project folder. | オンラインのマシンがありません。プロジェクトのフォルダーを選ぶには、マシンを起動してください。 | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
+| No machine — contains a thread open in split | マシンなし — 分割で開いているスレッドがあります |  | `src/bb-0.52-templates.json` |
 | No machines | マシンがありません | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
 | No machines are enrolled. | 登録されているマシンはありません。 |  | `core.json` |
 | No machines are paired yet. | まだペアリングされているマシンはありません。 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
@@ -878,6 +897,7 @@
 | One page | 1ページ |  | `src/bb-0.51-11.json` |
 | One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB. | 1つのプリセットがデフォルトになり、複数あると入力欄に選択肢が追加されます。プリセットがない場合、新しいサンドボックスは CPU 1個と 2 GiB を確保します。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | One project only | 1つのプロジェクトのみ | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| One project only · off until turned on | 1つのプロジェクトのみ · オンにするまでオフ |  | `src/bb-0.52-templates.json` |
 | One time | 1回のみ | plugin automations (text) | `src/bb-0.52-03.json` |
 | One value cannot be represented safely in a dotenv assignment. | 値の1つを dotenv の代入として安全に表現できません。 | plugin secrets (text) | `src/bb-0.51-08.json` |
 | Online | オンライン | plugin-frontend, plugin storage-retention (text) | `src/bb-0.51-04.json` |
@@ -994,26 +1014,5 @@
 | Open visible sidebar thread 9. | サイドバーに表示されている9番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
 | Open web links inside bb. | bb 内で Web リンクを開きます。 | SettingsView (description) | `src/bb-0.51-04.json` |
 | Open with | アプリで開く | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open with built-in preview | 組み込みプレビューで開く | thread-detail (label) | `src/bb-0.51-04.json` |
-| Open Workspace | ワークスペースを開く |  | `src/bb-0.51-04.json` |
-| Open worktree settings, such as warm worktrees | 準備済みワークツリーなど、ワークツリーの設定を開く | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
-| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI (ChatGPT subscription) | OpenAI（ChatGPT サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI is rate-limiting usage checks for this account. | OpenAI がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
-| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
-| opened by | 作成者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
-| Opening… | 開いています… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Opens a search view | 検索ビューを開きます | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
-| Opens ChatGPT with a device code | デバイスコードで ChatGPT を開きます | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Opens claude.ai, paste the code back | claude.ai を開き、表示されたコードを貼り付けます | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Opens files the plugin shows in a plugin-provided viewer. | プラグインが表示するファイルを、プラグインが提供するビューアーで開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens in a new tab | 新しいタブで開きます | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens plugin content beside the composer, sharing the mention menu's placement. | プラグインのコンテンツを入力欄の横、メンションメニューと同じ位置に開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens supported files in a plugin-provided viewer. | 対応しているファイルを、プラグインが提供するビューアーで開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens these files in a plugin-provided viewer: | 次のファイルを、プラグインが提供するビューアーで開きます： | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens this plugin's configuration. | このプラグインの設定を開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
-| Operation | 操作 | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Operation interrupted | 操作が中断されました |  | `src/bb-0.52-04.json` |
-| Operation update | 操作の更新 |  | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

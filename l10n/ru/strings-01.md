@@ -279,7 +279,9 @@
 | Agents \& Providers | Агенты и провайдеры | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Agents can expose their dev servers too — same owner sign-in required to view. | Агенты тоже могут открывать доступ к своим dev-серверам — для просмотра нужен тот же вход владельца. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | Агенты из официального реестра ACP. Добавленный агент становится провайдером в поле ввода треда; он запускается через npx или uvx на машине, где работает тред. | plugin provider-acp (description) | `src/bb-0.50-plugins.json` |
+| Agents in its project, and nowhere else. | Агенты в его проекте и больше нигде. |  | `src/bb-0.52-templates.json` |
 | Agents in these projects: | Агенты в этих проектах: | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Agents in this project, and nowhere else. | Агенты в этом проекте и больше нигде. |  | `src/bb-0.52-templates.json` |
 | Agents lose its tools at once. Its stored headers are deleted. | Агенты сразу потеряют его инструменты. Сохранённые заголовки будут удалены. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Agents run on your machine. bb needs one installed and signed in. | Агенты работают на твоей машине. bb нужен хотя бы один установленный агент с выполненным входом. | OnboardingFirstRun (description) | `src/bb-0.50.json` |
 | Agents: | Агенты: |  | `src/wave5.json` |
@@ -907,6 +909,7 @@
 | Claude Artifacts | *same as English* | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
 | Claude Artifacts setting changed | Изменилась настройка Claude Artifacts | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
 | Claude authorization code | Код авторизации Claude | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
+| Claude authorization URL | URL авторизации Claude |  | `src/bb-0.52-templates.json` |
 | Claude Code | *same as English* | plugin account-pool, plugin provider-claude-code (label, title) | `src/wave2-01.json` |
 | Claude Code 1M context setting changed | Изменилась настройка контекста 1M в Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
 | Claude Code and Codex updates available | Доступны обновления Claude Code и Codex |  | `src/wave5.json` |
@@ -1010,8 +1013,5 @@
 | Close Advisor | Закрыть Advisor |  | `src/wave5.json` |
 | Close filename search | Закрыть поиск по имени файла | plugin git (aria-label) | `src/bb-0.50-plugins.json` |
 | Close find bar | Закрыть строку поиска | BrowserTabDeck (label) | `src/batch2.json` |
-| Close focused chat pane | Закрыть текущую область чата | app-command-metadata (text) | `src/wave2-01.json` |
-| Close Hand off | Закрыть передачу |  | `src/wave6.json` |
-| Close image preview | Закрыть превью изображения | plugin-sdk-thread-members (text) | `src/batch1.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -426,5 +426,329 @@
   {
     "en": "New Canceled task",
     "ja": "新しいタスク（キャンセル済み）"
+  },
+  {
+    "en": "Working directory: ~",
+    "ja": "作業ディレクトリ：~"
+  },
+  {
+    "en": "Use template: CI failure triage",
+    "ja": "テンプレートを使う：CI 失敗のトリアージ"
+  },
+  {
+    "en": "Use template: Dependency drift",
+    "ja": "テンプレートを使う：依存関係のずれ"
+  },
+  {
+    "en": "Use template: Release readiness",
+    "ja": "テンプレートを使う：リリース準備状況"
+  },
+  {
+    "en": "Use template: Stale worktrees",
+    "ja": "テンプレートを使う：古いワークツリー"
+  },
+  {
+    "en": "Running automation",
+    "ja": "実行中のオートメーション"
+  },
+  {
+    "en": "Failed automation",
+    "ja": "失敗したオートメーション"
+  },
+  {
+    "en": "Skipped automation",
+    "ja": "スキップされたオートメーション"
+  },
+  {
+    "en": "Completed automation",
+    "ja": "完了したオートメーション"
+  },
+  {
+    "en": "More sections",
+    "ja": "その他のセクション"
+  },
+  {
+    "en": "Hidden sections",
+    "ja": "非表示のセクション"
+  },
+  {
+    "en": "More projects",
+    "ja": "その他のプロジェクト"
+  },
+  {
+    "en": "Hidden projects",
+    "ja": "非表示のプロジェクト"
+  },
+  {
+    "en": "More machines",
+    "ja": "その他のマシン"
+  },
+  {
+    "en": "Hidden machines",
+    "ja": "非表示のマシン"
+  },
+  {
+    "en": "One project only · off until turned on",
+    "ja": "1つのプロジェクトのみ · オンにするまでオフ"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use this account.",
+    "ja": "サインインの有効期限が切れました。このアカウントを使うにはもう一度サインインしてください。"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use its models.",
+    "ja": "サインインの有効期限が切れました。このプロバイダーのモデルを使うにはもう一度サインインしてください。"
+  },
+  {
+    "en": "Claude authorization URL",
+    "ja": "Claude の認可 URL"
+  },
+  {
+    "en": "Copy Claude authorization URL",
+    "ja": "Claude の認可 URL をコピー"
+  },
+  {
+    "en": "Route Claude threads",
+    "ja": "Claude のスレッドをプール経由にする"
+  },
+  {
+    "en": "Codex authorization URL",
+    "ja": "Codex の認可 URL"
+  },
+  {
+    "en": "Copy Codex authorization URL",
+    "ja": "Codex の認可 URL をコピー"
+  },
+  {
+    "en": "Route Codex threads",
+    "ja": "Codex のスレッドをプール経由にする"
+  },
+  {
+    "en": "Default Dockerfile",
+    "ja": "デフォルトイメージの Dockerfile"
+  },
+  {
+    "en": "Working directory: /",
+    "ja": "作業ディレクトリ：/"
+  },
+  {
+    "en": "Agents in this project, and nowhere else.",
+    "ja": "このプロジェクトのエージェントのみ。"
+  },
+  {
+    "en": "Agents in its project, and nowhere else.",
+    "ja": "所属プロジェクトのエージェントのみ。"
+  },
+  {
+    "en": "Row action 1: Empty",
+    "ja": "行の操作 1：空"
+  },
+  {
+    "en": "Row action 1: Open in split",
+    "ja": "行の操作 1：分割で開く"
+  },
+  {
+    "en": "Row action 1: Copy link",
+    "ja": "行の操作 1：リンクをコピー"
+  },
+  {
+    "en": "Row action 1: New thread in environment",
+    "ja": "行の操作 1：環境内に新しいスレッド"
+  },
+  {
+    "en": "Row action 1: Pin",
+    "ja": "行の操作 1：ピン留め"
+  },
+  {
+    "en": "Row action 1: Mark read / unread",
+    "ja": "行の操作 1：既読／未読にする"
+  },
+  {
+    "en": "Row action 1: Notify parent",
+    "ja": "行の操作 1：親スレッドに通知"
+  },
+  {
+    "en": "Row action 1: Rename",
+    "ja": "行の操作 1：名前を変更"
+  },
+  {
+    "en": "Row action 1: Regenerate title",
+    "ja": "行の操作 1：タイトルを再生成"
+  },
+  {
+    "en": "Row action 1: Move to section",
+    "ja": "行の操作 1：セクションへ移動"
+  },
+  {
+    "en": "Row action 1: Archive",
+    "ja": "行の操作 1：アーカイブ"
+  },
+  {
+    "en": "Row action 1: Delete",
+    "ja": "行の操作 1：削除"
+  },
+  {
+    "en": "Row action 1: Reply to threads",
+    "ja": "行の操作 1：スレッドに返信"
+  },
+  {
+    "en": "Row action 1: Notifications",
+    "ja": "行の操作 1：通知"
+  },
+  {
+    "en": "Row action 2: Empty",
+    "ja": "行の操作 2：空"
+  },
+  {
+    "en": "Row action 2: Open in split",
+    "ja": "行の操作 2：分割で開く"
+  },
+  {
+    "en": "Row action 2: Copy link",
+    "ja": "行の操作 2：リンクをコピー"
+  },
+  {
+    "en": "Row action 2: New thread in environment",
+    "ja": "行の操作 2：環境内に新しいスレッド"
+  },
+  {
+    "en": "Row action 2: Pin",
+    "ja": "行の操作 2：ピン留め"
+  },
+  {
+    "en": "Row action 2: Mark read / unread",
+    "ja": "行の操作 2：既読／未読にする"
+  },
+  {
+    "en": "Row action 2: Notify parent",
+    "ja": "行の操作 2：親スレッドに通知"
+  },
+  {
+    "en": "Row action 2: Rename",
+    "ja": "行の操作 2：名前を変更"
+  },
+  {
+    "en": "Row action 2: Regenerate title",
+    "ja": "行の操作 2：タイトルを再生成"
+  },
+  {
+    "en": "Row action 2: Move to section",
+    "ja": "行の操作 2：セクションへ移動"
+  },
+  {
+    "en": "Row action 2: Archive",
+    "ja": "行の操作 2：アーカイブ"
+  },
+  {
+    "en": "Row action 2: Delete",
+    "ja": "行の操作 2：削除"
+  },
+  {
+    "en": "Row action 2: Reply to threads",
+    "ja": "行の操作 2：スレッドに返信"
+  },
+  {
+    "en": "Row action 2: Notifications",
+    "ja": "行の操作 2：通知"
+  },
+  {
+    "en": "Row action 3: Empty",
+    "ja": "行の操作 3：空"
+  },
+  {
+    "en": "Row action 3: Open in split",
+    "ja": "行の操作 3：分割で開く"
+  },
+  {
+    "en": "Row action 3: Copy link",
+    "ja": "行の操作 3：リンクをコピー"
+  },
+  {
+    "en": "Row action 3: New thread in environment",
+    "ja": "行の操作 3：環境内に新しいスレッド"
+  },
+  {
+    "en": "Row action 3: Pin",
+    "ja": "行の操作 3：ピン留め"
+  },
+  {
+    "en": "Row action 3: Mark read / unread",
+    "ja": "行の操作 3：既読／未読にする"
+  },
+  {
+    "en": "Row action 3: Notify parent",
+    "ja": "行の操作 3：親スレッドに通知"
+  },
+  {
+    "en": "Row action 3: Rename",
+    "ja": "行の操作 3：名前を変更"
+  },
+  {
+    "en": "Row action 3: Regenerate title",
+    "ja": "行の操作 3：タイトルを再生成"
+  },
+  {
+    "en": "Row action 3: Move to section",
+    "ja": "行の操作 3：セクションへ移動"
+  },
+  {
+    "en": "Row action 3: Archive",
+    "ja": "行の操作 3：アーカイブ"
+  },
+  {
+    "en": "Row action 3: Delete",
+    "ja": "行の操作 3：削除"
+  },
+  {
+    "en": "Row action 3: Reply to threads",
+    "ja": "行の操作 3：スレッドに返信"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "ja": "行の操作 3：通知"
+  },
+  {
+    "en": "Pinned — contains a thread open in split",
+    "ja": "ピン留め — 分割で開いているスレッドがあります"
+  },
+  {
+    "en": "Threads — contains a thread open in split",
+    "ja": "スレッド — 分割で開いているスレッドがあります"
+  },
+  {
+    "en": "Personal — contains a thread open in split",
+    "ja": "個人 — 分割で開いているスレッドがあります"
+  },
+  {
+    "en": "Unknown machine — contains a thread open in split",
+    "ja": "不明なマシン — 分割で開いているスレッドがあります"
+  },
+  {
+    "en": "No machine — contains a thread open in split",
+    "ja": "マシンなし — 分割で開いているスレッドがあります"
+  },
+  {
+    "en": "Status: Active",
+    "ja": "ステータス：アクティブ"
+  },
+  {
+    "en": "Filters: Status: Active",
+    "ja": "フィルター：ステータス：アクティブ"
+  },
+  {
+    "en": "Status: Paused",
+    "ja": "ステータス：一時停止中"
+  },
+  {
+    "en": "Filters: Status: Paused",
+    "ja": "フィルター：ステータス：一時停止中"
+  },
+  {
+    "en": "Status: Active, Paused",
+    "ja": "ステータス：アクティブ、一時停止中"
+  },
+  {
+    "en": "Filters: Status: Active, Paused",
+    "ja": "フィルター：ステータス：アクティブ、一時停止中"
   }
 ]

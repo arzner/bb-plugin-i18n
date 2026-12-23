@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import from .env | .env에서 가져오기 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Import up to 50 at a time. | 한 번에 최대 50개까지 가져올 수 있습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | 중요도 | plugin memory (text) | `src/bb-0.51-09.json` |
+| Imported | 가져옴 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Importing from this browser isn't possible on this platform. | 이 플랫폼에서는 이 브라우저에서 가져올 수 없습니다. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
+| Importing… | 가져오는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import… | 가져오기… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| In 1 hour | 1시간 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 10 minutes | 10분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 2 hours | 2시간 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 30 minutes | 30분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 5 minutes | 5분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In another project | 다른 프로젝트에 있음 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| In context | 컨텍스트에 포함됨 | thread-detail (text) | `src/bb-0.51-03.json` |
+| In Progress | 진행 중 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | 진행 중 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
 | in repository | 리포지토리 내<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | 검토 중 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
@@ -502,13 +517,16 @@
 | More footer actions | 추가 바닥글 작업 | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | 이 작성자의 다른 항목 | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | --apply로 복사할 추가 키 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines | 추가 머신 |  | `src/bb-0.52-templates.json` |
 | More machines options | 추가 머신 옵션 |  | `src/bb-0.52-templates.json` |
 | More menu | 추가 메뉴 | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | 추가 메뉴 항목 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | 모델 더 보기 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | 추가 플러그인 작업 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | 플러그인 더 보기 | index (label) | `src/bb-0.51-04.json` |
+| More projects | 추가 프로젝트 |  | `src/bb-0.52-templates.json` |
 | More projects options | 추가 프로젝트 옵션 |  | `src/bb-0.52-templates.json` |
+| More sections | 추가 섹션 |  | `src/bb-0.52-templates.json` |
 | More sections options | 추가 섹션 옵션 |  | `src/bb-0.52-templates.json` |
 | More terminal keys | 추가 터미널 키 | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | 추가 업데이트 옵션 | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
@@ -687,6 +705,7 @@
 | No machine | 머신 없음 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine has a token yet. | 아직 토큰이 있는 머신이 없습니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | 온라인 상태인 머신이 없습니다. 프로젝트 폴더를 선택하려면 머신을 시작하세요. | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
+| No machine — contains a thread open in split | 머신 없음 — 분할 창에서 열린 스레드 있음 |  | `src/bb-0.52-templates.json` |
 | No machines | 머신 없음 | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
 | No machines are enrolled. | 등록된 머신이 없습니다. |  | `core.json` |
 | No machines are paired yet. | 아직 페어링된 머신이 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
@@ -846,6 +865,7 @@
 | One page | 한 페이지 |  | `src/bb-0.51-12.json` |
 | One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB. | 프리셋 하나가 기본값이 되며, 여러 개가 있으면 입력창에 선택기가 추가됩니다. 프리셋이 없으면 새 샌드박스는 CPU 1개와 2 GiB를 예약합니다. | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | One project only | 한 프로젝트만 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| One project only · off until turned on | 한 프로젝트만 · 켤 때까지 끔 |  | `src/bb-0.52-templates.json` |
 | One time | 한 번 | plugin automations (text) | `src/bb-0.52-04.json` |
 | One value cannot be represented safely in a dotenv assignment. | 값 하나를 dotenv 할당으로 안전하게 표현할 수 없습니다. | plugin secrets (text) | `src/bb-0.51-09.json` |
 | Online | 온라인 | plugin-frontend, plugin storage-retention (text) | `src/bb-0.51-04.json` |
@@ -996,25 +1016,5 @@
 | Orphaned files deleted | 분리된 파일 삭제됨 | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
 | Orphaned storage | 분리된 저장 공간 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Other | 기타 | plugin provider-acp (title) | `src/bb-0.51-11.json` |
-| Other 7 day | 기타 7일 | plugin account-pool (other) | `src/bb-0.52-04.json` |
-| Other devices sign in once with a pairing code. | 다른 기기는 페어링 코드로 한 번만 로그인합니다. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Other instances | 기타 인스턴스 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other machines and your phone connect to bb over these routes. | 다른 머신과 휴대폰은 이 경로로 bb에 연결합니다. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
-| Other machines cannot reach localhost. Use a domain or shared-network address. | 다른 머신은 localhost에 접속할 수 없습니다. 도메인이나 공유 네트워크 주소를 사용하세요. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Other requirements | 기타 요구 사항 | ToolsView (summary) | `src/bb-0.51-05.json` |
-| Other work | 기타 작업 | plugin workflows (title) | `src/bb-0.51-09.json` |
-| Other worktrees | 기타 워크트리 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Other… | 기타… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
-| Out of date | 오래된 버전 | SettingsView (outdated, text) | `src/bb-0.51-05.json` |
-| Outside of sandbox | 샌드박스 외부 | plugin provider-claude-code (hint, label) | `src/bb-0.51-11.json` |
-| Overall limit | 전체 한도 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Overall thread limit | 전체 스레드 한도 | plugin concurrency-limit (aria-label) | `src/bb-0.51-09.json` |
-| Override | 재정의 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Override GH\_TOKEN | GH\_TOKEN 재정의 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
-| Overview | 개요 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Ownership change completed | 소유권 변경 완료 |  | `src/bb-0.52-04.json` |
-| Ownership change failed | 소유권 변경 실패 |  | `src/bb-0.52-04.json` |
-| Page | 페이지 | plugin automations (text) | `src/bb-0.52-04.json` |
-| Page blocked | 페이지 차단됨 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

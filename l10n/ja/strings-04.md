@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open with built-in preview | 組み込みプレビューで開く | thread-detail (label) | `src/bb-0.51-04.json` |
+| Open Workspace | ワークスペースを開く |  | `src/bb-0.51-04.json` |
+| Open worktree settings, such as warm worktrees | 準備済みワークツリーなど、ワークツリーの設定を開く | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI（ChatGPT サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
+| opened by | 作成者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
+| Opening… | 開いています… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Opens a search view | 検索ビューを開きます | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
+| Opens ChatGPT with a device code | デバイスコードで ChatGPT を開きます | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Opens claude.ai, paste the code back | claude.ai を開き、表示されたコードを貼り付けます | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Opens files the plugin shows in a plugin-provided viewer. | プラグインが表示するファイルを、プラグインが提供するビューアーで開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens in a new tab | 新しいタブで開きます | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens plugin content beside the composer, sharing the mention menu's placement. | プラグインのコンテンツを入力欄の横、メンションメニューと同じ位置に開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens supported files in a plugin-provided viewer. | 対応しているファイルを、プラグインが提供するビューアーで開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens these files in a plugin-provided viewer: | 次のファイルを、プラグインが提供するビューアーで開きます： | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens this plugin's configuration. | このプラグインの設定を開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Operation | 操作 | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Operation interrupted | 操作が中断されました |  | `src/bb-0.52-04.json` |
+| Operation update | 操作の更新 |  | `src/bb-0.52-04.json` |
 | Optional | 任意 | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
 | Optional. Linking a bb project enables dispatching to agents. | 任意。bb のプロジェクトを関連付けると、エージェントに割り当てられるようになります。 | plugin tasks (hint) | `src/bb-0.51-08.json` |
 | Options | オプション | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
@@ -92,6 +113,7 @@
 | Personal actions | 「個人」セクションの操作 |  | `core.json` |
 | Personal folder | 個人フォルダー | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | 個人ワークスペース |  | `src/bb-0.51-08.json` |
+| Personal — contains a thread open in split | 個人 — 分割で開いているスレッドがあります |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | bb の見た目と使い心地をカスタマイズします。 | index, marketplace (description) | `src/bb-0.51-04.json` |
 | Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
@@ -114,6 +136,7 @@
 | Pinned memory | ピン留めしたメモリ | plugin memory (aria-label) | `src/bb-0.51-08.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | ピン留めしたスレッドが、アーカイブ、コールドストレージへの移動、削除の対象になることはありません。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。 | plugin thread-list (description) | `src/bb-0.51-08.json` |
+| Pinned — contains a thread open in split | ピン留め — 分割で開いているスレッドがあります |  | `src/bb-0.52-templates.json` |
 | Plan | プラン | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-04.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | BB で作業を計画・追跡し、タスクをエージェントに任せ、タスクのコンテキストを作業スレッドと結び付けておきます。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-08.json` |
 | Plan Mode | プランモード | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -666,10 +689,54 @@
 | Right panel views | 右パネルのビュー | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Right-click or press Shift+F10 for voice preferences | 右クリックするか Shift+F10 を押すと音声設定が開きます | plugin-frontend (aria-description) | `src/bb-0.51-05.json` |
 | Rotate | ローテーション | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Route Claude threads | Claude のスレッドをプール経由にする |  | `src/bb-0.52-templates.json` |
+| Route Codex threads | Codex のスレッドをプール経由にする |  | `src/bb-0.52-templates.json` |
 | Routed through the Account Pooler hub | Account Pooler のハブ経由で振り分け | plugin account-pool (reason) | `src/bb-0.51-10.json` |
 | Routes | ルート | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Routes Claude and Codex API traffic across provider account pools. | Claude と Codex の API トラフィックをアカウントプール間で振り分けます。 | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-09.json` |
 | Routes to add | 追加するルート | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Row action 1: Archive | 行の操作 1：アーカイブ |  | `src/bb-0.52-templates.json` |
+| Row action 1: Copy link | 行の操作 1：リンクをコピー |  | `src/bb-0.52-templates.json` |
+| Row action 1: Delete | 行の操作 1：削除 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Empty | 行の操作 1：空 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Mark read / unread | 行の操作 1：既読／未読にする |  | `src/bb-0.52-templates.json` |
+| Row action 1: Move to section | 行の操作 1：セクションへ移動 |  | `src/bb-0.52-templates.json` |
+| Row action 1: New thread in environment | 行の操作 1：環境内に新しいスレッド |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | 行の操作 1：通知 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notify parent | 行の操作 1：親スレッドに通知 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Open in split | 行の操作 1：分割で開く |  | `src/bb-0.52-templates.json` |
+| Row action 1: Pin | 行の操作 1：ピン留め |  | `src/bb-0.52-templates.json` |
+| Row action 1: Regenerate title | 行の操作 1：タイトルを再生成 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Rename | 行の操作 1：名前を変更 |  | `src/bb-0.52-templates.json` |
+| Row action 1: Reply to threads | 行の操作 1：スレッドに返信 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Archive | 行の操作 2：アーカイブ |  | `src/bb-0.52-templates.json` |
+| Row action 2: Copy link | 行の操作 2：リンクをコピー |  | `src/bb-0.52-templates.json` |
+| Row action 2: Delete | 行の操作 2：削除 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Empty | 行の操作 2：空 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Mark read / unread | 行の操作 2：既読／未読にする |  | `src/bb-0.52-templates.json` |
+| Row action 2: Move to section | 行の操作 2：セクションへ移動 |  | `src/bb-0.52-templates.json` |
+| Row action 2: New thread in environment | 行の操作 2：環境内に新しいスレッド |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | 行の操作 2：通知 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notify parent | 行の操作 2：親スレッドに通知 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Open in split | 行の操作 2：分割で開く |  | `src/bb-0.52-templates.json` |
+| Row action 2: Pin | 行の操作 2：ピン留め |  | `src/bb-0.52-templates.json` |
+| Row action 2: Regenerate title | 行の操作 2：タイトルを再生成 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Rename | 行の操作 2：名前を変更 |  | `src/bb-0.52-templates.json` |
+| Row action 2: Reply to threads | 行の操作 2：スレッドに返信 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Archive | 行の操作 3：アーカイブ |  | `src/bb-0.52-templates.json` |
+| Row action 3: Copy link | 行の操作 3：リンクをコピー |  | `src/bb-0.52-templates.json` |
+| Row action 3: Delete | 行の操作 3：削除 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Empty | 行の操作 3：空 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Mark read / unread | 行の操作 3：既読／未読にする |  | `src/bb-0.52-templates.json` |
+| Row action 3: Move to section | 行の操作 3：セクションへ移動 |  | `src/bb-0.52-templates.json` |
+| Row action 3: New thread in environment | 行の操作 3：環境内に新しいスレッド |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | 行の操作 3：通知 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notify parent | 行の操作 3：親スレッドに通知 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Open in split | 行の操作 3：分割で開く |  | `src/bb-0.52-templates.json` |
+| Row action 3: Pin | 行の操作 3：ピン留め |  | `src/bb-0.52-templates.json` |
+| Row action 3: Regenerate title | 行の操作 3：タイトルを再生成 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Rename | 行の操作 3：名前を変更 |  | `src/bb-0.52-templates.json` |
+| Row action 3: Reply to threads | 行の操作 3：スレッドに返信 |  | `src/bb-0.52-templates.json` |
 | Row actions | 行の操作 | plugin thread-list (aria-label) | `src/bb-0.51-09.json` |
 | Rows | 行 | plugin thread-list (aria-label, text) | `src/bb-0.51-09.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 使用できる値は \`bb mcp-gateway add --help\` で確認してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
@@ -699,6 +766,7 @@
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 追加するマシンでこのコマンドを実行してください。bb がインストールされ、マシンはこのサーバーに接続されたままになります。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 実行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | エージェント実行中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Running automation | 実行中のオートメーション |  | `src/bb-0.52-templates.json` |
 | Running background agent | バックグラウンドエージェントを実行中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Running background agent: | バックグラウンドエージェントを実行中： | thread-detail (runningPrefix, text) | `src/bb-0.51-05.json` |
 | Running background command | バックグラウンドコマンドを実行中 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -940,72 +1008,5 @@
 | Session grant: Network access | セッション単位の許可：ネットワークアクセス |  | `core.json` |
 | Session Mode: Build | セッションモード：ビルド |  | `core.json` |
 | Session Mode: build | セッションモード：build |  | `core.json` |
-| Session Mode: Bypass Permissions | セッションモード：権限をバイパス |  | `core.json` |
-| Session Mode: Code | セッションモード：コード |  | `core.json` |
-| Session Mode: Plan | セッションモード：プラン |  | `core.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Set due date | 期日を設定 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Set how many warm worktrees a project keeps | プロジェクトが用意しておく準備済みワークツリーの数を設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
-| Set priority | 優先度を設定 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-09.json` |
-| Set priority to… | 優先度を設定… | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Set priority, currently High | 優先度を設定（現在：高） |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | 優先度を設定（現在：低） |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | 優先度を設定（現在：中） |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | 優先度を設定（現在：優先度なし） |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | 優先度を設定（現在：緊急） |  | `src/bb-0.52-templates.json` |
-| Set priority… | 優先度を設定… | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | 1台のマシンの作業コピーだけに数を設定（\`bb host list\` が表示する ID） | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
-| Set up | セットアップ | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-05.json` |
-| Set up by bb | bb が設定 | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Set up machine access | マシンへのアクセスを設定 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-05.json` |
-| Set up outside bb, so bb won't remove it | bb の外で設定されているため、bb は削除しません | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | 「設定 → Tailscale」で bb の Tailscale Serve を設定するか、bb tailscale setup を実行してください | plugin tailscale (message) | `src/bb-0.51-10.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | この bb の Tailscale Serve を設定（ポート 443、443 が使用中なら bb 自身のポート） | plugin tailscale (summary) | `src/bb-0.51-10.json` |
-| Set up, but not answering yet | 設定済みですが、まだ応答がありません | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | マシンの準備済みワークツリーで、どのプロジェクトフォルダーにワークツリーを用意するかを設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | マシンのアイコンと、オフライン時に警告するかどうかを設定します。bb はハードウェアから種類を判別します。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| Setting up | セットアップ中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | 環境をセットアップ中… | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Tailscale Serve を設定しています… | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Setting up workspace... | ワークスペースをセットアップしています… |  | `src/bb-0.51-05.json` |
-| Setting up... | セットアップしています… | thread-detail (text) | `src/bb-0.51-05.json` |
-| Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
-| Settings (Ctrl + ,) | 設定（Ctrl + ,） |  | `src/bb-0.52-templates.json` |
-| Settings (⌘ ,) | 設定（⌘ ,） |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is error. | プラグインでエラーが発生している間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is incompatible. | プラグインに互換性がない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is missing. | プラグインが見つからない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is starting. | プラグインの起動中は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
-| Settings search results | 設定の検索結果 | SettingsSidebar (aria-label) | `src/bb-0.51-05.json` |
-| Settings… | 設定… | thread-detail (text) | `src/bb-0.51-05.json` |
-| Setup guide | セットアップガイド | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-05.json` |
-| Setup method | セットアップ方法 | root-compose (aria-label) | `src/bb-0.51-05.json` |
-| Setup runs again in the warm worktree after its folders moved | フォルダーが移動したため、準備済みワークツリーでセットアップを再実行します | plugin environment-git-worktree (report.step) | `src/bb-0.52-05.json` |
-| Setup steps | セットアップ手順 | OnboardingFirstRun (aria-label) | `src/bb-0.51-05.json` |
-| Share anonymous usage data | 匿名の利用データを共有 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Shared | 共有 | plugin skills (label, text) | `src/bb-0.51-05.json` |
-| Shared ports | 共有中のポート | plugin connect (text) | `src/bb-0.52-03.json` |
-| Shared · project | 共有 · プロジェクト | plugin skills (shared-project) | `src/bb-0.51-05.json` |
-| Shared · user | 共有 · ユーザー | plugin skills (shared-user) | `src/bb-0.51-05.json` |
-| Shelf not found. | シェルフが見つかりません。 | ToolsView (message) | `src/bb-0.51-05.json` |
-| Ship a board your agents move cards across while they work. | 作業中のエージェントがカードを動かすボードを用意しましょう。 | thread-detail (hook) | `src/bb-0.51-05.json` |
-| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | ダウンロード可能なバイナリとしてのみ提供されています。自分でインストールしてから、「カスタムエージェント」にコマンドとともに追加してください。 | plugin provider-acp (text) | `src/bb-0.51-09.json` |
-| Ships with bb | bb に同梱 | plugin skills (tooltip) | `src/bb-0.51-05.json` |
-| Short name | 短い名前 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | サーバーのツール名の先頭に付く短い名前（例：linear\_\_create\_issue）。小文字、数字、単一のアンダースコアで、32文字まで。デフォルトは名前から作成されます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Shortcut already used by | このショートカットは次で使用中： | SettingsView (text) | `src/bb-0.51-05.json` |
-| Show | 表示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-05.json` |
-| Show 1 more line | あと1行を表示 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | このマシンがオフラインの間、サイドバーに警告を表示します。クラウドマシンのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | このマシンがオフラインの間、サイドバーに警告を表示します。デスクトップのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | このマシンがオフラインの間、サイドバーに警告を表示します。ノートPCのデフォルト：オフ。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | このマシンがオフラインの間、サイドバーに警告を表示します。種類が不明なマシンのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | このマシンがオフラインの間、サイドバーに警告を表示します。サーバーのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
-| Show all | すべて表示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Show all machines | すべてのマシンを表示 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-05.json` |
-| Show all notifications | すべての通知を表示 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show an environment's git status | 環境の Git ステータスを表示 | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | テキストとして表示 | PluginChoiceSettings (title) | `src/bb-0.51-05.json` |
-| Show changed files and the merge base above the composer. | 入力欄の上に、変更されたファイルとマージベースを表示します。 | plugin git (description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

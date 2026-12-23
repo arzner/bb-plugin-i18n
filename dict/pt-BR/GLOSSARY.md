@@ -1106,3 +1106,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | the Git plugin's tally ("3 files, +10 -2") after a label | “Arquivos alterados (Sem commit): 3, +10 -2”, “Todas as alterações — arquivos: 3, +10 -2” |
 | paused (worktrees on a paused machine) | pausados: “· pausados: 1” |
 | pull request (masculine) | “Nenhum pull request aberto em …” |
+
+## Automations, thread list, MCP gateway, Modal, bb harness, Account Pooler (#273, tier 2, part 3)
+
+| English | pt-BR |
+|---|---|
+| image (a Modal sandbox's container image) | imagem: “Imagem 2”, “Dockerfile da imagem 2” |
+| a script's environment variables ("3 env vars") | “3 variáveis de ambiente”, “1 variável de ambiente” |
+| a thread open in split (the sidebar's mini-map) | “<title> — aberta em divisão” (a conversa), as “Abrir em divisão” |
+| a row action's slot ("Row action 1: Archive") | “Ação da linha 1: …”, as “Ações da linha” |
+| the Account Pooler's parent pool | “são enviadas ao pool em <host>”; a provider's own credentials “credenciais próprias” |
