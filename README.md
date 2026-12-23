@@ -2400,9 +2400,11 @@ item is done in that pull request unless it says otherwise.
    - A font: locally `fc-list :lang=<code>` must list one; in CI each job
      `livecheck (<language>)` installs a pinned `fonts-noto-cjk`
      ([.github/actions/cjk-font](.github/actions/cjk-font/action.yml): from
-     the Actions cache, with `dpkg -i`, no apt) and checks `fc-list :lang=<code>`
-     for zh-cn, zh-tw, ja and ko. Add the new language to that check; a
-     script Noto CJK does not cover needs its own pinned package there.
+     the Actions cache, with `dpkg -i`, no apt; the pin in its
+     `fonts-noto-cjk.env`, which the Docker image installs too) and checks
+     `fc-list :lang=<code>` for zh-cn, zh-tw, ja and ko. Add the new language
+     to that check and to the image's (`docker/livecheck/Dockerfile`); a
+     script Noto CJK does not cover needs its own pinned package in both.
 5. **Live check and the CI coverage gate.** Both pick up every `dict/<code>`
    on their own; there is no list to edit. Run `npm run livecheck` locally
    (it alone sees the agent-thread screens), fix every clipped label, and put
@@ -2634,8 +2636,11 @@ once.
 
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
-Chrome, Debian's `fonts-noto-cjk` (an older version than the one CI pins,
-#417), and bb-app of the snapshot's version, one image tag per version). It takes the same options except `--base`, `--bb-app`
+Chrome, the CJK font CI installs (the same pinned `fonts-noto-cjk` of Ubuntu
+26.04, version and SHA-256 read from
+[fonts-noto-cjk.env](.github/actions/cjk-font/fonts-noto-cjk.env), #417),
+and bb-app of the snapshot's version, one image tag per version). Its other
+fonts and its Chrome are still not the runner's (#69). It takes the same options except `--base`, `--bb-app`
 and `--keep`, and writes the report to `--out`, by default
 `livecheck-report-docker/`. The first run builds the image (a few minutes);
 later runs reuse it, and a new bb version only adds its own layers.
