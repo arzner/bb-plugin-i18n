@@ -629,7 +629,7 @@
  },
  {
   "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
-  "pt-BR": "Faz login deste bb na sua conta getbb.app e guarda a credencial do servidor para acesso remoto e serviços hospedados."
+  "pt-BR": "Conecta este bb à sua conta getbb.app e guarda a credencial para acesso remoto e serviços hospedados."
  },
  {
   "en": "Size",
@@ -1045,7 +1045,7 @@
  },
  {
   "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
-  "pt-BR": "Títulos de conversas, mensagens de commit e entrada de voz do bb cloud, incluídos na sua conta bb."
+  "pt-BR": "Títulos de conversas, mensagens de commit e entrada de voz do bb cloud, inclusos na conta bb."
  },
  {
   "en": "Threads in this section will move back to Threads.",
@@ -1385,7 +1385,7 @@
  },
  {
   "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
-  "pt-BR": "A caixa de mensagem do bb: a caixa de prompt com texto formatado, @menções, comandos de barra, voz e anexos."
+  "pt-BR": "A caixa de mensagem do bb: texto formatado, @menções, comandos de barra, voz e anexos."
  },
  {
   "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
@@ -1393,7 +1393,7 @@
  },
  {
   "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
-  "pt-BR": "A lista de conversas da barra lateral do bb: conversas fixadas, seções personalizadas, projetos, máquinas e conversas aninhadas."
+  "pt-BR": "A lista de conversas da barra lateral: fixadas, aninhadas, seções próprias, projetos e máquinas."
  },
  {
   "en": "changes requested",

@@ -183,6 +183,12 @@
     "note": "a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins"
   },
   {
+    "en": "{name} · Plugins",
+    "pt-BR": "{name} · Plugins",
+    "path": "/plugins/:pluginId",
+    "note": "a plugin's page whose name is no label (a third-party plugin, or a name that reads the same in this language): \"Plugins\" reads the same in this language, so the entry keeps the title as it is"
+  },
+  {
     "en": "Browse · Skills",
     "pt-BR": "Procurar · Habilidades",
     "path": "/skills",
@@ -220,6 +226,36 @@
     "pt-BR": "{name} · Habilidades",
     "path": "/skills/registry/:registrySkillId",
     "note": "a skill of the catalog: its name"
+  },
+  {
+    "en": "Browse · Skills",
+    "pt-BR": "Procurar · Habilidades",
+    "path": "/plugins/bb--skills/library",
+    "note": "bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here)"
+  },
+  {
+    "en": "Browse · Skills",
+    "pt-BR": "Procurar · Habilidades",
+    "path": "/plugins/bb--skills/library/registry",
+    "note": "bb 0.52: the skill catalog, the Skills plugin's panel"
+  },
+  {
+    "en": "My skills · Skills",
+    "pt-BR": "Minhas habilidades · Habilidades",
+    "path": "/plugins/bb--skills/library/my-skills",
+    "note": "bb 0.52: the skill library, the Skills plugin's panel"
+  },
+  {
+    "en": "{name} · Skills",
+    "pt-BR": "{name} · Habilidades",
+    "path": "/plugins/bb--skills/library/skill/:skillId",
+    "note": "bb 0.52: a skill of the library: its name"
+  },
+  {
+    "en": "{name} · Skills",
+    "pt-BR": "{name} · Habilidades",
+    "path": "/plugins/bb--skills/library/registry/:registrySkillId",
+    "note": "bb 0.52: a skill of the catalog: its name"
   },
   {
     "en": "Installed · Automations",

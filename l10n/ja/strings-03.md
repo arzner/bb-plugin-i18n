@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Goal usage limited | 目標が使用量の上限に達しました | plugin provider-codex (usageLimited) | `src/bb-0.51-08.json` |
 | Good to know | 知っておくこと | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Google AI Ultra plan | Google AI Ultra プラン | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play での公開は審査中です。当面は、アップデートをここから入手してください。 | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -143,7 +144,7 @@
 | Inspect and manage an environment's GitHub pull request | 環境の GitHub プルリクエストを確認・管理 | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | オートメーション（スケジュールされたエージェントやスクリプトの実行）を確認・管理 | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | CLI で BB を確認・管理します。 | plugin bb-guide (description) | `src/bb-0.51-10.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | マシンのストレージを確認し、古いスレッドを自動でアーカイブ、コールドストレージに移動、または削除します。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-08.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | マシンのストレージを確認し、古いスレッドを自動でアーカイブ・コールドストレージ移動・削除します。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-08.json` |
 | Inspect or control the computers bb runs on. | bb が動作しているコンピューターを確認・操作します。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | ストレージを確認し、スレッドの保持を管理（JSON 出力） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | インストール | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
@@ -1018,6 +1019,5 @@
 | Open a task card from a message to view it here. | ここに表示するには、メッセージからタスクカードを開いてください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Open a terminal in the secondary panel. | サブパネルでターミナルを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open another bb desktop window. | bb のデスクトップウィンドウをもう1つ開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open bb settings. | bb の設定を開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

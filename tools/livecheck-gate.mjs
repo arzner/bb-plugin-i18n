@@ -31,7 +31,7 @@
  *                      a clipped placeholder fails like a clipped label
  *                      (not set in CI yet, #336)
  *   --fail-on-nested   a clipped label whose words sit in child elements
- *                      fails like any clipped label (not set in CI yet, #72)
+ *                      fails like any clipped label (#72; set in CI since #442)
  *   --comment <file>   write the pull request comment (Markdown) here
  *
  * Fails (exit code 1) when the report is missing, some screen could not be

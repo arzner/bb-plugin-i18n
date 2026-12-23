@@ -90,8 +90,12 @@ describe.each(REGISTRY)("window titles of %s", (locale) => {
     expect(rules?.size ?? 0).toBe(entries.length);
   });
 
-  it("are translations, not the English title, but where a {label} is what they translate", () => {
-    for (const entry of entries.filter(({ en }) => !LABEL.test(en))) expect(entry.text, entry.en).not.toBe(entry.en);
+  it("are translations, not the English title, but where a {label} is what they translate or the words read the same", () => {
+    // An entry that keeps the title as it is says so (#444: German's "{name} · Plugins").
+    for (const entry of entries.filter(({ en }) => !LABEL.test(en))) {
+      if (entry.text === entry.en) expect(entry.note, entry.en).toMatch(/reads the same/);
+      else expect(entry.text, entry.en).not.toBe(entry.en);
+    }
   });
 
   it("translate their title on the screen they name, a label as the dictionary has it", () => {

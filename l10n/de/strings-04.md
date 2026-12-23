@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine maintenance | Wartung des Rechners | MachineSettingsView (aria-label) | `src/bb-0.50-15.json` |
 | Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
 | Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
@@ -589,7 +590,7 @@
 | Notifications allowed. Your system notification settings also apply. | Benachrichtigungen erlaubt. Deine Systemeinstellungen für Benachrichtigungen gelten ebenfalls. | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Notifications alt+T | Benachrichtigungen Alt+T |  | `src/bb-0.50-10.json` |
 | Notifications are blocked. Allow them in your browser or system notification settings, then return here. | Benachrichtigungen sind blockiert. Erlaube sie in den Benachrichtigungseinstellungen deines Browsers oder Systems und kehre dann hierher zurück. | plugin push-notifications (text) | `src/bb-0.50-32.json` |
-| Notifications for threads that need attention on mobile, web, and desktop | Benachrichtigungen über Threads, die Aufmerksamkeit brauchen, auf Mobilgerät, im Web und auf dem Desktop | marketplace, plugin push-notifications (description, manifest.description) | `src/bb-0.50-27.json` |
+| Notifications for threads that need attention on mobile, web, and desktop | Benachrichtigungen zu Threads, die Aufmerksamkeit brauchen: mobil, Web, Desktop | marketplace, plugin push-notifications (description, manifest.description) | `src/bb-0.50-27.json` |
 | Notifications unavailable | Benachrichtigungen nicht verfügbar | plugin push-notifications (detail) | `src/bb-0.50-32.json` |
 | notified the last responding agent | hat den zuletzt antwortenden Agent benachrichtigt | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Notify parent | Übergeordneten Thread benachrichtigen | ThreadInfoEntries, index (label, title) | `src/bb-0.50-05.json` |
@@ -1016,6 +1017,5 @@
 | Plugin commands | Plugin-Befehle | SettingsView (label) | `src/bb-0.50-20.json` |
 | Plugin details | Plugin-Details | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.50-26.json` |
 | Plugin Development | Plugin-Entwicklung | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Plugin dispatch hook failed | Dispatch-Hook des Plugins fehlgeschlagen | index (title) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

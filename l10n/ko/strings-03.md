@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide footer | 바닥글 숨기기 | index (text) | `src/bb-0.51-03.json` |
 | Hide from | 숨길 위치: | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 바닥글에서 숨기기 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 목록에서 숨기기 | plugin thread-list (label) | `src/bb-0.51-09.json` |
@@ -1017,6 +1018,5 @@
 | Open Mermaid diagram | Mermaid 다이어그램 열기 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Open new tab | 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open new tab in this pane | 이 창에서 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open on GitHub | GitHub에서 열기 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -48,7 +48,7 @@
 | A BB environment now uses this worktree | BB の環境がこのワークツリーを使うようになりました | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
 | A bb mcp-gateway command run in this thread asks. | このスレッドで実行された bb mcp-gateway コマンドからの依頼です。 |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | \`bb mcp-gateway list\` に表示される接続の短い名前または ID | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | bb 向けに調整された、pi-durable ベースのハーネスです。bb サーバー内で動作し、専用のマシンを持たないエージェントです。 | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
+| A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | bb 向けの pi-durable ベースのハーネス。専用マシンを持たず、bb サーバー内で動くエージェントです。 | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | すべてのリクエストで送信するヘッダー（"Name: value" 形式）。複数ある場合は繰り返します。トークンには --bearer-stdin を推奨します | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | 上限を設定すると、実行中のスレッドがアイドルになるまで、新しいターンは順番待ちになります。ホストの自動の上限は、利用可能なプロセッサー1つにつき1スレッドです。 | plugin concurrency-limit (description) | `src/bb-0.51-09.json` |
 | A message is already being submitted. | メッセージはすでに送信中です。 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -123,6 +123,7 @@
 | Add address | アドレスを追加 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | アカウントの追加先 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-03.json` |
 | Add an Anthropic API key | Anthropic API キーを追加 | plugin account-pool (title) | `src/bb-0.52-03.json` |
+| Add and enable a Claude or Codex account with \`bb pool account add\`. | \`bb pool account add\` で Claude か Codex のアカウントを追加し、有効にします。 |  | `src/bb-0.52-catalog.json` |
 | Add another | さらに追加 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Add another account | 別のアカウントを追加 | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | Add another machine | 別のマシンを追加 | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -478,10 +479,10 @@
 | bb — | *kept in English on purpose* | ToolsView (frameTitlePrefix) | `src/bb-0.51-07.json` |
 | bb's code block. | bb のコードブロック。 | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | bb's composer: rich text, @-mentions, slash commands, voice and attachments. | bb の入力欄：リッチテキスト、@メンション、スラッシュコマンド、音声、添付ファイル。 | plugin composer (description) | `src/bb-0.51-09.json` |
-| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | bb の入力欄：リッチテキスト、@メンション、スラッシュコマンド、音声、添付ファイルに対応したプロンプト入力欄。 | marketplace, plugin composer (description, manifest.description) | `src/bb-0.51-09.json` |
+| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | bb の入力欄：リッチテキスト、@メンション、スラッシュコマンド、音声、添付ファイルに対応。 | marketplace, plugin composer (description, manifest.description) | `src/bb-0.51-09.json` |
 | bb's file preview. | bb のファイルプレビュー。 | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels. | bb のサイドバーのナビゲーション：新規スレッド、プラグイン、スキル、オートメーション、プラグインのパネルのための「レール」と「トップリスト」のレイアウト。 | marketplace, plugin navigation (description, manifest.description) | `src/bb-0.51-09.json` |
-| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | bb のサイドバーのスレッド一覧：ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。 | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.51-09.json` |
+| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | bb のサイドバーのスレッド一覧：ピン留め、カスタムセクション、プロジェクト、マシン、入れ子。 | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.51-09.json` |
 | Become an early adopter | アーリーアダプターになる | SettingsView (text) | `src/bb-0.51-01.json` |
 | Before you move | 移行の前に | MachineRenameDialog (heading) | `src/bb-0.51-01.json` |
 | Behind | 遅れ | plugin git (text) | `src/bb-0.52-03.json` |
@@ -1013,6 +1014,5 @@
 | Convert to draft | 下書きに変換 | plugin github-pr-status (text, textValue) | `src/bb-0.51-07.json` |
 | Converting pull request to draft | プルリクエストを下書きに変換しています | plugin github-pr-status (loading) | `src/bb-0.51-07.json` |
 | Cool, muted arctic blues | 落ち着いた寒色系のアークティックブルー | index (description) | `src/bb-0.51-01.json` |
-| Copied | コピーしました | AddMachineDialog, ToolsView, index +8 (text, label, title) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

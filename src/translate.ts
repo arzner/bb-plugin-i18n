@@ -1185,7 +1185,9 @@ export const USAGE_STATUS_DOT = 'span[aria-hidden="true"][class~="rounded-full"]
  *   name in a `truncate` span, then bb's check mark; in bb 0.43 a span
  *   with the machine's status dot first, the name, bb's "Offline".
  */
-export const USAGE_PICKER_BUTTON_NAME_SELECTOR = '[data-provider-usage-header] button[aria-haspopup="menu"] span[class~="truncate"]';
+/** The usage panel's picker of a usage location, in the panel's header. */
+export const USAGE_PANEL_PICKER_SELECTOR = '[data-provider-usage-header] button[aria-haspopup="menu"]';
+export const USAGE_PICKER_BUTTON_NAME_SELECTOR = `${USAGE_PANEL_PICKER_SELECTOR} span[class~="truncate"]`;
 export const USAGE_SOURCE_BUTTON_NAME_SELECTOR = USAGE_LOCATION_ICONS.map(
   (icon) => `button[aria-haspopup="menu"] > ${icon} + span[class~="truncate"]`,
 ).join(",");

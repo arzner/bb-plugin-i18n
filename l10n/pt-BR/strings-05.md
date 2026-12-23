@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send later | Enviar depois | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | Enviar depois… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Enviar agora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | Enviar uma mensagem a várias conversas | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
@@ -232,7 +233,7 @@
 | Signed-in devices | Dispositivos conectados | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Entrando… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Saindo… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Faz login deste bb na sua conta getbb.app e guarda a credencial do servidor para acesso remoto e serviços hospedados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Conecta este bb à sua conta getbb.app e guarda a credencial para acesso remoto e serviços hospedados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
 | Size | Tamanho | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Size preset | Predefinição de tamanho | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
 | Skill | Habilidade | index, plugin skills (text) | `src/bb-0.51-06.json` |
@@ -790,7 +791,7 @@
 | Thread timeline renderer context is missing | Falta o contexto do renderizador do histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | Falta o contexto de estado do turno no histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | Títulos das conversas | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Títulos de conversas, mensagens de commit e entrada de voz do bb cloud, incluídos na sua conta bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
+| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Títulos de conversas, mensagens de commit e entrada de voz do bb cloud, inclusos na conta bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
 | Thread transferred to new parent | Conversa transferida para uma nova conversa mãe |  | `src/bb-0.52-notices.json` |
 | Thread working | Conversa trabalhando | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
 | Thread working with unsubmitted draft | Conversa trabalhando com rascunho não enviado | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
@@ -842,7 +843,7 @@
 | Tools | Ferramentas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nível superior | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Lista no topo | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | As principais conversas que precisam de você na página inicial: erros, respostas pendentes, turnos concluídos não lidos. |  | `src/bb-0.51-12.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | No Início, conversas que precisam de você: erros, respostas pendentes, turnos acabados não lidos. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | Ordem de nível superior quando organizado por máquina. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | Ordem de nível superior quando organizado por projeto. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | Ordem de nível superior quando organizado cronologicamente. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -1007,6 +1008,5 @@
 | Updating todos | Atualizando tarefas pendentes | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Updating… | Atualizando… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
 | Upgrade command copied | Comando de atualização copiado | SettingsView (successMessage) | `src/bb-0.51-07.json` |
-| Uploading | Enviando | plugin composer (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

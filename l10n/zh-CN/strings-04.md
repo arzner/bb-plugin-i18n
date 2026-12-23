@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Manual | 手动 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-05.json` |
 | Manual compact buffer | 手动压缩缓冲区 |  | `src/claude-code-context.json` |
 | Manual install | 手动安装 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Manually | 手动 |  | `src/bb-0.51-03.json` |
@@ -1015,6 +1016,5 @@
 | Prepare and submit a BB plugin to the Community marketplace when publication or a marketplace PR is requested. | 在请求发布或提交市场 PR 时，准备 BB 插件并提交到 Community 市场。 |  | `src/bb-0.51-03.json` |
 | Prepare and submit a BB plugin to the Community marketplace. | 准备 BB 插件并提交到 Community 市场。 |  | `src/bb-0.51-03.json` |
 | Preparing a command… | 正在准备命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Preparing a reconnect command… | 正在准备重新连接命令… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

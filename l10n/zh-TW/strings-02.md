@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy Mermaid source | 複製 Mermaid 原始碼 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | 複製訊息 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 複製通知 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 選取即複製 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
@@ -1013,6 +1014,5 @@
 | Hide Claude Code's native Workflow tool for bb threads. | 為 bb 對話隱藏 Claude Code 原生的 Workflow 工具。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Hide details | 隱藏詳細資訊 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
 | Hide files | 隱藏檔案 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
-| Hide footer | 隱藏頁尾 | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

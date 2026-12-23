@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send later | 稍後傳送 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | 稍後傳送… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | 立即傳送 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | 向多個對話傳送同一則訊息 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
@@ -1007,6 +1008,5 @@
 | Updating todos | 正在更新待辦事項 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Updating… | 正在更新… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
 | Upgrade command copied | 已複製升級命令 | SettingsView (successMessage) | `src/bb-0.51-07.json` |
-| Uploading | 正在上傳 | plugin composer (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

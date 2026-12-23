@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy notification | Копіювати сповіщення | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Копіювати під час виділення | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | Копіювати код сполучення | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | Копіювати шлях | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
@@ -1012,6 +1013,5 @@
 | Hide files | Приховати файли | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 | Hide footer | Приховати нижню панель | index (text) | `src/bb-0.51-03.json` |
 | Hide from | Приховати з | plugin navigation (text) | `src/bb-0.51-09.json` |
-| Hide from footer | Прибрати з нижньої панелі | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

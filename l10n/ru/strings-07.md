@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This evening | Сегодня вечером | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50.json` |
 | This field is required. | Это поле обязательно. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | This file is not text | Этот файл не текстовый | plugin monaco-editor (reason) | `src/bb-0.50-plugins.json` |
 | This file is too large to preview. | Файл слишком большой для превью. | FilePreview (text) | `src/bb-0.50.json` |
@@ -140,7 +141,7 @@
 | Thread timeline sender metadata context is missing | Отсутствует контекст метаданных отправителя ленты треда |  | `src/wave2-11.json` |
 | Thread timeline turn-state context is missing | Отсутствует контекст состояния хода в ленте треда | thread-detail (text) | `src/wave3.json` |
 | Thread titles | Названия тредов | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Названия тредов, сообщения коммитов и голосовой ввод от bb cloud, включённые в твой аккаунт bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/wave5.json` |
+| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Названия тредов, сообщения коммитов и голосовой ввод от bb cloud — в аккаунте bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/wave5.json` |
 | Thread transferred to new parent | Тред передан новому родительскому треду |  | `src/bb-0.52-notices.json` |
 | Thread working | Тред работает | plugin-frontend (runtime) | `core.json` |
 | Thread working with unsubmitted draft | Тред работает, есть неотправленный черновик | plugin-frontend (working-draft) | `src/bb-0.50.json` |
@@ -201,7 +202,7 @@
 | Top level | Верхний уровень | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Top list | Верхний список | plugin navigation (title) | `src/bb-0.50-plugins.json` |
 | Top list (built-in) | Верхний список (встроенный) |  | `src/wave5.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Показывает на главной треды, которым нужен ты: ошибки, ожидание ввода, непрочитанные завершённые ходы. |  | `core.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | На главной — треды, где нужен ты: ошибки, ожидание ввода, непрочитанные готовые ходы. |  | `core.json` |
 | Top-level order when organized by machine. | Порядок верхнего уровня при организации по машинам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Top-level order when organized by project. | Порядок верхнего уровня при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Top-level order when organized chronologically. | Порядок верхнего уровня при хронологической организации. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |

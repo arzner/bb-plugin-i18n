@@ -50,18 +50,18 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6549 |
+| translated | 6550 |
 | kept in English on purpose | 91 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 858 |
-| hints with the name their place shows | 350 |
+| hints with the name their place shows | 353 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 39 |
 | sentences translated as one unit | 129 |
-| window titles | 40 |
+| window titles | 45 |
 
 ## Strings
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Clear shortcut for Toggle sidebar |
-| [2](strings-02.md) | Clear sort | Expected squash merge action response. |
-| [3](strings-03.md) | Experimental | Loading models from the selected machine… |
-| [4](strings-04.md) | Loading models... | Password |
-| [5](strings-05.md) | Paste | Scan this on the other device, or enter… |
-| [6](strings-06.md) | Scan this with the bb mobile app, or ent… | This evening |
-| [7](strings-07.md) | This field is required. | 🧠 Extended |
+| [1](strings-01.md) | % left | Clear shortcut for Toggle panel |
+| [2](strings-02.md) | Clear shortcut for Toggle sidebar | Expected pull request ready action respo… |
+| [3](strings-03.md) | Expected squash merge action response. | Loading models |
+| [4](strings-04.md) | Loading models from the selected machine… | Passing |
+| [5](strings-05.md) | Password | Scan this machine to measure thread file… |
+| [6](strings-06.md) | Scan this on the other device, or enter… | This environment is being archived. |
+| [7](strings-07.md) | This evening | 🧠 Extended |
 
 ## Templates
 
@@ -1253,6 +1253,9 @@ in its place, never for another label of the same shape.
 | Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Уведомить тред «`{name}`» |
 | View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Посмотреть «`{name}`» |
 | Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Повторить загрузку «`{name}`» |
+| Remove `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Убрать вложение «`{name}`» |
+| `{name}` · `{name2}` KB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}` КБ |
+| `{name}` · `{name2}` MB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}` МБ |
 | Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Открыть задачу `{name}`: `{name2}` |
 | Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Открыть `{name}` в «Задачах» |
 | Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | Действия с провайдером «`{name}`» |
@@ -1595,6 +1598,11 @@ screen is the thread's title, which is never translated.
 | My skills · Skills | `/skills !shelf` | Мои навыки · Навыки | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · Навыки | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · Навыки | a skill of the catalog: its name |
+| Browse · Skills | `/plugins/bb--skills/library` | Обзор · Навыки | bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here) |
+| Browse · Skills | `/plugins/bb--skills/library/registry` | Обзор · Навыки | bb 0.52: the skill catalog, the Skills plugin's panel |
+| My skills · Skills | `/plugins/bb--skills/library/my-skills` | Мои навыки · Навыки | bb 0.52: the skill library, the Skills plugin's panel |
+| `{name}` · Skills | `/plugins/bb--skills/library/skill/:skillId` | `{name}` · Навыки | bb 0.52: a skill of the library: its name |
+| `{name}` · Skills | `/plugins/bb--skills/library/registry/:registrySkillId` | `{name}` · Навыки | bb 0.52: a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | Установленные · Автоматизации | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | Обзор · Автоматизации | the Automations panel, catalog |
 | `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · Автоматизации | an automation, also in its editor: its name, or its id while it loads |

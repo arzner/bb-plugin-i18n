@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy notification | Copiar notificación | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Copiar al seleccionar | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | Copiar código de vinculación | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | Copiar ruta | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
@@ -1012,6 +1013,5 @@
 | Hide footer | Ocultar pie | index (text) | `src/bb-0.51-03.json` |
 | Hide from | Ocultar de | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | Ocultar del pie | index (text) | `src/bb-0.51-03.json` |
-| Hide from list | Ocultar de la lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

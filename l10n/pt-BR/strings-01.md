@@ -48,7 +48,7 @@
 | A BB environment now uses this worktree | Um ambiente do BB agora usa este worktree | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
 | A bb mcp-gateway command run in this thread asks. | Quem pede é um comando bb mcp-gateway executado nesta conversa. |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Nome curto ou ID de uma conexão, de \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Um ambiente de agente ajustado para o bb, baseado no pi-durable: um agente que roda dentro do servidor do bb, sem máquina própria. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
+| A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Ambiente de agente para o bb baseado no pi-durable: roda dentro do servidor do bb, sem máquina própria. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Um cabeçalho enviado em toda solicitação, como "Name: value". Repita para mais. Para um token, prefira --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | Um limite segura os novos turnos na fila até uma conversa em execução ficar ociosa. O limite automático por host é uma conversa por processador disponível. | plugin concurrency-limit (description) | `src/bb-0.51-11.json` |
 | A message is already being submitted. | Uma mensagem já está sendo enviada. | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -124,6 +124,7 @@
 | Add address | Adicionar endereço | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | Adicionar conta em | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Adicionar uma chave de API da Anthropic | plugin account-pool (title) | `src/bb-0.52-04.json` |
+| Add and enable a Claude or Codex account with \`bb pool account add\`. | Adicione e ative uma conta Claude ou Codex: \`bb pool account add\`. |  | `src/bb-0.52-catalog.json` |
 | Add another | Adicionar outra | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Add another account | Adicionar outra conta | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | Adicionar outra máquina | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -483,10 +484,10 @@
 | bb — | *kept in English on purpose* | ToolsView (frameTitlePrefix) | `src/bb-0.51-07.json` |
 | bb's code block. | O bloco de código do bb. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | bb's composer: rich text, @-mentions, slash commands, voice and attachments. | A caixa de mensagem do bb: texto formatado, @menções, comandos de barra, voz e anexos. | plugin composer (description) | `src/bb-0.51-10.json` |
-| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | A caixa de mensagem do bb: a caixa de prompt com texto formatado, @menções, comandos de barra, voz e anexos. | marketplace, plugin composer (description, manifest.description) | `src/bb-0.51-10.json` |
+| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | A caixa de mensagem do bb: texto formatado, @menções, comandos de barra, voz e anexos. | marketplace, plugin composer (description, manifest.description) | `src/bb-0.51-10.json` |
 | bb's file preview. | A prévia de arquivos do bb. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels. | A navegação da barra lateral do bb: os layouts Faixa e Lista no topo para Nova conversa, Plugins, Habilidades, Automações e painéis de plugins. | marketplace, plugin navigation (description, manifest.description) | `src/bb-0.51-10.json` |
-| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | A lista de conversas da barra lateral do bb: conversas fixadas, seções personalizadas, projetos, máquinas e conversas aninhadas. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.51-10.json` |
+| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | A lista de conversas da barra lateral: fixadas, aninhadas, seções próprias, projetos e máquinas. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.51-10.json` |
 | Become an early adopter | Seja um dos primeiros | SettingsView (text) | `src/bb-0.51-01.json` |
 | Before you move | Antes de mudar | MachineRenameDialog (heading) | `src/bb-0.51-01.json` |
 | Behind | Atrás | plugin git (text) | `src/bb-0.52-04.json` |
@@ -1018,6 +1019,5 @@
 | Copy Markdown | Copiar Markdown | plugin inline-vis (title) | `src/bb-0.51-08.json` |
 | Copy markdown | Copiar Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy marketplace link | Copiar link do marketplace | ToolsView (label) | `src/bb-0.51-02.json` |
-| Copy Mermaid source | Copiar código Mermaid | thread-detail (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

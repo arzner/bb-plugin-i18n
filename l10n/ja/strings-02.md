@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copied | コピーしました | AddMachineDialog, ToolsView, index +8 (text, label, title) | `src/bb-0.51-01.json` |
 | Copied image exceeds 35 MB | コピーした画像が 35 MB を超えています | index (text) | `src/bb-0.51-01.json` |
 | Copied image is empty | コピーした画像が空です | index (text) | `src/bb-0.51-01.json` |
 | Copied image unavailable | コピーした画像を利用できません | index (text) | `src/bb-0.51-01.json` |
@@ -450,7 +451,7 @@
 | Edit | 編集 | QueuedMessagesList, ToolsView, plugin automations +3 (text, label) | `src/bb-0.51-02.json` |
 | Edit address | アドレスを編集 | AddMachineDialog (aria-label, label) | `src/bb-0.51-02.json` |
 | Edit dispatch target | 割り当て先を編集 | plugin tasks (aria-label) | `src/bb-0.51-07.json` |
-| Edit files in BB with the Monaco editor instead of the read-only preview. | 読み取り専用のプレビューの代わりに、BB で Monaco エディターを使ってファイルを編集します。 | marketplace, plugin monaco-editor (description, manifest.description) | `src/bb-0.51-07.json` |
+| Edit files in BB with the Monaco editor instead of the read-only preview. | BB のファイルを読み取り専用プレビューではなく Monaco エディターで編集します。 | marketplace, plugin monaco-editor (description, manifest.description) | `src/bb-0.51-07.json` |
 | Edit labels | ラベルを編集 | plugin tasks (aria-label) | `src/bb-0.51-07.json` |
 | Edit message | メッセージを編集 | thread-detail (compactPromptPlaceholder, label, promptPlaceholder +1) | `src/bb-0.51-02.json` |
 | Edit path | パスを編集 | RemotePathBrowser (aria-label) | `src/bb-0.51-02.json` |
@@ -1012,6 +1013,5 @@
 | Goal blocked | 目標がブロックされています | plugin provider-codex (blocked) | `src/bb-0.51-08.json` |
 | Goal controls | 「目標」のコントロール |  | `src/bb-0.52-04.json` |
 | Goal paused | 目標は一時停止中です | plugin provider-codex (paused) | `src/bb-0.51-08.json` |
-| Goal usage limited | 目標が使用量の上限に達しました | plugin provider-codex (usageLimited) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

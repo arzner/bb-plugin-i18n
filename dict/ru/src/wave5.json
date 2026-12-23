@@ -1401,7 +1401,7 @@
  },
  {
   "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
-  "ru": "Входит в аккаунт getbb.app от имени этого bb и хранит его серверные учётные данные для удалённого доступа и облачных сервисов."
+  "ru": "Входит в getbb.app от имени этого bb и хранит учётные данные для удалённого доступа и облачных сервисов."
  },
  {
   "en": "Skip notifications for the thread you're viewing",
@@ -1557,7 +1557,7 @@
  },
  {
   "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
-  "ru": "Названия тредов, сообщения коммитов и голосовой ввод от bb cloud, включённые в твой аккаунт bb."
+  "ru": "Названия тредов, сообщения коммитов и голосовой ввод от bb cloud — в аккаунте bb."
  },
  {
   "en": "Threads & editing",
@@ -1705,7 +1705,7 @@
  },
  {
   "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
-  "ru": "Поле ввода bb: поле промпта с rich-текстом, @-упоминаниями, слэш-командами, голосом и вложениями."
+  "ru": "Поле ввода bb: rich-текст, @-упоминания, слэш-команды, голос и вложения."
  },
  {
   "en": "child thread",

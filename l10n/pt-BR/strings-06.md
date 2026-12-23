@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uploading | Enviando | plugin composer (text) | `src/bb-0.51-10.json` |
 | Uploading attachments... | Enviando anexos... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 | Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |

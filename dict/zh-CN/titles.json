@@ -228,6 +228,36 @@
     "note": "a skill of the catalog: its name"
   },
   {
+    "en": "Browse · Skills",
+    "zh-CN": "浏览 · 技能",
+    "path": "/plugins/bb--skills/library",
+    "note": "bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here)"
+  },
+  {
+    "en": "Browse · Skills",
+    "zh-CN": "浏览 · 技能",
+    "path": "/plugins/bb--skills/library/registry",
+    "note": "bb 0.52: the skill catalog, the Skills plugin's panel"
+  },
+  {
+    "en": "My skills · Skills",
+    "zh-CN": "我的技能 · 技能",
+    "path": "/plugins/bb--skills/library/my-skills",
+    "note": "bb 0.52: the skill library, the Skills plugin's panel"
+  },
+  {
+    "en": "{name} · Skills",
+    "zh-CN": "{name} · 技能",
+    "path": "/plugins/bb--skills/library/skill/:skillId",
+    "note": "bb 0.52: a skill of the library: its name"
+  },
+  {
+    "en": "{name} · Skills",
+    "zh-CN": "{name} · 技能",
+    "path": "/plugins/bb--skills/library/registry/:registrySkillId",
+    "note": "bb 0.52: a skill of the catalog: its name"
+  },
+  {
     "en": "Installed · Automations",
     "zh-CN": "已安装 · 自动化",
     "path": "/plugins/automations/automations",

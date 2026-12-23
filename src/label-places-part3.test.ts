@@ -112,6 +112,24 @@ const uploadChip = (file: string) =>
   `<span class="sr-only">Upload failed</span><button type="button" id="retry-upload" aria-label="${escape(`Retry upload of ${file}`)}" class="font-medium underline">Retry</button>` +
   `<button type="button" aria-label="${escape(`Remove ${file}`)}"><svg data-icon="X"></svg></button></span>`;
 
+/** A task's attachments (`Ty`): a file's row (its link: the name, bb's size) and an image's tile, each with its Remove button. */
+const taskFile = (file: string, size = "12 KB") =>
+  `<div class="flex items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5 text-sm shadow-2xs">` +
+  `<a href="/api/attachments/1" download="${escape(file)}" class="flex min-w-0 items-center gap-2 rounded-sm">` +
+  `<span class="flex size-6 shrink-0 items-center justify-center rounded-sm"><svg data-icon="File" class="size-3.5"></svg></span>` +
+  `<span class="min-w-0"><span id="file-name" class="block max-w-48 truncate">${escape(file)}</span><span class="block text-2xs text-muted-foreground">${escape(size)}</span></span></a>` +
+  `<button type="button" id="remove-file" aria-label="${escape(`Remove ${file}`)}" class="shrink-0 rounded p-0.5"><svg data-icon="X" class="size-3"></svg></button></div>`;
+const taskImage = (file: string, size = "12 KB", shown = file) =>
+  `<div class="group relative overflow-hidden rounded-md border border-border shadow-2xs">` +
+  `<button type="button" id="image" class="block" title="${escape(`${file} · ${size}`)}"><img src="data:image/png;base64,AA" alt="${escape(file)}" class="block h-24 w-36 object-cover">` +
+  `<span class="absolute inset-x-0 bottom-0 truncate px-1.5 py-0.5 text-left text-2xs opacity-0">${escape(shown)}</span></button>` +
+  `<button type="button" id="remove-image" aria-label="${escape(`Remove ${file}`)}" class="absolute right-1 top-1 z-10 rounded-full p-0.5"><svg data-icon="X" class="size-3"></svg></button></div>`;
+/** A comment's file (`QB`): a link, its hint the name and bb's size, both shown in it. */
+const commentFile = (file: string, size = "12 KB", hintText = `${file} · ${size}`) =>
+  `<a href="/api/attachments/2" download="${escape(file)}" id="comment-file" title="${escape(hintText)}" class="inline-flex min-w-0 max-w-60 items-center gap-2 rounded-md border border-border bg-card px-2.5 py-1.5 text-xs">` +
+  `<span class="flex size-6 shrink-0 items-center justify-center rounded-sm"><svg data-icon="File" class="size-3.5"></svg></span>` +
+  `<span class="min-w-0"><span class="block truncate">${escape(file)}</span><small class="block text-2xs text-muted-foreground">${escape(size)}</small></span></a>`;
+
 /** A task's row in the list (`[data-task-key]`), and the task tab's button that opens it in the Tasks panel (`Hb`). */
 const taskRow = (key: string, title: string) =>
   `<div data-task-key="${escape(key)}" class="relative grid w-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-2 border-b px-3.5 py-1.5">` +
@@ -475,6 +493,56 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       expectPlaced(hint("notify"), "tasks", `Notify ${name}`, name);
       expectPlaced(hint("view"), "tasks", `View ${name}`, name);
       expectPlaced(hint("retry-upload"), "tasks", `Retry upload of ${name}`, name);
+    });
+
+    it.each(NAMES)("reads the Remove buttons of a task's file, image and upload around %j, the name whole (#445)", (name) => {
+      start(plugin("tasks", taskFile(name) + taskImage(name) + uploadChip(name).replace('<button type="button" aria-label', '<button type="button" id="remove-upload" aria-label')));
+      expectPlaced(hint("remove-file"), "tasks", `Remove ${name}`, name);
+      expectPlaced(hint("remove-image"), "tasks", `Remove ${name}`, name);
+      expectPlaced(hint("remove-upload"), "tasks", `Remove ${name}`, name);
+      // The name itself, shown, stays as written.
+      expect(byId("file-name").textContent).toBe(name);
+    });
+
+    it.each(NAMES)("reads the hint \"<file> · <size>\" of a comment's file and a task's image around %j, the size in the language's words (#445)", (name) => {
+      for (const [size, number, unit] of [["12 KB", "12", "KB"], ["1.5 MB", "1.5", "MB"]] as const) {
+        start(plugin("tasks", commentFile(name, size) + taskImage(name, size)));
+        expectPlaced(byId("comment-file").getAttribute("title"), "attachment-size", `${name} · ${size}`, [name, number]);
+        expectPlaced(byId("image").getAttribute("title"), "attachment-size", `${name} · ${size}`, [name, number]);
+        // The size as the language's template writes it alone.
+        expect(byId("comment-file").getAttribute("title")!.endsWith(translate(`${number} ${unit}`) ?? `${number} ${unit}`)).toBe(true);
+      }
+    });
+
+    it("leaves a hint whose name or size the file does not show, a size under a kilobyte, and the same markup outside Tasks (#445)", () => {
+      // The hint names another file than the link shows.
+      start(plugin("tasks", commentFile("a.pdf", "12 KB", "b.pdf · 12 KB")));
+      expect(byId("comment-file").getAttribute("title")).toBe("b.pdf · 12 KB");
+      // The size the hint holds is not the one shown.
+      start(plugin("tasks", commentFile("a.pdf", "12 KB", "a.pdf · 13 KB")));
+      expect(byId("comment-file").getAttribute("title")).toBe("a.pdf · 13 KB");
+      // The same number in another unit than the link shows.
+      start(plugin("tasks", commentFile("a.pdf", "12 KB", "a.pdf · 12 MB")));
+      expect(byId("comment-file").getAttribute("title")).toBe("a.pdf · 12 MB");
+      start(plugin("tasks", commentFile("a.pdf", "12 MB", "a.pdf · 12 KB")));
+      expect(byId("comment-file").getAttribute("title")).toBe("a.pdf · 12 KB");
+      // An image's tile that shows another name.
+      start(plugin("tasks", taskImage("a.png", "12 KB", "b.png")));
+      expect(byId("image").getAttribute("title")).toBe("a.png · 12 KB");
+      // bytes: one letter of bb's, no entry.
+      start(plugin("tasks", commentFile("a.pdf", "12 B")));
+      expect(byId("comment-file").getAttribute("title")).toBe("a.pdf · 12 B");
+      // Not a size: the hint stays as written.
+      start(plugin("tasks", taskImage("a.png", "many KB")));
+      expect(byId("image").getAttribute("title")).toBe("a.png · many KB");
+      // Outside the Tasks plugin's root no place reads them.
+      start(taskFile("Settings") + commentFile("Settings"));
+      expect(hint("remove-file")).toBe(translate("Remove Settings") ?? "Remove Settings");
+      expect(hint("remove-file")).not.toBe(hints.translate("tasks", "Remove Settings", "Settings"));
+      expect(byId("comment-file").getAttribute("title")).toBe(translate("Settings · 12 KB") ?? "Settings · 12 KB");
+      // A Remove button whose row shows another name.
+      start(plugin("tasks", taskFile("a.pdf").replace(/(id="file-name"[^>]*>)a\.pdf/, "$1b.pdf")));
+      expect(hint("remove-file")).toBe("Remove a.pdf");
     });
 
     it("leaves an image's button whose caption names another, and a task's card in a message's protected Markdown", () => {

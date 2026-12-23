@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5224 |
+| translated | 5225 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 350 |
+| hints with the name their place shows | 353 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 126 |
-| window titles | 40 |
+| window titles | 45 |
 
 ## Strings
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy Mermaid source |
-| [2](strings-02.md) | Copy message | Hide footer |
-| [3](strings-03.md) | Hide from | Open on GitHub |
-| [4](strings-04.md) | Open on GitHub ↗ | Send later |
-| [5](strings-05.md) | Send later… | Uploading |
-| [6](strings-06.md) | Uploading attachments... | ⚡ agent |
+| [1](strings-01.md) | % left | Copy marketplace link |
+| [2](strings-02.md) | Copy Mermaid source | Hide files |
+| [3](strings-03.md) | Hide footer | Open new tab in this pane |
+| [4](strings-04.md) | Open on GitHub | Send BB introduction |
+| [5](strings-05.md) | Send later | Upgrade command copied |
+| [6](strings-06.md) | Uploading | ⚡ agent |
 
 ## Templates
 
@@ -1250,6 +1250,9 @@ in its place, never for another label of the same shape.
 | Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 스레드에 알림 |
 | View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 보기 |
 | Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 업로드 다시 시도 |
+| Remove `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 첨부 파일 제거 |
+| `{name}` · `{name2}` KB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}`KB |
+| `{name}` · `{name2}` MB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}`MB |
 | Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 작업 `{name}` 열기: `{name2}` |
 | Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | ‘작업’에서 `{name}` 열기 |
 | Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | “`{name}`” 공급자 작업 |
@@ -1567,6 +1570,11 @@ screen is the thread's title, which is never translated.
 | My skills · Skills | `/skills !shelf` | 내 스킬 · 스킬 | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · 스킬 | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · 스킬 | a skill of the catalog: its name |
+| Browse · Skills | `/plugins/bb--skills/library` | 찾아보기 · 스킬 | bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here) |
+| Browse · Skills | `/plugins/bb--skills/library/registry` | 찾아보기 · 스킬 | bb 0.52: the skill catalog, the Skills plugin's panel |
+| My skills · Skills | `/plugins/bb--skills/library/my-skills` | 내 스킬 · 스킬 | bb 0.52: the skill library, the Skills plugin's panel |
+| `{name}` · Skills | `/plugins/bb--skills/library/skill/:skillId` | `{name}` · 스킬 | bb 0.52: a skill of the library: its name |
+| `{name}` · Skills | `/plugins/bb--skills/library/registry/:registrySkillId` | `{name}` · 스킬 | bb 0.52: a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | 설치됨 · 자동화 | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | 찾아보기 · 자동화 | the Automations panel, catalog |
 | `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · 자동화 | an automation, also in its editor: its name, or its id while it loads |

@@ -30,6 +30,7 @@ import {
   titleRules,
   titleVerdict,
   usageInputs,
+  usageNameInputs,
   usagePanelState,
 } from "./livecheck-screens.mjs";
 
@@ -349,6 +350,78 @@ describe("scanPage: the usage panel's window buttons, in their spans only (#206)
       expect(result.left).toEqual(["Usage", "5 Std.", "5 Std."]);
       // The short names cut in their 22 px, where bb's English fits; the age outside has no English recorded.
       expect(result.clipped.map(({ text }) => text)).toEqual(["5 Std.", "7 Tg."]);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The name of a usage location in its pickers (#443)
+// ---------------------------------------------------------------------------
+
+describe("scanPage: a usage location's name in its pickers is not scored (#443)", () => {
+  it("leaves out the name where bb's label of the picker says it is one, in English or the language's words", async (context) => {
+    if (browser === null) context.skip();
+    const { default: dictionary, nameHints } = await import("../src/dictionaries/ru.ts");
+    const selectors = await import("../src/translate.ts");
+    const usageNames = usageNameInputs({
+      dictionary,
+      nameHints,
+      selectors: {
+        button: selectors.USAGE_PICKER_BUTTON_NAME_SELECTOR,
+        panel: selectors.USAGE_PANEL_PICKER_SELECTOR,
+        source: selectors.USAGE_SOURCE_BUTTON_NAME_SELECTOR,
+        item: selectors.USAGE_PICKER_ITEM_NAME_SELECTOR,
+      },
+    });
+    expect(usageNames.machine).toContainEqual(["Машина для расхода: ", ""]);
+    expect(usageNames.sources).toEqual(["Usage source", "Источник расхода"]);
+    const script = pageScript({
+      list: ["Расход", "Источник расхода", "Машина для расхода"],
+      punctuation: TRAILING_PUNCTUATION.source,
+      sources: [],
+      usageNames,
+      protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+      dom: domSource(root),
+    });
+    const icon = (name) => `<svg data-icon="${name}" aria-hidden="true" width="8" height="8"></svg>`;
+    // bb 0.52's usage panel picker (provider-usage `gt`), Settings → Usage's (`Q`) and an item of its menu (`z`).
+    const panel = (id, label, name) =>
+      `<div data-provider-usage-header=""><div><button type="button" id="${id}" aria-label="${label}" aria-haspopup="menu">` +
+      `<span class="block min-w-0 flex-1 truncate">${name}</span></button></div></div>`;
+    const settings = (id, label, name, glyph = "Layers") =>
+      `<button type="button" id="${id}" aria-label="${label}" aria-haspopup="menu">${icon(glyph)}<span class="min-w-0 truncate">${name}</span></button>`;
+    const html = `<!doctype html><html><body>
+      ${panel("p1", "Usage machine: Account Pooler", "Account Pooler")}
+      ${panel("p2", "Машина для расхода: Studio Mac", "Studio Mac")}
+      ${panel("p5", "Машина для расхода: Team  Mac", "Team  Mac")}
+      ${panel("p6", "Машина для расхода: Team Box", "Team  Box")}
+      ${panel("p3", "Машина для расхода", "Usage")}
+      ${panel("p4", "Машина для расхода: other", "Account Pooler")}
+      ${settings("s1", "Usage source", "Account Pooler")}
+      ${settings("s2", "Источник расхода", "Personal Pool", "Laptop")}
+      ${settings("s3", "Machine", "Settings", "Laptop")}
+      <div role="menu" aria-labelledby="s2"><div role="menuitem">${icon("Laptop")}<span class="min-w-0 flex-1 truncate">Team Pool</span></div></div>
+      <div role="menu" aria-labelledby="s3"><div role="menuitem">${icon("Laptop")}<span class="min-w-0 flex-1 truncate">Archive</span></div></div>
+    </body></html>`;
+    const page = await browser.newPage();
+    try {
+      await page.setContent(html);
+      await page.addScriptTag({ content: script });
+      const result = await page.evaluate(scanPage, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        null,
+        null,
+        PLACEHOLDER_FIELDS,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      // bb's "Usage" beside a label without a name, a name the label does not
+      // name (also by its spaces, as the plugin reads it), and a menu or a
+      // button no usage label labels are scored.
+      expect([...result.left].sort()).toEqual(["Account Pooler", "Archive", "Settings", "Team Box", "Usage"]);
     } finally {
       await page.close();
     }

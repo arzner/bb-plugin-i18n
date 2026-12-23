@@ -160,6 +160,7 @@
 | Add address | Adresse hinzufügen | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Add an account to | Konto hinzufügen für | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Anthropic-API-Schlüssel hinzufügen | plugin account-pool (title) | `src/bb-0.50-27.json` |
+| Add and enable a Claude or Codex account with \`bb pool account add\`. | Konto für Claude oder Codex: \`bb pool account add\`, dann aktivieren. |  | `src/bb-0.52-catalog.json` |
 | Add another | Weiteres hinzufügen | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Add another account | Weiteres Konto hinzufügen | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | Weiteren Rechner hinzufügen | OnboardingFirstRun (title) | `src/bb-0.50-16.json` |
@@ -594,10 +595,10 @@
 | bb — | *kept in English on purpose* | ToolsView (frameTitlePrefix) | `src/bb-0.51.json` |
 | bb's code block. | Der Codeblock von bb. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | bb's composer: rich text, @-mentions, slash commands, voice and attachments. | Das Eingabefeld von bb: Rich Text, @-Erwähnungen, Slash-Befehle, Sprache und Anhänge. | plugin composer (description) | `src/bb-0.50-28.json` |
-| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | Das Eingabefeld von bb: das Prompt-Feld mit Rich Text, @-Erwähnungen, Slash-Befehlen, Sprache und Anhängen. | marketplace, plugin composer (description, manifest.description) | `src/bb-0.50-26.json` |
+| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | Das Eingabefeld von bb: Rich Text, @-Erwähnungen, Slash-Befehle, Sprache, Anhänge. | marketplace, plugin composer (description, manifest.description) | `src/bb-0.50-26.json` |
 | bb's file preview. | Die Dateivorschau von bb. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels. | Die Seitenleisten-Navigation von bb: die Layouts „Leiste“ und „Liste oben“ für Neuer Thread, Plugins, Skills, Automatisierungen und Plugin-Bereiche. | marketplace, plugin navigation (description, manifest.description) | `src/bb-0.50-27.json` |
-| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | Die Thread-Liste der Seitenleiste von bb: angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.50-27.json` |
+| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | Die Thread-Liste: angeheftete und verschachtelte Threads, eigene Abschnitte, Projekte, Rechner. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.50-27.json` |
 | Become an early adopter | Early Adopter werden | SettingsView (text) | `src/bb-0.50-19.json` |
 | Before you move | Vor dem Umzug | MachineRenameDialog (heading) | `src/bb-0.50-15.json` |
 | Behind | Zurück | plugin git (text) | `src/bb-0.50-30.json` |
@@ -1009,6 +1010,5 @@
 | Close toast | Meldung schließen | plugin-frontend (text) | `src/bb-0.50-16.json` |
 | Close video preview | Videovorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
 | Close voice preferences | Spracheinstellungen schließen | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
-| CLOSED | GESCHLOSSEN | plugin github (closed) | `src/bb-0.50-31.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

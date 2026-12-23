@@ -200,6 +200,7 @@ import {
   USAGE_NOTICE_043_SELECTOR,
   USAGE_NOTICE_SELECTOR,
   USAGE_PANEL_ACCOUNT_SELECTOR,
+  USAGE_PANEL_PICKER_SELECTOR,
   USAGE_PANEL_SELECTOR,
   USAGE_PANEL_WINDOW_SELECTOR,
   USAGE_PICKER_BUTTON_NAME_SELECTOR,
@@ -923,7 +924,7 @@ const MCP_CARD_NAMED_DETAILS: ReadonlySet<string> = new Set(["Headers"]);
 /** Where a picker shows the name of what it picks, a machine's or a usage location's (`pickerShowsName`), or a card's row of the MCP gateway a name (#419). */
 const PICKER_NAMES = `${PICKER_NAME_SELECTOR},${USAGE_PICKER_NAME_SELECTOR},${MCP_CARD_PIECE}`;
 /** The usage panel's picker of a machine or a usage source: the header's one menu button (bb 0.43 to 0.52). */
-const USAGE_PANEL_PICKER = '[data-provider-usage-header] button[aria-haspopup="menu"]';
+const USAGE_PANEL_PICKER = USAGE_PANEL_PICKER_SELECTOR;
 /** The usage panel's header (bb 0.52's `provider-usage`), right before its tab panel. */
 const USAGE_PANEL_HEADER = "[data-provider-usage-header]";
 /** What a provider's tab panel's `aria-label` ends with: "<machine> <provider> usage". */

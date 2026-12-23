@@ -228,6 +228,36 @@
     "note": "a skill of the catalog: its name"
   },
   {
+    "en": "Browse · Skills",
+    "ja": "参照 · スキル",
+    "path": "/plugins/bb--skills/library",
+    "note": "bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here)"
+  },
+  {
+    "en": "Browse · Skills",
+    "ja": "参照 · スキル",
+    "path": "/plugins/bb--skills/library/registry",
+    "note": "bb 0.52: the skill catalog, the Skills plugin's panel"
+  },
+  {
+    "en": "My skills · Skills",
+    "ja": "マイスキル · スキル",
+    "path": "/plugins/bb--skills/library/my-skills",
+    "note": "bb 0.52: the skill library, the Skills plugin's panel"
+  },
+  {
+    "en": "{name} · Skills",
+    "ja": "{name} · スキル",
+    "path": "/plugins/bb--skills/library/skill/:skillId",
+    "note": "bb 0.52: a skill of the library: its name"
+  },
+  {
+    "en": "{name} · Skills",
+    "ja": "{name} · スキル",
+    "path": "/plugins/bb--skills/library/registry/:registrySkillId",
+    "note": "bb 0.52: a skill of the catalog: its name"
+  },
+  {
     "en": "Installed · Automations",
     "ja": "インストール済み · オートメーション",
     "path": "/plugins/automations/automations",

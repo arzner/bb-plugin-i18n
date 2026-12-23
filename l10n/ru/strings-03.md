@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Expected squash merge action response. | Ожидался ответ на действие squash-слияния. |  | `src/wave2-08.json` |
 | Experimental | Эксперимент | plugin-display-name (label) | `src/wave5.json` |
 | Experiments | Эксперименты | index (label) | `src/batch1.json` |
 | Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
@@ -689,7 +690,7 @@
 | Inspect and manage BB through the CLI. | Проверяй BB и управляй им через CLI. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
 | Inspect BB Pi provider support for message editing and context compaction. | Проверка поддержки провайдера BB Pi для редактирования сообщений и сжатия контекста. |  | `src/wave6.json` |
 | Inspect machine storage and automatically archive or delete old threads. | Просматривай хранилище машин и автоматически архивируй или удаляй старые треды. |  | `src/bb-0.50-plugins.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Просматривай хранилище машин и автоматически архивируй, переноси в холодное хранилище или удаляй старые треды. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Хранилище машин: старые треды сами уходят в архив, в холодное хранилище или удаляются. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51.json` |
 | Inspect or change global and per-host limits on concurrently running BB threads. | Просмотр и изменение глобальных и хостовых лимитов одновременно работающих тредов BB. |  | `src/wave6.json` |
 | Inspect or control the computers bb runs on. | Проверяй компьютеры, на которых работает bb, и управляй ими. | index, marketplace (description) | `src/bb-0.50.json` |
 | Inspect or manage BB state with the bb CLI; use for BB commands and configuration. | Просмотр и управление состоянием BB через CLI bb; используй для команд и настройки BB. |  | `src/wave6.json` |
@@ -905,7 +906,7 @@
 | Legacy HTTP+SSE is not supported. | Устаревший HTTP+SSE не поддерживается. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Less CPU on busy Macs: | Меньше CPU на загруженных Mac: |  | `src/wave5.json` |
 | Less memory and bandwidth: | Меньше памяти и трафика: |  | `src/wave5.json` |
-| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Позволяет любому провайдеру задать пользователю вопрос с вариантами ответа — так же, как это умеет AskUserQuestion в Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `core.json` |
+| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Любой провайдер может задать пользователю вопрос с вариантами, как AskUserQuestion в Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `core.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Позволяет BB управлять встроенным браузером и браузерами на подключённых машинах, с превью для безголовых сессий. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Let ChatGPT, Claude and other MCP clients control this bb | Дать ChatGPT, Claude и другим MCP-клиентам управлять этим bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Liberation Mono | *kept in English on purpose* |  | `src/wave2-09.json` |
@@ -1010,6 +1011,5 @@
 | Loading microphones. | Загрузка микрофонов. | SettingsView (text) | `src/wave2-03.json` |
 | Loading model picker | Загрузка выбора модели | thread-and-compose (label) | `src/bb-0.50.json` |
 | Loading models | Загрузка моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/batch1.json` |
-| Loading models from the selected machine... | Загрузка моделей с выбранной машины... | root-compose (text) | `src/wave2-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

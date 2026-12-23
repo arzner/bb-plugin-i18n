@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open on GitHub | 在 GitHub 上開啟 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | 在 GitHub 上開啟 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | 在 skills.sh 上開啟 | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | 開啟或關閉目前輸入框的模型選擇器。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1007,6 +1008,5 @@
 | Send agent | 派出代理程式 | plugin github (text) | `src/bb-0.51-10.json` |
 | Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | 傳送匿名使用資料（例如應用程式啟動、設定進度和功能使用情況），協助改進 bb。關閉後對此伺服器立即生效。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Send BB introduction | 傳送 BB 介紹 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Send later | 稍後傳送 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

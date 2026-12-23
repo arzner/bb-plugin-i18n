@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle panel | Bereich umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle panel full screen | Bereich im Vollbild umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle queued messages | Nachrichten in der Warteschlange umschalten | QueuedMessagesList (aria-label) | `src/bb-0.50-19.json` |
 | Toggle Sidebar | Seitenleiste umschalten | index (text) | `src/bb-0.50-04.json` |
@@ -26,7 +27,7 @@
 | Top level | Oberste Ebene | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Top list | Liste oben | plugin navigation (title) | `src/bb-0.50-31.json` |
 | Top list (built-in) | Obere Liste (integriert) |  | `src/bb-0.50-14.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Die wichtigsten Threads, die dich brauchen, auf der Startseite: Fehler, ausstehende Eingaben, ungelesene abgeschlossene Runden. |  | `src/bb-0.50-14.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Startseite: Threads, die dich brauchen – Fehler, offene Eingaben, ungelesene fertige Runden. |  | `src/bb-0.50-14.json` |
 | Top-level order when organized by machine. | Reihenfolge der obersten Ebene bei Ordnung nach Rechner. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Top-level order when organized by project. | Reihenfolge der obersten Ebene bei Ordnung nach Projekt. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Top-level order when organized chronologically. | Reihenfolge der obersten Ebene bei chronologischer Ordnung. | plugin thread-list (text) | `src/bb-0.50-35.json` |

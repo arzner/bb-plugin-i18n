@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open on skills.sh | Відкрити на skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | Відкрити або закрити вибір моделі в полі введення у фокусі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | Відкрити плагін | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
 | Open preview | Відкрити перегляд | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
@@ -785,7 +786,7 @@
 | Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead. | Виконувати команди Bash у пісочниці Claude Code в режимах «Приймати правки» й «Схвалюй за мене». Вимкни, щоб натомість використовувати власні схвалення команд і налаштування пісочниці Claude Code. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Run bb mcp-gateway import --help. | Виконай bb mcp-gateway import --help. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run bb threads in on-demand, isolated sandboxes | Запускай треди bb в ізольованих пісочницях на вимогу | marketplace, plugin environment-modal-sandbox (description, manifest.description) | `src/bb-0.51-10.json` |
-| Run bb threads with ACP agents (supports Grok Build, opencode, omp and more). | Запускай треди bb з агентами ACP (підтримуються Grok Build, opencode, omp та інші). | marketplace, plugin provider-acp (description, manifest.description) | `src/bb-0.51-10.json` |
+| Run bb threads with ACP agents (supports Grok Build, opencode, omp and more). | Треди bb з агентами ACP (підтримуються Grok Build, opencode, omp та інші). | marketplace, plugin provider-acp (description, manifest.description) | `src/bb-0.51-10.json` |
 | Run bb threads with Claude Code. | Запускай треди bb з Claude Code. | marketplace, plugin provider-claude-code (description, manifest.description) | `src/bb-0.51-10.json` |
 | Run bb threads with Codex. | Запускай треди bb з Codex. | marketplace, plugin provider-codex (description, manifest.description) | `src/bb-0.51-10.json` |
 | Run bb threads with Pi. | Запускай треди bb з Pi. | marketplace, plugin provider-pi (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -1007,6 +1008,5 @@
 | Send BB introduction | Надсилати вступ до BB | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Send later | Надіслати пізніше | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | Надіслати пізніше… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
-| Send now | Надіслати зараз | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
