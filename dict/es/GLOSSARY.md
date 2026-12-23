@@ -1063,3 +1063,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | a thread open in split (the sidebar's mini-map) | «<title> — abierto en división» (el hilo), as «Abrir en división» |
 | a row action's slot ("Row action 1: Archive") | «Acción de la fila 1: …», as «Acciones de la fila» |
 | the Account Pooler's parent pool | «se envían al pool de <host>»; a provider's own credentials «credenciales propias» |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | es |
+|---|---|
+| a shared port's URL (bb connect) | «la URL del puerto compartido 5173» |
+| an account's usage window (the usage panel's warning) | ventana de uso |
+| a starred prompt's time (Prompt Library) | «Destacado hace 3 min», «Usado hace 2 d» |
+| an in-progress Git operation (the checkout picker) | «una fusión en curso», «un rebase en curso»; cherry-pick and revert stay English |
+| a panel open in split (the navigation's mini-map) | «Documentos, abierto en división» (el panel) |
+| LLM tokens (Codex's goal) | token, tokens ("800 tokens" reads as English) |

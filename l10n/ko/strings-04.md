@@ -6,6 +6,41 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open with | 다음으로 열기 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open with built-in preview | 기본 제공 미리 보기로 열기 | thread-detail (label) | `src/bb-0.51-04.json` |
+| Open Workspace | 작업 영역 열기 |  | `src/bb-0.51-04.json` |
+| Open worktree settings, such as warm worktrees | 준비된 워크트리 같은 워크트리 설정 열기 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI(ChatGPT 구독) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| opened by | 작성자<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
+| Opening… | 여는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Opens a search view | 검색 보기를 엽니다 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
+| Opens ChatGPT with a device code | 기기 코드로 ChatGPT를 엽니다 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens claude.ai, paste the code back | claude.ai가 열리면 코드를 여기에 붙여넣으세요 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens files the plugin shows in a plugin-provided viewer. | 플러그인이 표시하는 파일을 플러그인이 제공하는 뷰어에서 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens in a new tab | 새 탭에서 열림 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens plugin content beside the composer, sharing the mention menu's placement. | 멘션 메뉴와 같은 위치인 입력창 옆에 플러그인 콘텐츠를 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens supported files in a plugin-provided viewer. | 지원되는 파일을 플러그인이 제공하는 뷰어에서 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens these files in a plugin-provided viewer: | 다음 파일을 플러그인이 제공하는 뷰어에서 엽니다: | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens this plugin's configuration. | 이 플러그인의 구성을 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Operation | 작업 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Operation interrupted | 작업 중단됨 |  | `src/bb-0.52-04.json` |
+| Operation update | 작업 업데이트 |  | `src/bb-0.52-04.json` |
+| Optional | 선택 사항 | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
+| Optional. Linking a bb project enables dispatching to agents. | 선택 사항입니다. bb 프로젝트를 연결하면 에이전트에게 배정할 수 있습니다. | plugin tasks (hint) | `src/bb-0.51-09.json` |
+| Options | 옵션 | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
+| Opus 7 day | Opus 7일 | plugin account-pool (opus) | `src/bb-0.52-04.json` |
+| Orange | 주황색 | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
+| Order of built-in and plugin sidebar footer actions. | 기본 제공 및 플러그인 사이드바 바닥글 작업의 순서입니다. | index (text) | `src/bb-0.51-04.json` |
+| Order of sidebar navigation destinations. | 사이드바 탐색 대상의 순서입니다. | index (text) | `src/bb-0.51-04.json` |
+| Organize | 구성 | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Orphan cleanup started in the background. | 분리된 파일 정리를 백그라운드에서 시작했습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Orphaned | 분리됨 | plugin storage-retention (label) | `src/bb-0.51-09.json` |
+| Orphaned files deleted | 분리된 파일 삭제됨 | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
+| Orphaned storage | 분리된 저장 공간 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other | 기타 | plugin provider-acp (title) | `src/bb-0.51-11.json` |
 | Other 7 day | 기타 7일 | plugin account-pool (other) | `src/bb-0.52-04.json` |
 | Other devices sign in once with a pairing code. | 다른 기기는 페어링 코드로 한 번만 로그인합니다. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Other instances | 기타 인스턴스 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -86,6 +121,8 @@
 | Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 실행 실패 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음 |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 세션 파일이 유효한 pi 세션이 아니어서 이전 컨텍스트 없이 새 세션에서 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 세션 파일이 없어 이전 컨텍스트 없이 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -300,6 +337,8 @@
 | Purple | 보라색 | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-05.json` |
 | Push notifications | 푸시 알림 | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Put the numbers your team actually checks on the bb homepage. | 팀이 실제로 확인하는 수치를 bb 홈페이지에 표시하세요. | thread-detail (hook) | `src/bb-0.51-05.json` |
+| QR code to install bb on Android | Android에 bb를 설치하는 QR 코드 |  | `src/bb-0.52-templates.json` |
+| QR code to install bb on iPhone | iPhone에 bb를 설치하는 QR 코드 |  | `src/bb-0.52-templates.json` |
 | QR code to pair the bb mobile app | bb 모바일 앱 페어링용 QR 코드 | plugin connect (alt) | `src/bb-0.52-04.json` |
 | QR code to sign another device in | 다른 기기 로그인용 QR 코드 | SettingsView (alt) | `src/bb-0.52-01.json` |
 | Question | 질문 | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -674,6 +713,7 @@
 | Row action 3: Reply to threads | 행 작업 3: 스레드에 답장 |  | `src/bb-0.52-templates.json` |
 | Row actions | 행 작업 | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | 행 | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 이 스레드를 실행하는 머신의 Claude Code에서 /mcp를 실행해 로그인한 다음 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 허용되는 값은 \`bb mcp-gateway add --help\`를 실행해 확인하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 연결을 보려면 \`bb mcp-gateway list\`를 실행하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 로그인하려면 머신에서 \`claude\`를 실행하세요. |  | `src/bb-0.51-12.json` |
@@ -968,44 +1008,5 @@
 | Set which project folders get worktrees in a machine's warm worktrees | 머신의 준비된 워크트리에서 어떤 프로젝트 폴더에 워크트리를 만들지 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 머신 아이콘과 오프라인일 때 경고할지 여부를 설정합니다. bb가 하드웨어로 유형을 감지합니다. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | 설정 중 | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | 환경 설정 중… | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Tailscale Serve 설정하는 중… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
-| Setting up... | 설정하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Settings | 설정 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings (Ctrl + ,) | 설정(Ctrl + ,) |  | `src/bb-0.52-templates.json` |
-| Settings (⌘ ,) | 설정(⌘ ,) |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is error. | 플러그인에 오류가 있는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is incompatible. | 플러그인이 호환되지 않는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is missing. | 플러그인이 없는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is starting. | 플러그인이 시작되는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
-| Settings search results | 설정 검색 결과 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
-| Settings… | 설정… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Setup guide | 설정 가이드 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
-| Setup method | 설정 방법 | root-compose (aria-label) | `src/bb-0.51-06.json` |
-| Setup runs again in the warm worktree after its folders moved | 폴더가 이동되어 준비된 워크트리에서 설정을 다시 실행합니다 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
-| Setup steps | 설정 단계 | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
-| Share anonymous usage data | 익명 사용 데이터 공유 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Shared | 공유됨 | plugin skills (label, text) | `src/bb-0.51-06.json` |
-| Shared ports | 공유된 포트 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Shared · project | 공유됨 · 프로젝트 | plugin skills (shared-project) | `src/bb-0.51-06.json` |
-| Shared · user | 공유됨 · 사용자 | plugin skills (shared-user) | `src/bb-0.51-06.json` |
-| Shelf not found. | 선반을 찾을 수 없습니다. | ToolsView (message) | `src/bb-0.51-06.json` |
-| Ship a board your agents move cards across while they work. | 에이전트가 작업하면서 카드를 옮기는 보드를 만들어 보세요. | thread-detail (hook) | `src/bb-0.51-06.json` |
-| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | 다운로드 가능한 바이너리로만 제공됩니다. 직접 설치한 다음 사용자 지정 에이전트에 명령과 함께 추가하세요. | plugin provider-acp (text) | `src/bb-0.51-10.json` |
-| Ships with bb | bb와 함께 제공 | plugin skills (tooltip) | `src/bb-0.51-06.json` |
-| Short name | 짧은 이름 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 서버 도구 이름 앞에 붙는 짧은 이름(예: linear\_\_create\_issue). 소문자, 숫자, 단일 밑줄로 최대 32자입니다. 기본값은 이름에서 만듭니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Shortcut already used by | 이미 사용 중인 바로 가기: | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show | 표시 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
-| Show 1 more line | 1줄 더 보기 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 클라우드 머신 기본값: 켬. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 데스크톱 기본값: 켬. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 노트북 기본값: 끔. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 유형을 알 수 없는 머신 기본값: 켬. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 서버 기본값: 켬. |  | `src/bb-0.52-02.json` |
-| Show all | 모두 표시 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
-| Show all machines | 모든 머신 표시 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show all notifications | 모든 알림 표시 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

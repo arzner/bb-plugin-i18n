@@ -730,5 +730,201 @@
   {
     "en": "Filters: Status: Active, Paused",
     "de": "Filter: Status: Aktiv, Pausiert"
+  },
+  {
+    "en": "QR code to install bb on iPhone",
+    "de": "QR-Code zur Installation von bb auf dem iPhone"
+  },
+  {
+    "en": "QR code to install bb on Android",
+    "de": "QR-Code zur Installation von bb auf Android"
+  },
+  {
+    "en": "Checkout blocked by an in-progress merge",
+    "de": "Checkout durch laufenden Merge blockiert"
+  },
+  {
+    "en": "Finish or abort the merge to change branches.",
+    "de": "Schließe den Merge ab oder brich ihn ab, um den Branch zu wechseln."
+  },
+  {
+    "en": "Checkout blocked by an in-progress rebase",
+    "de": "Checkout durch laufenden Rebase blockiert"
+  },
+  {
+    "en": "Finish or abort the rebase to change branches.",
+    "de": "Schließe den Rebase ab oder brich ihn ab, um den Branch zu wechseln."
+  },
+  {
+    "en": "Checkout blocked by an in-progress cherry-pick",
+    "de": "Checkout durch laufenden Cherry-Pick blockiert"
+  },
+  {
+    "en": "Finish or abort the cherry-pick to change branches.",
+    "de": "Schließe den Cherry-Pick ab oder brich ihn ab, um den Branch zu wechseln."
+  },
+  {
+    "en": "Checkout blocked by an in-progress revert",
+    "de": "Checkout durch laufenden Revert blockiert"
+  },
+  {
+    "en": "Finish or abort the revert to change branches.",
+    "de": "Schließe den Revert ab oder brich ihn ab, um den Branch zu wechseln."
+  },
+  {
+    "en": "Checkout blocked by an in-progress operation",
+    "de": "Checkout durch laufenden Vorgang blockiert"
+  },
+  {
+    "en": "Finish or abort the operation to change branches.",
+    "de": "Schließe den Vorgang ab oder brich ihn ab, um den Branch zu wechseln."
+  },
+  {
+    "en": "Skills panel options",
+    "de": "Optionen des Skills-Bereichs"
+  },
+  {
+    "en": "GitHub panel options",
+    "de": "Optionen des GitHub-Bereichs"
+  },
+  {
+    "en": "Docs panel options",
+    "de": "Optionen des Dokumentationsbereichs"
+  },
+  {
+    "en": "Storage & retention panel options",
+    "de": "Optionen des Bereichs „Speicher & Aufbewahrung“"
+  },
+  {
+    "en": "New thread, open in split",
+    "de": "Neuer Thread, in geteilter Ansicht geöffnet"
+  },
+  {
+    "en": "Automations, open in split",
+    "de": "Automatisierungen, in geteilter Ansicht geöffnet"
+  },
+  {
+    "en": "Skills, open in split",
+    "de": "Skills, in geteilter Ansicht geöffnet"
+  },
+  {
+    "en": "GitHub, open in split",
+    "de": "GitHub, in geteilter Ansicht geöffnet"
+  },
+  {
+    "en": "Docs, open in split",
+    "de": "Dokumentation, in geteilter Ansicht geöffnet"
+  },
+  {
+    "en": "Tasks, open in split",
+    "de": "Aufgaben, in geteilter Ansicht geöffnet"
+  },
+  {
+    "en": "Storage & retention, open in split",
+    "de": "Speicher & Aufbewahrung, in geteilter Ansicht geöffnet"
+  },
+  {
+    "en": "Use a whole number from 0 to 10000, or leave blank.",
+    "de": "Gib eine ganze Zahl von 0 bis 10000 ein oder lass das Feld leer."
+  },
+  {
+    "en": "Test sent to connected desktop clients with notification permission.",
+    "de": "Test an verbundene Desktop-Clients mit Benachrichtigungsberechtigung gesendet."
+  },
+  {
+    "en": "Test sent to connected web clients with notification permission.",
+    "de": "Test an verbundene Web-Clients mit Benachrichtigungsberechtigung gesendet."
+  },
+  {
+    "en": "Live view of Headless browser",
+    "de": "Live-Ansicht des Headless-Browsers"
+  },
+  {
+    "en": "Last view of Headless browser",
+    "de": "Letzte Ansicht des Headless-Browsers"
+  },
+  {
+    "en": "Starred just now",
+    "de": "Mit Stern markiert: gerade eben"
+  },
+  {
+    "en": "Used just now",
+    "de": "Verwendet: gerade eben"
+  },
+  {
+    "en": "Monaco: fold level 1",
+    "de": "Monaco: bis Ebene 1 falten"
+  },
+  {
+    "en": "Monaco: fold level 2",
+    "de": "Monaco: bis Ebene 2 falten"
+  },
+  {
+    "en": "Monaco: fold level 3",
+    "de": "Monaco: bis Ebene 3 falten"
+  },
+  {
+    "en": "Monaco: fold level 4",
+    "de": "Monaco: bis Ebene 4 falten"
+  },
+  {
+    "en": "Monaco: fold level 5",
+    "de": "Monaco: bis Ebene 5 falten"
+  },
+  {
+    "en": "Type: Included in plugin",
+    "de": "Typ: Im Plugin enthalten"
+  },
+  {
+    "en": "Filters: Type: Included in plugin",
+    "de": "Filter: Typ: Im Plugin enthalten"
+  },
+  {
+    "en": "Type: BB Official",
+    "de": "Typ: BB Official"
+  },
+  {
+    "en": "Filters: Type: BB Official",
+    "de": "Filter: Typ: BB Official"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official",
+    "de": "Typ: Im Plugin enthalten, BB Official"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official",
+    "de": "Filter: Typ: Im Plugin enthalten, BB Official"
+  },
+  {
+    "en": "Type: User",
+    "de": "Typ: Nutzer"
+  },
+  {
+    "en": "Filters: Type: User",
+    "de": "Filter: Typ: Nutzer"
+  },
+  {
+    "en": "Type: Included in plugin, User",
+    "de": "Typ: Im Plugin enthalten, Nutzer"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, User",
+    "de": "Filter: Typ: Im Plugin enthalten, Nutzer"
+  },
+  {
+    "en": "Type: BB Official, User",
+    "de": "Typ: BB Official, Nutzer"
+  },
+  {
+    "en": "Filters: Type: BB Official, User",
+    "de": "Filter: Typ: BB Official, Nutzer"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official, User",
+    "de": "Typ: Im Plugin enthalten, BB Official, Nutzer"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official, User",
+    "de": "Filter: Typ: Im Plugin enthalten, BB Official, Nutzer"
   }
 ]

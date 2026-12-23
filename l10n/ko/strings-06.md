@@ -6,6 +6,75 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View all | 모두 보기 | ToolsView (text) | `src/bb-0.51-07.json` |
+| View details | 세부 정보 보기 | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
+| View installed plugin | 설치된 플러그인 보기 | ToolsView (label) | `src/bb-0.51-07.json` |
+| View listing | 등록 정보 보기 | ToolsView (label) | `src/bb-0.51-07.json` |
+| View log | 로그 보기 | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
+| View on GitHub | GitHub에서 보기 | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| view on GitHub ↗ | GitHub에서 보기 ↗ | plugin github (text) | `src/bb-0.51-11.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | 플러그인 설정과 선택적인 사이드바 바닥글 카드에서 공급자 사용량을 확인합니다. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
+| View the failed bb update | 실패한 bb 업데이트 보기 | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | 확인함 | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | 확인한 파일 | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | 이미지 봄 | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | 보는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | 이미지 보는 중 | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | 음성 캡처가 중단되었습니다 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | 음성 입력 |  | `src/bb-0.51-07.json` |
+| Voice input | 음성 입력 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | 음성 입력 실패 | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | 이 브라우저에서는 음성 입력을 지원하지 않습니다 | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | 음성 입력에는 이 서버에 대한 HTTPS 연결이 필요합니다 | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice preferences | 음성 설정 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Voice recording failed | 음성 녹음 실패 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice transcription was cancelled | 음성 받아쓰기가 취소됨 |  | `src/bb-0.52-04.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
+| Wait, then reload. | 잠시 기다린 다음 다시 불러오세요. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | 에이전트 기다림 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Waiting | 대기 중 | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
+| Waiting for | 대기 대상 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for agents | 에이전트 기다리는 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Waiting for another install to finish. Click to cancel. | 다른 설치가 끝나기를 기다리는 중입니다. 취소하려면 클릭하세요. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waiting for answer | 답변 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for answers to | 답변 대기 대상: | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval | 승인 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval to edit | 편집 승인 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for environment | 환경 대기 중 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for it to connect… | 연결되기를 기다리는 중… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | 머신 연결을 기다리는 중 | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | 권한 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for permissions | 권한 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to connect… | 머신이 연결되기를 기다리는 중… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to reconnect… | 머신이 다시 연결되기를 기다리는 중… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | 로그인 완료를 기다리는 중… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | 이 컴퓨터가 연결되기를 기다리는 중… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | 턴 시작을 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for workspace | 작업 영역 기다리는 중 |  | `src/bb-0.51-07.json` |
+| Waiting for you to approve it. You can approve from any device. | 승인을 기다리는 중입니다. 어떤 기기에서든 승인할 수 있습니다. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Waiting for you to authorize… expires in | 승인을 기다리는 중… 만료까지 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Waiting for your reply | 답장을 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting… | 기다리는 중… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | 에이전트 연결, 프로젝트·플러그인·기기 추가 과정을 다시 안내합니다. | SettingsView (description) | `src/bb-0.51-07.json` |
+| warm | 준비됨 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
+| Warm retro earth tones | 따뜻한 레트로 어스 톤 | index (description) | `src/bb-0.51-07.json` |
+| Warm worktrees | 준비된 워크트리 | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
+| Warm worktrees, multi-folder projects, and new agents | 준비된 워크트리, 다중 폴더 프로젝트, 새 에이전트 | SettingsView (headline) | `src/bb-0.51-07.json` |
+| Warn when offline | 오프라인일 때 경고 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | 경고 |  | `src/bb-0.52-notices.json` |
+| Warnings | 경고 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | 중단됨 |  | `core.json` |
+| Web | 웹 | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web notifications | 웹 알림 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
+| web search | 웹 검색 |  | `core.json` |
+| Weekly | 주간 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
+| Weekly limit | 주간 한도 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | 주간 사용량 |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 사이드바의 새 스레드, 플러그인, 스킬, 플러그인 페이지를 그리는 요소입니다. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| What Enter does in the prompt box while the thread runs. | 스레드가 실행 중일 때 프롬프트 입력란에서 Enter의 동작입니다. | SettingsView (description) | `src/bb-0.51-07.json` |
+| What is thread storage? | 스레드 저장소란? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | 이 프로젝트의 새 스레드가 시작할 때의 설정입니다. bb는 여기서 마지막으로 사용한 옵션을 기억합니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| What should change? | 무엇을 바꿀까요? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
 | What you can build with bb plugins | bb 플러그인으로 만들 수 있는 것 | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
 | What's new in bb | bb의 새로운 기능 | SettingsView (text) | `src/bb-0.51-07.json` |
 | When | 시기 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |

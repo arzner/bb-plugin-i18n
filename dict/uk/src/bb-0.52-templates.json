@@ -750,5 +750,201 @@
   {
     "en": "Filters: Status: Active, Paused",
     "uk": "Фільтри: Статус: Активні, призупинені"
+  },
+  {
+    "en": "QR code to install bb on iPhone",
+    "uk": "QR-код для встановлення bb на iPhone"
+  },
+  {
+    "en": "QR code to install bb on Android",
+    "uk": "QR-код для встановлення bb на Android"
+  },
+  {
+    "en": "Checkout blocked by an in-progress merge",
+    "uk": "Перехід заблоковано незавершеним злиттям"
+  },
+  {
+    "en": "Finish or abort the merge to change branches.",
+    "uk": "Заверши або перерви злиття, щоб змінити гілку."
+  },
+  {
+    "en": "Checkout blocked by an in-progress rebase",
+    "uk": "Перехід заблоковано незавершеним ребейзом"
+  },
+  {
+    "en": "Finish or abort the rebase to change branches.",
+    "uk": "Заверши або перерви ребейз, щоб змінити гілку."
+  },
+  {
+    "en": "Checkout blocked by an in-progress cherry-pick",
+    "uk": "Перехід заблоковано незавершеним cherry-pick"
+  },
+  {
+    "en": "Finish or abort the cherry-pick to change branches.",
+    "uk": "Заверши або перерви cherry-pick, щоб змінити гілку."
+  },
+  {
+    "en": "Checkout blocked by an in-progress revert",
+    "uk": "Перехід заблоковано незавершеним revert"
+  },
+  {
+    "en": "Finish or abort the revert to change branches.",
+    "uk": "Заверши або перерви revert, щоб змінити гілку."
+  },
+  {
+    "en": "Checkout blocked by an in-progress operation",
+    "uk": "Перехід заблоковано незавершеною операцією"
+  },
+  {
+    "en": "Finish or abort the operation to change branches.",
+    "uk": "Заверши або перерви операцію, щоб змінити гілку."
+  },
+  {
+    "en": "Skills panel options",
+    "uk": "Параметри панелі навичок"
+  },
+  {
+    "en": "GitHub panel options",
+    "uk": "Параметри панелі GitHub"
+  },
+  {
+    "en": "Docs panel options",
+    "uk": "Параметри панелі документів"
+  },
+  {
+    "en": "Storage & retention panel options",
+    "uk": "Параметри панелі «Сховище й зберігання»"
+  },
+  {
+    "en": "New thread, open in split",
+    "uk": "Новий тред, відкрито поруч"
+  },
+  {
+    "en": "Automations, open in split",
+    "uk": "Автоматизації, відкрито поруч"
+  },
+  {
+    "en": "Skills, open in split",
+    "uk": "Навички, відкрито поруч"
+  },
+  {
+    "en": "GitHub, open in split",
+    "uk": "GitHub, відкрито поруч"
+  },
+  {
+    "en": "Docs, open in split",
+    "uk": "Документи, відкрито поруч"
+  },
+  {
+    "en": "Tasks, open in split",
+    "uk": "Завдання, відкрито поруч"
+  },
+  {
+    "en": "Storage & retention, open in split",
+    "uk": "Сховище й зберігання, відкрито поруч"
+  },
+  {
+    "en": "Use a whole number from 0 to 10000, or leave blank.",
+    "uk": "Введи ціле число від 0 до 10000 або залиш поле порожнім."
+  },
+  {
+    "en": "Test sent to connected desktop clients with notification permission.",
+    "uk": "Тест надіслано під’єднаним клієнтам для ПК з дозволом на сповіщення."
+  },
+  {
+    "en": "Test sent to connected web clients with notification permission.",
+    "uk": "Тест надіслано під’єднаним вебклієнтам з дозволом на сповіщення."
+  },
+  {
+    "en": "Live view of Headless browser",
+    "uk": "Трансляція браузера без інтерфейсу"
+  },
+  {
+    "en": "Last view of Headless browser",
+    "uk": "Останній кадр браузера без інтерфейсу"
+  },
+  {
+    "en": "Starred just now",
+    "uk": "Додано в обране щойно"
+  },
+  {
+    "en": "Used just now",
+    "uk": "Використано щойно"
+  },
+  {
+    "en": "Monaco: fold level 1",
+    "uk": "Monaco: згорнути до рівня 1"
+  },
+  {
+    "en": "Monaco: fold level 2",
+    "uk": "Monaco: згорнути до рівня 2"
+  },
+  {
+    "en": "Monaco: fold level 3",
+    "uk": "Monaco: згорнути до рівня 3"
+  },
+  {
+    "en": "Monaco: fold level 4",
+    "uk": "Monaco: згорнути до рівня 4"
+  },
+  {
+    "en": "Monaco: fold level 5",
+    "uk": "Monaco: згорнути до рівня 5"
+  },
+  {
+    "en": "Type: Included in plugin",
+    "uk": "Тип: Входить до плагіна"
+  },
+  {
+    "en": "Filters: Type: Included in plugin",
+    "uk": "Фільтри: Тип: Входить до плагіна"
+  },
+  {
+    "en": "Type: BB Official",
+    "uk": "Тип: BB Official"
+  },
+  {
+    "en": "Filters: Type: BB Official",
+    "uk": "Фільтри: Тип: BB Official"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official",
+    "uk": "Тип: Входить до плагіна, BB Official"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official",
+    "uk": "Фільтри: Тип: Входить до плагіна, BB Official"
+  },
+  {
+    "en": "Type: User",
+    "uk": "Тип: Користувач"
+  },
+  {
+    "en": "Filters: Type: User",
+    "uk": "Фільтри: Тип: Користувач"
+  },
+  {
+    "en": "Type: Included in plugin, User",
+    "uk": "Тип: Входить до плагіна, користувач"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, User",
+    "uk": "Фільтри: Тип: Входить до плагіна, користувач"
+  },
+  {
+    "en": "Type: BB Official, User",
+    "uk": "Тип: BB Official, користувач"
+  },
+  {
+    "en": "Filters: Type: BB Official, User",
+    "uk": "Фільтри: Тип: BB Official, користувач"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official, User",
+    "uk": "Тип: Входить до плагіна, BB Official, користувач"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official, User",
+    "uk": "Фільтри: Тип: Входить до плагіна, BB Official, користувач"
   }
 ]

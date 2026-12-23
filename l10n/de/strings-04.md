@@ -6,6 +6,33 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Claude- und Codex-Konten verwalten und den Hub des Account Pooler ansehen | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage machines in bb | Rechner in bb verwalten |  | `src/bb-0.50-09.json` |
+| Manage mobile, web, and desktop notifications | Benachrichtigungen auf Mobilgerät, im Web und auf dem Desktop verwalten | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | Ausstehende automatische Anbieter-Wiederholungen verwalten | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Verwalte geplante bb-Arbeit über Projekte und Ordner hinweg. Automatisierungen führen wiederkehrende oder einmalige Aufgaben ohne manuelle Prompts aus. | plugin automations (description) | `src/bb-0.50-28.json` |
+| Managed in | Verwaltet in | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| Manual | Manuell | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-34.json` |
+| Manual compact buffer | Puffer für manuelles Komprimieren |  | `src/claude-code-context.json` |
+| Manual install | Manuelle Installation | plugin provider-acp (manual-install) | `src/bb-0.50-32.json` |
+| Manually | Manuell |  | `src/bb-0.50-09.json` |
+| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | Viele Funktionen von bb selbst sind mit denselben Werkzeugen gebaut, die du auch hast. Die GitHub-Integration, die Erinnerung der Agents, geplante Jobs und sogar der Fernzugriff sind alles Plugins. |  | `src/bb-0.50-09.json` |
+| Mark a file Viewed at a revision returned by files. | Eine Datei bei einer von files gelieferten Revision als angesehen markieren. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
+| Mark as unread | Als ungelesen markieren |  | `src/bb-0.50-09.json` |
+| Mark read | Als gelesen markieren | index (label) | `src/bb-0.50-03.json` |
+| Mark read / unread | Als gelesen / ungelesen markieren | index (title) | `src/bb-0.50-03.json` |
+| Mark read and Pin can be bound to keyboard shortcuts. | „Als gelesen markieren“ und „Anheften“ lassen sich Tastenkürzeln zuweisen. |  | `src/bb-0.50-09.json` |
+| Mark ready | Als bereit markieren | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
+| Mark ready for review | Als bereit zum Review markieren | plugin github-pr-status (text, textValue) | `src/bb-0.50-30.json` |
+| Mark the environment's draft pull request ready for review. | Den Pull-Request-Entwurf der Umgebung als bereit für das Review markieren. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
+| Mark the focused thread read or unread. | Den fokussierten Thread als gelesen oder ungelesen markieren. | app-command-metadata (text) | `src/bb-0.50-03.json` |
+| Mark thread read or unread | Thread als gelesen oder ungelesen markieren | app-command-metadata (text) | `src/bb-0.50-03.json` |
+| Mark unread | Als ungelesen markieren | index (label) | `src/bb-0.50-03.json` |
+| Markdown formatting in prompt box | Markdown-Formatierung im Eingabefeld |  | `src/bb-0.50-09.json` |
+| Markdown view mode | Markdown-Ansichtsmodus | FilePreview (text) | `src/bb-0.50-01.json` |
+| Marketplace | Marktplatz | ToolsView (label) | `src/bb-0.50-25.json` |
+| Marketplace link copied | Marktplatz-Link kopiert | ToolsView (successMessage) | `src/bb-0.50-25.json` |
+| Marketplace refreshed | Marktplatz aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
 | Marketplace removed | Marktplatz entfernt | SettingsView (text) | `src/bb-0.50-20.json` |
 | Marketplace source | Quelle des Marktplatzes | SettingsView (aria-label) | `src/bb-0.50-20.json` |
 | Marketplace subdirectory | Unterverzeichnis des Marktplatzes | SettingsView (aria-label) | `src/bb-0.50-20.json` |
@@ -117,6 +144,11 @@
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
+| Monaco: fold level 1 | Monaco: bis Ebene 1 falten |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 2 | Monaco: bis Ebene 2 falten |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 3 | Monaco: bis Ebene 3 falten |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 4 | Monaco: bis Ebene 4 falten |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 5 | Monaco: bis Ebene 5 falten |  | `src/bb-0.52-templates.json` |
 | Monitored | Überwacht | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Monitoring | Überwacht gerade | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Monthly | Monatlich | plugin provider-acp (label) | `src/bb-0.50-36.json` |
@@ -239,6 +271,7 @@
 | New plugin options | Optionen für neues Plugin |  | `src/bb-0.50-10.json` |
 | New preset | Neue Voreinstellung | plugin tasks (text, title) | `src/bb-0.50-34.json` |
 | New project | Neues Projekt | plugin tasks, root-compose (text, title) | `src/bb-0.50-17.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Neue Prompts enthalten die Nachrichten darüber nicht. Thread-Verlauf und Dateien bleiben unverändert. |  | `src/bb-0.52-notices.json` |
 | New section | Neuer Abschnitt | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | New server address | Neue Serveradresse | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.50-15.json` |
 | New surfaces: | Neue Oberflächen: |  | `src/bb-0.50-10.json` |
@@ -255,6 +288,7 @@
 | New thread in Threads | Neuer Thread im Abschnitt „Threads“ |  | `core.json` |
 | New thread options | Optionen für neuen Thread |  | `src/bb-0.50-10.json` |
 | New thread — open in split | Neuer Thread – in geteilter Ansicht öffnen |  | `src/bb-0.50-10.json` |
+| New thread, open in split | Neuer Thread, in geteilter Ansicht geöffnet |  | `src/bb-0.52-templates.json` |
 | New to this local Cloud? | Neu in dieser lokalen Cloud? |  | `src/bb-0.50-10.json` |
 | New Todo task | Neue Aufgabe: Zu erledigen |  | `src/bb-0.52-templates.json` |
 | New window | Neues Fenster | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -878,6 +912,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi-Lauf unerwartet unterbrochen; keine automatische Fortsetzung versucht |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi-Update verfügbar |  | `src/bb-0.50-11.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Der eigene Katalog von pi wurde nicht gefunden – Speichern ist blockiert, bis er geprüft werden kann. |  | `src/bb-0.50-11.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Die Sitzungsdatei von pi ist keine gültige pi-Sitzung, daher geht die Unterhaltung in einer neuen Sitzung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Die Sitzungsdatei von pi fehlte, daher geht die Unterhaltung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi: Modelle werden geladen… |  | `src/bb-0.50-11.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Wähle ein anderes Ziel oder nutze die Option für einen vorhandenen Ordner, um auf das zu verweisen, was schon da ist. | root-compose (text) | `src/bb-0.50-19.json` |
 | Pick a time in the future. | Wähle einen Zeitpunkt in der Zukunft. | plugin-frontend (text) | `src/bb-0.50-17.json` |
@@ -978,41 +1014,5 @@
 | Port to share | Freizugebender Port | plugin connect (aria-label) | `src/bb-0.50-29.json` |
 | Post front matter is not closed | Das Front Matter des Beitrags ist nicht geschlossen |  | `src/bb-0.50-11.json` |
 | Post must start with --- front matter | Der Beitrag muss mit Front Matter (---) beginnen |  | `src/bb-0.50-11.json` |
-| Posting… | Wird gepostet… | plugin github (text) | `src/bb-0.50-31.json` |
-| PR review | PR-Review | plugin skills (label) | `src/bb-0.50-25.json` |
-| PR unavailable | PR nicht verfügbar | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Konten unterhalb dieses Kontingentanteils bevorzugen. Konten darüber werden weiter genutzt, solange der Anbieter sie annimmt. |  | `src/bb-0.50-27.json` |
-| Preferences and drafts | Einstellungen und Entwürfe |  | `src/bb-0.50-11.json` |
-| Preferred microphone (unavailable) | Bevorzugtes Mikrofon (nicht verfügbar) | MicrophonePreferences (label) | `src/bb-0.50-15.json` |
-| Preferred microphone is disconnected. Using another input until it reconnects. | Das bevorzugte Mikrofon ist getrennt. Bis es sich wieder verbindet, wird ein anderer Eingang verwendet. | SettingsView (text) | `src/bb-0.50-20.json` |
-| Preferred microphone unavailable. Using another input until it returns. | Bevorzugtes Mikrofon nicht verfügbar. Bis es zurück ist, wird ein anderer Eingang verwendet. | MicrophonePreferences (text) | `src/bb-0.50-15.json` |
-| Prefix | Präfix | plugin tasks (label) | `src/bb-0.50-34.json` |
-| Prefix must start a valid git branch name | Das Präfix muss ein gültiger Anfang eines Git-Branch-Namens sein | index (message) | `src/bb-0.50-03.json` |
-| Prepare and submit a BB plugin to the Community marketplace when publication or a marketplace PR is requested. | Ein BB-Plugin vorbereiten und beim Community-Marktplatz einreichen, wenn eine Veröffentlichung oder ein Marktplatz-PR gewünscht ist. |  | `src/bb-0.50-11.json` |
-| Prepare and submit a BB plugin to the Community marketplace. | Ein BB-Plugin für den Community-Marktplatz vorbereiten und einreichen. |  | `src/bb-0.50-35.json` |
-| Preparing a command… | Befehl wird vorbereitet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
-| Preparing a reconnect command… | Befehl zum erneuten Verbinden wird vorbereitet… | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
-| Preparing an enrollment command… | Registrierungsbefehl wird vorbereitet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
-| Preparing machine enrollment | Registrierung des Rechners wird vorbereitet | server (report.step) | `src/bb-0.52-03.json` |
-| Presented plan | Plan vorgelegt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Presenting plan | Legt Plan vor | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
-| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Dieser Rechner wird gesichert. Laufende Runden werden unterbrochen und offene Terminals geschlossen, bevor das Dateisystem gespeichert wird. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Preset | Voreinstellung | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
-| Presets | Voreinstellungen | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Presets available when dispatching a task to an agent. | Voreinstellungen, die beim Übergeben einer Aufgabe an einen Agent verfügbar sind. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Presets pick the provider, model, and guardrails for dispatched threads. | Voreinstellungen legen Anbieter, Modell und Leitplanken für übergebene Threads fest. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Press a non-modifier key. | Drücke eine Taste, die keine Sondertaste ist. | SettingsView (text) | `src/bb-0.50-20.json` |
-| Press keys | Tasten drücken | SettingsView (text) | `src/bb-0.50-20.json` |
-| Press the question card's Cancel button. | Die Schaltfläche „Abbrechen“ der Fragekarte drücken. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Press the question card's Next or Submit button. | Die Schaltfläche „Weiter“ oder „Senden“ der Fragekarte drücken. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Press ⌘C | Drücke ⌘C | plugin connect (text) | `src/bb-0.50-29.json` |
-| Prevent Codex from starting native subagents so agents use bb for delegation. | Verhindern, dass Codex eigene Subagents startet, damit Agents über bb delegieren. | plugin provider-codex (description) | `src/bb-0.50-37.json` |
-| Prevent idle sleep | Ruhezustand bei Inaktivität verhindern | plugin keep-awake (title) | `src/bb-0.50-31.json` |
-| Preview | Vorschau | FilePreview, plugin theme-preview (text, mock) | `src/bb-0.50-01.json` |
-| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | Zeige bb-Themes in der Vorschau und prüfe sie auf typischen App-Bildschirmen, Komponenten, Overlays, Style-Tokens und mit Kontrastprüfungen. | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.50-27.json` |
-| Preview PDF files with the browser's built-in viewer. | Zeigt PDF-Dateien im integrierten Viewer des Browsers an. | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.50-27.json` |
-| Previous | Zurück | plugin automations, plugin plugin-api-docs (text) | `src/bb-0.50-28.json` |
-| Previous image | Vorheriges Bild | plugin-sdk-thread-members (aria-label) | `src/bb-0.50-17.json` |
-| Previous match | Vorheriger Treffer | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/bb-0.50-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,42 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Personal — contains a thread open in split | Личное — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
+| Personalize how bb looks and feels. | Настраивай внешний вид и ощущения от bb. | index, marketplace (description) | `src/bb-0.50.json` |
+| Perspectives | Перспективы |  | `src/wave6.json` |
+| Perspectives plugin details | Сведения о плагине Perspectives |  | `src/wave2-02.json` |
+| Perspectives settings | Настройки «Перспектив» |  | `src/wave6.json` |
+| Phases | Фазы | plugin workflows (text) | `src/bb-0.50-plugins.json` |
+| Phone paired | Телефон сопряжён | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Phosphor | *kept in English on purpose* |  | `src/wave2-03.json` |
+| Pi | *same as English* |  | `src/wave2-03.json` |
+| Pi completes each assistant message on time, Claude Code threads fork when | Pi завершает каждое сообщение ассистента вовремя, треды Claude Code форкаются, когда |  | `src/wave5.json` |
+| Pi Gateways | Шлюзы Pi |  | `src/wave6.json` |
+| Pi Gateways settings | Настройки шлюзов Pi |  | `src/wave6.json` |
+| Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `core.json` |
+| pi reserves this name for itself. It cannot be edited here. | Это имя pi занял под себя. Здесь его редактировать нельзя. |  | `src/pi-gateways.json` |
+| Pi run failed | Запуск Pi не удался |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
+| Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
+| pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сессии pi не является корректной сессией pi, поэтому разговор продолжается в новой сессии без прежнего контекста. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Файла сессии pi не было, поэтому разговор продолжается без прежнего контекста. |  | `src/bb-0.52-notices.json` |
+| Pi: Loading models... | Pi: Загрузка моделей... |  | `src/wave6.json` |
+| Pick a different destination, or use the existing-folder option to point at what's already there. | Выбери другое место назначения или используй вариант существующей папки, чтобы указать на то, что там уже есть. | root-compose (text) | `src/wave3.json` |
+| Pick a time in the future. | Выбери время в будущем. | plugin-frontend (text) | `src/bb-0.50.json` |
+| Pick a time within the next year. | Выбери время в пределах следующего года. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.50.json` |
+| Pick a worktree | Выбери рабочее дерево |  | `src/wave2-10.json` |
+| Pick an environment | Выбери окружение | root-compose (label) | `src/bb-0.50.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Выбери ровно один флаг расписания и один режим выполнения: агент (--prompt) или скрипт (--script или --script-file). Без --provider и --model наследуются значения вызывающего треда, проекта или пользователя и провайдера. | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick its address — every bb gets its own URL. | Выбери адрес — у каждого bb свой URL. |  | `src/wave2-10.json` |
+| Pick them. | Выбери их. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pick up skills added or changed on disk during this session | Подхватывать навыки, добавленные или изменённые на диске во время этой сессии |  | `src/wave5.json` |
+| Pick your address | Выбери свой адрес |  | `src/wave2-10.json` |
+| Pin | Закрепить | index (label, title) | `core.json` |
+| Pin or unpin the focused thread. | Закрепить или открепить выбранный тред. | app-command-metadata (text) | `src/wave5.json` |
+| Pin or unpin thread | Закрепить или открепить тред | app-command-metadata (text) | `src/wave5.json` |
+| Pin thread context | Закрепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
+| Pink | Розовый | SettingsView, plugin tasks (label, pink) | `core.json` |
 | Pinned | Закреплённые | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/batch3.json` |
 | Pinned actions | Действия с разделом «Закреплённые» |  | `core.json` |
 | Pinned memory | Закреплённое воспоминание | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
@@ -273,6 +309,8 @@
 | Put your agents to work. | Отправь агентов работать. |  | `src/wave2-10.json` |
 | QA override for Anthropic traffic. | QA-переопределение для трафика Anthropic. |  | `src/bb-0.50-plugins.json` |
 | QA override for ChatGPT Codex traffic. | QA-переопределение для трафика ChatGPT Codex. |  | `src/bb-0.50-plugins.json` |
+| QR code to install bb on Android | QR-код для установки bb на Android |  | `src/bb-0.52-templates.json` |
+| QR code to install bb on iPhone | QR-код для установки bb на iPhone |  | `src/bb-0.52-templates.json` |
 | QR code to pair the bb mobile app | QR-код для сопряжения мобильного приложения bb | plugin connect (alt) | `src/bb-0.50-plugins.json` |
 | QR code to sign another device in | QR-код для входа на другом устройстве | SettingsView (alt) | `src/bb-0.52-01.json` |
 | query.state.dataUpdatedAt | *same as English* |  | `src/wave2-12.json` |
@@ -796,6 +834,7 @@
 | Row actions | Действия со строкой | plugin thread-list (aria-label) | `src/bb-0.50-plugins.json` |
 | Rows | Строки | plugin thread-list (aria-label, text) | `src/bb-0.50-plugins.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | правилах, хуках, отвечающих «ask», и собственных проверках безопасности Claude Code. |  | `src/wave5.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Выполни /mcp в Claude Code на машине, где работает этот тред, войди и затем отправь сообщение. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Выполни \`bb mcp-gateway add --help\`, чтобы увидеть допустимые значения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Выполни \`bb mcp-gateway list\`, чтобы увидеть подключения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машине, чтобы войти. |  | `src/runtime.json` |
@@ -968,44 +1007,5 @@
 | Search scope | Область поиска | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | Search settings | Поиск по настройкам | SettingsSidebar, app-command-metadata (aria-label, text) | `src/wave5.json` |
 | Search shortcuts | Поиск горячих клавиш | SettingsView (placeholder) | `src/batch4.json` |
-| Search skills | Поиск навыков | plugin skills (searchPlaceholder) | `src/wave2-01.json` |
-| Search tasks | Поиск задач | plugin tasks (aria-label) | `src/bb-0.51.json` |
-| Search the focused terminal scrollback. | Поиск по скроллбэку выбранного терминала. | app-command-metadata (text) | `src/wave5.json` |
-| Search the text shown in the current bb desktop window. | Поиск текста, показанного в текущем окне bb desktop. | app-command-metadata (text) | `src/wave5.json` |
-| Search the thread's files in a new panel tab. | Искать по файлам треда в новой вкладке панели. | app-command-metadata (text) | `src/bb-0.52-01.json` |
-| Search this vault | Поиск по этому хранилищу | plugin docs (placeholder) | `src/bb-0.50-plugins.json` |
-| Search threads | Поиск по тредам | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `core.json` |
-| Search threads (Ctrl + K) | Поиск по тредам (Ctrl + K) |  | `core.json` |
-| Search threads in the quick palette. | Искать треды в быстрой палитре. | app-command-metadata (text) | `src/wave5.json` |
-| Search threads options | Опции поиска тредов |  | `src/wave6.json` |
-| Search threads… | Поиск тредов… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.50.json` |
-| Search title, project, or message… | Поиск по названию, проекту или сообщению… | CommandPaletteDialog (placeholder) | `src/bb-0.50.json` |
-| Search titles | Поиск по названиям | plugin storage-retention (placeholder) | `src/bb-0.51.json` |
-| Search workspace files in a new panel tab. | Искать файлы рабочего пространства в новой вкладке панели. |  | `src/wave2-04.json` |
-| Search worktrees | Поиск рабочих деревьев | plugin environment-git-worktree (ariaLabel, placeholder) | `src/bb-0.50-plugins.json` |
-| SearchBar | *kept in English on purpose* |  | `src/wave2-10.json` |
-| SearchBar.tsx | *kept in English on purpose* |  | `src/wave2-10.json` |
-| Searched | Выполнен поиск | plugin provider-acp, thread-detail (completed, text) | `src/wave2-10.json` |
-| Searched bb tools | Выполнен поиск инструментов bb | plugin provider-acp (completed) | `src/bb-0.52-02.json` |
-| Searched files | Поиск по файлам выполнен | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Searched for y | Выполнен поиск y |  | `src/wave2-10.json` |
-| Searched MCP tools | Выполнен поиск инструментов MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
-| Searched the web | Выполнен поиск в интернете | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/wave5.json` |
-| Searched tools | Поиск по инструментам выполнен | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Searching | Ищет | plugin provider-acp, thread-detail (pending, text) | `src/wave5.json` |
-| Searching bb tools | Поиск инструментов bb | plugin provider-acp (pending) | `src/bb-0.52-02.json` |
-| Searching commands… | Поиск команд… | plugin composer (text) | `src/wave2-10.json` |
-| Searching files | Ищет в файлах | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Searching files... | Поиск файлов… | NewTabPage (message) | `src/wave2-10.json` |
-| Searching MCP tools | Поиск инструментов MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Searching mentions… | Поиск упоминаний… | plugin composer (text) | `src/wave2-10.json` |
-| Searching prompts | Поиск промптов | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
-| Searching the web | Поиск в вебе | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/wave6.json` |
-| Searching threads | Поиск тредов | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Searching threads... | Поиск тредов… |  | `src/wave2-07.json` |
-| Searching tools | Ищет инструменты | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Secondary limit | Вторичный лимит | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Secrets | Секреты | marketplace, plugin plugin-api-docs, plugin secrets (displayName, firstParty, manifest.name) | `core.json` |
-| Secrets will be written directly to | Секреты будут записаны прямо в | plugin secrets (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -737,10 +737,10 @@ The lead "Delivering answers to" reads «Передавання відповід
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Очікування схвалення на редагування &lt;path&gt; |
 | file changes (after "Permission denied:"), web search (a search without queries) | зміни файлів, вебпошук |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | призначено, звільнено від, передано |
-| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | призначено батьківському треду, звільнено від батьківського треда, передано батьківському треду |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | призначено батьківському треду, звільнено від батьківського треду, передано батьківському треду |
 | error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | помилка, перервано (as the summary's «перервано: {n}»); the hint «Файл прочитано (3s, помилка)» |
 
-The leads report what happened in the neuter, like «Змінено», «Прочитано»: «Перервано», «звільнено від». bb's fallback "parent" (a change that names no parent) takes its case from the verb, so each verb has a row entry with it (#213): «призначено батьківському треду», «звільнено від батьківського треда», «передано батьківському треду».
+The leads report what happened in the neuter, like «Змінено», «Прочитано»: «Перервано», «звільнено від». bb's fallback "parent" (a change that names no parent) takes its case from the verb, so each verb has a row entry with it (#213): «призначено батьківському треду», «звільнено від батьківського треду», «передано батьківському треду».
 
 ## bb's small labels (#212, #215)
 
@@ -1039,3 +1039,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | a thread open in split (the sidebar's mini-map: "<title> — open in split") | «<title> — відкритий поруч», as «Відкрити поруч»; a section «<name> — є тред, відкритий поруч» |
 | a row action's slot ("Row action 1: Archive") | «Дія з рядком 1: …», as «Дії з рядком» |
 | the Account Pooler's parent pool | «надсилаються до пулу на <host>»; a provider's own credentials «власні облікові дані» |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | uk |
+|---|---|
+| a shared port's URL (bb connect) | «URL спільного порту», as "Shared ports" «Спільні порти» |
+| an account's usage window (the usage panel's warning) | «вікно ліміту» |
+| a starred prompt's time (Prompt Library) | «Додано в обране 3 хв тому», «Використано 2 дн. тому» |
+| an in-progress Git operation (the checkout picker) | «незавершеним злиттям», «незавершеним ребейзом»; cherry-pick and revert stay English |
+| a panel open in split (the navigation's mini-map) | «Документи, відкрито поруч» |
+| LLM tokens (Codex's goal) | «токен», with all three plural forms |

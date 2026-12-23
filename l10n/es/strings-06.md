@@ -6,6 +6,75 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View the failed bb update | Ver la actualización fallida de bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | Visto | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | Archivos vistos | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | Imagen vista | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | Viendo | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | Viendo imagen | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | Se canceló la captura de voz | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | Entrada de voz |  | `src/bb-0.51-07.json` |
+| Voice input | Entrada de voz | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | Falló la entrada de voz | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | La entrada de voz no es compatible con este navegador | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | La entrada de voz necesita una conexión HTTPS con este servidor | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice preferences | Preferencias de voz | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Voice recording failed | Falló la grabación de voz | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice transcription was cancelled | Se canceló la transcripción de voz |  | `src/bb-0.52-05.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
+| Wait, then reload. | Espera y recarga. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | Agentes esperados | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Waiting | Esperando | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
+| Waiting for | Esperando | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for agents | Esperando a los agentes | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Waiting for another install to finish. Click to cancel. | Esperando a que termine otra instalación. Haz clic para cancelar. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waiting for answer | Esperando respuesta | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for answers to | Esperando respuestas a | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval | Esperando aprobación | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval to edit | Esperando aprobación para editar | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for environment | Esperando el entorno | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for it to connect… | Esperando a que se conecte… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Esperando la conexión de la máquina | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | Esperando permiso | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for permissions | Esperando permisos | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to connect… | Esperando a que la máquina se conecte… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to reconnect… | Esperando a que la máquina se reconecte… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | Esperando a que termine el inicio de sesión… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | Esperando a que este equipo se conecte… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | Esperando el inicio del turno | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for workspace | Esperando al espacio de trabajo |  | `src/bb-0.51-07.json` |
+| Waiting for you to approve it. You can approve from any device. | Esperando a que lo apruebes. Puedes aprobarlo desde cualquier dispositivo. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Waiting for you to authorize… expires in | Esperando tu autorización… caduca en | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Waiting for your reply | Esperando tu respuesta | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting… | Esperando… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | Repasa de nuevo cómo conectar un agente y añadir proyectos, plugins y dispositivos. | SettingsView (description) | `src/bb-0.51-07.json` |
+| warm | en reserva | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
+| Warm retro earth tones | Tonos tierra cálidos y retro | index (description) | `src/bb-0.51-07.json` |
+| Warm worktrees | Worktrees listos | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
+| Warm worktrees, multi-folder projects, and new agents | Worktrees listos, proyectos con varias carpetas y agentes nuevos | SettingsView (headline) | `src/bb-0.51-07.json` |
+| Warn when offline | Avisar cuando esté sin conexión | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Advertencia |  | `src/bb-0.52-notices.json` |
+| Warnings | Advertencias | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | se interrumpió |  | `core.json` |
+| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web notifications | Notificaciones web | plugin push-notifications (label) | `src/bb-0.51-11.json` |
+| web search | búsqueda web |  | `core.json` |
+| Weekly | Semanal | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
+| Weekly limit | Límite semanal | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | Uso semanal |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Qué dibuja Nuevo hilo, Plugins, Habilidades y las páginas de plugins en la barra lateral. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| What Enter does in the prompt box while the thread runs. | Qué hace Intro en el cuadro del prompt mientras el hilo se ejecuta. | SettingsView (description) | `src/bb-0.51-07.json` |
+| What is thread storage? | ¿Qué es el almacenamiento del hilo? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | Con qué empiezan los hilos nuevos de este proyecto. bb recuerda las últimas opciones que usaste aquí. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| What should change? | ¿Qué debe cambiar? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| What you can build with bb plugins | Qué puedes crear con plugins de bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
+| What's new in bb | Novedades de bb | SettingsView (text) | `src/bb-0.51-07.json` |
+| When | Cuándo | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | Cuando termina un turno, agrupa su trabajo en una fila «Trabajó durante» y deja visible la respuesta final. Desactiva la contracción para ver todos los pasos de un turno terminado. | SettingsView (text) | `src/bb-0.51-07.json` |
+| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | Cuando un hilo inactivo tiene al menos 100k tokens y la caché de su prompt caducó, el cuadro de mensaje ofrece compactar antes del siguiente envío. Funciona con los proveedores compatibles (p. ej., Claude Code, Pi). | SettingsView (description) | `src/bb-0.51-07.json` |
+| When stuck | Si se atasca | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
+| When to send | Cuándo enviar | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
+| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Cuando usas BB en remoto, indica a los agentes que compartan servidores mediante Connect. Se aplica a las sesiones de agente nuevas. | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | Dónde se crean los hilos de agentes para los repos que no están vinculados a un proyecto de BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | Dónde se ejecutan los agentes | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Dónde existe la conexión: "global" para todos los proyectos (por defecto) o un ID de proyecto solo para ese proyecto. Desde un hilo, "project" es el proyecto del hilo, y la persona puede cambiarlo en la tarjeta | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |

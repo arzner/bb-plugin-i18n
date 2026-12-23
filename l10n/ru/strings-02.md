@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Clone destination | Папка назначения для клонирования | root-compose (aria-label) | `src/batch1.json` |
+| Clone from the project remote | Клонировать из удалённого репозитория проекта | root-compose (title) | `src/batch2.json` |
+| Cloning onto | Клонирование на | root-compose (text) | `src/bb-0.50.json` |
+| Close | Закрыть | AppUpdateHostViews, OnboardingFirstRun, ServerMoveOverlayController +20 (aria-label, text, tooltip) | `core.json` |
+| Close adding a machine | Закрыть добавление машины | OnboardingFirstRun (label) | `src/bb-0.50.json` |
+| Close Advisor | Закрыть Advisor |  | `src/wave5.json` |
+| Close filename search | Закрыть поиск по имени файла | plugin git (aria-label) | `src/bb-0.50-plugins.json` |
+| Close find bar | Закрыть строку поиска | BrowserTabDeck (label) | `src/batch2.json` |
 | Close focused chat pane | Закрыть текущую область чата | app-command-metadata (text) | `src/wave2-01.json` |
 | Close Hand off | Закрыть передачу |  | `src/wave6.json` |
 | Close image preview | Закрыть превью изображения | plugin-sdk-thread-members (text) | `src/batch1.json` |
@@ -748,7 +756,9 @@
 | Do you want to make these changes? | Внести эти изменения? | thread-detail (title) | `src/wave2-08.json` |
 | Do you want to run this command? | Запустить эту команду? | thread-detail (title) | `src/wave2-08.json` |
 | Docs | Документация | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `core.json` |
+| Docs panel options | Параметры панели документации |  | `src/bb-0.52-templates.json` |
 | Docs shows changes from other windows, agents and | Docs показывает изменения из других окон, агентов и |  | `src/wave5.json` |
+| Docs, open in split | Документация, открыто рядом |  | `src/bb-0.52-templates.json` |
 | Document | Документ | plugin docs (title) | `src/bb-0.50-plugins.json` |
 | Document actions | Действия с документом | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |
 | Document content | Содержимое документа | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |
@@ -943,6 +953,7 @@
 | Exchanging authorization code for tokens... | Обмен кода авторизации на токены… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Выполняет скрипт воркфлоу, который детерминированно управляет несколькими субагентами. Воркфлоу выполняются в фоне — инструмент сразу возвращает ID запуска и `previewDirective`. После успешного вызова агент выводит эту директиву ровно один раз отдельной строкой (не в блоке кода), чтобы BB показывал ход выполнения в чате в реальном времени. Уведомление о завершении приходит в исходный тред. Краткую сводку даёт `bb workflows status <run-id>`. Для подробной истории ограниченная страница JSONL из `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` перенаправляется в файл на выбранной машине (у тредов без хоста нет `$BB_THREAD_STORAGE`), затем файл изучается обычными инструментами файловой системы.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Среда выполнения | plugin tasks (aria-label, label) | `src/bb-0.50-plugins.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Настройки выполнения изменились; сессия ACP пересоздана, чтобы их применить. |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Настройки выполнения изменились; сессия Claude пересоздана, чтобы их применить. | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Используй и проверяй точки расширения API плагинов bb во время разработки. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Exhausted | Лимит исчерпан |  | `core.json` |
@@ -1004,16 +1015,5 @@
 | Fable 7 day | Fable за 7 дней | plugin account-pool (fable) | `src/bb-0.50-plugins.json` |
 | Fade inactive splits | Приглушать неактивные области | SettingsView, plugin theme-preview, thread-detail (aria-label, text, title) | `src/wave2-08.json` |
 | Fade out splits that do not have focus. | Затенять неактивные области. | SettingsView, plugin theme-preview (description, text) | `src/wave2-03.json` |
-| Fail a workflow after this total duration in milliseconds (60000-604800000). | Завершать воркфлоу с ошибкой после такой общей длительности в миллисекундах (60000–604800000). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
-| Failed | Ошибка | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/batch1.json` |
-| failed | завершено с ошибкой |  | `core.json` |
-| Failed automation | Автоматизация с ошибкой |  | `src/bb-0.52-templates.json` |
-| Failed subagent: | Ошибка субагента: | thread-detail (text) | `src/wave2-05.json` |
-| Failed to add folder. | Не удалось добавить папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
-| Failed to add local source. | Не удалось добавить локальный источник. | index (errorMessage) | `src/wave2-08.json` |
-| Failed to apply the code theme to the Pierre worker pool | Не удалось применить тему кода к пулу воркеров Pierre |  | `src/wave2-08.json` |
-| Failed to archive environment threads | Не удалось перенести треды окружения в архив | index (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to archive some threads | Не удалось перенести некоторые треды в архив | index (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to archive thread | Не удалось архивировать тред | index (text) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

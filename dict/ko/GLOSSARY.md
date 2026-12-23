@@ -996,7 +996,7 @@ again." after the link "Get a new code" of a rejected pairing.
 | Split left, right, top, bottom (drop zones, next to "Move left": 왼쪽으로 이동) | 왼쪽으로 분할, 오른쪽으로 분할, 위쪽으로 분할, 아래쪽으로 분할 |
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353; rule 7: a name in “”) | “README.md” 탭 닫기, “계획” 접기 |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 보낸 사람: Fix the login, “Database” 질문 답변 |
-| a queued message's row (#389, #390, #399): bb's "From" before the sender (the words of the hint "From {name}"), a system notice ("&lt;thread&gt; finished"), the countdown after a scheduled send ("in 5m") and bb's words of a retry's status ("held by &lt;plugin&gt; · &lt;reason&gt;", "retrying at &lt;time&gt;", "attempt 2"); the thread, the tool, the path, the plugin and the reasons as written | 보낸 사람: Fix the login, Fix the login 완료됨 (as in the timeline), Bash 결과 전달됨, 5분 후, Tasks에서 보류 · …, 17:30에 다시 시도, 17:30에 재개, 2번째 시도; a status there is no longer than its English where it can be: bb 업데이트 후 전송 |
+| a queued message's row (#389, #390, #399): bb's "From" before the sender (the words of the hint "From {name}"), a system notice ("&lt;thread&gt; finished"), the countdown after a scheduled send ("in 5m") and bb's words of a retry's status ("held by &lt;plugin&gt; · &lt;reason&gt;", "retrying at &lt;time&gt;", "attempt 2"); the thread, the tool, the path, the plugin and the reasons as written | 보낸 사람: Fix the login, Fix the login 완료됨 (as in the timeline), 전달됨: Bash 결과 (as in the timeline), 5분 후, Tasks에서 보류 · …, 17:30에 다시 시도, 17:30에 재개, 2번째 시도; a status there is no longer than its English where it can be: bb 업데이트 후 전송 |
 | &lt;machine&gt; disconnected; Open in / Open with &lt;app&gt;; Switch to &lt;server&gt; (#353; rule 4: 에서 and 서버로 never change) | studio-mac 연결 끊김, VS Code에서 열기, studio-mac 서버로 전환 |
 
 ## A workflow's card and panel: progress, count of agents (#364, #366)
@@ -1068,3 +1068,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | a thread open in split (the sidebar's mini-map) | <title> — 분할 창에서 열림; a section: <name> — 분할 창에서 열린 스레드 있음 |
 | a row action's slot ("Row action 1: Archive") | 행 작업 1: … |
 | the Account Pooler's parent pool | <host>의 풀로 보내집니다; a provider's own credentials: 자체 자격 증명 |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | ko |
+|---|---|
+| a shared port's URL (bb connect) | 공유된 포트 5173의 URL |
+| an account's usage window (the usage panel's warning) | 사용량 창 |
+| a starred prompt's time (Prompt Library) | 별표 표시: 3분 전, 사용: 2일 전 |
+| an in-progress Git operation (the checkout picker) | 진행 중인 병합, 리베이스, 체리픽, 되돌리기, 작업 |
+| a panel open in split (the navigation's mini-map) | 문서, 분할 창에서 열림 |
+| LLM tokens (Codex's goal) | 토큰 800개 |

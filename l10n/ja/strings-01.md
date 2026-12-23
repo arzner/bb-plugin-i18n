@@ -388,6 +388,7 @@
 | Automation updated | オートメーションを更新しました | plugin automations (text) | `src/bb-0.52-03.json` |
 | Automations | オートメーション | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | 「オートメーション」パネルのオプション |  | `src/bb-0.52-04.json` |
+| Automations, open in split | オートメーション、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Available | 利用可能 | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | 利用範囲 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | オンデマンドで利用可能 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -424,6 +425,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb（組み込み） |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| bb answered the agent with an error because it could not read the answer it received. | 受け取った回答を読み取れなかったため、bb がエラーでエージェントに回答しました。 |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | 質問を取り下げたため（回答の前に新しいプロンプトが始まりました）、bb がエラーでエージェントに回答しました。 |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb が代わりに回答しました |  | `src/bb-0.52-notices.json` |
 | bb app update | bb アプリの更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | bb は linear:// のようなリンクを別のアプリで開く前に確認します。許可はこのデバイスに保存され、同期されません。 | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -621,6 +624,11 @@
 | Checkout | *kept in English on purpose* | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | 既存のブランチをチェックアウト | plugin environment-project-checkout (title) | `src/bb-0.51-07.json` |
 | Checkout blocked before the first commit | 最初のコミットの前はチェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
+| Checkout blocked by an in-progress cherry-pick | チェリーピックが進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | マージが進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | 操作が進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | リベースが進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | リバートが進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | コミットされていない変更があるため、チェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
 | Checkout blocked by unresolved conflicts | 未解決のコンフリクトがあるため、チェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
 | Checkout blocked while HEAD is detached | HEAD が切り離されているため、チェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
@@ -978,7 +986,7 @@
 | Context window exceeded | コンテキストウィンドウの上限を超えました |  | `src/bb-0.52-04.json` |
 | Continue | 続行 | OnboardingFirstRun, plugin bb-harness, thread-detail (text, primaryLabel) | `src/bb-0.51-01.json` |
 | Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here: | ブラウザーで Google での操作を続けてください。ブラウザーが別のマシンにある場合は、アドレスバーの最終的な URL をここに貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Continued in | 続きのスレッド： | thread-detail (text) | `src/bb-0.51-01.json` |
+| Continued in | 続行先： | thread-detail (text) | `src/bb-0.51-01.json` |
 | Control bb from ChatGPT, Claude and other MCP clients. | ChatGPT、Claude などの MCP クライアントから bb を操作します。 | marketplace, plugin mcp (description, manifest.description) | `src/bb-0.51-07.json` |
 | Control durable knowledge or standing context available to agents. | エージェントが使える永続的な知識や常設のコンテキストを管理します。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Control for next key | 次のキーに Ctrl を付ける | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
@@ -1005,13 +1013,5 @@
 | Copy Codex authorization URL | Codex の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Codex のサインインコードをコピー | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
 | Copy command | コマンドをコピー | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
-| Copy commit SHA | コミット SHA をコピー | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
-| Copy CSV | CSV をコピー | FilePreview (text) | `src/bb-0.51-01.json` |
-| Copy dev data path | 開発データのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
-| Copy directory | ディレクトリをコピー | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
-| Copy every importable definition | インポート可能な定義をすべてコピー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy file contents | ファイルの内容をコピー | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy file name | ファイル名をコピー | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
-| Copy file path | ファイルパスをコピー | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

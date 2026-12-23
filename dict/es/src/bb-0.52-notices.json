@@ -162,5 +162,85 @@
  {
   "en": "The conversation has nothing to answer",
   "es": "La conversación no tiene nada que responder"
+ },
+ {
+  "en": "The model reached its maximum output length before finishing this turn.",
+  "es": "El modelo alcanzó su longitud máxima de salida antes de terminar este turno."
+ },
+ {
+  "en": "The agent reached its limit of model requests for a single turn.",
+  "es": "El agente alcanzó su límite de solicitudes al modelo en un solo turno."
+ },
+ {
+  "en": "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",
+  "es": "El agente no informó de ningún error ni devolvió nada. Si sigue pasando, comprueba que el agente se ejecuta y tiene la sesión iniciada en la máquina que aloja el hilo."
+ },
+ {
+  "en": "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.",
+  "es": "Ejecuta /mcp en Claude Code en la máquina donde se ejecuta este hilo, inicia sesión y luego envía un mensaje."
+ },
+ {
+  "en": "The selected model refused the request and no fallback model was available.",
+  "es": "El modelo seleccionado rechazó la solicitud y no había ningún modelo alternativo."
+ },
+ {
+  "en": "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is",
+  "es": "Aún no hay nada que compactar: la conversación no es más larga que lo que una compactación deja tal cual"
+ },
+ {
+  "en": "The conversation changed before the summary could take its place, so it was left as it is",
+  "es": "La conversación cambió antes de que el resumen pudiera ocupar su lugar, así que se dejó tal cual"
+ },
+ {
+  "en": "bb answered the agent with an error because it could not read the answer it received.",
+  "es": "bb respondió al agente con un error porque no pudo leer la respuesta que recibió."
+ },
+ {
+  "en": "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.",
+  "es": "bb respondió al agente con un error porque retiró la pregunta: empezó un prompt nuevo antes de que respondieras."
+ },
+ {
+  "en": "The ACP agent exited while idle; its session was rebuilt before continuing.",
+  "es": "El agente ACP terminó mientras estaba inactivo; su sesión se reconstruyó antes de continuar."
+ },
+ {
+  "en": "The ACP agent exited unexpectedly; its session was rebuilt before continuing.",
+  "es": "El agente ACP terminó de forma inesperada; su sesión se reconstruyó antes de continuar."
+ },
+ {
+  "en": "The ACP agent failed during cancellation; its session was rebuilt before continuing.",
+  "es": "El agente ACP falló durante la cancelación; su sesión se reconstruyó antes de continuar."
+ },
+ {
+  "en": "The ACP agent lost its session; the session was rebuilt before continuing.",
+  "es": "El agente ACP perdió su sesión; la sesión se reconstruyó antes de continuar."
+ },
+ {
+  "en": "Execution settings changed; the ACP session was rebuilt to apply them.",
+  "es": "Cambiaron los ajustes de ejecución; se reconstruyó la sesión de ACP para aplicarlos."
+ },
+ {
+  "en": "pi's session file was missing, so the conversation continues without its earlier context.",
+  "es": "Faltaba el archivo de sesión de pi, así que la conversación continúa sin su contexto anterior."
+ },
+ {
+  "en": "pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context.",
+  "es": "El archivo de sesión de pi no es una sesión de pi válida, así que la conversación continúa en una sesión nueva sin su contexto anterior."
+ },
+ {
+  "en": "New prompts won’t include messages above. Thread history and files are unchanged.",
+  "es": "Los prompts nuevos no incluirán los mensajes de arriba. El historial del hilo y los archivos no cambian."
+ },
+ {
+  "en": "Thread assigned to parent",
+  "es": "Hilo asignado a un hilo padre"
+ },
+ {
+  "en": "Thread released from parent",
+  "es": "Hilo liberado de su hilo padre"
+ },
+ {
+  "en": "Thread transferred to new parent",
+  "es": "Hilo transferido a un nuevo hilo padre"
  }
 ]

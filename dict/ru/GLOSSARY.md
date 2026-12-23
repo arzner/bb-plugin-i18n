@@ -950,3 +950,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | a thread open in split (the sidebar's mini-map: "<title> — open in split") | «<title> — открыт рядом», as the action «Открыть рядом»; a section «<name> — есть тред, открытый рядом» |
 | a row action's slot ("Row action 1: Archive") | «Действие со строкой 1: В архив», as "Row actions" «Действия со строкой» |
 | the Account Pooler's parent pool ("requests are sent to the pool on <host>") | «отправляются в пул на <host>»; a provider's own credentials «собственные учётные данные» |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | ru |
+|---|---|
+| a shared port's URL (bb connect: "Copy share URL for port 5173") | «URL общего порта», as "Shared ports" «Общие порты» |
+| an account's usage window (the usage panel's warning) | «окно лимита»: «в одном из окон лимита аккаунта использовано не меньше 80%» |
+| a starred prompt's time (Prompt Library: "Starred 3m ago", "Used 2d ago") | «Добавлен в избранное 3 мин назад», «Использован 2 дн. назад» (промпт, masculine) |
+| an in-progress Git operation (the checkout picker) | «незавершённым слиянием», «незавершённым ребейзом»; cherry-pick and revert stay English: «незавершённым cherry-pick» |
+| a panel open in split (the navigation's mini-map: "Docs, open in split") | «Документация, открыто рядом» |
+| LLM tokens (Codex's goal: "12,345 tokens") | «токен», with all three plural forms |

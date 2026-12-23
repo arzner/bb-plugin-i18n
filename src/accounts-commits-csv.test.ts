@@ -24,7 +24,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import { DICTIONARIES } from "./dictionaries/index.js";
-import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, usagePanelFor } from "./engine.js";
+import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor, usagePanelFor } from "./engine.js";
 import {
   ACCOUNT_NAME_SELECTOR,
   COMMIT_SELECTOR,
@@ -324,6 +324,7 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
       dictionary,
       templates,
       usagePanel: usagePanelFor(locale),
+      nameHints: nameHintsFor(locale),
       context: contextFor(locale),
       rows: rowsFor(locale),
       root: document.body,
@@ -459,13 +460,25 @@ describe.each(REGISTRY)("user and provider content in %s (#203, #210, #211)", (l
       for (const text of [name, email, provider, account, tab]) expect(missing).not.toContain(text);
     });
 
-    it("keeps a provider's name on its tab, and translates bb's tab of all accounts", () => {
+    it("keeps a provider's name on its tab, its warning around the name too, and translates bb's tab of all accounts", () => {
       const names = ["Default", "Main", "Settings"];
       start(usagePanel(panelAccount({ id: "a", name: "Settings", provider: "Default" }), names));
+      const hints = nameHintsFor(locale)!;
       for (const [index, name] of names.entries()) {
         expect(byId(`tab-${index}`).matches(USAGE_PROVIDER_TAB_SELECTOR)).toBe(true);
         expect(byId(`tab-${index}`).getAttribute("aria-label"), name).toBe(name);
-        expect(byId(`tab-${index}`).getAttribute("title"), name).toBe(providerTabTitle(name, index));
+        const title = providerTabTitle(name, index);
+        if (title === name) {
+          expect(byId(`tab-${index}`).getAttribute("title"), name).toBe(name);
+          continue;
+        }
+        // bb's warning (#273, tier 2, part 4): the place `usage-tab` reads it around the name as written.
+        const translated = hints.translate("usage-tab", title, name);
+        expect(translated, title).not.toBeNull();
+        expect(translated, title).not.toBe(title);
+        expect(translated, title).toContain(name);
+        expect(dictionary[name] === undefined || dictionary[name] === name || !translated!.includes(dictionary[name]!), title).toBe(true);
+        expect(byId(`tab-${index}`).getAttribute("title"), name).toBe(translated);
       }
       expect(byId("tab-all").matches(USAGE_PROVIDER_TAB_SELECTOR)).toBe(false);
       expect(byId("tab-all").getAttribute("aria-label")).toBe(bbLabel("All accounts"));

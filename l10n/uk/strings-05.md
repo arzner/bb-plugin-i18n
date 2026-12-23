@@ -6,6 +6,45 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Setting up... | Налаштування... | thread-detail (text) | `src/bb-0.51-06.json` |
+| Settings | Налаштування | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | Налаштування (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | Налаштування (⌘ ,) |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | Налаштування недоступні, поки в плагіні помилка. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Налаштування недоступні, поки плагін несумісний. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Налаштування недоступні, поки плагін відсутній. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Налаштування недоступні, поки плагін запускається. |  | `src/bb-0.52-templates.json` |
+| Settings search results | Результати пошуку в налаштуваннях | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
+| Settings… | Налаштування… | thread-detail (text) | `src/bb-0.51-06.json` |
+| Setup guide | Посібник із налаштування | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
+| Setup method | Спосіб налаштування | root-compose (aria-label) | `src/bb-0.51-06.json` |
+| Setup runs again in the warm worktree after its folders moved | Налаштування знову запуститься в готовому робочому дереві після переміщення його папок | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
+| Setup steps | Кроки налаштування | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
+| Share anonymous usage data | Ділитися анонімними даними про використання | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
+| Shared | Спільний | plugin skills (label, text) | `src/bb-0.51-06.json` |
+| Shared ports | Спільні порти | plugin connect (text) | `src/bb-0.52-04.json` |
+| Shared · project | Спільний · проєкт | plugin skills (shared-project) | `src/bb-0.51-06.json` |
+| Shared · user | Спільний · користувач | plugin skills (shared-user) | `src/bb-0.51-06.json` |
+| Shelf not found. | Полицю не знайдено. | ToolsView (message) | `src/bb-0.51-06.json` |
+| Ship a board your agents move cards across while they work. | Запусти дошку, на якій агенти пересувають картки, поки працюють. | thread-detail (hook) | `src/bb-0.51-06.json` |
+| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Постачається лише як бінарний файл для завантаження. Встанови його сам, а потім додай у розділі «Власні агенти» з його командою. | plugin provider-acp (text) | `src/bb-0.51-10.json` |
+| Ships with bb | Постачається з bb | plugin skills (tooltip) | `src/bb-0.51-06.json` |
+| Short name | Коротка назва | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Коротка назва, з якої починаються назви інструментів сервера, як у linear\_\_create\_issue: малі літери, цифри й поодинокі підкреслення, не більше 32 символів. Типово складається з назви | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Shortcut already used by | Сполучення вже використовує | SettingsView (text) | `src/bb-0.51-06.json` |
+| Show | Показати | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
+| Show 1 more line | Показати ще 1 рядок | thread-detail (text) | `src/bb-0.51-06.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для хмарних машин: увімкнено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ПК: увімкнено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ноутбуків: вимкнено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для машин невідомого типу: увімкнено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для серверів: увімкнено. |  | `src/bb-0.52-02.json` |
+| Show all | Показати все | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Show all machines | Показати всі машини | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
+| Show all notifications | Показати всі сповіщення | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Show an environment's git status | Показати статус Git середовища | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | Показати як текст | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
+| Show changed files and the merge base above the composer. | Показувати змінені файли й базу злиття над полем введення. | plugin git (description) | `src/bb-0.51-11.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показувати власні запити схвалення Claude Code у режимі «Повний доступ»: правила permissions.ask, хуки PreToolUse, що відповідають ask, і вбудовані перевірки безпеки Claude Code. Вимкнення схвалює кожен запит, тож треди без нагляду ніколи не чекають. Діє з наступного ходу. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Show Commit button | Показувати кнопку коміту | plugin git (label) | `src/bb-0.51-11.json` |
 | Show Commit in the thread header and actions menu. | Показувати «Коміт» у заголовку треду й меню дій. | plugin git (description) | `src/bb-0.51-11.json` |
@@ -129,6 +168,8 @@
 | Skill not found. | Навичку не знайдено. | plugin skills (message) | `src/bb-0.51-06.json` |
 | Skill this plugin adds to your agents | Навичка, яку цей плагін додає твоїм агентам | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | Навички | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skills panel options | Параметри панелі навичок |  | `src/bb-0.52-templates.json` |
+| Skills, open in split | Навички, відкрито поруч |  | `src/bb-0.52-templates.json` |
 | Skip | Пропустити | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 | Skip attachments and open task | Пропустити вкладення й відкрити завдання | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Skip this version | Пропустити цю версію | SettingsView (label) | `src/bb-0.51-06.json` |
@@ -187,6 +228,7 @@
 | Star on GitHub | Поставити зірку на GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
 | Star prompt | Додати промпт в обране | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
 | Starred | Обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Starred just now | Додано в обране щойно |  | `src/bb-0.52-templates.json` |
 | Start | Почати | plugin github (text) | `src/bb-0.51-10.json` |
 | Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Почати фонове отримання origin або єдиного віддаленого репозиторію, якщо origin немає, для репозиторію середовища, не частіше ніж раз на 30 секунд для кожного репозиторію. Оновлені гілки надходять через branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Почни завдання за своїм столом, а потім перевіряй його звідусіль. Ці параметри можна змінити пізніше в налаштуваннях. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
@@ -268,6 +310,8 @@
 | Storage | Сховище | index, plugin plugin-api-docs (text, title) | `src/bb-0.51-06.json` |
 | Storage \& retention | Сховище й зберігання | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Storage \& retention \[Experimental\] | Сховище й зберігання \[Експеримент\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
+| Storage \& retention panel options | Параметри панелі «Сховище й зберігання» |  | `src/bb-0.52-templates.json` |
+| Storage \& retention, open in split | Сховище й зберігання, відкрито поруч |  | `src/bb-0.52-templates.json` |
 | Storage breakdown | Структура сховища | plugin storage-retention (aria-label) | `src/bb-0.51-10.json` |
 | Storage by category | Сховище за категоріями | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Storage scan completed | Сканування сховища завершено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -331,6 +375,7 @@
 | Tasks | Завдання | marketplace, plugin plugin-api-docs, plugin tasks (text, displayName, firstParty +3) | `src/bb-0.51-10.json` |
 | Tasks \& Workflows | Завдання й процеси | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Tasks panel options | Параметри панелі завдань |  | `src/bb-0.52-05.json` |
+| Tasks, open in split | Завдання, відкрито поруч |  | `src/bb-0.52-templates.json` |
 | Teal | Бірюзовий | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-06.json` |
 | Technical details | Технічні подробиці | ToolsView (summary) | `src/bb-0.51-06.json` |
 | Tell agents about remote access | Розповідати агентам про віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
@@ -344,6 +389,8 @@
 | Terminals | Термінали | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | Перевірити | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
 | Test commit messages | Перевірити повідомлення комітів |  | `src/bb-0.52-templates.json` |
+| Test sent to connected desktop clients with notification permission. | Тест надіслано під’єднаним клієнтам для ПК з дозволом на сповіщення. |  | `src/bb-0.52-templates.json` |
+| Test sent to connected web clients with notification permission. | Тест надіслано під’єднаним вебклієнтам з дозволом на сповіщення. |  | `src/bb-0.52-templates.json` |
 | Test thread titles | Перевірити назви тредів |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-підключення перевірено | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight встановлює нові версії застосунку bb. | SettingsView (text) | `src/bb-0.52-01.json` |
@@ -368,13 +415,19 @@
 | That prefix is already used by another project. | Цей префікс уже використовує інший проєкт. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | That time has just passed. Pick another. | Цей час щойно минув. Вибери інший. | plugin scheduled-send (text) | `src/bb-0.51-10.json` |
 | The account new threads use | Обліковий запис для нових тредів | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| The ACP agent exited unexpectedly; its session was rebuilt before continuing. | Агент ACP неочікувано завершив роботу; його сеанс перебудовано перед продовженням. |  | `src/bb-0.52-notices.json` |
+| The ACP agent exited while idle; its session was rebuilt before continuing. | Агент ACP завершив роботу під час простою; його сеанс перебудовано перед продовженням. |  | `src/bb-0.52-notices.json` |
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | Агент ACP завершив роботу під час відновлення сеансу; сеанс відновлено перед продовженням. | plugin provider-acp (reason) | `src/bb-0.51-11.json` |
+| The ACP agent failed during cancellation; its session was rebuilt before continuing. | Агент ACP дав збій під час скасування; його сеанс перебудовано перед продовженням. |  | `src/bb-0.52-notices.json` |
+| The ACP agent lost its session; the session was rebuilt before continuing. | Агент ACP втратив сеанс; сеанс перебудовано перед продовженням. |  | `src/bb-0.52-notices.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | Адреса, за якою ти відкриваєш bb і куди повертається вхід, наприклад https://you.getbb.app. Типово публічна адреса bb або ця машина | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The agent cancelled context compaction | Агент скасував стиснення контексту |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | Агент відмовився продовжувати | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | Агент завершив хід без відповіді | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Агент так і не отримав це повідомлення. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reached its limit of model requests for a single turn. | Агент вичерпав ліміт запитів до моделі за один хід. |  | `src/bb-0.52-notices.json` |
+| The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | Агент не повідомив про помилку й нічого не повернув. Якщо це повторюється, перевір, що агент запущено і в ньому виконано вхід на машині, де працює тред. |  | `src/bb-0.52-notices.json` |
 | The agent reported that context compaction failed | Агент повідомив, що стиснення контексту не вдалося |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | Агент зупинився на ліміті виводу | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped at its request limit | Агент зупинився на ліміті запитів | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
@@ -396,6 +449,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | ID клієнта OAuth-застосунку, який ти зареєстрував у службі входу сервера, — для служб, які не дають bb зареєструватися самому | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | Не вдалося завантажити поле введення. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Обчислювальний ресурс і його збережені знімки видаляються. Його середовища лишаються як історія лише для читання. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation changed before the summary could take its place, so it was left as it is | Розмова змінилася раніше, ніж підсумок зайняв її місце, тому її залишено без змін |  | `src/bb-0.52-notices.json` |
 | The conversation has nothing to answer | У розмові немає на що відповідати |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Не вдалося вкласти скопійоване зображення | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | Поточний обліковий запис Account Pooler тимчасово обмежено лімітом запитів. | plugin account-pool (message) | `src/bb-0.51-11.json` |
@@ -420,6 +474,7 @@
 | The message left the queue before the edit was saved. | Повідомлення покинуло чергу до збереження правки. | thread-detail (description) | `src/bb-0.51-06.json` |
 | The message to send | Повідомлення для надсилання | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | The Modal app the sandboxes are created in. | Застосунок Modal, у якому створюються пісочниці. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| The model reached its maximum output length before finishing this turn. | Модель досягла максимальної довжини відповіді, не закінчивши цей хід. |  | `src/bb-0.52-notices.json` |
 | The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | Моделі, якими може користуватися цей агент. Один набір на весь сервер bb: ним користується кожен тред bb harness, хоч би хто його запустив. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | Найбільша кількість скриптів, які цей сервер bb виконує одночасно в усіх тредах, зокрема фонові. Кожен — робочий потік із власним рушієм JavaScript. Скрипт понад ліміт відхиляється. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The move stopped before it finished. | Перенесення зупинилося, не завершившись. | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
@@ -449,6 +504,7 @@
 | The restored version can keep running. Try again when a compatible update becomes available. | Відновлена версія може працювати далі. Спробуй ще раз, коли з’явиться сумісне оновлення. | ToolsView (text) | `src/bb-0.51-06.json` |
 | The scan ran out of time, so some repos may be missing. | Сканування вичерпало час, тому деяких репозиторіїв може бракувати. | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
 | The selected model is still loading. | Вибрана модель ще завантажується. | thread-detail (text) | `src/bb-0.51-06.json` |
+| The selected model refused the request and no fallback model was available. | Вибрана модель відмовилася виконати запит, а резервної моделі не знайшлося. |  | `src/bb-0.52-notices.json` |
 | The selection is not valid. | Вибір недійсний. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The sender thread is archived. | Тред-відправник архівовано. | index (body) | `src/bb-0.51-06.json` |
 | The sender thread no longer exists. | Треду-відправника більше не існує. | index (body) | `src/bb-0.51-06.json` |
@@ -497,6 +553,7 @@
 | Themes \& Appearance | Теми й вигляд | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Then reload. | Потім перезавантаж. | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | Немає нового повідомлення, яке можна запланувати або до якого можна додати дані. | thread-detail (text) | `src/bb-0.51-06.json` |
+| There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is | Стискати поки нічого: розмова не довша за те, що стиснення залишає без змін |  | `src/bb-0.52-notices.json` |
 | There is nothing to send right now. | Зараз нічого надсилати. | thread-detail (text) | `src/bb-0.51-06.json` |
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | У всіх є незакомічені зміни, їх буде втрачено під час видалення. Їхні гілки збережуться. Це не можна скасувати. |  | `src/bb-0.52-templates.json` |
 | Thinking | Думає | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -604,6 +661,7 @@
 | Thread already running | Тред уже виконується | index (title) | `src/bb-0.51-07.json` |
 | Thread archive confirmation | Підтвердження архівування треду | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
 | Thread archived | Тред архівовано | index (text, title) | `src/bb-0.51-07.json` |
+| Thread assigned to parent | Тред призначено батьківському треду |  | `src/bb-0.52-notices.json` |
 | Thread Content | Вміст тредів | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread context | Контекст треду | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | Контекст треду перед надсиланням | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
@@ -640,6 +698,7 @@
 | Thread nesting is limited to 4 levels. | Вкладеність тредів обмежено 4 рівнями. | index (body) | `src/bb-0.51-07.json` |
 | Thread not running | Тред не виконується | index (title) | `src/bb-0.51-07.json` |
 | Thread outline | Зміст треду | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
+| Thread released from parent | Тред звільнено від батьківського треду |  | `src/bb-0.52-notices.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | Не вдалося відкотити тред |  | `src/bb-0.52-05.json` |
@@ -652,6 +711,7 @@
 | Thread timeline turn-state context is missing | Відсутній контекст стану ходу в стрічці треду | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | Назви тредів | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Назви тредів, повідомлення комітів і голосове введення від bb cloud, що входять до твого облікового запису bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
+| Thread transferred to new parent | Тред передано новому батьківському треду |  | `src/bb-0.52-notices.json` |
 | Thread working | Тред працює | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
 | Thread working with unsubmitted draft | Тред працює, є ненадіслана чернетка | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
 | ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -754,6 +814,13 @@
 | Type to search files. | Почни вводити, щоб шукати файли. | NewTabPage (text) | `src/bb-0.51-07.json` |
 | Type to search mentions | Почни вводити, щоб шукати згадки | plugin composer (text) | `src/bb-0.51-10.json` |
 | Type your own answer… | Введи власну відповідь… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-07.json` |
+| Type: BB Official | Тип: BB Official |  | `src/bb-0.52-templates.json` |
+| Type: BB Official, User | Тип: BB Official, користувач |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin | Тип: Входить до плагіна |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official | Тип: Входить до плагіна, BB Official |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official, User | Тип: Входить до плагіна, BB Official, користувач |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, User | Тип: Входить до плагіна, користувач |  | `src/bb-0.52-templates.json` |
+| Type: User | Тип: Користувач |  | `src/bb-0.52-templates.json` |
 | Ultra | *kept in English on purpose* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-07.json` |
 | Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Ultrafast mode | Режим Ultrafast |  | `src/bb-0.52-templates.json` |
@@ -885,6 +952,7 @@
 | Usage unavailable. | Дані про використання недоступні. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | Використовуй 1–10 великих літер і цифр, починаючи з літери. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Use a private getbb.app address. | Використовувати приватну адресу getbb.app. | plugin connect (description) | `src/bb-0.51-11.json` |
+| Use a whole number from 0 to 10000, or leave blank. | Введи ціле число від 0 до 10000 або залиш поле порожнім. |  | `src/bb-0.52-templates.json` |
 | Use a worktree you already have | Використати наявне робоче дерево | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
 | Use an API key | Використати API-ключ | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Use an API key or header | Використати API-ключ або заголовок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -918,6 +986,7 @@
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Використовуй великі літери, цифри й підкреслення; починай з літери або підкреслення. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | Використай власний OAuth-застосунок у налаштуваннях | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used for prompt voice input. | Використовується для голосового введення промптів. | SettingsView (text) | `src/bb-0.51-07.json` |
+| Used just now | Використано щойно |  | `src/bb-0.52-templates.json` |
 | used just now | використано щойно |  | `core.json` |
 | User | Користувач | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | Запитано відповідь користувача | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -940,74 +1009,5 @@
 | View log | Переглянути журнал | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
 | View on GitHub | Переглянути на GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
 | view on GitHub ↗ | переглянути на GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
-| View provider usage in plugin settings and an optional sidebar footer card. | Витрати провайдерів у налаштуваннях плагіна й, за бажанням, унизу бічної панелі. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
-| View the failed bb update | Переглянути невдале оновлення bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
-| Viewed | Переглянуто | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
-| Viewed files | Переглянуті файли | plugin git (text) | `src/bb-0.52-04.json` |
-| Viewed image | Зображення переглянуто | thread-detail (completed) | `src/bb-0.51-07.json` |
-| Viewing | Переглядає | thread-detail (text) | `src/bb-0.51-07.json` |
-| Viewing image | Переглядає зображення | thread-detail (pending) | `src/bb-0.51-07.json` |
-| Voice capture was aborted | Запис голосу перервано | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Voice Input | Голосове введення |  | `src/bb-0.51-07.json` |
-| Voice input | Голосове введення | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
-| Voice input failed | Помилка голосового введення | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
-| Voice input is not supported in this browser | Голосове введення не підтримується в цьому браузері | plugin-frontend (text) | `src/bb-0.51-07.json` |
-| Voice input needs an HTTPS connection to this server | Для голосового введення потрібне з’єднання HTTPS із цим сервером | plugin-frontend (text) | `src/bb-0.51-07.json` |
-| Voice preferences | Налаштування голосу | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
-| Voice recording failed | Не вдалося записати голос | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Voice transcription was cancelled | Розпізнавання голосу скасовано |  | `src/bb-0.52-05.json` |
-| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
-| Wait, then reload. | Зачекай і перезавантаж. | ToolsView (text) | `src/bb-0.51-07.json` |
-| Waited for agents | Дочекався агентів | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Waiting | Очікування | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
-| Waiting for | Очікує | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for agents | Чекає на агентів | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Waiting for another install to finish. Click to cancel. | Очікування завершення іншого встановлення. Клацни, щоб скасувати. | ToolsView (text) | `src/bb-0.51-07.json` |
-| Waiting for answer | Очікування відповіді | thread-detail (text) | `src/bb-0.51-07.json` |
-| Waiting for answers to | Очікування відповідей на | thread-detail (text) | `src/bb-0.51-07.json` |
-| Waiting for approval | Очікування схвалення | thread-detail (text) | `src/bb-0.51-07.json` |
-| Waiting for approval to edit | Очікування схвалення редагування | thread-detail (text) | `src/bb-0.51-07.json` |
-| Waiting for environment | Очікування середовища | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for it to connect… | Очікування під’єднання… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Waiting for machine connection | Очікування під’єднання машини | server (report.step) | `src/bb-0.52-03.json` |
-| Waiting for permission | Очікування дозволу | thread-detail (text) | `src/bb-0.51-07.json` |
-| Waiting for permissions | Очікування дозволів | thread-detail (text) | `src/bb-0.51-07.json` |
-| Waiting for the machine to connect… | Очікування під’єднання машини… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Waiting for the machine to reconnect… | Очікування повторного під’єднання машини… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Waiting for the sign-in to finish… | Очікування завершення входу… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Waiting for this computer to connect… | Очікування під’єднання цього комп’ютера… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
-| Waiting for turn to start | Очікування початку ходу | thread-detail (text) | `src/bb-0.51-07.json` |
-| Waiting for workspace | Очікування робочого простору |  | `src/bb-0.51-07.json` |
-| Waiting for you to approve it. You can approve from any device. | Чекає на твоє схвалення. Схвалити можна з будь-якого пристрою. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Waiting for you to authorize… expires in | Очікування твоєї авторизації… спливає через | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Waiting for your reply | Чекає на твою відповідь | thread-detail (text) | `src/bb-0.51-07.json` |
-| Waiting… | Очікування… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
-| Walk through connecting an agent, adding projects, plugins, and devices again. | Знову пройди під’єднання агента, додавання проєктів, плагінів і пристроїв. | SettingsView (description) | `src/bb-0.51-07.json` |
-| warm | готові | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| Warm retro earth tones | Теплі ретро-відтінки землі | index (description) | `src/bb-0.51-07.json` |
-| Warm worktrees | Готові робочі дерева | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
-| Warm worktrees, multi-folder projects, and new agents | Готові робочі дерева, проєкти з кількома теками й нові агенти | SettingsView (headline) | `src/bb-0.51-07.json` |
-| Warn when offline | Попереджати, коли не в мережі | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
-| Warning | Попередження |  | `src/bb-0.52-notices.json` |
-| Warnings | Попередження | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| was interrupted | перервано |  | `core.json` |
-| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |
-| Web notifications | Вебсповіщення | plugin push-notifications (label) | `src/bb-0.51-11.json` |
-| web search | вебпошук |  | `core.json` |
-| Weekly | Щотижня | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
-| Weekly limit | Тижневий ліміт | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Weekly usage | Використання за тиждень |  | `core.json` |
-| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Що малює «Новий тред», «Плагіни», «Навички» й сторінки плагінів на бічній панелі. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
-| What Enter does in the prompt box while the thread runs. | Що робить Enter у полі промпту, поки тред виконується. | SettingsView (description) | `src/bb-0.51-07.json` |
-| What is thread storage? | Що таке сховище треду? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
-| What new threads in this project start with. bb remembers the last options you used here. | З чим починаються нові треди в цьому проєкті. bb запам’ятовує останні параметри, які ти тут використовував. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
-| What should change? | Що треба змінити? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| What you can build with bb plugins | Що можна створити за допомогою плагінів bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
-| What's new in bb | Що нового в bb | SettingsView (text) | `src/bb-0.51-07.json` |
-| When | Коли | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | Коли хід завершується, згортати його роботу в один рядок «Працював» і лишати видимою остаточну відповідь. Вимкни згортання, щоб бачити кожен крок завершеного ходу. | SettingsView (text) | `src/bb-0.51-07.json` |
-| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | Коли тред, що простоює, містить щонайменше 100 тис. токенів і його кеш промпту застарів, поле введення пропонує стиснути контекст перед наступним надсиланням. Працює з підтримуваними провайдерами (напр., Claude Code, Pi). | SettingsView (description) | `src/bb-0.51-07.json` |
-| When stuck | Коли застряг | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
-| When to send | Коли надіслати | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

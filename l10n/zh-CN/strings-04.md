@@ -6,6 +6,33 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| MCP connections | MCP 连接 | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
+| MCP connections \[Early access\] | MCP 连接 \[抢先体验\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
+| MCP HTTP request failed | MCP HTTP 请求失败 | plugin provider-acp (message) | `src/bb-0.52-02.json` |
+| MCP in | MCP： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| MCP server | MCP 服务器 | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.51-07.json` |
+| MCP server · tool call approval | MCP 服务器 · 工具调用批准 | plugin provider-codex (detail) | `src/bb-0.51-10.json` |
+| MCP server, bb CLI install, and Settings search | MCP 服务器、bb CLI 安装和设置搜索 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| MCP tools | MCP 工具 |  | `src/claude-code-context.json` |
+| Med | 中 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Medium | 中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.51-08.json` |
+| Memory | 记忆 | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-07.json` |
+| Memory \& Context | 记忆与上下文 | marketplace (displayName) | `src/bb-0.51-07.json` |
+| Memory (MiB) | 内存（MiB） | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Memory details | 记忆详情 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Memory files | 记忆文件 |  | `src/bb-0.51-03.json` |
+| Memory importance | 记忆重要性 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Memory kind | 记忆类型 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Memory summary | 记忆摘要 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Memory tags | 记忆标签 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Mention a task or thread | 提及任务或对话 | plugin tasks (aria-label) | `src/bb-0.51-11.json` |
+| Mention thread | 提及对话 | index (label) | `src/bb-0.51-06.json` |
+| Menu | 菜单 | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.51-06.json` |
+| Merge | 合并 | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.51-09.json` |
+| Merge base | 合并基准 | plugin git (text, label) | `src/bb-0.51-09.json` |
+| Merge pull request | 合并 Pull Request | plugin github-pr-status (mobileTitle) | `src/bb-0.51-09.json` |
+| Merge the environment's pull request with the given method. | 使用指定方式合并环境的 Pull Request。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-08.json` |
+| Mergeability unknown | 可合并性未知 |  | `src/bb-0.51-03.json` |
 | Mergeable | 可合并 |  | `src/bb-0.51-03.json` |
 | MERGED | 已合并 | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | 已合并 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
@@ -72,6 +99,11 @@
 | Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: fold level 1 | Monaco: 折叠到第 1 级 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 2 | Monaco: 折叠到第 2 级 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 3 | Monaco: 折叠到第 3 级 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 4 | Monaco: 折叠到第 4 级 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 5 | Monaco: 折叠到第 5 级 |  | `src/bb-0.52-templates.json` |
 | Monitored | 已监控 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Monitoring | 正在监控 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Monthly | 每月 | plugin provider-acp (label) | `src/bb-0.51-09.json` |
@@ -194,6 +226,7 @@
 | New plugin options | 新建插件选项 |  | `src/bb-0.51-03.json` |
 | New preset | 新建预设 | plugin tasks (text, title) | `src/bb-0.51-11.json` |
 | New project | 新建项目 | plugin tasks, root-compose (text, title) | `src/bb-0.51-08.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新的提示词不会包含上方的消息。对话历史和文件保持不变。 |  | `src/bb-0.52-notices.json` |
 | New section | 新建分区 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | New server address | 新服务器地址 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-07.json` |
 | New surfaces: | 新界面： |  | `src/bb-0.51-03.json` |
@@ -210,6 +243,7 @@
 | New thread in Threads | 在“对话”分区中新建对话 |  | `core.json` |
 | New thread options | 新对话选项 |  | `src/bb-0.51-03.json` |
 | New thread — open in split | 新对话 — 在分屏中打开 |  | `src/bb-0.51-03.json` |
+| New thread, open in split | 新对话，已在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | New to this local Cloud? | 初次使用这个本地 Cloud？ |  | `src/bb-0.51-03.json` |
 | New Todo task | 新建“待办”任务 |  | `src/bb-0.52-templates.json` |
 | New window | 新建窗口 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -813,6 +847,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 运行意外中断；未尝试自动恢复 |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi 有可用更新 |  | `src/bb-0.51-03.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | 未找到 pi 自身的目录 — 在可以检查之前无法保存。 |  | `src/bb-0.51-03.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的会话文件不是有效的 pi 会话，因此对话将在新会话中继续，没有先前的上下文。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 的会话文件缺失，因此对话将在没有先前上下文的情况下继续。 |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi：正在加载模型… |  | `src/bb-0.51-03.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 请选择其他目标，或使用“已有文件夹”选项指向已存在的内容。 | root-compose (text) | `src/bb-0.51-12.json` |
 | Pick a time in the future. | 请选择未来的时间。 | plugin-frontend (text) | `src/bb-0.51-08.json` |
@@ -978,41 +1014,5 @@
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | 项目工作副本会保留在其磁盘上，但其环境将变为只读历史记录，在重新配对之前它无法运行新的工作。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Project commands | 项目命令 | plugin-frontend (project-command) | `src/bb-0.51-08.json` |
 | Project default | 项目默认 | plugin automations, plugin tasks (project-default, text) | `src/bb-0.51-11.json` |
-| project default base — leave empty | 项目默认基准——留空即可 | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
-| Project deleted | 项目已删除 | index (title) | `src/bb-0.51-06.json` |
-| Project deletion in progress | 项目正在删除 | index (title) | `src/bb-0.51-06.json` |
-| Project directory | 项目目录 | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Project folder not found | 未找到项目文件夹 |  | `src/bb-0.51-03.json` |
-| Project ID | 项目 ID | ProjectDetailSettingsView (label) | `src/bb-0.51-11.json` |
-| Project id, as \`bb project list\` prints it | 项目 ID，与 \`bb project list\` 输出的一致 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
-| Project ids whose rows are collapsed. | 已折叠行的项目 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Project information | 项目信息 | ProjectDetailSettingsView (title) | `src/bb-0.51-11.json` |
-| Project name | 项目名称 | plugin thread-list (label) | `src/bb-0.51-11.json` |
-| Project name cannot be empty. | 项目名称不能为空。 |  | `src/bb-0.52-templates.json` |
-| Project name: | 项目名称： | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
-| Project path | 项目路径 | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-11.json` |
-| Project path must be an absolute path. | 项目路径必须是绝对路径。 | index (text) | `src/bb-0.51-06.json` |
-| Project path must point to a project directory, not the filesystem root. | 项目路径必须指向项目目录，而不是文件系统根目录。 | index (text) | `src/bb-0.51-06.json` |
-| Project settings | 项目设置 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-06.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | 项目源没有提交。创建工作树前请先创建初始提交 |  | `src/bb-0.51-03.json` |
-| Project source unavailable | 项目源不可用 |  | `src/bb-0.51-03.json` |
-| Project Sources | 项目源 |  | `src/bb-0.51-03.json` |
-| Project worktree counts on this machine | 这台机器上各项目的工作树数量 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Project: Agent chooses | 项目：由智能体选择 |  | `core.json` |
-| Project: All projects | 项目：所有项目 |  | `core.json` |
-| Project: Loading projects… | 项目：正在加载项目… |  | `core.json` |
-| Project: No project | 项目：无项目 |  | `src/bb-0.51-03.json` |
-| Project: Personal | 项目：个人 |  | `core.json` |
-| Project: Work in a project | 项目：在项目中工作 |  | `core.json` |
-| Projects | 项目 | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-07.json` |
-| Projects group tasks under a shared key prefix. | 项目将任务归入同一个编号前缀下。 | plugin tasks (text) | `src/bb-0.51-11.json` |
-| Projects settings | 项目设置 |  | `src/bb-0.51-03.json` |
-| Projects unavailable | 项目不可用 |  | `src/bb-0.51-03.json` |
-| Projects, sections, and nested threads. | 项目、分区和嵌套对话。 |  | `src/bb-0.51-03.json` |
-| Prompt | 提示词 | plugin automations (text) | `src/bb-0.51-03.json` |
-| Prompt actions | 提示词操作 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
-| Prompt cache expired | 提示词缓存已过期 | thread-detail (label) | `src/bb-0.51-13.json` |
-| Prompt Library | 提示词库 | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.51-07.json` |
-| Prompt mentions | 提示词提及 | thread-detail (label) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

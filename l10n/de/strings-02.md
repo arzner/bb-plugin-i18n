@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Code mode and direct tools | Code und direkt | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | Nur Code-Modus | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Nur Code-Modus: Der Agent schreibt Skripte, die die Tools aufrufen. Beides: Er kann jedes Tool auch direkt aufrufen. Nur direkt: keine Skripte. Eine Änderung gilt ab der nächsten Nachricht eines Threads. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| Code theme JSON must include a non-empty name | Das JSON eines Code-Themes muss einen nicht leeren Namen enthalten | index (message) | `src/bb-0.50-02.json` |
+| Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Namen von Code-Themes dürfen Buchstaben, Ziffern, '.', '\_', ':' und '-' enthalten und nicht mit '.' beginnen | index (text) | `src/bb-0.50-02.json` |
+| Codex | *kept in English on purpose* | plugin account-pool (text, label, title) | `src/bb-0.51.json` |
+| Codex account | Codex-Konto | plugin account-pool (label) | `src/bb-0.50-35.json` |
+| Codex account could not be saved. Start again. | Das Codex-Konto konnte nicht gespeichert werden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex and Claude Code updates available | Updates für Codex und Claude Code verfügbar |  | `src/bb-0.50-07.json` |
 | Codex authorization returned an invalid response. Start again. | Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex authorization URL | Codex-Autorisierungs-URL |  | `src/bb-0.52-templates.json` |
@@ -699,7 +707,9 @@
 | Do you want to make these changes? | Möchtest du diese Änderungen vornehmen? | thread-detail (title) | `src/bb-0.50-22.json` |
 | Do you want to run this command? | Möchtest du diesen Befehl ausführen? | thread-detail (title) | `src/bb-0.50-22.json` |
 | Docs | Dokumentation | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.50-27.json` |
+| Docs panel options | Optionen des Dokumentationsbereichs |  | `src/bb-0.52-templates.json` |
 | Docs shows changes from other windows, agents and | Docs zeigt Änderungen aus anderen Fenstern, von Agents und |  | `src/bb-0.50-08.json` |
+| Docs, open in split | Dokumentation, in geteilter Ansicht geöffnet |  | `src/bb-0.52-templates.json` |
 | Document | Dokument | plugin docs (title) | `src/bb-0.50-29.json` |
 | Document actions | Dokumentaktionen | plugin docs (aria-label) | `src/bb-0.50-29.json` |
 | Document content | Dokumentinhalt | plugin docs (aria-label) | `src/bb-0.50-29.json` |
@@ -887,6 +897,7 @@
 | Exchanging authorization code for tokens... | Autorisierungscode wird gegen Tokens getauscht… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Führt ein Workflow-Skript aus, das mehrere Subagents deterministisch steuert. Workflows laufen im Hintergrund — dieses Tool kehrt sofort mit einer Lauf-ID und einer `previewDirective` zurück. Nach einem erfolgreichen Aufruf gibt der Agent diese Direktive genau einmal in einer eigenen Zeile aus (nicht in einem Codeblock), damit BB den Fortschritt live im Chat zeigt. Eine Benachrichtigung über den Abschluss geht an den Thread, aus dem der Workflow gestartet wurde. `bb workflows status <run-id>` liefert eine kompakte Zusammenfassung. Für den ausführlichen Verlauf wird eine begrenzte JSONL-Seite von `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` in eine Datei auf einem ausgewählten Rechner umgeleitet (Threads ohne Host haben kein `$BB_THREAD_STORAGE`); danach wird die Datei mit den üblichen Dateisystem-Tools untersucht.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Ausführungsumgebung | plugin tasks (aria-label, label) | `src/bb-0.50-34.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Ausführungseinstellungen geändert; die ACP-Sitzung wurde neu aufgebaut, um sie anzuwenden. |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Ausführungseinstellungen geändert; die Claude-Sitzung wurde neu aufgebaut, um sie anzuwenden. | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Probiere die API-Oberflächen für bb-Plugins während der Entwicklung aus und untersuche sie. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.50-27.json` |
 | Exhausted | Limit erreicht |  | `core.json` |
@@ -1000,16 +1011,5 @@
 | Failed to delete thread. | Thread konnte nicht gelöscht werden. | index (errorMessage, text) | `src/bb-0.50-02.json` |
 | Failed to delete threads. | Threads konnten nicht gelöscht werden. | index (text) | `src/bb-0.50-02.json` |
 | Failed to disable plugin | Plugin konnte nicht deaktiviert werden |  | `src/bb-0.52-templates.json` |
-| Failed to edit | Bearbeiten fehlgeschlagen |  | `core.json` |
-| Failed to edit message | Nachricht konnte nicht bearbeitet werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to edit the message | Die Nachricht konnte nicht bearbeitet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to edit the message. | Die Nachricht konnte nicht bearbeitet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to enable plugin | Plugin konnte nicht aktiviert werden |  | `src/bb-0.52-templates.json` |
-| Failed to exit Plan mode. | Planmodus konnte nicht verlassen werden. | thread-detail (failureMessage) | `src/bb-0.50-22.json` |
-| Failed to fetch | Abruf fehlgeschlagen |  | `src/bb-0.50-08.json` |
-| Failed to fork thread. | Thread konnte nicht geforkt werden. | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to group queued messages | Nachrichten in der Warteschlange konnten nicht gruppiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to group queued messages. | Nachrichten in der Warteschlange konnten nicht gruppiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

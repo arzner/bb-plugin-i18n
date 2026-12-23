@@ -6,8 +6,68 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread | Тред | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `core.json` |
+| Thread actions | Действия с тредом | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `core.json` |
+| Thread already running | Тред уже выполняется | index (title) | `src/wave2-02.json` |
+| Thread archive confirmation | Подтверждение архивирования треда | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
+| Thread Archived | Тред заархивирован |  | `src/wave6.json` |
+| Thread archived | Тред в архиве | index (text, title) | `src/wave2-02.json` |
+| Thread assigned to parent | Тред назначен родительскому треду |  | `src/bb-0.52-notices.json` |
+| Thread Content | Содержимое треда | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Thread context | Контекст треда | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50.json` |
+| Thread context before sending | Контекст треда перед отправкой | thread-detail (ariaLabel) | `core.json` |
+| Thread defaults | Параметры тредов по умолчанию | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
+| Thread deleted | Тред удалён | index (title) | `src/wave2-02.json` |
+| Thread deleted from cold storage | Тред удалён из холодного хранилища | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Thread details | Сведения о треде | thread-detail (drawerLabel) | `src/wave2-11.json` |
+| Thread details: Project checkout | Детали треда: Рабочая копия проекта |  | `src/wave6.json` |
+| Thread failed | Тред завершился с ошибкой | index (title) | `src/wave2-02.json` |
+| Thread file links are only available when the thread has an environment. | Ссылки на файлы треда доступны, только когда у треда есть окружение. | thread-detail (text) | `src/wave2-04.json` |
+| Thread file links must use absolute file paths. | В ссылках на файлы треда нужно указывать абсолютные пути. | thread-detail (text) | `src/wave2-04.json` |
+| Thread files deleted | Файлы треда удалены | plugin storage-retention (completed) | `src/bb-0.50-plugins.json` |
+| Thread has a message waiting to send | В треде есть сообщение, ожидающее отправки | plugin-frontend (queued-waiting) | `src/wave6.json` |
+| Thread has unsubmitted draft | В треде есть неотправленный черновик | plugin-frontend (draft) | `src/wave6.json` |
+| Thread header title | Заголовок треда | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51.json` |
+| Thread history | История треда | thread-detail (ariaLabel) | `src/wave5.json` |
+| Thread ids whose child threads are collapsed. | Треды со свёрнутыми дочерними тредами (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Thread info | Информация о треде | index (tooltip) | `src/batch2.json` |
+| Thread integration | Интеграция с тредами |  | `src/wave2-11.json` |
+| Thread interrupted because bb restarted | Тред прерван: bb перезапущен |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | Тред прерван: сервер bb перезапущен |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | Тред прерван: потеряно соединение с хостом |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the host daemon disconnected | Тред прерван: демон хоста отключился |  | `src/wave5.json` |
+| Thread interrupted because the host daemon disconnected (error) | Тред прерван: демон хоста отключился (ошибка) |  | `src/wave5.json` |
+| Thread is archived | Тред в архиве | thread-detail (text) | `src/wave2-01.json` |
+| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Какие треды показывать в списке: активные, из архива или оба вида. Нужен хотя бы один. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Thread link copied | Ссылка на тред скопирована | index (text) | `src/wave5.json` |
+| Thread list | Список тредов | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.50.json` |
+| Thread list couldn't load. | Не удалось загрузить список тредов. | index (message) | `src/bb-0.50.json` |
+| Thread list crashed | Список тредов упал |  | `src/bb-0.52-templates.json` |
+| Thread list plugin crashed | Плагин списка тредов упал |  | `src/bb-0.50.json` |
+| Thread list stopped working. | Список тредов перестал работать. |  | `src/bb-0.52-templates.json` |
+| Thread Management | Управление тредами | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Thread name | Название треда | index, plugin thread-list, thread-detail (label) | `src/wave2-01.json` |
+| Thread needs user input | Тред ждёт ввода | plugin-frontend (waiting-for-input) | `src/wave5.json` |
+| Thread nesting is limited to 4 levels. | Вложенность тредов ограничена 4 уровнями. | index (body) | `src/wave2-02.json` |
+| Thread not running | Тред не выполняется | index (title) | `src/wave2-02.json` |
+| Thread outline | Оглавление треда | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
+| Thread released from parent | Тред освобождён от родительского треда |  | `src/bb-0.52-notices.json` |
+| Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
+| Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
+| Thread start was interrupted | Запуск треда прерван |  | `src/bb-0.52-notices.json` |
+| Thread starting | Запуск треда | index (title) | `src/wave2-01.json` |
+| Thread stopping | Тред останавливается | index (title) | `src/wave2-02.json` |
+| Thread storage | Хранилище треда | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/batch4.json` |
+| Thread storage file tree | Дерево файлов хранилища треда |  | `src/batch2.json` |
+| Thread storage path is not available yet. | Путь к хранилищу треда пока недоступен. |  | `src/batch2.json` |
+| Thread table of contents | Содержание треда | ThreadOutline, plugin theme-preview (aria-label, text) | `src/batch2.json` |
+| Thread timeline renderer context is missing | Отсутствует контекст рендерера ленты треда | thread-detail (text) | `src/wave2-11.json` |
+| Thread timeline sender metadata context is missing | Отсутствует контекст метаданных отправителя ленты треда |  | `src/wave2-11.json` |
+| Thread timeline turn-state context is missing | Отсутствует контекст состояния хода в ленте треда | thread-detail (text) | `src/wave3.json` |
 | Thread titles | Названия тредов | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Названия тредов, сообщения коммитов и голосовой ввод от bb cloud, включённые в твой аккаунт bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/wave5.json` |
+| Thread transferred to new parent | Тред передан новому родительскому треду |  | `src/bb-0.52-notices.json` |
 | Thread working | Тред работает | plugin-frontend (runtime) | `core.json` |
 | Thread working with unsubmitted draft | Тред работает, есть неотправленный черновик | plugin-frontend (working-draft) | `src/bb-0.50.json` |
 | thread.id)); const threadIdsWithChildren = new Set | *same as English* |  | `src/wave2-12.json` |
@@ -128,6 +188,13 @@
 | Type to search mentions | Введи текст для поиска упоминаний | plugin composer (text) | `src/batch4.json` |
 | Type to search threads. | Введи текст для поиска тредов. |  | `src/wave2-11.json` |
 | Type your own answer… | Введи свой ответ… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/batch4.json` |
+| Type: BB Official | Тип: BB Official |  | `src/bb-0.52-templates.json` |
+| Type: BB Official, User | Тип: BB Official, пользовательские |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin | Тип: Входит в состав плагина |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official | Тип: Входит в состав плагина, BB Official |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official, User | Тип: Входит в состав плагина, BB Official, пользовательские |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, User | Тип: Входит в состав плагина, пользовательские |  | `src/bb-0.52-templates.json` |
+| Type: User | Тип: Пользовательские |  | `src/bb-0.52-templates.json` |
 | typeof window === "undefined" ? null : window.localStorage.getItem(storageKey), ); const \[state, setState\] = useState | *same as English* |  | `src/wave2-12.json` |
 | Ultra | Ультра | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/wave6.json` |
 | Ultrafast | *same as English* | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
@@ -293,6 +360,7 @@
 | Usage unavailable. | Расход недоступен. | plugin provider-usage (unavailable) | `src/wave5.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | Используй 1–10 заглавных латинских букв и цифр, начиная с буквы. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Use a private getbb.app address. | Использовать личный адрес getbb.app. | plugin connect (description) | `src/bb-0.50-plugins.json` |
+| Use a whole number from 0 to 10000, or leave blank. | Введи целое число от 0 до 10000 или оставь поле пустым. |  | `src/bb-0.52-templates.json` |
 | Use a worktree you already have | Использовать уже существующее рабочее дерево | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
 | Use an API key | Использовать ключ API | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Use an API key or header | Использовать API-ключ или заголовок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -332,6 +400,7 @@
 | Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |
 | Used for prompt voice input. | Используется для голосового ввода промптов. | SettingsView (text) | `src/wave2-11.json` |
+| Used just now | Использован только что |  | `src/bb-0.52-templates.json` |
 | used just now | использован только что |  | `core.json` |
 | User | Пользовательские | plugin skills, thread-detail (text) | `src/wave2-01.json` |
 | User answer requested | Запрошен ответ пользователя | thread-detail (text) | `src/wave2-11.json` |

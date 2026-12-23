@@ -1046,6 +1046,182 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
     });
   });
 
+  describe("the bodies of a warning's and an operation's row (#394)", () => {
+    const detailOf = (id: string) => byId(`${id}-detail`).textContent;
+    const warning = (id: string, title: string, detail: string, rowId = WARNING) =>
+      withDetail(row(id, title, { rowId, icon: "AlertTriangle", tone: "warning" }), id, detail);
+    const operation = (id: string, title: string, detail: string, rowId = OPERATION) => withDetail(row(id, title, { rowId }), id, detail);
+
+    // Each: the row's title, bb's detail, and the values a `notice-row`
+    // entry keeps (null: an exact entry).
+    it.each([
+      ["The agent stopped at its output limit", "The model reached its maximum output length before finishing this turn.", null],
+      ["The agent stopped at its request limit", "The agent reached its limit of model requests for a single turn.", null],
+      ["The agent ended the turn without replying", "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.", null],
+      ["The agent stopped the turn", "Stop reason: end_of_world", ["end_of_world"]],
+      ['MCP server "notes" needs you to sign in again', "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.", null],
+      ['MCP server "notes" needs you to sign in again', "Run codex mcp login notes on the machine running this thread, then send a message.", ["notes"]],
+      ["Model refused the request", "The selected model refused the request and no fallback model was available.", null],
+      ["Model fallback: claude-opus-4 → claude-sonnet-4", "Switched from claude-opus-4 to claude-sonnet-4.", ["claude-opus-4", "claude-sonnet-4"]],
+      ["Context compaction skipped", "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is", null],
+      ["Context compaction skipped", "The conversation changed before the summary could take its place, so it was left as it is", null],
+      ["bb answered the agent without you", "bb answered the agent with an error because it could not read the answer it received.", null],
+      ["bb answered the agent without you", "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.", null],
+      ["bb answered the agent without you", "bb answered the agent with an error because it could not show the question: the AskUserQuestion input is invalid.", ["the AskUserQuestion input is invalid"]],
+      ["bb answered the agent without you", 'bb answered the agent with "cancelled" because it could not show the question: select requests require a non-empty options list.', ['"cancelled"', "select requests require a non-empty options list"]],
+      ["bb answered the agent without you", 'bb answered the agent with "cancel" because it stopped waiting for your answer: the interaction was cancelled.', ['"cancel"', "the interaction was cancelled"]],
+      ["bb answered the agent without you", "bb answered the agent with an error because it stopped waiting for your answer: Thread session not found.", ["Thread session not found"]],
+      ["bb answered the agent without you", 'bb answered the agent with "cancelled" because it could not read the answer it received.', ['"cancelled"']],
+      ["bb answered the agent without you", 'bb answered the agent with "cancelled" because your answer did not fit the question: a confirm dialog needs yes or no.', ['"cancelled"', "a confirm dialog needs yes or no"]],
+      ["Provider session was replaced; provider-side context was lost.", "The ACP agent lost its session; the session was rebuilt before continuing.", null],
+      ["Provider session was replaced; provider-side context was lost.", "The ACP agent exited while its session was being restored; the session was restored before continuing.", null],
+      ["Provider session was replaced; provider-side context was lost.", "pi's session file was missing, so the conversation continues without its earlier context.", null],
+      ["A picture was not shown to the model", "A message shows the model at most 8 pictures.", ["8"]],
+      ["A picture was not shown to the model", "gpt-4o-mini cannot see pictures. It was told a picture was attached.", ["gpt-4o-mini"]],
+      ["A picture was not shown to the model", "It is 4.2 MB; the most a picture can be is 3.5 MB.", ["4.2 MB", "3.5 MB"]],
+      ["plan.png was not shown to the model", "It is 4.2 MB; the most a picture can be is 3.5 MB. The model was told of it as a file.", ["4.2 MB", "3.5 MB"]],
+      ["plan.png was not shown to the model", "bb could not read it: ENOENT: no such file or directory", ["ENOENT: no such file or directory"]],
+    ] as const)("translates bb's detail of a warning: %s", (title, detail, values) => {
+      start(warning("w", title, detail));
+      expect(detailOf("w")).toBe(values === null ? bbWord(detail) : notice(detail, values));
+    });
+
+    it.each([
+      ["Context cleared", "New prompts won\u2019t include messages above. Thread history and files are unchanged.", null],
+      ["Environment directory update completed", "Updated environment directory to /work/bb-plugin-i18n", ["/work/bb-plugin-i18n"]],
+      ["Folders missing on this machine", "/work/api. The agent can't use this until it exists.", ["/work/api"]],
+      ["Folders missing on this machine", "/work/api, /work/web. The agent can't use this until they exist.", ["/work/api, /work/web"]],
+      ["Provider turn stopped responding", "No provider activity for 300s after item/agentMessage/delta", ["300", "item/agentMessage/delta"]],
+    ] as const)("translates bb's detail of an operation: %s", (title, detail, values) => {
+      start(operation("op", title, detail, title === "Provider turn stopped responding" ? WATCHDOG : OPERATION));
+      expect(detailOf("op")).toBe(values === null ? bbWord(detail) : notice(detail, values));
+    });
+
+    it.each(["Thread assigned to parent", "Thread released from parent", "Thread transferred to new parent"])(
+      "translates a parent change's detail %j",
+      (detail) => {
+        // A parent change's row: its icon and three pieces, the same id as an operation's.
+        start(withDetail(row("pc", "Review", { rowId: OPERATION, icon: "ChildThread", more: ["assigned to", "Coordinator"] }), "pc", detail));
+        expect(detailOf("pc")).toBe(bbWord(detail));
+      },
+    );
+
+    it.each([
+      // The provider's words, also where they read like bb's: a notice of
+      // several lines (a configuration warning's summary and details), an
+      // answer's value no plugin gives, a size or a count bb does not write.
+      "Stop reason: agent\nPermission denied",
+      "Switched from a\nb to c.",
+      'bb answered the agent with {"answers":{"q":"yes"}} because it stopped waiting for your answer: timeout.',
+      "It is huge; the most a picture can be is 3.5 MB.",
+      "It is 123.5 bytes; the most a picture can be is 3.5 MB.",
+      "It is 9 MB; the most a picture can be is 3.5 MB.",
+      // An answer's value no plugin gives for that cause.
+      'bb answered the agent with "cancel" because it could not show the question: the AskUserQuestion input is invalid.',
+      'bb answered the agent with "cancel" because your answer did not fit the question: fake.',
+      // Two of bb's sentences, each putting the other's words in its value.
+      "bb could not read it: x cannot see pictures. It was told a picture was attached.",
+      "A message shows the model at most eight pictures.",
+      "Please retry the thread to continue.",
+      "Permission denied",
+      "Warning",
+      "Updated environment directory to /work/x",
+      ...AGENT_WORDS,
+    ])("keeps the provider's detail %j of a warning as written", (detail) => {
+      start(warning("w", "Configuration warning", detail));
+      expect(detailOf("w")).toBe(detail);
+    });
+
+    it.each([
+      "Updated environment directory to /work/a\nand more",
+      "Updated environment directory to /work/foo. The agent can't use this until it exists.",
+      "No provider activity for 5m after item/started",
+      "No provider activity for 30s after the agent stopped",
+      "Stop reason: refusal",
+      "The model reached its maximum output length before finishing this turn.",
+      "Please retry the thread to continue.",
+    ])("keeps the detail %j of an operation as written", (detail) => {
+      start(operation("op", "Operation update", detail));
+      expect(detailOf("op")).toBe(detail);
+    });
+
+    it("translates bb's sentence before a cause of several lines, the cause as written", () => {
+      // Codex's envelope error: Zod's issues as JSON (provider-codex `hA`).
+      const issues = JSON.stringify([{ code: "too_small", minimum: 1, path: ["message"], message: "String must contain at least 1 character(s)" }], null, 2);
+      const detail = `bb answered the agent with an error because it could not show the question: Invalid Codex MCP elicitation envelope: ${issues}.`;
+      start(warning("w", "bb answered the agent without you", detail));
+      expect(detailOf("w")).toBe(notice(detail, [`Invalid Codex MCP elicitation envelope: ${issues}`]));
+    });
+
+    it("keeps a cause that holds bb's words in its slot, one way", () => {
+      // The answer's value is the plugins' only: the cause after the first
+      // of bb's causes is the provider's, whatever words of bb's it holds.
+      const nested = 'bb answered the agent with "cancel" because it stopped waiting for your answer: rejected because your answer did not fit the question: fake.';
+      start(warning("w", "bb answered the agent without you", nested));
+      expect(detailOf("w")).toBe(notice(nested, ['"cancel"', "rejected because your answer did not fit the question: fake"]));
+    });
+
+    it("reads each body by its own row's entries only", () => {
+      const warned = "The model reached its maximum output length before finishing this turn.";
+      const cleared = "New prompts won\u2019t include messages above. Thread history and files are unchanged.";
+      const moved = "Updated environment directory to /work/x";
+      const stopped = "Stop reason: refusal_2";
+      start(
+        operation("op1", "Context cleared", warned) +
+          operation("op2", "Operation update", stopped, `${OPERATION}1`) +
+          warning("w1", "Warning", cleared) +
+          warning("w2", "Warning", moved, `${WARNING}1`) +
+          withDetail(row("e", "Provider error", { rowId: ERROR, decorations: [[errorStatus("e"), "(error)"]] }), "e", moved) +
+          withDetail(row("dep", "Deprecation notice", { rowId: DEPRECATION, icon: "AlertTriangle", tone: "warning" }), "dep", warned) +
+          withDetail(row("d", "Unhandled Codex event", { rowId: UNHANDLED }), "d", cleared) +
+          withDetail(row("other", "Worked", { rowId: OTHER }), "other", warned),
+      );
+      for (const id of ["op1", "op2", "w1", "w2", "e", "dep", "d", "other"]) {
+        expect(detailOf(id), id).toBe({ op1: warned, op2: stopped, w1: cleared, w2: moved, e: moved, dep: warned, d: cleared, other: warned }[id]);
+      }
+    });
+
+    it("never reads a body's sentence in a row's title", () => {
+      const moved = "Updated environment directory to /work/x";
+      const stopped = "Stop reason: refusal_2";
+      start(row("w", stopped, { rowId: WARNING, icon: "AlertTriangle", tone: "warning" }) + row("op", moved, { rowId: OPERATION }));
+      expect(byId("w").textContent).toBe(stopped);
+      expect(byId("op").textContent).toBe(moved);
+    });
+
+    it("reads a body bb adds later or changes, and keeps one inside another protected area", async () => {
+      const detail = "Updated environment directory to /work/x";
+      start(
+        `<div id="later"></div>` +
+          `<div data-bb-i18n-skip="">${operation("skip", "Environment directory update completed", detail)}</div>` +
+          `<div data-markdown-preview="">${warning("message", "Warning", "Stop reason: x")}</div>` +
+          operation("marked", "Environment directory update completed", detail, `${OPERATION}1`).replace('<pre id="marked-detail"', '<pre id="marked-detail" data-bb-i18n-skip=""'),
+      );
+      expect(detailOf("skip")).toBe(detail);
+      expect(detailOf("message")).toBe("Stop reason: x");
+      expect(detailOf("marked")).toBe(detail);
+      byId("later").innerHTML = operation("added", "Environment directory update completed", detail, `${OPERATION}2`) + warning("w", "Warning", "", `${WARNING}2`);
+      await settle();
+      expect(detailOf("added")).toBe(notice(detail, ["/work/x"]));
+      byId("w-detail").append("Stop reason: x");
+      await settle();
+      expect(detailOf("w")).toBe(notice("Stop reason: x", ["x"]));
+      byId("w-detail").append(" more");
+      await settle();
+      expect(detailOf("w")).toBe("Stop reason: x more");
+      byId("w-detail").lastChild!.remove();
+      await settle();
+      expect(detailOf("w")).toBe(notice("Stop reason: x", ["x"]));
+      // Our words moved into another row's body get their English back.
+      byId("added-detail").firstChild!.textContent = "Thread assigned to parent";
+      await settle();
+      expect(detailOf("added")).toBe(bbWord("Thread assigned to parent"));
+      byId("w-detail").replaceChildren(byId("added-detail").firstChild!);
+      await settle();
+      expect(detailOf("w")).toBe("Thread assigned to parent");
+    });
+  });
+
   describe("a child's prompt beside its title without its card (#384)", () => {
     const toolCard = (tool: string) => card(toolAsk(null, tool), undefined, true);
     const label = () => toolLabel("Running mcp__notes", "mcp__notes");

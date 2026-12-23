@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to edit | Bearbeiten fehlgeschlagen |  | `core.json` |
+| Failed to edit message | Nachricht konnte nicht bearbeitet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to edit the message | Die Nachricht konnte nicht bearbeitet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to edit the message. | Die Nachricht konnte nicht bearbeitet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to enable plugin | Plugin konnte nicht aktiviert werden |  | `src/bb-0.52-templates.json` |
+| Failed to exit Plan mode. | Planmodus konnte nicht verlassen werden. | thread-detail (failureMessage) | `src/bb-0.50-22.json` |
+| Failed to fetch | Abruf fehlgeschlagen |  | `src/bb-0.50-08.json` |
+| Failed to fork thread. | Thread konnte nicht geforkt werden. | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to group queued messages | Nachrichten in der Warteschlange konnten nicht gruppiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to group queued messages. | Nachrichten in der Warteschlange konnten nicht gruppiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to install the bb CLI skills. | Die Skills der bb CLI konnten nicht installiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to load | Laden fehlgeschlagen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
 | Failed to load commands | Befehle konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
@@ -176,6 +187,13 @@
 | Filters: Status: Active | Filter: Status: Aktiv |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Active, Paused | Filter: Status: Aktiv, Pausiert |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Paused | Filter: Status: Pausiert |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official | Filter: Typ: BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official, User | Filter: Typ: BB Official, Nutzer |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin | Filter: Typ: Im Plugin enthalten |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official | Filter: Typ: Im Plugin enthalten, BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official, User | Filter: Typ: Im Plugin enthalten, BB Official, Nutzer |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, User | Filter: Typ: Im Plugin enthalten, Nutzer |  | `src/bb-0.52-templates.json` |
+| Filters: Type: User | Filter: Typ: Nutzer |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | Archivierte Threads aus all deinen Projekten finden und wiederherstellen. |  | `src/bb-0.50-20.json` |
 | Find in page | Auf Seite suchen | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.50-01.json` |
 | Find in terminal | Im Terminal suchen | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.50-24.json` |
@@ -187,6 +205,11 @@
 | Finding files | Sucht Dateien | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Finish | Abschließen | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | Eine Anmeldung über die Adresse abschließen, bei der der Browser gelandet ist, wenn er bb nicht erreichen konnte | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Finish or abort the cherry-pick to change branches. | Schließe den Cherry-Pick ab oder brich ihn ab, um den Branch zu wechseln. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the merge to change branches. | Schließe den Merge ab oder brich ihn ab, um den Branch zu wechseln. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the operation to change branches. | Schließe den Vorgang ab oder brich ihn ab, um den Branch zu wechseln. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the rebase to change branches. | Schließe den Rebase ab oder brich ihn ab, um den Branch zu wechseln. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the revert to change branches. | Schließe den Revert ab oder brich ihn ab, um den Branch zu wechseln. |  | `src/bb-0.52-templates.json` |
 | Finish signing in in the tab that opened. | Schließe die Anmeldung im geöffneten Tab ab. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish signing in on | Schließe die Anmeldung ab auf | plugin connect (text) | `src/bb-0.50-29.json` |
 | Finish voice input first. | Beende zuerst die Spracheingabe. | plugin-frontend (text) | `src/bb-0.50-28.json` |
@@ -359,11 +382,13 @@
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | GitHub-Enterprise-URL/-Domain (leer für github.com) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | GitHub-Issues | plugin github (label) | `src/bb-0.50-35.json` |
+| GitHub panel options | Optionen des GitHub-Bereichs |  | `src/bb-0.52-templates.json` |
 | GitHub PR Status | GitHub-PR-Status | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/plugin-names.json` |
 | GitHub pull request status and actions for each environment's branch | Status und Aktionen des GitHub-Pull-Requests für den Branch jeder Umgebung | marketplace, plugin github-pr-status (description, manifest.description) | `src/runtime.json` |
 | GitHub pull requests | GitHub-Pull-Requests | plugin github (label) | `src/bb-0.50-35.json` |
 | GitHub repository URL · npm:package\[@version\] · ./local/path | GitHub-Repository-URL · npm:package\[@version\] · ./local/path | ToolsView (text) | `src/bb-0.50-25.json` |
 | GitHub Star | GitHub-Stern | marketplace, plugin github-star (displayName, manifest.name) | `src/bb-0.50-27.json` |
+| GitHub, open in split | GitHub, in geteilter Ansicht geöffnet |  | `src/bb-0.52-templates.json` |
 | Give agents extra instructions and context for tasks on this bb host. | Gib Agents zusätzliche Anweisungen und Kontext für Aufgaben auf diesem bb-Host. | plugin custom-instructions (description) | `src/bb-0.50-35.json` |
 | Give BB Full Disk Access in System Settings → Privacy \& Security, then try again. | Gib BB unter Systemeinstellungen → Datenschutz \& Sicherheit den Festplattenvollzugriff und versuche es dann erneut. | plugin-frontend (needsFullDiskAccess) | `src/bb-0.50-22.json` |
 | Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | Claude Code seine Artifact-Tools geben, um claude.ai-Artefakte zu lesen, zu veröffentlichen und zu bearbeiten. Claude kann private Seiten ohne Nachfrage auf claude.ai veröffentlichen. Erfordert eine claude.ai-Anmeldung auf dem Host. Gilt ab der nächsten Runde. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
@@ -494,6 +519,7 @@
 | If you give us your email address to follow releases, we keep it to send you those emails, and nothing else. Every email has an unsubscribe link. | Wenn du uns deine E-Mail-Adresse gibst, um Releases zu verfolgen, speichern wir sie, um dir diese E-Mails zu schicken, und für nichts anderes. Jede E-Mail enthält einen Abmeldelink. |  | `src/bb-0.50-09.json` |
 | Ignored invalid realtime message | Ungültige Echtzeitnachricht ignoriert | index (text) | `src/bb-0.50-03.json` |
 | Image | Bild | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.50-18.json` |
+| Image | *kept in English in the plugin "environment-modal-sandbox"* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) | `context.json` |
 | Image attachment | Bildanhang | ThreadOutline (text) | `src/bb-0.50-23.json` |
 | Image generation failed | Bilderzeugung fehlgeschlagen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Image preview | Bildvorschau | ImageTabLightboxContext (text) | `src/bb-0.50-01.json` |
@@ -735,6 +761,7 @@
 | Last update failed | Letztes Update fehlgeschlagen | SettingsView (reason) | `src/bb-0.50-20.json` |
 | Last used | Zuletzt verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Last used just now | Zuletzt verwendet: gerade eben |  | `src/bb-0.52-templates.json` |
+| Last view of Headless browser | Letzte Ansicht des Headless-Browsers |  | `src/bb-0.52-templates.json` |
 | Later version | Spätere Version | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | Der zuletzt antwortende Agent kann nicht benachrichtigt werden | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Latest unknown | Neueste Version unbekannt | update-state (label) | `src/bb-0.50-26.json` |
@@ -805,6 +832,7 @@
 | Live preview | Live-Vorschau | MicrophonePreferences (text) | `src/bb-0.50-15.json` |
 | Live runtime work failed because the provider stopped sending progress | Laufende Arbeit fehlgeschlagen, weil der Anbieter keinen Fortschritt mehr gesendet hat |  | `src/bb-0.52-notices.json` |
 | live updates are about 4x smaller. | Live-Updates sind etwa 4-mal kleiner. |  | `src/bb-0.50-09.json` |
+| Live view of Headless browser | Live-Ansicht des Headless-Browsers |  | `src/bb-0.52-templates.json` |
 | Load diff | Diff laden | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.50-24.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | Das Stylesheet jedes Plugins separat laden, damit der Browser es in der Oberfläche anderer Plugins wie Seitenleiste und Eingabefeld überspringen kann; das macht Style-Updates dort günstiger. bb markiert Plugin-Oberflächen, die ein Plugin auf die alte Art gekennzeichnet hat, damit ihre Styles weiter greifen. Wirkt nach einem Neuladen. |  | `src/bb-0.50-20.json` |
 | Load earlier activity | Frühere Aktivität laden | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -983,32 +1011,5 @@
 | Manage | Verwalten | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.50-01.json` |
 | Manage bb and provider CLI updates across all machines. | Updates von bb und Anbieter-CLIs auf allen Rechnern verwalten. |  | `src/bb-0.50-09.json` |
 | Manage bb cloud AI for titles, commit messages, and voice input | bb cloud AI für Titel, Commit-Nachrichten und Spracheingabe verwalten | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage Claude and Codex accounts and inspect the Account Pooler hub | Claude- und Codex-Konten verwalten und den Hub des Account Pooler ansehen | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage machines in bb | Rechner in bb verwalten |  | `src/bb-0.50-09.json` |
-| Manage mobile, web, and desktop notifications | Benachrichtigungen auf Mobilgerät, im Web und auf dem Desktop verwalten | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage pending automatic provider retries | Ausstehende automatische Anbieter-Wiederholungen verwalten | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Verwalte geplante bb-Arbeit über Projekte und Ordner hinweg. Automatisierungen führen wiederkehrende oder einmalige Aufgaben ohne manuelle Prompts aus. | plugin automations (description) | `src/bb-0.50-28.json` |
-| Managed in | Verwaltet in | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Manual | Manuell | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-34.json` |
-| Manual compact buffer | Puffer für manuelles Komprimieren |  | `src/claude-code-context.json` |
-| Manual install | Manuelle Installation | plugin provider-acp (manual-install) | `src/bb-0.50-32.json` |
-| Manually | Manuell |  | `src/bb-0.50-09.json` |
-| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | Viele Funktionen von bb selbst sind mit denselben Werkzeugen gebaut, die du auch hast. Die GitHub-Integration, die Erinnerung der Agents, geplante Jobs und sogar der Fernzugriff sind alles Plugins. |  | `src/bb-0.50-09.json` |
-| Mark a file Viewed at a revision returned by files. | Eine Datei bei einer von files gelieferten Revision als angesehen markieren. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50-18.json` |
-| Mark as unread | Als ungelesen markieren |  | `src/bb-0.50-09.json` |
-| Mark read | Als gelesen markieren | index (label) | `src/bb-0.50-03.json` |
-| Mark read / unread | Als gelesen / ungelesen markieren | index (title) | `src/bb-0.50-03.json` |
-| Mark read and Pin can be bound to keyboard shortcuts. | „Als gelesen markieren“ und „Anheften“ lassen sich Tastenkürzeln zuweisen. |  | `src/bb-0.50-09.json` |
-| Mark ready | Als bereit markieren | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
-| Mark ready for review | Als bereit zum Review markieren | plugin github-pr-status (text, textValue) | `src/bb-0.50-30.json` |
-| Mark the environment's draft pull request ready for review. | Den Pull-Request-Entwurf der Umgebung als bereit für das Review markieren. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
-| Mark the focused thread read or unread. | Den fokussierten Thread als gelesen oder ungelesen markieren. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Mark thread read or unread | Thread als gelesen oder ungelesen markieren | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Mark unread | Als ungelesen markieren | index (label) | `src/bb-0.50-03.json` |
-| Markdown formatting in prompt box | Markdown-Formatierung im Eingabefeld |  | `src/bb-0.50-09.json` |
-| Markdown view mode | Markdown-Ansichtsmodus | FilePreview (text) | `src/bb-0.50-01.json` |
-| Marketplace | Marktplatz | ToolsView (label) | `src/bb-0.50-25.json` |
-| Marketplace link copied | Marktplatz-Link kopiert | ToolsView (successMessage) | `src/bb-0.50-25.json` |
-| Marketplace refreshed | Marktplatz aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -807,6 +807,13 @@ export const NOTICE_ROW_ID = /:(?:op:(?:warning|deprecation)|error):\d+$/;
 export const ERROR_ROW_ID = /:error:\d+$/;
 
 /**
+ * The id's end of a warning's row among them (`NOTICE_ROW_ID`), whose body
+ * is read (#394, translator.ts `rowDetail`): a deprecation's row holds
+ * only the provider's summary and details there.
+ */
+export const WARNING_ROW_ID = /:op:warning:\d+$/;
+
+/**
  * A timeline row's id (nearest) of a diagnostic event's row (#385, bb 0.52
  * server `parseOperationMessage`, shown only with Settings' "Show
  * diagnostic events"; no icon, `hW`): `<thread>:op:provider-unhandled:<seq>`
@@ -833,8 +840,10 @@ export const OPERATION_ROW_ID = /:op:(?:operation|provider-turn-watchdog):\d+$/;
 /**
  * The detail of a system row in the row's body (bb 0.52 thread-detail
  * `QU`, in the card `aV`): a `pre`, the detail whole as one text. Protected
- * like any `pre`, but in an error's row (`ERROR_ROW_ID`), where it is read
- * as the row's title is (#385, translator.ts `errorDetail`).
+ * like any `pre`, but in an error's row (`ERROR_ROW_ID`, #385), a
+ * warning's (`WARNING_ROW_ID`) and an operation's (`OPERATION_ROW_ID`,
+ * #394), where bb's own details and sentences are read (translator.ts
+ * `rowDetail`).
  */
 export const ROW_DETAIL_SELECTOR = 'pre[class~="whitespace-pre-wrap"][class~="font-mono"]';
 
@@ -1109,12 +1118,14 @@ export const USAGE_PANEL_ACCOUNT_SELECTOR = `${USAGE_PANEL_SELECTOR} section[ari
  * A tab of the usage panel's header where the panel shows more than one
  * provider (bb 0.52 `provider-usage/dist/app.js`, the tab list "Usage
  * provider"): "All accounts" (bb's, with its text "All"), then a tab per
- * provider, an icon without text whose `aria-label` is the provider's
- * `displayName` and whose `title` is that name or bb's warning
- * "<name>: an account usage window is at least 95% used." (in no
- * dictionary). A provider's tab keeps both hints as written, as the
+ * provider (`ft`), an icon without text whose `aria-label` is the
+ * provider's `displayName` and whose `title` is that name or bb's warning
+ * "<name>: an account usage window is at least 80% used." (or 95%). The
+ * `aria-label`, and a `title` that is the name, are kept as written, as the
  * account's name keeps the provider's name (`ACCOUNT_NAME_SELECTOR`;
- * translator.ts, `keptHint`). It is told from "All accounts" by its fixed
+ * translator.ts, `keptHint`); the warning is translated around the name by
+ * the name hints of the place `usage-tab` (translator.ts, `namePlace`;
+ * #273, tier 2, part 4). It is told from "All accounts" by its fixed
  * width, `w-7` (bb's tab of all accounts is `px-2`); not by its text, since
  * a provider's own icon may hold some (an `svg`'s `title`).
  */
@@ -2009,6 +2020,24 @@ export const QUESTION_REQUEST_WORDS_SELECTOR = [
  * threads and menus) is never listed whole. README "What is never
  * translated" lists what bb 0.51 renders without such a marker.
  */
+/**
+ * A prompt's text and a starred prompt's title in the Prompt Library (bb
+ * 0.52 prompt-library, #273, tier 2, part 4): the person's own words.
+ * - In a row of the list (`rt` in `ft`), with the search's matches in bold
+ *   spans inside. The row's meta after them ("Starred 3m ago", a project's
+ *   name and a time) is bb's, in a span of its own (`text-2xs`), and
+ *   translated.
+ * - The title again at the top of the preview (`Vt` in the region `bt`
+ *   draws), in the span of the button "Edit title"; the button's hint is
+ *   bb's and translated. Matched by its place, as the region's and the
+ *   button's `aria-label` are translated. The prompt below it is the SDK's
+ *   `Markdown`, protected as a message (`[data-markdown-preview]`).
+ */
+export const PROMPT_SNIPPET_SELECTOR = [
+  '[data-bb-plugin="bb--prompt-library"] [role="option"] > button > span[class~="w-full"][class~="truncate"]:not([class~="text-2xs"])',
+  '[data-bb-plugin="bb--prompt-library"] [role="region"] > div[class~="border-b"][class~="px-3"] > button > span[class~="min-w-0"][class~="flex-1"][class~="truncate"]',
+].join(", ");
+
 export const USER_CONTENT_SELECTOR = [
   // bb's ThreadTitle: sidebar rows, the thread header, the command palette,
   // the phone's recent threads, child and archived threads. The class is
@@ -2139,6 +2168,9 @@ export const USER_CONTENT_SELECTOR = [
   // A workflow's phases, its agents' labels and errors, the run's error or
   // summary (#364).
   WORKFLOW_PROGRESS_WORDS_SELECTOR,
+  // A prompt's text and a starred prompt's title in the Prompt Library's
+  // list (#273, tier 2, part 4).
+  PROMPT_SNIPPET_SELECTOR,
 ].join(",");
 
 /**
@@ -2231,8 +2263,8 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = ATTRIBUTE_PROTECTED_AREAS.join(",");
 
 /**
  * What protects an element besides its being a `pre` (`PROTECTED_SELECTOR`,
- * `ATTRIBUTE_PROTECTED_SELECTOR` without "pre"): an error's body, a `pre`
- * read as the one exception (#385, translator.ts `errorDetail`), stays
+ * `ATTRIBUTE_PROTECTED_SELECTOR` without "pre"): a row's body, a `pre`
+ * read as the one exception (#385, #394, translator.ts `rowDetail`), stays
  * protected where it carries another mark itself (`data-bb-i18n-skip`,
  * `contenteditable`).
  */

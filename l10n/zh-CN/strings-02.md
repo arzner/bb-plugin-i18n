@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex provider | Codex 提供商 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Codex provider routing changed; conversation history was preserved. | Codex 提供商路由已更改；对话历史已保留。 | plugin provider-codex (reason) | `src/bb-0.51-10.json` |
+| Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex 会以技能形式接收你选择的技能，ACP 智能体会获得额外的可写文件夹，omp 和 opencode 模型会显示由哪个服务运行，Codex 的 Ultrafast 档位有了专属图标。 |  | `src/bb-0.51-01.json` |
+| Codex threads route through these ChatGPT accounts. | Codex 对话通过这些 ChatGPT 账号运行。 | plugin account-pool (description) | `src/bb-0.51-01.json` |
+| Codex token exchange returned an invalid response. Start again. | Codex 令牌交换返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
+| Codex update available | Codex 有可用更新 |  | `src/bb-0.51-01.json` |
+| Codex upstream base URL | Codex 上游基础 URL |  | `src/bb-0.51-01.json` |
+| Codex user code | Codex 用户代码 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
 | Codex, Claude Code and Pi updates available | Codex、Claude Code 和 Pi 有可用更新 |  | `src/bb-0.51-01.json` |
 | Codex: Loading models... | Codex：正在加载模型… |  | `src/bb-0.51-01.json` |
 | Cold storage | 冷存储 | plugin storage-retention (text, title) | `src/bb-0.51-10.json` |
@@ -671,6 +679,8 @@
 | Do you want to make these changes? | 要进行这些更改吗？ | thread-detail (title) | `src/bb-0.51-13.json` |
 | Do you want to run this command? | 要运行此命令吗？ | thread-detail (title) | `src/bb-0.51-13.json` |
 | Docs | 文档 | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.51-07.json` |
+| Docs panel options | 文档面板选项 |  | `src/bb-0.52-templates.json` |
+| Docs, open in split | 文档，已在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | Document | 文档 | plugin docs (title) | `src/bb-0.51-08.json` |
 | Document actions | 文档操作 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Document content | 文档内容 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
@@ -857,6 +867,7 @@
 | Exchanging authorization code for tokens... | 正在用授权码换取令牌… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``执行一个以确定性方式编排多个子智能体的工作流脚本。工作流在后台运行——此工具会立即返回运行 ID 和 `previewDirective`。调用成功后，智能体会将该指令块单独成行输出恰好一次（不放在代码块中），让 BB 在聊天中实时显示进度。完成通知会发送到发起工作流的对话。`bb workflows status <run-id>` 提供简要摘要。如需详细历史，将 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` 的一页有限的 JSONL 重定向到所选机器上的文件（没有主机的对话没有 `$BB_THREAD_STORAGE`），然后用常规文件系统工具查看该文件。`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | 执行环境 | plugin tasks (aria-label, label) | `src/bb-0.51-11.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | 执行设置已更改；已重建 ACP 会话以应用这些设置。 |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 执行设置已更改；已重建 Claude 会话以应用这些设置。 | plugin provider-claude-code (reason) | `src/bb-0.51-10.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 在开发期间试用和检查 bb 插件 API 接口。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-07.json` |
 | Exhausted | 限额已用尽 |  | `core.json` |
@@ -1000,16 +1011,5 @@
 | Failed to load suggestions | 无法加载建议 | plugin composer (text) | `src/bb-0.51-08.json` |
 | Failed to load Tailscale status: | 无法加载 Tailscale 状态： | plugin tailscale (text) | `src/bb-0.51-11.json` |
 | Failed to load terminals. | 无法加载终端。 | ThreadTerminalPanel (text) | `src/bb-0.51-14.json` |
-| Failed to load the board: | 无法加载看板： | plugin tasks (text) | `src/bb-0.51-11.json` |
-| Failed to load this file's diff. | 无法加载此文件的差异。 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to load thread storage | 无法加载对话存储 | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to load thread. | 无法加载对话。 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Failed to load timeline | 无法加载时间线 | thread-detail (label) | `src/bb-0.51-13.json` |
-| Failed to load turn details. | 无法加载轮次详情。 | thread-detail (label) | `src/bb-0.51-13.json` |
-| Failed to load turn summary details. | 无法加载轮次摘要详情。 | thread-detail (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to load your bb account: | 无法加载你的 bb 账号： | plugin bb-account (text) | `src/bb-0.51-08.json` |
-| Failed to mark thread read | 无法将对话标记为已读 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to mark thread read. | 无法将对话标记为已读。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to mark thread unread | 无法将对话标记为未读 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

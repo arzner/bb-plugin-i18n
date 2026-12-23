@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not check installed browsers. | Não foi possível verificar os navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check whether the checkout exists | Não foi possível verificar se a cópia local existe | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Could not check which keys to re-enter. | Não foi possível verificar quais chaves digitar de novo. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | Não foi possível copiar o caminho dos dados de dev |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | Não foi possível copiar o caminho da cópia local de origem |  | `src/bb-0.52-templates.json` |
+| Could not copy the document | Não foi possível copiar o documento | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not copy the link | Não foi possível copiar o link | plugin github (text) | `src/bb-0.51-08.json` |
+| Could not derive a project name from that path. | Não foi possível obter um nome de projeto a partir desse caminho. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
 | Could not list files | Não foi possível listar os arquivos | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
 | Could not list the machines. | Não foi possível listar as máquinas. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not load machine variables. Try refreshing this page. | Não foi possível carregar as variáveis da máquina. Tente atualizar esta página. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
@@ -343,6 +351,8 @@
 | Do you want to make these changes? | Deseja fazer estas alterações? | thread-detail (title) | `src/bb-0.51-02.json` |
 | Do you want to run this command? | Deseja executar este comando? | thread-detail (title) | `src/bb-0.51-02.json` |
 | Docs | Documentos | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.51-08.json` |
+| Docs panel options | Opções do painel “Documentos” |  | `src/bb-0.52-templates.json` |
+| Docs, open in split | Documentos, aberto em divisão |  | `src/bb-0.52-templates.json` |
 | Document | Documento | plugin docs (title) | `src/bb-0.51-08.json` |
 | Document actions | Ações do documento | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Document content | Conteúdo do documento | plugin docs (aria-label) | `src/bb-0.51-08.json` |
@@ -493,6 +503,7 @@
 | Exchanging authorization code for tokens... | Trocando o código de autorização por tokens... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Executa um script de fluxo de trabalho que orquestra vários subagentes de forma determinística. Os fluxos de trabalho rodam em segundo plano: esta ferramenta retorna na hora um ID da execução e um `previewDirective`. Depois de uma chamada bem-sucedida, o agente emite essa diretiva exatamente uma vez em uma linha própria (fora de um bloco de código) para que o BB mostre o progresso ao vivo no chat. Uma notificação de conclusão é enviada à conversa de origem. `bb workflows status <run-id>` dá um resumo compacto. Para o histórico detalhado, uma página JSONL limitada de `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` é redirecionada para um arquivo em uma máquina escolhida (conversas sem host não têm `$BB_THREAD_STORAGE`), e depois o arquivo é examinado com as ferramentas comuns do sistema de arquivos.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Ambiente de execução | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Os ajustes de execução mudaram; a sessão do ACP foi refeita para aplicá-los. |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Os ajustes de execução mudaram; a sessão do Claude foi refeita para aplicá-los. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Exercitar e inspecionar as superfícies da API de plugins do bb durante o desenvolvimento. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | Limite esgotado |  | `core.json` |
@@ -758,6 +769,13 @@
 | Filters: Status: Active | Filtros: Status: Ativo |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Active, Paused | Filtros: Status: Ativo, Pausado |  | `src/bb-0.52-templates.json` |
 | Filters: Status: Paused | Filtros: Status: Pausado |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official | Filtros: Tipo: BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: BB Official, User | Filtros: Tipo: BB Official, usuário |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin | Filtros: Tipo: Incluído no plugin |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official | Filtros: Tipo: Incluído no plugin, BB Official |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, BB Official, User | Filtros: Tipo: Incluído no plugin, BB Official, usuário |  | `src/bb-0.52-templates.json` |
+| Filters: Type: Included in plugin, User | Filtros: Tipo: Incluído no plugin, usuário |  | `src/bb-0.52-templates.json` |
+| Filters: Type: User | Filtros: Tipo: Usuário |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | Encontre e restaure conversas arquivadas de todos os seus projetos. |  | `src/bb-0.51-03.json` |
 | Find in page | Buscar na página | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | Buscar no terminal | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -768,6 +786,11 @@
 | Finding files | Procurando arquivos | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Finish | Concluir | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | Concluir um login a partir do endereço em que o navegador parou, quando o navegador não conseguiu alcançar o bb | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Finish or abort the cherry-pick to change branches. | Conclua ou aborte o cherry-pick para trocar de branch. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the merge to change branches. | Conclua ou aborte a mesclagem para trocar de branch. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the operation to change branches. | Conclua ou aborte a operação para trocar de branch. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the rebase to change branches. | Conclua ou aborte o rebase para trocar de branch. |  | `src/bb-0.52-templates.json` |
+| Finish or abort the revert to change branches. | Conclua ou aborte o revert para trocar de branch. |  | `src/bb-0.52-templates.json` |
 | Finish signing in in the tab that opened. | Conclua o login na aba que abriu. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish signing in on | Conclua o login em | plugin connect (text) | `src/bb-0.52-04.json` |
 | Finish voice input first. | Termine a entrada de voz primeiro. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -893,11 +916,13 @@
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | URL/domínio do GitHub Enterprise (vazio para github.com) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | Issues do GitHub | plugin github (label) | `src/bb-0.51-11.json` |
+| GitHub panel options | Opções do painel “GitHub” |  | `src/bb-0.52-templates.json` |
 | GitHub PR Status | Status de PR no GitHub | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | GitHub pull request status and actions for each environment's branch | Status do pull request do GitHub e ações para a branch de cada ambiente | marketplace, plugin github-pr-status (description, manifest.description) | `src/bb-0.51-11.json` |
 | GitHub pull requests | Pull requests do GitHub | plugin github (label) | `src/bb-0.51-11.json` |
 | GitHub repository URL · npm:package\[@version\] · ./local/path | URL de repositório do GitHub · npm:pacote\[@versão\] · ./caminho/local | ToolsView (text) | `src/bb-0.51-03.json` |
 | GitHub Star | Estrela no GitHub | marketplace, plugin github-star (displayName, manifest.name) | `src/bb-0.51-09.json` |
+| GitHub, open in split | GitHub, aberto em divisão |  | `src/bb-0.52-templates.json` |
 | Give agents extra instructions and context for tasks on this bb host. | Dê aos agentes instruções e contexto extras para tarefas neste host do bb. | plugin custom-instructions (description) | `src/bb-0.51-11.json` |
 | Give BB Full Disk Access in System Settings → Privacy \& Security, then try again. | Dê ao BB Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente de novo. | plugin-frontend (needsFullDiskAccess) | `src/bb-0.51-03.json` |
 | Give Claude Code its Artifact tools to read, publish, and edit claude.ai artifacts. Claude may publish private pages to claude.ai without asking. Needs a claude.ai login on the host. Applies on the next turn. | Dê ao Claude Code as ferramentas Artifact para ler, publicar e editar artifacts do claude.ai. O Claude pode publicar páginas privadas no claude.ai sem perguntar. Precisa de login no claude.ai no host. Vale no próximo turno. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
@@ -987,30 +1012,5 @@
 | Host was removed. | O host foi removido. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Hosts | *same as English* | plugin keep-awake (title) | `src/bb-0.51-09.json` |
 | How devices reach this server | Como os dispositivos alcançam este servidor | AddMachineDialog (title) | `src/bb-0.51-03.json` |
-| How long a question card stays open waiting for your answer. | Quanto tempo um cartão de pergunta fica aberto aguardando sua resposta. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
-| How long the token lasts, from 1s to 24h. Defaults to 1h | Por quanto tempo o token vale, de 1s a 24h. Padrão: 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| How machines connect | Como as máquinas se conectam | SettingsView (title) | `src/bb-0.51-03.json` |
-| How marketplaces work | Como funcionam os marketplaces | SettingsView (title) | `src/bb-0.52-01.json` |
-| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Quanto de qualquer limite de uso uma conta pode usar antes que novas conversas prefiram outras contas. Depois disso, a conta continua atendendo as conversas dela até que o provedor a recuse. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| How the agent calls tools | Como o agente chama ferramentas | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| How the list groups threads: by project, chronologically with custom sections, or by machine. | Como a lista agrupa as conversas: por projeto, cronologicamente com seções personalizadas, ou por máquina. | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| How variables apply | Como as variáveis se aplicam | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
-| HTML view mode | Modo de exibição do HTML | FilePreview (text) | `src/bb-0.51-03.json` |
-| HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | URL HTTP(S) para as chaves upstream, um número acima de 0 e no máximo 1 para switchThreshold (a fração da cota a partir da qual outras contas são preferidas), stay, first, spread ou expiring-first para accountSelection, proxy ou isolate para parentMode | plugin account-pool (description) | `src/bb-0.52-02.json` |
-| I have the app | Já tenho o app | plugin connect (text) | `src/bb-0.52-04.json` |
-| I've quit it | Já fechei | SettingsView (text) | `src/bb-0.51-03.json` |
-| I've turned it on | Já ativei | SettingsView (text) | `src/bb-0.51-03.json` |
-| Icons on the left edge | Ícones na borda esquerda | plugin navigation (description) | `src/bb-0.51-09.json` |
-| Idle | Ociosa | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Ignored invalid realtime message | Mensagem em tempo real inválida ignorada | index (text) | `src/bb-0.51-03.json` |
-| Image | Imagem | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
-| Image attachment | Imagem anexada | ThreadOutline (text) | `src/bb-0.51-03.json` |
-| Image generation failed | Falha ao gerar a imagem | thread-detail (text) | `src/bb-0.51-03.json` |
-| Image preview | Prévia da imagem | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
-| Image preview unavailable. | Prévia da imagem indisponível. | thread-detail (text) | `src/bb-0.51-03.json` |
-| Images | Imagens | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Import | Importar | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
-| Import failed. | Falha na importação. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import from .env | Importar de .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

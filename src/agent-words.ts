@@ -123,6 +123,9 @@ export const AGENT_PIECE_LEADS: readonly string[] = [
   ...PLAN_LEADS,
   "Viewing image",
   "Viewed image",
+  // A system message's title (`zL`, `environment-directory-updated`): the
+  // directory the thread continues in (#403).
+  "Continued in",
 ];
 
 /**
