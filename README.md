@@ -2751,6 +2751,15 @@ plus one), a wait for one of the translator's timers runs on fake timers,
 and only a test whose size is the point (bb's cap of 100 CSV columns) gets a
 timeout of its own, with the reason beside it.
 
+A test file that needs Google Chrome starts it with `vitest.chrome.ts`
+(#454): `chromeForFile()` for a whole file (a `beforeAll` of its own),
+`startChrome()` inside a case. A try gets 30 s (a start takes 0.2 s on an
+idle host and once took over 10 s, vitest's hook timeout, on a loaded CI
+runner), and a failed or stuck try is followed by one more with a fresh
+Chrome; the hook or case gets room for both (`CHROME_START_BUDGET`). There
+is no global timeout. Without Chrome the file's cases are skipped, except in
+CI.
+
 A form's controls named like one of its members hide that member on the
 form (`<form><input name="matches"></form>`: `form.matches` is the input;
 `name="parentElement"` turns a climb up the page into a cycle). So the
@@ -2771,7 +2780,10 @@ strings left and the translated labels that get clipped where the English
 text would have fitted, with screenshots: a label by the element whose own
 text it is, and a label whose words sit in a child element (a clamped
 `<p>` around a `<span>`) by the element that cuts it, listed apart (#72).
-The translated placeholders of
+Every description of the plugin catalog is measured that way on the
+Plugins page, in a hidden copy of a card's description at each card width
+the page shows, also those on cards no screen shows (#448, the screens
+`<route>-descriptions` where no card the page shows cut it first). The translated placeholders of
 empty inputs and textareas are measured too, with the placeholder's font
 against the room Chrome gives it (an input's width, a textarea's lines),
 counted only where bb's English placeholder fits the field's twin in a copy

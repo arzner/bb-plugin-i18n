@@ -192,7 +192,7 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закріплені треди, власні розділи, проєкти, машини й вкладені треди. | plugin thread-list (description) | `src/bb-0.51-09.json` |
 | Pinned — contains a thread open in split | Закріплені — є тред, відкритий поруч |  | `src/bb-0.52-templates.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Плануй і відстежуй роботу в BB, делегуй завдання агентам і тримай контекст завдань пов’язаним із робочими тредами. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Плануй і відстежуй роботу в BB, доручай завдання агентам, контекст — у робочих тредах. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
 | Plan Mode | Режим плану | thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Plan mode active | Режим плану ввімкнено | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
 | Plan ready for review | План готовий до перевірки | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -601,7 +601,7 @@
 | Replaces the thread title in the thread header. | Замінює назву треду в його заголовку. | ToolsView (text) | `src/bb-0.51-05.json` |
 | reply drafted | чернетку відповіді готово | ToolsView (text) | `src/bb-0.51-07.json` |
 | Reply in side chat | Відповісти в бічному чаті | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Reply to messages in hidden side-chat forks rendered in a thread panel. | Відповідай на повідомлення в прихованих форках бічного чату, що відображаються в панелі треду. | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.51-10.json` |
+| Reply to messages in hidden side-chat forks rendered in a thread panel. | Відповідай на повідомлення в прихованих форках бічного чату, показаних у панелі треду. | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.51-10.json` |
 | Reply to several selected threads at once from the sidebar. | Відповідай одразу в кілька вибраних тредів із бічної панелі. | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
 | Reply to several threads | Відповідь у кілька тредів | SettingsView (label) | `src/bb-0.52-01.json` |
 | Reply to threads | Відповісти в треди | plugin bulk-reply (title) | `src/bb-0.52-02.json` |
@@ -781,7 +781,7 @@
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машині, щоб увійти. |  | `src/bb-0.51-12.json` |
 | Run \`codex\` on the machine to sign in. | Запусти \`codex\` на машині, щоб увійти. |  | `src/bb-0.51-12.json` |
 | Run a thread in a fresh git worktree on an enrolled machine | Запускати тред у новому робочому дереві git на зареєстрованій машині | marketplace, plugin environment-git-worktree (description, manifest.description) | `src/bb-0.51-10.json` |
-| Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Запускати тред у власній робочій копії проєкту на зареєстрованій машині, на гілці, яку ти вибереш | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.51-10.json` |
+| Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Запускати тред у власній робочій копії проєкту на зареєстрованій машині, на вибраній гілці | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.51-10.json` |
 | Run and inspect durable BB workflows | Запускати й переглядати сталі робочі процеси BB | plugin workflows (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead. | Виконувати команди Bash у пісочниці Claude Code в режимах «Приймати правки» й «Схвалюй за мене». Вимкни, щоб натомість використовувати власні схвалення команд і налаштування пісочниці Claude Code. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Run bb mcp-gateway import --help. | Виконай bb mcp-gateway import --help. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |

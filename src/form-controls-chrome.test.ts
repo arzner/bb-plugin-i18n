@@ -13,8 +13,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { build } from "esbuild";
-import { chromium, type Browser, type Page } from "playwright-core";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Page } from "playwright-core";
+import { beforeAll, describe, expect, it } from "vitest";
+
+import { chromeForFile } from "../vitest.chrome.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -42,16 +44,11 @@ window.__translator = (locale) => {
 };
 `;
 
-let browser: Browser | null = null;
+const chrome = chromeForFile();
 let bundle = "";
 
 beforeAll(async () => {
-  try {
-    browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
-  } catch (error) {
-    if (process.env.CI) throw error;
-    return;
-  }
+  if (chrome.browser === null) return;
   const result = await build({
     stdin: { contents: ENTRY, resolveDir: root, loader: "ts", sourcefile: "form-controls-entry.ts" },
     bundle: true,
@@ -61,10 +58,6 @@ beforeAll(async () => {
   });
   bundle = result.outputFiles[0]!.text;
 }, 60_000);
-
-afterAll(async () => {
-  await browser?.close();
-});
 
 /** What a run in the page gives back: the page without the stand-in controls, and what went wrong. */
 interface Run {
@@ -285,7 +278,7 @@ async function changes(page: Page, locale: string, hiding: boolean): Promise<{ p
 
 /** Runs `use` with a page of its own that has the translator's bundle. */
 async function withPage(use: (page: Page) => Promise<void>): Promise<void> {
-  const page = await browser!.newPage();
+  const page = await chrome.browser!.newPage();
   try {
     await page.setContent("<!doctype html><html><body><main></main></body></html>");
     await page.addScriptTag({ content: bundle });
@@ -332,7 +325,7 @@ const PR_STATES: Record<string, string> = { de: "Offen, Checks schlagen fehl", r
 
 describe("the form a page's own code reads (#432's review)", () => {
   it("is left as it was: the translator asks no form for a name, which the form would keep after its control is renamed", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       const members = await page.evaluate(() => {
         const result: Record<string, string> = {};
@@ -377,7 +370,7 @@ describe.each(["de", "ru"])("a form whose controls hide its members, in Chrome, 
   const [settings, archive] = LABELS[locale]!;
 
   it("reads a page with such forms as where the controls hide nothing: on start, as bb adds it, as bb writes it anew", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       for (const scenario of ["start", "added", "rewritten"] as const) {
         const plain = await run(page, PAGE, locale, scenario, []);
@@ -394,7 +387,7 @@ describe.each(["de", "ru"])("a form whose controls hide its members, in Chrome, 
   }, 60_000);
 
   it("reads GitHub PR Status's joined labels on and in such forms as where the controls hide nothing (#404)", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       for (const scenario of ["start", "added", "rewritten"] as const) {
         const plain = await run(page, PR_PAGE, locale, scenario, []);
@@ -433,7 +426,7 @@ describe.each(["de", "ru"])("a form whose controls hide its members, in Chrome, 
     `<form><div class="bb-thread-title"><input name="${name}" placeholder="${label}"></div><input placeholder="${label}"><p>${label}</p></form><p>${other}</p>`;
 
   it("reads bb's changes in and around such forms as where the controls hide nothing", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       const plain = await changes(page, locale, false);
       expect(plain.errors).toEqual([]);
@@ -449,7 +442,7 @@ describe.each(["de", "ru"])("a form whose controls hide its members, in Chrome, 
   }, 60_000);
 
   it("goes on past a form whose control is named like a member it reads, and reads what the form holds", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       for (const name of NAMES) {
         for (const scenario of ["start", "added"] as const) {

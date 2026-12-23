@@ -29,7 +29,7 @@
  },
  {
   "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
-  "de": "Einen Thread im eigenen Checkout des Projekts auf einem angemeldeten Rechner ausführen, auf dem Branch deiner Wahl"
+  "de": "Ein Thread im eigenen Checkout des Projekts, auf angemeldetem Rechner und Branch deiner Wahl"
  },
  {
   "en": "Git status, changed files and the Diff tab for each environment",
@@ -177,7 +177,7 @@
  },
  {
   "en": "Retry turns after transient provider errors and when subscription limits reset.",
-  "de": "Runden nach vorübergehenden Fehlern des Anbieters und nach dem Zurücksetzen von Abo-Limits wiederholen."
+  "de": "Runden nach vorübergehenden Anbieterfehlern und zurückgesetzten Abo-Limits wiederholen."
  },
  {
   "en": "View provider usage in plugin settings and an optional sidebar footer card.",
@@ -205,7 +205,7 @@
  },
  {
   "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
-  "de": "Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents und halte den Aufgabenkontext mit den ausführenden Threads verbunden."
+  "de": "Aufgaben in BB planen, verfolgen, an Agents vergeben, Kontext mit Worker-Threads verknüpfen."
  },
  {
   "en": "Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks.",

@@ -662,7 +662,7 @@
 | Retry the download | Download wiederholen | SettingsView (actionLabel) | `src/bb-0.50-21.json` |
 | Retry the release check | Release-Prüfung wiederholen | SettingsView (actionLabel) | `src/bb-0.50-21.json` |
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Wiederhole die Uploads unten, entferne eine Datei, um sie zu überspringen, oder überspringe alle und öffne die Aufgabe. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Retry turns after transient provider errors and when subscription limits reset. | Runden nach vorübergehenden Fehlern des Anbieters und nach dem Zurücksetzen von Abo-Limits wiederholen. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.50-27.json` |
+| Retry turns after transient provider errors and when subscription limits reset. | Runden nach vorübergehenden Anbieterfehlern und zurückgesetzten Abo-Limits wiederholen. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.50-27.json` |
 | Retry update | Update wiederholen | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.50-15.json` |
 | Retrying the update on the requested machine | Update auf dem angeforderten Rechner wird wiederholt |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Update wird wiederholt… | MachineRenameDialog (label) | `src/bb-0.50-15.json` |
@@ -767,7 +767,7 @@
 | Run \`claude\` on the machine to sign in. | Führe \`claude\` auf dem Rechner aus, um dich anzumelden. |  | `src/runtime.json` |
 | Run \`codex\` on the machine to sign in. | Führe \`codex\` auf dem Rechner aus, um dich anzumelden. |  | `src/runtime.json` |
 | Run a thread in a fresh git worktree on an enrolled machine | Einen Thread in einem frischen Git-Worktree auf einem angemeldeten Rechner ausführen | marketplace, plugin environment-git-worktree (description, manifest.description) | `src/bb-0.50-27.json` |
-| Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Einen Thread im eigenen Checkout des Projekts auf einem angemeldeten Rechner ausführen, auf dem Branch deiner Wahl | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.50-27.json` |
+| Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Ein Thread im eigenen Checkout des Projekts, auf angemeldetem Rechner und Branch deiner Wahl | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.50-27.json` |
 | Run and inspect durable BB workflows | Dauerhafte BB-Workflows ausführen und ansehen | plugin workflows (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead. | Bash-Befehle in den Modi „Bearbeitungen annehmen“ und „Für mich freigeben“ in der Sandbox von Claude Code ausführen. Schalte es aus, um stattdessen die eigenen Befehlsfreigaben und Sandbox-Einstellungen von Claude Code zu verwenden. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
 | Run bb mcp-gateway import --help. | Führe bb mcp-gateway import --help aus. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |

@@ -201,7 +201,7 @@
  },
  {
   "en": "Retry turns after transient provider errors and when subscription limits reset.",
-  "pt-BR": "Tentar os turnos de novo após erros temporários do provedor e quando os limites da assinatura forem redefinidos."
+  "pt-BR": "Tentar de novo turnos após falhas temporárias do provedor e ao renovar os limites da assinatura."
  },
  {
   "en": "Reuse:",
@@ -253,7 +253,7 @@
  },
  {
   "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
-  "pt-BR": "Rodar uma conversa na própria cópia local do projeto numa máquina registrada, na branch que você escolher"
+  "pt-BR": "Conversa na própria cópia local do projeto, numa máquina registrada, na branch que você escolher"
  },
  {
   "en": "Run bb threads in on-demand, isolated sandboxes",
@@ -797,7 +797,7 @@
  },
  {
   "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
-  "pt-BR": "Troque de servidor, adicione um ou entre no bb Connect pelo rodapé da barra lateral no bb Desktop e no app para celular."
+  "pt-BR": "Troque ou adicione servidores ou entre no bb Connect no rodapé da barra lateral (bb Desktop e app para celular)."
  },
  {
   "en": "Sync failed — check `gh auth status`",

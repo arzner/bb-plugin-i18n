@@ -4,8 +4,9 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { chromium } from "playwright-core";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
+
+import { chromeForFile } from "../vitest.chrome.ts";
 
 import {
   ATTRIBUTE_PROTECTED_SELECTOR,
@@ -282,22 +283,11 @@ const PAGE = `<!doctype html><html><body>
   </script>
 </body></html>`;
 
-let browser = null;
-
-beforeAll(async () => {
-  try {
-    browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
-  } catch (error) {
-    if (process.env.CI) throw error;
-  }
-});
-
-afterAll(async () => {
-  await browser?.close();
-});
+// Chrome as every test file that needs one starts it (#454).
+const chrome = chromeForFile();
 
 async function withPage(run) {
-  const page = await browser.newPage();
+  const page = await chrome.browser.newPage();
   try {
     await page.setContent(PAGE);
     await page.addScriptTag({ content: script });
@@ -314,7 +304,7 @@ async function withPage(run) {
 
 describe("the pass in the page", () => {
   it("lists the shown triggers with what tells them apart and what leaves them closed", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       const list = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK]);
       expect(list.map(({ label }) => label)).toEqual(["Mehr", "Thema", "Elsewhere", "Submit it", "Off"]);
@@ -335,7 +325,7 @@ describe("the pass in the page", () => {
   });
 
   it("finds the popup the click opened, not one that was there, scores it alone and sees it go", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK]);
       const selector = `[${TRIGGER_MARK}="1"]`;
@@ -367,7 +357,7 @@ describe("the pass in the page", () => {
   });
 
   it("leaves closed what would act: a button of a form elsewhere, a reset, a toggle, an open menu's item (review of #450)", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -395,7 +385,7 @@ describe("the pass in the page", () => {
   });
 
   it("sees a trigger that changed since it was listed, and keeps bb's English of its label", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.addScriptTag({ content: `window.__livecheckLabels = (${recordLabels})();` });
       // The plugin writes its translation over bb's English.
@@ -415,7 +405,7 @@ describe("the pass in the page", () => {
   });
 
   it("finds a popup that was hidden before the click, and not a section the trigger names that was shown already", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -440,7 +430,7 @@ describe("the pass in the page", () => {
   });
 
   it("leaves closed a trigger inside a control, one named by aria-labelledby, and one whose long text says it acts (review round 2 of #450)", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         const long = "x".repeat(90);
@@ -465,7 +455,7 @@ describe("the pass in the page", () => {
   });
 
   it("sees a long text that changed, and a click that would land on something else (review round 2 of #450)", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -500,7 +490,7 @@ describe("the pass in the page", () => {
   });
 
   it("leaves closed a trigger that acts by itself: a label, a summary, a switch, one checked (review round 3 of #450)", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -520,7 +510,7 @@ describe("the pass in the page", () => {
   });
 
   it("leaves closed a native select, a role list with an item's role, and sees what opens on a hover (confirming round of #450)", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -557,7 +547,7 @@ describe("the pass in the page", () => {
   });
 
   it("reads what is at the very point a click will land, not at the middle it moved to (review round 3 of #450)", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -586,7 +576,7 @@ describe("the pass in the page", () => {
   });
 
   it("finds a menu that opens inside a section shown before, and leaves a tooltip to the hover", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -614,7 +604,7 @@ describe("the pass in the page", () => {
     expect(sameDocument("http://127.0.0.1:39886/screen#one", "http://127.0.0.1:39886/screen")).toBe(false);
     expect(sameDocument("http://127.0.0.1:39886/a", "http://127.0.0.1:39886/b#x")).toBe(false);
     expect(sameDocument("about:blank", "nonsense")).toBe(false);
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.addScriptTag({ content: `window.__livecheckLabels = (${recordLabels})();` });
       await page.evaluate(async () => {
@@ -630,7 +620,7 @@ describe("the pass in the page", () => {
   });
 
   it("tells a phone's drawer of menu items or options for the menu or the select it is", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       for (const [inner, kind] of [
         ['<div role="menuitem">Hell</div>', "menu"],
@@ -654,7 +644,7 @@ describe("the pass in the page", () => {
   });
 
   it("leaves Radix's copy of a tooltip for screen readers out, not a tooltip that is itself the text", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -681,7 +671,7 @@ describe("the pass in the page", () => {
   });
 
   it("lists the items of a menu that open a submenu, and what opens a context menu", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -711,7 +701,7 @@ describe("the pass in the page", () => {
   });
 
   it("reads the titles of a form whose fields cover its members, and of a closed trigger of Radix's (review of #450)", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       await page.evaluate(() => {
         document.body.insertAdjacentHTML(
@@ -731,7 +721,7 @@ describe("the pass in the page", () => {
   });
 
   it("reads each title tooltip once, not a name a person gave", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
       const titles = await page.evaluate(titleTexts, [
         USER_CONTENT_SELECTOR,

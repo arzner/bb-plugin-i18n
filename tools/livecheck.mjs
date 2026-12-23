@@ -64,6 +64,14 @@
  * only)" in report.md, screenshots <locale>/dialog-*.png) and never reach
  * the coverage of the screens or the CI gate.
  *
+ * Every description of the plugin catalog (#448): on `/extensions/plugins`
+ * and its installed view, in each layout, each of bb's marketplace
+ * descriptions of the snapshot goes into a hidden copy of a card's
+ * description, one card per width the screen shows; one cut there where
+ * bb's English is not counts as a clipped label in child elements
+ * (`<route>-descriptions`, `catalogDescriptionClips`), so a description
+ * on a card no screen shows is measured too.
+ *
  * The queue's screens (#393): on its throwaway bb the check queues two
  * messages on a placeholder thread of its own, scheduled two hours on, and
  * checks the queue folded (`queue`) and open (`queue-open`), each scored
@@ -213,6 +221,8 @@ import {
   QUEUE_STATUSES,
   checksQueue,
   queuedStatusClips,
+  catalogDescriptionClips,
+  catalogDescriptions,
   exactText,
   menuItems,
   readSelect,
@@ -364,6 +374,17 @@ const contextEntries = {};
 const inputs = {};
 /** bb's statuses of a queued message and what the plugin writes for each, per language (`queuedStatusClips`, #393). */
 const queueStatuses = {};
+/**
+ * Every description of the plugin catalog (#448, `catalogDescriptions`) and
+ * what the plugin writes for each, per language (`catalogDescriptionClips`).
+ */
+const CATALOG_DESCRIPTIONS = catalogDescriptions(
+  readFileSync(join(root, "dict", "source", "bb-app.jsonl"), "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line)),
+);
+const catalogTexts = {};
 /** A language's window title entries, compiled as the plugin compiles them (`titleRules`, #110). */
 const titleRulesOf = {};
 /**
@@ -423,6 +444,10 @@ for (const code of locales) {
   queueStatuses[code] = QUEUE_STATUSES.map(({ english, countdown }) => ({
     english,
     countdown,
+    text: translateValue(dictionary, english, templates) ?? english,
+  }));
+  catalogTexts[code] = CATALOG_DESCRIPTIONS.map((english) => ({
+    english,
     text: translateValue(dictionary, english, templates) ?? english,
   }));
 }
@@ -1494,7 +1519,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         : null;
     for (const route of ROUTES) {
       const name = slug(route);
-      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [] } = routeSteps(route) ?? {};
+      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [], descriptions = false } = routeSteps(route) ?? {};
       const where = `${code} ${name}@${width}`;
       const labels = [...shows, ...(steps.change ? seeded : [])];
       const prepare =
@@ -1534,6 +1559,19 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       for (const panel of panels) {
         if (lost) notChecked(panel);
         else await checkPanel(page, panel, name, steps);
+      }
+      // Every description of the catalog in a card of each width (#448).
+      if (descriptions) {
+        const measured = shots ? `${name}-descriptions${suffix}` : `${name}-descriptions@${width}`;
+        try {
+          const { widths, clipped } = await page.evaluate(catalogDescriptionClips, catalogTexts[code]);
+          noteNested(target, measured, clipped);
+          log(
+            `${code} ${measured.padEnd(52)} ${CATALOG_DESCRIPTIONS.length} descriptions at ${widths.map((w) => `${w}px`).join(", ")}, clipped ${clipped.length}`,
+          );
+        } catch (error) {
+          problem(`${code} ${name}-descriptions@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+        }
       }
       // Last on the route: what it opens is gone with the next route.
       if (popovers && !lost) await checkPopovers(popovers, name, route, screen);

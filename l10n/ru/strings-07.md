@@ -699,7 +699,7 @@
 | Work locally | Работать локально |  | `core.json` |
 | Work on host | Работать на хосте |  | `src/wave2-11.json` |
 | Work remotely | Работать удалённо |  | `src/wave2-02.json` |
-| Work with repositories, builds, changes, pull requests, issues, and reviews. | Работай с репозиториями, сборками, изменениями, пул-реквестами, задачами и ревью. | index, marketplace (description) | `src/bb-0.50.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | Репозитории, сборки, изменения, пул-реквесты, задачи и ревью. | index, marketplace (description) | `src/bb-0.50.json` |
 | Work with shells and command-line programs inside bb. | Работай с оболочками и программами командной строки внутри bb. | index, marketplace (description) | `src/bb-0.50.json` |
 | Work › Q3 | Работа › Q3 |  | `src/wave2-11.json` |
 | Work, Personal… | Работа, Личное… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |

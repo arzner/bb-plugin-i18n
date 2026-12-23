@@ -196,7 +196,7 @@
  },
  {
   "en": "Add, choose, configure, route, or coordinate who runs a thread.",
-  "ru": "Добавляй, выбирай, настраивай, маршрутизируй и координируй тех, кто выполняет тред.",
+  "ru": "Добавляй, выбирай, настраивай, направляй и координируй тех, кто выполняет тред.",
   "context": "index,marketplace · description"
  },
  {
@@ -4856,7 +4856,7 @@
  },
  {
   "en": "Work with repositories, builds, changes, pull requests, issues, and reviews.",
-  "ru": "Работай с репозиториями, сборками, изменениями, пул-реквестами, задачами и ревью.",
+  "ru": "Репозитории, сборки, изменения, пул-реквесты, задачи и ревью.",
   "context": "index,marketplace · description"
  },
  {

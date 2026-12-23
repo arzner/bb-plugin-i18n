@@ -414,7 +414,7 @@
 | Switch | Перемкнути | plugin account-pool, plugin automations, plugin keep-awake +6 (text) | `src/bb-0.51-06.json` |
 | Switch it on per project or thread. | Вмикай його для проєкту чи треду. | plugin mcp-gateway (detail) | `src/bb-0.52-02.json` |
 | Switch one tool of a connection on or off for every agent | Увімкнути чи вимкнути один інструмент підключення для всіх агентів | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Перемикай сервери, додавай нові або входь у bb Connect з нижньої частини бічної панелі в bb Desktop і мобільному застосунку. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-10.json` |
+| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Перемикай і додавай сервери або входь у bb Connect унизу бічної панелі bb Desktop і мобільного застосунку. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-10.json` |
 | Switch to that window to keep browsing. | Перейди в те вікно, щоб продовжити перегляд. | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
 | Switched mode | Режим перемкнено | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Switching machines over | Перемикання машин | server-move (text) | `src/bb-0.51-06.json` |

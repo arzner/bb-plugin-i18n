@@ -227,7 +227,7 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。 | plugin thread-list (description) | `src/bb-0.51-08.json` |
 | Pinned — contains a thread open in split | ピン留め — 分割で開いているスレッドがあります |  | `src/bb-0.52-templates.json` |
 | Plan | プラン | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-04.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | BB で作業を計画・追跡し、タスクをエージェントに任せ、タスクのコンテキストを作業スレッドと結び付けておきます。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-08.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | BB で作業を計画・追跡し、タスクをエージェントに任せ、コンテキストを作業スレッドと結び付けます。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-08.json` |
 | Plan Mode | プランモード | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Plan mode active | プランモード有効 | plugin-frontend (plan-mode) | `src/bb-0.51-04.json` |
 | Plan ready for review | プランのレビュー待ち | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -754,7 +754,7 @@
 | Retry the download | ダウンロードを再試行 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Retry the release check | リリースの確認を再試行 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 下のアップロードを再試行するか、ファイルを削除してスキップするか、すべてスキップしてタスクを開いてください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Retry turns after transient provider errors and when subscription limits reset. | プロバイダーの一時的なエラーの後や、サブスクリプションの上限がリセットされたときにターンを再試行します。 | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-09.json` |
+| Retry turns after transient provider errors and when subscription limits reset. | プロバイダーの一時的なエラー後やサブスクリプション上限のリセット時に、ターンを再試行します。 | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-09.json` |
 | Retry update | アップデートを再試行 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
 | Retrying the update on the requested machine | 指定したマシンでアップデートを再試行しています |  | `src/bb-0.52-templates.json` |
 | Retrying update… | アップデートを再試行しています… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |

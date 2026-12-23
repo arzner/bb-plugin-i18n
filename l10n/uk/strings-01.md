@@ -519,7 +519,7 @@
 | Browse the bb plugin API as an annotated map of the product. | Переглядай API плагінів bb як анотовану мапу продукту. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
 | Browse to the project folder, or edit the path directly. | Вибери теку проєкту або зміни шлях вручну. |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | Переглядати відстежувані репозиторії, задачі й PR на GitHub | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Browse, open, preview, or edit files and document vaults. | Переглядай, відкривай, попередньо переглядай або редагуй файли та сховища документів. | index, marketplace (description) | `src/bb-0.51-01.json` |
+| Browse, open, preview, or edit files and document vaults. | Гортай, відкривай, попередньо переглядай або редагуй файли та сховища документів. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | Браузер | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | Анотації браузера | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
 | Browser Automation | Автоматизація браузера | marketplace, plugin browser-automation, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |

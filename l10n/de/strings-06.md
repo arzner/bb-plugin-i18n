@@ -531,7 +531,7 @@
 | Switch it on per project or thread. | Pro Projekt oder Thread einschalten. | plugin mcp-gateway (detail) | `src/bb-0.52-02.json` |
 | Switch one tool of a connection on or off for every agent | Ein Tool einer Verbindung für alle Agents an- oder ausschalten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Switch server | Server wechseln |  | `src/bb-0.50-13.json` |
-| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Server wechseln, einen hinzufügen oder dich bei bb Connect anmelden – über die Fußzeile der Seitenleiste in bb Desktop und der mobilen App. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51.json` |
+| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Server wechseln, hinzufügen, bei bb Connect anmelden: Fußzeile der Seitenleiste in bb Desktop und mobiler App. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51.json` |
 | Switch to | Wechseln zu |  | `src/bb-0.50-13.json` |
 | Switch to that window to keep browsing. | Wechsle zu diesem Fenster, um weiterzusurfen. | BrowserTabDeck (body) | `src/bb-0.50-01.json` |
 | Switched mode | Modus gewechselt | plugin provider-acp (completed) | `src/bb-0.50-36.json` |

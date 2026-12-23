@@ -633,7 +633,7 @@
 | Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in. | Holt deren angemeldete Sitzungen in den bb-Browser, damit Vorschauen und Agent-Tabs schon angemeldet öffnen. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Bring this machine online to change its folder. | Bring diesen Rechner online, um seinen Ordner zu ändern. | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
 | Browse | Durchsuchen | index, plugin automations, plugin skills +1 (text, label, title) | `src/bb-0.50-04.json` |
-| Browse agent skills from skills.sh and manage the skills available to your agents in bb. | Agent-Skills von skills.sh durchsuchen und die Skills verwalten, die deinen Agents in bb zur Verfügung stehen. | marketplace, plugin skills (description, manifest.description) | `src/bb-0.52-01.json` |
+| Browse agent skills from skills.sh and manage the skills available to your agents in bb. | Agent-Skills von skills.sh durchsuchen und die Skills deiner Agents in bb verwalten. | marketplace, plugin skills (description, manifest.description) | `src/bb-0.52-01.json` |
 | Browse GitHub issues and pull requests in BB, then send them to agents. | Durchstöbere GitHub-Issues und Pull Requests in BB und schicke sie dann an Agents. | marketplace, plugin github (description, manifest.description) | `src/bb-0.50-27.json` |
 | Browse plugins | Plugins durchstöbern | ToolsView, index (text, label) | `src/bb-0.50-26.json` |
 | Browse skills | Skills durchsuchen | plugin skills (label) | `src/bb-0.50-02.json` |
