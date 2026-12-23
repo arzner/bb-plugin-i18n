@@ -1,70 +1,70 @@
 {
  "schema": 1,
- "commit": "c597a39b4515de105c32ff489095e0a57073c1cd",
- "run": 51274502486,
- "date": "2026-12-23T07:34:19.676Z",
+ "commit": "002c5bafbdfd2f1425302a2e846c55cba6e4bbd7",
+ "run": 51282194497,
+ "date": "2026-12-23T08:17:45.781Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
-   "coverage": 72.1,
-   "translatedNodes": 1512,
-   "englishNodes": 584,
+   "coverage": 72.2,
+   "translatedNodes": 1513,
+   "englishNodes": 583,
    "screens": 30,
    "clipped": 0
   },
   "es": {
    "coverage": 74.3,
-   "translatedNodes": 1557,
-   "englishNodes": 539,
+   "translatedNodes": 1558,
+   "englishNodes": 538,
    "screens": 30,
    "clipped": 0
   },
   "ja": {
    "coverage": 78.4,
-   "translatedNodes": 1644,
-   "englishNodes": 453,
+   "translatedNodes": 1645,
+   "englishNodes": 452,
    "screens": 30,
    "clipped": 0
   },
   "ko": {
-   "coverage": 79.2,
-   "translatedNodes": 1661,
-   "englishNodes": 436,
+   "coverage": 79.3,
+   "translatedNodes": 1662,
+   "englishNodes": 435,
    "screens": 30,
    "clipped": 0
   },
   "pt-BR": {
-   "coverage": 73.5,
-   "translatedNodes": 1541,
-   "englishNodes": 555,
+   "coverage": 73.6,
+   "translatedNodes": 1542,
+   "englishNodes": 554,
    "screens": 30,
    "clipped": 0
   },
   "ru": {
-   "coverage": 79.4,
-   "translatedNodes": 1665,
-   "englishNodes": 431,
+   "coverage": 79.5,
+   "translatedNodes": 1666,
+   "englishNodes": 430,
    "screens": 30,
    "clipped": 0
   },
   "uk": {
-   "coverage": 78.2,
-   "translatedNodes": 1640,
-   "englishNodes": 456,
+   "coverage": 78.3,
+   "translatedNodes": 1641,
+   "englishNodes": 455,
    "screens": 30,
    "clipped": 0
   },
   "zh-CN": {
-   "coverage": 79.3,
-   "translatedNodes": 1663,
-   "englishNodes": 433,
+   "coverage": 79.4,
+   "translatedNodes": 1664,
+   "englishNodes": 432,
    "screens": 30,
    "clipped": 0
   },
   "zh-TW": {
    "coverage": 79.2,
-   "translatedNodes": 1660,
-   "englishNodes": 436,
+   "translatedNodes": 1661,
+   "englishNodes": 435,
    "screens": 30,
    "clipped": 0
   }
