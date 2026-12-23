@@ -160,16 +160,16 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
       expect(expected).not.toBe(text);
     });
 
-    it.each(NAMES)("keeps a thread titled %j whole, whatever bb's words it holds", (name) => {
-      for (const [shape, iconName] of NOTICES) {
+    // A case each (#372): a name and a kind of notice.
+    it.each(NAMES.flatMap((name) => NOTICES.map(([shape, iconName]) => [name, shape, iconName] as const)))(
+      "keeps a thread titled %j whole in %j, whatever bb's words it holds",
+      (name, shape, iconName) => {
         const text = fill(shape, name);
         start(`<ul>${queuedRow(0, notice("n", text, iconName))}</ul>`);
         expect(byId("n-text").textContent, text).toBe(placed("queued-notice", text, name));
         expect(byId("n").getAttribute("title"), text).toBe(byId("n-text").textContent);
-        translator!.stop();
-        translator = null;
-      }
-    });
+      },
+    );
 
     it("tells a thread titled like another kind's words by the icon", () => {
       // A thread "Build failed" that finished, and a thread "Build" that failed.
