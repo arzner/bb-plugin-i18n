@@ -7665,6 +7665,12 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Actions for {name}", text: "Aktionen für „{name}“", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}, geteilte Ports: {name2}", place: "shared-ports" },
   { en: ".{name} files", text: "Dateien .{name}", place: "renderer-choice" },
+  { en: "Retry {name} on {name2}", text: "Update von {name} auf {name2} wiederholen", place: "update-action" },
+  { en: "Update {name} to {name2}", text: "{name} auf {name2} aktualisieren", place: "update-action" },
+  { en: "Retry on {name} now", text: "Jetzt auf {name} wiederholen", place: "update-action" },
+  { en: "Check {name}'s CLIs again", text: "CLIs auf {name} erneut prüfen", place: "update-action" },
+  { en: "Retry failed updates on {name}", text: "Fehlgeschlagene Updates auf {name} wiederholen", place: "update-action" },
+  { en: "Retry {name} update to {name2}", text: "Update von {name} auf {name2} wiederholen", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

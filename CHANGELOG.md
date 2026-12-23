@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.118 (bb 0.52.0)
+## 0.12.120 (bb 0.52.0)
 
 - A row bb changes off the page and puts back behind a custom element
   that removes itself, or the element around it, when the plugin writes
@@ -18,6 +18,47 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   bb 0.52's screens, or they cost microseconds there. README → Known
   limitations says what they are; each issue's repro is a test that runs
   with `ROWS_KNOWN_LIMITS=1`.
+
+## 0.12.118 (bb 0.52.0)
+
+- A file's or an attachment's name is never translated, also where a file
+  is named like one of bb's labels ("Settings", "Machine"; #440). bb 0.52
+  shows a person's file names outside any protected area in: the Tasks
+  app (a comment's image, its caption, the caption's and the button's
+  `title`, the image's `alt`; a comment's and a task's files and images;
+  the app's image viewer; a staged upload's chip), a message's
+  attachments outside its column (a message from another thread or an
+  automation), the media viewer (its title and its image or video, where
+  they name an attachment, an image of the agent's Markdown, a file
+  preview's or a diff's file) and a file preview's image (`alt`, the
+  path) and video (`title`). bb's words beside them stay translated: the
+  size, "Close", the viewer's titles, "Expanded image", "Viewed image:
+  <file>", a plugin's screenshots.
+- GitHub PR Status's chip in the composer's banner and in the pull
+  request's row of a thread's card reads the pull request's state after
+  its number in every language, bb's " · " kept ("PR #12 · Черновик", "PR
+  #12 · Entwurf", "PR #12 · 下書き"; #434): a text of its own, " · Draft",
+  " · Merged" or " · Closed", read by the state's word
+  (pull-request-labels.ts, kind `chip`).
+- Settings → Updates: the screen-reader label of an action's button, bb's
+  state and the action ("Failed · Retry Codex on Studio", "Update
+  available · Update Tasks to 1.2.0", "Failed · Retry the download"), is
+  read piece by piece in every language (#437, update-hints.ts): the state
+  by its entry, the action by its exact entry or by an entry of the new
+  place `update-action` (six actions of a machine's row and a plugin's,
+  "Retry {name} on {name2}", "Update {name} to {name2}", …, the version a
+  release or a branch's commit), the names as written, each action only
+  in its row. `bb i18n translate` explains such a label. `Retry {} on {}`
+  leaves `dict/source/templates-excluded.json`.
+- A timeline row whose lead bb changes in place ("Ran" into "Status") has
+  the pieces after it read again as on a first render (#249): a piece
+  that stops being an agent's words is translated, alone or in its row
+  ("Waiting for approval" + "to run" + a command), and so is the row's
+  `title`. The known limitation is gone.
+- A link bb turns into a mention (`data-prompt-mention`) or back has the
+  rows around it read again (#248): "Sent to" + a link that becomes a
+  mention reads as the row, the recipient as written, and the other way
+  round; the link's text is read again too.
 
 ## 0.12.117 (bb 0.52.0)
 

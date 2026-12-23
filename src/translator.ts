@@ -37,6 +37,7 @@ import {
 } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { mayBePullRequestLabel, pullRequestLabelKind, translatePullRequestLabel, type PullRequestWords } from "./pull-request-labels.js";
+import { isUpdateHint, mayBeUpdateHint, translateUpdateHint, UPDATE_ACTION_PLACE, updateRowOf, type UpdateHintWords } from "./update-hints.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import * as dom from "./dom.js";
@@ -124,6 +125,11 @@ import {
   MACHINE_NAME_FALLBACKS,
   MACHINE_NAME_LABEL_SELECTOR,
   MACHINE_NAME_SELECTOR,
+  MEDIA_VIEWER_DIFF_TITLE,
+  MEDIA_VIEWER_FALLBACKS,
+  MEDIA_VIEWER_LEADS,
+  MEDIA_VIEWER_NAMED_TITLES,
+  MEDIA_VIEWER_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
   MACHINE_TOKEN_NAME_SELECTOR,
@@ -175,6 +181,8 @@ import {
   STORAGE_COLD_TITLE_SELECTOR,
   STORAGE_TITLE_FALLBACKS,
   SUMMARY_TONE_SELECTOR,
+  TASK_ATTACHMENT_TITLE_SELECTOR,
+  TASK_VIEWER_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
   TIMELINE_THREAD_LINK_SELECTOR,
@@ -1914,6 +1922,17 @@ function closestOf(element: Element, selector: string): Element | null {
 }
 
 /**
+ * Whether `text`, the media viewer's title and medium alike, is bb's name
+ * of a viewed or generated image (thread-detail `eH`: "Viewed image:
+ * <file>", the file's base name): a path after the lead is a file
+ * preview's ("Viewed image: album/photo.png").
+ */
+function viewedImage(text: string): boolean {
+  const lead = MEDIA_VIEWER_LEADS.find((word) => text.startsWith(word));
+  return lead !== undefined && !/[\\/]/.test(text.slice(lead.length));
+}
+
+/**
  * Whether `element` marks what the window shows: the current page
  * (`aria-current="page"`), or the pressed or selected tab of a toolbar or
  * tab list (the right panel's tabs). A pressed toggle elsewhere, a filter
@@ -2036,6 +2055,12 @@ export class Translator {
    * there look again (`rereadRows`). Replaced on revert.
    */
   private rowWaits = new WeakSet<Element>();
+  /**
+   * The lead of each timeline row as it was read (`pieceEnglish`), which
+   * tells the row's other pieces an agent's words or bb's: one bb changes
+   * has them read again (`releaseAgentPieces`, #249). Replaced on revert.
+   */
+  private rowLeads = new WeakMap<Element, string>();
   /** The elements `waitsAbove` walked through for the records `receive` reads, and whether one waits there or above. */
   private waitsSeen = new Map<Element, boolean>();
   /**
@@ -2246,6 +2271,8 @@ export class Translator {
       // one, which rows keep to (`keepsToControls`, #164).
       // `data-queued-message-failed`: a queued message's wait turns into a
       // failed turn's or back, its status maybe the same text (#352).
+      // `data-prompt-mention`: a link turns into a mention or back, which
+      // the "Sent to" row keeps to (`trailingSiblingRow`, #248).
       attributeFilter: [
         ...TRANSLATABLE_ATTRIBUTES,
         "aria-describedby",
@@ -2253,6 +2280,7 @@ export class Translator {
         "aria-expanded",
         "data-icon",
         "data-queued-message-failed",
+        "data-prompt-mention",
         "href",
         "role",
       ],
@@ -2372,6 +2400,20 @@ export class Translator {
           // system notice's kind anywhere (#389).
           if (parent !== null && dom.matches(parent, QUEUED_CHANGES)) this.queue.add(parent);
           if (places !== null) this.queueGlyphRow(target);
+          continue;
+        }
+        // A link turned into a mention or back (#248): a row that ends in
+        // a mention takes it as its last slot only so ("Sent to" + a
+        // thread, `trailingSiblingRow`), and a mention's text is bb's
+        // markup of a name, kept as written. The rows around it are read
+        // again, as where bb added or removed a node there, and its texts.
+        // Another value of the attribute changes nothing.
+        if (record.attributeName === "data-prompt-mention") {
+          const target = record.target as Element;
+          if ((record.oldValue !== null) !== dom.hasAttribute(target, "data-prompt-mention")) {
+            this.queue.add(target);
+            this.touch(target, true);
+          }
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -3617,8 +3659,9 @@ export class Translator {
         !this.dependsOnPlace(english) &&
         this.nameHints?.fits(english) !== true &&
         // So is a joined label of GitHub PR Status (#404): moved out of the
-        // plugin's element, it is bb's again.
+        // plugin's element, it is bb's again; and an update's hint (#437).
         !mayBePullRequestLabel(english) &&
+        !mayBeUpdateHint(english) &&
         this.hintName(element, attribute, english) === null &&
         // The project button's hint is read again too: it may have held a
         // person's project's name before, which now is bb's choice with
@@ -3819,6 +3862,12 @@ export class Translator {
     if (attribute === "aria-label" || attribute === "title") {
       const kind = pullRequestLabelKind(element, attribute, english);
       if (kind !== null) return translatePullRequestLabel(kind, english, this.pullRequestWords(element));
+    }
+    // Settings → Updates: an action's button named by bb's state and the
+    // action (#437), read piece by piece, or English whole.
+    if (attribute === "aria-label" && isUpdateHint(element, english)) {
+      const row = updateRowOf(element, (name) => this.englishTextOf(name, true, NAME_TEXT_LENGTH));
+      return translateUpdateHint(english, this.updateHintWords(element), row);
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
@@ -4279,6 +4328,19 @@ export class Translator {
    * entry where they stand ("Open" there is the state), the heads and the
    * attention labels around a branch by their name hints.
    */
+  /**
+   * How the language says the pieces of an update's hint on `element`
+   * (update-hints.ts, #437): bb's words by their exact or context entry
+   * there, the actions around names by the place's entries.
+   */
+  private updateHintWords(element: Element): UpdateHintWords {
+    const context = this.contextAt(element, element);
+    return {
+      word: (english) => resolveValue(this.dictionary, english, null, context).output,
+      hint: (english, names) => this.nameHints?.translate(UPDATE_ACTION_PLACE as NamePlace, english, names) ?? null,
+    };
+  }
+
   private pullRequestWords(element: Element): PullRequestWords {
     const context = this.contextAt(element, element);
     return {
@@ -4345,7 +4407,7 @@ export class Translator {
     }
     // The states on the second line of GitHub PR Status's tooltip (#404),
     // piece by piece, or English whole.
-    const pullRequest = pullRequestLabelKind(parent, "text", english, dom.firstChild(parent) === node);
+    const pullRequest = pullRequestLabelKind(parent, "text", english, dom.firstChild(parent) === node, (text) => this.englishOf(text));
     if (pullRequest !== null) {
       return this.userLabel(node, parent, english) ? undefined : translatePullRequestLabel(pullRequest, english, this.pullRequestWords(parent));
     }
@@ -6953,6 +7015,43 @@ export class Translator {
   }
 
   /**
+   * Whether `element`, the media viewer's title or its image or video
+   * (`MEDIA_VIEWER_SELECTOR`, #440), shows bb's words, read in English by
+   * the pair of the viewer's title and its medium's name: a viewer without
+   * one (bb's status while an image loads) and a video, an attachment's,
+   * have bb's title; one of bb's titles with the name bb gives
+   * its medium there (`MEDIA_VIEWER_FALLBACKS`: "Expanded image preview"
+   * and "Expanded image"); a viewed or generated image's name, both alike
+   * (`MEDIA_VIEWER_LEADS` before a file's name, no folder); a title that
+   * names no medium (a plugin's screenshots, a diff's image: bb's words
+   * around the name, read by their templates) and its medium (a plugin's
+   * screenshot). The rest is a name or an agent's words, kept as written:
+   * a title that repeats its medium's name (a file preview's path), the
+   * medium under an attachment's or the timeline's title
+   * (`MEDIA_VIEWER_NAMED_TITLES`, whatever it reads) or under another of
+   * bb's titles that is not its own, and under a diff's title (the path
+   * the title holds).
+   */
+  private mediaViewerByBb(element: Element): boolean {
+    // A viewer's children may be forms (`dom`).
+    const viewer = dom.parent(element);
+    if (viewer === null) return true;
+    const heading = dom.querySelector(viewer, ":scope > h2");
+    const medium = dom.querySelector(viewer, ":scope > img, :scope > video");
+    if (medium !== null && dom.localName(medium) === "video") return element === heading;
+    const title = heading === null ? null : this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
+    const name = medium === null ? null : this.originalAttribute(medium, "alt");
+    if (title === null || name === null) return true;
+    // One text in both: a file preview's path, a viewed image.
+    if (title === name) return viewedImage(title);
+    if (element === heading) return true;
+    if (MEDIA_VIEWER_NAMED_TITLES.includes(title)) return false;
+    const fallback = MEDIA_VIEWER_FALLBACKS.get(title);
+    if (fallback !== undefined) return name === fallback;
+    return !(title.endsWith(MEDIA_VIEWER_DIFF_TITLE) && name.startsWith(title.slice(0, -MEDIA_VIEWER_DIFF_TITLE.length)));
+  }
+
+  /**
    * Whether `element`, a place of `USER_CONTENT_SELECTOR`, holds bb's own
    * words: the name of a machine's group that bb gives a machine it no
    * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), the name of
@@ -6988,6 +7087,8 @@ export class Translator {
    */
   private namedByBb(element: Element): boolean {
     if (dom.matches(element, MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
+    // The media viewer's title and media: names, or bb's words (#440).
+    if (dom.matches(element, MEDIA_VIEWER_SELECTOR)) return this.mediaViewerByBb(element);
     if (dom.matches(element, OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
     // Codex's goal without an objective, a plugin's question shell titled
     // with its count, a run's panel tab without the run's name (#359).
@@ -7391,21 +7492,48 @@ export class Translator {
   /**
    * Gives back the translations of ours in the pieces of the timeline row
    * around `node` that turn out to be an agent's words, now that `node`
-   * (its lead, its answer) tells the row's kind.
+   * (its lead, its answer) tells the row's kind. Where bb changed the
+   * row's lead since it was read (#249: "Ran" turned into "Status", as
+   * when React reuses a row's nodes for another row), the pieces that stop
+   * being an agent's words are read as on a first render too, each looking
+   * for its row ("Waiting for approval" + "to run" + a command), so is
+   * the row's `title`, and the row's element is touched, so that a row word
+   * waiting there looks again.
    */
   private releaseAgentPieces(node: Text): void {
     // Asked of every text: its parent and theirs may be forms (`dom`).
     const parent = dom.parent(node);
     const row = parent === null ? null : dom.parent(parent);
     if (row === null || !dom.matches(row, TIMELINE_TITLE_SELECTOR)) return;
-    for (const piece of rowPieces(row).slice(1)) {
+    const pieces = rowPieces(row);
+    let changed = false;
+    if (pieces[0] === parent) {
+      const lead = this.pieceEnglish(parent);
+      const before = this.rowLeads.get(row);
+      if (before !== lead) this.rowLeads.set(row, lead);
+      changed = before !== undefined && before !== lead;
+    }
+    let again: Text[] | null = null;
+    for (const piece of pieces.slice(1)) {
       const walker = bbTextWalker(piece);
       for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
         const text = current as Text;
-        if (text === node || this.writtenText.get(text) !== text.data) continue;
+        if (text === node) continue;
+        if (this.writtenText.get(text) !== text.data) {
+          if (changed) (again ??= []).push(text);
+          continue;
+        }
         if (this.agentWords(piece, this.englishOf(text))) this.giveBack(text);
       }
     }
+    if (!changed) return;
+    // In document order, as a first render reads them; a piece an earlier
+    // one's row took is that row's by then. The row's `title` holds the
+    // pieces whole: kept as written while they hold an agent's words
+    // (`keptHint`), it is read again too.
+    if (again !== null) for (const text of again) this.translateTextNode(text);
+    this.translateAttributes(row);
+    this.touch(row, false);
   }
 
   /**
@@ -8207,13 +8335,17 @@ export class Translator {
    * header, also on the button that shows bb's "Open file"), a commit or a
    * CSV file's cell around which bb writes the `title` (`commitOrCell`), or the
    * provider's reason for an approval (the `title` of the card's title;
-   * "Click to collapse" on the unfolded title is bb's).
+   * "Click to collapse" on the unfolded title is bb's), or an attachment's
+   * name in the Tasks app (the `title` of a comment's image button, the
+   * `aria-label` of the app's image viewer, #440).
    */
   private keptHint(element: Element, attribute: string, english: string): boolean {
     // Any element with a hint: it may be a form (`dom`).
     if (attribute === "aria-label") {
       return (
         (dom.matches(element, QUESTION_SHELL_SELECTOR) && !this.questionShellByBb(element)) ||
+        // The Tasks app's image viewer, named by the file (#440).
+        this.taskViewer(element) ||
         this.workflowTabHint(element, english) ||
         dom.matches(element, MACHINE_NAME_LABEL_SELECTOR) ||
         dom.matches(element, USAGE_PANEL_ACCOUNT_SELECTOR) ||
@@ -8232,9 +8364,23 @@ export class Translator {
     // The ongoing indicator's heading (#358): its `title` is the heading.
     if (dom.matches(element, ONGOING_TITLE_SELECTOR)) return this.headingRow(element, "ongoing");
     if (dom.matches(element, FILE_PATH_TITLE_SELECTOR)) return true;
+    // A comment's image in the Tasks app: its button's `title` is the file's name (#440).
+    if (dom.matches(element, TASK_ATTACHMENT_TITLE_SELECTOR)) return true;
     if (this.commitOrCell(element)) return true;
     if (dom.matches(element, PATH_TITLE_SELECTOR) && showsPath(element)) return true;
     return dom.attribute(element, "aria-expanded") !== "true" && this.providerTitle(element, english);
+  }
+
+  /**
+   * Whether `element` is the Tasks app's image viewer (`TASK_VIEWER_SELECTOR`,
+   * bb 0.52 `tp`): the dialog whose first child is the image, its
+   * `aria-label` the file's name (#440).
+   */
+  private taskViewer(element: Element): boolean {
+    if (!dom.matches(element, TASK_VIEWER_SELECTOR)) return false;
+    // A dialog's first child may be a form (`dom`).
+    const first = dom.firstElementChild(element);
+    return first !== null && dom.localName(first) === "img";
   }
 
   /**
@@ -8966,6 +9112,7 @@ export class Translator {
     this.staleRows = new Set();
     this.rowReads = new WeakMap();
     this.rowWaits = new WeakSet();
+    this.rowLeads = new WeakMap();
     this.touched = new Touched();
     this.spareTouched = new Touched();
     this.queue = new Set();
