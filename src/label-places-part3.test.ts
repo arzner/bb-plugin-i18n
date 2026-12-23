@@ -521,6 +521,11 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       // The size the hint holds is not the one shown.
       start(plugin("tasks", commentFile("a.pdf", "12 KB", "a.pdf · 13 KB")));
       expect(byId("comment-file").getAttribute("title")).toBe("a.pdf · 13 KB");
+      // The same number in another unit than the link shows.
+      start(plugin("tasks", commentFile("a.pdf", "12 KB", "a.pdf · 12 MB")));
+      expect(byId("comment-file").getAttribute("title")).toBe("a.pdf · 12 MB");
+      start(plugin("tasks", commentFile("a.pdf", "12 MB", "a.pdf · 12 KB")));
+      expect(byId("comment-file").getAttribute("title")).toBe("a.pdf · 12 KB");
       // An image's tile that shows another name.
       start(plugin("tasks", taskImage("a.png", "12 KB", "b.png")));
       expect(byId("image").getAttribute("title")).toBe("a.png · 12 KB");

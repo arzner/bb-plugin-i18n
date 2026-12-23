@@ -277,7 +277,7 @@
  },
  {
   "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
-  "pt-BR": "Armazenamento das máquinas: arquiva, move para o armazenamento frio ou exclui conversas antigas."
+  "pt-BR": "Armazenamento: arquiva, move ao armazenamento frio ou exclui conversas antigas automaticamente."
  },
  {
   "en": "Install Tailscale",

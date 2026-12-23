@@ -277,7 +277,7 @@
  },
  {
   "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
-  "es": "Almacenamiento de las máquinas: archiva, pasa a almacenamiento en frío o elimina hilos antiguos."
+  "es": "Almacenamiento: archiva, pasa a almacenamiento en frío o elimina hilos antiguos automáticamente."
  },
  {
   "en": "Install Tailscale",

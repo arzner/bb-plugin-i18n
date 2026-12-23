@@ -394,7 +394,9 @@ describe("scanPage: a usage location's name in its pickers is not scored (#443)"
       `<button type="button" id="${id}" aria-label="${label}" aria-haspopup="menu">${icon(glyph)}<span class="min-w-0 truncate">${name}</span></button>`;
     const html = `<!doctype html><html><body>
       ${panel("p1", "Usage machine: Account Pooler", "Account Pooler")}
-      ${panel("p2", "Машина для расхода: studio-mac", "studio-mac")}
+      ${panel("p2", "Машина для расхода: Studio Mac", "Studio Mac")}
+      ${panel("p5", "Машина для расхода: Team  Mac", "Team  Mac")}
+      ${panel("p6", "Машина для расхода: Team Box", "Team  Box")}
       ${panel("p3", "Машина для расхода", "Usage")}
       ${panel("p4", "Машина для расхода: other", "Account Pooler")}
       ${settings("s1", "Usage source", "Account Pooler")}
@@ -417,8 +419,9 @@ describe("scanPage: a usage location's name in its pickers is not scored (#443)"
         ATTRIBUTE_PROTECTED_SELECTOR,
       ]);
       // bb's "Usage" beside a label without a name, a name the label does not
-      // name, and a menu or a button no usage label labels are scored.
-      expect(result.left).toEqual(["Usage", "Account Pooler", "Settings", "Archive"]);
+      // name (also by its spaces, as the plugin reads it), and a menu or a
+      // button no usage label labels are scored.
+      expect([...result.left].sort()).toEqual(["Account Pooler", "Archive", "Settings", "Team Box", "Usage"]);
     } finally {
       await page.close();
     }

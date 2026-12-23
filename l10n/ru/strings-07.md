@@ -202,7 +202,7 @@
 | Top level | Верхний уровень | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Top list | Верхний список | plugin navigation (title) | `src/bb-0.50-plugins.json` |
 | Top list (built-in) | Верхний список (встроенный) |  | `src/wave5.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | На главной — треды, которым нужен ты: ошибки, ожидание ввода, непрочитанные ходы. |  | `core.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | На главной — треды, где нужен ты: ошибки, ожидание ввода, непрочитанные готовые ходы. |  | `core.json` |
 | Top-level order when organized by machine. | Порядок верхнего уровня при организации по машинам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Top-level order when organized by project. | Порядок верхнего уровня при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Top-level order when organized chronologically. | Порядок верхнего уровня при хронологической организации. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |

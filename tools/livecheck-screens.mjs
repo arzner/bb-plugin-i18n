@@ -1762,9 +1762,11 @@ export function usageNameMatcher({ button, panel, source, item, machine, sources
   const machineLabel = (label, name) => machine.some(([before, after]) => label === `${before}${name}${after}`);
   return (node) => {
     if (matches(node, button)) {
+      // The name exactly as bb wrote it, as the plugin compares it
+      // (`usagePanelMachine` of src/translator.ts).
       const picker = closest(node, panel);
-      const name = squeeze(node);
-      return picker !== null && name.length > 0 && squeeze(picker) === name && machineLabel(attribute(picker, "aria-label"), name);
+      const name = textOf.call(node);
+      return picker !== null && name.trim().length > 0 && textOf.call(picker) === name && machineLabel(attribute(picker, "aria-label"), name);
     }
     if (matches(node, source)) {
       const picker = parentOf.call(node);

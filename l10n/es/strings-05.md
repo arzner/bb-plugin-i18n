@@ -836,7 +836,7 @@
 | Tools | Herramientas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nivel superior | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Lista superior | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | En el inicio, los hilos que te necesitan: errores, respuestas pendientes, turnos sin leer. |  | `src/bb-0.51-12.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | En el inicio, los hilos que te necesitan: errores, respuestas pendientes, turnos acabados sin leer. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | Orden superior al organizar por máquina. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | Orden superior al organizar por proyecto. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | Orden superior al organizar cronológicamente. | plugin thread-list (text) | `src/bb-0.51-10.json` |

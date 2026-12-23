@@ -106,7 +106,7 @@
 | Inspect and manage an environment's GitHub pull request | Ver y gestionar la pull request de GitHub de un entorno | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | Ver y gestionar automatizaciones (ejecuciones programadas de agentes o scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Inspecciona y gestiona BB desde la CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Almacenamiento de las máquinas: archiva, pasa a almacenamiento en frío o elimina hilos antiguos. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Almacenamiento: archiva, pasa a almacenamiento en frío o elimina hilos antiguos automáticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | Inspecciona o controla los equipos en los que se ejecuta bb. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | Inspeccionar el almacenamiento y gestionar la retención de hilos (salida JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |

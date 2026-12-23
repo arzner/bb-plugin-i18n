@@ -1077,11 +1077,12 @@ export const LABEL_PLACES = [
   // words of the language's "{n} KB" and "{n} MB" (bb's `In`: whole
   // kilobytes, megabytes with one decimal). A file under a kilobyte ("<file>
   // · 12 B") stays English: one letter of bb's is no hint's English words,
-  // and bb's "12 B" has no template either.
+  // and bb's "12 B" has no template either. A comment's file has a row per
+  // unit, so the size its chip shows tells the hint's unit too.
   {
     place: "attachment-size",
     where: "Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size)",
-    shapes: ["{name} · {name2} KB", "{name} · {name2} MB"],
+    shapes: ["{name} · {name2} KB"],
     holds: ["title"],
     element: '[data-bb-plugin="tasks"] a.inline-flex.max-w-60.rounded-md.border[title]',
     value: ["line", "size"],
@@ -1090,7 +1091,23 @@ export const LABEL_PLACES = [
       {
         scope: '[data-bb-plugin="tasks"] a.inline-flex.max-w-60.rounded-md.border[title]',
         at: ":scope > span.min-w-0 > small",
-        english: ["{name2} KB", "{name2} MB"],
+        english: ["{name2} KB"],
+      },
+    ],
+  },
+  {
+    place: "attachment-size",
+    where: "Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size)",
+    shapes: ["{name} · {name2} MB"],
+    holds: ["title"],
+    element: '[data-bb-plugin="tasks"] a.inline-flex.max-w-60.rounded-md.border[title]',
+    value: ["line", "size"],
+    told: [
+      { scope: '[data-bb-plugin="tasks"] a.inline-flex.max-w-60.rounded-md.border[title]', at: ":scope > span.min-w-0 > span.block.truncate", english: ["{name}"] },
+      {
+        scope: '[data-bb-plugin="tasks"] a.inline-flex.max-w-60.rounded-md.border[title]',
+        at: ":scope > span.min-w-0 > small",
+        english: ["{name2} MB"],
       },
     ],
   },

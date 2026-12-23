@@ -21,10 +21,10 @@ afterEach(() => {
 
 const REASON = "Add and enable a Claude or Codex account with `bb pool account add`.";
 
-/** The card's description slot (ToolsView): the state in its colour, bb's " · ", the reason. */
-const card = (reason: string) =>
+/** The card's description slot (ToolsView) of plugin `id`: the state in its colour, bb's " · ", the reason. */
+const card = (reason: string, id = "account-pool") =>
   `<div data-plugin-card=""><span class="pointer-events-none relative col-span-2 row-start-2 text-left text-xs leading-snug text-muted-foreground self-center line-clamp-2">` +
-  `<span class="block min-h-[2lh]"><span><span id="state" data-testid="plugin-runtime-status-account-pool" class="font-medium text-warning">Needs configuration</span>` +
+  `<span class="block min-h-[2lh]"><span><span id="state" data-testid="plugin-runtime-status-${id}" class="font-medium text-warning">Needs configuration</span>` +
   ` · <span id="reason">${reason}</span></span></span></span></div>`;
 
 describe.each(REGISTRY)("a plugin card's status in %s (#442)", (locale) => {
@@ -55,7 +55,8 @@ describe.each(REGISTRY)("a plugin card's status in %s (#442)", (locale) => {
   });
 
   it("leaves another plugin's reason as its server wrote it", () => {
-    start(card("Set the region in the plugin's settings."));
+    start(card("Set the region in the plugin's settings.", "weather"));
+    expect(document.getElementById("state")!.textContent).toBe(dictionary["Needs configuration"]);
     expect(document.getElementById("reason")!.textContent).toBe("Set the region in the plugin's settings.");
   });
 });

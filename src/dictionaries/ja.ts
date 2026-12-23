@@ -6451,7 +6451,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Notify {name}", text: "スレッド「{name}」に通知", place: "tasks" },
   { en: "View {name}", text: "「{name}」を表示", place: "tasks" },
   { en: "Retry upload of {name}", text: "「{name}」のアップロードを再試行", place: "tasks" },
-  { en: "Remove {name}", text: "添付ファイル「{name}」を削除", place: "tasks" },
+  { en: "Remove {name}", text: "添付ファイル「{name}」を外す", place: "tasks" },
   { en: "{name} · {name2} KB", text: "{name} · {name2} KB", place: "attachment-size" },
   { en: "{name} · {name2} MB", text: "{name} · {name2} MB", place: "attachment-size" },
   { en: "Open {name}: {name2}", text: "タスク {name} を開く：{name2}", place: "tasks" },

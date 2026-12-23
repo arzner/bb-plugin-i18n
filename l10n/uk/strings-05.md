@@ -837,7 +837,7 @@
 | Tools | Інструменти | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Верхній рівень | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Верхній список | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Треди, яким потрібен ти, на головній: помилки, очікуване введення, непрочитані ходи. |  | `src/bb-0.51-12.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | На головній — треди для тебе: помилки, очікування введення, непрочитані готові ходи. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | Порядок верхнього рівня, коли список упорядковано за машинами. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | Порядок верхнього рівня, коли список упорядковано за проєктами. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | Порядок верхнього рівня, коли список упорядковано хронологічно. | plugin thread-list (text) | `src/bb-0.51-10.json` |

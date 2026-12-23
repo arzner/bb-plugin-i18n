@@ -5816,7 +5816,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Top level": "Верхний уровень",
   "Top list": "Верхний список",
   "Top list (built-in)": "Верхний список (встроенный)",
-  "Top threads needing you on the homepage: errors, pending input, unread finished turns.": "На главной — треды, которым нужен ты: ошибки, ожидание ввода, непрочитанные ходы.",
+  "Top threads needing you on the homepage: errors, pending input, unread finished turns.": "На главной — треды, где нужен ты: ошибки, ожидание ввода, непрочитанные готовые ходы.",
   "Top-level order when organized by machine.": "Порядок верхнего уровня при организации по машинам.",
   "Top-level order when organized by project.": "Порядок верхнего уровня при организации по проектам.",
   "Top-level order when organized chronologically.": "Порядок верхнего уровня при хронологической организации.",

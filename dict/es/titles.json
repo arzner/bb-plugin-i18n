@@ -186,7 +186,7 @@
     "en": "{name} · Plugins",
     "es": "{name} · Plugins",
     "path": "/plugins/:pluginId",
-    "note": "a plugin's page whose name is no label (a third-party plugin, a name that reads the same, such as Workflows): \"Plugins\" reads the same in this language, so the entry keeps the title as it is"
+    "note": "a plugin's page whose name is no label (a third-party plugin, or a name that reads the same in this language): \"Plugins\" reads the same in this language, so the entry keeps the title as it is"
   },
   {
     "en": "Browse · Skills",

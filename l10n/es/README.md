@@ -1606,7 +1606,7 @@ screen is the thread's title, which is never translated.
 | Create a plugin · Plugins | `/plugins !shelf` | Crear un plugin · Plugins | ?view=create; a ?shelf= collection puts its own name first |
 | {label} · Plugins | `/plugins` | *same as English* | a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English |
 | {label} · Plugins | `/plugins/:pluginId` | *same as English* | a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins |
-| `{name}` · Plugins | `/plugins/:pluginId` | *same as English* | a plugin's page whose name is no label (a third-party plugin, a name that reads the same, such as Workflows): "Plugins" reads the same in this language, so the entry keeps the title as it is |
+| `{name}` · Plugins | `/plugins/:pluginId` | *same as English* | a plugin's page whose name is no label (a third-party plugin, or a name that reads the same in this language): "Plugins" reads the same in this language, so the entry keeps the title as it is |
 | Browse · Skills | `/skills !shelf` | Explorar · Habilidades | the skill catalog; a ?shelf= collection puts its own name first |
 | Browse · Skills | `/skills/registry !shelf` | Explorar · Habilidades | the skill catalog; a ?shelf= collection puts its own name first |
 | My skills · Skills | `/skills !shelf` | Mis habilidades · Habilidades | the skill library (?view=library); a ?shelf= collection puts its own name first |

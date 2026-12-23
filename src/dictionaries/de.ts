@@ -5727,7 +5727,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Top level": "Oberste Ebene",
   "Top list": "Liste oben",
   "Top list (built-in)": "Obere Liste (integriert)",
-  "Top threads needing you on the homepage: errors, pending input, unread finished turns.": "Threads, die dich brauchen, auf der Startseite: Fehler, offene Eingaben, ungelesene Runden.",
+  "Top threads needing you on the homepage: errors, pending input, unread finished turns.": "Startseite: Threads, die dich brauchen – Fehler, offene Eingaben, ungelesene fertige Runden.",
   "Top-level order when organized by machine.": "Reihenfolge der obersten Ebene bei Ordnung nach Rechner.",
   "Top-level order when organized by project.": "Reihenfolge der obersten Ebene bei Ordnung nach Projekt.",
   "Top-level order when organized chronologically.": "Reihenfolge der obersten Ebene bei chronologischer Ordnung.",
