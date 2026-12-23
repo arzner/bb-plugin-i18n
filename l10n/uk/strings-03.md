@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import failed. | Не вдалося імпортувати. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import from .env | Імпорт із .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Import up to 50 at a time. | Імпортуй до 50 за раз. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | Важливість | plugin memory (text) | `src/bb-0.51-09.json` |
+| Imported | Імпортовано | plugin skills (label) | `src/bb-0.51-03.json` |
+| Importing from this browser isn't possible on this platform. | Імпорт із цього браузера неможливий на цій платформі. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
+| Importing… | Імпорт… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import… | Імпорт… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| In 1 hour | За 1 годину | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 10 minutes | За 10 хвилин | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 2 hours | За 2 години | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 30 minutes | За 30 хвилин | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 5 minutes | За 5 хвилин | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In another project | В іншому проєкті | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| In context | У контексті | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | У роботі | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | Виконується | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
 | in repository | у репозиторії<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
@@ -504,13 +519,16 @@
 | More footer actions | Інші дії нижньої панелі | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | Ще від цього автора | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | Додаткові ключі для копіювання з --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines | Інші машини |  | `src/bb-0.52-templates.json` |
 | More machines options | Опції інших машин |  | `src/bb-0.52-templates.json` |
 | More menu | Меню «Ще» | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | Пункти меню «Ще» | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | Більше моделей | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | Інші дії плагіна | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | Інші плагіни | index (label) | `src/bb-0.51-04.json` |
+| More projects | Інші проєкти |  | `src/bb-0.52-templates.json` |
 | More projects options | Опції інших проєктів |  | `src/bb-0.52-templates.json` |
+| More sections | Інші розділи |  | `src/bb-0.52-templates.json` |
 | More sections options | Опції інших розділів |  | `src/bb-0.52-templates.json` |
 | More terminal keys | Інші клавіші термінала | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | Інші параметри оновлення | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
@@ -690,6 +708,7 @@
 | No machine | Без машини | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine has a token yet. | Ще жодна машина не має токена. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | Жодна машина не в мережі. Запусти одну, щоб вибрати теку проєкту. | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
+| No machine — contains a thread open in split | Без машини — є тред, відкритий поруч |  | `src/bb-0.52-templates.json` |
 | No machines | Немає машин | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
 | No machines are enrolled. | Немає зареєстрованих машин. |  | `core.json` |
 | No machines are paired yet. | Поки немає сполучених машин. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
@@ -849,6 +868,7 @@
 | One page | Одна сторінка |  | `src/bb-0.51-12.json` |
 | One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB. | Один пресет стає типовим; кілька додають вибір у поле введення. Без пресетів нові пісочниці резервують 1 CPU і 2 ГіБ. | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | One project only | Лише один проєкт | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| One project only · off until turned on | Лише один проєкт · вимкнено, поки не ввімкнуть |  | `src/bb-0.52-templates.json` |
 | One time | Одноразово | plugin automations (text) | `src/bb-0.52-04.json` |
 | One value cannot be represented safely in a dotenv assignment. | Одне значення не можна безпечно подати в присвоєнні dotenv. | plugin secrets (text) | `src/bb-0.51-09.json` |
 | Online | У мережі | plugin-frontend, plugin storage-retention (text) | `src/bb-0.51-04.json` |
@@ -996,25 +1016,5 @@
 | Orphan cleanup started in the background. | Очищення осиротілих файлів запущено у фоні. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Orphaned | Осиротілі | plugin storage-retention (label) | `src/bb-0.51-09.json` |
 | Orphaned files deleted | Осиротілі файли видалено | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
-| Orphaned storage | Осиротіле сховище | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | Інше | plugin provider-acp (title) | `src/bb-0.51-11.json` |
-| Other 7 day | Інші за 7 днів | plugin account-pool (other) | `src/bb-0.52-04.json` |
-| Other devices sign in once with a pairing code. | Інші пристрої входять один раз із кодом сполучення. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Other instances | Інші екземпляри | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other machines and your phone connect to bb over these routes. | Інші машини й твій телефон під’єднуються до bb цими маршрутами. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
-| Other machines cannot reach localhost. Use a domain or shared-network address. | Інші машини не можуть дістатися до localhost. Використай домен або адресу в спільній мережі. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Other requirements | Інші вимоги | ToolsView (summary) | `src/bb-0.51-05.json` |
-| Other work | Інша робота | plugin workflows (title) | `src/bb-0.51-09.json` |
-| Other worktrees | Інші робочі дерева | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Other… | Інше… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
-| Out of date | Застаріло | SettingsView (outdated, text) | `src/bb-0.51-05.json` |
-| Outside of sandbox | Поза пісочницею | plugin provider-claude-code (hint, label) | `src/bb-0.51-11.json` |
-| Overall limit | Загальний ліміт | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Overall thread limit | Загальний ліміт тредів | plugin concurrency-limit (aria-label) | `src/bb-0.51-09.json` |
-| Override | Перевизначити | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Override GH\_TOKEN | Перевизначити GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
-| Overview | Огляд | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Ownership change completed | Зміну власника завершено |  | `src/bb-0.52-05.json` |
-| Ownership change failed | Не вдалося змінити власника |  | `src/bb-0.52-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

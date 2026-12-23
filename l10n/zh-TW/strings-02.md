@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not copy the link | 無法複製連結 | plugin github (text) | `src/bb-0.51-08.json` |
+| Could not derive a project name from that path. | 無法從該路徑推導出專案名稱。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
+| Could not list files | 無法列出檔案 | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
+| Could not list the machines. | 無法列出機器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not load machine variables. Try refreshing this page. | 無法載入機器變數。請嘗試重新整理此頁面。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Could not load models. | 無法載入模型。 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Could not load phone pairing: | 無法載入手機配對： | plugin connect (text) | `src/bb-0.52-04.json` |
 | Could not load plugin settings. | 無法載入外掛設定。 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not load the project's execution defaults. | 無法載入專案的執行預設值。 | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | 無法載入保存庫： | plugin docs (text) | `src/bb-0.51-08.json` |
@@ -196,6 +203,7 @@
 | Default apps | 預設應用程式 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | 預設 BB 專案 | plugin github (label) | `src/bb-0.51-11.json` |
 | Default branch | 預設分支 | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Default Dockerfile | 預設映像的 Dockerfile |  | `src/bb-0.52-templates.json` |
 | Default is bundled and always first; several add a picker to the composer. | 「預設」組合為內建且一律排在第一位；有多個預設組合時會在輸入框中新增選擇器。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | 預設機器 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Default mode | 預設模式 |  | `src/bb-0.52-templates.json` |
@@ -539,6 +547,7 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 工作流程總時長超過此毫秒數即判為失敗（60000–604800000）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | 失敗 | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.51-02.json` |
 | failed | 失敗 |  | `core.json` |
+| Failed automation | 自動化失敗 |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | 子代理程式失敗： | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | 無法新增資料夾。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | 無法新增本機來源。 | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -750,6 +759,9 @@
 | Filter — is:open assignee:@me label:bug, or plain text | 篩選 — is:open assignee:@me label:bug，或純文字 | plugin github (placeholder) | `src/bb-0.51-09.json` |
 | Filters | 篩選 | plugin automations, plugin skills (mobileTitle, text) | `src/bb-0.51-03.json` |
 | Filters: All | 篩選：全部 | plugin automations, plugin skills (tooltip) | `src/bb-0.51-03.json` |
+| Filters: Status: Active | 篩選：狀態：使用中 |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | 篩選：狀態：使用中、已暫停 |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Paused | 篩選：狀態：已暫停 |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | 在所有專案中尋找並還原已封存的對話。 |  | `src/bb-0.51-03.json` |
 | Find in page | 在頁面中尋找 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | 在終端機中尋找 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -936,6 +948,9 @@
 | Help | 說明 | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | 說明與社群 | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | 閒置後休眠（分鐘） | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
+| Hidden machines | 隱藏的機器 |  | `src/bb-0.52-templates.json` |
+| Hidden projects | 隱藏的專案 |  | `src/bb-0.52-templates.json` |
+| Hidden sections | 隱藏的區段 |  | `src/bb-0.52-templates.json` |
 | Hide | 隱藏 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | 隱藏 Claude Code 原生的子代理程式工具，使代理程式透過 bb 進行委派。變更會在下一回合前重新啟動 Claude，並保留對話內容。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Hide Claude Code's native Workflow tool for bb threads. | 為 bb 對話隱藏 Claude Code 原生的 Workflow 工具。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
@@ -997,20 +1012,5 @@
 | Image generation failed | 圖片生成失敗 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Image preview | 圖片預覽 | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
 | Image preview unavailable. | 圖片預覽無法使用。 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Images | 映像 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Import | 匯入 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
-| Import failed. | 匯入失敗。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import from .env | 從 .env 匯入 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | 一次最多匯入 50 個。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Importance | 重要性 | plugin memory (text) | `src/bb-0.51-09.json` |
-| Imported | 已匯入 | plugin skills (label) | `src/bb-0.51-03.json` |
-| Importing from this browser isn't possible on this platform. | 此平台不支援從該瀏覽器匯入。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
-| Importing… | 正在匯入… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import… | 匯入… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
-| In 1 hour | 1 小時後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 10 minutes | 10 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 2 hours | 2 小時後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 30 minutes | 30 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 5 minutes | 5 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

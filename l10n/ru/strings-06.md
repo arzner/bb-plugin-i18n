@@ -6,6 +6,73 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Searching the web | Поиск в вебе | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/wave6.json` |
+| Searching threads | Поиск тредов | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
+| Searching threads... | Поиск тредов… |  | `src/wave2-07.json` |
+| Searching tools | Ищет инструменты | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Secondary limit | Вторичный лимит | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Secrets | Секреты | marketplace, plugin plugin-api-docs, plugin secrets (displayName, firstParty, manifest.name) | `core.json` |
+| Secrets will be written directly to | Секреты будут записаны прямо в | plugin secrets (text) | `src/bb-0.50-plugins.json` |
+| Section | Раздел | index (text) | `src/bb-0.50.json` |
+| Section name | Название раздела | plugin thread-list (aria-label, label) | `src/batch2.json` |
+| Section name already exists. | Раздел с таким названием уже есть. | plugin thread-list (text) | `src/wave2-10.json` |
+| Section name cannot be empty. | Название раздела не может быть пустым. | plugin thread-list (emptyMessage) | `src/wave2-10.json` |
+| section.id === "archived") ? ( | *same as English* |  | `src/wave2-12.json` |
+| section.pluginId === plugin.id, ); const settingsAvailable = plugin.enabled \&\& PLUGIN\_STATUSES\_WITH\_SETTINGS.includes(plugin.status); if (!plugin.hasSettings \&\& !hasSettingsSections) return null; return ( | *same as English* |  | `src/wave2-12.json` |
+| section.pluginId === pluginId, ); if (sections.length === 0) return null; return | *same as English* |  | `src/wave2-12.json` |
+| section.rows.length ? ( | *same as English* |  | `src/wave2-12.json` |
+| Sections | Разделы | plugin-frontend, plugin thread-list (aria-label, text, groupLabel +1) | `src/bb-0.50.json` |
+| Secure connection | Защищённое соединение | BrowserTabDeck (aria-label) | `src/batch2.json` |
+| Securely request credentials and write them to a dotenv file. | Безопасно запрашивать учётные данные и записывать их в файл dotenv. | plugin secrets (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Securely request credentials from a user and reconcile them into dotenv files. | Безопасно запрашивает у пользователя учётные данные и складывает их в файлы dotenv. | marketplace, plugin secrets (description, manifest.description) | `core.json` |
+| Security | Безопасность | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Security Guidance | Рекомендации по безопасности |  | `src/wave6.json` |
+| Security Guidance plugin details | Сведения о плагине Security Guidance |  | `src/wave2-02.json` |
+| Security Guidance settings | Настройки рекомендаций по безопасности |  | `src/wave6.json` |
+| See all | Смотреть все |  | `src/batch4.json` |
+| See what's taking up disk space on the bb server host, with drill-down by directory. | Показывает, что занимает место на диске хоста сервера bb, с разбором по каталогам. |  | `core.json` |
+| See what’s taking up space | Посмотри, что занимает место | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| segment.rawThreadId !== null ? ( | *same as English* |  | `src/wave2-12.json` |
+| Select | Выбрать | plugin-frontend, plugin provider-pi (shortLabel, text) | `src/bb-0.50.json` |
+| Select a machine | Выбери машину | ProjectPathDialog (text) | `src/wave2-10.json` |
+| Select a model. | Выбери модель. | root-compose (message) | `src/wave2-10.json` |
+| Select a note or HTML page. | Выбери заметку или HTML-страницу. | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Select a project… | Выбери проект… | ToolsView (text) | `src/wave2-10.json` |
+| Select a provider. | Выбери провайдера. | root-compose (message) | `src/wave2-10.json` |
+| Select all | Выбрать все | OnboardingFirstRun (text) | `src/pi-gateways.json` |
+| Select all archived threads | Выбрать все треды из архива |  | `src/bb-0.52-templates.json` |
+| Select all free | Выбрать все бесплатные |  | `src/pi-gateways.json` |
+| Select all linked threads | Выбрать все связанные треды |  | `src/bb-0.52-templates.json` |
+| Select all listed | Выбрать все перечисленные |  | `src/pi-gateways.json` |
+| Select all other instances | Выбрать все другие экземпляры |  | `src/bb-0.52-templates.json` |
+| Select all projects | Выбрать все проекты | OnboardingFirstRun (text) | `src/wave6.json` |
+| Select all unidentified sources | Выбрать все нераспознанные источники |  | `src/bb-0.52-templates.json` |
+| Select an environment. | Выбери окружение. | root-compose (text) | `src/wave2-07.json` |
+| Select Anthropic login method: | Выбери способ входа в Anthropic: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select branch | Выбрать ветку | PluginBranchPicker, plugin git (text) | `src/wave2-01.json` |
+| Select elements in a Browser tab, comment on them, and add them to the prompt. | Выбирай элементы во вкладке браузера, комментируй их и добавляй в промпт. | marketplace, plugin agent-annotations (description, manifest.description) | `src/wave5.json` |
+| Select Existing worktree to load worktrees. | Выбери «Существующее рабочее дерево», чтобы загрузить рабочие деревья. | plugin environment-git-worktree (text) | `src/bb-0.50-plugins.json` |
+| Select model | Выбрать модель | thread-and-compose (text) | `src/wave2-04.json` |
+| Select multiple sidebar threads | Выбор нескольких тредов боковой панели |  | `src/wave5.json` |
+| Select multiple sidebar threads: | Выбор нескольких тредов боковой панели: |  | `src/wave5.json` |
+| Select OpenAI Codex login method: | Выбери способ входа в OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Select the next higher supported reasoning effort, wrapping after the highest. | Выбрать следующий более высокий поддерживаемый уровень рассуждения, после максимального перейти к минимальному. | app-command-metadata (text) | `src/wave2-04.json` |
+| Select the next lower supported reasoning effort, wrapping before the lowest. | Выбрать следующий более низкий поддерживаемый уровень рассуждения, перед минимальным перейти к максимальному. | app-command-metadata (text) | `src/wave2-04.json` |
+| Select the next model of the composer's provider, wrapping at the end. | Выбрать следующую модель текущего провайдера в поле ввода, после последней перейти к первой. | app-command-metadata (text) | `src/wave2-04.json` |
+| Select the next provider for the composer, wrapping at the end. | Выбрать следующего провайдера для поля ввода, после последнего перейти к первому. | app-command-metadata (text) | `src/wave2-04.json` |
+| Select the next visible right-panel tab, wrapping across panel splits. | Выбрать следующую видимую вкладку правой панели с переходом через разделения панели. | app-command-metadata (text) | `src/wave5.json` |
+| Select the previous model of the composer's provider, wrapping at the beginning. | Выбрать предыдущую модель текущего провайдера в поле ввода, перед первой перейти к последней. | app-command-metadata (text) | `src/wave2-04.json` |
+| Select the previous provider for the composer, wrapping at the beginning. | Выбрать предыдущего провайдера для поля ввода, перед первым перейти к последнему. | app-command-metadata (text) | `src/wave2-04.json` |
+| Select the previous visible right-panel tab, wrapping across panel splits. | Выбрать предыдущую видимую вкладку правой панели с переходом через разделения панели. | app-command-metadata (text) | `src/wave5.json` |
+| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Выбери треды в боковой панели и нажми «Ответить в N тредов», чтобы отправить всем одно уточнение из одного поля ввода. Работающие треды ставят его в очередь или принимают сразу — по твоей настройке уточнений. | SettingsView (description) | `src/bb-0.52-01.json` |
+| select(listSidebarNavigationThreads(navigation)), \[select\], ); const result = useQuery | *same as English* |  | `src/wave2-12.json` |
+| Selected microphone is unavailable. | Выбранный микрофон недоступен. |  | `src/wave2-07.json` |
+| Selected microphone was not found | Выбранный микрофон не найден | thread-and-compose (text) | `src/wave2-10.json` |
+| Selection actions | Действия с выделенным | thread-detail (aria-label) | `src/bb-0.51.json` |
+| Selection copied | Выделение скопировано | ThreadTerminalView (successMessage, text) | `src/bb-0.50.json` |
+| Select… | Выбрать… | ToolsView (text) | `src/bb-0.50.json` |
+| semver range | диапазон semver | ToolsView (label) | `src/batch4.json` |
+| Send | Отправить | plugin-frontend, plugin composer (text, send) | `core.json` |
 | Send a follow-up | Отправить уточнение | thread-detail (text) | `src/wave3.json` |
 | Send a follow-up message | Отправить уточнение | thread-detail (text) | `src/bb-0.52-01.json` |
 | Send a follow-up to every --thread, in order | Отправить уточнение в каждый --thread по порядку | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
@@ -306,6 +373,7 @@
 | Skip notifications for the thread you're viewing | Пропускать уведомления для открытого треда |  | `src/wave5.json` |
 | Skip this version | Пропустить эту версию | SettingsView (label) | `src/bb-0.50.json` |
 | Skipped | Пропущено | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.50.json` |
+| Skipped automation | Автоматизация пропущена |  | `src/bb-0.52-templates.json` |
 | Skipped until a newer version | Пропущено до более новой версии | SettingsView (text) | `src/bb-0.50.json` |
 | slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | списки слэш-команд и навыков приходят из кэша вместо ожидания машины для каждого нового треда. |  | `src/wave5.json` |
 | slot.isMe \&\& slot.isFocused, ); return ( | *same as English* |  | `src/wave2-12.json` |
@@ -425,6 +493,9 @@
 | state — open, closed, merged | статус — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/batch4.json` |
 | Status unavailable | Статус недоступен | MachineSettingsView (text) | `src/batch4.json` |
+| Status: Active | Статус: Активные |  | `src/bb-0.52-templates.json` |
+| Status: Active, Paused | Статус: Активные, приостановленные |  | `src/bb-0.52-templates.json` |
+| Status: Paused | Статус: Приостановлено |  | `src/bb-0.52-templates.json` |
 | STATUS\_SORT\_RANK\[a.status\] - STATUS\_SORT\_RANK\[b.status\], ); return ( | *kept in English on purpose* |  | `src/wave2-10.json` |
 | Stay in the loop. | Будь в курсе. |  | `src/wave2-02.json` |
 | Stay until limit | До лимита | plugin account-pool (stay) | `src/bb-0.52-04.json` |
@@ -737,6 +808,8 @@
 | The sign-in did not finish | Вход не завершился | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | Вход не завершился. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | Срок входа истёк. Войди снова. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The sign-in has run out. Sign in again to use its models. | Срок входа истёк. Войди снова, чтобы пользоваться его моделями. |  | `src/bb-0.52-templates.json` |
+| The sign-in has run out. Sign in again to use this account. | Срок входа истёк. Войди снова, чтобы пользоваться этим аккаунтом. |  | `src/bb-0.52-templates.json` |
 | The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | Навыки появятся в \~/.agents/skills и \~/.claude/skills на выбранной машине, заменив уже имеющиеся копии. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | Навыки на этом хосте bb — твои, твоих провайдеров и встроенные в плагины. Они работают с каждым агентом, которого ты используешь в bb. | plugin skills (text) | `src/wave2-11.json` |
 | The source does not include SKILL.md content. | Источник не содержит содержимого SKILL.md. | plugin skills (message) | `src/batch4.json` |
@@ -934,78 +1007,5 @@
 | Thread list plugin crashed | Плагин списка тредов упал |  | `src/bb-0.50.json` |
 | Thread list stopped working. | Список тредов перестал работать. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Управление тредами | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Thread name | Название треда | index, plugin thread-list, thread-detail (label) | `src/wave2-01.json` |
-| Thread needs user input | Тред ждёт ввода | plugin-frontend (waiting-for-input) | `src/wave5.json` |
-| Thread nesting is limited to 4 levels. | Вложенность тредов ограничена 4 уровнями. | index (body) | `src/wave2-02.json` |
-| Thread not running | Тред не выполняется | index (title) | `src/wave2-02.json` |
-| Thread outline | Оглавление треда | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
-| Thread released from parent | Тред освобождён от родительского треда |  | `src/bb-0.52-notices.json` |
-| Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
-| Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
-| Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
-| Thread start was interrupted | Запуск треда прерван |  | `src/bb-0.52-notices.json` |
-| Thread starting | Запуск треда | index (title) | `src/wave2-01.json` |
-| Thread stopping | Тред останавливается | index (title) | `src/wave2-02.json` |
-| Thread storage | Хранилище треда | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/batch4.json` |
-| Thread storage file tree | Дерево файлов хранилища треда |  | `src/batch2.json` |
-| Thread storage path is not available yet. | Путь к хранилищу треда пока недоступен. |  | `src/batch2.json` |
-| Thread table of contents | Содержание треда | ThreadOutline, plugin theme-preview (aria-label, text) | `src/batch2.json` |
-| Thread timeline renderer context is missing | Отсутствует контекст рендерера ленты треда | thread-detail (text) | `src/wave2-11.json` |
-| Thread timeline sender metadata context is missing | Отсутствует контекст метаданных отправителя ленты треда |  | `src/wave2-11.json` |
-| Thread timeline turn-state context is missing | Отсутствует контекст состояния хода в ленте треда | thread-detail (text) | `src/wave3.json` |
-| Thread titles | Названия тредов | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Названия тредов, сообщения коммитов и голосовой ввод от bb cloud, включённые в твой аккаунт bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/wave5.json` |
-| Thread transferred to new parent | Тред передан новому родительскому треду |  | `src/bb-0.52-notices.json` |
-| Thread working | Тред работает | plugin-frontend (runtime) | `core.json` |
-| Thread working with unsubmitted draft | Тред работает, есть неотправленный черновик | plugin-frontend (working-draft) | `src/bb-0.50.json` |
-| thread.id)); const threadIdsWithChildren = new Set | *same as English* |  | `src/wave2-12.json` |
-| Threads | Треды | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `core.json` |
-| Threads \& editing | Треды и редактирование |  | `src/wave5.json` |
-| Threads actions | Действия с разделом «Треды» |  | `core.json` |
-| Threads archived | Треды перенесены в архив | index (text) | `src/bb-0.50.json` |
-| threads fetch the composer's data and runtime alongside the page instead of after it, and code only some plugins use no longer delays the composer and sidebar. After a reload, the open panel tab's plugin loads first. | треды получают данные и рантайм поля ввода вместе со страницей, а не после неё, и код, нужный лишь части плагинов, больше не задерживает поле ввода и боковую панель. После перезагрузки плагин открытой вкладки панели грузится первым. |  | `src/wave5.json` |
-| Threads in this section will move back to Threads. | Треды из этого раздела вернутся в «Треды». | plugin thread-list (description) | `src/bb-0.50-plugins.json` |
-| Threads in this section will move back to Unorganized. | Треды из этой секции переместятся обратно в «Без категории». |  | `src/wave2-07.json` |
-| Threads that use its models will say so and wait until someone signs in again. | Треды, которые используют его модели, сообщат об этом и будут ждать, пока кто-нибудь снова не войдёт. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Threads unavailable | Треды недоступны | plugin thread-list (message) | `src/wave2-07.json` |
-| Threads using the most storage | Треды, занимающие больше всего места | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
-| Threads · Archived | Треды · Архив | index (text) | `src/bb-0.50.json` |
-| Throughput | Пропускная способность | ToolsView (text) | `src/batch4.json` |
-| throws. Reproduced. | падает с ошибкой. Воспроизведено. |  | `src/wave2-12.json` |
-| Tick at least one model | Отметь хотя бы одну модель |  | `src/pi-gateways.json` |
-| Tier | Уровень | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Tightening the type so | Уточняем тип, чтобы |  | `src/wave2-11.json` |
-| Time | Время | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50.json` |
-| Timed out | Время ожидания истекло | thread-and-compose (text) | `src/bb-0.50.json` |
-| Timeline image preview | Превью изображения в ленте | thread-detail (title) | `src/bb-0.50.json` |
-| Timeline windowing | Оконный режим ленты |  | `src/wave2-07.json` |
-| Tint browser tabs to tell instances apart. | Подкрашивай вкладки браузера, чтобы различать окна. | SettingsView, plugin theme-preview (description, text) | `src/wave2-07.json` |
-| Title | Название | plugin github (text, placeholder) | `src/bb-0.50-plugins.json` |
-| Title Bash command rows with Claude's short description of the command instead of the command itself. Approval prompts still show the command. Takes effect from each thread's next message; existing rows keep their titles. | Подписывать строки Bash-команд кратким описанием от Claude вместо самой команды. В запросах подтверждения команда по-прежнему видна. Действует с каждого следующего сообщения треда; у существующих строк названия сохраняются. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
-| Titles use the start of the prompt. | Названия берутся из начала промпта. | SettingsView (offDescription) | `src/bb-0.50.json` |
-| TMessage; identity: BufferedTextInstanceIdentity \| null; meta: EventMeta; mode: "delta" \| "final"; refs: BufferedTextProjectionRefs | *same as English* |  | `src/wave2-11.json` |
-| To | Кому | plugin bulk-reply (text) | `src/bb-0.52-02.json` |
-| To change which machine runs the server, open the ⋯ menu on another machine below and choose | Чтобы сменить машину, на которой работает сервер, открой меню ⋯ у другой машины ниже и выбери | SettingsView (text) | `src/bb-0.50.json` |
-| To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Чтобы поднять перетаскиваемый элемент, нажми пробел. Во время перетаскивания перемещай элемент стрелками. Нажми пробел ещё раз, чтобы положить элемент на новое место, или escape для отмены. | plugin account-pool, plugin thread-list (draggable) | `src/wave5.json` |
-| To-do list | Список дел | thread-detail (ariaLabel) | `src/wave2-11.json` |
-| Today | Сегодня | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.50.json` |
-| Todo | К выполнению | ToolsView, plugin tasks (label, todo) | `src/batch2.json` |
-| Toggle diff | Показать/скрыть дифф | plugin git (title) | `src/wave2-01.json` |
-| Toggle focused chat pane size | Переключить размер области чата в фокусе | app-command-metadata (text) | `src/wave2-04.json` |
-| Toggle model picker | Открыть или закрыть выбор модели | app-command-metadata (text) | `src/wave2-04.json` |
-| Toggle panel | Показать/скрыть панель | app-command-metadata (text) | `src/wave2-01.json` |
-| Toggle panel full screen | Панель на весь экран | app-command-metadata (text) | `src/wave5.json` |
-| Toggle queued messages | Переключить сообщения в очереди | QueuedMessagesList (aria-label) | `src/wave5.json` |
-| Toggle Sidebar | Переключить боковую панель | index (text) | `src/batch4.json` |
-| Toggle sidebar | Показать/скрыть боковую панель | app-command-metadata, index (text) | `src/wave2-01.json` |
-| Token Usage \& Limits | Расход токенов и лимиты | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Tomorrow | Завтра | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Tomorrow morning | Завтра утром | QueuedMessagesList, plugin scheduled-send (label) | `src/wave6.json` |
-| Too many sign-in attempts from this network. Wait a minute, then try again. | Слишком много попыток входа из этой сети. Подожди минуту и попробуй снова. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.50-plugins.json` |
-| Too many wrong codes. Wait a few minutes, then try again. | Слишком много неверных кодов. Подожди несколько минут и попробуй ещё раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Tool arguments | Аргументы инструмента | plugin provider-codex (aria-label) | `src/bb-0.50-plugins.json` |
-| Tool calls | Вызовы инструментов |  | `src/claude-code-context.json` |
-| Tool execution interrupted | Выполнение инструмента прервано |  | `src/wave2-11.json` |
-| Tool name, such as linear\_\_create\_issue | Имя инструмента, например linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

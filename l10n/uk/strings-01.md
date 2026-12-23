@@ -206,7 +206,9 @@
 | Agents \& Providers | Агенти й провайдери | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Agents can expose their dev servers too — same owner sign-in required to view. | Агенти теж можуть відкривати доступ до своїх dev-серверів — для перегляду потрібен той самий вхід власника. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | Агенти з офіційного реєстру ACP. Додавання робить агента провайдером у полі введення треду; він запускається через npx або uvx на машині, яка хостить тред. | plugin provider-acp (description) | `src/bb-0.51-08.json` |
+| Agents in its project, and nowhere else. | Агенти в його проєкті і більше ніде. |  | `src/bb-0.52-templates.json` |
 | Agents in these projects: | Агенти в цих проєктах: | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Agents in this project, and nowhere else. | Агенти в цьому проєкті і більше ніде. |  | `src/bb-0.52-templates.json` |
 | Agents lose its tools at once. Its stored headers are deleted. | Агенти одразу втратять його інструменти. Збережені заголовки буде видалено. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Agents run on your machine. bb needs one installed and signed in. | Агенти працюють на твоїй машині. bb потрібен хоча б один встановлений агент із виконаним входом. | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Ahead | Попереду | plugin git (text) | `src/bb-0.52-04.json` |
@@ -706,6 +708,7 @@
 | Claude Artifacts | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Artifacts setting changed | Налаштування Claude Artifacts змінилося | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude authorization code | Код авторизації Claude | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
+| Claude authorization URL | URL авторизації Claude |  | `src/bb-0.52-templates.json` |
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-11.json` |
 | Claude Code 1M context setting changed | Налаштування контексту 1M у Claude Code змінилося | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code не зміг прочитати використання тарифу цього облікового запису. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
@@ -809,6 +812,7 @@
 | Codex account | Обліковий запис Codex | plugin account-pool (label) | `src/bb-0.51-11.json` |
 | Codex account could not be saved. Start again. | Не вдалося зберегти обліковий запис Codex. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization returned an invalid response. Start again. | Авторизація Codex повернула некоректну відповідь. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex authorization URL | URL авторизації Codex |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Авторизацію Codex відхилено. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex автентифіковано ключем API, який не має лімітів використання підписки. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex автентифіковано ключем API, який не має лімітів використання підписки. Показано останнє оновлення. |  | `core.json` |
@@ -894,6 +898,7 @@
 | Complete sign-in in your browser, or paste the authorization code / redirect URL here: | Заверши вхід у браузері або встав сюди код авторизації / URL переспрямування: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Complete the required settings. | Заповни обов’язкові налаштування. | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.51-02.json` |
 | Completed | Завершено | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| Completed automation | Автоматизацію завершено |  | `src/bb-0.52-templates.json` |
 | Composer | Поле введення | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | Поле введення й моделі | app-command-metadata (label) | `src/bb-0.51-02.json` |
 | Composer crashed | Збій поля введення |  | `src/bb-0.52-templates.json` |
@@ -965,8 +970,10 @@
 | Copy address | Копіювати адресу | plugin tailscale (label) | `src/bb-0.51-08.json` |
 | Copy branch name | Копіювати назву гілки | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
 | Copy checkout value | Копіювати значення робочої копії | plugin git (label) | `src/bb-0.51-08.json` |
+| Copy Claude authorization URL | Скопіювати URL авторизації Claude |  | `src/bb-0.52-templates.json` |
 | Copy code | Копіювати код | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy code login (headless) | Вхід із копіюванням коду (без інтерфейсу) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | Скопіювати URL авторизації Codex |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Копіювати код входу Codex | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Copy command | Копіювати команду | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | Копіювати SHA коміту | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
@@ -1010,12 +1017,5 @@
 | Could not copy the document | Не вдалося скопіювати документ | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | Не вдалося скопіювати посилання | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | Не вдалося визначити назву проєкту з цього шляху. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | Не вдалося отримати список файлів | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
-| Could not list the machines. | Не вдалося отримати список машин. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not load machine variables. Try refreshing this page. | Не вдалося завантажити змінні машини. Спробуй оновити сторінку. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Could not load models. | Не вдалося завантажити моделі. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
-| Could not load phone pairing: | Не вдалося завантажити сполучення з телефоном: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Could not load plugin settings. | Не вдалося завантажити налаштування плагіна. | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not load the project's execution defaults. | Не вдалося завантажити параметри виконання проєкту. | root-compose (message) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

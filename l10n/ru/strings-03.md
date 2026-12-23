@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to archive environment threads | Не удалось перенести треды окружения в архив | index (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to archive some threads | Не удалось перенести некоторые треды в архив | index (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to archive thread | Не удалось архивировать тред | index (text) | `src/wave2-08.json` |
+| Failed to archive thread and children | Не удалось переместить в архив тред и дочерние элементы |  | `src/wave2-03.json` |
+| Failed to archive thread and children. | Не удалось архивировать тред и дочерние треды. |  | `src/wave2-08.json` |
+| Failed to archive thread and its child threads. | Не удалось перенести тред и его дочерние треды в архив. | index (errorMessage) | `src/bb-0.50.json` |
+| Failed to archive thread. | Не удалось перенести тред в архив. | index (text) | `src/bb-0.50.json` |
+| Failed to archive threads. | Не удалось архивировать треды. | index (text) | `src/wave2-08.json` |
+| Failed to assign parent thread. | Не удалось назначить родительский тред. | ThreadInfoEntries (fallbackMessage) | `src/wave2-08.json` |
 | Failed to change folder. | Не удалось изменить папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to change parent notifications for some threads. | Не удалось изменить уведомления родителя для некоторых тредов. | index (text) | `src/bb-0.50.json` |
 | Failed to change parent notifications. | Не удалось изменить уведомления родителя. | ThreadInfoEntries, index (fallbackMessage, text) | `src/bb-0.50.json` |
@@ -223,6 +232,9 @@
 | Filter — is:open assignee:@me label:bug, or plain text | Фильтр — is:open assignee:@me label:bug или обычный текст | plugin github (placeholder) | `src/bb-0.50-plugins.json` |
 | Filters | Фильтры | plugin automations, plugin skills (mobileTitle, text) | `core.json` |
 | Filters: All | Фильтры: все | plugin automations, plugin skills (tooltip) | `src/bb-0.50.json` |
+| Filters: Status: Active | Фильтры: Статус: Активные |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | Фильтры: Статус: Активные, приостановленные |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Paused | Фильтры: Статус: Приостановлено |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | Находи и восстанавливай архивные треды из всех своих проектов. |  | `src/batch3.json` |
 | Find in page | Найти на странице | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/batch1.json` |
 | Find in terminal | Найти в терминале | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/wave5.json` |
@@ -485,6 +497,9 @@
 | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | Помощь пользователю в визуальном понимании темы через понятные диаграммы, наброски кода и HTML-артефакты. |  | `src/wave6.json` |
 | Hermes Agent | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Hibernate after idle (minutes) | Гибернация после простоя (минуты) | plugin environment-modal-sandbox (label) | `src/bb-0.50-plugins.json` |
+| Hidden machines | Скрытые машины |  | `src/bb-0.52-templates.json` |
+| Hidden projects | Скрытые проекты |  | `src/bb-0.52-templates.json` |
+| Hidden sections | Скрытые разделы |  | `src/bb-0.52-templates.json` |
 | Hide | Скрыть | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.50.json` |
 | Hide changes | Скрыть изменения |  | `src/wave2-02.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Скрыть встроенные инструменты субагентов Claude Code, чтобы агенты делегировали через bb. При изменении Claude перезапускается перед следующим ходом, разговор сохраняется. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
@@ -995,20 +1010,5 @@
 | Local and remote branches to compare an environment against. | Локальные и удалённые ветки, с которыми можно сравнить окружение. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
 | Local command | Локальная команда | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Local commands come in a later version (phase 2). | Локальные команды появятся в следующей версии (этап 2). | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Local commits pending merge. | Локальные коммиты ожидают слияния. | plugin git (text) | `src/wave2-06.json` |
-| Local editor integration | Интеграция с локальным редактором | SettingsView (label) | `src/batch3.json` |
-| Local host daemon is unavailable. | Демон локального хоста недоступен. | plugin-frontend (text) | `src/wave2-09.json` |
-| Local UTF-8 file containing the complete proposed Markdown | Локальный файл UTF-8 с полным предлагаемым Markdown | plugin docs (description) | `src/bb-0.52-02.json` |
-| Login session was not found. Start again. | Сессия входа не найдена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Looked for MCP servers to import | Выполнен поиск MCP-серверов для импорта | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
-| Looking for git repos you've touched recently… | Ищу git-репозитории, с которыми ты недавно работал… | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| Looking for MCP servers to import | Поиск MCP-серверов для импорта | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Looking for servers… | Поиск серверов… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Low | Низкое | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +3 (label, low) | `core.json` |
-| Lower agent CPU priority | Пониженный приоритет CPU для агентов |  | `src/bb-0.50.json` |
-| Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Меньше нагрузка на CPU, быстрее запуск и стабильнее ходы — а ещё bb harness, MCP-подключения, вход устройств и массовый ответ | SettingsView (headline) | `src/bb-0.52-01.json` |
-| Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Меньшие числа идут первыми в порядке переключения при сбое. При равенстве — в порядке добавления аккаунтов. Существующие разговоры остаются закреплёнными. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Lowercase letters, numbers, and dashes only. | Только строчные буквы, цифры и дефисы. |  | `src/wave2-09.json` |
-| Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

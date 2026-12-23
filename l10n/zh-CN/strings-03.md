@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to mark thread read | 无法将对话标记为已读 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to mark thread read. | 无法将对话标记为已读。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to mark thread unread | 无法将对话标记为未读 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to mark thread unread. | 无法将对话标记为未读。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to mark threads read | 无法将对话标记为已读 | index (text) | `src/bb-0.51-06.json` |
+| Failed to mark threads unread | 无法将对话标记为未读 | index (text) | `src/bb-0.51-06.json` |
+| Failed to merge pull request | 无法合并 Pull Request | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
+| Failed to move thread. | 移动对话失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Failed to move threads. | 移动对话失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Failed to open file externally | 无法在外部打开文件 | AppFileExternalNavigationDispatcher (text) | `src/bb-0.51-05.json` |
 | Failed to open file locally | 无法在本地打开文件 | plugin-frontend, thread-detail (text) | `src/bb-0.51-07.json` |
 | Failed to open terminal | 无法打开终端 | index (text) | `src/bb-0.51-06.json` |
@@ -136,6 +145,9 @@
 | Filter — is:open assignee:@me label:bug, or plain text | 筛选 — is:open assignee:@me label:bug，或纯文本 | plugin github (placeholder) | `src/bb-0.51-09.json` |
 | Filters | 筛选 | plugin automations, plugin skills (mobileTitle, text) | `src/bb-0.51-12.json` |
 | Filters: All | 筛选：全部 | plugin automations, plugin skills (tooltip) | `src/bb-0.51-12.json` |
+| Filters: Status: Active | 筛选：状态：活跃 |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | 筛选：状态：活跃、已暂停 |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Paused | 筛选：状态：已暂停 |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | 在所有项目中查找并恢复已归档的对话。 |  | `src/bb-0.51-12.json` |
 | Find in page | 在页面中查找 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-05.json` |
 | Find in terminal | 在终端中查找 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-14.json` |
@@ -380,6 +392,9 @@
 | Help \& community | 帮助与社区 | index (label) | `src/bb-0.52-01.json` |
 | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | 用简洁的图表、代码结构草图和聚焦的 HTML 产物，帮助用户直观地理解当前主题。 |  | `src/bb-0.51-02.json` |
 | Hibernate after idle (minutes) | 空闲后休眠（分钟） | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
+| Hidden machines | 隐藏的机器 |  | `src/bb-0.52-templates.json` |
+| Hidden projects | 隐藏的项目 |  | `src/bb-0.52-templates.json` |
+| Hidden sections | 隐藏的分区 |  | `src/bb-0.52-templates.json` |
 | Hide | 隐藏 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-12.json` |
 | Hide changes | 隐藏更改 |  | `src/bb-0.51-02.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | 隐藏 Claude Code 原生的子智能体工具，使智能体通过 bb 进行委派。更改会在下一轮次前重启 Claude，并保留对话内容。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
@@ -995,21 +1010,5 @@
 | Menu | 菜单 | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.51-06.json` |
 | Merge | 合并 | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.51-09.json` |
 | Merge base | 合并基准 | plugin git (text, label) | `src/bb-0.51-09.json` |
-| Merge pull request | 合并 Pull Request | plugin github-pr-status (mobileTitle) | `src/bb-0.51-09.json` |
-| Merge the environment's pull request with the given method. | 使用指定方式合并环境的 Pull Request。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-08.json` |
-| Mergeability unknown | 可合并性未知 |  | `src/bb-0.51-03.json` |
-| Mergeable | 可合并 |  | `src/bb-0.51-03.json` |
-| MERGED | 已合并 | plugin github (merged) | `src/bb-0.51-09.json` |
-| Merged | 已合并 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
-| merged | 已合并<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
-| Merged Pull Request | 已合并的 Pull Request |  | `src/bb-0.51-03.json` |
-| Merging pull request | 正在合并 Pull Request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
-| Mermaid diagram | Mermaid 图表 | thread-detail (aria-label, text) | `src/bb-0.51-13.json` |
-| Message | 消息 | ThreadOutline (text) | `src/bb-0.51-14.json` |
-| Message actions | 消息操作 | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.51-09.json` |
-| Message from | 消息来自 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Message from Agent | 来自智能体的消息 |  | `src/bb-0.51-03.json` |
-| Message link copied | 已复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Message metadata | 消息元数据 | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

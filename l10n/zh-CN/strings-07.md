@@ -6,6 +6,85 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updates | 更新 | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
+| Updates settings | 更新设置 |  | `src/bb-0.51-05.json` |
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | 从侧边栏更新按钮的卡片中跳过的更新。只要按钮会显示的每个更新都在此列表中，按钮就保持隐藏，有新更新时重新出现；设为 \[\] 会再次显示。“设置 → 更新”和 bb updates 仍会列出已跳过的更新。 | index (text) | `src/bb-0.51-07.json` |
+| Updates with bb | 随 bb 更新 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-14.json` |
+| Updating | 正在更新 | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-13.json` |
+| Updating bb | 正在更新 bb | SettingsView (text) | `src/bb-0.51-13.json` |
+| Updating bb to | 正在将 bb 更新到 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| Updating document… | 正在更新文档… | plugin docs (text) | `src/bb-0.51-08.json` |
+| Updating plan | 正在更新计划 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-09.json` |
+| Updating plugin… | 正在更新插件… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
+| Updating results | 正在更新结果 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
+| Updating task | 正在更新任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Updating todos | 正在更新待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Updating… | 正在更新… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
+| Upgrade command copied | 已复制升级命令 | SettingsView (successMessage) | `src/bb-0.51-13.json` |
+| Uploading | 正在上传 | plugin composer (text) | `src/bb-0.51-08.json` |
+| Uploading attachments... | 正在上传附件… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-08.json` |
+| Urgent | 紧急 | plugin tasks (urgent) | `src/bb-0.51-11.json` |
+| Usability | 易用性 |  | `src/bb-0.51-05.json` |
+| Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage could not be collected for this account. Try refreshing usage. | 无法收集此账号的用量。请尝试刷新用量。 |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。 |  | `core.json` |
+| Usage could not be collected. | 无法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
+| Usage could not be collected. Showing last update. | 无法收集用量，显示上次更新的数据。 |  | `core.json` |
+| Usage could not be refreshed. | 无法刷新用量。 |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | 无法刷新用量，显示上次更新的数据。 |  | `core.json` |
+| Usage has not been observed for this account. | 尚未观察到此账号的用量。 |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | 尚未观察到此账号的用量，显示上次更新的数据。 |  | `core.json` |
+| Usage limit | 用量限额 | plugin account-pool (text) | `src/bb-0.51-05.json` |
+| Usage limits | 用量限额 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
+| Usage limits machine | 用量限额所用机器 |  | `src/bb-0.51-05.json` |
+| Usage machine | 用量所在机器 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage machine: | 用量所在机器： | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not provided. | 未提供用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not reported. | 未报告用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage provider | 用量提供商 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage refreshed | 用量已刷新 | plugin account-pool (text) | `src/bb-0.51-05.json` |
+| Usage resources could not be listed. | 无法列出用量资源。 |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 无法列出用量资源，显示上次更新的数据。 |  | `core.json` |
+| Usage source | 用量来源 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
+| Usage Tracker plugin details | Usage Tracker 插件详情 |  | `src/bb-0.51-05.json` |
+| Usage unavailable. | 用量不可用。 | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | 使用 1–10 个大写字母和数字，并以字母开头。 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Use a private getbb.app address. | 使用私有的 getbb.app 地址。 | plugin connect (description) | `src/bb-0.51-08.json` |
+| Use a worktree you already have | 使用你已有的工作树 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Use an API key | 使用 API 密钥 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | 使用 API 密钥或请求头 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | 离开这台电脑也能使用 bb | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
+| Use bb from your phone | 在手机上使用 bb |  | `src/bb-0.51-13.json` |
+| Use bb in Russian or German: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄语或德语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。 |  | `src/bb-0.51-05.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄语、德语、简体中文、日语或乌克兰语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄语、德语、简体中文、日语、乌克兰语或西班牙语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄语、德语、简体中文、日语、乌克兰语、西班牙语或巴西葡萄牙语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄语、德语、简体中文、日语、乌克兰语、西班牙语、巴西葡萄牙语或韩语使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄语、德语、简体中文、日语、乌克兰语、西班牙语、巴西葡萄牙语、韩语或繁体中文使用 bb：菜单、设置、对话框和内置插件。离线词典；消息、代码和你输入的内容保持不变。 |  | `core.json` |
+| Use branch name | 使用分支名 |  | `src/bb-0.51-05.json` |
+| Use Command, Control, or Alt with a key, or a function key | 使用 Command、Control 或 Alt 加一个按键，或使用功能键 |  | `src/bb-0.51-05.json` |
+| Use Command, Control, or Alt with a key. | 请将 Command、Control 或 Alt 与一个按键组合使用。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Use Enter to steer the current run and Command+Enter to queue a follow-up. | 按 Enter 引导当前运行，按 Command+Enter 排队追问。 |  | `src/bb-0.51-05.json` |
+| Use Escape to close the command palette. | 按 Escape 关闭命令面板。 | PaletteInputBand (description) | `src/bb-0.51-07.json` |
+| Use Escape to return to commands. | 按 Esc 返回命令列表。 | ThreadSearchPaletteMode (text) | `src/bb-0.51-14.json` |
+| Use folder \& continue | 使用文件夹并继续 | root-compose (text) | `src/bb-0.51-12.json` |
+| Use my own OAuth app | 使用我自己的 OAuth 应用 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use template | 使用模板 | plugin automations (tooltipLabel) | `src/bb-0.51-05.json` |
+| Use template: CI failure triage | 使用模板：CI 失败分诊 |  | `src/bb-0.52-templates.json` |
+| Use template: Dependency drift | 使用模板：依赖漂移 |  | `src/bb-0.52-templates.json` |
+| Use template: Release readiness | 使用模板：发布就绪情况 |  | `src/bb-0.52-templates.json` |
+| Use template: Stale worktrees | 使用模板：过时的工作树 |  | `src/bb-0.52-templates.json` |
+| Use Test to check this server. | 使用“测试”检查此服务器。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use the collapsed sidebar list | 使用折叠的侧边栏列表 |  | `src/bb-0.51-05.json` |
+| Use the parent Account Pooler | 使用父级 Account Pooler | plugin account-pool (aria-label) | `src/bb-0.51-05.json` |
+| Use the repository's default branch | 使用仓库的默认分支 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Use the repository’s default branch | 使用仓库的默认分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Use theirs | 使用对方的版本 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Use this bb from any device, anywhere — powered by getbb.app. | 在任何地方、任何设备上使用此 bb — 由 getbb.app 提供支持。 | plugin connect (description) | `src/bb-0.51-08.json` |
+| Use this destination | 使用此目标 | root-compose (aria-label) | `src/bb-0.51-12.json` |
+| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 使用此服务器的私有 tailnet 地址（Tailscale Serve）。各机器必须在同一个 tailnet 中。 | plugin tailscale (description) | `src/bb-0.51-11.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | 仅当智能体卡在一个确实应由用户做出的决定上时才使用此工具：即无法从请求、代码或合理的默认值中得出的决定。使用说明： - 用户始终可以选择“其他”来输入自定义文本 - 使用 multiSelect: true 可允许一个问题选择多个答案 - 如果智能体推荐某个选项，会将其放在列表第一位，并在其标签末尾加上“(Recommended)”。此工具用于用户的回答会改变智能体下一步行动的决定，而不是有惯常默认值的选择，或智能体可以自己在代码库中核实的事实。在这些情况下，智能体会选择显而易见的选项，在回复中提及，然后继续。预览功能：在展示需要用户直观比较的具体内容时，可使用选项的可选 \`preview\` 字段： - UI 布局或组件的 ASCII 草图 - 展示不同实现的代码片段 - 图表的不同变体 - 配置示例。预览内容以 Markdown 形式渲染在等宽框中。支持带换行的多行文本。选项被选中后，预览会显示在其下方。对于标签和描述足以说明的简单偏好问题，不使用预览。注意：预览仅支持单选问题（不支持 multiSelect）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 以请求的结构化格式返回智能体的最终回复。智能体必须在回复末尾使用 {"value": ...} 调用此工具恰好一次，以提供结构化输出。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大写字母、数字和下划线，并以字母或下划线开头。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | 使用你自己的域名或共享网络中的地址。你的设备必须能够访问此地址；localhost 无法使用。 |  | `src/bb-0.51-05.json` |
 | Use your own OAuth app in Settings | 在设置中使用你自己的 OAuth 应用 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -198,6 +277,8 @@
 | Workflows | 工作流 | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
 | Working | 工作中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-11.json` |
 | Working directory unavailable | 工作目录不可用 | plugin automations (text) | `src/bb-0.51-05.json` |
+| Working directory: / | 工作目录：/ |  | `src/bb-0.52-templates.json` |
+| Working directory: \~ | 工作目录：\~ |  | `src/bb-0.52-templates.json` |
 | Working for you | 为你工作 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Working locally | 本地 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Working remotely | 远程 | plugin-frontend (text) | `src/bb-0.51-08.json` |

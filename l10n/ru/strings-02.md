@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close filename search | Закрыть поиск по имени файла | plugin git (aria-label) | `src/bb-0.50-plugins.json` |
+| Close find bar | Закрыть строку поиска | BrowserTabDeck (label) | `src/batch2.json` |
+| Close focused chat pane | Закрыть текущую область чата | app-command-metadata (text) | `src/wave2-01.json` |
 | Close Hand off | Закрыть передачу |  | `src/wave6.json` |
 | Close image preview | Закрыть превью изображения | plugin-sdk-thread-members (text) | `src/batch1.json` |
 | Close issue | Закрыть задачу | plugin github (text) | `src/bb-0.50-plugins.json` |
@@ -50,6 +53,7 @@
 | Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
 | Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex authorization URL | URL авторизации Codex |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. Показано последнее обновление. |  | `core.json` |
@@ -152,6 +156,7 @@
 | Complete the Configuration section; bb reloads the plugin after you save. | Заполни раздел конфигурации; после сохранения bb перезагрузит плагин. |  | `src/wave2-02.json` |
 | Complete the required settings. | Заполни обязательные настройки. | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.50.json` |
 | Completed | Завершено | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
+| Completed automation | Автоматизация завершена |  | `src/bb-0.52-templates.json` |
 | Composer | Поле ввода | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/wave5.json` |
 | Composer and models | Поле ввода и модели | app-command-metadata (label) | `src/wave2-02.json` |
 | Composer controls — experimental. | Элементы управления полем ввода — экспериментально. |  | `src/wave6.json` |
@@ -251,8 +256,10 @@
 | Copy address | Копировать адрес | plugin tailscale (label) | `src/bb-0.51.json` |
 | Copy branch name | Копировать имя ветки | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `core.json` |
 | Copy checkout value | Копировать значение переключения | plugin git (label) | `src/wave2-08.json` |
+| Copy Claude authorization URL | Скопировать URL авторизации Claude |  | `src/bb-0.52-templates.json` |
 | Copy code | Копировать код | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/batch2.json` |
 | Copy code login (headless) | Вход с копированием кода (без интерфейса) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | Скопировать URL авторизации Codex |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Копировать код входа Codex | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Copy command | Копировать команду | AddMachineDialog, SettingsView (actionTooltip, text) | `src/wave2-02.json` |
 | Copy commit SHA | Копировать SHA коммита | plugin git, thread-detail (copyLabel, label) | `src/wave2-08.json` |
@@ -533,6 +540,7 @@
 | Default apps | Приложения по умолчанию | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | Проект BB по умолчанию | plugin github (label) | `src/bb-0.50-plugins.json` |
 | Default branch | Ветка по умолчанию | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
+| Default Dockerfile | Dockerfile стандартного образа |  | `src/bb-0.52-templates.json` |
 | Default is bundled and always first; several add a picker to the composer. | По умолчанию — встроенный и всегда первый; несколько добавляют выбор в поле ввода. | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | Default machine | Машина по умолчанию | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Default mode | Стандартный режим |  | `src/bb-0.52-templates.json` |
@@ -1002,18 +1010,10 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Завершать воркфлоу с ошибкой после такой общей длительности в миллисекундах (60000–604800000). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
 | Failed | Ошибка | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/batch1.json` |
 | failed | завершено с ошибкой |  | `core.json` |
+| Failed automation | Автоматизация с ошибкой |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | Ошибка субагента: | thread-detail (text) | `src/wave2-05.json` |
 | Failed to add folder. | Не удалось добавить папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Не удалось добавить локальный источник. | index (errorMessage) | `src/wave2-08.json` |
 | Failed to apply the code theme to the Pierre worker pool | Не удалось применить тему кода к пулу воркеров Pierre |  | `src/wave2-08.json` |
-| Failed to archive environment threads | Не удалось перенести треды окружения в архив | index (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to archive some threads | Не удалось перенести некоторые треды в архив | index (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to archive thread | Не удалось архивировать тред | index (text) | `src/wave2-08.json` |
-| Failed to archive thread and children | Не удалось переместить в архив тред и дочерние элементы |  | `src/wave2-03.json` |
-| Failed to archive thread and children. | Не удалось архивировать тред и дочерние треды. |  | `src/wave2-08.json` |
-| Failed to archive thread and its child threads. | Не удалось перенести тред и его дочерние треды в архив. | index (errorMessage) | `src/bb-0.50.json` |
-| Failed to archive thread. | Не удалось перенести тред в архив. | index (text) | `src/bb-0.50.json` |
-| Failed to archive threads. | Не удалось архивировать треды. | index (text) | `src/wave2-08.json` |
-| Failed to assign parent thread. | Не удалось назначить родительский тред. | ThreadInfoEntries (fallbackMessage) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -1058,3 +1058,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | the Git plugin's tally ("3 files, +10 -2") | 파일 3개, +10 -2 |
 | paused (worktrees on a paused machine) | 일시 중지됨: · 일시 중지됨 1개 |
 | a name before a failure with a message (the Docs plugin's toasts) | in parentheses after the verb, like the existing 첨부하지 못함({name}): {message}: 삭제하지 못함({name}): {message} |
+
+## Automations, thread list, MCP gateway, Modal, bb harness, Account Pooler (#273, tier 2, part 3)
+
+| English | ko |
+|---|---|
+| image (a Modal sandbox's container image) | 이미지: 이미지 2, 이미지 2 Dockerfile |
+| a script's environment variables ("3 env vars") | 환경 변수 3개 |
+| a thread open in split (the sidebar's mini-map) | <title> — 분할 창에서 열림; a section: <name> — 분할 창에서 열린 스레드 있음 |
+| a row action's slot ("Row action 1: Archive") | 행 작업 1: … |
+| the Account Pooler's parent pool | <host>의 풀로 보내집니다; a provider's own credentials: 자체 자격 증명 |

@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick your address | Выбери свой адрес |  | `src/wave2-10.json` |
+| Pin | Закрепить | index (label, title) | `core.json` |
+| Pin or unpin the focused thread. | Закрепить или открепить выбранный тред. | app-command-metadata (text) | `src/wave5.json` |
+| Pin or unpin thread | Закрепить или открепить тред | app-command-metadata (text) | `src/wave5.json` |
+| Pin thread context | Закрепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
+| Pink | Розовый | SettingsView, plugin tasks (label, pink) | `core.json` |
+| Pinned | Закреплённые | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/batch3.json` |
+| Pinned actions | Действия с разделом «Закреплённые» |  | `core.json` |
+| Pinned memory | Закреплённое воспоминание | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Pinned threads are never archived or deleted. | Закреплённые треды никогда не архивируются и не удаляются. |  | `src/bb-0.50-plugins.json` |
+| Pinned threads are never archived, moved to cold storage or deleted. | Закреплённые треды никогда не архивируются, не переносятся в холодное хранилище и не удаляются. | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Pinned threads, custom sections, projects, machines, and nested threads. | Закреплённые треды, свои разделы, проекты, машины и вложенные треды. | plugin thread-list (description) | `src/bb-0.50-plugins.json` |
+| Pinned — contains a thread open in split | Закреплённые — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
+| Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `core.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Планирует и отслеживает работу в BB, раздаёт задачи агентам и держит контекст задачи связанным с рабочими тредами. | marketplace, plugin tasks (description, manifest.description) | `core.json` |
+| Plan Mode | Режим плана | thread-and-compose (label) | `src/bb-0.50.json` |
+| Plan mode active | Режим плана включён | plugin-frontend (plan-mode) | `src/bb-0.50.json` |
+| Plan mode controls | Управление режимом плана |  | `src/batch2.json` |
+| Plan ready for review | План готов к проверке | thread-detail (text) | `src/wave2-10.json` |
+| Plan review | Ревью плана | thread-detail (label) | `src/bb-0.50.json` |
+| Plan usage | Расход по тарифу | plugin provider-acp (label) | `src/bb-0.50-plugins.json` |
+| Plan, track, route, schedule, or automate work. | Планируй, отслеживай, распределяй, расписывай или автоматизируй работу. | index, marketplace (description) | `src/bb-0.50.json` |
 | Plans, mockups, and files you open will show up here. | Здесь появятся планы, макеты и открытые файлы. | NewTabPage (text) | `src/batch3.json` |
 | Please continue. | Пожалуйста, продолжай. |  | `src/wave6.json` |
 | Please retry the thread to continue. | Повтори тред, чтобы продолжить. |  | `src/bb-0.52-notices.json` |
@@ -729,10 +751,54 @@
 | Root threads | Корневые треды |  | `src/batch4.json` |
 | Rotate | Сменить | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Route Claude Code through CLI-style traffic. | Маршрутизировать Claude Code через CLI-трафик. |  | `src/wave3.json` |
+| Route Claude threads | Направлять треды Claude через пул |  | `src/bb-0.52-templates.json` |
+| Route Codex threads | Направлять треды Codex через пул |  | `src/bb-0.52-templates.json` |
 | Routed through the Account Pooler hub | Через хаб Account Pooler | plugin account-pool (reason) | `src/bb-0.50-plugins.json` |
 | Routes | Маршруты | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Routes Claude and Codex API traffic across provider account pools. | Маршрутизирует API-трафик Claude и Codex через пулы аккаунтов. | marketplace, plugin account-pool (description, manifest.description) | `src/wave5.json` |
 | Routes to add | Маршруты для добавления | AddMachineDialog (aria-label) | `src/bb-0.51.json` |
+| Row action 1: Archive | Действие со строкой 1: В архив |  | `src/bb-0.52-templates.json` |
+| Row action 1: Copy link | Действие со строкой 1: Копировать ссылку |  | `src/bb-0.52-templates.json` |
+| Row action 1: Delete | Действие со строкой 1: Удалить |  | `src/bb-0.52-templates.json` |
+| Row action 1: Empty | Действие со строкой 1: Пусто |  | `src/bb-0.52-templates.json` |
+| Row action 1: Mark read / unread | Действие со строкой 1: Отметить прочитанным / непрочитанным |  | `src/bb-0.52-templates.json` |
+| Row action 1: Move to section | Действие со строкой 1: Перенести в раздел |  | `src/bb-0.52-templates.json` |
+| Row action 1: New thread in environment | Действие со строкой 1: Новый тред в окружении |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | Действие со строкой 1: Уведомления |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notify parent | Действие со строкой 1: Уведомить родителя |  | `src/bb-0.52-templates.json` |
+| Row action 1: Open in split | Действие со строкой 1: Открыть рядом |  | `src/bb-0.52-templates.json` |
+| Row action 1: Pin | Действие со строкой 1: Закрепить |  | `src/bb-0.52-templates.json` |
+| Row action 1: Regenerate title | Действие со строкой 1: Сгенерировать заголовок заново |  | `src/bb-0.52-templates.json` |
+| Row action 1: Rename | Действие со строкой 1: Переименовать |  | `src/bb-0.52-templates.json` |
+| Row action 1: Reply to threads | Действие со строкой 1: Ответить в треды |  | `src/bb-0.52-templates.json` |
+| Row action 2: Archive | Действие со строкой 2: В архив |  | `src/bb-0.52-templates.json` |
+| Row action 2: Copy link | Действие со строкой 2: Копировать ссылку |  | `src/bb-0.52-templates.json` |
+| Row action 2: Delete | Действие со строкой 2: Удалить |  | `src/bb-0.52-templates.json` |
+| Row action 2: Empty | Действие со строкой 2: Пусто |  | `src/bb-0.52-templates.json` |
+| Row action 2: Mark read / unread | Действие со строкой 2: Отметить прочитанным / непрочитанным |  | `src/bb-0.52-templates.json` |
+| Row action 2: Move to section | Действие со строкой 2: Перенести в раздел |  | `src/bb-0.52-templates.json` |
+| Row action 2: New thread in environment | Действие со строкой 2: Новый тред в окружении |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | Действие со строкой 2: Уведомления |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notify parent | Действие со строкой 2: Уведомить родителя |  | `src/bb-0.52-templates.json` |
+| Row action 2: Open in split | Действие со строкой 2: Открыть рядом |  | `src/bb-0.52-templates.json` |
+| Row action 2: Pin | Действие со строкой 2: Закрепить |  | `src/bb-0.52-templates.json` |
+| Row action 2: Regenerate title | Действие со строкой 2: Сгенерировать заголовок заново |  | `src/bb-0.52-templates.json` |
+| Row action 2: Rename | Действие со строкой 2: Переименовать |  | `src/bb-0.52-templates.json` |
+| Row action 2: Reply to threads | Действие со строкой 2: Ответить в треды |  | `src/bb-0.52-templates.json` |
+| Row action 3: Archive | Действие со строкой 3: В архив |  | `src/bb-0.52-templates.json` |
+| Row action 3: Copy link | Действие со строкой 3: Копировать ссылку |  | `src/bb-0.52-templates.json` |
+| Row action 3: Delete | Действие со строкой 3: Удалить |  | `src/bb-0.52-templates.json` |
+| Row action 3: Empty | Действие со строкой 3: Пусто |  | `src/bb-0.52-templates.json` |
+| Row action 3: Mark read / unread | Действие со строкой 3: Отметить прочитанным / непрочитанным |  | `src/bb-0.52-templates.json` |
+| Row action 3: Move to section | Действие со строкой 3: Перенести в раздел |  | `src/bb-0.52-templates.json` |
+| Row action 3: New thread in environment | Действие со строкой 3: Новый тред в окружении |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | Действие со строкой 3: Уведомления |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notify parent | Действие со строкой 3: Уведомить родителя |  | `src/bb-0.52-templates.json` |
+| Row action 3: Open in split | Действие со строкой 3: Открыть рядом |  | `src/bb-0.52-templates.json` |
+| Row action 3: Pin | Действие со строкой 3: Закрепить |  | `src/bb-0.52-templates.json` |
+| Row action 3: Regenerate title | Действие со строкой 3: Сгенерировать заголовок заново |  | `src/bb-0.52-templates.json` |
+| Row action 3: Rename | Действие со строкой 3: Переименовать |  | `src/bb-0.52-templates.json` |
+| Row action 3: Reply to threads | Действие со строкой 3: Ответить в треды |  | `src/bb-0.52-templates.json` |
 | Row actions | Действия со строкой | plugin thread-list (aria-label) | `src/bb-0.50-plugins.json` |
 | Rows | Строки | plugin thread-list (aria-label, text) | `src/bb-0.50-plugins.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | правилах, хуках, отвечающих «ask», и собственных проверках безопасности Claude Code. |  | `src/wave5.json` |
@@ -768,6 +834,7 @@
 | Running | Выполняется | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/batch2.json` |
 | Running advisor\_review | Выполняется advisor\_review |  | `src/wave6.json` |
 | Running agent | Агент работает | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
+| Running automation | Автоматизация выполняется |  | `src/bb-0.52-templates.json` |
 | Running background agent | Работает фоновый агент | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Running background agent: | Выполняется фоновый агент: | thread-detail (runningPrefix, text) | `src/wave2-02.json` |
 | Running background command | Выполняет фоновую команду | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
@@ -940,72 +1007,5 @@
 | Searching MCP tools | Поиск инструментов MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Searching mentions… | Поиск упоминаний… | plugin composer (text) | `src/wave2-10.json` |
 | Searching prompts | Поиск промптов | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
-| Searching the web | Поиск в вебе | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/wave6.json` |
-| Searching threads | Поиск тредов | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Searching threads... | Поиск тредов… |  | `src/wave2-07.json` |
-| Searching tools | Ищет инструменты | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Secondary limit | Вторичный лимит | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Secrets | Секреты | marketplace, plugin plugin-api-docs, plugin secrets (displayName, firstParty, manifest.name) | `core.json` |
-| Secrets will be written directly to | Секреты будут записаны прямо в | plugin secrets (text) | `src/bb-0.50-plugins.json` |
-| Section | Раздел | index (text) | `src/bb-0.50.json` |
-| Section name | Название раздела | plugin thread-list (aria-label, label) | `src/batch2.json` |
-| Section name already exists. | Раздел с таким названием уже есть. | plugin thread-list (text) | `src/wave2-10.json` |
-| Section name cannot be empty. | Название раздела не может быть пустым. | plugin thread-list (emptyMessage) | `src/wave2-10.json` |
-| section.id === "archived") ? ( | *same as English* |  | `src/wave2-12.json` |
-| section.pluginId === plugin.id, ); const settingsAvailable = plugin.enabled \&\& PLUGIN\_STATUSES\_WITH\_SETTINGS.includes(plugin.status); if (!plugin.hasSettings \&\& !hasSettingsSections) return null; return ( | *same as English* |  | `src/wave2-12.json` |
-| section.pluginId === pluginId, ); if (sections.length === 0) return null; return | *same as English* |  | `src/wave2-12.json` |
-| section.rows.length ? ( | *same as English* |  | `src/wave2-12.json` |
-| Sections | Разделы | plugin-frontend, plugin thread-list (aria-label, text, groupLabel +1) | `src/bb-0.50.json` |
-| Secure connection | Защищённое соединение | BrowserTabDeck (aria-label) | `src/batch2.json` |
-| Securely request credentials and write them to a dotenv file. | Безопасно запрашивать учётные данные и записывать их в файл dotenv. | plugin secrets (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Securely request credentials from a user and reconcile them into dotenv files. | Безопасно запрашивает у пользователя учётные данные и складывает их в файлы dotenv. | marketplace, plugin secrets (description, manifest.description) | `core.json` |
-| Security | Безопасность | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Security Guidance | Рекомендации по безопасности |  | `src/wave6.json` |
-| Security Guidance plugin details | Сведения о плагине Security Guidance |  | `src/wave2-02.json` |
-| Security Guidance settings | Настройки рекомендаций по безопасности |  | `src/wave6.json` |
-| See all | Смотреть все |  | `src/batch4.json` |
-| See what's taking up disk space on the bb server host, with drill-down by directory. | Показывает, что занимает место на диске хоста сервера bb, с разбором по каталогам. |  | `core.json` |
-| See what’s taking up space | Посмотри, что занимает место | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| segment.rawThreadId !== null ? ( | *same as English* |  | `src/wave2-12.json` |
-| Select | Выбрать | plugin-frontend, plugin provider-pi (shortLabel, text) | `src/bb-0.50.json` |
-| Select a machine | Выбери машину | ProjectPathDialog (text) | `src/wave2-10.json` |
-| Select a model. | Выбери модель. | root-compose (message) | `src/wave2-10.json` |
-| Select a note or HTML page. | Выбери заметку или HTML-страницу. | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| Select a project… | Выбери проект… | ToolsView (text) | `src/wave2-10.json` |
-| Select a provider. | Выбери провайдера. | root-compose (message) | `src/wave2-10.json` |
-| Select all | Выбрать все | OnboardingFirstRun (text) | `src/pi-gateways.json` |
-| Select all archived threads | Выбрать все треды из архива |  | `src/bb-0.52-templates.json` |
-| Select all free | Выбрать все бесплатные |  | `src/pi-gateways.json` |
-| Select all linked threads | Выбрать все связанные треды |  | `src/bb-0.52-templates.json` |
-| Select all listed | Выбрать все перечисленные |  | `src/pi-gateways.json` |
-| Select all other instances | Выбрать все другие экземпляры |  | `src/bb-0.52-templates.json` |
-| Select all projects | Выбрать все проекты | OnboardingFirstRun (text) | `src/wave6.json` |
-| Select all unidentified sources | Выбрать все нераспознанные источники |  | `src/bb-0.52-templates.json` |
-| Select an environment. | Выбери окружение. | root-compose (text) | `src/wave2-07.json` |
-| Select Anthropic login method: | Выбери способ входа в Anthropic: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select branch | Выбрать ветку | PluginBranchPicker, plugin git (text) | `src/wave2-01.json` |
-| Select elements in a Browser tab, comment on them, and add them to the prompt. | Выбирай элементы во вкладке браузера, комментируй их и добавляй в промпт. | marketplace, plugin agent-annotations (description, manifest.description) | `src/wave5.json` |
-| Select Existing worktree to load worktrees. | Выбери «Существующее рабочее дерево», чтобы загрузить рабочие деревья. | plugin environment-git-worktree (text) | `src/bb-0.50-plugins.json` |
-| Select model | Выбрать модель | thread-and-compose (text) | `src/wave2-04.json` |
-| Select multiple sidebar threads | Выбор нескольких тредов боковой панели |  | `src/wave5.json` |
-| Select multiple sidebar threads: | Выбор нескольких тредов боковой панели: |  | `src/wave5.json` |
-| Select OpenAI Codex login method: | Выбери способ входа в OpenAI Codex: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Select the next higher supported reasoning effort, wrapping after the highest. | Выбрать следующий более высокий поддерживаемый уровень рассуждения, после максимального перейти к минимальному. | app-command-metadata (text) | `src/wave2-04.json` |
-| Select the next lower supported reasoning effort, wrapping before the lowest. | Выбрать следующий более низкий поддерживаемый уровень рассуждения, перед минимальным перейти к максимальному. | app-command-metadata (text) | `src/wave2-04.json` |
-| Select the next model of the composer's provider, wrapping at the end. | Выбрать следующую модель текущего провайдера в поле ввода, после последней перейти к первой. | app-command-metadata (text) | `src/wave2-04.json` |
-| Select the next provider for the composer, wrapping at the end. | Выбрать следующего провайдера для поля ввода, после последнего перейти к первому. | app-command-metadata (text) | `src/wave2-04.json` |
-| Select the next visible right-panel tab, wrapping across panel splits. | Выбрать следующую видимую вкладку правой панели с переходом через разделения панели. | app-command-metadata (text) | `src/wave5.json` |
-| Select the previous model of the composer's provider, wrapping at the beginning. | Выбрать предыдущую модель текущего провайдера в поле ввода, перед первой перейти к последней. | app-command-metadata (text) | `src/wave2-04.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | Выбрать предыдущего провайдера для поля ввода, перед первым перейти к последнему. | app-command-metadata (text) | `src/wave2-04.json` |
-| Select the previous visible right-panel tab, wrapping across panel splits. | Выбрать предыдущую видимую вкладку правой панели с переходом через разделения панели. | app-command-metadata (text) | `src/wave5.json` |
-| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Выбери треды в боковой панели и нажми «Ответить в N тредов», чтобы отправить всем одно уточнение из одного поля ввода. Работающие треды ставят его в очередь или принимают сразу — по твоей настройке уточнений. | SettingsView (description) | `src/bb-0.52-01.json` |
-| select(listSidebarNavigationThreads(navigation)), \[select\], ); const result = useQuery | *same as English* |  | `src/wave2-12.json` |
-| Selected microphone is unavailable. | Выбранный микрофон недоступен. |  | `src/wave2-07.json` |
-| Selected microphone was not found | Выбранный микрофон не найден | thread-and-compose (text) | `src/wave2-10.json` |
-| Selection actions | Действия с выделенным | thread-detail (aria-label) | `src/bb-0.51.json` |
-| Selection copied | Выделение скопировано | ThreadTerminalView (successMessage, text) | `src/bb-0.50.json` |
-| Select… | Выбрать… | ToolsView (text) | `src/bb-0.50.json` |
-| semver range | диапазон semver | ToolsView (label) | `src/batch4.json` |
-| Send | Отправить | plugin-frontend, plugin composer (text, send) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

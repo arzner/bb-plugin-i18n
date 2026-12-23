@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Local commits pending merge. | Локальные коммиты ожидают слияния. | plugin git (text) | `src/wave2-06.json` |
+| Local editor integration | Интеграция с локальным редактором | SettingsView (label) | `src/batch3.json` |
+| Local host daemon is unavailable. | Демон локального хоста недоступен. | plugin-frontend (text) | `src/wave2-09.json` |
+| Local UTF-8 file containing the complete proposed Markdown | Локальный файл UTF-8 с полным предлагаемым Markdown | plugin docs (description) | `src/bb-0.52-02.json` |
+| Login session was not found. Start again. | Сессия входа не найдена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Looked for MCP servers to import | Выполнен поиск MCP-серверов для импорта | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
+| Looking for git repos you've touched recently… | Ищу git-репозитории, с которыми ты недавно работал… | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| Looking for MCP servers to import | Поиск MCP-серверов для импорта | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
+| Looking for servers… | Поиск серверов… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Low | Низкое | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +3 (label, low) | `core.json` |
+| Lower agent CPU priority | Пониженный приоритет CPU для агентов |  | `src/bb-0.50.json` |
+| Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Меньше нагрузка на CPU, быстрее запуск и стабильнее ходы — а ещё bb harness, MCP-подключения, вход устройств и массовый ответ | SettingsView (headline) | `src/bb-0.52-01.json` |
+| Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Меньшие числа идут первыми в порядке переключения при сбое. При равенстве — в порядке добавления аккаунтов. Существующие разговоры остаются закреплёнными. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Lowercase letters, numbers, and dashes only. | Только строчные буквы, цифры и дефисы. |  | `src/wave2-09.json` |
+| Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `core.json` |
 | Machine access | Доступ к машинам |  | `src/wave5.json` |
 | Machine cleanup failed | Не удалось очистить машину | plugin-frontend (cleanup-failed, text) | `src/bb-0.50.json` |
 | Machine connected | Машина подключена | server (report.step) | `src/bb-0.52-03.json` |
@@ -212,6 +227,7 @@
 | More footer actions | Ещё действия в подвале | index (aria-label, mobileTitle) | `src/wave5.json` |
 | More from this author | Ещё от этого автора | ToolsView (label) | `src/bb-0.50.json` |
 | More keys to copy with --apply | Дополнительные ключи для копирования с --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines | Другие машины |  | `src/bb-0.52-templates.json` |
 | More machines options | Опции других машин |  | `src/bb-0.52-templates.json` |
 | More menu | Меню «Ещё» | SidebarFooterCustomize (label) | `src/wave6.json` |
 | More menu items | Пункты меню «Ещё» | SidebarFooterCustomize (aria-label) | `src/wave6.json` |
@@ -219,7 +235,9 @@
 | More pages | Больше страниц |  | `src/batch3.json` |
 | More plugin actions | Другие действия плагина | plugin-frontend (aria-label, mobileTitle) | `src/batch1.json` |
 | More plugins | Другие плагины | index (label) | `src/bb-0.50.json` |
+| More projects | Другие проекты |  | `src/bb-0.52-templates.json` |
 | More projects options | Опции других проектов |  | `src/bb-0.52-templates.json` |
+| More sections | Другие разделы |  | `src/bb-0.52-templates.json` |
 | More sections options | Опции других разделов |  | `src/bb-0.52-templates.json` |
 | More sidebar navigation | Ещё навигации боковой панели |  | `src/wave5.json` |
 | More terminal keys | Другие клавиши терминала | ThreadTerminalView (label) | `src/bb-0.50.json` |
@@ -442,6 +460,7 @@
 | No machine | Без машины | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 | No machine has a token yet. | Пока ни у одной машины нет токена. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | Ни одна машина не в сети. Запусти машину, чтобы выбрать папку проекта. | ProjectPathDialog (text) | `src/wave2-09.json` |
+| No machine — contains a thread open in split | Без машины — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
 | No machines | Нет машин | TerminalHostSelector (value) | `src/wave2-09.json` |
 | No machines are enrolled. | Ни одна машина не подключена. |  | `core.json` |
 | No machines are paired yet. | Пока нет сопряжённых машин. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
@@ -637,6 +656,7 @@
 | one panel controller ( | один контроллер панели ( |  | `src/wave5.json` |
 | One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB. | Один пресет становится пресетом по умолчанию; несколько добавляют выбор в поле ввода. Без пресетов новые песочницы резервируют 1 CPU и 2 ГиБ. | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | One project only | Только один проект | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| One project only · off until turned on | Только один проект · выключено, пока не включат |  | `src/bb-0.52-templates.json` |
 | One request in flight; everyone awaits it. Simplest. | Один запрос в работе; все его ждут. Самый простой вариант. |  | `src/wave2-06.json` |
 | One thread is waiting on you: | Один тред ждёт ответа: |  | `src/wave2-06.json` |
 | One time | Однократно | plugin automations (text) | `src/bb-0.50-plugins.json` |
@@ -965,6 +985,7 @@
 | Personal actions | Действия с разделом «Личное» |  | `core.json` |
 | Personal folder | Личная папка | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | Личное рабочее пространство |  | `src/bb-0.50-plugins.json` |
+| Personal — contains a thread open in split | Личное — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | Настраивай внешний вид и ощущения от bb. | index, marketplace (description) | `src/bb-0.50.json` |
 | Perspectives | Перспективы |  | `src/wave6.json` |
 | Perspectives plugin details | Сведения о плагине Perspectives |  | `src/wave2-02.json` |
@@ -994,26 +1015,5 @@
 | Pick its address — every bb gets its own URL. | Выбери адрес — у каждого bb свой URL. |  | `src/wave2-10.json` |
 | Pick them. | Выбери их. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pick up skills added or changed on disk during this session | Подхватывать навыки, добавленные или изменённые на диске во время этой сессии |  | `src/wave5.json` |
-| Pick your address | Выбери свой адрес |  | `src/wave2-10.json` |
-| Pin | Закрепить | index (label, title) | `core.json` |
-| Pin or unpin the focused thread. | Закрепить или открепить выбранный тред. | app-command-metadata (text) | `src/wave5.json` |
-| Pin or unpin thread | Закрепить или открепить тред | app-command-metadata (text) | `src/wave5.json` |
-| Pin thread context | Закрепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
-| Pink | Розовый | SettingsView, plugin tasks (label, pink) | `core.json` |
-| Pinned | Закреплённые | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/batch3.json` |
-| Pinned actions | Действия с разделом «Закреплённые» |  | `core.json` |
-| Pinned memory | Закреплённое воспоминание | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Pinned threads are never archived or deleted. | Закреплённые треды никогда не архивируются и не удаляются. |  | `src/bb-0.50-plugins.json` |
-| Pinned threads are never archived, moved to cold storage or deleted. | Закреплённые треды никогда не архивируются, не переносятся в холодное хранилище и не удаляются. | plugin storage-retention (text) | `src/bb-0.51.json` |
-| Pinned threads, custom sections, projects, machines, and nested threads. | Закреплённые треды, свои разделы, проекты, машины и вложенные треды. | plugin thread-list (description) | `src/bb-0.50-plugins.json` |
-| Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `core.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Планирует и отслеживает работу в BB, раздаёт задачи агентам и держит контекст задачи связанным с рабочими тредами. | marketplace, plugin tasks (description, manifest.description) | `core.json` |
-| Plan Mode | Режим плана | thread-and-compose (label) | `src/bb-0.50.json` |
-| Plan mode active | Режим плана включён | plugin-frontend (plan-mode) | `src/bb-0.50.json` |
-| Plan mode controls | Управление режимом плана |  | `src/batch2.json` |
-| Plan ready for review | План готов к проверке | thread-detail (text) | `src/wave2-10.json` |
-| Plan review | Ревью плана | thread-detail (label) | `src/bb-0.50.json` |
-| Plan usage | Расход по тарифу | plugin provider-acp (label) | `src/bb-0.50-plugins.json` |
-| Plan, track, route, schedule, or automate work. | Планируй, отслеживай, распределяй, расписывай или автоматизируй работу. | index, marketplace (description) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

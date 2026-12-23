@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex upstream base URL | Codex 上游基础 URL |  | `src/bb-0.51-01.json` |
+| Codex user code | Codex 用户代码 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
+| Codex, Claude Code and Pi updates available | Codex、Claude Code 和 Pi 有可用更新 |  | `src/bb-0.51-01.json` |
+| Codex: Loading models... | Codex：正在加载模型… |  | `src/bb-0.51-01.json` |
 | Cold storage | 冷存储 | plugin storage-retention (text, title) | `src/bb-0.51-10.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | 冷存储会将已归档的对话从 bb 的数据库移到压缩文件中。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 与智能体协作内联编辑 Markdown 文档。直接在对话中编辑，批准或拒绝智能体的提议，并撤销或重做更改。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-07.json` |
@@ -90,6 +94,7 @@
 | Complete the Configuration section; bb reloads the plugin after you save. | 请填写“配置”部分；保存后 bb 会重新加载插件。 |  | `src/bb-0.51-01.json` |
 | Complete the required settings. | 请完成必填设置。 | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.51-06.json` |
 | Completed | 已完成 | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Completed automation | 自动化已完成 |  | `src/bb-0.52-templates.json` |
 | Composer | 输入框 | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-11.json` |
 | Composer and models | 输入框与模型 | app-command-metadata (label) | `src/bb-0.51-06.json` |
 | Composer controls — experimental. | 输入框控件 — 实验性。 |  | `src/bb-0.51-01.json` |
@@ -187,8 +192,10 @@
 | Copy address | 复制地址 | plugin tailscale (label) | `src/bb-0.51-11.json` |
 | Copy branch name | 复制分支名 | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-09.json` |
 | Copy checkout value | 复制工作副本值 | plugin git (label) | `src/bb-0.51-09.json` |
+| Copy Claude authorization URL | 复制 Claude 授权 URL |  | `src/bb-0.52-templates.json` |
 | Copy code | 复制代码 | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-05.json` |
 | Copy code login (headless) | 复制代码登录（无界面） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | 复制 Codex 授权 URL |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | 复制 Codex 登录代码 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
 | Copy command | 复制命令 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-05.json` |
 | Copy commit SHA | 复制提交 SHA | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-09.json` |
@@ -462,6 +469,7 @@
 | Default apps | 默认应用 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | 默认 BB 项目 | plugin github (label) | `src/bb-0.51-09.json` |
 | Default branch | 默认分支 | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Default Dockerfile | 默认镜像的 Dockerfile |  | `src/bb-0.52-templates.json` |
 | Default is bundled and always first; several add a picker to the composer. | 默认预设为内置且始终排在第一位；有多个预设时会在输入框中添加选择器。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | 默认机器 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Default mode | 默认模式 |  | `src/bb-0.52-templates.json` |
@@ -914,6 +922,7 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 工作流总时长超过此毫秒数即判为失败（60000–604800000）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | 失败 | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.51-12.json` |
 | failed | 失败 |  | `core.json` |
+| Failed automation | 自动化失败 |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | 子智能体失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed to add folder. | 无法添加文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to add local source. | 无法添加本地源。 | index (errorMessage) | `src/bb-0.51-06.json` |
@@ -1002,14 +1011,5 @@
 | Failed to load turn details. | 无法加载轮次详情。 | thread-detail (label) | `src/bb-0.51-13.json` |
 | Failed to load turn summary details. | 无法加载轮次摘要详情。 | thread-detail (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to load your bb account: | 无法加载你的 bb 账号： | plugin bb-account (text) | `src/bb-0.51-08.json` |
-| Failed to mark thread read | 无法将对话标记为已读 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to mark thread read. | 无法将对话标记为已读。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to mark thread unread | 无法将对话标记为未读 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to mark thread unread. | 无法将对话标记为未读。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to mark threads read | 无法将对话标记为已读 | index (text) | `src/bb-0.51-06.json` |
-| Failed to mark threads unread | 无法将对话标记为未读 | index (text) | `src/bb-0.51-06.json` |
-| Failed to merge pull request | 无法合并 Pull Request | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
-| Failed to move thread. | 移动对话失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Failed to move threads. | 移动对话失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

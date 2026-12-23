@@ -207,7 +207,9 @@
 | Agents \& Providers | 代理程式與提供者 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Agents can expose their dev servers too — same owner sign-in required to view. | 代理程式也可以公開其開發伺服器 — 檢視時需要同一擁有者登入。 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | 來自官方 ACP 登錄庫的代理程式。新增後，它會成為對話輸入框中的一個提供者；它在承載對話的機器上透過 npx 或 uvx 執行。 | plugin provider-acp (description) | `src/bb-0.51-08.json` |
+| Agents in its project, and nowhere else. | 僅限其所屬專案中的代理程式。 |  | `src/bb-0.52-templates.json` |
 | Agents in these projects: | 這些專案中的代理程式： | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Agents in this project, and nowhere else. | 僅限此專案中的代理程式。 |  | `src/bb-0.52-templates.json` |
 | Agents lose its tools at once. Its stored headers are deleted. | 代理程式會立即失去它的工具。已儲存的標頭會被刪除。 | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Agents run on your machine. bb needs one installed and signed in. | 代理程式在你的機器上執行。bb 需要至少安裝並登入一個代理程式。 | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Ahead | 領先 | plugin git (text) | `src/bb-0.52-04.json` |
@@ -704,6 +706,7 @@
 | Claude Artifacts | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Artifacts setting changed | Claude Artifacts 設定已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude authorization code | Claude 授權碼 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
+| Claude authorization URL | Claude 授權 URL |  | `src/bb-0.52-templates.json` |
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-11.json` |
 | Claude Code 1M context setting changed | Claude Code 1M 上下文設定已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code 無法讀取此帳號的方案用量。 | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
@@ -807,6 +810,7 @@
 | Codex account | Codex 帳號 | plugin account-pool (label) | `src/bb-0.51-11.json` |
 | Codex account could not be saved. Start again. | 無法儲存 Codex 帳號，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization returned an invalid response. Start again. | Codex 授權傳回了無效回應，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex authorization URL | Codex 授權 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex 授權被拒絕，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額。 | plugin provider-codex (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額，顯示上次更新的資料。 |  | `core.json` |
@@ -892,6 +896,7 @@
 | Complete sign-in in your browser, or paste the authorization code / redirect URL here: | 請在瀏覽器中完成登入，或在此貼上授權碼 / 重新導向 URL： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Complete the required settings. | 請完成必填設定。 | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.51-02.json` |
 | Completed | 已完成 | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| Completed automation | 自動化已完成 |  | `src/bb-0.52-templates.json` |
 | Composer | 輸入框 | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | 輸入框與模型 | app-command-metadata (label) | `src/bb-0.51-02.json` |
 | Composer crashed | 輸入框當掉 |  | `src/bb-0.52-templates.json` |
@@ -963,8 +968,10 @@
 | Copy address | 複製位址 | plugin tailscale (label) | `src/bb-0.51-08.json` |
 | Copy branch name | 複製分支名稱 | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
 | Copy checkout value | 複製工作副本值 | plugin git (label) | `src/bb-0.51-08.json` |
+| Copy Claude authorization URL | 複製 Claude 授權 URL |  | `src/bb-0.52-templates.json` |
 | Copy code | 複製 | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy code login (headless) | 複製代碼登入（無介面） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | 複製 Codex 授權 URL |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | 複製 Codex 登入代碼 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Copy command | 複製命令 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | 複製提交 SHA | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
@@ -1006,12 +1013,5 @@
 | Could not copy dev data path | 無法複製開發資料路徑 |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | 無法複製來源工作副本路徑 |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | 無法複製文件 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not copy the link | 無法複製連結 | plugin github (text) | `src/bb-0.51-08.json` |
-| Could not derive a project name from that path. | 無法從該路徑推導出專案名稱。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | 無法列出檔案 | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
-| Could not list the machines. | 無法列出機器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not load machine variables. Try refreshing this page. | 無法載入機器變數。請嘗試重新整理此頁面。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Could not load models. | 無法載入模型。 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
-| Could not load phone pairing: | 無法載入手機配對： | plugin connect (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

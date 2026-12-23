@@ -206,7 +206,9 @@
 | Agents \& Providers | Agentes y proveedores | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Agents can expose their dev servers too — same owner sign-in required to view. | Los agentes también pueden exponer sus servidores de desarrollo; para verlos hace falta el mismo inicio de sesión del propietario. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | Agentes del registro oficial de ACP. Al añadir uno pasa a ser un proveedor en el cuadro de mensaje del hilo; se ejecuta con npx o uvx en la máquina que aloja el hilo. | plugin provider-acp (description) | `src/bb-0.51-08.json` |
+| Agents in its project, and nowhere else. | Agentes en su proyecto y en ningún otro sitio. |  | `src/bb-0.52-templates.json` |
 | Agents in these projects: | Agentes en estos proyectos: | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Agents in this project, and nowhere else. | Agentes en este proyecto y en ningún otro sitio. |  | `src/bb-0.52-templates.json` |
 | Agents lose its tools at once. Its stored headers are deleted. | Los agentes pierden sus herramientas de inmediato. Sus encabezados guardados se eliminan. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Agents run on your machine. bb needs one installed and signed in. | Los agentes se ejecutan en tu máquina. bb necesita uno instalado y con sesión iniciada. | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Ahead | Por delante | plugin git (text) | `src/bb-0.52-04.json` |
@@ -706,6 +708,7 @@
 | Claude Artifacts | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Artifacts setting changed | Cambió el ajuste de Claude Artifacts | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude authorization code | Código de autorización de Claude | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
+| Claude authorization URL | URL de autorización de Claude |  | `src/bb-0.52-templates.json` |
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-11.json` |
 | Claude Code 1M context setting changed | Cambió el ajuste de contexto de 1M de Claude Code | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code no pudo leer el uso del plan de esta cuenta. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
@@ -809,6 +812,7 @@
 | Codex account | Cuenta de Codex | plugin account-pool (label) | `src/bb-0.51-11.json` |
 | Codex account could not be saved. Start again. | No se pudo guardar la cuenta de Codex. Empieza de nuevo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization returned an invalid response. Start again. | La autorización de Codex devolvió una respuesta no válida. Empieza de nuevo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex authorization URL | URL de autorización de Codex |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Se rechazó la autorización de Codex. Empieza de nuevo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex está autenticado con una clave de API, que no tiene límites de uso de suscripción. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex está autenticado con una clave de API, que no tiene límites de uso de suscripción. Se muestra la última actualización. |  | `core.json` |
@@ -894,6 +898,7 @@
 | Complete sign-in in your browser, or paste the authorization code / redirect URL here: | Completa el inicio de sesión en el navegador o pega aquí el código de autorización / la URL de redirección: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Complete the required settings. | Completa los ajustes obligatorios. | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.51-02.json` |
 | Completed | Completado | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| Completed automation | Automatización completada |  | `src/bb-0.52-templates.json` |
 | Composer | Cuadro de mensaje | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | Cuadro de mensaje y modelos | app-command-metadata (label) | `src/bb-0.51-02.json` |
 | Composer crashed | Falló el cuadro de mensaje |  | `src/bb-0.52-templates.json` |
@@ -965,8 +970,10 @@
 | Copy address | Copiar dirección | plugin tailscale (label) | `src/bb-0.51-08.json` |
 | Copy branch name | Copiar nombre de rama | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
 | Copy checkout value | Copiar valor de la copia de trabajo | plugin git (label) | `src/bb-0.51-08.json` |
+| Copy Claude authorization URL | Copiar la URL de autorización de Claude |  | `src/bb-0.52-templates.json` |
 | Copy code | Copiar código | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy code login (headless) | Inicio de sesión copiando el código (sin interfaz) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | Copiar la URL de autorización de Codex |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Copiar el código de inicio de sesión de Codex | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Copy command | Copiar comando | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | Copiar SHA del commit | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
@@ -1010,12 +1017,5 @@
 | Could not copy the document | No se pudo copiar el documento | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | No se pudo copiar el enlace | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | No se pudo deducir un nombre de proyecto de esa ruta. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | No se pudieron listar los archivos | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
-| Could not list the machines. | No se pudieron listar las máquinas. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not load machine variables. Try refreshing this page. | No se pudieron cargar las variables de la máquina. Prueba a recargar esta página. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Could not load models. | No se pudieron cargar los modelos. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
-| Could not load phone pairing: | No se pudo cargar la vinculación del teléfono: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Could not load plugin settings. | No se pudieron cargar los ajustes del plugin. | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not load the project's execution defaults. | No se pudieron cargar los valores de ejecución por defecto del proyecto. | root-compose (message) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

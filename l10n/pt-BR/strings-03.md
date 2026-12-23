@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import | Importar | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
+| Import failed. | Falha na importação. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import from .env | Importar de .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Import up to 50 at a time. | Importe até 50 de cada vez. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | Importância | plugin memory (text) | `src/bb-0.51-09.json` |
+| Imported | Importado | plugin skills (label) | `src/bb-0.51-03.json` |
+| Importing from this browser isn't possible on this platform. | Não é possível importar deste navegador nesta plataforma. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
+| Importing… | Importando… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import… | Importar… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| In 1 hour | Em 1 hora | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 10 minutes | Em 10 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 2 hours | Em 2 horas | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 30 minutes | Em 30 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 5 minutes | Em 5 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In another project | Em outro projeto | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | In context | No contexto | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | Em andamento | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | Em andamento | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
@@ -505,13 +520,16 @@
 | More footer actions | Mais ações do rodapé | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | Mais deste autor | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | Mais chaves para copiar com --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines | Mais máquinas |  | `src/bb-0.52-templates.json` |
 | More machines options | Opções de mais máquinas |  | `src/bb-0.52-templates.json` |
 | More menu | Menu Mais | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | Itens do menu Mais | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | Mais modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | Mais ações do plugin | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | Mais plugins | index (label) | `src/bb-0.51-04.json` |
+| More projects | Mais projetos |  | `src/bb-0.52-templates.json` |
 | More projects options | Opções de mais projetos |  | `src/bb-0.52-templates.json` |
+| More sections | Mais seções |  | `src/bb-0.52-templates.json` |
 | More sections options | Opções de mais seções |  | `src/bb-0.52-templates.json` |
 | More terminal keys | Mais teclas do terminal | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | Mais opções de atualização | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
@@ -691,6 +709,7 @@
 | No machine | Sem máquina | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine has a token yet. | Nenhuma máquina tem token ainda. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | Nenhuma máquina está online. Inicie uma para escolher uma pasta de projeto. | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
+| No machine — contains a thread open in split | Sem máquina — contém uma conversa aberta em divisão |  | `src/bb-0.52-templates.json` |
 | No machines | Nenhuma máquina | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
 | No machines are enrolled. | Nenhuma máquina registrada. |  | `core.json` |
 | No machines are paired yet. | Nenhuma máquina pareada ainda. | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
@@ -850,6 +869,7 @@
 | One page | Uma página |  | `src/bb-0.51-12.json` |
 | One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB. | Uma predefinição vira a padrão; várias adicionam um seletor à caixa de mensagem. Sem nenhuma, novos sandboxes reservam 1 CPU e 2 GiB. | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | One project only | Só um projeto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| One project only · off until turned on | Só um projeto · desativado até ser ativado |  | `src/bb-0.52-templates.json` |
 | One time | Uma vez | plugin automations (text) | `src/bb-0.52-04.json` |
 | One value cannot be represented safely in a dotenv assignment. | Um valor não pode ser representado com segurança numa atribuição dotenv. | plugin secrets (text) | `src/bb-0.51-09.json` |
 | Online | *same as English* | plugin-frontend, plugin storage-retention (text) | `src/bb-0.51-04.json` |
@@ -996,25 +1016,5 @@
 | Order of sidebar navigation destinations. | Ordem dos destinos de navegação da barra lateral. | index (text) | `src/bb-0.51-04.json` |
 | Organize | Organizar | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Orphan cleanup started in the background. | Limpeza de órfãos iniciada em segundo plano. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Orphaned | Órfão | plugin storage-retention (label) | `src/bb-0.51-09.json` |
-| Orphaned files deleted | Arquivos órfãos excluídos | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
-| Orphaned storage | Armazenamento órfão | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | Outro | plugin provider-acp (title) | `src/bb-0.51-11.json` |
-| Other 7 day | Outros 7 dias | plugin account-pool (other) | `src/bb-0.52-04.json` |
-| Other devices sign in once with a pairing code. | Outros dispositivos entram uma vez com um código de pareamento. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Other instances | Outras instâncias | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other machines and your phone connect to bb over these routes. | Outras máquinas e seu celular se conectam ao bb por estas rotas. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
-| Other machines cannot reach localhost. Use a domain or shared-network address. | Outras máquinas não alcançam localhost. Use um domínio ou um endereço de rede compartilhada. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Other requirements | Outros requisitos | ToolsView (summary) | `src/bb-0.51-05.json` |
-| Other work | Outro trabalho | plugin workflows (title) | `src/bb-0.51-09.json` |
-| Other worktrees | Outros worktrees | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Other… | Outro… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
-| Out of date | Desatualizado | SettingsView (outdated, text) | `src/bb-0.51-05.json` |
-| Outside of sandbox | Fora do sandbox | plugin provider-claude-code (hint, label) | `src/bb-0.51-11.json` |
-| Overall limit | Limite geral | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Overall thread limit | Limite geral de conversas | plugin concurrency-limit (aria-label) | `src/bb-0.51-09.json` |
-| Override | Substituir | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Override GH\_TOKEN | Substituir GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
-| Overview | Visão geral | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

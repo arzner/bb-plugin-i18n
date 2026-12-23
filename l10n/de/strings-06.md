@@ -6,6 +6,73 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Setting up environment... | Umgebung wird eingerichtet… | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up Tailscale Serve… | Tailscale Serve wird eingerichtet… | plugin tailscale (text) | `src/bb-0.51.json` |
+| Setting up workspace... | Arbeitsbereich wird eingerichtet… |  | `src/bb-0.50-23.json` |
+| Setting up... | Wird eingerichtet… | thread-detail (text) | `src/bb-0.50-23.json` |
+| Settings | Einstellungen | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.50-01.json` |
+| Settings (Ctrl + ,) | Einstellungen (Ctrl + ,) |  | `src/bb-0.50-13.json` |
+| Settings (⌘ ,) | Einstellungen (⌘ ,) |  | `src/bb-0.50-13.json` |
+| Settings are unavailable while the plugin is error. | Einstellungen sind nicht verfügbar, solange das Plugin einen Fehler hat. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Einstellungen sind nicht verfügbar, solange das Plugin inkompatibel ist. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Einstellungen sind nicht verfügbar, solange das Plugin fehlt. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Einstellungen sind nicht verfügbar, solange das Plugin startet. |  | `src/bb-0.52-templates.json` |
+| Settings search results | Suchergebnisse in den Einstellungen | SettingsSidebar (aria-label) | `src/bb-0.50-19.json` |
+| Settings… | Einstellungen… | thread-detail (text) | `src/bb-0.51.json` |
+| Setup guide | Einrichtungsleitfaden | SettingsView, thread-detail (text, label, title) | `src/bb-0.50-21.json` |
+| Setup method | Einrichtungsmethode | root-compose (aria-label) | `src/bb-0.50-19.json` |
+| Setup runs again in the warm worktree after its folders moved | Die Einrichtung läuft im vorbereiteten Worktree erneut, nachdem seine Ordner verschoben wurden | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
+| Setup steps | Einrichtungsschritte | OnboardingFirstRun (aria-label) | `src/bb-0.50-16.json` |
+| Share anonymous usage data | Anonyme Nutzungsdaten teilen | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
+| Shared | Geteilt | plugin skills (label, text) | `src/bb-0.51.json` |
+| Shared diff and syntax-highlighting code loads only for plugins that use it. | Gemeinsamer Code für Diffs und Syntaxhervorhebung wird nur für Plugins geladen, die ihn verwenden. |  | `src/bb-0.50-13.json` |
+| Shared in-flight promise | Gemeinsames laufendes Promise |  | `src/bb-0.50-13.json` |
+| Shared ports | Geteilte Ports | plugin connect (text) | `src/bb-0.50-29.json` |
+| Shared ports on the next address | Geteilte Ports unter der next-Adresse |  | `src/bb-0.50-29.json` |
+| Shared · project | Geteilt · Projekt | plugin skills (shared-project) | `src/bb-0.50-26.json` |
+| Shared · user | Geteilt · Nutzer | plugin skills (shared-user) | `src/bb-0.50-26.json` |
+| Shelf not found. | Regal nicht gefunden. | ToolsView (message) | `src/bb-0.50-26.json` |
+| Ship a board your agents move cards across while they work. | Liefere ein Board aus, auf dem deine Agents Karten verschieben, während sie arbeiten. | thread-detail (hook) | `src/bb-0.50-26.json` |
+| Ship task delegation | Aufgabendelegation ausliefern |  | `src/bb-0.50-13.json` |
+| Ship the release | Das Release ausliefern |  | `src/bb-0.50-13.json` |
+| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Wird nur als herunterladbare Binärdatei ausgeliefert. Installiere sie selbst und füge sie dann unter „Eigene Agents“ mit ihrem Befehl hinzu. | plugin provider-acp (text) | `src/bb-0.50-32.json` |
+| Ships with bb | Wird mit bb ausgeliefert | plugin skills (tooltip) | `src/bb-0.50-26.json` |
+| Short name | Kurzname | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Kurzname, der den Tools des Servers vorangestellt wird, wie in linear\_\_create\_issue: Kleinbuchstaben, Ziffern und einzelne Unterstriche, höchstens 32 Zeichen. Standardmäßig aus dem Namen gebildet | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Short TTL cache | Cache mit kurzer TTL |  | `src/bb-0.50-13.json` |
+| Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | Kurzlebige Kopplungscodes und ein Audit-Protokoll der Kontoaktionen, etwa beim Registrieren oder Widerrufen eines Rechners. |  | `src/bb-0.50-13.json` |
+| Shortcut already used by | Tastenkürzel wird bereits verwendet von | SettingsView (text) | `src/bb-0.50-21.json` |
+| Should fix | Sollte behoben werden |  | `src/bb-0.50-13.json` |
+| Show | Anzeigen | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50-18.json` |
+| Show 1 more line | 1 weitere Zeile anzeigen | thread-detail (text) | `src/bb-0.50-23.json` |
+| Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | Änderungen, Pull Request sowie über- und untergeordnete Threads eines Threads in einer Karte oben rechts in jedem Thread-Bereich statt über dem Eingabefeld anzeigen. Eine Schaltfläche in der Kopfzeile öffnet oder heftet sie an; breite Bereiche zeigen sie neben dem Verlauf. |  | `src/bb-0.50-21.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Cloud-Rechner: an. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Desktops: an. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Laptops: aus. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Rechner unbekannten Typs: an. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Eine Warnung in der Seitenleiste anzeigen, solange dieser Rechner offline ist. Standard für Server: an. |  | `src/bb-0.52-02.json` |
+| Show again | Wieder anzeigen |  | `src/bb-0.50-13.json` |
+| Show all | Alle anzeigen | SettingsView, plugin mcp-gateway (text) | `src/bb-0.50-21.json` |
+| Show all machines | Alle Rechner anzeigen | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50-18.json` |
+| Show all notifications | Alle Benachrichtigungen anzeigen | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show an environment's git status | Git-Status einer Umgebung anzeigen | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | Als Text anzeigen | PluginChoiceSettings (title) | `src/bb-0.51.json` |
+| Show changed files and the merge base above the composer. | Geänderte Dateien und die Merge-Basis über dem Eingabefeld anzeigen. | plugin git (description) | `src/bb-0.50-35.json` |
+| Show changes | Änderungen anzeigen |  | `src/bb-0.50-13.json` |
+| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Die eigenen Freigabeabfragen von Claude Code im Vollzugriff anzeigen: permissions.ask-Regeln, PreToolUse-Hooks, die mit ask antworten, und die integrierten Sicherheitsprüfungen von Claude Code. Aus gibt jede Anfrage frei, sodass unbeaufsichtigte Threads nie warten. Gilt ab der nächsten Runde. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
+| Show Commit button | Commit-Schaltfläche anzeigen | plugin git (label) | `src/bb-0.50-35.json` |
+| Show Commit in the thread header and actions menu. | „Commit“ in der Kopfzeile des Threads und im Aktionsmenü anzeigen. | plugin git (description) | `src/bb-0.50-35.json` |
+| Show current context usage | Aktuelle Kontextnutzung anzeigen |  | `src/bb-0.50-13.json` |
+| Show details | Details anzeigen | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.50-16.json` |
+| Show diagnostic events | Diagnoseereignisse anzeigen | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
+| Show diff | Diff anzeigen | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | Diff-Bereich anzeigen |  | `src/bb-0.50-13.json` |
+| Show diff panel (Ctrl + D) | Diff-Bereich anzeigen (Ctrl + D) |  | `src/bb-0.50-13.json` |
+| Show diff panel (⌘ D) | Diff-Bereich anzeigen (⌘ D) |  | `src/bb-0.50-13.json` |
+| Show each thread's agent provider icon before its title. | Das Anbietersymbol des Agents vor dem Titel jedes Threads anzeigen. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Show fewer | Weniger anzeigen | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Show fewer machines | Weniger Rechner anzeigen | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50-18.json` |
+| Show footer | Fußzeile anzeigen | index (text) | `src/bb-0.50-04.json` |
 | Show full description | Vollständige Beschreibung anzeigen | ToolsView (text) | `src/bb-0.50-26.json` |
 | Show full diff | Vollständigen Diff anzeigen |  | `src/bb-0.50-13.json` |
 | Show full message | Ganze Nachricht anzeigen | plugin side-chat (title) | `src/bb-0.50-32.json` |
@@ -153,6 +220,7 @@
 | Skip notifications for the thread you're viewing | Keine Benachrichtigungen für den Thread, den du gerade ansiehst |  | `src/bb-0.50-21.json` |
 | Skip this version | Diese Version überspringen | SettingsView (label) | `src/bb-0.50-21.json` |
 | Skipped | Übersprungen | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.50-19.json` |
+| Skipped automation | Automatisierung übersprungen |  | `src/bb-0.52-templates.json` |
 | Skipped until a newer version | Übersprungen bis zu einer neueren Version | SettingsView (text) | `src/bb-0.50-21.json` |
 | slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten. |  | `src/bb-0.50-13.json` |
 | Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
@@ -271,6 +339,9 @@
 | state — open, closed, merged | Status – open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | *same as English* | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.50-26.json` |
 | Status unavailable | Status nicht verfügbar | MachineSettingsView (text) | `src/bb-0.50-15.json` |
+| Status: Active | Status: Aktiv |  | `src/bb-0.52-templates.json` |
+| Status: Active, Paused | Status: Aktiv, Pausiert |  | `src/bb-0.52-templates.json` |
+| Status: Paused | Status: Pausiert |  | `src/bb-0.52-templates.json` |
 | Stay in the loop. | Bleib auf dem Laufenden. |  | `src/bb-0.50-13.json` |
 | Stay until limit | Bis zum Limit | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Bleibt an, wenn bb stoppt oder dieses Plugin ausgeschaltet wird. „Entfernen“ schaltet es aus. | plugin tailscale (text) | `src/bb-0.51.json` |
@@ -565,6 +636,8 @@
 | The sign-in did not finish | Die Anmeldung wurde nicht abgeschlossen | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | Die Anmeldung wurde nicht abgeschlossen. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | Die Anmeldung ist abgelaufen. Melde dich erneut an. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The sign-in has run out. Sign in again to use its models. | Die Anmeldung ist abgelaufen. Melde dich erneut an, um seine Modelle zu nutzen. |  | `src/bb-0.52-templates.json` |
+| The sign-in has run out. Sign in again to use this account. | Die Anmeldung ist abgelaufen. Melde dich erneut an, um dieses Konto zu nutzen. |  | `src/bb-0.52-templates.json` |
 | The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | Die Skills kommen auf dem ausgewählten Rechner in \~/.agents/skills und \~/.claude/skills; vorhandene Kopien werden ersetzt. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | Die Skills auf diesem bb-Host – deine, die deiner Anbieter und die in Plugins enthaltenen. Diese funktionieren mit jedem Agent, den du in bb verwendest. | plugin skills (text) | `src/bb-0.50-26.json` |
 | The source does not include SKILL.md content. | Die Quelle enthält keinen Inhalt für SKILL.md. | plugin skills (message) | `src/bb-0.50-26.json` |
@@ -796,6 +869,7 @@
 | Threads unavailable | Threads nicht verfügbar | plugin thread-list (message) | `src/bb-0.50-35.json` |
 | Threads using the most storage | Threads mit dem meisten Speicherverbrauch | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Threads · Archived | Threads · Archiviert | index (text) | `src/bb-0.50-04.json` |
+| Threads — contains a thread open in split | Threads — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
 | Throughput | Durchsatz | ToolsView (text) | `src/bb-0.50-26.json` |
 | throws. Reproduced. | wirft einen Fehler. Reproduziert. |  | `src/bb-0.50-14.json` |
 | Tick at least one model | Hake mindestens ein Modell an |  | `src/bb-0.50-14.json` |
@@ -934,79 +1008,5 @@
 | Unified and split diffs from the bb code theme. | Einheitliche und geteilte Diffs aus dem bb-Code-Theme. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
 | Uninstall | Deinstallieren | ToolsView (text) | `src/bb-0.50-26.json` |
 | Uninstall ACP providers | ACP providers deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Advisor | Advisor deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Agent Proxy | Agent Proxy deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Ask User Question | „Rückfrage an den Nutzer“ deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Automations | Automations deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Claude Code provider | Claude Code provider deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Codex provider | Codex provider deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Custom instructions | Custom instructions deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Dispatch | Dispatch deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Handoff | Handoff deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Headroom | Headroom deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Inline visualizations | Inline visualizations deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Keep Awake | „Wach halten“ deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Lanes | Lanes deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Memory | „Erinnerungen“ deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Pi provider | Pi provider deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall plugin? | Plugin deinstallieren? | ToolsView (title) | `src/bb-0.50-26.json` |
-| Uninstall Provider retry | „Anbieter-Wiederholung“ deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Remote access | Remote access deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Secrets | Secrets deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Side chat | Side chat deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Tasks | Tasks deinstallieren |  | `src/bb-0.50-14.json` |
-| Uninstall Workflows | Workflows deinstallieren |  | `src/bb-0.50-14.json` |
-| Unknown | Unbekannt | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.50-30.json` |
-| Unknown (detected) | Unbekannt (erkannt) |  | `src/bb-0.52-02.json` |
-| Unknown checkout | Unbekannter Checkout | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
-| unknown checkout | unbekannter Checkout | plugin git, thread-detail (label) | `src/bb-0.50-18.json` |
-| Unknown error | Unbekannter Fehler | SettingsView (text) | `src/bb-0.50-21.json` |
-| unknown error | unbekannter Fehler |  | `src/bb-0.52-notices.json` |
-| Unknown folder resolution failure | Unbekannter Fehler beim Auflösen des Ordners | plugin git (message) | `src/bb-0.52-02.json` |
-| Unknown machine | Unbekannter Rechner | plugin thread-list (label) | `src/bb-0.50-35.json` |
-| Unknown project | Unbekanntes Projekt | SettingsView, plugin storage-retention (text) | `src/bb-0.50-21.json` |
-| unknown reason | unbekannter Grund | plugin connect (text) | `src/bb-0.50-29.json` |
-| Unlimited | Unbegrenzt | plugin concurrency-limit (placeholder) | `src/bb-0.50-28.json` |
-| Unlink | Verknüpfung lösen | plugin tasks (text, noneLabel) | `src/bb-0.50-34.json` |
-| Unpaid Services terms | Bedingungen für Unpaid Services | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Unpin | Lösen | index (label) | `src/bb-0.50-04.json` |
-| Unpin thread context | Thread-Kontext lösen | thread-detail (text) | `src/bb-0.50-17.json` |
-| Unread | Ungelesen |  | `src/bb-0.50-14.json` |
-| Unread thread failed | Ungelesener Thread fehlgeschlagen | plugin-frontend (unread-error) | `src/bb-0.50-17.json` |
-| Unread thread succeeded | Ungelesener Thread erfolgreich | plugin-frontend (unread-success) | `src/bb-0.50-17.json` |
-| Unsaved changes | Ungespeicherte Änderungen | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.50-30.json` |
-| Unstar | Stern entfernen | plugin prompt-library (aria-label, title) | `src/bb-0.50-32.json` |
-| Unsupported | Nicht unterstützt | SettingsView (text) | `src/bb-0.50-21.json` |
-| Untitled thread | Unbenannter Thread | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/bb-0.50-28.json` |
-| Untracked | Nicht verfolgt | plugin git (label, text, untracked) | `src/bb-0.50-30.json` |
-| Up to date | Aktuell | MachineSettingsView, plugin git, update-state (label, text) | `src/bb-0.50-15.json` |
-| Update | Aktualisieren | OnboardingFirstRun, SettingsView, ToolsView +7 (buttonLabel, text, label) | `src/bb-0.50-16.json` |
-| Update all | Alle aktualisieren | SettingsView (tooltipLabel, visibleLabel) | `src/bb-0.50-21.json` |
-| Update and restart | Aktualisieren und neu starten | sidebar-update-preferences (confirmLabel) | `src/bb-0.50-04.json` |
-| Update available | Update verfügbar | ToolsView, plugin provider-acp, update-state (label, text, update-available) | `src/bb-0.50-22.json` |
-| Update bb | bb aktualisieren | SettingsView (mobileTitle) | `src/bb-0.50-21.json` |
-| Update bb now? | bb jetzt aktualisieren? | sidebar-update-preferences (title) | `src/bb-0.50-04.json` |
-| Update bb to install this plugin | Aktualisiere bb, um dieses Plugin zu installieren | ToolsView (title) | `src/bb-0.50-26.json` |
-| Update bb to load a compatible bundled plugin. | Aktualisiere bb, um ein kompatibles mitgeliefertes Plugin zu laden. |  | `src/bb-0.50-14.json` |
-| Update bb. | Aktualisiere bb. | ToolsView (text) | `src/bb-0.50-04.json` |
-| Update blocked | Update blockiert | ToolsView (aria-label) | `src/bb-0.50-26.json` |
-| Update check failed | Update-Prüfung fehlgeschlagen | SettingsView (text) | `src/bb-0.50-21.json` |
-| Update check incomplete | Update-Prüfung unvollständig |  | `src/bb-0.50-14.json` |
-| Update completed without a job; this BB server predates background updates | Update ohne Job abgeschlossen; dieser BB-Server ist älter als Hintergrund-Updates | index (text) | `src/bb-0.50-04.json` |
-| Update didn't finish | Update nicht abgeschlossen | SettingsView (text) | `src/bb-0.50-21.json` |
-| Update failed | Update fehlgeschlagen | ToolsView (aria-label, text, label) | `src/bb-0.50-26.json` |
-| Update in terminal | Im Terminal aktualisieren | update-state (label) | `src/bb-0.50-26.json` |
-| Update it to keep using bb when sign-in is required. | Aktualisiere sie, um bb weiter zu nutzen, wenn eine Anmeldung verlangt wird. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
-| Update log copied | Update-Protokoll kopiert | AppUpdateHostViews (successMessage) | `src/bb-0.50-04.json` |
-| Update needed | Update erforderlich | OnboardingFirstRun (updateNeeded) | `src/bb-0.50-16.json` |
-| Update needs attention | Update braucht Aufmerksamkeit | ToolsView (aria-label) | `src/bb-0.50-26.json` |
-| Update now | Jetzt aktualisieren | SettingsView (label) | `src/bb-0.50-21.json` |
-| Update or reinstall bb. | Aktualisiere oder installiere bb neu. | ToolsView (text) | `src/bb-0.50-04.json` |
-| Update outside the version range | Update außerhalb des Versionsbereichs | ToolsView (aria-label) | `src/bb-0.50-26.json` |
-| Update preferences | Update-Einstellungen | SettingsView (title) | `src/bb-0.51.json` |
-| Update project path | Projektpfad aktualisieren | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
-| Update retry failed | Wiederholung des Updates fehlgeschlagen | SettingsView (text) | `src/bb-0.50-21.json` |
-| Update the bb app | bb-App aktualisieren | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
-| Update the BB desktop app to open application links. | Aktualisiere die BB-Desktop-App, um App-Links zu öffnen. | index (text) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

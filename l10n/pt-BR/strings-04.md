@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Orphaned | Órfão | plugin storage-retention (label) | `src/bb-0.51-09.json` |
+| Orphaned files deleted | Arquivos órfãos excluídos | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
+| Orphaned storage | Armazenamento órfão | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other | Outro | plugin provider-acp (title) | `src/bb-0.51-11.json` |
+| Other 7 day | Outros 7 dias | plugin account-pool (other) | `src/bb-0.52-04.json` |
+| Other devices sign in once with a pairing code. | Outros dispositivos entram uma vez com um código de pareamento. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Other instances | Outras instâncias | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other machines and your phone connect to bb over these routes. | Outras máquinas e seu celular se conectam ao bb por estas rotas. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
+| Other machines cannot reach localhost. Use a domain or shared-network address. | Outras máquinas não alcançam localhost. Use um domínio ou um endereço de rede compartilhada. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Other requirements | Outros requisitos | ToolsView (summary) | `src/bb-0.51-05.json` |
+| Other work | Outro trabalho | plugin workflows (title) | `src/bb-0.51-09.json` |
+| Other worktrees | Outros worktrees | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Other… | Outro… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
+| Out of date | Desatualizado | SettingsView (outdated, text) | `src/bb-0.51-05.json` |
+| Outside of sandbox | Fora do sandbox | plugin provider-claude-code (hint, label) | `src/bb-0.51-11.json` |
+| Overall limit | Limite geral | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
+| Overall thread limit | Limite geral de conversas | plugin concurrency-limit (aria-label) | `src/bb-0.51-09.json` |
+| Override | Substituir | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Override GH\_TOKEN | Substituir GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
+| Overview | Visão geral | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
 | Ownership change completed | Troca de proprietário concluída |  | `src/bb-0.52-04.json` |
 | Ownership change failed | Falha na troca de proprietário |  | `src/bb-0.52-04.json` |
 | Page | Página | plugin automations (text) | `src/bb-0.52-04.json` |
@@ -63,6 +83,7 @@
 | Personal actions | Ações da seção “Pessoal” |  | `core.json` |
 | Personal folder | Pasta pessoal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | Espaço pessoal |  | `src/bb-0.51-09.json` |
+| Personal — contains a thread open in split | Pessoal — contém uma conversa aberta em divisão |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | Personalize a aparência e o jeito do bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Celular pareado | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -87,6 +108,7 @@
 | Pinned memory | Memória fixada | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Conversas fixadas nunca são arquivadas, movidas para o armazenamento frio nem excluídas. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Conversas fixadas, seções personalizadas, projetos, máquinas e conversas aninhadas. | plugin thread-list (description) | `src/bb-0.51-09.json` |
+| Pinned — contains a thread open in split | Fixada — contém uma conversa aberta em divisão |  | `src/bb-0.52-templates.json` |
 | Plan | Plano | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planeje e acompanhe trabalho no BB, delegue tarefas a agentes e mantenha o contexto das tarefas ligado às conversas que as executam. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
 | Plan Mode | Modo plano | thread-and-compose (label) | `src/bb-0.51-05.json` |
@@ -608,10 +630,54 @@
 | Right panel views | Visualizações do painel direito | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
 | Right-click or press Shift+F10 for voice preferences | Clique com o botão direito ou pressione Shift+F10 para as preferências de voz | plugin-frontend (aria-description) | `src/bb-0.51-05.json` |
 | Rotate | Renovar | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Route Claude threads | Rotear as conversas do Claude pelo pool |  | `src/bb-0.52-templates.json` |
+| Route Codex threads | Rotear as conversas do Codex pelo pool |  | `src/bb-0.52-templates.json` |
 | Routed through the Account Pooler hub | Roteado pelo hub do Account Pooler | plugin account-pool (reason) | `src/bb-0.51-11.json` |
 | Routes | Rotas | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Routes Claude and Codex API traffic across provider account pools. | Roteia o tráfego da API do Claude e do Codex entre pools de contas. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
 | Routes to add | Rotas a adicionar | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Row action 1: Archive | Ação da linha 1: Arquivar |  | `src/bb-0.52-templates.json` |
+| Row action 1: Copy link | Ação da linha 1: Copiar link |  | `src/bb-0.52-templates.json` |
+| Row action 1: Delete | Ação da linha 1: Excluir |  | `src/bb-0.52-templates.json` |
+| Row action 1: Empty | Ação da linha 1: Vazio |  | `src/bb-0.52-templates.json` |
+| Row action 1: Mark read / unread | Ação da linha 1: Marcar como lida / não lida |  | `src/bb-0.52-templates.json` |
+| Row action 1: Move to section | Ação da linha 1: Mover para seção |  | `src/bb-0.52-templates.json` |
+| Row action 1: New thread in environment | Ação da linha 1: Nova conversa no ambiente |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notifications | Ação da linha 1: Notificações |  | `src/bb-0.52-templates.json` |
+| Row action 1: Notify parent | Ação da linha 1: Notificar a mãe |  | `src/bb-0.52-templates.json` |
+| Row action 1: Open in split | Ação da linha 1: Abrir em divisão |  | `src/bb-0.52-templates.json` |
+| Row action 1: Pin | Ação da linha 1: Fixar |  | `src/bb-0.52-templates.json` |
+| Row action 1: Regenerate title | Ação da linha 1: Gerar título de novo |  | `src/bb-0.52-templates.json` |
+| Row action 1: Rename | Ação da linha 1: Renomear |  | `src/bb-0.52-templates.json` |
+| Row action 1: Reply to threads | Ação da linha 1: Responder a conversas |  | `src/bb-0.52-templates.json` |
+| Row action 2: Archive | Ação da linha 2: Arquivar |  | `src/bb-0.52-templates.json` |
+| Row action 2: Copy link | Ação da linha 2: Copiar link |  | `src/bb-0.52-templates.json` |
+| Row action 2: Delete | Ação da linha 2: Excluir |  | `src/bb-0.52-templates.json` |
+| Row action 2: Empty | Ação da linha 2: Vazio |  | `src/bb-0.52-templates.json` |
+| Row action 2: Mark read / unread | Ação da linha 2: Marcar como lida / não lida |  | `src/bb-0.52-templates.json` |
+| Row action 2: Move to section | Ação da linha 2: Mover para seção |  | `src/bb-0.52-templates.json` |
+| Row action 2: New thread in environment | Ação da linha 2: Nova conversa no ambiente |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notifications | Ação da linha 2: Notificações |  | `src/bb-0.52-templates.json` |
+| Row action 2: Notify parent | Ação da linha 2: Notificar a mãe |  | `src/bb-0.52-templates.json` |
+| Row action 2: Open in split | Ação da linha 2: Abrir em divisão |  | `src/bb-0.52-templates.json` |
+| Row action 2: Pin | Ação da linha 2: Fixar |  | `src/bb-0.52-templates.json` |
+| Row action 2: Regenerate title | Ação da linha 2: Gerar título de novo |  | `src/bb-0.52-templates.json` |
+| Row action 2: Rename | Ação da linha 2: Renomear |  | `src/bb-0.52-templates.json` |
+| Row action 2: Reply to threads | Ação da linha 2: Responder a conversas |  | `src/bb-0.52-templates.json` |
+| Row action 3: Archive | Ação da linha 3: Arquivar |  | `src/bb-0.52-templates.json` |
+| Row action 3: Copy link | Ação da linha 3: Copiar link |  | `src/bb-0.52-templates.json` |
+| Row action 3: Delete | Ação da linha 3: Excluir |  | `src/bb-0.52-templates.json` |
+| Row action 3: Empty | Ação da linha 3: Vazio |  | `src/bb-0.52-templates.json` |
+| Row action 3: Mark read / unread | Ação da linha 3: Marcar como lida / não lida |  | `src/bb-0.52-templates.json` |
+| Row action 3: Move to section | Ação da linha 3: Mover para seção |  | `src/bb-0.52-templates.json` |
+| Row action 3: New thread in environment | Ação da linha 3: Nova conversa no ambiente |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notifications | Ação da linha 3: Notificações |  | `src/bb-0.52-templates.json` |
+| Row action 3: Notify parent | Ação da linha 3: Notificar a mãe |  | `src/bb-0.52-templates.json` |
+| Row action 3: Open in split | Ação da linha 3: Abrir em divisão |  | `src/bb-0.52-templates.json` |
+| Row action 3: Pin | Ação da linha 3: Fixar |  | `src/bb-0.52-templates.json` |
+| Row action 3: Regenerate title | Ação da linha 3: Gerar título de novo |  | `src/bb-0.52-templates.json` |
+| Row action 3: Rename | Ação da linha 3: Renomear |  | `src/bb-0.52-templates.json` |
+| Row action 3: Reply to threads | Ação da linha 3: Responder a conversas |  | `src/bb-0.52-templates.json` |
 | Row actions | Ações da linha | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Linhas | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
 | Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Execute /mcp no Claude Code na máquina em que esta conversa roda, entre e depois envie uma mensagem. |  | `src/bb-0.52-notices.json` |
@@ -642,6 +708,7 @@
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Execute este comando na máquina que você quer adicionar. Ele instala o bb e mantém a máquina conectada a este servidor. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | Em execução | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | Executando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Running automation | Automação em execução |  | `src/bb-0.52-templates.json` |
 | Running background agent | Executando agente em segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Running background agent: | Executando agente em segundo plano: | thread-detail (runningPrefix, text) | `src/bb-0.51-05.json` |
 | Running background command | Executando comando em segundo plano | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -940,72 +1007,5 @@
 | Show | Mostrar | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | Mostrar mais 1 linha | thread-detail (text) | `src/bb-0.51-06.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para máquinas na nuvem: ativado. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para desktops: ativado. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para notebooks: desativado. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para máquinas de tipo desconhecido: ativado. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para servidores: ativado. |  | `src/bb-0.52-02.json` |
-| Show all | Mostrar tudo | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
-| Show all machines | Mostrar todas as máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show all notifications | Mostrar todas as notificações | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show an environment's git status | Mostrar o status do Git de um ambiente | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | Mostrar como texto | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
-| Show changed files and the merge base above the composer. | Mostrar os arquivos alterados e a base de mesclagem acima da caixa de mensagem. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Mostrar os pedidos de aprovação do próprio Claude Code no Acesso total: regras permissions.ask, hooks PreToolUse que respondem ask e as checagens de segurança integradas do Claude Code. Desativado aprova todos os pedidos, então conversas sem supervisão nunca esperam. Vale no próximo turno. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Show Commit button | Mostrar o botão Commit | plugin git (label) | `src/bb-0.51-11.json` |
-| Show Commit in the thread header and actions menu. | Mostrar Commit no cabeçalho da conversa e no menu de ações. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show details | Mostrar detalhes | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
-| Show diagnostic events | Mostrar eventos de diagnóstico | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
-| Show diff | Mostrar diff | plugin git (text) | `src/bb-0.52-02.json` |
-| Show diff panel | Mostrar painel de diff |  | `core.json` |
-| Show each thread's agent provider icon before its title. | Mostrar o ícone do provedor do agente de cada conversa antes do título. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show fewer | Mostrar menos | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Show fewer machines | Mostrar menos máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show footer | Mostrar rodapé | index (text) | `src/bb-0.51-06.json` |
-| Show full description | Mostrar descrição completa | ToolsView (text) | `src/bb-0.51-06.json` |
-| Show full diff | Mostrar diff completo |  | `core.json` |
-| Show full message | Mostrar mensagem completa | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Show Git changes above the composer | Mostrar as alterações do Git acima da caixa de mensagem | plugin git (label) | `src/bb-0.51-11.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Mostre visualizações HTML embutidas nas mensagens do assistente, escritas na resposta como bloco cercado ou lidas de um arquivo do espaço de trabalho ou do armazenamento da conversa, e documentos Markdown de um arquivo. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-10.json` |
-| Show images in remote inline visualizations | Mostrar imagens em visualizações embutidas remotas | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | Mostrar nos arquivos | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Show keyboard hints when holding CMD / Control | Mostrar dicas de teclado ao segurar CMD / Control | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Show less | Mostrar menos | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-06.json` |
-| Show machines | Mostrar máquinas | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show Mermaid source | Mostrar código Mermaid | thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Show messages from before a context clear | Mostrar mensagens de antes de uma limpeza de contexto | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Show more | Mostrar mais | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `src/bb-0.51-06.json` |
-| Show more archived threads | Mostrar mais conversas arquivadas | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-06.json` |
-| Show more threads | Mostrar mais conversas | ThreadSearchPaletteMode (aria-label) | `src/bb-0.51-06.json` |
-| Show or hide keyboard | Mostrar ou ocultar teclado | ThreadTerminalView (label) | `src/bb-0.51-06.json` |
-| Show or hide the app sidebar. | Mostrar ou ocultar a barra lateral do app. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show or hide the secondary panel. | Mostrar ou ocultar o painel secundário. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show or replace the Keep Awake host selection | Mostrar ou substituir a seleção de hosts do Manter acordado | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show pairing code | Mostrar código de pareamento | plugin connect (text) | `src/bb-0.52-04.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | Mostrar metadados de plugins, como o status do pull request, em cada linha de conversa. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show project groups that have no visible threads when organized by project. | Mostrar grupos de projetos sem conversas visíveis quando organizado por projeto. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Show projects that keep warm worktrees | Mostrar projetos que mantêm worktrees prontos | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Show provider CLI updates in the sidebar | Mostrar atualizações das CLIs dos provedores na barra lateral | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show provider environment resolution and unhandled provider events for troubleshooting. | Mostrar a resolução do ambiente do provedor e eventos do provedor não tratados, para diagnóstico. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show pull request above the composer | Mostrar o pull request acima da caixa de mensagem | plugin github-pr-status (label) | `src/bb-0.51-11.json` |
-| Show right panel | Mostrar painel direito | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.51-06.json` |
-| Show setup guide | Mostrar guia de configuração | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Mostrar resumos curtos para comandos que leem, listam ou buscam arquivos. Desative para mostrar o texto do comando e poder expandir cada um para ver a saída. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show shortcut badges after holding Command or Control. | Mostrar selos de atalho ao segurar Command ou Control. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Show source | Mostrar código | plugin inline-vis (text) | `src/bb-0.51-10.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Mostrar notificações do sistema enquanto o bb está aberto num navegador. Cada navegador precisa de permissão de notificação. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Show system notifications while the bb desktop app is running. | Mostrar notificações do sistema enquanto o app para desktop do bb está rodando. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Show terminal | Mostrar terminal | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
-| Show the next question without submitting. | Mostrar a próxima pergunta sem enviar. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show the previous question on a card with several questions. | Mostrar a pergunta anterior num cartão com várias perguntas. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | Mostrar o status do pull request, Marcar como pronto e mesclar acima da caixa de mensagem. | plugin github-pr-status (description) | `src/bb-0.51-11.json` |
-| Show thread info panel | Mostrar painel de info da conversa |  | `core.json` |
-| Show value | Mostrar valor | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| Show whether Keep Awake is enabled and which hosts it uses | Mostrar se o Manter acordado está ativado e quais hosts ele usa | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show whether Tailscale Serve reaches this bb, and its address | Mostrar se o Tailscale Serve alcança este bb, e o endereço dele | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Show who can use a connection, or switch it on or off for one project or thread | Mostrar quem pode usar uma conexão, ou ativá-la ou desativá-la para um projeto ou conversa | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Showing variables for | Mostrando variáveis de | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Mostra um seletor de plugin na mensagem, com o texto da diretiva, até você escolher um plugin. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Shows information above the thread composer. | Mostra informações acima da caixa de mensagem. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Shows the directive's source text. | Mostra o texto-fonte da diretiva. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

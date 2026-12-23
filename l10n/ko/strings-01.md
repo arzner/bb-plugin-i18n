@@ -207,7 +207,9 @@
 | Agents \& Providers | 에이전트 및 공급자 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Agents can expose their dev servers too — same owner sign-in required to view. | 에이전트도 개발 서버를 공개할 수 있습니다. 보려면 같은 소유자의 로그인이 필요합니다. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | 공식 ACP 레지스트리의 에이전트입니다. 추가하면 스레드 입력창에서 공급자가 되며, 스레드를 호스팅하는 머신에서 npx 또는 uvx로 실행됩니다. | plugin provider-acp (description) | `src/bb-0.51-08.json` |
+| Agents in its project, and nowhere else. | 해당 프로젝트의 에이전트만 사용할 수 있습니다. |  | `src/bb-0.52-templates.json` |
 | Agents in these projects: | 다음 프로젝트의 에이전트: | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Agents in this project, and nowhere else. | 이 프로젝트의 에이전트만 사용할 수 있습니다. |  | `src/bb-0.52-templates.json` |
 | Agents lose its tools at once. Its stored headers are deleted. | 에이전트가 즉시 이 연결의 도구를 잃습니다. 저장된 헤더는 삭제됩니다. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Agents run on your machine. bb needs one installed and signed in. | 에이전트는 내 머신에서 실행됩니다. bb에는 설치되어 로그인된 에이전트가 하나 필요합니다. | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Ahead | 앞섬 | plugin git (text) | `src/bb-0.52-04.json` |
@@ -704,6 +706,7 @@
 | Claude Artifacts | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Artifacts setting changed | Claude Artifacts 설정 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude authorization code | Claude 인증 코드 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
+| Claude authorization URL | Claude 인증 URL |  | `src/bb-0.52-templates.json` |
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-11.json` |
 | Claude Code 1M context setting changed | Claude Code 1M 컨텍스트 설정 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code가 이 계정의 요금제 사용량을 읽을 수 없습니다. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
@@ -807,6 +810,7 @@
 | Codex account | Codex 계정 | plugin account-pool (label) | `src/bb-0.51-11.json` |
 | Codex account could not be saved. Start again. | Codex 계정을 저장할 수 없습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization returned an invalid response. Start again. | Codex 인증에서 잘못된 응답이 반환되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex authorization URL | Codex 인증 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex 인증이 거부되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex가 API 키로 인증되어 있어 구독 사용 한도가 없습니다. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex가 API 키로 인증되어 있어 구독 사용 한도가 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
@@ -892,6 +896,7 @@
 | Complete sign-in in your browser, or paste the authorization code / redirect URL here: | 브라우저에서 로그인을 완료하거나, 인증 코드 / 리디렉션 URL을 여기에 붙여넣으세요: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Complete the required settings. | 필수 설정을 완료하세요. | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.51-02.json` |
 | Completed | 완료됨 | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| Completed automation | 완료된 자동화 |  | `src/bb-0.52-templates.json` |
 | Composer | 입력창 | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | 입력창 및 모델 | app-command-metadata (label) | `src/bb-0.51-02.json` |
 | Composer crashed | 입력창이 충돌했습니다 |  | `src/bb-0.52-templates.json` |
@@ -963,8 +968,10 @@
 | Copy address | 주소 복사 | plugin tailscale (label) | `src/bb-0.51-08.json` |
 | Copy branch name | 브랜치 이름 복사 | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
 | Copy checkout value | 작업 사본 값 복사 | plugin git (label) | `src/bb-0.51-08.json` |
+| Copy Claude authorization URL | Claude 인증 URL 복사 |  | `src/bb-0.52-templates.json` |
 | Copy code | 코드 복사 | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy code login (headless) | 코드 복사 로그인(헤드리스) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | Codex 인증 URL 복사 |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Codex 로그인 코드 복사 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Copy command | 명령 복사 | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | 커밋 SHA 복사 | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
@@ -1006,12 +1013,5 @@
 | Could not copy dev data path | 개발 데이터 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | 소스 작업 사본 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | 문서를 복사할 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not copy the link | 링크를 복사할 수 없습니다 | plugin github (text) | `src/bb-0.51-08.json` |
-| Could not derive a project name from that path. | 해당 경로에서 프로젝트 이름을 알아낼 수 없습니다. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | 파일을 나열할 수 없습니다 | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
-| Could not list the machines. | 머신 목록을 가져올 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not load machine variables. Try refreshing this page. | 머신 변수를 불러올 수 없습니다. 이 페이지를 새로 고쳐 보세요. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Could not load models. | 모델을 불러올 수 없습니다. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
-| Could not load phone pairing: | 휴대폰 페어링을 불러오지 못함: | plugin connect (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

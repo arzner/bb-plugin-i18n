@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not list files | Не вдалося отримати список файлів | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
+| Could not list the machines. | Не вдалося отримати список машин. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not load machine variables. Try refreshing this page. | Не вдалося завантажити змінні машини. Спробуй оновити сторінку. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Could not load models. | Не вдалося завантажити моделі. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Could not load phone pairing: | Не вдалося завантажити сполучення з телефоном: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Could not load plugin settings. | Не вдалося завантажити налаштування плагіна. | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not load the project's execution defaults. | Не вдалося завантажити параметри виконання проєкту. | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | Не вдалося завантажити сховища: | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | Не вдалося завантажити робочі дерева. Вибери «Наявне робоче дерево», щоб повторити. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | Не вдалося завантажити. | index (text) | `src/bb-0.51-02.json` |
@@ -194,6 +201,7 @@
 | Default apps | Типові застосунки | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | Типовий проєкт BB | plugin github (label) | `src/bb-0.51-11.json` |
 | Default branch | Типова гілка | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Default Dockerfile | Dockerfile типового образу |  | `src/bb-0.52-templates.json` |
 | Default is bundled and always first; several add a picker to the composer. | Типове поле вбудоване й завжди перше; кілька полів додають вибір у поле введення. | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | Типова машина | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Default mode | Типовий режим |  | `src/bb-0.52-templates.json` |
@@ -537,6 +545,7 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Завершувати робочий процес помилкою після цієї загальної тривалості в мілісекундах (60000–604800000). | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | Помилка | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.51-02.json` |
 | failed | завершено з помилкою |  | `core.json` |
+| Failed automation | Автоматизація з помилкою |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | Помилка субагента: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | Не вдалося додати теку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | Не вдалося додати локальне джерело. | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -748,6 +757,9 @@
 | Filter — is:open assignee:@me label:bug, or plain text | Фільтр — is:open assignee:@me label:bug або звичайний текст | plugin github (placeholder) | `src/bb-0.51-09.json` |
 | Filters | Фільтри | plugin automations, plugin skills (mobileTitle, text) | `src/bb-0.51-03.json` |
 | Filters: All | Фільтри: усі | plugin automations, plugin skills (tooltip) | `src/bb-0.51-03.json` |
+| Filters: Status: Active | Фільтри: Статус: Активні |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | Фільтри: Статус: Активні, призупинені |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Paused | Фільтри: Статус: Призупинено |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | Знаходь і відновлюй архівовані треди з усіх проєктів. |  | `src/bb-0.51-03.json` |
 | Find in page | Знайти на сторінці | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | Знайти в терміналі | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -934,6 +946,9 @@
 | Help | Довідка | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | Довідка й спільнота | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | Гібернація після простою (хвилини) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
+| Hidden machines | Приховані машини |  | `src/bb-0.52-templates.json` |
+| Hidden projects | Приховані проєкти |  | `src/bb-0.52-templates.json` |
+| Hidden sections | Приховані розділи |  | `src/bb-0.52-templates.json` |
 | Hide | Приховати | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Приховати вбудовані інструменти субагентів Claude Code, щоб агенти делегували через bb. Зміни перезапускають Claude перед наступним ходом, зберігаючи розмову. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Hide Claude Code's native Workflow tool for bb threads. | Приховати вбудований інструмент Workflow у Claude Code для тредів bb. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
@@ -997,20 +1012,5 @@
 | Image preview unavailable. | Перегляд зображення недоступний. | thread-detail (text) | `src/bb-0.51-03.json` |
 | Images | Образи | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Import | Імпорт | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
-| Import failed. | Не вдалося імпортувати. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import from .env | Імпорт із .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | Імпортуй до 50 за раз. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Importance | Важливість | plugin memory (text) | `src/bb-0.51-09.json` |
-| Imported | Імпортовано | plugin skills (label) | `src/bb-0.51-03.json` |
-| Importing from this browser isn't possible on this platform. | Імпорт із цього браузера неможливий на цій платформі. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
-| Importing… | Імпорт… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import… | Імпорт… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
-| In 1 hour | За 1 годину | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 10 minutes | За 10 хвилин | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 2 hours | За 2 години | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 30 minutes | За 30 хвилин | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 5 minutes | За 5 хвилин | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In another project | В іншому проєкті | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| In context | У контексті | thread-detail (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

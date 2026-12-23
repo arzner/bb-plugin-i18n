@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Images | 映像 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Import | 匯入 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
+| Import failed. | 匯入失敗。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import from .env | 從 .env 匯入 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Import up to 50 at a time. | 一次最多匯入 50 個。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | 重要性 | plugin memory (text) | `src/bb-0.51-09.json` |
+| Imported | 已匯入 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Importing from this browser isn't possible on this platform. | 此平台不支援從該瀏覽器匯入。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
+| Importing… | 正在匯入… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import… | 匯入… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
+| In 1 hour | 1 小時後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 10 minutes | 10 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 2 hours | 2 小時後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 30 minutes | 30 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In 5 minutes | 5 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In another project | 在其他專案中 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | In context | 在上下文中 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
@@ -505,13 +520,16 @@
 | More footer actions | 更多頁尾操作 | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | 該作者的更多外掛 | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | 要透過 --apply 複製的更多金鑰 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines | 更多機器 |  | `src/bb-0.52-templates.json` |
 | More machines options | 更多機器選項 |  | `src/bb-0.52-templates.json` |
 | More menu | 「更多」選單 | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | 「更多」選單項目 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | 更多模型 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | 更多外掛操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | 更多外掛 | index (label) | `src/bb-0.51-04.json` |
+| More projects | 更多專案 |  | `src/bb-0.52-templates.json` |
 | More projects options | 更多專案選項 |  | `src/bb-0.52-templates.json` |
+| More sections | 更多區段 |  | `src/bb-0.52-templates.json` |
 | More sections options | 更多區段選項 |  | `src/bb-0.52-templates.json` |
 | More terminal keys | 更多終端機按鍵 | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | 更多更新選項 | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
@@ -691,6 +709,7 @@
 | No machine | 無機器 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | No machine has a token yet. | 還沒有機器擁有權杖。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | 沒有線上的機器。請啟動一台機器以選擇專案資料夾。 | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
+| No machine — contains a thread open in split | 無機器 — 包含已在分割畫面中開啟的對話 |  | `src/bb-0.52-templates.json` |
 | No machines | 沒有機器 | TerminalHostSelector (value) | `src/bb-0.51-04.json` |
 | No machines are enrolled. | 沒有已註冊的機器。 |  | `core.json` |
 | No machines are paired yet. | 還沒有配對的機器。 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
@@ -850,6 +869,7 @@
 | One page | 單頁 |  | `src/bb-0.51-12.json` |
 | One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB. | 一個預設組合會成為預設值；有多個預設組合時會在輸入框中新增選擇器。如果沒有預設組合，新沙箱將預留 1 個 CPU 和 2 GiB。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | One project only | 僅一個專案 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| One project only · off until turned on | 僅一個專案 · 開啟前保持關閉 |  | `src/bb-0.52-templates.json` |
 | One time | 一次性 | plugin automations (text) | `src/bb-0.52-04.json` |
 | One value cannot be represented safely in a dotenv assignment. | 有一個值無法安全地表示為 dotenv 指派。 | plugin secrets (text) | `src/bb-0.51-09.json` |
 | Online | 線上 | plugin-frontend, plugin storage-retention (text) | `src/bb-0.51-04.json` |
@@ -996,25 +1016,5 @@
 | Order of sidebar navigation destinations. | 側邊欄導覽目標的順序。 | index (text) | `src/bb-0.51-04.json` |
 | Organize | 整理方式 | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Orphan cleanup started in the background. | 已在背景開始清理孤立檔案。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Orphaned | 孤立 | plugin storage-retention (label) | `src/bb-0.51-09.json` |
-| Orphaned files deleted | 已刪除孤立檔案 | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
-| Orphaned storage | 孤立的儲存空間 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | 其他 | plugin provider-acp (title) | `src/bb-0.51-11.json` |
-| Other 7 day | 其他 7 天 | plugin account-pool (other) | `src/bb-0.52-04.json` |
-| Other devices sign in once with a pairing code. | 其他裝置使用配對碼登入一次即可。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| Other instances | 其他執行個體 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other machines and your phone connect to bb over these routes. | 其他機器和你的手機透過這些路由連線到 bb。 | AddMachineDialog (description) | `src/bb-0.51-04.json` |
-| Other machines cannot reach localhost. Use a domain or shared-network address. | 其他機器無法連線到 localhost。請使用網域名稱或共用網路位址。 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Other requirements | 其他需求 | ToolsView (summary) | `src/bb-0.51-05.json` |
-| Other work | 其他工作 | plugin workflows (title) | `src/bb-0.51-09.json` |
-| Other worktrees | 其他工作樹 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Other… | 其他… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
-| Out of date | 已過時 | SettingsView (outdated, text) | `src/bb-0.51-05.json` |
-| Outside of sandbox | 在沙箱之外 | plugin provider-claude-code (hint, label) | `src/bb-0.51-11.json` |
-| Overall limit | 總上限 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Overall thread limit | 對話總上限 | plugin concurrency-limit (aria-label) | `src/bb-0.51-09.json` |
-| Override | 覆寫 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Override GH\_TOKEN | 覆寫 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
-| Overview | 概觀 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

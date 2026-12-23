@@ -207,7 +207,9 @@
 | Agents \& Providers | エージェントとプロバイダー | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Agents can expose their dev servers too — same owner sign-in required to view. | エージェントも開発サーバーを公開できます。表示には同じ所有者のサインインが必要です。 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | 公式 ACP レジストリのエージェントです。追加すると、スレッドの入力欄でプロバイダーとして選べるようになります。スレッドをホストするマシン上で npx または uvx を通じて実行されます。 | plugin provider-acp (description) | `src/bb-0.51-07.json` |
+| Agents in its project, and nowhere else. | 所属プロジェクトのエージェントのみ。 |  | `src/bb-0.52-templates.json` |
 | Agents in these projects: | 次のプロジェクトのエージェント： | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Agents in this project, and nowhere else. | このプロジェクトのエージェントのみ。 |  | `src/bb-0.52-templates.json` |
 | Agents lose its tools at once. Its stored headers are deleted. | エージェントはすぐにそのツールを使えなくなります。保存されたヘッダーは削除されます。 | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Agents run on your machine. bb needs one installed and signed in. | エージェントはお使いのマシンで実行されます。bb には、インストールしてサインイン済みのエージェントが1つ必要です。 | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Ahead | 先行 | plugin git (text) | `src/bb-0.52-03.json` |
@@ -704,6 +706,7 @@
 | Claude Artifacts | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
 | Claude Artifacts setting changed | Claude Artifacts の設定が変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude authorization code | Claude の認可コード | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
+| Claude authorization URL | Claude の認可 URL |  | `src/bb-0.52-templates.json` |
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-09.json` |
 | Claude Code 1M context setting changed | Claude Code の 1M コンテキストの設定が変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code could not read this account's plan usage. | Claude Code はこのアカウントのプランの使用量を読み取れませんでした。 | plugin provider-claude-code (message) | `src/bb-0.51-09.json` |
@@ -839,6 +842,7 @@
 | Codex account | Codex アカウント | plugin account-pool (label) | `src/bb-0.51-09.json` |
 | Codex account could not be saved. Start again. | Codex アカウントを保存できませんでした。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
 | Codex authorization returned an invalid response. Start again. | Codex の認可から無効な応答が返されました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
+| Codex authorization URL | Codex の認可 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex の認可が拒否されました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。 | plugin provider-codex (message) | `src/bb-0.51-09.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。前回の更新内容を表示しています。 |  | `core.json` |
@@ -925,6 +929,7 @@
 | Complete sign-in in your browser, or paste the authorization code / redirect URL here: | ブラウザーでサインインを完了するか、認可コード / リダイレクト URL をここに貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Complete the required settings. | 必要な設定を完了してください。 | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.51-01.json` |
 | Completed | 完了 | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-07.json` |
+| Completed automation | 完了したオートメーション |  | `src/bb-0.52-templates.json` |
 | Composer | 入力欄 | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-01.json` |
 | Composer and models | 入力欄とモデル | app-command-metadata (label) | `src/bb-0.51-01.json` |
 | Composer crashed | 入力欄がクラッシュしました |  | `src/bb-0.52-templates.json` |
@@ -996,8 +1001,10 @@
 | Copy address | アドレスをコピー | plugin tailscale (label) | `src/bb-0.51-07.json` |
 | Copy branch name | ブランチ名をコピー | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
 | Copy checkout value | 作業コピーの値をコピー | plugin git (label) | `src/bb-0.51-07.json` |
+| Copy Claude authorization URL | Claude の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
 | Copy code | コードをコピー | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy code login (headless) | コードをコピーしてログイン（ヘッドレス） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | Codex の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Codex のサインインコードをコピー | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
 | Copy command | コマンドをコピー | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | コミット SHA をコピー | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
@@ -1006,12 +1013,5 @@
 | Copy directory | ディレクトリをコピー | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | インポート可能な定義をすべてコピー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | ファイルの内容をコピー | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy file name | ファイル名をコピー | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
-| Copy file path | ファイルパスをコピー | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
-| Copy filename | ファイル名をコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
-| Copy HTML source | HTML ソースをコピー | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy install link | インストールリンクをコピー | plugin connect (text) | `src/bb-0.52-03.json` |
-| Copy Link | リンクをコピー | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
-| Copy link | リンクをコピー | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

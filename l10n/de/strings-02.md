@@ -6,7 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex account | Codex-Konto | plugin account-pool (label) | `src/bb-0.50-35.json` |
+| Codex account could not be saved. Start again. | Das Codex-Konto konnte nicht gespeichert werden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
+| Codex and Claude Code updates available | Updates für Codex und Claude Code verfügbar |  | `src/bb-0.50-07.json` |
 | Codex authorization returned an invalid response. Start again. | Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
+| Codex authorization URL | Codex-Autorisierungs-URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Die Codex-Autorisierung wurde abgelehnt. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. | plugin provider-codex (message) | `src/bb-0.50-36.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. Der letzte Stand wird angezeigt. |  | `core.json` |
@@ -109,6 +113,7 @@
 | Complete the Configuration section; bb reloads the plugin after you save. | Fülle den Abschnitt Konfiguration aus; bb lädt das Plugin nach dem Speichern neu. |  | `src/bb-0.50-07.json` |
 | Complete the required settings. | Fülle die erforderlichen Einstellungen aus. | ToolsView, plugin plugin-api-docs (anchors, text) | `src/bb-0.50-05.json` |
 | Completed | Abgeschlossen | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.50-28.json` |
+| Completed automation | Automatisierung abgeschlossen |  | `src/bb-0.52-templates.json` |
 | Composer | Eingabefeld | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.50-21.json` |
 | Composer and models | Eingabefeld und Modelle | app-command-metadata (label) | `src/bb-0.50-02.json` |
 | Composer controls — experimental. | Steuerelemente des Eingabefelds – experimentell. |  | `src/bb-0.50-07.json` |
@@ -206,8 +211,10 @@
 | Copy address | Adresse kopieren | plugin tailscale (label) | `src/bb-0.51.json` |
 | Copy branch name | Branch-Namen kopieren | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.50-18.json` |
 | Copy checkout value | Checkout-Wert kopieren | plugin git (label) | `src/bb-0.50-30.json` |
+| Copy Claude authorization URL | Claude-Autorisierungs-URL kopieren |  | `src/bb-0.52-templates.json` |
 | Copy code | Code kopieren | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.50-01.json` |
 | Copy code login (headless) | Anmeldung per Code-Kopie (headless) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | Codex-Autorisierungs-URL kopieren |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Codex-Anmeldecode kopieren | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
 | Copy command | Befehl kopieren | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.50-01.json` |
 | Copy commit SHA | Commit-SHA kopieren | plugin git, thread-detail (copyLabel, label) | `src/bb-0.50-18.json` |
@@ -484,6 +491,7 @@
 | Default apps | Standard-Apps | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | Standard-BB-Projekt | plugin github (label) | `src/bb-0.50-35.json` |
 | Default branch | Standard-Branch | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
+| Default Dockerfile | Dockerfile des Standard-Images |  | `src/bb-0.52-templates.json` |
 | Default is bundled and always first; several add a picker to the composer. | Der Standard ist integriert und steht immer an erster Stelle; mehrere fügen dem Eingabefeld eine Auswahl hinzu. | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | Default machine | Standard-Rechner | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Default mode | Standardmodus |  | `src/bb-0.52-templates.json` |
@@ -944,6 +952,7 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Einen Workflow nach dieser Gesamtdauer in Millisekunden fehlschlagen lassen (60000–604800000). | plugin workflows (description) | `src/bb-0.50-37.json` |
 | Failed | Fehlgeschlagen | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.50-19.json` |
 | failed | fehlgeschlagen |  | `core.json` |
+| Failed automation | Automatisierung fehlgeschlagen |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | Subagent fehlgeschlagen: | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to add folder. | Ordner konnte nicht hinzugefügt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to add local source. | Lokale Quelle konnte nicht hinzugefügt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
@@ -1002,14 +1011,5 @@
 | Failed to enable plugin | Plugin konnte nicht aktiviert werden |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | Planmodus konnte nicht verlassen werden. | thread-detail (failureMessage) | `src/bb-0.50-22.json` |
 | Failed to fetch | Abruf fehlgeschlagen |  | `src/bb-0.50-08.json` |
-| Failed to fork thread. | Thread konnte nicht geforkt werden. | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to group queued messages | Nachrichten in der Warteschlange konnten nicht gruppiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to group queued messages. | Nachrichten in der Warteschlange konnten nicht gruppiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to install the bb CLI skills. | Die Skills der bb CLI konnten nicht installiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to load | Laden fehlgeschlagen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
-| Failed to load commands | Befehle konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
-| Failed to load connect next status: | Status von connect next konnte nicht geladen werden: |  | `src/bb-0.50-29.json` |
-| Failed to load details. | Details konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
-| Failed to load diff | Diff konnte nicht geladen werden | index (text) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

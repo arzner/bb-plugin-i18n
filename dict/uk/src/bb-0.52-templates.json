@@ -426,5 +426,329 @@
   {
     "en": "New Canceled task",
     "uk": "Нове завдання: Скасовано"
+  },
+  {
+    "en": "Working directory: ~",
+    "uk": "Робочий каталог: ~"
+  },
+  {
+    "en": "Use template: CI failure triage",
+    "uk": "Використати шаблон: Розбір збоїв CI"
+  },
+  {
+    "en": "Use template: Dependency drift",
+    "uk": "Використати шаблон: Дрейф залежностей"
+  },
+  {
+    "en": "Use template: Release readiness",
+    "uk": "Використати шаблон: Готовність до релізу"
+  },
+  {
+    "en": "Use template: Stale worktrees",
+    "uk": "Використати шаблон: Застарілі робочі дерева"
+  },
+  {
+    "en": "Running automation",
+    "uk": "Автоматизація виконується"
+  },
+  {
+    "en": "Failed automation",
+    "uk": "Автоматизація з помилкою"
+  },
+  {
+    "en": "Skipped automation",
+    "uk": "Автоматизацію пропущено"
+  },
+  {
+    "en": "Completed automation",
+    "uk": "Автоматизацію завершено"
+  },
+  {
+    "en": "More sections",
+    "uk": "Інші розділи"
+  },
+  {
+    "en": "Hidden sections",
+    "uk": "Приховані розділи"
+  },
+  {
+    "en": "More projects",
+    "uk": "Інші проєкти"
+  },
+  {
+    "en": "Hidden projects",
+    "uk": "Приховані проєкти"
+  },
+  {
+    "en": "More machines",
+    "uk": "Інші машини"
+  },
+  {
+    "en": "Hidden machines",
+    "uk": "Приховані машини"
+  },
+  {
+    "en": "One project only · off until turned on",
+    "uk": "Лише один проєкт · вимкнено, поки не ввімкнуть"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use this account.",
+    "uk": "Термін входу минув. Увійди знову, щоб користуватися цим обліковим записом."
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use its models.",
+    "uk": "Термін входу минув. Увійди знову, щоб користуватися його моделями."
+  },
+  {
+    "en": "Claude authorization URL",
+    "uk": "URL авторизації Claude"
+  },
+  {
+    "en": "Copy Claude authorization URL",
+    "uk": "Скопіювати URL авторизації Claude"
+  },
+  {
+    "en": "Route Claude threads",
+    "uk": "Спрямовувати треди Claude через пул"
+  },
+  {
+    "en": "Codex authorization URL",
+    "uk": "URL авторизації Codex"
+  },
+  {
+    "en": "Copy Codex authorization URL",
+    "uk": "Скопіювати URL авторизації Codex"
+  },
+  {
+    "en": "Route Codex threads",
+    "uk": "Спрямовувати треди Codex через пул"
+  },
+  {
+    "en": "Default Dockerfile",
+    "uk": "Dockerfile типового образу"
+  },
+  {
+    "en": "Working directory: /",
+    "uk": "Робочий каталог: /"
+  },
+  {
+    "en": "Agents in this project, and nowhere else.",
+    "uk": "Агенти в цьому проєкті і більше ніде."
+  },
+  {
+    "en": "Agents in its project, and nowhere else.",
+    "uk": "Агенти в його проєкті і більше ніде."
+  },
+  {
+    "en": "Row action 1: Empty",
+    "uk": "Дія з рядком 1: Порожньо"
+  },
+  {
+    "en": "Row action 1: Open in split",
+    "uk": "Дія з рядком 1: Відкрити поруч"
+  },
+  {
+    "en": "Row action 1: Copy link",
+    "uk": "Дія з рядком 1: Копіювати посилання"
+  },
+  {
+    "en": "Row action 1: New thread in environment",
+    "uk": "Дія з рядком 1: Новий тред у середовищі"
+  },
+  {
+    "en": "Row action 1: Pin",
+    "uk": "Дія з рядком 1: Закріпити"
+  },
+  {
+    "en": "Row action 1: Mark read / unread",
+    "uk": "Дія з рядком 1: Позначити прочитаним / непрочитаним"
+  },
+  {
+    "en": "Row action 1: Notify parent",
+    "uk": "Дія з рядком 1: Сповіщати батьківський тред"
+  },
+  {
+    "en": "Row action 1: Rename",
+    "uk": "Дія з рядком 1: Перейменувати"
+  },
+  {
+    "en": "Row action 1: Regenerate title",
+    "uk": "Дія з рядком 1: Згенерувати назву знову"
+  },
+  {
+    "en": "Row action 1: Move to section",
+    "uk": "Дія з рядком 1: Перемістити в розділ"
+  },
+  {
+    "en": "Row action 1: Archive",
+    "uk": "Дія з рядком 1: Архівувати"
+  },
+  {
+    "en": "Row action 1: Delete",
+    "uk": "Дія з рядком 1: Видалити"
+  },
+  {
+    "en": "Row action 1: Reply to threads",
+    "uk": "Дія з рядком 1: Відповісти в треди"
+  },
+  {
+    "en": "Row action 1: Notifications",
+    "uk": "Дія з рядком 1: Сповіщення"
+  },
+  {
+    "en": "Row action 2: Empty",
+    "uk": "Дія з рядком 2: Порожньо"
+  },
+  {
+    "en": "Row action 2: Open in split",
+    "uk": "Дія з рядком 2: Відкрити поруч"
+  },
+  {
+    "en": "Row action 2: Copy link",
+    "uk": "Дія з рядком 2: Копіювати посилання"
+  },
+  {
+    "en": "Row action 2: New thread in environment",
+    "uk": "Дія з рядком 2: Новий тред у середовищі"
+  },
+  {
+    "en": "Row action 2: Pin",
+    "uk": "Дія з рядком 2: Закріпити"
+  },
+  {
+    "en": "Row action 2: Mark read / unread",
+    "uk": "Дія з рядком 2: Позначити прочитаним / непрочитаним"
+  },
+  {
+    "en": "Row action 2: Notify parent",
+    "uk": "Дія з рядком 2: Сповіщати батьківський тред"
+  },
+  {
+    "en": "Row action 2: Rename",
+    "uk": "Дія з рядком 2: Перейменувати"
+  },
+  {
+    "en": "Row action 2: Regenerate title",
+    "uk": "Дія з рядком 2: Згенерувати назву знову"
+  },
+  {
+    "en": "Row action 2: Move to section",
+    "uk": "Дія з рядком 2: Перемістити в розділ"
+  },
+  {
+    "en": "Row action 2: Archive",
+    "uk": "Дія з рядком 2: Архівувати"
+  },
+  {
+    "en": "Row action 2: Delete",
+    "uk": "Дія з рядком 2: Видалити"
+  },
+  {
+    "en": "Row action 2: Reply to threads",
+    "uk": "Дія з рядком 2: Відповісти в треди"
+  },
+  {
+    "en": "Row action 2: Notifications",
+    "uk": "Дія з рядком 2: Сповіщення"
+  },
+  {
+    "en": "Row action 3: Empty",
+    "uk": "Дія з рядком 3: Порожньо"
+  },
+  {
+    "en": "Row action 3: Open in split",
+    "uk": "Дія з рядком 3: Відкрити поруч"
+  },
+  {
+    "en": "Row action 3: Copy link",
+    "uk": "Дія з рядком 3: Копіювати посилання"
+  },
+  {
+    "en": "Row action 3: New thread in environment",
+    "uk": "Дія з рядком 3: Новий тред у середовищі"
+  },
+  {
+    "en": "Row action 3: Pin",
+    "uk": "Дія з рядком 3: Закріпити"
+  },
+  {
+    "en": "Row action 3: Mark read / unread",
+    "uk": "Дія з рядком 3: Позначити прочитаним / непрочитаним"
+  },
+  {
+    "en": "Row action 3: Notify parent",
+    "uk": "Дія з рядком 3: Сповіщати батьківський тред"
+  },
+  {
+    "en": "Row action 3: Rename",
+    "uk": "Дія з рядком 3: Перейменувати"
+  },
+  {
+    "en": "Row action 3: Regenerate title",
+    "uk": "Дія з рядком 3: Згенерувати назву знову"
+  },
+  {
+    "en": "Row action 3: Move to section",
+    "uk": "Дія з рядком 3: Перемістити в розділ"
+  },
+  {
+    "en": "Row action 3: Archive",
+    "uk": "Дія з рядком 3: Архівувати"
+  },
+  {
+    "en": "Row action 3: Delete",
+    "uk": "Дія з рядком 3: Видалити"
+  },
+  {
+    "en": "Row action 3: Reply to threads",
+    "uk": "Дія з рядком 3: Відповісти в треди"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "uk": "Дія з рядком 3: Сповіщення"
+  },
+  {
+    "en": "Pinned — contains a thread open in split",
+    "uk": "Закріплені — є тред, відкритий поруч"
+  },
+  {
+    "en": "Threads — contains a thread open in split",
+    "uk": "Треди — є тред, відкритий поруч"
+  },
+  {
+    "en": "Personal — contains a thread open in split",
+    "uk": "Особисте — є тред, відкритий поруч"
+  },
+  {
+    "en": "Unknown machine — contains a thread open in split",
+    "uk": "Невідома машина — є тред, відкритий поруч"
+  },
+  {
+    "en": "No machine — contains a thread open in split",
+    "uk": "Без машини — є тред, відкритий поруч"
+  },
+  {
+    "en": "Status: Active",
+    "uk": "Статус: Активні"
+  },
+  {
+    "en": "Filters: Status: Active",
+    "uk": "Фільтри: Статус: Активні"
+  },
+  {
+    "en": "Status: Paused",
+    "uk": "Статус: Призупинено"
+  },
+  {
+    "en": "Filters: Status: Paused",
+    "uk": "Фільтри: Статус: Призупинено"
+  },
+  {
+    "en": "Status: Active, Paused",
+    "uk": "Статус: Активні, призупинені"
+  },
+  {
+    "en": "Filters: Status: Active, Paused",
+    "uk": "Фільтри: Статус: Активні, призупинені"
   }
 ]

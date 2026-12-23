@@ -921,3 +921,13 @@ full-width colon above
 | the Git plugin's tally ("3 files, +10 -2") | 3 个文件，+10 -2 |
 | paused (worktrees on a paused machine) | 已暂停：· 1 个已暂停 |
 | a task's status in a sentence ("Change status, currently In Review", "New Backlog task") | the column's own word in quotes: 当前为“审核中”, 新建“待规划”任务 (待规划, 待办, 进行中, 审核中, 完成, 已取消) |
+
+## Automations, thread list, MCP gateway, Modal, bb harness, Account Pooler (#273, tier 2, part 3)
+
+| English | zh-CN |
+|---|---|
+| image (a Modal sandbox's container image) | 镜像：镜像 2、镜像 2 的 Dockerfile（not 图片） |
+| a script's environment variables ("3 env vars") | 3 个环境变量 |
+| a thread open in split (the sidebar's mini-map) | <title> — 已在分屏中打开; a section: <name> — 包含已在分屏中打开的对话 |
+| a row action's slot ("Row action 1: Archive") | 行操作 1：归档 |
+| the Account Pooler's parent pool | 发送到 <host> 上的池; a provider's own credentials: 自己的凭据 |

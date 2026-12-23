@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Marketplace | Marktplatz | ToolsView (label) | `src/bb-0.50-25.json` |
+| Marketplace link copied | Marktplatz-Link kopiert | ToolsView (successMessage) | `src/bb-0.50-25.json` |
+| Marketplace refreshed | Marktplatz aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
+| Marketplace removed | Marktplatz entfernt | SettingsView (text) | `src/bb-0.50-20.json` |
+| Marketplace source | Quelle des Marktplatzes | SettingsView (aria-label) | `src/bb-0.50-20.json` |
+| Marketplace subdirectory | Unterverzeichnis des Marktplatzes | SettingsView (aria-label) | `src/bb-0.50-20.json` |
+| Marking pull request ready | Pull Request wird als bereit markiert | plugin github-pr-status (loading) | `src/bb-0.50-30.json` |
+| Marking... | Wird markiert... | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
+| Match case | Groß-/Kleinschreibung beachten | ThreadTerminalView (aria-label) | `src/bb-0.50-24.json` |
+| Max | *same as English* | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `src/bb-0.50-17.json` |
+| Max effort plus automatic task delegation. | Maximaler Aufwand plus automatische Delegation von Aufgaben. | plugin provider-codex (description) | `src/bb-0.50-37.json` |
+| Maximize pane | Bereich maximieren | workspace-route (text) | `src/bb-0.50-26.json` |
+| Maximize the focused chat pane or restore its split layout. | Den fokussierten Chatbereich maximieren oder die geteilte Ansicht wiederherstellen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
+| Maximum active runs | Maximal aktive Läufe | plugin workflows (label) | `src/bb-0.50-37.json` |
+| Maximum agent calls | Maximale Agent-Aufrufe | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Maximum automatic wait | Maximale automatische Wartezeit | plugin provider-retry (label) | `src/bb-0.50-37.json` |
 | Maximum notification bytes | Maximale Bytes pro Benachrichtigung | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Maximum turns reached | Maximale Anzahl an Runden erreicht |  | `src/bb-0.50-09.json` |
@@ -115,6 +130,7 @@
 | More footer actions | Weitere Aktionen der Fußzeile | index (aria-label, mobileTitle) | `src/bb-0.50-03.json` |
 | More from this author | Mehr von diesem Autor | ToolsView (label) | `src/bb-0.50-25.json` |
 | More keys to copy with --apply | Weitere Schlüssel zum Kopieren mit --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines | Weitere Rechner |  | `src/bb-0.52-templates.json` |
 | More machines options | Optionen für weitere Rechner |  | `src/bb-0.52-templates.json` |
 | More menu | Menü „Mehr“ | SidebarFooterCustomize (label) | `src/bb-0.50-22.json` |
 | More menu items | Einträge im Menü „Mehr“ | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
@@ -122,7 +138,9 @@
 | More pages | Weitere Seiten |  | `src/bb-0.50-10.json` |
 | More plugin actions | Weitere Plugin-Aktionen | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.50-16.json` |
 | More plugins | Weitere Plugins | index (label) | `src/bb-0.50-03.json` |
+| More projects | Weitere Projekte |  | `src/bb-0.52-templates.json` |
 | More projects options | Optionen für weitere Projekte |  | `src/bb-0.52-templates.json` |
+| More sections | Weitere Abschnitte |  | `src/bb-0.52-templates.json` |
 | More sections options | Optionen für weitere Abschnitte |  | `src/bb-0.52-templates.json` |
 | More sidebar navigation | Weitere Navigation der Seitenleiste |  | `src/bb-0.50-10.json` |
 | More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
@@ -337,6 +355,7 @@
 | No machine | Kein Rechner | plugin thread-list (label) | `src/bb-0.50-35.json` |
 | No machine has a token yet. | Noch hat kein Rechner ein Token. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | Kein Rechner ist online. Starte einen, um einen Projektordner zu wählen. | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
+| No machine — contains a thread open in split | Kein Rechner — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
 | No machines | Keine Rechner | TerminalHostSelector (value) | `src/bb-0.50-18.json` |
 | No machines are enrolled. | Es sind keine Rechner registriert. |  | `core.json` |
 | No machines are paired yet. | Noch keine Rechner gekoppelt. | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
@@ -528,6 +547,7 @@
 | one panel controller ( | ein Bereichs-Controller ( |  | `src/bb-0.50-10.json` |
 | One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB. | Eine Voreinstellung wird zum Standard; mehrere fügen dem Eingabefeld eine Auswahl hinzu. Ohne Voreinstellung reservieren neue Sandboxes 1 CPU und 2 GiB. | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | One project only | Nur ein Projekt | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| One project only · off until turned on | Nur ein Projekt · aus, bis eingeschaltet |  | `src/bb-0.52-templates.json` |
 | One request in flight; everyone awaits it. Simplest. | Eine Anfrage läuft; alle warten darauf. Am einfachsten. |  | `src/bb-0.50-10.json` |
 | One thread is waiting on you: | Ein Thread wartet auf dich: |  | `src/bb-0.50-10.json` |
 | One time | Einmalig | plugin automations (text) | `src/bb-0.50-28.json` |
@@ -845,6 +865,7 @@
 | Personal actions | Aktionen für Abschnitt „Persönlich“ |  | `core.json` |
 | Personal folder | Persönlicher Ordner | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | Persönlicher Arbeitsbereich |  | `src/bb-0.50-26.json` |
+| Personal — contains a thread open in split | Persönlich — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | Aussehen und Bedienung von bb anpassen. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Perspectives | *same as English* |  | `src/bb-0.50-11.json` |
 | Perspectives plugin details | Details zum Plugin Perspectives |  | `src/bb-0.50-11.json` |
@@ -885,6 +906,7 @@
 | Pinned threads are never archived or deleted. | Angeheftete Threads werden nie archiviert oder gelöscht. |  | `src/bb-0.50-33.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Angeheftete Threads werden nie archiviert, in den Kaltspeicher verschoben oder gelöscht. | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads. | plugin thread-list (description) | `src/bb-0.50-35.json` |
+| Pinned — contains a thread open in split | Angeheftet — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.50-17.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents und halte den Aufgabenkontext mit den ausführenden Threads verbunden. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
 | Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
@@ -992,27 +1014,5 @@
 | Press ⌘C | Drücke ⌘C | plugin connect (text) | `src/bb-0.50-29.json` |
 | Prevent Codex from starting native subagents so agents use bb for delegation. | Verhindern, dass Codex eigene Subagents startet, damit Agents über bb delegieren. | plugin provider-codex (description) | `src/bb-0.50-37.json` |
 | Prevent idle sleep | Ruhezustand bei Inaktivität verhindern | plugin keep-awake (title) | `src/bb-0.50-31.json` |
-| Preview | Vorschau | FilePreview, plugin theme-preview (text, mock) | `src/bb-0.50-01.json` |
-| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | Zeige bb-Themes in der Vorschau und prüfe sie auf typischen App-Bildschirmen, Komponenten, Overlays, Style-Tokens und mit Kontrastprüfungen. | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.50-27.json` |
-| Preview PDF files with the browser's built-in viewer. | Zeigt PDF-Dateien im integrierten Viewer des Browsers an. | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.50-27.json` |
-| Previous | Zurück | plugin automations, plugin plugin-api-docs (text) | `src/bb-0.50-28.json` |
-| Previous image | Vorheriges Bild | plugin-sdk-thread-members (aria-label) | `src/bb-0.50-17.json` |
-| Previous match | Vorheriger Treffer | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/bb-0.50-01.json` |
-| Previous New tab item | Vorheriger Eintrag in „Neuer Tab“ | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Previous over the list | Vorheriger in der Liste |  | `src/bb-0.50-11.json` |
-| Previous panel tab | Vorheriger Tab im Seitenbereich | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Previous question | Vorherige Frage | app-command-metadata, thread-detail (aria-label, text) | `src/bb-0.50-05.json` |
-| Previous slide | Vorherige Folie | ToolsView (text) | `src/bb-0.50-25.json` |
-| Previous tab | Vorheriger Tab | ThreadSecondaryPanel (aria-label) | `src/bb-0.50-24.json` |
-| Previous task | Vorherige Aufgabe | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
-| Previous thread | Vorheriger Thread | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| price not listed\* | Preis nicht angegeben\* |  | `src/bb-0.50-11.json` |
-| price unknown | Preis unbekannt |  | `src/bb-0.50-11.json` |
-| Prices appear once the connection is tested — the list above is what models.json holds today. | Preise erscheinen, sobald die Verbindung getestet ist – die Liste oben ist das, was models.json heute enthält. |  | `src/bb-0.50-11.json` |
-| Primary | Primär |  | `src/bb-0.50-11.json` |
-| Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Adresse und ein kurzlebiges Token ausgeben, um einen MCP-Client von Hand auf das Gateway zu richten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Print the address to open in a browser to sign in to a connection's server | Adresse ausgeben, die man im Browser öffnet, um sich beim Server einer Verbindung anzumelden | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Priority | Priorität | plugin account-pool, plugin tasks (text, label, priority) | `src/bb-0.50-27.json` |
-| Privacy | Datenschutz |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

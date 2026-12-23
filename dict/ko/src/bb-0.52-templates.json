@@ -426,5 +426,329 @@
   {
     "en": "New Canceled task",
     "ko": "새 작업: 취소됨"
+  },
+  {
+    "en": "Working directory: ~",
+    "ko": "작업 디렉터리: ~"
+  },
+  {
+    "en": "Use template: CI failure triage",
+    "ko": "템플릿 사용: CI 실패 분류"
+  },
+  {
+    "en": "Use template: Dependency drift",
+    "ko": "템플릿 사용: 오래된 의존성"
+  },
+  {
+    "en": "Use template: Release readiness",
+    "ko": "템플릿 사용: 릴리스 준비 상태"
+  },
+  {
+    "en": "Use template: Stale worktrees",
+    "ko": "템플릿 사용: 오래된 워크트리"
+  },
+  {
+    "en": "Running automation",
+    "ko": "실행 중인 자동화"
+  },
+  {
+    "en": "Failed automation",
+    "ko": "실패한 자동화"
+  },
+  {
+    "en": "Skipped automation",
+    "ko": "건너뛴 자동화"
+  },
+  {
+    "en": "Completed automation",
+    "ko": "완료된 자동화"
+  },
+  {
+    "en": "More sections",
+    "ko": "추가 섹션"
+  },
+  {
+    "en": "Hidden sections",
+    "ko": "숨긴 섹션"
+  },
+  {
+    "en": "More projects",
+    "ko": "추가 프로젝트"
+  },
+  {
+    "en": "Hidden projects",
+    "ko": "숨긴 프로젝트"
+  },
+  {
+    "en": "More machines",
+    "ko": "추가 머신"
+  },
+  {
+    "en": "Hidden machines",
+    "ko": "숨긴 머신"
+  },
+  {
+    "en": "One project only · off until turned on",
+    "ko": "한 프로젝트만 · 켤 때까지 끔"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use this account.",
+    "ko": "로그인이 만료되었습니다. 이 계정을 사용하려면 다시 로그인하세요."
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use its models.",
+    "ko": "로그인이 만료되었습니다. 이 공급자의 모델을 사용하려면 다시 로그인하세요."
+  },
+  {
+    "en": "Claude authorization URL",
+    "ko": "Claude 인증 URL"
+  },
+  {
+    "en": "Copy Claude authorization URL",
+    "ko": "Claude 인증 URL 복사"
+  },
+  {
+    "en": "Route Claude threads",
+    "ko": "Claude 스레드를 풀로 라우팅"
+  },
+  {
+    "en": "Codex authorization URL",
+    "ko": "Codex 인증 URL"
+  },
+  {
+    "en": "Copy Codex authorization URL",
+    "ko": "Codex 인증 URL 복사"
+  },
+  {
+    "en": "Route Codex threads",
+    "ko": "Codex 스레드를 풀로 라우팅"
+  },
+  {
+    "en": "Default Dockerfile",
+    "ko": "기본 이미지 Dockerfile"
+  },
+  {
+    "en": "Working directory: /",
+    "ko": "작업 디렉터리: /"
+  },
+  {
+    "en": "Agents in this project, and nowhere else.",
+    "ko": "이 프로젝트의 에이전트만 사용할 수 있습니다."
+  },
+  {
+    "en": "Agents in its project, and nowhere else.",
+    "ko": "해당 프로젝트의 에이전트만 사용할 수 있습니다."
+  },
+  {
+    "en": "Row action 1: Empty",
+    "ko": "행 작업 1: 비어 있음"
+  },
+  {
+    "en": "Row action 1: Open in split",
+    "ko": "행 작업 1: 분할 창에서 열기"
+  },
+  {
+    "en": "Row action 1: Copy link",
+    "ko": "행 작업 1: 링크 복사"
+  },
+  {
+    "en": "Row action 1: New thread in environment",
+    "ko": "행 작업 1: 환경에 새 스레드"
+  },
+  {
+    "en": "Row action 1: Pin",
+    "ko": "행 작업 1: 고정"
+  },
+  {
+    "en": "Row action 1: Mark read / unread",
+    "ko": "행 작업 1: 읽음/읽지 않음으로 표시"
+  },
+  {
+    "en": "Row action 1: Notify parent",
+    "ko": "행 작업 1: 상위 스레드에 알림"
+  },
+  {
+    "en": "Row action 1: Rename",
+    "ko": "행 작업 1: 이름 변경"
+  },
+  {
+    "en": "Row action 1: Regenerate title",
+    "ko": "행 작업 1: 제목 다시 생성"
+  },
+  {
+    "en": "Row action 1: Move to section",
+    "ko": "행 작업 1: 섹션으로 이동"
+  },
+  {
+    "en": "Row action 1: Archive",
+    "ko": "행 작업 1: 보관"
+  },
+  {
+    "en": "Row action 1: Delete",
+    "ko": "행 작업 1: 삭제"
+  },
+  {
+    "en": "Row action 1: Reply to threads",
+    "ko": "행 작업 1: 스레드에 답장"
+  },
+  {
+    "en": "Row action 1: Notifications",
+    "ko": "행 작업 1: 알림"
+  },
+  {
+    "en": "Row action 2: Empty",
+    "ko": "행 작업 2: 비어 있음"
+  },
+  {
+    "en": "Row action 2: Open in split",
+    "ko": "행 작업 2: 분할 창에서 열기"
+  },
+  {
+    "en": "Row action 2: Copy link",
+    "ko": "행 작업 2: 링크 복사"
+  },
+  {
+    "en": "Row action 2: New thread in environment",
+    "ko": "행 작업 2: 환경에 새 스레드"
+  },
+  {
+    "en": "Row action 2: Pin",
+    "ko": "행 작업 2: 고정"
+  },
+  {
+    "en": "Row action 2: Mark read / unread",
+    "ko": "행 작업 2: 읽음/읽지 않음으로 표시"
+  },
+  {
+    "en": "Row action 2: Notify parent",
+    "ko": "행 작업 2: 상위 스레드에 알림"
+  },
+  {
+    "en": "Row action 2: Rename",
+    "ko": "행 작업 2: 이름 변경"
+  },
+  {
+    "en": "Row action 2: Regenerate title",
+    "ko": "행 작업 2: 제목 다시 생성"
+  },
+  {
+    "en": "Row action 2: Move to section",
+    "ko": "행 작업 2: 섹션으로 이동"
+  },
+  {
+    "en": "Row action 2: Archive",
+    "ko": "행 작업 2: 보관"
+  },
+  {
+    "en": "Row action 2: Delete",
+    "ko": "행 작업 2: 삭제"
+  },
+  {
+    "en": "Row action 2: Reply to threads",
+    "ko": "행 작업 2: 스레드에 답장"
+  },
+  {
+    "en": "Row action 2: Notifications",
+    "ko": "행 작업 2: 알림"
+  },
+  {
+    "en": "Row action 3: Empty",
+    "ko": "행 작업 3: 비어 있음"
+  },
+  {
+    "en": "Row action 3: Open in split",
+    "ko": "행 작업 3: 분할 창에서 열기"
+  },
+  {
+    "en": "Row action 3: Copy link",
+    "ko": "행 작업 3: 링크 복사"
+  },
+  {
+    "en": "Row action 3: New thread in environment",
+    "ko": "행 작업 3: 환경에 새 스레드"
+  },
+  {
+    "en": "Row action 3: Pin",
+    "ko": "행 작업 3: 고정"
+  },
+  {
+    "en": "Row action 3: Mark read / unread",
+    "ko": "행 작업 3: 읽음/읽지 않음으로 표시"
+  },
+  {
+    "en": "Row action 3: Notify parent",
+    "ko": "행 작업 3: 상위 스레드에 알림"
+  },
+  {
+    "en": "Row action 3: Rename",
+    "ko": "행 작업 3: 이름 변경"
+  },
+  {
+    "en": "Row action 3: Regenerate title",
+    "ko": "행 작업 3: 제목 다시 생성"
+  },
+  {
+    "en": "Row action 3: Move to section",
+    "ko": "행 작업 3: 섹션으로 이동"
+  },
+  {
+    "en": "Row action 3: Archive",
+    "ko": "행 작업 3: 보관"
+  },
+  {
+    "en": "Row action 3: Delete",
+    "ko": "행 작업 3: 삭제"
+  },
+  {
+    "en": "Row action 3: Reply to threads",
+    "ko": "행 작업 3: 스레드에 답장"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "ko": "행 작업 3: 알림"
+  },
+  {
+    "en": "Pinned — contains a thread open in split",
+    "ko": "고정됨 — 분할 창에서 열린 스레드 있음"
+  },
+  {
+    "en": "Threads — contains a thread open in split",
+    "ko": "스레드 — 분할 창에서 열린 스레드 있음"
+  },
+  {
+    "en": "Personal — contains a thread open in split",
+    "ko": "개인 — 분할 창에서 열린 스레드 있음"
+  },
+  {
+    "en": "Unknown machine — contains a thread open in split",
+    "ko": "알 수 없는 머신 — 분할 창에서 열린 스레드 있음"
+  },
+  {
+    "en": "No machine — contains a thread open in split",
+    "ko": "머신 없음 — 분할 창에서 열린 스레드 있음"
+  },
+  {
+    "en": "Status: Active",
+    "ko": "상태: 활성"
+  },
+  {
+    "en": "Filters: Status: Active",
+    "ko": "필터: 상태: 활성"
+  },
+  {
+    "en": "Status: Paused",
+    "ko": "상태: 일시 중지됨"
+  },
+  {
+    "en": "Filters: Status: Paused",
+    "ko": "필터: 상태: 일시 중지됨"
+  },
+  {
+    "en": "Status: Active, Paused",
+    "ko": "상태: 활성, 일시 중지됨"
+  },
+  {
+    "en": "Filters: Status: Active, Paused",
+    "ko": "필터: 상태: 활성, 일시 중지됨"
   }
 ]
