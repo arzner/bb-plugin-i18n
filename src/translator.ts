@@ -1849,8 +1849,8 @@ function closestOf(element: Element, selector: string): Element | null {
  * in a form, marks nothing.
  */
 function marksShown(element: Element): boolean {
-  if (element.getAttribute("aria-current") === "page") return true;
-  if (element.getAttribute("aria-pressed") !== "true" && element.getAttribute("aria-selected") !== "true") {
+  if (dom.attribute(element, "aria-current") === "page") return true;
+  if (dom.attribute(element, "aria-pressed") !== "true" && dom.attribute(element, "aria-selected") !== "true") {
     return false;
   }
   // The parent may be a form (`dom`).
@@ -2473,7 +2473,9 @@ export class Translator {
     // name it shows (`usagePanelMachine` reads the two together).
     const picker = header.querySelector('button[aria-haspopup="menu"]');
     if (picker !== null) this.queue.add(picker);
-    const panel = header.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER} ~ [role="tabpanel"]`);
+    // The header's parent may be a form (`dom`).
+    const above = dom.parent(header);
+    const panel = above === null ? null : dom.querySelector(above, `:scope > ${USAGE_PANEL_HEADER} ~ [role="tabpanel"]`);
     if (panel != null) this.queue.add(panel);
   }
 
@@ -6888,7 +6890,9 @@ export class Translator {
     if (label !== questionTabFallback(position)) return false;
     const form = dom.closest(element, QUESTION_FORM_SELECTOR);
     if (form === null) return false;
-    return form.matches(QUESTION_CARD_SELECTOR) || form.closest(PLUGIN_REQUEST)?.getAttribute("data-request-kind") === CODEX_QUESTION_REQUEST;
+    if (dom.matches(form, QUESTION_CARD_SELECTOR)) return true;
+    const request = dom.closest(form, PLUGIN_REQUEST);
+    return request !== null && dom.attribute(request, "data-request-kind") === CODEX_QUESTION_REQUEST;
   }
 
   /**
@@ -7862,7 +7866,7 @@ export class Translator {
     }
     this.listTimeTexts.add(node);
     const parent = node.parentElement;
-    return parent !== null && parent.matches(GITHUB_LIST_TIME_SELECTOR) ? short : null;
+    return parent !== null && dom.matches(parent, GITHUB_LIST_TIME_SELECTOR) ? short : null;
   }
 
   /**
@@ -8454,10 +8458,10 @@ export class Translator {
    * another text of the same notice, row or banner, says nothing about it.
    */
   private inPluginSlot(key: string, element: Element, plugin: PluginIdentity): boolean {
-    const parent = element.parentElement;
+    const parent = dom.parent(element);
     if (parent === null || this.englishTextOf(element) !== key) return false;
 
-    if (element.matches(TOAST_DESCRIPTION)) {
+    if (dom.matches(element, TOAST_DESCRIPTION)) {
       let current: Element | null = parent;
       for (let level = 0; current !== null && level < TOAST_TITLE_DEPTH; level += 1) {
         const titles = dom.querySelectorAll(current, TOAST_TITLE);
@@ -8467,27 +8471,27 @@ export class Translator {
       return false;
     }
 
-    const texts = parent.children;
+    const texts = dom.children(parent);
     if (dom.parentMatches(parent, NOTIFICATION_ROW)) {
       return texts.length === 3 && texts[1] === element && isPluginCaption(this.englishTextOf(texts[0]!));
     }
 
-    if (texts.length === 3 && texts[0]!.matches(ENTRY_ICON) && parent.closest(DIALOG) !== null) {
+    if (texts.length === 3 && dom.matches(texts[0]!, ENTRY_ICON) && dom.closest(parent, DIALOG) !== null) {
       // The entry's source under the row: one bundled with bb is bb's own
       // plugin, whatever third-party entry shares its id.
-      const source = parent.nextElementSibling;
+      const source = dom.nextElementSibling(parent);
       if (source !== null && this.englishTextOf(source).startsWith(BUILTIN_SOURCE)) return false;
       const [, name, id] = texts;
       if (element === name) return plugin.ids.has(this.englishTextOf(id!));
       return element === id && plugin.ids.has(key) && this.englishTextOf(name!) === key;
     }
 
-    const item = parent.parentElement;
-    if (item?.localName !== "li" || texts[0] !== element || element.closest("button") !== null) return false;
+    const item = dom.parent(parent);
+    if (item?.localName !== "li" || texts[0] !== element || dom.closest(element, "button") !== null) return false;
     const label = `${VIEW_DETAILS_FOR}${key}`;
     const named = [...item.querySelectorAll("button")].some(
       (button) =>
-        !parent.contains(button) && normalizeKey(this.originalAttribute(button, "aria-label") ?? "") === label,
+        !dom.contains(parent, button) && normalizeKey(this.originalAttribute(button, "aria-label") ?? "") === label,
     );
     if (!named) return false;
     const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
@@ -9054,11 +9058,11 @@ function personNamedGroup(element: Element): { readonly name: string; readonly l
   if (row === null) return null;
   const own = (found: Element) => found.closest(SIDEBAR_ROW) === row;
   if ([...row.querySelectorAll(THREAD_LINK)].some(own)) return null;
-  const project = row.closest(PROJECT_GROUP)?.getAttribute("data-sidebar-project-id");
+  const project = dom.closest(row, PROJECT_GROUP)?.getAttribute("data-sidebar-project-id");
   if (
-    row.closest(SECTION_GROUP) === null &&
+    dom.closest(row, SECTION_GROUP) === null &&
     (project === undefined || project === PERSONAL_PROJECT) &&
-    row.closest(MACHINE_GROUP) === null
+    dom.closest(row, MACHINE_GROUP) === null
   ) {
     return null;
   }
@@ -9706,7 +9710,8 @@ function threadTitle(link: Element): string | null {
 function machineRowName(element: Element, attribute: string): { readonly name: string; readonly label: Element } | null {
   const row =
     dom.closest(element, MACHINE_ROW) ?? (attribute === "aria-label" ? dom.closest(element, CONCURRENCY_HOST_ROW_SELECTOR) : null);
-  const label = row?.querySelector(MACHINE_NAME_SELECTOR);
+  // The row may be a form (`dom`).
+  const label = row === null ? null : dom.querySelector(row, MACHINE_NAME_SELECTOR);
   const name = label?.textContent ?? "";
   return label == null || name.trim().length === 0 ? null : { name, label };
 }
@@ -9806,7 +9811,7 @@ function holdsWord(text: string, word: string): boolean {
 
 /** Whether `hint` repeats the text of a name shown inside `element`. */
 function repeatsName(element: Element, hint: string): boolean {
-  for (const name of element.querySelectorAll(UNCOLLECTED_SELECTOR)) {
+  for (const name of dom.querySelectorAll(element, UNCOLLECTED_SELECTOR)) {
     const text = normalizeKey(name.textContent ?? "");
     if (text.length > 0 && hint.includes(text)) return true;
   }

@@ -171,7 +171,12 @@ const ROWS =
   `<form id="f6"><span id="n6">New</span> <span>branch</span></form>` +
   `<form id="f8"><div><span>New</span> <span>branch</span></div><div><span>New</span> <span>branch</span></div></form>` +
   `<section id="s9"><div><span>New</span> <span>branch</span></div></section>` +
-  `<div id="moving"><form id="f10"><span>New</span> <span>branch</span></form></div><div id="kept" translate="no"></div>`;
+  `<div id="moving"><form id="f10"><span>New</span> <span>branch</span></form></div><div id="kept" translate="no"></div>` +
+  // Round 4: a usage panel's header bb adds into a form, a question's tab,
+  // a machine's row that is a form.
+  `<form id="f12"><p id="p12">Settings</p></form>` +
+  `<form id="f13" data-question-form><div data-question-tabs><button><span>Question 1</span></button></div></form>` +
+  `<form id="f14" data-machine-row aria-label="Open Settings" title="Archive"></form>`;
 
 /**
  * `ROWS` in `locale`, its forms' controls named after `ROW_MEMBERS`
@@ -239,6 +244,19 @@ async function changes(page: Page, locale: string, hiding: boolean): Promise<{ p
           },
           // A form with a row moves under translate="no".
           () => append.call(byId("kept"), byId("f10")),
+          // A usage panel's header comes into a form with a label after it.
+          () => byId("f12").insertAdjacentHTML("beforeend", "<div data-provider-usage-header></div><p>Archive</p>"),
+          // The form's controls are renamed (its past names stay), then bb
+          // changes its label and adds an aside elsewhere in one batch.
+          () => {
+            for (const input of Element.prototype.querySelectorAll.call(byId("f12"), 'input[type="hidden"]')) {
+              Element.prototype.setAttribute.call(input, "name", `ok-${Element.prototype.getAttribute.call(input, "name")}`);
+            }
+          },
+          () => {
+            byId("p12").textContent = "Archive";
+            main.insertAdjacentHTML("beforeend", "<aside><p>Archive</p></aside>");
+          },
         ];
         const settle = async () => {
           await new Promise((resolve) => setTimeout(resolve, 0));

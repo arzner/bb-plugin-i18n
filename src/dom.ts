@@ -287,12 +287,25 @@ export function hidesMembers(node: Node): boolean {
   const prototype = Object.getPrototypeOf(node) as object | null;
   if (prototype === null) return false;
   for (const control of FORM_ELEMENTS.call(node) as HTMLFormControlsCollection) {
-    if (namesMember(control, prototype)) return true;
+    if (namesMember(control, prototype)) return remember(node);
   }
   for (const image of querySelectorAll(node, "img")) {
-    if (namesMember(image, prototype)) return true;
+    if (namesMember(image, prototype)) return remember(node);
   }
   return false;
+}
+
+/**
+ * The forms `hidesMembers` found hiding a member once. A read of a hidden
+ * member that code of bb's markup made before (the error `hidingFormOnPage`
+ * is asked about) put the control into the form's past names, which no
+ * control's name tells any more after a rename: such a form still counts.
+ */
+const HID_MEMBERS = new WeakSet<Node>();
+
+function remember(form: Node): true {
+  HID_MEMBERS.add(form);
+  return true;
 }
 
 /**
@@ -302,15 +315,16 @@ export function hidesMembers(node: Node): boolean {
  */
 export function hidingFormOnPage(node: Node): boolean {
   const root = NODE_METHODS !== undefined ? NODE_METHODS.getRootNode.call(node) : (own(node, "getRootNode").call(node) as Node);
-  if (hidesMembers(root)) return true;
+  const hides = (element: Node) => HID_MEMBERS.has(element) || hidesMembers(element);
+  if (hides(root)) return true;
   // A document or a fragment: each element in it, and what it holds.
   const tops: Element[] = [];
   if (isElement(root)) tops.push(root);
   else for (let child = firstChild(root); child !== null; child = nextSibling(child)) if (isElement(child)) tops.push(child);
   for (const top of tops) {
-    if (hidesMembers(top)) return true;
+    if (hides(top)) return true;
     for (const form of querySelectorAll(top, "form")) {
-      if (hidesMembers(form)) return true;
+      if (hides(form)) return true;
     }
   }
   return false;
