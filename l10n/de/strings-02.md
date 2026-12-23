@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Closed | Geschlossen | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.50-31.json` |
+| Closed | Geschlossen<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
+| closed | geschlossen<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | geschl.<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“ | `context.json` |
+| closed | geschlossen<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
 | Closing agent | Schließt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
@@ -729,7 +734,7 @@
 | Do you want to run this command? | Möchtest du diesen Befehl ausführen? | thread-detail (title) | `src/bb-0.50-22.json` |
 | Docs | Dokumentation | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.50-27.json` |
 | Docs panel options | Optionen des Dokumentationsbereichs |  | `src/bb-0.52-templates.json` |
-| Docs shows changes from other windows, agents and | Docs zeigt Änderungen aus anderen Fenstern, von Agents und |  | `src/bb-0.50-08.json` |
+| Docs shows changes from other windows, agents and | „Dokumentation“ zeigt Änderungen aus anderen Fenstern, von Agents und |  | `src/bb-0.50-08.json` |
 | Docs, open in split | Dokumentation, in geteilter Ansicht geöffnet |  | `src/bb-0.52-templates.json` |
 | Document | Dokument | plugin docs (title) | `src/bb-0.50-29.json` |
 | Document actions | Dokumentaktionen | plugin docs (aria-label) | `src/bb-0.50-29.json` |
@@ -1011,6 +1016,5 @@
 | Failed to change the agent option. | Die Agent-Option konnte nicht geändert werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to change the bb CLI install. | Die Installation der bb CLI konnte nicht geändert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to change when the queued message sends | Sendezeit der Nachricht in der Warteschlange konnte nicht geändert werden | QueuedMessagesList (fallbackMessage) | `src/bb-0.50-19.json` |
-| Failed to check thread state | Thread-Status konnte nicht geprüft werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

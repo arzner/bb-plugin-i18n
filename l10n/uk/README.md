@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5217 |
-| kept in English on purpose | 52 |
+| kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 344 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 37 |
+| context-dependent translations | 38 |
 | sentences translated as one unit | 127 |
 | window titles | 40 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy on select |
-| [2](strings-02.md) | Copy pairing code | Hide from list |
-| [3](strings-03.md) | Hide from sidebar | Open or close the focused composer's mod… |
-| [4](strings-04.md) | Open plugin | Send one message to several threads |
-| [5](strings-05.md) | Send options | Usage could not be refreshed. |
-| [6](strings-06.md) | Usage could not be refreshed. Showing la… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy notification |
+| [2](strings-02.md) | Copy on select | Hide from footer |
+| [3](strings-03.md) | Hide from list | Open on skills.sh |
+| [4](strings-04.md) | Open or close the focused composer's mod… | Send now |
+| [5](strings-05.md) | Send one message to several threads | Usage could not be collected. Showing la… |
+| [6](strings-06.md) | Usage could not be refreshed. | ⚡ agent |
 
 ## Templates
 
@@ -150,12 +150,12 @@ examples of the numbers it is used for.
 | Today, `{n}`:`{n2}` | Сьогодні, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Сьогодні, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Сьогодні, `{n}`:`{n2}` PM |
-| Explored `{n}` file<br>Explored `{n}` files | **1, 21, 31:** Досліджено: `{n}` файл<br>**2, 3, 4:** Досліджено: `{n}` файли<br>**0, 5, 6:** Досліджено: `{n}` файлів<br>**0.5:** Досліджено: `{n}` файлу |
-| Explored `{n}` search<br>Explored `{n}` searches | **1, 21, 31:** Досліджено: `{n}` пошук<br>**2, 3, 4:** Досліджено: `{n}` пошуки<br>**0, 5, 6:** Досліджено: `{n}` пошуків<br>**0.5:** Досліджено: `{n}` пошуку |
-| Explored `{n}` list<br>Explored `{n}` lists | **1, 21, 31:** Досліджено: `{n}` список<br>**2, 3, 4:** Досліджено: `{n}` списки<br>**0, 5, 6:** Досліджено: `{n}` списків<br>**0.5:** Досліджено: `{n}` списку |
-| Exploring `{n}` file<br>Exploring `{n}` files | **1, 21, 31:** Досліджує `{n}` файл<br>**2, 3, 4:** Досліджує `{n}` файли<br>**0, 5, 6:** Досліджує `{n}` файлів<br>**0.5:** Досліджує `{n}` файлу |
-| Exploring `{n}` search<br>Exploring `{n}` searches | **1, 21, 31:** Досліджує `{n}` пошук<br>**2, 3, 4:** Досліджує `{n}` пошуки<br>**0, 5, 6:** Досліджує `{n}` пошуків<br>**0.5:** Досліджує `{n}` пошуку |
-| Exploring `{n}` list<br>Exploring `{n}` lists | **1, 21, 31:** Досліджує `{n}` список<br>**2, 3, 4:** Досліджує `{n}` списки<br>**0, 5, 6:** Досліджує `{n}` списків<br>**0.5:** Досліджує `{n}` списку |
+| Explored `{n}` file<br>Explored `{n}` files | **1, 21, 31:** Вивчено: `{n}` файл<br>**2, 3, 4:** Вивчено: `{n}` файли<br>**0, 5, 6:** Вивчено: `{n}` файлів<br>**0.5:** Вивчено: `{n}` файлу |
+| Explored `{n}` search<br>Explored `{n}` searches | **1, 21, 31:** Вивчено: `{n}` пошук<br>**2, 3, 4:** Вивчено: `{n}` пошуки<br>**0, 5, 6:** Вивчено: `{n}` пошуків<br>**0.5:** Вивчено: `{n}` пошуку |
+| Explored `{n}` list<br>Explored `{n}` lists | **1, 21, 31:** Вивчено: `{n}` список<br>**2, 3, 4:** Вивчено: `{n}` списки<br>**0, 5, 6:** Вивчено: `{n}` списків<br>**0.5:** Вивчено: `{n}` списку |
+| Exploring `{n}` file<br>Exploring `{n}` files | **1, 21, 31:** Вивчає `{n}` файл<br>**2, 3, 4:** Вивчає `{n}` файли<br>**0, 5, 6:** Вивчає `{n}` файлів<br>**0.5:** Вивчає `{n}` файлу |
+| Exploring `{n}` search<br>Exploring `{n}` searches | **1, 21, 31:** Вивчає `{n}` пошук<br>**2, 3, 4:** Вивчає `{n}` пошуки<br>**0, 5, 6:** Вивчає `{n}` пошуків<br>**0.5:** Вивчає `{n}` пошуку |
+| Exploring `{n}` list<br>Exploring `{n}` lists | **1, 21, 31:** Вивчає `{n}` список<br>**2, 3, 4:** Вивчає `{n}` списки<br>**0, 5, 6:** Вивчає `{n}` списків<br>**0.5:** Вивчає `{n}` списку |
 | Reply to `{n}` thread<br>Reply to `{n}` threads | Відповісти в треди (`{n}`) |
 | Sent to `{n}` thread<br>Sent to `{n}` threads | Надіслано в треди: `{n}` |
 | Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | Не вдалося надіслати в треди: `{n}` |
@@ -310,8 +310,8 @@ examples of the numbers it is used for.
 | Assigned to #`{n}` | Задачу #`{n}` призначено тобі |
 | Unassigned from #`{n}` | Задачу #`{n}` більше не призначено тобі |
 | `{n}` list<br>`{n}` lists | **1, 21, 31:** `{n}` список<br>**2, 3, 4:** `{n}` списки<br>**0, 5, 6:** `{n}` списків<br>**0.5:** `{n}` списку |
-| Explored {list} | Досліджено: {list} |
-| Exploring {list} | Досліджує {list} |
+| Explored {list} | Вивчено: {list} |
+| Exploring {list} | Вивчає {list} |
 | Created `{n}` file<br>Created `{n}` files | **1, 21, 31:** Створено: `{n}` файл<br>**2, 3, 4:** Створено: `{n}` файли<br>**0, 5, 6:** Створено: `{n}` файлів<br>**0.5:** Створено: `{n}` файлу |
 | Deleted `{n}` file<br>Deleted `{n}` files | **1, 21, 31:** Видалено: `{n}` файл<br>**2, 3, 4:** Видалено: `{n}` файли<br>**0, 5, 6:** Видалено: `{n}` файлів<br>**0.5:** Видалено: `{n}` файлу |
 | Edited `{n}` file<br>Edited `{n}` files | **1, 21, 31:** Змінено: `{n}` файл<br>**2, 3, 4:** Змінено: `{n}` файли<br>**0, 5, 6:** Змінено: `{n}` файлів<br>**0.5:** Змінено: `{n}` файлу |
@@ -330,10 +330,10 @@ examples of the numbers it is used for.
 | Generated `{n}` image<br>Generated `{n}` images | **1, 21, 31:** Згенеровано: `{n}` зображення<br>**2, 3, 4:** Згенеровано: `{n}` зображення<br>**0, 5, 6:** Згенеровано: `{n}` зображень<br>**0.5:** Згенеровано: `{n}` зображення |
 | Generating `{n}` image<br>Generating `{n}` images | **1, 21, 31:** Генерує `{n}` зображення<br>**2, 3, 4:** Генерує `{n}` зображення<br>**0, 5, 6:** Генерує `{n}` зображень<br>**0.5:** Генерує `{n}` зображення |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1, 21, 31:** План оновлено `{n}` раз<br>**2, 3, 4:** План оновлено `{n}` рази<br>**0, 5, 6:** План оновлено `{n}` разів<br>**0.5:** План оновлено `{n}` раза |
-| `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` пошуковий запит<br>**2, 3, 4:** `{n}` пошукові запити<br>**0, 5, 6:** `{n}` пошукових запитів<br>**0.5:** `{n}` пошукового запиту |
+| `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` запит<br>**2, 3, 4:** `{n}` запити<br>**0, 5, 6:** `{n}` запитів<br>**0.5:** `{n}` запиту |
 | `{n}` plugin step<br>`{n}` plugin steps | **1, 21, 31:** `{n}` крок плагіна<br>**2, 3, 4:** `{n}` кроки плагіна<br>**0, 5, 6:** `{n}` кроків плагіна<br>**0.5:** `{n}` кроку плагіна |
-| Researched {list} | Досліджено в інтернеті: {list} |
-| Researching {list} | Досліджує в інтернеті: {list} |
+| Researched {list} | Вивчено в інтернеті: {list} |
+| Researching {list} | Вивчає в інтернеті: {list} |
 | `{n}` file change<br>`{n}` file changes | **1, 21, 31:** `{n}` зміна у файлах<br>**2, 3, 4:** `{n}` зміни у файлах<br>**0, 5, 6:** `{n}` змін у файлах<br>**0.5:** `{n}` зміни у файлах |
 | Waiting for approval on {list} | Очікування схвалення: {list} |
 | Denied {list} | Відхилено: {list} |
@@ -1397,6 +1397,7 @@ else the string's own row applies.
 | draft | in the plugin "bb--github-pr-status" | чернетка | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | merged | in the plugin "bb--github-pr-status" | злито | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | закрито | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| and try again. | next to "getbb.app rejected the new pairing." | і спробувати знову. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 
@@ -1431,18 +1432,18 @@ Lines of the English column are spellings of the same sentence.
 | Searching │ for `{name}` | Шукає │ «`{name}`» | timeline: a search in progress; {name} is the query |
 | Searching │ in `{name}` | Шукає │ у `{name}` | timeline: a search in progress; {name} is the folder or file |
 | Searching │ files | Шукає │ у файлах | timeline: a search in progress; no query and no folder |
-| Explored │ `{n}` file<br>Explored │ `{n}` files | **1, 21, 31:** Досліджено: │ `{n}` файл<br>**2, 3, 4:** Досліджено: │ `{n}` файли<br>**0, 5, 6:** Досліджено: │ `{n}` файлів<br>**0.5:** Досліджено: │ `{n}` файлу | timeline: header of a finished group of files read |
-| Explored │ `{n}` search<br>Explored │ `{n}` searches | **1, 21, 31:** Досліджено: │ `{n}` пошук<br>**2, 3, 4:** Досліджено: │ `{n}` пошуки<br>**0, 5, 6:** Досліджено: │ `{n}` пошуків<br>**0.5:** Досліджено: │ `{n}` пошуку | timeline: header of a finished group of searches |
-| Explored │ `{n}` list<br>Explored │ `{n}` lists | **1, 21, 31:** Досліджено: │ `{n}` список<br>**2, 3, 4:** Досліджено: │ `{n}` списки<br>**0, 5, 6:** Досліджено: │ `{n}` списків<br>**0.5:** Досліджено: │ `{n}` списку | timeline: header of a finished group of file listings |
-| Explored │ {list} | Досліджено: │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
-| Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Досліджує │ `{n}` файл<br>**2, 3, 4:** Досліджує │ `{n}` файли<br>**0, 5, 6:** Досліджує │ `{n}` файлів<br>**0.5:** Досліджує │ `{n}` файлу | timeline: header of a running group of files read |
-| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Досліджує │ `{n}` пошук<br>**2, 3, 4:** Досліджує │ `{n}` пошуки<br>**0, 5, 6:** Досліджує │ `{n}` пошуків<br>**0.5:** Досліджує │ `{n}` пошуку | timeline: header of a running group of searches |
-| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Досліджує │ `{n}` список<br>**2, 3, 4:** Досліджує │ `{n}` списки<br>**0, 5, 6:** Досліджує │ `{n}` списків<br>**0.5:** Досліджує │ `{n}` списку | timeline: header of a running group of file listings |
-| Exploring │ {list} | Досліджує │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | **1, 21, 31:** Вивчено: │ `{n}` файл<br>**2, 3, 4:** Вивчено: │ `{n}` файли<br>**0, 5, 6:** Вивчено: │ `{n}` файлів<br>**0.5:** Вивчено: │ `{n}` файлу | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | **1, 21, 31:** Вивчено: │ `{n}` пошук<br>**2, 3, 4:** Вивчено: │ `{n}` пошуки<br>**0, 5, 6:** Вивчено: │ `{n}` пошуків<br>**0.5:** Вивчено: │ `{n}` пошуку | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | **1, 21, 31:** Вивчено: │ `{n}` список<br>**2, 3, 4:** Вивчено: │ `{n}` списки<br>**0, 5, 6:** Вивчено: │ `{n}` списків<br>**0.5:** Вивчено: │ `{n}` списку | timeline: header of a finished group of file listings |
+| Explored │ {list} | Вивчено: │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
+| Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Вивчає │ `{n}` файл<br>**2, 3, 4:** Вивчає │ `{n}` файли<br>**0, 5, 6:** Вивчає │ `{n}` файлів<br>**0.5:** Вивчає │ `{n}` файлу | timeline: header of a running group of files read |
+| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Вивчає │ `{n}` пошук<br>**2, 3, 4:** Вивчає │ `{n}` пошуки<br>**0, 5, 6:** Вивчає │ `{n}` пошуків<br>**0.5:** Вивчає │ `{n}` пошуку | timeline: header of a running group of searches |
+| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Вивчає │ `{n}` список<br>**2, 3, 4:** Вивчає │ `{n}` списки<br>**0, 5, 6:** Вивчає │ `{n}` списків<br>**0.5:** Вивчає │ `{n}` списку | timeline: header of a running group of file listings |
+| Exploring │ {list} | Вивчає │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
 | Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | **1, 21, 31:** План оновлено │ `{n}` раз<br>**2, 3, 4:** План оновлено │ `{n}` рази<br>**0, 5, 6:** План оновлено │ `{n}` разів<br>**0.5:** План оновлено │ `{n}` раза | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
 | Updating │ plan | Оновлення │ плану | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
-| Researched │ {list} | Досліджено в інтернеті: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
-| Researching │ {list} | Досліджує в інтернеті: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researched │ {list} | Вивчено в інтернеті: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | Вивчає в інтернеті: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Очікування │ схвалення: {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Відхилено: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Generating │ `{n}` image<br>Generating │ `{n}` images | **1, 21, 31:** Генерує │ `{n}` зображення<br>**2, 3, 4:** Генерує │ `{n}` зображення<br>**0, 5, 6:** Генерує │ `{n}` зображень<br>**0.5:** Генерує │ `{n}` зображення | timeline: header of a group of images being generated (bb splits "Generating 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare noun «Генерація» takes no count in the nominative. |

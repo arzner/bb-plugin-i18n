@@ -168,6 +168,8 @@ describe.each(REGISTRY)("bb i18n translate with the context entries of %s", (loc
   it("applies an entry to the key with a trailing mark, as the translator does", () => {
     for (const entry of entries) {
       if (Object.prototype.hasOwnProperty.call(DICTIONARIES[locale], `${entry.en}:`)) continue;
+      // A key that ends in a mark takes no second one (TRAILING_PUNCTUATION): "and try again.".
+      if (/[.:!?…]$/.test(entry.en)) continue;
       const listed = explain(locale, `${entry.en}:`).context ?? [];
       expect(listed.map(({ key }) => key)).toContain(entry.en);
     }

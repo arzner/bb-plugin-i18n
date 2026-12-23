@@ -155,7 +155,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Add server…": "新增伺服器…",
   "Add source": "新增來源",
   "Add sub-task": "新增子任務",
-  "Add this file to a Docs vault before uploading images": "上傳圖片前，請先將此檔案新增到 Docs 保存庫",
+  "Add this file to a Docs vault before uploading images": "上傳圖片前，請先將此檔案新增到「文件」的保存庫",
   "Add title": "新增標題",
   "Add to chat": "加入對話",
   "Add to draft": "加入草稿",
@@ -2067,7 +2067,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Interrupted while editing": "編輯時被中斷",
   "Interrupted while renaming": "重新命名時被中斷",
   "Interrupted workflow:": "工作流程被中斷：",
-  "Invalid Docs link. Expected a vault and a Markdown or HTML path.": "無效的 Docs 連結。應包含保存庫以及 Markdown 或 HTML 路徑。",
+  "Invalid Docs link. Expected a vault and a Markdown or HTML path.": "無效的「文件」連結。應包含保存庫以及 Markdown 或 HTML 路徑。",
   "Invalid custom theme name": "自訂主題名稱無效",
   "Invalid diff target": "差異目標無效",
   "Invalid git branch name": "Git 分支名稱無效",
@@ -2882,7 +2882,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Open folder in…": "開啟資料夾方式…",
   "Open getbb.app": "開啟 getbb.app",
   "Open in": "開啟方式",
-  "Open in Docs": "在 Docs 中開啟",
+  "Open in Docs": "在「文件」中開啟",
   "Open in browser": "在瀏覽器中開啟",
   "Open in editor": "在編輯器中開啟",
   "Open in external browser": "在外部瀏覽器中開啟",
@@ -5167,7 +5167,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "first cut · 00:42": "初剪 · 00:42",
   "getbb.app couldn't handle that request right now. Try again in a minute.": "getbb.app 目前無法處理該請求，請一分鐘後重試。",
   "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.": "getbb.app 將忘記此 bb。在你重新登入之前，遠端存取和託管服務將停止。",
-  "getbb.app rejected the new pairing.": "getbb.app 拒絕了新的配對。",
   "getbb.app rejected the new pairing. Try again.": "getbb.app 拒絕了新的配對，請重試。",
   "grok usage printed an unexpected answer.": "grok usage 輸出了非預期的結果。",
   "inline-vis code blocks": "inline-vis 程式碼區塊",
@@ -6500,6 +6499,7 @@ export const context: readonly ContextEntry[] = [
   { en: "draft", text: "草稿", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
   { en: "merged", text: "已合併", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
   { en: "closed", text: "已關閉", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "Get a new code", text: "Get a new code", condition: "siblingText", value: "getbb.app rejected the new pairing.", note: "bb connect, a rejected pairing: \"getbb.app rejected the new pairing.\", the link \"Get a new code\" and \" and try again.\" (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

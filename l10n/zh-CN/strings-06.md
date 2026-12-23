@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set a goal — keep working until the condition is met | 设定目标 — 持续工作直到满足条件 |  | `src/bb-0.51-04.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果仓库的 marketplace.json 不在根目录，请设置子目录。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Set due date | 设置截止日期 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Set how many warm worktrees a project keeps | 设置项目保留多少个预热工作树 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
@@ -1007,6 +1008,5 @@
 | Type: BB Official | 类型：BB Official |  | `src/bb-0.52-templates.json` |
 | Type: BB Official, User | 类型：BB Official、用户 |  | `src/bb-0.52-templates.json` |
 | Type: Included in plugin | 类型：包含在插件中 |  | `src/bb-0.52-templates.json` |
-| Type: Included in plugin, BB Official | 类型：包含在插件中、BB Official |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

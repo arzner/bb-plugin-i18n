@@ -293,7 +293,7 @@
  },
  {
   "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
-  "zh-TW": "無效的 Docs 連結。應包含保存庫以及 Markdown 或 HTML 路徑。"
+  "zh-TW": "無效的「文件」連結。應包含保存庫以及 Markdown 或 HTML 路徑。"
  },
  {
   "en": "Invalid task link. Expected a task key like TSK-4.",
@@ -1041,7 +1041,7 @@
  },
  {
   "en": "Open in Docs",
-  "zh-TW": "在 Docs 中開啟"
+  "zh-TW": "在「文件」中開啟"
  },
  {
   "en": "Open in right panel",

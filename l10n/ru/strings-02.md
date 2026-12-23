@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Clear sort | Сбросить сортировку | plugin automations, plugin skills, resource-list (text) | `src/bb-0.50.json` |
 | clearThreadBannerActivity(thread, threadId, kind)), ); queryClient.setQueriesData | *same as English* |  | `src/wave2-12.json` |
 | CLI command | Команда CLI | thread-detail (label) | `src/wave2-07.json` |
 | CLI not found | CLI не найден | thread-and-compose (text) | `src/bb-0.50.json` |
@@ -779,7 +780,7 @@
 | Do you want to run this command? | Запустить эту команду? | thread-detail (title) | `src/wave2-08.json` |
 | Docs | Документация | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `core.json` |
 | Docs panel options | Параметры панели документации |  | `src/bb-0.52-templates.json` |
-| Docs shows changes from other windows, agents and | Docs показывает изменения из других окон, агентов и |  | `src/wave5.json` |
+| Docs shows changes from other windows, agents and | «Документация» показывает изменения из других окон, агентов и |  | `src/wave5.json` |
 | Docs, open in split | Документация, открыто рядом |  | `src/bb-0.52-templates.json` |
 | Document | Документ | plugin docs (title) | `src/bb-0.50-plugins.json` |
 | Document actions | Действия с документом | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |
@@ -1016,6 +1017,5 @@
 | Expected pull request merge action response. | Ожидался ответ на действие слияния пул-реквеста. |  | `src/wave2-08.json` |
 | Expected pull request ready action response. | Ожидался ответ на действие готовности пул-реквеста. |  | `src/wave2-08.json` |
 | Expected squash merge action response. | Ожидался ответ на действие squash-слияния. |  | `src/wave2-08.json` |
-| Experimental | Эксперимент | plugin-display-name (label) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

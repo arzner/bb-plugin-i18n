@@ -147,7 +147,7 @@
 | Add server… | サーバーを追加… | plugin server-switcher (text) | `src/bb-0.51-07.json` |
 | Add source | ソースを追加 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | サブタスクを追加 | plugin tasks (text) | `src/bb-0.51-07.json` |
-| Add this file to a Docs vault before uploading images | 画像をアップロードする前に、このファイルを Docs の保管庫に追加してください | plugin docs (text) | `src/bb-0.51-07.json` |
+| Add this file to a Docs vault before uploading images | 画像をアップロードする前に、このファイルを「ドキュメント」の保管庫に追加してください | plugin docs (text) | `src/bb-0.51-07.json` |
 | Add title | タイトルを追加 | plugin prompt-library (text, placeholder) | `src/bb-0.51-07.json` |
 | Add to chat | チャットに追加 | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-01.json` |
 | Add to draft | 下書きに追加 | plugin-frontend (text) | `src/bb-0.51-01.json` |
@@ -265,6 +265,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | bb サーバー内で動作し、自身のツールでマシンにアクセスするエージェントです。そのため、スレッドの開始にプロジェクトやマシンは不要です。モデル選択に bb harness が追加されます。モデルプロバイダーへのサインインは「設定 → プラグイン → bb harness」で行います。オフの間、bb harness のスレッドは閲覧できますが、続行はできません。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | API キー（次に入力します） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 式の説明を生成中にエラーが発生しました。cron 式の構文を確認してください。 | plugin automations (text) | `src/bb-0.52-03.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-03.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 要素に注釈を付ける | plugin agent-annotations (text) | `src/bb-0.51-07.json` |
 | Annotate elements is available in the desktop app | 「要素に注釈を付ける」はデスクトップアプリで利用できます | plugin agent-annotations (text) | `src/bb-0.51-07.json` |
@@ -1013,6 +1014,5 @@
 | Converting pull request to draft | プルリクエストを下書きに変換しています | plugin github-pr-status (loading) | `src/bb-0.51-07.json` |
 | Cool, muted arctic blues | 落ち着いた寒色系のアークティックブルー | index (description) | `src/bb-0.51-01.json` |
 | Copied | コピーしました | AddMachineDialog, ToolsView, index +8 (text, label, title) | `src/bb-0.51-01.json` |
-| Copied image exceeds 35 MB | コピーした画像が 35 MB を超えています | index (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

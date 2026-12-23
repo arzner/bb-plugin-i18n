@@ -1702,10 +1702,10 @@ placeholders:
   template of the language, one whose English starts with its only
   placeholder, a `{n}`, and a space ("{n} file|{n} files", "{n} search|{n}
   searches", "{n} list|{n} lists"), and is translated by it, so every count
-  takes its own plural form («Исследовано: 2 файла, 1 поиск»). The
+  takes its own plural form («Изучено: 2 файла, 1 поиск»). The
   translated items are joined with ", ", or with the enumeration comma "、"
   after an item that ends in Han or kana, as Chinese and Japanese write a
-  list («探索しました：2個のファイル、1回の検索»; Korean keeps the comma).
+  list («探索：2個のファイル、1回の検索»; Korean keeps the comma).
   A list with an item no count template matches leaves the template
   unmatched: "Explored 2 files, ran 1 command", a summary of several kinds
   of work, is no list but a [work summary](#work-summaries-of-several-concepts). A `{list}` takes up to 240 characters on
@@ -1846,15 +1846,15 @@ express that, so the language's templates read it concept by concept
   has no template, it stays English, and no other template reads it
   ("Ran {name}" would take "2 commands, explored 1 file" for a name).
 
-As a closed step's header the summary is one text node: «Исследовано: 3
+As a closed step's header the summary is one text node: «Изучено: 3
 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». A group's
 header is two pieces, bb's verb and the rest ("Explored" + "3 files, 1
 search, edited 2 files, ran 1 command"): the [row](#sentences-split-into-pieces)
 of the first concept translates them as it does alone, and the later
 concepts follow in the last piece, translated and joined as above
-(«Исследовано:» + «3 файла, 1 поиск; изменено: 2 файла; выполнено: 1
+(«Изучено:» + «3 файла, 1 поиск; изменено: 2 файла; выполнено: 1
 команда»); without such a row, the verb reads as a label of its own and
-the rest, counts first, as above («Выполнено» + «2 команды; исследовано: 1
+the rest, counts first, as above («Выполнено» + «2 команды; изучено: 1
 файл»). The row's hint, the whole summary, reads as the closed step's
 header, with the [status of its steps](#templates-with-numbers-and-names)
 after it where there is one.
@@ -2983,9 +2983,11 @@ section.
   cannot cross a link (#164), so bb connect's line about the machine
   limit ("Your <host> account has reached its machine limit." + the link
   "Revoke a device you no longer use" + "in the dashboard, then try
-  again.") stays English whole, its link too, and the line after a
-  rejected pairing ("getbb.app rejected the new pairing." + the link "Get
-  a new code" + " and try again.") keeps its tail English (#330). The
+  again.") stays English whole, its link too. The line after a rejected
+  pairing ("getbb.app rejected the new pairing." + the link "Get a new
+  code" + " and try again.") reads whole where the tail can go on from
+  the link's verb, by a context entry next to the lead (ru, uk, de, es,
+  pt-BR), and stays English whole elsewhere (#330). The
   Account Pooler's hub line reads a lone machine named "no machines" (in
   any spacing: "no  machines" too, as keys are read with their whitespace
   collapsed) as bb's own "no machines" (no machine uses the hub): bb

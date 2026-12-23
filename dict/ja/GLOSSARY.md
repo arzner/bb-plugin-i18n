@@ -483,16 +483,16 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    without a query 検索しました：{name} 内, with neither
    ファイルを + 検索しました (the noun moves into the verb piece). The query is
    the user's text and goes in 「」.
-6. **Exploration headers:** 探索しました：{n}個のファイル (also {n}回の検索, {n}件の一覧), 探索中：… in
-   progress. The same text serves the header as one text node
+6. **Exploration headers:** 探索：{n}個のファイル (also {n}回の検索, {n}件の一覧), 探索中：… in
+   progress; done work is the bare noun before ：, without しました (item 10, #396). The same text serves the header as one text node
    (`patterns.json`). A header that counts several kinds ("Explored 2 files, 1
-   search") joins the counts with 、: 探索しました：2個のファイル、1回の検索 (`{list}`, #122).
+   search") joins the counts with 、: 探索：2個のファイル、1回の検索 (`{list}`, #122).
    A summary that also names other work ("…, edited 2 files, ran 1
    command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): {n}件のエラー, {n}件の中断, joined with 、:
    2件のエラー、1件の中断; in the row's hint in full-width parentheses after the
-   summary: 実行しました：2件のコマンド（1件のエラー）.
+   summary: 実行：2件のコマンド（1件のエラー）.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: ファイルを見つけました：{name2} 内のパターン「{name}」
    (done), ファイルを検索中：パターン「{name}」 (in progress).
@@ -502,16 +502,22 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): 送信先： + the recipient's thread link, glued, the counterpart of 送信元：
    ("Message from"); the title is a fixed slot after the label and stays as
    written, so the order is a label, not a sentence.
-10. **Work summaries** (#263). The verb, ：, the count, as in item 6:
-    作成しました／削除しました／編集しました／名前を変更しました：{n}個のファイル,
-    表示しました／生成しました：{n}枚の画像, 実行しました：{n}件のサブエージェント,
-    プランを更新しました：{n}回, web research 調査しました：2件の検索クエリ、1件の Web ページ; in
+10. **Work summaries** (#263). The verb as a bare noun, ：, the count, as in item 6:
+    作成／削除／編集／名前変更：{n}個のファイル, 表示／生成：{n}枚の画像,
+    実行：{n}件のコマンド (also 件のサブエージェント, 個のツール, 件のプラグインステップ),
+    プラン更新：{n}回, web research 調査：2件の検索クエリ、1件の Web ページ. Done work
+    takes no しました (#396): with it a summary of two concepts did not fit a
+    phone's row (探索しました：1個のファイル、実行しました：1個のツール, 406 px in a row of
+    326 px; 探索：1個のファイル、実行：1個のツール, 287 px); 中 still marks work in
+    progress. A single row of one step keeps its sentence (ファイルを読み取りました, 検索しました：…). In
     progress 作成中／削除中／編集中／名前を変更中：…, 表示中／生成中：…, 実行中：{n}件のコマンド
     (also 件のサブエージェント, 個のツール, 件のプラグインステップ), 調査中：…. A summary of
     several concepts joins them with 、, as the counts of one list:
-    探索しました：3個のファイル、1回の検索、編集しました：2個のファイル、実行しました：1件のコマンド. A group's
+    探索：3個のファイル、1回の検索、編集：2個のファイル、実行：1件のコマンド. A group's
     header keeps the pieces of its first concept and adds the rest after
-    the second piece. Approval groups of several kinds:
+    the second piece; its verb is the same bare noun before ： (a row: 実行： +
+    2件のコマンド、探索：1個のファイル, not the bare 実行しました), so it reads as the
+    closed step's summary (#396). Approval groups of several kinds:
     承認を待っています：1件のコマンド、2件のファイル変更, 拒否しました：1件のコマンド、1個のツール.
 
 ## Decisions
@@ -902,10 +908,18 @@ An account's title in bb harness's list of signed-in accounts is a name place
 "not accepting" has an empty plain entry: only the hub line's rows translate
 it. "· refreshing…" after them is an exact entry.
 
-Kept English on purpose, so that a line does not mix languages: bb connect's
-line about the machine limit, whose link "Revoke a device you no longer use"
-has an empty value (a row cannot cross a link, #164), and the tail " and try
-again." after the link "Get a new code" of a rejected pairing.
+Kept English whole on purpose, so that a line does not mix languages: bb
+connect's line about the machine limit ("Your <host> account has reached its
+machine limit." + the link "Revoke a device you no longer use" + "in the
+dashboard, then try again."). A row cannot cross a link (#164), the sentence
+around the link has no entry, and the link has an empty value (#330).
+
+The line of a rejected pairing ("getbb.app rejected the new pairing." + the
+link "Get a new code" + " and try again.") stays English whole too: bb's space
+before the tail would stand inside the sentence after the link. The lead and
+the tail have empty values, and a context entry keeps the link English next
+to that lead (`siblingText`); the other lines with the link translate it
+(#330).
 
 bb's own space after its words stays where a row puts a full-width colon
 before a name or a value that bb writes as a text of its own ("サインアウト：
@@ -1002,6 +1016,7 @@ full-width colon above
 
 | English | ja |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in corner brackets: 「ドキュメント」で開く, 「ドキュメント」の保管庫, 無効な「ドキュメント」のリンク (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4 のサブタスク… |
 | bb's fallback "default" (a preset's branch or machine) | デフォルト：ワークツリー · main · デフォルト |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 成功 3件、失敗 1件、保留中 2件; alone in a badge: 2件失敗, 1件実行中 |

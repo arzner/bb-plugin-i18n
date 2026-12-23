@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5173 |
-| kept in English on purpose | 57 |
+| kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 344 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 38 |
+| context-dependent translations | 39 |
 | sentences translated as one unit | 140 |
 | window titles | 39 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy on select |
-| [2](strings-02.md) | Copy pairing code | Hide from sidebar |
-| [3](strings-03.md) | Hide machines | Open plugin |
-| [4](strings-04.md) | Open preview | Send options |
-| [5](strings-05.md) | Send push messages to your registered ph… | Usage could not be refreshed. Showing la… |
-| [6](strings-06.md) | Usage has not been observed for this acc… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy notification |
+| [2](strings-02.md) | Copy on select | Hide from list |
+| [3](strings-03.md) | Hide from sidebar | Open or close the focused composer's mod… |
+| [4](strings-04.md) | Open plugin | Send one message to several threads |
+| [5](strings-05.md) | Send options | Usage could not be refreshed. |
+| [6](strings-06.md) | Usage could not be refreshed. Showing la… | ⚡ agent |
 
 ## Templates
 
@@ -137,7 +137,7 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Directivas ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | **1:** Usar la rama predeterminada del repositorio. `{n}` worktree listo, así que el hilo empieza al instante.<br>**1000000, 0, 2, 3:** Usar la rama predeterminada del repositorio. `{n}` worktrees listos, así que el hilo empieza al instante. |
 | Open workspace in `{name}` | Abrir espacio de trabajo en `{name}` |
-| Ran `{n}` tool<br>Ran `{n}` tools | **1:** `{n}` herramienta ejecutada<br>**1000000, 0, 2, 3:** `{n}` herramientas ejecutadas |
+| Ran `{n}` tool<br>Ran `{n}` tools | **1:** `{n}` herramienta usada<br>**1000000, 0, 2, 3:** `{n}` herramientas usadas |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **1:** Contraer `{n}` hilo hijo<br>**1000000, 0, 2, 3:** Contraer `{n}` hilos hijo |
 | `{n}` active child thread<br>`{n}` active child threads | **1:** `{n}` hilo hijo activo<br>**1000000, 0, 2, 3:** `{n}` hilos hijo activos |
 | `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | **1:** `{n}` hilo hijo activo, requiere respuesta: `{name}`<br>**1000000, 0, 2, 3:** `{n}` hilos hijo activos, requiere respuesta: `{name}` |
@@ -334,7 +334,7 @@ examples of the numbers it is used for.
 | Generated `{n}` image<br>Generated `{n}` images | **1:** `{n}` imagen generada<br>**1000000, 0, 2, 3:** `{n}` imágenes generadas |
 | Generating `{n}` image<br>Generating `{n}` images | **1:** Generando `{n}` imagen<br>**1000000, 0, 2, 3:** Generando `{n}` imágenes |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1:** Plan actualizado `{n}` vez<br>**1000000, 0, 2, 3:** Plan actualizado `{n}` veces |
-| `{n}` search query<br>`{n}` search queries | **1:** `{n}` consulta de búsqueda<br>**1000000, 0, 2, 3:** `{n}` consultas de búsqueda |
+| `{n}` search query<br>`{n}` search queries | **1:** `{n}` consulta<br>**1000000, 0, 2, 3:** `{n}` consultas |
 | `{n}` plugin step<br>`{n}` plugin steps | **1:** `{n}` paso de plugin<br>**1000000, 0, 2, 3:** `{n}` pasos de plugin |
 | Researched {list} | Investigado: {list} |
 | Researching {list} | Investigando {list} |
@@ -1402,6 +1402,7 @@ else the string's own row applies.
 | draft | in the plugin "bb--github-pr-status" | borrador | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | merged | in the plugin "bb--github-pr-status" | fusionada | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | cerrada | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| and try again. | next to "getbb.app rejected the new pairing." | y volver a intentarlo. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

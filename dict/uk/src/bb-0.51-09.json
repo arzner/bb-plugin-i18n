@@ -293,7 +293,7 @@
  },
  {
   "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
-  "uk": "Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML."
+  "uk": "Неприпустиме посилання плагіна «Документи». Очікувалися сховище й шлях Markdown або HTML."
  },
  {
   "en": "Invalid task link. Expected a task key like TSK-4.",

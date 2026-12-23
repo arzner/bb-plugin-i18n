@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from list | Приховати зі списку | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Приховати з бічної панелі | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | Приховати машини | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | Приховати сповіщення | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
@@ -155,7 +156,7 @@
 | Interrupted workflow: | Робочий процес перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | Неприпустима назва власної теми | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Неприпустима ціль дифу | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання плагіна «Документи». Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Неприпустима назва гілки git | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Неприпустима батьківська тека. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Неприпустима коренева тека. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -1018,6 +1019,5 @@
 | Open on GitHub | Відкрити на GitHub | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | Відкрити на GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | Відкрити на skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
-| Open or close the focused composer's model picker. | Відкрити або закрити вибір моделі в полі введення у фокусі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

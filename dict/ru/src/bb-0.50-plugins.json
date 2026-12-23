@@ -191,7 +191,7 @@
  },
  {
   "en": "Add this file to a Docs vault before uploading images",
-  "ru": "Добавь этот файл в хранилище Docs, прежде чем загружать изображения",
+  "ru": "Добавь этот файл в хранилище плагина «Документация», прежде чем загружать изображения",
   "context": "plugin:docs/app · text"
  },
  {
@@ -2061,7 +2061,7 @@
  },
  {
   "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
-  "ru": "Недопустимая ссылка Docs. Ожидаются хранилище и путь к Markdown- или HTML-файлу.",
+  "ru": "Недопустимая ссылка плагина «Документация». Ожидаются хранилище и путь к Markdown- или HTML-файлу.",
   "context": "plugin:docs/app · children"
  },
  {
@@ -2921,7 +2921,7 @@
  },
  {
   "en": "Open in Docs",
-  "ru": "Открыть в Docs",
+  "ru": "Открыть в «Документации»",
   "context": "plugin:docs/app · aria-label,label"
  },
  {
@@ -5033,6 +5033,11 @@
   "en": "getbb.app rejected the new pairing.",
   "ru": "getbb.app отклонил новое сопряжение.",
   "context": "plugin:connect/app · lead"
+ },
+ {
+  "en": "and try again.",
+  "ru": "",
+  "context": "plugin:connect/app · tail"
  },
  {
   "en": "getbb.app rejected the new pairing. Try again.",

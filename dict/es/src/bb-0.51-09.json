@@ -293,7 +293,7 @@
  },
  {
   "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
-  "es": "Enlace de Documentos no válido. Se esperaba una bóveda y una ruta Markdown o HTML."
+  "es": "Enlace de «Documentos» no válido. Se esperaba una bóveda y una ruta Markdown o HTML."
  },
  {
   "en": "Invalid task link. Expected a task key like TSK-4.",
@@ -1041,7 +1041,7 @@
  },
  {
   "en": "Open in Docs",
-  "es": "Abrir en Documentos"
+  "es": "Abrir en «Documentos»"
  },
  {
   "en": "Open in right panel",

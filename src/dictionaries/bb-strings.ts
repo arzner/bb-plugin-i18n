@@ -6653,6 +6653,7 @@ export const BB_STRINGS: readonly string[] = [
   "adds a video editor where I drop raw clips onto a timeline, agents assemble a first cut with trims, captions, and music, and I review the result and request changes in plain words",
   "after:pointer-events-none after:absolute after:inset-x-1 after:-bottom-px after:h-0.5 after:rounded-full after:bg-sidebar-ring after:content-['']",
   "and fix the",
+  "and try again.",
   "anthropicUpstreamBaseUrl, codexUpstreamBaseUrl, switchThreshold, accountSelection, or parentMode",
   "app.slots.experimental_threadRailOutline",
   "app.slots.experimental_threadRowMetadata",

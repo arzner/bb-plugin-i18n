@@ -385,7 +385,7 @@
  },
  {
   "en": "Docs shows changes from other windows, agents and",
-  "ru": "Docs показывает изменения из других окон, агентов и"
+  "ru": "«Документация» показывает изменения из других окон, агентов и"
  },
  {
   "en": "Don't show a system notification for a thread that is open in a visible, focused bb window or tab. Other threads, and the same thread in a window you're not using, still notify.",

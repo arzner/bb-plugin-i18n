@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send later… | Enviar depois… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Enviar agora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | Enviar uma mensagem a várias conversas | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | Opções de envio | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
@@ -1007,6 +1008,5 @@
 | Updating… | Atualizando… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
 | Upgrade command copied | Comando de atualização copiado | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 | Uploading | Enviando | plugin composer (text) | `src/bb-0.51-10.json` |
-| Uploading attachments... | Enviando anexos... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

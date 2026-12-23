@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Searching bb tools | bb ツールを検索中 | plugin provider-acp (pending) | `src/bb-0.52-02.json` |
 | Searching commands… | コマンドを検索中… | plugin composer (text) | `src/bb-0.51-09.json` |
 | Searching files | ファイルを検索中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Searching files... | ファイルを検索中… | NewTabPage (message) | `src/bb-0.51-05.json` |
@@ -1007,6 +1008,5 @@
 | Unknown project | 不明なプロジェクト | SettingsView, plugin storage-retention (text) | `src/bb-0.51-06.json` |
 | unknown reason | 不明な理由 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Unlimited | 無制限 | plugin concurrency-limit (placeholder) | `src/bb-0.51-09.json` |
-| Unlink | 関連付けを解除 | plugin tasks (text, noneLabel) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

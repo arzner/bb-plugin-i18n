@@ -1064,6 +1064,11 @@
   "uk": "getbb.app відхилив нове сполучення."
  },
  {
+  "en": "and try again.",
+  "uk": "",
+  "context": "plugin:connect/app · tail"
+ },
+ {
   "en": "no output — silent gate, nothing surfaced",
   "uk": "немає виводу — тиха перевірка, нічого не показано"
  },

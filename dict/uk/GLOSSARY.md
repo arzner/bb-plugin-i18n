@@ -478,11 +478,13 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    {name2}» (in progress); without a folder «Виконано пошук «{name}»», without
    a query «Виконано пошук у {name}», with neither «Виконано пошук у файлах».
    The query is the user's text: it goes in «».
-6. **Exploration headers:** «Досліджено: {n} файл / пошук / список» (done),
-   «Досліджує {n} файл» (in progress), one|few|many|other. The same text
+6. **Exploration headers:** «Вивчено: {n} файл / пошук / список» (done),
+   «Вивчає {n} файл» (in progress), one|few|many|other (not «Досліджено»,
+   «Досліджує»: shorter, so the commonest summaries of two concepts fit a
+   phone's row, #396). The same text
    serves the header as one text node (`patterns.json`). A header that counts
    several kinds ("Explored 2 files, 1 search") declines every count on its
-   own: «Досліджено: 2 файли, 1 пошук» (`{list}`, #122).
+   own: «Вивчено: 2 файли, 1 пошук» (`{list}`, #122).
    A summary that also names other work ("…, edited 2 files, ran 1
    command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
@@ -503,15 +505,15 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     the participle as in items 4 and 6: «Створено / Видалено / Змінено /
     Перейменовано: {n} файл», «Переглянуто / Згенеровано: {n} зображення»,
     «Запущено: {n} субагент», «Виконано: {n} інструмент / крок плагіна»,
-    «План оновлено {n} раз / рази / разів»; web research «Досліджено в
-    інтернеті: 2 пошукові запити, 1 вебсторінка» («в інтернеті» keeps it
-    apart from exploration). In progress, a verb with the count as its
+    «План оновлено {n} раз / рази / разів»; web research «Вивчено в
+    інтернеті: 2 запити, 1 вебсторінка» («в інтернеті» keeps it apart from
+    exploration, so «запит» needs no «пошуковий», #396). In progress, a verb with the count as its
     object where the noun reads the same («Створює / Видаляє / Редагує /
     Перейменовує {n} файл», «Переглядає / Генерує {n} зображення»,
-    «Досліджує в інтернеті: …»), a colon after «Виконується» («Виконується:
+    «Вивчає в інтернеті: …»), a colon after «Виконується» («Виконується:
     {n} команда / субагент / інструмент / крок плагіна»), «Оновлення
     плану». A summary of several concepts joins them with «; » and
-    lowercases every one after the first: «Досліджено: 3 файли, 1 пошук;
+    lowercases every one after the first: «Вивчено: 3 файли, 1 пошук;
     змінено: 2 файли; виконано: 1 команда». A group's header keeps the
     pieces of its first concept and adds the rest after the second piece;
     images being generated read «Генерує» + «2 зображення» (the bare noun
@@ -938,10 +940,17 @@ title of an account in its list of signed-in accounts is a name place
 "not accepting" has an empty plain entry: only the hub line's rows translate
 it. "· refreshing…" after them is an exact entry.
 
-Kept English on purpose, so that a line does not mix languages: bb connect's
-line about the machine limit, whose link "Revoke a device you no longer use"
-has an empty value (a row cannot cross a link, #164), and the tail " and try
-again." after the link "Get a new code" of a rejected pairing.
+Kept English whole on purpose, so that a line does not mix languages: bb
+connect's line about the machine limit ("Your <host> account has reached its
+machine limit." + the link "Revoke a device you no longer use" + "in the
+dashboard, then try again."). A row cannot cross a link (#164), the sentence
+around the link has no entry, and the link has an empty value (#330).
+
+The line of a rejected pairing ("getbb.app rejected the new pairing." + the
+link "Get a new code" + " and try again.") reads whole: a context entry
+translates the tail next to that lead (`siblingText`), going on from the
+link's infinitive: «getbb.app відхилив нове сполучення. Отримати новий код і спробувати знову.» Alone the tail
+has an empty value (#330).
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
@@ -1025,6 +1034,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | uk |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name, declined in quotes or after «плагіна»: Відкрити в «Документах», до сховища «Документів», Неприпустиме посилання плагіна «Документи» (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: «Підзавдання для QA-4…» |
 | bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | типово: «Робоче дерево · main · типово» |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: «пройдено: 3, не пройдено: 1, очікують: 2»; alone in a badge the count first: «2 з помилками», «1 виконується» |

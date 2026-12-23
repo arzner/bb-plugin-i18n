@@ -424,12 +424,13 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    {name2}» (in progress); without a folder «Выполнен поиск «{name}»», without
    a query «Выполнен поиск в {name}», with neither «Выполнен поиск по файлам».
    The query is the user's text: it goes in «» and is never declined.
-6. **Exploration headers:** «Исследовано: {n} файл / поиск / список» (done),
-   «Исследует {n} файл» (in progress); the colon spares the agreement of the
+6. **Exploration headers:** «Изучено: {n} файл / поиск / список» (done),
+   «Изучает {n} файл» (in progress; not «Исследовано», «Исследует»: shorter,
+   so the commonest summaries of two concepts fit a phone's row, #396); the colon spares the agreement of the
    participle with the count, as in item 4. The same text serves the header as
    one text node (`patterns.json`). A header that counts several kinds
    ("Explored 2 files, 1 search") declines every count on its own:
-   «Исследовано: 2 файла, 1 поиск» (`{list}`, #122).
+   «Изучено: 2 файла, 1 поиск» (`{list}`, #122).
    A summary that also names other work ("…, edited 2 files, ran 1
    command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
@@ -451,18 +452,18 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     the participle as in items 4 and 6: «Создано / Удалено / Изменено /
     Переименовано: {n} файл», «Просмотрено / Сгенерировано: {n}
     изображение», «Запущено: {n} субагент», «Выполнено: {n} инструмент / шаг
-    плагина», «План обновлён {n} раз / раза»; web research «Исследовано в
-    интернете: 2 поисковых запроса, 1 веб-страница» («в интернете» keeps it
-    apart from exploration). In progress, a verb with the count as its
+    плагина», «План обновлён {n} раз / раза»; web research «Изучено в
+    интернете: 2 запроса, 1 веб-страница» («в интернете» keeps it apart from
+    exploration, so «запрос» needs no «поисковый», #396). In progress, a verb with the count as its
     object where the noun reads the same («Создаёт / Удаляет / Редактирует /
     Переименовывает {n} файл», «Просматривает / Генерирует {n}
-    изображение», «Исследует в интернете: …»), a colon after «Выполняется»
+    изображение», «Изучает в интернете: …»), a colon after «Выполняется»
     («Выполняется: {n} команда / субагент / инструмент / шаг плагина»),
     «Обновление плана». A summary of several concepts joins them with «; »
     (a concept may hold its own list with commas) and lowercases every one
-    after the first: «Исследовано: 3 файла, 1 поиск; изменено: 2 файла;
+    after the first: «Изучено: 3 файла, 1 поиск; изменено: 2 файла;
     выполнено: 1 команда». A group's header keeps the pieces of its first
-    concept and adds the rest after the second piece: «Исследовано:» + «3
+    concept and adds the rest after the second piece: «Изучено:» + «3
     файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». Where the bare
     verb of a single file's row agrees with no count («Удалён»,
     «Переименован», «Удаляется», «Переименовывается», the noun
@@ -846,10 +847,17 @@ An account's title in bb harness's list of signed-in accounts is a name place
 "not accepting" has an empty plain entry: only the hub line's rows translate
 it. "· refreshing…" after them is an exact entry.
 
-Kept English on purpose, so that a line does not mix languages: bb connect's
-line about the machine limit, whose link "Revoke a device you no longer use"
-has an empty value (a row cannot cross a link, #164), and the tail " and try
-again." after the link "Get a new code" of a rejected pairing.
+Kept English whole on purpose, so that a line does not mix languages: bb
+connect's line about the machine limit ("Your <host> account has reached its
+machine limit." + the link "Revoke a device you no longer use" + "in the
+dashboard, then try again."). A row cannot cross a link (#164), the sentence
+around the link has no entry, and the link has an empty value (#330).
+
+The line of a rejected pairing ("getbb.app rejected the new pairing." + the
+link "Get a new code" + " and try again.") reads whole: a context entry
+translates the tail next to that lead (`siblingText`), going on from the
+link's infinitive: «getbb.app отклонил новое сопряжение. Получить новый код и попробовать снова.» Alone the tail
+has an empty value (#330).
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
@@ -936,6 +944,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | ru |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name, declined in quotes or after «плагина»: Открыть в «Документации», в хранилище плагина «Документация», Недопустимая ссылка плагина «Документация» (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: «Подзадача для QA-4…» |
 | bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | по умолчанию: «Рабочее дерево · main · по умолчанию» |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: «пройдено: 3, не пройдено: 1, ожидают: 2»; alone in a badge the count first: «2 с ошибками», «1 выполняется» |

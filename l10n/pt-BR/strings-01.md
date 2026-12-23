@@ -148,7 +148,7 @@
 | Add server… | Adicionar servidor… | plugin server-switcher (text) | `src/bb-0.51-08.json` |
 | Add source | Adicionar origem | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | Adicionar subtarefa | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Add this file to a Docs vault before uploading images | Adicione este arquivo a um cofre de Documentos antes de enviar imagens | plugin docs (text) | `src/bb-0.51-08.json` |
+| Add this file to a Docs vault before uploading images | Adicione este arquivo a um cofre de “Documentos” antes de enviar imagens | plugin docs (text) | `src/bb-0.51-08.json` |
 | Add title | Adicionar título | plugin prompt-library (text, placeholder) | `src/bb-0.51-08.json` |
 | Add to chat | Adicionar ao chat | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-01.json` |
 | Add to draft | Adicionar ao rascunho | plugin-frontend (text) | `src/bb-0.51-01.json` |
@@ -266,6 +266,8 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Um agente que roda dentro do servidor do bb e alcança suas máquinas pelas ferramentas dele, então uma conversa não precisa de projeto nem de máquina para começar. Adiciona o bb harness ao seletor de modelos; entre em um provedor de modelos em Ajustes → Plugins → bb harness. Enquanto estiver desativado, as conversas do bb harness podem ser lidas, mas não continuadas. | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | Uma chave de API, que você informa a seguir | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Ocorreu um erro ao gerar a descrição da expressão. Verifique a sintaxe da expressão cron. | plugin automations (text) | `src/bb-0.52-04.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-04.json` |
+| and try again. | e tentar novamente.<br>*only next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) | `context.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | Anotar elementos | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotate elements is available in the desktop app | Anotar elementos está disponível no app para desktop | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1017,6 +1019,5 @@
 | Copy markdown | Copiar Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy marketplace link | Copiar link do marketplace | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Copiar código Mermaid | thread-detail (label) | `src/bb-0.51-02.json` |
-| Copy message | Copiar mensagem | thread-detail (label, title) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
