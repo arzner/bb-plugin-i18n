@@ -341,9 +341,128 @@ export function coveringOverlay(overlays, root = document) {
   return null;
 }
 
+/**
+ * The queue's screens (#393) on the command line: no address, the word that
+ * asks for them beside the routes (`checksQueue`). A run without routes
+ * checks them too.
+ */
+export const QUEUE_SCREENS = "queue";
+
 /** The routes to check: the ones given on the command line, or every default one. */
 export function screenRoutes(positionals) {
-  return positionals.length ? positionals : [...DEFAULT_ROUTES];
+  return positionals.length ? positionals.filter((route) => route !== QUEUE_SCREENS) : [...DEFAULT_ROUTES];
+}
+
+/** Whether the run checks the queue's screens (#393): with the default routes, or asked for by `QUEUE_SCREENS`. */
+export const checksQueue = (positionals) => positionals.length === 0 || positionals.includes(QUEUE_SCREENS);
+
+/**
+ * The queue's screens (#393): a thread's queue folded (bb 0.52
+ * QueuedMessagesList, its header with the status of the message it picks,
+ * `Ft`) and open (the messages' rows), each scored and measured inside
+ * `scope` only, so the thread's own screen around it does not count twice.
+ * `toggle`: the header's button that opens the queue; `row`: a row's wait,
+ * `status`: the folded header's.
+ */
+export const QUEUE_SCREEN_STEPS = Object.freeze({
+  folded: Object.freeze({ name: "queue", scope: "header[data-queued-messages-mode]" }),
+  open: Object.freeze({ name: "queue-open", scope: "[data-queued-message-row]" }),
+  toggle: 'header[data-queued-messages-mode] > button[aria-expanded="false"]',
+  row: "[data-queued-message-row] [data-queued-message-wait]",
+  status: "header[data-queued-messages-mode] [data-queued-message-wait]",
+});
+
+/**
+ * bb's statuses of a waiting message (thread-detail `MZ`), each measured in
+ * the status span of a real queued row (`queuedStatusClips`): the ones of a
+ * scheduled send beside the row's countdown, the others alone, as bb shows
+ * them. The time and the names are examples of bb's ("5:30 PM" as an
+ * English browser writes it).
+ */
+export const QUEUE_STATUSES = Object.freeze([
+  Object.freeze({ english: "Scheduled for 5:30 PM", countdown: true }),
+  Object.freeze({ english: "Scheduled for Tomorrow 5:30 PM", countdown: true }),
+  ...[
+    "Scheduled",
+    "Waiting for studio-mac to be ready",
+    "Held by Tasks · Waiting for a reviewer",
+    "Waiting for your reply",
+    "Waiting for turn to start",
+    "Turn didn't start · sends on the next turn",
+    "Sending when the thread stops",
+    "Waiting for environment",
+    "Sending after bb restarts to update",
+    "Not sent · a newer message was sent after it",
+  ].map((english) => Object.freeze({ english, countdown: false })),
+]);
+
+/**
+ * In the page: each of `statuses` (`{ english, text, countdown }`: bb's
+ * English, what the plugin writes for it, whether bb shows it beside the
+ * countdown) in the status span of the first queued row's wait, measured
+ * as the clipped-label check measures a label: clipped with the
+ * translation and not with the English, the English beside bb's English
+ * countdown (the plugin's records of the row's countdown, `originals`,
+ * `window.__i18nOriginals` in the page). Measured in a copy of the row's
+ * line under it, hidden, for one synchronous step each, so the row, the
+ * plugin's records and the check's own stay as they are. The copy keeps
+ * the countdown where bb shows one and drops it elsewhere. Throws where
+ * the row has no wait with a status, or no countdown for a status bb shows
+ * beside one: the check would measure nothing, or not bb's line. What is
+ * clipped, as `{ text, english, …clipSize }`.
+ */
+export function queuedStatusClips(statuses, root = document, originals = window.__i18nOriginals) {
+  const status = root.querySelector('[data-queued-message-row] [data-queued-message-wait] > span[class~="truncate"]');
+  const line = status?.closest("[data-queued-message-metadata]");
+  if (!status || !line) throw new Error("no queued row with a wait's status to measure");
+  const real = status.parentElement.querySelector(':scope > span[class~="tabular-nums"]');
+  if (!real && statuses.some(({ countdown }) => countdown)) throw new Error("no countdown in the queued row to measure beside");
+  const copy = line.cloneNode(true);
+  copy.style.visibility = "hidden";
+  copy.setAttribute("aria-hidden", "true");
+  // Not the plugin's to read: a skipped subtree.
+  copy.setAttribute("data-bb-i18n-skip", "");
+  line.after(copy);
+  try {
+    const span = copy.querySelector('[data-queued-message-wait] > span[class~="truncate"]');
+    const countdown = copy.querySelector('[data-queued-message-wait] > span[class~="tabular-nums"]');
+    // The countdown's texts in the copy, with bb's English of each (the
+    // plugin writes "через 1 ч" over "in 1h").
+    const times = countdown
+      ? [...countdown.childNodes].map((node, index) => {
+          const record = originals?.get(real.childNodes[index]);
+          const english = record && record.written === real.childNodes[index].data ? record.original : node.data;
+          return { node, written: node.data, english };
+        })
+      : [];
+    const box = () => {
+      const style = getComputedStyle(span);
+      return {
+        clientWidth: span.clientWidth,
+        scrollWidth: span.scrollWidth,
+        clientHeight: span.clientHeight,
+        scrollHeight: span.scrollHeight,
+        overflowX: style.overflowX,
+        textOverflow: style.textOverflow,
+        overflowY: style.overflowY,
+      };
+    };
+    const clipped = [];
+    for (const { english, text, countdown: beside } of statuses) {
+      if (countdown) countdown.style.display = beside ? "" : "none";
+      for (const time of times) time.node.data = time.written;
+      span.textContent = text;
+      const translated = box();
+      if (!window.__i18nClipped(translated)) continue;
+      for (const time of times) time.node.data = time.english;
+      span.textContent = english;
+      if (window.__i18nClipped(box())) continue;
+      clipped.push({ text, english, ...window.__i18nClipSize(translated) });
+    }
+    return clipped;
+  } finally {
+    copy.remove();
+  }
 }
 
 /** The screen name of a route: report entries and screenshot file names. */
@@ -1406,13 +1525,18 @@ export function clipSize(box, clipped) {
  * `locale` among them). `punctuation` is the source of
  * TRAILING_PUNCTUATION (src/translate.ts). Without `engine`,
  * summary-specific pairing is disabled: a summary pairs with its English
- * only where a template's pair reads both ("Ran {name}").
+ * only where a template's pair reads both ("Ran {name}"). `placed`: the
+ * name hints of the places whose texts the plugin translates on a screen
+ * (`{ en, text }`, src/dictionaries/<lang>.ts `nameHints`: a queued
+ * message's notice and wait, #389, #390), read like templates, so such a
+ * text counts as translated and its English can be put back.
  */
 export function pageInputs({
   dictionary,
   context = [],
   patterns = [],
   rows = [],
+  placed = [],
   punctuation,
   rules,
   locale,
@@ -1439,9 +1563,9 @@ export function pageInputs({
   return {
     list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
     punctuation,
-    sources: [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries],
+    sources: [...templateSources([...patterns, ...slots, ...lines, ...placed], lists.text), ...summaries],
     entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
-    templatePairs: templatePairSources([...patterns, ...slots, ...lines], lists),
+    templatePairs: templatePairSources([...patterns, ...slots, ...lines, ...placed], lists),
     summary:
       engine === null
         ? null

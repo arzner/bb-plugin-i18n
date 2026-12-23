@@ -835,6 +835,7 @@
 | Free space | Вільне місце |  | `src/claude-code-context.json` |
 | Fresher models, cross-provider questions | Свіжіші моделі, запитання між провайдерами | SettingsView (headline) | `src/bb-0.51-03.json` |
 | From | *kept in English on purpose* | QueuedMessagesList (text) | `src/bb-0.51-03.json` |
+| From | Від:<br>*only as the word of bb's markup "queued-sender"* | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word | `context.json` |
 | From a terminal: | З термінала: | plugin bb-account (text) | `src/bb-0.51-09.json` |
 | Full | Повний | thread-and-compose (text) | `src/bb-0.51-03.json` |
 | Full Access | Повний доступ | plugin plugin-api-docs, plugin tasks, thread-and-compose (text, full, label) | `src/bb-0.51-03.json` |

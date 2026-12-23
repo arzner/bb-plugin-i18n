@@ -19,7 +19,7 @@
 | Sender thread unavailable | Тред отправителя недоступен | index (text) | `src/wave2-04.json` |
 | Sending after bb restarts to update | Отправится после обновления bb | thread-detail (text) | `src/bb-0.50.json` |
 | Sending response… | Отправка ответа… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
-| Sending when the thread stops | Отправится после остановки треда | thread-detail (text) | `src/bb-0.50.json` |
+| Sending when the thread stops | После остановки треда | thread-detail (text) | `src/bb-0.50.json` |
 | Sending… | Отправка… | QueuedMessagesList (text) | `src/bb-0.50.json` |
 | Sends | Отправки | QueuedMessagesList, plugin scheduled-send (text) | `src/wave5.json` |
 | Sent | Отправлено | thread-detail (text) | `src/bb-0.50.json` |
