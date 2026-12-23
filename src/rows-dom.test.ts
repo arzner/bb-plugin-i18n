@@ -2426,27 +2426,37 @@ describe("bb's changes outside rows", () => {
     expect(row.textContent).toContain("Ожидание одобрения");
   });
 
-  it("read no element with more elements than a row holds as a row, on a first render and later", async () => {
+  // A page for each and for each render (#372): both on one page, read
+  // twice, took up to 4 s on a busy host, as each element costs jsdom's
+  // selector engine milliseconds.
+  const SHAPES = [
+    // An element with more elements than a row holds is not a row.
+    ["read no element with more elements than a row holds as a row", "<i></i>".repeat(300), null],
     // An icon of many paths is never seen and is not walked (review 5).
-    const filler = "<i></i>".repeat(300);
-    const icon = `<svg aria-hidden="true">${"<path></path>".repeat(300)}</svg>`;
-    root.innerHTML =
-      `<span id="many"><span>Waiting for approval</span> <span>to run</span> <span>${filler}ls</span></span>` +
-      `<span id="icon"><span>Waiting for approval</span> <span>to run</span> <span>${icon}ls</span></span>`;
-    const tr = start();
-    expect(document.getElementById("many")!.textContent).not.toContain("на запуск");
-    expect(document.getElementById("icon")!.textContent).toBe("Ожидание одобрения на запуск ls");
-    tr.stop();
-    translator = null;
-    root.innerHTML =
-      `<span id="many"><span>Waiting for approval</span> <span>to run</span> <span>${filler}</span></span>` +
-      `<span id="icon"><span>Waiting for approval</span> <span>to run</span> <span>${icon}</span></span>`;
-    const late = start();
-    for (const id of ["many", "icon"]) document.querySelector(`#${id} > span:last-child`)!.append("ls");
-    await settle(late);
-    expect(document.getElementById("many")!.textContent).not.toContain("на запуск");
-    expect(document.getElementById("icon")!.textContent).toBe("Ожидание одобрения на запуск ls");
-  });
+    ["walk no icon of many paths when looking for a row", `<svg aria-hidden="true">${"<path></path>".repeat(300)}</svg>`, "Ожидание одобрения на запуск ls"],
+  ] as const;
+  for (const [title, inner, shown] of SHAPES) {
+    const page = (last: string) => `<span id="row"><span>Waiting for approval</span> <span>to run</span> <span>${inner}${last}</span></span>`;
+    const expectShown = () => {
+      const text = document.getElementById("row")!.textContent;
+      if (shown === null) expect(text).not.toContain("на запуск");
+      else expect(text).toBe(shown);
+    };
+
+    it(`${title}, on a first render`, () => {
+      root.innerHTML = page("ls");
+      start();
+      expectShown();
+    });
+
+    it(`${title}, when bb fills the row later`, async () => {
+      root.innerHTML = page("");
+      const late = start();
+      document.querySelector("#row > span:last-child")!.append("ls");
+      await settle(late);
+      expectShown();
+    });
+  }
 
   it("read no old value of a label of ours bb fills with a long space off the page, puts into a message and empties", async () => {
     // 131,072 spaces in a text the plugin translated (review 8).

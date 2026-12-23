@@ -208,8 +208,8 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
   });
 
   describe("a skill's badge (#245)", () => {
-    it.each(NAMES)("translates the badge of %j in its library row and on its page around the skill, the plugin as bb wrote it", (skill) => {
-      window.history.replaceState(null, "", "/plugins/bb--skills/library/my-skills");
+    // A case per badge (#372: every badge in one case took up to 1.7 s on a busy host).
+    for (const skill of NAMES) {
       const forms: readonly (readonly [string, string | readonly string[]])[] = [
         [`${skill} is included with Bb git (bb plugin)`, [skill, "Bb git"]],
         [`${skill} is included with Acme tools plugin, read by Claude Code, Codex`, [skill, "Acme tools"]],
@@ -218,17 +218,23 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
         [`${skill} is BB Official`, skill],
       ];
       for (const [english, names] of forms) {
-        restart(SKILLS(libraryRow(skill, english)));
-        expectPlaced("badge", "skill", english, names);
-        expect(text("row-name")).toBe(skill);
-        restart(SKILLS(pageHeader(skill, english)));
-        expectPlaced("badge", "skill", english, names);
-        expect(text("page-name")).toBe(skill);
+        it(`translates the badge of ${JSON.stringify(skill)} in its library row and on its page around the skill, the plugin as bb wrote it: ${english}`, () => {
+          window.history.replaceState(null, "", "/plugins/bb--skills/library/my-skills");
+          start(SKILLS(libraryRow(skill, english)));
+          expectPlaced("badge", "skill", english, names);
+          expect(text("row-name")).toBe(skill);
+          restart(SKILLS(pageHeader(skill, english)));
+          expectPlaced("badge", "skill", english, names);
+          expect(text("page-name")).toBe(skill);
+        });
       }
-      // The providers stay as bb wrote them, never read as a key.
-      restart(SKILLS(pageHeader(skill, `${skill} is shared by Settings, Codex`)));
-      expect(hint("badge")).toContain("Settings, Codex");
-    });
+
+      it(`keeps the providers in the badge of ${JSON.stringify(skill)} as bb wrote them, never read as a key`, () => {
+        window.history.replaceState(null, "", "/plugins/bb--skills/library/my-skills");
+        start(SKILLS(pageHeader(skill, `${skill} is shared by Settings, Codex`)));
+        expect(hint("badge")).toContain("Settings, Codex");
+      });
+    }
 
     it("leaves a badge English where its hint names another skill, and the same hint outside the skills plugin", () => {
       start(SKILLS(pageHeader("git", "github is shared by Claude Code, Codex")));

@@ -97,10 +97,15 @@ const heading = (text: string, id: string) =>
 const group = (title: string, rows: string[], id = "heading") =>
   `<div>${heading(title, id)}<div class="flex flex-col gap-px px-1">${rows.join("")}</div></div>`;
 
-/** A group of more than 24 commands (`mO`): each row in an absolutely placed slot of a list of its own. */
-const virtualGroup = (title: string, rows: string[], id = "heading") =>
-  `<div>${heading(title, id)}<div class="relative [overflow-anchor:none]" style="height:${rows.length * 29}px">` +
-  rows.map((markup, index) => `<div class="absolute inset-x-1 flex" style="top:${index * 29}px">${markup}</div>`).join("") +
+/**
+ * A group of more than 24 commands (`mO`): each row in an absolutely placed
+ * slot of a list of its own, as tall as all `count` rows. bb renders the
+ * rows in view, four more on each side and the selected row: `rows` from
+ * row `first` on.
+ */
+const virtualGroup = (title: string, rows: string[], id = "heading", count = rows.length, first = 0) =>
+  `<div>${heading(title, id)}<div class="relative [overflow-anchor:none]" style="height:${count * 29 - 1}px">` +
+  rows.map((markup, index) => `<div class="absolute inset-x-1 flex" style="top:${(first + index) * 29}px">${markup}</div>`).join("") +
   `</div></div>`;
 
 /** The menu (`Yv`) in bb's typeahead popup above the prompt. */
@@ -442,18 +447,24 @@ describe.each(REGISTRY)("the composer's menus in %s (#312, #313)", (locale) => {
     });
 
     it("tells the groups of a virtualized list (more than 24 commands) by their headings", () => {
-      const skills = Array.from({ length: 30 }, (_, index) => commandRow(`skill${index}`, icon("Zap"), `skill-${index}`, "Settings"));
-      const commands = Array.from({ length: 26 }, (_, index) =>
+      // 30 skills and 26 commands, scrolled to where the skills end, the
+      // selected row in view: the rows bb renders there (#372: all 56 took
+      // up to 3.4 s on a busy host).
+      const skills = Array.from({ length: 8 }, (_, index) =>
+        commandRow(`skill${22 + index}`, icon("Zap"), `skill-${22 + index}`, "Settings"),
+      );
+      const commands = Array.from({ length: 6 }, (_, index) =>
         commandRow(`cmd${index}`, icon("Terminal"), `cmd-${index}`, "Hand off to a new thread"),
       );
-      start(list(virtualGroup("Skills", skills, "skills"), virtualGroup("Commands", commands, "commands")));
+      start(list(virtualGroup("Skills", skills, "skills", 30, 22), virtualGroup("Commands", commands, "commands", 26)));
       expect(byId("skills").textContent).toBe(bbText("Skills"));
-      expect(byId("skill0-label").textContent).toBe("skill-0");
+      expect(byId("commands").textContent).toBe(bbText("Commands"));
+      expect(byId("skill22-label").textContent).toBe("skill-22");
       expect(byId("skill29-description").textContent).toBe("Settings");
       expect(byId("skill29").getAttribute("title")).toBe("Settings");
-      expect(byId("cmd25-label").textContent).toBe("cmd-25");
-      expect(byId("cmd25-description").textContent).toBe(bbText("Hand off to a new thread"));
-      expect(byId("cmd25").getAttribute("title")).toBe(bbText("Hand off to a new thread"));
+      expect(byId("cmd5-label").textContent).toBe("cmd-5");
+      expect(byId("cmd5-description").textContent).toBe(bbText("Hand off to a new thread"));
+      expect(byId("cmd5").getAttribute("title")).toBe(bbText("Hand off to a new thread"));
     });
 
     it("reads a row anew when bb renders a skill's details or names it so in place", async () => {

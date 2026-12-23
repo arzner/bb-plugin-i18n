@@ -241,35 +241,32 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
     }
   });
 
-  it("translates a group's header: its first concept's header, the later concepts after the rest", () => {
-    const summaries = [...CLOSED.map((summary) => [summary, "closed"] as const), ...RUNNING.map((summary) => [summary, "running"] as const)];
-    // Each beside the header of its first concept alone, as bb shows that.
-    start(
-      summaries
-        .map(([summary, style], index) => {
-          const [verb, rest] = header(summary);
-          const first = rest.split(/, (?=[a-z])/)[0]!;
-          return summaryRow(`group-${index}`, [verb, rest], style) + summaryRow(`alone-${index}`, [verb, first], style);
-        })
-        .join(""),
-    );
-    summaries.forEach(([summary], index) => {
-      const [, rest] = header(summary);
-      const shownVerb = byId(`group-${index}-0`).textContent!;
-      const shownRest = byId(`group-${index}-1`).textContent!;
-      expect(shownVerb, summary).toBe(byId(`alone-${index}-0`).textContent);
-      expect(shownRest.startsWith(byId(`alone-${index}-1`).textContent!), `${summary}: ${shownRest}`).toBe(true);
-      expect(shownRest.length, summary).toBeGreaterThan(byId(`alone-${index}-1`).textContent!.length);
-      expect(`${shownVerb} ${shownRest}`, summary).not.toMatch(ENGLISH);
-      expect(shownRest, summary).not.toBe(rest);
-      // The hint, the summary whole, reads as the closed step's summary.
-      expect(byId(`group-${index}-title`).getAttribute("title"), summary).toBe(label(summary) ?? summary);
-      expect(label(summary), summary).not.toBeNull();
-    });
-    for (const [summary, verb, rest] of EXPECTED[locale]?.headers ?? []) {
-      const index = summaries.findIndex(([english]) => english === summary);
-      expect(index, summary).toBeGreaterThanOrEqual(0);
-      expect([byId(`group-${index}-0`).textContent, byId(`group-${index}-1`).textContent], summary).toEqual([verb, rest]);
+  // A page per summary, beside the header of its first concept alone, as
+  // bb shows that (#372: all 20 on one page took up to 2.4 s on a busy host).
+  const headerSummaries = [...CLOSED.map((summary) => [summary, "closed"] as const), ...RUNNING.map((summary) => [summary, "running"] as const)];
+
+  it.each(headerSummaries)("translates a group's header: its first concept's header, the later concepts after the rest: %s", (summary, style) => {
+    const [verb, rest] = header(summary);
+    const first = rest.split(/, (?=[a-z])/)[0]!;
+    start(summaryRow("group", [verb, rest], style) + summaryRow("alone", [verb, first], style));
+    const shownVerb = byId("group-0").textContent!;
+    const shownRest = byId("group-1").textContent!;
+    expect(shownVerb, summary).toBe(byId("alone-0").textContent);
+    expect(shownRest.startsWith(byId("alone-1").textContent!), `${summary}: ${shownRest}`).toBe(true);
+    expect(shownRest.length, summary).toBeGreaterThan(byId("alone-1").textContent!.length);
+    expect(`${shownVerb} ${shownRest}`, summary).not.toMatch(ENGLISH);
+    expect(shownRest, summary).not.toBe(rest);
+    // The hint, the summary whole, reads as the closed step's summary.
+    expect(byId("group-title").getAttribute("title"), summary).toBe(label(summary) ?? summary);
+    expect(label(summary), summary).not.toBeNull();
+    for (const [, verb, expectedRest] of EXPECTED[locale]?.headers.filter(([english]) => english === summary) ?? []) {
+      expect([shownVerb, shownRest], summary).toEqual([verb, expectedRest]);
+    }
+  });
+
+  it("has every header the language's expectations name among the summaries", () => {
+    for (const [summary] of EXPECTED[locale]?.headers ?? []) {
+      expect(headerSummaries.some(([english]) => english === summary), summary).toBe(true);
     }
   });
 

@@ -1165,10 +1165,16 @@ describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)
     expect(rest).not.toMatch(/discard|unsaved/);
   });
 
-  it("translates every row without the piece \"Open\" as it does without the user's entry", () => {
-    const entries = ROWS[locale].filter((entry) => !literalsOf(entry).includes("Open"));
-    expect(entries.length).toBeGreaterThan(0);
-    for (const entry of entries) {
+  const withoutOpen = ROWS[locale].filter((entry) => !literalsOf(entry).includes("Open"));
+
+  it("has rows without the piece \"Open\"", () => {
+    expect(withoutOpen.length).toBeGreaterThan(0);
+  });
+
+  // A case per entry, as for the row entries (#301): all of a language's
+  // rows in one case took up to 6 s on a busy host (#372).
+  for (const entry of withoutOpen) {
+    it(`translates every row without the piece "Open" as it does without the user's entry: ${titleOf(entry.en)}`, () => {
       for (const english of entry.en.split("|")) {
         // A row with one translated piece is bb's text nodes of one element
         // ("Sign out of " and a name): in a span of its own, the piece would
@@ -1199,9 +1205,8 @@ describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)
           if (slot.kind === "FIXED") expect(plain[index * 2], english).toBe("Settings");
         });
       }
-    }
-    // Every row twice, each through the whole dictionary: about 4 s alone on a loaded host since #273, part 2.
-  }, 20_000);
+    });
+  }
 });
 
 /**

@@ -329,23 +329,26 @@ describe.each(REGISTRY)("the Account Pooler's account row and details in %s (#30
     expect(byId("dlg-state").textContent).toBe(expected[state]);
   });
 
-  it("words the reset as the window lines do (#299) and keeps the date and the time as written", () => {
+  // A case each (#372: all in one case took up to 1.7 s on a busy host).
+  it("words the reset as the window lines do (#299)", () => {
     showDialog("Max", "Exhausted · resets in 2h 5m");
     const reset = byId("dlg-state").textContent!.split(" · ")[1]!;
     expect(reset.toLowerCase()).toBe(usual("Resets in 2 hr 5 min").toLowerCase());
-    for (const date of ["Dec 22", "22 дек.", "22. Dez.", "12月22日"]) {
-      showRow("Max", `Exhausted · resets ${date}`);
-      const shown = rowState()!;
-      expect(shown, date).toContain(date);
-      expect(shown.split(" · ")[1]!.toLowerCase(), date).toBe(usual(`Resets ${date}`).toLowerCase());
-    }
-    for (const time of ["14:05", "02:05 PM", "2:05 PM", "오후 02:05", "下午02:05"]) {
-      showRow("Max", `Held · retry at ${time}`);
-      const shown = rowState()!;
-      expect(shown, time).toContain(time);
-      expect(shown, time).not.toContain("retry");
-      expect(shown.startsWith(`${expected.Held} · `), time).toBe(true);
-    }
+  });
+
+  it.each(["Dec 22", "22 дек.", "22. Dez.", "12月22日"])("words the reset as the window lines do (#299) and keeps the date as written: %s", (date) => {
+    showRow("Max", `Exhausted · resets ${date}`);
+    const shown = rowState()!;
+    expect(shown, date).toContain(date);
+    expect(shown.split(" · ")[1]!.toLowerCase(), date).toBe(usual(`Resets ${date}`).toLowerCase());
+  });
+
+  it.each(["14:05", "02:05 PM", "2:05 PM", "오후 02:05", "下午02:05"])("keeps the time of a held account's retry as written: %s", (time) => {
+    showRow("Max", `Held · retry at ${time}`);
+    const shown = rowState()!;
+    expect(shown, time).toContain(time);
+    expect(shown, time).not.toContain("retry");
+    expect(shown.startsWith(`${expected.Held} · `), time).toBe(true);
   });
 
   it("keeps bb's other states as before", () => {
