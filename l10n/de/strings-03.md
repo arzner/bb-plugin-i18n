@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy thread link | Thread-Link konnte nicht kopiert werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to copy value | Wert konnte nicht kopiert werden | plugin git, thread-detail (errorMessage) | `src/bb-0.50-18.json` |
+| Failed to create | Erstellen fehlgeschlagen |  | `core.json` |
+| Failed to create project. | Projekt konnte nicht erstellt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to create section. | Abschnitt konnte nicht erstellt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Failed to create thread | Thread konnte nicht erstellt werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to create thread. | Thread konnte nicht erstellt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to delete | Löschen fehlgeschlagen |  | `core.json` |
+| Failed to delete plugin | Plugin konnte nicht gelöscht werden |  | `src/bb-0.50-08.json` |
 | Failed to delete queued message | Nachricht aus der Warteschlange konnte nicht gelöscht werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to delete queued message. | Nachricht aus der Warteschlange konnte nicht gelöscht werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to delete skill. | Skill konnte nicht gelöscht werden. | plugin skills (text) | `src/bb-0.50-25.json` |
@@ -1002,14 +1011,5 @@
 | Machines and apps use this address to reach the server on | Rechner und Apps erreichen den Server über diese Adresse auf | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | Machines and configuration | Rechner und Konfiguration |  | `src/bb-0.50-09.json` |
 | Machines cannot reach this bb yet | Rechner können dieses bb noch nicht erreichen | root-compose (text, title) | `src/bb-0.50-16.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | Rechner lernen jede Route aus Einstellungen → Rechner (etwa bb connect, Tailscale, das lokale Netzwerk oder deine eigene Adresse) und verbinden sich über die oberste in deiner Reihenfolge, die antwortet; fällt sie aus, nehmen sie die nächste. Ermöglicht eine Route über das lokale Netzwerk. Gilt ab der nächsten Verbindung jedes Rechners. |  | `src/bb-0.51.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Rechner lernen jede Route aus Einstellungen → Rechner (etwa bb connect, Tailscale, das lokale Netzwerk oder deine eigene Adresse) und verbinden sich über die oberste in deiner Reihenfolge, die antwortet. Fügt Einstellungen → Geräte hinzu, wo du andere Browser, Handys und Computer anmeldest und eine Anmeldung verlangen kannst, die die Route über das lokale Netzwerk braucht. Wer dies ausschaltet, schaltet auch „Anmeldung verlangen“ aus. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Machines offline | Rechner offline | sidebar-update-preferences (text) | `src/bb-0.50-03.json` |
-| macOS or Linux | macOS oder Linux | AddMachineDialog (label) | `src/bb-0.50-01.json` |
-| Main | Haupt | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
-| Make bb yours | Passe bb an dich an | OnboardingFirstRun (title) | `src/bb-0.50-03.json` |
-| Make default | Als Standard festlegen | plugin bb-harness (text) | `src/bb-0.50-09.json` |
-| Make prompt box larger | Eingabefeld vergrößern |  | `src/bb-0.50-09.json` |
-| Make prompt box smaller | Eingabefeld verkleinern |  | `src/bb-0.50-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Scroll tabs right | Прокрутить вкладки вправо | ThreadSecondaryPanel (text) | `src/wave2-02.json` |
+| Scroll to latest event | К последнему событию | thread-detail (aria-label) | `src/batch2.json` |
+| Scroll to top | Наверх | index (aria-label) | `src/wave5.json` |
+| Sealed on this bb server. Never shown again and never sent to an agent. | Запечатано на этом сервере bb. Больше не показывается и никогда не передаётся агенту. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Search | Поиск | SettingsSidebar, index, plugin tasks +1 (placeholder, search, text) | `core.json` |
+| Search agents | Поиск агентов | plugin provider-acp (aria-label, placeholder) | `src/bb-0.50-plugins.json` |
+| Search and run bb commands from the keyboard. | Ищи и запускай команды bb с клавиатуры. | app-command-metadata (text) | `src/wave2-10.json` |
+| Search archived threads | Поиск по архивным тредам | SettingsView (aria-label) | `core.json` |
+| Search archived threads… | Поиск по архивным тредам… | SettingsView (placeholder) | `core.json` |
+| Search automations | Поиск автоматизаций | plugin automations (searchPlaceholder) | `core.json` |
+| Search branches | Поиск веток | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (ariaLabel, placeholder, text) | `src/batch4.json` |
+| Search cold storage | Поиск в холодном хранилище | plugin storage-retention (aria-label) | `src/bb-0.51.json` |
+| Search commands | Поиск команд | PaletteInputBand, plugin plugin-api-docs (aria-label, label, triggered) | `src/wave2-10.json` |
+| Search commands… | Поиск команд… | PaletteInputBand (placeholder) | `src/bb-0.50.json` |
+| Search environments | Поиск окружений | root-compose (aria-label, label, placeholder) | `src/bb-0.50.json` |
+| Search failed. | Не удалось выполнить поиск. | NewTabPage (message) | `src/wave2-07.json` |
+| Search filenames | Поиск по именам файлов | plugin git (aria-label) | `src/wave5.json` |
+| Search files | Поиск файлов | NewTabPage, ThreadInfoEntries, thread-detail (aria-label, placeholder, text) | `core.json` |
+| Search files and actions | Поиск файлов и действий | NewTabPage (text) | `src/bb-0.50.json` |
+| Search installed plugins | Поиск установленных плагинов | ToolsView (searchPlaceholder) | `src/wave2-01.json` |
 | Search keyboard shortcuts | Поиск горячих клавиш | SettingsView (aria-label) | `src/batch2.json` |
 | Search machines | Поиск машин | root-compose (aria-label, label, placeholder) | `src/bb-0.50.json` |
 | Search models | Поиск моделей | thread-and-compose (aria-label, placeholder) | `src/batch1.json` |
@@ -210,6 +230,7 @@
 | setting to keep being asked about | настройку, чтобы по-прежнему спрашивать о |  | `src/wave5.json` |
 | Setting up | Настройка | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | Настройка окружения… | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up project on machine | Настройка проекта на машине |  | `src/bb-0.52-setup.json` |
 | Setting up Tailscale Serve… | Настройка Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51.json` |
 | Setting up workspace... | Настройка рабочей области… |  | `src/wave2-10.json` |
 | Setting up... | Настройка… | thread-detail (text) | `src/wave2-10.json` |
@@ -986,26 +1007,5 @@
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | Этот плагин делает память общей для всех провайдеров. Рекомендуем отключить встроенную память провайдеров в «Настройки» → «Плагины» → «Провайдер Claude Code» и «Провайдер Codex», чтобы избежать дублирующихся или конфликтующих хранилищ. | plugin memory (text) | `src/bb-0.50-plugins.json` |
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers to avoid duplicate or conflicting stores. | Этот плагин делит память между провайдерами. Встроенную память провайдера лучше отключить в «Настройки → Провайдеры», чтобы не держать дублирующие и спорящие хранилища. |  | `core.json` |
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers. | Этот плагин делит память между провайдерами. Встроенную память провайдера лучше отключить в «Настройки → Провайдеры». |  | `core.json` |
-| This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | Эта вкладка плагина недоступна. Возможно, плагин ещё загружается, отключён или удалён. | thread-and-compose (text) | `src/wave2-11.json` |
-| This plugin version isn't compatible with your version of bb. | Эта версия плагина несовместима с твоей версией bb. |  | `src/wave2-07.json` |
-| This policy covers three separate things. You can use the first one alone. | Эта политика охватывает три разные вещи. Первую можно использовать отдельно. |  | `src/wave2-11.json` |
-| This prefix cannot start a valid git branch name. | С этого префикса не может начинаться допустимое имя git-ветки. | SettingsView (text) | `src/bb-0.50.json` |
-| This project is being deleted. | Этот проект удаляется. | index (body) | `src/wave2-02.json` |
-| This project no longer exists. | Этот проект больше не существует. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
-| This project only | Только этот проект | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| This project was deleted. | Этот проект был удалён. | index (body) | `src/wave2-02.json` |
-| This question could not be displayed. | Этот вопрос не удалось показать. | plugin ask-user-question, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
-| This registry skill could not be loaded. | Не удалось загрузить этот навык из реестра. | plugin skills (message) | `src/wave2-11.json` |
-| This registry skill is no longer available from its source. | Этот навык из реестра больше недоступен в исходном источнике. | plugin skills (message) | `src/wave2-04.json` |
-| This replaces every stored header. Leave the value empty to send none. | Это заменит все сохранённые заголовки. Оставь значение пустым, чтобы не отправлять ни одного. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| This request could not be displayed. | Этот запрос не удалось показать. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.50-plugins.json` |
-| This secret request is invalid. | Этот запрос секрета недопустим. | plugin secrets (text) | `src/bb-0.50-plugins.json` |
-| This server | Этот сервер | plugin bb-account (label) | `src/bb-0.50-plugins.json` |
-| This server already listens on every network, so devices here can reach it now. | Этот сервер уже слушает все сети, поэтому устройства здесь могут подключиться к нему сейчас. | AddMachineDialog (text) | `src/bb-0.51.json` |
-| This server offers no tools. | Этот сервер не предлагает инструментов. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| This side chat tab is missing its thread reference. | В этой вкладке сайд-чата нет ссылки на тред. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
-| This side of the file is not available | Эта сторона файла недоступна | plugin git (message) | `src/bb-0.51.json` |
-| This sign-in request is invalid. | Этот запрос на вход недействителен. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here. | Этот вход выполнен по HTTPS. Открой адрес HTTPS или войди здесь заново. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

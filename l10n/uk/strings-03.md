@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host file preview target is incomplete | Ціль перегляду файлу на хості вказано не повністю | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
+| Host holding --script-file or a new/path environment; required when the calling thread has no environment | Хост із --script-file або з новим середовищем чи середовищем за шляхом; обов’язковий, якщо в треду, що викликає, немає середовища | plugin automations (description) | `src/bb-0.52-02.json` |
+| Host holding the local directory; required for file operations from a thread without an environment | Хост із локальною текою; обов’язковий для операцій із файлами з треду без середовища | plugin docs (description) | `src/bb-0.52-02.json` |
+| Host is offline | Хост не в мережі | root-compose (text) | `src/bb-0.51-03.json` |
+| Host is offline. | Хост не в мережі. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host is paused. | Хост призупинено. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host limits | Ліміти хостів | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
+| Host offline | Хост не в мережі | index (title) | `src/bb-0.51-03.json` |
+| Host paused | Хост призупинено | index (title) | `src/bb-0.51-03.json` |
 | Host removed | Хост видалено | index (title) | `src/bb-0.51-03.json` |
 | Host unavailable | Хост недоступний | plugin docs (text) | `src/bb-0.51-09.json` |
 | Host was removed. | Хост видалено. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
@@ -1007,14 +1016,5 @@
 | Open the sign-in page again | Знову відкрити сторінку входу | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Open the thread's folder in the preferred editor or terminal. | Відкрити теку треду в бажаному редакторі чи терміналі. | app-command-metadata (text) | `src/bb-0.52-01.json` |
 | Open the verification page, sign in to ChatGPT, and enter this code. | Відкрий сторінку перевірки, увійди в ChatGPT і введи цей код. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Open the workspace in the preferred editor or terminal. | Відкрити робочий простір у бажаному редакторі чи терміналі. |  | `src/bb-0.51-04.json` |
-| Open thread | Відкрити тред | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
-| Open thread 1 | Відкрити тред 1 |  | `src/bb-0.51-12.json` |
-| Open thread 2 | Відкрити тред 2 |  | `src/bb-0.51-12.json` |
-| Open thread 3 | Відкрити тред 3 |  | `src/bb-0.51-12.json` |
-| Open thread 4 | Відкрити тред 4 |  | `src/bb-0.51-12.json` |
-| Open thread 5 | Відкрити тред 5 |  | `src/bb-0.51-12.json` |
-| Open thread 6 | Відкрити тред 6 |  | `src/bb-0.51-12.json` |
-| Open thread 7 | Відкрити тред 7 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

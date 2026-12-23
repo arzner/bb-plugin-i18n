@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unidentified sources | 无法识别的来源 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Unified | 统一 | plugin git (text) | `src/bb-0.51-05.json` |
+| Unified and split diffs from the bb code theme. | 来自 bb 代码主题的统一视图和分栏视图差异。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
+| Uninstall | 卸载 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Uninstall ACP providers | 卸载 ACP 提供商 |  | `src/bb-0.51-05.json` |
+| Uninstall Advisor | 卸载 Advisor |  | `src/bb-0.51-05.json` |
+| Uninstall Agent Proxy | 卸载 Agent Proxy |  | `src/bb-0.51-05.json` |
+| Uninstall Ask User Question | 卸载“向用户提问” |  | `src/bb-0.51-05.json` |
+| Uninstall Automations | 卸载“自动化” |  | `src/bb-0.51-05.json` |
+| Uninstall Claude Code provider | 卸载“Claude Code 提供商” |  | `src/bb-0.51-05.json` |
+| Uninstall Codex provider | 卸载“Codex 提供商” |  | `src/bb-0.51-05.json` |
+| Uninstall Custom instructions | 卸载“自定义指令” |  | `src/bb-0.51-05.json` |
+| Uninstall Dispatch | 卸载 Dispatch |  | `src/bb-0.51-05.json` |
+| Uninstall Handoff | 卸载“交接” |  | `src/bb-0.51-05.json` |
+| Uninstall Headroom | 卸载 Headroom |  | `src/bb-0.51-05.json` |
+| Uninstall Inline visualizations | 卸载“内联可视化” |  | `src/bb-0.51-05.json` |
+| Uninstall Keep Awake | 卸载“保持唤醒” |  | `src/bb-0.51-05.json` |
+| Uninstall Lanes | 卸载 Lanes |  | `src/bb-0.51-05.json` |
+| Uninstall Memory | 卸载“记忆” |  | `src/bb-0.51-05.json` |
+| Uninstall Pi provider | 卸载“Pi 提供商” |  | `src/bb-0.51-05.json` |
+| Uninstall plugin? | 卸载插件？ | ToolsView (title) | `src/bb-0.51-14.json` |
 | Uninstall Provider retry | 卸载“提供商重试” |  | `src/bb-0.51-05.json` |
 | Uninstall Remote access | 卸载“远程访问” |  | `src/bb-0.51-05.json` |
 | Uninstall Secrets | 卸载“机密” |  | `src/bb-0.51-05.json` |

@@ -1,0 +1,86 @@
+[
+ {
+  "en": "Preparing environment",
+  "pt-BR": "Preparando o ambiente"
+ },
+ {
+  "en": "Creating environment",
+  "pt-BR": "Criando o ambiente"
+ },
+ {
+  "en": "Environment setup interrupted",
+  "pt-BR": "Configuração do ambiente interrompida"
+ },
+ {
+  "en": "Provisioning stopped by user request",
+  "pt-BR": "Provisionamento interrompido a pedido do usuário"
+ },
+ {
+  "en": "Setting up project on machine",
+  "pt-BR": "Configurando o projeto na máquina"
+ },
+ {
+  "en": "Running .bb-env-setup.sh",
+  "pt-BR": "Executando .bb-env-setup.sh"
+ },
+ {
+  "en": ".bb-env-setup.sh finished",
+  "pt-BR": ".bb-env-setup.sh concluído"
+ },
+ {
+  "en": ".bb-env-setup.sh failed",
+  "pt-BR": ".bb-env-setup.sh falhou"
+ },
+ {
+  "en": ".bb-env-setup.sh cancelled",
+  "pt-BR": ".bb-env-setup.sh cancelado"
+ },
+ {
+  "en": "Removing the worktree an earlier attempt left behind",
+  "pt-BR": "Removendo o worktree deixado por uma tentativa anterior"
+ },
+ {
+  "en": "Removed the worktree an earlier attempt left behind",
+  "pt-BR": "Worktree deixado por uma tentativa anterior removido"
+ },
+ {
+  "en": "Creating worktree",
+  "pt-BR": "Criando o worktree"
+ },
+ {
+  "en": "Created worktree",
+  "pt-BR": "Worktree criado"
+ },
+ {
+  "en": "Preparing Worktree…",
+  "pt-BR": "Preparando o worktree…"
+ },
+ {
+  "en": "Preparing Project checkout…",
+  "pt-BR": "Preparando a cópia do projeto…"
+ },
+ {
+  "en": "Preparing Personal folder…",
+  "pt-BR": "Preparando a pasta pessoal…"
+ },
+ {
+  "en": "Restoring Worktree…",
+  "pt-BR": "Restaurando o worktree…"
+ },
+ {
+  "en": "Restoring Project checkout…",
+  "pt-BR": "Restaurando a cópia do projeto…"
+ },
+ {
+  "en": "Restoring Personal folder…",
+  "pt-BR": "Restaurando a pasta pessoal…"
+ },
+ {
+  "en": "Creating Modal Sandbox…",
+  "pt-BR": "Criando Modal Sandbox…"
+ },
+ {
+  "en": "Creating Manual machine setup…",
+  "pt-BR": "Criando Manual machine setup…"
+ }
+]

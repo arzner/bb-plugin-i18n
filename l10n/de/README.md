@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6388 |
+| translated | 6409 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 840 |
-| hints with the name their place shows | 216 |
+| hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code expired |
-| [2](strings-02.md) | Code expired, start again. | Failed to delete plugin |
-| [3](strings-03.md) | Failed to delete queued message | Make prompt box smaller |
-| [4](strings-04.md) | Make sure no agent is still working in t… | Plugin updated |
-| [5](strings-05.md) | Plugin updates | Server machine |
-| [6](strings-06.md) | Server move | Turn failed |
-| [7](strings-07.md) | Turn finished — reply needed | 🧠 Extended |
+| [1](strings-01.md) | % left | Code |
+| [2](strings-02.md) | Code \& Reviews | Failed to copy selection |
+| [3](strings-03.md) | Failed to copy thread link | Machines cannot reach this bb yet |
+| [4](strings-04.md) | Machines learn every route in Settings →… | Plugin that draws the composer's input b… |
+| [5](strings-05.md) | Plugin that draws the composer's input b… | Send to main thread |
+| [6](strings-06.md) | Send voice input | Transcribes the microphone in the compos… |
+| [7](strings-07.md) | Transcribing | 🧠 Extended |
 
 ## Templates
 
@@ -1155,6 +1155,31 @@ in its place, never for another label of the same shape.
 | `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`. Der Agent kann diesen Ordner erst nutzen, wenn es ihn gibt. |
 | `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`. Der Agent kann diese Ordner erst nutzen, wenn es sie gibt. |
 | No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Keine Aktivität des Anbieters für `{name}` s nach `{name2}` |
+| Using folder: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Verwendeter Ordner: `{name}` |
+| Using branch: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Verwendeter Branch: `{name}` |
+| Using branch: `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Verwendeter Branch: `{name}` (`{name2}`) |
+| Using a warm worktree at `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Vorbereiteter Worktree auf `{name}` (`{name2}`) wird verwendet |
+| Using a warm worktree at the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Vorbereiteter Worktree auf dem zuletzt abgerufenen `{name}` (`{name2}`) wird verwendet; er ist eventuell veraltet |
+| Moved the warm worktree from `{name}` to `{name2}`; setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Vorbereiteten Worktree von `{name}` auf `{name2}` verschoben; die Einrichtung läuft erneut |
+| Moved the warm worktree of `{name}` from `{name2}` to `{name3}`; its setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Vorbereiteten Worktree für `{name}` von `{name2}` auf `{name3}` verschoben; seine Einrichtung läuft erneut |
+| Skipped `{name}`: it is no longer one of this project's folders | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` übersprungen: gehört nicht mehr zu den Ordnern dieses Projekts |
+| Fetching `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` wird abgerufen |
+| Fetched `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` abgerufen |
+| Using the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Zuletzt abgerufener Stand von `{name}` (`{name2}`) wird verwendet; er ist eventuell veraltet |
+| Copied `{name}` file(s) from .worktreeinclude | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` Datei(en) aus .worktreeinclude kopiert |
+| Worktree at `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Worktree unter `{name}` |
+| Created branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Branch `{name}` erstellt |
+| Building the `{name}` Modal image (first launch)… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal-Image `{name}` wird gebaut (erster Start)… |
+| Preparing the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal-Image `{name}` wird vorbereitet… |
+| Using the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal-Image `{name}` wird verwendet… |
+| Waiting to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Warte darauf, Branch `{name}` zu erstellen |
+| Ready to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Bereit, Branch `{name}` zu erstellen |
+| Creating branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Branch `{name}` wird erstellt |
+| Waiting to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Warte darauf, zu Branch `{name}` zu wechseln |
+| Ready to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Bereit, zu Branch `{name}` zu wechseln |
+| Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Wechsel zu Branch `{name}` |
+| Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Zu Branch `{name}` gewechselt |
+| Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Bereits auf Branch `{name}` |
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — enthält einen Thread in geteilter Ansicht |

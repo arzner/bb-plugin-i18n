@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host disconnected | Host desconectado |  | `src/bb-0.52-04.json` |
+| Host file preview target is incomplete | O destino da prévia de arquivo do host está incompleto | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
+| Host holding --script-file or a new/path environment; required when the calling thread has no environment | Host que tem o --script-file ou um ambiente novo ou de caminho; obrigatório quando a conversa que chama não tem ambiente | plugin automations (description) | `src/bb-0.52-02.json` |
+| Host holding the local directory; required for file operations from a thread without an environment | Host que tem o diretório local; obrigatório para operações com arquivos a partir de uma conversa sem ambiente | plugin docs (description) | `src/bb-0.52-02.json` |
+| Host is offline | O host está offline | root-compose (text) | `src/bb-0.51-03.json` |
+| Host is offline. | O host está offline. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host is paused. | O host está pausado. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host limits | Limites por host | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
+| Host offline | *same as English* | index (title) | `src/bb-0.51-03.json` |
 | Host paused | Host pausado | index (title) | `src/bb-0.51-03.json` |
 | Host removed | Host removido | index (title) | `src/bb-0.51-03.json` |
 | Host unavailable | Host indisponível | plugin docs (text) | `src/bb-0.51-09.json` |
@@ -1006,14 +1015,5 @@
 | Open the notification center to read and clear past notifications. | Abrir a central de notificações para ler e limpar notificações anteriores. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open the previous visible sidebar thread. | Abrir a conversa visível anterior na barra lateral. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open the sign-in page again | Abrir a página de login de novo | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Open the thread's folder in the preferred editor or terminal. | Abre a pasta da conversa no editor ou terminal preferido. | app-command-metadata (text) | `src/bb-0.52-01.json` |
-| Open the verification page, sign in to ChatGPT, and enter this code. | Abra a página de verificação, entre no ChatGPT e digite este código. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Open the workspace in the preferred editor or terminal. | Abrir o espaço de trabalho no editor ou terminal preferido. |  | `src/bb-0.51-04.json` |
-| Open thread | Abrir conversa | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
-| Open thread 1 | Abrir conversa 1 |  | `src/bb-0.51-12.json` |
-| Open thread 2 | Abrir conversa 2 |  | `src/bb-0.51-12.json` |
-| Open thread 3 | Abrir conversa 3 |  | `src/bb-0.51-12.json` |
-| Open thread 4 | Abrir conversa 4 |  | `src/bb-0.51-12.json` |
-| Open thread 5 | Abrir conversa 5 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

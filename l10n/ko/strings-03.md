@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host | 호스트 | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
+| Host disconnected | 호스트 연결 끊김 |  | `src/bb-0.52-04.json` |
+| Host file preview target is incomplete | 호스트 파일 미리 보기 대상이 불완전합니다 | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
+| Host holding --script-file or a new/path environment; required when the calling thread has no environment | --script-file 또는 새 환경/경로 환경이 있는 호스트. 호출한 스레드에 환경이 없으면 필수입니다 | plugin automations (description) | `src/bb-0.52-02.json` |
+| Host holding the local directory; required for file operations from a thread without an environment | 로컬 디렉터리가 있는 호스트. 환경이 없는 스레드에서 파일 작업을 할 때 필수입니다 | plugin docs (description) | `src/bb-0.52-02.json` |
+| Host is offline | 호스트가 오프라인입니다 | root-compose (text) | `src/bb-0.51-03.json` |
+| Host is offline. | 호스트가 오프라인입니다. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host is paused. | 호스트가 일시 중지되었습니다. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host limits | 호스트 한도 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
 | Host offline | 호스트 오프라인 | index (title) | `src/bb-0.51-03.json` |
 | Host paused | 호스트 일시 중지됨 | index (title) | `src/bb-0.51-03.json` |
 | Host removed | 호스트 제거됨 | index (title) | `src/bb-0.51-03.json` |
@@ -1006,14 +1015,5 @@
 | Open the notification center to read and clear past notifications. | 알림 센터를 열어 지난 알림을 읽고 지웁니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open the previous visible sidebar thread. | 사이드바에 보이는 이전 스레드를 엽니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open the sign-in page again | 로그인 페이지 다시 열기 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Open the thread's folder in the preferred editor or terminal. | 스레드 폴더를 기본 편집기나 터미널에서 엽니다. | app-command-metadata (text) | `src/bb-0.52-01.json` |
-| Open the verification page, sign in to ChatGPT, and enter this code. | 확인 페이지를 열고 ChatGPT에 로그인한 다음 이 코드를 입력하세요. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Open the workspace in the preferred editor or terminal. | 기본 설정 편집기나 터미널에서 작업 영역을 엽니다. |  | `src/bb-0.51-04.json` |
-| Open thread | 스레드 열기 | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
-| Open thread 1 | 스레드 1 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 2 | 스레드 2 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 3 | 스레드 3 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 4 | 스레드 4 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 5 | 스레드 5 열기 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

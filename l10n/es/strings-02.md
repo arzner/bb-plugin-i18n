@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy the whole address from the browser's address bar, starting with http. | Copia la dirección completa de la barra de direcciones del navegador, empezando por http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Copy this key from the scan (repeat or give additional keys) | Copiar esta clave del escaneo (repítelo o indica más claves) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy to clipboard | Copiar al portapapeles | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 | Copy update log | Copiar registro de actualización | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
 | Copy URL | Copiar URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
 | Could not change provider availability. | No se pudo cambiar la disponibilidad del proveedor. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
@@ -159,11 +162,16 @@
 | Created | Creado | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | Fecha de creación | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | Tarea creada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Created worktree | Worktree creado |  | `src/bb-0.52-setup.json` |
 | Creating | Creando | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | Creando commit | plugin git (text) | `src/bb-0.52-04.json` |
+| Creating environment | Creando el entorno |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | Creando Manual machine setup… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | Creando Modal Sandbox… |  | `src/bb-0.52-setup.json` |
 | Creating task | Creando tarea | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Creating the sandbox… | Creando el sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Creando hilo | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating worktree | Creando el worktree |  | `src/bb-0.52-setup.json` |
 | Creating... | Creando... | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | Creando… | plugin github (text) | `src/bb-0.51-08.json` |
 | CSV view mode | Modo de vista CSV | FilePreview (text) | `src/bb-0.51-01.json` |
@@ -482,6 +490,7 @@
 | Environment not found | Entorno no encontrado | index, plugin git (message, text) | `src/bb-0.51-02.json` |
 | Environment setup failed | Error al configurar el entorno | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | Error al configurar el entorno. | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | Configuración del entorno interrumpida |  | `src/bb-0.52-setup.json` |
 | Environment starting | Iniciando entorno | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | Entorno no disponible | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | Entorno no disponible. Aún puedes ver el historial de este hilo. | thread-detail (description) | `src/bb-0.51-02.json` |
@@ -1003,14 +1012,5 @@
 | Host | *same as English* | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
 | Host disconnected | Host desconectado |  | `src/bb-0.52-05.json` |
 | Host file preview target is incomplete | El destino de la vista previa del archivo del host está incompleto | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
-| Host holding --script-file or a new/path environment; required when the calling thread has no environment | Host que contiene --script-file o un entorno nuevo o de ruta; obligatorio cuando el hilo que llama no tiene entorno | plugin automations (description) | `src/bb-0.52-02.json` |
-| Host holding the local directory; required for file operations from a thread without an environment | Host que contiene el directorio local; obligatorio para operaciones con archivos desde un hilo sin entorno | plugin docs (description) | `src/bb-0.52-02.json` |
-| Host is offline | El host está sin conexión | root-compose (text) | `src/bb-0.51-03.json` |
-| Host is offline. | El host está sin conexión. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host is paused. | El host está en pausa. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host limits | Límites del host | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Host offline | Host sin conexión | index (title) | `src/bb-0.51-03.json` |
-| Host paused | Host en pausa | index (title) | `src/bb-0.51-03.json` |
-| Host removed | Host eliminado | index (title) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

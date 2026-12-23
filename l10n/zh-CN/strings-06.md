@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 设置机器的图标以及离线时是否提醒。bb 会根据硬件识别类型。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| Setting up | 设置中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
+| Setting up environment... | 正在设置环境… | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up project on machine | 正在机器上设置项目 |  | `src/bb-0.52-setup.json` |
+| Setting up Tailscale Serve… | 正在设置 Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-11.json` |
+| Setting up workspace... | 正在设置工作区… |  | `src/bb-0.51-13.json` |
+| Setting up... | 正在设置… | thread-detail (text) | `src/bb-0.51-13.json` |
+| Settings | 设置 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
+| Settings (Ctrl + ,) | 设置（Ctrl + ,） |  | `src/bb-0.51-04.json` |
+| Settings (⌘ ,) | 设置（⌘ ,） |  | `src/bb-0.51-04.json` |
+| Settings are unavailable while the plugin is error. | 插件出错期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | 插件不兼容期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | 插件缺失期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | 插件启动期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings search results | 设置搜索结果 | SettingsSidebar (aria-label) | `src/bb-0.51-12.json` |
+| Settings… | 设置… | thread-detail (text) | `src/bb-0.51-13.json` |
+| Setup guide | 设置指南 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-12.json` |
+| Setup method | 设置方式 | root-compose (aria-label) | `src/bb-0.51-12.json` |
+| Setup runs again in the warm worktree after its folders moved | 预热工作树的文件夹已移动，设置将在其中重新运行 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
+| Setup steps | 设置步骤 | OnboardingFirstRun (aria-label) | `src/bb-0.51-07.json` |
+| Share anonymous usage data | 共享匿名使用数据 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-12.json` |
 | Shared | 共享 | plugin skills (label, text) | `src/bb-0.51-14.json` |
 | Shared diff and syntax-highlighting code loads only for plugins that use it. | 共享的差异和语法高亮代码只会为使用它的插件加载。 |  | `src/bb-0.51-04.json` |
 | Shared in-flight promise | 共享进行中的 Promise |  | `src/bb-0.51-04.json` |
@@ -987,26 +1008,5 @@
 | Undo | 撤销 | index, plugin docs, plugin monaco-editor (text, label) | `src/bb-0.51-07.json` |
 | Unexpected cleanup result | 意外的清理结果 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Unexpected status payload. | 意外的状态数据。 | plugin connect, plugin tailscale (text) | `src/bb-0.51-11.json` |
-| Unidentified sources | 无法识别的来源 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Unified | 统一 | plugin git (text) | `src/bb-0.51-05.json` |
-| Unified and split diffs from the bb code theme. | 来自 bb 代码主题的统一视图和分栏视图差异。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| Uninstall | 卸载 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Uninstall ACP providers | 卸载 ACP 提供商 |  | `src/bb-0.51-05.json` |
-| Uninstall Advisor | 卸载 Advisor |  | `src/bb-0.51-05.json` |
-| Uninstall Agent Proxy | 卸载 Agent Proxy |  | `src/bb-0.51-05.json` |
-| Uninstall Ask User Question | 卸载“向用户提问” |  | `src/bb-0.51-05.json` |
-| Uninstall Automations | 卸载“自动化” |  | `src/bb-0.51-05.json` |
-| Uninstall Claude Code provider | 卸载“Claude Code 提供商” |  | `src/bb-0.51-05.json` |
-| Uninstall Codex provider | 卸载“Codex 提供商” |  | `src/bb-0.51-05.json` |
-| Uninstall Custom instructions | 卸载“自定义指令” |  | `src/bb-0.51-05.json` |
-| Uninstall Dispatch | 卸载 Dispatch |  | `src/bb-0.51-05.json` |
-| Uninstall Handoff | 卸载“交接” |  | `src/bb-0.51-05.json` |
-| Uninstall Headroom | 卸载 Headroom |  | `src/bb-0.51-05.json` |
-| Uninstall Inline visualizations | 卸载“内联可视化” |  | `src/bb-0.51-05.json` |
-| Uninstall Keep Awake | 卸载“保持唤醒” |  | `src/bb-0.51-05.json` |
-| Uninstall Lanes | 卸载 Lanes |  | `src/bb-0.51-05.json` |
-| Uninstall Memory | 卸载“记忆” |  | `src/bb-0.51-05.json` |
-| Uninstall Pi provider | 卸载“Pi 提供商” |  | `src/bb-0.51-05.json` |
-| Uninstall plugin? | 卸载插件？ | ToolsView (title) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

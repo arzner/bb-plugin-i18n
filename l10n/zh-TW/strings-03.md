@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host | 主機 | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
+| Host disconnected | 主機已中斷連線 |  | `src/bb-0.52-05.json` |
+| Host file preview target is incomplete | 主機檔案預覽目標不完整 | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
+| Host holding --script-file or a new/path environment; required when the calling thread has no environment | 存放 --script-file 或新建／路徑環境的主機；呼叫對話沒有環境時必填 | plugin automations (description) | `src/bb-0.52-02.json` |
+| Host holding the local directory; required for file operations from a thread without an environment | 存放本機目錄的主機；從沒有環境的對話執行檔案操作時必填 | plugin docs (description) | `src/bb-0.52-02.json` |
+| Host is offline | 主機已離線 | root-compose (text) | `src/bb-0.51-03.json` |
+| Host is offline. | 主機已離線。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host is paused. | 主機已暫停。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host limits | 主機上限 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
 | Host offline | 主機離線 | index (title) | `src/bb-0.51-03.json` |
 | Host paused | 主機已暫停 | index (title) | `src/bb-0.51-03.json` |
 | Host removed | 主機已移除 | index (title) | `src/bb-0.51-03.json` |
@@ -1007,14 +1016,5 @@
 | Open the notification center to read and clear past notifications. | 開啟通知中心，檢視和清除過去的通知。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open the previous visible sidebar thread. | 開啟側邊欄中上一個可見的對話。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open the sign-in page again | 再次開啟登入頁面 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Open the thread's folder in the preferred editor or terminal. | 在偏好的編輯器或終端機中開啟對話的資料夾。 | app-command-metadata (text) | `src/bb-0.52-01.json` |
-| Open the verification page, sign in to ChatGPT, and enter this code. | 開啟驗證頁面，登入 ChatGPT 並輸入此代碼。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Open the workspace in the preferred editor or terminal. | 在首選編輯器或終端機中開啟工作區。 |  | `src/bb-0.51-04.json` |
-| Open thread | 開啟對話 | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
-| Open thread 1 | 開啟對話 1 |  | `src/bb-0.51-12.json` |
-| Open thread 2 | 開啟對話 2 |  | `src/bb-0.51-12.json` |
-| Open thread 3 | 開啟對話 3 |  | `src/bb-0.51-12.json` |
-| Open thread 4 | 開啟對話 4 |  | `src/bb-0.51-12.json` |
-| Open thread 5 | 開啟對話 5 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

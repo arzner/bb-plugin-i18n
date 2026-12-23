@@ -28,6 +28,9 @@
 | . SDK RPC calls also accept an abort signal. | . SDK-RPC-Aufrufe akzeptieren auch ein Abbruchsignal. |  | `src/bb-0.50-05.json` |
 | . The old "Show Git changes and Commit button" setting is now | . Die alte Einstellung „Show Git changes and Commit button“ ist jetzt |  | `src/bb-0.50-05.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Die alten Member funktionieren weiter, und der Plugin-Build warnt mit dem Ersatz. |  | `src/bb-0.50-05.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh abgebrochen |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh fehlgeschlagen |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh abgeschlossen |  | `src/bb-0.52-setup.json` |
 | .markdown files | .markdown-Dateien |  | `src/bb-0.50-05.json` |
 | .markdown, .md, .mdx files | Dateien .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .md files | .md-Dateien |  | `src/bb-0.50-05.json` |
@@ -1009,8 +1012,5 @@
 | Cloud | *same as English* | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Cloud (detected) | Cloud (erkannt) |  | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51.json` |
-| Code \& Reviews | *same as English* | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Code block | Codeblock | plugin tasks (label) | `src/bb-0.50-34.json` |
-| Code expired | Code abgelaufen | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

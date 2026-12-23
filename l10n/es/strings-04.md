@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread | Abrir hilo | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
+| Open thread 1 | Abrir hilo 1 |  | `src/bb-0.51-12.json` |
+| Open thread 2 | Abrir hilo 2 |  | `src/bb-0.51-12.json` |
+| Open thread 3 | Abrir hilo 3 |  | `src/bb-0.51-12.json` |
+| Open thread 4 | Abrir hilo 4 |  | `src/bb-0.51-12.json` |
+| Open thread 5 | Abrir hilo 5 |  | `src/bb-0.51-12.json` |
+| Open thread 6 | Abrir hilo 6 |  | `src/bb-0.51-12.json` |
+| Open thread 7 | Abrir hilo 7 |  | `src/bb-0.51-12.json` |
+| Open thread 8 | Abrir hilo 8 |  | `src/bb-0.51-12.json` |
 | Open thread 9 | Abrir hilo 9 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 1. | Abre el hilo visible 1 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 2. | Abre el hilo visible 2 de la barra lateral. |  | `src/bb-0.51-12.json` |
@@ -223,7 +232,11 @@
 | Preparing a command… | Preparando un comando… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | Preparando un comando de reconexión… | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Preparing an enrollment command… | Preparando un comando de registro… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing environment | Preparando el entorno |  | `src/bb-0.52-setup.json` |
 | Preparing machine enrollment | Preparando el registro de la máquina | server (report.step) | `src/bb-0.52-03.json` |
+| Preparing Personal folder… | Preparando la carpeta personal… |  | `src/bb-0.52-setup.json` |
+| Preparing Project checkout… | Preparando la copia del proyecto… |  | `src/bb-0.52-setup.json` |
+| Preparing Worktree… | Preparando el worktree… |  | `src/bb-0.52-setup.json` |
 | Presented plan | Plan presentado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Presenting plan | Presentando plan | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Preservando esta máquina. Los turnos activos se interrumpirán y las terminales abiertas se cerrarán antes de guardar el sistema de archivos. | server (statusMessage) | `src/bb-0.52-03.json` |
@@ -336,6 +349,7 @@
 | Providers | Proveedores | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-05.json` |
 | Provisioned thread | Hilo aprovisionado |  | `src/bb-0.51-11.json` |
 | Provisioning | Aprovisionando | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-05.json` |
+| Provisioning stopped by user request | Preparación detenida a petición del usuario |  | `src/bb-0.52-setup.json` |
 | Provisioning thread | Preparando el hilo |  | `src/bb-0.52-05.json` |
 | Provisioning thread failed | No se pudo preparar el hilo |  | `src/bb-0.52-05.json` |
 | Provisioning thread interrupted | Preparación del hilo interrumpida |  | `src/bb-0.52-05.json` |
@@ -527,9 +541,11 @@
 | Remove worktree | Quitar worktree | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove worktrees | Quitar worktrees | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Removed | Eliminado | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removed the worktree an earlier attempt left behind | Se eliminó el worktree que dejó un intento anterior |  | `src/bb-0.52-setup.json` |
 | Removing | Quitando | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
 | Removing bb's Tailscale Serve mapping… | Quitando la asignación de Tailscale Serve de bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Removing the marketplace failed | No se pudo quitar el marketplace | SettingsView (text) | `src/bb-0.51-05.json` |
+| Removing the worktree an earlier attempt left behind | Eliminando el worktree que dejó un intento anterior |  | `src/bb-0.52-setup.json` |
 | Removing… | Quitando… | SettingsView (text) | `src/bb-0.51-05.json` |
 | Rename | Renombrar | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
 | Rename machine | Renombrar máquina | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
@@ -614,7 +630,10 @@
 | Restore split | Restaurar división | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | Restaura la carpeta y recarga. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | Restaurar espacio de trabajo |  | `src/bb-0.51-05.json` |
+| Restoring Personal folder… | Restaurando la carpeta personal… |  | `src/bb-0.52-setup.json` |
+| Restoring Project checkout… | Restaurando la copia del proyecto… |  | `src/bb-0.52-setup.json` |
 | Restoring the sandbox… | Restaurando el sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Restoring Worktree… | Restaurando el worktree… |  | `src/bb-0.52-setup.json` |
 | Restoring... | Restaurando... | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | Restaurando… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | Resultado | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -755,6 +774,7 @@
 | Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Ejecuta este comando en la máquina para que vuelva a estar en línea. Conserva los proyectos, entornos e historial de la máquina. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Ejecuta este comando en la máquina que quieres añadir. Instala bb y mantiene la máquina conectada a este servidor. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | En curso | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
+| Running .bb-env-setup.sh | Ejecutando .bb-env-setup.sh |  | `src/bb-0.52-setup.json` |
 | Running agent | Ejecutando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Running automation | Automatización en curso |  | `src/bb-0.52-templates.json` |
 | Running background agent | Ejecutando agente en segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
@@ -990,25 +1010,5 @@
 | Server move stopped | Traslado del servidor detenido | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
 | Server not reachable | Servidor inaccesible | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | Server performance diagnostics | Diagnóstico de rendimiento del servidor | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Server switcher | Selector de servidor | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
-| Servers | Servidores | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-06.json` |
-| Service | Servicio | ToolsView (text) | `src/bb-0.51-06.json` |
-| Session cost | Coste de la sesión | thread-detail (text) | `src/bb-0.51-06.json` |
-| Session grant | Permiso de sesión | thread-detail (text) | `src/bb-0.51-06.json` |
-| Session grant: Network access | Permiso de sesión: acceso a la red |  | `core.json` |
-| Session Mode: Build | Modo de sesión: Build |  | `core.json` |
-| Session Mode: build | Modo de sesión: build |  | `core.json` |
-| Session Mode: Bypass Permissions | Modo de sesión: Omitir permisos |  | `core.json` |
-| Session Mode: Code | Modo de sesión: Code |  | `core.json` |
-| Session Mode: Plan | Modo de sesión: Plan |  | `core.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | Indica un subdirectorio si el repositorio guarda marketplace.json fuera de su raíz. | SettingsView (text) | `src/bb-0.51-06.json` |
-| Set due date | Fijar fecha límite | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Set how many warm worktrees a project keeps | Fija cuántos worktrees listos mantiene un proyecto | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Set priority | Fijar prioridad | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
-| Set priority to… | Fijar prioridad en… | plugin tasks (label) | `src/bb-0.51-10.json` |
-| Set priority, currently High | Establecer prioridad, actualmente: Alta |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | Establecer prioridad, actualmente: Baja |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | Establecer prioridad, actualmente: Media |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | Establecer prioridad, actualmente: Sin prioridad |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

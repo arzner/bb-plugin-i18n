@@ -16,6 +16,9 @@
 | (offline) | （オフライン） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （利用不可） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （自分） | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh がキャンセルされました |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh が失敗しました |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh が完了しました |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | .markdown, .md, .mdx ファイル |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf ファイル |  | `src/bb-0.51-11.json` |
 | 1 attachment | 1件の添付ファイル | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -1010,8 +1013,5 @@
 | Copied to clipboard | クリップボードにコピーしました | FilePreview (successMessage) | `src/bb-0.51-01.json` |
 | Copy | コピー | AddMachineDialog, NotificationCenterPanel, SettingsView +6 (actionIcon, text, label) | `src/bb-0.51-01.json` |
 | Copy absolute path | 絶対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
-| Copy address | アドレスをコピー | plugin tailscale (label) | `src/bb-0.51-07.json` |
-| Copy branch name | ブランチ名をコピー | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
-| Copy checkout value | 作業コピーの値をコピー | plugin git (label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

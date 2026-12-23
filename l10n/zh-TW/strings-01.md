@@ -16,6 +16,9 @@
 | (offline) | （離線） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （無法使用） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （你） | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh 已取消 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh 失敗 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh 已完成 |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | .markdown, .md, .mdx 檔案 |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf 檔案 |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 個附件 | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -1010,8 +1013,5 @@
 | Copy path | 複製路徑 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | 複製相對路徑 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | 複製設定記錄 | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
-| Copy source checkout path | 複製來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Copy the upgrade command | 複製升級命令 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | 從瀏覽器網址列複製完整位址，以 http 開頭。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

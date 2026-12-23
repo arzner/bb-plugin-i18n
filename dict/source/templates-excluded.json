@@ -1091,13 +1091,8 @@
     ]
   },
   {
-    "why": "A thread's setup steps and failures that the Worktree plugin reports (#273, tier 3): bb 0.52.0 shows the steps only in the body of the thread's \"Provisioning thread\" row, one `pre` with the setup's own output (server `buildTimelineOperationDetail`), a protected area (#394); a failure goes into the environment's status message, which no screen of bb 0.52.0 shows (the thread's error row says \"Environment provisioning failed\"): \"Using a warm worktree at main (abc1234)\", \"Moved the warm worktree from … to …; setup runs again\", \"Skipped …: it is no longer one of this project's folders\", \"… is a prunable worktree; …\", \"… is not a worktree of this repository that bb can adopt.\".",
+    "why": "A thread's setup failures that the Worktree plugin reports (#273, tier 3): a failure goes into the environment's status message, which no screen of bb 0.52.0 shows (the thread's error row says \"Environment provisioning failed\"): \"… is a prunable worktree; …\", \"… is not a worktree of this repository that bb can adopt.\". Its steps (\"Using a warm worktree at main (abc1234)\", \"Moved the warm worktree from … to …; setup runs again\", \"Skipped …: it is no longer one of this project's folders\") are read in the body of the thread's setup row by `notice-row` entries of that body (#418).",
     "shapes": [
-      "Moved the warm worktree from {} to {}; setup runs again",
-      "Moved the warm worktree of {} from {} to {}; its setup runs again",
-      "Skipped {}: it is no longer one of this project's folders",
-      "Using a warm worktree at the last fetched {} ({}); it may be out of date",
-      "Using a warm worktree at {} ({})",
       "{} is a prunable worktree; run `git worktree prune` or repair it first.",
       "{} is not a worktree of this repository that bb can adopt."
     ]

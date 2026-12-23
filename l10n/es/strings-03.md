@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host holding --script-file or a new/path environment; required when the calling thread has no environment | Host que contiene --script-file o un entorno nuevo o de ruta; obligatorio cuando el hilo que llama no tiene entorno | plugin automations (description) | `src/bb-0.52-02.json` |
+| Host holding the local directory; required for file operations from a thread without an environment | Host que contiene el directorio local; obligatorio para operaciones con archivos desde un hilo sin entorno | plugin docs (description) | `src/bb-0.52-02.json` |
+| Host is offline | El host está sin conexión | root-compose (text) | `src/bb-0.51-03.json` |
+| Host is offline. | El host está sin conexión. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host is paused. | El host está en pausa. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Host limits | Límites del host | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
+| Host offline | Host sin conexión | index (title) | `src/bb-0.51-03.json` |
+| Host paused | Host en pausa | index (title) | `src/bb-0.51-03.json` |
+| Host removed | Host eliminado | index (title) | `src/bb-0.51-03.json` |
 | Host unavailable | Host no disponible | plugin docs (text) | `src/bb-0.51-09.json` |
 | Host was removed. | Se eliminó el host. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Hosts | *same as English* | plugin keep-awake (title) | `src/bb-0.51-09.json` |
@@ -1006,14 +1015,5 @@
 | Open the thread's folder in the preferred editor or terminal. | Abre la carpeta del hilo en el editor o la terminal preferidos. | app-command-metadata (text) | `src/bb-0.52-01.json` |
 | Open the verification page, sign in to ChatGPT, and enter this code. | Abre la página de verificación, inicia sesión en ChatGPT e introduce este código. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Open the workspace in the preferred editor or terminal. | Abre el espacio de trabajo en el editor o la terminal preferidos. |  | `src/bb-0.51-04.json` |
-| Open thread | Abrir hilo | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
-| Open thread 1 | Abrir hilo 1 |  | `src/bb-0.51-12.json` |
-| Open thread 2 | Abrir hilo 2 |  | `src/bb-0.51-12.json` |
-| Open thread 3 | Abrir hilo 3 |  | `src/bb-0.51-12.json` |
-| Open thread 4 | Abrir hilo 4 |  | `src/bb-0.51-12.json` |
-| Open thread 5 | Abrir hilo 5 |  | `src/bb-0.51-12.json` |
-| Open thread 6 | Abrir hilo 6 |  | `src/bb-0.51-12.json` |
-| Open thread 7 | Abrir hilo 7 |  | `src/bb-0.51-12.json` |
-| Open thread 8 | Abrir hilo 8 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

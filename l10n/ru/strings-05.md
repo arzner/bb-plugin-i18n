@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permanently, after this long in the archive. | Безвозвратно, после стольких дней в архиве. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
+| Permission denied | Доступ запрещён | thread-detail (text) | `src/wave2-10.json` |
+| Permission denied: | Доступ запрещен: | thread-detail (text) | `src/wave2-01.json` |
+| Permission grant interrupted | Выдача доступа прервана | thread-detail (text) | `src/wave2-10.json` |
+| Permission grant interrupted: | Выдача доступа прервана: | thread-detail (text) | `src/wave2-10.json` |
+| Permission granted | Доступ выдан | thread-detail (text) | `src/wave2-10.json` |
+| Permission granted for this session | Доступ выдан на эту сессию |  | `core.json` |
+| Permission granted for this turn | Доступ выдан на этот ход |  | `core.json` |
+| Permission granted: | Доступ выдан: | thread-detail (text) | `src/wave2-10.json` |
 | Permission limit | Лимит прав доступа | MachineSettingsView (aria-label, title) | `src/batch1.json` |
 | Permission mode | Режим доступа | ProjectDetailSettingsView, thread-and-compose (label) | `src/batch3.json` |
 | Permission mode: Accept Edits - Applies edits inside the workspace automatically. Anything beyond the workspace asks you first. | Режим доступа: принятие правок — правки внутри рабочей области применяются автоматически. Всё за её пределами сначала спрашивает тебя. |  | `src/wave5.json` |
@@ -157,7 +166,11 @@
 | Preparing a command… | Подготовка команды… | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Preparing a reconnect command… | Подготовка команды переподключения… | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | Preparing an enrollment command… | Подготовка команды подключения… | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Preparing environment | Подготовка окружения |  | `src/bb-0.52-setup.json` |
 | Preparing machine enrollment | Подготовка подключения машины | server (report.step) | `src/bb-0.52-03.json` |
+| Preparing Personal folder… | Подготовка личной папки… |  | `src/bb-0.52-setup.json` |
+| Preparing Project checkout… | Подготовка рабочей копии проекта… |  | `src/bb-0.52-setup.json` |
+| Preparing Worktree… | Подготовка рабочего дерева… |  | `src/bb-0.52-setup.json` |
 | Presented plan | План представлен | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Presenting plan | Представляет план | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Сохранение машины. Активные ходы будут прерваны, а открытые терминалы закрыты, прежде чем файловая система будет сохранена. | server (statusMessage) | `src/bb-0.52-03.json` |
@@ -304,6 +317,7 @@
 | Providers settings | Настройки провайдеров |  | `src/wave6.json` |
 | Provisioned thread | Подготовленный тред |  | `src/wave2-01.json` |
 | Provisioning | Подготовка | plugin-frontend (compactLabel, label, text) | `src/bb-0.50.json` |
+| Provisioning stopped by user request | Подготовка остановлена по запросу пользователя |  | `src/bb-0.52-setup.json` |
 | Provisioning thread | Подготовка треда |  | `src/wave2-01.json` |
 | Provisioning thread failed | Не удалось подготовить тред |  | `src/wave2-06.json` |
 | Provisioning thread interrupted | Подготовка треда прервана |  | `src/wave2-06.json` |
@@ -587,10 +601,12 @@
 | Remove worktree | Удалить рабочее дерево | plugin storage-retention (label) | `src/bb-0.50-plugins.json` |
 | Remove worktrees | Удалить рабочие деревья | plugin storage-retention (action) | `src/bb-0.50-plugins.json` |
 | Removed | Удалено | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removed the worktree an earlier attempt left behind | Рабочее дерево, оставшееся от прошлой попытки, удалено |  | `src/bb-0.52-setup.json` |
 | Remove… | Удалить… |  | `src/wave2-10.json` |
 | Removing | Удаление | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.50.json` |
 | Removing bb's Tailscale Serve mapping… | Удаление сопоставления Tailscale Serve от bb… | plugin tailscale (text) | `src/bb-0.51.json` |
 | Removing the marketplace failed | Не удалось удалить маркетплейс | SettingsView (text) | `src/wave2-10.json` |
+| Removing the worktree an earlier attempt left behind | Удаление рабочего дерева, оставшегося от прошлой попытки |  | `src/bb-0.52-setup.json` |
 | Removing… | Удаление… | SettingsView (text) | `src/bb-0.50.json` |
 | Rename | Переименовать | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `core.json` |
 | Rename machine | Переименовать машину | MachineRenameDialog (text) | `src/batch2.json` |
@@ -720,7 +736,10 @@
 | Restore split | Восстановить разделение | workspace-route (text) | `src/bb-0.50.json` |
 | Restore the folder, then reload. | Восстанови папку и перезагрузи. | ToolsView (text) | `src/bb-0.50.json` |
 | Restore workspace | Восстановить рабочее пространство |  | `src/bb-0.50.json` |
+| Restoring Personal folder… | Восстановление личной папки… |  | `src/bb-0.52-setup.json` |
+| Restoring Project checkout… | Восстановление рабочей копии проекта… |  | `src/bb-0.52-setup.json` |
 | Restoring the sandbox… | Восстановление песочницы… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Restoring Worktree… | Восстановление рабочего дерева… |  | `src/bb-0.52-setup.json` |
 | Restoring... | Восстановление... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
 | Restoring… | Восстановление… | thread-unarchive-button (text) | `src/bb-0.50.json` |
 | Result | Результат | plugin workflows (text) | `src/bb-0.50-plugins.json` |
@@ -880,6 +899,7 @@
 | Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Выполни эту команду на машине, чтобы вернуть её в сеть. Её проекты, окружения и история сохранятся. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Выполни эту команду на машине, которую хочешь добавить. Она установит bb и будет держать машину подключённой к этому серверу. | AddMachineDialog (text) | `src/wave2-10.json` |
 | Running | Выполняется | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/batch2.json` |
+| Running .bb-env-setup.sh | Запуск .bb-env-setup.sh |  | `src/bb-0.52-setup.json` |
 | Running advisor\_review | Выполняется advisor\_review |  | `src/wave6.json` |
 | Running agent | Агент работает | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
 | Running automation | Автоматизация выполняется |  | `src/bb-0.52-templates.json` |
@@ -987,25 +1007,5 @@
 | Script contents | Содержимое скрипта | plugin automations (aria-label) | `src/bb-0.50-plugins.json` |
 | Scripts running at once | Скриптов одновременно | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Scroll tabs left | Прокрутить вкладки влево | ThreadSecondaryPanel (text) | `src/wave2-02.json` |
-| Scroll tabs right | Прокрутить вкладки вправо | ThreadSecondaryPanel (text) | `src/wave2-02.json` |
-| Scroll to latest event | К последнему событию | thread-detail (aria-label) | `src/batch2.json` |
-| Scroll to top | Наверх | index (aria-label) | `src/wave5.json` |
-| Sealed on this bb server. Never shown again and never sent to an agent. | Запечатано на этом сервере bb. Больше не показывается и никогда не передаётся агенту. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Search | Поиск | SettingsSidebar, index, plugin tasks +1 (placeholder, search, text) | `core.json` |
-| Search agents | Поиск агентов | plugin provider-acp (aria-label, placeholder) | `src/bb-0.50-plugins.json` |
-| Search and run bb commands from the keyboard. | Ищи и запускай команды bb с клавиатуры. | app-command-metadata (text) | `src/wave2-10.json` |
-| Search archived threads | Поиск по архивным тредам | SettingsView (aria-label) | `core.json` |
-| Search archived threads… | Поиск по архивным тредам… | SettingsView (placeholder) | `core.json` |
-| Search automations | Поиск автоматизаций | plugin automations (searchPlaceholder) | `core.json` |
-| Search branches | Поиск веток | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (ariaLabel, placeholder, text) | `src/batch4.json` |
-| Search cold storage | Поиск в холодном хранилище | plugin storage-retention (aria-label) | `src/bb-0.51.json` |
-| Search commands | Поиск команд | PaletteInputBand, plugin plugin-api-docs (aria-label, label, triggered) | `src/wave2-10.json` |
-| Search commands… | Поиск команд… | PaletteInputBand (placeholder) | `src/bb-0.50.json` |
-| Search environments | Поиск окружений | root-compose (aria-label, label, placeholder) | `src/bb-0.50.json` |
-| Search failed. | Не удалось выполнить поиск. | NewTabPage (message) | `src/wave2-07.json` |
-| Search filenames | Поиск по именам файлов | plugin git (aria-label) | `src/wave5.json` |
-| Search files | Поиск файлов | NewTabPage, ThreadInfoEntries, thread-detail (aria-label, placeholder, text) | `core.json` |
-| Search files and actions | Поиск файлов и действий | NewTabPage (text) | `src/bb-0.50.json` |
-| Search installed plugins | Поиск установленных плагинов | ToolsView (searchPlaceholder) | `src/wave2-01.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

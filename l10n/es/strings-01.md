@@ -16,6 +16,9 @@
 | (offline) | (sin conexión) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (no disponible) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (tú) | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh cancelado |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh falló |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh terminó |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | Archivos .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | Archivos .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 adjunto | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -1014,8 +1017,5 @@
 | Copy setup log | Copiar registro de instalación | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | Copiar ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | Copiar el comando de actualización | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | Copia la dirección completa de la barra de direcciones del navegador, empezando por http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Copy this key from the scan (repeat or give additional keys) | Copiar esta clave del escaneo (repítelo o indica más claves) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy to clipboard | Copiar al portapapeles | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server move stopped | Mudança de servidor interrompida | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server not reachable | Servidor inacessível | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
+| Server performance diagnostics | Diagnóstico de desempenho do servidor | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Server switcher | Seletor de servidor | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
+| Servers | Servidores | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-06.json` |
+| Service | Serviço | ToolsView (text) | `src/bb-0.51-06.json` |
+| Session cost | Custo da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant | Permissão da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant: Network access | Permissão da sessão: acesso à rede |  | `core.json` |
+| Session Mode: Build | Modo da sessão: Build |  | `core.json` |
+| Session Mode: build | Modo da sessão: build |  | `core.json` |
+| Session Mode: Bypass Permissions | Modo da sessão: Ignorar permissões |  | `core.json` |
+| Session Mode: Code | Modo da sessão: Code |  | `core.json` |
+| Session Mode: Plan | Modo da sessão: Plano |  | `core.json` |
+| Set a subdirectory when the repository keeps marketplace.json outside its root. | Defina um subdiretório quando o repositório guarda o marketplace.json fora da raiz. | SettingsView (text) | `src/bb-0.51-06.json` |
+| Set due date | Definir prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Set how many warm worktrees a project keeps | Definir quantos worktrees prontos um projeto mantém | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Set priority | Definir prioridade | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
+| Set priority to… | Definir prioridade como… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | Definir prioridade, atual: Alta |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Low | Definir prioridade, atual: Baixa |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | Definir prioridade, atual: Média |  | `src/bb-0.52-templates.json` |
 | Set priority, currently No priority | Definir prioridade, atual: Sem prioridade |  | `src/bb-0.52-templates.json` |
@@ -26,6 +46,7 @@
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Define o ícone da máquina e se ela avisa quando fica offline. O bb detecta pelo hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | Configurando | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | Configurando ambiente... | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up project on machine | Configurando o projeto na máquina |  | `src/bb-0.52-setup.json` |
 | Setting up Tailscale Serve… | Configurando o Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | Configurando espaço de trabalho... |  | `src/bb-0.51-06.json` |
 | Setting up... | Configurando... | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -987,26 +1008,5 @@
 | Use bb from your phone | Use o bb pelo celular |  | `src/bb-0.51-07.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês ou ucraniano: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano ou espanhol: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano, espanhol ou português do Brasil: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano, espanhol, português do Brasil ou coreano: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano, espanhol, português do Brasil, coreano ou chinês tradicional: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
-| Use Command, Control, or Alt with a key. | Use Command, Control ou Alt com uma tecla. | SettingsView (text) | `src/bb-0.51-07.json` |
-| Use Escape to close the command palette. | Use Esc para fechar a paleta de comandos. | PaletteInputBand (description) | `src/bb-0.51-07.json` |
-| Use Escape to return to commands. | Use Esc para voltar aos comandos. | ThreadSearchPaletteMode (text) | `src/bb-0.51-07.json` |
-| Use folder \& continue | Usar pasta e continuar | root-compose (text) | `src/bb-0.51-07.json` |
-| Use my own OAuth app | Usar meu próprio app OAuth | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | Usar template | plugin automations (tooltipLabel) | `src/bb-0.52-04.json` |
-| Use template: CI failure triage | Usar template: Triagem de falhas de CI |  | `src/bb-0.52-templates.json` |
-| Use template: Dependency drift | Usar template: Dependências defasadas |  | `src/bb-0.52-templates.json` |
-| Use template: Release readiness | Usar template: Prontidão para lançamento |  | `src/bb-0.52-templates.json` |
-| Use template: Stale worktrees | Usar template: Worktrees obsoletos |  | `src/bb-0.52-templates.json` |
-| Use Test to check this server. | Use Testar para verificar este servidor. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the parent Account Pooler | Usar o Account Pooler pai | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
-| Use the repository's default branch | Usar a branch padrão do repositório | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
-| Use the repository’s default branch | Usar a branch padrão do repositório | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
-| Use theirs | Usar a deles | plugin docs (text) | `src/bb-0.51-10.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | Use este bb de qualquer dispositivo, em qualquer lugar — com o getbb.app. | plugin connect (description) | `src/bb-0.51-10.json` |
-| Use this destination | Usar este destino | root-compose (aria-label) | `src/bb-0.51-07.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Usar o endereço privado da tailnet deste servidor (Tailscale Serve). As máquinas precisam estar na mesma tailnet. | plugin tailscale (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

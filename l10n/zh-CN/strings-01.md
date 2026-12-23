@@ -28,6 +28,9 @@
 | . SDK RPC calls also accept an abort signal. | 。SDK RPC 调用也接受中止信号。 |  | `src/bb-0.51-01.json` |
 | . The old "Show Git changes and Commit button" setting is now | 。旧的“Show Git changes and Commit button”设置现在是 |  | `src/bb-0.51-01.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | 。旧成员仍可使用，插件构建时会提示替代项。 |  | `src/bb-0.51-01.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh 已取消 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh 失败 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh 已完成 |  | `src/bb-0.52-setup.json` |
 | .markdown files | .markdown 文件 |  | `src/bb-0.51-01.json` |
 | .markdown, .md, .mdx files | .markdown, .md, .mdx 文件 |  | `src/bb-0.52-templates.json` |
 | .md files | .md 文件 |  | `src/bb-0.51-01.json` |
@@ -1009,8 +1012,5 @@
 | Codex and Claude Code updates available | Codex 和 Claude Code 有可用更新 |  | `src/bb-0.51-01.json` |
 | Codex authorization returned an invalid response. Start again. | Codex 授权返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex authorization URL | Codex 授权 URL |  | `src/bb-0.52-templates.json` |
-| Codex authorization was declined. Start again. | Codex 授权被拒绝，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
-| Codex ID token does not include a ChatGPT account id. Start again. | Codex ID 令牌中没有 ChatGPT 账号 ID，请重新开始。 |  | `src/bb-0.52-templates.json` |
-| Codex install is no longer available on this host. | 此主机上已不再提供 Codex 的安装。 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

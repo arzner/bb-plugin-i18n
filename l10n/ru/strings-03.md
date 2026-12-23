@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | Сделать этот bb доступным по адресу https://\<handle\>.getbb.app, когда он войдёт в твой аккаунт bb | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Express | *same as English* |  | `src/wave2-05.json` |
+| Extended | Расширенное |  | `src/wave6.json` |
+| extends ScrollOverflowSentinelRefs | *same as English* |  | `src/wave2-12.json` |
+| Extensions | Расширения |  | `src/batch1.json` |
+| Extensions Page and Plugin Marketplaces | Страница расширений и каталоги плагинов | SettingsView (headline) | `src/wave2-05.json` |
+| Extra High | Очень высокий | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/wave2-01.json` |
+| Extra high | Очень высокий | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Extra instructions prepended to dispatched threads | Дополнительные инструкции в начале отправляемых тредов | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
 | Extra repositories | Дополнительные репозитории | plugin github (label) | `src/bb-0.50-plugins.json` |
 | Extra usage available | Доступен дополнительный расход | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Extra-high effort plus standing workflow orchestration. | Очень высокий уровень усилий плюс постоянная оркестрация воркфлоу. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
@@ -1002,14 +1011,5 @@
 | Loading queued messages | Загрузка сообщений в очереди | thread-detail (aria-label) | `src/wave5.json` |
 | Loading reasoning levels | Загрузка уровней рассуждения | ModelReasoningMenu (aria-label) | `src/bb-0.50.json` |
 | Loading registry skill | Загрузка навыка из реестра | plugin skills (message) | `src/wave2-09.json` |
-| Loading research | Загрузка research |  | `src/wave2-06.json` |
-| Loading reviews… | Загрузка проверок… |  | `core.json` |
-| Loading runs | Загрузка запусков | plugin automations (aria-label) | `src/bb-0.50-plugins.json` |
-| Loading servers | Загрузка серверов | plugin server-switcher (aria-label) | `src/bb-0.51.json` |
-| Loading settings navigation | Загрузка навигации по настройкам | index (aria-label) | `src/bb-0.50.json` |
-| Loading sidebar customization | Загрузка настройки боковой панели | SidebarNavigationCustomize (aria-label) | `src/bb-0.50.json` |
-| Loading sidebar navigation | Загрузка навигации боковой панели | index, plugin thread-list (aria-label) | `src/batch1.json` |
-| Loading skill | Загрузка навыка | plugin provider-claude-code, plugin skills (message, pending) | `src/wave2-03.json` |
-| Loading skills | Загрузка навыков | plugin skills (message) | `src/wave2-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | Эта вкладка плагина недоступна. Возможно, плагин ещё загружается, отключён или удалён. | thread-and-compose (text) | `src/wave2-11.json` |
+| This plugin version isn't compatible with your version of bb. | Эта версия плагина несовместима с твоей версией bb. |  | `src/wave2-07.json` |
+| This policy covers three separate things. You can use the first one alone. | Эта политика охватывает три разные вещи. Первую можно использовать отдельно. |  | `src/wave2-11.json` |
+| This prefix cannot start a valid git branch name. | С этого префикса не может начинаться допустимое имя git-ветки. | SettingsView (text) | `src/bb-0.50.json` |
+| This project is being deleted. | Этот проект удаляется. | index (body) | `src/wave2-02.json` |
+| This project no longer exists. | Этот проект больше не существует. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
+| This project only | Только этот проект | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| This project was deleted. | Этот проект был удалён. | index (body) | `src/wave2-02.json` |
+| This question could not be displayed. | Этот вопрос не удалось показать. | plugin ask-user-question, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
+| This registry skill could not be loaded. | Не удалось загрузить этот навык из реестра. | plugin skills (message) | `src/wave2-11.json` |
+| This registry skill is no longer available from its source. | Этот навык из реестра больше недоступен в исходном источнике. | plugin skills (message) | `src/wave2-04.json` |
+| This replaces every stored header. Leave the value empty to send none. | Это заменит все сохранённые заголовки. Оставь значение пустым, чтобы не отправлять ни одного. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| This request could not be displayed. | Этот запрос не удалось показать. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.50-plugins.json` |
+| This secret request is invalid. | Этот запрос секрета недопустим. | plugin secrets (text) | `src/bb-0.50-plugins.json` |
+| This server | Этот сервер | plugin bb-account (label) | `src/bb-0.50-plugins.json` |
+| This server already listens on every network, so devices here can reach it now. | Этот сервер уже слушает все сети, поэтому устройства здесь могут подключиться к нему сейчас. | AddMachineDialog (text) | `src/bb-0.51.json` |
+| This server offers no tools. | Этот сервер не предлагает инструментов. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| This side chat tab is missing its thread reference. | В этой вкладке сайд-чата нет ссылки на тред. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
+| This side of the file is not available | Эта сторона файла недоступна | plugin git (message) | `src/bb-0.51.json` |
+| This sign-in request is invalid. | Этот запрос на вход недействителен. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here. | Этот вход выполнен по HTTPS. Открой адрес HTTPS или войди здесь заново. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | This tab is open in another bb window | Эта вкладка открыта в другом окне bb | BrowserTabDeck (title) | `src/bb-0.50.json` |
 | This tab is open in the bb desktop app. | Эта вкладка открыта в приложении bb для ПК. | BrowserTabDeck (body) | `src/bb-0.50.json` |
 | This tab is open on another computer | Эта вкладка открыта на другом компьютере | BrowserTabDeck (title) | `src/bb-0.50.json` |

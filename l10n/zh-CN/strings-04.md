@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Marketplace subdirectory | 插件市场子目录 | SettingsView (aria-label) | `src/bb-0.51-12.json` |
+| Marking pull request ready | 正在将 Pull Request 标记为就绪 | plugin github-pr-status (loading) | `src/bb-0.51-09.json` |
+| Marking... | 正在标记… | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
+| Match case | 区分大小写 | ThreadTerminalView (aria-label) | `src/bb-0.51-14.json` |
+| Max | 最大 | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `src/bb-0.51-08.json` |
+| Max effort plus automatic task delegation. | 最高推理强度，外加自动任务委派。 | plugin provider-codex (description) | `src/bb-0.51-10.json` |
+| Maximize pane | 最大化窗格 | workspace-route (text) | `src/bb-0.51-15.json` |
+| Maximize the focused chat pane or restore its split layout. | 最大化当前聊天窗格，或恢复其分屏布局。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Maximum active runs | 最大活跃运行数 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Maximum agent calls | 最大智能体调用数 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Maximum automatic wait | 最长自动等待时间 | plugin provider-retry (label) | `src/bb-0.51-10.json` |
 | Maximum notification bytes | 通知最大字节数 | plugin workflows (label) | `src/bb-0.51-11.json` |
@@ -979,7 +988,11 @@
 | Preparing a command… | 正在准备命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | 正在准备重新连接命令… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Preparing an enrollment command… | 正在准备注册命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing environment | 正在准备环境 |  | `src/bb-0.52-setup.json` |
 | Preparing machine enrollment | 正在准备机器注册 | server (report.step) | `src/bb-0.52-03.json` |
+| Preparing Personal folder… | 正在准备个人文件夹… |  | `src/bb-0.52-setup.json` |
+| Preparing Project checkout… | 正在准备项目工作副本… |  | `src/bb-0.52-setup.json` |
+| Preparing Worktree… | 正在准备工作树… |  | `src/bb-0.52-setup.json` |
 | Presented plan | 已提交计划 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Presenting plan | 正在提交计划 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | 正在保留此机器。保存文件系统之前，进行中的轮次将被中断，打开的终端将被关闭。 | server (statusMessage) | `src/bb-0.52-03.json` |
@@ -1001,18 +1014,5 @@
 | Previous image | 上一张图片 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
 | Previous match | 上一个匹配项 | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/bb-0.51-05.json` |
 | Previous New tab item | 上一个新标签页项目 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Previous over the list | 列表中的上一个 |  | `src/bb-0.51-03.json` |
-| Previous panel tab | 上一个面板标签页 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Previous question | 上一个问题 | app-command-metadata, thread-detail (aria-label, text) | `src/bb-0.51-06.json` |
-| Previous slide | 上一张幻灯片 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Previous tab | 上一个标签页 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-14.json` |
-| Previous task | 上一个任务 | plugin tasks (aria-label) | `src/bb-0.51-11.json` |
-| Previous thread | 上一个对话 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| price not listed\* | 未标价\* |  | `src/bb-0.51-03.json` |
-| price unknown | 价格未知 |  | `src/bb-0.51-03.json` |
-| Prices appear once the connection is tested — the list above is what models.json holds today. | 测试连接后会显示价格 — 上面的列表是 models.json 当前包含的内容。 |  | `src/bb-0.51-03.json` |
-| Primary | 主要 |  | `src/bb-0.51-03.json` |
-| Print the address and a short-lived token for pointing an MCP client at the gateway by hand | 输出地址和短期令牌，用于手动将 MCP 客户端指向网关 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Print the address to open in a browser to sign in to a connection's server | 输出需要在浏览器中打开的地址，用于登录连接的服务器 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

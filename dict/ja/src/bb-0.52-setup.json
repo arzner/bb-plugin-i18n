@@ -1,0 +1,86 @@
+[
+ {
+  "en": "Preparing environment",
+  "ja": "環境を準備しています"
+ },
+ {
+  "en": "Creating environment",
+  "ja": "環境を作成しています"
+ },
+ {
+  "en": "Environment setup interrupted",
+  "ja": "環境のセットアップが中断されました"
+ },
+ {
+  "en": "Provisioning stopped by user request",
+  "ja": "ユーザーの要求により準備を停止しました"
+ },
+ {
+  "en": "Setting up project on machine",
+  "ja": "マシンにプロジェクトをセットアップしています"
+ },
+ {
+  "en": "Running .bb-env-setup.sh",
+  "ja": ".bb-env-setup.sh を実行しています"
+ },
+ {
+  "en": ".bb-env-setup.sh finished",
+  "ja": ".bb-env-setup.sh が完了しました"
+ },
+ {
+  "en": ".bb-env-setup.sh failed",
+  "ja": ".bb-env-setup.sh が失敗しました"
+ },
+ {
+  "en": ".bb-env-setup.sh cancelled",
+  "ja": ".bb-env-setup.sh がキャンセルされました"
+ },
+ {
+  "en": "Removing the worktree an earlier attempt left behind",
+  "ja": "前回の試行で残ったワークツリーを削除しています"
+ },
+ {
+  "en": "Removed the worktree an earlier attempt left behind",
+  "ja": "前回の試行で残ったワークツリーを削除しました"
+ },
+ {
+  "en": "Creating worktree",
+  "ja": "ワークツリーを作成しています"
+ },
+ {
+  "en": "Created worktree",
+  "ja": "ワークツリーを作成しました"
+ },
+ {
+  "en": "Preparing Worktree…",
+  "ja": "ワークツリーを準備しています…"
+ },
+ {
+  "en": "Preparing Project checkout…",
+  "ja": "プロジェクトの作業コピーを準備しています…"
+ },
+ {
+  "en": "Preparing Personal folder…",
+  "ja": "個人フォルダーを準備しています…"
+ },
+ {
+  "en": "Restoring Worktree…",
+  "ja": "ワークツリーを復元しています…"
+ },
+ {
+  "en": "Restoring Project checkout…",
+  "ja": "プロジェクトの作業コピーを復元しています…"
+ },
+ {
+  "en": "Restoring Personal folder…",
+  "ja": "個人フォルダーを復元しています…"
+ },
+ {
+  "en": "Creating Modal Sandbox…",
+  "ja": "Modal Sandbox を作成しています…"
+ },
+ {
+  "en": "Creating Manual machine setup…",
+  "ja": "Manual machine setup を作成しています…"
+ }
+]

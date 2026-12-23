@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open the thread's folder in the preferred editor or terminal. | 스레드 폴더를 기본 편집기나 터미널에서 엽니다. | app-command-metadata (text) | `src/bb-0.52-01.json` |
+| Open the verification page, sign in to ChatGPT, and enter this code. | 확인 페이지를 열고 ChatGPT에 로그인한 다음 이 코드를 입력하세요. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Open the workspace in the preferred editor or terminal. | 기본 설정 편집기나 터미널에서 작업 영역을 엽니다. |  | `src/bb-0.51-04.json` |
+| Open thread | 스레드 열기 | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
+| Open thread 1 | 스레드 1 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 2 | 스레드 2 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 3 | 스레드 3 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 4 | 스레드 4 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 5 | 스레드 5 열기 |  | `src/bb-0.51-12.json` |
 | Open thread 6 | 스레드 6 열기 |  | `src/bb-0.51-12.json` |
 | Open thread 7 | 스레드 7 열기 |  | `src/bb-0.51-12.json` |
 | Open thread 8 | 스레드 8 열기 |  | `src/bb-0.51-12.json` |
@@ -226,7 +235,11 @@
 | Preparing a command… | 명령을 준비하는 중… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | 재연결 명령을 준비하는 중… | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Preparing an enrollment command… | 등록 명령을 준비하는 중… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing environment | 환경을 준비하는 중 |  | `src/bb-0.52-setup.json` |
 | Preparing machine enrollment | 머신 등록을 준비하는 중 | server (report.step) | `src/bb-0.52-03.json` |
+| Preparing Personal folder… | 개인 폴더 준비 중… |  | `src/bb-0.52-setup.json` |
+| Preparing Project checkout… | 프로젝트 작업 사본 준비 중… |  | `src/bb-0.52-setup.json` |
+| Preparing Worktree… | 워크트리 준비 중… |  | `src/bb-0.52-setup.json` |
 | Presented plan | 계획 제시함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Presenting plan | 계획 제시 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | 이 머신을 보존하는 중입니다. 파일 시스템을 저장하기 전에 진행 중인 턴이 중단되고 열린 터미널이 닫힙니다. | server (statusMessage) | `src/bb-0.52-03.json` |
@@ -339,6 +352,7 @@
 | Providers | 공급자 | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-05.json` |
 | Provisioned thread | 준비된 스레드 |  | `src/bb-0.51-11.json` |
 | Provisioning | 프로비저닝 중 | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-05.json` |
+| Provisioning stopped by user request | 사용자 요청으로 프로비저닝 중지됨 |  | `src/bb-0.52-setup.json` |
 | Provisioning thread | 스레드 프로비저닝 중 |  | `src/bb-0.52-04.json` |
 | Provisioning thread failed | 스레드 프로비저닝 실패 |  | `src/bb-0.52-04.json` |
 | Provisioning thread interrupted | 스레드 프로비저닝 중단됨 |  | `src/bb-0.52-04.json` |
@@ -528,9 +542,11 @@
 | Remove worktree | 워크트리 제거 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove worktrees | 워크트리 제거 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Removed | 제거됨 | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removed the worktree an earlier attempt left behind | 이전 시도가 남긴 워크트리를 제거함 |  | `src/bb-0.52-setup.json` |
 | Removing | 제거 중 | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
 | Removing bb's Tailscale Serve mapping… | bb의 Tailscale Serve 매핑을 제거하는 중… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Removing the marketplace failed | 마켓플레이스를 제거하지 못했습니다 | SettingsView (text) | `src/bb-0.51-05.json` |
+| Removing the worktree an earlier attempt left behind | 이전 시도가 남긴 워크트리를 제거하는 중 |  | `src/bb-0.52-setup.json` |
 | Removing… | 제거하는 중… | SettingsView (text) | `src/bb-0.51-05.json` |
 | Rename | 이름 변경 | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
 | Rename machine | 머신 이름 변경 | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
@@ -615,7 +631,10 @@
 | Restore split | 분할 복원 | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | 폴더를 복원한 다음 다시 불러오세요. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | 작업 영역 복원 |  | `src/bb-0.51-05.json` |
+| Restoring Personal folder… | 개인 폴더 복원 중… |  | `src/bb-0.52-setup.json` |
+| Restoring Project checkout… | 프로젝트 작업 사본 복원 중… |  | `src/bb-0.52-setup.json` |
 | Restoring the sandbox… | 샌드박스를 복원하는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Restoring Worktree… | 워크트리 복원 중… |  | `src/bb-0.52-setup.json` |
 | Restoring... | 복원하는 중… | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | 복원하는 중… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | 결과 | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -756,6 +775,7 @@
 | Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | 머신에서 이 명령을 실행해 다시 온라인 상태로 만드세요. 머신의 프로젝트, 환경, 기록은 유지됩니다. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 추가할 머신에서 이 명령을 실행하세요. bb를 설치하고 머신이 이 서버에 계속 연결되도록 합니다. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 실행 중 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
+| Running .bb-env-setup.sh | .bb-env-setup.sh 실행 중 |  | `src/bb-0.52-setup.json` |
 | Running agent | 에이전트 실행 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Running automation | 실행 중인 자동화 |  | `src/bb-0.52-templates.json` |
 | Running background agent | 백그라운드 에이전트 실행 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
@@ -988,25 +1008,5 @@
 | Server move | 서버 이전 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
 | Server move abandoned | 서버 이전 중단됨 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
 | Server move cancelled | 서버 이전 취소됨 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server move stopped | 서버 이전 중지됨 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server not reachable | 서버에 접속할 수 없음 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
-| Server performance diagnostics | 서버 성능 진단 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Server switcher | 서버 전환 | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
-| Servers | 서버 | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-06.json` |
-| Service | 서비스 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Session cost | 세션 비용 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Session grant | 세션 허용 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Session grant: Network access | 세션 허용: 네트워크 액세스 |  | `core.json` |
-| Session Mode: Build | 세션 모드: 빌드 |  | `core.json` |
-| Session Mode: build | 세션 모드: build |  | `core.json` |
-| Session Mode: Bypass Permissions | 세션 모드: 권한 우회 |  | `core.json` |
-| Session Mode: Code | 세션 모드: Code |  | `core.json` |
-| Session Mode: Plan | 세션 모드: 계획 |  | `core.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | 리포지토리 루트 밖에 marketplace.json이 있으면 하위 디렉터리를 지정하세요. | SettingsView (text) | `src/bb-0.51-06.json` |
-| Set due date | 마감일 설정 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Set how many warm worktrees a project keeps | 프로젝트가 유지할 준비된 워크트리 수 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Set priority | 우선순위 설정 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
-| Set priority to… | 우선순위 설정… | plugin tasks (label) | `src/bb-0.51-10.json` |
-| Set priority, currently High | 우선순위 설정, 현재 높음 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

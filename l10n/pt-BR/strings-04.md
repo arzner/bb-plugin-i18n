@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open the thread's folder in the preferred editor or terminal. | Abre a pasta da conversa no editor ou terminal preferido. | app-command-metadata (text) | `src/bb-0.52-01.json` |
+| Open the verification page, sign in to ChatGPT, and enter this code. | Abra a página de verificação, entre no ChatGPT e digite este código. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Open the workspace in the preferred editor or terminal. | Abrir o espaço de trabalho no editor ou terminal preferido. |  | `src/bb-0.51-04.json` |
+| Open thread | Abrir conversa | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
+| Open thread 1 | Abrir conversa 1 |  | `src/bb-0.51-12.json` |
+| Open thread 2 | Abrir conversa 2 |  | `src/bb-0.51-12.json` |
+| Open thread 3 | Abrir conversa 3 |  | `src/bb-0.51-12.json` |
+| Open thread 4 | Abrir conversa 4 |  | `src/bb-0.51-12.json` |
+| Open thread 5 | Abrir conversa 5 |  | `src/bb-0.51-12.json` |
 | Open thread 6 | Abrir conversa 6 |  | `src/bb-0.51-12.json` |
 | Open thread 7 | Abrir conversa 7 |  | `src/bb-0.51-12.json` |
 | Open thread 8 | Abrir conversa 8 |  | `src/bb-0.51-12.json` |
@@ -226,7 +235,11 @@
 | Preparing a command… | Preparando um comando… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | Preparando um comando de reconexão… | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Preparing an enrollment command… | Preparando um comando de registro… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing environment | Preparando o ambiente |  | `src/bb-0.52-setup.json` |
 | Preparing machine enrollment | Preparando o registro da máquina | server (report.step) | `src/bb-0.52-03.json` |
+| Preparing Personal folder… | Preparando a pasta pessoal… |  | `src/bb-0.52-setup.json` |
+| Preparing Project checkout… | Preparando a cópia do projeto… |  | `src/bb-0.52-setup.json` |
+| Preparing Worktree… | Preparando o worktree… |  | `src/bb-0.52-setup.json` |
 | Presented plan | Plano apresentado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Presenting plan | Apresentando plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Preservando esta máquina. Os turnos ativos serão interrompidos e os terminais abertos, fechados antes de salvar o sistema de arquivos. | server (statusMessage) | `src/bb-0.52-03.json` |
@@ -339,6 +352,7 @@
 | Providers | Provedores | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-05.json` |
 | Provisioned thread | Conversa provisionada |  | `src/bb-0.51-11.json` |
 | Provisioning | Provisionando | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-05.json` |
+| Provisioning stopped by user request | Provisionamento interrompido a pedido do usuário |  | `src/bb-0.52-setup.json` |
 | Provisioning thread | Provisionando conversa |  | `src/bb-0.52-04.json` |
 | Provisioning thread failed | Falha ao provisionar a conversa |  | `src/bb-0.52-04.json` |
 | Provisioning thread interrupted | Provisionamento da conversa interrompido |  | `src/bb-0.52-04.json` |
@@ -528,9 +542,11 @@
 | Remove worktree | Remover worktree | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove worktrees | Remover worktrees | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Removed | Removido | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removed the worktree an earlier attempt left behind | Worktree deixado por uma tentativa anterior removido |  | `src/bb-0.52-setup.json` |
 | Removing | Removendo | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.51-05.json` |
 | Removing bb's Tailscale Serve mapping… | Removendo o mapeamento do Tailscale Serve do bb… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Removing the marketplace failed | Falha ao remover o marketplace | SettingsView (text) | `src/bb-0.51-05.json` |
+| Removing the worktree an earlier attempt left behind | Removendo o worktree deixado por uma tentativa anterior |  | `src/bb-0.52-setup.json` |
 | Removing… | Removendo… | SettingsView (text) | `src/bb-0.51-05.json` |
 | Rename | Renomear | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.51-05.json` |
 | Rename machine | Renomear máquina | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
@@ -615,7 +631,10 @@
 | Restore split | Restaurar divisão | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | Restaure a pasta e recarregue. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | Restaurar espaço de trabalho |  | `src/bb-0.51-05.json` |
+| Restoring Personal folder… | Restaurando a pasta pessoal… |  | `src/bb-0.52-setup.json` |
+| Restoring Project checkout… | Restaurando a cópia do projeto… |  | `src/bb-0.52-setup.json` |
 | Restoring the sandbox… | Restaurando o sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Restoring Worktree… | Restaurando o worktree… |  | `src/bb-0.52-setup.json` |
 | Restoring... | Restaurando... | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | Restaurando… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | Resultado | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -756,6 +775,7 @@
 | Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Execute este comando na máquina para que ela volte a ficar online. Os projetos, ambientes e histórico da máquina são mantidos. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Execute este comando na máquina que você quer adicionar. Ele instala o bb e mantém a máquina conectada a este servidor. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | Em execução | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
+| Running .bb-env-setup.sh | Executando .bb-env-setup.sh |  | `src/bb-0.52-setup.json` |
 | Running agent | Executando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Running automation | Automação em execução |  | `src/bb-0.52-templates.json` |
 | Running background agent | Executando agente em segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
@@ -988,25 +1008,5 @@
 | Server move | Mudança de servidor | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
 | Server move abandoned | Mudança de servidor abandonada | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
 | Server move cancelled | Mudança de servidor cancelada | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server move stopped | Mudança de servidor interrompida | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server not reachable | Servidor inacessível | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
-| Server performance diagnostics | Diagnóstico de desempenho do servidor | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Server switcher | Seletor de servidor | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
-| Servers | Servidores | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-06.json` |
-| Service | Serviço | ToolsView (text) | `src/bb-0.51-06.json` |
-| Session cost | Custo da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
-| Session grant | Permissão da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
-| Session grant: Network access | Permissão da sessão: acesso à rede |  | `core.json` |
-| Session Mode: Build | Modo da sessão: Build |  | `core.json` |
-| Session Mode: build | Modo da sessão: build |  | `core.json` |
-| Session Mode: Bypass Permissions | Modo da sessão: Ignorar permissões |  | `core.json` |
-| Session Mode: Code | Modo da sessão: Code |  | `core.json` |
-| Session Mode: Plan | Modo da sessão: Plano |  | `core.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | Defina um subdiretório quando o repositório guarda o marketplace.json fora da raiz. | SettingsView (text) | `src/bb-0.51-06.json` |
-| Set due date | Definir prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Set how many warm worktrees a project keeps | Definir quantos worktrees prontos um projeto mantém | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Set priority | Definir prioridade | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
-| Set priority to… | Definir prioridade como… | plugin tasks (label) | `src/bb-0.51-10.json` |
-| Set priority, currently High | Definir prioridade, atual: Alta |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

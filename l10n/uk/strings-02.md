@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy the whole address from the browser's address bar, starting with http. | Скопіюй усю адресу з адресного рядка браузера, починаючи з http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Copy this key from the scan (repeat or give additional keys) | Скопіювати цей ключ із результатів сканування (повтори або вкажи додаткові ключі) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy to clipboard | Копіювати в буфер обміну | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 | Copy update log | Копіювати журнал оновлення | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
 | Copy URL | Копіювати URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
 | Could not change provider availability. | Не вдалося змінити доступність провайдера. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
@@ -159,11 +162,16 @@
 | Created | Створено | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | Дата створення | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | Задачу створено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Created worktree | Робоче дерево створено |  | `src/bb-0.52-setup.json` |
 | Creating | Створює | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | Створення коміту | plugin git (text) | `src/bb-0.52-04.json` |
+| Creating environment | Створення середовища |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | Створення Manual machine setup… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | Створення Modal Sandbox… |  | `src/bb-0.52-setup.json` |
 | Creating task | Створює задачу | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Creating the sandbox… | Створення пісочниці… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Створення треду | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating worktree | Створення робочого дерева |  | `src/bb-0.52-setup.json` |
 | Creating... | Створення... | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | Створення… | plugin github (text) | `src/bb-0.51-08.json` |
 | CSV view mode | Режим перегляду CSV | FilePreview (text) | `src/bb-0.51-01.json` |
@@ -482,6 +490,7 @@
 | Environment not found | Середовище не знайдено | index, plugin git (message, text) | `src/bb-0.51-02.json` |
 | Environment setup failed | Не вдалося налаштувати середовище | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | Не вдалося налаштувати середовище. | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | Налаштування середовища перервано |  | `src/bb-0.52-setup.json` |
 | Environment starting | Середовище запускається | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | Середовище недоступне | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | Середовище недоступне. Історію цього треду все одно можна переглядати. | thread-detail (description) | `src/bb-0.51-02.json` |
@@ -1003,14 +1012,5 @@
 | Homepage section | Розділ головної сторінки | thread-detail (label) | `src/bb-0.51-03.json` |
 | Host | Хост | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
 | Host disconnected | Хост від’єднано |  | `src/bb-0.52-05.json` |
-| Host file preview target is incomplete | Ціль перегляду файлу на хості вказано не повністю | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
-| Host holding --script-file or a new/path environment; required when the calling thread has no environment | Хост із --script-file або з новим середовищем чи середовищем за шляхом; обов’язковий, якщо в треду, що викликає, немає середовища | plugin automations (description) | `src/bb-0.52-02.json` |
-| Host holding the local directory; required for file operations from a thread without an environment | Хост із локальною текою; обов’язковий для операцій із файлами з треду без середовища | plugin docs (description) | `src/bb-0.52-02.json` |
-| Host is offline | Хост не в мережі | root-compose (text) | `src/bb-0.51-03.json` |
-| Host is offline. | Хост не в мережі. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host is paused. | Хост призупинено. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host limits | Ліміти хостів | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Host offline | Хост не в мережі | index (title) | `src/bb-0.51-03.json` |
-| Host paused | Хост призупинено | index (title) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading research | Загрузка research |  | `src/wave2-06.json` |
+| Loading reviews… | Загрузка проверок… |  | `core.json` |
+| Loading runs | Загрузка запусков | plugin automations (aria-label) | `src/bb-0.50-plugins.json` |
+| Loading servers | Загрузка серверов | plugin server-switcher (aria-label) | `src/bb-0.51.json` |
+| Loading settings navigation | Загрузка навигации по настройкам | index (aria-label) | `src/bb-0.50.json` |
+| Loading sidebar customization | Загрузка настройки боковой панели | SidebarNavigationCustomize (aria-label) | `src/bb-0.50.json` |
+| Loading sidebar navigation | Загрузка навигации боковой панели | index, plugin thread-list (aria-label) | `src/batch1.json` |
+| Loading skill | Загрузка навыка | plugin provider-claude-code, plugin skills (message, pending) | `src/wave2-03.json` |
+| Loading skills | Загрузка навыков | plugin skills (message) | `src/wave2-06.json` |
 | Loading skills.sh skills | Загрузка навыков skills.sh | plugin skills (text) | `src/wave2-03.json` |
 | Loading storage | Загрузка хранилища | plugin storage-retention (aria-label) | `src/bb-0.50-plugins.json` |
 | Loading subagent activity... | Загрузка активности субагента... | thread-detail (text) | `src/bb-0.50.json` |
@@ -1006,14 +1015,5 @@
 | Performance | Производительность |  | `src/wave5.json` |
 | Permanently delete a thread in cold storage | Безвозвратно удалить тред из холодного хранилища | plugin storage-retention (summary) | `src/bb-0.51.json` |
 | Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Безвозвратно удалять файлы после архивации, включая уже архивированные треды. Разговоры и загруженные вложения сохраняются. Закреплённые треды пропускаются. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Permanently, after this long in the archive. | Безвозвратно, после стольких дней в архиве. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
-| Permission denied | Доступ запрещён | thread-detail (text) | `src/wave2-10.json` |
-| Permission denied: | Доступ запрещен: | thread-detail (text) | `src/wave2-01.json` |
-| Permission grant interrupted | Выдача доступа прервана | thread-detail (text) | `src/wave2-10.json` |
-| Permission grant interrupted: | Выдача доступа прервана: | thread-detail (text) | `src/wave2-10.json` |
-| Permission granted | Доступ выдан | thread-detail (text) | `src/wave2-10.json` |
-| Permission granted for this session | Доступ выдан на эту сессию |  | `core.json` |
-| Permission granted for this turn | Доступ выдан на этот ход |  | `core.json` |
-| Permission granted: | Доступ выдан: | thread-detail (text) | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

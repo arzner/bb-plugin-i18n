@@ -16,6 +16,9 @@
 | (offline) | *same as English* | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (indisponível) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (você) | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh cancelado |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh falhou |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh concluído |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | Arquivos .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | Arquivos .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 anexo | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -1014,8 +1017,5 @@
 | Copy path | Copiar caminho | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | Copiar caminho relativo | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | Copiar log da configuração | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
-| Copy source checkout path | Copiar caminho da cópia local de origem | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Copy the upgrade command | Copiar o comando de atualização | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | Copie o endereço inteiro da barra de endereço do navegador, começando com http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

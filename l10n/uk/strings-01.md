@@ -16,6 +16,9 @@
 | (offline) | (не в мережі) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (недоступно) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (ти) | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh скасовано |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | Збій .bb-env-setup.sh |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh завершено |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | Файли .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | файли .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 вкладення | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -1014,8 +1017,5 @@
 | Copy setup log | Копіювати журнал налаштування | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | Копіювати шлях до робочої копії вихідного коду | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | Копіювати команду оновлення | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | Скопіюй усю адресу з адресного рядка браузера, починаючи з http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Copy this key from the scan (repeat or give additional keys) | Скопіювати цей ключ із результатів сканування (повтори або вкажи додаткові ключі) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy to clipboard | Копіювати в буфер обміну | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

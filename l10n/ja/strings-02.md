@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy address | アドレスをコピー | plugin tailscale (label) | `src/bb-0.51-07.json` |
+| Copy branch name | ブランチ名をコピー | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
+| Copy checkout value | 作業コピーの値をコピー | plugin git (label) | `src/bb-0.51-07.json` |
 | Copy Claude authorization URL | Claude の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
 | Copy code | コードをコピー | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy code login (headless) | コードをコピーしてログイン（ヘッドレス） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -194,11 +197,16 @@
 | Created | 作成 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | 作成日時 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | タスクを作成しました | plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Created worktree | ワークツリーを作成しました |  | `src/bb-0.52-setup.json` |
 | Creating | 作成中 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | コミットを作成中 | plugin git (text) | `src/bb-0.52-03.json` |
+| Creating environment | 環境を作成しています |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | Manual machine setup を作成しています… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | Modal Sandbox を作成しています… |  | `src/bb-0.52-setup.json` |
 | Creating task | タスクを作成中 | plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Creating the sandbox… | サンドボックスを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 | Creating thread | スレッドを作成中 | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating worktree | ワークツリーを作成しています |  | `src/bb-0.52-setup.json` |
 | Creating... | 作成しています… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 作成しています… | plugin github (text) | `src/bb-0.51-07.json` |
 | CSV view mode | CSV の表示モード | FilePreview (text) | `src/bb-0.51-01.json` |
@@ -517,6 +525,7 @@
 | Environment not found | 環境が見つかりません | index, plugin git (message, text) | `src/bb-0.51-02.json` |
 | Environment setup failed | 環境のセットアップに失敗しました | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | 環境のセットアップに失敗しました。 | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | 環境のセットアップが中断されました |  | `src/bb-0.52-setup.json` |
 | Environment starting | 環境を起動中 | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | 環境を利用できません | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | 環境を利用できません。このスレッドの履歴は引き続き表示できます。 | thread-detail (description) | `src/bb-0.51-02.json` |
@@ -1003,14 +1012,5 @@
 | Header | ヘッダー | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | ヘッダー |  | `src/bb-0.52-04.json` |
 | Headers supplied by a command cannot be imported. | コマンドが提供するヘッダーはインポートできません。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Heading | 見出し | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Headless browser | ヘッドレスブラウザー | plugin browser-automation (text) | `src/bb-0.51-08.json` |
-| Held | 保留中 |  | `core.json` |
-| Help | ヘルプ | SettingsView (title) | `src/bb-0.52-01.json` |
-| Help \& community | ヘルプとコミュニティ | index (label) | `src/bb-0.52-01.json` |
-| Hibernate after idle (minutes) | アイドル後に休止するまでの時間（分） | plugin environment-modal-sandbox (label) | `src/bb-0.51-10.json` |
-| Hidden machines | 非表示のマシン |  | `src/bb-0.52-templates.json` |
-| Hidden projects | 非表示のプロジェクト |  | `src/bb-0.52-templates.json` |
-| Hidden sections | 非表示のセクション |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

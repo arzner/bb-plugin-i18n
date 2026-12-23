@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy source checkout path | 소스 작업 사본 경로 복사 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Copy the upgrade command | 업그레이드 명령 복사 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
+| Copy the whole address from the browser's address bar, starting with http. | 브라우저 주소 표시줄에서 http로 시작하는 전체 주소를 복사하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Copy this key from the scan (repeat or give additional keys) | 스캔 결과에서 이 키 복사(반복하거나 추가 키 지정) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy to clipboard | 클립보드에 복사 | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 | Copy update log | 업데이트 로그 복사 | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
@@ -161,11 +164,16 @@
 | Created | 생성 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | 생성 시각 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | 작업 만듦 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Created worktree | 워크트리를 만듦 |  | `src/bb-0.52-setup.json` |
 | Creating | 만드는 중 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | 커밋 만드는 중 | plugin git (text) | `src/bb-0.52-04.json` |
+| Creating environment | 환경을 만드는 중 |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | Manual machine setup 만드는 중… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | Modal Sandbox 만드는 중… |  | `src/bb-0.52-setup.json` |
 | Creating task | 작업 만드는 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Creating the sandbox… | 샌드박스를 만드는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 스레드 만드는 중 | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating worktree | 워크트리를 만드는 중 |  | `src/bb-0.52-setup.json` |
 | Creating... | 만드는 중… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 만드는 중… | plugin github (text) | `src/bb-0.51-08.json` |
 | CSV view mode | CSV 보기 모드 | FilePreview (text) | `src/bb-0.51-01.json` |
@@ -484,6 +492,7 @@
 | Environment not found | 환경을 찾을 수 없음 | index, plugin git (message, text) | `src/bb-0.51-02.json` |
 | Environment setup failed | 환경 설정 실패 | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | 환경을 설정하지 못했습니다. | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | 환경 설정 중단됨 |  | `src/bb-0.52-setup.json` |
 | Environment starting | 환경 시작 중 | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | 환경을 사용할 수 없음 | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | 환경을 사용할 수 없습니다. 이 스레드의 기록은 계속 볼 수 있습니다. | thread-detail (description) | `src/bb-0.51-02.json` |
@@ -1003,14 +1012,5 @@
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 선택한 머신의 스레드가 실행될 수 있는 가장 높은 권한 모드입니다. 더 높은 권한을 요청하는 스레드는 이 모드로 낮춰지며, 이만큼 낮은 모드를 지원하지 않는 공급자는 여기서 실행할 수 없습니다. | MachineSettingsView (text) | `src/bb-0.51-03.json` |
 | Home | 홈 | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
 | Homepage section | 홈페이지 섹션 | thread-detail (label) | `src/bb-0.51-03.json` |
-| Host | 호스트 | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
-| Host disconnected | 호스트 연결 끊김 |  | `src/bb-0.52-04.json` |
-| Host file preview target is incomplete | 호스트 파일 미리 보기 대상이 불완전합니다 | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
-| Host holding --script-file or a new/path environment; required when the calling thread has no environment | --script-file 또는 새 환경/경로 환경이 있는 호스트. 호출한 스레드에 환경이 없으면 필수입니다 | plugin automations (description) | `src/bb-0.52-02.json` |
-| Host holding the local directory; required for file operations from a thread without an environment | 로컬 디렉터리가 있는 호스트. 환경이 없는 스레드에서 파일 작업을 할 때 필수입니다 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Host is offline | 호스트가 오프라인입니다 | root-compose (text) | `src/bb-0.51-03.json` |
-| Host is offline. | 호스트가 오프라인입니다. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host is paused. | 호스트가 일시 중지되었습니다. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host limits | 호스트 한도 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

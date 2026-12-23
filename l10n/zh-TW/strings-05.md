@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server move stopped | 伺服器遷移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server not reachable | 無法連線到伺服器 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
+| Server performance diagnostics | 伺服器效能診斷 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Server switcher | 伺服器切換器 | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
+| Servers | 伺服器 | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-06.json` |
+| Service | 服務 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Session cost | 工作階段費用 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant | 工作階段授權 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant: Network access | 工作階段授權：網路存取 |  | `core.json` |
+| Session Mode: Build | 工作階段模式：建置 |  | `core.json` |
+| Session Mode: build | 工作階段模式：build |  | `core.json` |
+| Session Mode: Bypass Permissions | 工作階段模式：略過權限 |  | `core.json` |
+| Session Mode: Code | 工作階段模式：程式碼 |  | `core.json` |
+| Session Mode: Plan | 工作階段模式：計畫 |  | `core.json` |
+| Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果存放庫的 marketplace.json 不在根目錄，請設定子目錄。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Set due date | 設定截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Set how many warm worktrees a project keeps | 設定專案保留多少個預熱工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Set priority | 設定優先順序 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
+| Set priority to… | 將優先順序設為… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | 設定優先順序，目前為「高」 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Low | 設定優先順序，目前為「低」 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | 設定優先順序，目前為「中」 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently No priority | 設定優先順序，目前為「無優先順序」 |  | `src/bb-0.52-templates.json` |
@@ -26,6 +46,7 @@
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 設定機器的圖示以及離線時是否警告。bb 會依硬體偵測類型。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | 設定中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | 正在設定環境… | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up project on machine | 正在機器上設定專案 |  | `src/bb-0.52-setup.json` |
 | Setting up Tailscale Serve… | 正在設定 Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
 | Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -987,26 +1008,5 @@
 | Use bb from your phone | 在手機上使用 bb |  | `src/bb-0.51-07.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語或烏克蘭語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語或西班牙語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語或巴西葡萄牙語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語、巴西葡萄牙語或韓語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語、巴西葡萄牙語、韓語或繁體中文使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use Command, Control, or Alt with a key. | 請將 Command、Control 或 Alt 與一個按鍵組合使用。 | SettingsView (text) | `src/bb-0.51-07.json` |
-| Use Escape to close the command palette. | 按 Escape 關閉命令面板。 | PaletteInputBand (description) | `src/bb-0.51-07.json` |
-| Use Escape to return to commands. | 按 Esc 返回命令清單。 | ThreadSearchPaletteMode (text) | `src/bb-0.51-07.json` |
-| Use folder \& continue | 使用資料夾並繼續 | root-compose (text) | `src/bb-0.51-07.json` |
-| Use my own OAuth app | 使用我自己的 OAuth 應用程式 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | 使用範本 | plugin automations (tooltipLabel) | `src/bb-0.52-04.json` |
-| Use template: CI failure triage | 使用範本：CI 失敗分類處理 |  | `src/bb-0.52-templates.json` |
-| Use template: Dependency drift | 使用範本：相依性偏移 |  | `src/bb-0.52-templates.json` |
-| Use template: Release readiness | 使用範本：發行準備狀況 |  | `src/bb-0.52-templates.json` |
-| Use template: Stale worktrees | 使用範本：過時的工作樹 |  | `src/bb-0.52-templates.json` |
-| Use Test to check this server. | 使用「測試」檢查此伺服器。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the parent Account Pooler | 使用上層 Account Pooler | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
-| Use the repository's default branch | 使用存放庫的預設分支 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
-| Use the repository’s default branch | 使用存放庫的預設分支 | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
-| Use theirs | 使用對方的版本 | plugin docs (text) | `src/bb-0.51-10.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | 在任何地方、任何裝置上使用此 bb — 由 getbb.app 提供支援。 | plugin connect (description) | `src/bb-0.51-10.json` |
-| Use this destination | 使用此目標 | root-compose (aria-label) | `src/bb-0.51-07.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 使用此伺服器的私有 tailnet 位址（Tailscale Serve）。各機器必須在同一個 tailnet 中。 | plugin tailscale (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

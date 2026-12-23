@@ -15,7 +15,7 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
-import { readNotice, translateNotice, type NameHintEntry, type NoticeBody, type NoticeRow, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
+import { readNotice, SETUP_BODY_FIRST_WORDS, SETUP_BODY_LEADS, translateNotice, type NameHintEntry, type NoticeBody, type NoticeRow, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
@@ -118,6 +118,7 @@ import {
   WARNING_ROW_ID,
   DIAGNOSTIC_ROW_ID,
   OPERATION_ROW_ID,
+  SETUP_ROW_ID,
   ROW_DETAIL_SELECTOR,
   PROTECTED_BESIDES_PRE,
   ONGOING_TITLE_SELECTOR,
@@ -1055,12 +1056,109 @@ const OPERATION_DETAILS: ReadonlySet<string> = new Set([
   "Thread released from parent",
   "Thread transferred to new parent",
 ]);
+/**
+ * bb's steps of a thread's setup that stand on a line of the setup row's
+ * body exactly so (#418, `rowDetail`, `setupBodyText`; traced in bb 0.52):
+ * the server's own (its first step of a thread whose environment bb
+ * prepares, an environment provider's environment before its first step
+ * (`Preparing <provider>…`, `Restoring <provider>…`; a machine provider's
+ * `Creating <provider>…`), by the built-in providers' names; its failure
+ * entry, a stop on request, the project's set-up on a new machine); the
+ * host daemon's step of the project's setup script (`.bb-env-setup.sh`);
+ * a machine provider's (bb's enrolled machine) and an environment
+ * provider's steps (`report.step`: the Modal plugin's, the Worktree
+ * plugin's own and those its host reports, which reach the thread through
+ * the plugin's server without their time). Only these exact entries read
+ * a line; bb's steps around a value are `notice-row` entries of the body
+ * (name-hints.ts `SETUP_BODY_NOTICES`).
+ */
+const SETUP_STEPS: ReadonlySet<string> = new Set([
+  "Preparing environment",
+  "Creating environment",
+  "Preparing Worktree\u2026",
+  "Preparing Project checkout\u2026",
+  "Preparing Personal folder\u2026",
+  "Restoring Worktree\u2026",
+  "Restoring Project checkout\u2026",
+  "Restoring Personal folder\u2026",
+  "Creating Modal Sandbox\u2026",
+  "Creating Manual machine setup\u2026",
+  "Environment setup failed",
+  "Provisioning stopped by user request",
+  "Setting up project on machine",
+  "Running .bb-env-setup.sh",
+  "Preparing machine enrollment",
+  "Run the enrollment command shown below",
+  "Machine connected",
+  "Starting enrolled machine",
+  "Bootstrapping machine",
+  "Waiting for machine connection",
+  "Creating the sandbox\u2026",
+  "Restoring the sandbox\u2026",
+  "Snapshotting the filesystem\u2026",
+  "Setup runs again in the warm worktree after its folders moved",
+  "Removing the worktree an earlier attempt left behind",
+  "Removed the worktree an earlier attempt left behind",
+  "Creating worktree",
+  "Created worktree",
+]);
+/**
+ * bb's steps that it writes with their duration after them (server
+ * `formatProvisioningTranscriptEntryText`: a completed or failed step with
+ * `metadata.durationMs`): the host daemon's end of the setup script, the
+ * server's failure and interruption entries, and its line of how long the
+ * setup took (`provisioningTerminalDetailLine`, the row's titles). Only
+ * these are read with a duration (`SETUP_DURATION`), and these only so
+ * but the failure, which bb also writes without one.
+ */
+const SETUP_TIMED_STEPS: ReadonlySet<string> = new Set([
+  ".bb-env-setup.sh finished",
+  ".bb-env-setup.sh failed",
+  ".bb-env-setup.sh cancelled",
+  "Environment setup failed",
+  "Environment setup interrupted",
+  "Provisioned thread",
+  "Provisioning thread failed",
+  "Provisioning thread interrupted",
+]);
+/**
+ * bb's steps that it writes after a folder's label ("api: Running
+ * .bb-env-setup.sh"): the host daemon's steps of a folder's setup script
+ * (`labelledHookProgress`) and the Worktree plugin's steps of a folder's
+ * branch (`labelledReport` around its host's `nameBranch`: the branch, a
+ * worktree an earlier attempt left behind). An entry of the body is named
+ * by its English (`SETUP_BODY_NOTICES`).
+ */
+const SETUP_LABELLED_STEPS: ReadonlySet<string> = new Set([
+  "Running .bb-env-setup.sh",
+  ".bb-env-setup.sh finished",
+  ".bb-env-setup.sh failed",
+  ".bb-env-setup.sh cancelled",
+  "Removing the worktree an earlier attempt left behind",
+  "Removed the worktree an earlier attempt left behind",
+  "Created branch {name}",
+]);
+/** The words the labelled entries of the body start with (`SETUP_LABELLED_STEPS`, up to the value). */
+const SETUP_LABELLED_LEADS: readonly string[] = [...SETUP_LABELLED_STEPS].filter((en) => en.includes("{")).map((en) => en.slice(0, en.indexOf("{")));
+/**
+ * bb's duration after a step on a line of a setup body
+ * (`durationToCompactString`): " (450ms)", " (3s)", " (1m 5s)", " (2h
+ * 3m)", kept as written.
+ */
+const SETUP_DURATION = / \((?:\d+ms|\d+h(?: \d+m)?(?: \d+s)?|\d+m(?: \d+s)?|\d+s)\)$/;
+/**
+ * A line of a setup body longer than this is the setup's output, never a
+ * step (a step with a folder's label, a path and two commits is far
+ * shorter).
+ */
+const SETUP_LINE_LENGTH = MAX_STRING_LENGTH * 2;
 /** A row whose body (`ROW_DETAIL_SELECTOR`) is read (`rowDetail`), its exact details and the body its `notice-row` entries read. */
-type DetailRow = "error" | "warning" | "operation";
+type DetailRow = "error" | "warning" | "operation" | "setup";
 const DETAILS: Readonly<Record<DetailRow, { readonly exact: ReadonlySet<string>; readonly notices: NoticeRow | NoticeBody }>> = {
   error: { exact: ERROR_DETAILS, notices: "error" },
   warning: { exact: WARNING_DETAILS, notices: "warning-body" },
   operation: { exact: OPERATION_DETAILS, notices: "operation-body" },
+  setup: { exact: SETUP_STEPS, notices: "setup-body" },
 };
 /** bb's wrapper around a plugin's request (thread-detail `IJ`). */
 const PLUGIN_REQUEST = 'div[data-testid="plugin-request-banner"]';
@@ -3905,12 +4003,14 @@ export class Translator {
    * `ROW_DETAIL_SELECTOR` in the row of an error (#385, `ERROR_ROW_ID`), a
    * warning (#394, `WARNING_ROW_ID`) or an operation (#394,
    * `OPERATION_ROW_ID`: a generic operation, a parent change, the turn
-   * watchdog), the nearest; `null` for any other. The body is the row's
-   * detail whole, bb's own sentence ("Please retry the thread to
-   * continue.", a title over 80 characters that bb moved there, "Updated
-   * environment directory to <path>") or the provider's (its stderr, a
-   * reconnect's cause, an error's text, a warning's details). The one
-   * `pre` read (`rowDetailText`); any other stays protected.
+   * watchdog) or a thread's setup (#418, `SETUP_ROW_ID`), the nearest;
+   * `null` for any other. The body is the row's detail whole, bb's own
+   * sentence ("Please retry the thread to continue.", a title over 80
+   * characters that bb moved there, "Updated environment directory to
+   * <path>") or the provider's (its stderr, a reconnect's cause, an
+   * error's text, a warning's details); a setup's, its steps and output
+   * one per line. The one `pre` read (`rowDetailText`); any other stays
+   * protected.
    */
   private rowDetail(element: Element): DetailRow | null {
     if (!element.matches(ROW_DETAIL_SELECTOR) || element.matches(PROTECTED_BESIDES_PRE)) return null;
@@ -3922,7 +4022,9 @@ export class Translator {
         ? "warning"
         : OPERATION_ROW_ID.test(id)
           ? "operation"
-          : null;
+          : SETUP_ROW_ID.test(id)
+            ? "setup"
+            : null;
     if (row === null) return null;
     // Inside another protected area (a message, `data-bb-i18n-skip`, an
     // editor), or marked so itself, it stays protected.
@@ -3939,19 +4041,88 @@ export class Translator {
    * `OPERATION_DETAILS`) by its entry, else one of bb's sentences around a
    * provider's values by an entry of `notice-row` for that body
    * (`noticeText`: an error's row, a warning's or an operation's body);
-   * never by another exact entry or a template, as the provider's detail
-   * there may read like a key ("Permission denied"). `null` (as written)
-   * for none, and where the `pre` holds more than this one text.
+   * a setup's body line by line (`setupBodyText`, #418); never by another
+   * exact entry or a template, as the provider's detail there may read
+   * like a key ("Permission denied"). `null` (as written) for none, and
+   * where the `pre` holds more than this one text.
    */
   private rowDetailText(node: Text, english: string, row: DetailRow): string | null {
     const parent = node.parentElement!;
     if (parent.childNodes.length !== 1) return null;
+    if (row === "setup") return this.setupBodyText(node, parent, english);
     const { exact: details, notices } = DETAILS[row];
-    if (details.has(english)) {
-      const exact = resolveValue(this.dictionary, english, null, this.contextAt(node, parent));
-      return exact.via !== undefined && exact.entry === english ? exact.output : null;
-    }
+    if (details.has(english)) return this.detailExact(english, this.contextAt(node, parent));
     return this.noticeText(english, notices);
+  }
+
+  /** `english`, one of bb's details or steps of a row's body (`DETAILS`), by its own exact entry; `null` for none. */
+  private detailExact(english: string, context: ContextLookup | null): string | null {
+    const exact = resolveValue(this.dictionary, english, null, context);
+    return exact.via !== undefined && exact.entry === english ? exact.output : null;
+  }
+
+  /**
+   * The translation of `english`, the text `node` of a thread's setup body
+   * (#418, `rowDetail`), read line by line (bb 0.52 server
+   * `buildTimelineOperationDetail`: the setup's steps and output, one per
+   * line): a line that is one of bb's steps (`setupLine`) in the
+   * language's words, every other line (the setup's output, a path, a
+   * provider's reason) as written. `null` where no line is a step.
+   */
+  private setupBodyText(node: Text, parent: Element, english: string): string | null {
+    const context = this.contextAt(node, parent);
+    let read = false;
+    const lines = english.split("\n").map((line) => {
+      const output = line.length > SETUP_LINE_LENGTH ? null : this.setupLine(line, context);
+      if (output === null) return line;
+      read = true;
+      return output;
+    });
+    return read ? lines.join("\n") : null;
+  }
+
+  /**
+   * A line of a setup body (`setupBodyText`) in the language's words, or
+   * `null` to keep it as written: one of bb's steps (`setupStep`), also
+   * after a folder's label where bb writes one (`SETUP_LABELLED_STEPS`:
+   * "api: Running .bb-env-setup.sh"), the label as written. A line read
+   * both whole and after a label ("Using folder: Running .bb-env-setup.sh")
+   * tells no one way and stays as written.
+   */
+  private setupLine(line: string, context: ContextLookup | null): string | null {
+    const whole = this.setupStep(line, context, false);
+    const colon = line.indexOf(": ");
+    // The label is a folder's last part (`folderLabel`): no separator, no
+    // blank edge.
+    const label = colon <= 0 ? null : line.slice(0, colon);
+    if (label === null || /[/\\]|^\s|\s$/.test(label)) return whole;
+    const step = this.setupStep(line.slice(colon + 2), context, true);
+    if (step === null) return whole;
+    return whole === null ? `${label}: ${step}` : null;
+  }
+
+  /**
+   * `text`, one of bb's steps of a thread's setup in the language's words,
+   * or `null`: an exact entry of `SETUP_STEPS`, else the body's own
+   * `notice-row` entries (`SETUP_BODY_NOTICES`, one reading only), tried
+   * only on a text that starts with the words of one of them
+   * (`SETUP_BODY_FIRST_WORDS`, then `SETUP_BODY_LEADS`); with bb's duration after it (`SETUP_DURATION`,
+   * as written) one of `SETUP_TIMED_STEPS`; after a folder's label
+   * (`labelled`) one of `SETUP_LABELLED_STEPS` only.
+   */
+  private setupStep(text: string, context: ContextLookup | null, labelled: boolean): string | null {
+    const duration = text.endsWith(")") ? SETUP_DURATION.exec(text) : null;
+    if (duration !== null) {
+      const step = text.slice(0, duration.index);
+      if (SETUP_TIMED_STEPS.has(step) && (!labelled || SETUP_LABELLED_STEPS.has(step))) {
+        const words = this.detailExact(step, context);
+        return words === null ? null : words + duration[0];
+      }
+    }
+    if (SETUP_STEPS.has(text)) return labelled && !SETUP_LABELLED_STEPS.has(text) ? null : this.detailExact(text, context);
+    if (!SETUP_BODY_FIRST_WORDS.has(text.slice(0, text.indexOf(" ")))) return null;
+    const leads = labelled ? SETUP_LABELLED_LEADS : SETUP_BODY_LEADS;
+    return leads.some((lead) => text.startsWith(lead)) ? this.noticeText(text, "setup-body") : null;
   }
 
   /**

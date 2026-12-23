@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy source checkout path | 複製來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Copy the upgrade command | 複製升級命令 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
+| Copy the whole address from the browser's address bar, starting with http. | 從瀏覽器網址列複製完整位址，以 http 開頭。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Copy this key from the scan (repeat or give additional keys) | 從掃描結果中複製此金鑰（可重複或提供其他金鑰） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy to clipboard | 複製到剪貼簿 | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 | Copy update log | 複製更新記錄 | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
@@ -161,11 +164,16 @@
 | Created | 已建立 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | 建立時間 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | 已建立任務 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Created worktree | 已建立工作樹 |  | `src/bb-0.52-setup.json` |
 | Creating | 正在建立 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | 正在建立提交 | plugin git (text) | `src/bb-0.52-04.json` |
+| Creating environment | 正在建立環境 |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | 正在建立 Manual machine setup… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | 正在建立 Modal Sandbox… |  | `src/bb-0.52-setup.json` |
 | Creating task | 正在建立任務 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Creating the sandbox… | 正在建立沙箱… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 正在建立對話 | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating worktree | 正在建立工作樹 |  | `src/bb-0.52-setup.json` |
 | Creating... | 正在建立… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 正在建立… | plugin github (text) | `src/bb-0.51-08.json` |
 | CSV view mode | CSV 檢視模式 | FilePreview (text) | `src/bb-0.51-01.json` |
@@ -484,6 +492,7 @@
 | Environment not found | 找不到環境 | index, plugin git (message, text) | `src/bb-0.51-02.json` |
 | Environment setup failed | 環境設定失敗 | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | 環境設定失敗。 | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | 環境設定被中斷 |  | `src/bb-0.52-setup.json` |
 | Environment starting | 環境啟動中 | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | 環境無法使用 | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | 環境無法使用。你仍然可以檢視此對話的歷史。 | thread-detail (description) | `src/bb-0.51-02.json` |
@@ -1003,14 +1012,5 @@
 | Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 所選機器上的任何對話可使用的最高權限模式。請求更高權限的對話會被降級到此模式，不支援這麼低權限的提供者無法在此執行。 | MachineSettingsView (text) | `src/bb-0.51-03.json` |
 | Home | 首頁 | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
 | Homepage section | 首頁區段 | thread-detail (label) | `src/bb-0.51-03.json` |
-| Host | 主機 | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
-| Host disconnected | 主機已中斷連線 |  | `src/bb-0.52-05.json` |
-| Host file preview target is incomplete | 主機檔案預覽目標不完整 | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
-| Host holding --script-file or a new/path environment; required when the calling thread has no environment | 存放 --script-file 或新建／路徑環境的主機；呼叫對話沒有環境時必填 | plugin automations (description) | `src/bb-0.52-02.json` |
-| Host holding the local directory; required for file operations from a thread without an environment | 存放本機目錄的主機；從沒有環境的對話執行檔案操作時必填 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Host is offline | 主機已離線 | root-compose (text) | `src/bb-0.51-03.json` |
-| Host is offline. | 主機已離線。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host is paused. | 主機已暫停。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host limits | 主機上限 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

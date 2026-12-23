@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load details. | 无法加载详情。 | thread-detail (label) | `src/bb-0.51-13.json` |
+| Failed to load diff | 无法加载差异 | index (text) | `src/bb-0.51-06.json` |
+| Failed to load file | 无法加载文件 | FilePreview (text) | `src/bb-0.51-05.json` |
+| Failed to load file diff | 无法加载文件差异 | plugin git (text) | `src/bb-0.51-02.json` |
+| Failed to load git diff | 无法加载 Git 差异 | plugin git (text) | `src/bb-0.51-02.json` |
+| Failed to load HTML preview. | 无法加载 HTML 预览。 | FilePreview (message) | `src/bb-0.51-05.json` |
+| Failed to load message | 无法加载消息 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Failed to load models | 无法加载模型 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Failed to load PDF: | 无法加载 PDF： | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
 | Failed to load projects. | 无法加载项目。 | root-compose (text) | `src/bb-0.51-12.json` |
 | Failed to load remote-access status: | 无法加载远程访问状态： | plugin connect (text) | `src/bb-0.51-02.json` |
 | Failed to load subagent activity. | 无法加载子智能体活动。 | thread-detail (label) | `src/bb-0.51-13.json` |
@@ -1002,14 +1011,5 @@
 | Marketplace refreshed | 已刷新插件市场 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Marketplace removed | 已移除插件市场 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Marketplace source | 插件市场来源 | SettingsView (aria-label) | `src/bb-0.51-12.json` |
-| Marketplace subdirectory | 插件市场子目录 | SettingsView (aria-label) | `src/bb-0.51-12.json` |
-| Marking pull request ready | 正在将 Pull Request 标记为就绪 | plugin github-pr-status (loading) | `src/bb-0.51-09.json` |
-| Marking... | 正在标记… | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
-| Match case | 区分大小写 | ThreadTerminalView (aria-label) | `src/bb-0.51-14.json` |
-| Max | 最大 | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `src/bb-0.51-08.json` |
-| Max effort plus automatic task delegation. | 最高推理强度，外加自动任务委派。 | plugin provider-codex (description) | `src/bb-0.51-10.json` |
-| Maximize pane | 最大化窗格 | workspace-route (text) | `src/bb-0.51-15.json` |
-| Maximize the focused chat pane or restore its split layout. | 最大化当前聊天窗格，或恢复其分屏布局。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Maximum active runs | 最大活跃运行数 | plugin workflows (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

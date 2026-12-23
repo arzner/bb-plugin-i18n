@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Heading | 見出し | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Headless browser | ヘッドレスブラウザー | plugin browser-automation (text) | `src/bb-0.51-08.json` |
+| Held | 保留中 |  | `core.json` |
+| Help | ヘルプ | SettingsView (title) | `src/bb-0.52-01.json` |
+| Help \& community | ヘルプとコミュニティ | index (label) | `src/bb-0.52-01.json` |
+| Hibernate after idle (minutes) | アイドル後に休止するまでの時間（分） | plugin environment-modal-sandbox (label) | `src/bb-0.51-10.json` |
+| Hidden machines | 非表示のマシン |  | `src/bb-0.52-templates.json` |
+| Hidden projects | 非表示のプロジェクト |  | `src/bb-0.52-templates.json` |
+| Hidden sections | 非表示のセクション |  | `src/bb-0.52-templates.json` |
 | Hide | 非表示 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Claude Code 独自のサブエージェントのツールを隠し、エージェントが bb を使って委任するようにします。変更すると、次のターンの前に会話を保ったまま Claude を再起動します。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Hide Claude Code's native Workflow tool for bb threads. | bb のスレッドで Claude Code 独自の Workflow ツールを隠します。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
@@ -1006,14 +1015,5 @@
 | Open link again | リンクをもう一度開く | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
 | Open links in the in-app browser | リンクをアプリ内ブラウザーで開く | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Open local desktop, server, and host daemon logs. | ローカルのデスクトップ、サーバー、ホストデーモンのログを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open local logs | ローカルログを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open machine | マシンを開く | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Open machines | マシン一覧を開く | plugin tailscale (text) | `src/bb-0.51-08.json` |
-| Open Mermaid diagram | Mermaid 図を開く | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Open new tab | 新しいタブを開く | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open new tab in this pane | このペインで新しいタブを開く | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open on GitHub | GitHub で開く | plugin github-pr-status (text, textValue) | `src/bb-0.51-08.json` |
-| Open on GitHub ↗ | GitHub で開く ↗ | plugin github (text) | `src/bb-0.51-08.json` |
-| Open on skills.sh | skills.sh で開く | plugin skills (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -838,12 +838,24 @@ export const DIAGNOSTIC_ROW_ID = /:op:provider-(?:unhandled|environment):\d+$/;
 export const OPERATION_ROW_ID = /:op:(?:operation|provider-turn-watchdog):\d+$/;
 
 /**
+ * A timeline row's id (nearest) of a thread's setup row (#418, bb 0.52
+ * server `parseOperationMessage`, `op(…, "thread-provisioning", …)`, the
+ * icon `Terminal`): `<thread>:op:thread-provisioning:<seq>`, titled
+ * "Provisioning thread", "Provisioned thread", "Provisioning thread
+ * failed" or "… interrupted". Its body (`buildTimelineOperationDetail`)
+ * is the setup's steps and output, one per line, then bb's line of how
+ * long it took.
+ */
+export const SETUP_ROW_ID = /:op:thread-provisioning:\d+$/;
+
+/**
  * The detail of a system row in the row's body (bb 0.52 thread-detail
  * `QU`, in the card `aV`): a `pre`, the detail whole as one text. Protected
  * like any `pre`, but in an error's row (`ERROR_ROW_ID`, #385), a
  * warning's (`WARNING_ROW_ID`) and an operation's (`OPERATION_ROW_ID`,
- * #394), where bb's own details and sentences are read (translator.ts
- * `rowDetail`).
+ * #394), where bb's own details and sentences are read, and in a thread's
+ * setup row (`SETUP_ROW_ID`, #418), where bb's steps are read line by line
+ * (translator.ts `rowDetail`).
  */
 export const ROW_DETAIL_SELECTOR = 'pre[class~="whitespace-pre-wrap"][class~="font-mono"]';
 

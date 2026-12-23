@@ -29,6 +29,9 @@
 | . SDK RPC calls also accept an abort signal. | . RPC-вызовы SDK также принимают сигнал прерывания. |  | `src/wave5.json` |
 | . The old "Show Git changes and Commit button" setting is now | . Старая настройка «Show Git changes and Commit button» теперь |  | `src/wave5.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Старые члены продолжают работать, а сборка плагина предупреждает о замене. |  | `src/wave5.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh отменён |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | Сбой .bb-env-setup.sh |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh завершён |  | `src/bb-0.52-setup.json` |
 | .markdown files | файлы .markdown |  | `core.json` |
 | .markdown, .md, .mdx files | Файлы .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .md files | файлы .md |  | `core.json` |
@@ -1010,8 +1013,5 @@
 | Click a shortcut, then press its new keys. Changes sync to every bb window. | Нажми на горячую клавишу, затем нажми новую комбинацию. Изменения синхронизируются во всех окнах bb. |  | `src/wave2-01.json` |
 | Click to collapse | Нажми, чтобы свернуть | thread-detail (text) | `src/wave2-08.json` |
 | Click to open voice preferences. | Нажми, чтобы открыть настройки голоса. | plugin-frontend (text) | `src/bb-0.50.json` |
-| Client ID | ID клиента | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Client secret, if it has one | Секрет клиента, если есть | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| CLIs and plugins | CLI и плагины | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

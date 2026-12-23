@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Client ID | ID клиента | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Client secret, if it has one | Секрет клиента, если есть | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| CLIs and plugins | CLI и плагины | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
 | Clock | Часы | SidebarUpdatesBadge, plugin-frontend (queued-waiting, text) | `src/wave2-02.json` |
 | Clone \& continue | Клонировать и продолжить | root-compose (text) | `src/wave2-01.json` |
 | Clone destination | Папка назначения для клонирования | root-compose (aria-label) | `src/batch1.json` |
@@ -482,14 +485,19 @@
 | Created | Создано | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/wave5.json` |
 | Created at | Дата создания | ThreadSearchPaletteMode, plugin thread-list (label) | `src/batch3.json` |
 | Created task | Задача создана | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Created worktree | Рабочее дерево создано |  | `src/bb-0.52-setup.json` |
 | createInitialFormState(questions), ); const \[currentIndex, setCurrentIndex\] = useState(0); const \[activeInteractionId, setActiveInteractionId\] = useState(interactionId); const rootRef = useRef | *same as English* |  | `src/wave2-12.json` |
 | createPaneSecondaryPanelRegistry(), \[\], ); const routeThread = useMemo | *same as English* |  | `src/wave2-12.json` |
 | Creating | Создаёт | thread-detail (created, text) | `src/wave5.json` |
 | Creating a join code… | Создание кода подключения… |  | `src/batch3.json` |
 | Creating commit | Создание коммита | plugin git (text) | `src/wave2-02.json` |
+| Creating environment | Создание окружения |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | Создание Manual machine setup… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | Создание Modal Sandbox… |  | `src/bb-0.52-setup.json` |
 | Creating task | Создаёт задачу | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Creating the sandbox… | Создание песочницы… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Создание треда | root-compose (text) | `src/batch3.json` |
+| Creating worktree | Создание рабочего дерева |  | `src/bb-0.52-setup.json` |
 | Creating... | Создание... | root-compose (text) | `src/bb-0.50.json` |
 | Creating… | Создание… | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Credential refused | Учётные данные отклонены |  | `src/bb-0.50-plugins.json` |
@@ -921,6 +929,7 @@
 | Environment not found | Окружение не найдено | index, plugin git (message, text) | `src/bb-0.50.json` |
 | Environment setup failed | Не удалось настроить окружение | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | Не удалось настроить окружение. | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | Настройка окружения прервана |  | `src/bb-0.52-setup.json` |
 | Environment starting | Окружение запускается | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | Окружение недоступно | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.50.json` |
 | Environment unavailable. You can still view this thread’s history. | Окружение недоступно. История этого треда по-прежнему доступна. | thread-detail (description) | `src/bb-0.50.json` |
@@ -1006,14 +1015,5 @@
 | Exporting server data | Экспорт данных сервера | server-move (text) | `src/bb-0.50.json` |
 | Expose | Открыть доступ | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Expose a port | Открыть порт | plugin connect (text) | `src/wave2-05.json` |
-| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | Сделать этот bb доступным по адресу https://\<handle\>.getbb.app, когда он войдёт в твой аккаунт bb | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Express | *same as English* |  | `src/wave2-05.json` |
-| Extended | Расширенное |  | `src/wave6.json` |
-| extends ScrollOverflowSentinelRefs | *same as English* |  | `src/wave2-12.json` |
-| Extensions | Расширения |  | `src/batch1.json` |
-| Extensions Page and Plugin Marketplaces | Страница расширений и каталоги плагинов | SettingsView (headline) | `src/wave2-05.json` |
-| Extra High | Очень высокий | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/wave2-01.json` |
-| Extra high | Очень высокий | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Extra instructions prepended to dispatched threads | Дополнительные инструкции в начале отправляемых тредов | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

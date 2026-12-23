@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update preferences | アップデートの設定 | SettingsView (title) | `src/bb-0.51-06.json` |
+| Update project path | プロジェクトのパスを更新 | ProjectPathDialog (text) | `src/bb-0.51-06.json` |
+| Update retry failed | アップデートの再試行に失敗しました | SettingsView (text) | `src/bb-0.51-06.json` |
+| Update the bb app | bb アプリを更新 | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
+| Update the BB desktop app to open application links. | アプリのリンクを開くには、BB のデスクトップアプリをアップデートしてください。 | index (text) | `src/bb-0.51-06.json` |
+| Update the BB mobile app to open application links. | アプリのリンクを開くには、BB のモバイルアプリをアップデートしてください。 | index (text) | `src/bb-0.51-06.json` |
+| Update this app to reconnect | 再接続するには、このアプリをアップデートしてください | SettingsView (text) | `src/bb-0.51-06.json` |
+| Update to | 次のバージョンに更新： | ToolsView (text) | `src/bb-0.51-06.json` |
+| Updated | 更新日時 | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-06.json` |
+| Updated at | 更新日時 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-06.json` |
+| Updated plan | プランを更新しました | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-06.json` |
+| Updated task | タスクを更新しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Updated todos | ToDo を更新しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Updates | アップデート | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-06.json` |
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | サイドバーのアップデートボタンのカードでスキップしたアップデート。表示されるはずのアップデートがすべてこのリストにある間はボタンが隠れ、新しいアップデートが来ると再び表示されます。\[\] にすると再表示されます。「設定 → アップデート」と bb updates には、スキップしたアップデートも表示されます。 | index (text) | `src/bb-0.51-06.json` |
+| Updates with bb | bb とともに更新 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-06.json` |
+| Updating | 更新中 | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Updating bb | bb をアップデートしています | SettingsView (text) | `src/bb-0.51-06.json` |
+| Updating bb to | bb をアップデート中： | AppUpdateHostViews (text) | `src/bb-0.51-06.json` |
+| Updating document… | ドキュメントを更新しています… | plugin docs (text) | `src/bb-0.51-09.json` |
+| Updating plan | プランを更新中 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-06.json` |
 | Updating plugin… | プラグインを更新しています… | PluginUpdateJobsHost (text) | `src/bb-0.51-06.json` |
 | Updating results | 結果を更新中 | plugin composer (aria-label) | `src/bb-0.51-09.json` |
 | Updating task | タスクを更新中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex authorization was declined. Start again. | Codex 授权被拒绝，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
+| Codex ID token does not include a ChatGPT account id. Start again. | Codex ID 令牌中没有 ChatGPT 账号 ID，请重新开始。 |  | `src/bb-0.52-templates.json` |
+| Codex install is no longer available on this host. | 此主机上已不再提供 Codex 的安装。 |  | `src/bb-0.52-templates.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额。 | plugin provider-codex (message) | `src/bb-0.51-10.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额，显示上次更新的数据。 |  | `core.json` |
 | Codex memory | Codex 记忆 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
@@ -418,12 +421,17 @@
 | Created | 已创建 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-11.json` |
 | Created at | 创建时间 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-14.json` |
 | Created task | 已创建任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Created worktree | 已创建工作树 |  | `src/bb-0.52-setup.json` |
 | Creating | 正在创建 | thread-detail (created, text) | `src/bb-0.51-13.json` |
 | Creating a join code… | 正在创建加入码… |  | `src/bb-0.51-02.json` |
 | Creating commit | 正在创建提交 | plugin git (text) | `src/bb-0.51-02.json` |
+| Creating environment | 正在创建环境 |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | 正在创建 Manual machine setup… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | 正在创建 Modal Sandbox… |  | `src/bb-0.52-setup.json` |
 | Creating task | 正在创建任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Creating the sandbox… | 正在创建沙箱… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 正在创建对话 | root-compose (text) | `src/bb-0.51-12.json` |
+| Creating worktree | 正在创建工作树 |  | `src/bb-0.52-setup.json` |
 | Creating... | 正在创建… | root-compose (text) | `src/bb-0.51-07.json` |
 | Creating… | 正在创建… | plugin github (text) | `src/bb-0.51-09.json` |
 | Credential refused | 凭据被拒绝 |  | `src/bb-0.51-02.json` |
@@ -837,6 +845,7 @@
 | Environment not found | 未找到环境 | index, plugin git (message, text) | `src/bb-0.51-06.json` |
 | Environment setup failed | 环境设置失败 | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | 环境设置失败。 | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | 环境设置被中断 |  | `src/bb-0.52-setup.json` |
 | Environment starting | 环境启动中 | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | 环境不可用 | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-06.json` |
 | Environment unavailable. You can still view this thread’s history. | 环境不可用。你仍然可以查看此对话的历史。 | thread-detail (description) | `src/bb-0.51-13.json` |
@@ -1002,14 +1011,5 @@
 | Failed to load | 加载失败 | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Failed to load commands | 无法加载命令 | plugin composer (text) | `src/bb-0.51-08.json` |
 | Failed to load connect next status: | 无法加载 connect next 状态： |  | `src/bb-0.51-02.json` |
-| Failed to load details. | 无法加载详情。 | thread-detail (label) | `src/bb-0.51-13.json` |
-| Failed to load diff | 无法加载差异 | index (text) | `src/bb-0.51-06.json` |
-| Failed to load file | 无法加载文件 | FilePreview (text) | `src/bb-0.51-05.json` |
-| Failed to load file diff | 无法加载文件差异 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to load git diff | 无法加载 Git 差异 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to load HTML preview. | 无法加载 HTML 预览。 | FilePreview (message) | `src/bb-0.51-05.json` |
-| Failed to load message | 无法加载消息 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Failed to load models | 无法加载模型 | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Failed to load PDF: | 无法加载 PDF： | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
