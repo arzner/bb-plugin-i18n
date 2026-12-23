@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Grant access… | アクセスを許可… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | グレー | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Green | 緑 | SettingsView, plugin tasks (green, label) | `src/bb-0.51-03.json` |
 | grok usage printed an unexpected answer. | grok usage が予期しない結果を出力しました。 | plugin provider-acp (message) | `src/bb-0.51-10.json` |
@@ -1015,6 +1016,5 @@
 | Open diff | 差分を開く | plugin git (label) | `src/bb-0.51-08.json` |
 | Open DNS settings | DNS 設定を開く | plugin tailscale (text) | `src/bb-0.51-08.json` |
 | Open externally | 外部で開く | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open file | ファイルを開く |  | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open server settings | Відкрити налаштування серверів | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open settings | Відкрити налаштування | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
 | Open settings to add or manage bb servers. | Відкрити налаштування, щоб додати сервери bb або керувати ними. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open source | Вихідний код | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
@@ -1007,6 +1008,5 @@
 | Send push messages to your registered phones and tablets. | Надсилай push-повідомлення на свої зареєстровані телефони й планшети. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | Надіслати тестове сповіщення | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | Час надсилання прибрано | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send to main thread | Надіслати в основний тред | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

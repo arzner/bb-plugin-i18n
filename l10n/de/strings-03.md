@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to close terminal. | Terminal konnte nicht geschlossen werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to connect to bb on this device | Verbindung zu bb auf diesem Gerät fehlgeschlagen | SettingsView (fallbackMessage) | `src/bb-0.50-20.json` |
 | Failed to copy | Kopieren fehlgeschlagen | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/bb-0.50-24.json` |
 | Failed to copy branch name | Branch-Name konnte nicht kopiert werden | plugin git, thread-detail (copyErrorMessage) | `src/bb-0.50-18.json` |
@@ -1010,6 +1011,5 @@
 | Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
 | Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Rechner wird entfernt | plugin-frontend (removing, text) | `src/bb-0.50-16.json` |
-| Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

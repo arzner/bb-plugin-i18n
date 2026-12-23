@@ -327,6 +327,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | 一个在 bb 服务器内运行、通过自身工具访问你的机器的智能体，因此对话无需项目和机器即可开始。会把 bb harness 加入模型选择器；请在“设置 → 插件 → bb harness”中登录模型提供商。关闭时，bb harness 对话可以查看，但无法继续。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | 一个 API 密钥（接下来输入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 生成表达式描述时出错。请检查 cron 表达式语法。 | plugin automations (text) | `src/bb-0.51-01.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.51-02.json` |
 | Annotate elements | 批注元素 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotate elements is available in the desktop app | “批注元素”仅在桌面应用中可用 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotation comment | 批注评论 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 代码主题名称可使用字母、数字、“.”、“\_”、“:”和“-”，且不能以“.”开头 | index (text) | `src/bb-0.51-06.json` |
 | Codex | *same as English* | plugin account-pool (text, label, title) | `src/bb-0.51-08.json` |
 | Codex account | Codex 账号 | plugin account-pool (label) | `src/bb-0.51-08.json` |
-| Codex account could not be saved. Start again. | 无法保存 Codex 账号，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

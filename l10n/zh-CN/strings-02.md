@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex account could not be saved. Start again. | 无法保存 Codex 账号，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex and Claude Code updates available | Codex 和 Claude Code 有可用更新 |  | `src/bb-0.51-01.json` |
 | Codex authorization returned an invalid response. Start again. | Codex 授权返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex authorization URL | Codex 授权 URL |  | `src/bb-0.52-templates.json` |
@@ -1010,6 +1011,5 @@
 | Failed to disable plugin | 停用插件失败 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 编辑失败 |  | `core.json` |
 | Failed to edit message | 无法编辑消息 | index (text) | `src/bb-0.51-06.json` |
-| Failed to edit queued message | 无法编辑排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

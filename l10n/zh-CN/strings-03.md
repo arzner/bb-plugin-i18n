@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to edit queued message | 无法编辑排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message | 无法编辑消息 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message. | 无法编辑消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to enable plugin | 启用插件失败 |  | `src/bb-0.52-templates.json` |
@@ -346,6 +347,7 @@
 | Generating image | 正在生成图片 | plugin provider-codex, thread-detail (pending, text) | `src/bb-0.51-10.json` |
 | Get a code | 获取配对码 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new code | 获取新代码 | SettingsView, plugin bb-account, plugin connect (text, linkLabel) | `src/bb-0.51-08.json` |
+| Get a new code | *kept in English next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) | `context.json` |
 | Get a new code, then scan it or enter it on the other device. | 获取新代码，然后在另一台设备上扫描或输入。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new command | 获取新命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Get a tour of its capabilities | 了解它的功能 |  | `src/bb-0.51-02.json` |
@@ -357,7 +359,7 @@
 | Get the latest app | 获取最新应用 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app 当前无法处理该请求，请一分钟后重试。 | plugin bb-account (unavailable) | `src/bb-0.51-08.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app 将忘记此 bb。在你重新登录之前，远程访问和托管服务将停止。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
-| getbb.app rejected the new pairing. | getbb.app 拒绝了新的配对。 | plugin connect (lead) | `src/bb-0.51-02.json` |
+| getbb.app rejected the new pairing. | *kept in English on purpose* | plugin connect (lead) | `src/bb-0.51-02.json` |
 | getbb.app rejected the new pairing. Try again. | getbb.app 拒绝了新的配对，请重试。 | plugin bb-account (unauthorized) | `src/bb-0.51-08.json` |
 | Getting a pairing code… | 正在获取配对码… | plugin connect (text) | `src/bb-0.51-02.json` |
 | Getting a sign-in code… | 正在获取登录代码… | plugin bb-account (text) | `src/bb-0.51-08.json` |
@@ -1010,6 +1012,5 @@
 | Manually | 手动 |  | `src/bb-0.51-03.json` |
 | Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | bb 自身的许多功能都是用你手中同样的工具构建的。GitHub 集成、智能体记忆、计划任务，甚至远程访问都是插件。 |  | `src/bb-0.51-03.json` |
 | Mark a file Viewed at a revision returned by files. | 按 files 返回的修订版本将文件标记为“已查看”。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
-| Mark as unread | 标记为未读 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

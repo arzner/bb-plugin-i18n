@@ -332,6 +332,8 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Ein Agent, der im bb-Server läuft und deine Rechner über seine Tools erreicht, sodass ein Thread zum Start weder Projekt noch Rechner braucht. Fügt bb harness zur Modellauswahl hinzu; bei einem Modellanbieter meldest du dich unter Einstellungen → Plugins → bb harness an. Solange dies aus ist, lassen sich Threads von bb harness lesen, aber nicht fortsetzen. | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | Ein API-Schlüssel, den du als Nächstes eingibst | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Beim Erzeugen der Beschreibung des Ausdrucks ist ein Fehler aufgetreten. Prüfe die Syntax des Cron-Ausdrucks. | plugin automations (text) | `src/bb-0.50-28.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.50-29.json` |
+| and try again. | und es erneut versuchen.<br>*only next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) | `context.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51.json` |
 | Annotate elements | Elemente annotieren | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
 | Annotate elements is available in the desktop app | Elemente annotieren ist in der Desktop-App verfügbar | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
@@ -1011,6 +1013,5 @@
 | closed | geschl.<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“ | `context.json` |
 | Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
-| Closing agent | Schließt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

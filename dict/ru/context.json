@@ -196,5 +196,11 @@
     "ru": "Образ",
     "plugin": "environment-modal-sandbox",
     "note": "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)"
+  },
+  {
+    "en": "and try again.",
+    "ru": "и попробовать снова.",
+    "siblingText": "getbb.app rejected the new pairing.",
+    "note": "bb connect, a rejected pairing: \"getbb.app rejected the new pairing.\", the link \"Get a new code\" and \" and try again.\" (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value)"
   }
 ]

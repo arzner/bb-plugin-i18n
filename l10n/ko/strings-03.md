@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from sidebar | 사이드바에서 숨기기 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | 머신 숨기기 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | 알림 숨기기 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | 오른쪽 패널 숨기기 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
@@ -1014,6 +1015,5 @@
 | Open or close the focused composer's model picker. | 포커스된 입력창의 모델 선택기를 열거나 닫습니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | 플러그인 열기 | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
 | Open preview | 미리 보기 열기 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | 열린 PR | ToolsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

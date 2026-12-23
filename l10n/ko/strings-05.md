@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send test notification | 테스트 알림 보내기 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | 보낼 시간 제거됨 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | 메인 스레드로 보내기 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | 음성 입력 보내기 | plugin-frontend (text) | `src/bb-0.51-06.json` |
@@ -1007,6 +1008,5 @@
 | Usage could not be collected for this account. Try refreshing usage. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. |  | `core.json` |
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage could not be collected. | 사용량을 수집할 수 없습니다. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
-| Usage could not be collected. Showing last update. | 사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

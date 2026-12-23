@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5211 |
-| kept in English on purpose | 52 |
+| kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 272 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 32 |
+| context-dependent translations | 33 |
 | sentences translated as one unit | 127 |
 | window titles | 40 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy relative path |
-| [2](strings-02.md) | Copy setup log | Hide notifications |
-| [3](strings-03.md) | Hide right panel | Open server settings |
-| [4](strings-04.md) | Open settings | Send to main thread |
-| [5](strings-05.md) | Send voice input | Usage machine |
-| [6](strings-06.md) | Usage machine: | ⚡ agent |
+| [1](strings-01.md) | % left | Copy path |
+| [2](strings-02.md) | Copy relative path | Hide machines |
+| [3](strings-03.md) | Hide notifications | Open quick palette |
+| [4](strings-04.md) | Open server settings | Send time removed |
+| [5](strings-05.md) | Send to main thread | Usage limits |
+| [6](strings-06.md) | Usage machine | ⚡ agent |
 
 ## Templates
 
@@ -1312,6 +1312,7 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | Від: | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | Образ | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| and try again. | next to "getbb.app rejected the new pairing." | і спробувати знову. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

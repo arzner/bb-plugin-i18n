@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mark as unread | 标记为未读 |  | `src/bb-0.51-03.json` |
 | Mark read | 标记为已读 | index (label) | `src/bb-0.51-06.json` |
 | Mark read / unread | 标记为已读 / 未读 | index (title) | `src/bb-0.51-06.json` |
 | Mark read and Pin can be bound to keyboard shortcuts. | “标记为已读”和“置顶”可以绑定键盘快捷键。 |  | `src/bb-0.51-03.json` |
@@ -1013,6 +1014,5 @@
 | Preparing machine enrollment | 正在准备机器注册 | server (report.step) | `src/bb-0.52-03.json` |
 | Preparing Personal folder… | 正在准备个人文件夹… |  | `src/bb-0.52-setup.json` |
 | Preparing Project checkout… | 正在准备项目工作副本… |  | `src/bb-0.52-setup.json` |
-| Preparing Worktree… | 正在准备工作树… |  | `src/bb-0.52-setup.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

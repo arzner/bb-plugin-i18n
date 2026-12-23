@@ -264,6 +264,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | 一個在 bb 伺服器內執行、透過自身工具存取你的機器的代理程式，因此對話無需專案和機器即可開始。會把 bb harness 加入模型選擇器；請在「設定 → 外掛 → bb harness」中登入模型提供者。關閉時，bb harness 對話可以檢視，但無法繼續。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | 一個 API 金鑰（接下來輸入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 產生運算式描述時發生錯誤。請檢查 cron 運算式語法。 | plugin automations (text) | `src/bb-0.52-04.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-04.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 註解元素 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotate elements is available in the desktop app | 「註解元素」僅在桌面應用程式中可用 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1012,6 +1013,5 @@
 | Copy message | 複製訊息 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 複製通知 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 選取即複製 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | 複製配對碼 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Expires in | Истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Expiring quota first | По сроку сброса | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
@@ -1010,6 +1011,5 @@
 | Loading new tab | Загрузка новой вкладки | workspace-route (aria-label) | `src/bb-0.50.json` |
 | Loading older messages... | Загрузка более ранних сообщений... | thread-detail (text) | `src/wave2-09.json` |
 | Loading older messages… | Загрузка более ранних сообщений… | thread-detail (text) | `src/wave2-09.json` |
-| Loading page | Загрузка страницы | index (aria-label) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

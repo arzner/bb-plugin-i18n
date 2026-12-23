@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from sidebar | 從側邊欄隱藏 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | 隱藏機器 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | 隱藏通知 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | 隱藏右側面板 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
@@ -1015,6 +1016,5 @@
 | Open or close the focused composer's model picker. | 開啟或關閉目前輸入框的模型選擇器。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | 開啟外掛 | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
 | Open preview | 開啟預覽 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | 未合併的 PR | ToolsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

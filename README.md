@@ -2891,9 +2891,11 @@ section.
   cannot cross a link (#164), so bb connect's line about the machine
   limit ("Your <host> account has reached its machine limit." + the link
   "Revoke a device you no longer use" + "in the dashboard, then try
-  again.") stays English whole, its link too, and the line after a
-  rejected pairing ("getbb.app rejected the new pairing." + the link "Get
-  a new code" + " and try again.") keeps its tail English (#330). The
+  again.") stays English whole, its link too. The line after a rejected
+  pairing ("getbb.app rejected the new pairing." + the link "Get a new
+  code" + " and try again.") reads whole where the tail can go on from
+  the link's verb, by a context entry next to the lead (ru, uk, de, es,
+  pt-BR), and stays English whole elsewhere (#330). The
   Account Pooler's hub line reads a lone machine named "no machines" (in
   any spacing: "no  machines" too, as keys are read with their whitespace
   collapsed) as bb's own "no machines" (no machine uses the hub): bb

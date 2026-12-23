@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send to main thread | Надіслати в основний тред | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | Надіслати голосове введення | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | Тред відправника недоступний | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | Надішлеться після оновлення bb | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -1008,6 +1009,5 @@
 | Usage has not been observed for this account. Showing last update. | Дані про використання цього облікового запису ще не отримано. Показано останнє оновлення. |  | `core.json` |
 | Usage limit | Ліміт використання | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Usage limits | Ліміти використання | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
-| Usage machine | Машина для використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

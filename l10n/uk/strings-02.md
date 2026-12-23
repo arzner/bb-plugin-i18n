@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy relative path | Копіювати відносний шлях | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | Копіювати журнал налаштування | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | Копіювати шлях до робочої копії вихідного коду | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | Копіювати команду оновлення | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Hide from list | Приховати зі списку | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Приховати з бічної панелі | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | Приховати машини | SettingsView (text) | `src/bb-0.51-03.json` |
-| Hide notifications | Приховати сповіщення | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

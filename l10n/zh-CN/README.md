@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6478 |
-| kept in English on purpose | 5 |
+| translated | 6477 |
+| kept in English on purpose | 7 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 851 |
 | hints with the name their place shows | 272 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 26 |
+| context-dependent translations | 27 |
 | sentences translated as one unit | 124 |
 | window titles | 40 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex account could not be saved. Start… |
-| [2](strings-02.md) | Codex and Claude Code updates available | Failed to edit queued message |
-| [3](strings-03.md) | Failed to edit the message | Mark as unread |
-| [4](strings-04.md) | Mark read | Preparing Worktree… |
-| [5](strings-05.md) | Presented plan | Set priority to… |
-| [6](strings-06.md) | Set priority, currently High | Unable to check for updates. You can sti… |
-| [7](strings-07.md) | Unable to read clipboard. Use your keybo… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex account |
+| [2](strings-02.md) | Codex account could not be saved. Start… | Failed to edit message |
+| [3](strings-03.md) | Failed to edit queued message | Mark a file Viewed at a revision returne… |
+| [4](strings-04.md) | Mark as unread | Preparing Project checkout… |
+| [5](strings-05.md) | Preparing Worktree… | Set priority |
+| [6](strings-06.md) | Set priority to… | Ultrafast mode |
+| [7](strings-07.md) | Unable to check for updates. You can sti… | 🧠 Extended |
 
 ## Templates
 
@@ -1290,6 +1290,7 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | （共用时） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | 来自 | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | 镜像 | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| Get a new code | next to "getbb.app rejected the new pairing." | *kept in English on purpose* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) |
 
 ## Sentences translated as one unit
 

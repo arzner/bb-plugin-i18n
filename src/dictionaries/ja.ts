@@ -5224,7 +5224,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "first cut · 00:42": "初稿 · 00:42",
   "getbb.app couldn't handle that request right now. Try again in a minute.": "getbb.app は現在そのリクエストを処理できません。1分後にもう一度お試しください。",
   "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.": "getbb.app はこの bb を登録解除します。再度サインインするまで、リモートアクセスとホスト型サービスは停止します。",
-  "getbb.app rejected the new pairing.": "getbb.app が新しいペアリングを拒否しました。",
   "getbb.app rejected the new pairing. Try again.": "getbb.app が新しいペアリングを拒否しました。もう一度お試しください。",
   "grok usage printed an unexpected answer.": "grok usage が予期しない結果を出力しました。",
   "inline-vis code blocks": "inline-vis コードブロック",
@@ -6465,6 +6464,7 @@ export const context: readonly ContextEntry[] = [
   { en: "total", text: "（合計）", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
   { en: "From", text: "送信元：", condition: "markup", value: "queued-sender", note: "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word" },
   { en: "Image", text: "イメージ", condition: "plugin", value: "environment-modal-sandbox", note: "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)" },
+  { en: "Get a new code", text: "Get a new code", condition: "siblingText", value: "getbb.app rejected the new pairing.", note: "bb connect, a rejected pairing: \"getbb.app rejected the new pairing.\", the link \"Get a new code\" and \" and try again.\" (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

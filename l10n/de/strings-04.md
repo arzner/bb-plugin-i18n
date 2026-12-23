@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
 | Machine setup cancelled | Einrichtung des Rechners abgebrochen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Machine setup closed | Einrichtung des Rechners geschlossen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Machine status | Rechnerstatus | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
@@ -1013,6 +1014,5 @@
 | Plugin Guide is unavailable in the catalog. | Plugin Guide ist im Katalog nicht verfügbar. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Plugin install cancelled | Plugin-Installation abgebrochen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin installation failed | Plugin-Installation fehlgeschlagen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin installation queued | Plugin-Installation in der Warteschlange | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste the code here | Вставь код сюда | AddMachineDialog (placeholder) | `src/bb-0.50.json` |
 | Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Вставь содержимое файла .env. Существующие переменные с тем же именем заменяются; ничего не сохраняется, пока ты не сохранишь раздел. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
 | Paste the key; bb sends it as Bearer | Вставь ключ; bb отправит его как Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | path is covered now. | теперь путь покрыт. |  | `src/wave2-12.json` |
@@ -1006,6 +1007,5 @@
 | Scan with your phone's camera. | Отсканируй камерой телефона. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Scanned | Просканировано | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | scanned just now | просканировано только что |  | `src/bb-0.52-templates.json` |
-| Scanning in the background. Large directories may take a few minutes. | Сканирование в фоне. Большие папки могут занять несколько минут. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

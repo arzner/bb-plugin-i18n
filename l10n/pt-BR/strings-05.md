@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send test notification | Enviar notificação de teste | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | Horário de envio removido | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | Enviar para a conversa principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
@@ -1007,6 +1008,5 @@
 | Usage could not be collected for this account. Try refreshing usage. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. |  | `core.json` |
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
-| Usage could not be collected. Showing last update. | Não foi possível coletar o uso. Mostrando a última atualização. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

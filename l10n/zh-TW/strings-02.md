@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy pairing code | 複製配對碼 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | 複製路徑 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | 複製相對路徑 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | 複製設定記錄 | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
@@ -919,13 +920,14 @@
 | Generating image | 正在生成圖片 | plugin provider-codex, thread-detail (pending, text) | `src/bb-0.51-03.json` |
 | Get a code | 取得配對碼 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new code | 取得新代碼 | SettingsView, plugin bb-account, plugin connect (text, linkLabel) | `src/bb-0.51-09.json` |
+| Get a new code | *kept in English next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) | `context.json` |
 | Get a new code, then scan it or enter it on the other device. | 取得新代碼，然後在另一台裝置上掃描或輸入。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new command | 取得新命令 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice. | 更早獲得預設開啟的新實驗功能，並協助我們在功能面向所有人之前試用。可隨時關閉；你自己切換過的實驗功能會保留你的選擇。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Get the latest app | 取得最新應用程式 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app 目前無法處理該請求，請一分鐘後重試。 | plugin bb-account (unavailable) | `src/bb-0.51-11.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app 將忘記此 bb。在你重新登入之前，遠端存取和託管服務將停止。 | plugin bb-account (text) | `src/bb-0.51-11.json` |
-| getbb.app rejected the new pairing. | getbb.app 拒絕了新的配對。 | plugin connect (lead) | `src/bb-0.52-04.json` |
+| getbb.app rejected the new pairing. | *kept in English on purpose* | plugin connect (lead) | `src/bb-0.52-04.json` |
 | getbb.app rejected the new pairing. Try again. | getbb.app 拒絕了新的配對，請重試。 | plugin bb-account (unauthorized) | `src/bb-0.51-11.json` |
 | Getting a pairing code… | 正在取得配對碼… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Getting a sign-in code… | 正在取得登入代碼… | plugin bb-account (text) | `src/bb-0.51-09.json` |
@@ -1011,6 +1013,5 @@
 | Hide from | 隱藏自 | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 從清單中隱藏 | plugin thread-list (label) | `src/bb-0.51-09.json` |
-| Hide from sidebar | 從側邊欄隱藏 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set priority to… | 将优先级设为… | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Set priority, currently High | 设置优先级，当前为“高” |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Low | 设置优先级，当前为“低” |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | 设置优先级，当前为“中” |  | `src/bb-0.52-templates.json` |
@@ -1007,6 +1008,5 @@
 | Type: User | 类型：用户 |  | `src/bb-0.52-templates.json` |
 | Ultra | *same as English* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-08.json` |
 | Ultrafast mode | Ultrafast 模式 |  | `src/bb-0.52-templates.json` |
-| Unable to check for updates. You can still download the latest APK. | 无法检查更新。你仍然可以下载最新的 APK。 |  | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

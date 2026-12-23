@@ -7629,6 +7629,7 @@ export const context: readonly ContextEntry[] = [
   { en: "total", text: "insgesamt", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
   { en: "From", text: "Von", condition: "markup", value: "queued-sender", note: "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word" },
   { en: "Image", text: "Image", condition: "plugin", value: "environment-modal-sandbox", note: "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)" },
+  { en: "and try again.", text: "und es erneut versuchen.", condition: "siblingText", value: "getbb.app rejected the new pairing.", note: "bb connect, a rejected pairing: \"getbb.app rejected the new pairing.\", the link \"Get a new code\" and \" and try again.\" (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

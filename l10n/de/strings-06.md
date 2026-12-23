@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Selected microphone is unavailable. | Das ausgewählte Mikrofon ist nicht verfügbar. |  | `src/bb-0.50-13.json` |
 | Selected microphone was not found | Das ausgewählte Mikrofon wurde nicht gefunden | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | Selection actions | Aktionen für Auswahl | thread-detail (aria-label) | `src/bb-0.51.json` |
 | Selection copied | Auswahl kopiert | ThreadTerminalView (successMessage, text) | `src/bb-0.50-24.json` |
@@ -1006,6 +1007,5 @@
 | Toggle sidebar | Seitenleiste umschalten | app-command-metadata, index (text) | `src/bb-0.50-04.json` |
 | Token Usage \& Limits | Token-Nutzung \& Limits | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Tomorrow | Morgen | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Tomorrow morning | Morgen früh | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Searching mentions… | メンション候補を検索中… | plugin composer (text) | `src/bb-0.51-09.json` |
 | Searching prompts | プロンプトを検索中 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
 | Searching the web | Web を検索中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Searching threads | スレッドを検索中 | ThreadSearchPaletteMode (text) | `src/bb-0.51-05.json` |
@@ -1007,6 +1008,5 @@
 | Unpin thread context | スレッドのコンテキストのピン留めを解除 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Unread thread failed | 失敗した未読のスレッド | plugin-frontend (unread-error) | `src/bb-0.51-06.json` |
 | Unread thread succeeded | 成功した未読のスレッド | plugin-frontend (unread-success) | `src/bb-0.51-06.json` |
-| Unsaved changes | 未保存の変更 | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -264,6 +264,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | bb サーバー内で動作し、自身のツールでマシンにアクセスするエージェントです。そのため、スレッドの開始にプロジェクトやマシンは不要です。モデル選択に bb harness が追加されます。モデルプロバイダーへのサインインは「設定 → プラグイン → bb harness」で行います。オフの間、bb harness のスレッドは閲覧できますが、続行はできません。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | API キー（次に入力します） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 式の説明を生成中にエラーが発生しました。cron 式の構文を確認してください。 | plugin automations (text) | `src/bb-0.52-03.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-03.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 要素に注釈を付ける | plugin agent-annotations (text) | `src/bb-0.51-07.json` |
 | Annotate elements is available in the desktop app | 「要素に注釈を付ける」はデスクトップアプリで利用できます | plugin agent-annotations (text) | `src/bb-0.51-07.json` |
@@ -1012,6 +1013,5 @@
 | Copied image exceeds 35 MB | コピーした画像が 35 MB を超えています | index (text) | `src/bb-0.51-01.json` |
 | Copied image is empty | コピーした画像が空です | index (text) | `src/bb-0.51-01.json` |
 | Copied image unavailable | コピーした画像を利用できません | index (text) | `src/bb-0.51-01.json` |
-| Copied text; image could not be copied | テキストをコピーしました。画像はコピーできませんでした | index, thread-detail (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unsaved changes | 未保存の変更 | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Unstar | スターを外す | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 | Unsupported | 非対応 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Untitled thread | 無題のスレッド | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/bb-0.51-09.json` |

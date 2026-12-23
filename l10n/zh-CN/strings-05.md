@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Preparing Worktree… | 正在准备工作树… |  | `src/bb-0.52-setup.json` |
 | Presented plan | 已提交计划 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Presenting plan | 正在提交计划 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | 正在保留此机器。保存文件系统之前，进行中的轮次将被中断，打开的终端将被关闭。 | server (statusMessage) | `src/bb-0.52-03.json` |
@@ -1005,6 +1006,5 @@
 | Set due date | 设置截止日期 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Set how many warm worktrees a project keeps | 设置项目保留多少个预热工作树 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
 | Set priority | 设置优先级 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-11.json` |
-| Set priority to… | 将优先级设为… | plugin tasks (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

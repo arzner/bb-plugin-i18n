@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | Ocultar notificações | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | Ocultar painel direito | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 | Hide source | Ocultar código | plugin inline-vis (text) | `src/bb-0.51-09.json` |
@@ -1014,6 +1015,5 @@
 | Open or close the focused composer's model picker. | Abrir ou fechar o seletor de modelo da caixa de mensagem em foco. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | Abrir plugin | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
 | Open preview | Abrir prévia | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | PRs abertos | ToolsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This finding is no longer open. | Замечание уже закрыто. |  | `core.json` |
 | This folder is empty. | Эта папка пуста. | RemotePathBrowser (message) | `src/wave2-02.json` |
 | This form uses fields or constraints BB cannot display. | Эта форма использует поля или ограничения, которые BB не может показать. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (reason) | `src/bb-0.50-plugins.json` |
 | This gateway token is not valid for the calling machine or owner | Этот токен шлюза недействителен для вызывающей машины или владельца | plugin mcp-gateway (message) | `src/bb-0.52-02.json` |

@@ -744,7 +744,8 @@ const NAMED_TEXTS: Record<
     | "hubOn"
     | "hubOffNone"
     | "signInPage"
-    | "signInAs",
+    | "signInAs"
+    | "rejected",
     string
   >
 > = {
@@ -759,6 +760,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "Хаб не принимает запросы · 0 в работе · ни одна машина не использует · обновление…",
     signInPage: "Войти в Anthropic ",
     signInAs: "Войди как Settings. Войди на claude.ai, затем вставь код с последней страницы.",
+    rejected: "getbb.app отклонил новое сопряжение. Получить новый код и попробовать снова.",
   },
   de: {
     signOut: "Abmelden von Email",
@@ -771,6 +773,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "Hub nimmt keine Anfragen an · 0 in Bearbeitung · von keinem Rechner genutzt · wird aktualisiert…",
     signInPage: "Bei Anthropic anmelden",
     signInAs: "Melde dich als Settings an. Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein.",
+    rejected: "getbb.app hat die neue Kopplung abgelehnt. Neuen Code holen und es erneut versuchen.",
   },
   "zh-CN": {
     signOut: "退出登录 Email",
@@ -783,6 +786,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "中心节点 未接受请求 · 0 个请求进行中 · 没有机器使用 · 正在刷新…",
     signInPage: "打开 Anthropic 登录页面",
     signInAs: "以 Settings 身份登录。 在 claude.ai 登录，然后粘贴最后一页上的代码。",
+    rejected: "getbb.app rejected the new pairing. Get a new code and try again.",
   },
   ja: {
     signOut: "サインアウト： Email",
@@ -795,6 +799,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "ハブ 受付停止中 · 0件処理中 · 使用マシンなし · 更新中…",
     signInPage: " Anthropic にサインイン",
     signInAs: "Settings としてサインインしてください。 claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。",
+    rejected: "getbb.app rejected the new pairing. Get a new code and try again.",
   },
   uk: {
     signOut: "Вийти з Email",
@@ -807,6 +812,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "Хаб не приймає запити · 0 в роботі · жодна машина не використовує · оновлення…",
     signInPage: "Увійти в Anthropic ",
     signInAs: "Увійди як Settings. Увійди на claude.ai, потім встав код з останньої сторінки.",
+    rejected: "getbb.app відхилив нове сполучення. Отримати новий код і спробувати знову.",
   },
   es: {
     signOut: "Cerrar sesión en Email",
@@ -819,6 +825,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "Hub no acepta solicitudes · 0 en curso · ninguna máquina lo usa · actualizando…",
     signInPage: "Iniciar sesión en Anthropic ",
     signInAs: "Inicia sesión como Settings. Inicia sesión en claude.ai y luego pega el código de la última página.",
+    rejected: "getbb.app rechazó la nueva vinculación. Obtener un código nuevo y volver a intentarlo.",
   },
   "pt-BR": {
     signOut: "Sair de Email",
@@ -831,6 +838,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "Hub não aceita solicitações · 0 em andamento · nenhuma máquina o usa · atualizando…",
     signInPage: "Entrar em Anthropic ",
     signInAs: "Entre como Settings. Entre no claude.ai e depois cole o código da página final.",
+    rejected: "O getbb.app rejeitou o novo pareamento. Obter um novo código e tentar novamente.",
   },
   ko: {
     signOut: "로그아웃: Email",
@@ -843,6 +851,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "허브 요청 수락 안 함 · 0건 처리 중 · 사용 머신: 없음 · 새로 고치는 중…",
     signInPage: " Anthropic 로그인 페이지 열기",
     signInAs: "Settings 계정으로 로그인하세요. claude.ai에서 로그인한 다음 마지막 페이지의 코드를 붙여넣으세요.",
+    rejected: "getbb.app rejected the new pairing. Get a new code and try again.",
   },
   "zh-TW": {
     signOut: "登出 Email",
@@ -855,6 +864,7 @@ const NAMED_TEXTS: Record<
     hubOffNone: "中樞 未接受要求 · 0 個要求處理中 · 沒有機器使用 · 正在重新整理…",
     signInPage: "開啟 Anthropic 登入頁面",
     signInAs: "以 Settings 身分登入。 在 claude.ai 登入，然後貼上最後一頁上的代碼。",
+    rejected: "getbb.app rejected the new pairing. Get a new code and try again.",
   },
 };
 
@@ -978,6 +988,29 @@ describe.each(Object.keys(NAMED_TEXTS) as (keyof typeof NAMED_TEXTS)[])("bb's te
     const paragraph = element("p", "Sign in as Settings. ", "Sign in at claude.ai, then paste the code from the final page.");
     startAll(locale);
     expect(paragraph.textContent).toBe(shown.signInAs);
+  });
+
+  it("reads bb connect's rejected-pairing line whole: its tail after the link, or all of it English", () => {
+    // connect: the unauthorized error's lead, " ", the link "Get a new code"
+    // and its tail " and try again." (#330). A row cannot cross the link
+    // (#164): where the tail goes on from the link's infinitive a context
+    // entry translates it; elsewhere the line stays English whole.
+    const link = document.createElement("a");
+    link.href = "https://getbb.app/dashboard";
+    link.textContent = "Get a new code";
+    const line = element("div", "getbb.app rejected the new pairing.", " ", link, " and try again.");
+    // Another error with the same link keeps its translation.
+    const other = document.createElement("a");
+    other.href = "https://getbb.app/dashboard";
+    other.textContent = "Get a new code";
+    const expired = element("div", "That code has expired.", " ", other, " \u2014 they only last 10 minutes.");
+    startAll(locale);
+    expect(line.textContent).toBe(shown.rejected);
+    expect(other.textContent).not.toBe("Get a new code");
+    expect(expired.textContent).not.toMatch(/expired|they only last/);
+    translator!.stop();
+    translator = null;
+    expect(line.textContent).toBe("getbb.app rejected the new pairing. Get a new code and try again.");
   });
 
   it("keeps bb connect's machine-limit line English, its link too", () => {

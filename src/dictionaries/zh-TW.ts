@@ -5163,7 +5163,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "first cut · 00:42": "初剪 · 00:42",
   "getbb.app couldn't handle that request right now. Try again in a minute.": "getbb.app 目前無法處理該請求，請一分鐘後重試。",
   "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.": "getbb.app 將忘記此 bb。在你重新登入之前，遠端存取和託管服務將停止。",
-  "getbb.app rejected the new pairing.": "getbb.app 拒絕了新的配對。",
   "getbb.app rejected the new pairing. Try again.": "getbb.app 拒絕了新的配對，請重試。",
   "grok usage printed an unexpected answer.": "grok usage 輸出了非預期的結果。",
   "inline-vis code blocks": "inline-vis 程式碼區塊",
@@ -6410,6 +6409,7 @@ export const context: readonly ContextEntry[] = [
   { en: "total", text: "（共耗時）", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
   { en: "From", text: "來自", condition: "markup", value: "queued-sender", note: "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word" },
   { en: "Image", text: "映像", condition: "plugin", value: "environment-modal-sandbox", note: "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)" },
+  { en: "Get a new code", text: "Get a new code", condition: "siblingText", value: "getbb.app rejected the new pairing.", note: "bb connect, a rejected pairing: \"getbb.app rejected the new pairing.\", the link \"Get a new code\" and \" and try again.\" (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

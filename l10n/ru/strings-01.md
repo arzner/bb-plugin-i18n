@@ -346,6 +346,8 @@
 | An error occurred when generating the expression description. Check the cron expression syntax. | Не удалось сформировать описание выражения. Проверь синтаксис cron-выражения. | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | An https manifest URL, | URL-адрес манифеста https,<br>*not used: sentence fragment* | SettingsView (text) | `src/batch2.json` |
 | and opened PR #418. | и открыл пул-реквест #418.<br>*not used: sentence fragment* |  | `src/wave2-11.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.50-plugins.json` |
+| and try again. | и попробовать снова.<br>*only next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) | `context.json` |
 | Andrew Chan | *kept in English on purpose* |  | `src/wave2-04.json` |
 | Android Studio | *same as English* | thread-detail (android-studio) | `src/wave2-07.json` |
 | Annotate elements | Аннотировать элементы | plugin agent-annotations (text) | `src/bb-0.50-plugins.json` |
@@ -1012,6 +1014,5 @@
 | Clear sort | Сбросить сортировку | plugin automations, plugin skills, resource-list (text) | `src/bb-0.50.json` |
 | clearThreadBannerActivity(thread, threadId, kind)), ); queryClient.setQueriesData | *same as English* |  | `src/wave2-12.json` |
 | CLI command | Команда CLI | thread-detail (label) | `src/wave2-07.json` |
-| CLI not found | CLI не найден | thread-and-compose (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

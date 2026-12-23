@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open file | ファイルを開く |  | `src/bb-0.52-04.json` |
 | Open file externally | ファイルを外部で開く | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Open file in tab | タブでファイルを開く | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | フォルダーを開く | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
@@ -1007,6 +1008,5 @@
 | Searching files | ファイルを検索中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Searching files... | ファイルを検索中… | NewTabPage (message) | `src/bb-0.51-05.json` |
 | Searching MCP tools | MCP ツールを検索中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Searching mentions… | メンション候補を検索中… | plugin composer (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

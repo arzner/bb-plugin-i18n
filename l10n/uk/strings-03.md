@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide notifications | Приховати сповіщення | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | Приховати праву панель | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 | Hide source | Приховати вихідний код | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Hide terminal | Приховати термінал | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
@@ -1015,6 +1016,5 @@
 | Open preview | Відкрити перегляд | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open PRs | Відкриті PR | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | Відкрити швидку палітру | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open server settings | Відкрити налаштування серверів | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

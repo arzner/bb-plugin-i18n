@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy relative path | Copiar ruta relativa | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | Copiar registro de instalación | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | Copiar ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | Copiar el comando de actualización | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Hide from sidebar | Ocultar de la barra lateral | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | Ocultar notificaciones | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
-| Hide right panel | Ocultar panel derecho | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

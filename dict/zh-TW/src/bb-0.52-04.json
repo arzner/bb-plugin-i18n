@@ -1101,7 +1101,12 @@
  },
  {
   "en": "getbb.app rejected the new pairing.",
-  "zh-TW": "getbb.app 拒絕了新的配對。"
+  "zh-TW": ""
+ },
+ {
+  "en": "and try again.",
+  "zh-TW": "",
+  "context": "plugin:connect/app · tail"
  },
  {
   "en": "no output — silent gate, nothing surfaced",

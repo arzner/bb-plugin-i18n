@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide right panel | Ocultar panel derecho | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 | Hide source | Ocultar código | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Hide terminal | Ocultar terminal | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Hide the custom models from config.json in every model picker, so a screen share does not show them. | Oculta los modelos personalizados de config.json en todos los selectores de modelo, para que no aparezcan al compartir pantalla. | SettingsView (description) | `src/bb-0.51-03.json` |
@@ -1014,6 +1015,5 @@
 | Open PRs | PR abiertas | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | Abrir paleta rápida | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open server settings | Abrir ajustes del servidor | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open settings | Abrir ajustes | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

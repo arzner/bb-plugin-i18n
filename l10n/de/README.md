@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6437 |
-| kept in English on purpose | 30 |
+| kept in English on purpose | 31 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 272 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 27 |
+| context-dependent translations | 28 |
 | sentences translated as one unit | 131 |
 | window titles | 37 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Closing agent |
-| [2](strings-02.md) | Cloud | Failed to close terminal. |
-| [3](strings-03.md) | Failed to connect to bb on this device | Machine removed |
-| [4](strings-04.md) | Machine setup cancelled | Plugin installation queued |
-| [5](strings-05.md) | Plugin installed | Selected microphone is unavailable. |
-| [6](strings-06.md) | Selected microphone was not found | Tomorrow morning |
-| [7](strings-07.md) | Too many sign-in attempts from this netw… | 🧠 Extended |
+| [1](strings-01.md) | % left | Closed Pull Request |
+| [2](strings-02.md) | Closing agent | Failed to clear Goal. |
+| [3](strings-03.md) | Failed to close terminal. | Machine removal in progress |
+| [4](strings-04.md) | Machine removed | Plugin installation failed |
+| [5](strings-05.md) | Plugin installation queued | Select threads in the sidebar and choose… |
+| [6](strings-06.md) | Selected microphone is unavailable. | Tomorrow |
+| [7](strings-07.md) | Tomorrow morning | 🧠 Extended |
 
 ## Templates
 
@@ -1306,6 +1306,7 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | Von | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | *kept in English on purpose* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| and try again. | next to "getbb.app rejected the new pairing." | und es erneut versuchen. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

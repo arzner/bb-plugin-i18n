@@ -164,6 +164,11 @@
   "de": "getbb.app hat die neue Kopplung abgelehnt."
  },
  {
+  "en": "and try again.",
+  "de": "",
+  "context": "plugin:connect/app · tail"
+ },
+ {
   "en": "Getting a pairing code…",
   "de": "Kopplungscode wird abgerufen…"
  },

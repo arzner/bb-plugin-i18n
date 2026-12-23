@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | Hilo remitente no disponible | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | Se enviará cuando bb se actualice | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending response… | Enviando respuesta… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
@@ -1008,6 +1009,5 @@
 | Usage limit | Límite de uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Usage limits | Límites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Máquina del uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Usage machine: | Máquina del uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

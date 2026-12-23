@@ -1064,6 +1064,11 @@
   "es": "getbb.app rechazó la nueva vinculación."
  },
  {
+  "en": "and try again.",
+  "es": "",
+  "context": "plugin:connect/app · tail"
+ },
+ {
   "en": "no output — silent gate, nothing surfaced",
   "es": "sin salida: comprobación silenciosa, no se mostró nada"
  },

@@ -5035,6 +5035,11 @@
   "context": "plugin:connect/app · lead"
  },
  {
+  "en": "and try again.",
+  "ru": "",
+  "context": "plugin:connect/app · tail"
+ },
+ {
   "en": "getbb.app rejected the new pairing. Try again.",
   "ru": "getbb.app отклонил новое сопряжение. Попробуй снова.",
   "context": "plugin:bb-account/app · unauthorized"

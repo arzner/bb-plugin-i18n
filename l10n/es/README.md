@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5167 |
-| kept in English on purpose | 57 |
+| kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 272 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 33 |
+| context-dependent translations | 34 |
 | sentences translated as one unit | 140 |
 | window titles | 39 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy relative path |
-| [2](strings-02.md) | Copy setup log | Hide right panel |
-| [3](strings-03.md) | Hide source | Open settings |
-| [4](strings-04.md) | Open settings to add or manage bb server… | Send voice input |
-| [5](strings-05.md) | Sender thread unavailable | Usage machine: |
-| [6](strings-06.md) | Usage not provided. | ⚡ agent |
+| [1](strings-01.md) | % left | Copy path |
+| [2](strings-02.md) | Copy relative path | Hide notifications |
+| [3](strings-03.md) | Hide right panel | Open server settings |
+| [4](strings-04.md) | Open settings | Send to main thread |
+| [5](strings-05.md) | Send voice input | Usage machine |
+| [6](strings-06.md) | Usage machine: | ⚡ agent |
 
 ## Templates
 
@@ -1317,6 +1317,7 @@ else the string's own row applies.
 | elapsed | as the word of bb's markup "workflow-run-time" | de ejecución | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
 | total | as the word of bb's markup "workflow-run-time" | en total | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | De | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
+| and try again. | next to "getbb.app rejected the new pairing." | y volver a intentarlo. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 
