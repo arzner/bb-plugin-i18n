@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This tab is open in another bb window | Эта вкладка открыта в другом окне bb | BrowserTabDeck (title) | `src/bb-0.50.json` |
+| This tab is open in the bb desktop app. | Эта вкладка открыта в приложении bb для ПК. | BrowserTabDeck (body) | `src/bb-0.50.json` |
+| This tab is open on another computer | Эта вкладка открыта на другом компьютере | BrowserTabDeck (title) | `src/bb-0.50.json` |
+| This thread failed and cannot continue. | Тред завершился с ошибкой и не может продолжить. | index (body) | `src/wave2-02.json` |
+| This thread is a child of | Этот тред — дочерний для | thread-detail (bodyLead) | `src/wave2-11.json` |
+| This thread is a side chat of | Этот тред — сайд-чат для |  | `src/wave2-11.json` |
+| This thread is no longer available. | Этот тред больше недоступен. | PluginThreadChat (text) | `src/batch2.json` |
+| This thread is unavailable while its machine is being removed. Its history will be preserved. | Этот тред недоступен, пока его машина удаляется. Его история сохранится. | plugin-frontend (removing) | `src/bb-0.50.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Этот тред недоступен, пока не завершена очистка машины. Повтори очистку в настройках машины или удали машину без очистки, если её больше нет. | plugin-frontend (cleanup-failed) | `src/bb-0.50.json` |
 | This thread only | Только этот тред | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | Этот тред был удалён. | index (body) | `src/wave2-02.json` |

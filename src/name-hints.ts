@@ -761,6 +761,27 @@ export function describePlace(place: NamePlace): string {
 }
 
 /**
+ * Where an entry of `place` with the English `en` is read, in words, for
+ * the review sheets: bb's own causes of an answer without the person
+ * (#410) by the sentence they end, any other by its place
+ * (`describePlace`).
+ */
+export function describeNameHint(place: NamePlace, en: string): string {
+  if (!holdsNoName(place, en)) return describePlace(place);
+  const sentence = [...SENTENCE_CAUSES].find(([, causes]) => causes.includes(en))![0];
+  return `bb's own cause at the end of a warning's detail "${sentence}", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause)`;
+}
+
+/**
+ * Whether an entry of `place` may have no `{name}`: only bb's own causes
+ * of an answer without the person (#410, `UNANSWERED_CAUSES`), which read
+ * the cause in a `notice-row` sentence's slot, never a place's text.
+ */
+export function holdsNoName(place: unknown, en: string): boolean {
+  return place === "notice-row" && UNANSWERED_CAUSES.has(en);
+}
+
+/**
  * Checks one entry of `patterns.json` that has a `place` field and returns
  * it as the build emits it; throws with `where` on the first problem. `en`
  * and `text` come normalized and trimmed by the caller.
@@ -788,7 +809,8 @@ export function checkNameHintEntry(
   if (isLabelPlace(place) && labels > 0) throw new Error(`${where}: "${en}": a label of place ${place} has no ${LABEL_SLOT}`);
   const expected = slots.map((_, index) => slotOf(index));
   // In the English the names come in bb's order: `{name}`, then `{name2}`, …
-  if (slots.length === 0 || slots.length > most || slots.join() !== expected.join()) {
+  // (none only in bb's own causes, `holdsNoName`).
+  if ((slots.length === 0 && !holdsNoName(place, en)) || slots.length > most || slots.join() !== expected.join()) {
     throw new Error(
       most === 1
         ? `${where}: "${en}": a name hint has exactly one placeholder, ${SLOT}`
@@ -1141,6 +1163,104 @@ const UNANSWERED_DETAILS: readonly string[] = [
 ];
 
 /**
+ * bb's own causes in the last slot of an answer without the person (#410):
+ * the texts the provider plugins of bb 0.52 write whole as the detail of a
+ * cause (`causeText`), a literal or one around a value from a closed set or
+ * an agent's identifier, by the sentence they end: the kind of cause and
+ * the answer bb gave for it, as each plugin gives them.
+ *
+ * - With an error, "it could not show the question": ACP's question while
+ *   bb compacts, the reasons of `planAcpElicitation` and its dialect's
+ *   question it could not read; Claude Code's invalid `AskUserQuestion` and
+ *   `ExitPlanMode` input; Codex's request it could not read and the errors
+ *   its decoding throws whole (`decodeCodexInteractiveRequest`: a secret
+ *   input, an approval without a command or decisions).
+ * - With Pi's "cancelled", "it could not show the question": the request's
+ *   check (`firstIssue`) where it fails on a check of bb's own words (a
+ *   select without options, a blank title).
+ * - With an error, "your answer did not fit the question": ACP's answer to a
+ *   confirmation or a form field, the permission it offered no option for
+ *   (`respondPermission`: allow once, allow for session, deny); Claude
+ *   Code's and Codex's answers their bridges could not turn into the
+ *   provider's (`buildMcpElicitationResult`, its form check
+ *   `validateMcpFormContent` where it finds only a field not asked for; its
+ *   "Form values must contain only …" comes after a check of the same
+ *   values, `d6`, and never reaches a warning,
+ *   `resolveClaudeGrantedPermissions`, `requireGrantedPermissions`,
+ *   `buildCodexUserQuestionResponse`). bb's server checks an answer of its
+ *   own forms before (`validatePendingInteractionResolution`), so most of
+ *   these reach a warning only through a plugin's answer.
+ * - With Pi's "cancelled", "your answer did not fit the question": its
+ *   answer to a dialog (`resolveExtensionUiResponseFields`: a confirm needs
+ *   yes or no, `a ${method} dialog needs text` for its three other
+ *   methods, an option not offered).
+ *
+ * Every other cause is the provider's or free and stays as written: a
+ * runtime error's message (bb stopped waiting for the answer), a message
+ * bb wraps around another error's ("Invalid Codex MCP elicitation
+ * envelope: …"), Zod's issues and a form validator's errors of a field
+ * ("name: This field is required"), and
+ * the bridges' assertions no request of theirs reaches ("tool_use approval
+ * subjects are not produced by the Codex bridge"). A cause of one sentence
+ * in another (with another answer, or of another kind) stays as written
+ * too. Their entries (`notice-row`, most without a slot) read only that
+ * slot (`translateNotice`), never a message of their own.
+ */
+const SHOWN_WITH_ERROR: readonly string[] = [
+  "the agent asked while bb was compacting the conversation",
+  "the request was malformed",
+  'bb does not offer the "{name}" elicitation mode',
+  'bb cannot show the field "{name}"',
+  "bb shows at most {name} questions and this form has {name2}",
+  "the form could not be shown",
+  "bb could not read the agent's {name} request",
+  "the AskUserQuestion input is invalid",
+  "the ExitPlanMode input is invalid",
+  "bb could not read the {name} request",
+  "Codex secret user input is not supported by the BB question form",
+  "Command approval request did not include a command subject",
+  "Command approval requests must include at least one available decision",
+  "Command approval request did not include provider-neutral decisions",
+  "Approval request did not include decisions compatible with the requested permissions",
+];
+const SHOWN_WITH_VALUE: readonly string[] = [
+  "select requests require a non-empty options list",
+  "title: Extension UI title cannot be blank",
+];
+const FIT_WITH_ERROR: readonly string[] = [
+  "the answer was neither Accept nor Decline",
+  'the answer to "{name}" does not fit that field',
+  "the agent offered no option for allow once",
+  "the agent offered no option for allow for session",
+  "the agent offered no option for deny",
+  "Form acceptance requires the requested form values",
+  "URL acceptance does not include form values",
+  "Unsupported elicitations can only be declined or cancelled",
+  "The response contains fields that were not requested",
+  "Session approval resolution must include granted permissions",
+  "Permission grant approval must include granted permissions",
+  "Missing answer for user question '{name}'",
+  "Unknown selected option '{name}' for user question '{name2}'",
+  "Answer for user question '{name}' is empty",
+];
+const FIT_WITH_VALUE: readonly string[] = [
+  "a confirm dialog needs yes or no",
+  "a select dialog needs text",
+  "a input dialog needs text",
+  "a editor dialog needs text",
+  "the answer is not one of the dialog's options",
+];
+/** The causes each sentence of `UNANSWERED_DETAILS` with a cause reads in its last slot, by the sentence. */
+const SENTENCE_CAUSES: ReadonlyMap<string, readonly string[]> = new Map([
+  ["bb answered the agent with an error because it could not show the question: {name}.", SHOWN_WITH_ERROR],
+  ["bb answered the agent with {name} because it could not show the question: {name2}.", SHOWN_WITH_VALUE],
+  ["bb answered the agent with an error because your answer did not fit the question: {name}.", FIT_WITH_ERROR],
+  ["bb answered the agent with {name} because your answer did not fit the question: {name2}.", FIT_WITH_VALUE],
+]);
+/** Every one of bb's causes (`SENTENCE_CAUSES`). */
+const UNANSWERED_CAUSES: ReadonlySet<string> = new Set([...SENTENCE_CAUSES.values()].flat());
+
+/**
  * The entries of `notice-row` that read only the body of a row (#394, bb
  * 0.52 thread-detail `QU`: the detail whole, read by translator.ts
  * `rowDetail`), and nothing else reads there:
@@ -1202,6 +1322,13 @@ const PI_ANSWER: SlotRule = { pattern: /^"cancelled"$/ };
 const PICTURE_SIZE: SlotRule = { pattern: /^\d+\.\d MB$/ };
 /** An event's type as bb's server names it ("item/agentMessage/delta"). */
 const EVENT_TYPE: SlotRule = { pattern: /^[\w./-]+$/ };
+/**
+ * A request's method as an agent's protocol names it, a path of at least
+ * two parts (#410: ACP's "_x.ai/ask_user_question", Codex's
+ * "item/tool/requestUserInput"), so Codex's "bb could not read the {name}
+ * request" never reads ACP's "the agent's <method>" nor a word.
+ */
+const METHOD: SlotRule = { pattern: /^[\w.-]+(?:\/[\w.-]+)+$/ };
 const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>([
   ['Provider "{name}" exited unexpectedly with code {name2}', [PROVIDER_ID, EXIT_CODE]],
   ['Provider "{name}" exited unexpectedly with signal {name2}', [PROVIDER_ID]],
@@ -1240,6 +1367,18 @@ const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>(
   ["{name}. The agent can't use this until it exists.", [ONE_LINE]],
   ["{name}. The agent can't use this until they exist.", [ONE_LINE]],
   ["No provider activity for {name}s after {name2}", [DIGITS, EVENT_TYPE]],
+  // bb's causes with a value (#410): a field's name, a mode, a question's
+  // id and an option as the agent or bb wrote them, on one line; bb's
+  // counts digits; a method by its shape.
+  ['bb does not offer the "{name}" elicitation mode', [ONE_LINE]],
+  ['bb cannot show the field "{name}"', [ONE_LINE]],
+  ["bb shows at most {name} questions and this form has {name2}", [DIGITS, DIGITS]],
+  ["bb could not read the agent's {name} request", [METHOD]],
+  ["bb could not read the {name} request", [METHOD]],
+  ['the answer to "{name}" does not fit that field', [ONE_LINE]],
+  ["Missing answer for user question '{name}'", [ONE_LINE]],
+  ["Unknown selected option '{name}' for user question '{name2}'", [ONE_LINE, ONE_LINE]],
+  ["Answer for user question '{name}' is empty", [ONE_LINE]],
 ]);
 
 /** The row a warning's, an error's or a diagnostic event's message stands in (`readNotice`). */
@@ -1259,9 +1398,12 @@ const BODY_NOTICES: ReadonlyMap<NoticeBody, ReadonlySet<string>> = new Map([
  * (`ERROR_NOTICES`, `WARNING_NOTICES`, `DIAGNOSTIC_NOTICES`); any row
  * without one. A diagnostic row reads its own entries only, and so does a
  * warning's and an operation's body (`BODY_NOTICES`), whose entries read
- * nowhere else.
+ * nowhere else. bb's causes of an answer without the person
+ * (`UNANSWERED_CAUSES`) read no message: only the cause in a sentence's
+ * slot (`translateNotice`).
  */
 function readsIn(en: string, row: NoticeRow | NoticeBody | undefined): boolean {
+  if (UNANSWERED_CAUSES.has(en)) return false;
   if (row === undefined) return true;
   if (row === "warning-body" || row === "operation-body") return BODY_NOTICES.get(row)!.has(en);
   if (WARNING_BODY_NOTICES.has(en) || OPERATION_BODY_NOTICES.has(en)) return false;
@@ -1329,6 +1471,76 @@ export function readNotice(entries: readonly NameHintEntry[], message: string, r
     }
   }
   return tied ? null : best;
+}
+
+/**
+ * The translation of `reading`, a message as the entries of `notice-row`
+ * read it (`readNotice`), by `rules` (a language's), `entries` its
+ * `notice-row` entries: the provider's values as written, but for bb's own
+ * cause of an answer without the person (#410): where the sentence names
+ * a kind of cause (`SENTENCE_CAUSES`), its last value is read by the causes
+ * of that kind only, an entry without a slot by its words exactly, one
+ * with by one reading of its words (`NOTICE_SLOTS`), and shown in the
+ * language's words; read by none, or by two, it stays as written. `null`
+ * where no entry translates the message.
+ */
+export function translateNotice(rules: NameHintRules, entries: readonly NameHintEntry[], reading: NoticeReading): string | null {
+  const causes = SENTENCE_CAUSES.get(reading.en);
+  const last = reading.names.length - 1;
+  const cause = causes === undefined ? null : causeText(rules, entries, causes, reading.names[last]!);
+  const shown = cause === null ? reading.names : reading.names.map((name, index) => (index === last ? cause : name));
+  return rules.translate("notice-row", reading.hint, reading.names, shown);
+}
+
+/**
+ * bb's causes around a name ACP takes from the agent's request as it is,
+ * also empty or blank (`planAcpElicitation`: a field it cannot show, a
+ * mode it does not offer): `bb cannot show the field ""`. Such a name is
+ * read here (`blankName`), as no other entry reads one.
+ */
+const BLANK_NAMES: ReadonlySet<string> = new Set(['bb does not offer the "{name}" elicitation mode', 'bb cannot show the field "{name}"']);
+/** What stands for a blank name while the entry is looked up (a character of the private use area, never in an entry). */
+const BLANK_STAND_IN = "\uE000";
+
+/** The blank name `cause` holds in the slot of `en` (`BLANK_NAMES`), or `null`. */
+function blankName(en: string, cause: string): string | null {
+  const [before, after] = en.split("{name}") as [string, string];
+  if (cause.length < before.length + after.length || !cause.startsWith(before) || !cause.endsWith(after)) return null;
+  const name = cause.slice(before.length, cause.length - after.length);
+  return /^[^\S\n\r\u2028\u2029]*$/.test(name) ? name : null;
+}
+
+/** bb's causes that `entries` (a language's) have an entry for, once per list of entries. */
+const knownCauses = new WeakMap<readonly NameHintEntry[], ReadonlySet<string>>();
+function causesOf(entries: readonly NameHintEntry[]): ReadonlySet<string> {
+  let known = knownCauses.get(entries);
+  if (known === undefined) {
+    known = new Set(entries.flatMap((entry) => (entry.place === "notice-row" && UNANSWERED_CAUSES.has(entry.en) ? [entry.en] : [])));
+    knownCauses.set(entries, known);
+  }
+  return known;
+}
+
+/** `cause`, the value in a sentence's last slot, in the language's words by one of `causes` (`translateNotice`); `null` to keep it as written. */
+function causeText(rules: NameHintRules, entries: readonly NameHintEntry[], causes: readonly string[], cause: string): string | null {
+  const known = causesOf(entries);
+  let found: { readonly en: string; readonly names: readonly string[]; readonly blank: string | null } | null = null;
+  for (const en of causes) {
+    if (!known.has(en)) continue;
+    const blank = BLANK_NAMES.has(en) ? blankName(en, cause) : null;
+    const readings =
+      blank !== null ? [[blank]] : en.includes("{") ? readingsIn(en, cause, NOTICE_SLOTS.get(en), 2) : en === cause ? [[]] : [];
+    if (readings.length === 0) continue;
+    if (readings.length > 1 || found !== null) return null;
+    found = { en, names: readings[0]!, blank };
+  }
+  if (found === null) return null;
+  if (found.blank === null) return rules.translate("notice-row", cause, found.names);
+  // A blank name holds in no entry's slot: the entry is looked up with a
+  // stand-in, which the translation then gives back as the name.
+  const blank = found.blank;
+  const output = rules.translate("notice-row", found.en.replace("{name}", BLANK_STAND_IN), [BLANK_STAND_IN]);
+  return output === null ? null : output.replace(BLANK_STAND_IN, () => blank);
 }
 
 /**

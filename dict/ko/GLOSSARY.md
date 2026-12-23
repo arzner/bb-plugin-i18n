@@ -80,6 +80,7 @@ Decided before translating, and binding for every string:
 | memory (agent memory) | 메모리 | |
 | terminal | 터미널 | |
 | filesystem | 파일 시스템 | |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | 접기 / 펼치기 | |
 | snapshot (of a sandbox or a filesystem) | 스냅샷 | |
 | compute (a cloud machine's running resource) | 컴퓨팅 리소스 | |
 | panel | 패널 | |

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Turn finished — reply needed | Runde beendet – Antwort nötig |  | `src/bb-0.50-14.json` |
+| Turn is not steerable | Die Runde lässt sich nicht lenken |  | `src/bb-0.50-14.json` |
+| Turn off | Ausschalten | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50-16.json` |
+| Turn off plugin safe mode | Plugin-Sicherheitsmodus ausschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Turn off remote access? | Fernzugriff ausschalten? | plugin connect (text) | `src/bb-0.50-29.json` |
+| Turn on | Einschalten | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50-16.json` |
+| Turn on HTTPS certificates | HTTPS-Zertifikate aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
+| Turn on MagicDNS | MagicDNS aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Plugin-Sicherheitsmodus einschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Schalte „Anmeldung verlangen“ ein, bevor du bb über die Route im lokalen Netzwerk, Tailscale oder einen Proxy für andere Geräte öffnest. Dieser Computer muss sich nie anmelden. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Schalte das aus, wenn deine Agent-CLIs außerhalb von bb aktualisiert werden. Diese Seite listet ihre Updates weiterhin. | SettingsView (description) | `src/bb-0.51.json` |

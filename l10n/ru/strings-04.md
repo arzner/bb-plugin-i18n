@@ -247,11 +247,19 @@
 | MODEL\_SEARCH\_MIN\_OPTIONS; return ( | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Models | Модели | ModelReasoningMenu (text) | `core.json` |
 | Modified | Изменено | plugin git (label) | `src/wave5.json` |
+| Monaco: copy path of current file | Monaco: копировать путь к текущему файлу | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: копировать относительный путь к текущему файлу | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: свернуть до уровня 1 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: свернуть до уровня 2 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: свернуть до уровня 3 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: свернуть до уровня 4 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: свернуть до уровня 5 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: свернуть рекурсивно | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: сортировать выделенные строки по возрастанию | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: сортировать выделенные строки по убыванию | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: развернуть все | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: развернуть в позиции курсора | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: развернуть рекурсивно | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | Отслежено | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Monitoring | Отслеживает | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Monthly | Месяц | plugin provider-acp (label) | `src/bb-0.50-plugins.json` |
@@ -1007,13 +1015,5 @@
 | Permission granted for this session | Доступ выдан на эту сессию |  | `core.json` |
 | Permission granted for this turn | Доступ выдан на этот ход |  | `core.json` |
 | Permission granted: | Доступ выдан: | thread-detail (text) | `src/wave2-10.json` |
-| Permission limit | Лимит прав доступа | MachineSettingsView (aria-label, title) | `src/batch1.json` |
-| Permission mode | Режим доступа | ProjectDetailSettingsView, thread-and-compose (label) | `src/batch3.json` |
-| Permission mode: Accept Edits - Applies edits inside the workspace automatically. Anything beyond the workspace asks you first. | Режим доступа: принятие правок — правки внутри рабочей области применяются автоматически. Всё за её пределами сначала спрашивает тебя. |  | `src/wave5.json` |
-| Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Режим доступа: одобряй за меня — та же песочница рабочей области, запросы проверяются автоматически. Действия с высоким риском всё равно могут вернуться к тебе. |  | `src/wave5.json` |
-| Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine. | Режим доступа: полный доступ — без песочницы и подтверждений, агент может запустить на твоей машине что угодно. |  | `core.json` |
-| Permission request | Запрос доступа | thread-detail (text) | `src/wave2-10.json` |
-| Permission: Network access | Разрешение: доступ к сети |  | `core.json` |
-| permissionModeRank(mode) | *same as English* |  | `src/wave2-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -540,11 +540,19 @@
 | Model sign-ins | Logins de modelos | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Modificado | plugin git (label) | `src/bb-0.51-09.json` |
-| Monaco: fold level 1 | Monaco: recolher até o nível 1 |  | `src/bb-0.52-templates.json` |
-| Monaco: fold level 2 | Monaco: recolher até o nível 2 |  | `src/bb-0.52-templates.json` |
-| Monaco: fold level 3 | Monaco: recolher até o nível 3 |  | `src/bb-0.52-templates.json` |
-| Monaco: fold level 4 | Monaco: recolher até o nível 4 |  | `src/bb-0.52-templates.json` |
-| Monaco: fold level 5 | Monaco: recolher até o nível 5 |  | `src/bb-0.52-templates.json` |
+| Monaco: copy path of current file | Monaco: copiar caminho do arquivo atual | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: copiar caminho relativo do arquivo atual | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: fold level 1 | Monaco: dobrar até o nível 1 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 2 | Monaco: dobrar até o nível 2 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 3 | Monaco: dobrar até o nível 3 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 4 | Monaco: dobrar até o nível 4 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 5 | Monaco: dobrar até o nível 5 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: dobrar recursivamente | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: classificar as linhas selecionadas em ordem ascendente | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: classificar as linhas selecionadas em ordem descendente | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: desdobrar tudo | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: desdobrar no cursor | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: desdobrar recursivamente | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | Monitorado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | Monitorando | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | Mensal | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1007,13 +1015,5 @@
 | Open thread 3 | Abrir conversa 3 |  | `src/bb-0.51-12.json` |
 | Open thread 4 | Abrir conversa 4 |  | `src/bb-0.51-12.json` |
 | Open thread 5 | Abrir conversa 5 |  | `src/bb-0.51-12.json` |
-| Open thread 6 | Abrir conversa 6 |  | `src/bb-0.51-12.json` |
-| Open thread 7 | Abrir conversa 7 |  | `src/bb-0.51-12.json` |
-| Open thread 8 | Abrir conversa 8 |  | `src/bb-0.51-12.json` |
-| Open thread 9 | Abrir conversa 9 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 1. | Abrir a conversa visível 1 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 2. | Abrir a conversa visível 2 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 3. | Abrir a conversa visível 3 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 4. | Abrir a conversa visível 4 da barra lateral. |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

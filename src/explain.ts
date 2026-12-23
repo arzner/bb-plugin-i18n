@@ -21,7 +21,7 @@ import {
   githubListTimeFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
-import { ADJACENT_NAMES, describePlace, namesIn, readingsIn, readNotice, type NamePlace } from "./name-hints.js";
+import { ADJACENT_NAMES, describePlace, namesIn, readingsIn, readNotice, translateNotice, type NamePlace } from "./name-hints.js";
 import { LABEL_SEPARATOR } from "./patterns.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
@@ -354,6 +354,7 @@ function contextEntriesOf(
  * strings give every piece of it (else `null`). A warning's or an error's
  * message (`notice-row`, #380) is read as the timeline reads it
  * (`readNotice`): one reading of the entry with the most words of its own,
+ * bb's own cause in it in the language's words (#410, `translateNotice`),
  * and none where an exact entry (`exact`) reads the message whole.
  */
 function nameHintsOf(
@@ -368,7 +369,7 @@ function nameHintsOf(
   if (rules === null) return [];
   const found: NameHintExplanation[] = [];
   const notice = exact ? null : readNotice(rules.entries(), text);
-  const noticeTranslation = notice === null ? null : rules.translate("notice-row", notice.hint, notice.names);
+  const noticeTranslation = notice === null ? null : translateNotice(rules, rules.entries(), notice);
   if (notice !== null && noticeTranslation !== null) {
     found.push({
       translation: noticeTranslation,

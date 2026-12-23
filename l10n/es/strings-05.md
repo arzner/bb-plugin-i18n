@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set priority, currently Urgent | Establecer prioridad, actualmente: Urgente |  | `src/bb-0.52-templates.json` |
+| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Fija la cantidad solo para la copia de trabajo de una máquina, con el id que muestra \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | Configura tokenId y tokenSecret en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | Configura tokenId en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | Configura tokenSecret en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
+| Set up | Configurar | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
+| Set up by bb | Configurado por bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up machine access | Configurar acceso de máquinas | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
 | Set up outside bb, so bb won't remove it | Configurado fuera de bb, así que bb no lo quitará | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Configura Tailscale Serve para bb en Ajustes → Tailscale o ejecuta bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
 | Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Configura Tailscale Serve para este bb (puerto 443, o el puerto propio de bb si el 443 está ocupado) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -1001,13 +1009,5 @@
 | Used just now | Usado hace un momento |  | `src/bb-0.52-templates.json` |
 | used just now | usado hace un momento |  | `core.json` |
 | User | Usuario | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
-| User answer requested | Se pidió respuesta al usuario | thread-detail (text) | `src/bb-0.51-07.json` |
-| User commands | Comandos del usuario | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
-| User messages | Mensajes del usuario |  | `src/claude-code-context.json` |
-| Using the parent Account Pooler | Se usa el Account Pooler principal | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Utilities | Utilidades | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Value | Valor | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
-| Value copied | Valor copiado | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
-| Variable name already exists. | El nombre de variable ya existe. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set priority, currently No priority | Задати пріоритет, зараз: Без пріоритету |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | Задати пріоритет, зараз: Терміновий |  | `src/bb-0.52-templates.json` |
+| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Задати кількість лише для робочої копії однієї машини, з ID, як його виводить \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | Вкажи tokenId і tokenSecret у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | Вкажи tokenId у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | Вкажи tokenSecret у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
+| Set up | Налаштувати | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
+| Set up by bb | Налаштовано bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Set up machine access | Налаштувати доступ машини | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
 | Set up outside bb, so bb won't remove it | Налаштовано поза bb, тому bb не прибиратиме це | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Налаштуй Tailscale Serve для bb в Налаштування → Tailscale або виконай bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
@@ -1001,13 +1009,5 @@
 | Used for prompt voice input. | Використовується для голосового введення промптів. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Used just now | Використано щойно |  | `src/bb-0.52-templates.json` |
 | used just now | використано щойно |  | `core.json` |
-| User | Користувач | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
-| User answer requested | Запитано відповідь користувача | thread-detail (text) | `src/bb-0.51-07.json` |
-| User commands | Команди користувача | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
-| User messages | Повідомлення користувача |  | `src/claude-code-context.json` |
-| Using the parent Account Pooler | Використовується батьківський Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Utilities | Утиліти | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Value | Значення | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
-| Value copied | Значення скопійовано | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

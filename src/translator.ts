@@ -20,6 +20,7 @@ import {
   readLabel,
   readNotice,
   toldHolds,
+  translateNotice,
   type LabelHolder,
   type LabelPlace,
   type LabelTold,
@@ -4070,7 +4071,8 @@ export class Translator {
    * <model>", "<tool> was denied automatically"), the values read from the
    * message itself, as bb wrote them (`readNotice`: one way to split it, the
    * entry with the most words of its own, a reconnect's counts digits
-   * only). `null` where none reads it.
+   * only), bb's own cause of an answer without the person in the language's
+   * words (#410, `translateNotice`). `null` where none reads it.
    */
   private noticeText(english: string, row: NoticeRow | NoticeBody): string | null {
     const hints = this.nameHints;
@@ -4081,7 +4083,7 @@ export class Translator {
     if (read !== undefined) return read;
     this.noticeEntries ??= hints.entries().filter((entry) => entry.place === "notice-row");
     const reading = readNotice(this.noticeEntries, english, row);
-    const output = reading === null ? null : hints.translate("notice-row", reading.hint, reading.names);
+    const output = reading === null ? null : translateNotice(hints, this.noticeEntries, reading);
     this.noticeReads.set(key, output);
     return output;
   }

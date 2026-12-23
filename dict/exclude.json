@@ -722,5 +722,13 @@
  {
   "en": "roadmap",
   "why": "A page name in the API docs' mockup of a plugin's sidebar, next to \"release-notes\": an example of a name a plugin gives, not bb's word."
+ },
+ {
+  "en": "the form could not be shown",
+  "why": "bb's own cause after \"bb answered the agent with an error because it could not show the question:\" in a warning's detail (#410): read in that sentence's last slot by its notice-row entry (name-hints.ts `SENTENCE_CAUSES`), never alone."
+ },
+ {
+  "en": "the request was malformed",
+  "why": "bb's own cause after \"bb answered the agent with an error because it could not show the question:\" in a warning's detail (#410): read in that sentence's last slot by its notice-row entry (name-hints.ts `SENTENCE_CAUSES`), never alone."
  }
 ]

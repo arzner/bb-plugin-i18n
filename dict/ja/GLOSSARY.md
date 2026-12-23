@@ -56,6 +56,7 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | memory (agent memory) | メモリ | RAM is also メモリ; context tells them apart |
 | terminal | ターミナル | |
 | filesystem | ファイルシステム | |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | 折りたたむ / 展開 | |
 | snapshot (of a sandbox or a filesystem) | スナップショット | |
 | compute (a cloud machine's running resource) | コンピューティングリソース | |
 | panel | パネル | |

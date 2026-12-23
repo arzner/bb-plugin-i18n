@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Shared | 共享 | plugin skills (label, text) | `src/bb-0.51-14.json` |
+| Shared diff and syntax-highlighting code loads only for plugins that use it. | 共享的差异和语法高亮代码只会为使用它的插件加载。 |  | `src/bb-0.51-04.json` |
+| Shared in-flight promise | 共享进行中的 Promise |  | `src/bb-0.51-04.json` |
+| Shared ports | 共享的端口 | plugin connect (text) | `src/bb-0.51-04.json` |
+| Shared ports on the next address | next 地址上共享的端口 |  | `src/bb-0.51-04.json` |
+| Shared · project | 共享 · 项目 | plugin skills (shared-project) | `src/bb-0.51-14.json` |
+| Shared · user | 共享 · 用户 | plugin skills (shared-user) | `src/bb-0.51-14.json` |
+| Shelf not found. | 未找到书架。 | ToolsView (message) | `src/bb-0.51-14.json` |
 | Ship a board your agents move cards across while they work. | 打造一个看板，让智能体在工作时移动卡片。 | thread-detail (hook) | `src/bb-0.51-14.json` |
 | Ship task delegation | 发布任务委派功能 |  | `src/bb-0.51-04.json` |
 | Ship the release | 发布版本 |  | `src/bb-0.51-04.json` |
@@ -1000,13 +1008,5 @@
 | Uninstall Memory | 卸载“记忆” |  | `src/bb-0.51-05.json` |
 | Uninstall Pi provider | 卸载“Pi 提供商” |  | `src/bb-0.51-05.json` |
 | Uninstall plugin? | 卸载插件？ | ToolsView (title) | `src/bb-0.51-14.json` |
-| Uninstall Provider retry | 卸载“提供商重试” |  | `src/bb-0.51-05.json` |
-| Uninstall Remote access | 卸载“远程访问” |  | `src/bb-0.51-05.json` |
-| Uninstall Secrets | 卸载“机密” |  | `src/bb-0.51-05.json` |
-| Uninstall Side chat | 卸载“侧边对话” |  | `src/bb-0.51-05.json` |
-| Uninstall Tasks | 卸载“任务” |  | `src/bb-0.51-05.json` |
-| Uninstall Workflows | 卸载“工作流” |  | `src/bb-0.51-05.json` |
-| Unknown | 未知 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
-| Unknown (detected) | 未知（自动检测） |  | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)
