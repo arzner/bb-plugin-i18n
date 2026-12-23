@@ -6441,6 +6441,12 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Actions for {name}", text: "Дії з «{name}»", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}, спільних портів: {name2}", place: "shared-ports" },
   { en: ".{name} files", text: "Файли .{name}", place: "renderer-choice" },
+  { en: "Retry {name} on {name2}", text: "Повторити оновлення {name} на {name2}", place: "update-action" },
+  { en: "Update {name} to {name2}", text: "Оновити {name} до {name2}", place: "update-action" },
+  { en: "Retry on {name} now", text: "Повторити на {name} зараз", place: "update-action" },
+  { en: "Check {name}'s CLIs again", text: "Знову перевірити CLI на {name}", place: "update-action" },
+  { en: "Retry failed updates on {name}", text: "Повторити невдалі оновлення на {name}", place: "update-action" },
+  { en: "Retry {name} update to {name2}", text: "Повторити оновлення {name} до {name2}", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

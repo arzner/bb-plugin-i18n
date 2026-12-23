@@ -605,12 +605,6 @@
     ]
   },
   {
-    "why": "Waits for #437 (#375, part 3): Settings → Updates names each action button by bb's state and the action in one hint (SettingsView `Fo`: \"Failed · Retry <provider> on <machine>\"), which no entry reads whole; the button's visible tooltip is bb's \"Retry\", translated.",
-    "shapes": [
-      "Retry {} on {}"
-    ]
-  },
-  {
     "why": "Window titles of the archived threads' screens (index: \"<project> · Archived\", \"Threads · Archived\"): bb 0.52's router leads `/archived` and `/projects/…/archived` to Settings → Archived threads, whose title \"Archived threads · Settings\" is translated (README \"Window title\"), and a title under `/projects` holds a project's name, never translated (#273, part 3).",
     "shapes": [
       "{} · Archived"

@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 344 |
+| hints with the name their place shows | 350 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 126 |
@@ -1305,6 +1305,12 @@ in its place, never for another label of the same shape.
 | Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | “`{name}`” 작업 |
 | `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`, 공유된 포트 `{name2}`개 |
 | .`{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | .`{name}` 파일 |
+| Retry `{name}` on `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | `{name2}`에서 `{name}` 업데이트 다시 시도 |
+| Update `{name}` to `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | `{name}` 업데이트: `{name2}` |
+| Retry on `{name}` now | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | 지금 `{name}`에서 다시 시도 |
+| Check `{name}`'s CLIs again | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | `{name}`의 CLI 다시 확인 |
+| Retry failed updates on `{name}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | `{name}`에서 실패한 업데이트 다시 시도 |
+| Retry `{name}` update to `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | `{name}` 업데이트를 `{name2}` 버전으로 다시 시도 |
 
 ## The sidebar's usage panel
 

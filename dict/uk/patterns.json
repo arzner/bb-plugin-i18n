@@ -1214,5 +1214,11 @@
   { "en": "Select {name}", "uk": "Вибрати «{name}»", "place": "storage" },
   { "en": "Actions for {name}", "uk": "Дії з «{name}»", "place": "storage" },
   { "en": "{name}, {name2} shared ports", "uk": "{name}, спільних портів: {name2}", "place": "shared-ports" },
-  { "en": ".{name} files", "uk": "Файли .{name}", "place": "renderer-choice" }
+  { "en": ".{name} files", "uk": "Файли .{name}", "place": "renderer-choice" },
+  { "en": "Retry {name} on {name2}", "uk": "Повторити оновлення {name} на {name2}", "place": "update-action" },
+  { "en": "Update {name} to {name2}", "uk": "Оновити {name} до {name2}", "place": "update-action" },
+  { "en": "Retry on {name} now", "uk": "Повторити на {name} зараз", "place": "update-action" },
+  { "en": "Check {name}'s CLIs again", "uk": "Знову перевірити CLI на {name}", "place": "update-action" },
+  { "en": "Retry failed updates on {name}", "uk": "Повторити невдалі оновлення на {name}", "place": "update-action" },
+  { "en": "Retry {name} update to {name2}", "uk": "Повторити оновлення {name} до {name2}", "place": "update-action" }
 ]

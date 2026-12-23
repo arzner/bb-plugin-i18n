@@ -7773,6 +7773,12 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Actions for {name}", text: "Действия с «{name}»", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}, общих портов: {name2}", place: "shared-ports" },
   { en: ".{name} files", text: "Файлы .{name}", place: "renderer-choice" },
+  { en: "Retry {name} on {name2}", text: "Повторить обновление {name} на {name2}", place: "update-action" },
+  { en: "Update {name} to {name2}", text: "Обновить {name} до {name2}", place: "update-action" },
+  { en: "Retry on {name} now", text: "Повторить на {name} сейчас", place: "update-action" },
+  { en: "Check {name}'s CLIs again", text: "Снова проверить CLI на {name}", place: "update-action" },
+  { en: "Retry failed updates on {name}", text: "Повторить неудавшиеся обновления на {name}", place: "update-action" },
+  { en: "Retry {name} update to {name2}", text: "Повторить обновление {name} до {name2}", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
