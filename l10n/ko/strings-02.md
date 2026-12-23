@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy pairing code | 페어링 코드 복사 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | 경로 복사 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | 상대 경로 복사 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | 설정 로그 복사 | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Hide from | 숨길 위치: | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 바닥글에서 숨기기 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 목록에서 숨기기 | plugin thread-list (label) | `src/bb-0.51-09.json` |
-| Hide from sidebar | 사이드바에서 숨기기 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

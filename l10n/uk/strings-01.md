@@ -44,6 +44,7 @@
 | 5 hour | 5 годин | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.51-11.json` |
 | 9 open | 9 відкрито | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | Це робоче дерево тепер використовує середовище BB | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | Просить команда bb mcp-gateway, запущена в цьому треді. |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Коротка назва або ID підключення з \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Середовище агента, налаштоване для bb, на основі pi-durable: агент, що працює всередині сервера bb, без власної машини. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Заголовок, що надсилається з кожним запитом, у вигляді "Name: value". Повтори для кількох. Для токена краще --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1016,6 +1017,5 @@
 | Copy on select | Копіювати під час виділення | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | Копіювати код сполучення | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | Копіювати шлях | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
-| Copy relative path | Копіювати відносний шлях | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

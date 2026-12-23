@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5280 |
+| translated | 5284 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 846 |
+| templates | 852 |
 | hints with the name their place shows | 255 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copied text; image could not be copied |
-| [2](strings-02.md) | Copied to clipboard | Grant access… |
-| [3](strings-03.md) | Gray | Open file |
-| [4](strings-04.md) | Open file externally | Searching mentions… |
-| [5](strings-05.md) | Searching prompts | Unsaved changes |
-| [6](strings-06.md) | Unstar | ⚡ agent |
+| [1](strings-01.md) | % left | Copied image unavailable |
+| [2](strings-02.md) | Copied text; image could not be copied | Google Play access is under review. For… |
+| [3](strings-03.md) | Grant access… | Open diff |
+| [4](strings-04.md) | Open DNS settings | Searching files |
+| [5](strings-05.md) | Searching files... | Unpin |
+| [6](strings-06.md) | Unpin thread context | ⚡ agent |
 
 ## Templates
 
@@ -933,6 +933,12 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Its tools are named `{name}`\_\_\<tool\>. | ツール名は `{name}`\_\_\<tool\> になります。 |
 | Now `{name}`. Its sign-in is forgotten. | 現在は `{name}` です。サインイン情報は消去されます。 |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | プロジェクト `{name}`。コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 |
+| its stored header (`{name}`), its sign-in, its switches | 保存済みのヘッダー（`{name}`）、サインイン情報、スイッチ |
+| its stored headers (`{name}`), its sign-in, its switches | 保存済みのヘッダー（`{name}`）、サインイン情報、スイッチ |
+| its stored header (`{name}`), its switches | 保存済みのヘッダー（`{name}`）とスイッチ |
+| its stored headers (`{name}`), its switches | 保存済みのヘッダー（`{name}`）とスイッチ |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | アドレスのパスに「`{name}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | アドレスに「`{name}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
 | `{n}` keys, which you enter next | `{n}` 個のキー（次に入力します） |
 | `{n}` new keys, which you enter next | `{n}` 個の新しいキー（次に入力します） |
 

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be collected for this account. Try refreshing usage. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Usage could not be collected. | 사용량을 수집할 수 없습니다. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be collected. Showing last update. | 사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage could not be refreshed. | 사용량을 새로 고칠 수 없습니다. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 사용량을 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage has not been observed for this account. | 이 계정의 사용량이 아직 확인되지 않았습니다. |  | `core.json` |

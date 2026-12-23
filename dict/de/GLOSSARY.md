@@ -92,6 +92,7 @@ interface.
 | revoke (a signed-in device) | widerrufen | |
 | MCP connection (an MCP server connected to bb) | MCP-Verbindung | |
 | header (HTTP request header) | Header | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | ihre Schalter (the connection's: „ihre Anmeldung und ihre Schalter“) | |
 | script (bb harness, background script) | Skript; „Hintergrundskript“ | |
 | gateway (MCP gateway) | Gateway | |
 | Early access (tag after a plugin name) | Vorabzugang | |

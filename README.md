@@ -1336,6 +1336,17 @@ the import card ("Import …?") every row but bb's machine row (the last
 before the audience picker's) and the picker's, each a server's
 (translator.ts `mcpCardShowsName`, told by the row's label in English and
 its place).
+Three more of the cards' texts come from elsewhere in the server and are
+entries by hand, tested on the card's markup (#427): the remove card's
+"Also deleted" value, a list the server joins with ", " of "its stored
+header (<names>)" or "its stored headers (<names>)", "its sign-in" and
+"its switches" (two exact entries and four templates, one per
+combination bb writes, the header names as written); the line under the
+rows of who asks ("The agent in this thread asks.", "A bb mcp-gateway
+command run in this thread asks.", `askedBy`), before the agent's own
+reason; and the add and import cards' warnings about a part of the address
+that looks like a credential (`credentialWarnings`, two templates, the
+part as bb masks it, "sk-1…").
 
 ### Strings seen at runtime
 

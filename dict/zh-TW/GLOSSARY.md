@@ -200,6 +200,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | revoke (a signed-in device) | 撤銷 | |
 | MCP connection (an MCP server connected to bb) | MCP 連線 | |
 | header (HTTP request header) | 標頭 | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | 開關（其開關） | |
 | script (bb harness, background script) | 指令碼；「背景指令碼」 | |
 | gateway (MCP gateway) | 閘道 | |
 | Early access (tag after a plugin name) | 搶先體驗 | |

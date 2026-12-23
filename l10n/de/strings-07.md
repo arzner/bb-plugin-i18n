@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle sidebar | Seitenleiste umschalten | app-command-metadata, index (text) | `src/bb-0.50-04.json` |
+| Token Usage \& Limits | Token-Nutzung \& Limits | marketplace (displayName) | `src/bb-0.50-26.json` |
+| Tomorrow | Morgen | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Tomorrow morning | Morgen früh | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
 | Too many sign-in attempts from this network. Wait a minute, then try again. | Zu viele Anmeldeversuche aus diesem Netzwerk. Warte eine Minute und versuche es dann erneut. | plugin bb-account, plugin connect (rate\_limited, text) | `src/bb-0.50-28.json` |
 | Too many wrong codes. Wait a few minutes, then try again. | Zu viele falsche Codes. Warte ein paar Minuten und versuche es dann erneut. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Tool arguments | Tool-Argumente | plugin provider-codex (aria-label) | `src/bb-0.50-32.json` |

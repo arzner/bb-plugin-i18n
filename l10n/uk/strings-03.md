@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide notifications | Приховати сповіщення | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | Приховати праву панель | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 | Hide source | Приховати вихідний код | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Hide terminal | Приховати термінал | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
@@ -176,6 +177,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Його коміти, що не належать жодній гілці чи тегу, стають недосяжними, і git видалить їх під час пізнішого очищення. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | Його сервер розробки працює. BB зупинить його, а потім видалить його базу даних, журнали й файли тредів. Робоча копія вихідного коду лишається. Цю дію не можна скасувати. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | Його пріоритет, стан увімкнення й закріплені розмови не зміняться. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| its sign-in, its switches | його вхід і перемикачі |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | його перемикачі |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | Його незакомічені й невідстежувані зміни буде видалено. | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
 | Join Discord | Приєднатися до Discord | SettingsView (openLabel) | `src/bb-0.51-03.json` |
 | Join iOS TestFlight | Приєднатися до iOS TestFlight | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -1013,8 +1016,5 @@
 | Open or close the focused composer's model picker. | Відкрити або закрити вибір моделі в полі введення у фокусі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | Відкрити плагін | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
 | Open preview | Відкрити перегляд | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | Відкриті PR | ToolsView (label) | `src/bb-0.51-04.json` |
-| Open quick palette | Відкрити швидку палітру | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open server settings | Відкрити налаштування серверів | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

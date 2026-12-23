@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview. | Этот обработчик открытия файлов недоступен. Возможно, плагин все ещё загружается либо был отключён или удалён — открой файл заново, чтобы использовать встроенный предпросмотр. | thread-and-compose (text) | `src/wave3.json` |
+| This file type can't be previewed. | Превью для этого типа файлов недоступно. | FilePreview (text) | `src/bb-0.50.json` |
+| This file was deleted. | Этот файл был удалён. | TimelineFileDiffBlock, plugin git (text) | `core.json` |
+| This finding is no longer open. | Замечание уже закрыто. |  | `core.json` |
 | This folder is empty. | Эта папка пуста. | RemotePathBrowser (message) | `src/wave2-02.json` |
 | This form uses fields or constraints BB cannot display. | Эта форма использует поля или ограничения, которые BB не может показать. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (reason) | `src/bb-0.50-plugins.json` |
 | This gateway token is not valid for the calling machine or owner | Этот токен шлюза недействителен для вызывающей машины или владельца | plugin mcp-gateway (message) | `src/bb-0.52-02.json` |

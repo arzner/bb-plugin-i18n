@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open plugin | 開啟外掛 | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
+| Open preview | 開啟預覽 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open PRs | 未合併的 PR | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | 開啟快速面板 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open server settings | 開啟伺服器設定 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open settings | 開啟設定 | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
@@ -1005,8 +1008,5 @@
 | Send later… | 稍後傳送… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | 立即傳送 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | 向多個對話傳送同一則訊息 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | 傳送選項 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
-| Send push messages to your registered phones and tablets. | 向你已註冊的手機和平板電腦傳送推播訊息。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Send test notification | 傳送測試通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

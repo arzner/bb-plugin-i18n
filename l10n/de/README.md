@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6437 |
+| translated | 6441 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 848 |
+| templates | 854 |
 | hints with the name their place shows | 255 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Closing agent |
-| [2](strings-02.md) | Cloud | Failed to close terminal. |
-| [3](strings-03.md) | Failed to connect to bb on this device | Machine removed |
-| [4](strings-04.md) | Machine setup cancelled | Plugin installation queued |
-| [5](strings-05.md) | Plugin installed | Selected microphone is unavailable. |
-| [6](strings-06.md) | Selected microphone was not found | Tomorrow morning |
-| [7](strings-07.md) | Too many sign-in attempts from this netw… | 🧠 Extended |
+| [1](strings-01.md) | % left | Closed Pull Request |
+| [2](strings-02.md) | Closing agent | Failed to clear Goal. |
+| [3](strings-03.md) | Failed to close terminal. | Machine operating system |
+| [4](strings-04.md) | Machine preservation is interrupting thi… | Plugin Guide is unavailable in the catal… |
+| [5](strings-05.md) | Plugin install cancelled | Select the previous provider for the com… |
+| [6](strings-06.md) | Select the previous visible right-panel… | Toggle Sidebar |
+| [7](strings-07.md) | Toggle sidebar | 🧠 Extended |
 
 ## Templates
 
@@ -939,6 +939,12 @@ examples of the numbers it is used for.
 | Its tools are named `{name}`\_\_\<tool\>. | Ihre Tools heißen `{name}`\_\_\<tool\>. |
 | Now `{name}`. Its sign-in is forgotten. | Derzeit `{name}`. Ihre Anmeldung wird verworfen. |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Projekt `{name}`. Nur die Definitionen werden kopiert: keine Schlüssel, und nichts wird ausgeführt. |
+| its stored header (`{name}`), its sign-in, its switches | ihr gespeicherter Header (`{name}`), ihre Anmeldung und ihre Schalter |
+| its stored headers (`{name}`), its sign-in, its switches | ihre gespeicherten Header (`{name}`), ihre Anmeldung und ihre Schalter |
+| its stored header (`{name}`), its switches | ihr gespeicherter Header (`{name}`) und ihre Schalter |
+| its stored headers (`{name}`), its switches | ihre gespeicherten Header (`{name}`) und ihre Schalter |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | Die Adresse enthält „`{name}`“ im Pfad, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | Die Adresse enthält „`{name}`“, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
 | `{n}` keys, which you enter next | **1:** `{n}` Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` Schlüssel, die du als Nächstes eingibst |
 | `{n}` new keys, which you enter next | **1:** `{n}` neuer Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` neue Schlüssel, die du als Nächstes eingibst |
 

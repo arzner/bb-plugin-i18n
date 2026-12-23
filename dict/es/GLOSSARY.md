@@ -127,6 +127,7 @@ end. The dictionary awaits a review by a native speaker.
 | revoke (a signed-in device) | revocar | |
 | MCP connection (an MCP server connected to bb) | conexión MCP | |
 | header (HTTP request header) | encabezado | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | sus interruptores | |
 | script (bb harness, background script) | script; «Script en segundo plano» | |
 | gateway (MCP gateway) | pasarela | |
 | Early access (tag after a plugin name) | Acceso previo | short: the tag shares the settings sidebar row with the plugin name; the full «Acceso anticipado» stays in the plugin name |

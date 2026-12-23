@@ -67,6 +67,7 @@
 | 7 day | 7 Tage | plugin account-pool (long) | `src/bb-0.50-27.json` |
 | 9 open | 9 offen | ToolsView (text) | `src/bb-0.50-24.json` |
 | A BB environment now uses this worktree | Eine BB-Umgebung verwendet jetzt diesen Worktree | plugin storage-retention (inUseByBb) | `src/bb-0.50-32.json` |
+| A bb mcp-gateway command run in this thread asks. | Ein in diesem Thread ausgeführter Befehl bb mcp-gateway fragt. |  | `src/bb-0.52-mcp-cards.json` |
 | A changed service URL must be tested before it can be saved. | Eine geänderte Dienst-URL muss getestet werden, bevor sie gespeichert werden kann. |  | `src/bb-0.50-05.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Kurzname oder ID einer Verbindung aus \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | Eine dunkle Palette der Monokai-Familie für bb: eine Bedeutung pro Farbton, eine einzige Textabstufung und ein passendes Terminal. |  | `src/bb-0.50-05.json` |
@@ -1011,6 +1012,5 @@
 | closed | geschl.<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“ | `context.json` |
 | Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
-| Closing agent | Schließt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

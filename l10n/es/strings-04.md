@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open quick palette | Abrir paleta rápida | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open server settings | Abrir ajustes del servidor | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open settings | Abrir ajustes | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
 | Open settings to add or manage bb servers. | Abre los ajustes para añadir o gestionar servidores de bb. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open source | Código abierto | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
 | Open System Settings | Abrir Ajustes del Sistema | SettingsView (text) | `src/bb-0.51-04.json` |
@@ -1007,8 +1010,5 @@
 | Send options | Opciones de envío | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | Envía mensajes push a tus teléfonos y tabletas registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | Enviar notificación de prueba | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Send time removed | Hora de envío quitada | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send to main thread | Enviar al hilo principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

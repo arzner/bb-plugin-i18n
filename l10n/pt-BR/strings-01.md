@@ -46,6 +46,7 @@
 | 7 day | 7 dias | plugin account-pool (long) | `src/bb-0.52-04.json` |
 | 9 open | 9 abertos | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | Um ambiente do BB agora usa este worktree | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | Quem pede é um comando bb mcp-gateway executado nesta conversa. |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Nome curto ou ID de uma conexão, de \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Um ambiente de agente ajustado para o bb, baseado no pi-durable: um agente que roda dentro do servidor do bb, sem máquina própria. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Um cabeçalho enviado em toda solicitação, como "Name: value". Repita para mais. Para um token, prefira --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1016,6 +1017,5 @@
 | Copy message | Copiar mensagem | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | Copiar notificação | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Copiar ao selecionar | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | Copiar código de pareamento | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
+| Machine removal in progress | Rechner wird entfernt | plugin-frontend (removing, text) | `src/bb-0.50-16.json` |
+| Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
 | Machine setup cancelled | Einrichtung des Rechners abgebrochen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Machine setup closed | Einrichtung des Rechners geschlossen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Machine status | Rechnerstatus | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
@@ -1011,8 +1014,5 @@
 | Plugin examples | Plugin-Beispiele | ToolsView (tablistLabel) | `src/bb-0.50-25.json` |
 | Plugin files are missing. | Plugin-Dateien fehlen. | ToolsView (text) | `src/bb-0.50-03.json` |
 | Plugin Guide is unavailable in the catalog. | Plugin Guide ist im Katalog nicht verfügbar. | ToolsView (text) | `src/bb-0.50-25.json` |
-| Plugin install cancelled | Plugin-Installation abgebrochen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin installation failed | Plugin-Installation fehlgeschlagen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin installation queued | Plugin-Installation in der Warteschlange | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

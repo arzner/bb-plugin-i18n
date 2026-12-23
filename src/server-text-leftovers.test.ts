@@ -14,7 +14,11 @@
  *   details and the audience picker's detail (the plugin's server `Ot`,
  *   `homeLabel`, `audienceFor`, read by tools/extract-strings.mjs as
  *   `cardRow.*`) by exact entries and templates; a connection's address and
- *   the free names in a few common words (#375) as written.
+ *   the free names in a few common words (#375) as written. #427: the
+ *   remove card's "Also deleted" value that the server joins (`remove`),
+ *   the line of who asks (`askedBy`) and the add card's warnings about the
+ *   address (`credentialWarnings`), by entries by hand; the header names
+ *   and the masked part of the address as written.
  * - #421: bb connect's share without a URL (connect `chunk-YYQHMQ4J.js`
  *   `zn`: "Unavailable —", " ", the reason, its `title` the reason): the
  *   connect server's own reasons in the language's words, in the row and
@@ -250,8 +254,26 @@ interface Picker {
   readonly detail: string;
 }
 
-/** A card of the MCP gateway in a thread (`oi`): title, rows, the audience picker, who asks and the agent's reason. */
-function mcpCard(title: string, rows: readonly CardRow[], pickers: readonly Picker[] = [], reason: string | null = null): string {
+/**
+ * What else a card shows (#427): its id (for the ids of the line of who
+ * asks, `<id>-asked`, and of the warnings, `<id>-warning-<n>`), who asks
+ * (the server's `askedBy`, the agent's by default) and the address's
+ * warnings (`credentialWarnings`).
+ */
+interface CardExtras {
+  readonly id?: string;
+  readonly asker?: string;
+  readonly warnings?: readonly string[];
+}
+
+/** A card of the MCP gateway in a thread (`oi`): title, rows, the audience picker, the warnings, who asks and the agent's reason. */
+function mcpCard(
+  title: string,
+  rows: readonly CardRow[],
+  pickers: readonly Picker[] = [],
+  reason: string | null = null,
+  { id, asker = "The agent in this thread asks.", warnings = [] }: CardExtras = {},
+): string {
   const rowMarkup = rows
     .map(
       (row) =>
@@ -276,14 +298,28 @@ function mcpCard(title: string, rows: readonly CardRow[], pickers: readonly Pick
         `</div><span id="${picker.id}-detail" class="mt-1 block text-xs text-muted-foreground">${escape(picker.detail)}</span></dd></div>`,
     )
     .join("");
+  // The warnings' list (`credentialWarnings`): bb's icon and a span each.
+  const warningMarkup =
+    warnings.length === 0
+      ? ""
+      : `<ul class="space-y-1.5" aria-label="Warnings">` +
+        warnings
+          .map(
+            (warning, index) =>
+              `<li class="flex items-start gap-2 rounded-md border border-surface-destructive-border bg-surface-destructive px-2.5 py-2 text-xs text-destructive-text">` +
+              `<svg data-icon="AlertTriangle" data-icon-root="" class="mt-0.5 size-3.5 shrink-0" aria-hidden="true"></svg>` +
+              `<span${id === undefined ? "" : ` id="${id}-warning-${index}"`}>${escape(warning)}</span></li>`,
+          )
+          .join("") +
+        `</ul>`;
   const asked =
-    `<p class="text-xs text-muted-foreground">The agent in this thread asks.` +
-    (reason === null ? "" : `<!-- --> <!-- -->It says: <q id="reason" class="text-foreground">${escape(reason)}</q>`) +
+    `<p${id === undefined ? "" : ` id="${id}-asked"`} class="text-xs text-muted-foreground">${escape(asker)}` +
+    (reason === null ? "" : `<!-- --> <!-- -->It says: <q id="${id === undefined ? "" : `${id}-`}reason" class="text-foreground">${escape(reason)}</q>`) +
     `</p>`;
   return (
     `<div data-bb-plugin="bb--mcp-gateway"><section class="@container/approval flex min-w-0 flex-col gap-3" aria-label="${escape(title)}">` +
     `<h3 class="text-sm font-semibold text-foreground">${escape(title)}</h3>` +
-    `<dl class="grid grid-cols-[minmax(6rem,auto)_minmax(0,1fr)] gap-x-6 gap-y-2 text-sm">${rowMarkup}${pickerMarkup}</dl>${asked}</section></div>`
+    `<dl class="grid grid-cols-[minmax(6rem,auto)_minmax(0,1fr)] gap-x-6 gap-y-2 text-sm">${rowMarkup}${pickerMarkup}</dl>${warningMarkup}${asked}</section></div>`
   );
 }
 
@@ -621,8 +657,84 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       expect(text("bare-detail")).toBe(label("Only the definitions are copied: no keys, and nothing runs."));
       expect(text("used-label")).toBe(label("Used by"));
       expect(text("deleted-label")).toBe(label("Also deleted"));
-      // The joined list of what goes with it is #427's.
-      expect(text("deleted-value")).toBe("its switches");
+      // The joined list of what goes with it (#427).
+      expect(text("deleted-value")).toBe(label("its switches"));
+    });
+
+    it("reads every value of the remove card's \"Also deleted\" that bb joins, the header names as written (#427)", () => {
+      const values: readonly (readonly [id: string, english: string, names: string | null])[] = [
+        ["switches", "its switches", null],
+        ["sign-in", "its sign-in, its switches", null],
+        ["header", "its stored header (Authorization), its switches", "Authorization"],
+        ["headers", "its stored headers (Authorization, X-Api-Key), its switches", "Authorization, X-Api-Key"],
+        ["header-sign-in", "its stored header (Key), its sign-in, its switches", "Key"],
+        ["headers-sign-in", "its stored headers (Key, Default), its sign-in, its switches", "Key, Default"],
+      ];
+      start(
+        values
+          .map(([id, english]) =>
+            mcpCard("Remove Linear?", [
+              { id: `${id}-address`, label: "Address", value: "https://mcp.linear.app/mcp", mono: true },
+              { id, label: "Also deleted", value: english },
+            ]),
+          )
+          .join(""),
+      );
+      for (const [id, english, names] of values) {
+        const shown = text(`${id}-value`)!;
+        expect(shown, english).toBe(label(english));
+        expect(shown, english).not.toBe(english);
+        if (names !== null) {
+          // The header names stay as written, a header named "Key" too.
+          expect(shown, english).toContain(names);
+          expect(label(english.replace(names, "Accept"))).toBe(shown.replace(names, "Accept"));
+        }
+      }
+      // Only bb's joins: a list that bb never writes stays English.
+      for (const english of ["its switches, its sign-in", "its stored header (Authorization)", "its stored headers (A), its sign-in"]) {
+        expect(translateValue(dictionary, english, templates), english).toBeNull();
+      }
+    });
+
+    it("reads the line of who asks, before the agent's reason, which stays as written (#427)", () => {
+      start(
+        mcpCard("Add Linear?", [{ id: "tool-address", label: "Address", value: "https://mcp.linear.app/mcp", mono: true }], [], "Drop the old Linear server", { id: "tool" }) +
+          mcpCard("Remove Linear?", [{ id: "command-address", label: "Address", value: "https://mcp.linear.app/mcp", mono: true }], [], null, {
+            id: "command",
+            asker: "A bb mcp-gateway command run in this thread asks.",
+          }),
+      );
+      const asked = (id: string) => byId(`${id}-asked`).firstChild!.textContent;
+      expect(asked("tool")).toBe(label("The agent in this thread asks."));
+      expect(asked("tool")).not.toBe("The agent in this thread asks.");
+      expect(asked("command")).toBe(label("A bb mcp-gateway command run in this thread asks."));
+      // bb's command keeps its name.
+      expect(asked("command")).toContain("bb mcp-gateway");
+      // The agent's reason, quoted, is the agent's words.
+      expect(text("tool-reason")).toBe("Drop the old Linear server");
+    });
+
+    it("reads the add card's warnings about the address, bb's masked part of it as written (#427)", () => {
+      const path = (part: string) =>
+        `The address has "${part}" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.`;
+      const query = (part: string) =>
+        `The address has "${part}" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.`;
+      const warnings = [path("sk-1\u2026"), path("\u2026"), query("api_key=sk-1\u2026"), query("Key=\u2026")];
+      start(
+        mcpCard("Add Linear?", [{ id: "warned-address", label: "Address", value: "https://mcp.example.com/\u2026/mcp?api_key=\u2026", mono: true }], [], null, {
+          id: "warned",
+          warnings,
+        }),
+      );
+      warnings.forEach((english, index) => {
+        const shown = text(`warned-warning-${index}`)!;
+        expect(shown, english).toBe(label(english));
+        expect(shown, english).not.toBe(english);
+        const part = /"([^"]+)"/.exec(english)![1]!;
+        expect(shown, english).toContain(part);
+      });
+      // The two forms differ where bb's differ: the path, or the address.
+      expect(label(path("sk-1\u2026"))).not.toBe(label(query("sk-1\u2026")));
     });
 
     it("keeps a connection's names and values that read like bb's words as written (review of #419)", () => {

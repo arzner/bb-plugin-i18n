@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from sidebar | 사이드바에서 숨기기 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | 머신 숨기기 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | 알림 숨기기 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | 오른쪽 패널 숨기기 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
@@ -177,6 +178,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | 어떤 브랜치나 태그에도 없는 커밋은 도달할 수 없게 되며, 이후 정리 때 Git이 삭제합니다. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | 개발 서버가 실행 중입니다. BB가 서버를 중지한 다음 데이터베이스, 로그, 스레드 파일을 삭제합니다. 소스 작업 사본은 유지됩니다. 이 작업은 되돌릴 수 없습니다. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | 우선순위, 사용 상태, 고정된 대화는 바뀌지 않습니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| its sign-in, its switches | 로그인 정보와 스위치 |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | 스위치 |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | 커밋하지 않은 변경 사항과 추적되지 않은 변경 사항이 삭제됩니다. | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
 | Join Discord | Discord 참여 | SettingsView (openLabel) | `src/bb-0.51-03.json` |
 | Join iOS TestFlight | iOS TestFlight 참여 | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -1012,8 +1015,5 @@
 | Open on GitHub ↗ | GitHub에서 열기 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | skills.sh에서 열기 | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | 포커스된 입력창의 모델 선택기를 열거나 닫습니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open plugin | 플러그인 열기 | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
-| Open preview | 미리 보기 열기 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | 열린 PR | ToolsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

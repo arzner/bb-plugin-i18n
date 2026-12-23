@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | Ocultar notificações | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | Ocultar painel direito | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 | Hide source | Ocultar código | plugin inline-vis (text) | `src/bb-0.51-09.json` |
@@ -176,6 +177,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Os commits dele que não estão em nenhuma branch ou tag ficam inacessíveis, e o git os exclui numa limpeza posterior. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | O servidor de dev dela está rodando. O BB vai pará-lo e depois excluir o banco de dados, os logs e os arquivos de conversas. A cópia local de origem é mantida. Isto não pode ser desfeito. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | A prioridade, o estado de ativação e as conversas fixadas dela não mudam. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| its sign-in, its switches | seu login e suas chaves de ativação |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | suas chaves de ativação |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | As alterações sem commit e não rastreadas dele são excluídas. | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
 | Join Discord | Entrar no Discord | SettingsView (openLabel) | `src/bb-0.51-03.json` |
 | Join iOS TestFlight | Entrar no TestFlight do iOS | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -1012,8 +1015,5 @@
 | Open on GitHub ↗ | Abrir no GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | Abrir no skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | Abrir ou fechar o seletor de modelo da caixa de mensagem em foco. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open plugin | Abrir plugin | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
-| Open preview | Abrir prévia | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | PRs abertos | ToolsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

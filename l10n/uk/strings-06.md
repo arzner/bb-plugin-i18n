@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage has not been observed for this account. Showing last update. | Дані про використання цього облікового запису ще не отримано. Показано останнє оновлення. |  | `core.json` |
+| Usage limit | Ліміт використання | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage limits | Ліміти використання | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
+| Usage machine | Машина для використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Машина для використання: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not provided. | Дані про використання не надано. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not reported. | Використання не повідомлено. | plugin provider-usage (text) | `src/bb-0.51-10.json` |

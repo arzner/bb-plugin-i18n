@@ -106,5 +106,21 @@
  {
   "en": "Someone switched these off. They come back for every agent.",
   "uk": "Хтось їх вимкнув. Вони повернуться для кожного агента."
+ },
+ {
+  "en": "its switches",
+  "uk": "його перемикачі"
+ },
+ {
+  "en": "its sign-in, its switches",
+  "uk": "його вхід і перемикачі"
+ },
+ {
+  "en": "The agent in this thread asks.",
+  "uk": "Просить агент у цьому треді."
+ },
+ {
+  "en": "A bb mcp-gateway command run in this thread asks.",
+  "uk": "Просить команда bb mcp-gateway, запущена в цьому треді."
  }
 ]

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be collected for this account. Try refreshing usage. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Não foi possível coletar o uso desta conta. Tente atualizar o uso. Mostrando a última atualização. |  | `core.json` |
+| Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be collected. Showing last update. | Não foi possível coletar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage could not be refreshed. | Não foi possível atualizar o uso. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | Não foi possível atualizar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage has not been observed for this account. | O uso desta conta ainda não foi observado. |  | `core.json` |

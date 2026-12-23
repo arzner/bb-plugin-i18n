@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading older messages... | Загрузка более ранних сообщений... | thread-detail (text) | `src/wave2-09.json` |
+| Loading older messages… | Загрузка более ранних сообщений… | thread-detail (text) | `src/wave2-09.json` |
+| Loading page | Загрузка страницы | index (aria-label) | `src/wave5.json` |
 | Loading PDF… | Загрузка PDF… | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
 | Loading plugin | Загрузка плагина | ToolsView (message) | `src/wave2-03.json` |
 | Loading plugin settings… | Загрузка настроек плагина… | ToolsView (text) | `src/batch3.json` |
@@ -1012,8 +1015,5 @@
 | Paste | Вставить | ThreadTerminalView (text, label) | `src/bb-0.50.json` |
 | Paste code#state here | Вставь сюда code#state | plugin account-pool (placeholder) | `src/bb-0.50-plugins.json` |
 | Paste the address the browser ended on | Вставь адрес, на котором остановился браузер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | Вставь код | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | Вставь код, который Anthropic покажет после входа: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | Вставь код сюда | AddMachineDialog (placeholder) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

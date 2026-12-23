@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy pairing code | Copiar código de pareamento | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | Copiar caminho | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | Copiar caminho relativo | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | Copiar log da configuração | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Hide from footer | Ocultar do rodapé | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | Ocultar da lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Ocultar da barra lateral | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

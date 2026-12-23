@@ -112,6 +112,7 @@ English rather than get the wrong script.
 | revoke (a signed-in device) | 撤销 | |
 | MCP connection (an MCP server connected to bb) | MCP 连接 | |
 | header (HTTP request header) | 请求头 | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | 开关（其开关） | |
 | script (bb harness, background script) | 脚本；“后台脚本” | |
 | gateway (MCP gateway) | 网关 | |
 | Early access (tag after a plugin name) | 抢先体验 | |

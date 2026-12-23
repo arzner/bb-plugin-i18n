@@ -46,6 +46,7 @@
 | 7 day | 7일 | plugin account-pool (long) | `src/bb-0.52-04.json` |
 | 9 open | 9개 열림 | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | 이제 BB 환경이 이 워크트리를 사용합니다 | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | 이 스레드에서 실행된 bb mcp-gateway 명령이 요청합니다. |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | \`bb mcp-gateway list\`에 표시되는 연결의 짧은 이름 또는 ID | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | pi-durable 기반으로 bb에 맞춘 하네스입니다. bb 서버 안에서 실행되며 자체 머신이 없는 에이전트입니다. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | 모든 요청과 함께 보내는 헤더("Name: value" 형식). 여러 개면 반복합니다. 토큰에는 --bearer-stdin을 권장합니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1012,6 +1013,5 @@
 | Copy message | 메시지 복사 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 알림 복사 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 선택 시 복사 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | 페어링 코드 복사 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -115,6 +115,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | revoke (a signed-in device) | відкликати; «Відкликання» | |
 | MCP connection (an MCP server connected to bb) | MCP-підключення | |
 | header (HTTP request header) | заголовок | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | його перемикачі (in a list: «його вхід і перемикачі») | |
 | script (bb harness, background script) | скрипт; «Фоновий скрипт» | |
 | gateway (MCP gateway) | шлюз | |
 | Early access (tag after a plugin name) | Бета | short: the tag shares the settings sidebar row with the plugin name; the full «Ранній доступ» stays in the plugin name |

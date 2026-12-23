@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| CLI not found | CLI не найден | thread-and-compose (text) | `src/bb-0.50.json` |
 | Click a shortcut, then press its new keys. Changes sync to every bb window. | Нажми на горячую клавишу, затем нажми новую комбинацию. Изменения синхронизируются во всех окнах bb. |  | `src/wave2-01.json` |
 | Click to collapse | Нажми, чтобы свернуть | thread-detail (text) | `src/wave2-08.json` |
 | Click to open voice preferences. | Нажми, чтобы открыть настройки голоса. | plugin-frontend (text) | `src/bb-0.50.json` |
@@ -1014,6 +1015,5 @@
 | Experimental | Эксперимент | plugin-display-name (label) | `src/wave5.json` |
 | Experiments | Эксперименты | index (label) | `src/batch1.json` |
 | Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
-| Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

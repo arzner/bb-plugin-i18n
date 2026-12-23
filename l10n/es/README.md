@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5167 |
+| translated | 5171 |
 | kept in English on purpose | 57 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 854 |
+| templates | 860 |
 | hints with the name their place shows | 255 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy relative path |
-| [2](strings-02.md) | Copy setup log | Hide right panel |
-| [3](strings-03.md) | Hide source | Open settings |
-| [4](strings-04.md) | Open settings to add or manage bb server… | Send voice input |
-| [5](strings-05.md) | Sender thread unavailable | Usage machine: |
-| [6](strings-06.md) | Usage not provided. | ⚡ agent |
+| [1](strings-01.md) | % left | Copy path |
+| [2](strings-02.md) | Copy relative path | Hide notifications |
+| [3](strings-03.md) | Hide right panel | Open PRs |
+| [4](strings-04.md) | Open quick palette | Send test notification |
+| [5](strings-05.md) | Send time removed | Usage has not been observed for this acc… |
+| [6](strings-06.md) | Usage limit | ⚡ agent |
 
 ## Templates
 
@@ -944,6 +944,12 @@ examples of the numbers it is used for.
 | Its tools are named `{name}`\_\_\<tool\>. | Sus herramientas se llaman `{name}`\_\_\<tool\>. |
 | Now `{name}`. Its sign-in is forgotten. | Ahora `{name}`. Se olvida su inicio de sesión. |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Proyecto `{name}`. Solo se copian las definiciones: sin claves, y no se ejecuta nada. |
+| its stored header (`{name}`), its sign-in, its switches | su encabezado guardado (`{name}`), su inicio de sesión y sus interruptores |
+| its stored headers (`{name}`), its sign-in, its switches | sus encabezados guardados (`{name}`), su inicio de sesión y sus interruptores |
+| its stored header (`{name}`), its switches | su encabezado guardado (`{name}`) y sus interruptores |
+| its stored headers (`{name}`), its switches | sus encabezados guardados (`{name}`) y sus interruptores |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | La dirección tiene «`{name}`» en su ruta, que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | La dirección tiene «`{name}`», que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
 | `{n}` keys, which you enter next | **1:** `{n}` clave, que introduces a continuación<br>**1000000, 0, 2, 3:** `{n}` claves, que introduces a continuación |
 | `{n}` new keys, which you enter next | **1:** `{n}` clave nueva, que introduces a continuación<br>**1000000, 0, 2, 3:** `{n}` claves nuevas, que introduces a continuación |
 

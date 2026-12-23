@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy pairing code | 複製配對碼 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | 複製路徑 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | 複製相對路徑 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | 複製設定記錄 | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Hide from | 隱藏自 | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 從清單中隱藏 | plugin thread-list (label) | `src/bb-0.51-09.json` |
-| Hide from sidebar | 從側邊欄隱藏 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

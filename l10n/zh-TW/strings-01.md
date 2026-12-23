@@ -46,6 +46,7 @@
 | 7 day | 7 天 | plugin account-pool (long) | `src/bb-0.52-04.json` |
 | 9 open | 9 個未完成 | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | 現在有一個 BB 環境正在使用此工作樹 | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | 此對話中執行的 bb mcp-gateway 命令提出了請求。 |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | 連線的簡短名稱或 ID，來自 \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | 為 bb 調校的執行框架，以 pi-durable 為基礎：在 bb 伺服器內執行的代理程式，沒有自己的機器。 | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | 隨每個要求傳送的標頭，格式為 "Name: value"。可重複以新增多個。權杖建議使用 --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1012,6 +1013,5 @@
 | Copy message | 複製訊息 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 複製通知 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 選取即複製 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | 複製配對碼 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

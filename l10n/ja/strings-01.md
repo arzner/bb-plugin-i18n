@@ -46,6 +46,7 @@
 | 7 day | 7日間 | plugin account-pool (long) | `src/bb-0.52-03.json` |
 | 9 open | 9件未完了 | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | BB の環境がこのワークツリーを使うようになりました | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | このスレッドで実行された bb mcp-gateway コマンドからの依頼です。 |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | \`bb mcp-gateway list\` に表示される接続の短い名前または ID | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | bb 向けに調整された、pi-durable ベースのハーネスです。bb サーバー内で動作し、専用のマシンを持たないエージェントです。 | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | すべてのリクエストで送信するヘッダー（"Name: value" 形式）。複数ある場合は繰り返します。トークンには --bearer-stdin を推奨します | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1012,6 +1013,5 @@
 | Copied image exceeds 35 MB | コピーした画像が 35 MB を超えています | index (text) | `src/bb-0.51-01.json` |
 | Copied image is empty | コピーした画像が空です | index (text) | `src/bb-0.51-01.json` |
 | Copied image unavailable | コピーした画像を利用できません | index (text) | `src/bb-0.51-01.json` |
-| Copied text; image could not be copied | テキストをコピーしました。画像はコピーできませんでした | index, thread-detail (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

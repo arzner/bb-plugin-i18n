@@ -160,6 +160,7 @@ Decided before translating, and binding for every string:
 | revoke (a signed-in device) | 해지 (not 취소, which is Cancel) | |
 | MCP connection (an MCP server connected to bb) | MCP 연결 | |
 | header (HTTP request header) | 헤더 | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | 스위치 | |
 | script (bb harness, background script) | 스크립트; "백그라운드 스크립트" | |
 | gateway (MCP gateway) | 게이트웨이 | |
 | Early access (tag after a plugin name) | 얼리 액세스 | |

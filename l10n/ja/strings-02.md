@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copied text; image could not be copied | テキストをコピーしました。画像はコピーできませんでした | index, thread-detail (text) | `src/bb-0.51-01.json` |
 | Copied to clipboard | クリップボードにコピーしました | FilePreview (successMessage) | `src/bb-0.51-01.json` |
 | Copy | コピー | AddMachineDialog, NotificationCenterPanel, SettingsView +6 (actionIcon, text, label) | `src/bb-0.51-01.json` |
 | Copy absolute path | 絶対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
@@ -1010,6 +1011,5 @@
 | Good to know | 知っておくこと | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Google AI Ultra plan | Google AI Ultra プラン | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play での公開は審査中です。当面は、アップデートをここから入手してください。 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Grant access… | アクセスを許可… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

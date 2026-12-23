@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Expires in | Истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Expiring quota first | По сроку сброса | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
@@ -808,6 +809,8 @@
 | its plugin page | его страницу плагина<br>*not used: sentence fragment* |  | `src/batch4.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | Его приоритет, включённость и закреплённые разговоры не меняются. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | its Settings page | его страницу настроек<br>*not used: sentence fragment* |  | `src/batch4.json` |
+| its sign-in, its switches | его вход и переключатели |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | его переключатели |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | Его незакоммиченные и неотслеживаемые изменения удаляются. | plugin storage-retention (uncommittedChanges) | `src/bb-0.50-plugins.json` |
 | JetBrainsMono Nerd Font Mono | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Join Discord | Вступить в Discord | SettingsView (openLabel) | `src/wave2-09.json` |
@@ -1008,8 +1011,5 @@
 | Loading models... | Загрузка моделей... | root-compose, thread-and-compose, thread-detail (text) | `core.json` |
 | Loading more… | Загрузка ещё… | ToolsView, plugin skills (text) | `core.json` |
 | Loading new tab | Загрузка новой вкладки | workspace-route (aria-label) | `src/bb-0.50.json` |
-| Loading older messages... | Загрузка более ранних сообщений... | thread-detail (text) | `src/wave2-09.json` |
-| Loading older messages… | Загрузка более ранних сообщений… | thread-detail (text) | `src/wave2-09.json` |
-| Loading page | Загрузка страницы | index (aria-label) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

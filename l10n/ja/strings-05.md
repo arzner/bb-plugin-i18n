@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Searching files... | ファイルを検索中… | NewTabPage (message) | `src/bb-0.51-05.json` |
+| Searching MCP tools | MCP ツールを検索中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
+| Searching mentions… | メンション候補を検索中… | plugin composer (text) | `src/bb-0.51-09.json` |
 | Searching prompts | プロンプトを検索中 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
 | Searching the web | Web を検索中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Searching threads | スレッドを検索中 | ThreadSearchPaletteMode (text) | `src/bb-0.51-05.json` |
@@ -555,6 +558,7 @@
 | The agent cancelled context compaction | エージェントがコンテキストの圧縮をキャンセルしました |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | エージェントが続行を拒否しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | 応答なしでターンが終了しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | このスレッドのエージェントからの依頼です。 |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | エージェントはこのメッセージを受け取っていません。 | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | エージェントが1ターンあたりのモデルへのリクエスト上限に達しました。 |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | エージェントはエラーを報告せず、何も返しませんでした。繰り返し起きる場合は、スレッドをホストしているマシンでエージェントが動作し、サインインしていることを確認してください。 |  | `src/bb-0.52-notices.json` |
@@ -1004,9 +1008,5 @@
 | Unlink | 関連付けを解除 | plugin tasks (text, noneLabel) | `src/bb-0.51-09.json` |
 | Unpaid Services terms | Unpaid Services の規約 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Unpin | ピン留めを解除 | index (label) | `src/bb-0.51-06.json` |
-| Unpin thread context | スレッドのコンテキストのピン留めを解除 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Unread thread failed | 失敗した未読のスレッド | plugin-frontend (unread-error) | `src/bb-0.51-06.json` |
-| Unread thread succeeded | 成功した未読のスレッド | plugin-frontend (unread-success) | `src/bb-0.51-06.json` |
-| Unsaved changes | 未保存の変更 | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

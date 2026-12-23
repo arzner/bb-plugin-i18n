@@ -159,6 +159,7 @@ conectar», «Ela se fecha sozinha».
 | revoke (a signed-in device) | revogar | |
 | MCP connection (an MCP server connected to bb) | conexão MCP | |
 | header (HTTP request header) | cabeçalho | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | suas chaves de ativação | |
 | script (bb harness, background script) | script; «Script em segundo plano» | |
 | gateway (MCP gateway) | gateway (o gateway) | |
 | Early access (tag after a plugin name) | Acesso prévio | short: the tag shares the settings sidebar row with the plugin name; the full «Acesso antecipado» stays in the plugin name |

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | bb 自身的许多功能都是用你手中同样的工具构建的。GitHub 集成、智能体记忆、计划任务，甚至远程访问都是插件。 |  | `src/bb-0.51-03.json` |
+| Mark a file Viewed at a revision returned by files. | 按 files 返回的修订版本将文件标记为“已查看”。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
+| Mark as unread | 标记为未读 |  | `src/bb-0.51-03.json` |
 | Mark read | 标记为已读 | index (label) | `src/bb-0.51-06.json` |
 | Mark read / unread | 标记为已读 / 未读 | index (title) | `src/bb-0.51-06.json` |
 | Mark read and Pin can be bound to keyboard shortcuts. | “标记为已读”和“置顶”可以绑定键盘快捷键。 |  | `src/bb-0.51-03.json` |
@@ -1011,8 +1014,5 @@
 | Preparing an enrollment command… | 正在准备注册命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing environment | 正在准备环境 |  | `src/bb-0.52-setup.json` |
 | Preparing machine enrollment | 正在准备机器注册 | server (report.step) | `src/bb-0.52-03.json` |
-| Preparing Personal folder… | 正在准备个人文件夹… |  | `src/bb-0.52-setup.json` |
-| Preparing Project checkout… | 正在准备项目工作副本… |  | `src/bb-0.52-setup.json` |
-| Preparing Worktree… | 正在准备工作树… |  | `src/bb-0.52-setup.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

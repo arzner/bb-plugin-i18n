@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5211 |
+| translated | 5215 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 850 |
+| templates | 856 |
 | hints with the name their place shows | 255 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy relative path |
-| [2](strings-02.md) | Copy setup log | Hide notifications |
-| [3](strings-03.md) | Hide right panel | Open server settings |
-| [4](strings-04.md) | Open settings | Send to main thread |
-| [5](strings-05.md) | Send voice input | Usage machine |
-| [6](strings-06.md) | Usage machine: | ⚡ agent |
+| [1](strings-01.md) | % left | Copy path |
+| [2](strings-02.md) | Copy relative path | Hide machines |
+| [3](strings-03.md) | Hide notifications | Open preview |
+| [4](strings-04.md) | Open PRs | Send push messages to your registered ph… |
+| [5](strings-05.md) | Send test notification | Usage has not been observed for this acc… |
+| [6](strings-06.md) | Usage has not been observed for this acc… | ⚡ agent |
 
 ## Templates
 
@@ -940,6 +940,12 @@ examples of the numbers it is used for.
 | Its tools are named `{name}`\_\_\<tool\>. | Його інструменти називаються `{name}`\_\_\<tool\>. |
 | Now `{name}`. Its sign-in is forgotten. | Зараз `{name}`. Вхід буде забуто. |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Проєкт `{name}`. Копіюються лише визначення: без ключів, і нічого не запускається. |
+| its stored header (`{name}`), its sign-in, its switches | його збережений заголовок (`{name}`), вхід і перемикачі |
+| its stored headers (`{name}`), its sign-in, its switches | його збережені заголовки (`{name}`), вхід і перемикачі |
+| its stored header (`{name}`), its switches | його збережений заголовок (`{name}`) і перемикачі |
+| its stored headers (`{name}`), its switches | його збережені заголовки (`{name}`) і перемикачі |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | У шляху адреси є «`{name}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | В адресі є «`{name}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
 | `{n}` keys, which you enter next | **1, 21, 31:** `{n}` ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` ключів — введеш їх наступним кроком<br>**0.5:** `{n}` ключа — введеш їх наступним кроком |
 | `{n}` new keys, which you enter next | **1, 21, 31:** `{n}` новий ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` нові ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` нових ключів — введеш їх наступним кроком<br>**0.5:** `{n}` нового ключа — введеш їх наступним кроком |
 

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send options | 보내기 옵션 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
+| Send push messages to your registered phones and tablets. | 등록된 휴대폰과 태블릿으로 푸시 메시지를 보냅니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
+| Send test notification | 테스트 알림 보내기 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | 보낼 시간 제거됨 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | 메인 스레드로 보내기 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | 음성 입력 보내기 | plugin-frontend (text) | `src/bb-0.51-06.json` |
@@ -494,6 +497,7 @@
 | The agent cancelled context compaction | 에이전트가 컨텍스트 압축을 취소함 |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | 에이전트가 계속하기를 거부함 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | 에이전트가 응답 없이 턴을 종료함 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | 이 스레드의 에이전트가 요청합니다. |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | 에이전트가 이 메시지를 받지 못했습니다. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | 에이전트가 한 턴의 모델 요청 한도에 도달했습니다. |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | 에이전트가 오류를 보고하지 않았고 아무것도 보내지 않았습니다. 계속 이러면 스레드를 호스팅하는 머신에서 에이전트가 실행 중이고 로그인되어 있는지 확인하세요. |  | `src/bb-0.52-notices.json` |
@@ -1004,9 +1008,5 @@
 | Uploading attachments... | 첨부 파일 업로드하는 중… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 | Urgent | 긴급 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | 사용량 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage could not be collected for this account. Try refreshing usage. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. |  | `core.json` |
-| Usage could not be collected for this account. Try refreshing usage. Showing last update. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. 마지막 업데이트를 표시합니다. |  | `core.json` |
-| Usage could not be collected. | 사용량을 수집할 수 없습니다. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
-| Usage could not be collected. Showing last update. | 사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

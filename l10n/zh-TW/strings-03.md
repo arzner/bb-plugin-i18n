@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from sidebar | 從側邊欄隱藏 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | 隱藏機器 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | 隱藏通知 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | 隱藏右側面板 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
@@ -178,6 +179,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | 它上面不屬於任何分支或標籤的提交將無法再存取，git 會在之後的清理中刪除它們。 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | 其開發伺服器正在執行。BB 會先停止它，然後刪除其資料庫、記錄和對話檔案。來源工作副本會保留。此操作無法復原。 | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | 其優先順序、啟用狀態和固定的對話保持不變。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| its sign-in, its switches | 其登入資訊和開關 |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | 其開關 |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | 其未提交和未追蹤的變更將被刪除。 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
 | Join Discord | 加入 Discord | SettingsView (openLabel) | `src/bb-0.51-03.json` |
 | Join iOS TestFlight | 加入 iOS TestFlight | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -1013,8 +1016,5 @@
 | Open on GitHub ↗ | 在 GitHub 上開啟 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | 在 skills.sh 上開啟 | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | 開啟或關閉目前輸入框的模型選擇器。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open plugin | 開啟外掛 | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
-| Open preview | 開啟預覽 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | 未合併的 PR | ToolsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

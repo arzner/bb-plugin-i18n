@@ -86,6 +86,7 @@ across the whole interface.
 | revoke (a signed-in device) | отозвать; «Отозвать», «Отзыв» |
 | MCP connection (an MCP server connected to bb) | MCP-подключение |
 | header (HTTP request header) | заголовок |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | его переключатели (in a list: «его вход и переключатели») |
 | script (bb harness, background script) | скрипт; «Фоновый скрипт» |
 | gateway (MCP gateway) | шлюз |
 | Early access (tag after a plugin name) | Бета-доступ |

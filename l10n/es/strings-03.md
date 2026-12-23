@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide right panel | Ocultar panel derecho | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 | Hide source | Ocultar código | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Hide terminal | Ocultar terminal | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Hide the custom models from config.json in every model picker, so a screen share does not show them. | Oculta los modelos personalizados de config.json en todos los selectores de modelo, para que no aparezcan al compartir pantalla. | SettingsView (description) | `src/bb-0.51-03.json` |
@@ -174,6 +175,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Sus commits que no están en ninguna rama ni etiqueta quedan inaccesibles, y git los elimina en una limpieza posterior. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | Su servidor de desarrollo está en ejecución. BB lo detendrá y luego eliminará su base de datos, registros y archivos de hilos. La copia del código fuente se conserva. No se puede deshacer. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | Su prioridad, su estado de activación y sus conversaciones fijadas no cambian. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| its sign-in, its switches | su inicio de sesión y sus interruptores |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | sus interruptores |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | Se eliminan sus cambios sin commit y sin seguimiento. | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
 | Join Discord | Unirse a Discord | SettingsView (openLabel) | `src/bb-0.51-03.json` |
 | Join iOS TestFlight | Unirse a TestFlight de iOS | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -1012,8 +1015,5 @@
 | Open plugin | Abrir plugin | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
 | Open preview | Abrir vista previa | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open PRs | PR abiertas | ToolsView (label) | `src/bb-0.51-04.json` |
-| Open quick palette | Abrir paleta rápida | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open server settings | Abrir ajustes del servidor | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open settings | Abrir ajustes | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

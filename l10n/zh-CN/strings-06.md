@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set how many warm worktrees a project keeps | 设置项目保留多少个预热工作树 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
+| Set priority | 设置优先级 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-11.json` |
+| Set priority to… | 将优先级设为… | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Set priority, currently High | 设置优先级，当前为“高” |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Low | 设置优先级，当前为“低” |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | 设置优先级，当前为“中” |  | `src/bb-0.52-templates.json` |
@@ -553,6 +556,7 @@
 | The agent cancelled context compaction | 智能体取消了上下文压缩 |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | 智能体拒绝继续 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | 智能体未回复就结束了本轮次 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | 此对话中的智能体发起了请求。 |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | 智能体从未收到这条消息。 | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | 智能体达到了单个轮次的模型请求上限。 |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | 智能体未报告错误，也没有返回任何内容。如果反复出现，请检查托管该对话的机器上智能体是否在运行并已登录。 |  | `src/bb-0.52-notices.json` |
@@ -1004,9 +1008,5 @@
 | Type: Included in plugin, BB Official | 类型：包含在插件中、BB Official |  | `src/bb-0.52-templates.json` |
 | Type: Included in plugin, BB Official, User | 类型：包含在插件中、BB Official、用户 |  | `src/bb-0.52-templates.json` |
 | Type: Included in plugin, User | 类型：包含在插件中、用户 |  | `src/bb-0.52-templates.json` |
-| Type: User | 类型：用户 |  | `src/bb-0.52-templates.json` |
-| Ultra | *same as English* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-08.json` |
-| Ultrafast mode | Ultrafast 模式 |  | `src/bb-0.52-templates.json` |
-| Unable to check for updates. You can still download the latest APK. | 无法检查更新。你仍然可以下载最新的 APK。 |  | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

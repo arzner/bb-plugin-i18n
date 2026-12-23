@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open plugin | Abrir plugin | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
+| Open preview | Abrir prévia | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open PRs | PRs abertos | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | Abrir paleta rápida | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open server settings | Abrir ajustes do servidor | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open settings | Abrir ajustes | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
@@ -1005,8 +1008,5 @@
 | Send later… | Enviar depois… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Enviar agora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | Enviar uma mensagem a várias conversas | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | Opções de envio | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
-| Send push messages to your registered phones and tablets. | Enviar mensagens push para seus celulares e tablets registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Send test notification | Enviar notificação de teste | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

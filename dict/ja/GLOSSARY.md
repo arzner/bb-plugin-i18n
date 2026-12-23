@@ -119,6 +119,7 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | revoke (a signed-in device) | 取り消す | |
 | MCP connection (an MCP server connected to bb) | MCP 接続 | |
 | header (HTTP request header) | ヘッダー | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | スイッチ | |
 | script (bb harness, background script) | スクリプト；「バックグラウンドスクリプト」 | |
 | gateway (MCP gateway) | ゲートウェイ | |
 | Early access (tag after a plugin name) | 早期アクセス | |

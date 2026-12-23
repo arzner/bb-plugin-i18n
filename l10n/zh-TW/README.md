@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5219 |
+| translated | 5223 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 851 |
+| templates | 857 |
 | hints with the name their place shows | 255 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 27 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy pairing code |
-| [2](strings-02.md) | Copy path | Hide from sidebar |
-| [3](strings-03.md) | Hide machines | Open PRs |
-| [4](strings-04.md) | Open quick palette | Send test notification |
-| [5](strings-05.md) | Send time removed | Usage could not be collected. Showing la… |
-| [6](strings-06.md) | Usage could not be refreshed. | ⚡ agent |
+| [1](strings-01.md) | % left | Copy on select |
+| [2](strings-02.md) | Copy pairing code | Hide from list |
+| [3](strings-03.md) | Hide from sidebar | Open or close the focused composer's mod… |
+| [4](strings-04.md) | Open plugin | Send one message to several threads |
+| [5](strings-05.md) | Send options | Usage |
+| [6](strings-06.md) | Usage could not be collected for this ac… | ⚡ agent |
 
 ## Templates
 
@@ -938,6 +938,12 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Its tools are named `{name}`\_\_\<tool\>. | 其工具名稱為 `{name}`\_\_\<tool\>。 |
 | Now `{name}`. Its sign-in is forgotten. | 目前為 `{name}`。其登入資訊將被清除。 |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 專案 `{name}`。只複製定義：不複製金鑰，也不執行任何內容。 |
+| its stored header (`{name}`), its sign-in, its switches | 其已儲存的標頭（`{name}`）、登入資訊和開關 |
+| its stored headers (`{name}`), its sign-in, its switches | 其已儲存的標頭（`{name}`）、登入資訊和開關 |
+| its stored header (`{name}`), its switches | 其已儲存的標頭（`{name}`）和開關 |
+| its stored headers (`{name}`), its switches | 其已儲存的標頭（`{name}`）和開關 |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 位址的路徑中包含「`{name}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 位址中包含「`{name}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
 | `{n}` keys, which you enter next | `{n}` 個金鑰（接下來輸入） |
 | `{n}` new keys, which you enter next | `{n}` 個新金鑰（接下來輸入） |
 
