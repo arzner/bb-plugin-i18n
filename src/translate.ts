@@ -2150,7 +2150,7 @@ export const TASK_VIEWER_SELECTOR = '[data-bb-plugin="tasks"] div[role="dialog"]
  * - an image in the timeline's Markdown: "Timeline image preview", the
  *   image's alt as the agent wrote it;
  * - an image of a file preview: titled and named by the file's path (bb's
- *   "Image preview" while it loads);
+ *   "Image preview" while it loads, its status in place of the image);
  * - an image of a diff: "<path> image preview", the image named by the
  *   path (and bb's caption in brackets);
  * - bb's: "Expanded image preview" and "Expanded image", a viewed or
@@ -2168,18 +2168,16 @@ export const MEDIA_VIEWER_SELECTOR = [
 
 /**
  * The media viewer's own titles (`MEDIA_VIEWER_SELECTOR`) whose medium bb
- * names itself: an expanded image ("Expanded image"), and a file preview's
- * image tab while its image loads ("Image preview" both). Another value
- * under such a title is a name. bb's fallbacks for an attachment ("Attached
+ * names itself: an expanded image ("Expanded image"). Another value under
+ * such a title is a name. A file preview's image tab titles the viewer
+ * "Image preview" only while it loads, with bb's status in place of the
+ * image (no medium: the title is bb's). bb's fallbacks for an attachment ("Attached
  * image") and an image of the timeline ("Image") never show: the viewer
  * opens on an item, which has its name or alt then, so under "Attached
  * media preview" and "Timeline image preview" the medium's name is always
  * a person's or an agent's, also where it reads "Attached image".
  */
-export const MEDIA_VIEWER_FALLBACKS: ReadonlyMap<string, string> = new Map([
-  ["Expanded image preview", "Expanded image"],
-  ["Image preview", "Image preview"],
-]);
+export const MEDIA_VIEWER_FALLBACKS: ReadonlyMap<string, string> = new Map([["Expanded image preview", "Expanded image"]]);
 
 /** The media viewer's titles over a person's or an agent's media (`MEDIA_VIEWER_SELECTOR`): an attachment's, an image of the timeline's. */
 export const MEDIA_VIEWER_NAMED_TITLES: readonly string[] = ["Attached media preview", "Timeline image preview"];

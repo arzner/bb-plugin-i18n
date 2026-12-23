@@ -268,9 +268,21 @@ describe.each(REGISTRY)("an attachment's and a file's name in %s (#440)", (local
       start(mediaViewer("Expanded image preview", "Expanded image"));
       expect(byId("v-title").textContent).toBe(bbLabel("Expanded image preview"));
       expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Expanded image"));
-      start(mediaViewer("Image preview", "Image preview"));
+      // A file preview's image tab while it loads: bb's status in place of the image.
+      document.body.innerHTML = "";
+      start(
+        `<div role="dialog" aria-modal="true" aria-labelledby="v-title" tabindex="-1" class="fixed inset-0 z-50 flex h-dvh w-full cursor-zoom-out items-center justify-center overflow-hidden bg-black/70 p-4 outline-none">` +
+          `<h2 id="v-title" class="sr-only">Image preview</h2>` +
+          `<div role="status" id="v-loading" aria-label="Loading image" class="flex size-32 flex-col items-center justify-center gap-2 rounded-xl bg-black/35 text-sm text-white/60"><svg></svg><span id="v-loading-text">Loading image…</span></div>` +
+          `<button type="button" class="absolute size-11 rounded-full" aria-label="Close image preview"><svg></svg></button></div>`,
+      );
       expect(byId("v-title").textContent).toBe(bbLabel("Image preview"));
-      expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Image preview"));
+      expect(byId("v-loading").getAttribute("aria-label")).toBe(bbLabel("Loading image"));
+      expect(byId("v-loading-text").textContent).toBe(bbLabel("Loading image…"));
+      // A file named so: its path, the title and the image's.
+      start(mediaViewer("Image preview", "Image preview"));
+      expect(byId("v-title").textContent).toBe("Image preview");
+      expect(byId("v-media").getAttribute("alt")).toBe("Image preview");
     });
 
     it("keeps a video's name, also one that reads like the viewer's title, and translates the title", () => {

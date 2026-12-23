@@ -7017,8 +7017,9 @@ export class Translator {
   /**
    * Whether `element`, the media viewer's title or its image or video
    * (`MEDIA_VIEWER_SELECTOR`, #440), shows bb's words, read in English by
-   * the pair of the viewer's title and its medium's name: a video is an
-   * attachment, its title bb's; one of bb's titles with the name bb gives
+   * the pair of the viewer's title and its medium's name: a viewer without
+   * one (bb's status while an image loads) and a video, an attachment's,
+   * have bb's title; one of bb's titles with the name bb gives
    * its medium there (`MEDIA_VIEWER_FALLBACKS`: "Expanded image preview"
    * and "Expanded image"); a viewed or generated image's name, both alike
    * (`MEDIA_VIEWER_LEADS` before a file's name, no folder); a title that
@@ -7041,8 +7042,8 @@ export class Translator {
     const title = heading === null ? null : this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
     const name = medium === null ? null : this.originalAttribute(medium, "alt");
     if (title === null || name === null) return true;
-    // One text in both: a file preview's path, bb's while its image loads, a viewed image.
-    if (title === name) return MEDIA_VIEWER_FALLBACKS.get(title) === name || viewedImage(title);
+    // One text in both: a file preview's path, a viewed image.
+    if (title === name) return viewedImage(title);
     if (element === heading) return true;
     if (MEDIA_VIEWER_NAMED_TITLES.includes(title)) return false;
     const fallback = MEDIA_VIEWER_FALLBACKS.get(title);
