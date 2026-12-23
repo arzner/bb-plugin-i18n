@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 841 |
+| templates | 842 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -913,16 +913,9 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Using the `{name}` Modal image… | 正在使用 Modal 镜像 `{name}`… |
 | Codex authorization failed (HTTP `{n}`). Start again. | Codex 授权失败（HTTP `{n}`），请重新开始。 |
 | Codex token exchange failed (HTTP `{n}`). Start again. | Codex 令牌交换失败（HTTP `{n}`），请重新开始。 |
-| Codex usage request failed (HTTP `{n}`). | 无法请求 Codex 用量（HTTP `{n}`）。 |
-| Codex usage request failed (HTTP `{n}`). Showing last update. | 无法请求 Codex 用量（HTTP `{n}`），显示上次更新的数据。 |
-| `{name}` install is not available on this host. | 此主机上不提供 `{name}` 的安装。 |
-| `{name}` update is not available on this host. | 此主机上不提供 `{name}` 的更新。 |
-| Listening for OAuth callback on `{name}` | 正在 `{name}` 上等待 OAuth 回调 |
 | Listening for OpenRouter OAuth callback on `{name}` | 正在 `{name}` 上等待 OpenRouter OAuth 回调 |
-| Sign in to `{name}`: | 登录 `{name}`： |
 | An agent in this thread wants to use `{name}`. | 此对话中的智能体想要使用 `{name}`。 |
 | It goes to `{name}` only; the agent never sees it. | 它只会发送到 `{name}`，智能体永远看不到。 |
-| This project (`{name}`) | 此项目（`{name}`） |
 | This directory belongs to environment `{name}`; reuse that environment instead. | 此文件夹属于环境 `{name}`，请改为复用该环境。 |
 | Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | 此地址已开启 Tailscale Funnel，互联网上的任何人都能访问 bb。使用 \`tailscale funnel --https=`{n}` off\` 关闭它。 |
 | `{n}` checkouts couldn’t be removed. First error: {message} | 无法删除 `{n}` 个工作副本。第一个错误：{message} |
@@ -931,6 +924,14 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Path does not exist: `{name}` | 路径不存在：`{name}` |
 | Path is not a git repository: `{name}` | 路径不是 git 仓库：`{name}` |
 | Environment not found: `{name}` | 找不到环境：`{name}` |
+| Folder path no longer exists: `{name}` | 文件夹路径已不存在：`{name}` |
+| GitHub rate limit: retry after `{name}` | GitHub 速率限制：请在 `{name}` 之后重试 |
+| gh `{name}` timed out after `{n}`ms | gh `{name}` 在 `{n}` 毫秒后超时 |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes 必须是 0 到 `{n}` 之间的整数，而不是 `{name}`。 |
+| Kimi Code device token request failed with status `{n}` | Kimi Code 设备令牌请求失败，状态 `{n}` |
+| Kimi Code device token request failed (status `{n}`) | Kimi Code 设备令牌请求失败（状态 `{n}`） |
+| Meta device token request failed with status `{n}` | Meta 设备令牌请求失败，状态 `{n}` |
+| OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 设备授权失败，状态 `{n}` |
 
 ## Hints with the name their place shows
 

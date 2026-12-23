@@ -1,17 +1,19 @@
 /**
  * The labels that bb 0.52.0's plugin servers and host daemons build from a
  * template literal and that a screen of bb shows (#273, tier 3): the Modal
- * plugin's steps in a machine's status line, the Account Pooler's Codex
- * sign-in, the usage panel's Codex error, the toast of a provider CLI's
- * install or update that is no longer offered, bb harness's sign-in, the
- * MCP gateway's cards in a thread, a thread start the checkout refuses,
+ * plugin's steps in a machine's status line and its settings check, the
+ * Account Pooler's Codex sign-in, the toast of a provider CLI's install or
+ * update that is no longer offered, bb harness's sign-in, the MCP
+ * gateway's sign-in and key cards, GitHub PR Status's action toast, a
+ * thread start the checkout refuses,
  * Tailscale Funnel's warning, Storage & retention's failed cleanup, the
  * GitHub plugin's settings check, bb cloud's error and the Docs and Git
  * plugins' path errors. Each template is matched by a label bb builds,
  * names and counts come out as bb wrote them, a `{message}` that is none
  * of bb's stays as written, the exact entries per value are there, and the
- * labels left English (#375, a server's own reply after bb's words) stay
- * as written.
+ * labels left English (#375, a server's own reply after bb's words, the
+ * review of #420: a label led by a free name, the usage note's provider
+ * message, a sign-in no provider registers) stay as written.
  */
 import { describe, expect, it } from "vitest";
 
@@ -31,29 +33,31 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   // The Account Pooler's Codex sign-in, the usage panel's Codex error.
   ["Codex authorization failed (HTTP {n}). Start again.", "Codex authorization failed (HTTP 400). Start again.", ["400"]],
   ["Codex token exchange failed (HTTP {n}). Start again.", "Codex token exchange failed (HTTP 502). Start again.", ["502"]],
-  ["Codex usage request failed (HTTP {n}).", "Codex usage request failed (HTTP 429).", ["429"]],
-  ["Codex usage request failed (HTTP {n}). Showing last update.", "Codex usage request failed (HTTP 500). Showing last update.", ["500"]],
-  // A provider CLI's install or update toast: an ACP agent's command.
-  ["{name} install is not available on this host.", "npx @zed-industries/claude-code-acp install is not available on this host.", ["npx @zed-industries/claude-code-acp"]],
-  ["{name} update is not available on this host.", "gemini update is not available on this host.", ["gemini"]],
-  // bb harness's sign-in dialog.
-  ["Listening for OAuth callback on {name}", "Listening for OAuth callback on http://localhost:1455/auth/callback", ["http://localhost:1455/auth/callback"]],
+  // bb harness's sign-in dialog: OpenRouter's progress, a device sign-in that failed without a reply.
   [
     "Listening for OpenRouter OAuth callback on {name}",
     "Listening for OpenRouter OAuth callback on http://127.0.0.1:41923/oauth/callback/0f9c",
     ["http://127.0.0.1:41923/oauth/callback/0f9c"],
   ],
-  ["Sign in to {name}:", "Sign in to Vercel AI Gateway:", ["Vercel AI Gateway"]],
+  ["Kimi Code device token request failed with status {n}", "Kimi Code device token request failed with status 503", ["503"]],
+  ["Kimi Code device token request failed (status {n})", "Kimi Code device token request failed (status 400)", ["400"]],
+  ["Meta device token request failed with status {n}", "Meta device token request failed with status 502", ["502"]],
+  ["OpenAI Codex device auth failed with status {n}", "OpenAI Codex device auth failed with status 500", ["500"]],
   // The MCP gateway's cards in a thread.
   ["An agent in this thread wants to use {name}.", "An agent in this thread wants to use linear__create_issue.", ["linear__create_issue"]],
   ["It goes to {name} only; the agent never sees it.", "It goes to mcp.linear.app only; the agent never sees it.", ["mcp.linear.app"]],
-  ["This project ({name})", "This project (atlas)", ["atlas"]],
   // A thread start that the project checkout refuses (a toast).
   [
     "This directory belongs to environment {name}; reuse that environment instead.",
     "This directory belongs to environment env_01JH3K8; reuse that environment instead.",
     ["env_01JH3K8"],
   ],
+  // GitHub PR Status's action toast after its check of the pull request (`requireActionTarget`).
+  ["Folder path no longer exists: {name}", "Folder path no longer exists: /work/api-2", ["/work/api-2"]],
+  ["GitHub rate limit: retry after {name}", "GitHub rate limit: retry after 2026-12-23T07:15:00.000Z", ["2026-12-23T07:15:00.000Z"]],
+  ["gh {name} timed out after {n}ms", "gh pr view timed out after 10000ms", ["pr view", "10000"]],
+  // The Modal plugin's settings check, in the machine picker.
+  ["idleMinutes must be a whole number between 0 and {n}, not {name}.", "idleMinutes must be a whole number between 0 and 1440, not 1500.", ["1440", "1500", "idleMinutes"]],
   // Tailscale's warning in Settings.
   [
     "Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with `tailscale funnel --https={n} off`.",
@@ -74,19 +78,19 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
 const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
   ru: {
     "Preparing the Default Modal image…": "Подготовка образа Modal «Default»…",
-    "Codex usage request failed (HTTP 500). Showing last update.": "Не удалось запросить расход Codex (HTTP 500). Показано последнее обновление.",
+    "Meta device token request failed with status 502": "Запрос токена устройства Meta не удался, статус 502",
     "4 checkouts couldn’t be removed. First error: Permission denied": "Не удалось удалить рабочие копии (4). Первая ошибка: Доступ запрещён",
   },
   de: {
     "Using the Default Modal image…": "Modal-Image Default wird verwendet…",
-    "Sign in to Kimi:": "Bei Kimi anmelden:",
+    "gh pr view timed out after 10000ms": "gh pr view: Zeitüberschreitung nach 10000 ms",
   },
   es: {
-    "This project (atlas)": "Este proyecto (atlas)",
+    'Use "owner/repo" for every entry. Invalid: acme': "Usa «owner/repo» en cada entrada. No válidas: acme",
     "Codex authorization failed (HTTP 400). Start again.": "La autorización de Codex falló (HTTP 400). Empieza de nuevo.",
   },
   ja: {
-    "Sign in to Kimi:": "Kimi にサインイン：",
+    "idleMinutes must be a whole number between 0 and 1440, not 2000.": "idleMinutes は 0 から 1440 までの整数にしてください。現在の値：2000",
     "Environment not found: env_1": "環境が見つかりません：env_1",
   },
   uk: {
@@ -94,11 +98,12 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Path does not exist: a.md": "Шлях не існує: a.md",
   },
   ko: {
-    "This project (atlas)": "이 프로젝트(atlas)",
+    "Folder path no longer exists: /a": "폴더 경로가 더 이상 없습니다: /a",
     "bb cloud answered HTTP 503": "bb cloud 응답: HTTP 503",
   },
   "pt-BR": {
     "An agent in this thread wants to use search.": "Um agente nesta conversa quer usar search.",
+    'Use "owner/repo" for every entry. Invalid: acme': "Use “owner/repo” em todas as entradas. Inválidas: acme",
   },
   "zh-CN": {
     "Using the Default Modal image…": "正在使用 Modal 镜像 Default…",
@@ -109,6 +114,18 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "An agent in this thread wants to use search.": "此對話中的代理程式想要使用 search。",
   },
 };
+
+/**
+ * Labels led by a free name before bb's words, or bb's colon after a name:
+ * the templates of main read them as before (review of #420). A connection
+ * named "Studio:" keeps its colon in "Sign in to {name}".
+ */
+const MAIN_READINGS: readonly (readonly [english: string, template: string])[] = [
+  ["Project: SDK install is not available on this host.", "Project: {name}"],
+  ["Project: SDK update is not available on this host.", "Project: {name}"],
+  ["Project: SDK isn't available. Start the machine and try again.", "Project: {name}"],
+  ["Sign in to Studio:", "Sign in to {name}"],
+];
 
 /** Exact entries for the values bb puts in the slots of the shapes it excludes. */
 const EXACT_PER_VALUE: readonly string[] = [
@@ -143,6 +160,13 @@ const LEFT_OUT: readonly string[] = [
   "Device flow failed: expired_token: The device code has expired",
   "a retry (rate limit) is queued in thread thr_01",
   "Linear is asking for a response.",
+  // Left English on review of #420: the agent's reason is quoted unprotected in the same card,
+  // Radius's sign-in is never registered, the usage note reads bb's own notes only (#219),
+  // and a machine's name leads the PR Status toast.
+  "This project (phase two)",
+  "Listening for OAuth callback on http://localhost:1455/auth/callback",
+  "Studio isn't available. Start the machine and try again.",
+  "npx acme-agent install is not available on this host.",
   "Found 3 MCP servers on studio. Import some by calling again with names; the person approves first.",
   "The person declined to add Linear. Nothing changed.",
   // The same words on the screen without bb's frame.
@@ -178,7 +202,7 @@ describe("labels of bb 0.52.0's plugin servers and host daemons (#273, tier 3)",
       for (const [english, name] of [
         ["Using the Settings Modal image…", "Settings"],
         ["Path does not exist: Settings", "Settings"],
-        ["This project (Settings)", "Settings"],
+        ["Folder path no longer exists: Settings", "Settings"],
       ] as const) {
         const translated = translate(english) ?? english;
         expect(translated, english).not.toBe(english);
@@ -202,6 +226,11 @@ describe("labels of bb 0.52.0's plugin servers and host daemons (#273, tier 3)",
       }
       // bb's fallback for an ACP agent without a command is the exact entry, not the template.
       expect(dictionary["This ACP agent install is not available on this host."]).not.toContain("This ACP agent");
+    });
+
+    it(`${locale}: leaves labels led by a free name, and a name's own colon, to the templates of main (review of #420)`, () => {
+      for (const [english, template] of MAIN_READINGS) expect(templates.match(english)?.template, english).toBe(template);
+      expect(translate("Sign in to Studio:"), "Sign in to Studio:").toContain("Studio:");
     });
 
     it(`${locale}: leaves the labels of #375, a server's own reply and the texts for an agent as written`, () => {

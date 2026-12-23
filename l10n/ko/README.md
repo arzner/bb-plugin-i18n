@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 841 |
+| templates | 842 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -912,16 +912,9 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Using the `{name}` Modal image… | Modal 이미지 `{name}` 사용 중… |
 | Codex authorization failed (HTTP `{n}`). Start again. | Codex 인증에 실패했습니다(HTTP `{n}`). 다시 시작하세요. |
 | Codex token exchange failed (HTTP `{n}`). Start again. | Codex 토큰 교환에 실패했습니다(HTTP `{n}`). 다시 시작하세요. |
-| Codex usage request failed (HTTP `{n}`). | Codex 사용량을 요청하지 못했습니다(HTTP `{n}`). |
-| Codex usage request failed (HTTP `{n}`). Showing last update. | Codex 사용량을 요청하지 못했습니다(HTTP `{n}`). 마지막 업데이트를 표시합니다. |
-| `{name}` install is not available on this host. | 이 호스트에서는 `{name}` 설치를 사용할 수 없습니다. |
-| `{name}` update is not available on this host. | 이 호스트에서는 `{name}` 업데이트를 사용할 수 없습니다. |
-| Listening for OAuth callback on `{name}` | `{name}`에서 OAuth 콜백을 기다리는 중 |
 | Listening for OpenRouter OAuth callback on `{name}` | `{name}`에서 OpenRouter OAuth 콜백을 기다리는 중 |
-| Sign in to `{name}`: | `{name}`에 로그인: |
 | An agent in this thread wants to use `{name}`. | 이 스레드의 에이전트가 `{name}` 사용을 원합니다. |
 | It goes to `{name}` only; the agent never sees it. | `{name}`에만 전송되며 에이전트는 볼 수 없습니다. |
-| This project (`{name}`) | 이 프로젝트(`{name}`) |
 | This directory belongs to environment `{name}`; reuse that environment instead. | 이 폴더는 `{name}` 환경에 속합니다. 그 환경을 다시 사용하세요. |
 | Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | 이 주소에 Tailscale Funnel이 켜져 있어 인터넷의 누구나 bb에 접속할 수 있습니다. \`tailscale funnel --https=`{n}` off\`로 끄세요. |
 | `{n}` checkouts couldn’t be removed. First error: {message} | 작업 사본 `{n}`개를 제거하지 못했습니다. 첫 번째 오류: {message} |
@@ -930,6 +923,14 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Path does not exist: `{name}` | 경로가 없습니다: `{name}` |
 | Path is not a git repository: `{name}` | 경로가 Git 리포지토리가 아닙니다: `{name}` |
 | Environment not found: `{name}` | 환경을 찾을 수 없습니다: `{name}` |
+| Folder path no longer exists: `{name}` | 폴더 경로가 더 이상 없습니다: `{name}` |
+| GitHub rate limit: retry after `{name}` | GitHub 요청 한도: `{name}` 이후에 다시 시도하세요 |
+| gh `{name}` timed out after `{n}`ms | gh `{name}` 시간 초과(`{n}`ms) |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes는 0에서 `{n}` 사이의 정수여야 합니다. 현재 값: `{name}` |
+| Kimi Code device token request failed with status `{n}` | Kimi Code 기기 토큰 요청 실패(상태 `{n}`) |
+| Kimi Code device token request failed (status `{n}`) | Kimi Code 기기 토큰 요청 실패(상태 `{n}`) |
+| Meta device token request failed with status `{n}` | Meta 기기 토큰 요청 실패(상태 `{n}`) |
+| OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 기기 인증 실패(상태 `{n}`) |
 
 ## Hints with the name their place shows
 

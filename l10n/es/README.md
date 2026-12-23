@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 844 |
+| templates | 845 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -918,24 +918,25 @@ examples of the numbers it is used for.
 | Using the `{name}` Modal image… | Usando la imagen de Modal `{name}`… |
 | Codex authorization failed (HTTP `{n}`). Start again. | La autorización de Codex falló (HTTP `{n}`). Empieza de nuevo. |
 | Codex token exchange failed (HTTP `{n}`). Start again. | El intercambio de tokens de Codex falló (HTTP `{n}`). Empieza de nuevo. |
-| Codex usage request failed (HTTP `{n}`). | No se pudo consultar el uso de Codex (HTTP `{n}`). |
-| Codex usage request failed (HTTP `{n}`). Showing last update. | No se pudo consultar el uso de Codex (HTTP `{n}`). Se muestra la última actualización. |
-| `{name}` install is not available on this host. | La instalación de `{name}` no está disponible en este host. |
-| `{name}` update is not available on this host. | La actualización de `{name}` no está disponible en este host. |
-| Listening for OAuth callback on `{name}` | Esperando el callback de OAuth en `{name}` |
 | Listening for OpenRouter OAuth callback on `{name}` | Esperando el callback de OAuth de OpenRouter en `{name}` |
-| Sign in to `{name}`: | Iniciar sesión en `{name}`: |
 | An agent in this thread wants to use `{name}`. | Un agente de este hilo quiere usar `{name}`. |
 | It goes to `{name}` only; the agent never sees it. | Solo se envía a `{name}`; el agente nunca lo ve. |
-| This project (`{name}`) | Este proyecto (`{name}`) |
 | This directory belongs to environment `{name}`; reuse that environment instead. | Esta carpeta pertenece al entorno `{name}`; reutiliza ese entorno. |
 | Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | Tailscale Funnel está activado para esta dirección, así que cualquiera en internet puede acceder a bb. Desactívalo con \`tailscale funnel --https=`{n}` off\`. |
 | `{n}` checkouts couldn’t be removed. First error: {message} | No se pudieron quitar `{n}` copias de trabajo. Primer error: {message} |
-| Use "owner/repo" for every entry. Invalid: `{name}` | Usa "owner/repo" en cada entrada. No válidas: `{name}` |
+| Use "owner/repo" for every entry. Invalid: `{name}` | Usa «owner/repo» en cada entrada. No válidas: `{name}` |
 | bb cloud answered HTTP `{n}` | bb cloud respondió HTTP `{n}` |
 | Path does not exist: `{name}` | La ruta no existe: `{name}` |
 | Path is not a git repository: `{name}` | La ruta no es un repositorio git: `{name}` |
 | Environment not found: `{name}` | No se encontró el entorno: `{name}` |
+| Folder path no longer exists: `{name}` | La ruta de la carpeta ya no existe: `{name}` |
+| GitHub rate limit: retry after `{name}` | Límite de solicitudes de GitHub: reintenta después de `{name}` |
+| gh `{name}` timed out after `{n}`ms | gh `{name}` agotó el tiempo de espera tras `{n}` ms |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes debe ser un número entero entre 0 y `{n}`, no `{name}`. |
+| Kimi Code device token request failed with status `{n}` | La solicitud del token de dispositivo de Kimi Code falló con el estado `{n}` |
+| Kimi Code device token request failed (status `{n}`) | La solicitud del token de dispositivo de Kimi Code falló (estado `{n}`) |
+| Meta device token request failed with status `{n}` | La solicitud del token de dispositivo de Meta falló con el estado `{n}` |
+| OpenAI Codex device auth failed with status `{n}` | La autorización del dispositivo de OpenAI Codex falló con el estado `{n}` |
 
 ## Hints with the name their place shows
 

@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 838 |
+| templates | 839 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -913,16 +913,9 @@ examples of the numbers it is used for.
 | Using the `{name}` Modal image… | Modal-Image `{name}` wird verwendet… |
 | Codex authorization failed (HTTP `{n}`). Start again. | Die Codex-Autorisierung ist fehlgeschlagen (HTTP `{n}`). Beginne neu. |
 | Codex token exchange failed (HTTP `{n}`). Start again. | Der Codex-Token-Austausch ist fehlgeschlagen (HTTP `{n}`). Beginne neu. |
-| Codex usage request failed (HTTP `{n}`). | Die Codex-Nutzung konnte nicht abgefragt werden (HTTP `{n}`). |
-| Codex usage request failed (HTTP `{n}`). Showing last update. | Die Codex-Nutzung konnte nicht abgefragt werden (HTTP `{n}`). Der letzte Stand wird angezeigt. |
-| `{name}` install is not available on this host. | Die Installation von `{name}` ist auf diesem Host nicht verfügbar. |
-| `{name}` update is not available on this host. | Das Update von `{name}` ist auf diesem Host nicht verfügbar. |
-| Listening for OAuth callback on `{name}` | Warte auf den OAuth-Callback auf `{name}` |
 | Listening for OpenRouter OAuth callback on `{name}` | Warte auf den OpenRouter-OAuth-Callback auf `{name}` |
-| Sign in to `{name}`: | Bei `{name}` anmelden: |
 | An agent in this thread wants to use `{name}`. | Ein Agent in diesem Thread möchte `{name}` verwenden. |
 | It goes to `{name}` only; the agent never sees it. | Der Wert geht nur an `{name}`; der Agent sieht ihn nie. |
-| This project (`{name}`) | Dieses Projekt (`{name}`) |
 | This directory belongs to environment `{name}`; reuse that environment instead. | Dieser Ordner gehört zur Umgebung `{name}`; verwende stattdessen diese Umgebung. |
 | Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | Tailscale Funnel ist für diese Adresse an, daher kann jeder im Internet bb erreichen. Schalte es mit \`tailscale funnel --https=`{n}` off\` aus. |
 | `{n}` checkouts couldn’t be removed. First error: {message} | `{n}` Checkouts konnten nicht entfernt werden. Erster Fehler: {message} |
@@ -931,6 +924,14 @@ examples of the numbers it is used for.
 | Path does not exist: `{name}` | Pfad existiert nicht: `{name}` |
 | Path is not a git repository: `{name}` | Pfad ist kein Git-Repository: `{name}` |
 | Environment not found: `{name}` | Umgebung nicht gefunden: `{name}` |
+| Folder path no longer exists: `{name}` | Der Ordnerpfad existiert nicht mehr: `{name}` |
+| GitHub rate limit: retry after `{name}` | GitHub-Ratenlimit: erneut versuchen nach `{name}` |
+| gh `{name}` timed out after `{n}`ms | gh `{name}`: Zeitüberschreitung nach `{n}` ms |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes muss eine ganze Zahl zwischen 0 und `{n}` sein, nicht `{name}`. |
+| Kimi Code device token request failed with status `{n}` | Die Anfrage des Geräte-Tokens von Kimi Code ist mit Status `{n}` fehlgeschlagen |
+| Kimi Code device token request failed (status `{n}`) | Die Anfrage des Geräte-Tokens von Kimi Code ist fehlgeschlagen (Status `{n}`) |
+| Meta device token request failed with status `{n}` | Die Anfrage des Geräte-Tokens von Meta ist mit Status `{n}` fehlgeschlagen |
+| OpenAI Codex device auth failed with status `{n}` | Die Geräteautorisierung von OpenAI Codex ist mit Status `{n}` fehlgeschlagen |
 
 ## Hints with the name their place shows
 

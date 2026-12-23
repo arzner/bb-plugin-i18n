@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 840 |
+| templates | 841 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -915,16 +915,9 @@ examples of the numbers it is used for.
 | Using the `{name}` Modal image… | Используется образ Modal «`{name}`»… |
 | Codex authorization failed (HTTP `{n}`). Start again. | Авторизация Codex не удалась (HTTP `{n}`). Начни заново. |
 | Codex token exchange failed (HTTP `{n}`). Start again. | Обмен токеном Codex не удался (HTTP `{n}`). Начни заново. |
-| Codex usage request failed (HTTP `{n}`). | Не удалось запросить расход Codex (HTTP `{n}`). |
-| Codex usage request failed (HTTP `{n}`). Showing last update. | Не удалось запросить расход Codex (HTTP `{n}`). Показано последнее обновление. |
-| `{name}` install is not available on this host. | Установка `{name}` недоступна на этом хосте. |
-| `{name}` update is not available on this host. | Обновление `{name}` недоступно на этом хосте. |
-| Listening for OAuth callback on `{name}` | Ожидание обратного вызова OAuth на `{name}` |
 | Listening for OpenRouter OAuth callback on `{name}` | Ожидание обратного вызова OAuth от OpenRouter на `{name}` |
-| Sign in to `{name}`: | Войти в `{name}`: |
 | An agent in this thread wants to use `{name}`. | Агент в этом треде хочет использовать `{name}`. |
 | It goes to `{name}` only; the agent never sees it. | Значение уходит только на `{name}`; агент его не видит. |
-| This project (`{name}`) | Этот проект (`{name}`) |
 | This directory belongs to environment `{name}`; reuse that environment instead. | Эта папка принадлежит окружению `{name}`; используй это окружение. |
 | Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | Для этого адреса включён Tailscale Funnel, поэтому bb доступен любому в интернете. Выключи его командой \`tailscale funnel --https=`{n}` off\`. |
 | `{n}` checkouts couldn’t be removed. First error: {message} | Не удалось удалить рабочие копии (`{n}`). Первая ошибка: {message} |
@@ -933,6 +926,14 @@ examples of the numbers it is used for.
 | Path does not exist: `{name}` | Путь не существует: `{name}` |
 | Path is not a git repository: `{name}` | Путь не является git-репозиторием: `{name}` |
 | Environment not found: `{name}` | Окружение не найдено: `{name}` |
+| Folder path no longer exists: `{name}` | Путь к папке больше не существует: `{name}` |
+| GitHub rate limit: retry after `{name}` | Лимит запросов GitHub: повтори после `{name}` |
+| gh `{name}` timed out after `{n}`ms | gh `{name}`: время ожидания истекло через `{n}` мс |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes должно быть целым числом от 0 до `{n}`, а не `{name}`. |
+| Kimi Code device token request failed with status `{n}` | Запрос токена устройства Kimi Code не удался, статус `{n}` |
+| Kimi Code device token request failed (status `{n}`) | Запрос токена устройства Kimi Code не удался (статус `{n}`) |
+| Meta device token request failed with status `{n}` | Запрос токена устройства Meta не удался, статус `{n}` |
+| OpenAI Codex device auth failed with status `{n}` | Авторизация устройства OpenAI Codex не удалась, статус `{n}` |
 
 ## Hints with the name their place shows
 

@@ -905,8 +905,8 @@
 | Thinking... | Думаю… |  | `src/wave2-07.json` |
 | Thinking… | Думает… | thread-detail (text) | `src/wave5.json` |
 | third-party marketplace | сторонний маркетплейс |  | `src/batch4.json` |
-| This ACP agent install is not available on this host. | Установка этого агента ACP недоступна на этом хосте. |  | `src/bb-0.52-templates.json` |
-| This ACP agent update is not available on this host. | Обновление этого агента ACP недоступно на этом хосте. |  | `src/bb-0.52-templates.json` |
+| This ACP agent install is not available on this host. | Установка этого ACP-агента недоступна на этом хосте. |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | Обновление этого ACP-агента недоступно на этом хосте. |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | Это действие нельзя отменить. | ThreadDeleteDialog (text) | `src/wave2-11.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | Это приложение не сообщает номер сборки. Скачай последний APK, чтобы проверить обновления. |  | `src/bb-0.50.json` |
 | This application link is blocked or invalid. | Эта ссылка приложения заблокирована или недопустима. | index (text) | `src/bb-0.50.json` |

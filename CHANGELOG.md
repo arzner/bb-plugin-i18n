@@ -15,13 +15,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   before its pull request.
 - Templates in all nine languages for what bb shows of them: the Modal
   plugin's steps in a machine's status line ("Preparing the <image> Modal
-  image…"), the Account Pooler's Codex sign-in ("Codex authorization
-  failed (HTTP 400). Start again."), the usage panel's Codex error, an ACP
-  agent's install or update that the host cannot run, bb harness's
-  sign-in dialog ("Listening for OAuth callback on <url>", "Sign in to
-  <provider>:"), the MCP gateway's sign-in and key cards and its audience
-  picker ("This project (<project>)"), a thread start the project checkout
-  refuses, Tailscale Funnel's warning, Storage & retention's failed
+  image…") and its check of the idle minutes, the Account Pooler's Codex
+  sign-in ("Codex authorization failed (HTTP 400). Start again."), bb
+  harness's sign-in dialog ("Listening for OpenRouter OAuth callback on
+  <url>", a device sign-in that failed without the server's reply), the
+  MCP gateway's sign-in and key cards, GitHub PR Status's action toasts
+  ("GitHub rate limit: retry after <time>", "gh pr view timed out after
+  10000ms"), a thread start the project checkout refuses, Tailscale Funnel's warning, Storage & retention's failed
   cleanup of leftover checkouts, the GitHub plugin's check of its extra
   repositories, bb cloud's HTTP error and the Docs and Git plugins' path
   errors.
@@ -31,10 +31,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - Exact entries for the values bb puts in the slots: a provider CLI's
   install or update that is no longer offered ("Codex update is no longer
   available on this host.", Claude Code, Codex, Pi, and an ACP agent
-  without a command), the Modal plugin's missing credentials ("Set
+  without a command; with its command, a free name first, it stays
+  English), the Modal plugin's missing credentials ("Set
   tokenId in the plugin's settings.") and the Account Pooler's Codex
   ID token errors.
-- The other 241 tier 3 shapes go to groups with their reason: Claude
+- The other 247 tier 3 shapes go to groups with their reason: Claude
   Code's own settings checks in the Claude Agent SDK, the libraries the
   servers bundle, text for an agent, CLI help and hints, logs, the setup
   row's body (#418), text joined with someone else's, and the existing

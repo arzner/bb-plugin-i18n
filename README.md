@@ -3215,10 +3215,15 @@ section.
   Modal plugin's steps in a machine's status line, the Account Pooler's
   Codex sign-in, the toast of a provider CLI's install or update that is no
   longer offered, bb harness's sign-in dialog and its "Read on <machine>"
-  row, the MCP gateway's cards, Tailscale Funnel's warning, …). They leave
-  English the MCP gateway's card titles around a connection's name ("Add
-  <connection>?", "Keys for <connection>") and bb harness's "<provider>
-  account" and "Enter <provider> API key" (#375); a sign-in's failure with
+  row, the MCP gateway's sign-in and key cards, GitHub PR Status's action
+  toasts, Tailscale Funnel's warning, …). They leave English the MCP
+  gateway's card titles around a connection's name ("Add <connection>?",
+  "Keys for <connection>"), its audience picker's "This project
+  (<project>)" (the same card quotes the agent's reason unprotected), bb
+  harness's "<provider> account" and "Enter <provider> API key" (#375), and
+  labels led by a free name before bb's words ("<command> install is not
+  available on this host.", "<machine> isn't available. Start the machine
+  and try again."), which a template would read before "Project: {name}"; a sign-in's failure with
   the sign-in server's own reply after bb's words ("Kimi Code device token
   request failed with status 500: <body>"), GitHub PR Status's failed
   action ("gh pr merge … failed: <gh's error>") and a skipped automation
@@ -3226,8 +3231,8 @@ section.
   which the snapshot does not read yet (#419); and the steps of a thread's
   setup, which bb shows only in the body of the setup row, a protected
   `pre` (#418). Claude Code's own settings checks in the Claude Agent SDK
-  reach no screen of bb. A Codex usage error is translated alone and with
-  "Showing last update." after it.
+  reach no screen of bb. A Codex usage error in the usage panel stays
+  English: the panel's note reads bb's own notes only (#219).
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by

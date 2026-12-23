@@ -261,7 +261,7 @@ describe("the committed snapshot of bb's templates", () => {
   // each of bb's templates has a template in a language or sits in a group
   // with its reason, and the list holds nothing a template covers or this
   // bb no longer has. A new release's templates are triaged before its pull
-  // request (docs/RELEASE.md, step 2).
+  // request (docs/RELEASE.md, step 1).
   it("gives each of bb's templates a template in a language or an exclusion with its reason", () => {
     const check = checkTemplates(templates, languageShapes(join(root, "dict")), readExclusions(join(root, EXCLUSIONS_FILE)));
     expect(check.uncovered.map(listed), "no template in any language and no exclusion").toEqual([]);

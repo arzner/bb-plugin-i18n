@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 836 |
+| templates | 837 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -907,16 +907,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Using the `{name}` Modal image… | Modal イメージ `{name}` を使用しています… |
 | Codex authorization failed (HTTP `{n}`). Start again. | Codex の認可に失敗しました（HTTP `{n}`）。最初からやり直してください。 |
 | Codex token exchange failed (HTTP `{n}`). Start again. | Codex のトークン交換に失敗しました（HTTP `{n}`）。最初からやり直してください。 |
-| Codex usage request failed (HTTP `{n}`). | Codex の使用量を取得できませんでした（HTTP `{n}`）。 |
-| Codex usage request failed (HTTP `{n}`). Showing last update. | Codex の使用量を取得できませんでした（HTTP `{n}`）。前回の更新内容を表示しています。 |
-| `{name}` install is not available on this host. | このホストでは `{name}` のインストールを利用できません。 |
-| `{name}` update is not available on this host. | このホストでは `{name}` のアップデートを利用できません。 |
-| Listening for OAuth callback on `{name}` | `{name}` で OAuth コールバックを待っています |
 | Listening for OpenRouter OAuth callback on `{name}` | `{name}` で OpenRouter の OAuth コールバックを待っています |
-| Sign in to `{name}`: | `{name}` にサインイン： |
 | An agent in this thread wants to use `{name}`. | このスレッドのエージェントが `{name}` を使おうとしています。 |
 | It goes to `{name}` only; the agent never sees it. | 送信先は `{name}` だけです。エージェントには見えません。 |
-| This project (`{name}`) | このプロジェクト（`{name}`） |
 | This directory belongs to environment `{name}`; reuse that environment instead. | このフォルダーは環境 `{name}` に属しています。その環境を再利用してください。 |
 | Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | このアドレスでは Tailscale Funnel がオンのため、インターネット上の誰でも bb にアクセスできます。\`tailscale funnel --https=`{n}` off\` でオフにしてください。 |
 | `{n}` checkouts couldn’t be removed. First error: {message} | `{n}`個の作業コピーを削除できませんでした。最初のエラー：{message} |
@@ -925,6 +918,14 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Path does not exist: `{name}` | パスが存在しません：`{name}` |
 | Path is not a git repository: `{name}` | パスが Git リポジトリではありません：`{name}` |
 | Environment not found: `{name}` | 環境が見つかりません：`{name}` |
+| Folder path no longer exists: `{name}` | フォルダーのパスはもう存在しません：`{name}` |
+| GitHub rate limit: retry after `{name}` | GitHub のレート制限：`{name}` 以降に再試行してください |
+| gh `{name}` timed out after `{n}`ms | gh `{name}` が `{n}` ミリ秒でタイムアウトしました |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes は 0 から `{n}` までの整数にしてください。現在の値：`{name}` |
+| Kimi Code device token request failed with status `{n}` | Kimi Code のデバイストークンの要求がステータス `{n}` で失敗しました |
+| Kimi Code device token request failed (status `{n}`) | Kimi Code のデバイストークンの要求に失敗しました（ステータス `{n}`） |
+| Meta device token request failed with status `{n}` | Meta のデバイストークンの要求がステータス `{n}` で失敗しました |
+| OpenAI Codex device auth failed with status `{n}` | OpenAI Codex のデバイス認可がステータス `{n}` で失敗しました |
 
 ## Hints with the name their place shows
 

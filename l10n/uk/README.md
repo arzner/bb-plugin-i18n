@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 840 |
+| templates | 841 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -914,16 +914,9 @@ examples of the numbers it is used for.
 | Using the `{name}` Modal image… | Використовується образ Modal «`{name}`»… |
 | Codex authorization failed (HTTP `{n}`). Start again. | Авторизація Codex не вдалася (HTTP `{n}`). Почни знову. |
 | Codex token exchange failed (HTTP `{n}`). Start again. | Обмін токенами Codex не вдався (HTTP `{n}`). Почни знову. |
-| Codex usage request failed (HTTP `{n}`). | Не вдалося запитати використання Codex (HTTP `{n}`). |
-| Codex usage request failed (HTTP `{n}`). Showing last update. | Не вдалося запитати використання Codex (HTTP `{n}`). Показано останнє оновлення. |
-| `{name}` install is not available on this host. | Встановлення `{name}` недоступне на цьому хості. |
-| `{name}` update is not available on this host. | Оновлення `{name}` недоступне на цьому хості. |
-| Listening for OAuth callback on `{name}` | Очікування зворотного виклику OAuth на `{name}` |
 | Listening for OpenRouter OAuth callback on `{name}` | Очікування зворотного виклику OAuth від OpenRouter на `{name}` |
-| Sign in to `{name}`: | Увійти в `{name}`: |
 | An agent in this thread wants to use `{name}`. | Агент у цьому треді хоче використати `{name}`. |
 | It goes to `{name}` only; the agent never sees it. | Значення надсилається лише на `{name}`; агент його не бачить. |
-| This project (`{name}`) | Цей проєкт (`{name}`) |
 | This directory belongs to environment `{name}`; reuse that environment instead. | Ця тека належить середовищу `{name}`; використай це середовище. |
 | Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | Для цієї адреси увімкнено Tailscale Funnel, тож bb доступний будь-кому в інтернеті. Вимкни його командою \`tailscale funnel --https=`{n}` off\`. |
 | `{n}` checkouts couldn’t be removed. First error: {message} | Не вдалося видалити робочі копії (`{n}`). Перша помилка: {message} |
@@ -932,6 +925,14 @@ examples of the numbers it is used for.
 | Path does not exist: `{name}` | Шлях не існує: `{name}` |
 | Path is not a git repository: `{name}` | Шлях не є git-репозиторієм: `{name}` |
 | Environment not found: `{name}` | Середовище не знайдено: `{name}` |
+| Folder path no longer exists: `{name}` | Шлях до теки більше не існує: `{name}` |
+| GitHub rate limit: retry after `{name}` | Ліміт запитів GitHub: повтори після `{name}` |
+| gh `{name}` timed out after `{n}`ms | gh `{name}`: час очікування вичерпано через `{n}` мс |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes має бути цілим числом від 0 до `{n}`, а не `{name}`. |
+| Kimi Code device token request failed with status `{n}` | Запит токена пристрою Kimi Code не вдався, статус `{n}` |
+| Kimi Code device token request failed (status `{n}`) | Запит токена пристрою Kimi Code не вдався (статус `{n}`) |
+| Meta device token request failed with status `{n}` | Запит токена пристрою Meta не вдався, статус `{n}` |
+| OpenAI Codex device auth failed with status `{n}` | Авторизація пристрою OpenAI Codex не вдалася, статус `{n}` |
 
 ## Hints with the name their place shows
 
