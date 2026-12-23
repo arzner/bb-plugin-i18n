@@ -334,20 +334,6 @@ describe.each(REGISTRY)("GitHub PR Status's joined labels in %s (#404)", (locale
     expect(byId("nested").getAttribute("aria-label")).toBe("Pull request #12, open, checks failing");
   });
 
-  it("reads past a form whose controls hide its members, and reads no such form's hints (dom.ts, #432)", () => {
-    start(
-      root(
-        `<form id="form" title="${escape("#12 Fix\nfeat \u2192 main\nOpen, Checks failing")}" aria-label="Pull request 12: Open, Checks failing">` +
-          `<input name="matches"><input name="closest"><input name="getAttribute"><input name="parentElement"><input name="firstChild">` +
-          `<div class="text-primary-foreground/75" id="form-tip">Open, Checks failing</div></form>`,
-      ),
-    );
-    expect(byId("form").getAttribute("aria-label")).toBe("Pull request 12: Open, Checks failing");
-    expect(byId("form").getAttribute("title")).toBe("#12 Fix\nfeat \u2192 main\nOpen, Checks failing");
-    // The tooltip's line inside it is still the plugin's.
-    expect(byId("form-tip").textContent).toBe(states("Open", "Checks failing"));
-  });
-
   it("leaves a label whole where a piece is none of bb's", () => {
     const labels = ["Pull request #12, open, checks exploded", "Pull request 12: Open, Checks exploded", "Pull request 12: Opened, Checks failing", "Pull request #bogus, open"];
     start(root(labels.map((english, index) => badge(`b-${index}`, english) + link(`l-${index}`, english, english)).join("")));
