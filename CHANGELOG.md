@@ -3,6 +3,32 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.109 (bb 0.52.0)
+
+Live check robustness; nothing the plugin ships changed.
+
+- The live check never reaches the bb you work in (#346): ports 38886 and
+  38887 are refused for `--port`, its host daemon's next port and `--base`;
+  every bb command gets a data directory of the run's own (with `--base`
+  an empty `cli/` in its temp directory, and the port after `--base`'s as
+  its host daemon's), so the CLI never reads your bb's config or token;
+  Chrome is kept off both ports at any address, a redirect's next hop, a
+  fetch and a WebSocket included (`--host-resolver-rules`, no proxy); a
+  route that leaves the bb's origin is refused. The smoke has a `guard`
+  scenario with a stand-in port, and a Chrome test covers the guard.
+- A dropped connection no longer loses the next screen (#85): after a
+  failed navigation the next route opens in a fresh page. The smoke's
+  no-page scenario scores a page right after `/drop`.
+- The image of `npm run livecheck:docker` installs CI's pinned
+  `fonts-noto-cjk` of Ubuntu 26.04 instead of Debian's older one (#417);
+  the version and SHA-256 are read from
+  `.github/actions/cjk-font/fonts-noto-cjk.env` by both.
+- A setup command that fails puts the last lines of its stderr into the
+  report (#347), and a port probe that times out no longer counts as a free
+  port. The smoke's failure at `bb plugin install` on a rootless Docker host
+  is bb's toolchain download losing esbuild's platform binary; run again
+  (docs/RELEASE.md).
+
 ## 0.12.108 (bb 0.52.0)
 
 - Every one of bb 0.52.0's label templates is now looked at (#273, tier
