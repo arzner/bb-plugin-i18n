@@ -129,7 +129,8 @@ export function evaluate(
   const nested = [];
   const titles = [];
   for (const [code, data] of checked) {
-    const englishTitles = data.titles?.english?.length ?? 0;
+    // Distinct titles: one listed twice, covered on one screen and not on another, is one.
+    const englishTitles = new Set((data.titles?.english ?? []).map(({ text }) => text)).size;
     if (englishTitles) titles.push(`${code} ${englishTitles}`);
     const before = baseLayouts.get(code)?.coverage;
     const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;

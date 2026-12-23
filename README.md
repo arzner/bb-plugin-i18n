@@ -2885,7 +2885,7 @@ does not read as a broken translation. In the same image and isolation as
 `livecheck:docker` it runs the check four times: one screen in one language
 (it must pass, with a report of the documented shape and a screenshot, and
 bb's plugin build toolchain taken from the image: no download by bb or by
-the check), with
+the check, unless the seed does not apply to that bb), with
 something already answering on the throwaway bb's port, against a stand-in
 server with a page that shows no translation, two translated pages covered by
 bb's first-run guide and by a dialog, one whose connection drops, and a

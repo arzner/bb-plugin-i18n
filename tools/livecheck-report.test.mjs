@@ -866,6 +866,9 @@ describe("renderMarkdown", () => {
       { text: "Appearance · Settings", screens: ["settings_appearance"], covered: true },
       { text: "Appearance · Settings", screens: ["appearance"], covered: false },
     ]);
+    expect(evaluate(both, null).notes).toContain(
+      "Window titles left English (distinct titles), not counted by this check (#110): de 1; see report.md.",
+    );
     expect(evaluate(report, null).failures).toEqual(["de: the phone layout was not checked"]);
   });
 

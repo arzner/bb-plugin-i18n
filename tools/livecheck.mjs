@@ -227,6 +227,7 @@ import {
   titleRules,
   titleVerdict,
   usageInputs,
+  usagePanelState,
 } from "./livecheck-screens.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
 import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
@@ -513,13 +514,15 @@ const bbJson = (args) => JSON.parse(bbCli([...args, "--json"]));
 /** How long the check before the start waits for an answer on the throwaway bb's ports. */
 const PORT_PROBE_MS = 10000;
 
-async function startBb() {
-  base = `http://127.0.0.1:${port}`;
-  // Free only where the connection is refused (`answers`: false). A probe
-  // that runs out of time on a busy machine tells nothing; taken for free,
-  // it started bb beside what held the port, and the run went on with that
-  // (#347). Both at once: at most PORT_PROBE_MS in all. (`resolveTarget`
-  // refused the ports fetch never tries.)
+/**
+ * Throws unless the throwaway bb's ports are free: only where the
+ * connection is refused (`answers`: false). A probe that runs out of time
+ * on a busy machine tells nothing; taken for free, it started bb beside
+ * what held the port, and the run went on with that (#347). Both at once:
+ * at most PORT_PROBE_MS in all. (`resolveTarget` refused the ports fetch
+ * never tries.)
+ */
+async function portsFree() {
   const probed = await Promise.all([
     answers(base, { timeout: PORT_PROBE_MS }),
     answers(`http://127.0.0.1:${port + 1}`, { timeout: PORT_PROBE_MS }),
@@ -530,6 +533,14 @@ async function startBb() {
       : `something there neither refused the connection nor answered within ${PORT_PROBE_MS / 1000}s`;
     throw new Error(`port ${port} or ${port + 1} is in use (${why}); stop it or pass another --port`);
   }
+}
+
+/** Calls off the preparation of the throwaway bb's toolchain when the run ends on a signal (#425). */
+const preparing = new AbortController();
+
+async function startBb() {
+  base = `http://127.0.0.1:${port}`;
+  await portsFree();
   const app = findBbApp(bbVersion);
   // Which run made it: a later run's sweep leaves it while this one lives.
   makeWork({ base });
@@ -540,12 +551,22 @@ async function startBb() {
   // its own, as before.
   // Its npm and checks carry this run's mark (RUN_ENV): the end of the run,
   // after a signal too, stops what is left of them.
-  toolchain = await seedToolchain({ app, dataDir, env: { ...guardEnv(process.env, GUARDED), [RUN_ENV]: work }, log });
+  toolchain = await seedToolchain({
+    app,
+    dataDir,
+    env: { ...guardEnv(process.env, GUARDED), [RUN_ENV]: work },
+    log,
+    abort: preparing.signal,
+  });
+  if (toolchain.code === "aborted") throw new Error("the run is ending: no bb started");
   log(
     toolchain.seeded
       ? `toolchain ${toolchain.name}: seeded from ${toolchain.from}`
       : `toolchain not seeded (${toolchain.reason}); bb downloads its own at plugin install`,
   );
+  // The toolchain may have taken minutes (an install, a lock of another
+  // run): the ports again, right before bb starts.
+  await portsFree();
   const logPath = join(work, "bb.log");
   const logFile = openSync(logPath, "a");
   const child = spawn(
@@ -1424,6 +1445,8 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
  * log says how many of each.
  */
 async function checkUsagePanel(page, within, name, { code, width, record, windows = false }) {
+  // What `usagePanelState` reads: the panel, bb's loading text in this language's spellings, accounts, windows.
+  const usageState = [`${within} ${USAGE_PANEL.panel}`, spellings(code, USAGE_PANEL.loading), USAGE_PANEL.account, USAGE_PANEL.window];
   const trigger = page.locator(`${within} ${USAGE_PANEL.trigger}`).filter({ visible: true }).first();
   const panel = page.locator(`${within} ${USAGE_PANEL.panel}`).first();
   try {
@@ -1441,21 +1464,27 @@ async function checkUsagePanel(page, within, name, { code, width, record, window
       });
       await machine.click({ timeout: 5000 });
       await page.locator(OPEN_MENU).first().waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
-      // Each provider's account as bb shows it: its windows, or bb's word
-      // why there are none (a sign-in hint, a plan it cannot read).
-      await panel
-        .locator(USAGE_PANEL.account)
-        .first()
-        .waitFor({ state: "visible", timeout: 20000 })
-        .catch(() => {
-          throw new Error("the usage panel shows no provider of this machine");
-        });
-      await page.waitForTimeout(1000);
-      const providers = await panel.locator(USAGE_PANEL.account).count();
-      const windowsShown = await panel.locator(USAGE_PANEL.window).count();
-      log(`${code} ${name}@${width}: this machine, ${providers} provider account(s), ${windowsShown} usage window(s)`);
+      // Each provider's account as bb shows it once its usage came: its
+      // windows, or bb's word why there are none (a sign-in hint, a plan
+      // it cannot read); not while bb still loads it.
+      const ready = await page
+        .waitForFunction(
+          `(() => { const state = (${usagePanelState})(${JSON.stringify(usageState)}); return Boolean(state) && !state.refreshing && !state.loading && state.accounts > 0; })()`,
+          undefined,
+          { timeout: 30000, polling: 300 },
+        )
+        .then(() => true)
+        .catch(() => false);
+      if (!ready) {
+        const state = await page.evaluate(usagePanelState, usageState);
+        throw new Error(`the usage panel shows no provider of this machine once loaded (${JSON.stringify(state)})`);
+      }
     }
     await settle(page);
+    if (windows) {
+      const { accounts, windows: shown } = await page.evaluate(usagePanelState, usageState);
+      log(`${code} ${name}@${width}: this machine, ${accounts} provider account(s), ${shown} usage window(s)`);
+    }
     await record(name, false, [], `${within} ${USAGE_PANEL.panel}`);
   } catch (error) {
     problem(`${code} ${name}@${width}: ${stepFailure(error)}`);
@@ -2003,6 +2032,8 @@ let signalled = null;
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
   process.on(signal, () => {
     signalled ??= 128 + (signal === "SIGINT" ? 2 : signal === "SIGTERM" ? 15 : 1);
+    // A toolchain still in the making stops, its processes with it, and no bb starts.
+    preparing.abort();
     finish().finally(() => process.exit(signalled));
   });
 }

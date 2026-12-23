@@ -194,21 +194,45 @@ export function codePieces(code) {
   return pieces;
 }
 
+/** Stands for a string literal while the code around it is normalized. */
+const LITERAL = "\u0001";
+
+/**
+ * `code` (string literals as LITERAL) with the bundler's numbered names
+ * unnumbered (`join21`, `version4`, `require2`: esbuild numbers a binding
+ * that another one of the bundle would shadow, and the numbers move with
+ * the rest of the bundle). A member's name (`parsed.pins2`) and an object
+ * literal's key, shorthand ones too (`{ pins2: … }`, `{ pins2 }`), are no
+ * bindings and keep their numbers: they are what bb reads and writes.
+ */
+export function unnumbered(code) {
+  return code.replace(/\b([A-Za-z_$][A-Za-z_$]*?)\d+\b/g, (whole, name, offset, text) => {
+    const before = text.slice(0, offset).trimEnd().slice(-1);
+    const after = text.slice(offset + whole.length).trimStart().charAt(0);
+    if (before === ".") return whole;
+    if ((before === "{" || before === ",") && [":", "}", ","].includes(after)) return whole;
+    return name;
+  });
+}
+
 /**
  * The fingerprint of bb's toolchain code (`segment`, from CODE_START up to
  * CODE_END, its pins `pins`): the pins with their names and order and
  * without their versions (they may change with any release), the rest with
- * the bundler's numbered names unnumbered in its code (`join21`,
- * `version4`: the numbers move with the rest of the bundle) and its
- * whitespace collapsed; every string literal as it is. SHA-256, hex.
+ * its bindings unnumbered (`unnumbered`) and the whitespace of its code
+ * collapsed; every string literal as it is. SHA-256, hex.
  */
 export function toolchainCode(segment, pins) {
-  const rest = segment.slice(segment.indexOf("};"));
-  const normalized = codePieces(rest)
-    .map(({ code, text }) => (code ? text.replace(/\b([A-Za-z_$][A-Za-z_$]*?)\d+\b/g, "$1").replace(/\s+/g, " ") : text))
-    .join("");
+  const pieces = codePieces(segment.slice(segment.indexOf("};")));
+  const literals = pieces.filter(({ code }) => !code).map(({ text }) => text);
+  const masked = pieces.map(({ code, text }) => (code ? text : LITERAL)).join("");
+  let index = 0;
+  const normalized = unnumbered(masked)
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(new RegExp(LITERAL, "g"), () => literals[index++]);
   const names = pins.map(([name]) => `${JSON.stringify(name)}: "<version>"`).join(",");
-  return createHash("sha256").update(`${CODE_START}${names}${normalized.trim()}`).digest("hex");
+  return createHash("sha256").update(`${CODE_START}${names}${normalized}`).digest("hex");
 }
 
 /** Why a bb gets no seed, for a caller to tell from a seed that failed (`seed`'s `code`). */
@@ -340,13 +364,18 @@ function packageDir(name) {
 })();
 `;
 
+/** The error of a preparation the run's end called off (`signal`). */
+export const aborted = () => Object.assign(new Error("called off: the run is ending"), { aborted: true });
+
 /**
  * Runs `command` with `args` in a process group of its own and resolves
- * with `{ status, signal, stderr, timedOut }`. After `timeoutMs` the group
- * gets SIGTERM, and SIGKILL once its leader has exited or 10 s later: a
- * child that outlives the leader (npm's) goes too.
+ * with `{ status, signal, stderr, timedOut, aborted }`. After `timeoutMs`,
+ * or once `abort` (an AbortSignal) fires, the group gets SIGTERM, and
+ * SIGKILL once its leader has exited or 10 s later: a child that outlives
+ * the leader (npm's) goes too.
  */
-export function runFor(command, args, { env, cwd, timeoutMs }) {
+export function runFor(command, args, { env, cwd, timeoutMs, abort = null }) {
+  if (abort?.aborted) return Promise.resolve({ status: null, signal: null, stderr: "", timedOut: false, aborted: true });
   return new Promise((done) => {
     const child = spawn(command, args, { env, cwd, detached: true, stdio: ["ignore", "ignore", "pipe"] });
     let stderr = "";
@@ -361,17 +390,28 @@ export function runFor(command, args, { env, cwd, timeoutMs }) {
       } catch {}
     };
     let hard = null;
-    const timer = setTimeout(() => {
-      timedOut = true;
+    let calledOff = false;
+    const stop = () => {
       kill("SIGTERM");
       hard = setTimeout(() => kill("SIGKILL"), 10000);
+    };
+    const timer = setTimeout(() => {
+      timedOut = true;
+      stop();
     }, timeoutMs);
+    const onAbort = () => {
+      calledOff = true;
+      clearTimeout(timer);
+      stop();
+    };
+    abort?.addEventListener("abort", onAbort, { once: true });
     const end = (status, signal, error = null) => {
       clearTimeout(timer);
       clearTimeout(hard);
-      // What of the group is left after a try that ran out of time.
-      if (timedOut) kill("SIGKILL");
-      done({ status, signal, stderr: error ? String(error.message ?? error) : stderr, timedOut });
+      abort?.removeEventListener("abort", onAbort);
+      // What of the group is left after a try that ran out of time or was called off.
+      if (timedOut || calledOff) kill("SIGKILL");
+      done({ status, signal, stderr: error ? String(error.message ?? error) : stderr, timedOut, aborted: calledOff });
     };
     child.on("error", (error) => end(null, null, error));
     child.on("exit", (status, signal) => end(status, signal));
@@ -394,9 +434,10 @@ const VERIFY_MS = 30000;
 /**
  * Checks the toolchain in `dir` against `spec` (`toolchainSpec`): bb's
  * marker with this bb's pins, as bb reads it, then VERIFY. Resolves with
- * null when it holds, else with the reason.
+ * null when it holds, else with the reason; throws `aborted()` when `abort`
+ * called it off.
  */
-export async function verify(dir, spec, { env = process.env, node = process.execPath, timeoutMs = VERIFY_MS } = {}) {
+export async function verify(dir, spec, { env = process.env, node = process.execPath, timeoutMs = VERIFY_MS, abort = null } = {}) {
   let marker;
   try {
     marker = JSON.parse(readFileSync(join(dir, MARKER), "utf8"));
@@ -406,7 +447,9 @@ export async function verify(dir, spec, { env = process.env, node = process.exec
   if (typeof marker !== "object" || marker === null || marker.pins !== spec.pinKey) {
     return `${MARKER} names other pins (${JSON.stringify(marker?.pins ?? null)}), not ${spec.pinKey}`;
   }
-  const result = await runFor(node, ["-e", VERIFY, dir, JSON.stringify(spec.pins)], { env, cwd: dir, timeoutMs });
+  const result = await runFor(node, ["-e", VERIFY, dir, JSON.stringify(spec.pins)], { env, cwd: dir, timeoutMs, abort });
+  // Called off, the check tells nothing: no toolchain is taken away for it.
+  if (result.aborted) throw aborted();
   if (result.timedOut) return `the check did not finish within ${timeoutMs / 1000}s`;
   if (result.status === 0) return null;
   return said(result.stderr) || `the check failed (${result.signal ?? `exit code ${result.status}`})`;
@@ -448,58 +491,114 @@ function gone(pid) {
 /** How long a lock is held at most before it counts as left by a killed run. */
 const LOCK_STALE_MS = 30 * 60000;
 
+/** The holder of a lock directory: `{ token, pid }`, null without one (yet). */
+function holderOf(lock) {
+  try {
+    const token = readFileSync(join(lock, "owner"), "utf8").trim();
+    return { token, pid: Number(token.split(" ")[0]) };
+  } catch {
+    return null;
+  }
+}
+
+/** How long ago `path` changed, ms; Infinity when it is gone. */
+function ageOf(path) {
+  try {
+    return Date.now() - statSync(path).mtimeMs;
+  } catch {
+    return Infinity;
+  }
+}
+
 /**
  * Runs `action` holding the lock of the toolchain `name` in `root` (the
- * directory `.<name>.lock`, made atomically, with its holder's pid): two
- * runs never repair or install one toolchain at once. Waits until `deadline`
- * (ms since the epoch); a lock whose holder is gone, or one older than
- * LOCK_STALE_MS, is taken over.
+ * directory `.<name>.lock`, made atomically, its `owner` the holder's pid
+ * and a token of its own): two runs never repair or install one toolchain
+ * at once. Waits until `deadline` (ms since the epoch), or until `abort`
+ * fires. A lock whose holder is gone, one older than LOCK_STALE_MS, or one
+ * without a holder after a minute is taken over, under a second lock
+ * (`.<name>.lock.takeover`) and only while it is still the one found
+ * stale: two runs never both take one over. Only its own holder removes a
+ * lock.
  */
-async function withLock(root, name, deadline, action) {
+export async function withLock(root, name, deadline, action, { abort = null } = {}) {
   const lock = join(root, `.${name}.lock`);
-  const owner = join(lock, "owner");
+  const takeover = `${lock}.takeover`;
+  const token = `${process.pid} ${randomUUID()}`;
   mkdirSync(root, { recursive: true });
-  for (;;) {
+  const take = () => {
     try {
       mkdirSync(lock);
-      writeFileSync(owner, `${process.pid}\n`);
-      break;
     } catch (error) {
-      if (error.code !== "EEXIST") throw error;
-      let stale = false;
-      try {
-        const age = Date.now() - statSync(lock).mtimeMs;
-        const pid = Number(readFileSync(owner, "utf8"));
-        stale = age > LOCK_STALE_MS || (Number.isInteger(pid) && pid > 0 && gone(pid));
-      } catch {
-        // No holder written yet: a run between its mkdir and its write, or one killed there.
-        try {
-          stale = Date.now() - statSync(lock).mtimeMs > 60000;
-        } catch {}
-      }
-      if (stale) {
-        rmSync(lock, { recursive: true, force: true });
-        continue;
-      }
-      if (Date.now() > deadline) throw new Error(`another run holds ${lock}`);
-      await sleep(500);
+      if (error.code === "EEXIST") return false;
+      throw error;
     }
+    writeFileSync(join(lock, "owner"), `${token}\n`);
+    return true;
+  };
+  for (;;) {
+    if (abort?.aborted) throw aborted();
+    if (take()) break;
+    const seen = holderOf(lock);
+    const stale = seen
+      ? ageOf(lock) > LOCK_STALE_MS || (Number.isInteger(seen.pid) && seen.pid > 0 && gone(seen.pid))
+      : ageOf(lock) > 60000;
+    if (stale) {
+      let mine = false;
+      try {
+        mkdirSync(takeover);
+        mine = true;
+      } catch (error) {
+        if (error.code !== "EEXIST") throw error;
+        // One left by a run killed in its moment there.
+        if (ageOf(takeover) > 10000) rmSync(takeover, { recursive: true, force: true });
+      }
+      if (mine) {
+        try {
+          const now = holderOf(lock);
+          if ((now?.token ?? null) === (seen?.token ?? null)) {
+            rmSync(lock, { recursive: true, force: true });
+            if (take()) break;
+          }
+        } finally {
+          rmSync(takeover, { recursive: true, force: true });
+        }
+      }
+      await sleep(100);
+      continue;
+    }
+    if (Date.now() > deadline) throw new Error(`another run holds ${lock}`);
+    await sleep(500);
   }
   try {
     return await action();
   } finally {
-    rmSync(lock, { recursive: true, force: true });
+    if (holderOf(lock)?.token === token) rmSync(lock, { recursive: true, force: true });
   }
 }
+
+/** A directory's identity (device and inode): whether it is still the one a copy was made of. */
+const identityOf = (dir) => {
+  try {
+    const { dev, ino } = statSync(dir);
+    return `${dev}:${ino}`;
+  } catch {
+    return null;
+  }
+};
 
 /** The time for the check and the install with all its tries (`prepare`'s `budgetMs`). */
 export const PREPARE_BUDGET_MS = 6 * 60000;
 
 /**
  * The toolchain of `spec` in `root` (`cacheRoot`), checked (`verify`);
- * installed first when there is none or it fails the check (`force`: in
- * any case). Resolves with its directory; throws when it cannot be made
- * ready within `budgetMs`.
+ * installed first when there is none or it fails the check. `replace`:
+ * the identity (`identityOf`) of a toolchain whose copy failed where bb
+ * reads it, installed again if it is still that one (another run may have
+ * replaced it already: then that one is checked). Resolves with its
+ * directory; throws when it cannot be made ready within `budgetMs`, and
+ * `aborted()` once `abort` (an AbortSignal: the run is ending) fires,
+ * leaving the toolchain as it is.
  *
  * A toolchain that holds is taken as it is. Otherwise, holding the lock of
  * its name (`withLock`), it is checked again (another run may have made
@@ -520,23 +619,27 @@ export async function prepare(spec, root, {
   budgetMs = PREPARE_BUDGET_MS,
   npm = ["npm"],
   node = process.execPath,
-  force = false,
+  replace = null,
+  abort = null,
 } = {}) {
   const deadline = Date.now() + budgetMs;
   const dir = join(root, spec.name);
   sweepStaging(root, spec.name);
-  const check = (at) => verify(at, spec, { env, node, timeoutMs: Math.max(1000, Math.min(VERIFY_MS, deadline - Date.now())) });
-  if (!force && existsSync(dir) && (await check(dir)) === null) return dir;
+  const check = (at) =>
+    verify(at, spec, { env, node, abort, timeoutMs: Math.max(1000, Math.min(VERIFY_MS, deadline - Date.now())) });
+  if (replace === null && existsSync(dir) && (await check(dir)) === null) return dir;
   return withLock(root, spec.name, deadline, async () => {
     if (existsSync(dir)) {
-      const why = force ? "it fails where it is copied" : await check(dir);
+      const why = replace !== null && identityOf(dir) === replace ? "it fails where it is copied" : await check(dir);
       if (why === null) return dir;
+      if (abort?.aborted) throw aborted();
       log(`toolchain ${dir} fails the check (${why}); installing it again`);
       rmSync(dir, { recursive: true, force: true });
     }
     const packages = spec.pins.map(([name, version]) => `${name}@${version}`);
     let failure = null;
     for (let attempt = 1; attempt <= tries; attempt += 1) {
+      if (abort?.aborted) throw aborted();
       // Room for the check after the install.
       const left = deadline - Date.now() - 5000;
       if (left < 10000) {
@@ -551,7 +654,8 @@ export async function prepare(spec, root, {
         const args = [...before, "install", "--prefix", staging, "--ignore-scripts", "--no-audit", "--no-fund", "--no-package-lock", ...packages];
         log(`toolchain: npm install ${packages.join(" ")} (try ${attempt} of ${tries})`);
         const limit = Math.min(timeoutMs, left);
-        const result = await runFor(command, args, { env, cwd: staging, timeoutMs: limit });
+        const result = await runFor(command, args, { env, cwd: staging, timeoutMs: limit, abort });
+        if (result.aborted) throw aborted();
         if (result.timedOut) failure = `npm install did not finish within ${Math.round(limit / 1000)}s`;
         else if (result.status !== 0) failure = `npm install failed (${result.signal ?? `exit code ${result.status}`}): ${said(result.stderr)}`;
         else {
@@ -564,6 +668,7 @@ export async function prepare(spec, root, {
           failure = `the installed toolchain fails the check: ${failure}`;
         }
       } catch (error) {
+        if (error?.aborted) throw error;
         failure = String(error?.message ?? error).split("\n")[0];
       } finally {
         rmSync(staging, { recursive: true, force: true });
@@ -573,7 +678,7 @@ export async function prepare(spec, root, {
       if (attempt < tries && Date.now() + pause < deadline) await sleep(pause);
     }
     throw new Error(`bb's plugin build toolchain not installed (${tries} tries): ${failure}`);
-  });
+  }, { abort });
 }
 
 /** `LIVECHECK_TOOLCHAIN_SEED=off`: no seed for this run. */
@@ -589,7 +694,9 @@ export const SEED_SWITCH = "LIVECHECK_TOOLCHAIN_SEED";
  * the one checked), "off" when SEED_SWITCH turned it off, "not-ready" when
  * the toolchain could not be made ready, "not-copied" when the copy failed
  * or failed its check twice (the second time after the cache's toolchain
- * was installed again). A copy that fails leaves nothing where bb looks.
+ * was installed again, unless another run had replaced it), "aborted" when
+ * `abort` (the run is ending) called it off: then nothing of the cache is
+ * taken away. A copy that fails leaves nothing where bb looks.
  * `known`: the fingerprints of checked code (KNOWN_TOOLCHAIN_CODE); `copy`:
  * how the toolchain is copied (`cpSync`).
  */
@@ -600,14 +707,18 @@ export async function seed({ app, dataDir, root = cacheRoot(), known = KNOWN_TOO
   if (spec.error) return { seeded: false, code: UNCHECKED, reason: `bb-app ${app}: ${spec.error}` };
   const target = join(dataDir, "plugins", spec.name);
   if (existsSync(target)) return { seeded: false, code: "not-copied", reason: `${target} is there already` };
+  const calledOff = () => ({ seeded: false, code: "aborted", reason: "called off: the run is ending" });
   let failure = null;
-  for (const force of [false, true]) {
+  let replace = null;
+  for (const again of [false, true]) {
     let from;
     try {
-      from = await prepare(spec, root, { ...options, force });
+      from = await prepare(spec, root, { ...options, replace });
     } catch (error) {
+      if (error?.aborted) return calledOff();
       return { seeded: false, code: "not-ready", reason: String(error?.message ?? error).split("\n")[0] };
     }
+    replace = identityOf(from);
     try {
       mkdirSync(dirname(target), { recursive: true });
       // npm's links in node_modules/.bin are relative: kept as they are.
@@ -618,10 +729,17 @@ export async function seed({ app, dataDir, root = cacheRoot(), known = KNOWN_TOO
       return { seeded: false, code: "not-copied", reason: `not copied into ${target} (${String(error?.message ?? error).split("\n")[0]})` };
     }
     // Where bb reads it: what the cache's had from above its directory, this one has not.
-    failure = await verify(target, spec, { env, node: options.node });
+    try {
+      failure = await verify(target, spec, { env, node: options.node, abort: options.abort });
+    } catch (error) {
+      rmSync(target, { recursive: true, force: true });
+      if (error?.aborted) return calledOff();
+      throw error;
+    }
     if (failure === null) return { seeded: true, name: spec.name, from, target };
     rmSync(target, { recursive: true, force: true });
-    options.log?.(`toolchain: the copy in ${target} fails the check (${failure})${force ? "" : "; installing it again"}`);
+    if (options.abort?.aborted) return calledOff();
+    options.log?.(`toolchain: the copy in ${target} fails the check (${failure})${again ? "" : "; installing it again"}`);
   }
   return { seeded: false, code: "not-copied", reason: `the copy in ${target} fails the check: ${failure}` };
 }

@@ -10,6 +10,7 @@ import {
   readlinkSync,
   renameSync,
   rmSync,
+  statSync,
   utimesSync,
   writeFileSync,
 } from "node:fs";
@@ -29,6 +30,8 @@ import {
   UNCHECKED,
   cacheRoot,
   codePieces,
+  unnumbered,
+  withLock,
   downloadedItself,
   prepare,
   runFor,
@@ -128,6 +131,17 @@ describe("toolchainSpec", () => {
     expect(toolchainSpec(reordered, known).error).toMatch(/is not the one the seed was checked against/);
     // A number in a string is no bundler's number.
     expect(toolchainSpec(bundle().replace('"noop.js"', '"noop2.js"'), known).error).toMatch(/is not the one/);
+  });
+
+  it("unnumbers bindings, never a member's name or an object's key", () => {
+    expect(unnumbered("const raw2 = await readFile10(join21(dir, \u0001));")).toBe("const raw = await readFile(join(dir, \u0001));");
+    expect(unnumbered("parsed.pins2 !== pinKey() || parsed?.pins3")).toBe("parsed.pins2 !== pinKey() || parsed?.pins3");
+    expect(unnumbered("JSON.stringify({ pins2: pinKey(), mode1, x: a4 })")).toBe("JSON.stringify({ pins2: pinKey(), mode1, x: a })");
+    // A ternary's branch is a binding.
+    expect(unnumbered("typeof version4 === \u0001 ? version4 : null")).toBe("typeof version === \u0001 ? version : null");
+    // So a marker read and written under another key is another fingerprint.
+    const pins2 = bundle().replace("parsed.pins !== pinKey()", "parsed.pins2 !== pinKey()");
+    expect(toolchainSpec(pins2, known).error).toMatch(/is not the one the seed was checked against/);
   });
 
   it("splits code from its strings, templates and their code included", () => {
@@ -369,6 +383,32 @@ describe("prepare, verify and seed", () => {
     expect(readdirSync(cache)).toEqual([spec.name]);
   }, 30000);
 
+  it("lets one run take over a stale lock while another waits, and each removes only its own", async () => {
+    const cache = join(work, "cache");
+    const lock = join(cache, `.${spec.name}.lock`);
+    mkdirSync(lock, { recursive: true });
+    writeFileSync(join(lock, "owner"), `${2 ** 30} gone\n`);
+    const inside = [];
+    let overlap = false;
+    const hold = (label) => async () => {
+      if (inside.length) overlap = true;
+      inside.push(label);
+      await new Promise((wait) => setTimeout(wait, 300));
+      inside.splice(inside.indexOf(label), 1);
+      return label;
+    };
+    const deadline = Date.now() + 10000;
+    expect(await Promise.all([withLock(cache, spec.name, deadline, hold("a")), withLock(cache, spec.name, deadline, hold("b"))])).toEqual(["a", "b"]);
+    expect(overlap).toBe(false);
+    expect(readdirSync(cache)).toEqual([]);
+    // A lock another run holds now stays when this one's action ends.
+    const other = join(lock, "owner");
+    await withLock(cache, spec.name, deadline, async () => {
+      writeFileSync(other, `${process.pid} someone-else\n`);
+    });
+    expect(readFileSync(other, "utf8")).toBe(`${process.pid} someone-else\n`);
+  }, 20000);
+
   it("takes over the lock of a run that is gone", async () => {
     const cache = join(work, "cache");
     mkdirSync(join(cache, `.${spec.name}.lock`), { recursive: true });
@@ -456,6 +496,42 @@ describe("prepare, verify and seed", () => {
     const result = await seed({ app, dataDir, root: join(work, "cache"), known: knownOf(bundle()), ...options("fail-9") });
     expect(result).toEqual({ seeded: false, code: "not-ready", reason: expect.stringMatching(/^bb's plugin build toolchain not installed \(3 tries\)/) });
     expect(readdirSync(dataDir)).toEqual([]);
+  }, 30000);
+
+  it("installs again only the toolchain whose copy failed, not one another run put there since", async () => {
+    const cache = join(work, "cache");
+    const dir = await prepare(spec, cache, options());
+    expect(triesMade()).toBe(1);
+    // Another identity than the one now there: another run replaced it; it is checked and taken.
+    expect(await prepare(spec, cache, { ...options(), replace: "0:0" })).toBe(dir);
+    expect(triesMade()).toBe(1);
+    // Still the one whose copy failed: installed again.
+    const { dev, ino } = statSync(dir);
+    await prepare(spec, cache, { ...options(), replace: `${dev}:${ino}` });
+    expect(triesMade()).toBe(2);
+  }, 20000);
+
+  it("seed: a run that ends while the copy is checked leaves the cache as it is, and starts nothing", async () => {
+    const app = join(work, "bb-app");
+    mkdirSync(dirname(join(app, SERVER_BUNDLE)), { recursive: true });
+    writeFileSync(join(app, SERVER_BUNDLE), bundle());
+    const dataDir = join(work, "data");
+    mkdirSync(dataDir);
+    const cache = join(work, "cache");
+    // A copy whose check hangs: esbuild's binary never answers.
+    const hanging = (from, to, how) => {
+      cpSync(from, to, how);
+      writeFileSync(join(to, "node_modules", "esbuild", "index.js"), "exports.transform = () => new Promise(() => setInterval(() => {}, 1000));");
+    };
+    const ending = new AbortController();
+    const pending = seed({ app, dataDir, root: cache, known: knownOf(bundle()), copy: hanging, ...options(), abort: ending.signal });
+    await new Promise((wait) => setTimeout(wait, 1500));
+    ending.abort();
+    expect(await pending).toEqual({ seeded: false, code: "aborted", reason: "called off: the run is ending" });
+    expect(existsSync(join(dataDir, "plugins", spec.name))).toBe(false);
+    // The cache's toolchain is still there and holds; no npm since the first install.
+    expect(triesMade()).toBe(1);
+    expect(await verify(join(cache, spec.name), spec)).toBeNull();
   }, 30000);
 
   it("runFor: a try that runs out of time loses its whole process group, a child that outlives its leader too", async () => {

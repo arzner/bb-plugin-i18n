@@ -20,7 +20,7 @@ import {
   USER_CONTENT_SELECTOR,
 } from "../src/translate.ts";
 import { domSource, queuedSource } from "./livecheck-engine.mjs";
-import { PLACEHOLDER_FIELDS, pageScript, scanPage, usageInputs } from "./livecheck-screens.mjs";
+import { PLACEHOLDER_FIELDS, USAGE_PANEL, pageScript, scanPage, usageInputs, usagePanelState } from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -135,6 +135,10 @@ const NESTED_PAIRS = [
   ["Short tip.", "Ein Hinweis, der in der übersetzten Fassung so lang ist, dass zwei Zeilen der Karte nicht reichen."],
   ["Hidden part", "Versteckter Teil"],
   ["Own words", "Eigene Worte, die übersetzt so lang sind, dass sie mit dem Rest zwei Zeilen der Karte überschreiten"],
+  ["Heading", "Eine Überschrift, die übersetzt viel länger ist als die eine Zeile des äußeren Kastens"],
+  ["Remove", "Diese Erweiterung von allen Geräten und aus allen Projekten entfernen"],
+  ["New", "Neu"],
+  ["An agent's words", "Die Worte eines Agenten, übersetzt und so lang, dass sie die Zeile sprengen"],
   ["A long label that bb cuts in English too", "Eine lange Beschriftung, die bb auch auf Englisch abschneidet"],
   ["Short description.", "Eine sehr viel längere Beschreibung, die in zwei Zeilen dieser schmalen Karte nicht passt und abgeschnitten wird."],
   [
@@ -174,6 +178,8 @@ const NESTED_PAGE = `<!doctype html><html><body><main>
   <p id="hidden" style="${CLAMP}"><span>Short note.</span><span hidden>Hidden part</span><span style="display: none">x1</span><span style="display: none">x2</span><span style="display: none">x3</span></p>
   <p id="mixed" style="${CLAMP}">Own words <span>Archive</span></p>
   <p id="agent" style="${CLAMP}"><span>Short tip.</span> <span>Agent words</span></p>
+  <div id="outer" style="overflow: hidden; height: 20px; width: 400px; font: 14px/20px sans-serif">Heading <div style="${TRUNCATE}; width: 120px"><span>Remove</span></div></div>
+  <div id="agent-cut" style="${TRUNCATE}; width: 160px"><span>New</span> <span>An agent's words</span></div>
   <div id="siblings" style="${TRUNCATE}; width: 200px"><span style="display: inline-block; vertical-align: top; width: 40px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">A long label that bb cuts in English too</span> <span>Archive</span></div>
 </main></body></html>`;
 
@@ -193,11 +199,12 @@ async function scanNested(scope = null, unclipped = null) {
         if (pair) node.data = pair[1];
       }
     }, NESTED_PAIRS);
-    // What an agent wrote, which no count takes (`markAgentText`).
-    await page.evaluate(() => {
+    // What an agent wrote, which no count takes (`markAgentText`): one left English, one the plugin translated.
+    await page.evaluate((agentWords) => {
       const span = [...document.querySelectorAll("#agent span")].find((element) => element.textContent === "Agent words");
-      window.__livecheckAgentText = new Set([span.firstChild]);
-    });
+      const translated = [...document.querySelectorAll("#agent-cut span")].find((element) => element.textContent === agentWords);
+      window.__livecheckAgentText = new Set([span.firstChild, translated.firstChild]);
+    }, t("An agent's words"));
     await page.waitForTimeout(50);
     const result = await page.evaluate(scanPage, [
       USER_CONTENT_SELECTOR,
@@ -239,7 +246,11 @@ describe("scanPage: labels whose words sit in child elements (#72)", () => {
     expect(texts.some((text) => text.includes("Versteckter") || text.includes("x1") || text.includes("Agent words"))).toBe(false);
     // A translation cut only by what holds it, beside a label measured by its own box.
     expect(texts).toContain(`${t("A long label that bb cuts in English too")} ${t("Archive")}`);
-    expect(nested).toHaveLength(5);
+    // A label in a box of its own inside a container measured by its own text (and cut in English too).
+    expect(texts).toContain(t("Remove"));
+    // An agent's translated words stay as shown while the label's English is put back: "Neu" is not what cuts.
+    expect(texts.some((text) => text.includes("Neu"))).toBe(false);
+    expect(nested).toHaveLength(6);
     // A label with a text of its own is measured by it, once: not again by what holds it.
     // A parent with a text of its own is measured by it, its child's words included: once.
     expect(clipped.map(({ text }) => text)).toEqual([t("Plugins"), t("Own words")]);
@@ -255,7 +266,7 @@ describe("scanPage: labels whose words sit in child elements (#72)", () => {
     const texts = nested.map(({ text }) => text);
     expect(texts).not.toContain(t("Short description."));
     expect(texts).toContain(t("Archive"));
-    expect(texts).toHaveLength(4);
+    expect(texts).toHaveLength(5);
   });
 
   it("measures them inside a scope too", async (context) => {
@@ -283,9 +294,7 @@ describe("scanPage: the usage panel's window buttons, in their spans only (#206)
       list: [],
       punctuation: TRAILING_PUNCTUATION.source,
       sources: [],
-      entries: usage.exact,
-      templatePairs: usage.pairs,
-      usage: usage.spans,
+      usage,
       protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
       dom: domSource(root),
     });
@@ -296,7 +305,7 @@ describe("scanPage: the usage panel's window buttons, in their spans only (#206)
     const html = `<!doctype html><html><body>
       <div data-provider-usage-header=""><span>Usage</span></div>
       <div role="tabpanel"><section aria-label="Claude Code"><div><h3>Claude Code</h3></div>${button("5h", "2h 33m")}${button("7d", "now")}</section></div>
-      <p id="age">5h</p><p id="elsewhere">5 Std.</p>
+      <p id="age" style="width: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 12px sans-serif">5h</p><p id="elsewhere">5 Std.</p>
     </body></html>`;
     const page = await browser.newPage();
     try {
@@ -310,6 +319,8 @@ describe("scanPage: the usage panel's window buttons, in their spans only (#206)
         write(spans[3], "2 Std. 33 Min.");
         write(spans[4], "7 Tg.");
         write(spans[7], "jetzt");
+        // The same change outside the panel ("5h", a thread's age): not the plugin's usage text.
+        write(document.getElementById("age"), "5 Std.");
       });
       await page.waitForTimeout(50);
       const result = await page.evaluate(scanPage, [
@@ -323,10 +334,48 @@ describe("scanPage: the usage panel's window buttons, in their spans only (#206)
       ]);
       // "5 Std.", "2 Std. 33 Min.", "7 Tg.", "jetzt": translated; outside the panel "5 Std." is no usage text.
       expect(result.translated).toBe(4);
-      // The account's name is not scored (ACCOUNT_NAME_SELECTOR).
-      expect(result.left).toEqual(["Usage", "5 Std."]);
-      // The short name cut in its 22 px, where bb's "5h" fits.
+      // The account's name is not scored (ACCOUNT_NAME_SELECTOR); outside the panel "5 Std." is English twice.
+      expect(result.left).toEqual(["Usage", "5 Std.", "5 Std."]);
+      // The short names cut in their 22 px, where bb's English fits; the age outside has no English recorded.
       expect(result.clipped.map(({ text }) => text)).toEqual(["5 Std.", "7 Tg."]);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+describe("usagePanelState: the usage panel once bb loaded it (#206)", () => {
+  it("tells bb's loading and refreshing from the panel it loaded, with and without windows", async (context) => {
+    if (browser === null) context.skip();
+    const panel = (header, body) =>
+      `<section id="usage-panel"><div data-provider-usage-header=""><span>Usage</span><div><button aria-haspopup="menu">bb</button></div>` +
+      `<button type="button" aria-label="Reload provider usage"${header}>↻</button><button aria-label="Collapse provider usage">x</button></div>` +
+      `<div role="tabpanel">${body}</div></section>`;
+    const account = (inside) => `<section aria-label="Codex"><div><h3>Codex</h3></div>${inside}</section>`;
+    const windowButton = '<button type="button" aria-expanded="false"><span><span>5 Std.</span></span></button>';
+    const loading = ["Loading usage…", "Nutzung wird geladen…"];
+    const states = {
+      refreshing: panel(" disabled", account("<p>Run `codex` on the machine to sign in.</p>")),
+      account: panel("", account("<p>Nutzung wird geladen…</p>")),
+      skeleton: panel("", '<div role="status" aria-label="Nutzung wird geladen…"><div></div></div>'),
+      signedOut: panel("", account("<p>Run `codex` on the machine to sign in.</p>")),
+      windows: panel("", account(windowButton + windowButton)),
+    };
+    const page = await browser.newPage();
+    try {
+      const read = {};
+      for (const [name, html] of Object.entries(states)) {
+        await page.setContent(`<!doctype html><html><body>${html}</body></html>`);
+        read[name] = await page.evaluate(usagePanelState, ["#usage-panel", loading, USAGE_PANEL.account, USAGE_PANEL.window]);
+      }
+      expect(read).toEqual({
+        refreshing: { refreshing: true, loading: false, accounts: 1, windows: 0 },
+        account: { refreshing: false, loading: true, accounts: 1, windows: 0 },
+        skeleton: { refreshing: false, loading: true, accounts: 0, windows: 0 },
+        signedOut: { refreshing: false, loading: false, accounts: 1, windows: 0 },
+        windows: { refreshing: false, loading: false, accounts: 1, windows: 2 },
+      });
+      expect(await page.evaluate(usagePanelState, ["#none", loading, USAGE_PANEL.account, USAGE_PANEL.window])).toBeNull();
     } finally {
       await page.close();
     }

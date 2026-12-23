@@ -179,6 +179,24 @@ describe("titleVerdict: the window as it is now", () => {
     expect(titleVerdict(history, de, countsAsEnglish, null, settings).state).toBe("translated");
   });
 
+  it("takes a translation the plugin kept across an address that translates it the same", () => {
+    // /settings → /settings/general: bb keeps its title, the plugin writes nothing.
+    const general = written("General · Settings", "Allgemein · Einstellungen", "/settings");
+    expect(titleVerdict(general, de, countsAsEnglish, null, { title: "Allgemein · Einstellungen", pathname: "/settings/general", search: "" })).toEqual({
+      state: "translated",
+      title: "Allgemein · Einstellungen",
+      english: "General · Settings",
+    });
+    const history = written("Appearance · Settings", "Darstellung · Einstellungen", "/settings/appearance");
+    expect(titleVerdict(history, de, countsAsEnglish, null, { ...settings, search: "?foo=1" })).toMatchObject({
+      state: "translated",
+      english: "Appearance · Settings",
+    });
+    // Two moves, each keeping it: still the same English.
+    const twice = [...general, { title: "Allgemein · Einstellungen", pathname: "/settings/general", search: "" }];
+    expect(titleVerdict(twice, de, countsAsEnglish, null, { title: "Allgemein · Einstellungen", pathname: "/settings", search: "?x=1" }).state).toBe("translated");
+  });
+
   it("calls an empty title on a known thread's screen a trap, and has nothing for an empty one elsewhere", () => {
     const empty = { title: "", pathname: "/threads/thr_1", search: "" };
     expect(titleVerdict([], de, countsAsEnglish, "Plan only", empty)).toEqual({ state: "thread", title: "", english: "Plan only", trap: true });

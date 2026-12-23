@@ -195,7 +195,36 @@ export const USAGE_PANEL = Object.freeze({
   window: '[role="tabpanel"] button[aria-expanded]:not([aria-haspopup])',
   /** A provider's account in the panel (provider-usage `mt`): its windows, or bb's word why there are none. */
   account: '[role="tabpanel"] section[aria-label]',
+  /** bb's word while an account's usage loads (provider-usage's `y.loading`), also the name of its skeleton. */
+  loading: "Loading usage…",
 });
+
+/**
+ * In the page: the state of the usage panel `panel` (a selector, USAGE_PANEL),
+ * null without one. `refreshing`: bb still loads its usage (its reload
+ * button, the header's first button, is disabled meanwhile, provider-usage
+ * `ft`); `loading`: an account or the panel still shows bb's loading state,
+ * its text or its skeleton named by it (`loading`: "Loading usage…" in each
+ * of its spellings); `accounts` and `windows`: how many of each it shows
+ * (USAGE_PANEL `account`, `window`).
+ */
+export function usagePanelState([panel, loading, account, windowButton]) {
+  const root = document.querySelector(panel);
+  if (!root) return null;
+  const texts = new Set(loading);
+  const reload = root.querySelector("[data-provider-usage-header] > button");
+  const loadingShown = [...root.querySelectorAll("*")].some((element) => {
+    if (element.getAttribute("role") === "status" && texts.has(element.getAttribute("aria-label") ?? "")) return true;
+    const own = [...element.childNodes].filter((node) => node.nodeType === 3).map((node) => node.data).join("").trim();
+    return own !== "" && texts.has(own);
+  });
+  return {
+    refreshing: Boolean(reload?.disabled),
+    loading: loadingShown,
+    accounts: root.querySelectorAll(account).length,
+    windows: root.querySelectorAll(windowButton).length,
+  };
+}
 
 /**
  * An open single-select menu: a Radix menu at desktop widths, and in the
@@ -964,9 +993,9 @@ export function recordOriginals(isTranslation, attribute = null) {
       const after = squeeze(value ?? "");
       if (value !== null && before === after) continue;
       const known = originals.get(node);
-      if (value !== null && before && isTranslation(before, after)) {
+      if (value !== null && before && isTranslation(before, after, node)) {
         originals.set(node, { original: record.oldValue, written: value });
-      } else if (value !== null && known && isTranslation(squeeze(known.original), after)) {
+      } else if (value !== null && known && isTranslation(squeeze(known.original), after, node)) {
         // Another translation of the same English: a context entry of
         // another place ("Clave" next to Save, "Clave de API" elsewhere).
         originals.set(node, { original: known.original, written: value });
@@ -1589,8 +1618,8 @@ export function titleRules({ locale, titles, dictionary, compileTitles, compileP
  *   title left from another screen, #106);
  * - `{ state: "translated", title, english }`: the plugin's translation of
  *   what bb wrote right before, for this address, as its entries give it,
- *   or bb's title that an entry keeps as it is ("Workflows · Plugins" in
- *   German: `english` is the title then);
+ *   or bb's title that an entry keeps as it is (where a language's word
+ *   reads like the English: `english` is the title then);
  * - `{ state: "english", title, covered }`: bb's English title, where
  *   `english(title)` (`countsAsEnglish`) says it is English; `covered`
  *   whether an entry holds for it here (then the plugin should have
@@ -1612,10 +1641,21 @@ export function titleVerdict(history, rules, english, thread = null, now = null)
     return thread !== null && shown.title !== thread ? { ...verdict, trap: true } : verdict;
   }
   if (!shown.title) return null;
-  const before = entries.length > 1 ? entries.at(-2) : null;
-  const sameAddress = before && before.pathname === shown.pathname && (before.search ?? "") === where.search;
-  if (sameAddress && before.title !== shown.title && rules?.translate(before.title, where) === shown.title) {
-    return { state: "translated", title: shown.title, english: before.title };
+  // The plugin's last translation that is still shown: an English title
+  // right before it at its address, whose translation it was there. The
+  // plugin keeps a translation across an address that translates it the
+  // same and writes nothing (src/title-translator.ts).
+  let confirmed = null;
+  for (let index = entries.length - 1; index >= 1 && confirmed === null; index -= 1) {
+    const written = entries[index];
+    const before = entries[index - 1];
+    if (written.title !== shown.title) break;
+    const at = { pathname: written.pathname, search: written.search ?? "" };
+    const sameAddress = before.pathname === at.pathname && (before.search ?? "") === at.search;
+    if (sameAddress && before.title !== written.title && rules?.translate(before.title, at) === written.title) confirmed = before.title;
+  }
+  if (confirmed !== null && rules?.translate(confirmed, where) === shown.title) {
+    return { state: "translated", title: shown.title, english: confirmed };
   }
   const translation = rules?.translate(shown.title, where) ?? null;
   if (translation === shown.title) return { state: "translated", title: shown.title, english: shown.title };
@@ -1680,23 +1720,25 @@ const USAGE_TEMPLATE = /\{(?:n|name)\d*\}/;
  * spans, src/translate.ts `USAGE_WINDOW_NAME_SELECTOR` and
  * `USAGE_WINDOW_LEFT_SELECTOR`), the translations as a list and template
  * sources, held only in that span, as the plugin holds them ("5h" is a
- * thread's age elsewhere); and every entry's English and translation, for
- * the record of a node's English (`translationMatcher`, which only reads a
- * change the plugin made).
+ * thread's age elsewhere); and their English and translations, the pairs
+ * of the templates and the exact texts, by which the page records the
+ * English of a text the plugin changed, also only in that span.
  */
 export function usageInputs(entries, kinds) {
   const spans = [];
-  const pairs = [];
-  const exact = [];
   for (const { texts, selector } of Object.values(kinds)) {
     const own = entries.filter(({ en }) => texts.includes(en));
     const templates = own.filter(({ en }) => USAGE_TEMPLATE.test(en));
     const words = own.filter(({ en }) => !USAGE_TEMPLATE.test(en));
-    spans.push({ selector, list: words.flatMap(({ text }) => text.split("|")), sources: templateSources(templates) });
-    pairs.push(...templatePairSources(templates));
-    exact.push(...words.flatMap(({ en, text }) => text.split("|").map((form) => [en, form])));
+    spans.push({
+      selector,
+      list: words.flatMap(({ text }) => text.split("|")),
+      sources: templateSources(templates),
+      pairs: templatePairSources(templates),
+      exact: words.flatMap(({ en, text }) => text.split("|").map((form) => [en, form])),
+    });
   }
-  return { spans, pairs, exact };
+  return spans;
 }
 
 /**
@@ -1756,11 +1798,9 @@ export function pageInputs({
     list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
     punctuation,
     sources: [...templateSources([...patterns, ...slots, ...lines, ...placed], lists.text), ...summaries],
-    entries: [...Object.entries(dictionary), ...contextEntries, ...(usage?.exact ?? [])].filter(
-      ([english, text]) => text && text !== english,
-    ),
-    templatePairs: [...templatePairSources([...patterns, ...slots, ...lines, ...placed], lists), ...(usage?.pairs ?? [])],
-    usage: usage?.spans ?? null,
+    entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
+    templatePairs: templatePairSources([...patterns, ...slots, ...lines, ...placed], lists),
+    usage,
     summary:
       engine === null
         ? null
@@ -1866,11 +1906,13 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     const record = window.__i18nOriginals.get(textNode);
     return record && record.written === textNode.data ? record.original : undefined;
   };
-  const englishFits = (element, style) => {
+  // `only`: the texts to put bb's English back into, else every one inside.
+  const englishFits = (element, style, only = null) => {
     const swaps = [];
     const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     let textNode;
     while ((textNode = inner.nextNode())) {
+      if (only && !only.includes(textNode)) continue;
       const original = originalOf(textNode);
       if (original !== undefined) swaps.push([textNode, textNode.data, original]);
     }
@@ -1929,7 +1971,10 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   const NESTED_WALK = 40;
   const nested = [];
   const measured = [...cutOwn];
-  const measuredIn = (element, node) => measured.some((inner) => inner !== element && dom.contains(inner, node));
+  // In an element measured before that lies inside `element`: an ancestor
+  // measured by its own box is no measure of what holds a narrower box.
+  const measuredIn = (element, node) =>
+    measured.some((inner) => inner !== element && dom.contains(element, inner) && dom.contains(inner, node));
   for (let index = holders.length - 1; index >= 0; index -= 1) {
     const element = holders[index];
     const texts = [];
@@ -1954,7 +1999,8 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
     const box = clipBox(element, style);
     if (!window.__i18nClipped(box) || ours.every((node) => measuredIn(element, node))) continue;
     measured.push(element);
-    if (englishFits(element, style)) {
+    // bb's English in the label's own texts, not in an agent's words beside them.
+    if (englishFits(element, style, texts)) {
       nested.push({ text: texts.map((node) => node.data.replace(/\s+/g, " ").trim()).join(" "), ...window.__i18nClipSize(box) });
     }
   }
@@ -2074,7 +2120,10 @@ export function pageScript({
       ? "window.__i18nSummary = null;"
       : `window.__i18nSummary = (${summaryMatcher})((${summary.engine})(), ${JSON.stringify(reads)});`,
     `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs })}, { summary: window.__i18nSummary }));`,
-    `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`,
+    // A text of a usage window's button is a translation of its English only in its span (#206).
+    usage === null
+      ? `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`
+      : `window.__i18nOriginals = (${recordOriginals})(((spans, translation) => (before, after, node) => translation(before, after) || spans.some(({ selector, translated }) => { const parent = node?.parentElement; return Boolean(parent) && Element.prototype.matches.call(parent, selector) && translated(before, after); }))(${JSON.stringify(usage)}.map(({ selector, exact, pairs }) => ({ selector, translated: (${translationMatcher})({ entries: exact, punctuation: ${JSON.stringify(punctuation)}, templatePairs: pairs }) })), window.__i18nTranslation));`,
     `window.__i18nPlaceholderOriginals = (${recordOriginals})(window.__i18nTranslation, "placeholder");`,
     `window.__i18nPlaceholderBox = (${placeholderBox});`,
     `window.__i18nInEnglish = (${inEnglishLayout});`,

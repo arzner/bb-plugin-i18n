@@ -13,7 +13,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   there on `EAI_AGAIN registry.npmjs.org`). The toolchain is kept per set
   of versions next to the bb-app of the cache, in the Actions cache in CI
   (`.github/actions/bb-toolchain`) and in the Docker image, installed with
-  a time limit per try, three tries and six minutes for all of them (npm
+  a time limit per try, three tries and six minutes for all of them
+  (seven in CI's action; npm
   retries no failed DNS lookup; a try that runs out of time loses its
   whole process group), and checked before each use as bb checks it (its
   marker with this bb's pins, each package at its version) and for what
@@ -30,7 +31,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   again. The image's other npm
   downloads (bb-app, the plugin's dependencies) get three tries too, and
   the smoke's `screen` run fails when bb or the check downloaded the
-  toolchain.
+  toolchain, unless the seed does not apply to that bb. The ports are
+  probed again right before bb starts, after the toolchain, and a run that
+  ends on a signal calls the toolchain's preparation off and starts no
+  bb.
 - The live check measures labels whose words sit in child elements (#72):
   the element that cuts them has no translation of its own, and the child
   that holds the words does not overflow (a plugin card's description
