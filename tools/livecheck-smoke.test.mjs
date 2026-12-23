@@ -25,14 +25,24 @@ import {
   guardErrors,
   noPageErrors,
   portTakenErrors,
+  TOOLCHAIN_INSTALL,
   screenErrors,
   shapeErrors,
 } from "./livecheck-smoke.mjs";
 
 // The reports below come from the same functions tools/livecheck.mjs writes
 // report.json with, so the smoke's expectations follow the real shape.
-const report = ({ problems = [], results = {}, routes = 1 } = {}) =>
-  buildReport({ bbApp: "0.51.0", problems, routes, threadsPlanned: 0, threads: [], results, phoneWidth: PHONE_WIDTH });
+const report = ({ problems = [], results = {}, routes = 1, toolchain } = {}) =>
+  buildReport({ bbApp: "0.51.0", problems, routes, threadsPlanned: 0, threads: [], results, phoneWidth: PHONE_WIDTH, toolchain });
+
+/** bb's plugin build toolchain as the check seeds it from the image (#425), taken by bb. */
+const SEEDED = Object.freeze({
+  seeded: true,
+  name: "toolchain-0.28.2-4.3.0-4.3.0-4.3.0",
+  from: "/opt/livecheck/toolchains/toolchain-0.28.2-4.3.0-4.3.0-4.3.0",
+  target: "/tmp/bb-livecheck-x/data/plugins/toolchain-0.28.2-4.3.0-4.3.0-4.3.0",
+  downloaded: false,
+});
 
 /** A language result with its phone result, as tools/livecheck.mjs collects it. */
 const withPhone = (result, phone = newLocaleResult()) => ({ ...result, compact: phone });
@@ -52,7 +62,7 @@ function screenRun() {
   for (const name of [slug(SCREEN), ...PHONE_SCREENS]) {
     noteScan(phone, `${name}@${PHONE_WIDTH}`, { translated: 30, left: [], clipped: [] });
   }
-  return asRun(report({ results: { de: withPhone(result, phone) } }), 0, [
+  return asRun(report({ results: { de: withPhone(result, phone) }, toolchain: SEEDED }), 0, [
     "de/settings_appearance.png",
     ...[slug(SCREEN), ...PHONE_SCREENS].map((name) => `de/${name}@${PHONE_WIDTH}.png`),
     "report.json",
@@ -195,7 +205,7 @@ describe("screen scenario", () => {
   });
 
   it("fails a run that counted nothing", () => {
-    const run = asRun(report({ results: { de: withPhone(newLocaleResult()) } }), 0, ["de/settings_appearance.png"]);
+    const run = asRun(report({ results: { de: withPhone(newLocaleResult()) }, toolchain: SEEDED }), 0, ["de/settings_appearance.png"]);
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
       "screens are not just settings_appearance",
       "no translated label counted",
@@ -203,6 +213,43 @@ describe("screen scenario", () => {
       "no translated label counted on the phone",
       "no phone screenshot of settings_appearance, drawer, thread-menu",
     ]);
+  });
+
+  it("fails a run whose bb's plugin build toolchain was downloaded, by bb or by the check (#425)", () => {
+    const taken = screenRun();
+    expect(taken.report.toolchain).toEqual({ seeded: true, name: SEEDED.name, downloaded: false });
+    const byBb = screenRun();
+    byBb.report.toolchain.downloaded = true;
+    expect(screenErrors(byBb, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "bb downloaded its plugin build toolchain although one was seeded",
+    ]);
+    const byCheck = { ...screenRun(), log: `[livecheck] ${TOOLCHAIN_INSTALL}esbuild@0.28.2 (try 1 of 3)\n` };
+    expect(screenErrors(byCheck, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "the check installed bb's plugin build toolchain instead of taking the image's",
+    ]);
+    const none = screenRun();
+    delete none.report.toolchain;
+    expect(screenErrors(none, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "report.json does not say whether bb's plugin build toolchain was seeded",
+    ]);
+  });
+
+  it("takes a bb whose toolchain code the seed does not know, and no other reason for no seed", () => {
+    const unknown = screenRun();
+    unknown.report.toolchain = {
+      seeded: false,
+      reason: "bb-app /usr/local/lib/node_modules/bb-app: its toolchain code (fingerprint 0123456789ab) is not the one the seed was checked against",
+      downloaded: true,
+    };
+    expect(screenErrors(unknown, { locale: "de", bbApp: "0.51.0" })).toEqual([]);
+    const failed = screenRun();
+    failed.report.toolchain = { seeded: false, reason: "bb's plugin build toolchain not installed (3 tries): npm install failed", downloaded: true };
+    expect(screenErrors(failed, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      "bb's plugin build toolchain was not seeded: bb's plugin build toolchain not installed (3 tries): npm install failed",
+    ]);
+    const shapeless = screenRun();
+    shapeless.report.toolchain = { seeded: "yes" };
+    expect(shapeErrors(shapeless.report)).toEqual(["toolchain is not a seed with its name or the reason there is none"]);
   });
 
   it("fails a run without phone translations or phone screenshots", () => {

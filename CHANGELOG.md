@@ -3,6 +3,27 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.116 (bb 0.52.0)
+
+- The live check's throwaway bb gets bb's plugin build toolchain before it
+  starts (#425): esbuild and Tailwind at the versions that bb-app pins,
+  read from its server bundle, installed as bb installs them and with
+  bb's marker, so bb's own check takes them and `bb plugin install`
+  downloads nothing during the run (twice on 2026-12-23 CI's smoke failed
+  there on `EAI_AGAIN registry.npmjs.org`). The toolchain is kept per set
+  of versions next to the bb-app of the cache, in the Actions cache in CI
+  (`.github/actions/bb-toolchain`) and in the Docker image, installed with
+  a time limit per try and three tries (npm retries no failed DNS
+  lookup), and checked before each use, also for what bb does not check:
+  each package loads with its native binary, esbuild's binary runs
+  (#347). It is put only beside the code it was checked against (a
+  fingerprint of how bb names and accepts the directory, versions left
+  out): a bb whose code reads otherwise downloads its own as before, and
+  the log and report.json (`toolchain`) say why. The image's other npm
+  downloads (bb-app, the plugin's dependencies) get three tries too, and
+  the smoke's `screen` run fails when bb or the check downloaded the
+  toolchain.
+
 ## 0.12.115 (bb 0.52.0)
 
 - The MCP gateway's cards translate the rest of bb's words (#427): the

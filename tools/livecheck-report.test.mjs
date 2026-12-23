@@ -428,6 +428,23 @@ describe("collecting a language", () => {
 });
 
 describe("buildReport", () => {
+  it("says whether the throwaway bb's plugin build toolchain was seeded, and whether bb downloaded one (#425)", () => {
+    const base = { bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], results: {} };
+    expect(buildReport(base).toolchain).toBeUndefined();
+    const seeded = { seeded: true, name: "toolchain-0.28.2-4.3.0-4.3.0-4.3.0", from: "/cache/x", target: "/data/plugins/x" };
+    expect(buildReport({ ...base, toolchain: seeded }).toolchain).toEqual({ seeded: true, name: seeded.name });
+    expect(buildReport({ ...base, toolchain: { ...seeded, downloaded: false } }).toolchain).toEqual({
+      seeded: true,
+      name: seeded.name,
+      downloaded: false,
+    });
+    expect(buildReport({ ...base, toolchain: { seeded: false, reason: "no seed", downloaded: true } }).toolchain).toEqual({
+      seeded: false,
+      reason: "no seed",
+      downloaded: true,
+    });
+  });
+
   const collected = () => {
     const result = newLocaleResult();
     noteScan(result, "home", { translated: 9, left: ["Hello", "World", "World"], clipped: [] });

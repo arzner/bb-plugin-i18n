@@ -322,6 +322,12 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * a textarea's line that does not wrap, or `rows` and `lines` of a
  * textarea), which the gate does not fail on yet.
  *
+ * `toolchain` (the throwaway bb's plugin build toolchain, #425,
+ * tools/livecheck-toolchain.mjs) adds `toolchain: { seeded, name }` or
+ * `{ seeded: false, reason }`, with `downloaded` once the plugin is
+ * installed: whether bb downloaded a toolchain itself. A run with --base
+ * has none.
+ *
  * `dialogs` (`{ width, planned, threads, problems }`, given when the local
  * run with agent threads opened bb's dialogs and menus, see
  * tools/livecheck-dialogs.mjs) adds the section `dialogs: { width, planned,
@@ -333,7 +339,7 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * the gate never reads it; tools/livecheck.mjs still exits with 1 on a
  * dialog problem.
  */
-export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth, dialogs }) {
+export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth, dialogs, toolchain }) {
   const json = {
     bbApp,
     complete: problems.length === 0,
@@ -343,6 +349,11 @@ export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, 
     threads: threads.map(threadEntry),
     locales: {},
   };
+  if (toolchain) {
+    json.toolchain = toolchain.seeded
+      ? { seeded: true, name: toolchain.name, ...(toolchain.downloaded === undefined ? {} : { downloaded: toolchain.downloaded }) }
+      : { seeded: false, reason: toolchain.reason, ...(toolchain.downloaded === undefined ? {} : { downloaded: toolchain.downloaded }) };
+  }
   if (dialogs) {
     json.dialogs = {
       width: dialogs.width ?? null,

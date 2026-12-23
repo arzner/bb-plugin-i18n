@@ -174,3 +174,37 @@ describe("the CJK font of the image and of CI (#417)", () => {
     expect(dockerfile).toMatch(/dpkg-query -W -f '\$\{Version\}' fonts-noto-cjk\)" = "\$version"/);
   });
 });
+
+describe("bb's plugin build toolchain in the image (#425)", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const read = (path) => readFileSync(join(root, path), "utf8");
+  const dockerfile = read("docker/livecheck/Dockerfile");
+
+  it("is installed by tools/livecheck-toolchain.mjs into LIVECHECK_TOOLCHAINS, after bb-app and before the plugin's dependencies", () => {
+    const at = (text) => dockerfile.indexOf(text);
+    expect(dockerfile).toContain("ENV LIVECHECK_TOOLCHAINS=/opt/livecheck/toolchains");
+    expect(dockerfile).toContain("COPY tools/livecheck-toolchain.mjs /opt/livecheck/tools/livecheck-toolchain.mjs");
+    expect(dockerfile).toMatch(/node \/opt\/livecheck\/tools\/livecheck-toolchain\.mjs --bb-app "\$\(npm root -g\)\/bb-app" \|\| status=\$\?/);
+    // A bb the seed does not know (exit code 3) still builds; a failed install does not.
+    expect(dockerfile).toContain('[ "$status" = 0 ] || [ "$status" = 3 ]');
+    expect(at('npm install -g "bb-app@')).toBeGreaterThan(-1);
+    expect(at('npm install -g "bb-app@')).toBeLessThan(at("livecheck-toolchain.mjs --bb-app"));
+    expect(at("livecheck-toolchain.mjs --bb-app")).toBeLessThan(at("npm ci"));
+  });
+
+  it("downloads with CI's retry script, which the build context lets in with the toolchain script", () => {
+    const ignore = read("docker/livecheck/Dockerfile.dockerignore").split("\n");
+    expect(ignore).toContain("!tools/livecheck-toolchain.mjs");
+    expect(ignore).toContain("!.github/scripts/retry.sh");
+    expect(dockerfile).toContain("COPY .github/scripts/retry.sh /opt/livecheck/retry.sh");
+    expect(dockerfile).toMatch(/bash \/opt\/livecheck\/retry\.sh \d+ npm install -g "bb-app@/);
+    expect(dockerfile).toMatch(/bash \/opt\/livecheck\/retry\.sh \d+ npm ci /);
+  });
+
+  it("needs nothing but Node's own modules, as the image runs it before npm ci", () => {
+    const source = read("tools/livecheck-toolchain.mjs");
+    const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]);
+    expect(imports.length).toBeGreaterThan(0);
+    for (const name of imports) expect(name).toMatch(/^node:/);
+  });
+});

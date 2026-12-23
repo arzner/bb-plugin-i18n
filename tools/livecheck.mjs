@@ -104,8 +104,16 @@
  * 1 also when the report itself cannot be written (a full disk): the log
  * says so. 130, 143 or 129 after SIGINT, SIGTERM or SIGHUP.
  *
+ * Before the throwaway bb starts, its data directory gets bb's plugin build
+ * toolchain (esbuild and Tailwind at the versions that bb pins), kept in
+ * the cache beside bb-app, so that `bb plugin install` downloads nothing
+ * (#425, tools/livecheck-toolchain.mjs). A bb whose toolchain code is not
+ * the one checked gets none and downloads its own, as before; the log says
+ * which, and report.json too (`toolchain`).
+ *
  * Needs `playwright-core` (a dev dependency), Google Chrome (or CHROME_PATH),
- * npm for downloading bb-app, and for the threads: Claude Code and Codex
+ * npm for downloading bb-app and the toolchain (once per version, three
+ * tries), and for the threads: Claude Code and Codex
  * logged in for the current user. Agent threads run in a demo repository in a
  * temp directory. Chrome and the bb server need a real network stack, so run it
  * outside a command sandbox.
@@ -203,6 +211,7 @@ import {
   pageInputs,
 } from "./livecheck-screens.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
+import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
 
 const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
 
@@ -393,6 +402,12 @@ function findBbApp(version) {
 }
 
 let bb = null;
+/**
+ * The throwaway bb's plugin build toolchain (#425): `{ seeded, name, from }`
+ * or `{ seeded: false, reason }` (tools/livecheck-toolchain.mjs `seed`), and
+ * after the plugin's install `downloaded`, whether bb downloaded one itself.
+ */
+let toolchain = null;
 /** This run's temp directory (WORK_PREFIX): the throwaway bb's, or with --base the demo repository's. */
 let work = null;
 /** `dirId` of `work` when it was made: what is removed at the end must still be that directory. */
@@ -487,6 +502,15 @@ async function startBb() {
   makeWork({ base });
   const dataDir = join(work, "data");
   mkdirSync(dataDir);
+  // bb's plugin build toolchain, there before bb starts (#425): `plugin
+  // install` builds without a download. Optional: without it bb downloads
+  // its own, as before.
+  toolchain = await seedToolchain({ app, dataDir, env: guardEnv(process.env, GUARDED), log });
+  log(
+    toolchain.seeded
+      ? `toolchain ${toolchain.name}: seeded from ${toolchain.from}`
+      : `toolchain not seeded (${toolchain.reason}); bb downloads its own at plugin install`,
+  );
   const logPath = join(work, "bb.log");
   const logFile = openSync(logPath, "a");
   const child = spawn(
@@ -1822,6 +1846,7 @@ function writeReport(results, threads, dialogs) {
     results,
     phoneWidth: PHONE_WIDTH,
     dialogs: dialogs ?? undefined,
+    toolchain: toolchain ?? undefined,
   });
   const markdown = renderMarkdown(json);
   mkdirSync(values.out, { recursive: true });
@@ -1859,6 +1884,11 @@ try {
     const list = installed.plugins ?? installed;
     if (!JSON.stringify(list).includes('"i18n"')) throw new Error("the plugin is not installed in the test bb");
     log("plugin installed from", root);
+    // A seed bb did not take: it looks for its toolchain elsewhere now.
+    toolchain.downloaded = downloadedItself(bb.dataDir);
+    if (toolchain.downloaded) {
+      log(`bb downloaded its plugin build toolchain itself${toolchain.seeded ? ": it did not take the seed" : ""}`);
+    }
     turnOnExperiments();
   }
   // Playwright's own signal handlers would exit before finish() is done

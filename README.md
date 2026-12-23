@@ -2775,6 +2775,25 @@ tab's title (the plugin's name over the shelf, whole in its tooltip) and the
 category link beside the publisher, which bb lets give way first (at 390 px
 it cuts "BB Official" too).
 
+Before the throwaway bb starts, its data directory gets bb's plugin build
+toolchain (#425): esbuild and Tailwind at the versions that bb-app pins (read
+from its server bundle), as bb would download them with npm at
+`bb plugin install`, so the install builds the plugin without a download.
+The check keeps one per set of versions in its cache
+(`~/.cache/bb-plugin-i18n/toolchain-<versions>`, beside the bb-app it
+installs; `LIVECHECK_TOOLCHAINS` moves it), installs it there once (npm, a
+time limit per try, three tries) and checks it before each use as bb does
+(its marker, each package at its version) and more (each package loads with
+its native binary, esbuild's binary runs: npm that lost an optional platform
+package exits 0, #347). CI keeps it in the Actions cache
+([.github/actions/bb-toolchain](.github/actions/bb-toolchain/action.yml)),
+the Docker image has its own. The seed is put only beside the code it was
+checked against (`KNOWN_TOOLCHAIN_CODE` in `tools/livecheck-toolchain.mjs`:
+a fingerprint of how bb names the directory and decides that a toolchain
+there is installed, versions left out): a bb whose code reads otherwise gets
+none and downloads its own, as before, and the log and `toolchain` in
+report.json say why.
+
 The throwaway bb's directory (`bb-livecheck-XXXXXX` in the temp directory:
 its data, its log and the demo repository, some 60 MB) goes at the end of
 the run, also after a failure or a signal. First bb is stopped, together
@@ -2800,7 +2819,8 @@ once.
 Chrome, the CJK font CI installs (the same pinned `fonts-noto-cjk` of Ubuntu
 26.04, version and SHA-256 read from
 [fonts-noto-cjk.env](.github/actions/cjk-font/fonts-noto-cjk.env), #417),
-and bb-app of the snapshot's version, one image tag per version). Its other
+bb-app of the snapshot's version and its plugin build toolchain, one image
+tag per version; what npm downloads there has three tries). Its other
 fonts and its Chrome are still not the runner's (#69). It takes the same options except `--base`, `--bb-app`
 and `--keep`, and writes the report to `--out`, by default
 `livecheck-report-docker/`. The first run builds the image (a few minutes);
@@ -2837,7 +2857,9 @@ later runs reuse it, and a new bb version only adds its own layers.
 `npm run livecheck:smoke` tests the live check itself, so that a broken tool
 does not read as a broken translation. In the same image and isolation as
 `livecheck:docker` it runs the check four times: one screen in one language
-(it must pass, with a report of the documented shape and a screenshot), with
+(it must pass, with a report of the documented shape and a screenshot, and
+bb's plugin build toolchain taken from the image: no download by bb or by
+the check), with
 something already answering on the throwaway bb's port, against a stand-in
 server with a page that shows no translation, two translated pages covered by
 bb's first-run guide and by a dialog, one whose connection drops, and a

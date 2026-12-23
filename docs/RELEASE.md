@@ -759,15 +759,28 @@ container, so that a tool broken by the release does not read as a broken
 translation. CI runs it on every pull request and on `main`, and the release
 job waits for it.
 
-A run of the throwaway bb downloads bb's plugin build toolchain (esbuild and
-Tailwind) with npm when it installs the plugin. When the download of
-esbuild's binary for the platform fails (a slow or reset connection, more
-likely in a container on a busy host), npm drops it without an error and
+The throwaway bb gets bb's plugin build toolchain (esbuild and Tailwind)
+before it starts, from the check's cache (#425; installed there once per
+set of versions, checked before each use; CI's Actions cache, the Docker
+image's own). The log says `toolchain toolchain-<versions>: seeded from …`.
+For a new bb release, look for `toolchain not seeded (… its toolchain code
+(fingerprint …) is not the one the seed was checked against)` in the log
+(the smoke's `screen` run takes it, and the run goes on: bb downloads its
+toolchain itself, as before). Then read how the new bb-app names and checks
+its toolchain directory (`PLUGIN_TOOLCHAIN_PINS` and the code after it in
+`server/dist/start-server.js`, up to `errorPromoting`): if a toolchain that
+`tools/livecheck-toolchain.mjs` installs still passes there, add the new
+fingerprint to `KNOWN_TOOLCHAIN_CODE`; if not, change the script first.
+New versions alone need nothing: they are read from bb-app.
+
+Where bb downloads it itself (no seed, or `--base`), a failed download of
+esbuild's binary for the platform (a slow or reset connection, more likely
+in a container on a busy host) is dropped by npm without an error, and
 bb 0.52 takes the toolchain anyway, so the run ends in `aborted: Error: bb
 plugin install failed (exit code 1): … The package "@esbuild/linux-x64" could
-not be found, and is needed by esbuild …` (#347). Nothing of the plugin is
-wrong: run it again, at a quieter moment; every run downloads the toolchain
-anew.
+not be found, and is needed by esbuild …` (#347); a failed DNS lookup ends it
+in `… npm error code EAI_AGAIN …`. Nothing of the plugin is wrong: run it
+again.
 
 Exit code 1 means some screen or scenario could not be checked: the report
 lists it under "Not checked" and its numbers are incomplete. A run that
