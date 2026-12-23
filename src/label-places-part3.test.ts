@@ -120,7 +120,7 @@ const taskRow = (key: string, title: string) =>
   `<span title="${escape(key)}" class="col-start-2 row-start-2 min-w-0 truncate text-subtle-foreground">${escape(key)}</span>` +
   `<button type="button" class="col-start-1 row-start-1" aria-label="Status"></button>` +
   `<span class="col-start-2 col-span-2 row-start-1 min-w-0 truncate text-sm">${escape(title)}</span></div>`;
-/** The task's card in a thread (`Qd`): its button with the key and the title, then `Hb`. */
+/** The task's card in a message (`Qd`, a message directive): its button with the key and the title, then `Hb`. */
 const taskCard = (key: string, shown = key) =>
   `<div class="relative my-3 flex h-11 items-center gap-1 rounded-lg border px-2 shadow-sm"><button type="button" aria-label="${escape(`${key} — Fix, todo — open in side panel`)}" class="flex min-w-0 flex-1 items-center gap-2">` +
   `<span aria-hidden="true"><svg data-icon="Circle"></svg></span><span aria-hidden="true" class="shrink-0 font-mono text-xs text-muted-foreground">${escape(shown)}</span>` +
@@ -470,19 +470,22 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
     });
 
     it.each(NAMES)("reads a thread's, an attachment's and the notify switch's buttons around %j", (name) => {
-      start(plugin("tasks", threadRow(name) + notifySwitch(`Notify ${name}`) + attachment(name) + uploadChip(name) + taskCard("QA-4")));
+      start(plugin("tasks", threadRow(name) + notifySwitch(`Notify ${name}`) + attachment(name) + uploadChip(name)));
       expectPlaced(hint("detach"), "tasks", `Detach ${name}`, name);
       expectPlaced(hint("notify"), "tasks", `Notify ${name}`, name);
       expectPlaced(hint("view"), "tasks", `View ${name}`, name);
       expectPlaced(hint("retry-upload"), "tasks", `Retry upload of ${name}`, name);
-      expectPlaced(hint("card-open"), "tasks", "Open QA-4 in Tasks", "QA-4");
     });
 
-    it("leaves an image's and a card's button whose caption or key names another", () => {
-      start(plugin("tasks", attachment("a.png").replace(/(<figcaption[^>]*>)a\.png/, "$1b.png") + taskCard("QA-4", "QA-5")));
+    it("leaves an image's button whose caption names another, and a task's card in a message's protected Markdown", () => {
+      start(plugin("tasks", attachment("a.png").replace(/(<figcaption[^>]*>)a\.png/, "$1b.png")));
       expect(hint("view")).toBe(translate("View a.png") ?? "View a.png");
       expect(hint("view")).not.toBe(hints.translate("tasks", "View a.png", "a.png"));
+      // A message directive's card (`Qd`): message content, never read.
+      start(`<div data-markdown-preview="">${plugin("tasks", taskCard("QA-4"))}</div>`);
       expect(hint("card-open")).toBe("Open QA-4 in Tasks");
+      start(plugin("tasks", taskTab("QA-4").replace(">QA-4</div>", ">QA-5</div>")));
+      expect(hint("open-in-tasks")).toBe("Open QA-4 in Tasks");
     });
 
     it.each(IDS)("reads a task's row and the task tab's button around the key %j", (key) => {

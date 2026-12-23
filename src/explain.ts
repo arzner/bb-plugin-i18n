@@ -23,13 +23,14 @@ import {
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import {
   ADJACENT_NAMES,
-  describePlace,
+  describeNameHint,
   isLabelPlace,
   labelRows,
   namesIn,
   readingsIn,
   readLabel,
   readNotice,
+  THREAD_INDICATOR_LABELS,
   translateNotice,
   type NamePlace,
 } from "./name-hints.js";
@@ -359,6 +360,9 @@ function contextEntriesOf(
   return found;
 }
 
+/** The `thread` place's entry of a phone's recent thread with a row's status (translator.ts `PHONE_RECENT_THREAD`). */
+const RECENT_THREAD_STATUS = "Open {name} — {label}";
+
 /**
  * The name hints that would translate `text`: each entry whose words stand
  * around a name in it, with that name. In bb an entry holds when its place
@@ -404,7 +408,9 @@ function nameHintsOf(
     if (isLabelPlace(entry.place)) {
       const row = labelRows(entry.place).find((candidate) => readLabel(candidate, text)?.shape === entry.en);
       const names = row === undefined ? null : readLabel(row, text)!.names;
-      const shown = names === null ? null : row!.shown === "bb-plugin" ? names.map(bundled) : names;
+      // bb's own values of the place read their exact entry (`own`).
+      if (names !== null && row!.own !== undefined && names.every((name) => row!.own!.includes(name)) && exact) continue;
+      const shown = names === null ? null : row!.shown !== undefined ? names.map(bundled) : names;
       const translation = names === null ? null : rules.translate(entry.place, text, names, shown!);
       if (names !== null && translation !== null) {
         found.push({
@@ -427,7 +433,14 @@ function nameHintsOf(
     if (!ADJACENT_NAMES.has(entry.place) && entry.en.includes("{label}")) {
       // A skill's badge holds the providers bb names as its `{label}`, kept
       // as written as on the page (#245).
-      const asWritten = entry.place === "skill" ? (value: string) => value : null;
+      // A phone's recent thread holds a row's status after " — ": bb's own
+      // in the language's words, a plugin's as written (#375, part 3).
+      const asWritten =
+        entry.place === "skill"
+          ? (value: string) => value
+          : entry.place === "thread" && entry.en === RECENT_THREAD_STATUS
+            ? (value: string) => (THREAD_INDICATOR_LABELS.has(value) ? label(value) : value)
+            : null;
       // bb's words for the plugin a skill comes with hold no bracket; the
       // provider's name after them may ("Tools (Codex (Beta) plugin)").
       const fits = (reading: readonly string[]) => entry.place !== "skill" || reading.slice(1).every((name) => !/[()]/.test(name));
@@ -601,7 +614,7 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
   explanation.nameHints?.forEach((entry, index) => {
     const label = index === 0 ? "name hint:   " : "             ";
     lines.push(
-      `${label}${entry.translation}, in ${describePlace(entry.place)} when it shows ` +
+      `${label}${entry.translation}, in ${describeNameHint(entry.place, entry.template)} when it shows ` +
         `${(entry.names ?? [entry.name]).map((name) => JSON.stringify(name)).join(" and ")}, ` +
         `template ${JSON.stringify(entry.template)} (${entry.file})`,
     );

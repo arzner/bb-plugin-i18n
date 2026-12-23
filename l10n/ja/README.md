@@ -1259,7 +1259,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | プラグイン「`{name}`」は互換性がありません：`{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | プロジェクト「`{name}`」 |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 検索：`{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | スレッド「`{name}`」を開く — {label} |
+| Open `{name}` — {label} | a recent thread's link on a phone's home screen, its title and the row's status (bb's own in the language's words, a plugin's as written) | スレッド「`{name}`」を開く — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | 「`{name}`」をクリア |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | このスレッドの `{name}` |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` をエージェントに有効化 |

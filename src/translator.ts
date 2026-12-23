@@ -17,6 +17,7 @@ import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
 import {
   LABEL_PLACES,
+  THREAD_INDICATOR_LABELS,
   readLabel,
   readNotice,
   SETUP_BODY_FIRST_WORDS,
@@ -414,25 +415,7 @@ const PHONE_RECENT_THREAD = "section[data-root-compose-mobile-recents] a[aria-la
 /** A project variable's row in Settings → Projects (ProjectsSettingsSection `Ce`, `we`) and its value field. */
 const VARIABLE_ROW = "div.\\@container\\/variable";
 const VARIABLE_VALUE = "div.relative > input[aria-label]";
-/**
- * bb's own statuses of a thread row's indicator (bb 0.52 plugin-frontend
- * `Td`, `kd`); a plugin may set a row status of its own instead
- * (`experimental_setThreadRowStatus`), which stays as written.
- */
-const THREAD_INDICATOR_LABELS: ReadonlySet<string> = new Set([
-  "Unread thread failed",
-  "Thread needs user input",
-  "Thread working with unsubmitted draft",
-  "Workflow running",
-  "Background agent running",
-  "Background command running",
-  "Plan mode active",
-  "Thread working",
-  "Queued message failed to send",
-  "Thread has a message waiting to send",
-  "Thread has unsubmitted draft",
-  "Unread thread succeeded",
-]);
+
 /**
  * The split mini-map in a sidebar group's header (the same `$r`, while the
  * folded group holds a thread open in a split pane): its `aria-label`

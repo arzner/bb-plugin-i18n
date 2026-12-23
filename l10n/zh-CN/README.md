@@ -1265,7 +1265,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | 插件“`{name}`”不兼容：`{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | 在项目“`{name}`”中 |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 搜索：`{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | 打开对话“`{name}`” — {label} |
+| Open `{name}` — {label} | a recent thread's link on a phone's home screen, its title and the row's status (bb's own in the language's words, a plugin's as written) | 打开对话“`{name}`” — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | 清除“`{name}`” |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 此对话中的 `{name}` |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 为智能体启用 `{name}` |

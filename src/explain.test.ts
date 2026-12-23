@@ -7,7 +7,7 @@ import { dictionaryFor, patternsFor, pluginEntries, REGISTRY, nameHintsFor, usag
 import { explain, formatExplanation, shippedFile } from "./explain.js";
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
 import { readingsIn } from "./name-hints.js";
-import { normalizeKey, translateValue } from "./translate.js";
+import { normalizeKey, resolveValue, translateValue } from "./translate.js";
 
 const MISS = "Qzxv nothing like a label";
 
@@ -302,6 +302,20 @@ describe.each(REGISTRY)("bb i18n translate and the names of third-party plugins 
 describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) => {
   const hints = nameHintsFor(locale)!;
   const file = `dict/${locale}/patterns.json`;
+
+  it("explains a label of the table as bb reads it: bb's own shelf label in the language's words, bb's own values by their exact entry, a phone's status (#375, part 3)", () => {
+    const exact = (value: string) => resolveValue(dictionaryFor(locale), value).output ?? value;
+    const shelf = explain(locale, "View all Thread Management").nameHints?.find(({ place }) => place === "plugin-page");
+    const label = exact("Thread Management");
+    expect(shelf?.translation).toBe(hints.translate("plugin-page", "View all Thread Management", "Thread Management", label));
+    // bb's own ".pdf files" is its exact entry, no reading of the place.
+    expect(explain(locale, ".pdf files").nameHints?.some(({ place }) => place === "renderer-choice") ?? false).toBe(false);
+    // A plugin's own row status after a phone's recent thread stays as written.
+    const recent = explain(locale, "Open Fix — Open README.md in editor").nameHints?.filter(({ template }) => template === "Open {name} — {label}") ?? [];
+    for (const entry of recent) expect(entry.translation).toContain("Open README.md in editor");
+    const own = explain(locale, "Open Fix — Thread working").nameHints?.find(({ template }) => template === "Open {name} — {label}");
+    expect(own?.translation).toContain(exact("Thread working"));
+  });
 
   it("names the hints that translate a row's link, with the title or the machine's name it leaves", () => {
     const text = "Open Fix the login bug";

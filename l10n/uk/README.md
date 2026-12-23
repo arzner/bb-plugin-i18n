@@ -1266,7 +1266,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» несумісний: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | У проєкті «`{name}`» |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | Пошук: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» — {label} |
+| Open `{name}` — {label} | a recent thread's link on a phone's home screen, its title and the row's status (bb's own in the language's words, a plugin's as written) | Відкрити тред «`{name}`» — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | Очистити «`{name}`» |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` у цьому треді |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}`: увімкнено для агентів |

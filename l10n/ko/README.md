@@ -1264,7 +1264,7 @@ in its place, never for another label of the same shape.
 | `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 호환되지 않음: `{name2}` |
 | In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | “`{name}`” 프로젝트에 있음 |
 | Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 검색: `{name}` |
-| Open `{name}` — {label} | the link over a thread's row in the sidebar | “`{name}`” 스레드 열기 — {label} |
+| Open `{name}` — {label} | a recent thread's link on a phone's home screen, its title and the row's status (bb's own in the language's words, a plugin's as written) | “`{name}`” 스레드 열기 — {label} |
 | Clear `{name}` | a plugin's form field, its clear button (the field's title) | “`{name}`” 지우기 |
 | `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 이 스레드의 `{name}` |
 | `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 에이전트용 `{name}` 켜짐 |

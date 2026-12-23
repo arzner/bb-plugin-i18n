@@ -247,6 +247,28 @@
  * build (scripts/build-dictionary.mjs) loads it straight into Node.
  */
 
+/**
+ * bb's own statuses of a thread row's indicator (bb 0.52 plugin-frontend
+ * `Td`, `kd`); a plugin may set a row status of its own instead
+ * (`experimental_setThreadRowStatus`), which stays as written: a phone's
+ * recent thread reads only these after its title (#375, part 3; the
+ * translator and `bb i18n translate` alike).
+ */
+export const THREAD_INDICATOR_LABELS: ReadonlySet<string> = new Set([
+  "Unread thread failed",
+  "Thread needs user input",
+  "Thread working with unsubmitted draft",
+  "Workflow running",
+  "Background agent running",
+  "Background command running",
+  "Plan mode active",
+  "Thread working",
+  "Queued message failed to send",
+  "Thread has a message waiting to send",
+  "Thread has unsubmitted draft",
+  "Unread thread succeeded",
+]);
+
 /** The places whose hints hold their name, in the order the docs list them. */
 export const NAME_PLACES = [
   "thread",
@@ -1018,12 +1040,9 @@ export const LABEL_PLACES = [
     holds: ["aria-label"],
     element: '[data-bb-plugin="tasks"] button.relative.z-10.size-8.shrink-0[aria-label]',
     value: "id",
-    // The task's card in a thread (`Qd`, the key in its button) and the task tab (the key before the button).
-    told: {
-      scope: '[data-bb-plugin="tasks"] div.my-3.h-11, [data-bb-plugin="tasks"] div.h-10.border-b',
-      at: ":scope > button > span.font-mono, :scope > div.font-mono",
-      english: ["{name}"],
-    },
+    // The task tab (`O$`, the key before the button). The task's card in a
+    // message (`Qd`, a message directive) stands in its protected Markdown.
+    told: { scope: '[data-bb-plugin="tasks"] div.h-10.border-b', at: ":scope > div.font-mono", english: ["{name}"] },
   },
   // Settings → Providers, a provider's row (SettingsView `ea`, `na`;
   // settings-section `d`): its menu, told by the name the row shows.
@@ -1720,11 +1739,16 @@ export function describePlace(place: NamePlace): string {
 
 /**
  * Where an entry of `place` with the English `en` is read, in words, for
- * the review sheets: bb's own causes of an answer without the person
- * (#410) by the sentence they end, any other by its place
+ * the review sheets and `bb i18n translate`: bb's own causes of an answer
+ * without the person (#410) by the sentence they end, a phone's recent
+ * thread (#375, part 3) by its link, any other by its place
  * (`describePlace`).
  */
 export function describeNameHint(place: NamePlace, en: string): string {
+  // A phone's recent thread with a row's status (#375, part 3).
+  if (place === "thread" && en === "Open {name} — {label}") {
+    return "a recent thread's link on a phone's home screen, its title and the row's status (bb's own in the language's words, a plugin's as written)";
+  }
   if (!holdsNoName(place, en)) return describePlace(place);
   const sentence = [...SENTENCE_CAUSES].find(([, causes]) => causes.includes(en))![0];
   return `bb's own cause at the end of a warning's detail "${sentence}", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause)`;
