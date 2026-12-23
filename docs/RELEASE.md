@@ -70,9 +70,13 @@ A tier 4 template, of a developer plugin, gets no template in any language
 (step 2, #160): exclude it right away, with that reason.
 The warning is gone when each template has one or the other. It also
 warns about an exclusion that a template covers now or that this bb no
-longer has; remove those from the list. The group "Not looked at yet"
-holds bb 0.52.0's templates that nobody had looked at when the list began
-(#273); a release's new templates never go there.
+longer has; remove those from the list. `npm test` fails on each of these
+warnings (`tools/snapshot.test.mjs`, "gives each of bb's templates a
+template in a language or an exclusion with its reason", #273): once the
+snapshot of a new release is written, the tests stay red until every new
+template is translated or excluded with its reason, so do it before the
+pull request. There is no group to park a template in without looking at
+it: every group says why its templates have no template of their own.
 
 The chunks of the syntax highlighters and of the diff library's worker
 pool (`LIBRARY_CHUNK` in `tools/extract-strings.mjs`: Shiki, its regular

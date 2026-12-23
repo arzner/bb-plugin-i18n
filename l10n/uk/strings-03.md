@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host removed | Хост видалено | index (title) | `src/bb-0.51-03.json` |
+| Host unavailable | Хост недоступний | plugin docs (text) | `src/bb-0.51-09.json` |
+| Host was removed. | Хост видалено. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Hosts | Хости | plugin keep-awake (title) | `src/bb-0.51-09.json` |
+| How devices reach this server | Як пристрої дістаються до цього сервера | AddMachineDialog (title) | `src/bb-0.51-03.json` |
+| How long a question card stays open waiting for your answer. | Як довго картка запитання лишається відкритою в очікуванні твоєї відповіді. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
 | How long the token lasts, from 1s to 24h. Defaults to 1h | Термін дії токена, від 1s до 24h. Типово 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | Як під’єднуються машини | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | Як працюють маркетплейси | SettingsView (title) | `src/bb-0.52-01.json` |
@@ -1010,11 +1016,5 @@
 | Open thread 5 | Відкрити тред 5 |  | `src/bb-0.51-12.json` |
 | Open thread 6 | Відкрити тред 6 |  | `src/bb-0.51-12.json` |
 | Open thread 7 | Відкрити тред 7 |  | `src/bb-0.51-12.json` |
-| Open thread 8 | Відкрити тред 8 |  | `src/bb-0.51-12.json` |
-| Open thread 9 | Відкрити тред 9 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 1. | Відкрити 1-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 2. | Відкрити 2-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 3. | Відкрити 3-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 4. | Відкрити 4-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

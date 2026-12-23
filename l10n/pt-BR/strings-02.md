@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy this key from the scan (repeat or give additional keys) | Copiar esta chave do escaneamento (repita ou informe chaves adicionais) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy to clipboard | Copiar para a área de transferência | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
+| Copy update log | Copiar log da atualização | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
+| Copy URL | Copiar URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
+| Could not change provider availability. | Não foi possível alterar a disponibilidade do provedor. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
+| Could not change whether bb requires sign-in. | Não foi possível alterar se o bb exige login. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | Não foi possível verificar os navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | Não foi possível verificar se a cópia local existe | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Não foi possível verificar quais chaves digitar de novo. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1006,11 +1012,5 @@
 | Host is paused. | O host está pausado. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Host limits | Limites por host | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
 | Host offline | *same as English* | index (title) | `src/bb-0.51-03.json` |
-| Host paused | Host pausado | index (title) | `src/bb-0.51-03.json` |
-| Host removed | Host removido | index (title) | `src/bb-0.51-03.json` |
-| Host unavailable | Host indisponível | plugin docs (text) | `src/bb-0.51-09.json` |
-| Host was removed. | O host foi removido. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Hosts | *same as English* | plugin keep-awake (title) | `src/bb-0.51-09.json` |
-| How devices reach this server | Como os dispositivos alcançam este servidor | AddMachineDialog (title) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

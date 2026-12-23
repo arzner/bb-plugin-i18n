@@ -962,5 +962,57 @@
   {
     "en": "Filters: Type: Included in plugin, BB Official, User",
     "zh-CN": "筛选：类型：包含在插件中、BB Official、用户"
+  },
+  {
+    "en": "Claude Code install is no longer available on this host.",
+    "zh-CN": "此主机上已不再提供 Claude Code 的安装。"
+  },
+  {
+    "en": "Claude Code update is no longer available on this host.",
+    "zh-CN": "此主机上已不再提供 Claude Code 的更新。"
+  },
+  {
+    "en": "Codex install is no longer available on this host.",
+    "zh-CN": "此主机上已不再提供 Codex 的安装。"
+  },
+  {
+    "en": "Codex update is no longer available on this host.",
+    "zh-CN": "此主机上已不再提供 Codex 的更新。"
+  },
+  {
+    "en": "Pi install is no longer available on this host.",
+    "zh-CN": "此主机上已不再提供 Pi 的安装。"
+  },
+  {
+    "en": "Pi update is no longer available on this host.",
+    "zh-CN": "此主机上已不再提供 Pi 的更新。"
+  },
+  {
+    "en": "This ACP agent install is not available on this host.",
+    "zh-CN": "此主机上不提供此 ACP 智能体的安装。"
+  },
+  {
+    "en": "This ACP agent update is not available on this host.",
+    "zh-CN": "此主机上不提供此 ACP 智能体的更新。"
+  },
+  {
+    "en": "Set tokenId in the plugin's settings.",
+    "zh-CN": "请在插件设置中设置 tokenId。"
+  },
+  {
+    "en": "Set tokenSecret in the plugin's settings.",
+    "zh-CN": "请在插件设置中设置 tokenSecret。"
+  },
+  {
+    "en": "Set tokenId and tokenSecret in the plugin's settings.",
+    "zh-CN": "请在插件设置中设置 tokenId 和 tokenSecret。"
+  },
+  {
+    "en": "Codex token exchange returned an invalid ID token. Start again.",
+    "zh-CN": "Codex 令牌交换返回了无效的 ID 令牌，请重新开始。"
+  },
+  {
+    "en": "Codex ID token does not include a ChatGPT account id. Start again.",
+    "zh-CN": "Codex ID 令牌中没有 ChatGPT 账号 ID，请重新开始。"
   }
 ]

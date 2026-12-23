@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server move | Serverumzug | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
+| Server move abandoned | Serverumzug aufgegeben | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
+| Server move cancelled | Serverumzug abgebrochen | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
+| Server move stopped | Serverumzug gestoppt | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
+| Server not reachable | Server nicht erreichbar | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
+| Server performance diagnostics | Leistungsdiagnose des Servers | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
+| Server profiles | Serverprofile |  | `src/bb-0.50-13.json` |
+| Server Switcher | *same as English* |  | `src/bb-0.50-13.json` |
 | Server switcher | Serverwechsler | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
 | Servers | Server | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.50-01.json` |
 | Service | Dienst | ToolsView (text) | `src/bb-0.50-26.json` |
@@ -32,6 +40,9 @@
 | Set priority… | Priorität festlegen… | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | Die Anzahl nur für den Checkout eines Rechners festlegen, mit der ID aus \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | Lege den Standard-Agent und seine Reihenfolge in den Anbieterauswahlen fest. Jeden Anbieter konfigurierst du auf seiner Plugin-Seite unter Plugins. |  | `src/bb-0.50-13.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | Trage tokenId und tokenSecret in den Einstellungen des Plugins ein. |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | Trage tokenId in den Einstellungen des Plugins ein. |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | Trage tokenSecret in den Einstellungen des Plugins ein. |  | `src/bb-0.52-templates.json` |
 | Set up | Einrichten | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.50-01.json` |
 | Set up a project on it → | Ein Projekt darauf einrichten → |  | `src/bb-0.50-13.json` |
 | Set up by bb | Von bb eingerichtet | plugin tailscale (text) | `src/bb-0.51.json` |
@@ -730,6 +741,8 @@
 | Thinking... | Denkt nach… |  | `src/bb-0.50-14.json` |
 | Thinking… | Denkt nach… | thread-detail (text) | `src/bb-0.50-23.json` |
 | third-party marketplace | Marktplatz eines Drittanbieters |  | `src/bb-0.50-14.json` |
+| This ACP agent install is not available on this host. | Die Installation dieses ACP-Agenten ist auf diesem Host nicht verfügbar. |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | Das Update dieses ACP-Agenten ist auf diesem Host nicht verfügbar. |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | Diese Aktion lässt sich nicht rückgängig machen. | ThreadDeleteDialog (text) | `src/bb-0.50-24.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | Diese App meldet ihre Build-Nummer nicht. Lade die neueste APK herunter, um nach Updates zu suchen. |  | `src/bb-0.50-21.json` |
 | This application link is blocked or invalid. | Dieser App-Link ist blockiert oder ungültig. | index (text) | `src/bb-0.50-04.json` |
@@ -995,18 +1008,5 @@
 | Turn bb into … | Mach aus bb … |  | `src/bb-0.50-14.json` |
 | Turn didn't start · sends on the next turn | Nicht gestartet · in der nächsten Runde | thread-detail (text) | `src/bb-0.50-23.json` |
 | Turn failed | Runde fehlgeschlagen | thread-detail (text) | `src/bb-0.52-01.json` |
-| Turn finished — reply needed | Runde beendet – Antwort nötig |  | `src/bb-0.50-14.json` |
-| Turn is not steerable | Die Runde lässt sich nicht lenken |  | `src/bb-0.50-14.json` |
-| Turn off | Ausschalten | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50-16.json` |
-| Turn off plugin safe mode | Plugin-Sicherheitsmodus ausschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Turn off remote access? | Fernzugriff ausschalten? | plugin connect (text) | `src/bb-0.50-29.json` |
-| Turn on | Einschalten | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50-16.json` |
-| Turn on HTTPS certificates | HTTPS-Zertifikate aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
-| Turn on MagicDNS | MagicDNS aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
-| Turn on plugin safe mode | Plugin-Sicherheitsmodus einschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Schalte „Anmeldung verlangen“ ein, bevor du bb über die Route im lokalen Netzwerk, Tailscale oder einen Proxy für andere Geräte öffnest. Dieser Computer muss sich nie anmelden. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Schalte das aus, wenn deine Agent-CLIs außerhalb von bb aktualisiert werden. Diese Seite listet ihre Updates weiterhin. | SettingsView (description) | `src/bb-0.51.json` |
-| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Schalte das aus, um für alle neuen Runden die Standard-Service-Stufe zu verwenden, auch für Runden aus Nachrichten in der Warteschlange und Automatisierungen. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Turning off keeps this bb signed in to your bb account. | Nach dem Ausschalten bleibt dieses bb bei deinem bb-Konto angemeldet. | plugin connect (note) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin updates | Plugin-Updates | SettingsView (label) | `src/bb-0.50-20.json` |
+| Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.50-01.json` |
+| Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | Plugins fügen bb Oberflächen, Befehle, Dienste, Zeitpläne und Skills hinzu. Installiere ein offizielles Plugin oder beschreibe dein eigenes und baue es aus einem Prompt. |  | `src/bb-0.50-11.json` |
+| Plugins options | Plugin-Optionen |  | `src/bb-0.50-11.json` |
+| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Plugins laufen als voll vertrauenswürdiger Code mit Zugriff auf deinen Computer. Installiere nur aus Quellen, denen du vertraust. | plugin-ui (text) | `src/bb-0.50-17.json` |
+| Plugins that ship with bb. | Plugins, die mit bb ausgeliefert werden. | marketplace (description) | `src/bb-0.50-26.json` |
+| Plugins → connect | *same as English* |  | `src/bb-0.50-11.json` |
+| Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51.json` |
 | Point localhost links at this host. | localhost-Links auf diesen Host leiten. |  | `src/bb-0.50-11.json` |
 | Port | *same as English* | plugin connect (placeholder) | `src/bb-0.50-29.json` |
 | Port module to TS | Modul auf TS portieren |  | `src/bb-0.50-11.json` |
@@ -999,13 +1007,5 @@
 | Server (detected) | Server (erkannt) |  | `src/bb-0.52-02.json` |
 | Server address | Serveradresse | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50-01.json` |
 | Server machine | Server-Rechner | plugin docs (text) | `src/bb-0.50-29.json` |
-| Server move | Serverumzug | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
-| Server move abandoned | Serverumzug aufgegeben | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
-| Server move cancelled | Serverumzug abgebrochen | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
-| Server move stopped | Serverumzug gestoppt | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
-| Server not reachable | Server nicht erreichbar | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
-| Server performance diagnostics | Leistungsdiagnose des Servers | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
-| Server profiles | Serverprofile |  | `src/bb-0.50-13.json` |
-| Server Switcher | *same as English* |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

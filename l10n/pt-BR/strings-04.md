@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 6 | Abrir conversa 6 |  | `src/bb-0.51-12.json` |
+| Open thread 7 | Abrir conversa 7 |  | `src/bb-0.51-12.json` |
+| Open thread 8 | Abrir conversa 8 |  | `src/bb-0.51-12.json` |
+| Open thread 9 | Abrir conversa 9 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | Abrir a conversa visível 1 da barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | Abrir a conversa visível 2 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 3. | Abrir a conversa visível 3 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 4. | Abrir a conversa visível 4 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 5. | Abrir a conversa visível 5 da barra lateral. |  | `src/bb-0.51-12.json` |
@@ -126,9 +132,11 @@
 | Personalize how bb looks and feels. | Personalize a aparência e o jeito do bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Celular pareado | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi install is no longer available on this host. | A instalação do Pi não está mais disponível neste host. |  | `src/bb-0.52-templates.json` |
 | Pi provider | Provedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | A execução do Pi falhou |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | A execução do Pi foi interrompida inesperadamente; nenhuma retomada automática foi tentada |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | A atualização do Pi não está mais disponível neste host. |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | O arquivo de sessão do pi não é uma sessão do pi válida, então a conversa continua em uma nova sessão sem o contexto anterior. |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | O arquivo de sessão do pi estava faltando, então a conversa continua sem o contexto anterior. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Escolha outro destino, ou use a opção de pasta existente para apontar para o que já está lá. | root-compose (text) | `src/bb-0.51-05.json` |
@@ -1000,13 +1008,5 @@
 | Set priority | Definir prioridade | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | Definir prioridade como… | plugin tasks (label) | `src/bb-0.51-10.json` |
 | Set priority, currently High | Definir prioridade, atual: Alta |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | Definir prioridade, atual: Baixa |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | Definir prioridade, atual: Média |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | Definir prioridade, atual: Sem prioridade |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | Definir prioridade, atual: Urgente |  | `src/bb-0.52-templates.json` |
-| Set priority… | Definir prioridade… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Definir a quantidade só para a cópia local de uma máquina, com o id que \`bb host list\` mostra | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set up | Configurar | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
-| Set up by bb | Configurado pelo bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

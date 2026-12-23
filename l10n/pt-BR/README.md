@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5105 |
+| translated | 5118 |
 | kept in English on purpose | 55 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 816 |
-| hints with the name their place shows | 215 |
+| templates | 841 |
+| hints with the name their place shows | 217 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 30 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not change whether bb requires sig… |
-| [2](strings-02.md) | Could not check installed browsers. | How devices reach this server |
-| [3](strings-03.md) | How long a question card stays open wait… | Open visible sidebar thread 2. |
-| [4](strings-04.md) | Open visible sidebar thread 3. | Set up by bb |
-| [5](strings-05.md) | Set up machine access | Utilities |
-| [6](strings-06.md) | Value | ⚡ agent |
+| [1](strings-01.md) | % left | Copy the whole address from the browser'… |
+| [2](strings-02.md) | Copy this key from the scan (repeat or g… | Host offline |
+| [3](strings-03.md) | Host paused | Open thread 5 |
+| [4](strings-04.md) | Open thread 6 | Set priority, currently High |
+| [5](strings-05.md) | Set priority, currently Low | Use this server's private tailnet addres… |
+| [6](strings-06.md) | Use this tool only when you are blocked… | ⚡ agent |
 
 ## Templates
 
@@ -908,6 +908,31 @@ examples of the numbers it is used for.
 | `{n}` tokens | **0, 1:** `{n}` token<br>**1000000, 2, 3, 4:** `{n}` tokens |
 | `{n}` / `{n2}` tokens | **0, 1:** `{n}` / `{n2}` token<br>**1000000, 2, 3, 4:** `{n}` / `{n2}` tokens |
 | More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | **0, 1:** Mais, Tarefas: `{n}` tarefa aberta<br>**1000000, 2, 3, 4:** Mais, Tarefas: `{n}` tarefas abertas |
+| Building the `{name}` Modal image (first launch)… | Gerando a imagem Modal `{name}` (primeira execução)… |
+| Preparing the `{name}` Modal image… | Preparando a imagem Modal `{name}`… |
+| Using the `{name}` Modal image… | Usando a imagem Modal `{name}`… |
+| Codex authorization failed (HTTP `{n}`). Start again. | A autorização do Codex falhou (HTTP `{n}`). Comece de novo. |
+| Codex token exchange failed (HTTP `{n}`). Start again. | A troca de token do Codex falhou (HTTP `{n}`). Comece de novo. |
+| Listening for OpenRouter OAuth callback on `{name}` | Aguardando o callback OAuth do OpenRouter em `{name}` |
+| An agent in this thread wants to use `{name}`. | Um agente nesta conversa quer usar `{name}`. |
+| It goes to `{name}` only; the agent never sees it. | Vai só para `{name}`; o agente nunca vê. |
+| This directory belongs to environment `{name}`; reuse that environment instead. | Esta pasta pertence ao ambiente `{name}`; reutilize esse ambiente. |
+| Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | O Tailscale Funnel está ativado para este endereço, então qualquer pessoa na internet pode acessar o bb. Desative com \`tailscale funnel --https=`{n}` off\`. |
+| `{n}` checkouts couldn’t be removed. First error: {message} | Não foi possível remover `{n}` cópias locais. Primeiro erro: {message} |
+| Use "owner/repo" for every entry. Invalid: `{name}` | Use “owner/repo” em todas as entradas. Inválidas: `{name}` |
+| bb cloud answered HTTP `{n}` | O bb cloud respondeu HTTP `{n}` |
+| Path does not exist: `{name}` | O caminho não existe: `{name}` |
+| Path is not a git repository: `{name}` | O caminho não é um repositório git: `{name}` |
+| Environment not found: `{name}` | Ambiente não encontrado: `{name}` |
+| Folder path no longer exists: `{name}` | O caminho da pasta não existe mais: `{name}` |
+| GitHub rate limit: retry after `{name}` | Limite de requisições do GitHub: tente de novo depois de `{name}` |
+| gh pr view timed out after `{n}`ms | gh pr view excedeu o tempo limite após `{n}` ms |
+| gh api graphql timed out after `{n}`ms | gh api graphql excedeu o tempo limite após `{n}` ms |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes deve ser um número inteiro entre 0 e `{n}`, não `{name}`. |
+| Kimi Code device token request failed with status `{n}` | A solicitação do token de dispositivo do Kimi Code falhou com o status `{n}` |
+| Kimi Code device token request failed (status `{n}`) | A solicitação do token de dispositivo do Kimi Code falhou (status `{n}`) |
+| Meta device token request failed with status `{n}` | A solicitação do token de dispositivo da Meta falhou com o status `{n}` |
+| OpenAI Codex device auth failed with status `{n}` | A autorização do dispositivo do OpenAI Codex falhou com o status `{n}` |
 
 ## Hints with the name their place shows
 
@@ -1033,8 +1058,8 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Abrir com `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Mudar para `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` desconectado |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Rodando `{name}` |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Executado: `{name}` |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Rodando `{name}` |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Executado: `{name}` |
 | Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modelo alternativo: `{name}` → `{name2}` |
 | Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Reconectando... `{name}`/`{name2}` |
 | `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` foi negado automaticamente |
@@ -1136,6 +1161,8 @@ in its place, never for another label of the same shape.
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — contém uma conversa aberta em divisão |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: uma janela de uso de uma conta já está pelo menos 80% usada. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: uma janela de uso de uma conta já está pelo menos 95% usada. |
+| Reading on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Lendo em `{name}` |
+| Read on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Lido em `{name}` |
 
 ## The sidebar's usage panel
 

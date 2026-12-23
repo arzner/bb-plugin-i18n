@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host offline | 主機離線 | index (title) | `src/bb-0.51-03.json` |
+| Host paused | 主機已暫停 | index (title) | `src/bb-0.51-03.json` |
+| Host removed | 主機已移除 | index (title) | `src/bb-0.51-03.json` |
+| Host unavailable | 主機無法使用 | plugin docs (text) | `src/bb-0.51-09.json` |
+| Host was removed. | 主機已被移除。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Hosts | 主機 | plugin keep-awake (title) | `src/bb-0.51-09.json` |
 | How devices reach this server | 裝置如何連線到此伺服器 | AddMachineDialog (title) | `src/bb-0.51-03.json` |
 | How long a question card stays open waiting for your answer. | 問題卡片等待你回答時保持開啟的時長。 | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
 | How long the token lasts, from 1s to 24h. Defaults to 1h | 權杖有效期，從 1s 到 24h。預設為 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1010,11 +1016,5 @@
 | Open thread 3 | 開啟對話 3 |  | `src/bb-0.51-12.json` |
 | Open thread 4 | 開啟對話 4 |  | `src/bb-0.51-12.json` |
 | Open thread 5 | 開啟對話 5 |  | `src/bb-0.51-12.json` |
-| Open thread 6 | 開啟對話 6 |  | `src/bb-0.51-12.json` |
-| Open thread 7 | 開啟對話 7 |  | `src/bb-0.51-12.json` |
-| Open thread 8 | 開啟對話 8 |  | `src/bb-0.51-12.json` |
-| Open thread 9 | 開啟對話 9 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 1. | 開啟側邊欄中第 1 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 2. | 開啟側邊欄中第 2 個可見對話。 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

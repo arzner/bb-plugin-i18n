@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission limit | Лимит прав доступа | MachineSettingsView (aria-label, title) | `src/batch1.json` |
+| Permission mode | Режим доступа | ProjectDetailSettingsView, thread-and-compose (label) | `src/batch3.json` |
+| Permission mode: Accept Edits - Applies edits inside the workspace automatically. Anything beyond the workspace asks you first. | Режим доступа: принятие правок — правки внутри рабочей области применяются автоматически. Всё за её пределами сначала спрашивает тебя. |  | `src/wave5.json` |
+| Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Режим доступа: одобряй за меня — та же песочница рабочей области, запросы проверяются автоматически. Действия с высоким риском всё равно могут вернуться к тебе. |  | `src/wave5.json` |
+| Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine. | Режим доступа: полный доступ — без песочницы и подтверждений, агент может запустить на твоей машине что угодно. |  | `core.json` |
+| Permission request | Запрос доступа | thread-detail (text) | `src/wave2-10.json` |
 | Permission: Network access | Разрешение: доступ к сети |  | `core.json` |
 | permissionModeRank(mode) | *same as English* |  | `src/wave2-12.json` |
 | Permissions | Разрешения | plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
@@ -26,11 +32,13 @@
 | Pi completes each assistant message on time, Claude Code threads fork when | Pi завершает каждое сообщение ассистента вовремя, треды Claude Code форкаются, когда |  | `src/wave5.json` |
 | Pi Gateways | Шлюзы Pi |  | `src/wave6.json` |
 | Pi Gateways settings | Настройки шлюзов Pi |  | `src/wave6.json` |
+| Pi install is no longer available on this host. | Установка Pi больше недоступна на этом хосте. |  | `src/bb-0.52-templates.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `core.json` |
 | pi reserves this name for itself. It cannot be edited here. | Это имя pi занял под себя. Здесь его редактировать нельзя. |  | `src/pi-gateways.json` |
 | Pi run failed | Запуск Pi не удался |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
 | Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
+| Pi update is no longer available on this host. | Обновление Pi больше недоступно на этом хосте. |  | `src/bb-0.52-templates.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сессии pi не является корректной сессией pi, поэтому разговор продолжается в новой сессии без прежнего контекста. |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | Файла сессии pi не было, поэтому разговор продолжается без прежнего контекста. |  | `src/bb-0.52-notices.json` |
@@ -999,13 +1007,5 @@
 | Search files | Поиск файлов | NewTabPage, ThreadInfoEntries, thread-detail (aria-label, placeholder, text) | `core.json` |
 | Search files and actions | Поиск файлов и действий | NewTabPage (text) | `src/bb-0.50.json` |
 | Search installed plugins | Поиск установленных плагинов | ToolsView (searchPlaceholder) | `src/wave2-01.json` |
-| Search keyboard shortcuts | Поиск горячих клавиш | SettingsView (aria-label) | `src/batch2.json` |
-| Search machines | Поиск машин | root-compose (aria-label, label, placeholder) | `src/bb-0.50.json` |
-| Search models | Поиск моделей | thread-and-compose (aria-label, placeholder) | `src/batch1.json` |
-| Search my home directory (max depth 3) for git repositories touched in the last 30 days and import only those projects into bb using the cli | Найди в моей домашней папке (глубина до 3) git-репозитории, которые менялись за последние 30 дней, и импортируй в bb только эти проекты через cli |  | `src/wave2-10.json` |
-| Search notes | Поиск заметок | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |
-| Search parent threads | Поиск родительских тредов | ThreadInfoEntries (aria-label, label) | `src/bb-0.50.json` |
-| Search plugins | Поиск плагинов | ToolsView (text) | `src/wave2-01.json` |
-| Search plugins... | Поиск плагинов... | ToolsView (searchPlaceholder) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

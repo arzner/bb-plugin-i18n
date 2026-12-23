@@ -978,5 +978,57 @@
   {
     "en": "Filters: Type: Included in plugin, BB Official, User",
     "es": "Filtros: Tipo: Incluido en el plugin, BB Official, usuario"
+  },
+  {
+    "en": "Claude Code install is no longer available on this host.",
+    "es": "La instalación de Claude Code ya no está disponible en este host."
+  },
+  {
+    "en": "Claude Code update is no longer available on this host.",
+    "es": "La actualización de Claude Code ya no está disponible en este host."
+  },
+  {
+    "en": "Codex install is no longer available on this host.",
+    "es": "La instalación de Codex ya no está disponible en este host."
+  },
+  {
+    "en": "Codex update is no longer available on this host.",
+    "es": "La actualización de Codex ya no está disponible en este host."
+  },
+  {
+    "en": "Pi install is no longer available on this host.",
+    "es": "La instalación de Pi ya no está disponible en este host."
+  },
+  {
+    "en": "Pi update is no longer available on this host.",
+    "es": "La actualización de Pi ya no está disponible en este host."
+  },
+  {
+    "en": "This ACP agent install is not available on this host.",
+    "es": "La instalación de este agente ACP no está disponible en este host."
+  },
+  {
+    "en": "This ACP agent update is not available on this host.",
+    "es": "La actualización de este agente ACP no está disponible en este host."
+  },
+  {
+    "en": "Set tokenId in the plugin's settings.",
+    "es": "Configura tokenId en los ajustes del plugin."
+  },
+  {
+    "en": "Set tokenSecret in the plugin's settings.",
+    "es": "Configura tokenSecret en los ajustes del plugin."
+  },
+  {
+    "en": "Set tokenId and tokenSecret in the plugin's settings.",
+    "es": "Configura tokenId y tokenSecret en los ajustes del plugin."
+  },
+  {
+    "en": "Codex token exchange returned an invalid ID token. Start again.",
+    "es": "El intercambio de tokens de Codex devolvió un token de ID no válido. Empieza de nuevo."
+  },
+  {
+    "en": "Codex ID token does not include a ChatGPT account id. Start again.",
+    "es": "El token de ID de Codex no incluye un ID de cuenta de ChatGPT. Empieza de nuevo."
   }
 ]

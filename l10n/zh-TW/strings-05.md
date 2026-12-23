@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set priority, currently Low | 設定優先順序，目前為「低」 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | 設定優先順序，目前為「中」 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | 設定優先順序，目前為「無優先順序」 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | 設定優先順序，目前為「緊急」 |  | `src/bb-0.52-templates.json` |
+| Set priority… | 設定優先順序… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Set the count for one machine's checkout only, as \`bb host list\` prints its id | 僅為某台機器的工作副本設定數量，使用 \`bb host list\` 輸出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | 請在外掛設定中設定 tokenId 和 tokenSecret。 |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | 請在外掛設定中設定 tokenId。 |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | 請在外掛設定中設定 tokenSecret。 |  | `src/bb-0.52-templates.json` |
+| Set up | 設定 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
+| Set up by bb | 由 bb 設定 | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Set up machine access | 設定機器存取 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
 | Set up outside bb, so bb won't remove it | 在 bb 之外設定，因此 bb 不會移除它 | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | 在「設定 → Tailscale」中為 bb 設定 Tailscale Serve，或執行 bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
@@ -572,6 +583,8 @@
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 它們都有未提交的變更，移除後會遺失。它們的分支會保留。此操作無法復原。 |  | `src/bb-0.52-templates.json` |
 | Thinking | 思考中 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | 思考中… | thread-detail (text) | `src/bb-0.51-06.json` |
+| This ACP agent install is not available on this host. | 此主機上不提供此 ACP 代理程式的安裝。 |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | 此主機上不提供此 ACP 代理程式的更新。 |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | 此操作無法復原。 | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | 此應用程式未回報其建置編號。請下載最新的 APK 以檢查更新。 |  | `src/bb-0.51-06.json` |
 | This application link is blocked or invalid. | 此應用程式連結已被封鎖或無效。 | index (text) | `src/bb-0.51-06.json` |
@@ -995,18 +1008,5 @@
 | Use this bb from any device, anywhere — powered by getbb.app. | 在任何地方、任何裝置上使用此 bb — 由 getbb.app 提供支援。 | plugin connect (description) | `src/bb-0.51-10.json` |
 | Use this destination | 使用此目標 | root-compose (aria-label) | `src/bb-0.51-07.json` |
 | Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 使用此伺服器的私有 tailnet 位址（Tailscale Serve）。各機器必須在同一個 tailnet 中。 | plugin tailscale (description) | `src/bb-0.51-11.json` |
-| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | 僅當代理程式卡在一個確實應由使用者做出的決定上時才使用此工具：即無法從要求、程式碼或合理的預設值中得出的決定。使用說明： - 使用者隨時可以選擇「其他」來輸入自訂文字 - 使用 multiSelect: true 可讓一個問題選擇多個答案 - 如果代理程式推薦某個選項，會將其放在清單第一位，並在其標籤結尾加上「(Recommended)」。此工具用於使用者的回答會改變代理程式下一步行動的決定，而不是有慣常預設值的選擇，或代理程式可以自行在程式碼庫中確認的事實。在這些情況下，代理程式會選擇顯而易見的選項，在回應中提及，然後繼續。預覽功能：在呈現需要使用者以視覺方式比較的具體內容時，可使用選項的選用 \`preview\` 欄位： - UI 版面配置或元件的 ASCII 草圖 - 展示不同實作的程式碼片段 - 圖表的不同變化 - 設定範例。預覽內容會以 Markdown 形式在等寬方塊中呈現。支援含換行的多行文字。選項被選取後，預覽會顯示在其下方。對於標籤和描述就足以說明的簡單偏好問題，不使用預覽。注意：預覽僅支援單選問題（不支援 multiSelect）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
-| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 以要求的結構化格式傳回代理程式的最終回應。代理程式必須在回應結尾以 {"value": ...} 呼叫此工具恰好一次，以提供結構化輸出。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
-| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大寫字母、數字和底線，並以字母或底線開頭。 | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Use your own OAuth app in Settings | 在設定中使用你自己的 OAuth 應用程式 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Used for prompt voice input. | 用於提示詞的語音輸入。 | SettingsView (text) | `src/bb-0.51-07.json` |
-| Used just now | 使用：剛剛 |  | `src/bb-0.52-templates.json` |
-| used just now | 上次使用 剛剛 |  | `core.json` |
-| User | 使用者 | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
-| User answer requested | 已請求使用者回答 | thread-detail (text) | `src/bb-0.51-07.json` |
-| User commands | 使用者命令 | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
-| User messages | 使用者訊息 |  | `src/claude-code-context.json` |
-| Using the parent Account Pooler | 正在使用上層 Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Utilities | 實用工具 | marketplace (displayName) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

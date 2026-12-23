@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 9 | Abrir hilo 9 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | Abre el hilo visible 1 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | Abre el hilo visible 2 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 3. | Abre el hilo visible 3 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 4. | Abre el hilo visible 4 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 5. | Abre el hilo visible 5 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 6. | Abre el hilo visible 6 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 7. | Abre el hilo visible 7 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 8. | Abre el hilo visible 8 de la barra lateral. |  | `src/bb-0.51-12.json` |
@@ -123,9 +129,11 @@
 | Personalize how bb looks and feels. | Personaliza el aspecto y la sensación de bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Teléfono vinculado | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi install is no longer available on this host. | La instalación de Pi ya no está disponible en este host. |  | `src/bb-0.52-templates.json` |
 | Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | La actualización de Pi ya no está disponible en este host. |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | El archivo de sesión de pi no es una sesión de pi válida, así que la conversación continúa en una sesión nueva sin su contexto anterior. |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | Faltaba el archivo de sesión de pi, así que la conversación continúa sin su contexto anterior. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
@@ -1002,13 +1010,5 @@
 | Set priority, currently Low | Establecer prioridad, actualmente: Baja |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | Establecer prioridad, actualmente: Media |  | `src/bb-0.52-templates.json` |
 | Set priority, currently No priority | Establecer prioridad, actualmente: Sin prioridad |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | Establecer prioridad, actualmente: Urgente |  | `src/bb-0.52-templates.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Fija la cantidad solo para la copia de trabajo de una máquina, con el id que muestra \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set up | Configurar | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
-| Set up by bb | Configurado por bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up machine access | Configurar acceso de máquinas | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
-| Set up outside bb, so bb won't remove it | Configurado fuera de bb, así que bb no lo quitará | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Configura Tailscale Serve para bb en Ajustes → Tailscale o ejecuta bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Configura Tailscale Serve para este bb (puerto 443, o el puerto propio de bb si el 443 está ocupado) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

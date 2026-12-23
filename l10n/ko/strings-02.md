@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy this key from the scan (repeat or give additional keys) | 스캔 결과에서 이 키 복사(반복하거나 추가 키 지정) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy to clipboard | 클립보드에 복사 | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
+| Copy update log | 업데이트 로그 복사 | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
+| Copy URL | URL 복사 | plugin connect (aria-label) | `src/bb-0.52-04.json` |
+| Could not change provider availability. | 공급자 사용 여부를 변경할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
+| Could not change whether bb requires sign-in. | bb의 로그인 필수 여부를 변경할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | 설치된 브라우저를 확인할 수 없습니다. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | 작업 사본이 있는지 확인할 수 없습니다 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | 다시 입력할 키를 확인할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1006,11 +1012,5 @@
 | Host is offline. | 호스트가 오프라인입니다. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Host is paused. | 호스트가 일시 중지되었습니다. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Host limits | 호스트 한도 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Host offline | 호스트 오프라인 | index (title) | `src/bb-0.51-03.json` |
-| Host paused | 호스트 일시 중지됨 | index (title) | `src/bb-0.51-03.json` |
-| Host removed | 호스트 제거됨 | index (title) | `src/bb-0.51-03.json` |
-| Host unavailable | 호스트를 사용할 수 없음 | plugin docs (text) | `src/bb-0.51-09.json` |
-| Host was removed. | 호스트가 제거되었습니다. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Hosts | 호스트 | plugin keep-awake (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5218 |
+| translated | 5231 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 813 |
-| hints with the name their place shows | 215 |
+| templates | 838 |
+| hints with the name their place shows | 217 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
 | sentences translated as one unit | 120 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy command |
-| [2](strings-02.md) | Copy commit SHA | Hide footer |
-| [3](strings-03.md) | Hide from | Open server settings |
-| [4](strings-04.md) | Open settings | semver range |
-| [5](strings-05.md) | Send | Usage could not be collected. |
-| [6](strings-06.md) | Usage could not be collected. Showing la… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy checkout value |
+| [2](strings-02.md) | Copy Claude authorization URL | Hidden sections |
+| [3](strings-03.md) | Hide | Open on skills.sh |
+| [4](strings-04.md) | Open or close the focused composer's mod… | Select the previous model of the compose… |
+| [5](strings-05.md) | Select the previous provider for the com… | Updating plan |
+| [6](strings-06.md) | Updating plugin… | ⚡ agent |
 
 ## Templates
 
@@ -902,6 +902,31 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` tokens | `{n}`トークン |
 | `{n}` / `{n2}` tokens | `{n}` / `{n2}`トークン |
 | More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | その他、タスク：`{n}`件の未完了タスク |
+| Building the `{name}` Modal image (first launch)… | Modal イメージ `{name}` をビルドしています（初回起動）… |
+| Preparing the `{name}` Modal image… | Modal イメージ `{name}` を準備しています… |
+| Using the `{name}` Modal image… | Modal イメージ `{name}` を使用しています… |
+| Codex authorization failed (HTTP `{n}`). Start again. | Codex の認可に失敗しました（HTTP `{n}`）。最初からやり直してください。 |
+| Codex token exchange failed (HTTP `{n}`). Start again. | Codex のトークン交換に失敗しました（HTTP `{n}`）。最初からやり直してください。 |
+| Listening for OpenRouter OAuth callback on `{name}` | `{name}` で OpenRouter の OAuth コールバックを待っています |
+| An agent in this thread wants to use `{name}`. | このスレッドのエージェントが `{name}` を使おうとしています。 |
+| It goes to `{name}` only; the agent never sees it. | 送信先は `{name}` だけです。エージェントには見えません。 |
+| This directory belongs to environment `{name}`; reuse that environment instead. | このフォルダーは環境 `{name}` に属しています。その環境を再利用してください。 |
+| Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | このアドレスでは Tailscale Funnel がオンのため、インターネット上の誰でも bb にアクセスできます。\`tailscale funnel --https=`{n}` off\` でオフにしてください。 |
+| `{n}` checkouts couldn’t be removed. First error: {message} | `{n}`個の作業コピーを削除できませんでした。最初のエラー：{message} |
+| Use "owner/repo" for every entry. Invalid: `{name}` | 各エントリーは「owner/repo」の形式にしてください。無効：`{name}` |
+| bb cloud answered HTTP `{n}` | bb cloud が HTTP `{n}` を返しました |
+| Path does not exist: `{name}` | パスが存在しません：`{name}` |
+| Path is not a git repository: `{name}` | パスが Git リポジトリではありません：`{name}` |
+| Environment not found: `{name}` | 環境が見つかりません：`{name}` |
+| Folder path no longer exists: `{name}` | フォルダーのパスはもう存在しません：`{name}` |
+| GitHub rate limit: retry after `{name}` | GitHub のレート制限：`{name}` 以降に再試行してください |
+| gh pr view timed out after `{n}`ms | gh pr view が `{n}` ミリ秒でタイムアウトしました |
+| gh api graphql timed out after `{n}`ms | gh api graphql が `{n}` ミリ秒でタイムアウトしました |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes は 0 から `{n}` までの整数にしてください。現在の値：`{name}` |
+| Kimi Code device token request failed with status `{n}` | Kimi Code のデバイストークンの要求がステータス `{n}` で失敗しました |
+| Kimi Code device token request failed (status `{n}`) | Kimi Code のデバイストークンの要求に失敗しました（ステータス `{n}`） |
+| Meta device token request failed with status `{n}` | Meta のデバイストークンの要求がステータス `{n}` で失敗しました |
+| OpenAI Codex device auth failed with status `{n}` | OpenAI Codex のデバイス認可がステータス `{n}` で失敗しました |
 
 ## Hints with the name their place shows
 
@@ -1027,8 +1052,8 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` で開く |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` に切り替え |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` が切断されました |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行中 |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行しました |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}` を実行中 |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}` を実行しました |
 | Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | フォールバック：`{name}` → `{name2}` |
 | Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 再接続しています… `{name}`/`{name2}` |
 | `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` は自動的に拒否されました |
@@ -1130,6 +1155,8 @@ in its place, never for another label of the same shape.
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 分割で開いているスレッドがあります |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：アカウントの使用量ウィンドウのいずれかが 80% 以上使用されています。 |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：アカウントの使用量ウィンドウのいずれかが 95% 以上使用されています。 |
+| Reading on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}` で読み取り中 |
+| Read on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}` で読み取りました |
 
 ## The sidebar's usage panel
 

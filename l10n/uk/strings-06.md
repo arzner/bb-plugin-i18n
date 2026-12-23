@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| User | Користувач | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
+| User answer requested | Запитано відповідь користувача | thread-detail (text) | `src/bb-0.51-07.json` |
+| User commands | Команди користувача | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
+| User messages | Повідомлення користувача |  | `src/claude-code-context.json` |
+| Using the parent Account Pooler | Використовується батьківський Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
+| Utilities | Утиліти | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Value | Значення | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
+| Value copied | Значення скопійовано | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
+| Variable name already exists. | Змінна з такою назвою вже існує. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
+| Vault | Сховище | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Vault host | Хост сховища | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Version | Версія | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
+| Video | Відео | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
 | Video editor | Відеоредактор | thread-detail (title) | `src/bb-0.51-07.json` |
 | View all | Переглянути все | ToolsView (text) | `src/bb-0.51-07.json` |
 | View details | Подробиці | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |

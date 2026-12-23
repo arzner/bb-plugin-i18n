@@ -884,6 +884,7 @@
 | Claude Code exceeded the configured budget. | Claude Code hat das festgelegte Budget überschritten. |  | `src/bb-0.52-notices.json` |
 | Claude Code exhausted structured output retries. | Claude Code hat die Wiederholungen für strukturierte Ausgabe aufgebraucht. |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code ist bei der Ausführung fehlgeschlagen. |  | `src/bb-0.52-notices.json` |
+| Claude Code install is no longer available on this host. | Die Installation von Claude Code ist auf diesem Host nicht mehr verfügbar. |  | `src/bb-0.52-templates.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code ist mit einem API-Schlüssel, einem Cloud-Anbieter oder einem Token aus \`claude setup-token\` angemeldet, damit lässt sich die Tarifnutzung nicht lesen. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code ist mit einem API-Schlüssel, einem Cloud-Anbieter oder einem Token aus \`claude setup-token\` angemeldet, damit lässt sich die Tarifnutzung nicht lesen. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Claude Code memory | Erinnerungen von Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
@@ -896,6 +897,7 @@
 | Claude Code subagent setting changed | Subagent-Einstellung von Claude Code geändert | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Claude Code threads on every machine route through these accounts. | Claude-Code-Threads auf jedem Rechner laufen über diese Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
 | Claude Code update available | Claude-Code-Update verfügbar |  | `src/bb-0.50-06.json` |
+| Claude Code update is no longer available on this host. | Das Update von Claude Code ist auf diesem Host nicht mehr verfügbar. |  | `src/bb-0.52-templates.json` |
 | Claude Code writable folders changed | Beschreibbare Ordner von Claude Code geändert | plugin provider-claude-code (reason) | `src/bb-0.51.json` |
 | Claude Code's Full Access approves everything again | Full Access in Claude Code genehmigt wieder alles |  | `src/bb-0.50-06.json` |
 | Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp, and Hermes all live in bb. Give a task to whichever fits, and have one agent spawn and manage another, each in its own thread. | Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp und Hermes leben alle in bb. Gib eine Aufgabe dem, der am besten passt, und lass einen Agent einen anderen starten und steuern – jeden in seinem eigenen Thread. |  | `src/bb-0.50-06.json` |
@@ -1010,7 +1012,5 @@
 | Code \& Reviews | *same as English* | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Code block | Codeblock | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Code expired | Code abgelaufen | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
-| Code expired, start again. | Code abgelaufen, beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Code expires in | Code läuft ab in | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

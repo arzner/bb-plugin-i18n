@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set priority, currently No priority | Задати пріоритет, зараз: Без пріоритету |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | Задати пріоритет, зараз: Терміновий |  | `src/bb-0.52-templates.json` |
+| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Задати кількість лише для робочої копії однієї машини, з ID, як його виводить \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | Вкажи tokenId і tokenSecret у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | Вкажи tokenId у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | Вкажи tokenSecret у налаштуваннях плагіна. |  | `src/bb-0.52-templates.json` |
+| Set up | Налаштувати | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
+| Set up by bb | Налаштовано bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up machine access | Налаштувати доступ машини | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
+| Set up outside bb, so bb won't remove it | Налаштовано поза bb, тому bb не прибиратиме це | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Налаштуй Tailscale Serve для bb в Налаштування → Tailscale або виконай bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
 | Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Налаштувати Tailscale Serve для цього bb (порт 443 або власний порт bb, якщо 443 зайнятий) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 | Set up, but not answering yet | Налаштовано, але ще не відповідає | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Set which project folders get worktrees in a machine's warm worktrees | Задати, для яких тек проєкту створюються робочі дерева серед готових робочих дерев машини | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -566,6 +577,8 @@
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | У всіх є незакомічені зміни, їх буде втрачено під час видалення. Їхні гілки збережуться. Це не можна скасувати. |  | `src/bb-0.52-templates.json` |
 | Thinking | Думає | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | Думає… | thread-detail (text) | `src/bb-0.51-06.json` |
+| This ACP agent install is not available on this host. | Встановлення цього агента ACP недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | Оновлення цього агента ACP недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | Цю дію не можна скасувати. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | Цей застосунок не повідомляє номер збірки. Завантаж останній APK, щоб перевірити оновлення. |  | `src/bb-0.51-06.json` |
 | This application link is blocked or invalid. | Це посилання застосунку заблоковане або недійсне. | index (text) | `src/bb-0.51-06.json` |
@@ -996,18 +1009,5 @@
 | Used for prompt voice input. | Використовується для голосового введення промптів. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Used just now | Використано щойно |  | `src/bb-0.52-templates.json` |
 | used just now | використано щойно |  | `core.json` |
-| User | Користувач | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
-| User answer requested | Запитано відповідь користувача | thread-detail (text) | `src/bb-0.51-07.json` |
-| User commands | Команди користувача | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
-| User messages | Повідомлення користувача |  | `src/claude-code-context.json` |
-| Using the parent Account Pooler | Використовується батьківський Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Utilities | Утиліти | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Value | Значення | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
-| Value copied | Значення скопійовано | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
-| Variable name already exists. | Змінна з такою назвою вже існує. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Vault | Сховище | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Vault host | Хост сховища | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Version | Версія | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
-| Video | Відео | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

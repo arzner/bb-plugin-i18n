@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 6 | 스레드 6 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 7 | 스레드 7 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 8 | 스레드 8 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 9 | 스레드 9 열기 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | 사이드바에 보이는 1번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | 사이드바에 보이는 2번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 3. | 사이드바에 보이는 3번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 4. | 사이드바에 보이는 4번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 5. | 사이드바에 보이는 5번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
@@ -126,9 +132,11 @@
 | Personalize how bb looks and feels. | bb의 모양과 느낌을 내 취향에 맞춥니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | 단계 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | 휴대폰 페어링됨 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi install is no longer available on this host. | 이 호스트에서는 더 이상 Pi 설치를 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 실행 실패 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음 |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | 이 호스트에서는 더 이상 Pi 업데이트를 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 세션 파일이 유효한 pi 세션이 아니어서 이전 컨텍스트 없이 새 세션에서 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | pi 세션 파일이 없어 이전 컨텍스트 없이 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
@@ -1000,13 +1008,5 @@
 | Set priority | 우선순위 설정 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | 우선순위 설정… | plugin tasks (label) | `src/bb-0.51-10.json` |
 | Set priority, currently High | 우선순위 설정, 현재 높음 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | 우선순위 설정, 현재 낮음 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | 우선순위 설정, 현재 중간 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | 우선순위 설정, 현재 우선순위 없음 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | 우선순위 설정, 현재 긴급 |  | `src/bb-0.52-templates.json` |
-| Set priority… | 우선순위 설정… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | 한 머신의 작업 사본에만 개수 설정(\`bb host list\`가 출력하는 ID) | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set up | 설정 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
-| Set up by bb | bb가 설정함 | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

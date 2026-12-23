@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 8 | Відкрити тред 8 |  | `src/bb-0.51-12.json` |
+| Open thread 9 | Відкрити тред 9 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | Відкрити 1-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | Відкрити 2-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 3. | Відкрити 3-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 4. | Відкрити 4-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 5. | Відкрити 5-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 6. | Відкрити 6-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 7. | Відкрити 7-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
@@ -124,9 +130,11 @@
 | Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Телефон сполучено | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi install is no longer available on this host. | Встановлення Pi більше недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Запуск Pi не вдався |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi несподівано перервано; автоматичне відновлення не виконувалося |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | Оновлення Pi більше недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сеансу pi не є коректним сеансом pi, тому розмова продовжується в новому сеансі без попереднього контексту. |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | Файлу сеансу pi не було, тому розмова продовжується без попереднього контексту. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
@@ -1000,13 +1008,5 @@
 | Set priority, currently High | Задати пріоритет, зараз: Високий |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Low | Задати пріоритет, зараз: Низький |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | Задати пріоритет, зараз: Середній |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | Задати пріоритет, зараз: Без пріоритету |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | Задати пріоритет, зараз: Терміновий |  | `src/bb-0.52-templates.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Задати кількість лише для робочої копії однієї машини, з ID, як його виводить \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set up | Налаштувати | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
-| Set up by bb | Налаштовано bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up machine access | Налаштувати доступ машини | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
-| Set up outside bb, so bb won't remove it | Налаштовано поза bb, тому bb не прибиратиме це | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Налаштуй Tailscale Serve для bb в Налаштування → Tailscale або виконай bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

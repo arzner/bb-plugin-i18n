@@ -381,6 +381,21 @@ describe.each(REGISTRY)("timeline rows of one piece in %s (#358)", (locale) => {
       expect(byId("h-1").textContent).toBe("Settings");
       expect(titleOf("h")).toBe("Read on Studio Settings");
     });
+
+    it("reads bb harness's label of a file read on a machine around the machine's name (#273, tier 3)", () => {
+      start(
+        row("read", "Read on Settings", { icon: "FileText", first: { truncate: false }, more: [["README.md", { em: true }]] }) +
+          row("reading", "Reading on Studio", { icon: "FileText", first: { shimmer: true, truncate: false }, more: [["Settings", { em: true }]] }),
+      );
+      // The machine is a name, also one that reads like a label of bb's.
+      expect(byId("read").textContent).toBe(toolLabel("Read on Settings", "Settings"));
+      expect(byId("reading").textContent).toBe(toolLabel("Reading on Studio", "Studio"));
+      expect(byId("read-1").textContent).toBe("README.md");
+      expect(byId("reading-1").textContent).toBe("Settings");
+      // No template reads the same words outside a tool's row.
+      expect(translateValue(dictionaryFor(locale), "Read on Studio", patternsFor(locale))).toBeNull();
+      expect(translateValue(dictionaryFor(locale), "Reading on Studio", patternsFor(locale))).toBeNull();
+    });
   });
 
   describe("rows bb renders without an icon or with an operation's icon", () => {

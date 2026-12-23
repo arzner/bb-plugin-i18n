@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| User answer requested | Se pidió respuesta al usuario | thread-detail (text) | `src/bb-0.51-07.json` |
+| User commands | Comandos del usuario | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
+| User messages | Mensajes del usuario |  | `src/claude-code-context.json` |
+| Using the parent Account Pooler | Se usa el Account Pooler principal | plugin account-pool (label) | `src/bb-0.52-04.json` |
+| Utilities | Utilidades | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Value | Valor | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
+| Value copied | Valor copiado | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
+| Variable name already exists. | El nombre de variable ya existe. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
+| Vault | Bóveda | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Vault host | Host de la bóveda | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Version | Versión | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
+| Video | Vídeo | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
+| Video editor | Editor de vídeo | thread-detail (title) | `src/bb-0.51-07.json` |
 | View all | Ver todo | ToolsView (text) | `src/bb-0.51-07.json` |
 | View details | Ver detalles | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
 | View installed plugin | Ver plugin instalado | ToolsView (label) | `src/bb-0.51-07.json` |

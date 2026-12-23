@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Shared | 共享 | plugin skills (label, text) | `src/bb-0.51-14.json` |
+| Shared diff and syntax-highlighting code loads only for plugins that use it. | 共享的差异和语法高亮代码只会为使用它的插件加载。 |  | `src/bb-0.51-04.json` |
+| Shared in-flight promise | 共享进行中的 Promise |  | `src/bb-0.51-04.json` |
+| Shared ports | 共享的端口 | plugin connect (text) | `src/bb-0.51-04.json` |
+| Shared ports on the next address | next 地址上共享的端口 |  | `src/bb-0.51-04.json` |
+| Shared · project | 共享 · 项目 | plugin skills (shared-project) | `src/bb-0.51-14.json` |
+| Shared · user | 共享 · 用户 | plugin skills (shared-user) | `src/bb-0.51-14.json` |
+| Shelf not found. | 未找到书架。 | ToolsView (message) | `src/bb-0.51-14.json` |
+| Ship a board your agents move cards across while they work. | 打造一个看板，让智能体在工作时移动卡片。 | thread-detail (hook) | `src/bb-0.51-14.json` |
+| Ship task delegation | 发布任务委派功能 |  | `src/bb-0.51-04.json` |
+| Ship the release | 发布版本 |  | `src/bb-0.51-04.json` |
 | Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | 仅以可下载的二进制文件形式提供。请自行安装，然后在“自定义智能体”中连同其命令一起添加。 | plugin provider-acp (text) | `src/bb-0.51-09.json` |
 | Ships with bb | 随 bb 提供 | plugin skills (tooltip) | `src/bb-0.51-14.json` |
 | Short name | 短名称 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
@@ -652,6 +663,8 @@
 | Thinking... | 思考中… |  | `src/bb-0.51-04.json` |
 | Thinking… | 思考中… | thread-detail (text) | `src/bb-0.51-13.json` |
 | third-party marketplace | 第三方市场 |  | `src/bb-0.51-04.json` |
+| This ACP agent install is not available on this host. | 此主机上不提供此 ACP 智能体的安装。 |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | 此主机上不提供此 ACP 智能体的更新。 |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | 此操作无法撤销。 | ThreadDeleteDialog (text) | `src/bb-0.51-13.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | 此应用不报告其构建号。请下载最新的 APK 以检查更新。 |  | `src/bb-0.51-13.json` |
 | This application link is blocked or invalid. | 此应用链接已被阻止或无效。 | index (text) | `src/bb-0.51-06.json` |
@@ -995,18 +1008,5 @@
 | Uninstall Memory | 卸载“记忆” |  | `src/bb-0.51-05.json` |
 | Uninstall Pi provider | 卸载“Pi 提供商” |  | `src/bb-0.51-05.json` |
 | Uninstall plugin? | 卸载插件？ | ToolsView (title) | `src/bb-0.51-14.json` |
-| Uninstall Provider retry | 卸载“提供商重试” |  | `src/bb-0.51-05.json` |
-| Uninstall Remote access | 卸载“远程访问” |  | `src/bb-0.51-05.json` |
-| Uninstall Secrets | 卸载“机密” |  | `src/bb-0.51-05.json` |
-| Uninstall Side chat | 卸载“侧边对话” |  | `src/bb-0.51-05.json` |
-| Uninstall Tasks | 卸载“任务” |  | `src/bb-0.51-05.json` |
-| Uninstall Workflows | 卸载“工作流” |  | `src/bb-0.51-05.json` |
-| Unknown | 未知 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
-| Unknown (detected) | 未知（自动检测） |  | `src/bb-0.52-02.json` |
-| Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-09.json` |
-| Unknown error | 未知错误 | SettingsView (text) | `src/bb-0.51-13.json` |
-| unknown error | 未知错误 |  | `src/bb-0.52-notices.json` |
-| Unknown folder resolution failure | 未知的文件夹解析错误 | plugin git (message) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

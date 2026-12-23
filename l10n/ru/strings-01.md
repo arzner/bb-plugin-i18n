@@ -927,6 +927,7 @@
 | Claude Code exceeded the configured budget. | Claude Code превысил заданный бюджет. |  | `src/bb-0.52-notices.json` |
 | Claude Code exhausted structured output retries. | Claude Code исчерпал попытки получить структурированный вывод. |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code завершился с ошибкой во время выполнения. |  | `src/bb-0.52-notices.json` |
+| Claude Code install is no longer available on this host. | Установка Claude Code больше недоступна на этом хосте. |  | `src/bb-0.52-templates.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code вошёл с API-ключом, через облачного провайдера или с токеном \`claude setup-token\`, а так расход по тарифу прочитать нельзя. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code вошёл с API-ключом, через облачного провайдера или с токеном \`claude setup-token\`, а так расход по тарифу прочитать нельзя. Показано последнее обновление. |  | `core.json` |
 | Claude Code memory | Память Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
@@ -938,6 +939,7 @@
 | Claude Code subagent setting changed | Изменилась настройка субагентов Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
 | Claude Code threads on every machine route through these accounts. | Треды Claude Code на всех машинах идут через эти аккаунты. | plugin account-pool (description) | `src/bb-0.50-plugins.json` |
 | Claude Code update available | Доступно обновление Claude Code |  | `src/wave5.json` |
+| Claude Code update is no longer available on this host. | Обновление Claude Code больше недоступно на этом хосте. |  | `src/bb-0.52-templates.json` |
 | Claude Code writable folders changed | Папки, доступные Claude Code для записи, изменились | plugin provider-claude-code (reason) | `src/bb-0.51.json` |
 | Claude Code's Full Access approves everything again | Full Access в Claude Code снова одобряет всё |  | `src/wave5.json` |
 | Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp, and Hermes all live in bb. Give a task to whichever fits, and have one agent spawn and manage another, each in its own thread. | Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp и Hermes живут прямо в bb. Дай задачу тому, кто больше подходит, и позволь одному агенту создавать и вести другого — каждый в своём треде. |  | `src/wave2-08.json` |
@@ -1011,7 +1013,5 @@
 | Client ID | ID клиента | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Client secret, if it has one | Секрет клиента, если есть | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | CLIs and plugins | CLI и плагины | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
-| Clock | Часы | SidebarUpdatesBadge, plugin-frontend (queued-waiting, text) | `src/wave2-02.json` |
-| Clone \& continue | Клонировать и продолжить | root-compose (text) | `src/wave2-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

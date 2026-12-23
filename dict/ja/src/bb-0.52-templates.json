@@ -978,5 +978,57 @@
   {
     "en": "Filters: Type: Included in plugin, BB Official, User",
     "ja": "フィルター：種類：プラグインに同梱、BB Official、ユーザー"
+  },
+  {
+    "en": "Claude Code install is no longer available on this host.",
+    "ja": "このホストでは Claude Code のインストールを利用できなくなりました。"
+  },
+  {
+    "en": "Claude Code update is no longer available on this host.",
+    "ja": "このホストでは Claude Code のアップデートを利用できなくなりました。"
+  },
+  {
+    "en": "Codex install is no longer available on this host.",
+    "ja": "このホストでは Codex のインストールを利用できなくなりました。"
+  },
+  {
+    "en": "Codex update is no longer available on this host.",
+    "ja": "このホストでは Codex のアップデートを利用できなくなりました。"
+  },
+  {
+    "en": "Pi install is no longer available on this host.",
+    "ja": "このホストでは Pi のインストールを利用できなくなりました。"
+  },
+  {
+    "en": "Pi update is no longer available on this host.",
+    "ja": "このホストでは Pi のアップデートを利用できなくなりました。"
+  },
+  {
+    "en": "This ACP agent install is not available on this host.",
+    "ja": "このホストではこの ACP エージェントのインストールを利用できません。"
+  },
+  {
+    "en": "This ACP agent update is not available on this host.",
+    "ja": "このホストではこの ACP エージェントのアップデートを利用できません。"
+  },
+  {
+    "en": "Set tokenId in the plugin's settings.",
+    "ja": "プラグインの設定で tokenId を設定してください。"
+  },
+  {
+    "en": "Set tokenSecret in the plugin's settings.",
+    "ja": "プラグインの設定で tokenSecret を設定してください。"
+  },
+  {
+    "en": "Set tokenId and tokenSecret in the plugin's settings.",
+    "ja": "プラグインの設定で tokenId と tokenSecret を設定してください。"
+  },
+  {
+    "en": "Codex token exchange returned an invalid ID token. Start again.",
+    "ja": "Codex のトークン交換から無効な ID トークンが返されました。最初からやり直してください。"
+  },
+  {
+    "en": "Codex ID token does not include a ChatGPT account id. Start again.",
+    "ja": "Codex の ID トークンに ChatGPT のアカウント ID が含まれていません。最初からやり直してください。"
   }
 ]

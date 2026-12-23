@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host unavailable | Host no disponible | plugin docs (text) | `src/bb-0.51-09.json` |
+| Host was removed. | Se eliminó el host. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Hosts | *same as English* | plugin keep-awake (title) | `src/bb-0.51-09.json` |
+| How devices reach this server | Cómo llegan los dispositivos a este servidor | AddMachineDialog (title) | `src/bb-0.51-03.json` |
+| How long a question card stays open waiting for your answer. | Cuánto tiempo sigue abierta una tarjeta de pregunta esperando tu respuesta. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
+| How long the token lasts, from 1s to 24h. Defaults to 1h | Cuánto dura el token, de 1s a 24h. Por defecto, 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | Cómo se conectan las máquinas | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | Cómo funcionan los marketplaces | SettingsView (title) | `src/bb-0.52-01.json` |
 | How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Qué parte de cualquier límite de uso puede gastar una cuenta antes de que las conversaciones nuevas prefieran otras cuentas. Pasado ese punto, la cuenta sigue atendiendo sus conversaciones hasta que el proveedor la rechace. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -1009,11 +1015,5 @@
 | Open thread 6 | Abrir hilo 6 |  | `src/bb-0.51-12.json` |
 | Open thread 7 | Abrir hilo 7 |  | `src/bb-0.51-12.json` |
 | Open thread 8 | Abrir hilo 8 |  | `src/bb-0.51-12.json` |
-| Open thread 9 | Abrir hilo 9 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 1. | Abre el hilo visible 1 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 2. | Abre el hilo visible 2 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 3. | Abre el hilo visible 3 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 4. | Abre el hilo visible 4 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 5. | Abre el hilo visible 5 de la barra lateral. |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

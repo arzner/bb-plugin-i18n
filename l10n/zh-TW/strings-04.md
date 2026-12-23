@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 6 | 開啟對話 6 |  | `src/bb-0.51-12.json` |
+| Open thread 7 | 開啟對話 7 |  | `src/bb-0.51-12.json` |
+| Open thread 8 | 開啟對話 8 |  | `src/bb-0.51-12.json` |
+| Open thread 9 | 開啟對話 9 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | 開啟側邊欄中第 1 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | 開啟側邊欄中第 2 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 3. | 開啟側邊欄中第 3 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 4. | 開啟側邊欄中第 4 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 5. | 開啟側邊欄中第 5 個可見對話。 |  | `src/bb-0.51-12.json` |
@@ -126,9 +132,11 @@
 | Personalize how bb looks and feels. | 個人化 bb 的外觀和操作體驗。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | 階段 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | 手機已配對 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi install is no longer available on this host. | 此主機上已不再提供 Pi 的安裝。 |  | `src/bb-0.52-templates.json` |
 | Pi provider | Pi 提供者 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 執行失敗 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 執行意外中斷；未嘗試自動繼續 |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | 此主機上已不再提供 Pi 的更新。 |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的工作階段檔案不是有效的 pi 工作階段，因此對話將在新的工作階段中繼續，沒有先前的上下文。 |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | pi 的工作階段檔案遺失，因此對話將在沒有先前上下文的情況下繼續。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。 | root-compose (text) | `src/bb-0.51-05.json` |
@@ -1000,13 +1008,5 @@
 | Set priority | 設定優先順序 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | 將優先順序設為… | plugin tasks (label) | `src/bb-0.51-10.json` |
 | Set priority, currently High | 設定優先順序，目前為「高」 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | 設定優先順序，目前為「低」 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | 設定優先順序，目前為「中」 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | 設定優先順序，目前為「無優先順序」 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | 設定優先順序，目前為「緊急」 |  | `src/bb-0.52-templates.json` |
-| Set priority… | 設定優先順序… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | 僅為某台機器的工作副本設定數量，使用 \`bb host list\` 輸出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set up | 設定 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
-| Set up by bb | 由 bb 設定 | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

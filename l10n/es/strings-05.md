@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set priority, currently Urgent | Establecer prioridad, actualmente: Urgente |  | `src/bb-0.52-templates.json` |
+| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Fija la cantidad solo para la copia de trabajo de una máquina, con el id que muestra \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | Configura tokenId y tokenSecret en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | Configura tokenId en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | Configura tokenSecret en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
+| Set up | Configurar | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
+| Set up by bb | Configurado por bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up machine access | Configurar acceso de máquinas | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
+| Set up outside bb, so bb won't remove it | Configurado fuera de bb, así que bb no lo quitará | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Configura Tailscale Serve para bb en Ajustes → Tailscale o ejecuta bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Configura Tailscale Serve para este bb (puerto 443, o el puerto propio de bb si el 443 está ocupado) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
 | Set up, but not answering yet | Configurado, pero aún no responde | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Set which project folders get worktrees in a machine's warm worktrees | Fija qué carpetas del proyecto reciben worktrees en los worktrees listos de una máquina | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Define el icono de la máquina y si avisa cuando está sin conexión. bb lo detecta a partir del hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
@@ -565,6 +576,8 @@
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Todas tienen cambios sin commit, que se pierden al quitarlas. Sus ramas se conservan. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | Thinking | Pensando | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | Pensando… | thread-detail (text) | `src/bb-0.51-06.json` |
+| This ACP agent install is not available on this host. | La instalación de este agente ACP no está disponible en este host. |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | La actualización de este agente ACP no está disponible en este host. |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | Esta acción no se puede deshacer. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | Esta app no informa de su número de compilación. Descarga el último APK para buscar actualizaciones. |  | `src/bb-0.51-06.json` |
 | This application link is blocked or invalid. | Este enlace de app está bloqueado o no es válido. | index (text) | `src/bb-0.51-06.json` |
@@ -996,18 +1009,5 @@
 | Used just now | Usado hace un momento |  | `src/bb-0.52-templates.json` |
 | used just now | usado hace un momento |  | `core.json` |
 | User | Usuario | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
-| User answer requested | Se pidió respuesta al usuario | thread-detail (text) | `src/bb-0.51-07.json` |
-| User commands | Comandos del usuario | plugin-frontend (user-command) | `src/bb-0.51-07.json` |
-| User messages | Mensajes del usuario |  | `src/claude-code-context.json` |
-| Using the parent Account Pooler | Se usa el Account Pooler principal | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Utilities | Utilidades | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Value | Valor | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
-| Value copied | Valor copiado | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
-| Variable name already exists. | El nombre de variable ya existe. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Vault | Bóveda | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Vault host | Host de la bóveda | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Version | Versión | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
-| Video | Vídeo | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
-| Video editor | Editor de vídeo | thread-detail (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

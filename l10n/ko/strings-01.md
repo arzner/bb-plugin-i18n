@@ -720,6 +720,7 @@
 | Claude Code exceeded the configured budget. | Claude Code가 설정된 예산을 초과했습니다. |  | `src/bb-0.52-notices.json` |
 | Claude Code exhausted structured output retries. | Claude Code가 구조화된 출력 재시도를 모두 사용했습니다. |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code 실행 중 실패했습니다. |  | `src/bb-0.52-notices.json` |
+| Claude Code install is no longer available on this host. | 이 호스트에서는 더 이상 Claude Code 설치를 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code가 API 키, 클라우드 공급자 또는 \`claude setup-token\` 토큰으로 로그인되어 있어 요금제 사용량을 읽을 수 없습니다. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code가 API 키, 클라우드 공급자 또는 \`claude setup-token\` 토큰으로 로그인되어 있어 요금제 사용량을 읽을 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Claude Code memory | Claude Code 메모리 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
@@ -730,6 +731,7 @@
 | Claude Code sandbox turned off | Claude Code 샌드박스 꺼짐 | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Claude Code 하위 에이전트 설정 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code threads on every machine route through these accounts. | 모든 머신의 Claude Code 스레드가 이 계정들을 통해 라우팅됩니다. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Claude Code update is no longer available on this host. | 이 호스트에서는 더 이상 Claude Code 업데이트를 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Claude Code writable folders changed | Claude Code 쓰기 가능 폴더 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Claude 세션을 초기화하지 못했습니다 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
@@ -818,13 +820,17 @@
 | Codex authorization returned an invalid response. Start again. | Codex 인증에서 잘못된 응답이 반환되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization URL | Codex 인증 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex 인증이 거부되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex ID token does not include a ChatGPT account id. Start again. | Codex ID 토큰에 ChatGPT 계정 ID가 없습니다. 다시 시작하세요. |  | `src/bb-0.52-templates.json` |
+| Codex install is no longer available on this host. | 이 호스트에서는 더 이상 Codex 설치를 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex가 API 키로 인증되어 있어 구독 사용 한도가 없습니다. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex가 API 키로 인증되어 있어 구독 사용 한도가 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Codex memory | Codex 메모리 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Codex provider | Codex 공급자 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Codex provider routing changed; conversation history was preserved. | Codex 공급자 라우팅이 변경되었습니다. 대화 기록은 보존되었습니다. | plugin provider-codex (reason) | `src/bb-0.51-11.json` |
 | Codex threads route through these ChatGPT accounts. | Codex 스레드가 이 ChatGPT 계정들을 통해 라우팅됩니다. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Codex token exchange returned an invalid ID token. Start again. | Codex 토큰 교환에서 잘못된 ID 토큰이 반환되었습니다. 다시 시작하세요. |  | `src/bb-0.52-templates.json` |
 | Codex token exchange returned an invalid response. Start again. | Codex 토큰 교환에서 잘못된 응답이 반환되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex update is no longer available on this host. | 이 호스트에서는 더 이상 Codex 업데이트를 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Codex user code | Codex 사용자 코드 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Cold storage | 콜드 스토리지 | plugin storage-retention (text, title) | `src/bb-0.51-08.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | 콜드 스토리지는 보관된 스레드를 bb 데이터베이스에서 압축 파일로 옮깁니다. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1007,11 +1013,5 @@
 | Copy source checkout path | 소스 작업 사본 경로 복사 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | 업그레이드 명령 복사 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
 | Copy the whole address from the browser's address bar, starting with http. | 브라우저 주소 표시줄에서 http로 시작하는 전체 주소를 복사하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Copy this key from the scan (repeat or give additional keys) | 스캔 결과에서 이 키 복사(반복하거나 추가 키 지정) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy to clipboard | 클립보드에 복사 | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
-| Copy update log | 업데이트 로그 복사 | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
-| Copy URL | URL 복사 | plugin connect (aria-label) | `src/bb-0.52-04.json` |
-| Could not change provider availability. | 공급자 사용 여부를 변경할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Could not change whether bb requires sign-in. | bb의 로그인 필수 여부를 변경할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

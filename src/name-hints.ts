@@ -160,8 +160,10 @@
  *   label.
  * - `tool-row`: the label a provider builds from a tool's name in the
  *   tool's row of a thread's timeline (#358, bb 0.52 thread-detail `Bf`, a
- *   text: "Running <tool>", "Ran <tool>"), and the row's `title` where it
- *   is that label alone; `{name}` is the tool's name, read from the label
+ *   text: "Running <tool>", "Ran <tool>"; bb harness's "Reading on
+ *   <machine>", "Read on <machine>" before the path it read, #273), and the
+ *   row's `title` where it is that label alone; `{name}` is the tool's name
+ *   (the machine's in bb harness's label), read from the label
  *   itself. Only the row's first piece is read, and only where it is a
  *   tool's: before the provider's title of the call, or alone in a row
  *   whose icon is the glyph bb's providers give such a tool. The same
@@ -478,7 +480,7 @@ export function describePlace(place: NamePlace): string {
     case "menu-item":
       return "the label of a menu's item or a palette's option that names an app, a viewer or a server";
     case "tool-row":
-      return "the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name)";
+      return "the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's \"Read on <machine>\")";
     case "notice-row":
       return "the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message)";
     case "queued-notice":

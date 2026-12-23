@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy update log | Copiar registro de actualización | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
+| Copy URL | Copiar URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
+| Could not change provider availability. | No se pudo cambiar la disponibilidad del proveedor. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
+| Could not change whether bb requires sign-in. | No se pudo cambiar si bb exige iniciar sesión. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not check installed browsers. | No se pudieron comprobar los navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check whether the checkout exists | No se pudo comprobar si existe la copia de trabajo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | No se pudo comprobar qué claves hay que volver a introducir. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | No se pudo copiar la ruta de datos de desarrollo |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | No se pudo copiar la ruta de la copia del código fuente |  | `src/bb-0.52-templates.json` |
@@ -1006,11 +1012,5 @@
 | Host offline | Host sin conexión | index (title) | `src/bb-0.51-03.json` |
 | Host paused | Host en pausa | index (title) | `src/bb-0.51-03.json` |
 | Host removed | Host eliminado | index (title) | `src/bb-0.51-03.json` |
-| Host unavailable | Host no disponible | plugin docs (text) | `src/bb-0.51-09.json` |
-| Host was removed. | Se eliminó el host. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Hosts | *same as English* | plugin keep-awake (title) | `src/bb-0.51-09.json` |
-| How devices reach this server | Cómo llegan los dispositivos a este servidor | AddMachineDialog (title) | `src/bb-0.51-03.json` |
-| How long a question card stays open waiting for your answer. | Cuánto tiempo sigue abierta una tarjeta de pregunta esperando tu respuesta. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
-| How long the token lasts, from 1s to 24h. Defaults to 1h | Cuánto dura el token, de 1s a 24h. Por defecto, 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

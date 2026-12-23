@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the previous provider for the composer, wrapping at the beginning. | 入力欄の前のプロバイダーを選択します。最初の前は最後に戻ります。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Select the previous visible right-panel tab, wrapping across panel splits. | 右パネルで表示されている前のタブを選択します。分割をまたいで循環します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | サイドバーでスレッドを選択し、「N件のスレッドに返信」を選ぶと、1つの入力欄からすべてのスレッドに同じフォローアップを送信できます。作業中のスレッドは、フォローアップの設定に従ってキューに入れるか、すぐに受け取ります。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| Selected microphone was not found | 選択したマイクが見つかりませんでした | thread-and-compose (text) | `src/bb-0.51-05.json` |
+| Selection actions | 選択範囲の操作 | thread-detail (aria-label) | `src/bb-0.51-05.json` |
+| Selection copied | 選択範囲をコピーしました | ThreadTerminalView (successMessage, text) | `src/bb-0.51-05.json` |
+| Select… | 選択… | ToolsView (text) | `src/bb-0.51-05.json` |
+| semver range | semver 範囲 | ToolsView (label) | `src/bb-0.51-07.json` |
 | Send | 送信 | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-05.json` |
 | Send a follow-up | フォローアップを送信 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Send a follow-up message | フォローアップを送信 | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -68,6 +76,9 @@
 | Set priority, currently Urgent | 優先度を設定（現在：緊急） |  | `src/bb-0.52-templates.json` |
 | Set priority… | 優先度を設定… | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 1台のマシンの作業コピーだけに数を設定（\`bb host list\` が表示する ID） | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | プラグインの設定で tokenId と tokenSecret を設定してください。 |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | プラグインの設定で tokenId を設定してください。 |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | プラグインの設定で tokenSecret を設定してください。 |  | `src/bb-0.52-templates.json` |
 | Set up | セットアップ | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-05.json` |
 | Set up by bb | bb が設定 | plugin tailscale (text) | `src/bb-0.51-09.json` |
 | Set up machine access | マシンへのアクセスを設定 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-05.json` |
@@ -633,6 +644,8 @@
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | すべてに未コミットの変更があり、削除すると失われます。ブランチは残ります。この操作は元に戻せません。 |  | `src/bb-0.52-templates.json` |
 | Thinking | 思考中 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Thinking… | 思考中… | thread-detail (text) | `src/bb-0.51-06.json` |
+| This ACP agent install is not available on this host. | このホストではこの ACP エージェントのインストールを利用できません。 |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | このホストではこの ACP エージェントのアップデートを利用できません。 |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | この操作は取り消せません。 | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | このアプリはビルド番号を報告しません。最新の APK をダウンロードしてアップデートを確認してください。 |  | `src/bb-0.51-06.json` |
 | This application link is blocked or invalid. | このアプリのリンクはブロックされているか、無効です。 | index (text) | `src/bb-0.51-06.json` |
@@ -995,18 +1008,5 @@
 | Updating bb to | bb をアップデート中： | AppUpdateHostViews (text) | `src/bb-0.51-06.json` |
 | Updating document… | ドキュメントを更新しています… | plugin docs (text) | `src/bb-0.51-09.json` |
 | Updating plan | プランを更新中 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-06.json` |
-| Updating plugin… | プラグインを更新しています… | PluginUpdateJobsHost (text) | `src/bb-0.51-06.json` |
-| Updating results | 結果を更新中 | plugin composer (aria-label) | `src/bb-0.51-09.json` |
-| Updating task | タスクを更新中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Updating todos | ToDo を更新中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Updating… | 更新しています… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-06.json` |
-| Upgrade command copied | アップグレードコマンドをコピーしました | SettingsView (successMessage) | `src/bb-0.51-06.json` |
-| Uploading | アップロード中 | plugin composer (text) | `src/bb-0.51-09.json` |
-| Uploading attachments... | 添付ファイルをアップロードしています… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-06.json` |
-| Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-09.json` |
-| Usage | 使用量 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
-| Usage could not be collected for this account. Try refreshing usage. | このアカウントの使用量を収集できませんでした。使用量を更新してみてください。 |  | `core.json` |
-| Usage could not be collected for this account. Try refreshing usage. Showing last update. | このアカウントの使用量を収集できませんでした。使用量を更新してみてください。前回の更新内容を表示しています。 |  | `core.json` |
-| Usage could not be collected. | 使用量を収集できませんでした。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

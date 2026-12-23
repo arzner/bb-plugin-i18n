@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Priority | 优先级 | plugin account-pool, plugin tasks (text, label, priority) | `src/bb-0.51-11.json` |
+| Privacy | 隐私 |  | `src/bb-0.51-03.json` |
+| Privacy \& diagnostics | 隐私与诊断 | SettingsView (title) | `src/bb-0.51-12.json` |
+| Privacy Blur | *same as English* |  | `src/bb-0.51-03.json` |
+| Privacy — bb | 隐私 — bb |  | `src/bb-0.51-03.json` |
+| Product updates and what we’re building next. No spam. | 产品动态以及我们接下来要构建的内容，无垃圾邮件。 |  | `src/bb-0.51-03.json` |
+| Progress update | 进度更新 |  | `src/bb-0.51-03.json` |
+| Progressive Skill | *same as English* |  | `src/bb-0.51-03.json` |
 | Progressive Skill plugin details | Progressive Skill 插件详情 |  | `src/bb-0.51-03.json` |
 | Progressive Skill settings | Progressive Skill 设置 |  | `src/bb-0.51-03.json` |
 | Project | 项目 | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-14.json` |
@@ -964,6 +972,9 @@
 | Set priority… | 设置优先级… | plugin account-pool (text) | `src/bb-0.51-04.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 仅为某台机器的工作副本设置数量，使用 \`bb host list\` 输出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
 | Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | 设置默认智能体及其在提供商选择器中的顺序。在“插件”中各提供商的插件页面上配置该提供商。 |  | `src/bb-0.51-04.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | 请在插件设置中设置 tokenId 和 tokenSecret。 |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | 请在插件设置中设置 tokenId。 |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | 请在插件设置中设置 tokenSecret。 |  | `src/bb-0.52-templates.json` |
 | Set up | 设置 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-05.json` |
 | Set up a project on it → | 在其上设置项目 → |  | `src/bb-0.51-04.json` |
 | Set up by bb | 由 bb 设置 | plugin tailscale (text) | `src/bb-0.51-11.json` |
@@ -995,16 +1006,5 @@
 | Setup runs again in the warm worktree after its folders moved | 预热工作树的文件夹已移动，设置将在其中重新运行 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 设置步骤 | OnboardingFirstRun (aria-label) | `src/bb-0.51-07.json` |
 | Share anonymous usage data | 共享匿名使用数据 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-12.json` |
-| Shared | 共享 | plugin skills (label, text) | `src/bb-0.51-14.json` |
-| Shared diff and syntax-highlighting code loads only for plugins that use it. | 共享的差异和语法高亮代码只会为使用它的插件加载。 |  | `src/bb-0.51-04.json` |
-| Shared in-flight promise | 共享进行中的 Promise |  | `src/bb-0.51-04.json` |
-| Shared ports | 共享的端口 | plugin connect (text) | `src/bb-0.51-04.json` |
-| Shared ports on the next address | next 地址上共享的端口 |  | `src/bb-0.51-04.json` |
-| Shared · project | 共享 · 项目 | plugin skills (shared-project) | `src/bb-0.51-14.json` |
-| Shared · user | 共享 · 用户 | plugin skills (shared-user) | `src/bb-0.51-14.json` |
-| Shelf not found. | 未找到书架。 | ToolsView (message) | `src/bb-0.51-14.json` |
-| Ship a board your agents move cards across while they work. | 打造一个看板，让智能体在工作时移动卡片。 | thread-detail (hook) | `src/bb-0.51-14.json` |
-| Ship task delegation | 发布任务委派功能 |  | `src/bb-0.51-04.json` |
-| Ship the release | 发布版本 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

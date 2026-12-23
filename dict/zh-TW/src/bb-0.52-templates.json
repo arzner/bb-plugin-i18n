@@ -978,5 +978,57 @@
   {
     "en": "Filters: Type: Included in plugin, BB Official, User",
     "zh-TW": "篩選：類型：包含在外掛中、BB Official、使用者"
+  },
+  {
+    "en": "Claude Code install is no longer available on this host.",
+    "zh-TW": "此主機上已不再提供 Claude Code 的安裝。"
+  },
+  {
+    "en": "Claude Code update is no longer available on this host.",
+    "zh-TW": "此主機上已不再提供 Claude Code 的更新。"
+  },
+  {
+    "en": "Codex install is no longer available on this host.",
+    "zh-TW": "此主機上已不再提供 Codex 的安裝。"
+  },
+  {
+    "en": "Codex update is no longer available on this host.",
+    "zh-TW": "此主機上已不再提供 Codex 的更新。"
+  },
+  {
+    "en": "Pi install is no longer available on this host.",
+    "zh-TW": "此主機上已不再提供 Pi 的安裝。"
+  },
+  {
+    "en": "Pi update is no longer available on this host.",
+    "zh-TW": "此主機上已不再提供 Pi 的更新。"
+  },
+  {
+    "en": "This ACP agent install is not available on this host.",
+    "zh-TW": "此主機上不提供此 ACP 代理程式的安裝。"
+  },
+  {
+    "en": "This ACP agent update is not available on this host.",
+    "zh-TW": "此主機上不提供此 ACP 代理程式的更新。"
+  },
+  {
+    "en": "Set tokenId in the plugin's settings.",
+    "zh-TW": "請在外掛設定中設定 tokenId。"
+  },
+  {
+    "en": "Set tokenSecret in the plugin's settings.",
+    "zh-TW": "請在外掛設定中設定 tokenSecret。"
+  },
+  {
+    "en": "Set tokenId and tokenSecret in the plugin's settings.",
+    "zh-TW": "請在外掛設定中設定 tokenId 和 tokenSecret。"
+  },
+  {
+    "en": "Codex token exchange returned an invalid ID token. Start again.",
+    "zh-TW": "Codex 權杖交換傳回了無效的 ID 權杖，請重新開始。"
+  },
+  {
+    "en": "Codex ID token does not include a ChatGPT account id. Start again.",
+    "zh-TW": "Codex ID 權杖中沒有 ChatGPT 帳號 ID，請重新開始。"
   }
 ]

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading skills.sh skills | Загрузка навыков skills.sh | plugin skills (text) | `src/wave2-03.json` |
+| Loading storage | Загрузка хранилища | plugin storage-retention (aria-label) | `src/bb-0.50-plugins.json` |
+| Loading subagent activity... | Загрузка активности субагента... | thread-detail (text) | `src/bb-0.50.json` |
+| Loading tdd | Загрузка tdd |  | `src/wave2-03.json` |
+| Loading teach | Загрузка teach |  | `src/wave2-06.json` |
+| Loading terminal | Загрузка терминала | workspace-route (aria-label) | `src/bb-0.50.json` |
 | Loading the changelog… | Загрузка списка изменений… | SettingsView (text) | `src/bb-0.50.json` |
 | Loading the connections… | Загрузка подключений… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Loading the project's execution defaults... | Загрузка параметров запуска проекта по умолчанию... | root-compose (text) | `src/wave2-09.json` |
@@ -1009,11 +1015,5 @@
 | Permission granted for this session | Доступ выдан на эту сессию |  | `core.json` |
 | Permission granted for this turn | Доступ выдан на этот ход |  | `core.json` |
 | Permission granted: | Доступ выдан: | thread-detail (text) | `src/wave2-10.json` |
-| Permission limit | Лимит прав доступа | MachineSettingsView (aria-label, title) | `src/batch1.json` |
-| Permission mode | Режим доступа | ProjectDetailSettingsView, thread-and-compose (label) | `src/batch3.json` |
-| Permission mode: Accept Edits - Applies edits inside the workspace automatically. Anything beyond the workspace asks you first. | Режим доступа: принятие правок — правки внутри рабочей области применяются автоматически. Всё за её пределами сначала спрашивает тебя. |  | `src/wave5.json` |
-| Permission mode: Approve for me - Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Режим доступа: одобряй за меня — та же песочница рабочей области, запросы проверяются автоматически. Действия с высоким риском всё равно могут вернуться к тебе. |  | `src/wave5.json` |
-| Permission mode: Full Access - No sandbox and no approvals — the agent can run anything on your machine. | Режим доступа: полный доступ — без песочницы и подтверждений, агент может запустить на твоей машине что угодно. |  | `core.json` |
-| Permission request | Запрос доступа | thread-detail (text) | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uninstall Provider retry | 卸载“提供商重试” |  | `src/bb-0.51-05.json` |
+| Uninstall Remote access | 卸载“远程访问” |  | `src/bb-0.51-05.json` |
+| Uninstall Secrets | 卸载“机密” |  | `src/bb-0.51-05.json` |
+| Uninstall Side chat | 卸载“侧边对话” |  | `src/bb-0.51-05.json` |
+| Uninstall Tasks | 卸载“任务” |  | `src/bb-0.51-05.json` |
+| Uninstall Workflows | 卸载“工作流” |  | `src/bb-0.51-05.json` |
+| Unknown | 未知 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
+| Unknown (detected) | 未知（自动检测） |  | `src/bb-0.52-02.json` |
+| Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-09.json` |
+| Unknown error | 未知错误 | SettingsView (text) | `src/bb-0.51-13.json` |
+| unknown error | 未知错误 |  | `src/bb-0.52-notices.json` |
+| Unknown folder resolution failure | 未知的文件夹解析错误 | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | 未知机器 | plugin thread-list (label) | `src/bb-0.51-11.json` |
 | Unknown machine — contains a thread open in split | 未知机器 — 包含已在分屏中打开的对话 |  | `src/bb-0.52-templates.json` |
 | Unknown project | 未知项目 | SettingsView, plugin storage-retention (text) | `src/bb-0.51-13.json` |

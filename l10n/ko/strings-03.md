@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host offline | 호스트 오프라인 | index (title) | `src/bb-0.51-03.json` |
+| Host paused | 호스트 일시 중지됨 | index (title) | `src/bb-0.51-03.json` |
+| Host removed | 호스트 제거됨 | index (title) | `src/bb-0.51-03.json` |
+| Host unavailable | 호스트를 사용할 수 없음 | plugin docs (text) | `src/bb-0.51-09.json` |
+| Host was removed. | 호스트가 제거되었습니다. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Hosts | 호스트 | plugin keep-awake (title) | `src/bb-0.51-09.json` |
 | How devices reach this server | 기기가 이 서버에 접속하는 방법 | AddMachineDialog (title) | `src/bb-0.51-03.json` |
 | How long a question card stays open waiting for your answer. | 질문 카드가 답변을 기다리며 열려 있는 시간입니다. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
 | How long the token lasts, from 1s to 24h. Defaults to 1h | 토큰 유효 기간(1s\~24h). 기본값은 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1009,11 +1015,5 @@
 | Open thread 3 | 스레드 3 열기 |  | `src/bb-0.51-12.json` |
 | Open thread 4 | 스레드 4 열기 |  | `src/bb-0.51-12.json` |
 | Open thread 5 | 스레드 5 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 6 | 스레드 6 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 7 | 스레드 7 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 8 | 스레드 8 열기 |  | `src/bb-0.51-12.json` |
-| Open thread 9 | 스레드 9 열기 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 1. | 사이드바에 보이는 1번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 2. | 사이드바에 보이는 2번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

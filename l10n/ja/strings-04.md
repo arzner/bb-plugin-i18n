@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open or close the focused composer's model picker. | フォーカス中の入力欄のモデル選択を開閉します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open plugin | プラグインを開く | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
+| Open preview | プレビューを開く | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open PRs | オープンな PR | ToolsView (label) | `src/bb-0.51-04.json` |
+| Open quick palette | クイックパレットを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open server settings | サーバー設定を開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open settings | 設定を開く | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
 | Open settings to add or manage bb servers. | 設定を開いて bb サーバーを追加・管理します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open source | ソースを開く | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
@@ -159,9 +165,11 @@
 | Personalize how bb looks and feels. | bb の見た目と使い心地をカスタマイズします。 | index, marketplace (description) | `src/bb-0.51-04.json` |
 | Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
+| Pi install is no longer available on this host. | このホストでは Pi のインストールを利用できなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Pi run failed | Pi の実行に失敗しました |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi の実行が予期せず中断されました。自動再開は試行されていません |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | このホストでは Pi のアップデートを利用できなくなりました。 |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi のセッションファイルが有効な pi セッションではないため、以前のコンテキストなしで新しいセッションで会話を続けます。 |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | pi のセッションファイルがなかったため、以前のコンテキストなしで会話を続けます。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
@@ -1000,13 +1008,5 @@
 | Select the next provider for the composer, wrapping at the end. | 入力欄の次のプロバイダーを選択します。最後の次は最初に戻ります。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | 右パネルで表示されている次のタブを選択します。分割をまたいで循環します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | 入力欄のプロバイダーの前のモデルを選択します。最初の前は最後に戻ります。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | 入力欄の前のプロバイダーを選択します。最初の前は最後に戻ります。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Select the previous visible right-panel tab, wrapping across panel splits. | 右パネルで表示されている前のタブを選択します。分割をまたいで循環します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | サイドバーでスレッドを選択し、「N件のスレッドに返信」を選ぶと、1つの入力欄からすべてのスレッドに同じフォローアップを送信できます。作業中のスレッドは、フォローアップの設定に従ってキューに入れるか、すぐに受け取ります。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| Selected microphone was not found | 選択したマイクが見つかりませんでした | thread-and-compose (text) | `src/bb-0.51-05.json` |
-| Selection actions | 選択範囲の操作 | thread-detail (aria-label) | `src/bb-0.51-05.json` |
-| Selection copied | 選択範囲をコピーしました | ThreadTerminalView (successMessage, text) | `src/bb-0.51-05.json` |
-| Select… | 選択… | ToolsView (text) | `src/bb-0.51-05.json` |
-| semver range | semver 範囲 | ToolsView (label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
