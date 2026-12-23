@@ -9,8 +9,9 @@
  *
  *   screen       one screen in one language on a throwaway bb: exit code 0,
  *                a complete report.json of the documented shape, report.md
- *                and the screenshot; bb's plugin build toolchain taken from
- *                the image, no download (#425);
+ *                and the screenshot; the screen's window title translated
+ *                (#110); bb's plugin build toolchain taken from the image,
+ *                no download (#425);
  *   port-taken   something already answers on the port of the throwaway bb:
  *                the check does not crash but writes a report whose only
  *                problem ("Not checked") is the port in use, exit code 1;
@@ -234,6 +235,16 @@ export function shapeErrors(report) {
     check(Array.isArray(data?.clipped) && data.clipped.every(label), at("clipped is not a list of labels"));
     // Labels whose words sit in child elements (#72), apart.
     check(Array.isArray(data?.clippedNested) && data.clippedNested.every(label), at("clippedNested is not a list of labels"));
+    // The window titles (#110), apart.
+    const titles = data?.titles;
+    check(
+      isCount(titles?.checked) &&
+        isCount(titles.translated) &&
+        titles.translated <= titles.checked &&
+        Array.isArray(titles.english) &&
+        titles.english.every((item) => isText(item?.text) && Array.isArray(item.screens) && typeof item.covered === "boolean"),
+      at("titles is not a count of window titles with those left English"),
+    );
     // An input's widths, or a textarea's lines (#336).
     const cut = (item) => (isCount(item.width) && isCount(item.needed)) || (isCount(item.rows) && isCount(item.lines));
     check(
@@ -309,6 +320,8 @@ export function screenErrors(run, { locale, bbApp }) {
     `screens are not just ${slug(SCREEN)}`,
   );
   check(data?.translatedNodes > 0, "no translated label counted");
+  // Its window title ("Appearance · Settings"), translated (#110).
+  check(data?.titles?.checked === 1 && data.titles.translated === 1, `the window title is not counted as translated: ${JSON.stringify(data?.titles)}`);
   const phone = report.compact?.locales?.[locale];
   check(
     JSON.stringify(phone?.screens?.map(({ screen }) => screen)) ===
@@ -319,6 +332,10 @@ export function screenErrors(run, { locale, bbApp }) {
     .filter(({ translated }) => !(translated > 0))
     .map(({ screen }) => screen);
   check(phone?.translatedNodes > 0 && !untranslated.length, `no translated label counted on the phone${untranslated.length ? `: ${untranslated.join(", ")}` : ""}`);
+  check(
+    phone?.titles?.checked === 1 && phone.titles.translated === 1,
+    `the window title is not counted as translated on the phone: ${JSON.stringify(phone?.titles)}`,
+  );
   check(markdown.includes(`\n| ${locale}@${PHONE_WIDTH} | `), `report.md has no row for ${locale}@${PHONE_WIDTH}`);
   check(markdown.startsWith(`## Live check on bb ${bbApp}\n`), "report.md does not start with its heading");
   check(markdown.includes(`\n| ${locale} | `), `report.md has no row for ${locale}`);

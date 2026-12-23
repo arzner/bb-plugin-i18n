@@ -257,6 +257,7 @@ export function newLocaleResult() {
     clipped: new Map(),
     nested: new Map(),
     placeholders: new Map(),
+    titles: { checked: 0, translated: 0, english: new Map() },
     screens: [],
   };
 }
@@ -277,6 +278,25 @@ export function noteNested(result, screen, nested = []) {
   for (const item of nested) {
     if (!result.nested.has(item.text)) result.nested.set(item.text, { ...item, screen });
   }
+}
+
+/**
+ * Adds the window title of a screen (#110, livecheck-screens.mjs
+ * `titleVerdict`), counted apart from its labels: translated, or English
+ * (with the screens it was on, up to three, and whether an entry covers
+ * it). A thread's title and one with no English are not counted.
+ */
+export function noteTitle(result, screen, verdict) {
+  if (!verdict || (verdict.state !== "translated" && verdict.state !== "english")) return;
+  const titles = result.titles;
+  titles.checked += 1;
+  if (verdict.state === "translated") {
+    titles.translated += 1;
+    return;
+  }
+  const entry = titles.english.get(verdict.title) ?? { screens: [], covered: Boolean(verdict.covered) };
+  if (entry.screens.length < 3 && !entry.screens.includes(screen)) entry.screens.push(screen);
+  titles.english.set(verdict.title, entry);
 }
 
 /**
@@ -325,6 +345,11 @@ function localeEntry(result) {
     clipped: [...result.clipped.values()],
     clippedNested: [...(result.nested?.values() ?? [])],
     clippedPlaceholders: [...(result.placeholders?.values() ?? [])],
+    titles: {
+      checked: result.titles?.checked ?? 0,
+      translated: result.titles?.translated ?? 0,
+      english: [...(result.titles?.english ?? [])].map(([text, entry]) => ({ text, ...entry })),
+    },
   };
 }
 
@@ -344,7 +369,10 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * (`clippedPlaceholders`, #336:
  * `{ text, english, screen }` with `width` and `needed` of an input or of
  * a textarea's line that does not wrap, or `rows` and `lines` of a
- * textarea); the gate fails on neither of these two yet.
+ * textarea); the gate fails on neither of these two yet. Its window
+ * titles (`titles`, #110: `{ checked, translated, english }`, `english`
+ * listing `{ text, screens, covered }`) are counted apart from the labels,
+ * so the coverage stays comparable with the baseline of main.
  *
  * `toolchain` (the throwaway bb's plugin build toolchain, #425,
  * tools/livecheck-toolchain.mjs) adds `toolchain: { seeded, name }` or
@@ -424,6 +452,9 @@ function clipRoom({ width, needed, height, neededHeight, widthCut }) {
   return (widthCut ?? needed > width + 1) ? `${wide}; ${tall}` : tall;
 }
 
+/** "27 of 30" window titles translated; "–" for a report without them (#110). */
+const titleCount = (data) => (data.titles ? `${data.titles.translated} of ${data.titles.checked}` : "–");
+
 /** report.md (the summary for a pull request) from report.json. */
 export function renderMarkdown(report) {
   const locales = sections(report);
@@ -443,13 +474,13 @@ export function renderMarkdown(report) {
     "",
   );
   lines.push(
-    "| Language | Coverage of visible labels | English strings left | Clipped labels | Clipped in child elements | Clipped placeholders |",
+    "| Language | Coverage of visible labels | English strings left | Clipped labels | Clipped in child elements | Clipped placeholders | Window titles translated |",
   );
-  lines.push("|---|---|---|---|---|---|");
+  lines.push("|---|---|---|---|---|---|---|");
   for (const [code, data] of locales) {
     lines.push(
       `| ${code} | ${share(data).toFixed(1)} % | ${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} | ` +
-        `${data.clippedNested?.length ?? 0} | ${data.clippedPlaceholders?.length ?? 0} |`,
+        `${data.clippedNested?.length ?? 0} | ${data.clippedPlaceholders?.length ?? 0} | ${titleCount(data)} |`,
     );
   }
   if (report.problems?.length) {
@@ -472,6 +503,13 @@ export function renderMarkdown(report) {
           ? `${item.width}px, needs ${item.needed}px`
           : `${item.rows} line${item.rows === 1 ? "" : "s"}, needs ${item.lines}`;
         lines.push(`- "${item.text}" (English "${item.english}") on ${item.screen} (${room})`);
+      }
+    }
+    if (data.titles?.english?.length) {
+      lines.push("", `### ${label}: window titles left English`, "");
+      for (const item of data.titles.english) {
+        const why = item.covered ? "an entry holds, not translated" : "no entry";
+        lines.push(`- "${item.text}" on ${item.screens.join(", ")} (${why})`);
       }
     }
     lines.push("", `<details><summary>${label}: most frequent English strings left</summary>`, "");

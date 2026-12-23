@@ -34,6 +34,20 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   (`clippedNested` in report.json, "clipped labels in child elements" in
   report.md, a note of the pull request comment); the CI gate does not
   count them yet (`--fail-on-nested` of tools/livecheck-gate.mjs will).
+- The live check reads the window title of each route's screen (#110):
+  the page records every title it gets with its address, and a title is
+  translated where it is the plugin's translation of bb's title right
+  before it, by the language's title entries compiled as the plugin
+  compiles them (tested against src/engine.ts `titlesFor` on every
+  screen's title in every language), or bb's title an entry keeps as it
+  is. Otherwise it is left English, with whether an entry covers it at
+  that address: a renamed title or a moved screen shows up in report.md
+  ("window titles left English") instead of in a survey by hand. Counted
+  apart from the labels (`titles` of each layout in report.json, a column
+  in report.md, a note of the pull request comment), so the coverage of
+  the labels stays comparable. A thread's title, a name a person gave, is
+  not counted; on the screen of a thread the check knows, a title that is
+  not the thread's own is a problem (#106).
 
 ## 0.12.115 (bb 0.52.0)
 

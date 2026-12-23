@@ -2690,7 +2690,12 @@ English layout; where the copy has no twin of the field, the field
 itself), and listed apart as clipped placeholders (#336). It looks at desktop widths and at
 the compact phone layout of the bb mobile apps (390×844, with the drawer and a
 thread's long-press menu open); the phone numbers are reported apart as
-`<language>@390`. On its throwaway bb it queues two messages on a thread
+`<language>@390`. The window title of each route's screen is read too
+(#110): counted apart from the labels as translated (the plugin's
+translation of bb's title, by the language's title entries at that address)
+or left English (with "no entry" where none covers it there), and a thread's
+title, a name a person gave, is not counted; where the check knows the
+thread, its screen must show the thread's own title (#106). On its throwaway bb it queues two messages on a thread
 of its own, scheduled two hours on (#393), and checks that thread's queue
 folded (`queue`, the header's status and countdown) and open
 (`queue-open`, the rows), each scored and measured on its own, in both

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
-import { LIVE_PORTS, buildReport, guardedPorts, newLocaleResult, noteScan, pageUrl, renderMarkdown } from "./livecheck-report.mjs";
+import { LIVE_PORTS, buildReport, guardedPorts, newLocaleResult, noteScan, noteTitle, pageUrl, renderMarkdown } from "./livecheck-report.mjs";
 import { PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 import { STALE_MS, keepReason } from "./livecheck-cleanup.mjs";
 import {
@@ -55,13 +55,18 @@ const asRun = (json, code, files = []) => ({
   markdown: renderMarkdown(json),
 });
 
+/** The window title of the smoke's screen, as the plugin translates it (#110). */
+const TITLE = { state: "translated", title: "Darstellung · Einstellungen", english: "Appearance · Settings" };
+
 function screenRun() {
   const result = newLocaleResult();
   noteScan(result, slug(SCREEN), { translated: 42, left: ["Hello"], clipped: [] });
+  noteTitle(result, slug(SCREEN), TITLE);
   const phone = newLocaleResult();
   for (const name of [slug(SCREEN), ...PHONE_SCREENS]) {
     noteScan(phone, `${name}@${PHONE_WIDTH}`, { translated: 30, left: [], clipped: [] });
   }
+  noteTitle(phone, `${slug(SCREEN)}@${PHONE_WIDTH}`, TITLE);
   return asRun(report({ results: { de: withPhone(result, phone) }, toolchain: SEEDED }), 0, [
     "de/settings_appearance.png",
     ...[slug(SCREEN), ...PHONE_SCREENS].map((name) => `de/${name}@${PHONE_WIDTH}.png`),
@@ -209,10 +214,28 @@ describe("screen scenario", () => {
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
       "screens are not just settings_appearance",
       "no translated label counted",
+      'the window title is not counted as translated: {"checked":0,"translated":0,"english":[]}',
       "phone screens are not settings_appearance, drawer, thread-menu",
       "no translated label counted on the phone",
+      'the window title is not counted as translated on the phone: {"checked":0,"translated":0,"english":[]}',
       "no phone screenshot of settings_appearance, drawer, thread-menu",
     ]);
+  });
+
+  it("fails a run whose window title was not counted as translated (#110)", () => {
+    const english = screenRun();
+    english.report.locales.de.titles = { checked: 1, translated: 0, english: [{ text: "Appearance · Settings", screens: ["settings_appearance"], covered: true }] };
+    expect(screenErrors(english, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      'the window title is not counted as translated: {"checked":1,"translated":0,"english":[{"text":"Appearance · Settings","screens":["settings_appearance"],"covered":true}]}',
+    ]);
+    const none = screenRun();
+    none.report.compact.locales.de.titles = { checked: 0, translated: 0, english: [] };
+    expect(screenErrors(none, { locale: "de", bbApp: "0.51.0" })).toEqual([
+      'the window title is not counted as translated on the phone: {"checked":0,"translated":0,"english":[]}',
+    ]);
+    const shapeless = screenRun();
+    shapeless.report.locales.de.titles = { checked: 1, translated: 2, english: [] };
+    expect(shapeErrors(shapeless.report)).toEqual(["locales.de: titles is not a count of window titles with those left English"]);
   });
 
   it("fails a run whose bb's plugin build toolchain was downloaded, by bb or by the check (#425)", () => {
@@ -279,6 +302,7 @@ describe("screen scenario", () => {
     expect(screenErrors(run, { locale: "de", bbApp: "0.51.0" })).toEqual([
       "phone screens are not settings_appearance, drawer, thread-menu",
       "no translated label counted on the phone",
+      "the window title is not counted as translated on the phone: undefined",
       "report.md has no row for de@390",
     ]);
   });

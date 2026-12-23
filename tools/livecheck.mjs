@@ -23,6 +23,12 @@
  * drawer and the long-press menu of a thread row. The phone numbers are
  * reported apart (`compact` in report.json, `<code>@390` in report.md).
  *
+ * The window title of each route's screen is read as well (#110): counted
+ * apart from the labels (`titles` of a layout in report.json), translated
+ * or left English by the language's title entries at the screen's address;
+ * a thread's title is not counted, and on the screen of a thread the check
+ * knows it must be the thread's own title (#106).
+ *
  * Before the screens the throwaway bb gets what the settings of two
  * experiments need (EXPERIMENTS in tools/livecheck-screens.mjs, #328): the
  * bb harness experiment, the Account Pooler plugin and a token of the
@@ -165,6 +171,7 @@ import {
   noteNested,
   notePlaceholders,
   noteScan,
+  noteTitle,
   pageUrl,
   portOf,
   registryLocales,
@@ -210,6 +217,9 @@ import {
   cssString,
   slug,
   pageInputs,
+  countsAsEnglish,
+  titleRules,
+  titleVerdict,
 } from "./livecheck-screens.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
 import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
@@ -262,6 +272,8 @@ const {
 // How the engine tells and joins a work summary of several concepts (#280),
 // and the engine itself, for the page: it reads bb's English of one.
 const { compilePatterns, workSummaryRules } = await import(pathToFileURL(join(root, "src", "patterns.ts")).href);
+// A language's window title entries, compiled as the plugin compiles them (#110).
+const { compileTitles, TITLE_PATTERN_OPTIONS } = await import(pathToFileURL(join(root, "src", "titles.ts")).href);
 // bb's strings, which tell a template's leading label (src/engine.ts `patternsFor`).
 const { BB_STRINGS } = await import(pathToFileURL(join(root, "src", "dictionaries", "bb-strings.ts")).href);
 const engine = engineSource(root);
@@ -285,10 +297,13 @@ const contextEntries = {};
 const inputs = {};
 /** bb's statuses of a queued message and what the plugin writes for each, per language (`queuedStatusClips`, #393). */
 const queueStatuses = {};
+/** A language's window title entries, compiled as the plugin compiles them (`titleRules`, #110). */
+const titleRulesOf = {};
 for (const code of locales) {
-  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [] } = await import(
+  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [], titles = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
+  titleRulesOf[code] = titleRules({ locale: code, titles, dictionary, compileTitles, compilePatterns, options: TITLE_PATTERN_OPTIONS });
   dictionaries[code] = dictionary;
   contextEntries[code] = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
   inputs[code] = pageInputs({
@@ -1206,10 +1221,26 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
     };
     const steps = { code, width, record, clipsOf, change: Boolean(bb) };
     /**
-     * `prepare`: what is done on the route after it settled, before it is
-     * scored; `screen`: the part of the page that is its screen (ROUTE_STEPS).
+     * The window title of the route just scored (#110, `titleVerdict`),
+     * counted apart from its labels. On a thread's screen it is the
+     * thread's title, which is not counted; where the check knows the
+     * thread (`thread`, its title), a title that is not the thread's is a
+     * problem (#106).
      */
-    const visit = async (route, name, agent = [], prepare = null, screen = null) => {
+    const checkTitle = async (name, thread) => {
+      const history = await page.evaluate(() => (window.__i18nTitles ?? []).slice());
+      const verdict = titleVerdict(history, titleRulesOf[code], countsAsEnglish, thread);
+      if (verdict?.trap) {
+        problem(`${code} ${name}@${width}: the window title is "${verdict.title}", not the thread's title "${verdict.english}" (#106)`);
+      }
+      noteTitle(target, `${name}${suffix}`, verdict);
+    };
+    /**
+     * `prepare`: what is done on the route after it settled, before it is
+     * scored; `screen`: the part of the page that is its screen (ROUTE_STEPS);
+     * `thread`: the title of the thread whose screen it is, where known.
+     */
+    const visit = async (route, name, agent = [], prepare = null, screen = null, thread = null) => {
       try {
         await open(route);
         if (!(await settle(page))) {
@@ -1218,7 +1249,9 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
           return false;
         }
         if (prepare) await prepare();
-        return await record(name, true, agent, screen);
+        const scored = await record(name, true, agent, screen);
+        if (scored && shots) await checkTitle(name, thread);
+        return scored;
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
         return false;
@@ -1266,9 +1299,9 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       }
     }
     if (shots) {
-      for (const { id } of threads) {
+      for (const { id, title } of threads) {
         const agent = agentWords.get(id) ?? [];
-        if (!(await visit(`/threads/${id}`, `thread-${id}`, agent))) continue;
+        if (!(await visit(`/threads/${id}`, `thread-${id}`, agent, null, null, title))) continue;
         // Scroll to the end, then expand collapsed tool groups and look again.
         if (phone) {
           await page.evaluate(() => {
@@ -1319,7 +1352,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         // The header bb renders anew is translated in the plugin's next pass.
         await settle(page);
       };
-      if (await visit(`/threads/${queue.id}`, folded.name, [], shown, folded.scope)) {
+      if (await visit(`/threads/${queue.id}`, folded.name, [], shown, folded.scope, queue.title)) {
         try {
           await page.locator(toggle).first().click({ timeout: 5000 });
           await page.waitForSelector(row, { state: "visible", timeout: 15000 });

@@ -532,10 +532,14 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   among bb's strings: bb renamed it, and the entry needs the new English.
 - Window titles (`dict/<lang>/titles.json`, README "Window title"): a
   release may rename a screen's title or move a screen to a new address.
-  Open the screens of the README's table in the throwaway bb of step 3 and
+  The live check of step 3 reads the title of each screen it opens (#110):
+  report.md's "window titles left English" lists the ones that stayed as
+  bb wrote them, "no entry" where no entry covers the title at its address
+  (a renamed title, a moved screen), "an entry holds, not translated" where
+  one does and the plugin left it. For the screens of the README's table
+  the check does not open, open them in the throwaway bb of step 3 and
   compare `document.title` and the address with the table; update the
-  entries of every language and the table. The live check does not read the
-  title.
+  entries of every language and the table.
 - A sentence that bb renders as several pieces and that reads half English
   in the live check ("Waiting for approval" + "to run" + a command): add a
   row entry to `dict/<lang>/rows.json` of every language (README, "Sentences

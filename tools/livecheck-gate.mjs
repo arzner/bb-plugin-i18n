@@ -41,6 +41,7 @@
  * Clipped placeholders (`clippedPlaceholders`, #336) are a note of the
  * comment, not a failure, unless --fail-on-placeholders; so are clipped
  * labels in child elements (`clippedNested`, #72), unless --fail-on-nested.
+ * Window titles left English (`titles`, #110) are a note too.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -126,7 +127,10 @@ export function evaluate(
   const checked = layouts(report);
   const placeholders = [];
   const nested = [];
+  const titles = [];
   for (const [code, data] of checked) {
+    const englishTitles = data.titles?.english?.length ?? 0;
+    if (englishTitles) titles.push(`${code} ${englishTitles}`);
     const before = baseLayouts.get(code)?.coverage;
     const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;
     rows.push({ code, coverage: data.coverage, before, delta, clipped: data.clipped?.length ?? 0 });
@@ -156,6 +160,9 @@ export function evaluate(
   }
   for (const code of baseLayouts.keys()) {
     if (!checked.has(code)) failures.push(`${code}: checked on main, missing here`);
+  }
+  if (titles.length) {
+    notes.push(`Window titles left English, not counted by this check (#110): ${titles.join(", ")}; see report.md.`);
   }
   if (nested.length) {
     notes.push(`Clipped labels in child elements, not counted by this check yet (#72): ${nested.join(", ")}; see report.md.`);

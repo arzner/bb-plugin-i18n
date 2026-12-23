@@ -1467,6 +1467,99 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
 }
 
 /**
+ * A thread's screen (`/threads/<id>`, `/projects/<id>/threads/<id>`, in any
+ * case, as bb's router reads it): its window title is the thread's title, a
+ * name a person gave, which no title entry may reach (src/titles.ts, #106).
+ */
+export const THREAD_SCREEN = /^\/(?:projects\/[^/]+\/)?threads(?:\/|$)/i;
+
+/**
+ * In the page: every window title the page had, oldest first, each with
+ * the address it was seen at (`{ title, pathname, search }`, the last
+ * `limit` of them). bb writes the title, then the plugin writes its
+ * translation in the same turn (src/title-translator.ts); both changes
+ * land here, as `document.title` reads them. Installed before the page's
+ * own code, so it sees bb's first title too.
+ */
+export function recordTitles(limit = 20) {
+  const history = [];
+  if (typeof MutationObserver === "undefined" || typeof document === "undefined") return history;
+  let last = null;
+  const note = () => {
+    const title = document.title;
+    if (title === last) return;
+    last = title;
+    const where = document.location ?? null;
+    history.push({ title, pathname: where?.pathname ?? "", search: where?.search ?? "" });
+    if (history.length > limit) history.shift();
+  };
+  new MutationObserver(note).observe(document, { subtree: true, childList: true, characterData: true });
+  note();
+  return history;
+}
+
+/**
+ * A language's window title entries (`titles`, dict/<lang>/titles.json as
+ * src/dictionaries/<lang>.ts exports them), compiled as src/engine.ts
+ * `titlesFor` compiles them: `compileTitles` of src/titles.ts with each
+ * template compiled by src/patterns.ts `compilePatterns` and
+ * `TITLE_PATTERN_OPTIONS`, a `{label}` an exact key of `dictionary`. The
+ * names of third-party plugins that the plugin learns from its server are
+ * not known here; the check's throwaway bb has none a dictionary
+ * translates. Null for a language without entries.
+ */
+export function titleRules({ locale, titles, dictionary, compileTitles, compilePatterns, options }) {
+  return compileTitles(
+    titles,
+    (entry) => compilePatterns(locale, [entry], options),
+    undefined,
+    (label) => {
+      const key = label.replace(/\s+/g, " ").trim();
+      return Object.prototype.hasOwnProperty.call(dictionary, key) ? dictionary[key] : null;
+    },
+  );
+}
+
+/**
+ * What the check makes of the window title of a screen (#110), from the
+ * page's titles (`recordTitles`) and the language's title entries (`rules`,
+ * `compileTitles` of src/titles.ts; null for a language without any):
+ *
+ * - `{ state: "thread", title, english }` on a thread's screen
+ *   (`THREAD_SCREEN`): the thread's title, not scored. `thread`, the
+ *   thread's title where the check knows it, must be what is shown; `trap`
+ *   says it is not (a translated thread title, #106);
+ * - `{ state: "translated", title, english }`: the plugin's translation of
+ *   what bb wrote right before, for this address, as its entries give it,
+ *   or bb's title that an entry keeps as it is ("Workflows · Plugins" in
+ *   German: `english` is the title then);
+ * - `{ state: "english", title, covered }`: bb's English title, where
+ *   `english(title)` (`countsAsEnglish`) says it is English; `covered`
+ *   whether an entry holds for it here (then the plugin should have
+ *   translated it), else no entry covers its shape;
+ * - `{ state: "kept", title }`: as bb wrote it, and no English to count;
+ * - null: no title.
+ */
+export function titleVerdict(history, rules, english, thread = null) {
+  const shown = history.at(-1);
+  if (!shown || !shown.title) return null;
+  const where = { pathname: shown.pathname, search: shown.search ?? "" };
+  const before = history.length > 1 ? history.at(-2) : null;
+  const sameAddress = before && before.pathname === shown.pathname && (before.search ?? "") === where.search;
+  if (THREAD_SCREEN.test(where.pathname)) {
+    const verdict = { state: "thread", title: shown.title, english: thread ?? shown.title };
+    return thread !== null && shown.title !== thread ? { ...verdict, trap: true } : verdict;
+  }
+  if (sameAddress && before.title !== shown.title && rules?.translate(before.title, where) === shown.title) {
+    return { state: "translated", title: shown.title, english: before.title };
+  }
+  const translation = rules?.translate(shown.title, where) ?? null;
+  if (translation === shown.title) return { state: "translated", title: shown.title, english: shown.title };
+  if (!english(shown.title)) return { state: "kept", title: shown.title };
+  return { state: "english", title: shown.title, covered: translation !== null && translation !== shown.title };
+}
+
+/**
  * In the page: whether a visible text that is not a translation counts as an
  * English string left. Translations may be one character ("关", "是");
  * English needs two letters. Paths and lowercase tokens (ids, versions) do not
@@ -1832,7 +1925,8 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
  * `PROTECTED_SELECTOR` and `PROTECTED_BESIDES_QUEUED_ROW`); and
  * `window.__i18nDom` (null without `dom`), the exports of src/dom.ts
  * (tools/livecheck-engine.mjs `domSource`): the DOM as the prototypes
- * have it, which `scanPage` reads (#361).
+ * have it, which `scanPage` reads (#361); and `window.__i18nTitles`, the
+ * window titles the page had (`recordTitles`, #110).
  */
 export function pageScript({
   list,
@@ -1869,5 +1963,6 @@ export function pageScript({
       ? "window.__i18nProtected = null;"
       : `window.__i18nProtected = ((queued, areas) => (element) => queued.queuedArea(element, areas))(${protection.source}, ${JSON.stringify(protection.areas)});`,
     dom === null ? "window.__i18nDom = null;" : `window.__i18nDom = ${dom};`,
+    `window.__i18nTitles = (${recordTitles})();`,
   ].join("\n");
 }
