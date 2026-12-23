@@ -28,6 +28,7 @@ afterEach(() => {
   translator = null;
   document.body.innerHTML = "";
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 /** What nwsapi reads from an element (jsdom 26): hidden, jsdom's own selectors misread the page. */
@@ -219,30 +220,24 @@ describe.each(["de", "ru"] as const)("a form whose controls hide its members in 
     expect(byId("added").textContent).toBe(translated(other));
   });
 
-  it("keeps the form's own hints as bb wrote them while its controls hide a member, and reads them again as they come and go", async () => {
+  it("reads the form's own hints by their words, whether or not its controls hide a member", async () => {
     document.body.innerHTML = `<main><form id="form" aria-label="${label}"><div><input id="field" name="email"></div><p id="text">${label}</p></form></main>`;
     const form = document.getElementById("form")!;
+    hide(form, ["id"]);
     make().start();
-    expect(form.getAttribute("aria-label")).toBe(translated(label));
-    // bb adds a control named like a member, deep in the form, and changes nothing else.
-    const control = document.createElement("input");
-    control.name = "id";
-    form.querySelector("div")!.append(control);
+    expect(dom.attribute(form, "aria-label")).toBe(translated(label));
+    // bb writes the hint anew, and the control goes: the form hides nothing now.
+    Element.prototype.setAttribute.call(form, "aria-label", other);
     await settle();
-    expect(form.getAttribute("aria-label")).toBe(label);
-    // And takes it away: the hint is translated again.
-    control.remove();
+    expect(dom.attribute(form, "aria-label")).toBe(translated(other));
+    form.querySelector('input[name="id"]')!.remove();
+    delete (form as unknown as Record<string, unknown>).id;
+    Element.prototype.setAttribute.call(form, "aria-label", label);
     await settle();
-    expect(form.getAttribute("aria-label")).toBe(translated(label));
-    // A control renamed into a member's name, and out of it.
-    const field = document.getElementById("field")!;
-    field.setAttribute("name", "title");
-    await settle();
-    expect(form.getAttribute("aria-label")).toBe(label);
-    field.setAttribute("name", "email");
-    await settle();
-    expect(form.getAttribute("aria-label")).toBe(translated(label));
+    expect(dom.attribute(form, "aria-label")).toBe(translated(label));
     expect(document.getElementById("text")!.textContent).toBe(translated(label));
+    translator!.stop();
+    expect(dom.attribute(form, "aria-label")).toBe(label);
   });
 
   it("reads bb's changes after one in such a form that code of bb's markup could not read", async () => {
@@ -262,7 +257,7 @@ describe.each(["de", "ru"] as const)("a form whose controls hide its members in 
     expect(document.getElementById("after")!.textContent).toBe(translated(label));
   });
 
-  it("ends a node's work where code of bb's markup is misled by such a form, and goes on; an error elsewhere stays one", () => {
+  it("ends a node's work where code of bb's markup is misled on a page with such a form, reports it and goes on; on another page an error stays one", () => {
     document.body.innerHTML = `<main><form id="form"><p id="inside">${label}</p></form><p id="outside">${other}</p><p id="last">${label}</p></main>`;
     hide(document.getElementById("form")!, ["matches"]);
     const proto = Translator.prototype as unknown as { usageNote: (element: Element | null) => boolean };
@@ -272,7 +267,11 @@ describe.each(["de", "ru"] as const)("a form whose controls hide its members in 
       if (element !== null && element.id === "inside") (element.parentElement as unknown as { matches: () => boolean }).matches();
       return usageNote.call(this, element);
     });
+    const reported: unknown[] = [];
+    // jsdom has no reportError: the translator's fallback throws in a timer.
+    vi.stubGlobal("reportError", (error: unknown) => reported.push(error));
     make().start();
+    expect(reported).toEqual([expect.any(TypeError)]);
     expect(document.getElementById("inside")!.textContent).toBe(label);
     expect(document.getElementById("outside")!.textContent).toBe(translated(other));
     expect(document.getElementById("last")!.textContent).toBe(translated(label));

@@ -2859,10 +2859,11 @@ section.
 
 - In a form whose controls are named like a member of a form (`id`,
   `title`, `children`, `matches`: a plugin's form inside bb), the form's
-  own hints stay as bb wrote them, and a text or a hint whose place the
-  translator asks of the form itself through code that reads it directly
-  stays English; the rest of the form and of the page is translated
-  (#414).
+  own hints are read by their words alone (an exact entry or a template,
+  no place of bb's), and where code of bb's markup is still misled there,
+  that text, hint or row is left as bb wrote it and the error goes to the
+  console (`reportError`); the rest of the form and of the page is
+  translated (#414).
 - A sentence split by a link or inline code into several text nodes can only
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in

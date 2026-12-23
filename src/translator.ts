@@ -1720,7 +1720,7 @@ function rowTextsOf(element: Element): Text[] | null {
   const walker = dom.ownerDocument(element)!.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
   let current = walker.nextNode();
   while (current !== null) {
-    if (current.nodeType === Node.TEXT_NODE) {
+    if (dom.isText(current)) {
       if (texts.length === ROW_NODES) return null;
       texts.push(current as Text);
     } else {
@@ -2057,12 +2057,6 @@ export class Translator {
   private missingTimer: ReturnType<typeof setTimeout> | null = null;
 
   private queue = new Set<Node>();
-  /**
-   * Forms whose controls came, went or were renamed since the last flush:
-   * whether they hide a member of the form changed, and so whether their
-   * own hints are read (`hidesMembers`, #414).
-   */
-  private formHints = new Set<Element>();
   /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
   private readonly placedTexts = new WeakSet<Text>();
   /**
@@ -2172,8 +2166,6 @@ export class Translator {
       // one, which rows keep to (`keepsToControls`, #164).
       // `data-queued-message-failed`: a queued message's wait turns into a
       // failed turn's or back, its status maybe the same text (#352).
-      // `id`, `name`: a form's control named like a member of the form, or
-      // no longer (`queueFormHints`, #414).
       attributeFilter: [
         ...TRANSLATABLE_ATTRIBUTES,
         "aria-describedby",
@@ -2183,8 +2175,6 @@ export class Translator {
         "data-queued-message-failed",
         "href",
         "role",
-        "id",
-        "name",
       ],
       attributeOldValue: true,
       // A text that turns from whitespace into words or back changes which
@@ -2267,11 +2257,6 @@ export class Translator {
         if (places !== null) this.queueToolCard(record.target);
         this.queueChildToggle(record.target);
       } else if (record.type === "attributes") {
-        // A control renamed: whether its form hides a member may change.
-        if (record.attributeName === "id" || record.attributeName === "name") {
-          this.queueFormHints(record.target);
-          continue;
-        }
         if (record.attributeName === "aria-describedby") {
           places?.linked(record.target, record.oldValue);
           // A dialog described by another text: its title may name a
@@ -2392,8 +2377,6 @@ export class Translator {
         }
         this.queueMachineCheckbox(record.target);
         this.queueMentionRow(record.target);
-        // A control came or went: whether its form hides a member may change.
-        this.queueFormHints(record.target);
         this.queueCommitSubject(record);
         this.queueLabelButton(record);
         this.queueAccountDialog(record.target);
@@ -2415,7 +2398,7 @@ export class Translator {
         }
       }
     } catch (error) {
-      this.survive(error, record.target);
+      this.survive(error, record.target, ...record.addedNodes, ...record.removedNodes);
     }
     if (places !== null) {
       try {
@@ -2424,19 +2407,7 @@ export class Translator {
         this.survive(error, this.root);
       }
     }
-    if (this.queue.size > 0 || this.formHints.size > 0 || this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
-  }
-
-  /**
-   * bb changed something in a form (`node`: the parent of what it added or
-   * removed, an element it renamed): its own hints are read in the next
-   * flush (`rereadFormHints`), as a control named like a member of the
-   * form may have come or gone (`dom.hidesMembers`, #414).
-   */
-  private queueFormHints(node: Node): void {
-    const element = dom.elementOf(node);
-    const form = element === null ? null : dom.closest(element, "form");
-    if (form !== null) this.formHints.add(form);
+    if (this.queue.size > 0 || this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
   }
 
   /**
@@ -2649,7 +2620,7 @@ export class Translator {
     if (!dom.isElement(record.target)) return;
     const dots = record.target as Element;
     const button = dom.parent(dots);
-    if (button === null || button.tagName !== "BUTTON" || !dom.matches(dots, LABEL_DOTS)) return;
+    if (button === null || dom.tagName(button) !== "BUTTON" || !dom.matches(dots, LABEL_DOTS)) return;
     this.queue.add(button);
   }
 
@@ -2695,7 +2666,7 @@ export class Translator {
    */
   private queueNamedPlaces(places: NamedPlaces): void {
     for (const [container, selector] of places.hints) {
-      for (const hint of container.querySelectorAll(selector)) this.queue.add(hint);
+      for (const hint of dom.querySelectorAll(container, selector)) this.queue.add(hint);
     }
     for (const element of places.own) this.queue.add(element);
     for (const row of places.rows) this.queue.add(row);
@@ -2830,8 +2801,6 @@ export class Translator {
     this.cancelFlush();
     const queued = this.queue;
     this.queue = new Set();
-    const forms = this.formHints;
-    if (forms.size > 0) this.formHints = new Set();
     const stale = this.staleRows;
     this.staleRows = new Set();
     // The spares change places with what this flush takes: each is empty
@@ -2851,7 +2820,6 @@ export class Translator {
         if (!dom.isConnected(node)) continue;
         this.translateSubtree(node, true, added.has(node));
       }
-      for (const form of forms) this.rereadFormHints(form);
       // A text bb changed that fits other row slots now, a row word that
       // would take a piece of a row after it (`translateRow`), a row bb
       // moved that reads otherwise now (`rowStands`): read again.
@@ -2875,20 +2843,6 @@ export class Translator {
     if (this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
     this.pruneTouched();
     this.flushMissingSoon();
-  }
-
-  /**
-   * The hints of `form`, whose controls changed (`queueFormHints`): read
-   * again where it has one or one of ours, translated or kept as bb wrote
-   * them as `translateAttributes` reads a form (`dom.hidesMembers`).
-   */
-  private rereadFormHints(form: Element): void {
-    if (!dom.isConnected(form) || (!this.originalAttributes.has(form) && !hasTranslatableAttribute(form))) return;
-    try {
-      this.translateAttributes(form);
-    } catch (error) {
-      this.survive(error, form);
-    }
   }
 
   /**
@@ -3083,16 +3037,24 @@ export class Translator {
   }
 
   /**
-   * What went wrong while the translator read `node` (#414). Where the
-   * page holds a form whose controls hide its members
-   * (`dom.hidingFormOnPage`: a row, a place or a card around `node` may
-   * reach it), code of bb's markup read one of those members directly and
-   * took a control for it: the work on `node` ends here, and the walk, the
-   * batch of bb's changes or the flush goes on. On any other page the
-   * error is the translator's own and goes on too.
+   * What went wrong while the translator read `node` (or `others`, what bb
+   * added or removed there) (#414). Where the page of one of them holds a
+   * form whose controls hide its members (`dom.hidingFormOnPage`: a row, a
+   * place or a card around `node` may reach it, also one bb took off the
+   * page), code of bb's markup may have read one of those members directly
+   * and taken a control for it: the work on `node` ends here, the error is
+   * reported (`reportError`: the console, a test's unhandled errors), and
+   * the walk, the batch of bb's changes or the flush goes on. On any other
+   * page the error goes on, as before.
    */
-  private survive(error: unknown, node: Node): void {
-    if (!dom.hidingFormOnPage(node)) throw error;
+  private survive(error: unknown, node: Node, ...others: Node[]): void {
+    if (!dom.hidingFormOnPage(node) && !others.some((other) => dom.hidingFormOnPage(other))) throw error;
+    const report = (globalThis as { reportError?: (error: unknown) => void }).reportError;
+    if (typeof report === "function") report(error);
+    else
+      setTimeout(() => {
+        throw error;
+      }, 0);
   }
 
   private translateTextNode(node: Text, look: RowLook = "no"): void {
@@ -3169,7 +3131,7 @@ export class Translator {
       // A piece bb moved out of its row's element after it took the
       // element off the page (a change `rereadRows` never saw): the row
       // comes apart, and the piece reads where it is now (`leftRow`).
-      if (!row.container.contains(node)) {
+      if (!dom.contains(row.container, node)) {
         this.leftRow(node, row, null);
         return;
       }
@@ -3441,12 +3403,16 @@ export class Translator {
     ) {
       return;
     }
-    // A form whose controls hide its members keeps its own hints as bb
-    // wrote them (#414): what reads a hint reads the element directly.
     // Hints of ours in a protected area, under translate="no" or on a name
     // a person gave get their English back (never in the prompt editor).
-    if (dom.hidesMembers(element) || dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
+    if (dom.closest(element, ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
       this.restoreAttributes(element);
+      return;
+    }
+    // A form whose controls hide its members: its hints by their words
+    // alone (#414).
+    if (dom.hidesMembers(element)) {
+      this.translateHintsByWords(element);
       return;
     }
 
@@ -3625,6 +3591,45 @@ export class Translator {
         this.restoreAttributes(element);
         return;
       }
+    }
+  }
+
+  /**
+   * The hints of `element`, a form whose controls hide its members (#414),
+   * read by their words alone: an exact entry or a template, as a label
+   * that no place tells (`resolveValue`; a developer plugin's by exact
+   * entries only). Each helper of a hint's place reads its element
+   * directly, which there would read a control, and would put the control
+   * into the form's past names for the page's own code (`dom.hidesMembers`).
+   * What the form holds is read as usual. Its hints are no missing strings:
+   * where they are is not read either.
+   */
+  private translateHintsByWords(element: Element): void {
+    for (const attribute of TRANSLATABLE_ATTRIBUTES) {
+      const value = dom.attribute(element, attribute);
+      // As in `translateAttributes`: a hint bb wrote over (or removed) is bb's.
+      const writtenValue = this.writtenAttributes.get(element)?.get(attribute);
+      if (writtenValue !== undefined && writtenValue !== value) this.forgetAttribute(element, attribute);
+      if (value === null) continue;
+      const ours = writtenValue === value;
+      const english = ours ? this.originalAttributes.get(element)?.get(attribute) : value;
+      if (english === undefined || english === null) continue;
+      const next = resolveValue(this.dictionary, english, developerPlugin(element) ? null : this.templates, null).output ?? (ours ? english : null);
+      if (next === null || next === value) continue;
+      let originals = this.originalAttributes.get(element);
+      if (originals === undefined) {
+        originals = new Map();
+        this.originalAttributes.set(element, originals);
+      }
+      originals.set(attribute, english);
+      let written = this.writtenAttributes.get(element);
+      if (written === undefined) {
+        written = new Map();
+        this.writtenAttributes.set(element, written);
+      }
+      written.set(attribute, next);
+      this.touchedAttributes.add(element);
+      this.writeAttribute(element, attribute, next);
     }
   }
 
@@ -4245,13 +4250,14 @@ export class Translator {
   private onePieceRowHint(element: Element, attribute: string, english: string): string | null | undefined {
     const kind = attribute === "title" ? this.onePieceRow(element) : null;
     if (kind === null || this.userLabel(element, element, english)) return undefined;
-    const piece = element.firstElementChild!;
+    // Its children: any may be a form (`dom`).
+    const piece = dom.firstElementChild(element)!;
     const label = this.englishTextOf(piece, true, NAME_TEXT_LENGTH);
     let after: string | null = null;
     if (english !== label) {
-      const decoration = piece.nextElementSibling;
-      if (decoration === null || decoration.nextElementSibling !== null) return undefined;
-      if (decoration.matches(ROW_DURATION)) {
+      const decoration = dom.nextElementSibling(piece);
+      if (decoration === null || dom.nextElementSibling(decoration) !== null) return undefined;
+      if (dom.matches(decoration, ROW_DURATION)) {
         after = this.englishTextOf(decoration, true, NAME_TEXT_LENGTH);
         if (after.length === 0 || english !== `${label} (${after})`) return undefined;
       } else {
@@ -4913,9 +4919,9 @@ export class Translator {
    */
   private pickerShowsName(element: Element): boolean {
     return (
-      (element.matches(PICKER_NAME_SELECTOR) && this.machineInPicker(element)) ||
-      (element.matches(USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element)) ||
-      (element.matches(MCP_CARD_PIECE) && this.mcpCardShowsName(element))
+      (dom.matches(element, PICKER_NAME_SELECTOR) && this.machineInPicker(element)) ||
+      (dom.matches(element, USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element)) ||
+      (dom.matches(element, MCP_CARD_PIECE) && this.mcpCardShowsName(element))
     );
   }
 
@@ -5286,10 +5292,14 @@ export class Translator {
    * span bb's "Discovered from".
    */
   private discoveredProvider(element: Element): boolean {
-    const icon = element.previousElementSibling;
-    const tooltip = element.parentElement?.parentElement;
-    if (element.localName !== "span" || icon?.matches("[data-provider-icon]") !== true || element.nextElementSibling !== null) return false;
-    if (tooltip == null || !tooltip.matches(`[role="tooltip"]${SKILLS}`)) return false;
+    // Any text's parent, its siblings and the parent above: any may be a form (`dom`).
+    const icon = dom.previousElementSibling(element);
+    const parent = dom.parent(element);
+    const tooltip = parent === null ? null : dom.parent(parent);
+    if (dom.localName(element) !== "span" || icon === null || !dom.matches(icon, "[data-provider-icon]") || dom.nextElementSibling(element) !== null) {
+      return false;
+    }
+    if (tooltip === null || !dom.matches(tooltip, `[role="tooltip"]${SKILLS}`)) return false;
     const lead = icon.previousElementSibling;
     return lead !== null && this.englishTextOf(lead, true, 40).trim() === SKILL_DISCOVERED_FROM;
   }
@@ -5544,10 +5554,11 @@ export class Translator {
    * anywhere else.
    */
   private notRunningName(element: Element): Element | null {
-    const item = element.parentElement;
-    if (item?.localName !== "li" || item.lastElementChild !== element || item.childElementCount !== 2) return null;
-    const name = item.firstElementChild!.firstElementChild;
-    if (name?.localName !== "p") return null;
+    // The parent and its children: any may be a form (`dom`).
+    const item = dom.parent(element);
+    if (item === null || dom.localName(item) !== "li" || dom.lastElementChild(item) !== element || dom.children(item).length !== 2) return null;
+    const name = dom.firstElementChild(dom.firstElementChild(item)!);
+    if (name === null || dom.localName(name) !== "p") return null;
     const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
     return heading != null && isPluginCaption(this.englishTextOf(heading)) ? name : null;
   }
@@ -5683,9 +5694,11 @@ export class Translator {
   private marketplaceRowName(element: Element): string | null {
     if (!dom.matches(element, "button")) return null;
     const controls = dom.parent(element);
-    const row = controls?.parentElement;
-    if (row == null || row.localName !== "li" || row.childElementCount !== 2 || row.lastElementChild !== controls) return null;
-    const text = row.firstElementChild!.firstElementChild?.firstChild;
+    const row = controls === null ? null : dom.parent(controls);
+    if (row === null || dom.localName(row) !== "li" || dom.children(row).length !== 2 || dom.lastElementChild(row) !== controls) return null;
+    const details = dom.firstElementChild(row)!;
+    const title = dom.firstElementChild(details);
+    const text = title === null ? null : dom.firstChild(title);
     if (text == null || !isMarketplaceTitle(text)) return null;
     const name = this.englishOf(text as Text);
     return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
@@ -5890,8 +5903,8 @@ export class Translator {
    */
   private pathLabel(node: Text, english: string): string | null {
     const span = node.parentElement;
-    const button = span?.parentElement;
-    if (span == null || button == null || dom.childNodes(span).length !== 1 || !dom.matches(span, PATH_LABEL_SELECTOR)) return null;
+    const button = span === null ? null : dom.parent(span);
+    if (span === null || button === null || dom.childNodes(span).length !== 1 || !dom.matches(span, PATH_LABEL_SELECTOR)) return null;
     const label = pathComponentLabel(english, button.getAttribute("title") ?? "");
     if (label === null || resolveValue(this.dictionary, english, null, this.contextAt(node, span)).hit !== undefined) return null;
     return label;
@@ -6506,46 +6519,79 @@ export class Translator {
       pending.push(row.container);
       // A row word that waits above may take a piece the row held (a
       // thread's name that "New branch" held, for "assigned to parent").
-      climb(row.container === this.root ? null : row.container.parentElement);
+      climb(row.container === this.root ? null : dom.parent(row.container));
     };
-    for (const row of apart) takeApart(row);
+    // Each row, element and word on its own: what goes wrong for one on a
+    // page with a form whose controls hide its members ends with it
+    // (`survive`).
+    for (const row of apart) {
+      try {
+        takeApart(row);
+      } catch (error) {
+        this.survive(error, row.container);
+      }
+    }
     const read = new Set<Element>();
     let next = 0;
     while (pending.length > 0 || next < words.length) {
       const element = pending.pop();
       if (element !== undefined) {
-        if (read.has(element) || !element.isConnected) continue;
+        if (read.has(element) || !dom.isConnected(element)) continue;
         read.add(element);
-        this.rowWordsIn(element, list);
+        try {
+          this.rowWordsIn(element, list);
+        } catch (error) {
+          this.survive(error, element);
+        }
         continue;
       }
       const word = words[next]!;
       next += 1;
       looked.add(word);
       if (!word.isConnected || this.rowTranslates(word)) continue;
-      const { row, searched } = this.searchRow(word);
-      if (row === null) {
-        this.missRow(word, searched);
-        continue;
+      try {
+        this.readRowWord(word, again, yielded, takeApart);
+      } catch (error) {
+        this.survive(error, word);
       }
-      again.add(word);
-      // A row read before it holds a piece of its row: it waits, and looks
-      // again if that row is taken apart later in this flush (#250).
-      const holder = this.holderBefore(word, row, this.rowOf.get(word) ?? null);
-      if (holder !== null) {
-        this.waitIn(searched);
-        const waiting = yielded.get(holder);
-        if (waiting === undefined) yielded.set(holder, [word]);
-        else waiting.push(word);
-      }
-      for (const other of this.laterRows(word, row)) takeApart(other);
     }
     const ordered = [...again]
       .filter((word) => word.isConnected)
       .sort((left, right) => (left.compareDocumentPosition(right) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
     for (const word of ordered) {
-      if (word.isConnected && !this.rowOf.has(word)) this.translateTextNode(word, "row");
+      if (word.isConnected && !this.rowOf.has(word)) {
+        try {
+          this.translateTextNode(word, "row");
+        } catch (error) {
+          this.survive(error, word);
+        }
+      }
     }
+  }
+
+  /** `rereadRows` for the row word `word`: its row, read as on a first render. */
+  private readRowWord(
+    word: Text,
+    again: Set<Text>,
+    yielded: Map<RowState, Text[]>,
+    takeApart: (row: RowState) => void,
+  ): void {
+    const { row, searched } = this.searchRow(word);
+    if (row === null) {
+      this.missRow(word, searched);
+      return;
+    }
+    again.add(word);
+    // A row read before it holds a piece of its row: it waits, and looks
+    // again if that row is taken apart later in this flush (#250).
+    const holder = this.holderBefore(word, row, this.rowOf.get(word) ?? null);
+    if (holder !== null) {
+      this.waitIn(searched);
+      const waiting = yielded.get(holder);
+      if (waiting === undefined) yielded.set(holder, [word]);
+      else waiting.push(word);
+    }
+    for (const other of this.laterRows(word, row)) takeApart(other);
   }
 
   /**
@@ -6710,44 +6756,44 @@ export class Translator {
    * (`workflowPhaseByBb`).
    */
   private namedByBb(element: Element): boolean {
-    if (element.matches(MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
-    if (element.matches(OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
+    if (dom.matches(element, MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
+    if (dom.matches(element, OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
     // Codex's goal without an objective, a plugin's question shell titled
     // with its count, a run's panel tab without the run's name (#359).
-    if (element.matches(GOAL_OBJECTIVE_SELECTOR)) return this.englishTextOf(element, true) === GOAL_OBJECTIVE_FALLBACK;
-    if (element.matches(QUESTION_REQUEST_WORDS_SELECTOR)) {
-      return element.localName === "button" && this.questionShellByBb(element.closest(QUESTION_SHELL_SELECTOR));
+    if (dom.matches(element, GOAL_OBJECTIVE_SELECTOR)) return this.englishTextOf(element, true) === GOAL_OBJECTIVE_FALLBACK;
+    if (dom.matches(element, QUESTION_REQUEST_WORDS_SELECTOR)) {
+      return dom.localName(element) === "button" && this.questionShellByBb(dom.closest(element, QUESTION_SHELL_SELECTOR));
     }
-    if (element.matches(WORKFLOW_NAME_SELECTOR)) {
-      return element.closest("[data-tab-pill]") !== null && this.englishTextOf(element, true) === WORKFLOW_TAB_FALLBACK;
+    if (dom.matches(element, WORKFLOW_NAME_SELECTOR)) {
+      return dom.closest(element, "[data-tab-pill]") !== null && this.englishTextOf(element, true) === WORKFLOW_TAB_FALLBACK;
     }
-    if (element.matches(WORKFLOW_PROGRESS_WORDS_SELECTOR)) return this.workflowPhaseByBb(element);
-    if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
-      const control = element.closest(PROJECT_CONTROL);
+    if (dom.matches(element, WORKFLOW_PROGRESS_WORDS_SELECTOR)) return this.workflowPhaseByBb(element);
+    if (dom.matches(element, PROJECT_CONTROL_LABEL_SELECTOR)) {
+      const control = dom.closest(element, PROJECT_CONTROL);
       return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
     }
-    if (element.matches(COMMIT_SELECTOR)) {
-      const sha = element.parentElement?.firstElementChild;
+    if (dom.matches(element, COMMIT_SELECTOR)) {
+      const sha = dom.parent(element)?.firstElementChild;
       return sha == null || !SHORT_SHA.test(this.englishTextOf(sha, true));
     }
-    if (element.matches(MACHINE_GROUP_NAME_SELECTOR) || element.matches(MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
+    if (dom.matches(element, MACHINE_GROUP_NAME_SELECTOR) || dom.matches(element, MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.matches(STORAGE_COLD_TITLE_SELECTOR)) {
+    if (dom.matches(element, STORAGE_COLD_TITLE_SELECTOR)) {
       return STORAGE_TITLE_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.matches(ARCHIVED_GROUP_NAME_SELECTOR)) {
+    if (dom.matches(element, ARCHIVED_GROUP_NAME_SELECTOR)) {
       return PROJECT_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.matches(ACCOUNT_PLAN_SELECTOR)) {
+    if (dom.matches(element, ACCOUNT_PLAN_SELECTOR)) {
       return ACCOUNT_PLAN_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (element.closest(TERMINAL_HOST_SELECTOR) !== null) {
-      return element.closest(TERMINAL_HOST_DISPLAY) !== null && TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));
+    if (dom.closest(element, TERMINAL_HOST_SELECTOR) !== null) {
+      return dom.closest(element, TERMINAL_HOST_DISPLAY) !== null && TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));
     }
-    if (!element.matches(QUESTION_TAB_LABEL_SELECTOR)) return false;
-    const tab = element.closest("button");
-    const tabs = element.closest("[data-question-tabs]");
+    if (!dom.matches(element, QUESTION_TAB_LABEL_SELECTOR)) return false;
+    const tab = dom.closest(element, "button") as HTMLButtonElement | null;
+    const tabs = dom.closest(element, "[data-question-tabs]");
     if (tab === null || tabs === null) return false;
     const position = [...tabs.querySelectorAll("button")].indexOf(tab) + 1;
     return position > 0 && this.questionLabelByBb(element, this.englishTextOf(element, true), position);
@@ -8006,13 +8052,13 @@ export class Translator {
     if (row.matches(REASONING_TITLE_SELECTOR)) return this.headingRow(row, "row");
     // A lead built from a tool's name before a piece of the provider's, told
     // from bb's decorations by its markup (#358).
-    const first = row.firstElementChild;
-    const second = first?.nextElementSibling ?? null;
-    if (first !== null && second !== null && !second.matches(ROW_DECORATION) && isValueToolLead(this.pieceEnglish(first))) {
+    const first = dom.firstElementChild(row);
+    const second = first === null ? null : dom.nextElementSibling(first);
+    if (first !== null && second !== null && !dom.matches(second, ROW_DECORATION) && isValueToolLead(this.pieceEnglish(first))) {
       return true;
     }
     const pieces = rowPieces(row);
-    if (pieces.some((piece, index) => index > 0 && piece.matches(ROW_FILE_PIECE))) return true;
+    if (pieces.some((piece, index) => index > 0 && dom.matches(piece, ROW_FILE_PIECE))) return true;
     return rowHoldsAgentWords(pieces.map((piece) => this.pieceEnglish(piece)));
   }
 
@@ -8198,7 +8244,7 @@ export class Translator {
       rows = new Set();
       this.rowsIn.set(row.container, rows);
     }
-    for (const other of rows) if (other !== row && !row.container.contains(other.lead)) rows.delete(other);
+    for (const other of rows) if (other !== row && !dom.contains(row.container, other.lead)) rows.delete(other);
     rows.add(row);
   }
 
@@ -8661,7 +8707,7 @@ export class Translator {
     // holds; a piece the row wrote takes it apart, and so does one bb
     // moved out of the row's element (`leftRow`).
     const row = this.rowOf.get(node);
-    if (row !== undefined && !row.container.contains(node)) this.leftRow(node, row, node);
+    if (row !== undefined && !dom.contains(row.container, node)) this.leftRow(node, row, node);
     else if (!this.holdsRow(node)) this.breakRow(node);
     // Our string goes back; one bb wrote over since stays, and the old
     // pair is forgotten either way, so that a name typed later that reads
@@ -8870,7 +8916,8 @@ export class Translator {
    * where we translated it.
    */
   private namedInRow(place: Element, text: string): boolean {
-    const row = place.closest("[data-sidebar-rename-row]");
+    // Any text's parent: it may be a form (`dom`).
+    const row = dom.closest(place, "[data-sidebar-rename-row]");
     if (row === null) return false;
     for (const element of row.querySelectorAll("[aria-label]")) {
       const label = normalizeKey(this.originalAttribute(element, "aria-label") ?? "");
@@ -9052,7 +9099,7 @@ class NamedPlaces {
     // A row of the warm worktrees: its checkbox and the rows nested in it
     // hold its name too.
     const pool = dom.closest(element, LIST_ITEM);
-    if (pool !== null && pool.closest(WARM_WORKTREE_PROJECTS) !== null) {
+    if (pool !== null && dom.closest(pool, WARM_WORKTREE_PROJECTS) !== null) {
       this.hints.set(pool, "[aria-label]");
       return;
     }
@@ -9065,9 +9112,10 @@ class NamedPlaces {
     if (row !== null) {
       this.hints.set(row, "[aria-label]");
       // The handle before a project's row reads its name too.
-      const handle = row.previousElementSibling;
-      if (row.parentElement !== null && handle?.matches(SORT_HANDLE) === true) {
-        this.hints.set(row.parentElement, `:scope > ${SORT_HANDLE}[aria-label]`);
+      const handle = dom.previousElementSibling(row);
+      const list = dom.parent(row);
+      if (list !== null && handle !== null && dom.matches(handle, SORT_HANDLE)) {
+        this.hints.set(list, `:scope > ${SORT_HANDLE}[aria-label]`);
       }
       return;
     }
@@ -9108,7 +9156,7 @@ class NamedPlaces {
     if (isPluginSettingsPath(this.path)) {
       const header = dom.closest(element, "header");
       const heading = header?.querySelector("h1");
-      if (heading != null && !heading.contains(element)) this.texts.add(heading);
+      if (heading != null && !dom.contains(heading, element)) this.texts.add(heading);
       if (header != null) this.read(header, ':scope > button[role="switch"][aria-label]');
     }
     // Something changed in a row whose hints read its name (an account's,
@@ -9123,10 +9171,11 @@ class NamedPlaces {
     // The placeholder card of a skill bb forks: its hint says the name its
     // words for screen readers hold, which bb may write after it (#245).
     const status = dom.closest(element, '[role="status"]');
-    if (status !== null && status.closest(SKILLS) !== null) {
-      if (status.hasAttribute("aria-label")) this.own.add(status);
+    if (status !== null && dom.closest(status, SKILLS) !== null) {
+      if (dom.hasAttribute(status, "aria-label")) this.own.add(status);
       // Its words too: a name bb moved into the name's place is kept as written.
-      if (status.firstElementChild !== null) this.texts.add(status.firstElementChild);
+      const words = dom.firstElementChild(status);
+      if (words !== null) this.texts.add(words);
     }
     // A marketplace's row in Settings → Plugin marketplaces, the banner's
     // row of a plugin that is not running, a row of a list sorted by
@@ -9147,7 +9196,7 @@ class NamedPlaces {
     const controls = heading === null ? null : resourceHeaderControls(heading);
     if (controls !== null) this.hints.set(controls, "[aria-label]");
     // A skill's page: its badge beside the heading names the skill too (#245).
-    const badge = heading?.closest(SKILLS) == null ? null : heading.nextElementSibling;
+    const badge = heading?.closest(SKILLS) == null ? null : dom.nextElementSibling(heading);
     if (badge != null) this.read(badge, "[aria-label]");
   }
 
@@ -9242,8 +9291,8 @@ const MACHINE_TOKEN_TITLE = ":scope > div:first-child > div:first-child > span:f
  */
 function machineTokenRowOf(element: Element): Element | null {
   const row = dom.closest(element, LIST_ITEM);
-  const title = row?.querySelector(MACHINE_TOKEN_TITLE);
-  return row == null || title == null || !title.matches(MACHINE_TOKEN_NAME_SELECTOR) ? null : row;
+  const title = row === null ? null : dom.querySelector(row, MACHINE_TOKEN_TITLE);
+  return row === null || title === null || !title.matches(MACHINE_TOKEN_NAME_SELECTOR) ? null : row;
 }
 
 /** A sidebar group's header and the parts of it that hold its name (`PROJECT_GROUP_NAME`). */
@@ -9443,13 +9492,14 @@ function catalogCardOf(element: Element): Element | null {
  */
 function isMarketplaceTitle(node: Node): boolean {
   if (node.nodeType !== Node.TEXT_NODE) return false;
+  // Any text's parent and the two above it: any may be a form (`dom`).
   const title = node.parentElement;
-  const details = title?.parentElement;
-  const row = details?.parentElement;
-  if (title == null || details == null || row == null || title.firstChild !== node || details.firstElementChild !== title) return false;
-  if (row.localName !== "li" || row.childElementCount !== 2 || row.firstElementChild !== details) return false;
+  const details = title === null ? null : dom.parent(title);
+  const row = details === null ? null : dom.parent(details);
+  if (title === null || details === null || row === null || dom.firstChild(title) !== node || dom.firstElementChild(details) !== title) return false;
+  if (dom.localName(row) !== "li" || dom.children(row).length !== 2 || dom.firstElementChild(row) !== details) return false;
   const next = node.nextSibling;
-  if (next === null || next.nodeType !== Node.ELEMENT_NODE || !(next as Element).matches(MARKETPLACE_ID)) return false;
+  if (next === null || !dom.isElement(next) || !dom.matches(next, MARKETPLACE_ID)) return false;
   return MARKETPLACES_PATH.test(node.ownerDocument?.defaultView?.location.pathname ?? "");
 }
 
@@ -9521,7 +9571,7 @@ function trailingSiblingRow(found: RowPieces, match: RowMatch, smaller: Element)
   const members = found.nodes.slice(match.start, match.start + count);
   if (count < 2 || members.length !== count || match.texts[count - 1] !== null) return false;
   if (found.pieces[match.start + count - 1]?.locked !== true) return false;
-  if (!members.slice(0, -1).every((member) => smaller.contains(member))) return false;
+  if (!members.slice(0, -1).every((member) => dom.contains(smaller, member))) return false;
   let next: ChildNode | null = dom.nextSibling(smaller);
   while (next !== null && !dom.isElement(next)) {
     if (dom.isText(next) && next.data.trim().length > 0) return false;

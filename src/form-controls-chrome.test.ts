@@ -166,13 +166,16 @@ const ROWS =
   `<form id="f3" role="dialog" aria-labelledby="t3"><h2 id="t3">Settings</h2><p id="a3">Archive</p></form>` +
   `<form id="f4" aria-label="Settings"><p id="p4">Settings</p><p>Archive</p></form>` +
   `<div><button id="b5" type="button">Settings</button><form id="f5" role="tooltip"><span>Archive</span></form></div>` +
-  `<form id="f6"><span id="n6">New</span> <span>branch</span></form>`;
+  `<form id="f6"><span id="n6">New</span> <span>branch</span></form>` +
+  `<form id="f8"><div><span>New</span> <span>branch</span></div><div><span>New</span> <span>branch</span></div></form>` +
+  `<section id="s9"><div><span>New</span> <span>branch</span></div></section>` +
+  `<div id="moving"><form id="f10"><span>New</span> <span>branch</span></form></div><div id="kept" translate="no"></div>`;
 
 /**
  * `ROWS` in `locale`, its forms' controls named after `ROW_MEMBERS`
  * (`hiding`) or with a prefix, then bb's changes one after another: the
  * page after the start and after each change, and the hint of the form
- * `f4` apart, which stays as bb wrote it where its controls hide a member.
+ * `f4` apart.
  */
 async function changes(page: Page, locale: string, hiding: boolean): Promise<{ pages: string[]; hints: string[]; errors: string[] }> {
   const errors: string[] = [];
@@ -221,6 +224,19 @@ async function changes(page: Page, locale: string, hiding: boolean): Promise<{ p
           // A control named like a member comes into the form with a hint, then goes.
           () => append.call(byId("f4"), control("title")),
           () => Element.prototype.querySelector.call(byId("f4"), 'input[name$="title"]')!.remove(),
+          // A form that is a status comes in one piece with a label beside it; one more replaces it before the observer reads it.
+          () => main.insertAdjacentHTML("beforeend", `<div id="s7"><form role="status"><input type="hidden" name="${hiding ? "closest" : "field-closest"}"></form><p>Archive</p></div>`),
+          () => {
+            main.insertAdjacentHTML("beforeend", `<div id="s11"><form role="listitem"><input type="hidden" name="${hiding ? "closest" : "field-closest"}"></form></div>`);
+            byId("s11").innerHTML = "<p>Archive</p>";
+          },
+          // A line break in a form with two rows and in a section after it.
+          () => {
+            append.call(byId("f8"), document.createElement("br"));
+            append.call(byId("s9"), document.createElement("br"));
+          },
+          // A form with a row moves under translate="no".
+          () => append.call(byId("kept"), byId("f10")),
         ];
         const settle = async () => {
           await new Promise((resolve) => setTimeout(resolve, 0));
@@ -277,20 +293,39 @@ describe("the form a page's own code reads (#432's review)", () => {
     await withPage(async (page) => {
       const members = await page.evaluate(() => {
         const result: Record<string, string> = {};
-        for (const name of ["requestSubmit", "reset", "submit", "action", "id"]) {
+        for (const name of ["requestSubmit", "reset", "submit", "action", "id", "matches", "closest", "querySelector", "hasAttribute", "contains", "parentElement"]) {
           const main = document.querySelector("main")!;
-          main.innerHTML = `<form aria-label="Settings" title="Archive"><input name="${name}"><p>Settings</p></form>`;
-          const translator = (window as unknown as { __translator: (locale: string) => { start(): void; stop(): void } }).__translator("de");
+          main.innerHTML =
+            `<div><form aria-label="Settings" title="Archive"><input name="${name}"><span>New</span> <span>branch</span><p>Settings</p></form>` +
+            `<span>Settings</span></div>`;
+          const translator = (window as unknown as { __translator: (locale: string) => { start(): void; flush(): void; stop(): void } }).__translator("de");
           translator.start();
           const form = main.querySelector("form")!;
-          Element.prototype.setAttribute.call(main.querySelector("input")!, "name", "renamed");
+          const control = main.querySelector("input")!;
+          Element.prototype.setAttribute.call(control, "name", "renamed");
+          // bb changes the form and around it, and the translator reads it again.
+          Node.prototype.appendChild.call(form, document.createElement("br"));
+          Node.prototype.appendChild.call(main.firstElementChild!, document.createElement("br"));
+          translator.flush();
           translator.stop();
           const member: unknown = (form as unknown as Record<string, unknown>)[name];
-          result[name] = typeof member === "object" && member !== null ? "a control" : typeof member;
+          result[name] = member === control ? "the control" : typeof member;
         }
         return result;
       });
-      expect(members).toEqual({ requestSubmit: "function", reset: "function", submit: "function", action: "string", id: "string" });
+      expect(members).toEqual({
+        requestSubmit: "function",
+        reset: "function",
+        submit: "function",
+        action: "string",
+        id: "string",
+        matches: "function",
+        closest: "function",
+        querySelector: "function",
+        hasAttribute: "function",
+        contains: "function",
+        parentElement: "object",
+      });
     });
   }, 60_000);
 });
@@ -343,8 +378,9 @@ describe.each(["de", "ru"])("a form whose controls hide its members, in Chrome, 
       const hiding = await changes(page, locale, true);
       expect(hiding.errors).toEqual([]);
       expect(hiding.pages).toEqual(plain.pages);
+      // The form's own hint, by its words alone where its controls hide a member.
       expect(new Set(plain.hints)).toEqual(new Set([settings]));
-      expect(new Set(hiding.hints)).toEqual(new Set([label]));
+      expect(hiding.hints).toEqual(plain.hints);
     });
   }, 60_000);
 

@@ -49,16 +49,21 @@ function getter(prototype: object | undefined, name: string): (this: object) => 
   );
 }
 
-/** The method `name` of `prototype`, or of the node's own prototypes (`getter`). */
-function method(prototype: object | undefined, name: string): (this: object, ...args: unknown[]) => unknown {
-  const value = member(prototype, name)?.value as ((this: object, ...args: unknown[]) => unknown) | undefined;
-  return (
-    value ??
-    function (this: object, ...args: unknown[]): unknown {
-      return (Reflect.get(Object.getPrototypeOf(this) as object, name, this) as (...args: unknown[]) => unknown).apply(this, args);
-    }
-  );
+/**
+ * The method `name` of the node's own prototypes, where the module loaded
+ * without a DOM (`getter`).
+ */
+function own(node: object, name: string): (...args: unknown[]) => unknown {
+  return Reflect.get(Object.getPrototypeOf(node) as object, name, node) as (...args: unknown[]) => unknown;
 }
+
+/**
+ * The prototypes whose methods are read: each call reads the method from
+ * the prototype as it is then (`Element.prototype.matches`), so a test's
+ * spy on it counts the call.
+ */
+const NODE_METHODS = NODE as Node | undefined;
+const ELEMENT_METHODS = ELEMENT as Element | undefined;
 
 const NODE_TYPE = getter(NODE, "nodeType");
 const PARENT_ELEMENT = getter(NODE, "parentElement");
@@ -68,7 +73,6 @@ const FIRST_CHILD = getter(NODE, "firstChild");
 const LAST_CHILD = getter(NODE, "lastChild");
 const CHILD_NODES = getter(NODE, "childNodes");
 const NEXT_SIBLING = getter(NODE, "nextSibling");
-const CONTAINS = method(NODE, "contains");
 const LOCAL_NAME = getter(ELEMENT, "localName");
 const TAG_NAME = getter(ELEMENT, "tagName");
 const NAMESPACE_URI = getter(ELEMENT, "namespaceURI");
@@ -78,15 +82,6 @@ const PREVIOUS_ELEMENT_SIBLING = getter(ELEMENT, "previousElementSibling");
 const LAST_ELEMENT_CHILD = getter(ELEMENT, "lastElementChild");
 const CHILDREN = getter(ELEMENT, "children");
 const ID = getter(ELEMENT, "id");
-const MATCHES = method(ELEMENT, "matches");
-const CLOSEST = method(ELEMENT, "closest");
-const GET_ATTRIBUTE = method(ELEMENT, "getAttribute");
-const HAS_ATTRIBUTE = method(ELEMENT, "hasAttribute");
-const QUERY_SELECTOR = method(ELEMENT, "querySelector");
-const QUERY_SELECTOR_ALL = method(ELEMENT, "querySelectorAll");
-const SET_ATTRIBUTE = method(ELEMENT, "setAttribute");
-const REMOVE_ATTRIBUTE = method(ELEMENT, "removeAttribute");
-const GET_ROOT_NODE = method(NODE, "getRootNode");
 const FORM_ELEMENTS = getter(FORM, "elements");
 
 /** `node.nodeType`. */
@@ -141,7 +136,7 @@ export function nextSibling(node: Node): ChildNode | null {
 
 /** `node.contains(other)`. */
 export function contains(node: Node, other: Node | null): boolean {
-  return CONTAINS.call(node, other) as boolean;
+  return NODE_METHODS !== undefined ? NODE_METHODS.contains.call(node, other) : (own(node, "contains").call(node, other) as boolean);
 }
 
 /** The element `node` is or is in: itself, or a text's parent (`null` for a text outside any). */
@@ -191,54 +186,68 @@ export function previousElementSibling(element: Element): Element | null {
 
 /** `element.matches(selector)`. */
 export function matches(element: Element, selector: string): boolean {
-  return MATCHES.call(element, selector) as boolean;
+  return ELEMENT_METHODS !== undefined
+    ? ELEMENT_METHODS.matches.call(element, selector)
+    : (own(element, "matches").call(element, selector) as boolean);
 }
 
 /** Whether `node` has a parent element that matches `selector` (`node.parentElement?.matches(selector)`). */
 export function parentMatches(node: Node, selector: string): boolean {
   const parent = PARENT_ELEMENT.call(node) as Element | null;
-  return parent !== null && MATCHES.call(parent, selector) === true;
+  return parent !== null && matches(parent, selector);
 }
 
 /** `element.closest(selector)`. */
 export function closest(element: Element, selector: string): Element | null {
-  return CLOSEST.call(element, selector) as Element | null;
+  return ELEMENT_METHODS !== undefined
+    ? ELEMENT_METHODS.closest.call(element, selector)
+    : (own(element, "closest").call(element, selector) as Element | null);
 }
 
 /** `element.getAttribute(name)`. */
 export function attribute(element: Element, name: string): string | null {
-  return GET_ATTRIBUTE.call(element, name) as string | null;
+  return ELEMENT_METHODS !== undefined
+    ? ELEMENT_METHODS.getAttribute.call(element, name)
+    : (own(element, "getAttribute").call(element, name) as string | null);
 }
 
 /** `element.hasAttribute(name)`. */
 export function hasAttribute(element: Element, name: string): boolean {
-  return HAS_ATTRIBUTE.call(element, name) as boolean;
+  return ELEMENT_METHODS !== undefined
+    ? ELEMENT_METHODS.hasAttribute.call(element, name)
+    : (own(element, "hasAttribute").call(element, name) as boolean);
 }
 
 /** `element.setAttribute(name, value)`. */
 export function setAttribute(element: Element, name: string, value: string): void {
-  SET_ATTRIBUTE.call(element, name, value);
+  if (ELEMENT_METHODS !== undefined) ELEMENT_METHODS.setAttribute.call(element, name, value);
+  else own(element, "setAttribute").call(element, name, value);
 }
 
 /** `element.removeAttribute(name)`. */
 export function removeAttribute(element: Element, name: string): void {
-  REMOVE_ATTRIBUTE.call(element, name);
+  if (ELEMENT_METHODS !== undefined) ELEMENT_METHODS.removeAttribute.call(element, name);
+  else own(element, "removeAttribute").call(element, name);
 }
 
 /** `element.querySelector(selector)`. */
 export function querySelector(element: Element, selector: string): Element | null {
-  return QUERY_SELECTOR.call(element, selector) as Element | null;
+  return ELEMENT_METHODS !== undefined
+    ? ELEMENT_METHODS.querySelector.call(element, selector)
+    : (own(element, "querySelector").call(element, selector) as Element | null);
 }
 
 /** `element.querySelectorAll(selector)`. */
 export function querySelectorAll(element: Element, selector: string): NodeListOf<Element> {
-  return QUERY_SELECTOR_ALL.call(element, selector) as NodeListOf<Element>;
+  return ELEMENT_METHODS !== undefined
+    ? ELEMENT_METHODS.querySelectorAll.call(element, selector)
+    : (own(element, "querySelectorAll").call(element, selector) as NodeListOf<Element>);
 }
 
 /** `element.closest(selector)`, asked of each ancestor with `matches` (translator.ts `closestOf`). */
 export function closestByMatches(element: Element, selector: string): Element | null {
   for (let current: Element | null = element; current !== null; current = PARENT_ELEMENT.call(current) as Element | null) {
-    if (MATCHES.call(current, selector) === true) return current;
+    if (matches(current, selector)) return current;
   }
   return null;
 }
@@ -255,9 +264,9 @@ export function isForm(node: Node): node is HTMLFormElement {
  * is a member of `prototype`, the form's.
  */
 function namesMember(element: Element, prototype: object): boolean {
-  const name = GET_ATTRIBUTE.call(element, "name") as string | null;
+  const name = attribute(element, "name");
   if (name !== null && name.length > 0 && name in prototype) return true;
-  const id = GET_ATTRIBUTE.call(element, "id") as string | null;
+  const id = attribute(element, "id");
   return id !== null && id.length > 0 && id in prototype;
 }
 
@@ -280,7 +289,7 @@ export function hidesMembers(node: Node): boolean {
   for (const control of FORM_ELEMENTS.call(node) as HTMLFormControlsCollection) {
     if (namesMember(control, prototype)) return true;
   }
-  for (const image of QUERY_SELECTOR_ALL.call(node, "img") as NodeListOf<Element>) {
+  for (const image of querySelectorAll(node, "img")) {
     if (namesMember(image, prototype)) return true;
   }
   return false;
@@ -292,7 +301,7 @@ export function hidesMembers(node: Node): boolean {
  * Read where something went wrong only: it searches the whole page.
  */
 export function hidingFormOnPage(node: Node): boolean {
-  const root = GET_ROOT_NODE.call(node) as Node;
+  const root = NODE_METHODS !== undefined ? NODE_METHODS.getRootNode.call(node) : (own(node, "getRootNode").call(node) as Node);
   if (hidesMembers(root)) return true;
   // A document or a fragment: each element in it, and what it holds.
   const tops: Element[] = [];
@@ -300,7 +309,7 @@ export function hidingFormOnPage(node: Node): boolean {
   else for (let child = firstChild(root); child !== null; child = nextSibling(child)) if (isElement(child)) tops.push(child);
   for (const top of tops) {
     if (hidesMembers(top)) return true;
-    for (const form of QUERY_SELECTOR_ALL.call(top, "form") as NodeListOf<Element>) {
+    for (const form of querySelectorAll(top, "form")) {
       if (hidesMembers(form)) return true;
     }
   }
