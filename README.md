@@ -2910,7 +2910,7 @@ instead), so the coverage of the screens stays comparable with main's
 baseline. The gate counts none of it yet: the pull request comment shows
 its table against main and notes its clipped labels; `--fail-on-popovers`
 of `tools/livecheck-gate.mjs` makes them fail like a screen's. A toast is
-not opened: no control shows one without acting.
+not opened: no control shows one without acting (#453).
 
 On its throwaway bb the check also turns the plugin's own collection of
 untranslated strings on before the first screen (#133, `bb plugin config

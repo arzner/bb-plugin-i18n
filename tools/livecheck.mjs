@@ -251,6 +251,7 @@ import {
   markPopups,
   planTriggers,
   popoverScreen,
+  popupKind,
   popupOpen,
   quietTooltipCopy,
   skipTexts,
@@ -2172,7 +2173,7 @@ async function openPopover(page, trigger, ctx) {
     notOpened("not clickable");
     return true;
   }
-  const kind = await page
+  const found = await page
     .waitForFunction(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK], { timeout: POPUP_WAIT_MS, polling: 100 })
     .then((handle) => handle.jsonValue())
     .catch(() => null);
@@ -2181,21 +2182,26 @@ async function openPopover(page, trigger, ctx) {
     await reopen(route);
     return false;
   }
-  if (!kind) {
+  if (!found) {
     notOpened("opened nothing");
     return true;
   }
-  const as = context ? "context" : kind;
-  const name = uniqueName(ctx, popoverScreen(screen, as, label, trigger.index + 1), trigger.index + 1);
+  let name = null;
+  let kind = found;
   try {
     await page.waitForTimeout(POPUP_SETTLE_MS);
+    // As it is now that it settled: a phone's drawer of a menu shows its items late.
+    kind = (await page.evaluate(popupKind, POPUP_MARK)) ?? found;
+    const as = context ? "context" : kind;
+    name = uniqueName(ctx, popoverScreen(screen, as, label, trigger.index + 1), trigger.index + 1);
     if (!(await scorePopup(page, POPUP_MARK, name, as, ctx))) notOpened("no label");
     // One level of submenus of a menu: hovered open, scored, and gone with it.
     else if (kind === "menu" && ctx.limits.submenus > 0) await openSubmenus(page, name, ctx);
   } finally {
     const closed = await closePopup(page, selector);
     if (!closed) {
-      popoverProblem(`${code} ${name}${suffix ? "" : `@${width}`}: the popup did not close; the route is opened again`);
+      const where = name ?? `${popoverScreen(screen, context ? "context" : kind, label, trigger.index + 1)}${suffix}`;
+      popoverProblem(`${code} ${where}${suffix ? "" : `@${width}`}: the popup did not close; the route is opened again`);
       await reopen(route);
     }
     await page.evaluate(clearMarks, [POPUP_MARK, POPUP_SEEN_MARK, SUBMENU_MARK, ITEM_MARK]).catch(() => {});

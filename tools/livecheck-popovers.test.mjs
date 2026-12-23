@@ -34,6 +34,7 @@ import {
   markPopups,
   planTriggers,
   popoverScreen,
+  popupKind,
   popupOpen,
   quietTooltipCopy,
   skipReason,
@@ -354,6 +355,7 @@ describe("the pass in the page", () => {
           document.body.appendChild(drawer);
         }, inner);
         expect(await page.evaluate(findPopup, ["#theme", POPUPS, SEEN_MARK, POPUP_MARK])).toBe(kind);
+        expect(await page.evaluate(popupKind, POPUP_MARK)).toBe(kind);
         await page.evaluate(clearMarks, [POPUP_MARK]);
       }
     });

@@ -416,6 +416,25 @@ export function findPopup([trigger, popups, seen, mark]) {
   // Radix's wrapper holds the menu or the popover: the whole of it is scored.
   const outer = popup.closest("[data-radix-popper-content-wrapper]") ?? popup;
   outer.setAttribute(mark, "");
+  // Its kind as `popupKind` reads it (an in-page function cannot call another one).
+  const roles = ["menu", "listbox", "dialog", "alertdialog", "tooltip"];
+  const role = [outer, ...outer.querySelectorAll("[role]")].map((element) => element.getAttribute("role")).find((value) => roles.includes(value));
+  if (role === "dialog" || role === "alertdialog") {
+    if (outer.querySelector('[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]')) return "menu";
+    if (outer.querySelector('[role="option"]')) return "listbox";
+    return "dialog";
+  }
+  return role ?? "popover";
+}
+
+/**
+ * In the page: the kind of the popup marked `mark` (`findPopup`), null
+ * without one. Read again once the popup settled: a phone's drawer shows
+ * its items a moment after it opens. Uses nothing outside its argument.
+ */
+export function popupKind(mark) {
+  const outer = document.querySelector(`[${mark}]`);
+  if (!outer) return null;
   const roles = ["menu", "listbox", "dialog", "alertdialog", "tooltip"];
   const role = [outer, ...outer.querySelectorAll("[role]")].map((element) => element.getAttribute("role")).find((value) => roles.includes(value));
   // The drawer bb opens for a menu or a select on a phone is a dialog of menu items or options.
