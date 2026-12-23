@@ -489,8 +489,8 @@
 | Binary file. | Archivo binario. | plugin git (text) | `src/bb-0.52-04.json` |
 | Blocked | Bloqueado | SettingsView, plugin github-pr-status (text) | `src/bb-0.51-01.json` |
 | Blocked by a plugin | Bloqueado por un plugin | index (title) | `src/bb-0.51-01.json` |
-| Blocked by rules | Bloqueado por reglas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
-| blocked by rules | bloqueado por reglas |  | `src/bb-0.52-pr-status.json` |
+| Blocked by rules | Bloqueada por reglas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| blocked by rules | bloqueada por reglas |  | `src/bb-0.52-pr-status.json` |
 | Blue | Azul | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | Tablero | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | Negrita | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -656,8 +656,8 @@
 | Checks hourly | Se comprueba cada hora | plugin storage-retention (badge) | `src/bb-0.51-08.json` |
 | Checks passing | Comprobaciones superadas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | checks passing | comprobaciones superadas | plugin github-pr-status (success) | `src/bb-0.51-11.json` |
-| Checks running | Comprobaciones en curso | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
-| checks running | comprobaciones en curso | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
+| Checks running | Comprobando | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
+| checks running | comprobando | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
 | Checks unknown | Comprobaciones desconocidas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Chief of staff | Jefe de gabinete | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | hilo hijo | plugin composer (child) | `src/bb-0.51-11.json` |

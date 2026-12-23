@@ -49,9 +49,9 @@ const root = (inner: string, portaled = false) =>
     ? `<div data-radix-popper-content-wrapper=""><div data-side="top" data-bb-portaled-overlay="" data-bb-plugin-root="" data-bb-plugin="${PULL_REQUEST_PLUGIN}" class="z-50 max-w-72">${inner}</div></div>`
     : `<div data-bb-plugin-root="" data-bb-plugin="${PULL_REQUEST_PLUGIN}" class="contents">${inner}</div>`;
 
-/** The status icon in a thread's row (`Gs`). */
-const badge = (id: string, label: string) =>
-  `<span role="img" id="${id}" aria-label="${escape(label)}" data-pull-request-badge="open" class="flex shrink-0 items-center gap-1 text-xs leading-3.5 tabular-nums">` +
+/** The status icon in a thread's row (`Gs`), its state as bb names it in `data-pull-request-badge`. */
+const badge = (id: string, label: string, state = /, (open|draft|merged|closed)\b/.exec(label)?.[1] ?? "open") =>
+  `<span role="img" id="${id}" aria-label="${escape(label)}" data-pull-request-badge="${state}" class="flex shrink-0 items-center gap-1 text-xs leading-3.5 tabular-nums">` +
   `<span class="text-success-foreground">#<!-- -->12</span></span>`;
 
 /** Its tooltip (`Gs`, portaled): the title, then the states and the checks' counts, two texts. */
@@ -113,6 +113,8 @@ describe("the pieces of GitHub PR Status's joined labels (#404)", () => {
     expect(readCardTitle("Fix (later)")).toBeNull();
     // A branch holds no space, so only the last bracket that reads splits it.
     expect(readCardTitle("Fix (Open, Behind x (Merged)")).toEqual({ title: "Fix (Open, Behind x", states: "Merged" });
+    // "(Merged" is a branch's name too: two splits read, no one way.
+    expect(readCardTitle("Fix (Open, Behind (Merged)")).toBeNull();
   });
 });
 
@@ -170,9 +172,25 @@ describe.each(REGISTRY)("GitHub PR Status's joined labels in %s (#404)", (locale
     }
     const given = new Set(hints.entries().filter((entry) => entry.place === "pull-request-label").map((entry) => entry.en));
     for (const english of PULL_REQUEST_PLACE_ENTRIES) expect(given.has(english), english).toBe(true);
-    // The state, not the action.
-    if (dictionary.Open !== word("Open")) expect(word("Open")).not.toBe(dictionary.Open);
+  });
+
+  it("names a state as the GitHub plugin's badge names it, \"Open\" with a capital where the language has one", () => {
+    // The GitHub plugin's state badge (`markup: github-pr-state`) is the state, not the action.
+    const badgeWord = (english: string) => context?.entriesFor(english).find((entry) => entry.condition === "markup" && entry.value === "github-pr-state")?.text;
+    for (const state of ["open", "draft", "merged", "closed"]) {
+      const expected = badgeWord(state);
+      expect(expected, state).toBeDefined();
+      expect(word(state), state).toBe(expected);
+    }
+    const open = badgeWord("open")!;
+    expect(word("Open")).toBe(open.charAt(0).toUpperCase() + open.slice(1));
     if (locale === "ru") expect(word("Open")).toBe("Открыт");
+  });
+
+  it("keeps the action \"Open on GitHub\" of the plugin's menu the action", () => {
+    expect(dictionary["Open on GitHub"]).toBeDefined();
+    start(root(`<div role="menuitem" id="github"><svg data-icon="ExternalLink"></svg>Open on GitHub</div>`, true));
+    expect(byId("github").textContent).toBe(dictionary["Open on GitHub"]);
   });
 
   it("reads the status icon's screen-reader label: the number and the branch as written, bb's pieces translated", () => {
@@ -180,7 +198,7 @@ describe.each(REGISTRY)("GitHub PR Status's joined labels in %s (#404)", (locale
       ["Pull request #12, open, checks failing", badgeStates("open", "checks failing")],
       ["Pull request #12, open, conflicts with main, checks running", badgeStates("open", ["conflicts with main", "main"], "checks running")],
       ["Pull request #12, open, behind release/1.2, checks passing", badgeStates("open", ["behind release/1.2", "release/1.2"], "checks passing")],
-      ["Pull request #12, open, changes requested, checks failing", badgeStates("open", "changes requested", "checks failing")],
+      ["Pull request #12, open, changes requested, checks passing", badgeStates("open", "changes requested", "checks passing")],
       ["Pull request #12, open, blocked by rules", badgeStates("open", "blocked by rules")],
       ["Pull request #12, draft, checks passing", badgeStates("draft", "checks passing")],
       ["Pull request #12, merged", badgeStates("merged")],
@@ -271,6 +289,8 @@ describe.each(REGISTRY)("GitHub PR Status's joined labels in %s (#404)", (locale
       ["Fix login (Merged)", "Fix login", states("Merged")],
       // An unclosed bracket of the title's: the states are only the last.
       ["Fix (Open, Behind x (Merged)", "Fix (Open, Behind x", states("Merged")],
+      // "(Merged" may be the base branch: two ways, as written.
+      ["Fix (Open, Behind (Merged)", "", null],
       // A piece that is none of bb's: as written.
       ["Fix (Open, Checks exploded)", "", null],
     ];
@@ -290,6 +310,7 @@ describe.each(REGISTRY)("GitHub PR Status's joined labels in %s (#404)", (locale
         cardRow("outside-card", "Fix (Open, Checks failing)") +
         root(
           `<p id="inside-p">${words}</p><span id="inside-span" aria-label="Pull request 12: Open, Checks failing"></span>` +
+            `<p id="inside-title" title="${escape("#12 Fix\nfeat \u2192 main\nOpen, Checks failing")}">PR</p>` +
             `<div data-bb-plugin-root="" data-bb-plugin="acme" class="contents">${badge("nested", "Pull request #12, open, checks failing")}</div>`,
         ),
     );
@@ -300,6 +321,8 @@ describe.each(REGISTRY)("GitHub PR Status's joined labels in %s (#404)", (locale
     expect(byId("outside-card").getAttribute("title")).toBe("Fix (Open, Checks failing)");
     expect(byId("inside-p").textContent).toBe(words);
     expect(byId("inside-span").getAttribute("aria-label")).toBe("Pull request 12: Open, Checks failing");
+    // A row's shape on an element that is none of bb's rows.
+    expect(byId("inside-title").getAttribute("title")).toBe("#12 Fix\nfeat \u2192 main\nOpen, Checks failing");
     expect(byId("nested").getAttribute("aria-label")).toBe("Pull request #12, open, checks failing");
   });
 
@@ -343,6 +366,8 @@ describe.each(REGISTRY)("GitHub PR Status's joined labels in %s (#404)", (locale
     const reading = result.nameHints?.find((entry) => entry.place === "pull-request-label");
     expect(reading?.translation).toBe(head(english, "12", badgeStates("open", ["conflicts with main", "main"], "checks running")));
     expect(reading?.name).toBe("12");
+    // The base branch is kept as written too.
+    expect(reading?.names).toEqual(["12", "main"]);
     expect(formatExplanation(result, { active: false, userDictionaryIgnored: false })).toContain("read piece by piece");
     // No reading of a piece that is none of bb's, nor of a head without a number.
     expect(explain(locale, "Pull request 12: Opened, Checks failing").nameHints ?? []).toEqual([]);

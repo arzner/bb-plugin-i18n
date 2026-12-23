@@ -658,8 +658,8 @@
 | Checks hourly | Verifica a cada hora | plugin storage-retention (badge) | `src/bb-0.51-08.json` |
 | Checks passing | Checagens passando | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | checks passing | checagens passando | plugin github-pr-status (success) | `src/bb-0.51-11.json` |
-| Checks running | Checagens rodando | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
-| checks running | checagens rodando | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
+| Checks running | Checando | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
+| checks running | checando | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
 | Checks unknown | Checagens desconhecidas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Chief of staff | Chefe de gabinete | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | conversa filha | plugin composer (child) | `src/bb-0.51-11.json` |

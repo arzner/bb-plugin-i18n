@@ -630,8 +630,8 @@
 | Blocked | Заблокирован | SettingsView, plugin github-pr-status (text) | `src/wave2-04.json` |
 | Blocked by a plugin | Заблокировано плагином | index (title) | `src/bb-0.50.json` |
 | Blocked by hooks | Заблокировано хуками |  | `src/wave6.json` |
-| Blocked by rules | Заблокировано правилами | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
-| blocked by rules | заблокировано правилами |  | `src/bb-0.52-pr-status.json` |
+| Blocked by rules | Заблокирован правилами | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| blocked by rules | заблокирован правилами |  | `src/bb-0.52-pr-status.json` |
 | Blog | Блог |  | `src/wave2-01.json` |
 | Blog — bb | Блог — bb |  | `src/wave2-02.json` |
 | Blue | Синий | SettingsView, plugin tasks (blue, label) | `core.json` |

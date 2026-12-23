@@ -65,6 +65,8 @@ const LINK_ELEMENT = "a[href][aria-label]";
 const LINK_ICON_ELEMENT = "a[href][aria-label] > span[title]:first-child";
 /** A row of a thread's card (the SDK's `ThreadContextCardRow`: `Is`, `Ls`), its `title`. */
 const CARD_ROW_ELEMENT = "[data-thread-context-card-row][title]";
+/** The elements bb gives a row's tooltip (`Ce`): a menu's item (`Ns`), a card's row (`Ls`), a section's link (`qs`). */
+const ROW_ELEMENT = `[role="menuitem"][title], ${CARD_ROW_ELEMENT}, li > a[href][title]`;
 /** The second line of the status icon's tooltip (`Gs`), its first text. */
 const TOOLTIP_STATES_ELEMENT = 'div[class~="text-primary-foreground/75"]';
 
@@ -82,7 +84,7 @@ export function pullRequestLabelKind(element: Element, holder: PullRequestLabelH
       return element.matches(BADGE_ELEMENT) ? "badge" : element.matches(LINK_ELEMENT) ? "link" : null;
     case "title":
       if (element.matches(LINK_ICON_ELEMENT)) return "states";
-      if (english.includes("\n")) return "row";
+      if (english.includes("\n")) return element.matches(ROW_ELEMENT) ? "row" : null;
       return element.matches(CARD_ROW_ELEMENT) ? "card" : null;
     case "text":
       return first && element.matches(TOOLTIP_STATES_ELEMENT) ? "states" : null;
@@ -331,17 +333,23 @@ export const PULL_REQUEST_LABEL_SHAPES: Readonly<Record<PullRequestLabelKind, st
  */
 export function pullRequestReadingsOf(english: string): readonly { readonly kind: PullRequestLabelKind; readonly kept: readonly string[] }[] {
   const readings: { readonly kind: PullRequestLabelKind; readonly kept: readonly string[] }[] = [];
+  /** The base branches the states name, as written. */
+  const branches = (value: string, badge: boolean): readonly string[] =>
+    (readPullRequestStates(value, badge) ?? []).flatMap((piece) => ("name" in piece ? [piece.name] : []));
   const badge = BADGE_HEAD.exec(english);
-  if (badge !== null) readings.push({ kind: "badge", kept: [badge[1]!] });
+  if (badge !== null) readings.push({ kind: "badge", kept: [badge[1]!, ...branches(english.slice(badge[0].length), true)] });
   const link = LINK_HEAD.exec(english);
-  if (link !== null) readings.push({ kind: "link", kept: [link[1]!] });
+  if (link !== null) readings.push({ kind: "link", kept: [link[1]!, ...branches(english.slice(link[0].length), false)] });
   if (english.startsWith("#") && english.includes("\n")) {
     const lines = english.split("\n");
-    readings.push({ kind: "row", kept: [...lines.slice(0, 2), ...(lines.length === 4 ? [lines[2]!.slice(ROW_WORKTREE.length)] : [])] });
+    readings.push({
+      kind: "row",
+      kept: [...lines.slice(0, 2), ...(lines.length === 4 ? [lines[2]!.slice(ROW_WORKTREE.length)] : []), ...branches(lines[lines.length - 1]!, false)],
+    });
   }
   const card = readCardTitle(english);
-  if (card !== null) readings.push({ kind: "card", kept: [card.title] });
+  if (card !== null) readings.push({ kind: "card", kept: [card.title, ...branches(card.states, false)] });
   // A lone state is none: its context or exact entry reads it.
-  if (english.includes(", ") && readPullRequestStates(english, false) !== null) readings.push({ kind: "states", kept: [] });
+  if (english.includes(", ") && readPullRequestStates(english, false) !== null) readings.push({ kind: "states", kept: branches(english, false) });
   return readings;
 }

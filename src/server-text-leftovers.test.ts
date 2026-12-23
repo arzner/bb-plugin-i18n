@@ -766,7 +766,7 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       const query = (part: string) =>
         `The address has "${part}" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.`;
       // `importConnections` writes the server's name first, also for one server; `update` does not.
-      const imported = [`Settings: ${path("sk-1\u2026")}`, `api: v2: ${query("token=\u2026")}`, `linear: ${path("\u2026")}`];
+      const imported = [`Settings: ${path("sk-1\u2026")}`, `api: v2: ${query("ref=sk-1\u2026")}`, `linear: ${path("\u2026")}`];
       start(
         mcpCard("Import 3 connections?", [{ id: "import-server", label: "linear", value: "https://mcp.linear.app/\u2026/mcp", mono: true }], [], null, {
           id: "import",

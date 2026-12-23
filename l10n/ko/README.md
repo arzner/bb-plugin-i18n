@@ -940,12 +940,12 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 프로젝트 `{name}`. 정의만 복사됩니다. 키는 복사되지 않고 아무것도 실행되지 않습니다. |
 | its stored header (`{name}`), its sign-in, its switches | 저장된 헤더(`{name}`), 로그인 정보, 스위치 |
 | its stored headers (`{name}`), its sign-in, its switches | 저장된 헤더(`{name}`), 로그인 정보, 스위치 |
-| its stored header (`{name}`), its switches | 저장된 헤더(`{name}`)와 스위치 |
-| its stored headers (`{name}`), its switches | 저장된 헤더(`{name}`)와 스위치 |
-| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 주소 경로에 “`{name}`”이(가) 있어 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다. |
-| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 주소에 “`{name}`”이(가) 있어 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다. |
-| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: 주소 경로에 “`{name2}`”이(가) 있어 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다. |
-| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: 주소에 “`{name2}`”이(가) 있어 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다. |
+| its stored header (`{name}`), its switches | 저장된 헤더(`{name}`), 스위치 |
+| its stored headers (`{name}`), its switches | 저장된 헤더(`{name}`), 스위치 |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 주소 경로에 "`{name}`" 값이 있으며 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다. |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 주소에 "`{name}`" 값이 있으며 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: 주소 경로에 "`{name2}`" 값이 있으며 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: 주소에 "`{name2}`" 값이 있으며 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다. |
 | `{n}` keys, which you enter next | 키 `{n}`개(다음 단계에서 입력) |
 | `{n}` new keys, which you enter next | 새 키 `{n}`개(다음 단계에서 입력) |
 

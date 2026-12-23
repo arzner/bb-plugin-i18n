@@ -654,8 +654,8 @@
 | Checks hourly | 1時間ごとに確認 | plugin storage-retention (badge) | `src/bb-0.51-07.json` |
 | Checks passing | チェック成功 | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
 | checks passing | チェック成功 | plugin github-pr-status (success) | `src/bb-0.51-09.json` |
-| Checks running | チェック実行中 | plugin github-pr-status (label) | `src/bb-0.51-07.json` |
-| checks running | チェック実行中 | plugin github-pr-status (pending) | `src/bb-0.51-09.json` |
+| Checks running | チェック中 | plugin github-pr-status (label) | `src/bb-0.51-07.json` |
+| checks running | チェック中 | plugin github-pr-status (pending) | `src/bb-0.51-09.json` |
 | Checks unknown | チェック状態不明 | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
 | Chief of staff | チーフオブスタッフ | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | 子スレッド | plugin composer (child) | `src/bb-0.51-09.json` |
