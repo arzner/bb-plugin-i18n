@@ -727,15 +727,17 @@ nothing, install `fonts-noto-cjk` or point `FONTCONFIG_FILE` at a fontconfig
 file that adds a directory with Noto Sans SC and Noto Sans JP.
 CI installs `fonts-noto-cjk` in the live check job of every language: the
 language menu names each language in its own script. It is the package of
-the runner's Ubuntu 26.04, pinned by version and SHA-256 and kept in the
-Actions cache (`.github/actions/cjk-font`), so a run needs no `apt-get
-update` and, on a cache hit, no network for it (#121). A new font version is
-a change of that pin, and its pull request says how the clipped labels moved.
+the runner's Ubuntu 26.04, pinned by version and SHA-256, kept in the
+Actions cache and installed with `dpkg -i` (`.github/actions/cjk-font`): no
+apt, so a run needs no package lists and, on a cache hit, no network for it
+(#121). A new font version is a change of that pin, and its pull request
+says how the clipped labels moved.
 
 Where Docker is available, `npm run livecheck:docker -- --bb-version X.Y.Z`
 (report in `livecheck-report-docker/`) runs the same check without agent
-threads in a container with Google Chrome and the CJK font CI uses, cut off
-from the host (see the README, "Development"). It has no port conflict with a
+threads in a container with Google Chrome and Debian's `fonts-noto-cjk`
+(close to CI, not the same: an older font version, fewer other fonts and
+the Chrome of the day the image was built, #417), cut off from the host (see the README, "Development"). It has no port conflict with a
 bare-host `npm run livecheck`, so both can run at the same time. It does not
 replace the run above: only the bare-host run sees the agent-thread screens.
 Where Docker is available, also run `npm run livecheck:smoke -- --bb-version

@@ -477,6 +477,7 @@
 | Automation updated | 自动化已更新 | plugin automations (text) | `src/bb-0.51-01.json` |
 | Automations | 自动化 | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-05.json` |
 | Automations panel options | 自动化面板选项 |  | `src/bb-0.51-01.json` |
+| Automations, open in split | 自动化，已在分屏中打开 |  | `src/bb-0.52-templates.json` |
 | Available | 可用 | ToolsView, plugin workflows (text) | `src/bb-0.51-14.json` |
 | Available in | 可用范围 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | 按需可用 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -758,6 +759,11 @@
 | Checkout | 检出 | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-09.json` |
 | Checkout an existing branch | 检出现有分支 | plugin environment-project-checkout (title) | `src/bb-0.51-09.json` |
 | Checkout blocked before the first commit | 在第一次提交之前无法检出 | plugin environment-project-checkout (reason) | `src/bb-0.51-09.json` |
+| Checkout blocked by an in-progress cherry-pick | 进行中的拣选阻止了检出 |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | 进行中的合并阻止了检出 |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | 进行中的操作阻止了检出 |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | 进行中的变基阻止了检出 |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | 进行中的还原阻止了检出 |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | 未提交的更改阻止了检出 | plugin environment-project-checkout (reason) | `src/bb-0.51-09.json` |
 | Checkout blocked by unresolved conflicts | 未解决的冲突阻止了检出 | plugin environment-project-checkout (reason) | `src/bb-0.51-09.json` |
 | Checkout blocked while HEAD is detached | HEAD 处于分离状态时无法检出 | plugin environment-project-checkout (reason) | `src/bb-0.51-09.json` |
@@ -1006,11 +1012,5 @@
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额，显示上次更新的数据。 |  | `core.json` |
 | Codex memory | Codex 记忆 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Codex Parent | Codex 父级 |  | `src/bb-0.51-01.json` |
-| Codex provider | Codex 提供商 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Codex provider routing changed; conversation history was preserved. | Codex 提供商路由已更改；对话历史已保留。 | plugin provider-codex (reason) | `src/bb-0.51-10.json` |
-| Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex 会以技能形式接收你选择的技能，ACP 智能体会获得额外的可写文件夹，omp 和 opencode 模型会显示由哪个服务运行，Codex 的 Ultrafast 档位有了专属图标。 |  | `src/bb-0.51-01.json` |
-| Codex threads route through these ChatGPT accounts. | Codex 对话通过这些 ChatGPT 账号运行。 | plugin account-pool (description) | `src/bb-0.51-01.json` |
-| Codex token exchange returned an invalid response. Start again. | Codex 令牌交换返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
-| Codex update available | Codex 有可用更新 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

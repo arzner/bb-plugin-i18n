@@ -6,6 +6,55 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View provider usage in plugin settings and an optional sidebar footer card. | Витрати провайдерів у налаштуваннях плагіна й, за бажанням, унизу бічної панелі. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
+| View the failed bb update | Переглянути невдале оновлення bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | Переглянуто | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | Переглянуті файли | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | Зображення переглянуто | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | Переглядає | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | Переглядає зображення | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | Запис голосу перервано | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | Голосове введення |  | `src/bb-0.51-07.json` |
+| Voice input | Голосове введення | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | Помилка голосового введення | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | Голосове введення не підтримується в цьому браузері | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | Для голосового введення потрібне з’єднання HTTPS із цим сервером | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice preferences | Налаштування голосу | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Voice recording failed | Не вдалося записати голос | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice transcription was cancelled | Розпізнавання голосу скасовано |  | `src/bb-0.52-05.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
+| Wait, then reload. | Зачекай і перезавантаж. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | Дочекався агентів | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Waiting | Очікування | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
+| Waiting for | Очікує | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for agents | Чекає на агентів | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Waiting for another install to finish. Click to cancel. | Очікування завершення іншого встановлення. Клацни, щоб скасувати. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waiting for answer | Очікування відповіді | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for answers to | Очікування відповідей на | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval | Очікування схвалення | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval to edit | Очікування схвалення редагування | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for environment | Очікування середовища | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for it to connect… | Очікування під’єднання… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Очікування під’єднання машини | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | Очікування дозволу | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for permissions | Очікування дозволів | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to connect… | Очікування під’єднання машини… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to reconnect… | Очікування повторного під’єднання машини… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | Очікування завершення входу… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | Очікування під’єднання цього комп’ютера… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | Очікування початку ходу | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for workspace | Очікування робочого простору |  | `src/bb-0.51-07.json` |
+| Waiting for you to approve it. You can approve from any device. | Чекає на твоє схвалення. Схвалити можна з будь-якого пристрою. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Waiting for you to authorize… expires in | Очікування твоєї авторизації… спливає через | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Waiting for your reply | Чекає на твою відповідь | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting… | Очікування… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | Знову пройди під’єднання агента, додавання проєктів, плагінів і пристроїв. | SettingsView (description) | `src/bb-0.51-07.json` |
+| warm | готові | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
+| Warm retro earth tones | Теплі ретро-відтінки землі | index (description) | `src/bb-0.51-07.json` |
+| Warm worktrees | Готові робочі дерева | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
+| Warm worktrees, multi-folder projects, and new agents | Готові робочі дерева, проєкти з кількома теками й нові агенти | SettingsView (headline) | `src/bb-0.51-07.json` |
+| Warn when offline | Попереджати, коли не в мережі | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Попередження |  | `src/bb-0.52-notices.json` |
 | Warnings | Попередження | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | перервано |  | `core.json` |
 | Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |

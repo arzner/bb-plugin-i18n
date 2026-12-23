@@ -6,6 +6,55 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage machine: | 使用量を取得するマシン： | plugin provider-usage (text) | `src/bb-0.51-09.json` |
+| Usage not provided. | 使用量は提供されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
+| Usage not reported. | 使用量は報告されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
+| Usage provider | 使用量のプロバイダー | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
+| Usage refreshed | 使用量を更新しました | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Usage resources could not be listed. | 使用量のリソースを一覧表示できませんでした。 |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 使用量のリソースを一覧表示できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
+| Usage source | 使用量のソース | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
+| Usage unavailable. | 使用量を取得できません。 | plugin provider-usage (unavailable) | `src/bb-0.51-09.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | 英大文字と数字を1〜10文字で使い、英字で始めてください。 | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Use a private getbb.app address. | プライベートな getbb.app のアドレスを使います。 | plugin connect (description) | `src/bb-0.51-10.json` |
+| Use a whole number from 0 to 10000, or leave blank. | 0〜10000 の整数を入力するか、空欄のままにしてください。 |  | `src/bb-0.52-templates.json` |
+| Use a worktree you already have | 既存のワークツリーを使う | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| Use an API key | API キーを使う | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Use an API key or header | API キーまたはヘッダーを使う | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | このコンピューターから離れても bb を使う | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
+| Use bb from your phone | スマートフォンで bb を使う |  | `src/bb-0.51-06.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語、韓国語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語、韓国語、繁体字中国語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use Command, Control, or Alt with a key. | Command、Control、Alt のいずれかとキーを組み合わせてください。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Use Escape to close the command palette. | Escape でコマンドパレットを閉じます。 | PaletteInputBand (description) | `src/bb-0.51-06.json` |
+| Use Escape to return to commands. | Esc でコマンドに戻ります。 | ThreadSearchPaletteMode (text) | `src/bb-0.51-06.json` |
+| Use folder \& continue | フォルダーを使って続行 | root-compose (text) | `src/bb-0.51-06.json` |
+| Use my own OAuth app | 独自の OAuth アプリを使う | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use template | テンプレートを使う | plugin automations (tooltipLabel) | `src/bb-0.52-03.json` |
+| Use template: CI failure triage | テンプレートを使う：CI 失敗のトリアージ |  | `src/bb-0.52-templates.json` |
+| Use template: Dependency drift | テンプレートを使う：依存関係のずれ |  | `src/bb-0.52-templates.json` |
+| Use template: Release readiness | テンプレートを使う：リリース準備状況 |  | `src/bb-0.52-templates.json` |
+| Use template: Stale worktrees | テンプレートを使う：古いワークツリー |  | `src/bb-0.52-templates.json` |
+| Use Test to check this server. | このサーバーを確認するには「テスト」を使ってください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use the parent Account Pooler | 親の Account Pooler を使う | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
+| Use the repository's default branch | リポジトリのデフォルトブランチを使う | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| Use the repository’s default branch | リポジトリのデフォルトブランチを使う | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Use theirs | 相手の版を使う | plugin docs (text) | `src/bb-0.51-09.json` |
+| Use this bb from any device, anywhere — powered by getbb.app. | どのデバイスからでも、どこからでもこの bb を使えます — getbb.app によるサービスです。 | plugin connect (description) | `src/bb-0.51-09.json` |
+| Use this destination | この保存先を使う | root-compose (aria-label) | `src/bb-0.51-06.json` |
+| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | このサーバーのプライベートな tailnet アドレス（Tailscale Serve）を使います。マシンは同じ tailnet 上にある必要があります。 | plugin tailscale (description) | `src/bb-0.51-10.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | このツールは、本当にユーザーが下すべき判断でエージェントが行き詰まったときにだけ使います。つまり、依頼内容、コード、妥当なデフォルトのいずれからも決められない判断です。使い方のメモ： - ユーザーはいつでも「その他」を選んで自由に入力できます - multiSelect: true を指定すると、1つの質問で複数の回答を選べます - 特定の選択肢を勧める場合、エージェントはそれをリストの先頭に置き、ラベルの末尾に「(Recommended)」を付けます。これは、ユーザーの回答によってエージェントの次の行動が変わる判断のためのもので、一般的なデフォルトがある選択や、エージェントが自分でコードベースを確認できる事実のためのものではありません。そうした場合、エージェントは妥当な選択肢を選び、応答でそれに触れて先に進みます。プレビュー機能：ユーザーが見比べる必要がある具体的な成果物を示すときは、選択肢の省略可能な \`preview\` フィールドを使います： - UI のレイアウトやコンポーネントの ASCII モックアップ - 異なる実装を示すコードスニペット - 図のバリエーション - 設定の例。プレビューの内容は等幅のボックス内に Markdown として描画されます。改行を含む複数行のテキストに対応しています。プレビューは選択肢が選ばれるとその下に表示されます。ラベルと説明で十分な単純な好みの質問にはプレビューを使いません。注意：プレビューは単一選択の質問でのみ使えます（multiSelect では使えません）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 要求された構造化形式でエージェントの最終的な応答を返します。エージェントは応答の最後に {"value": ...} を指定してこのツールを必ずちょうど1回呼び出し、構造化された出力を渡します。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 英大文字、数字、アンダースコアを使い、英字かアンダースコアで始めてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Use your own OAuth app in Settings | 設定で独自の OAuth アプリを使ってください | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used for prompt voice input. | プロンプトの音声入力に使います。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Used just now | 使用：たった今 |  | `src/bb-0.52-templates.json` |
+| used just now | 最終使用 たった今 |  | `core.json` |
+| User | ユーザー | plugin skills, thread-detail (text) | `src/bb-0.51-06.json` |
+| User answer requested | ユーザーの回答を要求しました | thread-detail (text) | `src/bb-0.51-06.json` |
 | User commands | ユーザーのコマンド | plugin-frontend (user-command) | `src/bb-0.51-06.json` |
 | User messages | ユーザーのメッセージ |  | `src/bb-0.52-04.json` |
 | Using the parent Account Pooler | 親の Account Pooler を使用中 | plugin account-pool (label) | `src/bb-0.52-03.json` |

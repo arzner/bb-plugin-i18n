@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How devices reach this server | 기기가 이 서버에 접속하는 방법 | AddMachineDialog (title) | `src/bb-0.51-03.json` |
+| How long a question card stays open waiting for your answer. | 질문 카드가 답변을 기다리며 열려 있는 시간입니다. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
+| How long the token lasts, from 1s to 24h. Defaults to 1h | 토큰 유효 기간(1s\~24h). 기본값은 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| How machines connect | 머신 연결 방법 | SettingsView (title) | `src/bb-0.51-03.json` |
+| How marketplaces work | 마켓플레이스 작동 방식 | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 새 대화가 다른 계정을 우선하기 전까지 계정이 각 사용 한도를 얼마나 쓸 수 있는지입니다. 이를 넘어도 공급자가 거부할 때까지 그 계정은 맡은 대화를 계속 처리합니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| How the agent calls tools | 에이전트의 도구 호출 방식 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| How the list groups threads: by project, chronologically with custom sections, or by machine. | 목록에서 스레드를 묶는 방식: 프로젝트별, 사용자 지정 섹션이 있는 시간순, 머신별. | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| How variables apply | 변수 적용 방식 | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
+| HTML view mode | HTML 보기 모드 | FilePreview (text) | `src/bb-0.51-03.json` |
+| HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | 업스트림 키용 HTTP(S) URL, switchThreshold에는 0보다 크고 1 이하인 숫자(다른 계정을 우선하기 시작하는 할당량 비율), accountSelection에는 stay, first, spread, expiring-first 중 하나, parentMode에는 proxy 또는 isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
+| I have the app | 설치한 앱으로 페어링 | plugin connect (text) | `src/bb-0.52-04.json` |
+| I've quit it | 종료했습니다 | SettingsView (text) | `src/bb-0.51-03.json` |
+| I've turned it on | 켰습니다 | SettingsView (text) | `src/bb-0.51-03.json` |
+| Icons on the left edge | 왼쪽 가장자리의 아이콘 | plugin navigation (description) | `src/bb-0.51-09.json` |
+| Idle | 대기 중 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Ignored invalid realtime message | 잘못된 실시간 메시지를 무시했습니다 | index (text) | `src/bb-0.51-03.json` |
+| Image | 이미지 | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
+| Image attachment | 이미지 첨부 | ThreadOutline (text) | `src/bb-0.51-03.json` |
+| Image generation failed | 이미지 생성 실패 | thread-detail (text) | `src/bb-0.51-03.json` |
+| Image preview | 이미지 미리 보기 | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
+| Image preview unavailable. | 이미지 미리 보기를 사용할 수 없습니다. | thread-detail (text) | `src/bb-0.51-03.json` |
 | Images | 이미지 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Import | 가져오기 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
 | Import failed. | 가져오지 못했습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -179,6 +201,7 @@
 | Last update failed | 마지막 업데이트 실패 | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | 마지막 사용 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Last used just now | 마지막 사용: 방금 |  | `src/bb-0.52-templates.json` |
+| Last view of Headless browser | 헤드리스 브라우저의 마지막 화면 |  | `src/bb-0.52-templates.json` |
 | Later version | 이후 버전 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | 마지막으로 응답한 에이전트에게 알릴 수 없음 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | 최신 버전 알 수 없음 | update-state (label) | `src/bb-0.51-03.json` |
@@ -241,6 +264,7 @@
 | Live microphone preview | 실시간 마이크 미리 보기 | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | 실시간 미리 보기 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Live runtime work failed because the provider stopped sending progress | 공급자가 진행 상황 전송을 멈춰 실행 중인 작업이 실패함 |  | `src/bb-0.52-notices.json` |
+| Live view of Headless browser | 헤드리스 브라우저의 실시간 화면 |  | `src/bb-0.52-templates.json` |
 | Load diff | diff 불러오기 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | 이전 활동 불러오기 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | 불러오지 못함 |  | `src/bb-0.52-04.json` |
@@ -510,6 +534,11 @@
 | Model sign-ins | 모델 로그인 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 모델 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | 수정됨 | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: fold level 1 | Monaco: 수준 1까지 접기 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 2 | Monaco: 수준 2까지 접기 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 3 | Monaco: 수준 3까지 접기 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 4 | Monaco: 수준 4까지 접기 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 5 | Monaco: 수준 5까지 접기 |  | `src/bb-0.52-templates.json` |
 | Monitored | 모니터링함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | 모니터링 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | 월간 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -626,6 +655,7 @@
 | New thread in this environment | 이 환경에 새 스레드 | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | ‘스레드’ 섹션에 새 스레드 |  | `core.json` |
 | New thread options | ‘새 스레드’ 옵션 |  | `src/bb-0.52-04.json` |
+| New thread, open in split | 새 스레드, 분할 창에서 열림 |  | `src/bb-0.52-templates.json` |
 | New Todo task | 새 작업: 할 일 |  | `src/bb-0.52-templates.json` |
 | New window | 새 창 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | 새 워크트리 | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
@@ -985,36 +1015,5 @@
 | Open visible sidebar thread 8. | 사이드바에 보이는 8번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 9. | 사이드바에 보이는 9번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open web links inside bb. | bb 안에서 웹 링크를 엽니다. | SettingsView (description) | `src/bb-0.51-04.json` |
-| Open with | 다음으로 열기 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open with built-in preview | 기본 제공 미리 보기로 열기 | thread-detail (label) | `src/bb-0.51-04.json` |
-| Open Workspace | 작업 영역 열기 |  | `src/bb-0.51-04.json` |
-| Open worktree settings, such as warm worktrees | 준비된 워크트리 같은 워크트리 설정 열기 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
-| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI (ChatGPT subscription) | OpenAI(ChatGPT 구독) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI is rate-limiting usage checks for this account. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
-| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
-| opened by | 작성자<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
-| Opening… | 여는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Opens a search view | 검색 보기를 엽니다 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
-| Opens ChatGPT with a device code | 기기 코드로 ChatGPT를 엽니다 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Opens claude.ai, paste the code back | claude.ai가 열리면 코드를 여기에 붙여넣으세요 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Opens files the plugin shows in a plugin-provided viewer. | 플러그인이 표시하는 파일을 플러그인이 제공하는 뷰어에서 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens in a new tab | 새 탭에서 열림 | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens plugin content beside the composer, sharing the mention menu's placement. | 멘션 메뉴와 같은 위치인 입력창 옆에 플러그인 콘텐츠를 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens supported files in a plugin-provided viewer. | 지원되는 파일을 플러그인이 제공하는 뷰어에서 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens these files in a plugin-provided viewer: | 다음 파일을 플러그인이 제공하는 뷰어에서 엽니다: | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens this plugin's configuration. | 이 플러그인의 구성을 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Operation | 작업 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Operation interrupted | 작업 중단됨 |  | `src/bb-0.52-04.json` |
-| Operation update | 작업 업데이트 |  | `src/bb-0.52-04.json` |
-| Optional | 선택 사항 | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
-| Optional. Linking a bb project enables dispatching to agents. | 선택 사항입니다. bb 프로젝트를 연결하면 에이전트에게 배정할 수 있습니다. | plugin tasks (hint) | `src/bb-0.51-09.json` |
-| Options | 옵션 | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
-| Opus 7 day | Opus 7일 | plugin account-pool (opus) | `src/bb-0.52-04.json` |
-| Orange | 주황색 | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
-| Order of built-in and plugin sidebar footer actions. | 기본 제공 및 플러그인 사이드바 바닥글 작업의 순서입니다. | index (text) | `src/bb-0.51-04.json` |
-| Order of sidebar navigation destinations. | 사이드바 탐색 대상의 순서입니다. | index (text) | `src/bb-0.51-04.json` |
-| Organize | 구성 | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
-| Orphan cleanup started in the background. | 분리된 파일 정리를 백그라운드에서 시작했습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

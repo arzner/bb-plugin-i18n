@@ -750,5 +750,201 @@
   {
     "en": "Filters: Status: Active, Paused",
     "zh-TW": "篩選：狀態：使用中、已暫停"
+  },
+  {
+    "en": "QR code to install bb on iPhone",
+    "zh-TW": "在 iPhone 上安裝 bb 的 QR 碼"
+  },
+  {
+    "en": "QR code to install bb on Android",
+    "zh-TW": "在 Android 上安裝 bb 的 QR 碼"
+  },
+  {
+    "en": "Checkout blocked by an in-progress merge",
+    "zh-TW": "進行中的合併阻止了簽出"
+  },
+  {
+    "en": "Finish or abort the merge to change branches.",
+    "zh-TW": "請完成或中止合併，以切換分支。"
+  },
+  {
+    "en": "Checkout blocked by an in-progress rebase",
+    "zh-TW": "進行中的 rebase 阻止了簽出"
+  },
+  {
+    "en": "Finish or abort the rebase to change branches.",
+    "zh-TW": "請完成或中止 rebase，以切換分支。"
+  },
+  {
+    "en": "Checkout blocked by an in-progress cherry-pick",
+    "zh-TW": "進行中的揀選阻止了簽出"
+  },
+  {
+    "en": "Finish or abort the cherry-pick to change branches.",
+    "zh-TW": "請完成或中止揀選，以切換分支。"
+  },
+  {
+    "en": "Checkout blocked by an in-progress revert",
+    "zh-TW": "進行中的還原阻止了簽出"
+  },
+  {
+    "en": "Finish or abort the revert to change branches.",
+    "zh-TW": "請完成或中止還原，以切換分支。"
+  },
+  {
+    "en": "Checkout blocked by an in-progress operation",
+    "zh-TW": "進行中的操作阻止了簽出"
+  },
+  {
+    "en": "Finish or abort the operation to change branches.",
+    "zh-TW": "請完成或中止操作，以切換分支。"
+  },
+  {
+    "en": "Skills panel options",
+    "zh-TW": "「技能」面板選項"
+  },
+  {
+    "en": "GitHub panel options",
+    "zh-TW": "「GitHub」面板選項"
+  },
+  {
+    "en": "Docs panel options",
+    "zh-TW": "「文件」面板選項"
+  },
+  {
+    "en": "Storage & retention panel options",
+    "zh-TW": "「儲存空間與保留」面板選項"
+  },
+  {
+    "en": "New thread, open in split",
+    "zh-TW": "新對話，已在分割畫面中開啟"
+  },
+  {
+    "en": "Automations, open in split",
+    "zh-TW": "自動化，已在分割畫面中開啟"
+  },
+  {
+    "en": "Skills, open in split",
+    "zh-TW": "技能，已在分割畫面中開啟"
+  },
+  {
+    "en": "GitHub, open in split",
+    "zh-TW": "GitHub，已在分割畫面中開啟"
+  },
+  {
+    "en": "Docs, open in split",
+    "zh-TW": "文件，已在分割畫面中開啟"
+  },
+  {
+    "en": "Tasks, open in split",
+    "zh-TW": "任務，已在分割畫面中開啟"
+  },
+  {
+    "en": "Storage & retention, open in split",
+    "zh-TW": "儲存空間與保留，已在分割畫面中開啟"
+  },
+  {
+    "en": "Use a whole number from 0 to 10000, or leave blank.",
+    "zh-TW": "請輸入 0 到 10000 之間的整數，或留空。"
+  },
+  {
+    "en": "Test sent to connected desktop clients with notification permission.",
+    "zh-TW": "已向已連線且有通知權限的電腦版用戶端傳送測試。"
+  },
+  {
+    "en": "Test sent to connected web clients with notification permission.",
+    "zh-TW": "已向已連線且有通知權限的網頁版用戶端傳送測試。"
+  },
+  {
+    "en": "Live view of Headless browser",
+    "zh-TW": "無頭瀏覽器的即時畫面"
+  },
+  {
+    "en": "Last view of Headless browser",
+    "zh-TW": "無頭瀏覽器的最後畫面"
+  },
+  {
+    "en": "Starred just now",
+    "zh-TW": "收藏：剛剛"
+  },
+  {
+    "en": "Used just now",
+    "zh-TW": "使用：剛剛"
+  },
+  {
+    "en": "Monaco: fold level 1",
+    "zh-TW": "Monaco: 摺疊到第 1 層"
+  },
+  {
+    "en": "Monaco: fold level 2",
+    "zh-TW": "Monaco: 摺疊到第 2 層"
+  },
+  {
+    "en": "Monaco: fold level 3",
+    "zh-TW": "Monaco: 摺疊到第 3 層"
+  },
+  {
+    "en": "Monaco: fold level 4",
+    "zh-TW": "Monaco: 摺疊到第 4 層"
+  },
+  {
+    "en": "Monaco: fold level 5",
+    "zh-TW": "Monaco: 摺疊到第 5 層"
+  },
+  {
+    "en": "Type: Included in plugin",
+    "zh-TW": "類型：包含在外掛中"
+  },
+  {
+    "en": "Filters: Type: Included in plugin",
+    "zh-TW": "篩選：類型：包含在外掛中"
+  },
+  {
+    "en": "Type: BB Official",
+    "zh-TW": "類型：BB Official"
+  },
+  {
+    "en": "Filters: Type: BB Official",
+    "zh-TW": "篩選：類型：BB Official"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official",
+    "zh-TW": "類型：包含在外掛中、BB Official"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official",
+    "zh-TW": "篩選：類型：包含在外掛中、BB Official"
+  },
+  {
+    "en": "Type: User",
+    "zh-TW": "類型：使用者"
+  },
+  {
+    "en": "Filters: Type: User",
+    "zh-TW": "篩選：類型：使用者"
+  },
+  {
+    "en": "Type: Included in plugin, User",
+    "zh-TW": "類型：包含在外掛中、使用者"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, User",
+    "zh-TW": "篩選：類型：包含在外掛中、使用者"
+  },
+  {
+    "en": "Type: BB Official, User",
+    "zh-TW": "類型：BB Official、使用者"
+  },
+  {
+    "en": "Filters: Type: BB Official, User",
+    "zh-TW": "篩選：類型：BB Official、使用者"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official, User",
+    "zh-TW": "類型：包含在外掛中、BB Official、使用者"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official, User",
+    "zh-TW": "篩選：類型：包含在外掛中、BB Official、使用者"
   }
 ]

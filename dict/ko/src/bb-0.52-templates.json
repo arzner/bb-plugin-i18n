@@ -750,5 +750,201 @@
   {
     "en": "Filters: Status: Active, Paused",
     "ko": "필터: 상태: 활성, 일시 중지됨"
+  },
+  {
+    "en": "QR code to install bb on iPhone",
+    "ko": "iPhone에 bb를 설치하는 QR 코드"
+  },
+  {
+    "en": "QR code to install bb on Android",
+    "ko": "Android에 bb를 설치하는 QR 코드"
+  },
+  {
+    "en": "Checkout blocked by an in-progress merge",
+    "ko": "진행 중인 병합 때문에 체크아웃할 수 없음"
+  },
+  {
+    "en": "Finish or abort the merge to change branches.",
+    "ko": "브랜치를 변경하려면 병합을 마치거나 중단하세요."
+  },
+  {
+    "en": "Checkout blocked by an in-progress rebase",
+    "ko": "진행 중인 리베이스 때문에 체크아웃할 수 없음"
+  },
+  {
+    "en": "Finish or abort the rebase to change branches.",
+    "ko": "브랜치를 변경하려면 리베이스를 마치거나 중단하세요."
+  },
+  {
+    "en": "Checkout blocked by an in-progress cherry-pick",
+    "ko": "진행 중인 체리픽 때문에 체크아웃할 수 없음"
+  },
+  {
+    "en": "Finish or abort the cherry-pick to change branches.",
+    "ko": "브랜치를 변경하려면 체리픽을 마치거나 중단하세요."
+  },
+  {
+    "en": "Checkout blocked by an in-progress revert",
+    "ko": "진행 중인 되돌리기 때문에 체크아웃할 수 없음"
+  },
+  {
+    "en": "Finish or abort the revert to change branches.",
+    "ko": "브랜치를 변경하려면 되돌리기를 마치거나 중단하세요."
+  },
+  {
+    "en": "Checkout blocked by an in-progress operation",
+    "ko": "진행 중인 작업 때문에 체크아웃할 수 없음"
+  },
+  {
+    "en": "Finish or abort the operation to change branches.",
+    "ko": "브랜치를 변경하려면 작업을 마치거나 중단하세요."
+  },
+  {
+    "en": "Skills panel options",
+    "ko": "‘스킬’ 패널 옵션"
+  },
+  {
+    "en": "GitHub panel options",
+    "ko": "‘GitHub’ 패널 옵션"
+  },
+  {
+    "en": "Docs panel options",
+    "ko": "‘문서’ 패널 옵션"
+  },
+  {
+    "en": "Storage & retention panel options",
+    "ko": "‘저장 공간 및 보존’ 패널 옵션"
+  },
+  {
+    "en": "New thread, open in split",
+    "ko": "새 스레드, 분할 창에서 열림"
+  },
+  {
+    "en": "Automations, open in split",
+    "ko": "자동화, 분할 창에서 열림"
+  },
+  {
+    "en": "Skills, open in split",
+    "ko": "스킬, 분할 창에서 열림"
+  },
+  {
+    "en": "GitHub, open in split",
+    "ko": "GitHub, 분할 창에서 열림"
+  },
+  {
+    "en": "Docs, open in split",
+    "ko": "문서, 분할 창에서 열림"
+  },
+  {
+    "en": "Tasks, open in split",
+    "ko": "작업, 분할 창에서 열림"
+  },
+  {
+    "en": "Storage & retention, open in split",
+    "ko": "저장 공간 및 보존, 분할 창에서 열림"
+  },
+  {
+    "en": "Use a whole number from 0 to 10000, or leave blank.",
+    "ko": "0~10000 사이의 정수를 입력하거나 비워 두세요."
+  },
+  {
+    "en": "Test sent to connected desktop clients with notification permission.",
+    "ko": "알림 권한이 있는 연결된 데스크톱 클라이언트로 테스트를 보냈습니다."
+  },
+  {
+    "en": "Test sent to connected web clients with notification permission.",
+    "ko": "알림 권한이 있는 연결된 웹 클라이언트로 테스트를 보냈습니다."
+  },
+  {
+    "en": "Live view of Headless browser",
+    "ko": "헤드리스 브라우저의 실시간 화면"
+  },
+  {
+    "en": "Last view of Headless browser",
+    "ko": "헤드리스 브라우저의 마지막 화면"
+  },
+  {
+    "en": "Starred just now",
+    "ko": "별표 표시: 방금"
+  },
+  {
+    "en": "Used just now",
+    "ko": "사용: 방금"
+  },
+  {
+    "en": "Monaco: fold level 1",
+    "ko": "Monaco: 수준 1까지 접기"
+  },
+  {
+    "en": "Monaco: fold level 2",
+    "ko": "Monaco: 수준 2까지 접기"
+  },
+  {
+    "en": "Monaco: fold level 3",
+    "ko": "Monaco: 수준 3까지 접기"
+  },
+  {
+    "en": "Monaco: fold level 4",
+    "ko": "Monaco: 수준 4까지 접기"
+  },
+  {
+    "en": "Monaco: fold level 5",
+    "ko": "Monaco: 수준 5까지 접기"
+  },
+  {
+    "en": "Type: Included in plugin",
+    "ko": "유형: 플러그인에 포함됨"
+  },
+  {
+    "en": "Filters: Type: Included in plugin",
+    "ko": "필터: 유형: 플러그인에 포함됨"
+  },
+  {
+    "en": "Type: BB Official",
+    "ko": "유형: BB Official"
+  },
+  {
+    "en": "Filters: Type: BB Official",
+    "ko": "필터: 유형: BB Official"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official",
+    "ko": "유형: 플러그인에 포함됨, BB Official"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official",
+    "ko": "필터: 유형: 플러그인에 포함됨, BB Official"
+  },
+  {
+    "en": "Type: User",
+    "ko": "유형: 사용자"
+  },
+  {
+    "en": "Filters: Type: User",
+    "ko": "필터: 유형: 사용자"
+  },
+  {
+    "en": "Type: Included in plugin, User",
+    "ko": "유형: 플러그인에 포함됨, 사용자"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, User",
+    "ko": "필터: 유형: 플러그인에 포함됨, 사용자"
+  },
+  {
+    "en": "Type: BB Official, User",
+    "ko": "유형: BB Official, 사용자"
+  },
+  {
+    "en": "Filters: Type: BB Official, User",
+    "ko": "필터: 유형: BB Official, 사용자"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official, User",
+    "ko": "유형: 플러그인에 포함됨, BB Official, 사용자"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official, User",
+    "ko": "필터: 유형: 플러그인에 포함됨, BB Official, 사용자"
   }
 ]

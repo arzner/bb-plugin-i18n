@@ -56,6 +56,9 @@ function placeOf(entry: ContextEntry): string {
               : entry.value === "queued-sender"
                 ? queuedSender(escape(entry.en))
                 : githubMarkup(entry.value, escape(entry.en));
+    case "plugin":
+      // The part of the page a plugin draws, named by bb's `data-bb-plugin` on its root.
+      return `<div data-bb-plugin="${escape(entry.value)}"><div>${label}</div></div>`;
   }
 }
 

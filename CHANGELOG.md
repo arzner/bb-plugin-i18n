@@ -3,21 +3,64 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.105 (bb 0.52.0)
+## 0.12.106 (bb 0.52.0)
 
 - CI only: the live check job of each language installs its CJK font
-  without `apt-get update` (#121), which failed a job now and then on the
+  without apt (#121): `apt-get update` failed a job now and then on the
   runner's package lists (a third-party source that answered 403, a fetch
   that hung until the job's 30 minutes ran out). The package is the one
   apt installed there, fonts-noto-cjk 1:20240730+repack1-1build1 of
-  Ubuntu 26.04, pinned by its SHA-256 and kept in the Actions cache
-  (`.github/actions/cjk-font`); only a cache miss downloads it, from three
-  mirrors of the Ubuntu archive with a time limit per try. `npm ci` and
-  the install of bb-app on a cache miss get a time limit per try and three
-  tries (`.github/scripts/retry.sh`), each step that downloads a time
-  limit of its own, and a cache restore that stalls counts as a miss after
-  three minutes. Same font and Chrome as before: the coverage and the
-  clipped labels of every language stay as on `main`.
+  Ubuntu 26.04, pinned by its SHA-256, kept in the Actions cache and
+  installed with `dpkg -i` (`.github/actions/cjk-font`); only a cache
+  miss downloads it, from three mirrors of the Ubuntu archive with a time
+  limit per try. `npm ci` and the install of bb-app on a cache miss get a
+  time limit per try and three tries (`.github/scripts/retry.sh`); the
+  checkout, Node's setup and every step that downloads get a time limit
+  of their own, above the worst case of their tries, and a cache restore
+  that stalls counts as a miss after three minutes. Same font and Chrome
+  as before: the coverage and the clipped labels of every language stay
+  as on `main`.
+
+## 0.12.105 (bb 0.52.0)
+
+- Templates in all nine languages for the labels that the last built-in
+  plugin apps of bb 0.52.0 build around a name, a path or a count (#273,
+  tier 2, part 4): bb connect's share URL of a port, its "Revoke all (3)
+  shared ports on <machine>", the device limit and "· 2 viewing
+  remotely"; the side chat's failed send and start; Tailscale's private
+  address; the worktree picker's "Give this thread its own worktree of
+  <folder>, …"; the Prompt Library's unavailable history and a starred
+  prompt's time ("Starred 3m ago", "Used 2d ago"); the PDF viewer's failed
+  request; the ACP registry's "The registry could not be reached:
+  <error>"; Codex's goal ("12,345 / 50,000 tokens"); the navigation's More
+  button with the Tasks panel hidden ("More, Tasks: 3 open tasks").
+- The warning in a provider's tab of the usage panel ("Claude Code: an
+  account usage window is at least 80% used.") is read by the name hints
+  of a new place, `usage-tab`, around the provider's name the tab shows.
+- Exact entries for the values bb puts in the slots: the checkout picker's
+  reason and guidance while Git is busy ("Checkout blocked by an
+  in-progress rebase"), bb connect's install QR codes, the navigation's
+  panel menus and split mini-maps ("Docs, open in split"), the skills
+  library's filter by type ("Filters: Type: User"), the Monaco editor's
+  "Monaco: fold level 1" to "5", the concurrency limit's hint, the test
+  notification's notice, the browser lightbox's fallback ("Live view of
+  Headless browser"), "Starred just now" and "Used just now".
+- The Modal sandbox plugin's "Image", a container image, reads as one in
+  its composer picker and its settings in Russian, Ukrainian, German,
+  Japanese and Chinese (#407): a context entry with a new condition,
+  `plugin`, the part of the page a plugin draws (`data-bb-plugin`).
+- A prompt's text and title in the Prompt Library's list, and its title
+  at the top of the preview, are kept as written; the meta beside them and
+  the hint "Edit title" are translated.
+- templates-excluded.json: the last 56 tier 2 shapes leave "Not looked at
+  yet", and the 23 of the developer plugins (tier 4) go to a group of
+  their own, English on purpose (#160); the group keeps the 275 shapes of
+  tier 3. Labels around a free value in a few common words, or led by a
+  free name, go to the #375 group; the memory plugin's confirmation and
+  agent-annotations' pins in a web page to a new group, text outside bb's
+  page.
+- Glossaries, README (the `plugin` condition, the `usage-tab` place, the
+  Prompt Library, known limitations), tests.
 
 ## 0.12.104 (bb 0.52.0)
 

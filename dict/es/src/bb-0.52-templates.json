@@ -750,5 +750,201 @@
   {
     "en": "Filters: Status: Active, Paused",
     "es": "Filtros: Estado: Activos, En pausa"
+  },
+  {
+    "en": "QR code to install bb on iPhone",
+    "es": "Código QR para instalar bb en iPhone"
+  },
+  {
+    "en": "QR code to install bb on Android",
+    "es": "Código QR para instalar bb en Android"
+  },
+  {
+    "en": "Checkout blocked by an in-progress merge",
+    "es": "Cambio de rama bloqueado por una fusión en curso"
+  },
+  {
+    "en": "Finish or abort the merge to change branches.",
+    "es": "Termina o aborta la fusión para cambiar de rama."
+  },
+  {
+    "en": "Checkout blocked by an in-progress rebase",
+    "es": "Cambio de rama bloqueado por un rebase en curso"
+  },
+  {
+    "en": "Finish or abort the rebase to change branches.",
+    "es": "Termina o aborta el rebase para cambiar de rama."
+  },
+  {
+    "en": "Checkout blocked by an in-progress cherry-pick",
+    "es": "Cambio de rama bloqueado por un cherry-pick en curso"
+  },
+  {
+    "en": "Finish or abort the cherry-pick to change branches.",
+    "es": "Termina o aborta el cherry-pick para cambiar de rama."
+  },
+  {
+    "en": "Checkout blocked by an in-progress revert",
+    "es": "Cambio de rama bloqueado por un revert en curso"
+  },
+  {
+    "en": "Finish or abort the revert to change branches.",
+    "es": "Termina o aborta el revert para cambiar de rama."
+  },
+  {
+    "en": "Checkout blocked by an in-progress operation",
+    "es": "Cambio de rama bloqueado por una operación en curso"
+  },
+  {
+    "en": "Finish or abort the operation to change branches.",
+    "es": "Termina o aborta la operación para cambiar de rama."
+  },
+  {
+    "en": "Skills panel options",
+    "es": "Opciones del panel de habilidades"
+  },
+  {
+    "en": "GitHub panel options",
+    "es": "Opciones del panel de GitHub"
+  },
+  {
+    "en": "Docs panel options",
+    "es": "Opciones del panel de documentos"
+  },
+  {
+    "en": "Storage & retention panel options",
+    "es": "Opciones del panel de almacenamiento y retención"
+  },
+  {
+    "en": "New thread, open in split",
+    "es": "Nuevo hilo, abierto en división"
+  },
+  {
+    "en": "Automations, open in split",
+    "es": "Automatizaciones, abierto en división"
+  },
+  {
+    "en": "Skills, open in split",
+    "es": "Habilidades, abierto en división"
+  },
+  {
+    "en": "GitHub, open in split",
+    "es": "GitHub, abierto en división"
+  },
+  {
+    "en": "Docs, open in split",
+    "es": "Documentos, abierto en división"
+  },
+  {
+    "en": "Tasks, open in split",
+    "es": "Tareas, abierto en división"
+  },
+  {
+    "en": "Storage & retention, open in split",
+    "es": "Almacenamiento y retención, abierto en división"
+  },
+  {
+    "en": "Use a whole number from 0 to 10000, or leave blank.",
+    "es": "Usa un número entero de 0 a 10000 o déjalo en blanco."
+  },
+  {
+    "en": "Test sent to connected desktop clients with notification permission.",
+    "es": "Prueba enviada a los clientes de escritorio conectados con permiso de notificaciones."
+  },
+  {
+    "en": "Test sent to connected web clients with notification permission.",
+    "es": "Prueba enviada a los clientes web conectados con permiso de notificaciones."
+  },
+  {
+    "en": "Live view of Headless browser",
+    "es": "Vista en directo del navegador headless"
+  },
+  {
+    "en": "Last view of Headless browser",
+    "es": "Última vista del navegador headless"
+  },
+  {
+    "en": "Starred just now",
+    "es": "Destacado hace un momento"
+  },
+  {
+    "en": "Used just now",
+    "es": "Usado hace un momento"
+  },
+  {
+    "en": "Monaco: fold level 1",
+    "es": "Monaco: plegar hasta el nivel 1"
+  },
+  {
+    "en": "Monaco: fold level 2",
+    "es": "Monaco: plegar hasta el nivel 2"
+  },
+  {
+    "en": "Monaco: fold level 3",
+    "es": "Monaco: plegar hasta el nivel 3"
+  },
+  {
+    "en": "Monaco: fold level 4",
+    "es": "Monaco: plegar hasta el nivel 4"
+  },
+  {
+    "en": "Monaco: fold level 5",
+    "es": "Monaco: plegar hasta el nivel 5"
+  },
+  {
+    "en": "Type: Included in plugin",
+    "es": "Tipo: Incluido en el plugin"
+  },
+  {
+    "en": "Filters: Type: Included in plugin",
+    "es": "Filtros: Tipo: Incluido en el plugin"
+  },
+  {
+    "en": "Type: BB Official",
+    "es": "Tipo: BB Official"
+  },
+  {
+    "en": "Filters: Type: BB Official",
+    "es": "Filtros: Tipo: BB Official"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official",
+    "es": "Tipo: Incluido en el plugin, BB Official"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official",
+    "es": "Filtros: Tipo: Incluido en el plugin, BB Official"
+  },
+  {
+    "en": "Type: User",
+    "es": "Tipo: Usuario"
+  },
+  {
+    "en": "Filters: Type: User",
+    "es": "Filtros: Tipo: Usuario"
+  },
+  {
+    "en": "Type: Included in plugin, User",
+    "es": "Tipo: Incluido en el plugin, usuario"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, User",
+    "es": "Filtros: Tipo: Incluido en el plugin, usuario"
+  },
+  {
+    "en": "Type: BB Official, User",
+    "es": "Tipo: BB Official, usuario"
+  },
+  {
+    "en": "Filters: Type: BB Official, User",
+    "es": "Filtros: Tipo: BB Official, usuario"
+  },
+  {
+    "en": "Type: Included in plugin, BB Official, User",
+    "es": "Tipo: Incluido en el plugin, BB Official, usuario"
+  },
+  {
+    "en": "Filters: Type: Included in plugin, BB Official, User",
+    "es": "Filtros: Tipo: Incluido en el plugin, BB Official, usuario"
   }
 ]

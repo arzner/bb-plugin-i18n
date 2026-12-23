@@ -32,6 +32,12 @@
  *   pull request in the GitHub plugin's badge, a dot and the word in one
  *   element; "error" as the status after a failed row of a thread's
  *   timeline. The value names the shape, it is no English text.
+ * - `plugin`: the label, a text or a hint, is inside the part of the page
+ *   that this plugin draws: the nearest element with `data-bb-plugin`,
+ *   which bb puts on a plugin's surfaces and on the menus and dialogs they
+ *   open, has this plugin's id ("Image" in the Modal sandbox plugin,
+ *   `environment-modal-sandbox`, is a container image, #407). The value is
+ *   the id, no English text.
  *
  * A matching entry wins over the exact key, so `core.json` keeps the general
  * translation; where no entry matches, everything works as without
@@ -55,10 +61,14 @@ export const CONDITIONS = [
   "timelineRow",
   "siblingIcon",
   "markup",
+  "plugin",
 ] as const;
 
 /** An icon's name as bb writes it in `data-icon`: no whitespace (`ArrowUpRight`, `machine:linux`). */
 const ICON_NAME = /^\S+$/;
+
+/** A plugin's id as bb writes it in `data-bb-plugin`: no whitespace (`environment-modal-sandbox`, `bb--skills`). */
+const PLUGIN_ID = /^\S+$/;
 
 /**
  * The parts of a timeline row that a `timelineRow` condition names: the
@@ -178,6 +188,8 @@ export interface ContextProbe {
    * (`CONTEXT_MARKUPS`); asked only for the shape an entry names.
    */
   inMarkup(markup: ContextMarkup): boolean;
+  /** The id of the plugin whose part of the page the label is in (the nearest `data-bb-plugin`), or `null`. */
+  plugin(): string | null;
 }
 
 function holds(entry: ContextEntry, probe: ContextProbe): boolean {
@@ -203,6 +215,8 @@ function holds(entry: ContextEntry, probe: ContextProbe): boolean {
       return false;
     case "markup":
       return probe.inMarkup(entry.value as ContextMarkup);
+    case "plugin":
+      return probe.plugin() === entry.value;
   }
 }
 
@@ -272,6 +286,8 @@ export function describeCondition(entry: Pick<ContextEntry, "condition" | "value
       return `next to the icon ${value}`;
     case "markup":
       return `as the word of bb's markup ${value}`;
+    case "plugin":
+      return `in the plugin ${value}`;
   }
 }
 
@@ -298,6 +314,7 @@ const PLACEHOLDER = /\{(?:n|name|label|message|list)\d*\}/;
  * - A `timelineRow` condition names one of `TIMELINE_ROW_PARTS`.
  * - A `siblingIcon` condition is an icon's name, without whitespace.
  * - A `markup` condition names one of `CONTEXT_MARKUPS`.
+ * - A `plugin` condition is a plugin's id (data-bb-plugin), without whitespace.
  * - The same key and condition twice fails, whatever the translations.
  */
 export interface ParseContextOptions {
@@ -380,6 +397,9 @@ export function parseContextEntries(
     }
     if (condition === "markup" && !(CONTEXT_MARKUPS as readonly string[]).includes(value)) {
       throw new Error(`${where}: "${en}": markup must be one of ${CONTEXT_MARKUPS.join(", ")}, not ${JSON.stringify(value)}`);
+    }
+    if (condition === "plugin" && !PLUGIN_ID.test(value)) {
+      throw new Error(`${where}: "${en}": plugin is a plugin's id (data-bb-plugin) without spaces, not ${JSON.stringify(value)}`);
     }
     if (condition === "siblingIcon" && !ICON_NAME.test(value)) {
       throw new Error(`${where}: "${en}": siblingIcon is an icon's name (data-icon) without spaces, not ${JSON.stringify(value)}`);

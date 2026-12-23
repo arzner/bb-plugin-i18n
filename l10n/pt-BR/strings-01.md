@@ -392,6 +392,7 @@
 | Automation updated | Automação atualizada | plugin automations (text) | `src/bb-0.52-04.json` |
 | Automations | Automações | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | Opções do painel “Automações” |  | `src/bb-0.52-04.json` |
+| Automations, open in split | Automações, aberto em divisão |  | `src/bb-0.52-templates.json` |
 | Available | Disponível | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | Disponível em | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Disponível sob demanda | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -627,6 +628,11 @@
 | Checkout | *same as English* | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | Mudar para uma branch existente | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | Checkout bloqueado antes do primeiro commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
+| Checkout blocked by an in-progress cherry-pick | Checkout bloqueado por um cherry-pick em andamento |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | Checkout bloqueado por uma mesclagem em andamento |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | Checkout bloqueado por uma operação em andamento |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | Checkout bloqueado por um rebase em andamento |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | Checkout bloqueado por um revert em andamento |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | Checkout bloqueado por alterações sem commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by unresolved conflicts | Checkout bloqueado por conflitos não resolvidos | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked while HEAD is detached | Checkout bloqueado enquanto o HEAD está desanexado | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
@@ -1011,11 +1017,5 @@
 | Copy URL | Copiar URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
 | Could not change provider availability. | Não foi possível alterar a disponibilidade do provedor. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | Não foi possível alterar se o bb exige login. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not check installed browsers. | Não foi possível verificar os navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
-| Could not check whether the checkout exists | Não foi possível verificar se a cópia local existe | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Could not check which keys to re-enter. | Não foi possível verificar quais chaves digitar de novo. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not copy dev data path | Não foi possível copiar o caminho dos dados de dev |  | `src/bb-0.52-templates.json` |
-| Could not copy source checkout path | Não foi possível copiar o caminho da cópia local de origem |  | `src/bb-0.52-templates.json` |
-| Could not copy the document | Não foi possível copiar o documento | plugin docs (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

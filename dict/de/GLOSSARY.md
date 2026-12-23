@@ -922,3 +922,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | a thread open in split (the sidebar's mini-map: "<title> — open in split") | „<title> — in geteilter Ansicht geöffnet“, as „In geteilter Ansicht öffnen“ |
 | a row action's slot ("Row action 1: Archive") | „Zeilenaktion 1: Archivieren“, as „Zeilenaktionen“ |
 | the Account Pooler's parent pool | „an den Pool auf <host> gesendet“; a provider's own credentials „eigene Anmeldedaten“ |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | de |
+|---|---|
+| a shared port's URL (bb connect) | „URL des geteilten Ports 5173“, as "Shared ports" „Geteilte Ports“ |
+| an account's usage window (the usage panel's warning) | Nutzungsfenster: „zu mindestens 80 % ausgeschöpft“ |
+| a starred prompt's time (Prompt Library) | „Mit Stern markiert vor 3 Min.“, „Verwendet vor 2 Tagen“ |
+| an in-progress Git operation (the checkout picker) | „laufender Merge“, „laufender Rebase“, Cherry-Pick, Revert; an unknown one „Vorgang“ |
+| a panel open in split (the navigation's mini-map) | „Dokumentation, in geteilter Ansicht geöffnet“ |
+| LLM tokens (Codex's goal) | „1 Token“, „800 Tokens“ |

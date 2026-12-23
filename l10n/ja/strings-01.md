@@ -388,6 +388,7 @@
 | Automation updated | オートメーションを更新しました | plugin automations (text) | `src/bb-0.52-03.json` |
 | Automations | オートメーション | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | 「オートメーション」パネルのオプション |  | `src/bb-0.52-04.json` |
+| Automations, open in split | オートメーション、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Available | 利用可能 | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | 利用範囲 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | オンデマンドで利用可能 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -623,6 +624,11 @@
 | Checkout | *kept in English on purpose* | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | 既存のブランチをチェックアウト | plugin environment-project-checkout (title) | `src/bb-0.51-07.json` |
 | Checkout blocked before the first commit | 最初のコミットの前はチェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
+| Checkout blocked by an in-progress cherry-pick | チェリーピックが進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | マージが進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | 操作が進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | リベースが進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | リバートが進行中のため、チェックアウトできません |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | コミットされていない変更があるため、チェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
 | Checkout blocked by unresolved conflicts | 未解決のコンフリクトがあるため、チェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
 | Checkout blocked while HEAD is detached | HEAD が切り離されているため、チェックアウトできません | plugin environment-project-checkout (reason) | `src/bb-0.51-07.json` |
@@ -1007,11 +1013,5 @@
 | Copy Codex authorization URL | Codex の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
 | Copy Codex sign-in code | Codex のサインインコードをコピー | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
 | Copy command | コマンドをコピー | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
-| Copy commit SHA | コミット SHA をコピー | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
-| Copy CSV | CSV をコピー | FilePreview (text) | `src/bb-0.51-01.json` |
-| Copy dev data path | 開発データのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
-| Copy directory | ディレクトリをコピー | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
-| Copy every importable definition | インポート可能な定義をすべてコピー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy file contents | ファイルの内容をコピー | FilePreview (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

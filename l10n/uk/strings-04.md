@@ -6,6 +6,37 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open Workspace | Відкрити робочий простір |  | `src/bb-0.51-04.json` |
+| Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (підписка ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI is rate-limiting usage checks for this account. | OpenAI обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
+| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
+| opened by | хто відкрив<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
+| Opening… | Відкриття… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Opens a search view | Відкриває пошук | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
+| Opens ChatGPT with a device code | Відкриває ChatGPT з кодом пристрою | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens claude.ai, paste the code back | Відкриває claude.ai, потім встав код сюди | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens files the plugin shows in a plugin-provided viewer. | Відкриває файли, які показує плагін, у переглядачі від плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens in a new tab | Відкривається в новій вкладці | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens plugin content beside the composer, sharing the mention menu's placement. | Відкриває вміст плагіна поруч із полем введення там само, де меню згадок. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens supported files in a plugin-provided viewer. | Відкриває підтримувані файли в переглядачі від плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens these files in a plugin-provided viewer: | Відкриває ці файли в переглядачі від плагіна: | ToolsView (text) | `src/bb-0.51-04.json` |
+| Opens this plugin's configuration. | Відкриває налаштування цього плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
+| Operation | Операція | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Operation interrupted | Операцію перервано |  | `src/bb-0.52-05.json` |
+| Operation update | Оновлення операції |  | `src/bb-0.52-05.json` |
+| Optional | Необов’язково | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
+| Optional. Linking a bb project enables dispatching to agents. | Необов’язково. Прив’язка проєкту bb дає змогу передавати завдання агентам. | plugin tasks (hint) | `src/bb-0.51-09.json` |
+| Options | Параметри | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
+| Opus 7 day | Opus за 7 днів | plugin account-pool (opus) | `src/bb-0.52-04.json` |
+| Orange | Помаранчевий | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
+| Order of built-in and plugin sidebar footer actions. | Порядок вбудованих і плагінних дій у нижній частині бічної панелі. | index (text) | `src/bb-0.51-04.json` |
+| Order of sidebar navigation destinations. | Порядок пунктів навігації на бічній панелі. | index (text) | `src/bb-0.51-04.json` |
+| Organize | Упорядкувати | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Orphan cleanup started in the background. | Очищення осиротілих файлів запущено у фоні. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Orphaned | Осиротілі | plugin storage-retention (label) | `src/bb-0.51-09.json` |
+| Orphaned files deleted | Осиротілі файли видалено | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
 | Orphaned storage | Осиротіле сховище | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Other | Інше | plugin provider-acp (title) | `src/bb-0.51-11.json` |
 | Other 7 day | Інші за 7 днів | plugin account-pool (other) | `src/bb-0.52-04.json` |
@@ -304,6 +335,8 @@
 | Purple | Фіолетовий | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-05.json` |
 | Push notifications | Push-сповіщення | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Put the numbers your team actually checks on the bb homepage. | Розмісти на головній сторінці bb числа, які твоя команда справді перевіряє. | thread-detail (hook) | `src/bb-0.51-05.json` |
+| QR code to install bb on Android | QR-код для встановлення bb на Android |  | `src/bb-0.52-templates.json` |
+| QR code to install bb on iPhone | QR-код для встановлення bb на iPhone |  | `src/bb-0.52-templates.json` |
 | QR code to pair the bb mobile app | QR-код для сполучення мобільного застосунку bb | plugin connect (alt) | `src/bb-0.52-04.json` |
 | QR code to sign another device in | QR-код для входу на іншому пристрої | SettingsView (alt) | `src/bb-0.52-01.json` |
 | Question | Запитання | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -975,37 +1008,5 @@
 | Setting up environment... | Налаштування середовища... | thread-detail (text) | `src/bb-0.52-01.json` |
 | Setting up Tailscale Serve… | Налаштування Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | Налаштування робочого простору... |  | `src/bb-0.51-06.json` |
-| Setting up... | Налаштування... | thread-detail (text) | `src/bb-0.51-06.json` |
-| Settings | Налаштування | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings (Ctrl + ,) | Налаштування (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
-| Settings (⌘ ,) | Налаштування (⌘ ,) |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is error. | Налаштування недоступні, поки в плагіні помилка. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is incompatible. | Налаштування недоступні, поки плагін несумісний. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is missing. | Налаштування недоступні, поки плагін відсутній. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is starting. | Налаштування недоступні, поки плагін запускається. |  | `src/bb-0.52-templates.json` |
-| Settings search results | Результати пошуку в налаштуваннях | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
-| Settings… | Налаштування… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Setup guide | Посібник із налаштування | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
-| Setup method | Спосіб налаштування | root-compose (aria-label) | `src/bb-0.51-06.json` |
-| Setup runs again in the warm worktree after its folders moved | Налаштування знову запуститься в готовому робочому дереві після переміщення його папок | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
-| Setup steps | Кроки налаштування | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
-| Share anonymous usage data | Ділитися анонімними даними про використання | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
-| Shared | Спільний | plugin skills (label, text) | `src/bb-0.51-06.json` |
-| Shared ports | Спільні порти | plugin connect (text) | `src/bb-0.52-04.json` |
-| Shared · project | Спільний · проєкт | plugin skills (shared-project) | `src/bb-0.51-06.json` |
-| Shared · user | Спільний · користувач | plugin skills (shared-user) | `src/bb-0.51-06.json` |
-| Shelf not found. | Полицю не знайдено. | ToolsView (message) | `src/bb-0.51-06.json` |
-| Ship a board your agents move cards across while they work. | Запусти дошку, на якій агенти пересувають картки, поки працюють. | thread-detail (hook) | `src/bb-0.51-06.json` |
-| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Постачається лише як бінарний файл для завантаження. Встанови його сам, а потім додай у розділі «Власні агенти» з його командою. | plugin provider-acp (text) | `src/bb-0.51-10.json` |
-| Ships with bb | Постачається з bb | plugin skills (tooltip) | `src/bb-0.51-06.json` |
-| Short name | Коротка назва | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Коротка назва, з якої починаються назви інструментів сервера, як у linear\_\_create\_issue: малі літери, цифри й поодинокі підкреслення, не більше 32 символів. Типово складається з назви | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Shortcut already used by | Сполучення вже використовує | SettingsView (text) | `src/bb-0.51-06.json` |
-| Show | Показати | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
-| Show 1 more line | Показати ще 1 рядок | thread-detail (text) | `src/bb-0.51-06.json` |
-| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для хмарних машин: увімкнено. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ПК: увімкнено. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ноутбуків: вимкнено. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для машин невідомого типу: увімкнено. |  | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

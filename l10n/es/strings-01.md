@@ -390,6 +390,7 @@
 | Automation updated | Automatización actualizada | plugin automations (text) | `src/bb-0.52-04.json` |
 | Automations | Automatizaciones | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | Opciones del panel de automatizaciones |  | `src/bb-0.52-05.json` |
+| Automations, open in split | Automatizaciones, abierto en división |  | `src/bb-0.52-templates.json` |
 | Available | Disponible | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | Disponible en | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Disponible bajo demanda | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -625,6 +626,11 @@
 | Checkout | *same as English* | plugin environment-project-checkout, plugin git, thread-detail (label, rowLabel) | `src/bb-0.51-01.json` |
 | Checkout an existing branch | Cambiar a una rama existente | plugin environment-project-checkout (title) | `src/bb-0.51-08.json` |
 | Checkout blocked before the first commit | Cambio de rama bloqueado antes del primer commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
+| Checkout blocked by an in-progress cherry-pick | Cambio de rama bloqueado por un cherry-pick en curso |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress merge | Cambio de rama bloqueado por una fusión en curso |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress operation | Cambio de rama bloqueado por una operación en curso |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress rebase | Cambio de rama bloqueado por un rebase en curso |  | `src/bb-0.52-templates.json` |
+| Checkout blocked by an in-progress revert | Cambio de rama bloqueado por un revert en curso |  | `src/bb-0.52-templates.json` |
 | Checkout blocked by uncommitted changes | Cambio de rama bloqueado por cambios sin commit | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked by unresolved conflicts | Cambio de rama bloqueado por conflictos sin resolver | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
 | Checkout blocked while HEAD is detached | Cambio de rama bloqueado con HEAD separado | plugin environment-project-checkout (reason) | `src/bb-0.51-08.json` |
@@ -1011,11 +1017,5 @@
 | Could not change whether bb requires sign-in. | No se pudo cambiar si bb exige iniciar sesión. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | No se pudieron comprobar los navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | No se pudo comprobar si existe la copia de trabajo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Could not check which keys to re-enter. | No se pudo comprobar qué claves hay que volver a introducir. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not copy dev data path | No se pudo copiar la ruta de datos de desarrollo |  | `src/bb-0.52-templates.json` |
-| Could not copy source checkout path | No se pudo copiar la ruta de la copia del código fuente |  | `src/bb-0.52-templates.json` |
-| Could not copy the document | No se pudo copiar el documento | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not copy the link | No se pudo copiar el enlace | plugin github (text) | `src/bb-0.51-08.json` |
-| Could not derive a project name from that path. | No se pudo deducir un nombre de proyecto de esa ruta. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

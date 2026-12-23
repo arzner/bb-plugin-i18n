@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How long the token lasts, from 1s to 24h. Defaults to 1h | Термін дії токена, від 1s до 24h. Типово 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| How machines connect | Як під’єднуються машини | SettingsView (title) | `src/bb-0.51-03.json` |
+| How marketplaces work | Як працюють маркетплейси | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Яку частку будь-якого ліміту використання обліковий запис може витратити, перш ніж нові розмови почнуть надавати перевагу іншим обліковим записам. Після цього порогу обліковий запис і далі обслуговує свої розмови, доки провайдер не відмовить йому. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| How the agent calls tools | Як агент викликає інструменти | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| How the list groups threads: by project, chronologically with custom sections, or by machine. | Як список групує треди: за проєктами, хронологічно з власними розділами або за машинами. | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| How variables apply | Як застосовуються змінні | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
+| HTML view mode | Режим перегляду HTML | FilePreview (text) | `src/bb-0.51-03.json` |
+| HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | HTTP(S)-URL для висхідних ключів; для switchThreshold — число більше 0 і не більше 1 (частка квоти, з якої перевага надається іншим обліковим записам); для accountSelection — stay, first, spread або expiring-first; для parentMode — proxy або isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
+| I have the app | У мене є застосунок | plugin connect (text) | `src/bb-0.52-04.json` |
+| I've quit it | Я закрив його | SettingsView (text) | `src/bb-0.51-03.json` |
+| I've turned it on | Я ввімкнув його | SettingsView (text) | `src/bb-0.51-03.json` |
+| Icons on the left edge | Значки біля лівого краю | plugin navigation (description) | `src/bb-0.51-09.json` |
+| Idle | Простоює | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Ignored invalid realtime message | Проігноровано некоректне повідомлення реального часу | index (text) | `src/bb-0.51-03.json` |
+| Image | Зображення | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
+| Image | Образ<br>*only in the plugin "environment-modal-sandbox"* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) | `context.json` |
+| Image attachment | Вкладене зображення | ThreadOutline (text) | `src/bb-0.51-03.json` |
+| Image generation failed | Не вдалося згенерувати зображення | thread-detail (text) | `src/bb-0.51-03.json` |
+| Image preview | Перегляд зображення | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
+| Image preview unavailable. | Перегляд зображення недоступний. | thread-detail (text) | `src/bb-0.51-03.json` |
+| Images | Образи | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Import | Імпорт | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
 | Import failed. | Не вдалося імпортувати. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import from .env | Імпорт із .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Import up to 50 at a time. | Імпортуй до 50 за раз. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -178,6 +201,7 @@
 | Last update failed | Останнє оновлення не вдалося | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | Востаннє використано | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Last used just now | Востаннє використано щойно |  | `src/bb-0.52-templates.json` |
+| Last view of Headless browser | Останній кадр браузера без інтерфейсу |  | `src/bb-0.52-templates.json` |
 | Later version | У наступній версії | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | Агента, що відповів останнім, не можна сповістити | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | Остання версія невідома | update-state (label) | `src/bb-0.51-03.json` |
@@ -240,6 +264,7 @@
 | Live microphone preview | Живий перегляд мікрофона | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | Живий перегляд | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Live runtime work failed because the provider stopped sending progress | Робота не вдалася: провайдер перестав повідомляти про перебіг виконання |  | `src/bb-0.52-notices.json` |
+| Live view of Headless browser | Трансляція браузера без інтерфейсу |  | `src/bb-0.52-templates.json` |
 | Load diff | Завантажити диф | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | Завантажити попередню активність | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | Не вдалося завантажити |  | `src/bb-0.52-05.json` |
@@ -509,6 +534,11 @@
 | Model sign-ins | Вхід до провайдерів моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Моделі | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Змінено | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: fold level 1 | Monaco: згорнути до рівня 1 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 2 | Monaco: згорнути до рівня 2 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 3 | Monaco: згорнути до рівня 3 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 4 | Monaco: згорнути до рівня 4 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold level 5 | Monaco: згорнути до рівня 5 |  | `src/bb-0.52-templates.json` |
 | Monitored | Відстежено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | Відстежує | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | Щомісяця | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -625,6 +655,7 @@
 | New thread in this environment | Новий тред у цьому середовищі | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | Новий тред у розділі «Треди» |  | `core.json` |
 | New thread options | Параметри нового треду |  | `src/bb-0.52-05.json` |
+| New thread, open in split | Новий тред, відкрито поруч |  | `src/bb-0.52-templates.json` |
 | New Todo task | Нове завдання: До виконання |  | `src/bb-0.52-templates.json` |
 | New window | Нове вікно | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | Нове робоче дерево | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
@@ -985,36 +1016,5 @@
 | Open web links inside bb. | Відкривати вебпосилання всередині bb. | SettingsView (description) | `src/bb-0.51-04.json` |
 | Open with | Відкрити за допомогою | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open with built-in preview | Відкрити у вбудованому перегляді | thread-detail (label) | `src/bb-0.51-04.json` |
-| Open Workspace | Відкрити робочий простір |  | `src/bb-0.51-04.json` |
-| Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
-| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI (ChatGPT subscription) | OpenAI (підписка ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI is rate-limiting usage checks for this account. | OpenAI обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
-| OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
-| opened by | хто відкрив<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
-| Opening… | Відкриття… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Opens a search view | Відкриває пошук | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
-| Opens ChatGPT with a device code | Відкриває ChatGPT з кодом пристрою | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Opens claude.ai, paste the code back | Відкриває claude.ai, потім встав код сюди | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Opens files the plugin shows in a plugin-provided viewer. | Відкриває файли, які показує плагін, у переглядачі від плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens in a new tab | Відкривається в новій вкладці | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens plugin content beside the composer, sharing the mention menu's placement. | Відкриває вміст плагіна поруч із полем введення там само, де меню згадок. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens supported files in a plugin-provided viewer. | Відкриває підтримувані файли в переглядачі від плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens these files in a plugin-provided viewer: | Відкриває ці файли в переглядачі від плагіна: | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens this plugin's configuration. | Відкриває налаштування цього плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
-| Operation | Операція | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Operation interrupted | Операцію перервано |  | `src/bb-0.52-05.json` |
-| Operation update | Оновлення операції |  | `src/bb-0.52-05.json` |
-| Optional | Необов’язково | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
-| Optional. Linking a bb project enables dispatching to agents. | Необов’язково. Прив’язка проєкту bb дає змогу передавати завдання агентам. | plugin tasks (hint) | `src/bb-0.51-09.json` |
-| Options | Параметри | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
-| Opus 7 day | Opus за 7 днів | plugin account-pool (opus) | `src/bb-0.52-04.json` |
-| Orange | Помаранчевий | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
-| Order of built-in and plugin sidebar footer actions. | Порядок вбудованих і плагінних дій у нижній частині бічної панелі. | index (text) | `src/bb-0.51-04.json` |
-| Order of sidebar navigation destinations. | Порядок пунктів навігації на бічній панелі. | index (text) | `src/bb-0.51-04.json` |
-| Organize | Упорядкувати | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
-| Orphan cleanup started in the background. | Очищення осиротілих файлів запущено у фоні. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Orphaned | Осиротілі | plugin storage-retention (label) | `src/bb-0.51-09.json` |
-| Orphaned files deleted | Осиротілі файли видалено | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

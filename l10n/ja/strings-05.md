@@ -6,6 +6,38 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send later… | 後で送信… | plugin scheduled-send (label) | `src/bb-0.51-09.json` |
+| Send now | 今すぐ送信 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
+| Send one message to several threads | 複数のスレッドに1つのメッセージを送信 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
+| Send options | 送信オプション | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-09.json` |
+| Send push messages to your registered phones and tablets. | 登録済みのスマートフォンとタブレットにプッシュメッセージを送信します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
+| Send test notification | テスト通知を送信 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
+| Send time removed | 送信時刻を削除しました | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
+| Send to main thread | メインのスレッドに送信 | plugin side-chat (label, title) | `src/bb-0.51-09.json` |
+| Send voice input | 音声入力を送信 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Sender thread unavailable | 送信元スレッドを利用できません | index (text) | `src/bb-0.51-05.json` |
+| Sending after bb restarts to update | bb のアップデート後に送信 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Sending response… | 応答を送信しています… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
+| Sending when the thread stops | スレッドの停止時に送信 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Sending… | 送信しています… | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
+| Sends | 送信予定： | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-05.json` |
+| Sent | 送信済み | thread-detail (text) | `src/bb-0.51-05.json` |
+| Sent a BB system message | BB のシステムメッセージを送信しました | thread-detail (text) | `src/bb-0.51-05.json` |
+| Sent an agent message | エージェントのメッセージを送信しました | thread-detail (text) | `src/bb-0.51-05.json` |
+| Sent attachments | 送信した添付ファイル | thread-detail (text) | `src/bb-0.51-05.json` |
+| Sent to main thread | メインのスレッドに送信しました | plugin side-chat (text) | `src/bb-0.51-09.json` |
+| Serve ports are in use | Serve のポートが使用中です | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Server | サーバー | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-05.json` |
+| Server (detected) | サーバー（自動検出） |  | `src/bb-0.52-02.json` |
+| Server address | サーバーアドレス | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-05.json` |
+| Server machine | サーバーのマシン | plugin docs (text) | `src/bb-0.51-09.json` |
+| Server move | サーバー移行 | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
+| Server move abandoned | サーバー移行を中止しました | ServerMoveOverlayController (text) | `src/bb-0.51-05.json` |
+| Server move cancelled | サーバー移行をキャンセルしました | ServerMoveOverlayController (text) | `src/bb-0.51-05.json` |
+| Server move stopped | サーバー移行が停止しました | ServerMoveOverlayController (text) | `src/bb-0.51-05.json` |
+| Server not reachable | サーバーに接続できません | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Server performance diagnostics | サーバーのパフォーマンス診断 | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
+| Server switcher | サーバー切り替え | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Servers | サーバー | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-05.json` |
 | Service | サービス | ToolsView (text) | `src/bb-0.51-05.json` |
 | Session cost | セッションの費用 | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -202,6 +234,8 @@
 | Skill not found. | スキルが見つかりません。 | plugin skills (message) | `src/bb-0.51-05.json` |
 | Skill this plugin adds to your agents | このプラグインがエージェントに追加するスキル | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | スキル | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-05.json` |
+| Skills panel options | 「スキル」パネルのオプション |  | `src/bb-0.52-templates.json` |
+| Skills, open in split | スキル、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Skip | スキップ | SidebarUpdatesBadge (text) | `src/bb-0.51-05.json` |
 | Skip attachments and open task | 添付ファイルをスキップしてタスクを開く | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Skip this version | このバージョンをスキップ | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -260,6 +294,7 @@
 | Star on GitHub | GitHub でスターを付ける | plugin github-star (text) | `src/bb-0.51-09.json` |
 | Star prompt | プロンプトにスターを付ける | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 | Starred | スター付き | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Starred just now | スター付き：たった今 |  | `src/bb-0.52-templates.json` |
 | Start | 開始 | plugin github (text) | `src/bb-0.51-09.json` |
 | Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-05.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | デスクでタスクを始めて、どこからでも進み具合を確認できます。これらは後で設定から変更できます。 | OnboardingFirstRun (description) | `src/bb-0.51-05.json` |
@@ -341,6 +376,8 @@
 | Storage | ストレージ | index, plugin plugin-api-docs (text, title) | `src/bb-0.51-05.json` |
 | Storage \& retention | ストレージと保持 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Storage \& retention \[Experimental\] | ストレージと保持 \[試験運用\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Storage \& retention panel options | 「ストレージと保持」パネルのオプション |  | `src/bb-0.52-templates.json` |
+| Storage \& retention, open in split | ストレージと保持、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Storage breakdown | ストレージの内訳 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Storage by category | カテゴリ別のストレージ | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Storage scan completed | ストレージのスキャンが完了しました | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -404,6 +441,7 @@
 | Tasks | タスク | marketplace, plugin plugin-api-docs, plugin tasks (text, displayName, firstParty +3) | `src/bb-0.51-09.json` |
 | Tasks \& Workflows | タスクとワークフロー | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Tasks panel options | 「タスク」パネルのオプション |  | `src/bb-0.52-04.json` |
+| Tasks, open in split | タスク、分割で開いています |  | `src/bb-0.52-templates.json` |
 | Teal | ティール | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-05.json` |
 | Technical details | 技術的な詳細 | ToolsView (summary) | `src/bb-0.51-05.json` |
 | Tell agents about remote access | エージェントにリモートアクセスについて伝える | plugin connect (label) | `src/bb-0.51-10.json` |
@@ -417,6 +455,8 @@
 | Terminals | ターミナル | SettingsView (title) | `src/bb-0.51-05.json` |
 | Test | テスト | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
 | Test commit messages | コミットメッセージをテスト |  | `src/bb-0.52-templates.json` |
+| Test sent to connected desktop clients with notification permission. | 通知の許可がある接続中のデスクトップクライアントにテストを送信しました。 |  | `src/bb-0.52-templates.json` |
+| Test sent to connected web clients with notification permission. | 通知の許可がある接続中の Web クライアントにテストを送信しました。 |  | `src/bb-0.52-templates.json` |
 | Test thread titles | スレッドタイトルをテスト |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP 接続をテストしました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight が bb アプリの新しいバージョンをインストールします。 | SettingsView (text) | `src/bb-0.52-01.json` |
@@ -841,6 +881,13 @@
 | Type to search files. | 入力してファイルを検索します。 | NewTabPage (text) | `src/bb-0.51-06.json` |
 | Type to search mentions | 入力してメンション候補を検索 | plugin composer (text) | `src/bb-0.51-09.json` |
 | Type your own answer… | 自分の回答を入力… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-06.json` |
+| Type: BB Official | 種類：BB Official |  | `src/bb-0.52-templates.json` |
+| Type: BB Official, User | 種類：BB Official、ユーザー |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin | 種類：プラグインに同梱 |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official | 種類：プラグインに同梱、BB Official |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official, User | 種類：プラグインに同梱、BB Official、ユーザー |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, User | 種類：プラグインに同梱、ユーザー |  | `src/bb-0.52-templates.json` |
+| Type: User | 種類：ユーザー |  | `src/bb-0.52-templates.json` |
 | Ultra | *kept in English on purpose* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-06.json` |
 | Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Ultrafast mode | Ultrafast モード |  | `src/bb-0.52-templates.json` |
@@ -961,52 +1008,5 @@
 | Usage limit | 使用量の上限 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Usage limits | 使用量の上限 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | Usage machine | 使用量を取得するマシン | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
-| Usage machine: | 使用量を取得するマシン： | plugin provider-usage (text) | `src/bb-0.51-09.json` |
-| Usage not provided. | 使用量は提供されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
-| Usage not reported. | 使用量は報告されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
-| Usage provider | 使用量のプロバイダー | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
-| Usage refreshed | 使用量を更新しました | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Usage resources could not be listed. | 使用量のリソースを一覧表示できませんでした。 |  | `core.json` |
-| Usage resources could not be listed. Showing last update. | 使用量のリソースを一覧表示できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
-| Usage source | 使用量のソース | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
-| Usage unavailable. | 使用量を取得できません。 | plugin provider-usage (unavailable) | `src/bb-0.51-09.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | 英大文字と数字を1〜10文字で使い、英字で始めてください。 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Use a private getbb.app address. | プライベートな getbb.app のアドレスを使います。 | plugin connect (description) | `src/bb-0.51-10.json` |
-| Use a worktree you already have | 既存のワークツリーを使う | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
-| Use an API key | API キーを使う | plugin bb-harness (text) | `src/bb-0.52-03.json` |
-| Use an API key or header | API キーまたはヘッダーを使う | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | このコンピューターから離れても bb を使う | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
-| Use bb from your phone | スマートフォンで bb を使う |  | `src/bb-0.51-06.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語、韓国語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語、韓国語、繁体字中国語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
-| Use Command, Control, or Alt with a key. | Command、Control、Alt のいずれかとキーを組み合わせてください。 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Use Escape to close the command palette. | Escape でコマンドパレットを閉じます。 | PaletteInputBand (description) | `src/bb-0.51-06.json` |
-| Use Escape to return to commands. | Esc でコマンドに戻ります。 | ThreadSearchPaletteMode (text) | `src/bb-0.51-06.json` |
-| Use folder \& continue | フォルダーを使って続行 | root-compose (text) | `src/bb-0.51-06.json` |
-| Use my own OAuth app | 独自の OAuth アプリを使う | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | テンプレートを使う | plugin automations (tooltipLabel) | `src/bb-0.52-03.json` |
-| Use template: CI failure triage | テンプレートを使う：CI 失敗のトリアージ |  | `src/bb-0.52-templates.json` |
-| Use template: Dependency drift | テンプレートを使う：依存関係のずれ |  | `src/bb-0.52-templates.json` |
-| Use template: Release readiness | テンプレートを使う：リリース準備状況 |  | `src/bb-0.52-templates.json` |
-| Use template: Stale worktrees | テンプレートを使う：古いワークツリー |  | `src/bb-0.52-templates.json` |
-| Use Test to check this server. | このサーバーを確認するには「テスト」を使ってください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the parent Account Pooler | 親の Account Pooler を使う | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
-| Use the repository's default branch | リポジトリのデフォルトブランチを使う | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
-| Use the repository’s default branch | リポジトリのデフォルトブランチを使う | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Use theirs | 相手の版を使う | plugin docs (text) | `src/bb-0.51-09.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | どのデバイスからでも、どこからでもこの bb を使えます — getbb.app によるサービスです。 | plugin connect (description) | `src/bb-0.51-09.json` |
-| Use this destination | この保存先を使う | root-compose (aria-label) | `src/bb-0.51-06.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | このサーバーのプライベートな tailnet アドレス（Tailscale Serve）を使います。マシンは同じ tailnet 上にある必要があります。 | plugin tailscale (description) | `src/bb-0.51-10.json` |
-| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | このツールは、本当にユーザーが下すべき判断でエージェントが行き詰まったときにだけ使います。つまり、依頼内容、コード、妥当なデフォルトのいずれからも決められない判断です。使い方のメモ： - ユーザーはいつでも「その他」を選んで自由に入力できます - multiSelect: true を指定すると、1つの質問で複数の回答を選べます - 特定の選択肢を勧める場合、エージェントはそれをリストの先頭に置き、ラベルの末尾に「(Recommended)」を付けます。これは、ユーザーの回答によってエージェントの次の行動が変わる判断のためのもので、一般的なデフォルトがある選択や、エージェントが自分でコードベースを確認できる事実のためのものではありません。そうした場合、エージェントは妥当な選択肢を選び、応答でそれに触れて先に進みます。プレビュー機能：ユーザーが見比べる必要がある具体的な成果物を示すときは、選択肢の省略可能な \`preview\` フィールドを使います： - UI のレイアウトやコンポーネントの ASCII モックアップ - 異なる実装を示すコードスニペット - 図のバリエーション - 設定の例。プレビューの内容は等幅のボックス内に Markdown として描画されます。改行を含む複数行のテキストに対応しています。プレビューは選択肢が選ばれるとその下に表示されます。ラベルと説明で十分な単純な好みの質問にはプレビューを使いません。注意：プレビューは単一選択の質問でのみ使えます（multiSelect では使えません）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
-| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 要求された構造化形式でエージェントの最終的な応答を返します。エージェントは応答の最後に {"value": ...} を指定してこのツールを必ずちょうど1回呼び出し、構造化された出力を渡します。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
-| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 英大文字、数字、アンダースコアを使い、英字かアンダースコアで始めてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Use your own OAuth app in Settings | 設定で独自の OAuth アプリを使ってください | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Used for prompt voice input. | プロンプトの音声入力に使います。 | SettingsView (text) | `src/bb-0.51-06.json` |
-| used just now | 最終使用 たった今 |  | `core.json` |
-| User | ユーザー | plugin skills, thread-detail (text) | `src/bb-0.51-06.json` |
-| User answer requested | ユーザーの回答を要求しました | thread-detail (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

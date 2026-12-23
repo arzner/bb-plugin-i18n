@@ -23,6 +23,7 @@ function probe(
     row: "lead" | null;
     icons: string[];
     markup: ContextMarkup | null;
+    plugin: string | null;
   }>,
 ): ContextProbe {
   return {
@@ -32,11 +33,12 @@ function probe(
     timelineRowPart: () => parts.row ?? null,
     siblingIcons: () => parts.icons ?? [],
     inMarkup: (markup) => parts.markup === markup,
+    plugin: () => parts.plugin ?? null,
   };
 }
 
 describe("parseContextEntries", () => {
-  it("reads the six conditions and an optional note", () => {
+  it("reads the seven conditions and an optional note", () => {
     expect(
       parse([
         { en: "New", ru: "Новые", ancestorAriaLabel: "New messages", note: " the unread divider " },
@@ -45,6 +47,7 @@ describe("parseContextEntries", () => {
         { en: "Read", ru: "Прочитано", timelineRow: " lead " },
         { en: "open", ru: "открыть", siblingIcon: " ArrowUpRight " },
         { en: "merged", ru: "влит", markup: " github-pr-state " },
+        { en: "Image", ru: "Образ", plugin: " environment-modal-sandbox " },
       ]),
     ).toEqual([
       { en: "New", text: "Новые", condition: "ancestorAriaLabel", value: "New messages", note: "the unread divider" },
@@ -53,6 +56,7 @@ describe("parseContextEntries", () => {
       { en: "Read", text: "Прочитано", condition: "timelineRow", value: "lead" },
       { en: "open", text: "открыть", condition: "siblingIcon", value: "ArrowUpRight" },
       { en: "merged", text: "влит", condition: "markup", value: "github-pr-state" },
+      { en: "Image", text: "Образ", condition: "plugin", value: "environment-modal-sandbox" },
     ]);
   });
 
@@ -124,6 +128,11 @@ describe("parseContextEntries", () => {
       [{ en: "open", ru: "открыт", markup: "github-badge" }],
       /markup must be one of github-pr-state, github-issue-state, github-review-decision, github-review-state, github-issue-state-choice, github-suggestion-hint, github-list-header, timeline-row-status, mention-relation, account-active, workflow-run-time, queued-sender, not "github-badge"/,
     ],
+    [
+      "a plugin's id with a space (#407)",
+      [{ en: "Image", ru: "Образ", plugin: "Modal sandbox" }],
+      /plugin is a plugin's id \(data-bb-plugin\) without spaces, not "Modal sandbox"/,
+    ],
     ["a shape of bb's markup in another case", [{ en: "open", ru: "открыт", markup: "GitHub-PR-State" }], /markup must be one of/],
     [
       "a key too long to be a label",
@@ -174,6 +183,7 @@ describe("compileContext", () => {
     { en: "open", text: "открыть", condition: "siblingIcon", value: "ArrowUpRight" },
     { en: "open", text: "открыт", condition: "markup", value: "github-pr-state" },
     { en: "open", text: "открыта", condition: "markup", value: "github-issue-state" },
+    { en: "Image", text: "Образ", condition: "plugin", value: "environment-modal-sandbox" },
   ];
 
   it("is null without entries", () => {
@@ -182,7 +192,7 @@ describe("compileContext", () => {
 
   it("resolves the first entry whose condition holds", () => {
     const rules = compileContext(entries)!;
-    expect(rules.size).toBe(7);
+    expect(rules.size).toBe(8);
     expect(rules.has("New")).toBe(true);
     expect(rules.has("Settings")).toBe(false);
     expect(rules.resolve("New", probe({ labels: ["Thread", "New messages"] }))).toBe("Новые");
@@ -193,6 +203,7 @@ describe("compileContext", () => {
     expect(rules.resolve("open", probe({ icons: ["Clock", "ArrowUpRight"] }))).toBe("открыть");
     expect(rules.resolve("open", probe({ markup: "github-pr-state" }))).toBe("открыт");
     expect(rules.resolve("open", probe({ markup: "github-issue-state" }))).toBe("открыта");
+    expect(rules.resolve("Image", probe({ plugin: "environment-modal-sandbox" }))).toBe("Образ");
   });
 
   it("answers nothing where no condition holds", () => {
@@ -210,6 +221,10 @@ describe("compileContext", () => {
     expect(rules.resolve("open", probe({ markup: "github-review-state" }))).toBeUndefined();
     expect(rules.resolve("open", probe({ siblings: ["github-pr-state"] }))).toBeUndefined();
     expect(rules.resolve("Open", probe({ markup: "github-pr-state" }))).toBeUndefined();
+    // Another plugin, no plugin, the plugin's id as a sibling's text (#407).
+    expect(rules.resolve("Image", probe({ plugin: "bb--skills" }))).toBeUndefined();
+    expect(rules.resolve("Image", probe({}))).toBeUndefined();
+    expect(rules.resolve("Image", probe({ siblings: ["environment-modal-sandbox"] }))).toBeUndefined();
   });
 
   it("reads the DOM only as far as an entry needs", () => {
@@ -235,6 +250,9 @@ describe("compileContext", () => {
       inMarkup: () => {
         throw new Error("not needed");
       },
+      plugin: () => {
+        throw new Error("not needed");
+      },
     };
     expect(compileContext(entries)!.resolve("New", counting)).toBe("Новые");
     expect(asked).toBe(1);
@@ -244,13 +262,13 @@ describe("compileContext", () => {
     const rules = compileContext(entries, { New: "Новинка" })!;
     expect(rules.has("New")).toBe(false);
     expect(rules.has("Default")).toBe(true);
-    expect(compileContext(entries, { New: "Новинка", Default: "Обычно", Read: "Читать", open: "открыть" })).toBeNull();
+    expect(compileContext(entries, { New: "Новинка", Default: "Обычно", Read: "Читать", open: "открыть", Image: "Изображение" })).toBeNull();
     // The user's "open" means every "open", the GitHub plugin's badges too.
     expect(compileContext(entries, { open: "открыть" })!.has("open")).toBe(false);
   });
 
   it("does not take a user entry named like an object property for one", () => {
-    expect(compileContext(entries, {})!.size).toBe(7);
+    expect(compileContext(entries, {})!.size).toBe(8);
     expect(compileContext([{ ...entries[0]!, en: "constructor" }], {})!.has("constructor")).toBe(true);
   });
 });
@@ -264,6 +282,7 @@ describe("describeCondition", () => {
       "as the X of a timeline row",
       'next to the icon "X"',
       'as the word of bb\'s markup "X"',
+      'in the plugin "X"',
     ]);
     expect(describeCondition({ condition: "timelineRow", value: "lead" })).toBe("as the lead of a timeline row");
   });

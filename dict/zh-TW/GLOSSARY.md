@@ -1137,3 +1137,14 @@ otherwise (#102).
 | a thread open in split (the sidebar's mini-map) | <title> — 已在分割畫面中開啟; a section: <name> — 包含已在分割畫面中開啟的對話 |
 | a row action's slot ("Row action 1: Archive") | 列操作 1：… |
 | the Account Pooler's parent pool | 傳送到 <host> 上的池; a provider's own credentials: 自己的憑證 |
+
+## bb connect, side chat, Prompt Library, navigation, checkout picker, Codex's goal (#273, tier 2, part 4)
+
+| English | zh-TW |
+|---|---|
+| a shared port's URL (bb connect) | 共用連接埠 5173 的 URL |
+| an account's usage window (the usage panel's warning) | 用量視窗 |
+| a starred prompt's time (Prompt Library) | 收藏：3 分鐘前、使用：2 天前 |
+| an in-progress Git operation (the checkout picker) | 進行中的合併、rebase、揀選、還原、操作（rebase stays English） |
+| a panel open in split (the navigation's mini-map) | 文件，已在分割畫面中開啟 |
+| LLM tokens (Codex's goal) | 800 個 token |

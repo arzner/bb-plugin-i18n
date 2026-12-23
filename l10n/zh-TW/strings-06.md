@@ -6,6 +6,55 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View all | 檢視全部 | ToolsView (text) | `src/bb-0.51-07.json` |
+| View details | 檢視詳細資訊 | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
+| View installed plugin | 檢視已安裝的外掛 | ToolsView (label) | `src/bb-0.51-07.json` |
+| View listing | 檢視上架頁面 | ToolsView (label) | `src/bb-0.51-07.json` |
+| View log | 檢視記錄 | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
+| View on GitHub | 在 GitHub 上檢視 | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| view on GitHub ↗ | 在 GitHub 上檢視 ↗ | plugin github (text) | `src/bb-0.51-11.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | 在外掛設定和選用的側邊欄頁尾卡片中檢視提供者用量。 | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
+| View the failed bb update | 檢視失敗的 bb 更新 | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | 已檢視 | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | 已檢視的檔案 | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | 已檢視圖片 | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | 正在檢視 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | 正在檢視圖片 | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | 語音錄製已中止 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | 語音輸入 |  | `src/bb-0.51-07.json` |
+| Voice input | 語音輸入 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | 語音輸入失敗 | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | 此瀏覽器不支援語音輸入 | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | 語音輸入需要與此伺服器建立 HTTPS 連線 | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice preferences | 語音偏好設定 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Voice recording failed | 語音錄製失敗 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice transcription was cancelled | 已取消語音轉錄 |  | `src/bb-0.52-05.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
+| Wait, then reload. | 請稍候，然後重新載入。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | 已等待代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Waiting | 等待中 | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
+| Waiting for | 正在等待 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for agents | 正在等待代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Waiting for another install to finish. Click to cancel. | 正在等待另一項安裝完成。按一下即可取消。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waiting for answer | 正在等待回答 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for answers to | 正在等待以下問題的回答： | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval | 正在等待核准 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for approval to edit | 正在等待編輯核准 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for environment | 正在等待環境 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for it to connect… | 正在等待連線… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | 正在等待機器連線 | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | 正在等待權限 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for permissions | 正在等待權限 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to connect… | 正在等待機器連線… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the machine to reconnect… | 正在等待機器重新連線… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | 正在等待登入完成… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | 正在等待此電腦連線… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | 正在等待回合開始 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for workspace | 正在等待工作區 |  | `src/bb-0.51-07.json` |
+| Waiting for you to approve it. You can approve from any device. | 正在等待你核准，你可以在任意裝置上核准。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Waiting for you to authorize… expires in | 正在等待你授權… 剩餘時間 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Waiting for your reply | 等待你的回覆 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting… | 正在等待… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
 | Walk through connecting an agent, adding projects, plugins, and devices again. | 重新走一遍連接代理程式、新增專案、外掛和裝置的流程。 | SettingsView (description) | `src/bb-0.51-07.json` |
 | warm | 已就緒 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | Warm retro earth tones | 溫暖的復古大地色調 | index (description) | `src/bb-0.51-07.json` |
