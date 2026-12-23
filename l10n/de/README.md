@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 856 |
-| hints with the name their place shows | 280 |
+| hints with the name their place shows | 346 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
@@ -1226,10 +1226,10 @@ in its place, never for another label of the same shape.
 | Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Verbindung zu `{name}` wird wiederhergestellt… |
 | Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Server unter `{name}` wird geöffnet… |
 | Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | Wird bereits vom Projekt „`{name}`“ verwendet. |
-| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Codeblöcke `{name}` |
-| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Plugin `{name}`. `{name2}` |
-| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` ist abgestürzt |
-| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` funktioniert nicht mehr. |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | Codeblöcke `{name}` |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | Plugin `{name}`. `{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}` ist abgestürzt |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}` funktioniert nicht mehr. |
 | `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Installation von `{name}` fehlgeschlagen |
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Update von `{name}` fehlgeschlagen |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Installationsprotokoll von `{name}` |
@@ -1240,6 +1240,72 @@ in its place, never for another label of the same shape.
 | Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Worktree `{name}` |
 | conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Konflikte mit `{name}` |
 | behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | hinter `{name}` |
+| Parent of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Übergeordneter Ordner von „`{name}`“ |
+| Rename folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Ordner „`{name}`“ umbenennen |
+| Delete folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Ordner „`{name}`“ löschen |
+| Edit label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Label „`{name}`“ bearbeiten |
+| Delete label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Label „`{name}`“ löschen |
+| Edit preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Voreinstellung „`{name}`“ bearbeiten |
+| Delete preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Voreinstellung „`{name}`“ löschen |
+| Detach `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Thread „`{name}`“ lösen |
+| Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Thread „`{name}`“ benachrichtigen |
+| View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | „`{name}`“ ansehen |
+| Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Hochladen von „`{name}`“ erneut versuchen |
+| Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Aufgabe `{name}` öffnen: `{name2}` |
+| Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | `{name}` in „Aufgaben“ öffnen |
+| Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | Aktionen für Anbieter „`{name}`“ |
+| Override `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | `{name}` überschreiben |
+| Value for `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | Wert für `{name}` |
+| Value for variable `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | Wert für Variable `{name}` |
+| Set up on `{name}` | a project's settings page, the button that sets the project up on a machine (the machine's name) | Auf `{name}` einrichten |
+| Add `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | `{name}` hinzufügen |
+| Copy `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | `{name}` kopieren |
+| Settings (`{name}`) | the sidebar's settings button, with its shortcut | Einstellungen (`{name}`) |
+| View all `{name}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | Alle anzeigen: `{name}` |
+| `{name}` screenshots | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}`: Screenshots |
+| Update `{name}` to `{name2}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}` auf `{name2}` aktualisieren |
+| `{name}` failed | Settings → Updates, a machine's status while its provider CLIs failed to update (the provider's name, or their count) | `{name}` fehlgeschlagen |
+| Next `{name}` | a thread's info panel, the automations section: an automation's next run (the time) | Nächster: `{name}` |
+| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}` (`{name2}`) funktioniert nicht mehr. |
+| Update to `{name}` failed | the toast of bb's update that failed (the version) | Update auf `{name}` fehlgeschlagen |
+| Configure `{name}` | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | Konfiguriere `{name}` |
+| Configure `{name}`. | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | Konfiguriere `{name}`. |
+| Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Angesehen: `{name}` |
+| Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Diff von `{name}` aufklappen |
+| Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Diff von `{name}` einklappen |
+| `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Plugin „`{name}`“ läuft nicht |
+| `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Plugin „`{name}`“ ist inkompatibel |
+| `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Plugin „`{name}`“ läuft nicht: `{name2}` |
+| `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Plugin „`{name}`“ ist inkompatibel: `{name2}` |
+| In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | Im Projekt „`{name}`“ |
+| Search: `{name}` | a list's folded search button, its tooltip (the query typed) | Suche: `{name}` |
+| Open `{name}` — {label} | a recent thread's link on a phone's home screen, its title and the row's status (bb's own in the language's words, a plugin's as written) | Thread „`{name}`“ öffnen — {label} |
+| Clear `{name}` | a plugin's form field, its clear button (the field's title) | „`{name}`“ leeren |
+| `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` in diesem Thread |
+| `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` für Agenten aktiviert |
+| `{name}` needs more access | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` braucht mehr Zugriff |
+| Add `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` hinzufügen? |
+| Change `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` ändern? |
+| This project (`{name}`) | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Dieses Projekt (`{name}`) |
+| Project `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Projekt `{name}` |
+| Sent as the `{name}` header. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Wird im Header `{name}` gesendet. |
+| Sent as the `{name}` headers. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Wird in den Headern `{name}` gesendet. |
+| Keys for `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Schlüssel für `{name}` |
+| Sign in to another `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Bei einem weiteren `{name}`-Konto anmelden |
+| Sign in to `{name}` again | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Erneut bei `{name}` anmelden |
+| Add an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | API-Schlüssel für `{name}` hinzufügen |
+| Use an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | API-Schlüssel für `{name}` verwenden |
+| Actions for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Aktionen für Konto „`{name}`“ |
+| New `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Neues `{name}`-Konto |
+| `{name}` API key | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}`-API-Schlüssel |
+| Name of `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Name von „`{name}`“ |
+| Use `{name}` | the checkout picker, the row that uses the branch typed (the branch) | `{name}` verwenden |
+| Rendering `{name}` | the PDF viewer, its status while it renders the file (the file) | `{name}` wird gerendert |
+| Runs `{name}` | the ACP agent registry, an agent's command (the command) | Führt `{name}` aus |
+| Select `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | „`{name}`“ auswählen |
+| Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | Aktionen für „`{name}`“ |
+| `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`, geteilte Ports: `{name2}` |
+| .`{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | Dateien .`{name}` |
 | Retry `{name}` on `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a provider's update on a machine, a plugin's update (the provider and the machine, the plugin and its version, read from the label) | Update von `{name}` auf `{name2}` wiederholen |
 | Update `{name}` to `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a provider's update on a machine, a plugin's update (the provider and the machine, the plugin and its version, read from the label) | `{name}` auf `{name2}` aktualisieren |
 

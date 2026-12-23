@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 280 |
+| hints with the name their place shows | 346 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 126 |
@@ -1225,10 +1225,10 @@ in its place, never for another label of the same shape.
 | Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에 다시 연결하는 중… |
 | Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에서 서버를 여는 중… |
 | Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | 이미 “`{name}`” 프로젝트에서 사용 중입니다. |
-| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 코드 블록 |
-| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 플러그인. `{name2}` |
-| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`에서 충돌이 발생했습니다 |
-| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`의 작동이 멈췄습니다. |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | `{name}` 코드 블록 |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | `{name}` 플러그인. `{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}`에서 충돌이 발생했습니다 |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}`의 작동이 멈췄습니다. |
 | `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 설치 실패 |
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 업데이트 실패 |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 설치 로그 |
@@ -1239,6 +1239,72 @@ in its place, never for another label of the same shape.
 | Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 워크트리 `{name}` |
 | conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | `{name}` 브랜치와 충돌 |
 | behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | `{name}` 브랜치보다 뒤처짐 |
+| Parent of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`”의 상위 폴더 |
+| Rename folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 폴더 이름 변경 |
+| Delete folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 폴더 삭제 |
+| Edit label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 레이블 편집 |
+| Delete label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 레이블 삭제 |
+| Edit preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 프리셋 편집 |
+| Delete preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 프리셋 삭제 |
+| Detach `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 스레드 연결 해제 |
+| Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 스레드에 알림 |
+| View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 보기 |
+| Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | “`{name}`” 업로드 다시 시도 |
+| Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 작업 `{name}` 열기: `{name2}` |
+| Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | ‘작업’에서 `{name}` 열기 |
+| Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | “`{name}`” 공급자 작업 |
+| Override `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | `{name}` 재정의 |
+| Value for `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | `{name}` 값 |
+| Value for variable `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | 변수 `{name}` 값 |
+| Set up on `{name}` | a project's settings page, the button that sets the project up on a machine (the machine's name) | `{name}`에서 설정 |
+| Add `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | `{name}` 추가 |
+| Copy `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | `{name}` 복사 |
+| Settings (`{name}`) | the sidebar's settings button, with its shortcut | 설정(`{name}`) |
+| View all `{name}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | 모두 보기: `{name}` |
+| `{name}` screenshots | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}` 스크린샷 |
+| Update `{name}` to `{name2}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}` 업데이트: `{name2}` |
+| `{name}` failed | Settings → Updates, a machine's status while its provider CLIs failed to update (the provider's name, or their count) | 업데이트 실패: `{name}` |
+| Next `{name}` | a thread's info panel, the automations section: an automation's next run (the time) | 다음 실행: `{name}` |
+| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}`(`{name2}`)의 작동이 멈췄습니다. |
+| Update to `{name}` failed | the toast of bb's update that failed (the version) | `{name}` 버전으로 업데이트 실패 |
+| Configure `{name}` | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | `{name}` 설정을 완료하세요 |
+| Configure `{name}`. | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | `{name}` 설정을 완료하세요. |
+| Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | 확인함: `{name}` |
+| Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | `{name}` diff 펼치기 |
+| Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | `{name}` diff 접기 |
+| `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 실행 중이 아님 |
+| `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 호환되지 않음 |
+| `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 실행 중이 아님: `{name2}` |
+| `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | ‘`{name}`’ 플러그인이 호환되지 않음: `{name2}` |
+| In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | “`{name}`” 프로젝트에 있음 |
+| Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 검색: `{name}` |
+| Open `{name}` — {label} | a recent thread's link on a phone's home screen, its title and the row's status (bb's own in the language's words, a plugin's as written) | “`{name}`” 스레드 열기 — {label} |
+| Clear `{name}` | a plugin's form field, its clear button (the field's title) | “`{name}`” 지우기 |
+| `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 이 스레드의 `{name}` |
+| `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 에이전트용 `{name}` 켜짐 |
+| `{name}` needs more access | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}`에 추가 액세스 필요 |
+| Add `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | “`{name}`” 연결을 추가할까요? |
+| Change `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | “`{name}`” 연결을 변경할까요? |
+| This project (`{name}`) | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 이 프로젝트(`{name}`) |
+| Project `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | 프로젝트 `{name}` |
+| Sent as the `{name}` header. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` 헤더로 전송됩니다. |
+| Sent as the `{name}` headers. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` 헤더로 전송됩니다. |
+| Keys for `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` 키 |
+| Sign in to another `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | 다른 `{name}` 계정에 로그인 |
+| Sign in to `{name}` again | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}`에 다시 로그인 |
+| Add an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}` API 키 추가 |
+| Use an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}`에 API 키 사용 |
+| Actions for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | “`{name}`” 계정 작업 |
+| New `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | 새 `{name}` 계정 |
+| `{name}` API key | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}` API 키 |
+| Name of `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | “`{name}`” 이름 |
+| Use `{name}` | the checkout picker, the row that uses the branch typed (the branch) | `{name}` 사용 |
+| Rendering `{name}` | the PDF viewer, its status while it renders the file (the file) | `{name}` 렌더링 중 |
+| Runs `{name}` | the ACP agent registry, an agent's command (the command) | `{name}` 실행 |
+| Select `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | “`{name}`” 선택 |
+| Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | “`{name}`” 작업 |
+| `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`, 공유된 포트 `{name2}`개 |
+| .`{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | .`{name}` 파일 |
 | Retry `{name}` on `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a provider's update on a machine, a plugin's update (the provider and the machine, the plugin and its version, read from the label) | `{name2}`에서 `{name}` 업데이트 다시 시도 |
 | Update `{name}` to `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a provider's update on a machine, a plugin's update (the provider and the machine, the plugin and its version, read from the label) | `{name}` 업데이트: `{name2}` |
 
