@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.122 (bb 0.52.0)
+## 0.12.123 (bb 0.52.0)
 
 - The live check has a popover pass (#132, `tools/livecheck-popovers.mjs`):
   on every screen, at desktop width and on the phone (its drawer
