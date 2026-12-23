@@ -924,7 +924,13 @@ function shadows(node, name) {
   // A loop's own declaration (`for (let N of …)`) and a caught error's (`catch (N)`).
   if (ts.isForStatement(node) || ts.isForInStatement(node) || ts.isForOfStatement(node)) {
     const list = node.initializer;
-    return list !== undefined && ts.isVariableDeclarationList(list) && list.declarations.some((declaration) => bindingNames(declaration.name).includes(name));
+    // `for (var N …)` is the function's `N`, not a new one.
+    return (
+      list !== undefined &&
+      ts.isVariableDeclarationList(list) &&
+      (list.flags & ts.NodeFlags.BlockScoped) !== 0 &&
+      list.declarations.some((declaration) => bindingNames(declaration.name).includes(name))
+    );
   }
   if (ts.isCatchClause(node)) return node.variableDeclaration !== undefined && bindingNames(node.variableDeclaration.name).includes(name);
   if (!ts.isBlock(node) && !ts.isCaseClause(node) && !ts.isDefaultClause(node)) return false;
