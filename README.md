@@ -210,12 +210,15 @@ even to put back the English of a hint it translated elsewhere.
 Where bb's layout has no room for a longer translation, a second stylesheet
 (`<style data-bb-i18n-layout>`, `src/layout-style.ts`) lets bb's own boxes
 wrap or keep to their container while the plugin translates, and is taken out
-when translation is off. It holds two rules, both for the Account Pooler
+when translation is off. It holds three rules, two for the Account Pooler
 (#300): its row's state (`max-width: 100%`, so "Exhausted · resets in 2h 5m"
 in a longer language stays in its column instead of running into the
 windows' percentages) and its details dialog's badges (`flex-wrap: wrap`, so
-the state does not leave a phone's drawer). Labels that already fit keep
-their layout. Translators of one page share the stylesheet, and it leaves
+the state does not leave a phone's drawer); and one for GitHub PR Status's
+pull request in a thread's info row (#404: the row and its link wrap, so a
+state longer than "Open", «Abierta», オープン, in its `shrink-0` pill does
+not cut the next step and "Auto-merge on" beside it). Labels that already
+fit keep their layout. Translators of one page share the stylesheet, and it leaves
 with the last of them.
 
 The grey placeholder of the prompt editor ("Ask anything.") is translated

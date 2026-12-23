@@ -16,6 +16,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { explain, formatExplanation } from "./explain.js";
 import { joinListItems } from "./patterns.js";
+import { LAYOUT_CSS, LAYOUT_STYLE_ATTRIBUTE, PULL_REQUEST_INFO_LINK_SELECTOR, PULL_REQUEST_INFO_ROW_SELECTOR } from "./layout-style.js";
 import {
   PULL_REQUEST_PLACE_ENTRIES,
   PULL_REQUEST_PLUGIN,
@@ -68,11 +69,12 @@ const link = (id: string, label: string, icon: string) =>
   `<span id="${id}-icon" title="${escape(icon)}" class="flex h-5 shrink-0 cursor-pointer items-center gap-1 min-w-9"><svg data-icon="GitPullRequestArrow" aria-hidden="true"></svg></span>` +
   `<span class="min-w-0 truncate">PR #<!-- -->12</span></a>`;
 
-/** The thread's info row (`Ds`): the link, bb's icon first, the number, the state's pill. */
+/** The thread's info row (`Ds` in the SDK's `DetailRow`): the link, bb's icon first, the number, the state's pill. */
 const infoRow = (id: string, label: string, state: string) =>
-  `<span class="flex h-5 max-w-full min-w-0 items-center gap-2"><a id="${id}" href="https://github.com/acme/app/pull/12" aria-label="${escape(label)}" class="flex min-w-0 items-center gap-2 overflow-hidden text-xs text-foreground">` +
+  `<div class="flex min-w-0 gap-3 items-center py-0.5"><dt class="text-muted-foreground">Pull request</dt><dd class="min-w-0 flex-1">` +
+  `<span id="${id}-row" class="flex h-5 max-w-full min-w-0 items-center gap-2"><a id="${id}" href="https://github.com/acme/app/pull/12" aria-label="${escape(label)}" class="flex min-w-0 items-center gap-2 overflow-hidden text-xs text-foreground">` +
   `<svg data-icon="GithubFavicon" data-icon-root="" aria-hidden="true" class="size-4 shrink-0"></svg><span class="shrink-0 text-muted-foreground">#<!-- -->12</span>` +
-  `<span class="inline-flex h-5 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-1.5 text-muted-foreground"><svg data-icon="GitPullRequestArrow"></svg><span id="${id}-pill">${escape(state)}</span></span></a></span>`;
+  `<span class="inline-flex h-5 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-1.5 text-muted-foreground"><svg data-icon="GitPullRequestArrow"></svg><span id="${id}-pill">${escape(state)}</span></span></a></span></dd></div>`;
 
 /** A row of a thread's card (the SDK's `ThreadContextCardRow`: `Is`, `Ls`). */
 const cardRow = (id: string, title: string) =>
@@ -235,6 +237,12 @@ describe.each(REGISTRY)("GitHub PR Status's joined labels in %s (#404)", (locale
     // The pill shows the state alone: the state, not the action.
     expect(byId("ds-pill").textContent).toBe(word("Open"));
     expect(byId("merged-pill").textContent).toBe(word("Merged"));
+    // The info row and its link wrap where a longer state leaves no room (layout-style.ts).
+    expect(byId("ds-row").matches(PULL_REQUEST_INFO_ROW_SELECTOR)).toBe(true);
+    expect(byId("ds").matches(PULL_REQUEST_INFO_LINK_SELECTOR)).toBe(true);
+    expect(byId("ss").matches(PULL_REQUEST_INFO_LINK_SELECTOR)).toBe(false);
+    expect(LAYOUT_CSS).toContain(`${PULL_REQUEST_INFO_ROW_SELECTOR}, ${PULL_REQUEST_INFO_LINK_SELECTOR} { height: auto; flex-wrap: wrap;`);
+    expect(document.querySelector(`style[${LAYOUT_STYLE_ATTRIBUTE}]`)?.textContent).toBe(LAYOUT_CSS);
   });
 
   it("reads the tooltip's states before the checks' counts, a lone state as the state", () => {
