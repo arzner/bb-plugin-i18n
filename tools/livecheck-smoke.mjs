@@ -230,13 +230,10 @@ export function shapeErrors(report) {
     const tall = (item) =>
       (item.height === undefined && item.neededHeight === undefined && item.widthCut === undefined) ||
       (isCount(item.height) && isCount(item.neededHeight) && typeof item.widthCut === "boolean");
-    check(
-      Array.isArray(data?.clipped) &&
-        data.clipped.every(
-          (item) => isText(item?.text) && isText(item.screen) && isCount(item.width) && isCount(item.needed) && tall(item),
-        ),
-      at("clipped is not a list of labels"),
-    );
+    const label = (item) => isText(item?.text) && isText(item.screen) && isCount(item.width) && isCount(item.needed) && tall(item);
+    check(Array.isArray(data?.clipped) && data.clipped.every(label), at("clipped is not a list of labels"));
+    // Labels whose words sit in child elements (#72), apart.
+    check(Array.isArray(data?.clippedNested) && data.clippedNested.every(label), at("clippedNested is not a list of labels"));
     // An input's widths, or a textarea's lines (#336).
     const cut = (item) => (isCount(item.width) && isCount(item.needed)) || (isCount(item.rows) && isCount(item.lines));
     check(

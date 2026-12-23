@@ -23,6 +23,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   downloads (bb-app, the plugin's dependencies) get three tries too, and
   the smoke's `screen` run fails when bb or the check downloaded the
   toolchain.
+- The live check measures labels whose words sit in child elements (#72):
+  the element that cuts them has no translation of its own, and the child
+  that holds the words does not overflow (a plugin card's description
+  `<p class="line-clamp-2"><span>…</span></p>`, a `truncate` button
+  around a `<span>`). Such an element is measured with bb's English back
+  in every text inside where it holds at most three texts (a container
+  that clips a list is no label), deepest first, and not where a clipped
+  label inside was measured already. They are listed apart
+  (`clippedNested` in report.json, "clipped labels in child elements" in
+  report.md, a note of the pull request comment); the CI gate does not
+  count them yet (`--fail-on-nested` of tools/livecheck-gate.mjs will).
 
 ## 0.12.115 (bb 0.52.0)
 

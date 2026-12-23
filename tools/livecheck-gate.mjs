@@ -4,7 +4,7 @@
  *
  * Usage:
  *   node tools/livecheck-gate.mjs --report <dir> [--baseline <file>] [--allow-drop]
- *                                 [--max-drop 2] [--fail-on-placeholders]
+ *                                 [--max-drop 2] [--fail-on-placeholders] [--fail-on-nested]
  *                                 [--comment <file>] [--summary <file>]
  *   node tools/livecheck-gate.mjs --reports <dir> --expect <l,l> --merged <dir> …
  *
@@ -30,6 +30,8 @@
  *   --fail-on-placeholders
  *                      a clipped placeholder fails like a clipped label
  *                      (not set in CI yet, #336)
+ *   --fail-on-nested   a clipped label whose words sit in child elements
+ *                      fails like any clipped label (not set in CI yet, #72)
  *   --comment <file>   write the pull request comment (Markdown) here
  *
  * Fails (exit code 1) when the report is missing, some screen could not be
@@ -37,7 +39,8 @@
  * than --max-drop points against the baseline. The phone layout
  * (`report.compact`) counts as a language of its own, `<code>@<width>`.
  * Clipped placeholders (`clippedPlaceholders`, #336) are a note of the
- * comment, not a failure, unless --fail-on-placeholders.
+ * comment, not a failure, unless --fail-on-placeholders; so are clipped
+ * labels in child elements (`clippedNested`, #72), unless --fail-on-nested.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -79,9 +82,15 @@ export function layouts(report) {
  *   one was expected: a warning, not a quiet note
  * @param {boolean} [options.failOnPlaceholders] a clipped placeholder fails
  *   the check; otherwise the layouts with one are listed in a note (#336)
+ * @param {boolean} [options.failOnNested] a clipped label in child elements
+ *   fails the check; otherwise the layouts with one are listed in a note (#72)
  * @returns {{ failures: string[], warnings: string[], notes: string[], rows: object[] }}
  */
-export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, baselineProblem, failOnPlaceholders = false } = {}) {
+export function evaluate(
+  report,
+  baseline,
+  { maxDrop = 2, allowDrop = false, baselineProblem, failOnPlaceholders = false, failOnNested = false } = {},
+) {
   const failures = [];
   const warnings = [];
   const notes = [];
@@ -116,6 +125,7 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, bas
   const baseLayouts = layouts(baseline);
   const checked = layouts(report);
   const placeholders = [];
+  const nested = [];
   for (const [code, data] of checked) {
     const before = baseLayouts.get(code)?.coverage;
     const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;
@@ -123,6 +133,9 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, bas
     if (data.clipped?.length) {
       failures.push(`${code}: ${data.clipped.length} clipped label(s)`);
     }
+    const inChildren = data.clippedNested?.length ?? 0;
+    if (inChildren && failOnNested) failures.push(`${code}: ${inChildren} clipped label(s) in child elements`);
+    else if (inChildren) nested.push(`${code} ${inChildren}`);
     const cut = data.clippedPlaceholders?.length ?? 0;
     if (cut && failOnPlaceholders) failures.push(`${code}: ${cut} clipped placeholder(s)`);
     else if (cut) placeholders.push(`${code} ${cut}`);
@@ -143,6 +156,9 @@ export function evaluate(report, baseline, { maxDrop = 2, allowDrop = false, bas
   }
   for (const code of baseLayouts.keys()) {
     if (!checked.has(code)) failures.push(`${code}: checked on main, missing here`);
+  }
+  if (nested.length) {
+    notes.push(`Clipped labels in child elements, not counted by this check yet (#72): ${nested.join(", ")}; see report.md.`);
   }
   if (placeholders.length) {
     notes.push(`Clipped placeholders, not counted by this check yet (#336): ${placeholders.join(", ")}; see report.md.`);
@@ -365,6 +381,7 @@ function main() {
       "allow-drop": { type: "boolean", default: false },
       "max-drop": { type: "string", default: "2" },
       "fail-on-placeholders": { type: "boolean", default: false },
+      "fail-on-nested": { type: "boolean", default: false },
       comment: { type: "string" },
     },
   });
@@ -377,6 +394,7 @@ function main() {
     allowDrop: values["allow-drop"],
     baselineProblem: problem,
     failOnPlaceholders: values["fail-on-placeholders"],
+    failOnNested: values["fail-on-nested"],
   });
   if (values.summary && report && !result.failures.length) {
     const summary = summarize(report, {

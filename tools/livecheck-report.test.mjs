@@ -486,6 +486,7 @@ describe("buildReport", () => {
             { text: "Hello", count: 1, screens: ["home"] },
           ],
           clipped: [{ text: "Start", width: 10, needed: 20, screen: "home@1100" }],
+          clippedNested: [],
           clippedPlaceholders: [],
         },
       },
@@ -499,6 +500,7 @@ describe("buildReport", () => {
             screens: [{ screen: "home@390", translated: 4, english: 1 }],
             english: [{ text: "Hello", count: 1, screens: ["home@390"] }],
             clipped: [],
+            clippedNested: [],
             clippedPlaceholders: [],
           },
         },
@@ -578,6 +580,7 @@ describe("buildReport", () => {
           screens: [{ screen: "thread-delete", translated: 3, english: 1 }],
           english: [{ text: "Its", count: 1, screens: ["thread-delete"] }],
           clipped: [{ text: "Löschen", width: 30, needed: 50, screen: "thread-delete" }],
+          clippedNested: [],
           clippedPlaceholders: [],
         },
       },
@@ -585,7 +588,7 @@ describe("buildReport", () => {
     const text = renderMarkdown(report);
     expect(text).toContain("## Dialogs (local run only)");
     expect(text).toContain("2 dialogs and menus per language at 1500px, 1 agent thread(s) of their own");
-    expect(text).toContain("| de | 1 of 2 | 75.0 % | 1 | 1 | 0 |");
+    expect(text).toContain("| de | 1 of 2 | 75.0 % | 1 | 1 | 0 | 0 |");
     expect(text).toContain('### de dialogs: clipped labels\n\n- "Löschen" on thread-delete (30px, needs 50px)');
     expect(text).toContain("<details><summary>de dialogs: most frequent English strings left</summary>\n\n- 1× Its");
     // The main table comes first and is the same with or without dialogs.
@@ -750,9 +753,9 @@ describe("renderMarkdown", () => {
       "Checked 20 desktop and 20 phone (390px) screens per language (20 routes planned, 0 of 0 agent threads).",
     );
     expect(text).toContain(
-      "| Language | Coverage of visible labels | English strings left | Clipped labels | Clipped placeholders |",
+      "| Language | Coverage of visible labels | English strings left | Clipped labels | Clipped in child elements | Clipped placeholders |",
     );
-    expect(text).toContain("| de | 90.0 % | 1 | 1 | 0 |\n| de@390 | 90.0 % | 1 | 0 | 0 |\n| ru | 90.0 % | 1 | 0 | 0 |");
+    expect(text).toContain("| de | 90.0 % | 1 | 1 | 0 | 0 |\n| de@390 | 90.0 % | 1 | 0 | 0 | 0 |\n| ru | 90.0 % | 1 | 0 | 0 | 0 |");
     expect(text).toContain('- "Einstellungen" on settings (40px, needs 80px)');
     expect(text).toContain("- 3× Hello");
     expect(text).not.toContain("Not checked");
@@ -786,7 +789,7 @@ describe("renderMarkdown", () => {
       { text: "Заметки", english: "Notes", screen: "home@390", rows: 2, lines: 3 },
     ];
     const text = renderMarkdown(mergeReports([one("ru", {}, {}, { clippedPlaceholders })], ["ru"]));
-    expect(text).toContain("| ru | 90.0 % | 1 | 0 | 0 |\n| ru@390 | 90.0 % | 1 | 0 | 3 |");
+    expect(text).toContain("| ru | 90.0 % | 1 | 0 | 0 | 0 |\n| ru@390 | 90.0 % | 1 | 0 | 0 | 3 |");
     expect(text).toContain(
       "### ru@390: clipped placeholders (not in the CI gate yet)\n\n" +
         '- "Ключ API" (English "API key") on settings_plugins_bb_harness-key@390 (34px, needs 73px)\n' +
@@ -795,6 +798,26 @@ describe("renderMarkdown", () => {
     );
     expect(text).not.toContain("### ru@390: clipped labels");
     expect(text).not.toContain("### ru: clipped placeholders");
+  });
+
+  it("lists clipped labels in child elements in a section of their own (#72), and noteScan collects them", () => {
+    const clippedNested = [
+      { text: "Das Eingabefeld von bb: das Prompt-Feld mit Rich Text.", screen: "extensions_plugins", width: 300, needed: 300, height: 40, neededHeight: 60, widthCut: false },
+    ];
+    const text = renderMarkdown(mergeReports([one("de", {}, { clippedNested })], ["de"]));
+    expect(text).toContain("| de | 90.0 % | 1 | 0 | 1 | 0 |\n| de@390 | 90.0 % | 1 | 0 | 0 | 0 |");
+    expect(text).toContain(
+      "### de: clipped labels in child elements (not in the CI gate yet)\n\n" +
+        '- "Das Eingabefeld von bb: das Prompt-Feld mit Rich Text." on extensions_plugins (40px high, needs 60px)\n',
+    );
+    expect(text).not.toContain("### de: clipped labels\n");
+    const result = newLocaleResult();
+    const label = { text: "Beschreibung", width: 100, needed: 100, height: 20, neededHeight: 40, widthCut: false };
+    noteScan(result, "extensions_plugins", { translated: 1, left: [], clipped: [], nested: [label], placeholders: [] });
+    noteScan(result, "extensions_plugins@1100", { translated: 1, left: [], clipped: [], nested: [label], placeholders: [] });
+    const built = buildReport({ bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], results: { de: result } });
+    expect(built.locales.de.clippedNested).toEqual([{ ...label, screen: "extensions_plugins" }]);
+    expect(built.locales.de.clipped).toEqual([]);
   });
 
   it("shows a range when languages checked a different number of screens", () => {

@@ -1689,6 +1689,11 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   const elements = scope
     ? roots.flatMap((root) => [root, ...dom.querySelectorAll(root, "*")])
     : [...dom.querySelectorAll(body, "*")];
+  // The elements with a translation of their own that is clipped, whether
+  // or not bb's English fits: the label of whatever holds them is theirs.
+  const cutOwn = [];
+  // The elements without one that may cut a label in their children (#72).
+  const holders = [];
   for (const element of elements) {
     // Collapsed or visually hidden labels (a sidebar folded to icons) are not clipped.
     if (element === body || !shown(element) || clientWidthOf(element) < 4) continue;
@@ -1699,12 +1704,49 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       .map((child) => child.data.trim())
       .join(" ")
       .trim();
-    if (!own || nodes.every((child) => originalOf(child) === undefined)) continue;
+    if (!own || nodes.every((child) => originalOf(child) === undefined)) {
+      holders.push(element);
+      continue;
+    }
     const style = getComputedStyle(element);
     const box = clipBox(element, style);
     if (!window.__i18nClipped(box)) continue;
+    cutOwn.push(element);
     // Its size with the translation, before the English is swapped in.
     if (englishFits(element, style)) clipped.push({ text: own, ...window.__i18nClipSize(box) });
+  }
+  // Labels whose words sit in child elements (#72): the element that cuts
+  // them has no translation of its own, and the child that holds it does
+  // not overflow (`<p class="line-clamp-2"><span>…</span></p>`, an inline
+  // span in a `truncate` button). Only small labels, of at most
+  // NESTED_TEXTS text nodes inside, one of them a translation of ours: a
+  // layout container that clips a whole list is no label. Deepest first;
+  // an element that holds one already measured (a clipped label of its
+  // own, or one found here) is not measured again. The same rule: counted
+  // where bb's English fits (`englishFits` puts it back into every text
+  // inside). Reported apart from the clipped labels (`nested`).
+  const NESTED_TEXTS = 3;
+  const nested = [];
+  const measured = [...cutOwn];
+  const holdsMeasured = (element) => measured.some((inner) => inner !== element && dom.contains(element, inner));
+  for (let index = holders.length - 1; index >= 0; index -= 1) {
+    const element = holders[index];
+    const texts = [];
+    const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let textNode;
+    while ((textNode = inner.nextNode()) && texts.length <= NESTED_TEXTS) {
+      if (textNode.data.trim()) texts.push(textNode);
+    }
+    if (!texts.length || texts.length > NESTED_TEXTS || texts.every((node) => originalOf(node) === undefined)) continue;
+    // What it holds is scored: not one of a person's names, not translate="no".
+    if (texts.some((node) => !node.parentElement || unscored(node.parentElement))) continue;
+    const style = getComputedStyle(element);
+    const box = clipBox(element, style);
+    if (!window.__i18nClipped(box) || holdsMeasured(element)) continue;
+    measured.push(element);
+    if (englishFits(element, style)) {
+      nested.push({ text: texts.map((node) => node.data.replace(/\s+/g, " ").trim()).join(" "), ...window.__i18nClipSize(box) });
+    }
   }
   // The placeholders the plugin translated, of the fields that show them
   // (empty and rendered), cut where the English was not (#336).
@@ -1771,7 +1813,7 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       placeholders.push({ text: squeeze(dom.attribute(field, "placeholder")), english: squeeze(english), ...measured });
     }
   }
-  return { left, translated, clipped, placeholders };
+  return { left, translated, clipped, nested, placeholders };
 }
 
 /**

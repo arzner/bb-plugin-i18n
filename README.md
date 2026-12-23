@@ -2678,7 +2678,10 @@ throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
 threads, and reports per language the coverage of visible labels, the English
 strings left and the translated labels that get clipped where the English
-text would have fitted, with screenshots. The translated placeholders of
+text would have fitted, with screenshots: a label by the element whose own
+text it is, and a label whose words sit in a child element (a clamped
+`<p>` around a `<span>`) by the element that cuts it, listed apart (#72).
+The translated placeholders of
 empty inputs and textareas are measured too, with the placeholder's font
 against the room Chrome gives it (an input's width, a textarea's lines),
 counted only where bb's English placeholder fits the field's twin in a copy

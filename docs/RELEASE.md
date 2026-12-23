@@ -827,6 +827,14 @@ drawer and a thread's long-press menu). Both follow the same rules:
   key up in `dict/source/bb-app.jsonl` and the templates first: drop the
   entry only where it is none of bb's strings (a description that
   equals one of bb's labels, or a template's text, keeps its entry).
+- **Clipped labels in child elements**: the same for a label whose words
+  sit in a child element of the element that cuts it (#72): a plugin
+  card's description `<p class="line-clamp-2"><span>…</span></p>`, a
+  `truncate` button around a `<span>`. The element that cuts it is
+  measured with bb's English back in every text inside, where it holds at
+  most three texts (a container that clips a list is no label). Listed
+  apart in report.md and `clippedNested` of report.json; CI does not fail
+  on them yet, but fix them like clipped labels.
 - **Clipped placeholders**: the same for the translated placeholder of an
   empty input or textarea, measured with its font against the room Chrome
   gives it (an input's width, a textarea's lines), counted only where the

@@ -162,6 +162,7 @@ import {
   guardedPorts,
   newLocaleResult,
   noteClipped,
+  noteNested,
   notePlaceholders,
   noteScan,
   pageUrl,
@@ -1084,8 +1085,11 @@ async function settle(page) {
  * bb itself cuts some labels; a label counts as clipped only when the English
  * it replaced fits: the English goes back into every translated text node of
  * the element (window.__i18nOriginals) for one synchronous layout, then the
- * translation is restored. Only an element's own text is checked: labels
- * whose words sit in child elements are not yet (issue #72).
+ * translation is restored. An element with a translation of its own is
+ * checked by its own text; a label whose words sit in child elements (a
+ * clamped `<p>` around a `<span>`, #72) by the element that cuts it, when
+ * that holds at most three texts. Those are reported apart (`nested`,
+ * `clippedNested` of report.json), and the CI gate does not count them yet.
  *
  * The placeholders the plugin translated are measured too, where a field
  * shows one (`placeholders`, #336), by the same rule: a cut one counts when
@@ -1112,8 +1116,9 @@ function scan(page, unclipped = null, scope = null) {
   ]);
 }
 
-/** For the log line of a screen: its clipped placeholders, when there are any. */
-const cutPlaceholders = ({ placeholders = [] }) => (placeholders.length ? `  placeholders ${placeholders.length}` : "");
+/** For the log line of a screen: its clipped labels in child elements and placeholders, when there are any. */
+const cutPlaceholders = ({ nested = [], placeholders = [] }) =>
+  `${nested.length ? `  in child elements ${nested.length}` : ""}${placeholders.length ? `  placeholders ${placeholders.length}` : ""}`;
 
 /**
  * `agentWords`: per agent thread, what the agent or its provider wrote into
@@ -1128,9 +1133,10 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
     const share = coverage(scanned.translated, scanned.left.length);
     log(`${code} ${screen.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}${cutPlaceholders(scanned)}`);
   };
-  /** What is clipped where only clipping counts: labels and placeholders. */
+  /** What is clipped where only clipping counts: labels, those in child elements, placeholders. */
   const noteCut = (target, screen, scanned) => {
     noteClipped(target, screen, scanned.clipped);
+    noteNested(target, screen, scanned.nested);
     notePlaceholders(target, screen, scanned.placeholders);
   };
 
