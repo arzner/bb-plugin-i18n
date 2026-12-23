@@ -762,15 +762,19 @@ function selectorParts(list: string): string[] {
 }
 /**
  * The told words of the hint rows as elements of the page, each `at` in its
- * scope: a text bb changes in place is one of them, or no hint's place
- * changes (`queueToldLabels`).
+ * scope, and what they hold: a text bb changes in place stands in one of
+ * them, or no hint's place changes (`queueToldLabels`; `labelTold` reads an
+ * `at` element's whole text).
  */
 const TOLD_HINT_WORDS = [
   ...new Set(
     TOLD_HINT_ROWS.flatMap((row) =>
       toldOf(row).flatMap((told) =>
         selectorParts(told.scope).flatMap((scope) =>
-          selectorParts(told.at).map((at) => (at.startsWith(":scope") ? `${scope}${at.slice(":scope".length)}` : `${scope} ${at}`)),
+          selectorParts(told.at).flatMap((at) => {
+            const words = at.startsWith(":scope") ? `${scope}${at.slice(":scope".length)}` : `${scope} ${at}`;
+            return [words, `${words} *`];
+          }),
         ),
       ),
     ),

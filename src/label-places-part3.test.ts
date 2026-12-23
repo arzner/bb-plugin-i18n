@@ -653,6 +653,21 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       }
     });
 
+    it("keeps a shelf's link read while bb puts something before its header and takes it away", async () => {
+      start(shelf("Developer tools"));
+      const shown = translate("Developer tools") ?? "Developer tools";
+      const expected = hints.translate("plugin-page", "View all Developer tools", "Developer tools", shown);
+      expect(hint("view-all")).toBe(expected);
+      const section = document.querySelector("section")!;
+      const before = document.createElement("div");
+      section.prepend(before);
+      await settle();
+      expect(hint("view-all")).toBe(expected);
+      before.remove();
+      await settle();
+      expect(hint("view-all")).toBe(expected);
+    });
+
     it("leaves a shelf's link whose heading names another shelf, and the same words elsewhere", () => {
       start(shelf("Settings").replace(">Settings</h2>", ">Machines</h2>") + `<a href="/x" id="free" aria-label="View all files">View all</a>`);
       expect(hint("view-all")).toBe("View all Settings");
@@ -803,6 +818,23 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       expect(byId("tip-text").textContent).toBe("Configure Modal");
     });
 
+    it("reads the button and its tooltip again as a text nested in the picker's label changes or comes", async () => {
+      start(composer("Alpaca", "Configure Alpaca").replace(">Alpaca</span></span>", "><span>Alpaca</span></span></span>"));
+      expectPlaced(hint("send"), "compose-blocked", "Configure Alpaca", "Alpaca");
+      const inner = byId("provider").firstElementChild!;
+      (inner.firstChild as Text).data = "Another";
+      await settle();
+      expect(hint("send")).toBe("Configure Alpaca");
+      expect(byId("tip-text").textContent).toBe("Configure Alpaca");
+      expect(document.querySelector('[role="tooltip"]')!.textContent).toBe("Configure Alpaca");
+      inner.firstChild!.remove();
+      await settle();
+      inner.append(document.createTextNode("Alpaca"));
+      await settle();
+      expectPlaced(hint("send"), "compose-blocked", "Configure Alpaca", "Alpaca");
+      expectPlaced(byId("tip-text").textContent, "compose-blocked", "Configure Alpaca", "Alpaca");
+    });
+
     it("keeps the button and its tooltip English where its hints are a protected area's or a developer plugin's", () => {
       const markup = composer("Modal", "Configure Modal");
       const portal = markup.slice(markup.indexOf("<div data-radix-popper-content-wrapper"));
@@ -951,6 +983,15 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       expectPlaced(hint("mcp-switch"), "mcp", `${name} in this thread`, name);
       expectPlaced(hint("tool-switch"), "mcp", `${name} on for agents`, name);
       expectPlaced(byId("sign-in").textContent, "mcp", `${name} needs more access`, name);
+    });
+
+    it("gives a clear button its English back once its field's label goes", async () => {
+      start(formField("bb--mcp-gateway", "Token"));
+      expectPlaced(hint("clear"), "plugin-form", "Clear Token", "Token");
+      byId("f-label").remove();
+      await settle();
+      expect(hint("clear")).toBe(translate("Clear Token") ?? "Clear Token");
+      expect(hint("clear")).not.toBe(hints.translate("plugin-form", "Clear Token", "Token"));
     });
 
     it("leaves a clear button outside a plugin's form, a tool's switch beside another tool, a heading under another connection", () => {

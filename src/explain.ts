@@ -448,10 +448,14 @@ function nameHintsOf(
     // the value by the entry's words, one way and of the row's kind
     // (`readLabel`), so "Currently investigating" is no version.
     if (isLabelPlace(entry.place)) {
-      const row = labelRows(entry.place).find((candidate) => readLabel(candidate, text)?.shape === entry.en);
+      // bb's own values of a row read their exact entry (`own`); another
+      // row of the place may still read them (a third-party "Composer").
+      const row = labelRows(entry.place).find((candidate) => {
+        const reading = readLabel(candidate, text);
+        if (reading?.shape !== entry.en) return false;
+        return !(exact && candidate.own !== undefined && reading.names.every((name) => candidate.own!.includes(name)));
+      });
       const names = row === undefined ? null : readLabel(row, text)!.names;
-      // bb's own values of the place read their exact entry (`own`).
-      if (names !== null && row!.own !== undefined && names.every((name) => row!.own!.includes(name)) && exact) continue;
       const shown = names === null ? null : row!.shown !== undefined ? names.map(bundled) : names;
       const translation = names === null ? null : rules.translate(entry.place, text, names, shown!);
       if (names !== null && translation !== null) {

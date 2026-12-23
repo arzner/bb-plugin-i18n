@@ -1147,10 +1147,10 @@ export const LABEL_PLACES = [
     where: "the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version)",
     shapes: ["View all {name}"],
     holds: ["aria-label"],
-    element: "section.\\@container\\/resource-shelf > div:first-child > div.shrink-0 > a[aria-label]",
+    element: "section.\\@container\\/resource-shelf > div.flex.min-w-0.items-end > div.shrink-0 > a[aria-label]",
     // The shelf's header (its heading and its link), not the shelf: its cards change often.
     told: {
-      scope: "section.\\@container\\/resource-shelf > div:first-child",
+      scope: "section.\\@container\\/resource-shelf > div.flex.min-w-0.items-end",
       at: ":scope > div.min-w-0.flex-1 > div.flex.min-w-0.items-center > .truncate",
       english: ["{name}"],
     },
@@ -1323,6 +1323,8 @@ export const LABEL_PLACES = [
     shapes: ["Clear {name}"],
     holds: ["aria-label"],
     element: PLUGIN_FORM_ROWS.map((row) => `${row} > label ~ button[aria-label]`).join(", "),
+    // Also once the field's label went: its button no longer the place's.
+    reread: PLUGIN_FORM_ROWS.map((row) => `${row} > button[aria-label]`).join(", "),
     told: { scope: PLUGIN_FORM_ROWS.join(", "), at: ":scope > label", english: ["{name}"] },
   },
   // The MCP gateway (`bb--mcp-gateway`): a connection's switch in a thread

@@ -312,7 +312,10 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     expect(explain(locale, ".pdf files").nameHints?.some(({ place }) => place === "renderer-choice") ?? false).toBe(false);
     // A plugin's own row status after a phone's recent thread stays as written.
     const recent = explain(locale, "Open Fix — Open README.md in editor").nameHints?.filter(({ template }) => template === "Open {name} — {label}") ?? [];
+    expect(recent).toHaveLength(1);
     for (const entry of recent) expect(entry.translation).toContain("Open README.md in editor");
+    // A third-party plugin's "Composer" crashed: its place's reading stays listed beside bb's exact entry.
+    expect(explain(locale, "Composer crashed").nameHints?.some(({ place }) => place === "plugin-crash") ?? false).toBe(true);
     const own = explain(locale, "Open Fix — Thread working").nameHints?.find(({ template }) => template === "Open {name} — {label}");
     expect(own?.translation).toContain(exact("Thread working"));
   });
