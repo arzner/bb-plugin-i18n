@@ -134,11 +134,15 @@ lists in `src/usage-panel.ts`; also the Account Pooler's
 `usageWindowLabel` ("<n> day limit", "<n> hour limit") in
 `account-pool/dist/server.js`. A new window name, reset form or
 separator leaves a hint English (the panel keeps what it cannot read);
-follow it in the lists and the entries. The live check does not open the
-panel (a disclosure of the main sidebar's footer, its chart button), and it
-shows windows only with provider logins: open it by hand on the throwaway
-bb of a local run (`--keep`) in a few languages, then stop that bb and
-remove its directory as the run printed.
+follow it in the lists and the entries. The live check opens the panel
+(#206, a disclosure of the main sidebar's footer, its chart button) on the
+home screen (`home-usage`) and in the phone's drawer (`drawer-usage`):
+without agent threads (CI) on the source bb picks, the Account Pooler's
+empty state; with them on this machine, whose providers' windows it must
+show (their short names and the time left are counted in their spans).
+A hint is an attribute, which the check does not read: for the hints, open
+the panel by hand on the throwaway bb of a local run (`--keep`) in a few
+languages, then stop that bb and remove its directory as the run printed.
 
 The settings page of a plugin names it in the window title ("Provider
 usage · Settings", `SettingsPageTitlePublisher` in `index-*.js`); bb 0.52
@@ -777,7 +781,7 @@ its toolchain directory (`PLUGIN_TOOLCHAIN_PINS` and the code after it in
 fingerprint to `KNOWN_TOOLCHAIN_CODE`; if not, change the script first.
 New versions alone need nothing: they are read from bb-app.
 
-Where bb downloads it itself (no seed, or `--base`), a failed download of
+Where bb downloads it itself (no seed), a failed download of
 esbuild's binary for the platform (a slow or reset connection, more likely
 in a container on a busy host) is dropped by npm without an error, and
 bb 0.52 takes the toolchain anyway, so the run ends in `aborted: Error: bb

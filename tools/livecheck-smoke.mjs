@@ -194,7 +194,7 @@ export function shapeErrors(report) {
     const { toolchain } = report;
     check(
       typeof toolchain?.seeded === "boolean" &&
-        (toolchain.seeded ? isText(toolchain.name) : isText(toolchain.reason)) &&
+        (toolchain.seeded ? isText(toolchain.name) : isText(toolchain.reason) && isText(toolchain.code)) &&
         (toolchain.downloaded === undefined || typeof toolchain.downloaded === "boolean"),
       "toolchain is not a seed with its name or the reason there is none",
     );
@@ -288,8 +288,12 @@ function runErrors(run, code) {
  * image's.
  */
 export const TOOLCHAIN_INSTALL = "toolchain: npm install ";
-/** Why a bb gets no toolchain seed that is no fault of the check: its code is not the one checked (#425). */
-export const UNCHECKED_TOOLCHAIN = /is not the one the seed was checked against$/;
+/**
+ * Why a bb gets no toolchain seed that is no fault of the check: the seed
+ * does not apply to it (#425, tools/livecheck-toolchain.mjs UNCHECKED: its
+ * toolchain code is not the one checked, or not where the seed knows it).
+ */
+export const UNCHECKED_TOOLCHAIN = "unchecked-bb";
 
 /**
  * The `screen` scenario: one screen, one language, everything checked.
@@ -308,7 +312,7 @@ export function screenErrors(run, { locale, bbApp }) {
     check(toolchain.downloaded === false, "bb downloaded its plugin build toolchain although one was seeded");
     check(!run.log?.includes(TOOLCHAIN_INSTALL), "the check installed bb's plugin build toolchain instead of taking the image's");
   } else {
-    check(UNCHECKED_TOOLCHAIN.test(toolchain.reason ?? ""), `bb's plugin build toolchain was not seeded: ${toolchain.reason}`);
+    check(toolchain.code === UNCHECKED_TOOLCHAIN, `bb's plugin build toolchain was not seeded (${toolchain.code}): ${toolchain.reason}`);
   }
   check(report.complete === true, `not complete: ${JSON.stringify(report.problems)}`);
   check(report.bbApp === bbApp, `bbApp ${report.bbApp}, expected ${bbApp}`);

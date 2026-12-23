@@ -282,9 +282,12 @@ export function noteNested(result, screen, nested = []) {
 
 /**
  * Adds the window title of a screen (#110, livecheck-screens.mjs
- * `titleVerdict`), counted apart from its labels: translated, or English
- * (with the screens it was on, up to three, and whether an entry covers
- * it). A thread's title and one with no English are not counted.
+ * `titleVerdict`), counted apart from its labels (`checked`, `translated`:
+ * screens): translated, or English, listed once per title and why
+ * (whether an entry covers it where it was seen: the same title can be
+ * covered on one screen and not on another, a screen bb moved), with the
+ * screens it was on, up to three. A thread's title and one with no English
+ * are not counted.
  */
 export function noteTitle(result, screen, verdict) {
   if (!verdict || (verdict.state !== "translated" && verdict.state !== "english")) return;
@@ -294,9 +297,11 @@ export function noteTitle(result, screen, verdict) {
     titles.translated += 1;
     return;
   }
-  const entry = titles.english.get(verdict.title) ?? { screens: [], covered: Boolean(verdict.covered) };
+  const covered = Boolean(verdict.covered);
+  const key = JSON.stringify([verdict.title, covered]);
+  const entry = titles.english.get(key) ?? { text: verdict.title, screens: [], covered };
   if (entry.screens.length < 3 && !entry.screens.includes(screen)) entry.screens.push(screen);
-  titles.english.set(verdict.title, entry);
+  titles.english.set(key, entry);
 }
 
 /**
@@ -348,7 +353,7 @@ function localeEntry(result) {
     titles: {
       checked: result.titles?.checked ?? 0,
       translated: result.titles?.translated ?? 0,
-      english: [...(result.titles?.english ?? [])].map(([text, entry]) => ({ text, ...entry })),
+      english: [...(result.titles?.english?.values() ?? [])],
     },
   };
 }
@@ -376,7 +381,8 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  *
  * `toolchain` (the throwaway bb's plugin build toolchain, #425,
  * tools/livecheck-toolchain.mjs) adds `toolchain: { seeded, name }` or
- * `{ seeded: false, reason }`, with `downloaded` once the plugin is
+ * `{ seeded: false, code, reason }` (`code`: why, as `seed` tells it),
+ * with `downloaded` once the plugin is
  * installed: whether bb downloaded a toolchain itself. A run with --base
  * has none.
  *
@@ -404,7 +410,12 @@ export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, 
   if (toolchain) {
     json.toolchain = toolchain.seeded
       ? { seeded: true, name: toolchain.name, ...(toolchain.downloaded === undefined ? {} : { downloaded: toolchain.downloaded }) }
-      : { seeded: false, reason: toolchain.reason, ...(toolchain.downloaded === undefined ? {} : { downloaded: toolchain.downloaded }) };
+      : {
+          seeded: false,
+          code: toolchain.code,
+          reason: toolchain.reason,
+          ...(toolchain.downloaded === undefined ? {} : { downloaded: toolchain.downloaded }),
+        };
   }
   if (dialogs) {
     json.dialogs = {

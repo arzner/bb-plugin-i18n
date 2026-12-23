@@ -226,6 +226,7 @@ import {
   countsAsEnglish,
   titleRules,
   titleVerdict,
+  usageInputs,
 } from "./livecheck-screens.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
 import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
@@ -264,6 +265,8 @@ guardNet(GUARDED);
 
 const {
   ACCOUNT_NAME_SELECTOR,
+  USAGE_WINDOW_LEFT_SELECTOR,
+  USAGE_WINDOW_NAME_SELECTOR,
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_BESIDES_QUEUED_ROW,
   PROTECTED_SELECTOR,
@@ -279,6 +282,8 @@ const {
 // How the engine tells and joins a work summary of several concepts (#280),
 // and the engine itself, for the page: it reads bb's English of one.
 const { compilePatterns, workSummaryRules } = await import(pathToFileURL(join(root, "src", "patterns.ts")).href);
+// The texts of the usage panel's window buttons bb shortens (#193, #206).
+const { USAGE_LEFT_TEXTS, USAGE_NAME_TEXTS } = await import(pathToFileURL(join(root, "src", "usage-panel.ts")).href);
 // A language's window title entries, compiled as the plugin compiles them (#110).
 const { compileTitles, TITLE_PATTERN_OPTIONS } = await import(pathToFileURL(join(root, "src", "titles.ts")).href);
 // bb's strings, which tell a template's leading label (src/engine.ts `patternsFor`).
@@ -307,7 +312,7 @@ const queueStatuses = {};
 /** A language's window title entries, compiled as the plugin compiles them (`titleRules`, #110). */
 const titleRulesOf = {};
 for (const code of locales) {
-  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [], titles = [] } = await import(
+  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [], titles = [], usageWindow = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   titleRulesOf[code] = titleRules({ locale: code, titles, dictionary, compileTitles, compilePatterns, options: TITLE_PATTERN_OPTIONS });
@@ -327,6 +332,11 @@ for (const code of locales) {
     engine,
     protection,
     dom: domReads,
+    // The usage panel's window buttons, read in their spans (#206).
+    usage: usageInputs(usageWindow, {
+      name: { texts: USAGE_NAME_TEXTS, selector: USAGE_WINDOW_NAME_SELECTOR },
+      left: { texts: USAGE_LEFT_TEXTS, selector: USAGE_WINDOW_LEFT_SELECTOR },
+    }),
   });
   // As the plugin reads them in a queued row (`translateValue` with its
   // templates, engine.ts `patternsFor`).
@@ -528,7 +538,9 @@ async function startBb() {
   // bb's plugin build toolchain, there before bb starts (#425): `plugin
   // install` builds without a download. Optional: without it bb downloads
   // its own, as before.
-  toolchain = await seedToolchain({ app, dataDir, env: guardEnv(process.env, GUARDED), log });
+  // Its npm and checks carry this run's mark (RUN_ENV): the end of the run,
+  // after a signal too, stops what is left of them.
+  toolchain = await seedToolchain({ app, dataDir, env: { ...guardEnv(process.env, GUARDED), [RUN_ENV]: work }, log });
   log(
     toolchain.seeded
       ? `toolchain ${toolchain.name}: seeded from ${toolchain.from}`
@@ -702,6 +714,13 @@ function finish() {
 // ---------------------------------------------------------------------------
 // The browser
 // ---------------------------------------------------------------------------
+
+/**
+ * A screenshot of `page` to `path`, every one of the run's: the names of a
+ * provider's accounts (an e-mail, `ACCOUNT_NAME_SELECTOR`) are masked, also
+ * on a screen that did not load as it should.
+ */
+const screenshot = (page, path) => page.screenshot({ path, mask: [page.locator(ACCOUNT_NAME_SELECTOR)] });
 
 /**
  * A browser context of the check. The browser never reaches the ports of
@@ -878,7 +897,7 @@ async function finishOnboarding(browser) {
   } catch (error) {
     // What bb showed instead goes into the report directory.
     mkdirSync(values.out, { recursive: true });
-    await page.screenshot({ path: join(values.out, "first-run-guide.png") }).catch(() => {});
+    await screenshot(page, join(values.out, "first-run-guide.png")).catch(() => {});
     throw error;
   } finally {
     await context.close();
@@ -1196,8 +1215,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      * behind it; a scope without a label is not scored either.
      */
     const record = async (name, justOpened = false, agent = [], scope = null) => {
-      // The names of a provider's accounts (an e-mail) stay out of the screenshots.
-      if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`), mask: [page.locator(ACCOUNT_NAME_SELECTOR)] });
+      if (shots) await screenshot(page, join(dir, `${name}${suffix}.png`));
       const overlay = await page.evaluate(coveringOverlay, overlaysFor(justOpened, scope));
       if (overlay) {
         problem(`${code} ${name}@${width}: ${overlay} covers the screen`);
@@ -1228,6 +1246,8 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       return scanned.clipped.length;
     };
     const steps = { code, width, record, clipsOf, change: Boolean(bb) };
+    // The usage panel shows this machine's providers' windows: with the agent threads' logins (#206).
+    const windows = !values["no-threads"];
     /**
      * The window title of the route just scored (#110, `titleVerdict`),
      * counted apart from its labels. On a thread's screen it is the
@@ -1236,8 +1256,12 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      * problem (#106).
      */
     const checkTitle = async (name, thread) => {
-      const history = await page.evaluate(() => (window.__i18nTitles ?? []).slice());
-      const verdict = titleVerdict(history, titleRulesOf[code], countsAsEnglish, thread);
+      // The title and the address as they are now, with what the page recorded.
+      const { history, now } = await page.evaluate(() => ({
+        history: (window.__i18nTitles ?? []).slice(),
+        now: { title: document.title, pathname: location.pathname, search: location.search },
+      }));
+      const verdict = titleVerdict(history, titleRulesOf[code], countsAsEnglish, thread, now);
       if (verdict?.trap) {
         problem(`${code} ${name}@${width}: the window title is "${verdict.title}", not the thread's title "${verdict.english}" (#106)`);
       }
@@ -1253,7 +1277,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         await open(route);
         if (!(await settle(page))) {
           problem(`${code} ${name}@${width}: no translated label appeared`);
-          if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
+          if (shots) await screenshot(page, join(dir, `${name}${suffix}.png`));
           return false;
         }
         if (prepare) await prepare();
@@ -1283,7 +1307,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       if (!(await visit(route, name, [], prepare, screen))) continue;
       // The sidebar's usage panel, on the home screen (#206); the phone's
       // is in its drawer (`checkPhoneMenus`).
-      if (route === "/" && !phone) await checkUsagePanel(page, USAGE_PANEL.desktop, USAGE_PANEL.home, { code, width, record });
+      if (route === "/" && !phone) await checkUsagePanel(page, USAGE_PANEL.desktop, USAGE_PANEL.home, { code, width, record, windows });
       // A select's reopen that failed leaves a fresh, empty page (a dropped
       // connection, `open`, #85) or one without the app (no translated
       // label): the route's steps after it are not checked, each a problem
@@ -1388,8 +1412,15 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
  * the sidebar `within`, scored as the screen `name` inside the panel only
  * (`record`; in the layout that only measures clipped labels, measured),
  * then closed again. What fails is a problem of that screen.
+ *
+ * bb opens it on a usage source of its own choosing: with Account Pooler
+ * turned on (EXPERIMENTS) that is the pool, which has no account, so the
+ * panel shows its empty state (CI's, without provider logins). With
+ * `windows` (a run with the agent threads, whose providers are signed in)
+ * this machine is picked in the panel's source menu instead, and its
+ * providers' windows must be shown before the panel is scored.
  */
-async function checkUsagePanel(page, within, name, { code, width, record }) {
+async function checkUsagePanel(page, within, name, { code, width, record, windows = false }) {
   const trigger = page.locator(`${within} ${USAGE_PANEL.trigger}`).filter({ visible: true }).first();
   const panel = page.locator(`${within} ${USAGE_PANEL.panel}`).first();
   try {
@@ -1399,6 +1430,23 @@ async function checkUsagePanel(page, within, name, { code, width, record }) {
     // It grows open, then bb loads the usage into it and the plugin
     // translates what came.
     await page.waitForTimeout(1500);
+    if (windows) {
+      await panel.locator(USAGE_PANEL.picker).first().click({ timeout: 5000 });
+      const machine = page.locator(OPEN_MENUS.map((menu) => `${menu} ${USAGE_PANEL.machine}`).join(", ")).first();
+      await machine.waitFor({ state: "visible", timeout: 5000 }).catch(() => {
+        throw new Error("the usage panel's source menu offers no machine");
+      });
+      await machine.click({ timeout: 5000 });
+      await page.locator(OPEN_MENU).first().waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+      await panel
+        .locator(USAGE_PANEL.window)
+        .first()
+        .waitFor({ state: "visible", timeout: 20000 })
+        .catch(() => {
+          throw new Error("no usage window of this machine's providers appeared (are they signed in?)");
+        });
+      await page.waitForTimeout(500);
+    }
     await settle(page);
     await record(name, false, [], `${within} ${USAGE_PANEL.panel}`);
   } catch (error) {
@@ -1450,7 +1498,7 @@ async function checkPhoneMenus(page, code, menuThread, record) {
     return;
   }
   // The usage panel in the drawer's footer (#206), closed again before the row's menu.
-  await checkUsagePanel(page, USAGE_PANEL.phone, USAGE_PANEL.drawer, { code, width, record });
+  await checkUsagePanel(page, USAGE_PANEL.phone, USAGE_PANEL.drawer, { code, width, record, windows: !values["no-threads"] });
   try {
     const titles = sidebar.locator(".bb-thread-title");
     const row = menuThread
@@ -1813,7 +1861,7 @@ async function checkLocaleDialogs(browser, code, fixtures) {
   await prepareContext(context, code);
   const page = await context.newPage();
   const record = async (name) => {
-    await page.screenshot({ path: join(dir, `${name}.png`) });
+    await screenshot(page, join(dir, `${name}.png`));
     const guide = await page.evaluate(coveringOverlay, overlaysFor(false));
     if (guide) {
       dialogProblem(`${code} ${name}: ${guide} covers the screen`);
@@ -1910,7 +1958,7 @@ async function marketplaceShots(browser, threads) {
     const page = await context.newPage();
     await page.goto(pageUrl(base, shot.route), { waitUntil: "domcontentloaded", timeout: 25000 });
     if (!(await settle(page))) problem(`marketplace screenshot ${shot.file}: no translated label appeared`);
-    await page.screenshot({ path: join(values.shots, shot.file) });
+    await screenshot(page, join(values.shots, shot.file));
     log(`marketplace screenshot ${shot.file}`);
     await context.close();
   }

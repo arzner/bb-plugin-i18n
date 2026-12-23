@@ -162,7 +162,7 @@ export function evaluate(
     if (!checked.has(code)) failures.push(`${code}: checked on main, missing here`);
   }
   if (titles.length) {
-    notes.push(`Window titles left English, not counted by this check (#110): ${titles.join(", ")}; see report.md.`);
+    notes.push(`Window titles left English (distinct titles), not counted by this check (#110): ${titles.join(", ")}; see report.md.`);
   }
   if (nested.length) {
     notes.push(`Clipped labels in child elements, not counted by this check yet (#72): ${nested.join(", ")}; see report.md.`);

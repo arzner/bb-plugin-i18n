@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import {
+  cpSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -7,6 +8,7 @@ import {
   readFileSync,
   readdirSync,
   readlinkSync,
+  renameSync,
   rmSync,
   utimesSync,
   writeFileSync,
@@ -22,13 +24,16 @@ import {
   KNOWN_TOOLCHAIN_CODE,
   MARKER,
   NO_SEED,
+  SEED_SWITCH,
   SERVER_BUNDLE,
+  UNCHECKED,
   cacheRoot,
+  codePieces,
   downloadedItself,
   prepare,
+  runFor,
   seed,
   specOf,
-  toolchainCode,
   toolchainSpec,
   verify,
 } from "./livecheck-toolchain.mjs";
@@ -80,10 +85,7 @@ async function getPluginBuildToolchain(args) {
 }
 
 /** The fingerprint of the fixture's code, as KNOWN_TOOLCHAIN_CODE lists a checked one. */
-const knownOf = (source) => {
-  const start = source.indexOf("var PLUGIN_TOOLCHAIN_PINS = {");
-  return [toolchainCode(source.slice(start, source.indexOf("function errorPromoting(dir) {")))];
-};
+const knownOf = (source) => [toolchainSpec(source, []).code];
 
 describe("toolchainSpec", () => {
   const source = bundle();
@@ -114,6 +116,27 @@ describe("toolchainSpec", () => {
 
   it("does not mind the bundler's numbers on the names", () => {
     expect(toolchainSpec(bundle({ suffix: "37" }), known).error).toBeUndefined();
+  });
+
+  it("minds every string of the code and the pinned packages' names and order", () => {
+    // The marker's name: a bb that reads another marker in the same directory.
+    expect(toolchainSpec(bundle({ marker: ".bb-toolchain2.json" }), known).error).toMatch(/is not the one the seed was checked against/);
+    // Another package at the same version.
+    const renamed = bundle({ pins: { esbuild: "0.28.2", "@tailwindcss/node": "4.3.0", "@tailwindcss/oxide-wasm": "4.3.0", tailwindcss: "4.3.0" } });
+    expect(toolchainSpec(renamed, known).error).toMatch(/is not the one the seed was checked against/);
+    const reordered = bundle({ pins: { "@tailwindcss/node": "4.3.0", esbuild: "0.28.2", "@tailwindcss/oxide": "4.3.0", tailwindcss: "4.3.0" } });
+    expect(toolchainSpec(reordered, known).error).toMatch(/is not the one the seed was checked against/);
+    // A number in a string is no bundler's number.
+    expect(toolchainSpec(bundle().replace('"noop.js"', '"noop2.js"'), known).error).toMatch(/is not the one/);
+  });
+
+  it("splits code from its strings, templates and their code included", () => {
+    const source = String.raw`a2 = ${"`"}x${"${"}b3 + "y"}z${"`"} + "c\"d" + f(${"`"}${"${"} {k: 1}.k }${"`"})`;
+    expect(source).toBe('a2 = `x${b3 + "y"}z` + "c\\"d" + f(`${ {k: 1}.k }`)');
+    const pieces = codePieces(source);
+    expect(pieces.map(({ text }) => text).join("")).toBe(source);
+    expect(pieces.filter(({ code }) => code).map(({ text }) => text)).toEqual(["a2 = ", "b3 + ", " + ", " + f(", " {k: 1}.k ", ")"]);
+    expect(pieces.filter(({ code }) => !code).map(({ text }) => text).join("|")).toBe('`|x${|"y"|}|z`|"c\\"d"|`|${|}|`');
   });
 
   it("gives no seed to a bb whose toolchain code reads otherwise, or that looks elsewhere", () => {
@@ -296,14 +319,72 @@ describe("prepare, verify and seed", () => {
 
   it("verify: bb's marker must be there, each pin at its version, each package loading", async () => {
     const dir = await prepare(spec, join(work, "cache"), options());
-    expect(await verify(dir, spec.pins)).toBeNull();
+    expect(await verify(dir, spec)).toBeNull();
     writeFileSync(join(dir, "node_modules", "tailwindcss", "index.js"), 'throw new Error("Cannot find native binding.");');
-    expect(await verify(dir, spec.pins)).toBe("tailwindcss does not load: Cannot find native binding.");
+    expect(await verify(dir, spec)).toBe("tailwindcss does not load: Cannot find native binding.");
     rmSync(join(dir, "node_modules", "tailwindcss"), { recursive: true });
-    expect(await verify(dir, spec.pins)).toBe("tailwindcss is not there");
+    expect(await verify(dir, spec)).toBe("tailwindcss is not there");
     rmSync(join(dir, MARKER));
-    expect(await verify(dir, spec.pins)).toBe(`${MARKER} is missing`);
+    expect(await verify(dir, spec)).toBe(`${MARKER} is missing`);
   }, 20000);
+
+  it("verify: bb's marker as bb reads it, with this bb's pins", async () => {
+    const dir = await prepare(spec, join(work, "cache"), options());
+    for (const [text, why] of [
+      ["", /does not read/],
+      ["{ pins", /does not read/],
+      ["{}", /names other pins \(null\), not @tailwindcss/],
+      ['{ "pins": "esbuild@0.27.0" }', /names other pins \("esbuild@0\.27\.0"\)/],
+      ["null", /names other pins/],
+    ]) {
+      writeFileSync(join(dir, MARKER), text);
+      expect(await verify(dir, spec)).toMatch(why);
+    }
+    // A cache whose marker bb would refuse is installed again.
+    const lines = [];
+    await prepare(spec, join(work, "cache"), { ...options(), log: (line) => lines.push(line) });
+    expect(triesMade()).toBe(2);
+    expect(lines[0]).toMatch(/fails the check \(\.bb-toolchain\.json names other pins/);
+    expect(await verify(dir, spec)).toBeNull();
+  }, 20000);
+
+  it("verify: a pinned package must be in the toolchain itself, not in a node_modules above it", async () => {
+    const outer = join(work, "outer");
+    const dir = await prepare(spec, join(outer, "cache"), options());
+    // tailwindcss moves out of the toolchain, to where a project's node_modules would have it.
+    mkdirSync(join(outer, "node_modules"), { recursive: true });
+    renameSync(join(dir, "node_modules", "tailwindcss"), join(outer, "node_modules", "tailwindcss"));
+    expect(await verify(dir, spec)).toMatch(/^tailwindcss is not in the toolchain but in .*outer\/node_modules\/tailwindcss$/);
+  }, 20000);
+
+  it("repairs a broken toolchain once when two runs find it at the same time", async () => {
+    const cache = join(work, "cache");
+    const dir = await prepare(spec, cache, options());
+    writeFileSync(join(dir, MARKER), "{}");
+    const [first, second] = await Promise.all([prepare(spec, cache, options()), prepare(spec, cache, options())]);
+    expect([first, second]).toEqual([dir, dir]);
+    // One install at the start, one repair.
+    expect(triesMade()).toBe(2);
+    expect(await verify(dir, spec)).toBeNull();
+    expect(readdirSync(cache)).toEqual([spec.name]);
+  }, 30000);
+
+  it("takes over the lock of a run that is gone", async () => {
+    const cache = join(work, "cache");
+    mkdirSync(join(cache, `.${spec.name}.lock`), { recursive: true });
+    writeFileSync(join(cache, `.${spec.name}.lock`, "owner"), `${2 ** 30}\n`);
+    expect(await prepare(spec, cache, options())).toBe(join(cache, spec.name));
+    expect(existsSync(join(cache, `.${spec.name}.lock`))).toBe(false);
+  }, 20000);
+
+  it("keeps all its tries within its time, and gives up when it runs out", async () => {
+    const started = Date.now();
+    await expect(prepare(spec, join(work, "cache"), { ...options("hang-9"), timeoutMs: 60000, budgetMs: 16000 })).rejects.toThrow(
+      /^bb's plugin build toolchain not installed \(3 tries\): npm install did not finish within \d+s; its time \(16s\) ran out$/,
+    );
+    expect(Date.now() - started).toBeLessThan(25000);
+    expect(triesMade()).toBe(1);
+  }, 40000);
 
   it("sweeps staging directories a killed install left a day ago, and no newer ones", async () => {
     const cache = join(work, "cache");
@@ -327,7 +408,7 @@ describe("prepare, verify and seed", () => {
     mkdirSync(dataDir);
     // The real list of checked code does not know the fixture: no seed.
     const refused = await seed({ app, dataDir, root: join(work, "cache"), ...options() });
-    expect(refused).toEqual({ seeded: false, reason: expect.stringMatching(/is not the one the seed was checked against$/) });
+    expect(refused).toEqual({ seeded: false, code: UNCHECKED, reason: expect.stringMatching(/is not the one the seed was checked against$/) });
     expect(existsSync(join(dataDir, "plugins"))).toBe(false);
     expect(triesMade()).toBe(0);
     // With the fixture's code known.
@@ -338,10 +419,11 @@ describe("prepare, verify and seed", () => {
       const bin = join(seeded.target, "node_modules", ".bin", "esbuild");
       expect(lstatSync(bin).isSymbolicLink()).toBe(true);
       expect(readlinkSync(bin)).toBe("../esbuild/index.js");
-      expect(await verify(seeded.target, spec.pins)).toBeNull();
+      expect(await verify(seeded.target, spec)).toBeNull();
       // A data directory that has one already is left alone.
       expect(await seed({ app, dataDir, root: join(work, "cache"), known, ...options() })).toEqual({
         seeded: false,
+        code: "not-copied",
         reason: `${seeded.target} is there already`,
       });
     }
@@ -361,7 +443,7 @@ describe("prepare, verify and seed", () => {
       throw Object.assign(new Error("ENOSPC: no space left on device, write"), { code: "ENOSPC" });
     };
     const result = await seed({ app, dataDir, root: join(work, "cache"), known, copy: halfway, ...options() });
-    expect(result).toEqual({ seeded: false, reason: expect.stringMatching(/^not copied into .*\(ENOSPC: no space left on device, write\)$/) });
+    expect(result).toEqual({ seeded: false, code: "not-copied", reason: expect.stringMatching(/^not copied into .*\(ENOSPC: no space left on device, write\)$/) });
     expect(existsSync(join(dataDir, "plugins", spec.name))).toBe(false);
   }, 20000);
 
@@ -372,8 +454,47 @@ describe("prepare, verify and seed", () => {
     const dataDir = join(work, "data");
     mkdirSync(dataDir);
     const result = await seed({ app, dataDir, root: join(work, "cache"), known: knownOf(bundle()), ...options("fail-9") });
-    expect(result).toEqual({ seeded: false, reason: expect.stringMatching(/^bb's plugin build toolchain not installed \(3 tries\)/) });
+    expect(result).toEqual({ seeded: false, code: "not-ready", reason: expect.stringMatching(/^bb's plugin build toolchain not installed \(3 tries\)/) });
     expect(readdirSync(dataDir)).toEqual([]);
+  }, 30000);
+
+  it("runFor: a try that runs out of time loses its whole process group, a child that outlives its leader too", async () => {
+    const pidFile = join(work, "child.pid");
+    const script = `
+      const { spawn } = require("node:child_process");
+      const child = spawn(process.execPath, ["-e", "process.on('SIGTERM', () => {}); setInterval(() => {}, 1000)"], { stdio: "ignore" });
+      require("node:fs").writeFileSync(${JSON.stringify(pidFile)}, String(child.pid));
+      setInterval(() => {}, 1000);
+    `;
+    const result = await runFor(process.execPath, ["-e", script], { env: process.env, cwd: work, timeoutMs: 1500 });
+    expect(result.timedOut).toBe(true);
+    const pid = Number(readFileSync(pidFile, "utf8"));
+    await new Promise((wait) => setTimeout(wait, 300));
+    expect(() => process.kill(pid, 0)).toThrow(/ESRCH/);
+  }, 20000);
+
+  it("seed: none when LIVECHECK_TOOLCHAIN_SEED=off", async () => {
+    const result = await seed({ app: join(work, "no-app"), dataDir: join(work, "data"), root: join(work, "cache"), ...options(), env: { [SEED_SWITCH]: "off" } });
+    expect(result).toEqual({ seeded: false, code: "off", reason: `${SEED_SWITCH}=off` });
+  });
+
+  it("seed: a copy that fails its check where bb reads it is taken away; the cache's is installed again, once", async () => {
+    const app = join(work, "bb-app");
+    mkdirSync(dirname(join(app, SERVER_BUNDLE)), { recursive: true });
+    writeFileSync(join(app, SERVER_BUNDLE), bundle());
+    const dataDir = join(work, "data");
+    mkdirSync(dataDir);
+    // A copy that loses esbuild's binary on the way, as a toolchain that had it from above its directory.
+    const broken = (from, to, how) => {
+      cpSync(from, to, how);
+      writeFileSync(join(to, "node_modules", "esbuild", "index.js"), 'exports.transform = async () => { throw new Error("no binary"); };');
+    };
+    const lines = [];
+    const result = await seed({ app, dataDir, root: join(work, "cache"), known: knownOf(bundle()), copy: broken, ...options(), log: (line) => lines.push(line) });
+    expect(result).toEqual({ seeded: false, code: "not-copied", reason: expect.stringMatching(/the copy in .* fails the check: esbuild's binary does not run: no binary$/) });
+    expect(existsSync(join(dataDir, "plugins", spec.name))).toBe(false);
+    expect(triesMade()).toBe(2);
+    expect(lines.filter((line) => line.includes("the copy in"))).toHaveLength(2);
   }, 30000);
 
   it("downloadedItself: what bb's server logs when it downloads the toolchain", () => {
@@ -397,5 +518,6 @@ describe("prepare, verify and seed", () => {
     expect(unknown.stderr).toMatch(/no toolchain seed for this bb: its toolchain code \(fingerprint [0-9a-f]{12}\) is not the one/);
     expect(cli("--name").status).toBe(2);
     expect(cli("--bb-app", app, "--what").status).toBe(2);
+    expect(cli("--bb-app", app, "--budget", "soon").status).toBe(2);
   });
 });

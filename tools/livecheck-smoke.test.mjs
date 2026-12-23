@@ -258,17 +258,19 @@ describe("screen scenario", () => {
   });
 
   it("takes a bb whose toolchain code the seed does not know, and no other reason for no seed", () => {
-    const unknown = screenRun();
-    unknown.report.toolchain = {
-      seeded: false,
-      reason: "bb-app /usr/local/lib/node_modules/bb-app: its toolchain code (fingerprint 0123456789ab) is not the one the seed was checked against",
-      downloaded: true,
-    };
-    expect(screenErrors(unknown, { locale: "de", bbApp: "0.51.0" })).toEqual([]);
+    for (const reason of [
+      "bb-app /usr/local/lib/node_modules/bb-app: its toolchain code (fingerprint 0123456789ab) is not the one the seed was checked against",
+      "bb-app /usr/local/lib/node_modules/bb-app: its server has no plugin build toolchain code the seed knows",
+      "bb-app /usr/local/lib/node_modules/bb-app: its server looks for the toolchain somewhere else than <data>/plugins",
+    ]) {
+      const unknown = screenRun();
+      unknown.report.toolchain = { seeded: false, code: "unchecked-bb", reason, downloaded: true };
+      expect(screenErrors(unknown, { locale: "de", bbApp: "0.51.0" })).toEqual([]);
+    }
     const failed = screenRun();
-    failed.report.toolchain = { seeded: false, reason: "bb's plugin build toolchain not installed (3 tries): npm install failed", downloaded: true };
+    failed.report.toolchain = { seeded: false, code: "not-ready", reason: "bb's plugin build toolchain not installed (3 tries): npm install failed", downloaded: true };
     expect(screenErrors(failed, { locale: "de", bbApp: "0.51.0" })).toEqual([
-      "bb's plugin build toolchain was not seeded: bb's plugin build toolchain not installed (3 tries): npm install failed",
+      "bb's plugin build toolchain was not seeded (not-ready): bb's plugin build toolchain not installed (3 tries): npm install failed",
     ]);
     const shapeless = screenRun();
     shapeless.report.toolchain = { seeded: "yes" };

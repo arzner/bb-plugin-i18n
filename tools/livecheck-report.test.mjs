@@ -439,8 +439,9 @@ describe("buildReport", () => {
       name: seeded.name,
       downloaded: false,
     });
-    expect(buildReport({ ...base, toolchain: { seeded: false, reason: "no seed", downloaded: true } }).toolchain).toEqual({
+    expect(buildReport({ ...base, toolchain: { seeded: false, code: "unchecked-bb", reason: "no seed", downloaded: true } }).toolchain).toEqual({
       seeded: false,
+      code: "unchecked-bb",
       reason: "no seed",
       downloaded: true,
     });
@@ -854,8 +855,17 @@ describe("renderMarkdown", () => {
         '- "Keyboard · Settings" on settings_keyboard (an entry holds, not translated)\n',
     );
     expect(evaluate(report, null).notes).toContain(
-      "Window titles left English, not counted by this check (#110): de 2; see report.md.",
+      "Window titles left English (distinct titles), not counted by this check (#110): de 2; see report.md.",
     );
+    // The same title covered on one screen and not on another (a screen bb moved) is listed twice.
+    const moved = newLocaleResult();
+    noteTitle(moved, "settings_appearance", { state: "english", title: "Appearance · Settings", covered: true });
+    noteTitle(moved, "appearance", { state: "english", title: "Appearance · Settings", covered: false });
+    const both = buildReport({ bbApp: "0.52.0", problems: [], routes: 2, threadsPlanned: 0, threads: [], results: { de: moved } });
+    expect(both.locales.de.titles.english).toEqual([
+      { text: "Appearance · Settings", screens: ["settings_appearance"], covered: true },
+      { text: "Appearance · Settings", screens: ["appearance"], covered: false },
+    ]);
     expect(evaluate(report, null).failures).toEqual(["de: the phone layout was not checked"]);
   });
 

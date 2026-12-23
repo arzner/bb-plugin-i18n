@@ -167,10 +167,13 @@ export const ROUTE_STEPS = Object.freeze({
  * the phone's drawer (`drawer-usage`); each is scored inside the panel
  * only, then closed again. The throwaway bb signs in to no provider and
  * stores no key for it: without logins (CI, `--no-threads`) the panel shows
- * its own labels and the Account Pooler's empty state; with the agent
- * threads' provider logins, also their accounts' windows, whose names and
- * plan badges are no labels of bb's (`ACCOUNT_NAME_SELECTOR` and the plan
- * badge are not scored, and the screenshots mask the names).
+ * its own labels and the Account Pooler's empty state, the source bb picks
+ * there; with the agent threads' provider logins the check picks this
+ * machine in the panel's source menu, and its providers' windows must
+ * show (their short names and the time left are read in their spans,
+ * `usageInputs`). An account's name and plan badge are no labels of bb's
+ * (`ACCOUNT_NAME_SELECTOR` and the plan badge are not scored, and the
+ * screenshots mask the names).
  */
 export const USAGE_PANEL = Object.freeze({
   trigger: 'button[id^="plugin-sidebar-footer-trigger-bb--provider-usage-"]',
@@ -181,6 +184,14 @@ export const USAGE_PANEL = Object.freeze({
   /** Its screens: on the home screen, and in the phone's drawer. */
   home: "home-usage",
   drawer: "drawer-usage",
+  /**
+   * The picker of its source in its header (provider-usage `gt`), this
+   * machine in the picker's menu (its `Laptop` icon; an Account Pooler has
+   * `Layers`), and a usage window's button (provider-usage `dt`).
+   */
+  picker: '[data-provider-usage-header] button[aria-haspopup="menu"]',
+  machine: '[role="menuitemradio"]:has(> [data-icon="Laptop"]:first-child)',
+  window: '[role="tabpanel"] button[aria-expanded]:not([aria-haspopup])',
 });
 
 /**
@@ -1492,11 +1503,26 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
 }
 
 /**
- * A thread's screen (`/threads/<id>`, `/projects/<id>/threads/<id>`, in any
- * case, as bb's router reads it): its window title is the thread's title, a
- * name a person gave, which no title entry may reach (src/titles.ts, #106).
+ * Whether `pathname` is a thread's screen (`/threads/<id>`,
+ * `/projects/<id>/threads/<id>`, read as bb's router reads it: decoded,
+ * literals in any case, src/titles.ts `segmentsOf`): its window title is
+ * the thread's title, a name a person gave, which no title entry may reach
+ * (#106).
  */
-export const THREAD_SCREEN = /^\/(?:projects\/[^/]+\/)?threads(?:\/|$)/i;
+export function threadScreen(pathname) {
+  const parts = pathname
+    .replace(/\/+$/, "")
+    .replace(/^\/+/, "")
+    .split("/")
+    .map((part) => {
+      try {
+        return decodeURIComponent(part).toLowerCase();
+      } catch {
+        return part.toLowerCase();
+      }
+    });
+  return parts[0] === "threads" || (parts[0] === "projects" && parts[2] === "threads");
+}
 
 /**
  * In the page: every window title the page had, oldest first, each with
@@ -1547,13 +1573,17 @@ export function titleRules({ locale, titles, dictionary, compileTitles, compileP
 
 /**
  * What the check makes of the window title of a screen (#110), from the
- * page's titles (`recordTitles`) and the language's title entries (`rules`,
- * `compileTitles` of src/titles.ts; null for a language without any):
+ * page's titles (`recordTitles`), the title and address the window has now
+ * (`now`, `{ title, pathname, search }`: an address that changed while the
+ * title stayed is in no entry of the history) and the language's title
+ * entries (`rules`, `compileTitles` of src/titles.ts; null for a language
+ * without any):
  *
  * - `{ state: "thread", title, english }` on a thread's screen
- *   (`THREAD_SCREEN`): the thread's title, not scored. `thread`, the
- *   thread's title where the check knows it, must be what is shown; `trap`
- *   says it is not (a translated thread title, #106);
+ *   (`threadScreen`): the thread's title, not scored. `thread`, the
+ *   thread's title where the check knows it, must be what is shown, an
+ *   empty title too; `trap` says it is not (a translated thread title, a
+ *   title left from another screen, #106);
  * - `{ state: "translated", title, english }`: the plugin's translation of
  *   what bb wrote right before, for this address, as its entries give it,
  *   or bb's title that an entry keeps as it is ("Workflows · Plugins" in
@@ -1565,16 +1595,22 @@ export function titleRules({ locale, titles, dictionary, compileTitles, compileP
  * - `{ state: "kept", title }`: as bb wrote it, and no English to count;
  * - null: no title.
  */
-export function titleVerdict(history, rules, english, thread = null) {
-  const shown = history.at(-1);
-  if (!shown || !shown.title) return null;
+export function titleVerdict(history, rules, english, thread = null, now = null) {
+  const entries = [...history];
+  const last = entries.at(-1);
+  const moved = (entry) =>
+    !entry || entry.title !== now.title || entry.pathname !== now.pathname || (entry.search ?? "") !== (now.search ?? "");
+  if (now && moved(last)) entries.push(now);
+  const shown = entries.at(-1);
+  if (!shown) return null;
   const where = { pathname: shown.pathname, search: shown.search ?? "" };
-  const before = history.length > 1 ? history.at(-2) : null;
-  const sameAddress = before && before.pathname === shown.pathname && (before.search ?? "") === where.search;
-  if (THREAD_SCREEN.test(where.pathname)) {
+  if (threadScreen(where.pathname)) {
     const verdict = { state: "thread", title: shown.title, english: thread ?? shown.title };
     return thread !== null && shown.title !== thread ? { ...verdict, trap: true } : verdict;
   }
+  if (!shown.title) return null;
+  const before = entries.length > 1 ? entries.at(-2) : null;
+  const sameAddress = before && before.pathname === shown.pathname && (before.search ?? "") === where.search;
   if (sameAddress && before.title !== shown.title && rules?.translate(before.title, where) === shown.title) {
     return { state: "translated", title: shown.title, english: before.title };
   }
@@ -1629,6 +1665,37 @@ export function clipSize(box, clipped) {
   return { ...size, height: box.clientHeight, neededHeight: box.scrollHeight, widthCut };
 }
 
+/** A usage text of a template (a number or a name in it), not an exact text ("now"). */
+const USAGE_TEMPLATE = /\{(?:n|name)\d*\}/;
+
+/**
+ * What the page takes of a language's entries for the texts of the usage
+ * panel's window buttons (#206; `usageWindow` of src/dictionaries/<lang>.ts,
+ * #193): for the short name and the time left (`kinds`: `{ name: { texts,
+ * selector }, left: … }`, the English forms of src/usage-panel.ts
+ * `USAGE_NAME_TEXTS` and `USAGE_LEFT_TEXTS` and the selectors of their
+ * spans, src/translate.ts `USAGE_WINDOW_NAME_SELECTOR` and
+ * `USAGE_WINDOW_LEFT_SELECTOR`), the translations as a list and template
+ * sources, held only in that span, as the plugin holds them ("5h" is a
+ * thread's age elsewhere); and every entry's English and translation, for
+ * the record of a node's English (`translationMatcher`, which only reads a
+ * change the plugin made).
+ */
+export function usageInputs(entries, kinds) {
+  const spans = [];
+  const pairs = [];
+  const exact = [];
+  for (const { texts, selector } of Object.values(kinds)) {
+    const own = entries.filter(({ en }) => texts.includes(en));
+    const templates = own.filter(({ en }) => USAGE_TEMPLATE.test(en));
+    const words = own.filter(({ en }) => !USAGE_TEMPLATE.test(en));
+    spans.push({ selector, list: words.flatMap(({ text }) => text.split("|")), sources: templateSources(templates) });
+    pairs.push(...templatePairSources(templates));
+    exact.push(...words.flatMap(({ en, text }) => text.split("|").map((form) => [en, form])));
+  }
+  return { spans, pairs, exact };
+}
+
 /**
  * What `pageScript` takes for one language, from its dictionary module
  * (src/dictionaries/<lang>.ts: `dictionary`, its default export, and
@@ -1647,7 +1714,9 @@ export function clipSize(box, clipped) {
  * name hints of the places whose texts the plugin translates on a screen
  * (`{ en, text }`, src/dictionaries/<lang>.ts `nameHints`: a queued
  * message's notice and wait, #389, #390), read like templates, so such a
- * text counts as translated and its English can be put back.
+ * text counts as translated and its English can be put back. `usage`: the
+ * texts of the usage panel's window buttons (`usageInputs`), translated
+ * only in their spans (`window.__i18nUsage`).
  */
 export function pageInputs({
   dictionary,
@@ -1661,6 +1730,7 @@ export function pageInputs({
   engine = null,
   protection = null,
   dom = null,
+  usage = null,
 }) {
   // Translations of dict/<lang>/context.json count as translations too; an
   // entry that keeps its label English in one place does not, or that label
@@ -1683,8 +1753,11 @@ export function pageInputs({
     list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
     punctuation,
     sources: [...templateSources([...patterns, ...slots, ...lines, ...placed], lists.text), ...summaries],
-    entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
-    templatePairs: templatePairSources([...patterns, ...slots, ...lines, ...placed], lists),
+    entries: [...Object.entries(dictionary), ...contextEntries, ...(usage?.exact ?? [])].filter(
+      ([english, text]) => text && text !== english,
+    ),
+    templatePairs: [...templatePairSources([...patterns, ...slots, ...lines, ...placed], lists), ...(usage?.pairs ?? [])],
+    usage: usage?.spans ?? null,
     summary:
       engine === null
         ? null
@@ -1752,6 +1825,9 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   const shown = scope
     ? (element) => rectsOf(element).length > 0 && visible(element, { visibilityProperty: true })
     : (element) => Boolean(offsetParentOf(element)) || dom.tagName(element) === "BODY";
+  // A text of a usage window's button, translated in its span (#206).
+  const usageText = (parent, text) =>
+    Boolean(window.__i18nUsage?.some(({ selector, translated }) => dom.matches(parent, selector) && translated(text)));
   const left = [];
   let translated = 0;
   for (const root of roots) {
@@ -1762,7 +1838,7 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
       if (!parent || agent?.has(node) || unscored(parent)) continue;
       if (!shown(parent)) continue;
       const text = node.data.replace(/\s+/g, " ").trim();
-      if (window.__i18nTranslated(text)) {
+      if (window.__i18nTranslated(text) || usageText(parent, text)) {
         translated += 1;
         continue;
       }
@@ -1836,34 +1912,44 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // Labels whose words sit in child elements (#72): the element that cuts
   // them has no translation of its own, and the child that holds it does
   // not overflow (`<p class="line-clamp-2"><span>…</span></p>`, an inline
-  // span in a `truncate` button). Only small labels, of at most
-  // NESTED_TEXTS text nodes inside, one of them a translation of ours: a
-  // layout container that clips a whole list is no label. Deepest first;
-  // an element that holds one already measured (a clipped label of its
-  // own, or one found here) is not measured again. The same rule: counted
-  // where bb's English fits (`englishFits` puts it back into every text
-  // inside). Reported apart from the clipped labels (`nested`).
+  // span in a `truncate` button). Only small labels: at most NESTED_TEXTS
+  // texts inside that the counts above count (shown, not an agent's), one
+  // of them a translation of ours, and of at most NESTED_WALK texts in all:
+  // a layout container that clips a whole list is no label. Nor is one
+  // that holds a person's name, a text under translate="no" or a label bb
+  // cuts by design (`unclipped`). Deepest first; an element whose
+  // translations of ours all lie in elements measured already (a clipped
+  // label of its own, or one found here) is not measured again. The same
+  // rule: counted where bb's English fits (`englishFits` puts it back into
+  // every text inside). Reported apart from the clipped labels (`nested`).
   const NESTED_TEXTS = 3;
+  const NESTED_WALK = 40;
   const nested = [];
   const measured = [...cutOwn];
-  const holdsMeasured = (element) => measured.some((inner) => inner !== element && dom.contains(element, inner));
+  const measuredIn = (element, node) => measured.some((inner) => inner !== element && dom.contains(inner, node));
   for (let index = holders.length - 1; index >= 0; index -= 1) {
     const element = holders[index];
     const texts = [];
+    let walked = 0;
+    let label = true;
     const inner = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     let textNode;
-    while ((textNode = inner.nextNode()) && texts.length <= NESTED_TEXTS) {
-      if (textNode.data.trim()) texts.push(textNode);
+    while (label && (textNode = inner.nextNode())) {
+      if (!textNode.data.trim()) continue;
+      walked += 1;
+      const parent = textNode.parentElement;
+      if (walked > NESTED_WALK || !parent) label = false;
+      // Hidden, or an agent's words: no part of the label, as in the counts.
+      else if (!shown(parent) || agent?.has(textNode)) continue;
+      else if (unscored(parent) || (unclipped && dom.closest(parent, unclipped))) label = false;
+      else if (texts.push(textNode) > NESTED_TEXTS) label = false;
     }
-    if (!texts.length || texts.length > NESTED_TEXTS || texts.every((node) => originalOf(node) === undefined)) continue;
-    // What it holds is scored, not one of a person's names nor under
-    // translate="no", and held to the English length: no label bb cuts by
-    // design (`unclipped`) is measured through what holds it.
-    if (texts.some((node) => !node.parentElement || unscored(node.parentElement))) continue;
-    if (unclipped && texts.some((node) => dom.closest(node.parentElement, unclipped))) continue;
+    if (!label || !texts.length) continue;
+    const ours = texts.filter((node) => originalOf(node) !== undefined);
+    if (!ours.length) continue;
     const style = getComputedStyle(element);
     const box = clipBox(element, style);
-    if (!window.__i18nClipped(box) || holdsMeasured(element)) continue;
+    if (!window.__i18nClipped(box) || ours.every((node) => measuredIn(element, node))) continue;
     measured.push(element);
     if (englishFits(element, style)) {
       nested.push({ text: texts.map((node) => node.data.replace(/\s+/g, " ").trim()).join(" "), ...window.__i18nClipSize(box) });
@@ -1953,8 +2039,10 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
  * `PROTECTED_SELECTOR` and `PROTECTED_BESIDES_QUEUED_ROW`); and
  * `window.__i18nDom` (null without `dom`), the exports of src/dom.ts
  * (tools/livecheck-engine.mjs `domSource`): the DOM as the prototypes
- * have it, which `scanPage` reads (#361); and `window.__i18nTitles`, the
- * window titles the page had (`recordTitles`, #110).
+ * have it, which `scanPage` reads (#361); `window.__i18nTitles`, the
+ * window titles the page had (`recordTitles`, #110); and
+ * `window.__i18nUsage` (null without `usage`), the texts of the usage
+ * panel's window buttons by their spans (`usageInputs`, #206).
  */
 export function pageScript({
   list,
@@ -1965,6 +2053,7 @@ export function pageScript({
   summary = null,
   protection = null,
   dom = null,
+  usage = null,
 }) {
   const reads = summary && {
     locale: summary.locale,
@@ -1992,5 +2081,8 @@ export function pageScript({
       : `window.__i18nProtected = ((queued, areas) => (element) => queued.queuedArea(element, areas))(${protection.source}, ${JSON.stringify(protection.areas)});`,
     dom === null ? "window.__i18nDom = null;" : `window.__i18nDom = ${dom};`,
     `window.__i18nTitles = (${recordTitles})();`,
+    usage === null
+      ? "window.__i18nUsage = null;"
+      : `window.__i18nUsage = ${JSON.stringify(usage)}.map(({ selector, list, sources }) => ({ selector, translated: (${translatedMatcher})({ list, punctuation: ${JSON.stringify(punctuation)}, sources }) }));`,
   ].join("\n");
 }

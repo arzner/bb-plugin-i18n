@@ -7,10 +7,12 @@ description: >
   the Actions cache per set of versions, runner OS and architecture; checked
   before each use (each package loads, esbuild's binary runs) and installed
   again when it fails. Only a cache miss downloads it, with npm, a time
-  limit per try and three tries. Exports LIVECHECK_TOOLCHAINS for the later
-  steps. A bb whose toolchain code the seed was not checked against gets
-  none, and an install that fails every try only warns: the throwaway bb
-  then downloads its toolchain itself, as before.
+  limit per try, three tries and seven minutes for all of it (the step's
+  limit is above that and the cache's restore). Exports LIVECHECK_TOOLCHAINS
+  for the later steps. A bb whose toolchain code the seed was not checked
+  against gets none, and an install that fails every try only warns and
+  sets LIVECHECK_TOOLCHAIN_SEED=off: the live check then does not try again,
+  and its throwaway bb downloads its toolchain itself, as before.
 inputs:
   bb-app:
     description: Directory of the bb-app package (output `dir` of ./.github/actions/bb-app)
@@ -45,15 +47,17 @@ runs:
         path: ${{ steps.meta.outputs.dir }}
         key: ${{ steps.meta.outputs.key }}
     # Checks a restored toolchain; installs one on a miss or when it fails
-    # the check (three tries of 3 minutes, normally ~5 s).
+    # the check (three tries of at most 3 minutes, 7 minutes in all;
+    # normally ~5 s).
     - id: install
       if: steps.meta.outputs.seed == 'true'
       shell: bash
       env:
         BB_APP: ${{ inputs.bb-app }}
       run: |
-        if ! node tools/livecheck-toolchain.mjs --bb-app "$BB_APP"; then
+        if ! node tools/livecheck-toolchain.mjs --bb-app "$BB_APP" --budget 420; then
           echo "::warning::bb's plugin build toolchain not ready: the live check's bb downloads it itself"
+          echo "LIVECHECK_TOOLCHAIN_SEED=off" >> "$GITHUB_ENV"
           echo "ready=false" >> "$GITHUB_OUTPUT"
           exit 0
         fi

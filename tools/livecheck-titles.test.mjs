@@ -11,7 +11,7 @@ import { DICTIONARIES, TITLES } from "../src/dictionaries/index.ts";
 import { titlesFor } from "../src/engine.ts";
 import { compilePatterns } from "../src/patterns.ts";
 import { TITLE_PATTERN_OPTIONS, compileTitles } from "../src/titles.ts";
-import { THREAD_SCREEN, countsAsEnglish, recordTitles, titleRules, titleVerdict } from "./livecheck-screens.mjs";
+import { countsAsEnglish, recordTitles, threadScreen, titleRules, titleVerdict } from "./livecheck-screens.mjs";
 
 const rulesOf = (locale) =>
   titleRules({
@@ -137,8 +137,12 @@ describe("titleVerdict", () => {
 
   it("leaves a thread's title out, and calls one that is not the thread's a trap (#106)", () => {
     const at = "/projects/proj_1/threads/thr_1";
-    expect(THREAD_SCREEN.test(at) && THREAD_SCREEN.test("/threads/thr_1") && THREAD_SCREEN.test("/THREADS/thr_1")).toBe(true);
-    expect(THREAD_SCREEN.test("/settings/archived")).toBe(false);
+    for (const path of [at, "/threads/thr_1", "/THREADS/thr_1", "/%74hreads/thr_1", "/projects/p/%54hreads/t", "/threads"]) {
+      expect([path, threadScreen(path)]).toEqual([path, true]);
+    }
+    for (const path of ["/settings/archived", "/projects/p", "/projects/p/settings", "/plugins/threads"]) {
+      expect([path, threadScreen(path)]).toEqual([path, false]);
+    }
     expect(verdict(written("Settings", null, at), "Settings")).toEqual({ state: "thread", title: "Settings", english: "Settings" });
     expect(verdict(written("Settings", "Einstellungen", at), "Settings")).toEqual({
       state: "thread",
@@ -152,6 +156,33 @@ describe("titleVerdict", () => {
       title: "Einstellungen",
       english: "Einstellungen",
     });
+  });
+});
+
+describe("titleVerdict: the window as it is now", () => {
+  const de = rulesOf("de");
+  const settings = { title: "Darstellung · Einstellungen", pathname: "/settings/appearance", search: "" };
+
+  it("takes an address that changed while the title stayed: no translation of the screen before", () => {
+    const history = written("Appearance · Settings", "Darstellung · Einstellungen", "/settings/appearance");
+    // Still the settings' title, on a thread's screen the check knows: a trap.
+    const thread = "/projects/proj_1/threads/thr_1";
+    expect(titleVerdict(history, de, countsAsEnglish, "Plan only", { ...settings, pathname: thread })).toEqual({
+      state: "thread",
+      title: "Darstellung · Einstellungen",
+      english: "Plan only",
+      trap: true,
+    });
+    // On another screen: not this screen's translation.
+    expect(titleVerdict(history, de, countsAsEnglish, null, { ...settings, pathname: "/settings/keyboard" }).state).not.toBe("translated");
+    // The same window as the history's last entry: as before.
+    expect(titleVerdict(history, de, countsAsEnglish, null, settings).state).toBe("translated");
+  });
+
+  it("calls an empty title on a known thread's screen a trap, and has nothing for an empty one elsewhere", () => {
+    const empty = { title: "", pathname: "/threads/thr_1", search: "" };
+    expect(titleVerdict([], de, countsAsEnglish, "Plan only", empty)).toEqual({ state: "thread", title: "", english: "Plan only", trap: true });
+    expect(titleVerdict([], de, countsAsEnglish, null, { ...empty, pathname: "/settings" })).toBeNull();
   });
 });
 

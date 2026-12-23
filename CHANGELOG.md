@@ -13,13 +13,21 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   there on `EAI_AGAIN registry.npmjs.org`). The toolchain is kept per set
   of versions next to the bb-app of the cache, in the Actions cache in CI
   (`.github/actions/bb-toolchain`) and in the Docker image, installed with
-  a time limit per try and three tries (npm retries no failed DNS
-  lookup), and checked before each use, also for what bb does not check:
-  each package loads with its native binary, esbuild's binary runs
-  (#347). It is put only beside the code it was checked against (a
-  fingerprint of how bb names and accepts the directory, versions left
-  out): a bb whose code reads otherwise downloads its own as before, and
-  the log and report.json (`toolchain`) say why. The image's other npm
+  a time limit per try, three tries and six minutes for all of them (npm
+  retries no failed DNS lookup; a try that runs out of time loses its
+  whole process group), and checked before each use as bb checks it (its
+  marker with this bb's pins, each package at its version) and for what
+  bb does not check: each package lies in the toolchain itself and loads
+  with its native binary, esbuild's binary runs (#347). The copy in the
+  data directory is checked again where bb reads it and taken away when
+  it fails; a cached toolchain that fails is installed again under a
+  lock of its own. It is put only beside the code it was checked against
+  (a fingerprint of how bb names and accepts the directory, the pinned
+  versions left out, every string and the packages' names kept): a bb
+  whose code reads otherwise downloads its own as before, and the log and
+  report.json (`toolchain`, with a code for why) say why. When CI's
+  install fails, `LIVECHECK_TOOLCHAIN_SEED=off` keeps the run from trying
+  again. The image's other npm
   downloads (bb-app, the plugin's dependencies) get three tries too, and
   the smoke's `screen` run fails when bb or the check downloaded the
   toolchain.
@@ -33,7 +41,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   label inside was measured already. They are listed apart
   (`clippedNested` in report.json, "clipped labels in child elements" in
   report.md, a note of the pull request comment); the CI gate does not
-  count them yet (`--fail-on-nested` of tools/livecheck-gate.mjs will).
+  count them yet (`--fail-on-nested` of tools/livecheck-gate.mjs will,
+  once #442 shortened them). Only the texts the counts count make up such
+  a label (shown, not an agent's); an element is measured again only
+  where a translation inside lies in no element measured before.
 - The live check reads the window title of each route's screen (#110):
   the page records every title it gets with its address, and a title is
   translated where it is the plugin's translation of bb's title right
@@ -42,7 +53,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   screen's title in every language), or bb's title an entry keeps as it
   is. Otherwise it is left English, with whether an entry covers it at
   that address: a renamed title or a moved screen shows up in report.md
-  ("window titles left English") instead of in a survey by hand. Counted
+  ("window titles left English", once per title and why) instead of in a
+  survey by hand; the title and the address are read as the window has
+  them at the check. Counted
   apart from the labels (`titles` of each layout in report.json, a column
   in report.md, a note of the pull request comment), so the coverage of
   the labels stays comparable. A thread's title, a name a person gave, is
@@ -53,11 +66,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   desktop widths (`home-usage`) and in the phone's drawer
   (`drawer-usage`), each scored inside the panel only and closed again.
   The throwaway bb signs in to no provider and stores no key: without
-  provider logins (CI) the panel shows its own labels and Account
-  Pooler's empty state, with the agent threads' logins also their
-  accounts' windows. An account's name and plan are not scored, as
-  before, and the screenshots now mask the names of a provider's
-  accounts. Two new screens: the coverage of a language moves with them.
+  provider logins (CI) the panel shows its own labels and the source bb
+  picks, Account Pooler's empty state; with the agent threads' logins the
+  check picks this machine in the panel's source menu, and its providers'
+  windows must show. Their short names and the time left ("5 Std.",
+  "2 Std. 33 Min.") are counted as translated, and measured for clipping,
+  in their spans of a window's button only. An account's name and plan
+  are not scored, as before, and every screenshot of the run now masks
+  the names of a provider's accounts. Two new screens: the coverage of a
+  language moves with them.
 
 ## 0.12.115 (bb 0.52.0)
 

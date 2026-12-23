@@ -24,8 +24,9 @@
  * - The seed is optional. It is put only beside the code it was checked
  *   against: the part of bb's server bundle that names the directory and
  *   decides whether a toolchain there is installed, its fingerprint in
- *   KNOWN_TOOLCHAIN_CODE (versions and the bundler's numbered names left
- *   out). A bb whose code reads otherwise gets no seed and downloads its
+ *   KNOWN_TOOLCHAIN_CODE (the pinned versions and the bundler's numbered
+ *   names left out, every string and the packages' names and order kept).
+ *   A bb whose code reads otherwise gets no seed and downloads its
  *   toolchain as before; the run's log says why. Never a toolchain bb would
  *   not take: one left where bb looks would keep it from putting its own
  *   there.
@@ -33,28 +34,37 @@
  *   (`LIVECHECK_TOOLCHAINS`, default `~/.cache/bb-plugin-i18n`, next to the
  *   bb-app the check installs; CI keeps it in the Actions cache, the Docker
  *   image has one of its own) and copied into each throwaway bb's data
- *   directory. Before each use it is checked as bb checks it, and also for
- *   what bb does not check: each pinned package loads, its native binary for
- *   this platform included, and esbuild's binary runs (an npm that lost an
- *   optional platform package exits 0, #347). One that fails is installed
- *   again.
- * - The install is npm's, with a time limit per try and three tries
- *   (`EAI_AGAIN` is no error npm retries itself), into a staging directory
- *   that becomes the toolchain only once it passed the check.
+ *   directory. It is checked as bb checks it (its marker's pins, each pinned
+ *   package at its version), and also for what bb does not check: each
+ *   pinned package lies in the toolchain itself and loads, its native binary
+ *   for this platform included, and esbuild's binary runs (an npm that lost
+ *   an optional platform package exits 0, #347). One in the cache that
+ *   fails is installed again, under a lock of its own (two runs never
+ *   repair one at once); the copy in the data directory is checked again,
+ *   where bb will read it, and taken away when it fails.
+ * - The install is npm's, with a time limit per try, three tries and a time
+ *   for all of them (`EAI_AGAIN` is no error npm retries itself), into a
+ *   staging directory that becomes the toolchain only once it passed the
+ *   check. A try that runs out of time loses its whole process group.
  *
  * Usage (CI's cache step and the Docker image):
- *   node tools/livecheck-toolchain.mjs --bb-app <dir> [--cache <dir>] [--name]
+ *   node tools/livecheck-toolchain.mjs --bb-app <dir> [--cache <dir>] [--budget <s>] [--name]
  *
  *   --bb-app <dir>   the unpacked bb-app package whose toolchain to prepare
  *   --cache <dir>    where the toolchains are kept (default: LIVECHECK_TOOLCHAINS,
  *                    else ~/.cache/bb-plugin-i18n)
+ *   --budget <s>     seconds for the check and the install with all its tries
+ *                    (default 360)
  *   --name           only print the toolchain's directory name for this bb
  *                    (`toolchain-<versions>`), e.g. for a cache key
  *
  * Exit code 0: the toolchain is ready (its directory on stdout; with --name
- * its name). 1: the install failed every try. 2: a wrong option. 3: this bb
- * gets no seed (its code is not the one checked; the reason on stderr): its
- * live check downloads the toolchain as before.
+ * its name). 1: the install failed every try, or its time ran out. 2: a
+ * wrong option. 3: this bb gets no seed (its code is not the one checked;
+ * the reason on stderr): its live check downloads the toolchain as before.
+ *
+ * `LIVECHECK_TOOLCHAIN_SEED=off` turns the seed off for a live check (CI's
+ * action sets it after an install that failed: the run does not try again).
  *
  * Node's built-in modules only: the Docker image runs it before the
  * plugin's dependencies are installed.
@@ -97,40 +107,122 @@ const PLACE = /\bresolvePluginBuildToolchain\(join\d*\(args\.dataDir, "plugins"\
  *
  * A bb release whose code has another fingerprint gets no seed (its log
  * line names the fingerprint): read its toolchain code, and if it still
- * takes a toolchain as `install` leaves it, add the fingerprint here
+ * takes a toolchain as `prepare` leaves it, add the fingerprint here
  * (docs/RELEASE.md).
  */
 export const KNOWN_TOOLCHAIN_CODE = Object.freeze([
-  "fcb71b0f323036bf92e0810e22df26532826f120f6e466dba6b52734792fe40b",
+  "e544be0fee9b1ce7d1fccb92af84a7965b6a6b83117f4dcda5f295d908ccb992",
 ]);
 
 /** A pin: an npm package name and an exact version. */
 const PIN = /^(?:"(@[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._-]*|[a-z0-9][a-z0-9._-]*)"|([a-z_$][a-z0-9_$]*)):\s*"(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)"$/;
 
 /**
- * The fingerprint of bb's toolchain code: the text from CODE_START up to
- * CODE_END with the pinned versions left out (they may change with any
- * release) and the bundler's numbered names unnumbered (`join21`,
- * `version4`: the numbers move with the rest of the bundle), whitespace
- * collapsed; SHA-256, hex.
+ * `code` split into its code and its string literals (quoted and template
+ * texts, a template's `${…}` code again), each piece `{ code, text }`. Good
+ * enough for the bundled code the fingerprint reads, which has no regular
+ * expression literals or comments: where it had, the fingerprint would
+ * only change.
  */
-export function toolchainCode(segment) {
-  const pins = segment.indexOf("};");
-  const normalized = (segment.slice(0, CODE_START.length) + segment.slice(pins))
-    .replace(/\b([A-Za-z_$][A-Za-z_$]*?)\d+\b/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
-  return createHash("sha256").update(normalized).digest("hex");
+export function codePieces(code) {
+  const pieces = [];
+  let buffer = "";
+  let index = 0;
+  let depth = 0;
+  const frames = [];
+  const flush = () => {
+    if (buffer) pieces.push({ code: true, text: buffer });
+    buffer = "";
+  };
+  // From inside a template: its text up to the end, or up to a `${`; true when code follows.
+  const template = () => {
+    let text = "";
+    while (index < code.length) {
+      const char = code[index];
+      if (char === "\\") {
+        text += code.slice(index, index + 2);
+        index += 2;
+      } else if (char === "`") {
+        pieces.push({ code: false, text: `${text}\`` });
+        index += 1;
+        return false;
+      } else if (char === "$" && code[index + 1] === "{") {
+        pieces.push({ code: false, text: `${text}\${` });
+        index += 2;
+        return true;
+      } else {
+        text += char;
+        index += 1;
+      }
+    }
+    pieces.push({ code: false, text });
+    return false;
+  };
+  const enter = () => {
+    if (template()) {
+      frames.push(depth);
+      depth = 0;
+    }
+  };
+  while (index < code.length) {
+    const char = code[index];
+    if (char === '"' || char === "'") {
+      flush();
+      let end = index + 1;
+      while (end < code.length && code[end] !== char) end += code[end] === "\\" ? 2 : 1;
+      pieces.push({ code: false, text: code.slice(index, end + 1) });
+      index = end + 1;
+    } else if (char === "`") {
+      flush();
+      pieces.push({ code: false, text: "`" });
+      index += 1;
+      enter();
+    } else if (char === "}" && depth === 0 && frames.length) {
+      flush();
+      pieces.push({ code: false, text: "}" });
+      index += 1;
+      depth = frames.pop();
+      enter();
+    } else {
+      if (char === "{") depth += 1;
+      else if (char === "}") depth -= 1;
+      buffer += char;
+      index += 1;
+    }
+  }
+  flush();
+  return pieces;
 }
 
 /**
+ * The fingerprint of bb's toolchain code (`segment`, from CODE_START up to
+ * CODE_END, its pins `pins`): the pins with their names and order and
+ * without their versions (they may change with any release), the rest with
+ * the bundler's numbered names unnumbered in its code (`join21`,
+ * `version4`: the numbers move with the rest of the bundle) and its
+ * whitespace collapsed; every string literal as it is. SHA-256, hex.
+ */
+export function toolchainCode(segment, pins) {
+  const rest = segment.slice(segment.indexOf("};"));
+  const normalized = codePieces(rest)
+    .map(({ code, text }) => (code ? text.replace(/\b([A-Za-z_$][A-Za-z_$]*?)\d+\b/g, "$1").replace(/\s+/g, " ") : text))
+    .join("");
+  const names = pins.map(([name]) => `${JSON.stringify(name)}: "<version>"`).join(",");
+  return createHash("sha256").update(`${CODE_START}${names}${normalized.trim()}`).digest("hex");
+}
+
+/** Why a bb gets no seed, for a caller to tell from a seed that failed (`seed`'s `code`). */
+export const UNCHECKED = "unchecked-bb";
+
+/**
  * What a bb-app's server bundle (`source`) wants of its toolchain:
- * `{ pins, name, marker }`: the pinned packages and versions in bb's order
- * (`[[name, version], …]`), the directory's name bb looks for in
- * `<data>/plugins`, and the text of its marker of an installed toolchain.
- * `{ error }` instead when the seed does not apply to this bb: no such code,
- * pins that do not read as pins, or code that is not the one checked
- * (`known`, KNOWN_TOOLCHAIN_CODE).
+ * `{ pins, name, pinKey, marker, code }`: the pinned packages and versions
+ * in bb's order (`[[name, version], …]`), the directory's name bb looks for
+ * in `<data>/plugins`, the marker's `pins` and the marker's text bb writes
+ * for an installed toolchain. `{ error }` instead when the seed does not
+ * apply to this bb: no such code, pins that do not read as pins, code that
+ * is not the one checked (`known`, KNOWN_TOOLCHAIN_CODE, and `code` with
+ * its fingerprint), or a toolchain bb looks for elsewhere.
  */
 export function toolchainSpec(source, known = KNOWN_TOOLCHAIN_CODE) {
   const start = source.indexOf(CODE_START);
@@ -150,19 +242,20 @@ export function toolchainSpec(source, known = KNOWN_TOOLCHAIN_CODE) {
   }
   if (!pins.length) return { error: "it pins no toolchain packages" };
   if (new Set(pins.map(([name]) => name)).size !== pins.length) return { error: "it pins a package twice" };
-  const code = toolchainCode(segment);
+  const code = toolchainCode(segment, pins);
   if (!known.includes(code)) {
     return { error: `its toolchain code (fingerprint ${code.slice(0, 12)}) is not the one the seed was checked against`, code };
   }
   if (!PLACE.test(source)) return { error: "its server looks for the toolchain somewhere else than <data>/plugins" };
-  const key = pins
+  const pinKey = pins
     .map(([name, version]) => `${name}@${version}`)
     .sort()
     .join(",");
   return {
     pins,
     name: `toolchain-${pins.map(([, version]) => version).join("-")}`,
-    marker: `${JSON.stringify({ pins: key }, null, 2)}\n`,
+    pinKey,
+    marker: `${JSON.stringify({ pins: pinKey }, null, 2)}\n`,
     code,
   };
 }
@@ -193,19 +286,21 @@ const MANIFEST = `${JSON.stringify({ name: "bb-plugin-toolchain", private: true,
  * Runs in a Node of its own (`verify`): bb's check of a toolchain in a
  * directory (`toolchainFrom`: each pinned package, resolved from the
  * directory, has its pinned version in its package.json), then what bb does
- * not check: each one loads as bb loads it (`import()` of its resolved
- * file, which loads a native binding), and esbuild's binary for this
- * platform runs. Prints nothing and exits 0 when all holds; else the reason
- * on stderr, exit 1.
+ * not check: each one lies in the directory itself (not in a `node_modules`
+ * above it, which a copy elsewhere would not have), loads as bb loads it
+ * (`import()` of its resolved file, which loads a native binding), and
+ * esbuild's binary for this platform runs. Prints nothing and exits 0 when
+ * all holds; else the reason on stderr, exit 1.
  */
 const VERIFY = String.raw`
 const { createRequire } = require("node:module");
-const { existsSync, readFileSync } = require("node:fs");
-const { dirname, join } = require("node:path");
+const { existsSync, readFileSync, realpathSync } = require("node:fs");
+const { dirname, join, sep } = require("node:path");
 const { pathToFileURL } = require("node:url");
 const [dir, pinsJson] = process.argv.slice(1);
 const pins = JSON.parse(pinsJson);
 const req = createRequire(join(dir, "noop.js"));
+const inside = realpathSync(dir) + sep;
 const fail = (text) => { console.error(text); process.exit(1); };
 function packageDir(name) {
   let at;
@@ -225,6 +320,7 @@ function packageDir(name) {
   for (const [name, version] of pins) {
     const at = packageDir(name);
     if (at === null) fail(name + " is not there");
+    if (!realpathSync(at).startsWith(inside)) fail(name + " is not in the toolchain but in " + at);
     const found = JSON.parse(readFileSync(join(at, "package.json"), "utf8")).version;
     if (found !== version) fail(name + " is " + found + ", not " + version);
   }
@@ -245,11 +341,12 @@ function packageDir(name) {
 `;
 
 /**
- * Runs `command` with `args` and resolves with `{ status, signal, stderr,
- * timedOut }`; after `timeoutMs` its process group gets SIGTERM, and
- * SIGKILL 10 s later.
+ * Runs `command` with `args` in a process group of its own and resolves
+ * with `{ status, signal, stderr, timedOut }`. After `timeoutMs` the group
+ * gets SIGTERM, and SIGKILL once its leader has exited or 10 s later: a
+ * child that outlives the leader (npm's) goes too.
  */
-function runFor(command, args, { env, cwd, timeoutMs }) {
+export function runFor(command, args, { env, cwd, timeoutMs }) {
   return new Promise((done) => {
     const child = spawn(command, args, { env, cwd, detached: true, stdio: ["ignore", "ignore", "pipe"] });
     let stderr = "";
@@ -272,6 +369,8 @@ function runFor(command, args, { env, cwd, timeoutMs }) {
     const end = (status, signal, error = null) => {
       clearTimeout(timer);
       clearTimeout(hard);
+      // What of the group is left after a try that ran out of time.
+      if (timedOut) kill("SIGKILL");
       done({ status, signal, stderr: error ? String(error.message ?? error) : stderr, timedOut });
     };
     child.on("error", (error) => end(null, null, error));
@@ -289,13 +388,25 @@ const said = (stderr, lines = 4) =>
     .join(" | ")
     .slice(-400);
 
+/** How long a check of a toolchain may take (it takes about 0.3 s). */
+const VERIFY_MS = 30000;
+
 /**
- * Checks the toolchain in `dir` against `pins` (VERIFY). Resolves with null
- * when it holds, else with the reason.
+ * Checks the toolchain in `dir` against `spec` (`toolchainSpec`): bb's
+ * marker with this bb's pins, as bb reads it, then VERIFY. Resolves with
+ * null when it holds, else with the reason.
  */
-export async function verify(dir, pins, { env = process.env, node = process.execPath, timeoutMs = 60000 } = {}) {
-  if (!existsSync(join(dir, MARKER))) return `${MARKER} is missing`;
-  const result = await runFor(node, ["-e", VERIFY, dir, JSON.stringify(pins)], { env, cwd: dir, timeoutMs });
+export async function verify(dir, spec, { env = process.env, node = process.execPath, timeoutMs = VERIFY_MS } = {}) {
+  let marker;
+  try {
+    marker = JSON.parse(readFileSync(join(dir, MARKER), "utf8"));
+  } catch (error) {
+    return error.code === "ENOENT" ? `${MARKER} is missing` : `${MARKER} does not read (${String(error.message).split("\n")[0]})`;
+  }
+  if (typeof marker !== "object" || marker === null || marker.pins !== spec.pinKey) {
+    return `${MARKER} names other pins (${JSON.stringify(marker?.pins ?? null)}), not ${spec.pinKey}`;
+  }
+  const result = await runFor(node, ["-e", VERIFY, dir, JSON.stringify(spec.pins)], { env, cwd: dir, timeoutMs });
   if (result.timedOut) return `the check did not finish within ${timeoutMs / 1000}s`;
   if (result.status === 0) return null;
   return said(result.stderr) || `the check failed (${result.signal ?? `exit code ${result.status}`})`;
@@ -322,17 +433,83 @@ function sweepStaging(root, name, now = Date.now()) {
   }
 }
 
+const sleep = (ms) => new Promise((wait) => setTimeout(wait, ms));
+
+/** Whether the process `pid` is gone. */
+function gone(pid) {
+  try {
+    process.kill(pid, 0);
+    return false;
+  } catch (error) {
+    return error.code === "ESRCH";
+  }
+}
+
+/** How long a lock is held at most before it counts as left by a killed run. */
+const LOCK_STALE_MS = 30 * 60000;
+
+/**
+ * Runs `action` holding the lock of the toolchain `name` in `root` (the
+ * directory `.<name>.lock`, made atomically, with its holder's pid): two
+ * runs never repair or install one toolchain at once. Waits until `deadline`
+ * (ms since the epoch); a lock whose holder is gone, or one older than
+ * LOCK_STALE_MS, is taken over.
+ */
+async function withLock(root, name, deadline, action) {
+  const lock = join(root, `.${name}.lock`);
+  const owner = join(lock, "owner");
+  mkdirSync(root, { recursive: true });
+  for (;;) {
+    try {
+      mkdirSync(lock);
+      writeFileSync(owner, `${process.pid}\n`);
+      break;
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+      let stale = false;
+      try {
+        const age = Date.now() - statSync(lock).mtimeMs;
+        const pid = Number(readFileSync(owner, "utf8"));
+        stale = age > LOCK_STALE_MS || (Number.isInteger(pid) && pid > 0 && gone(pid));
+      } catch {
+        // No holder written yet: a run between its mkdir and its write, or one killed there.
+        try {
+          stale = Date.now() - statSync(lock).mtimeMs > 60000;
+        } catch {}
+      }
+      if (stale) {
+        rmSync(lock, { recursive: true, force: true });
+        continue;
+      }
+      if (Date.now() > deadline) throw new Error(`another run holds ${lock}`);
+      await sleep(500);
+    }
+  }
+  try {
+    return await action();
+  } finally {
+    rmSync(lock, { recursive: true, force: true });
+  }
+}
+
+/** The time for the check and the install with all its tries (`prepare`'s `budgetMs`). */
+export const PREPARE_BUDGET_MS = 6 * 60000;
+
 /**
  * The toolchain of `spec` in `root` (`cacheRoot`), checked (`verify`);
- * installed first when there is none or it fails the check. Resolves with
- * its directory; throws when it cannot be made ready.
+ * installed first when there is none or it fails the check (`force`: in
+ * any case). Resolves with its directory; throws when it cannot be made
+ * ready within `budgetMs`.
  *
- * The install is bb's: `npm install --prefix <staging> --ignore-scripts
- * --no-audit --no-fund --no-package-lock <name>@<version>…` beside bb's
- * package.json, then bb's marker. `tries` tries of `timeoutMs` each, `pauseMs`
- * times the try's number between them, each in a staging directory of its
- * own that is renamed into place once it passed the check.
- * `npm`: the npm command, `[command, …args before "install"]`.
+ * A toolchain that holds is taken as it is. Otherwise, holding the lock of
+ * its name (`withLock`), it is checked again (another run may have made
+ * it in the meantime), then removed and installed as bb installs it: `npm
+ * install --prefix <staging> --ignore-scripts --no-audit --no-fund
+ * --no-package-lock <name>@<version>…` beside bb's package.json, then bb's
+ * marker. At most `tries` tries of at most `timeoutMs` each, `pauseMs`
+ * times the try's number between them, all within `budgetMs`; each in a
+ * staging directory of its own that is renamed into place once it passed
+ * the check. `npm`: the npm command, `[command, …args before "install"]`.
  */
 export async function prepare(spec, root, {
   env = process.env,
@@ -340,87 +517,113 @@ export async function prepare(spec, root, {
   tries = 3,
   timeoutMs = 3 * 60000,
   pauseMs = 15000,
+  budgetMs = PREPARE_BUDGET_MS,
   npm = ["npm"],
   node = process.execPath,
+  force = false,
 } = {}) {
+  const deadline = Date.now() + budgetMs;
   const dir = join(root, spec.name);
-  if (existsSync(dir)) {
-    const why = await verify(dir, spec.pins, { env, node });
-    if (why === null) return dir;
-    log(`toolchain ${dir} fails the check (${why}); installing it again`);
-    rmSync(dir, { recursive: true, force: true });
-  }
-  mkdirSync(root, { recursive: true });
   sweepStaging(root, spec.name);
-  const packages = spec.pins.map(([name, version]) => `${name}@${version}`);
-  let failure = null;
-  for (let attempt = 1; attempt <= tries; attempt += 1) {
-    const staging = join(root, `${stagingOf(spec.name)}${randomUUID()}`);
-    try {
-      mkdirSync(staging);
-      writeFileSync(join(staging, "package.json"), MANIFEST);
-      const [command, ...before] = npm;
-      const args = [...before, "install", "--prefix", staging, "--ignore-scripts", "--no-audit", "--no-fund", "--no-package-lock", ...packages];
-      log(`toolchain: npm install ${packages.join(" ")} (try ${attempt} of ${tries})`);
-      const result = await runFor(command, args, { env, cwd: staging, timeoutMs });
-      if (result.timedOut) failure = `npm install did not finish within ${timeoutMs / 1000}s`;
-      else if (result.status !== 0) failure = `npm install failed (${result.signal ?? `exit code ${result.status}`}): ${said(result.stderr)}`;
-      else {
-        writeFileSync(join(staging, MARKER), spec.marker);
-        failure = await verify(staging, spec.pins, { env, node });
-        if (failure === null) {
-          try {
-            renameSync(staging, dir);
-          } catch (error) {
-            // Another run put it there first: theirs, if it holds.
-            if (!existsSync(dir) || (await verify(dir, spec.pins, { env, node })) !== null) throw error;
-          }
-          return dir;
-        }
-        failure = `the installed toolchain fails the check: ${failure}`;
-      }
-    } catch (error) {
-      failure = String(error?.message ?? error).split("\n")[0];
-    } finally {
-      rmSync(staging, { recursive: true, force: true });
+  const check = (at) => verify(at, spec, { env, node, timeoutMs: Math.max(1000, Math.min(VERIFY_MS, deadline - Date.now())) });
+  if (!force && existsSync(dir) && (await check(dir)) === null) return dir;
+  return withLock(root, spec.name, deadline, async () => {
+    if (existsSync(dir)) {
+      const why = force ? "it fails where it is copied" : await check(dir);
+      if (why === null) return dir;
+      log(`toolchain ${dir} fails the check (${why}); installing it again`);
+      rmSync(dir, { recursive: true, force: true });
     }
-    log(`toolchain: try ${attempt} of ${tries} failed: ${failure}`);
-    if (attempt < tries) await new Promise((wait) => setTimeout(wait, pauseMs * attempt));
-  }
-  throw new Error(`bb's plugin build toolchain not installed (${tries} tries): ${failure}`);
+    const packages = spec.pins.map(([name, version]) => `${name}@${version}`);
+    let failure = null;
+    for (let attempt = 1; attempt <= tries; attempt += 1) {
+      // Room for the check after the install.
+      const left = deadline - Date.now() - 5000;
+      if (left < 10000) {
+        failure = `${failure ? `${failure}; ` : ""}its time (${Math.round(budgetMs / 1000)}s) ran out`;
+        break;
+      }
+      const staging = join(root, `${stagingOf(spec.name)}${randomUUID()}`);
+      try {
+        mkdirSync(staging);
+        writeFileSync(join(staging, "package.json"), MANIFEST);
+        const [command, ...before] = npm;
+        const args = [...before, "install", "--prefix", staging, "--ignore-scripts", "--no-audit", "--no-fund", "--no-package-lock", ...packages];
+        log(`toolchain: npm install ${packages.join(" ")} (try ${attempt} of ${tries})`);
+        const limit = Math.min(timeoutMs, left);
+        const result = await runFor(command, args, { env, cwd: staging, timeoutMs: limit });
+        if (result.timedOut) failure = `npm install did not finish within ${Math.round(limit / 1000)}s`;
+        else if (result.status !== 0) failure = `npm install failed (${result.signal ?? `exit code ${result.status}`}): ${said(result.stderr)}`;
+        else {
+          writeFileSync(join(staging, MARKER), spec.marker);
+          failure = await check(staging);
+          if (failure === null) {
+            renameSync(staging, dir);
+            return dir;
+          }
+          failure = `the installed toolchain fails the check: ${failure}`;
+        }
+      } catch (error) {
+        failure = String(error?.message ?? error).split("\n")[0];
+      } finally {
+        rmSync(staging, { recursive: true, force: true });
+      }
+      log(`toolchain: try ${attempt} of ${tries} failed: ${failure}`);
+      const pause = pauseMs * attempt;
+      if (attempt < tries && Date.now() + pause < deadline) await sleep(pause);
+    }
+    throw new Error(`bb's plugin build toolchain not installed (${tries} tries): ${failure}`);
+  });
 }
+
+/** `LIVECHECK_TOOLCHAIN_SEED=off`: no seed for this run. */
+export const SEED_SWITCH = "LIVECHECK_TOOLCHAIN_SEED";
 
 /**
  * Puts the toolchain bb-app `app` wants into the data directory `dataDir`
  * of a bb that has not started yet (`<dataDir>/plugins/<name>`), from the
- * cache at `root` (`prepare`). Resolves with `{ seeded: true, name, from }`,
- * or `{ seeded: false, reason }` when the seed does not apply to this bb or
- * the toolchain could not be made ready: the bb then downloads its own.
+ * cache at `root` (`prepare`), and checks the copy where bb will read it.
+ * Resolves with `{ seeded: true, name, from, target }`, or `{ seeded:
+ * false, code, reason }` when there is none: the bb then downloads its own.
+ * `code` is UNCHECKED for a bb the seed does not apply to (its code is not
+ * the one checked), "off" when SEED_SWITCH turned it off, "not-ready" when
+ * the toolchain could not be made ready, "not-copied" when the copy failed
+ * or failed its check twice (the second time after the cache's toolchain
+ * was installed again). A copy that fails leaves nothing where bb looks.
  * `known`: the fingerprints of checked code (KNOWN_TOOLCHAIN_CODE); `copy`:
- * how the toolchain is copied (`cpSync`). A copy that fails leaves nothing
- * where bb looks.
+ * how the toolchain is copied (`cpSync`).
  */
 export async function seed({ app, dataDir, root = cacheRoot(), known = KNOWN_TOOLCHAIN_CODE, copy = cpSync, ...options }) {
+  const env = options.env ?? process.env;
+  if (env[SEED_SWITCH] === "off") return { seeded: false, code: "off", reason: `${SEED_SWITCH}=off` };
   const spec = specOf(app, known);
-  if (spec.error) return { seeded: false, reason: `bb-app ${app}: ${spec.error}` };
-  let from;
-  try {
-    from = await prepare(spec, root, options);
-  } catch (error) {
-    return { seeded: false, reason: String(error?.message ?? error).split("\n")[0] };
-  }
+  if (spec.error) return { seeded: false, code: UNCHECKED, reason: `bb-app ${app}: ${spec.error}` };
   const target = join(dataDir, "plugins", spec.name);
-  if (existsSync(target)) return { seeded: false, reason: `${target} is there already` };
-  try {
-    mkdirSync(dirname(target), { recursive: true });
-    // npm's links in node_modules/.bin are relative: kept as they are.
-    copy(from, target, { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false });
-  } catch (error) {
-    // Half a toolchain where bb looks would keep it from putting its own there.
+  if (existsSync(target)) return { seeded: false, code: "not-copied", reason: `${target} is there already` };
+  let failure = null;
+  for (const force of [false, true]) {
+    let from;
+    try {
+      from = await prepare(spec, root, { ...options, force });
+    } catch (error) {
+      return { seeded: false, code: "not-ready", reason: String(error?.message ?? error).split("\n")[0] };
+    }
+    try {
+      mkdirSync(dirname(target), { recursive: true });
+      // npm's links in node_modules/.bin are relative: kept as they are.
+      copy(from, target, { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false });
+    } catch (error) {
+      // Half a toolchain where bb looks would keep it from putting its own there.
+      rmSync(target, { recursive: true, force: true });
+      return { seeded: false, code: "not-copied", reason: `not copied into ${target} (${String(error?.message ?? error).split("\n")[0]})` };
+    }
+    // Where bb reads it: what the cache's had from above its directory, this one has not.
+    failure = await verify(target, spec, { env, node: options.node });
+    if (failure === null) return { seeded: true, name: spec.name, from, target };
     rmSync(target, { recursive: true, force: true });
-    return { seeded: false, reason: `not copied into ${target} (${String(error?.message ?? error).split("\n")[0]})` };
+    options.log?.(`toolchain: the copy in ${target} fails the check (${failure})${force ? "" : "; installing it again"}`);
   }
-  return { seeded: true, name: spec.name, from, target };
+  return { seeded: false, code: "not-copied", reason: `the copy in ${target} fails the check: ${failure}` };
 }
 
 /** The message bb's server logs when it downloads the toolchain itself. */
@@ -457,10 +660,12 @@ async function main() {
       options: {
         "bb-app": { type: "string" },
         cache: { type: "string" },
+        budget: { type: "string" },
         name: { type: "boolean", default: false },
       },
     }));
     if (!values["bb-app"]) throw new Error("--bb-app <dir> is required");
+    if (values.budget !== undefined && !(Number(values.budget) > 0)) throw new Error(`invalid --budget: ${values.budget}`);
   } catch (error) {
     console.error(`[livecheck-toolchain] ${error.message}`);
     process.exit(2);
@@ -476,7 +681,10 @@ async function main() {
   }
   const root = values.cache ? resolve(values.cache) : cacheRoot();
   try {
-    const dir = await prepare(spec, root, { log: (text) => console.error(`[livecheck-toolchain] ${text}`) });
+    const dir = await prepare(spec, root, {
+      log: (text) => console.error(`[livecheck-toolchain] ${text}`),
+      ...(values.budget === undefined ? {} : { budgetMs: Number(values.budget) * 1000 }),
+    });
     console.log(dir);
   } catch (error) {
     console.error(`[livecheck-toolchain] ${error.message}`);

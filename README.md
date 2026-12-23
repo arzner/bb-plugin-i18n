@@ -1171,7 +1171,8 @@ Screens and titles of bb 0.52.0:
 | `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
 | `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | yes, where the category is one of bb's labels; a name keeps the whole title English: bb's collection "BB Official", a third-party marketplace's own category |
 | `/plugins/:pluginId` | `<plugin name>` · Plugins | yes for a built-in plugin's name (as the glossary has it); a third-party plugin's name stays as bb wrote it, the part after it is translated |
-| `/skills`, `/skills/registry` without `?shelf=` (also `/extensions/skills`) | Browse · Skills, My skills · Skills | yes |
+| `/skills`, `/skills/registry` without `?shelf=` (bb 0.51) | Browse · Skills, My skills · Skills | yes |
+| `/plugins/bb--skills/library` (bb 0.52: `/extensions/skills` leads there) | Browse · Skills | not yet: no entry for this address (#444) |
 | `/skills/library/:id`, `/skills/registry/:id` | `<skill name>` · Skills | the part after the name |
 | `/plugins/automations/automations` (also `/automations`) | Installed · Automations, Browse · Automations | yes |
 | `/plugins/automations/automations/:project/:automation`, its editor `…/edit` | `<automation name>` · Automations | the part after the name |
@@ -2805,9 +2806,17 @@ package exits 0, #347). CI keeps it in the Actions cache
 the Docker image has its own. The seed is put only beside the code it was
 checked against (`KNOWN_TOOLCHAIN_CODE` in `tools/livecheck-toolchain.mjs`:
 a fingerprint of how bb names the directory and decides that a toolchain
-there is installed, versions left out): a bb whose code reads otherwise gets
-none and downloads its own, as before, and the log and `toolchain` in
-report.json say why.
+there is installed, the pinned versions left out, every string and the
+packages' names kept): a bb whose code reads otherwise gets none and
+downloads its own, as before, and the log and `toolchain` in report.json
+say why. The check of a toolchain also reads bb's marker as bb does (this
+bb's pins) and wants each pinned package inside the toolchain itself; the
+copy in the data directory is checked again where bb reads it, and taken
+away when it fails, so the seed never leaves bb a directory it would
+refuse. Two runs never repair one cached toolchain at once (a lock of its
+own), the install has six minutes for all its tries (`--budget` of the
+script; CI's action gives it seven), and `LIVECHECK_TOOLCHAIN_SEED=off`
+turns the seed off (CI's action sets it when the install failed).
 
 The throwaway bb's directory (`bb-livecheck-XXXXXX` in the temp directory:
 its data, its log and the demo repository, some 60 MB) goes at the end of
@@ -2923,7 +2932,10 @@ against the baseline of `main`; the label
 `coverage-drop-ok` allows a drop. Clipped placeholders do not fail it yet:
 the comment lists the rows that have some, and report.md the placeholders
 (`--fail-on-placeholders` of `tools/livecheck-gate.mjs` makes them fail
-like clipped labels; CI does not pass it yet, #336). The baseline is `baseline.json` on the
+like clipped labels; CI does not pass it yet, #336). Nor do clipped labels
+in child elements (#72; `--fail-on-nested`, not passed yet, #442) and
+window titles left English (#110, the count of distinct titles per row):
+the comment lists those rows too. The baseline is `baseline.json` on the
 branch `livecheck-baseline`: the coverage numbers of the latest green push to
 `main`, committed there by the job `livecheck-baseline` (a branch does not
 expire like a workflow artifact). Without it the coverage is not compared, and
