@@ -684,7 +684,7 @@
 | Open Disk Usage details | Details zu Disk Usage öffnen |  | `src/bb-0.50-10.json` |
 | Open Dispatch details | Details zu Dispatch öffnen |  | `src/bb-0.50-10.json` |
 | Open DNS settings | DNS-Einstellungen öffnen | plugin tailscale (text) | `src/bb-0.51.json` |
-| Open Docs details | Details zu Docs öffnen |  | `src/bb-0.50-10.json` |
+| Open Docs details | Details zum Plugin „Dokumentation“ öffnen |  | `src/bb-0.50-10.json` |
 | Open Emoji React details | Details zu Emoji React öffnen |  | `src/bb-0.50-10.json` |
 | Open externally | Extern öffnen | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.50-01.json` |
 | Open file | Datei öffnen |  | `src/bb-0.50-10.json` |
@@ -706,7 +706,7 @@
 | Open in | Öffnen in | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.50-01.json` |
 | Open in Browser | Im Browser öffnen |  | `src/bb-0.50-10.json` |
 | Open in browser | Im Browser öffnen | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
-| Open in Docs | In Docs öffnen | plugin docs (aria-label, label) | `src/bb-0.50-29.json` |
+| Open in Docs | In „Dokumentation“ öffnen | plugin docs (aria-label, label) | `src/bb-0.50-29.json` |
 | Open in editor | Im Editor öffnen | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.50-01.json` |
 | Open in external browser | Im externen Browser öffnen | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.50-01.json` |
 | Open in preferred app | In bevorzugter App öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |

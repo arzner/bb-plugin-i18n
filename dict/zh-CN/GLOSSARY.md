@@ -916,6 +916,7 @@ full-width colon above
 
 | English | zh-CN |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in quotes: 在“文档”中打开, “文档”的保管库, 无效的“文档”链接 (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4 的子任务… |
 | bb's fallback "default" (a preset's branch or machine) | 默认：工作树 · main · 默认 |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 3 个通过，1 个失败，2 个待定 |

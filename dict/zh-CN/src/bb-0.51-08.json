@@ -1210,7 +1210,7 @@
  },
  {
   "en": "Add this file to a Docs vault before uploading images",
-  "zh-CN": "上传图片前，请先将此文件添加到 Docs 保管库"
+  "zh-CN": "上传图片前，请先将此文件添加到“文档”的保管库"
  },
  {
   "en": "Add vault",
@@ -1274,7 +1274,7 @@
  },
  {
   "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
-  "zh-CN": "无效的 Docs 链接。应包含保管库以及 Markdown 或 HTML 路径。"
+  "zh-CN": "无效的“文档”链接。应包含保管库以及 Markdown 或 HTML 路径。"
  },
  {
   "en": "Keep mine",
@@ -1318,7 +1318,7 @@
  },
  {
   "en": "Open in Docs",
-  "zh-CN": "在 Docs 中打开"
+  "zh-CN": "在“文档”中打开"
  },
  {
   "en": "Open in tab",

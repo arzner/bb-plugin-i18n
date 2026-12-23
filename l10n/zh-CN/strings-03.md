@@ -597,7 +597,7 @@
 | Install date unavailable | 安装日期不可用 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Install Dependabot | 安装 Dependabot |  | `src/bb-0.51-02.json` |
 | Install Disk Usage | 安装 Disk Usage |  | `src/bb-0.51-02.json` |
-| Install Docs | 安装 Docs |  | `src/bb-0.51-02.json` |
+| Install Docs | 安装插件“文档” |  | `src/bb-0.51-02.json` |
 | Install Emoji React | 安装 Emoji React |  | `src/bb-0.51-02.json` |
 | Install Floating Terminal | 安装 Floating Terminal |  | `src/bb-0.51-02.json` |
 | Install Fonts | 安装 Fonts |  | `src/bb-0.51-02.json` |
@@ -658,7 +658,7 @@
 | Interrupted workflow: | 工作流被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Invalid custom theme name | 自定义主题名称无效 | index (text) | `src/bb-0.51-06.json` |
 | Invalid diff target | 差异目标无效 | index (text) | `src/bb-0.51-06.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 无效的 Docs 链接。应包含保管库以及 Markdown 或 HTML 路径。 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 无效的“文档”链接。应包含保管库以及 Markdown 或 HTML 路径。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Invalid git branch name | Git 分支名称无效 | index, plugin git, thread-detail (message) | `src/bb-0.51-06.json` |
 | Invalid hook call | 无效的 Hook 调用 |  | `src/bb-0.51-02.json` |
 | Invalid local path | 本地路径无效 |  | `src/bb-0.51-02.json` |

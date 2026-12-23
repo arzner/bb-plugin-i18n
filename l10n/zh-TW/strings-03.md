@@ -154,7 +154,7 @@
 | Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保存庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的「文件」連結。應包含保存庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Git 分支名稱無效 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 上層目錄無效。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | 根目錄無效。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -991,7 +991,7 @@
 | Open GitHub details | 開啟 GitHub 詳細資訊 |  | `src/bb-0.52-05.json` |
 | Open in | 開啟方式 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | 在瀏覽器中開啟 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | 在 Docs 中開啟 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
+| Open in Docs | 在「文件」中開啟 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | 在編輯器中開啟 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | 在外部瀏覽器中開啟 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | 在首選應用程式中開啟 | app-command-metadata (text) | `src/bb-0.51-04.json` |

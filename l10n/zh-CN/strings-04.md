@@ -631,7 +631,7 @@
 | Open Disk Usage details | 打开 Disk Usage 详情 |  | `src/bb-0.51-03.json` |
 | Open Dispatch details | 打开 Dispatch 详情 |  | `src/bb-0.51-03.json` |
 | Open DNS settings | 打开 DNS 设置 | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| Open Docs details | 打开 Docs 详情 |  | `src/bb-0.51-03.json` |
+| Open Docs details | 打开插件“文档”的详情 |  | `src/bb-0.51-03.json` |
 | Open Emoji React details | 打开 Emoji React 详情 |  | `src/bb-0.51-03.json` |
 | Open externally | 在外部打开 | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.51-05.json` |
 | Open file | 打开文件 |  | `src/bb-0.51-03.json` |
@@ -652,7 +652,7 @@
 | Open in | 打开方式 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-05.json` |
 | Open in Browser | 在浏览器中打开 |  | `src/bb-0.51-03.json` |
 | Open in browser | 在浏览器中打开 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Open in Docs | 在 Docs 中打开 | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
+| Open in Docs | 在“文档”中打开 | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
 | Open in editor | 在编辑器中打开 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-05.json` |
 | Open in external browser | 在外部浏览器中打开 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Open in preferred app | 在首选应用中打开 | app-command-metadata (text) | `src/bb-0.51-06.json` |

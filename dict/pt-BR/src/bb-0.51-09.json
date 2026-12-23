@@ -293,7 +293,7 @@
  },
  {
   "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
-  "pt-BR": "Link de Documentos inválido. Esperado um cofre e um caminho Markdown ou HTML."
+  "pt-BR": "Link de “Documentos” inválido. Esperado um cofre e um caminho Markdown ou HTML."
  },
  {
   "en": "Invalid task link. Expected a task key like TSK-4.",
@@ -1041,7 +1041,7 @@
  },
  {
   "en": "Open in Docs",
-  "pt-BR": "Abrir em Documentos"
+  "pt-BR": "Abrir em “Documentos”"
  },
  {
   "en": "Open in right panel",

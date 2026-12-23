@@ -790,7 +790,7 @@
 | Open Disk Usage details | Сведения о плагине Disk Usage |  | `src/wave2-03.json` |
 | Open Dispatch details | Сведения о плагине Dispatch |  | `src/wave2-03.json` |
 | Open DNS settings | Открыть настройки DNS | plugin tailscale (text) | `src/bb-0.51.json` |
-| Open Docs details | Сведения о плагине Docs |  | `src/wave2-03.json` |
+| Open Docs details | Подробнее о плагине «Документация» |  | `src/wave2-03.json` |
 | Open Emoji React details | Сведения о плагине Emoji React |  | `src/wave2-03.json` |
 | Open externally | Открыть во внешнем приложении | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/batch2.json` |
 | Open file | Открыть файл |  | `src/wave2-06.json` |
@@ -812,7 +812,7 @@
 | Open in | Открыть в | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/batch2.json` |
 | Open in Browser | Открыть в браузере |  | `src/wave5.json` |
 | Open in browser | Открыть в браузере | BrowserTabDeck (text) | `src/bb-0.50.json` |
-| Open in Docs | Открыть в Docs | plugin docs (aria-label, label) | `src/bb-0.50-plugins.json` |
+| Open in Docs | Открыть в «Документации» | plugin docs (aria-label, label) | `src/bb-0.50-plugins.json` |
 | Open in editor | Открыть в редакторе | FilePreview, open-in-editor-button, plugin git (text, label) | `src/wave2-01.json` |
 | Open in external browser | Открыть во внешнем браузере | BrowserTabDeck, FilePreview (aria-label, text, label) | `core.json` |
 | Open in preferred app | Открыть в предпочитаемом приложении | app-command-metadata (text) | `src/wave2-03.json` |

@@ -190,7 +190,7 @@
 | Add source | 添加来源 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
 | Add sub-task | 添加子任务 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Add the required configuration, then reload the plugin. | 添加所需配置，然后重新加载插件。 |  | `src/bb-0.51-01.json` |
-| Add this file to a Docs vault before uploading images | 上传图片前，请先将此文件添加到 Docs 保管库 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Add this file to a Docs vault before uploading images | 上传图片前，请先将此文件添加到“文档”的保管库 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Add title | 添加标题 | plugin prompt-library (text, placeholder) | `src/bb-0.51-09.json` |
 | Add to chat | 添加到聊天 | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-09.json` |
 | Add to chat inserts a quote here | “添加到聊天”会在此处插入引用 |  | `src/bb-0.51-01.json` |

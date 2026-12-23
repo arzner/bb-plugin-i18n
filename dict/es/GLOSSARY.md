@@ -1050,6 +1050,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | es |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in quotes: Abrir en «Documentos», una bóveda de «Documentos», Enlace de «Documentos» no válido (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: «Subtarea de QA-4…» |
 | bb's fallback "default" (a preset's branch or machine, both feminine: rama, máquina) | predeterminada: «Worktree · main · predeterminada» |
 | the checks' counts ("3 passed, 1 failed, 2 pending"; comprobaciones, feminine) | after a colon each: «superadas: 3, fallidas: 1, pendientes: 2»; alone in a badge the count first: «2 con fallos», «1 en curso» |

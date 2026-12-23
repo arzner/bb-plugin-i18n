@@ -775,7 +775,7 @@
 | Do you want to run this command? | Запустить эту команду? | thread-detail (title) | `src/wave2-08.json` |
 | Docs | Документация | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `core.json` |
 | Docs panel options | Параметры панели документации |  | `src/bb-0.52-templates.json` |
-| Docs shows changes from other windows, agents and | Docs показывает изменения из других окон, агентов и |  | `src/wave5.json` |
+| Docs shows changes from other windows, agents and | «Документация» показывает изменения из других окон, агентов и |  | `src/wave5.json` |
 | Docs, open in split | Документация, открыто рядом |  | `src/bb-0.52-templates.json` |
 | Document | Документ | plugin docs (title) | `src/bb-0.50-plugins.json` |
 | Document actions | Действия с документом | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |

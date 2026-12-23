@@ -935,6 +935,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | ru |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name, declined in quotes or after «плагина»: Открыть в «Документации», в хранилище плагина «Документация», Недопустимая ссылка плагина «Документация» (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: «Подзадача для QA-4…» |
 | bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | по умолчанию: «Рабочее дерево · main · по умолчанию» |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: «пройдено: 3, не пройдено: 1, ожидают: 2»; alone in a badge the count first: «2 с ошибками», «1 выполняется» |

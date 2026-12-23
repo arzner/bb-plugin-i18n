@@ -152,7 +152,7 @@
 | Interrupted workflow: | Fluxo de trabalho interrompido: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | Nome de tema personalizado inválido | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Destino de diff inválido | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Link de Documentos inválido. Esperado um cofre e um caminho Markdown ou HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Link de “Documentos” inválido. Esperado um cofre e um caminho Markdown ou HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Nome de branch Git inválido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Diretório superior inválido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Diretório raiz inválido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -990,7 +990,7 @@
 | Open GitHub details | Abrir detalhes do GitHub |  | `src/bb-0.52-04.json` |
 | Open in | Abrir em | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | Abrir no navegador | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | Abrir em Documentos | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
+| Open in Docs | Abrir em “Documentos” | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | Abrir no editor | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | Abrir no navegador externo | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | Abrir no app preferido | app-command-metadata (text) | `src/bb-0.51-04.json` |

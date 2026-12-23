@@ -1053,6 +1053,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | ko |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in single quotes: ‘문서’에서 열기, ‘문서’ 보관소, 잘못된 ‘문서’ 링크 (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4의 하위 작업… |
 | bb's fallback "default" (a preset's branch or machine) | 기본값: 워크트리 · main · 기본값 |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 통과 3개, 실패 1개, 대기 중 2개; alone in a badge: 2개 실패, 1개 실행 중 |

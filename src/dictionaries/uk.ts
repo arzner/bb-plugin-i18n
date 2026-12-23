@@ -2061,7 +2061,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Interrupted while editing": "Перервано під час редагування",
   "Interrupted while renaming": "Перервано під час перейменування",
   "Interrupted workflow:": "Робочий процес перервано:",
-  "Invalid Docs link. Expected a vault and a Markdown or HTML path.": "Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML.",
+  "Invalid Docs link. Expected a vault and a Markdown or HTML path.": "Неприпустиме посилання плагіна «Документи». Очікувалися сховище й шлях Markdown або HTML.",
   "Invalid custom theme name": "Неприпустима назва власної теми",
   "Invalid diff target": "Неприпустима ціль дифу",
   "Invalid git branch name": "Неприпустима назва гілки git",

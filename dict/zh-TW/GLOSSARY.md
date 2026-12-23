@@ -1123,6 +1123,7 @@ otherwise (#102).
 
 | English | zh-TW |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in corner brackets: 在「文件」中開啟, 「文件」的保存庫, 無效的「文件」連結 (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4 的子任務… |
 | bb's fallback "default" (a preset's branch or machine) | 預設：工作樹 · main · 預設 |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 3 個通過，1 個失敗，2 個待定 |

@@ -726,7 +726,7 @@
 | Do you want to run this command? | Möchtest du diesen Befehl ausführen? | thread-detail (title) | `src/bb-0.50-22.json` |
 | Docs | Dokumentation | marketplace, plugin docs, plugin plugin-api-docs (text, displayName, firstParty +3) | `src/bb-0.50-27.json` |
 | Docs panel options | Optionen des Dokumentationsbereichs |  | `src/bb-0.52-templates.json` |
-| Docs shows changes from other windows, agents and | Docs zeigt Änderungen aus anderen Fenstern, von Agents und |  | `src/bb-0.50-08.json` |
+| Docs shows changes from other windows, agents and | „Dokumentation“ zeigt Änderungen aus anderen Fenstern, von Agents und |  | `src/bb-0.50-08.json` |
 | Docs, open in split | Dokumentation, in geteilter Ansicht geöffnet |  | `src/bb-0.52-templates.json` |
 | Document | Dokument | plugin docs (title) | `src/bb-0.50-29.json` |
 | Document actions | Dokumentaktionen | plugin docs (aria-label) | `src/bb-0.50-29.json` |

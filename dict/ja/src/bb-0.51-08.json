@@ -293,7 +293,7 @@
  },
  {
   "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
-  "ja": "無効な Docs のリンクです。保管庫と、Markdown または HTML のパスが必要です。"
+  "ja": "無効な「ドキュメント」のリンクです。保管庫と、Markdown または HTML のパスが必要です。"
  },
  {
   "en": "Invalid task link. Expected a task key like TSK-4.",
@@ -1041,7 +1041,7 @@
  },
  {
   "en": "Open in Docs",
-  "ja": "Docs で開く"
+  "ja": "「ドキュメント」で開く"
  },
  {
   "en": "Open in right panel",

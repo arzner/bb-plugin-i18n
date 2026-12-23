@@ -153,7 +153,7 @@
 | Interrupted workflow: | 워크플로 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 ‘문서’ 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | 잘못된 Git 브랜치 이름 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 잘못된 상위 디렉터리입니다. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | 잘못된 루트 디렉터리입니다. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -990,7 +990,7 @@
 | Open GitHub details | GitHub 세부 정보 열기 |  | `src/bb-0.52-04.json` |
 | Open in | 다음에서 열기 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | 브라우저에서 열기 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | 문서에서 열기 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
+| Open in Docs | ‘문서’에서 열기 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | 편집기에서 열기 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | 외부 브라우저에서 열기 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | 기본 설정 앱에서 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |

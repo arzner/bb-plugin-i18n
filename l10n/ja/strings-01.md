@@ -146,7 +146,7 @@
 | Add server… | サーバーを追加… | plugin server-switcher (text) | `src/bb-0.51-07.json` |
 | Add source | ソースを追加 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | サブタスクを追加 | plugin tasks (text) | `src/bb-0.51-07.json` |
-| Add this file to a Docs vault before uploading images | 画像をアップロードする前に、このファイルを Docs の保管庫に追加してください | plugin docs (text) | `src/bb-0.51-07.json` |
+| Add this file to a Docs vault before uploading images | 画像をアップロードする前に、このファイルを「ドキュメント」の保管庫に追加してください | plugin docs (text) | `src/bb-0.51-07.json` |
 | Add title | タイトルを追加 | plugin prompt-library (text, placeholder) | `src/bb-0.51-07.json` |
 | Add to chat | チャットに追加 | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-01.json` |
 | Add to draft | 下書きに追加 | plugin-frontend (text) | `src/bb-0.51-01.json` |

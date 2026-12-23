@@ -188,7 +188,7 @@
 | Interrupted workflow: | ワークフローが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | カスタムテーマ名が無効です | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差分の比較対象が無効です | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無効な Docs のリンクです。保管庫と、Markdown または HTML のパスが必要です。 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無効な「ドキュメント」のリンクです。保管庫と、Markdown または HTML のパスが必要です。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Invalid git branch name | Git のブランチ名が無効です | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 親ディレクトリが無効です。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | ルートディレクトリが無効です。 | plugin-frontend (text) | `src/bb-0.51-03.json` |

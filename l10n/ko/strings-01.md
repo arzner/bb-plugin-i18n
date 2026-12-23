@@ -146,7 +146,7 @@
 | Add server… | 서버 추가… | plugin server-switcher (text) | `src/bb-0.51-08.json` |
 | Add source | 소스 추가 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | 하위 작업 추가 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Add this file to a Docs vault before uploading images | 이미지를 업로드하기 전에 이 파일을 문서 보관소에 추가하세요 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Add this file to a Docs vault before uploading images | 이미지를 업로드하기 전에 이 파일을 ‘문서’ 보관소에 추가하세요 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Add title | 제목 추가 | plugin prompt-library (text, placeholder) | `src/bb-0.51-08.json` |
 | Add to chat | 채팅에 추가 | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-01.json` |
 | Add to draft | 임시 메시지에 추가 | plugin-frontend (text) | `src/bb-0.51-01.json` |

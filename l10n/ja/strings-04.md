@@ -14,7 +14,7 @@
 | Open GitHub details | GitHub の詳細を開く |  | `src/bb-0.52-04.json` |
 | Open in | アプリで開く | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | ブラウザーで開く | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | Docs で開く | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
+| Open in Docs | 「ドキュメント」で開く | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
 | Open in editor | エディターで開く | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | 外部ブラウザーで開く | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | 優先アプリで開く | app-command-metadata (text) | `src/bb-0.51-04.json` |

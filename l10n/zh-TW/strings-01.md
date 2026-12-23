@@ -146,7 +146,7 @@
 | Add server… | 新增伺服器… | plugin server-switcher (text) | `src/bb-0.51-08.json` |
 | Add source | 新增來源 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | 新增子任務 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Add this file to a Docs vault before uploading images | 上傳圖片前，請先將此檔案新增到 Docs 保存庫 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Add this file to a Docs vault before uploading images | 上傳圖片前，請先將此檔案新增到「文件」的保存庫 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Add title | 新增標題 | plugin prompt-library (text, placeholder) | `src/bb-0.51-08.json` |
 | Add to chat | 加入對話 | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-01.json` |
 | Add to draft | 加入草稿 | plugin-frontend (text) | `src/bb-0.51-01.json` |

@@ -191,7 +191,7 @@
 | Add source | Quelle hinzufügen | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Add sub-task | Unteraufgabe hinzufügen | plugin tasks (text) | `src/bb-0.50-33.json` |
 | Add the required configuration, then reload the plugin. | Füge die erforderliche Konfiguration hinzu und lade das Plugin dann neu. |  | `src/bb-0.50-05.json` |
-| Add this file to a Docs vault before uploading images | Füge diese Datei einem Docs-Vault hinzu, bevor du Bilder hochlädst | plugin docs (text) | `src/bb-0.50-29.json` |
+| Add this file to a Docs vault before uploading images | Füge diese Datei einem Vault von „Dokumentation“ hinzu, bevor du Bilder hochlädst | plugin docs (text) | `src/bb-0.50-29.json` |
 | Add title | Titel hinzufügen | plugin prompt-library (text, placeholder) | `src/bb-0.50-31.json` |
 | Add to chat | Zum Chat hinzufügen | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.50-18.json` |
 | Add to chat inserts a quote here | „Zum Chat hinzufügen“ fügt hier ein Zitat ein |  | `src/bb-0.50-05.json` |

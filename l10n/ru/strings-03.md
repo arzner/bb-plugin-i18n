@@ -710,7 +710,7 @@
 | Install date unavailable | Дата установки недоступна | ToolsView (text) | `src/wave2-05.json` |
 | Install Dependabot | Установить Dependabot |  | `src/wave2-03.json` |
 | Install Disk Usage | Установить Disk Usage |  | `src/wave2-03.json` |
-| Install Docs | Установить Docs |  | `src/wave2-03.json` |
+| Install Docs | Установить плагин «Документация» |  | `src/wave2-03.json` |
 | Install Emoji React | Установить Emoji React |  | `src/wave2-03.json` |
 | Install Floating Terminal | Установить Floating Terminal |  | `src/wave2-03.json` |
 | Install Fonts | Установить Fonts |  | `src/wave2-03.json` |
@@ -773,7 +773,7 @@
 | Interrupted workflow: | Воркфлоу прерван: | thread-detail (text) | `src/wave2-05.json` |
 | Invalid custom theme name | Недопустимое имя своей темы | index (text) | `src/bb-0.50.json` |
 | Invalid diff target | Недопустимая цель диффа | index (text) | `src/bb-0.50.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Недопустимая ссылка Docs. Ожидаются хранилище и путь к Markdown- или HTML-файлу. | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Недопустимая ссылка плагина «Документация». Ожидаются хранилище и путь к Markdown- или HTML-файлу. | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Invalid git branch name | Недопустимое имя git-ветки | index, plugin git, thread-detail (message) | `src/bb-0.50.json` |
 | Invalid hook call | Недопустимый вызов хука |  | `src/wave2-09.json` |
 | Invalid local path | Недопустимый локальный путь |  | `src/batch3.json` |

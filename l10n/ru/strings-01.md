@@ -198,7 +198,7 @@
 | Add source | Добавить источник | ProjectPathDialog (text) | `src/wave2-04.json` |
 | Add sub-task | Добавить подзадачу | plugin tasks (text) | `src/wave5.json` |
 | Add the required configuration, then reload the plugin. | Добавь необходимые настройки, затем перезагрузи плагин. |  | `src/wave2-04.json` |
-| Add this file to a Docs vault before uploading images | Добавь этот файл в хранилище Docs, прежде чем загружать изображения | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Add this file to a Docs vault before uploading images | Добавь этот файл в хранилище плагина «Документация», прежде чем загружать изображения | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Add title | Добавить название | plugin prompt-library (text, placeholder) | `src/bb-0.50-plugins.json` |
 | Add to chat | Добавить в чат | plugin plugin-api-docs, thread-detail (text, label, title) | `core.json` |
 | Add to chat inserts a quote here | «В чат» вставляет цитату сюда |  | `src/batch2.json` |

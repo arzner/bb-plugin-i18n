@@ -908,6 +908,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | de |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in quotes: In „Dokumentation“ öffnen, einem Vault von „Dokumentation“, Ungültiger Link von „Dokumentation“ (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: „Unteraufgabe von QA-4…“ |
 | bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | Standard: „Worktree · main · Standard“ |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: „bestanden: 3, fehlgeschlagen: 1, ausstehend: 2“; alone in a badge the count first: „2 schlagen fehl“, „1 läuft“ |

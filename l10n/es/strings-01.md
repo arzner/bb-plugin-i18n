@@ -145,7 +145,7 @@
 | Add server… | Añadir servidor… | plugin server-switcher (text) | `src/bb-0.51-08.json` |
 | Add source | Añadir origen | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | Añadir subtarea | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Add this file to a Docs vault before uploading images | Añade este archivo a una bóveda de Documentos antes de subir imágenes | plugin docs (text) | `src/bb-0.51-08.json` |
+| Add this file to a Docs vault before uploading images | Añade este archivo a una bóveda de «Documentos» antes de subir imágenes | plugin docs (text) | `src/bb-0.51-08.json` |
 | Add title | Añadir título | plugin prompt-library (text, placeholder) | `src/bb-0.51-08.json` |
 | Add to chat | Añadir al chat | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-01.json` |
 | Add to draft | Añadir al borrador | plugin-frontend (text) | `src/bb-0.51-01.json` |

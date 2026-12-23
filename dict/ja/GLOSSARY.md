@@ -1006,6 +1006,7 @@ full-width colon above
 
 | English | ja |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in corner brackets: 「ドキュメント」で開く, 「ドキュメント」の保管庫, 無効な「ドキュメント」のリンク (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4 のサブタスク… |
 | bb's fallback "default" (a preset's branch or machine) | デフォルト：ワークツリー · main · デフォルト |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 成功 3件、失敗 1件、保留中 2件; alone in a badge: 2件失敗, 1件実行中 |

@@ -2581,3 +2581,45 @@ describe("the other languages' thread page: the compact mode label, a session mo
     });
   });
 });
+
+describe("the Docs plugin's name inside bb's sentences (#388)", () => {
+  /**
+   * bb 0.52's sentences that name the plugin, each language's name in its
+   * quotes (the glossary's plugin-name rule), declined in ru and uk.
+   */
+  const EXPECTED: Record<(typeof REGISTRY)[number], { name: string; quoted: string; open: string; vault: string; invalid: string }> = {
+    ru: { name: "Документация", quoted: "«Документация»", open: "Открыть в «Документации»", vault: "плагина «Документация»", invalid: "плагина «Документация»" },
+    de: { name: "Dokumentation", quoted: "„Dokumentation“", open: "In „Dokumentation“ öffnen", vault: "von „Dokumentation“", invalid: "von „Dokumentation“" },
+    "zh-CN": { name: "文档", quoted: "“文档”", open: "在“文档”中打开", vault: "“文档”的保管库", invalid: "“文档”链接" },
+    ja: { name: "ドキュメント", quoted: "「ドキュメント」", open: "「ドキュメント」で開く", vault: "「ドキュメント」の保管庫", invalid: "「ドキュメント」のリンク" },
+    uk: { name: "Документи", quoted: "«Документи»", open: "Відкрити в «Документах»", vault: "«Документів»", invalid: "плагіна «Документи»" },
+    es: { name: "Documentos", quoted: "«Documentos»", open: "Abrir en «Documentos»", vault: "de «Documentos»", invalid: "de «Documentos»" },
+    "pt-BR": { name: "Documentos", quoted: "“Documentos”", open: "Abrir em “Documentos”", vault: "de “Documentos”", invalid: "de “Documentos”" },
+    ko: { name: "문서", quoted: "‘문서’", open: "‘문서’에서 열기", vault: "‘문서’ 보관소", invalid: "‘문서’ 링크" },
+    "zh-TW": { name: "文件", quoted: "「文件」", open: "在「文件」中開啟", vault: "「文件」的保存庫", invalid: "「文件」連結" },
+  };
+  /** Older entries of what a placed template now reads ("Install {name}", "Open {name} details"). */
+  const OLDER = ["Install Docs", "Open Docs details", "Docs shows changes from other windows, agents and"];
+
+  it.each(REGISTRY)("is the glossary's name in its quotes in %s, never the Latin Docs", (locale) => {
+    const dictionary = DICTIONARIES[locale];
+    const expected = EXPECTED[locale];
+    expect(dictionary["Docs"]).toBe(expected.name);
+    expect(dictionary["Open in Docs"]).toBe(expected.open);
+    expect(dictionary["Add this file to a Docs vault before uploading images"]).toContain(expected.vault);
+    expect(dictionary["Invalid Docs link. Expected a vault and a Markdown or HTML path."]).toContain(expected.invalid);
+    expect(dictionary["Discover and safely sync Docs vaults"]).toContain(expected.quoted);
+    for (const english of OLDER) {
+      if (dictionary[english] !== undefined) expect(dictionary[english], english).toContain(expected.quoted);
+    }
+    for (const english of [
+      "Open in Docs",
+      "Add this file to a Docs vault before uploading images",
+      "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
+      "Discover and safely sync Docs vaults",
+      ...OLDER,
+    ]) {
+      expect(dictionary[english] ?? "", english).not.toMatch(/\bDocs\b/);
+    }
+  });
+});
