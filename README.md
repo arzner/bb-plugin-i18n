@@ -2491,7 +2491,13 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   text too; what bb changed in a text off the page counts as it reads
   when bb puts it back, also where bb changes it again in the same update
   or before the next one (a custom element's callback when the plugin
-  writes a hint). Only the elements above bb's change are looked at, once
+  writes a hint). A callback that takes the element the plugin wrote to
+  off the page in a walk, or an element around it, ends the walk there:
+  the element it was taken out of is read whole in the next update, as
+  one bb moved in (#251), so a row in that element that bb changed off
+  the page reads as a first render too (one further out does not, see
+  [Known limitations](#known-limitations)). Only the elements
+  above bb's change are looked at, once
   per update, each element read once, and only where a row stands or
   waits: a list of labels, an agent's streamed words or a count that
   ticks read no row, and a timer after a row writes nothing and keeps one
@@ -3135,25 +3141,43 @@ section.
   string; rows do not translate it.
 - Rows are tested against a first render of the final page, also for
   changes bb 0.52 does not make. A few such synthetic changes still read
-  otherwise or cost more:
-  - A row that bb changes off the page and puts back behind a custom
-    element that removes itself when the plugin writes its hint keeps
-    what it read: the walk through what bb put back stops at that element
-    (#251).
-  - A row word that bb removes off the page leaves its element waiting,
-    so later changes there read their old value. A long text is
-    sometimes searched twice in one update, or read more than once in
-    one pass (#252).
+  otherwise or cost more, and stay so by decision (#311, #317, #252, not
+  planned). The repro of each is a test that runs only with
+  `ROWS_KNOWN_LIMITS=1` (`npx vitest run src/rows-dictionary.test.ts
+  src/rows-dom.test.ts`) and fails there:
   - A row word that gave its piece to a row read before it does not look
     again once that piece became a translated piece of a third row, when
-    bb then changes the piece (#311).
+    bb then changes the piece (#311). That takes three entries whose rows
+    compete for the pieces of one element. On bb 0.52 two at most do, in
+    the long file's note ("Showing the first 5,000 of 5,001 lines.", whose
+    "5,000 of 5,001" also reads as the question card's counter), where bb
+    changes nothing but the two counts, fixed pieces of the note's row.
   - A row the plugin takes apart as it reads a text, not in a reading of
     the rows around bb's changes (bb put its first words in an element of
     their own off the page), leaves the row words waiting above its
-    pieces as they were (#317).
+    pieces as they were (#317): a row word there that would take a freed
+    piece does not look again.
+  - A row word that bb removes off the page leaves its element waiting,
+    so later changes there read their old value. A text longer than any
+    piece beside a row word (a command of more than 960 characters in an
+    approval's row) is read more than once in one pass, and one with
+    whitespace at both ends is searched for a word twice in one update,
+    or again after a write of ours or a custom element's callback in the
+    same pass (#252). In Chrome that is a few dozen microseconds per
+    update: +23 µs below a stale wait as bb streams into a message of
+    131,072 characters, +21 µs for 100,000 spaces (searched twice, where
+    one search would do) against 100,000 characters with a word at each
+    end (not searched), nothing measurable for a command of up to
+    100,000 characters.
 
-  bb 0.52 renders no custom element like that and makes none of these
-  changes.
+  Other synthetic changes of these kinds (more entries that compete for
+  one element's pieces, a row taken apart outside a reading of the rows
+  around bb's changes, a long text beside a row word) may read otherwise
+  or cost more in the same ways; they are not tracked one by one. So may
+  a walk that a custom element's callback cuts short further out than
+  the element it took a node out of (#251 reads that element again, not
+  the rest of the walk: an element that removes itself from a wrapper of
+  its own still leaves a row after the wrapper as it read).
 - A timeline row whose lead bb empties (its last text removed) keeps the
   pieces after it as that lead made them; bb 0.52 never does it. A lead
   bb changes to other words reads them again (#249).
