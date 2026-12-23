@@ -6,8 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server performance diagnostics | 服务器性能诊断 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
+| Server profiles | 服务器配置 |  | `src/bb-0.51-04.json` |
+| Server Switcher | 服务器切换器 |  | `src/bb-0.51-04.json` |
+| Server switcher | 服务器切换器 | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Servers | 服务器 | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-05.json` |
+| Service | 服务 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Service URL | 服务 URL |  | `src/bb-0.51-04.json` |
+| Session cost | 会话费用 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Session grant | 会话授权 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Session grant: Network access | 会话授权：网络访问 |  | `core.json` |
+| Session Mode: Build | 会话模式：构建 |  | `core.json` |
+| Session Mode: build | 会话模式：build |  | `src/bb-0.51-04.json` |
+| Session Mode: Bypass Permissions | 会话模式：绕过权限 |  | `src/bb-0.51-04.json` |
+| Session Mode: Code | 会话模式：Code |  | `src/bb-0.51-04.json` |
 | Session Mode: Plan | 会话模式：计划 |  | `core.json` |
 | Set a goal — keep working until the condition is met | 设定目标 — 持续工作直到满足条件 |  | `src/bb-0.51-04.json` |
+| Set a server URL reachable by machines | 设置机器可以访问的服务器 URL | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果仓库的 marketplace.json 不在根目录，请设置子目录。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Set due date | 设置截止日期 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Set how many warm worktrees a project keeps | 设置项目保留多少个预热工作树 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
@@ -744,6 +759,7 @@
 | This composer is not ready yet. | 此输入框尚未就绪。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | This composer isn't on screen. | 此输入框不在屏幕上。 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | This computer | 此计算机 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| This computer has no private local network address | 这台电脑没有私有的本地网络地址 | server (message) | `src/bb-0.52-popovers.json` |
 | This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 这台电脑是你的 bb 服务器。添加连接到它并运行智能体的笔记本电脑或云端机器。可随时在“设置 \> 机器”中管理机器。 |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | 此连接方式未安装，请在上方选择其他方式。 |  | `src/bb-0.51-05.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 这会删除该账号的机密文件。当池中没有其他可用账号时，对话将回退到其机器的登录。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
@@ -776,6 +792,7 @@
 | this machine | 这台机器 | SettingsView, root-compose (text) | `src/bb-0.51-13.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | 这台机器已离线。重新连接后即可扫描和清理。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | This machine is waiting for approval in your tailnet. | 这台机器正在等待你的 tailnet 批准。 | plugin tailscale (body) | `src/bb-0.51-11.json` |
+| This machine no longer exists. | 这台机器已不存在。 | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | 只需片刻。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | This pane has no right panel. | 此窗格没有右侧面板。 | workspace-route (text) | `src/bb-0.51-15.json` |
 | This panel view is unavailable. | 此面板视图不可用。 | ThreadSecondaryPanel (text) | `src/bb-0.51-14.json` |
@@ -792,6 +809,8 @@
 | This plugin version isn't compatible with your version of bb. | 此插件版本与你的 bb 版本不兼容。 |  | `src/bb-0.51-05.json` |
 | This policy covers three separate things. You can use the first one alone. | 本政策涵盖三件不同的事，你可以只使用第一项。 |  | `src/bb-0.51-05.json` |
 | This prefix cannot start a valid git branch name. | 此前缀无法作为有效 git 分支名称的开头。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| This project checkout could not be inspected. | 无法检查这个项目工作副本。 | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | 这个项目工作副本没有可用的 git 分支。 | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | 此项目正在删除。 | index (body) | `src/bb-0.51-06.json` |
 | This project no longer exists. | 此项目已不存在。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
 | This project only | 仅此项目 | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -988,25 +1007,6 @@
 | Turn on HTTPS certificates | 开启 HTTPS 证书 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
-| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在通过本地网络路由、Tailscale 或代理向其他设备开放 bb 之前，请先开启“要求登录”。这台电脑永远无需登录。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn on tools | 开启工具 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
-| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 如果你的智能体 CLI 在 bb 之外更新，请关闭此项。此页面仍会列出它们的更新。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 关闭后，所有新轮次（包括来自排队消息和自动化的轮次）都使用默认服务等级。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| Turning off keeps this bb signed in to your bb account. | 关闭后，此 bb 仍保持登录你的 bb 账号。 | plugin connect (note) | `src/bb-0.51-05.json` |
-| Turning off… | 正在关闭… | plugin connect (text) | `src/bb-0.51-05.json` |
-| turns merged PRs into concise customer-facing release notes with links and risk notes | 将已合并的 PR 整理成简洁的面向客户的发布说明，附带链接和风险提示 | plugin skills (description) | `src/bb-0.51-14.json` |
-| Two more inputs could reuse this. Noted it on LIN-482. | 另外两个输入也可以复用它，已在 LIN-482 中记录。 |  | `src/bb-0.51-05.json` |
-| Type | 类型 | MachineSettingsView, plugin skills (aria-label, label) | `src/bb-0.51-14.json` |
-| Type a message before submitting it. | 请先输入消息再提交。 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Type a message first, then choose Send later. | 请先输入消息，再选择“稍后发送”。 | plugin scheduled-send (description) | `src/bb-0.51-10.json` |
-| Type a message first, then save it as a draft. | 请先输入消息，然后将其保存为草稿。 | plugin drafts (description) | `src/bb-0.51-08.json` |
-| Type a message first. | 请先输入消息。 | plugin-frontend, root-compose (text) | `src/bb-0.51-08.json` |
-| Type at least 2 characters | 请至少输入 2 个字符 | ThreadSearchPaletteMode (text) | `src/bb-0.51-14.json` |
-| Type to search files. | 输入以搜索文件。 | NewTabPage (text) | `src/bb-0.51-07.json` |
-| Type to search mentions | 输入以搜索提及项 | plugin composer (text) | `src/bb-0.51-08.json` |
-| Type to search threads. | 输入以搜索对话。 |  | `src/bb-0.51-05.json` |
-| Type your own answer… | 输入你自己的答案… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-08.json` |
-| Type: BB Official | 类型：BB Official |  | `src/bb-0.52-templates.json` |
-| Type: BB Official, User | 类型：BB Official、用户 |  | `src/bb-0.52-templates.json` |
+| Turn on remote access with bb connect on | 使用 bb connect on 开启远程访问 | plugin connect (message) | `src/bb-0.52-popovers.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

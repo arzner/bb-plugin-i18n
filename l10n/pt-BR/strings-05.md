@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the previous visible right-panel tab, wrapping across panel splits. | Selecionar a aba visível anterior do painel direito, passando pelas divisões do painel. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Selecione conversas na barra lateral e escolha Responder a N conversas para enviar uma mesma continuação a todas em uma só caixa de mensagem. Conversas em andamento colocam na fila ou recebem na hora, conforme seu ajuste de continuação. | SettingsView (description) | `src/bb-0.52-01.json` |
+| Selected microphone was not found | O microfone selecionado não foi encontrado | thread-and-compose (text) | `src/bb-0.51-06.json` |
+| Selection actions | Ações da seleção | thread-detail (aria-label) | `src/bb-0.51-06.json` |
+| Selection copied | Seleção copiada | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
+| Select… | Selecionar… | ToolsView (text) | `src/bb-0.51-06.json` |
+| semver range | faixa semver | ToolsView (label) | `src/bb-0.51-07.json` |
+| Send | Enviar | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
+| Send a follow-up | Enviar uma continuação | thread-detail (text) | `src/bb-0.51-06.json` |
+| Send a follow-up message | Enviar continuação | thread-detail (text) | `src/bb-0.52-01.json` |
+| Send a follow-up to every --thread, in order | Enviar uma continuação a cada --thread, em ordem | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send agent | Enviar agente | plugin github (text) | `src/bb-0.51-10.json` |
+| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Enviar dados de uso anônimos, como inícios do app, progresso da configuração e uso de recursos, para ajudar a melhorar o bb. Desativar isto vale na hora para este servidor. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Send BB introduction | Enviar introdução ao BB | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Send later | Enviar depois | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | Enviar depois… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Enviar agora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
@@ -49,6 +63,7 @@
 | Session Mode: Bypass Permissions | Modo da sessão: Ignorar permissões |  | `core.json` |
 | Session Mode: Code | Modo da sessão: Code |  | `core.json` |
 | Session Mode: Plan | Modo da sessão: Plano |  | `core.json` |
+| Set a server URL reachable by machines | Defina uma URL do servidor que as máquinas consigam acessar | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Defina um subdiretório quando o repositório guarda o marketplace.json fora da raiz. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Definir prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Definir quantos worktrees prontos um projeto mantém | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -661,6 +676,7 @@
 | This composer is not ready yet. | Esta caixa de mensagem ainda não está pronta. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Esta caixa de mensagem não está na tela. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Este computador | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer has no private local network address | Este computador não tem um endereço privado na rede local | server (message) | `src/bb-0.52-popovers.json` |
 | This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Este computador é o seu servidor do bb. Adicione notebooks ou máquinas na nuvem que se conectam a ele e rodam agentes. Gerencie as máquinas quando quiser em Ajustes \> Máquinas. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Isto exclui o arquivo de segredo da conta. As conversas voltam ao login da máquina quando nenhuma outra conta do pool está disponível. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Este app para desktop | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -688,6 +704,7 @@
 | this machine | esta máquina | SettingsView, root-compose (text) | `src/bb-0.51-07.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | Esta máquina está offline. A varredura e a limpeza ficam disponíveis quando ela reconectar. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | This machine is waiting for approval in your tailnet. | Esta máquina está aguardando aprovação na sua tailnet. | plugin tailscale (body) | `src/bb-0.51-10.json` |
+| This machine no longer exists. | Esta máquina não existe mais. | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | Isto leva só um instante. | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | Este painel não tem painel direito. | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | Esta visualização de painel está indisponível. | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
@@ -700,6 +717,8 @@
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | Este plugin compartilha a memória entre provedores. Recomendamos desativar a memória nativa do provedor em Ajustes → Plugins → Provedor Claude Code e Provedor Codex para evitar armazenamentos duplicados ou conflitantes. | plugin memory (text) | `src/bb-0.51-10.json` |
 | This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | Esta aba de plugin não está disponível. O plugin ainda pode estar carregando, ou foi desativado ou removido. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This prefix cannot start a valid git branch name. | Este prefixo não pode iniciar um nome de branch git válido. | SettingsView (text) | `src/bb-0.51-06.json` |
+| This project checkout could not be inspected. | Não foi possível inspecionar esta cópia do projeto. | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | Esta cópia do projeto não tem uma branch do git utilizável. | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | Este projeto está sendo excluído. | index (body) | `src/bb-0.51-06.json` |
 | This project no longer exists. | Este projeto não existe mais. | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
 | This project only | Só este projeto | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -880,7 +899,9 @@
 | Turn on HTTPS certificates | Ativar certificados HTTPS | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on MagicDNS | Ativar MagicDNS | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on plugin safe mode | Ativar modo seguro de plugins | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn on remote access with bb connect on | Ative o acesso remoto com bb connect on | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Ative Exigir login antes de abrir o bb para outros dispositivos pela rota de rede local, pelo Tailscale ou por um proxy. Este computador nunca precisa entrar. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | Ative Exigir login em Ajustes → Dispositivos (ou rode \`bb access require-sign-in on\`) para que o bb se abra a esta rede só para dispositivos que entraram | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | Ativar ferramentas | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Desative isto se as CLIs dos seus agentes forem atualizadas fora do bb. Esta página continua listando as atualizações delas. | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Desative isto para usar o nível de serviço padrão em todos os turnos novos, incluindo os de mensagens na fila e automações. | SettingsView (description) | `src/bb-0.51-07.json` |
@@ -987,26 +1008,5 @@
 | Update the bb app | Atualizar o app do bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | Atualize o app para desktop do BB para abrir links de apps. | index (text) | `src/bb-0.51-07.json` |
 | Update the BB mobile app to open application links. | Atualize o app para celular do BB para abrir links de apps. | index (text) | `src/bb-0.51-07.json` |
-| Update this app to reconnect | Atualize este app para reconectar | SettingsView (text) | `src/bb-0.51-07.json` |
-| Update to | Atualizar para | ToolsView (text) | `src/bb-0.51-07.json` |
-| Updated | Atualizado | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Updated at | Atualizada em | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-07.json` |
-| Updated plan | Plano atualizado | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
-| Updated task | Tarefa atualizada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updated todos | Tarefas pendentes atualizadas | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updates | Atualizações | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
-| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Atualizações puladas no cartão do botão de atualização da barra lateral. O botão fica oculto enquanto todas as atualizações que ele mostraria estão nesta lista e reaparece quando chega uma nova; \[\] o mostra de novo. Ajustes → Atualizações e bb updates continuam listando as atualizações puladas. | index (text) | `src/bb-0.51-07.json` |
-| Updates with bb | Atualiza com o bb | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |
-| Updating | Atualizando | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-07.json` |
-| Updating bb | Atualizando o bb | SettingsView (text) | `src/bb-0.51-07.json` |
-| Updating bb to | Atualizando o bb para | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
-| Updating document… | Atualizando documento… | plugin docs (text) | `src/bb-0.51-10.json` |
-| Updating plan | Atualizando plano | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-07.json` |
-| Updating plugin… | Atualizando plugin… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
-| Updating results | Atualizando resultados | plugin composer (aria-label) | `src/bb-0.51-10.json` |
-| Updating task | Atualizando tarefa | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating todos | Atualizando tarefas pendentes | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating… | Atualizando… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
-| Upgrade command copied | Comando de atualização copiado | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

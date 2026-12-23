@@ -513,6 +513,7 @@
   { "en": "held by {name} · {name2}", "ru": "удерживает {name} · {name2}", "place": "queued-wait" },
   { "en": "{name} answer", "ru": "Ответ на вопрос «{name}»", "place": "answer-field" },
   { "en": "Open in {name}", "ru": "Открыть в {name}", "place": "menu-item" },
+  { "en": "Open in {name}", "ru": "Открыть в {name}", "place": "open-in" },
   { "en": "Open with {name}", "ru": "Открыть с помощью {name}", "place": "menu-item" },
   { "en": "Switch to {name}", "ru": "Переключиться на {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "ru": "Машина «{name}» отключена", "place": "host-notice" },

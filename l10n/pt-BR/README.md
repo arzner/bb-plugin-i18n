@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5174 |
+| translated | 5196 |
 | kept in English on purpose | 56 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 857 |
-| hints with the name their place shows | 353 |
+| hints with the name their place shows | 354 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 36 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy marketplace link |
-| [2](strings-02.md) | Copy Mermaid source | Hide footer |
-| [3](strings-03.md) | Hide from | Open new tab in this pane |
-| [4](strings-04.md) | Open on GitHub | Send BB introduction |
-| [5](strings-05.md) | Send later | Upgrade command copied |
-| [6](strings-06.md) | Uploading | ⚡ agent |
+| [1](strings-01.md) | % left | Copy file contents |
+| [2](strings-02.md) | Copy file name | Held |
+| [3](strings-03.md) | Help | Open in right panel |
+| [4](strings-04.md) | Open in sidebar | Select the previous provider for the com… |
+| [5](strings-05.md) | Select the previous visible right-panel… | Update the BB mobile app to open applica… |
+| [6](strings-06.md) | Update this app to reconnect | ⚡ agent |
 
 ## Templates
 
@@ -1071,6 +1071,7 @@ in its place, never for another label of the same shape.
 | held by `{name}` · `{name2}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | retido por `{name}` · `{name2}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Resposta à pergunta “`{name}`” |
 | Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Abrir em `{name}` |
+| Open in `{name}` | a thread's header, the tooltip of the button that opens its folder in an app (the app's name) | Abrir em `{name}` |
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Abrir com `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Mudar para `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` desconectado |

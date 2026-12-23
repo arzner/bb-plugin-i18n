@@ -172,6 +172,7 @@
 | Add folder (machine offline) | Ordner hinzufügen (Rechner offline) | ProjectDetailSettingsView (text) | `src/bb-0.51.json` |
 | Add image | Image hinzufügen | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | Add integration tests | Integrationstests hinzufügen |  | `src/bb-0.50-05.json` |
+| Add it to let devices on this network reach bb | Füge die Route hinzu, damit Geräte in diesem Netzwerk bb erreichen | server (message) | `src/bb-0.52-popovers.json` |
 | Add label | Label hinzufügen | plugin tasks (submitLabel) | `src/bb-0.50-33.json` |
 | Add label filters | Label-Filter hinzufügen |  | `src/bb-0.50-05.json` |
 | Add labels… | Labels hinzufügen… | plugin tasks (placeholder) | `src/bb-0.50-33.json` |
@@ -214,6 +215,11 @@
 | Address and search bar | Adress- und Suchleiste | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
 | Address copied | Adresse kopiert | AddMachineDialog (successMessage) | `src/bb-0.51.json` |
 | Address withheld | Adresse verborgen | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| adds a background service that posts thread failures to a Slack webhook | fügt einen Hintergrunddienst hinzu, der fehlgeschlagene Threads an einen Slack-Webhook meldet | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a bb CLI command that deploys the current branch to staging and reports status | fügt einen bb-CLI-Befehl hinzu, der den aktuellen Branch auf Staging deployt und den Status meldet | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a file opener that renders CSV files as sortable, filterable tables | fügt einen Dateiöffner hinzu, der CSV-Dateien als sortier- und filterbare Tabellen darstellt | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a homepage section showing yesterday's merged PRs and my review queue | fügt der Startseite einen Abschnitt mit den gestern gemergten PRs und meiner Review-Warteschlange hinzu | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a nav panel that lists my saved prompts and inserts one into the composer on click | fügt einen Navigationsbereich hinzu, der meine gespeicherten Prompts auflistet und per Klick einen davon ins Eingabefeld einfügt | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Adds a page the plugin opens itself, outside navigation. | Fügt eine Seite hinzu, die das Plugin selbst öffnet, außerhalb der Navigation. | ToolsView (text) | `src/bb-0.50-24.json` |
 | Adds a page to the app sidebar. | Fügt der Seitenleiste der App eine Seite hinzu. | ToolsView (text) | `src/bb-0.50-24.json` |
 | Adds a row to the thread context card. | Fügt der Thread-Kontextkarte eine Zeile hinzu. | ToolsView (text) | `src/bb-0.50-24.json` |
@@ -800,6 +806,7 @@
 | Checkouts | *same as English* |  | `src/bb-0.50-18.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Checkouts archivierter Threads, die BB noch nicht entfernt hat. BB versucht es weiter und entfernt unterbrochene, sobald darin nichts mehr läuft und sie keine nicht committeten Änderungen haben. | plugin storage-retention (description) | `src/bb-0.50-33.json` |
 | Checks | *same as English* | plugin github (text) | `src/bb-0.50-31.json` |
+| checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window | sucht täglich nach veralteten Worktrees und öffnet Aufräum-Threads erst, wenn sie die Aufbewahrungsfrist des Teams überschreiten | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | Prüft stündlich und startet bb in einer neuen Version neu, sobald 15 Minuten lang kein Thread gelaufen ist. | SettingsView (description) | `src/bb-0.50-19.json` |
 | Checks failing | Checks schlagen fehl | plugin github-pr-status (label) | `src/bb-0.50-30.json` |
 | checks failing | Checks schlagen fehl | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
@@ -809,7 +816,9 @@
 | Checks pending | Checks ausstehend |  | `src/bb-0.50-06.json` |
 | Checks running | Checks laufen | plugin github-pr-status (label) | `src/bb-0.50-30.json` |
 | checks running | Checks laufen | plugin github-pr-status (pending) | `src/bb-0.50-30.json` |
+| checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes | prüft stündlich den Release-Branch, fasst blockierende Checks zusammen und meldet sich nur, wenn sich der Status ändert | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks unknown | Status der Checks unbekannt | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
+| checks weekly for stale dependencies and opens an update thread when risk is low | sucht wöchentlich nach veralteten Abhängigkeiten und öffnet einen Update-Thread, wenn das Risiko gering ist | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Chief | Chef |  | `src/bb-0.50-06.json` |
 | Chief of staff | Stabschef | thread-detail (title) | `src/bb-0.50-25.json` |
 | child thread | Unter-Thread | plugin composer (child) | `src/bb-0.50-28.json` |
@@ -1001,14 +1010,5 @@
 | Close panel tab | Tab im Seitenbereich schließen | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Close popup | Popup schließen | plugin-frontend (text) | `src/bb-0.50-16.json` |
 | Close search | Suche schließen | ThreadInfoEntries, plugin docs (aria-label) | `src/bb-0.50-18.json` |
-| Close suggestions | Vorschläge schließen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
-| Close tab | Tab schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
-| Close tabs to the right | Tabs rechts schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
-| Close terminal find | Suche im Terminal schließen | ThreadTerminalView (aria-label) | `src/bb-0.50-24.json` |
-| Close the active panel tab or terminal. | Aktiven Tab im Seitenbereich oder das Terminal schließen. | app-command-metadata (text) | `src/bb-0.50-02.json` |
-| Close the focused chat pane when more than one is open. | Fokussierten Chatbereich schließen, wenn mehr als einer geöffnet ist. | app-command-metadata (text) | `src/bb-0.50-02.json` |
-| Close toast | Meldung schließen | plugin-frontend (text) | `src/bb-0.50-16.json` |
-| Close video preview | Videovorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
-| Close voice preferences | Spracheinstellungen schließen | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

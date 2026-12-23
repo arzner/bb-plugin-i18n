@@ -264,6 +264,7 @@
 {"en":"Add highlighting to text as someone types a prompt. With this, a plugin can:","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["summary"]}
 {"en":"Add image","where":["plugin:environment-modal-sandbox/app"],"as":["children"]}
 {"en":"Add instructions to the system prompt when a session starts","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
+{"en":"Add it to let devices on this network reach bb","where":["server"],"as":["message"]}
 {"en":"Add items to the menu that opens when someone types @ or another trigger. With this, a plugin can:","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["summary"]}
 {"en":"Add label","where":["plugin:tasks/app"],"as":["submitLabel"]}
 {"en":"Add labels…","where":["plugin:tasks/app"],"as":["placeholder"]}
@@ -1293,6 +1294,7 @@
 {"en":"Could not change provider availability.","where":["SettingsView"],"as":["errorMessage"]}
 {"en":"Could not change whether bb requires sign-in.","where":["SettingsView"],"as":["errorMessage"]}
 {"en":"Could not check installed browsers.","where":["SettingsView"],"as":["message"]}
+{"en":"Could not check machine access. Try again or check the provider's configuration.","where":["server"],"as":["message"]}
 {"en":"Could not check whether the checkout exists","where":["plugin:storage-retention/app"],"as":["children"]}
 {"en":"Could not check which keys to re-enter.","where":["plugin:mcp-gateway/app"],"as":["text"]}
 {"en":"Could not copy the document","where":["plugin:docs/app"],"as":["text"]}
@@ -1645,6 +1647,7 @@
 {"en":"Device operating system","where":["plugin:push-notifications/server"],"as":["description"]}
 {"en":"Device running out of power","where":["plugin:bb-harness/server","plugin:environment-git-worktree/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host"],"as":["description"]}
 {"en":"Devices","where":["OnboardingFirstRun","index"],"as":["label"]}
+{"en":"Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust.","where":["server"],"as":["description"]}
 {"en":"Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust.","where":["AddMachineDialog"],"as":["text"]}
 {"en":"Devices try these from the top. Drag to reorder.","where":["AddMachineDialog"],"as":["children"]}
 {"en":"Devin Desktop","where":["thread-detail"],"as":["devin-desktop"]}
@@ -3085,6 +3088,7 @@
 {"en":"Local commits pending merge.","where":["plugin:git/app"],"as":["text"]}
 {"en":"Local editor integration","where":["SettingsView"],"as":["label"]}
 {"en":"Local host daemon is unavailable.","where":["plugin-frontend"],"as":["text"]}
+{"en":"Local network","where":["server"],"as":["displayName"]}
 {"en":"Locale '","where":["plugin:automations/app"],"as":["text"]}
 {"en":"Lock","where":["plugin-ui","thread-detail"],"as":["security","text"]}
 {"en":"Lock the prompt box while the plugin works, then release it, from a composer slot","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
@@ -3159,7 +3163,7 @@
 {"en":"Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.","where":["plugin:automations/app"],"as":["description"]}
 {"en":"Managed in","where":["ProjectsSettingsSection"],"as":["children"]}
 {"en":"Manjaro","where":["index"],"as":["title"]}
-{"en":"Manual","where":["AddMachineDialog","plugin:tasks/app"],"as":["children","manual"]}
+{"en":"Manual","where":["AddMachineDialog","plugin:tasks/app","server"],"as":["children","displayName","manual"]}
 {"en":"Manual callback code from the final login page. Unsafe: exposes the code in process arguments","where":["plugin:account-pool/server"],"as":["description"]}
 {"en":"Manual install","where":["plugin:provider-acp/app"],"as":["manual-install"]}
 {"en":"Map comment with trailing content","where":["plugin:docs/app"],"as":["text"]}
@@ -5125,6 +5129,7 @@
 {"en":"Session id returned by `bb browser-automation open`","where":["plugin:browser-automation/server"],"as":["description"]}
 {"en":"Sessions belong to the thread that opened them. run, pages, and screenshot renew expiry to 30 minutes after use, capped at 8 hours from creation. Desktop sessions also expire at their non-renewable control lease/connection deadline (at most 30 minutes). list and live preview do not renew expiry. A stopped or expired session cannot be resumed; open a new one.","where":["plugin:browser-automation/server"],"as":["description"]}
 {"en":"Set a [thread row status](thread-row-status) on any thread","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
+{"en":"Set a server URL reachable by machines","where":["server"],"as":["message"]}
 {"en":"Set a subdirectory when the repository keeps marketplace.json outside its root.","where":["SettingsView"],"as":["text"]}
 {"en":"Set an account's position in the failover priority order","where":["plugin:account-pool/server"],"as":["summary"]}
 {"en":"Set due date","where":["plugin:tasks/app"],"as":["children"]}
@@ -5931,6 +5936,7 @@
 {"en":"This composer is not ready yet.","where":["thread-and-compose"],"as":["text"]}
 {"en":"This composer isn't on screen.","where":["plugin-frontend"],"as":["text"]}
 {"en":"This computer","where":["OnboardingFirstRun"],"as":["text"]}
+{"en":"This computer has no private local network address","where":["server"],"as":["message"]}
 {"en":"This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available.","where":["plugin:account-pool/app"],"as":["children"]}
 {"en":"This desktop app","where":["plugin:push-notifications/app"],"as":["children"]}
 {"en":"This device","where":["SettingsSidebar","SettingsView"],"as":["children","label"]}
@@ -5958,6 +5964,7 @@
 {"en":"This machine","where":["MachineSettingsView","SettingsView"],"as":["children","text"]}
 {"en":"This machine is offline. Scanning and cleanup are available once it reconnects.","where":["plugin:storage-retention/app"],"as":["children"]}
 {"en":"This machine is waiting for approval in your tailnet.","where":["plugin:tailscale/app"],"as":["body"]}
+{"en":"This machine no longer exists.","where":["server"],"as":["message"]}
 {"en":"This only takes a moment.","where":["SettingsView"],"as":["children"]}
 {"en":"This pane has no right panel.","where":["workspace-route"],"as":["children"]}
 {"en":"This panel view is unavailable.","where":["ThreadSecondaryPanel"],"as":["children"]}
@@ -5973,6 +5980,8 @@
 {"en":"This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed.","where":["thread-and-compose"],"as":["children"]}
 {"en":"This prefix cannot start a valid git branch name.","where":["SettingsView"],"as":["children"]}
 {"en":"This project (","where":["plugin:github/app"],"as":["children"]}
+{"en":"This project checkout could not be inspected.","where":["server"],"as":["message"]}
+{"en":"This project checkout has no usable git branch.","where":["server"],"as":["message"]}
 {"en":"This project is being deleted.","where":["index"],"as":["body"]}
 {"en":"This project no longer exists.","where":["ProjectDetailSettingsView"],"as":["children"]}
 {"en":"This project only","where":["plugin:mcp-gateway/app"],"as":["children","title"]}
@@ -6207,6 +6216,7 @@
 {"en":"Turn on HTTPS certificates","where":["plugin:tailscale/app"],"as":["title"]}
 {"en":"Turn on MagicDNS","where":["plugin:tailscale/app"],"as":["title"]}
 {"en":"Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.","where":["SettingsView"],"as":["children"]}
+{"en":"Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices","where":["server"],"as":["message"]}
 {"en":"Turn on plugin safe mode","where":["app-command-metadata"],"as":["text"]}
 {"en":"Turn on remote access with bb connect on","where":["plugin:connect/server"],"as":["message"]}
 {"en":"Turn on tools","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
@@ -6429,6 +6439,7 @@
 {"en":"Use uppercase letters, numbers, and underscores; start with a letter or underscore.","where":["ProjectsSettingsSection"],"as":["text"]}
 {"en":"Use your automation tool on BB-owned tabs","where":["plugin:plugin-api-docs/app"],"as":["tagline"]}
 {"en":"Use your own OAuth app in Settings","where":["plugin:mcp-gateway/app"],"as":["children"]}
+{"en":"Use your own domain or network address.","where":["server"],"as":["description"]}
 {"en":"Used by","where":["plugin:mcp-gateway/server","plugin:plugin-api-docs/app"],"as":["aria-label","cardRow.label","children"]}
 {"en":"Used for prompt voice input.","where":["SettingsView"],"as":["text"]}
 {"en":"User","where":["plugin:skills/app","thread-detail"],"as":["text"]}
@@ -6727,14 +6738,14 @@
 {"en":"acme-app · worktree","where":["plugin:plugin-api-docs/app"],"as":["children"]}
 {"en":"actions[].component","where":["index"],"as":["composerCustomizations"]}
 {"en":"additions text","where":["plugin-frontend"],"as":["aria-relevant"]}
-{"en":"adds a background service that posts thread failures to a Slack webhook","where":["thread-detail"],"as":["brief"]}
-{"en":"adds a bb CLI command that deploys the current branch to staging and reports status","where":["thread-detail"],"as":["brief"]}
+{"en":"adds a background service that posts thread failures to a Slack webhook","where":["thread-detail"],"as":["brief","description"]}
+{"en":"adds a bb CLI command that deploys the current branch to staging and reports status","where":["thread-detail"],"as":["brief","description"]}
 {"en":"adds a chief-of-staff panel that takes in my backlog, opens an agent thread for each item, keeps them moving by answering routine questions itself, and briefs me on progress and the few decisions only I can make","where":["thread-detail"],"as":["brief"]}
-{"en":"adds a file opener that renders CSV files as sortable, filterable tables","where":["thread-detail"],"as":["brief"]}
+{"en":"adds a file opener that renders CSV files as sortable, filterable tables","where":["thread-detail"],"as":["brief","description"]}
 {"en":"adds a homepage dashboard with deploy frequency, open PR count, and CI pass rate, refreshed on an interval","where":["thread-detail"],"as":["brief"]}
-{"en":"adds a homepage section showing yesterday's merged PRs and my review queue","where":["thread-detail"],"as":["brief"]}
+{"en":"adds a homepage section showing yesterday's merged PRs and my review queue","where":["thread-detail"],"as":["brief","description"]}
 {"en":"adds a kanban board panel where each card is a thread, and agents move cards between columns as work progresses","where":["thread-detail"],"as":["brief"]}
-{"en":"adds a nav panel that lists my saved prompts and inserts one into the composer on click","where":["thread-detail"],"as":["brief"]}
+{"en":"adds a nav panel that lists my saved prompts and inserts one into the composer on click","where":["thread-detail"],"as":["brief","description"]}
 {"en":"adds a prototyping lab where I describe a product flow in plain words, agents build several working prototypes in parallel, and I compare them side by side before choosing one to refine","where":["thread-detail"],"as":["brief"]}
 {"en":"adds a support inbox that pulls in bug reports, clusters duplicates, drafts replies for my review, and opens a fix thread for each confirmed bug","where":["thread-detail"],"as":["brief"]}
 {"en":"adds a video editor where I drop raw clips onto a timeline, agents assemble a first cut with trims, captions, and music, and I review the result and request changes in plain words","where":["thread-detail"],"as":["brief"]}
@@ -6852,7 +6863,7 @@
 {"en":"command must be printable ASCII (letters, digits, punctuation, single spaces) with no runs of 4 or more spaces","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"command must not be longer than the install consent UI can display","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"connected","where":["AddMachineDialog"],"as":["children"]}
-{"en":"connects Linear issues to the prompt box as searchable @-mentions","where":["thread-detail"],"as":["brief"]}
+{"en":"connects Linear issues to the prompt box as searchable @-mentions","where":["thread-detail"],"as":["brief","description"]}
 {"en":"const Content = slot.banner[part]","where":["plugin:plugin-api-docs/app"],"as":["anchors"]}
 {"en":"crashed","where":["index"],"as":["children"]}
 {"en":"cwd can only be provided with hostId","where":["index"],"as":["message"]}

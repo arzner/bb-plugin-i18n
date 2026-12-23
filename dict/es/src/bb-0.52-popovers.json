@@ -1,0 +1,90 @@
+[
+ {
+  "en": "Add it to let devices on this network reach bb",
+  "es": "Añádela para que los dispositivos de esta red lleguen a bb"
+ },
+ {
+  "en": "Could not check machine access. Try again or check the provider's configuration.",
+  "es": "No se pudo comprobar el acceso de las máquinas. Inténtalo de nuevo o revisa la configuración del proveedor."
+ },
+ {
+  "en": "Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust.",
+  "es": "Los dispositivos de esta red acceden a bb directamente. Cualquiera en la red puede usar bb, así que actívalo solo en una red de confianza."
+ },
+ {
+  "en": "Local network",
+  "es": "Red local"
+ },
+ {
+  "en": "Set a server URL reachable by machines",
+  "es": "Configura una URL del servidor a la que lleguen las máquinas"
+ },
+ {
+  "en": "This computer has no private local network address",
+  "es": "Este equipo no tiene una dirección privada de red local"
+ },
+ {
+  "en": "This machine no longer exists.",
+  "es": "Esta máquina ya no existe."
+ },
+ {
+  "en": "This project checkout could not be inspected.",
+  "es": "No se pudo inspeccionar esta copia del proyecto."
+ },
+ {
+  "en": "This project checkout has no usable git branch.",
+  "es": "Esta copia del proyecto no tiene una rama de git utilizable."
+ },
+ {
+  "en": "Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices",
+  "es": "Activa Exigir inicio de sesión en Ajustes → Dispositivos (o ejecuta `bb access require-sign-in on`) para que bb se abra a esta red solo para dispositivos con sesión iniciada"
+ },
+ {
+  "en": "Turn on remote access with bb connect on",
+  "es": "Activa el acceso remoto con bb connect on"
+ },
+ {
+  "en": "Use your own domain or network address.",
+  "es": "Usa tu propio dominio o dirección de red."
+ },
+ {
+  "en": "adds a background service that posts thread failures to a Slack webhook",
+  "es": "añade un servicio en segundo plano que publica los fallos de los hilos en un webhook de Slack"
+ },
+ {
+  "en": "adds a bb CLI command that deploys the current branch to staging and reports status",
+  "es": "añade un comando de la CLI de bb que despliega la rama actual en staging e informa del estado"
+ },
+ {
+  "en": "adds a file opener that renders CSV files as sortable, filterable tables",
+  "es": "añade un abridor de archivos que muestra los archivos CSV como tablas que se pueden ordenar y filtrar"
+ },
+ {
+  "en": "adds a homepage section showing yesterday's merged PRs and my review queue",
+  "es": "añade una sección a la página de inicio con las PR fusionadas ayer y mi cola de revisión"
+ },
+ {
+  "en": "adds a nav panel that lists my saved prompts and inserts one into the composer on click",
+  "es": "añade un panel de navegación que lista mis prompts guardados e inserta uno en el cuadro de mensaje al hacer clic"
+ },
+ {
+  "en": "checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window",
+  "es": "busca worktrees obsoletos cada día y abre hilos de limpieza solo cuando superan el plazo de retención del equipo"
+ },
+ {
+  "en": "checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes",
+  "es": "revisa la rama de lanzamiento cada hora, resume las comprobaciones que bloquean y avisa solo cuando cambia el estado"
+ },
+ {
+  "en": "checks weekly for stale dependencies and opens an update thread when risk is low",
+  "es": "busca dependencias obsoletas cada semana y abre un hilo de actualización cuando el riesgo es bajo"
+ },
+ {
+  "en": "connects Linear issues to the prompt box as searchable @-mentions",
+  "es": "conecta las issues de Linear al cuadro de mensaje como @menciones con búsqueda"
+ },
+ {
+  "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",
+  "es": "se ejecuta cada mañana de lunes a viernes, revisa la CI fallida de la rama principal y abre hilos de corrección solo para fallos nuevos"
+ }
+]

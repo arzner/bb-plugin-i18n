@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6550 |
+| translated | 6572 |
 | kept in English on purpose | 91 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 858 |
-| hints with the name their place shows | 353 |
+| hints with the name their place shows | 354 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 39 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Clear shortcut for Toggle panel |
-| [2](strings-02.md) | Clear shortcut for Toggle sidebar | Expected pull request ready action respo… |
-| [3](strings-03.md) | Expected squash merge action response. | Loading models |
-| [4](strings-04.md) | Loading models from the selected machine… | Passing |
-| [5](strings-05.md) | Password | Scan this machine to measure thread file… |
-| [6](strings-06.md) | Scan this on the other device, or enter… | This environment is being archived. |
-| [7](strings-07.md) | This evening | 🧠 Extended |
+| [1](strings-01.md) | % left | Clear shortcut for Open terminal |
+| [2](strings-02.md) | Clear shortcut for Previous thread | Expand Personal section |
+| [3](strings-03.md) | Expand Pinned section | Loading hosts… |
+| [4](strings-04.md) | Loading image | Pane IDs must be unique |
+| [5](strings-05.md) | Panel | Saving plugin settings failed |
+| [6](strings-06.md) | Saving the filesystem before terminating… | This composer is not ready yet. |
+| [7](strings-07.md) | This composer isn't on screen. | 🧠 Extended |
 
 ## Templates
 
@@ -1073,6 +1073,7 @@ in its place, never for another label of the same shape.
 | held by `{name}` · `{name2}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | удерживает `{name}` · `{name2}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Ответ на вопрос «`{name}`» |
 | Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть в `{name}` |
+| Open in `{name}` | a thread's header, the tooltip of the button that opens its folder in an app (the app's name) | Открыть в `{name}` |
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть с помощью `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Переключиться на `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | Машина «`{name}`» отключена |

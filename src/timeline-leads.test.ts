@@ -89,6 +89,8 @@ function timelineRow(id: string, pieces: readonly Piece[], em?: number, file?: n
 }
 
 const titleOf = (id: string) => byId(`${id}-0`).parentElement!.getAttribute("title");
+/** The row as it shows its pieces, bb's spaces between them as the row leaves them: what its `title` says (#451). */
+const shownOf = (id: string) => byId(`${id}-0`).parentElement!.textContent!.replace(/\s+/g, " ").trim();
 
 /**
  * The header of an automation's run (`qL`): bb's "Automation" links to the
@@ -257,7 +259,7 @@ describe.each(REGISTRY)("the timeline's leads and threads in %s (#201, #202)", (
       expect(byId("search-1").textContent).toBe(bbLabel("web search"));
     });
 
-    it("keeps a file the agent changed, also one named like bb's words, and the row's hint", () => {
+    it("keeps a file the agent changed, also one named like bb's words, and reads the row's hint as the row shows it", () => {
       start(
         timelineRow("denied", ["Permission denied:", "file changes"], undefined, 1) +
           timelineRow("failed", ["Failed to edit", "web search"], undefined, 1) +
@@ -265,13 +267,16 @@ describe.each(REGISTRY)("the timeline's leads and threads in %s (#201, #202)", (
       );
       expect(byId("denied-0").textContent).toBe(bbLabel("Permission denied:"));
       expect(byId("denied-1").textContent).toBe("file changes");
-      expect(titleOf("denied")).toBe("Permission denied: file changes");
+      expect(titleOf("denied")).toBe(shownOf("denied"));
+      expect(titleOf("denied")).toMatch(/file changes$/);
       expect(byId("failed-0").textContent).toBe(bbLabel("Failed to edit"));
       expect(byId("failed-1").textContent).toBe("web search");
-      expect(titleOf("failed")).toBe("Failed to edit web search");
+      expect(titleOf("failed")).toBe(shownOf("failed"));
+      expect(titleOf("failed")).toMatch(/web search$/);
       expect(byId("waiting-0").textContent).not.toBe("Waiting for approval");
       expect(byId("waiting-2").textContent).toBe("file changes");
-      expect(titleOf("waiting")).toBe("Waiting for approval to edit file changes");
+      expect(titleOf("waiting")).toBe(shownOf("waiting"));
+      expect(titleOf("waiting")).toContain("file changes");
     });
 
     it("translates a file change waiting for approval as the language's row, the path kept", () => {
@@ -308,8 +313,9 @@ describe.each(REGISTRY)("the timeline's leads and threads in %s (#201, #202)", (
         expect(byId(`p${index}-2`).textContent, title).toBe(TITLES[(index + 1) % TITLES.length]);
         expect(byId(`p${index}-1`).textContent, title).toBe(bbLabel(verb));
         expect(byId(`p${index}-0`).matches(USER_CONTENT_SELECTOR)).toBe(true);
-        // The row's hint holds both titles: kept as bb wrote it.
-        expect(titleOf(`p${index}`), title).toBe(`${title} ${verb} ${TITLES[(index + 1) % TITLES.length]}`);
+        // The row's hint holds both titles: as the row shows them (#451).
+        expect(titleOf(`p${index}`), title).toBe(shownOf(`p${index}`));
+        expect(titleOf(`p${index}`), title).toBe(`${title} ${bbLabel(verb)} ${TITLES[(index + 1) % TITLES.length]}`);
       });
     });
 
@@ -321,7 +327,7 @@ describe.each(REGISTRY)("the timeline's leads and threads in %s (#201, #202)", (
       expect(byId("notice-0").textContent).toBe("Settings");
       expect(byId("notice-1").textContent).toBe(bbLabel("needs attention"));
       expect(byId("bare-0").textContent).toBe("Done");
-      expect(titleOf("notice")).toBe("Settings needs attention");
+      expect(titleOf("notice")).toBe(`Settings ${bbLabel("needs attention")}`);
     });
 
     it("translates the same words outside a thread's link: bb's fallback, a link elsewhere, a row without a link", () => {
@@ -375,8 +381,8 @@ describe.each(REGISTRY)("the timeline's leads and threads in %s (#201, #202)", (
         expect(byId(`f${index}-1`).textContent, title).toBe(fallback[verb][0]);
         expect(byId(`f${index}-2`).textContent, title).toBe(fallback[verb][1]);
         expect(byId(`f${index}-0`).parentElement!.textContent, title).toBe(sentence(title, verb));
-        // The row's hint holds the thread's title: kept as bb wrote it.
-        expect(titleOf(`f${index}`), title).toBe(`${title} ${verb} parent`);
+        // The row's hint holds the thread's title: as the row shows it (#451).
+        expect(titleOf(`f${index}`), title).toBe(sentence(title, verb));
       });
     });
 

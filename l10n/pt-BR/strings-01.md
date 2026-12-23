@@ -135,6 +135,7 @@
 | Add folder | Adicionar pasta | ProjectDetailSettingsView, ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add folder (machine offline) | Adicionar pasta (máquina offline) | ProjectDetailSettingsView (text) | `src/bb-0.51-01.json` |
 | Add image | Adicionar imagem | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
+| Add it to let devices on this network reach bb | Adicione-a para que dispositivos nesta rede acessem o bb | server (message) | `src/bb-0.52-popovers.json` |
 | Add label | Adicionar etiqueta | plugin tasks (submitLabel) | `src/bb-0.51-08.json` |
 | Add labels… | Adicionar etiquetas… | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Add local path | Adicionar caminho local | index (text) | `src/bb-0.51-01.json` |
@@ -167,6 +168,11 @@
 | Address and search bar | Barra de endereço e busca | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | Endereço copiado | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | Endereço oculto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| adds a background service that posts thread failures to a Slack webhook | adiciona um serviço em segundo plano que publica falhas de conversas em um webhook do Slack | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a bb CLI command that deploys the current branch to staging and reports status | adiciona um comando da CLI do bb que faz o deploy da branch atual em staging e informa o status | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a file opener that renders CSV files as sortable, filterable tables | adiciona um abridor de arquivos que exibe arquivos CSV como tabelas ordenáveis e filtráveis | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a homepage section showing yesterday's merged PRs and my review queue | adiciona uma seção à página inicial com os PRs mesclados ontem e minha fila de revisão | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
+| adds a nav panel that lists my saved prompts and inserts one into the composer on click | adiciona um painel de navegação que lista meus prompts salvos e insere um deles na caixa de mensagem com um clique | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Adds a page the plugin opens itself, outside navigation. | Adiciona uma página que o próprio plugin abre, fora da navegação. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a page to the app sidebar. | Adiciona uma página à barra lateral do app. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Adds a row to the thread context card. | Adiciona uma linha ao cartão de contexto da conversa. | ToolsView (text) | `src/bb-0.51-01.json` |
@@ -655,6 +661,7 @@
 | Checkout: | Mudar para: | plugin environment-project-checkout (label, text) | `src/bb-0.51-08.json` |
 | Checkouts of archived threads that BB hasn’t removed yet. BB keeps retrying, and removes interrupted ones once nothing is running in them and they have no uncommitted changes. | Cópias locais de conversas arquivadas que o BB ainda não removeu. O BB continua tentando e remove as interrompidas quando nada mais roda nelas e elas não têm alterações sem commit. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Checks | Checagens | plugin github (text) | `src/bb-0.51-08.json` |
+| checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window | verifica worktrees obsoletos todo dia e só abre conversas de limpeza depois que eles passam do prazo de retenção da equipe | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks every hour and restarts bb into a new version once no thread has run for 15 minutes. | Verifica a cada hora e reinicia o bb numa versão nova quando nenhuma conversa tiver rodado por 15 minutos. | SettingsView (description) | `src/bb-0.51-01.json` |
 | Checks failing | Checagens falhando | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
 | checks failing | checagens falhando | plugin github-pr-status (failure) | `src/bb-0.51-11.json` |
@@ -663,7 +670,9 @@
 | checks passing | checagens passando | plugin github-pr-status (success) | `src/bb-0.51-11.json` |
 | Checks running | Checando | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
 | checks running | checando | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
+| checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes | verifica a branch de release a cada hora, resume as verificações que bloqueiam e só avisa quando o status muda | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Checks unknown | Checagens desconhecidas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| checks weekly for stale dependencies and opens an update thread when risk is low | verifica dependências desatualizadas toda semana e abre uma conversa de atualização quando o risco é baixo | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Chief of staff | Chefe de gabinete | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | conversa filha | plugin composer (child) | `src/bb-0.51-11.json` |
 | Child thread notifications | Notificações de conversas filhas | plugin push-notifications (label) | `src/bb-0.51-11.json` |
@@ -965,6 +974,7 @@
 | Connection lost during update | Conexão perdida durante a atualização | root-compose (interrupted) | `src/bb-0.51-02.json` |
 | Connection not secure | Conexão não segura | BrowserTabDeck (aria-label) | `src/bb-0.51-02.json` |
 | Connections | Conexões | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | conecta issues do Linear à caixa de mensagem como @-menções pesquisáveis | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Context | Contexto | plugin account-pool, plugin automations, plugin environment-git-worktree +11 (text) | `src/bb-0.51-08.json` |
 | Context clear interrupted | Limpeza do contexto interrompida |  | `src/bb-0.52-04.json` |
 | Context cleared | Contexto limpo |  | `src/bb-0.52-04.json` |
@@ -1009,15 +1019,5 @@
 | Copy directory | Copiar diretório | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | Copiar todas as definições importáveis | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy file contents | Copiar conteúdo do arquivo | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy file name | Copiar nome do arquivo | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-02.json` |
-| Copy file path | Copiar caminho do arquivo | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
-| Copy filename | Copiar nome do arquivo | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
-| Copy HTML source | Copiar código HTML | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy install link | Copiar link de instalação | plugin connect (text) | `src/bb-0.52-04.json` |
-| Copy Link | Copiar link | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
-| Copy link | Copiar link | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
-| Copy Markdown | Copiar Markdown | plugin inline-vis (title) | `src/bb-0.51-08.json` |
-| Copy markdown | Copiar Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy marketplace link | Copiar link do marketplace | ToolsView (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This composer isn't on screen. | Этого поля ввода нет на экране. | plugin-frontend (text) | `src/bb-0.50.json` |
+| This computer | Этот компьютер | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| This computer has no private local network address | У этого компьютера нет частного адреса в локальной сети | server (message) | `src/bb-0.52-popovers.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Этот компьютер — твой сервер bb. Добавляй ноутбуки или облачные машины, которые подключаются к нему и запускают агентов. Управлять машинами можно в любой момент в «Настройки \> Машины». |  | `src/bb-0.52-templates.json` |
+| This connection method is not installed. Choose another method above. | Этот способ подключения не установлен. Выбери другой способ выше. |  | `src/bb-0.50.json` |
+| This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Это удалит файл секрета аккаунта. Треды вернутся к входу машины, если других аккаунтов в пуле нет. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| This desktop app | Это приложение для ПК | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
+| This device | Это устройство | SettingsSidebar, SettingsView (text, label) | `src/wave5.json` |
+| This diff was truncated for display. | Этот дифф сокращён для отображения. | plugin git (text) | `core.json` |
+| This document changed elsewhere while you were editing. | Этот документ изменили в другом месте, пока ты его редактировал. | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| This document changed elsewhere. | Этот документ изменили в другом месте. | plugin docs (message, text) | `src/bb-0.50-plugins.json` |
+| This document changed. Ask for an updated proposal before accepting. | Этот документ изменился. Запроси обновлённое предложение, прежде чем принимать. | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| This document was moved or deleted elsewhere. | Этот документ переместили или удалили в другом месте. | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| This document was moved or deleted. | Этот документ переместили или удалили. | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| This environment has been archived. | Это окружение перемещено в архив. |  | `src/wave2-07.json` |
+| This environment is being archived. | Это окружение перемещается в архив. |  | `src/wave2-11.json` |
 | This evening | Сегодня вечером | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50.json` |
 | This field is required. | Это поле обязательно. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | This file is not text | Этот файл не текстовый | plugin monaco-editor (reason) | `src/bb-0.50-plugins.json` |
@@ -25,6 +41,7 @@
 | this machine | эта машина | SettingsView, root-compose (text) | `src/batch1.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | Эта машина не в сети. Сканирование и очистка станут доступны, когда она переподключится. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | This machine is waiting for approval in your tailnet. | Эта машина ждёт одобрения в твоём tailnet. | plugin tailscale (body) | `src/bb-0.51.json` |
+| This machine no longer exists. | Этой машины больше нет. | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | Это займёт всего мгновение. | SettingsView (text) | `src/bb-0.50.json` |
 | This pane has no right panel. | В этой области нет правой панели. | workspace-route (text) | `src/batch4.json` |
 | This panel view is unavailable. | Этот вид панели недоступен. | ThreadSecondaryPanel (text) | `src/batch4.json` |
@@ -42,6 +59,8 @@
 | This plugin version isn't compatible with your version of bb. | Эта версия плагина несовместима с твоей версией bb. |  | `src/wave2-07.json` |
 | This policy covers three separate things. You can use the first one alone. | Эта политика охватывает три разные вещи. Первую можно использовать отдельно. |  | `src/wave2-11.json` |
 | This prefix cannot start a valid git branch name. | С этого префикса не может начинаться допустимое имя git-ветки. | SettingsView (text) | `src/bb-0.50.json` |
+| This project checkout could not be inspected. | Не удалось проверить эту рабочую копию проекта. | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | В этой рабочей копии проекта нет пригодной git-ветки. | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | Этот проект удаляется. | index (body) | `src/wave2-02.json` |
 | This project no longer exists. | Этот проект больше не существует. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
 | This project only | Только этот проект | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -246,7 +265,9 @@
 | Turn on HTTPS certificates | Включи HTTPS-сертификаты | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
+| Turn on remote access with bb connect on | Включи удалённый доступ командой bb connect on | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | Включи «Требовать вход» в Настройки → Устройства (или выполни \`bb access require-sign-in on\`), чтобы bb открывался этой сети только для устройств, выполнивших вход | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | Включить инструменты | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
@@ -473,6 +494,7 @@
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | Возвращает итоговый ответ агента в запрошенном структурированном формате. Агент ОБЯЗАН вызвать этот инструмент ровно один раз в конце ответа с {"value": ...}, чтобы передать структурированный результат. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Используй заглавные латинские буквы, цифры и подчёркивания; начинай с буквы или подчёркивания. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
 | Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Используй свой домен или адрес в общей сети. Твои устройства должны достучаться до этого адреса; localhost не подойдёт. |  | `src/bb-0.50-plugins.json` |
+| Use your own domain or network address. | Использовать свой домен или сетевой адрес. | server (description) | `src/bb-0.52-popovers.json` |
 | Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by | Кто пользуется | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |

@@ -961,6 +961,21 @@ const ACCOUNT_LAST_USED = "Last used";
  * ends the time, whatever the machine's name holds.
  */
 const ACCOUNT_LAST_USED_TIME = /^(?:just now|\d+ min ago|\d+h ago|\d+d ago)(?= · )/;
+/**
+ * A recent thread's line under its title on a phone's home screen (bb 0.52
+ * root-compose `Ll`, `kl`): the project, the thread's environment (its
+ * branch, its folder) and how long ago it last needed attention, joined
+ * with " · ", as the line's text and its `title` (#451).
+ */
+const RECENT_THREAD_LINE = "[data-root-compose-mobile-recents] a span[title]";
+/** Its text, in the span of its own inside the line. */
+const RECENT_THREAD_LINE_TEXT = `${RECENT_THREAD_LINE} > span.min-w-0.truncate`;
+/**
+ * The time bb writes last in such a line (plugin-frontend `i_`): "just
+ * now", "<n>m ago", "<n>h ago", "Yesterday", "<n>d ago", "<n>w ago" (an
+ * older day is the browser's date, kept as written), after bb's " · ".
+ */
+const RECENT_THREAD_TIME = / · (just now|\d+[mhdw] ago|Yesterday)$/;
 /** The answer field of the question card or a plugin's question form (#359): its `aria-label` is "<short label> answer". */
 const ANSWER_FIELD = inQuestionForms("textarea");
 /** After the short label in the answer field's `aria-label`. */
@@ -1380,6 +1395,14 @@ const ROW_STATUS_DECORATION =
 /** Text read from such a piece: longer than any lead of bb's. */
 const ROW_PIECE_TEXT = 64;
 /**
+ * Text read from a row's piece to tell its `title` (`rowTitleHint`, #451):
+ * a piece is one line of the row, which bb cuts on screen, never in the
+ * title.
+ */
+const ROW_TITLE_TEXT = 4000;
+/** How far above a text a row's title element may be: a piece, then a link or a file's name in it. */
+const ROW_TITLE_DEPTH = 4;
+/**
  * A piece of a timeline row that links to a thread, its title as the text
  * (a parent change: "<thread> assigned to <parent>"). bb's lead is never
  * one, so a thread titled "Read" leads no row of the agent's.
@@ -1423,6 +1446,29 @@ function rowPieces(row: Element): Element[] {
  * icon with its hint).
  */
 const ROW_DECORATION = [ROW_STATUS_DECORATION, SUMMARY_STATUS_SELECTOR, ROW_DURATION, 'span[class~="self-center"]'].join(", ");
+
+/**
+ * The pieces of the timeline row `row` as the row shows them (#451): its
+ * texts in turn, bb's spaces between the pieces as the row leaves them (a
+ * row that glues its words, as Chinese and Japanese ones do, empties one or
+ * moves it into a piece: `rows.ts`), one blank where two meet, none at
+ * either end; `whole`'s piece as its text (the value bb puts whole in the
+ * title); up to bb's first decoration (`ROW_DECORATION`).
+ */
+function shownPieces(row: Element, whole: { readonly piece: Element; readonly text: string } | null = null): string {
+  let shown = "";
+  // Its children as the prototypes have them: one may be a form (`dom`).
+  for (const node of dom.childNodes(row)) {
+    let text: string;
+    if (dom.isText(node)) text = node.data;
+    else if (!dom.isElement(node)) continue;
+    else if (dom.matches(node, ROW_DECORATION)) break;
+    else text = node === whole?.piece ? whole.text : (node.textContent ?? "");
+    // One space where the row's spaces meet a piece's own: no blank at the start.
+    shown += /\s$/.test(shown) || shown.length === 0 ? text.replace(/^\s+/, "") : text;
+  }
+  return shown.trimEnd();
+}
 
 /** Whether `piece` is the one piece of the timeline row `row`: its first element, every element after it a decoration. */
 function onlyPiece(row: Element, piece: Element): boolean {
@@ -2088,10 +2134,18 @@ export class Translator {
   private readonly noticeReads = new Map<string, string | null>();
   /**
    * The elements whose `title` a timeline row of one piece read
-   * (`onePieceRowHint`): bb may move such a title elsewhere, where it is
+   * (`onePieceRowHint`), or that a row's pieces as shown read
+   * (`rowTitleHint`, #451): bb may move such a title elsewhere, where it is
    * read again (a `notice-row` entry is no name hint `fits` knows).
    */
   private readonly rowHinted = new WeakSet<Element>();
+  /**
+   * The timeline rows whose pieces a write of ours changed since their
+   * `title` was read (`noteRowTitle`): read again once the walk or the
+   * flush is done (`rereadRowTitles`), as the title says what the pieces
+   * show (`rowTitleHint`, #451).
+   */
+  private readonly rowTitlesDue = new Set<Element>();
   /** The tools the asks of the approval cards this pass read name (`askedTool`), by card. */
   private readonly askedTools = new Map<Element, string | null>();
   /**
@@ -3047,6 +3101,8 @@ export class Translator {
         this.staleRows = new Set();
         this.rereadRowsSurviving(lateStale, late);
       }
+      // The titles of the rows read again around bb's changes (#451).
+      this.rereadRowTitles();
     } finally {
       this.spareTouched.clear();
       this.endPass();
@@ -3130,6 +3186,8 @@ export class Translator {
       this.walkDepth -= 1;
       // What the walk knew of names holds for that walk only.
       if (this.walkDepth === 0 && this.clearOfNames.size > 0) this.clearOfNames.clear();
+      // The rows' titles, once their pieces are read (#451).
+      if (this.walkDepth === 0) this.rereadRowTitles();
     }
   }
 
@@ -3478,6 +3536,10 @@ export class Translator {
     // entries, the machine as written.
     let placed = this.accountDialogTitle(node, english);
     if (placed === undefined) placed = this.accountLastUsed(node, english);
+    // A recent thread's line on a phone: bb's time after the names (#451).
+    if (placed === undefined && node.parentElement !== null && dom.matches(node.parentElement, RECENT_THREAD_LINE_TEXT)) {
+      placed = this.recentThreadLine(node, node.parentElement, english);
+    }
     if (placed === undefined) placed = this.usageNotice(node, english);
     if (placed === undefined) placed = this.providerNotice(node, english);
     if (placed === undefined) placed = this.skillText(node, english);
@@ -3705,6 +3767,20 @@ export class Translator {
             : mention !== undefined
               ? mention
               : this.nameHint(element, attribute, english);
+      // A recent thread's line on a phone: its `title` as its text (#451).
+      if (placed === undefined && attribute === "title" && dom.matches(element, RECENT_THREAD_LINE)) {
+        placed = this.recentThreadLine(element, element, english);
+      }
+      // A timeline row's `title` that is its pieces whole, bb's duration
+      // after them, which no entry reads whole: it says what the pieces
+      // show (#451), an agent's words among them as written.
+      if (placed === undefined) {
+        const mirrored = this.rowTitleHint(element, attribute, english, named);
+        if (mirrored !== undefined) {
+          placed = mirrored;
+          this.rowHinted.add(element);
+        }
+      }
       // A timeline row of one piece with a leading icon (#358): its `title`
       // reads as the piece does, bb's duration after it as written.
       if (placed === undefined && !named) {
@@ -4050,12 +4126,32 @@ export class Translator {
     // Without a group's name the title is one of bb's own ("Pinned
     // actions", "Personal actions") only as an exact key; no template
     // splits it, the words around a name being a name's (a machine called
-    // "QA section").
+    // "QA section"). Else it is the hint of the menu's button that opened
+    // it, as that button reads (`openTriggerHint`, #451).
     const translation =
       name !== null
         ? this.nameHints.translate("group", whole, name)
-        : resolveValue(this.dictionary, whole, null, this.contextAt(node, title)).output;
+        : (resolveValue(this.dictionary, whole, null, this.contextAt(node, title)).output ?? this.openTriggerHint(whole));
     return { texts, english, translation };
+  }
+
+  /**
+   * The translation of `title`, bb's English title of a drawer that a
+   * menu opens in on a touch screen (index `vL`'s `mobileTitle`, the
+   * `srLabel` of the drawer: "Workflows actions" on a plugin's page,
+   * "<machine> actions" in Settings → Machines), where it repeats the hint
+   * of the menu's button that opened it (#451): the page's one open menu
+   * button (`OPEN_MENU_TRIGGER`) whose `aria-label` as bb wrote it is
+   * `title`. The drawer says what the button says: its translation where
+   * the button shows one (the name of its place kept as written), else
+   * `null` (English: the button's hint stays English, a name).
+   */
+  private openTriggerHint(title: string): string | null {
+    const document = this.root.ownerDocument ?? globalThis.document;
+    const open = [...document.querySelectorAll(OPEN_MENU_TRIGGER)];
+    if (open.length !== 1 || this.englishAttribute(open[0]!, "aria-label") !== title) return null;
+    const shown = open[0]!.getAttribute("aria-label");
+    return shown === null || shown === title ? null : shown;
   }
 
   /**
@@ -4505,6 +4601,88 @@ export class Translator {
     // A second piece, told from bb's decorations by its markup, is the
     // provider's title (also one that reads "3s").
     return onlyPiece(row, piece) ? (row.matches(TOOL_ROW_TITLE_SELECTOR) ? name : null) : name;
+  }
+
+  /**
+   * The translation of `english`, the `title` of a timeline row
+   * (`TIMELINE_TITLE_SELECTOR`) of several pieces or of one that no reading
+   * of its own tells (`onePieceRow`), where it is what bb builds it from
+   * (thread-detail `If`): the pieces' English joined by a space, bb's
+   * duration after them in parentheses where the row shows one ("Ran git
+   * status", "Searched for Hello in README.md", "Worked for (13s)",
+   * "Waiting for answer <question>"). It says what the pieces show
+   * (#451): their texts as the row reads them, joined the same way, the
+   * duration as the row shows it in the language's parentheses
+   * (`joinSummaryStatus`); an agent's words, a command, a path stay as
+   * written there because the row keeps them so; a last piece we wrote
+   * nothing in may hold less than the title, the end of what the title
+   * holds there (a path bb shows by its file's name and puts whole in the
+   * title), and the title's rest stays as bb wrote it ("Read file <path>"). `null` (English) while
+   * the row shows bb's English; `undefined` for any other hint: one with
+   * another decoration (a status, a badge, a summary's counts: their own
+   * readings), one whose pieces it does not hold in turn, one the user's
+   * own entries translate whole, and
+   * bb's own title that an entry reads whole (`named` false: no agent's
+   * words in the row).
+   */
+  private rowTitleHint(element: Element, attribute: string, english: string, named: boolean): string | null | undefined {
+    if (attribute !== "title" || !dom.matches(element, TIMELINE_TITLE_SELECTOR) || this.onePieceRow(element) !== null) return undefined;
+    // bb's own title an entry reads whole keeps that entry ("Ran 2
+    // commands"); a row of an agent's words has none (`keptHint`).
+    if (!named && resolveValue(this.dictionary, english, this.templates, this.contextAt(element, element)).via !== undefined) return undefined;
+    const pieces: Element[] = [];
+    let duration: Element | null = null;
+    // Its children as the prototypes have them: one may be a form (`dom`).
+    for (const child of dom.children(element)) {
+      if (duration !== null) return undefined;
+      if (dom.matches(child, ROW_DURATION)) duration = child;
+      else if (dom.matches(child, ROW_DECORATION)) return undefined;
+      else pieces.push(child);
+    }
+    // bb's duration after the pieces, in parentheses (none while it runs).
+    let rest = english;
+    if (duration !== null) {
+      const time = this.englishTextOf(duration, true, NAME_TEXT_LENGTH);
+      if (time.length > 0 && rest.endsWith(` (${time})`)) rest = rest.slice(0, rest.length - time.length - 3);
+      else duration = null;
+    }
+    // The pieces' English in turn, a space between two. The last piece may
+    // hold less than the title where we wrote nothing in it: bb shows a
+    // path by its file's name and puts it whole in the title (`plainText`),
+    // which ends with that name and stays as written there.
+    const read = pieces.filter((piece) => this.englishTextOf(piece, true, ROW_TITLE_TEXT).length > 0);
+    if (read.length === 0) return undefined;
+    let whole: { readonly piece: Element; readonly text: string } | null = null;
+    for (const [index, piece] of read.entries()) {
+      if (index > 0) {
+        if (!rest.startsWith(" ")) return undefined;
+        rest = rest.slice(1);
+      }
+      const text = this.englishTextOf(piece, true, ROW_TITLE_TEXT);
+      const last = index === read.length - 1;
+      if (rest.startsWith(text) && (!last || rest.length === text.length)) {
+        rest = rest.slice(text.length);
+      } else if (last && rest.endsWith(text) && !this.holdsOurText(piece)) {
+        whole = { piece, text: rest };
+        rest = "";
+      } else {
+        return undefined;
+      }
+    }
+    if (rest.length > 0 || this.userLabel(element, element, english)) return undefined;
+    const shown = shownPieces(element, whole);
+    const output = duration === null ? shown : joinSummaryStatus(shown, (duration.textContent ?? "").trim());
+    return output === english ? null : output;
+  }
+
+  /** Whether a text of `element` shows a translation of ours. */
+  private holdsOurText(element: Element): boolean {
+    const walker = bbTextWalker(element);
+    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
+      const text = current as Text;
+      if (this.writtenText.get(text) === text.data) return true;
+    }
+    return false;
   }
 
   /**
@@ -5384,6 +5562,23 @@ export class Translator {
     if (time === undefined || !this.lastUsedValue(value) || this.userLabel(node, value, english)) return undefined;
     const output = resolveValue(this.dictionary, time, this.templates, this.contextAt(node, value)).output;
     return output === null ? null : `${output}${english.slice(time.length)}`;
+  }
+
+  /**
+   * The translation of `english`, a recent thread's line on a phone's home
+   * screen (`RECENT_THREAD_LINE`, its text or its `title` on `element`):
+   * the project and the environment as written, bb's time after them
+   * (`RECENT_THREAD_TIME`) by its own entries, as everywhere ("11m ago" →
+   * «11 мин назад»), or `null` (English) where none reads it. `undefined`
+   * for a line without bb's time at its end (a date the browser wrote, a
+   * line of the time alone, which reads as any label), and for one the
+   * user's own entries translate as a whole.
+   */
+  private recentThreadLine(self: Node, element: Element, english: string): string | null | undefined {
+    const time = RECENT_THREAD_TIME.exec(english);
+    if (time === null || this.userLabel(self, element, english)) return undefined;
+    const output = resolveValue(this.dictionary, time[1]!, this.templates, this.contextAt(self, element)).output;
+    return output === null ? null : `${english.slice(0, time.index)} · ${output}`;
   }
 
   /**
@@ -9167,6 +9362,41 @@ export class Translator {
     if ((node.data.length === 0) !== (value.length === 0)) this.pageEpoch += 1;
     node.data = value;
     this.settleWrite(node, "characterData", null);
+    this.noteRowTitle(node);
+  }
+
+  /**
+   * Notes the timeline row whose piece holds `node`, a text we just wrote
+   * (`rowTitlesDue`): the row's `title` is read again after the walk. A
+   * piece is a child of the row's title element (`TIMELINE_TITLE_SELECTOR`),
+   * its text at most two elements deeper (a link, a file's name).
+   */
+  private noteRowTitle(node: Text): void {
+    // Any text's parent and theirs: any may be a form (`dom`).
+    let element = dom.parent(node);
+    for (let depth = 0; element !== null && depth < ROW_TITLE_DEPTH; depth += 1, element = dom.parent(element)) {
+      if (dom.localName(element) === "span" && dom.hasAttribute(element, "title")) {
+        if (dom.matches(element, TIMELINE_TITLE_SELECTOR)) this.rowTitlesDue.add(element);
+        return;
+      }
+    }
+  }
+
+  /**
+   * Reads the `title` of each timeline row whose pieces we changed
+   * (`rowTitlesDue`) again, once the pieces are as the pass leaves them.
+   */
+  private rereadRowTitles(): void {
+    if (this.rowTitlesDue.size === 0) return;
+    const due = [...this.rowTitlesDue];
+    this.rowTitlesDue.clear();
+    for (const row of due) {
+      try {
+        if (dom.isConnected(row)) this.translateAttributes(row);
+      } catch (error) {
+        this.survive(error, row);
+      }
+    }
   }
 
   /** Writes a hint of ours, or removes it (`null`; `settleWrite`). */

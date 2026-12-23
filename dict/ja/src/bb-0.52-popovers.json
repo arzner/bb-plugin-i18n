@@ -1,0 +1,90 @@
+[
+ {
+  "en": "Add it to let devices on this network reach bb",
+  "ja": "追加すると、このネットワーク上のデバイスが bb にアクセスできます"
+ },
+ {
+  "en": "Could not check machine access. Try again or check the provider's configuration.",
+  "ja": "マシンのアクセスを確認できませんでした。もう一度試すか、プロバイダーの設定を確認してください。"
+ },
+ {
+  "en": "Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust.",
+  "ja": "このネットワーク上のデバイスは bb に直接アクセスできます。ネットワーク上の誰でも bb を使えるため、信頼できるネットワークでのみオンにしてください。"
+ },
+ {
+  "en": "Local network",
+  "ja": "ローカルネットワーク"
+ },
+ {
+  "en": "Set a server URL reachable by machines",
+  "ja": "マシンから到達できるサーバー URL を設定してください"
+ },
+ {
+  "en": "This computer has no private local network address",
+  "ja": "このコンピューターにはローカルネットワークのプライベートアドレスがありません"
+ },
+ {
+  "en": "This machine no longer exists.",
+  "ja": "このマシンはもう存在しません。"
+ },
+ {
+  "en": "This project checkout could not be inspected.",
+  "ja": "このプロジェクトの作業コピーを確認できませんでした。"
+ },
+ {
+  "en": "This project checkout has no usable git branch.",
+  "ja": "このプロジェクトの作業コピーには使える git ブランチがありません。"
+ },
+ {
+  "en": "Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices",
+  "ja": "「設定 → デバイス」で「サインインを必須にする」をオンにすると（または `bb access require-sign-in on` を実行すると）、bb はこのネットワークのサインイン済みデバイスにだけ公開されます"
+ },
+ {
+  "en": "Turn on remote access with bb connect on",
+  "ja": "bb connect on でリモートアクセスをオンにしてください"
+ },
+ {
+  "en": "Use your own domain or network address.",
+  "ja": "独自のドメインまたはネットワークアドレスを使います。"
+ },
+ {
+  "en": "adds a background service that posts thread failures to a Slack webhook",
+  "ja": "スレッドの失敗を Slack の Webhook に投稿するバックグラウンドサービスを追加します"
+ },
+ {
+  "en": "adds a bb CLI command that deploys the current branch to staging and reports status",
+  "ja": "現在のブランチをステージングにデプロイしてステータスを報告する bb CLI コマンドを追加します"
+ },
+ {
+  "en": "adds a file opener that renders CSV files as sortable, filterable tables",
+  "ja": "CSV ファイルを並べ替えと絞り込みができる表として表示するファイルオープナーを追加します"
+ },
+ {
+  "en": "adds a homepage section showing yesterday's merged PRs and my review queue",
+  "ja": "昨日マージされた PR と自分のレビュー待ちを表示するホームページのセクションを追加します"
+ },
+ {
+  "en": "adds a nav panel that lists my saved prompts and inserts one into the composer on click",
+  "ja": "保存したプロンプトを一覧表示し、クリックで入力欄に挿入するナビゲーションパネルを追加します"
+ },
+ {
+  "en": "checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window",
+  "ja": "古いワークツリーを毎日確認し、チームの保持期間を超えたものについてだけクリーンアップ用のスレッドを開きます"
+ },
+ {
+  "en": "checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes",
+  "ja": "リリースブランチを毎時確認し、ブロックしているチェックをまとめて、ステータスが変わったときだけ通知します"
+ },
+ {
+  "en": "checks weekly for stale dependencies and opens an update thread when risk is low",
+  "ja": "古くなった依存関係を毎週確認し、リスクが低いときに更新用のスレッドを開きます"
+ },
+ {
+  "en": "connects Linear issues to the prompt box as searchable @-mentions",
+  "ja": "Linear の issue を検索できる @ メンションとして入力欄につなぎます"
+ },
+ {
+  "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",
+  "ja": "平日の毎朝実行し、メインブランチで失敗した CI を確認して、新しい失敗についてだけ修正用のスレッドを開きます"
+ }
+]

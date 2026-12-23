@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close suggestions | Vorschläge schließen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
+| Close tab | Tab schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
+| Close tabs to the right | Tabs rechts schließen | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
+| Close terminal find | Suche im Terminal schließen | ThreadTerminalView (aria-label) | `src/bb-0.50-24.json` |
+| Close the active panel tab or terminal. | Aktiven Tab im Seitenbereich oder das Terminal schließen. | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Close the focused chat pane when more than one is open. | Fokussierten Chatbereich schließen, wenn mehr als einer geöffnet ist. | app-command-metadata (text) | `src/bb-0.50-02.json` |
+| Close toast | Meldung schließen | plugin-frontend (text) | `src/bb-0.50-16.json` |
+| Close video preview | Videovorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
+| Close voice preferences | Spracheinstellungen schließen | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
 | CLOSED | GESCHLOSSEN | plugin github (closed) | `src/bb-0.50-31.json` |
 | Closed | Geschlossen | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.50-31.json` |
 | Closed | Geschlossen<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
@@ -197,6 +206,7 @@
 | Connection not secure | Verbindung nicht sicher | BrowserTabDeck (aria-label) | `src/bb-0.50-01.json` |
 | Connections | Verbindungen | plugin mcp-gateway (aria-label, text, label +1) | `src/bb-0.52-01.json` |
 | Connections recover: | Verbindungen erholen sich: |  | `src/bb-0.50-07.json` |
+| connects Linear issues to the prompt box as searchable @-mentions | verbindet Linear-Issues als durchsuchbare @-Erwähnungen mit dem Eingabefeld | thread-detail (brief, description) | `src/bb-0.52-popovers.json` |
 | Consulted advisor | Advisor befragt |  | `src/bb-0.50-07.json` |
 | Consulting advisor | Advisor wird befragt |  | `src/bb-0.50-07.json` |
 | Contact | Kontakt |  | `src/bb-0.50-07.json` |
@@ -283,6 +293,7 @@
 | Could not change provider availability. | Die Verfügbarkeit des Anbieters konnte nicht geändert werden. | SettingsView (errorMessage) | `src/bb-0.50-20.json` |
 | Could not change whether bb requires sign-in. | Konnte nicht ändern, ob bb eine Anmeldung verlangt. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | Installierte Browser konnten nicht geprüft werden. | SettingsView (message) | `src/bb-0.50-20.json` |
+| Could not check machine access. Try again or check the provider's configuration. | Der Rechnerzugriff konnte nicht geprüft werden. Versuche es erneut oder prüfe die Konfiguration des Anbieters. | server (message) | `src/bb-0.52-popovers.json` |
 | Could not check whether the checkout exists | Es konnte nicht geprüft werden, ob der Checkout existiert | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Could not check which keys to re-enter. | Konnte nicht prüfen, welche Schlüssel neu einzugeben sind. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not claim that address. Try another. | Diese Adresse konnte nicht gesichert werden. Versuche eine andere. |  | `src/bb-0.50-07.json` |
@@ -640,6 +651,7 @@
 | Device authorization was denied. | Geräteautorisierung wurde abgelehnt. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Device code login (headless) | Anmeldung per Gerätecode (headless) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Devices | Geräte | OnboardingFirstRun, index (label) | `src/bb-0.50-02.json` |
+| Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust. | Geräte in diesem Netzwerk erreichen bb direkt. Jeder im Netzwerk kann bb nutzen, schalte das also nur für ein Netzwerk ein, dem du vertraust. | server (description) | `src/bb-0.52-popovers.json` |
 | Devices on this network sign in, but the traffic isn't encrypted. Only add it on a network you trust. | Geräte in diesem Netzwerk melden sich an, aber der Datenverkehr ist nicht verschlüsselt. Füge es nur in einem Netzwerk hinzu, dem du vertraust. | AddMachineDialog (text) | `src/bb-0.52-01.json` |
 | Devices try these from the top. Drag to reorder. | Geräte probieren sie von oben nach unten. Zum Umsortieren ziehen. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Devin Desktop | *kept in English on purpose* | thread-detail (devin-desktop) | `src/bb-0.51.json` |
@@ -1004,17 +1016,5 @@
 | Failed to apply the code theme to the Pierre worker pool | Das Code-Theme konnte nicht auf den Pierre-Worker-Pool angewendet werden |  | `src/bb-0.50-16.json` |
 | Failed to archive environment threads | Threads der Umgebung konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to archive some threads | Einige Threads konnten nicht archiviert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to archive thread | Thread konnte nicht archiviert werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to archive thread and children | Thread und Unterelemente konnten nicht archiviert werden |  | `src/bb-0.50-08.json` |
-| Failed to archive thread and children. | Thread und Unter-Threads konnten nicht archiviert werden. |  | `src/bb-0.50-08.json` |
-| Failed to archive thread and its child threads. | Thread und seine Unter-Threads konnten nicht archiviert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to archive thread. | Thread konnte nicht archiviert werden. | index (text) | `src/bb-0.50-02.json` |
-| Failed to archive threads. | Threads konnten nicht archiviert werden. | index (text) | `src/bb-0.50-02.json` |
-| Failed to assign parent thread. | Übergeordneter Thread konnte nicht zugewiesen werden. | ThreadInfoEntries (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to change folder. | Ordner konnte nicht geändert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
-| Failed to change parent notifications for some threads. | Benachrichtigungen an den übergeordneten Thread konnten für einige Threads nicht geändert werden. | index (text) | `src/bb-0.50-02.json` |
-| Failed to change parent notifications. | Benachrichtigungen an den übergeordneten Thread konnten nicht geändert werden. | ThreadInfoEntries, index (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to change the agent option. | Die Agent-Option konnte nicht geändert werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to change the bb CLI install. | Die Installation der bb CLI konnte nicht geändert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -517,6 +517,7 @@
   { "en": "held by {name} · {name2}", "es": "retenido por {name} · {name2}", "place": "queued-wait" },
   { "en": "{name} answer", "es": "Respuesta a la pregunta «{name}»", "place": "answer-field" },
   { "en": "Open in {name}", "es": "Abrir en {name}", "place": "menu-item" },
+  { "en": "Open in {name}", "es": "Abrir en {name}", "place": "open-in" },
   { "en": "Open with {name}", "es": "Abrir con {name}", "place": "menu-item" },
   { "en": "Switch to {name}", "es": "Cambiar a {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "es": "{name} desconectado", "place": "host-notice" },

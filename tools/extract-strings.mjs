@@ -668,6 +668,39 @@ export function isBuiltInCommandDescription(node) {
   );
 }
 
+/** The states of a server access provider's availability that carry a message (bb's plugin SDK). */
+const ACCESS_STATES_WITH_MESSAGE = new Set(["setup-required", "unavailable"]);
+
+/**
+ * Whether a literal is the text of a server access provider of bb's own
+ * server, or the availability of one of its providers (#451): the routes Settings → Machines lists and its menu "Add a
+ * route" offers, the same shape a plugin's server registers with
+ * `serverAccess.register` (bb connect, Tailscale). Read as the property it
+ * is (`displayName`, `description`, `message`):
+ *
+ * - the `displayName` and `description` of an object with a `routeKind`
+ *   (`LOCAL_NETWORK_PROVIDER`: "Local network", "Devices on this network
+ *   reach bb directly. …"; `MANUAL_PROVIDER`: "Use your own domain or
+ *   network address.");
+ * - the `message` of an availability, an object whose `status` is
+ *   "setup-required" or "unavailable" written as a literal: a route's
+ *   ("Add it to let devices on this network reach bb", "Set a server URL
+ *   reachable by machines"), which its row shows beside it, and an
+ *   environment provider's on a machine ("This project checkout has no
+ *   usable git branch."), which the composer's environment picker shows as
+ *   the reason it cannot be chosen.
+ *
+ * The literal or a branch of it (`heldBy`), not its condition; a
+ * provider's own text passed on (`description: record.provider.description`)
+ * is no literal.
+ */
+export function isServerAccessText(node) {
+  const held = heldBy(node);
+  if (held === null) return false;
+  if (held.name === "displayName" || held.name === "description") return hasProperty(held.object, "routeKind");
+  return held.name === "message" && ACCESS_STATES_WITH_MESSAGE.has(stringPropertyOf(held.object, "status") ?? "");
+}
+
 /**
  * Whether a literal is a model provider's display name in a plugin's server
  * or host (#338). `name` is mostly an identifier and a model's name, so only
@@ -859,6 +892,88 @@ export function cardRowBuilders(file) {
     if (holds("label", label) && holds("value", value)) builders.add(statement.name.text);
   }
   return builders;
+}
+
+/** The properties of an item bb shows, which a list's entry may be mapped into under another name. */
+const SHOWN_AS = new Set(["description", "label", "title"]);
+
+/**
+ * The lists of objects whose property bb shows under another name (#451):
+ * a list mapped into the items of a menu, `pu.map((e) => ({ label: e.label,
+ * description: e.brief, prompt: fu(e) }))` (bb 0.52 thread-detail, the "New
+ * plugin" menu's capabilities): its entries' `brief` is shown as the item's
+ * `description`, while the prompt is built from the data apart. The list is
+ * the receiver of `map` itself or a name the bundle declares once with a
+ * list; the callback's first parameter, a name; its result an object
+ * literal, also behind parentheses or a `return`. Each list with what its
+ * entries' properties are shown as: `brief` → `description`. A property
+ * mapped to itself is no news, and one only passed on into the prompt
+ * (`fu(e)`) is not shown.
+ */
+export function shownAsProperties(file) {
+  const declared = new Map();
+  const visitDeclarations = (node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
+      const name = node.name.text;
+      declared.set(name, declared.has(name) ? null : node.initializer ?? null);
+    }
+    ts.forEachChild(node, visitDeclarations);
+  };
+  visitDeclarations(file);
+  const lists = new Map();
+  const visit = (node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      node.expression.name.text === "map" &&
+      node.arguments.length >= 1
+    ) {
+      let list = node.expression.expression;
+      while (ts.isParenthesizedExpression(list)) list = list.expression;
+      if (ts.isIdentifier(list)) list = declared.get(list.text) ?? null;
+      const callback = node.arguments[0];
+      const parameter = callback && (ts.isArrowFunction(callback) || ts.isFunctionExpression(callback)) ? callback.parameters[0] : undefined;
+      if (list !== null && ts.isArrayLiteralExpression(list) && parameter !== undefined && ts.isIdentifier(parameter.name)) {
+        let result = callback.body;
+        if (ts.isBlock(result)) result = result.statements.find((statement) => ts.isReturnStatement(statement))?.expression;
+        while (result !== undefined && ts.isParenthesizedExpression(result)) result = result.expression;
+        if (result !== undefined && ts.isObjectLiteralExpression(result)) {
+          for (const property of result.properties) {
+            if (!ts.isPropertyAssignment(property)) continue;
+            const shown = keyOf(property);
+            const value = property.initializer;
+            if (
+              SHOWN_AS.has(shown) &&
+              ts.isPropertyAccessExpression(value) &&
+              ts.isIdentifier(value.expression) &&
+              value.expression.text === parameter.name.text &&
+              value.name.text !== shown
+            ) {
+              const names = lists.get(list) ?? new Map();
+              names.set(value.name.text, shown);
+              lists.set(list, names);
+            }
+          }
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return lists;
+}
+
+/**
+ * What bb shows a literal as besides its own property (`shownAsProperties`):
+ * the name of the item's property where the literal is the value of a
+ * property of an entry of such a list, the literal or a branch of it
+ * (`heldBy`); `null` otherwise.
+ */
+export function shownAs(node, lists) {
+  const held = heldBy(node);
+  const list = held?.object.parent;
+  if (held === null || list === undefined || !ts.isArrayLiteralExpression(list)) return null;
+  return lists.get(list)?.get(held.name) ?? null;
 }
 
 /**
@@ -1301,6 +1416,8 @@ function extractFrom(bundle, found, templates) {
   const constants = pluginServer ? stringConstants(file) : null;
   // The rows of a plugin server's cards (#419): their builders, once a bundle.
   const builders = pluginServer ? cardRowBuilders(file) : null;
+  // The lists whose entries' property an app shows under another name (#451).
+  const mapped = kind === "app" ? shownAsProperties(file) : null;
   const visit = (node) => {
     // An agent tool's description, filed as `registerTool.description`
     // (#342), not under the property's name: a test requires it in every
@@ -1326,6 +1443,9 @@ function extractFrom(bundle, found, templates) {
           record(into, key, bundle.where, "statusMessage");
         } else if (looksLikeText(raw) && isBuiltInCommandDescription(node)) {
           record(into, key, bundle.where, "description");
+        } else if (looksLikeText(raw) && isServerAccessText(node)) {
+          // A server access provider's name, description or availability (#451).
+          record(into, key, bundle.where, heldBy(node).name);
         } else if (isPlaceLineText(raw) && isCapabilityDetail(node)) {
           // Filed as `capabilitySummary.detail` (#363): a test requires it in every language.
           record(into, key, bundle.where, CAPABILITY_DETAIL);
@@ -1342,7 +1462,12 @@ function extractFrom(bundle, found, templates) {
         if (looksLikeText(raw)) record(into, key, bundle.where, "name");
       } else {
         const position = positionOf(node);
-        if (accepts(kind, position, raw, besideElement(node))) record(into, key, bundle.where, position);
+        if (accepts(kind, position, raw, besideElement(node))) {
+          record(into, key, bundle.where, position);
+          // Shown under another name too (`shownAs`): "brief" as a menu item's "description".
+          const shown = mapped === null || mapped.size === 0 ? null : shownAs(node, mapped);
+          if (shown !== null) record(into, key, bundle.where, shown);
+        }
       }
     }
     ts.forEachChild(node, visit);

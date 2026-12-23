@@ -1,0 +1,90 @@
+[
+ {
+  "en": "Add it to let devices on this network reach bb",
+  "ko": "추가하면 이 네트워크의 기기가 bb에 접속할 수 있습니다"
+ },
+ {
+  "en": "Could not check machine access. Try again or check the provider's configuration.",
+  "ko": "머신 액세스를 확인할 수 없습니다. 다시 시도하거나 공급자 구성을 확인하세요."
+ },
+ {
+  "en": "Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust.",
+  "ko": "이 네트워크의 기기가 bb에 직접 접속합니다. 네트워크의 누구나 bb를 사용할 수 있으므로 신뢰하는 네트워크에서만 켜세요."
+ },
+ {
+  "en": "Local network",
+  "ko": "로컬 네트워크"
+ },
+ {
+  "en": "Set a server URL reachable by machines",
+  "ko": "머신이 접속할 수 있는 서버 URL을 설정하세요"
+ },
+ {
+  "en": "This computer has no private local network address",
+  "ko": "이 컴퓨터에는 비공개 로컬 네트워크 주소가 없습니다"
+ },
+ {
+  "en": "This machine no longer exists.",
+  "ko": "이 머신은 더 이상 존재하지 않습니다."
+ },
+ {
+  "en": "This project checkout could not be inspected.",
+  "ko": "이 프로젝트 작업 사본을 검사할 수 없습니다."
+ },
+ {
+  "en": "This project checkout has no usable git branch.",
+  "ko": "이 프로젝트 작업 사본에는 사용할 수 있는 git 브랜치가 없습니다."
+ },
+ {
+  "en": "Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices",
+  "ko": "설정 → 기기에서 로그인 필수를 켜세요(또는 `bb access require-sign-in on` 실행). 그러면 bb가 이 네트워크에서 로그인한 기기에만 열립니다"
+ },
+ {
+  "en": "Turn on remote access with bb connect on",
+  "ko": "bb connect on으로 원격 액세스를 켜세요"
+ },
+ {
+  "en": "Use your own domain or network address.",
+  "ko": "자체 도메인이나 네트워크 주소를 사용합니다."
+ },
+ {
+  "en": "adds a background service that posts thread failures to a Slack webhook",
+  "ko": "스레드 실패를 Slack 웹훅으로 보내는 백그라운드 서비스를 추가합니다"
+ },
+ {
+  "en": "adds a bb CLI command that deploys the current branch to staging and reports status",
+  "ko": "현재 브랜치를 스테이징에 배포하고 상태를 알려 주는 bb CLI 명령을 추가합니다"
+ },
+ {
+  "en": "adds a file opener that renders CSV files as sortable, filterable tables",
+  "ko": "CSV 파일을 정렬하고 필터링할 수 있는 표로 보여 주는 파일 열기 도구를 추가합니다"
+ },
+ {
+  "en": "adds a homepage section showing yesterday's merged PRs and my review queue",
+  "ko": "어제 병합된 PR과 내 리뷰 대기열을 보여 주는 홈페이지 섹션을 추가합니다"
+ },
+ {
+  "en": "adds a nav panel that lists my saved prompts and inserts one into the composer on click",
+  "ko": "저장한 프롬프트를 나열하고 클릭하면 입력창에 넣어 주는 탐색 패널을 추가합니다"
+ },
+ {
+  "en": "checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window",
+  "ko": "매일 오래된 워크트리를 확인하고, 팀의 보존 기간을 넘긴 경우에만 정리 스레드를 엽니다"
+ },
+ {
+  "en": "checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes",
+  "ko": "매시간 릴리스 브랜치를 확인하고, 막고 있는 검사를 요약하며, 상태가 바뀔 때만 알립니다"
+ },
+ {
+  "en": "checks weekly for stale dependencies and opens an update thread when risk is low",
+  "ko": "매주 오래된 의존성을 확인하고, 위험이 낮으면 업데이트 스레드를 엽니다"
+ },
+ {
+  "en": "connects Linear issues to the prompt box as searchable @-mentions",
+  "ko": "Linear 이슈를 검색 가능한 @멘션으로 입력창에 연결합니다"
+ },
+ {
+  "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",
+  "ko": "평일 아침마다 실행되어 메인 브랜치에서 실패한 CI를 확인하고, 새 실패에 대해서만 수정 스레드를 엽니다"
+ }
+]

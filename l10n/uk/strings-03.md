@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Help \& community | Довідка й спільнота | index (label) | `src/bb-0.52-01.json` |
+| Hibernate after idle (minutes) | Гібернація після простою (хвилини) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
+| Hidden machines | Приховані машини |  | `src/bb-0.52-templates.json` |
+| Hidden projects | Приховані проєкти |  | `src/bb-0.52-templates.json` |
+| Hidden sections | Приховані розділи |  | `src/bb-0.52-templates.json` |
+| Hide | Приховати | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
+| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Приховати вбудовані інструменти субагентів Claude Code, щоб агенти делегували через bb. Зміни перезапускають Claude перед наступним ходом, зберігаючи розмову. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Hide Claude Code's native Workflow tool for bb threads. | Приховати вбудований інструмент Workflow у Claude Code для тредів bb. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Hide details | Приховати подробиці | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
+| Hide files | Приховати файли | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
+| Hide footer | Приховати нижню панель | index (text) | `src/bb-0.51-03.json` |
+| Hide from | Приховати з | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | Прибрати з нижньої панелі | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | Приховати зі списку | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Приховати з бічної панелі | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -401,6 +413,7 @@
 | Local commits pending merge. | Локальні коміти очікують злиття. | plugin git (text) | `src/bb-0.52-04.json` |
 | Local editor integration | Інтеграція з локальним редактором | SettingsView (label) | `src/bb-0.51-04.json` |
 | Local host daemon is unavailable. | Демон локального хоста недоступний. | plugin-frontend (text) | `src/bb-0.51-04.json` |
+| Local network | Локальна мережа | server (displayName) | `src/bb-0.52-popovers.json` |
 | Local UTF-8 file containing the complete proposed Markdown | Локальний файл UTF-8 з повним запропонованим Markdown | plugin docs (description) | `src/bb-0.52-02.json` |
 | Login session was not found. Start again. | Сеанс входу не знайдено. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Looked for MCP servers to import | Виконано пошук MCP-серверів для імпорту | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -458,7 +471,7 @@
 | Manage pending automatic provider retries | Керувати автоматичними повторами в провайдера, що очікують | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Керуй запланованою роботою bb у проєктах і теках. Автоматизації виконують повторювані або одноразові завдання без ручних промптів. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | Керується в | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
-| Manual | Вручну | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
+| Manual | Вручну | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.51-04.json` |
 | Manual compact buffer | Буфер ручного стиснення |  | `src/claude-code-context.json` |
 | Manual install | Ручне встановлення | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Mark a file Viewed at a revision returned by files. | Позначити файл як переглянутий на ревізії, яку повернув files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -1006,18 +1019,5 @@
 | Open in right panel | Відкрити в правій панелі | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Open in sidebar | Відкрити на бічній панелі | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Open in split | Відкрити поруч | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
-| Open in tab | Відкрити у вкладці | plugin docs (label) | `src/bb-0.51-09.json` |
-| Open Link | Відкрити посилання | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
-| Open link again | Відкрити посилання ще раз | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Open links in the in-app browser | Відкривати посилання у вбудованому браузері | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
-| Open local desktop, server, and host daemon logs. | Відкрити локальні журнали застосунку, сервера й демона хоста. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open local logs | Відкрити локальні журнали | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open machine | Відкрити машину | AddMachineDialog (text) | `src/bb-0.51-04.json` |
-| Open machines | Відкрити машини | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| Open Mermaid diagram | Відкрити діаграму Mermaid | thread-detail (aria-label) | `src/bb-0.51-04.json` |
-| Open new tab | Нова вкладка | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open new tab in this pane | Відкрити нову вкладку в цій області | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open on GitHub | Відкрити на GitHub | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
-| Open on GitHub ↗ | Відкрити на GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

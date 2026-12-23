@@ -1,0 +1,90 @@
+[
+ {
+  "en": "Add it to let devices on this network reach bb",
+  "zh-CN": "添加此路由，让此网络中的设备可以访问 bb"
+ },
+ {
+  "en": "Could not check machine access. Try again or check the provider's configuration.",
+  "zh-CN": "无法检查机器访问。请重试，或检查提供商的配置。"
+ },
+ {
+  "en": "Devices on this network reach bb directly. Anyone on the network can use bb, so only turn this on for a network you trust.",
+  "zh-CN": "此网络中的设备可以直接访问 bb。网络中的任何人都能使用 bb，因此只为你信任的网络开启此项。"
+ },
+ {
+  "en": "Local network",
+  "zh-CN": "本地网络"
+ },
+ {
+  "en": "Set a server URL reachable by machines",
+  "zh-CN": "设置机器可以访问的服务器 URL"
+ },
+ {
+  "en": "This computer has no private local network address",
+  "zh-CN": "这台电脑没有私有的本地网络地址"
+ },
+ {
+  "en": "This machine no longer exists.",
+  "zh-CN": "这台机器已不存在。"
+ },
+ {
+  "en": "This project checkout could not be inspected.",
+  "zh-CN": "无法检查这个项目工作副本。"
+ },
+ {
+  "en": "This project checkout has no usable git branch.",
+  "zh-CN": "这个项目工作副本没有可用的 git 分支。"
+ },
+ {
+  "en": "Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices",
+  "zh-CN": "在“设置 → 设备”中开启“要求登录”（或运行 `bb access require-sign-in on`），让 bb 只向此网络中已登录的设备开放"
+ },
+ {
+  "en": "Turn on remote access with bb connect on",
+  "zh-CN": "使用 bb connect on 开启远程访问"
+ },
+ {
+  "en": "Use your own domain or network address.",
+  "zh-CN": "使用你自己的域名或网络地址。"
+ },
+ {
+  "en": "adds a background service that posts thread failures to a Slack webhook",
+  "zh-CN": "添加一个后台服务，把对话失败发送到 Slack Webhook"
+ },
+ {
+  "en": "adds a bb CLI command that deploys the current branch to staging and reports status",
+  "zh-CN": "添加一个 bb CLI 命令，把当前分支部署到预发布环境并报告状态"
+ },
+ {
+  "en": "adds a file opener that renders CSV files as sortable, filterable tables",
+  "zh-CN": "添加一种文件打开方式，把 CSV 文件显示为可排序、可筛选的表格"
+ },
+ {
+  "en": "adds a homepage section showing yesterday's merged PRs and my review queue",
+  "zh-CN": "添加一个主页分区，显示昨天已合并的 PR 和我的审查队列"
+ },
+ {
+  "en": "adds a nav panel that lists my saved prompts and inserts one into the composer on click",
+  "zh-CN": "添加一个导航面板，列出我保存的提示词，点击即可插入输入框"
+ },
+ {
+  "en": "checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window",
+  "zh-CN": "每天检查过时的工作树，只在它们超出团队的保留期限后才打开清理对话"
+ },
+ {
+  "en": "checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes",
+  "zh-CN": "每小时检查发布分支，汇总阻塞性检查，只在状态变化时发出提醒"
+ },
+ {
+  "en": "checks weekly for stale dependencies and opens an update thread when risk is low",
+  "zh-CN": "每周检查过时的依赖，在风险较低时打开一个更新对话"
+ },
+ {
+  "en": "connects Linear issues to the prompt box as searchable @-mentions",
+  "zh-CN": "把 Linear 问题以可搜索的 @ 提及接入输入框"
+ },
+ {
+  "en": "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",
+  "zh-CN": "每个工作日早上运行，检查主分支上失败的 CI，并且只为新的失败打开修复对话"
+ }
+]

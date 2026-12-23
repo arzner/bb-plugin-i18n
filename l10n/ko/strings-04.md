@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open in sidebar | 사이드바에서 열기 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Open in split | 분할 창에서 열기 | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| Open in tab | 탭에서 열기 | plugin docs (label) | `src/bb-0.51-09.json` |
+| Open Link | 링크 열기 | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open link again | 링크 다시 열기 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
+| Open links in the in-app browser | 앱 내 브라우저에서 링크 열기 | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| Open local desktop, server, and host daemon logs. | 로컬 데스크톱, 서버, 호스트 데몬 로그를 엽니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open local logs | 로컬 로그 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open machine | 머신 열기 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Open machines | 머신 열기 | plugin tailscale (text) | `src/bb-0.51-09.json` |
+| Open Mermaid diagram | Mermaid 다이어그램 열기 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
+| Open new tab | 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
+| Open new tab in this pane | 이 창에서 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | GitHub에서 열기 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | GitHub에서 열기 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | skills.sh에서 열기 | plugin skills (text) | `src/bb-0.51-04.json` |
@@ -825,6 +838,7 @@
 | Running workflow | 워크플로 실행 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Running workflow: | 워크플로 실행 중: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Runs | 실행 기록 | plugin automations (label) | `src/bb-0.52-04.json` |
+| runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures | 평일 아침마다 실행되어 메인 브랜치에서 실패한 CI를 확인하고, 새 실패에 대해서만 수정 스레드를 엽니다 | plugin automations (description) | `src/bb-0.52-popovers.json` |
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | 환경의 머신에서 Git을 실행합니다. diff 탭처럼 파일을 확인함으로 표시합니다. | plugin git (description) | `src/bb-0.51-11.json` |
 | Runs unavailable. | 실행 기록을 사용할 수 없습니다. | plugin automations (text) | `src/bb-0.52-04.json` |
 | Said | 메시지 | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -994,19 +1008,5 @@
 | Select the next visible right-panel tab, wrapping across panel splits. | 오른쪽 패널에 보이는 다음 탭을 선택하며, 패널 분할을 넘어 순환합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | 입력창 공급자의 이전 모델을 선택하며, 처음에서는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Select the previous provider for the composer, wrapping at the beginning. | 입력창의 이전 공급자를 선택하며, 처음에서는 끝으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select the previous visible right-panel tab, wrapping across panel splits. | 오른쪽 패널에 보이는 이전 탭을 선택하며, 패널 분할을 넘어 순환합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | 사이드바에서 스레드를 선택하고 스레드 N개에 답장을 선택하면, 하나의 입력창에서 모든 스레드에 같은 후속 메시지를 보냅니다. 작업 중인 스레드는 후속 메시지 설정에 따라 대기열에 넣거나 바로 받습니다. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Selected microphone was not found | 선택한 마이크를 찾을 수 없습니다 | thread-and-compose (text) | `src/bb-0.51-06.json` |
-| Selection actions | 선택 영역 작업 | thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Selection copied | 선택 영역 복사됨 | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
-| Select… | 선택… | ToolsView (text) | `src/bb-0.51-06.json` |
-| semver range | semver 범위 | ToolsView (label) | `src/bb-0.51-07.json` |
-| Send | 보내기 | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
-| Send a follow-up | 후속 메시지 보내기 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Send a follow-up message | 후속 메시지 보내기 | thread-detail (text) | `src/bb-0.52-01.json` |
-| Send a follow-up to every --thread, in order | 모든 --thread에 순서대로 후속 메시지 보내기 | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
-| Send agent | 에이전트 보내기 | plugin github (text) | `src/bb-0.51-10.json` |
-| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | bb 개선에 도움이 되도록 앱 시작, 설정 진행 상황, 기능 사용 같은 익명 사용 데이터를 보냅니다. 끄면 이 서버에 즉시 적용됩니다. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Send BB introduction | BB 소개 보내기 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

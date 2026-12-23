@@ -2239,6 +2239,51 @@ describe("the descriptions of bb's built-in commands in the composer's commands 
   });
 });
 
+describe("bb's own texts of its server that the popover pass found English (#451)", () => {
+  // bb's server access providers in Settings → Machines → "Add a route" and
+  // the availabilities a route's or an environment's row shows
+  // (tools/extract-strings.mjs `isServerAccessText`). A bb release that adds
+  // or rewords one fails here until every language has it.
+  const texts = SNAPSHOT.filter(({ where, as }) => where.includes("server") && (as.includes("displayName") || as.includes("message"))).map(
+    ({ en }) => en,
+  );
+  /** Spelled the same in the language: its entry is not emitted, bb's word stays. */
+  const SAME_SPELLING: Readonly<Record<string, readonly string[]>> = { es: ["Manual"], "pt-BR": ["Manual"] };
+
+  it("translates every one of bb's snapshot in every language", () => {
+    expect(texts).toEqual(
+      expect.arrayContaining(["Local network", "Manual", "Add it to let devices on this network reach bb", "This project checkout has no usable git branch."]),
+    );
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect(texts.filter((text) => dictionary[text] === undefined && !(SAME_SPELLING[locale] ?? []).includes(text)), locale).toEqual([]);
+    }
+  });
+
+  it("keeps the command in the Local network route's hint as written", () => {
+    const hint = "Turn on Require sign-in in Settings → Devices (or run `bb access require-sign-in on`) so bb opens to this network only for signed-in devices";
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect(dictionary[hint], locale).toContain("`bb access require-sign-in on`");
+      expect(dictionary["Turn on remote access with bb connect on"], locale).toContain("bb connect on");
+    }
+  });
+
+  it("keeps a description an app shows out of dict/source/not-ui.json", () => {
+    // The "New plugin" and "New automation" menus' example briefs (#451): a
+    // list's `brief` that bb shows as an item's `description` is filed as
+    // `description` too (`shownAs`); only the briefs it sends to the agent
+    // alone stay out of the interface.
+    const app = (where: string) => where !== "server" && where !== "marketplace" && (!where.startsWith("plugin:") || where.endsWith("/app"));
+    const shown = SNAPSHOT.filter(({ where, as }) => as.includes("description") && where.every(app)).map(({ en }) => en);
+    expect(shown).toEqual(
+      expect.arrayContaining([
+        "adds a nav panel that lists my saved prompts and inserts one into the composer on click",
+        "checks weekly for stale dependencies and opens an update thread when risk is low",
+      ]),
+    );
+    expect(NOT_UI.filter((text) => shown.includes(text))).toEqual([]);
+  });
+});
+
 describe("the descriptions of a plugin's agent tools under Capabilities on its page (#342)", () => {
   // A plugin's server registers its agent tools with `agents.registerTool`
   // (`agentToolDescription` of tools/extract-strings.mjs); bb 0.52 lists

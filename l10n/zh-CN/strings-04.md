@@ -6,7 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Manual | 手动 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-05.json` |
+| Make prompt box smaller | 缩小输入框 |  | `src/bb-0.51-03.json` |
+| Make sure no agent is still working in them. This can’t be undone. | 请确保没有智能体仍在其中工作。此操作无法撤销。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Make the selected BB guide skills available to agents. | 让所选的 BB guide 技能对智能体可用。 | plugin bb-guide (description) | `src/bb-0.51-08.json` |
+| Making a code… | 正在生成代码… | SettingsView (text) | `src/bb-0.52-01.json` |
+| Manage | 管理 | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.51-11.json` |
+| Manage bb and provider CLI updates across all machines. | 管理所有机器上的 bb 和提供商 CLI 更新。 |  | `src/bb-0.51-03.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | 管理用于标题、提交信息和语音输入的 bb cloud AI | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | 管理 Claude 和 Codex 账号并查看 Account Pooler 中心节点 | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage machines in bb | 在 bb 中管理机器 |  | `src/bb-0.51-03.json` |
+| Manage mobile, web, and desktop notifications | 管理移动端、网页和桌面端通知 | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | 管理待处理的提供商自动重试 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨项目和文件夹管理计划的 bb 工作。自动化无需手动输入提示词即可运行周期性或一次性任务。 | plugin automations (description) | `src/bb-0.51-03.json` |
+| Managed in | 管理于 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Manual | 手动 | AddMachineDialog, plugin tasks, server (text, displayName, manual) | `src/bb-0.51-05.json` |
 | Manual compact buffer | 手动压缩缓冲区 |  | `src/claude-code-context.json` |
 | Manual install | 手动安装 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Manually | 手动 |  | `src/bb-0.51-03.json` |
@@ -1003,18 +1016,5 @@
 | Port to share | 要共享的端口 | plugin connect (aria-label) | `src/bb-0.51-03.json` |
 | Post front matter is not closed | 文章的 front matter 未闭合 |  | `src/bb-0.51-03.json` |
 | Post must start with --- front matter | 文章必须以 --- front matter 开头 |  | `src/bb-0.51-03.json` |
-| Posting… | 正在发布… | plugin github (text) | `src/bb-0.51-09.json` |
-| PR review | PR 审阅 | plugin skills (label) | `src/bb-0.51-14.json` |
-| PR unavailable | PR 不可用 | plugin tasks (text) | `src/bb-0.51-11.json` |
-| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | 优先使用低于此配额比例的账号。高于此比例的账号在提供商接受时仍会继续使用。 |  | `src/bb-0.51-03.json` |
-| Preferences and drafts | 偏好设置和草稿 |  | `src/bb-0.51-03.json` |
-| Preferred microphone (unavailable) | 首选麦克风（不可用） | MicrophonePreferences (label) | `src/bb-0.51-07.json` |
-| Preferred microphone is disconnected. Using another input until it reconnects. | 首选麦克风已断开连接。在其重新连接前使用其他输入设备。 | SettingsView (text) | `src/bb-0.51-12.json` |
-| Preferred microphone unavailable. Using another input until it returns. | 首选麦克风不可用。在其恢复之前将使用其他输入设备。 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
-| Prefix | 前缀 | plugin tasks (label) | `src/bb-0.51-11.json` |
-| Prefix must start a valid git branch name | 前缀必须是有效 Git 分支名称的开头 | index (message) | `src/bb-0.51-06.json` |
-| Prepare and submit a BB plugin to the Community marketplace when publication or a marketplace PR is requested. | 在请求发布或提交市场 PR 时，准备 BB 插件并提交到 Community 市场。 |  | `src/bb-0.51-03.json` |
-| Prepare and submit a BB plugin to the Community marketplace. | 准备 BB 插件并提交到 Community 市场。 |  | `src/bb-0.51-03.json` |
-| Preparing a command… | 正在准备命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

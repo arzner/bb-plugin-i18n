@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Selected microphone was not found | Вибраний мікрофон не знайдено | thread-and-compose (text) | `src/bb-0.51-06.json` |
+| Selection actions | Дії з виділеним | thread-detail (aria-label) | `src/bb-0.51-06.json` |
+| Selection copied | Виділення скопійовано | ThreadTerminalView (successMessage, text) | `src/bb-0.51-06.json` |
+| Select… | Вибрати… | ToolsView (text) | `src/bb-0.51-06.json` |
+| semver range | діапазон semver | ToolsView (label) | `src/bb-0.51-07.json` |
+| Send | Надіслати | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-06.json` |
+| Send a follow-up | Надіслати уточнення | thread-detail (text) | `src/bb-0.51-06.json` |
+| Send a follow-up message | Надіслати уточнення | thread-detail (text) | `src/bb-0.52-01.json` |
+| Send a follow-up to every --thread, in order | Надіслати уточнення в кожен --thread по черзі | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send agent | Надіслати агента | plugin github (text) | `src/bb-0.51-10.json` |
+| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Надсилати анонімні дані про використання, як-от запуски застосунку, хід налаштування й використання функцій, щоб допомогти покращити bb. Вимкнення діє одразу для цього сервера. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Send BB introduction | Надсилати вступ до BB | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Send later | Надіслати пізніше | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
+| Send later… | Надіслати пізніше… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Надіслати зараз | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | Надіслати одне повідомлення в кілька тредів | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | Параметри надсилання | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
@@ -47,6 +61,7 @@
 | Session Mode: Bypass Permissions | Режим сеансу: Обхід дозволів |  | `core.json` |
 | Session Mode: Code | Режим сеансу: Code |  | `core.json` |
 | Session Mode: Plan | Режим сеансу: План |  | `core.json` |
+| Set a server URL reachable by machines | Вкажи URL сервера, доступний машинам | server (message) | `src/bb-0.52-popovers.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Вкажи підкаталог, якщо репозиторій зберігає marketplace.json не в корені. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Задати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Задати, скільки готових робочих дерев тримає проєкт | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -655,6 +670,7 @@
 | This composer is not ready yet. | Це поле введення ще не готове. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Цього поля введення немає на екрані. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Цей комп’ютер | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer has no private local network address | У цього комп’ютера немає приватної адреси в локальній мережі | server (message) | `src/bb-0.52-popovers.json` |
 | This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Цей комп’ютер — твій сервер bb. Додавай ноутбуки чи хмарні машини, які під’єднуються до нього й запускають агентів. Керувати машинами можна будь-коли в «Налаштування \> Машини». |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Це видалить файл секрету облікового запису. Треди повернуться до входу своєї машини, якщо в пулі немає іншого доступного облікового запису. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Цей застосунок для ПК | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -682,6 +698,7 @@
 | this machine | ця машина | SettingsView, root-compose (text) | `src/bb-0.51-07.json` |
 | This machine is offline. Scanning and cleanup are available once it reconnects. | Ця машина не в мережі. Сканування й очищення стануть доступні, щойно вона під’єднається. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | This machine is waiting for approval in your tailnet. | Ця машина чекає на схвалення у твоєму tailnet. | plugin tailscale (body) | `src/bb-0.51-10.json` |
+| This machine no longer exists. | Цієї машини більше немає. | server (message) | `src/bb-0.52-popovers.json` |
 | This only takes a moment. | Це займе лише мить. | SettingsView (text) | `src/bb-0.51-06.json` |
 | This pane has no right panel. | У цій області немає правої панелі. | workspace-route (text) | `src/bb-0.51-06.json` |
 | This panel view is unavailable. | Це подання панелі недоступне. | ThreadSecondaryPanel (text) | `src/bb-0.51-06.json` |
@@ -694,6 +711,8 @@
 | This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | Цей плагін спільно використовує пам’ять для всіх провайдерів. Радимо вимкнути вбудовану пам’ять провайдерів у Налаштування → Плагіни → «Провайдер Claude Code» і «Провайдер Codex», щоб уникнути дублювання чи конфлікту сховищ. | plugin memory (text) | `src/bb-0.51-10.json` |
 | This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | Ця вкладка плагіна недоступна. Плагін може ще завантажуватися або його вимкнено чи видалено. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This prefix cannot start a valid git branch name. | Цей префікс не може бути початком допустимої назви гілки git. | SettingsView (text) | `src/bb-0.51-06.json` |
+| This project checkout could not be inspected. | Не вдалося перевірити цю робочу копію проєкту. | server (message) | `src/bb-0.52-popovers.json` |
+| This project checkout has no usable git branch. | У цій робочій копії проєкту немає придатної git-гілки. | server (message) | `src/bb-0.52-popovers.json` |
 | This project is being deleted. | Цей проєкт видаляється. | index (body) | `src/bb-0.51-06.json` |
 | This project no longer exists. | Цього проєкту більше не існує. | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
 | This project only | Лише цей проєкт | plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
@@ -874,7 +893,9 @@
 | Turn on HTTPS certificates | Увімкни HTTPS-сертифікати | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on MagicDNS | Увімкни MagicDNS | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on plugin safe mode | Увімкнути безпечний режим плагінів | app-command-metadata (text) | `src/bb-0.51-07.json` |
+| Turn on remote access with bb connect on | Увімкни віддалений доступ командою bb connect on | plugin connect (message) | `src/bb-0.52-popovers.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Увімкни «Вимагати вхід», перш ніж відкривати bb іншим пристроям через маршрут «Локальна мережа», Tailscale чи проксі. Цьому комп’ютеру входити не потрібно ніколи. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on Require sign-in in Settings → Devices (or run \`bb access require-sign-in on\`) so bb opens to this network only for signed-in devices | Увімкни «Вимагати вхід» у Налаштування → Пристрої (або виконай \`bb access require-sign-in on\`), щоб bb відкривався цій мережі лише для пристроїв, що виконали вхід | server (message) | `src/bb-0.52-popovers.json` |
 | Turn on tools | Увімкнути інструменти | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Вимкни це, якщо CLI агентів оновлюються поза bb. Ця сторінка все одно показуватиме їхні оновлення. | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Вимкни це, щоб використовувати типовий рівень сервісу для всіх нових ходів, зокрема з повідомлень у черзі та автоматизацій. | SettingsView (description) | `src/bb-0.51-07.json` |
@@ -988,26 +1009,5 @@
 | Updated plan | План оновлено | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.51-07.json` |
 | Updated task | Задачу оновлено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Updated todos | Список справ оновлено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Updates | Оновлення | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
-| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Оновлення, пропущені з картки кнопки оновлень на бічній панелі. Кнопка лишається прихованою, поки кожне оновлення, яке вона показала б, є в цьому списку, і з’являється знову, коли надходить нове; \[\] показує її знову. Налаштування → Оновлення та bb updates усе одно показують пропущені оновлення. | index (text) | `src/bb-0.51-07.json` |
-| Updates with bb | Оновлюється разом із bb | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-07.json` |
-| Updating | Оновлення | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-07.json` |
-| Updating bb | Оновлення bb | SettingsView (text) | `src/bb-0.51-07.json` |
-| Updating bb to | Оновлення bb до | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
-| Updating document… | Оновлення документа… | plugin docs (text) | `src/bb-0.51-10.json` |
-| Updating plan | Оновлення плану | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-07.json` |
-| Updating plugin… | Оновлення плагіна… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
-| Updating results | Оновлення результатів | plugin composer (aria-label) | `src/bb-0.51-10.json` |
-| Updating task | Оновлює задачу | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating todos | Оновлює список справ | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Updating… | Оновлення… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
-| Upgrade command copied | Команду оновлення скопійовано | SettingsView (successMessage) | `src/bb-0.51-07.json` |
-| Uploading | Вивантаження | plugin composer (text) | `src/bb-0.51-10.json` |
-| Uploading attachments... | Вивантаження вкладень... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
-| Urgent | Терміново | plugin tasks (urgent) | `src/bb-0.51-10.json` |
-| Usage | Використання | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage could not be collected for this account. Try refreshing usage. | Не вдалося зібрати дані про використання цього облікового запису. Спробуй оновити використання. |  | `core.json` |
-| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Не вдалося зібрати дані про використання цього облікового запису. Спробуй оновити використання. Показано останнє оновлення. |  | `core.json` |
-| Usage could not be collected. | Не вдалося зібрати дані про використання. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
