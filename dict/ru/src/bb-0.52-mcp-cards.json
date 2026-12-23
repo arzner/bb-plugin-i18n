@@ -1,0 +1,110 @@
+[
+ {
+  "en": "Also deleted",
+  "ru": "Также удаляется"
+ },
+ {
+  "en": "Key",
+  "ru": "Ключ"
+ },
+ {
+  "en": "Protocol",
+  "ru": "Протокол"
+ },
+ {
+  "en": "This thread",
+  "ru": "Этот тред"
+ },
+ {
+  "en": "Turn on tools",
+  "ru": "Включить инструменты"
+ },
+ {
+  "en": "Used by",
+  "ru": "Кто пользуется"
+ },
+ {
+  "en": "Where it exists",
+  "ru": "Где существует"
+ },
+ {
+  "en": "A new API key, which you enter next",
+  "ru": "Новый ключ API — введёшь его следующим шагом"
+ },
+ {
+  "en": "An API key, which you enter next",
+  "ru": "Ключ API — введёшь его следующим шагом"
+ },
+ {
+  "en": "Delete every stored header",
+  "ru": "Удалить все сохранённые заголовки"
+ },
+ {
+  "en": "Every project",
+  "ru": "Все проекты"
+ },
+ {
+  "en": "Follow its project",
+  "ru": "Как в его проекте"
+ },
+ {
+  "en": "Follow the default",
+  "ru": "Как по умолчанию"
+ },
+ {
+  "en": "None, or a sign-in if the server asks for one",
+  "ru": "Нет, или вход, если сервер его потребует"
+ },
+ {
+  "en": "Every project in its home gets it unless switched off there.",
+  "ru": "Подключение получает каждый проект, где оно существует, если его там не выключили."
+ },
+ {
+  "en": "Every project, now and later.",
+  "ru": "Все проекты, нынешние и будущие."
+ },
+ {
+  "en": "Every thread in every project can use it.",
+  "ru": "Им может пользоваться каждый тред в каждом проекте."
+ },
+ {
+  "en": "Every thread in that project can use it.",
+  "ru": "Им может пользоваться каждый тред в том проекте."
+ },
+ {
+  "en": "Every thread in the project is affected.",
+  "ru": "Это касается каждого треда в проекте."
+ },
+ {
+  "en": "Every thread in this project can use it.",
+  "ru": "Им может пользоваться каждый тред в этом проекте."
+ },
+ {
+  "en": "Every thread there can use it.",
+  "ru": "Им может пользоваться каждый тред там."
+ },
+ {
+  "en": "If it asks, you sign in next.",
+  "ru": "Если сервер попросит, следующим шагом ты войдёшь."
+ },
+ {
+  "en": "Off until it is switched on for a project or thread.",
+  "ru": "Выключено, пока его не включат для проекта или треда."
+ },
+ {
+  "en": "Only the definitions are copied: no keys, and nothing runs.",
+  "ru": "Копируются только определения: без ключей, и ничего не запускается."
+ },
+ {
+  "en": "Only threads in this project.",
+  "ru": "Только треды этого проекта."
+ },
+ {
+  "en": "Other threads get it only if it is switched on for them.",
+  "ru": "Другие треды получат его, только если его включат для них."
+ },
+ {
+  "en": "Someone switched these off. They come back for every agent.",
+  "ru": "Их кто-то выключил. Они вернутся для каждого агента."
+ }
+]

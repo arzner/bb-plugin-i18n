@@ -1,0 +1,110 @@
+[
+ {
+  "en": "Also deleted",
+  "uk": "Також видаляється"
+ },
+ {
+  "en": "Key",
+  "uk": "Ключ"
+ },
+ {
+  "en": "Protocol",
+  "uk": "Протокол"
+ },
+ {
+  "en": "This thread",
+  "uk": "Цей тред"
+ },
+ {
+  "en": "Turn on tools",
+  "uk": "Увімкнути інструменти"
+ },
+ {
+  "en": "Used by",
+  "uk": "Хто користується"
+ },
+ {
+  "en": "Where it exists",
+  "uk": "Де існує"
+ },
+ {
+  "en": "A new API key, which you enter next",
+  "uk": "Новий API-ключ — введеш його наступним кроком"
+ },
+ {
+  "en": "An API key, which you enter next",
+  "uk": "API-ключ — введеш його наступним кроком"
+ },
+ {
+  "en": "Delete every stored header",
+  "uk": "Видалити всі збережені заголовки"
+ },
+ {
+  "en": "Every project",
+  "uk": "Усі проєкти"
+ },
+ {
+  "en": "Follow its project",
+  "uk": "Як у його проєкті"
+ },
+ {
+  "en": "Follow the default",
+  "uk": "Як типово"
+ },
+ {
+  "en": "None, or a sign-in if the server asks for one",
+  "uk": "Ні, або вхід, якщо сервер його вимагатиме"
+ },
+ {
+  "en": "Every project in its home gets it unless switched off there.",
+  "uk": "Підключення отримує кожен проєкт, де воно існує, якщо там його не вимкнули."
+ },
+ {
+  "en": "Every project, now and later.",
+  "uk": "Усі проєкти, теперішні й майбутні."
+ },
+ {
+  "en": "Every thread in every project can use it.",
+  "uk": "Ним може користуватися кожен тред у кожному проєкті."
+ },
+ {
+  "en": "Every thread in that project can use it.",
+  "uk": "Ним може користуватися кожен тред у тому проєкті."
+ },
+ {
+  "en": "Every thread in the project is affected.",
+  "uk": "Це стосується кожного треду в проєкті."
+ },
+ {
+  "en": "Every thread in this project can use it.",
+  "uk": "Ним може користуватися кожен тред у цьому проєкті."
+ },
+ {
+  "en": "Every thread there can use it.",
+  "uk": "Ним може користуватися кожен тред там."
+ },
+ {
+  "en": "If it asks, you sign in next.",
+  "uk": "Якщо сервер попросить, наступним кроком ти ввійдеш."
+ },
+ {
+  "en": "Off until it is switched on for a project or thread.",
+  "uk": "Вимкнено, доки його не ввімкнуть для проєкту чи треду."
+ },
+ {
+  "en": "Only the definitions are copied: no keys, and nothing runs.",
+  "uk": "Копіюються лише визначення: без ключів, і нічого не запускається."
+ },
+ {
+  "en": "Only threads in this project.",
+  "uk": "Лише треди цього проєкту."
+ },
+ {
+  "en": "Other threads get it only if it is switched on for them.",
+  "uk": "Інші треди отримають його, лише якщо його ввімкнуть для них."
+ },
+ {
+  "en": "Someone switched these off. They come back for every agent.",
+  "uk": "Хтось їх вимкнув. Вони повернуться для кожного агента."
+ }
+]

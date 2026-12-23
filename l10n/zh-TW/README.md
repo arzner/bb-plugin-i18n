@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5170 |
+| translated | 5219 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 843 |
-| hints with the name their place shows | 230 |
+| templates | 851 |
+| hints with the name their place shows | 255 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 27 |
-| sentences translated as one unit | 120 |
+| sentences translated as one unit | 124 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy the whole address from the browser'… |
-| [2](strings-02.md) | Copy this key from the scan (repeat or g… | Host limits |
-| [3](strings-03.md) | Host offline | Open thread 5 |
-| [4](strings-04.md) | Open thread 6 | Set priority, currently High |
-| [5](strings-05.md) | Set priority, currently Low | Use this server's private tailnet addres… |
-| [6](strings-06.md) | Use this tool only when you are blocked… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy pairing code |
+| [2](strings-02.md) | Copy path | Hide from sidebar |
+| [3](strings-03.md) | Hide machines | Open PRs |
+| [4](strings-04.md) | Open quick palette | Send test notification |
+| [5](strings-05.md) | Send time removed | Usage could not be collected. Showing la… |
+| [6](strings-06.md) | Usage could not be refreshed. | ⚡ agent |
 
 ## Templates
 
@@ -890,6 +890,9 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Revoke all (`{n}`) shared ports on `{name}` | 撤銷 `{name}` 上的全部共用連接埠（`{n}` 個） |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | 你的 `{name}` 帳號已達到裝置數量上限。若要配對這支手機，請在儀表板中撤銷一台不再使用的裝置。 |
 | · `{n}` viewing remotely | · 遠端檢視：`{n}` |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | 主機 `{name}` 已被移除。執行 \`bb connect unexpose `{n}` --host `{name}`\` 以清除此共用。 |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 無法從主機「`{name}`」（`{name2}`）共用連接埠 `{n}`：此主機沒有 bb connect 機器憑證。請在「設定 \> 機器」中透過 Connect 註冊它。 |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 無法從主機「`{name}`」（`{name2}`）共用連接埠 `{n}`：此主機目前未連線。請讓主機上線後再試一次。 |
 | Failed to send to main thread: {message} | 無法傳送到主對話：{message} |
 | Failed to start side chat: {message} | 無法開始側邊對話：{message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | 為 bb 提供私有 HTTPS 位址 `{name}`。只有你 tailnet 中的裝置才能開啟。 |
@@ -932,6 +935,11 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 裝置權杖請求失敗（狀態 `{n}`） |
 | Meta device token request failed with status `{n}` | Meta 裝置權杖請求失敗，狀態 `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 裝置授權失敗，狀態 `{n}` |
+| Its tools are named `{name}`\_\_\<tool\>. | 其工具名稱為 `{name}`\_\_\<tool\>。 |
+| Now `{name}`. Its sign-in is forgotten. | 目前為 `{name}`。其登入資訊將被清除。 |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 專案 `{name}`。只複製定義：不複製金鑰，也不執行任何內容。 |
+| `{n}` keys, which you enter next | `{n}` 個金鑰（接下來輸入） |
+| `{n}` new keys, which you enter next | `{n}` 個新金鑰（接下來輸入） |
 
 ## Hints with the name their place shows
 
@@ -1154,6 +1162,31 @@ in its place, never for another label of the same shape.
 | `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`。在該資料夾存在之前，代理程式無法使用它。 |
 | `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`。在這些資料夾存在之前，代理程式無法使用它們。 |
 | No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name2}` 之後提供者 `{name}` 秒無活動 |
+| Using folder: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 使用資料夾：`{name}` |
+| Using branch: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 使用分支：`{name}` |
+| Using branch: `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 使用分支：`{name}`（`{name2}`） |
+| Using a warm worktree at `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在使用 `{name}`（`{name2}`）上的預熱工作樹 |
+| Using a warm worktree at the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在使用最近擷取的 `{name}`（`{name2}`）上的預熱工作樹；它可能不是最新的 |
+| Moved the warm worktree from `{name}` to `{name2}`; setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已將預熱工作樹從 `{name}` 移到 `{name2}`；設定將重新執行 |
+| Moved the warm worktree of `{name}` from `{name2}` to `{name3}`; its setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已將 `{name}` 的預熱工作樹從 `{name2}` 移到 `{name3}`；其設定將重新執行 |
+| Skipped `{name}`: it is no longer one of this project's folders | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已略過 `{name}`：它已不再是此專案的資料夾 |
+| Fetching `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在擷取 `{name}` |
+| Fetched `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已擷取 `{name}` |
+| Using the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在使用最近擷取的 `{name}`（`{name2}`）；它可能不是最新的 |
+| Copied `{name}` file(s) from .worktreeinclude | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已從 .worktreeinclude 複製 `{name}` 個檔案 |
+| Worktree at `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 工作樹位於 `{name}` |
+| Created branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已建立分支 `{name}` |
+| Building the `{name}` Modal image (first launch)… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在建置 Modal 映像 `{name}`（首次啟動）… |
+| Preparing the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在準備 Modal 映像 `{name}`… |
+| Using the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在使用 Modal 映像 `{name}`… |
+| Waiting to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在等待建立分支 `{name}` |
+| Ready to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已準備好建立分支 `{name}` |
+| Creating branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在建立分支 `{name}` |
+| Waiting to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在等待切換到分支 `{name}` |
+| Ready to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已準備好切換到分支 `{name}` |
+| Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在切換到分支 `{name}` |
+| Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已切換到分支 `{name}` |
+| Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 已在分支 `{name}` 上 |
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 已在分割畫面中開啟 |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 已在分割畫面中開啟；{label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 包含已在分割畫面中開啟的對話 |
@@ -1371,6 +1404,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | 全部撤銷（ │ \[…\] │ ） | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | 連線於 │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | 無法使用 — │ 未知原因 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | 無法使用 — │ 共用 URL 尚未解析。 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | 無法使用 — │ 主機 `{name}` 已被移除。執行 \`bb connect unexpose `{n}` --host `{name2}`\` 以清除此共用。 | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 無法使用 — │ 無法從主機「`{name}`」（`{name2}`）共用連接埠 `{n}`：此主機沒有 bb connect 機器憑證。請在「設定 \> 機器」中透過 Connect 註冊它。 | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 無法使用 — │ 無法從主機「`{name}`」（`{name2}`）共用連接埠 `{n}`：此主機目前未連線。請讓主機上線後再試一次。 | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | 無法使用 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles

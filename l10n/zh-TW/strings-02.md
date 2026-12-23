@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy path | 複製路徑 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
+| Copy relative path | 複製相對路徑 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Copy setup log | 複製設定記錄 | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
+| Copy source checkout path | 複製來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Copy the upgrade command | 複製升級命令 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
+| Copy the whole address from the browser's address bar, starting with http. | 從瀏覽器網址列複製完整位址，以 http 開頭。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Copy this key from the scan (repeat or give additional keys) | 從掃描結果中複製此金鑰（可重複或提供其他金鑰） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy to clipboard | 複製到剪貼簿 | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 | Copy update log | 複製更新記錄 | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
@@ -161,11 +167,16 @@
 | Created | 已建立 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | 建立時間 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | 已建立任務 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Created worktree | 已建立工作樹 |  | `src/bb-0.52-setup.json` |
 | Creating | 正在建立 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | 正在建立提交 | plugin git (text) | `src/bb-0.52-04.json` |
+| Creating environment | 正在建立環境 |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | 正在建立 Manual machine setup… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | 正在建立 Modal Sandbox… |  | `src/bb-0.52-setup.json` |
 | Creating task | 正在建立任務 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Creating the sandbox… | 正在建立沙箱… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 正在建立對話 | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating worktree | 正在建立工作樹 |  | `src/bb-0.52-setup.json` |
 | Creating... | 正在建立… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 正在建立… | plugin github (text) | `src/bb-0.51-08.json` |
 | CSV view mode | CSV 檢視模式 | FilePreview (text) | `src/bb-0.51-01.json` |
@@ -210,7 +221,7 @@
 | December | 十二月 | plugin automations (text) | `src/bb-0.52-04.json` |
 | December 2, 2026 | 2026 年 12 月 2 日 | SettingsView (date) | `src/bb-0.51-02.json` |
 | Decline | 拒絕 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.51-08.json` |
-| Default | 預設 | ModelReasoningMenu, SettingsView, ToolsView +6 (text, default, label +2) | `src/bb-0.51-02.json` |
+| Default | 預設 | ModelReasoningMenu, SettingsView, ToolsView +7 (cardRow.label, text, default +3) | `src/bb-0.51-02.json` |
 | Default App | 預設應用程式 | thread-detail (default-app) | `src/bb-0.51-02.json` |
 | Default apps | 預設應用程式 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | 預設 BB 專案 | plugin github (label) | `src/bb-0.51-11.json` |
@@ -236,6 +247,7 @@
 | Delete automation? | 要刪除自動化嗎？ | plugin automations (text) | `src/bb-0.52-04.json` |
 | Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | 刪除沒有任何已安裝外掛使用的快取外掛版本，例如早期 bb 版本遺留的版本。 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Delete development data when its checkout is removed | 在工作副本被移除時刪除開發資料 | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.51-08.json` |
+| Delete every stored header | 刪除所有已儲存的標頭 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Delete folder | 刪除資料夾 | plugin tasks (confirmLabel) | `src/bb-0.51-08.json` |
 | Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone. | 刪除不再關聯任何對話的資料夾。現有對話及其檔案會保留。此操作無法復原。 | plugin storage-retention (detail) | `src/bb-0.51-08.json` |
 | Delete label | 刪除標籤 | plugin tasks (confirmLabel) | `src/bb-0.51-08.json` |
@@ -484,6 +496,7 @@
 | Environment not found | 找不到環境 | index, plugin git (message, text) | `src/bb-0.51-02.json` |
 | Environment setup failed | 環境設定失敗 | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | 環境設定失敗。 | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | 環境設定被中斷 |  | `src/bb-0.52-setup.json` |
 | Environment starting | 環境啟動中 | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | 環境無法使用 | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | 環境無法使用。你仍然可以檢視此對話的歷史。 | thread-detail (description) | `src/bb-0.51-02.json` |
@@ -502,9 +515,17 @@
 | Every finished turn, failure, and blocker | 每個已完成的回合、失敗和受阻情況 | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 所有關聯的對話都已封存 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Every machine is offline. Bring one online to browse its folders. | 所有機器都已離線。請讓一台機器上線以瀏覽其資料夾。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
+| Every project | 所有專案 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Every project in its home gets it unless switched off there. | 其所在範圍內的每個專案都會取得它，除非在那裡關閉。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every project, now and later. | 所有專案，包括今後的專案。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Every secret must be a non-empty single-line value no larger than 16 KiB. | 每個機密都必須是非空的單行值，且不超過 16 KiB。 | plugin secrets (text) | `src/bb-0.51-08.json` |
 | Every task matching the filters, unpaged, for views that show a whole project or filter. | 符合篩選條件的所有任務（不分頁），用於顯示整個專案或篩選結果的檢視。 | plugin tasks (experimental\_description) | `src/bb-0.51-08.json` |
 | Every thread | 每個對話 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Every thread in every project can use it. | 每個專案中的每個對話都可以使用它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in that project can use it. | 該專案中的每個對話都可以使用它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in the project is affected. | 專案中的每個對話都會受到影響。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in this project can use it. | 此專案中的每個對話都可以使用它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread there can use it. | 那裡的每個對話都可以使用它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Examples | 範例 | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-02.json` |
 | Exchanging authorization code for an API key... | 正在用授權碼換取 API 金鑰… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | 正在用授權碼換取權杖… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -857,6 +878,8 @@
 | Folder worktrees: | 資料夾工作樹： | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | 資料夾 | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
 | Folders missing on this machine | 這部機器上缺少資料夾 |  | `src/bb-0.52-notices.json` |
+| Follow its project | 跟隨其專案 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Follow the default | 跟隨預設設定 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Footer icons | 頁尾圖示 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | 腳註 | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | 用於你未單獨設定的子對話。對話的層級也會限制其子對話。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -968,7 +991,7 @@
 | has label | 有標籤<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 有配對碼？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | 標頭 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | 標頭 |  | `src/bb-0.52-05.json` |
+| Headers | 標頭 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 | Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 標題 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | 無頭瀏覽器 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
@@ -989,28 +1012,5 @@
 | Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 從清單中隱藏 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | 從側邊欄隱藏 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Hide machines | 隱藏機器 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Hide notifications | 隱藏通知 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
-| Hide right panel | 隱藏右側面板 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
-| Hide source | 隱藏原始碼 | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Hide terminal | 隱藏終端機 | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
-| Hide the custom models from config.json in every model picker, so a screen share does not show them. | 在每個模型選擇器中隱藏 config.json 中的自訂模型，以免在分享螢幕時顯示出來。 | SettingsView (description) | `src/bb-0.51-03.json` |
-| Hide value | 隱藏值 | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Hide whitespace | 隱藏空白字元 | plugin git (text) | `src/bb-0.52-04.json` |
-| Hides the microphone. | 隱藏麥克風。 | SettingsView (offDescription) | `src/bb-0.51-03.json` |
-| High | 高 | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
-| High risk | 高風險 | plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 所選機器上的任何對話可使用的最高權限模式。請求更高權限的對話會被降級到此模式，不支援這麼低權限的提供者無法在此執行。 | MachineSettingsView (text) | `src/bb-0.51-03.json` |
-| Home | 首頁 | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
-| Homepage section | 首頁區段 | thread-detail (label) | `src/bb-0.51-03.json` |
-| Host | 主機 | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
-| Host disconnected | 主機已中斷連線 |  | `src/bb-0.52-05.json` |
-| Host file preview target is incomplete | 主機檔案預覽目標不完整 | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
-| Host holding --script-file or a new/path environment; required when the calling thread has no environment | 存放 --script-file 或新建／路徑環境的主機；呼叫對話沒有環境時必填 | plugin automations (description) | `src/bb-0.52-02.json` |
-| Host holding the local directory; required for file operations from a thread without an environment | 存放本機目錄的主機；從沒有環境的對話執行檔案操作時必填 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Host is offline | 主機已離線 | root-compose (text) | `src/bb-0.51-03.json` |
-| Host is offline. | 主機已離線。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host is paused. | 主機已暫停。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host limits | 主機上限 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

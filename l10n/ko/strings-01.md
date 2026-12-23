@@ -16,6 +16,9 @@
 | (offline) | (오프라인) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (사용할 수 없음) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (나) | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh 취소됨 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh 실패 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh 완료됨 |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | .markdown, .md, .mdx 파일 |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf 파일 |  | `src/bb-0.51-12.json` |
 | 1 attachment | 첨부 파일 1개 | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -50,6 +53,7 @@
 | A message is already being submitted. | 메시지를 이미 보내는 중입니다. | thread-detail (text) | `src/bb-0.51-01.json` |
 | A more reliable bb | 더 안정적인 bb | SettingsView (headline) | `src/bb-0.51-01.json` |
 | A much faster mobile app | 훨씬 빨라진 모바일 앱 | SettingsView (headline) | `src/bb-0.51-01.json` |
+| A new API key, which you enter next | 새 API 키(다음 단계에서 입력) | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | 새 머신은 네트워크를 통해 이 서버에 접속할 수 있어야 합니다. 머신이 접속할 경로를 하나 이상 설정하세요. | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | 더 새로운 버전이 필요합니다. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 10분 동안 유효한 일회용 코드입니다. | SettingsView (description) | `src/bb-0.52-01.json` |
@@ -156,7 +160,7 @@
 | Added | 추가됨 | plugin git, plugin provider-acp (added, label) | `src/bb-0.51-08.json` |
 | Adding the marketplace failed | 마켓플레이스를 추가하지 못했습니다 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Adding… | 추가하는 중… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
-| Address | 주소 |  | `src/bb-0.52-04.json` |
+| Address | 주소 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
 | Address and search bar | 주소 및 검색 표시줄 | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | 주소 복사됨 | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | 주소 숨김 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -248,6 +252,7 @@
 | Already connected. | 이미 연결되어 있습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | 이미 열려 있음 — 창으로 이동 | index (label) | `src/bb-0.51-01.json` |
 | Already ran. Edit to reschedule. | 이미 실행되었습니다. 다시 예약하려면 편집하세요. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
+| Also deleted | 함께 삭제됨 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Also from the CLI: | CLI에서도 가능: | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | 다른 연결 대상: | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | 해당 머신의 이 절대 경로 프로젝트 디렉터리도 검색 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -257,6 +262,7 @@
 | Always allowed | 항상 허용됨 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | 목록에서 여유가 있는 가장 위의 계정부터 항상 시작하므로, 그 계정이 회복되면 풀이 바로 그 계정으로 돌아갑니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | bb 서버 안에서 실행되고 자체 도구로 머신에 접근하는 에이전트이므로, 스레드를 시작할 때 프로젝트나 머신이 필요 없습니다. 모델 선택기에 bb harness를 추가합니다. 모델 공급자 로그인은 설정 → 플러그인 → bb harness에서 하세요. 이 기능이 꺼져 있으면 bb harness 스레드를 읽을 수는 있지만 이어갈 수는 없습니다. | SettingsView (description) | `src/bb-0.52-01.json` |
+| An API key, which you enter next | API 키(다음 단계에서 입력) | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 표현식 설명을 생성하는 중 오류가 발생했습니다. cron 표현식 구문을 확인하세요. | plugin automations (text) | `src/bb-0.52-04.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 요소에 주석 달기 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1007,11 +1013,5 @@
 | Copy notification | 알림 복사 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 선택 시 복사 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | 페어링 코드 복사 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
-| Copy path | 경로 복사 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
-| Copy relative path | 상대 경로 복사 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
-| Copy setup log | 설정 로그 복사 | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
-| Copy source checkout path | 소스 작업 사본 경로 복사 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Copy the upgrade command | 업그레이드 명령 복사 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | 브라우저 주소 표시줄에서 http로 시작하는 전체 주소를 복사하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

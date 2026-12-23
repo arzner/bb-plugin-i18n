@@ -6,6 +6,36 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin installed | Plugin installiert | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
+| Plugin interaction pending | Plugin-Interaktion ausstehend |  | `src/bb-0.50-11.json` |
+| Plugin is up to date | Plugin ist aktuell | PluginUpdateJobsHost (text) | `src/bb-0.50-03.json` |
+| Plugin marketplaces | Plugin-Marktplätze | index (label) | `src/bb-0.50-22.json` |
+| Plugin marketplaces settings | Einstellungen der Plugin-Marktplätze |  | `src/bb-0.50-11.json` |
+| Plugin name | Plugin-Name |  | `src/bb-0.50-11.json` |
+| Plugin not found | Plugin nicht gefunden |  | `src/bb-0.50-11.json` |
+| Plugin not found. | Plugin nicht gefunden. | ToolsView (message) | `src/bb-0.50-25.json` |
+| Plugin pages | Plugin-Seiten | CommandPaletteBody (group) | `src/bb-0.50-01.json` |
+| Plugin publishing skill | Skill zum Veröffentlichen von Plugins | plugin bb-guide (label) | `src/bb-0.51.json` |
+| Plugin removal failed | Entfernen des Plugins fehlgeschlagen | ToolsView (text) | `src/bb-0.50-25.json` |
+| Plugin removed from bb | Plugin aus bb entfernt | ToolsView (text) | `src/bb-0.50-25.json` |
+| Plugin returned an unexpected createSideChat response. | Das Plugin hat eine unerwartete createSideChat-Antwort zurückgegeben. | plugin side-chat (text) | `src/bb-0.50-32.json` |
+| Plugin RPC request failed | RPC-Anfrage des Plugins fehlgeschlagen | plugin-frontend, plugin git (message) | `src/bb-0.50-17.json` |
+| Plugin safe mode is off | Plugin-Sicherheitsmodus ist aus | index (text) | `src/bb-0.50-03.json` |
+| Plugin safe mode is on | Plugin-Sicherheitsmodus ist an | index (text) | `src/bb-0.50-03.json` |
+| Plugin settings | Plugin-Einstellungen | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50-01.json` |
+| Plugin settings saved | Plugin-Einstellungen gespeichert |  | `src/bb-0.50-11.json` |
+| Plugin source | Plugin-Quelle | ToolsView (aria-label) | `src/bb-0.50-25.json` |
+| Plugin submission skill | Skill zum Einreichen von Plugins |  | `src/bb-0.50-35.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin, das das Eingabefeld zeichnet: ein Plugin-Schlüssel wie bb--composer/composer oder \_\_automatic\_\_ für das erste Eingabefeld aus einem von dir installierten Plugin, danach das mitgelieferte Plugin „Eingabefeld“. Ein Plugin-Schlüssel, dessen Plugin deaktiviert oder deinstalliert ist, verhält sich wie \_\_automatic\_\_. Ist kein Eingabefeld-Plugin aktiviert, wird kein Eingabefeld angezeigt. | index (text) | `src/bb-0.51.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown. | Plugin, das das Eingabefeld zeichnet: ein Plugin-Schlüssel wie bb--composer/composer oder \_\_automatic\_\_ für das erste Eingabefeld aus einem von dir installierten Plugin, danach das mitgelieferte Composer-Plugin. Ist kein Eingabefeld-Plugin aktiviert, wird kein Eingabefeld angezeigt. |  | `src/bb-0.50-03.json` |
+| Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or \_\_automatic\_\_ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy \_\_builtin\_\_ and navigation/navigation resolve to \_\_automatic\_\_. | Plugin, das die Navigation der Seitenleiste zeichnet: navigation/rail (die Symbolleiste des mitgelieferten Navigation-Plugins am linken Rand der Seitenleiste), navigation/top-list (seine beschrifteten Zeilen über der Thread-Liste), ein anderer Plugin-Schlüssel oder \_\_automatic\_\_ für die erste Navigation aus einem anderen als dem mitgelieferten Plugin, ersatzweise navigation/rail. Die veralteten Werte \_\_builtin\_\_ und navigation/navigation werden zu \_\_automatic\_\_. |  | `src/bb-0.50-03.json` |
+| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. | Plugin, das die Thread-Liste in der Seitenleiste darstellt, oder \_\_automatic\_\_ für das erste installierte Thread-Listen-Plugin außer dem mitgelieferten thread-list/thread-list, ersatzweise dieses. Das veraltete \_\_builtin\_\_ wird zu thread-list/thread-list. |  | `src/bb-0.50-03.json` |
+| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Plugin, das die Thread-Liste in der Seitenleiste darstellt, oder \_\_automatic\_\_ für das erste installierte Thread-Listen-Plugin außer dem mitgelieferten thread-list/thread-list, ersatzweise dieses. Das veraltete \_\_builtin\_\_ wird zu thread-list/thread-list. Ein Plugin-Schlüssel, dessen Plugin deaktiviert oder deinstalliert ist, verhält sich wie \_\_automatic\_\_. | index (text) | `src/bb-0.51.json` |
+| Plugin uninstall failed | Deinstallation des Plugins fehlgeschlagen | ToolsView (text) | `src/bb-0.50-25.json` |
+| Plugin uninstalled | Plugin deinstalliert | ToolsView (text) | `src/bb-0.50-25.json` |
+| Plugin update failed | Plugin-Update fehlgeschlagen | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.50-26.json` |
+| Plugin update queued | Plugin-Update in der Warteschlange | PluginUpdateJobsHost (text) | `src/bb-0.50-03.json` |
+| Plugin updated | Plugin aktualisiert | PluginUpdateJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin updates | Plugin-Updates | SettingsView (label) | `src/bb-0.50-20.json` |
 | Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.50-01.json` |
 | Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | Plugins fügen bb Oberflächen, Befehle, Dienste, Zeitpläne und Skills hinzu. Installiere ein offizielles Plugin oder beschreibe dein eigenes und baue es aus einem Prompt. |  | `src/bb-0.50-11.json` |
@@ -37,7 +67,11 @@
 | Preparing a command… | Befehl wird vorbereitet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Preparing a reconnect command… | Befehl zum erneuten Verbinden wird vorbereitet… | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | Preparing an enrollment command… | Registrierungsbefehl wird vorbereitet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Preparing environment | Umgebung wird vorbereitet |  | `src/bb-0.52-setup.json` |
 | Preparing machine enrollment | Registrierung des Rechners wird vorbereitet | server (report.step) | `src/bb-0.52-03.json` |
+| Preparing Personal folder… | Persönlicher Ordner wird vorbereitet… |  | `src/bb-0.52-setup.json` |
+| Preparing Project checkout… | Projekt-Checkout wird vorbereitet… |  | `src/bb-0.52-setup.json` |
+| Preparing Worktree… | Worktree wird vorbereitet… |  | `src/bb-0.52-setup.json` |
 | Presented plan | Plan vorgelegt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Presenting plan | Legt Plan vor | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Dieser Rechner wird gesichert. Laufende Runden werden unterbrochen und offene Terminals geschlossen, bevor das Dateisystem gespeichert wird. | server (statusMessage) | `src/bb-0.52-03.json` |
@@ -133,6 +167,7 @@
 | Properties | Eigenschaften | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Proposed deletion | Vorgeschlagene Löschung | plugin docs (text) | `src/bb-0.50-29.json` |
 | Protect credentials or prevent unsafe code. | Zugangsdaten schützen oder unsicheren Code verhindern. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Protocol | Protokoll | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | Protokollgeneration: auto prüft den Server, modern ist 2026-07-28, legacy ist 2025-11-25 und älter | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | Prototyping-Labor | thread-detail (title) | `src/bb-0.50-25.json` |
 | Provider | Anbieter | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.50-18.json` |
@@ -179,6 +214,7 @@
 | Providers settings | Anbieter-Einstellungen |  | `src/bb-0.50-11.json` |
 | Provisioned thread | Bereitgestellter Thread |  | `src/bb-0.50-11.json` |
 | Provisioning | Bereitstellung | plugin-frontend (compactLabel, label, text) | `src/bb-0.50-17.json` |
+| Provisioning stopped by user request | Bereitstellung auf Wunsch des Benutzers gestoppt |  | `src/bb-0.52-setup.json` |
 | Provisioning thread | Thread wird bereitgestellt |  | `src/bb-0.50-11.json` |
 | Provisioning thread failed | Bereitstellung des Threads fehlgeschlagen |  | `src/bb-0.50-11.json` |
 | Provisioning thread interrupted | Bereitstellung des Threads unterbrochen |  | `src/bb-0.50-11.json` |
@@ -453,10 +489,12 @@
 | Remove worktree | Worktree entfernen | plugin storage-retention (label) | `src/bb-0.50-33.json` |
 | Remove worktrees | Worktrees entfernen | plugin storage-retention (action) | `src/bb-0.50-33.json` |
 | Removed | Entfernt | plugin-frontend, plugin git (text, unavailable) | `src/bb-0.52-01.json` |
+| Removed the worktree an earlier attempt left behind | Worktree eines früheren Versuchs entfernt |  | `src/bb-0.52-setup.json` |
 | Remove… | Entfernen… |  | `src/bb-0.50-12.json` |
 | Removing | Wird entfernt | plugin-frontend, plugin git, plugin tasks (aria-label, text) | `src/bb-0.50-15.json` |
 | Removing bb's Tailscale Serve mapping… | Tailscale-Serve-Zuordnung von bb wird entfernt… | plugin tailscale (text) | `src/bb-0.51.json` |
 | Removing the marketplace failed | Entfernen des Marktplatzes fehlgeschlagen | SettingsView (text) | `src/bb-0.50-20.json` |
+| Removing the worktree an earlier attempt left behind | Worktree eines früheren Versuchs wird entfernt |  | `src/bb-0.52-setup.json` |
 | Removing… | Wird entfernt… | SettingsView (text) | `src/bb-0.50-20.json` |
 | Rename | Umbenennen | MachineRenameDialog, ProjectDetailSettingsView, ProjectRenameDialog +5 (text, label, title) | `src/bb-0.50-15.json` |
 | Rename machine | Rechner umbenennen | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
@@ -584,7 +622,10 @@
 | Restore split | Aufteilung wiederherstellen | workspace-route (text) | `src/bb-0.50-26.json` |
 | Restore the folder, then reload. | Stelle den Ordner wieder her und lade dann neu. | ToolsView (text) | `src/bb-0.50-03.json` |
 | Restore workspace | Arbeitsbereich wiederherstellen |  | `src/bb-0.50-23.json` |
+| Restoring Personal folder… | Persönlicher Ordner wird wiederhergestellt… |  | `src/bb-0.52-setup.json` |
+| Restoring Project checkout… | Projekt-Checkout wird wiederhergestellt… |  | `src/bb-0.52-setup.json` |
 | Restoring the sandbox… | Sandbox wird wiederhergestellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Restoring Worktree… | Worktree wird wiederhergestellt… |  | `src/bb-0.52-setup.json` |
 | Restoring... | Wird wiederhergestellt… | thread-detail (pendingLabel) | `src/bb-0.50-23.json` |
 | Restoring… | Wird wiederhergestellt… | thread-unarchive-button (text) | `src/bb-0.50-23.json` |
 | Result | Ergebnis | plugin workflows (text) | `src/bb-0.50-35.json` |
@@ -743,6 +784,7 @@
 | Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Führe diesen Befehl auf dem Rechner aus, um ihn wieder online zu bringen. Seine Projekte, Umgebungen und sein Verlauf bleiben erhalten. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Führe diesen Befehl auf dem Rechner aus, den du hinzufügen möchtest. Er installiert bb und hält den Rechner mit diesem Server verbunden. | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Running | Läuft | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.50-26.json` |
+| Running .bb-env-setup.sh | .bb-env-setup.sh wird ausgeführt |  | `src/bb-0.52-setup.json` |
 | Running advisor\_review | advisor\_review wird ausgeführt |  | `src/bb-0.50-13.json` |
 | Running agent | Agent läuft | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 | Running automation | Automatisierung läuft |  | `src/bb-0.52-templates.json` |
@@ -965,47 +1007,5 @@
 | Select the previous visible right-panel tab, wrapping across panel splits. | Den vorherigen sichtbaren Tab im rechten Bereich wählen, über geteilte Bereiche hinweg. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Wähle Threads in der Seitenleiste und dann „N Threads antworten“, um allen aus einem Eingabefeld dieselbe Nachfrage zu senden. Arbeitende Threads reihen sie ein oder nehmen sie sofort an, je nach deiner Nachfrage-Einstellung. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Selected microphone is unavailable. | Das ausgewählte Mikrofon ist nicht verfügbar. |  | `src/bb-0.50-13.json` |
-| Selected microphone was not found | Das ausgewählte Mikrofon wurde nicht gefunden | thread-and-compose (text) | `src/bb-0.50-17.json` |
-| Selection actions | Aktionen für Auswahl | thread-detail (aria-label) | `src/bb-0.51.json` |
-| Selection copied | Auswahl kopiert | ThreadTerminalView (successMessage, text) | `src/bb-0.50-24.json` |
-| Select… | Auswählen… | ToolsView (text) | `src/bb-0.50-26.json` |
-| semver range | Semver-Bereich | ToolsView (label) | `src/bb-0.50-26.json` |
-| Send | Senden | plugin-frontend, plugin composer (text, send) | `src/bb-0.50-17.json` |
-| Send a follow-up | Nachfrage senden | thread-detail (text) | `src/bb-0.50-23.json` |
-| Send a follow-up message | Nachfrage senden | thread-detail (text) | `src/bb-0.52-01.json` |
-| Send a follow-up to every --thread, in order | Eine Nachfrage an jeden --thread senden, der Reihe nach | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
-| Send agent | Agent schicken | plugin github (text) | `src/bb-0.50-31.json` |
-| Send an open thread's timeline changes over the live connection instead of reloading the latest window after each update. | Änderungen am Verlauf eines geöffneten Threads über die Live-Verbindung senden, statt nach jedem Update das neueste Fenster neu zu laden. |  | `src/bb-0.50-13.json` |
-| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Anonyme Nutzungsdaten wie App-Starts, Einrichtungsfortschritt und Funktionsnutzung senden, um bb zu verbessern. Ausschalten wirkt für diesen Server sofort. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Send BB introduction | BB-Einführung senden | plugin bb-guide (label) | `src/bb-0.50-35.json` |
-| Send later | Später senden | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.50-27.json` |
-| Send later… | Später senden… | plugin scheduled-send (label) | `src/bb-0.50-32.json` |
-| Send now | Jetzt senden | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
-| Send one message to several threads | Eine Nachricht an mehrere Threads senden | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | Sendeoptionen | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.50-28.json` |
-| Send push messages to your registered phones and tablets. | Push-Nachrichten an deine registrierten Handys und Tablets senden. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
-| Send test notification | Testbenachrichtigung senden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
-| Send time removed | Sendezeit entfernt | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
-| Send to main thread | An den Haupt-Thread senden | plugin side-chat (label, title) | `src/bb-0.50-32.json` |
-| Send voice input | Spracheingabe senden | plugin-frontend (text) | `src/bb-0.50-17.json` |
-| Sender thread unavailable | Absender-Thread nicht verfügbar | index (text) | `src/bb-0.50-04.json` |
-| Sending after bb restarts to update | Wird nach dem bb-Update gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
-| Sending response… | Antwort wird gesendet… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-32.json` |
-| Sending when the thread stops | Versand bei Thread-Stopp | thread-detail (text) | `src/bb-0.50-23.json` |
-| Sending… | Wird gesendet… | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
-| Sends | Sendet | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50-19.json` |
-| Sent | Gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
-| Sent a BB system message | BB-Systemnachricht gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
-| Sent an agent message | Agent-Nachricht gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
-| Sent attachments | Gesendete Anhänge | thread-detail (text) | `src/bb-0.50-23.json` |
-| Sent to Agent | An den Agent gesendet |  | `src/bb-0.50-13.json` |
-| Sent to main thread | An den Haupt-Thread gesendet | plugin side-chat (text) | `src/bb-0.50-32.json` |
-| Sent to the agent just now | Gerade eben an den Agent gesendet |  | `src/bb-0.50-13.json` |
-| Sentry triage is re-running tests; LIN-482 is verifying. | Die Sentry-Triage führt die Tests erneut aus; LIN-482 wird verifiziert. |  | `src/bb-0.50-13.json` |
-| Serve ports are in use | Serve-Ports sind belegt | plugin tailscale (title) | `src/bb-0.51.json` |
-| Server | *same as English* | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.50-15.json` |
-| Server (detected) | Server (erkannt) |  | `src/bb-0.52-02.json` |
-| Server address | Serveradresse | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50-01.json` |
-| Server machine | Server-Rechner | plugin docs (text) | `src/bb-0.50-29.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

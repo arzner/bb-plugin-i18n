@@ -1,0 +1,86 @@
+[
+ {
+  "en": "Preparing environment",
+  "zh-CN": "正在准备环境"
+ },
+ {
+  "en": "Creating environment",
+  "zh-CN": "正在创建环境"
+ },
+ {
+  "en": "Environment setup interrupted",
+  "zh-CN": "环境设置被中断"
+ },
+ {
+  "en": "Provisioning stopped by user request",
+  "zh-CN": "已应用户请求停止初始化"
+ },
+ {
+  "en": "Setting up project on machine",
+  "zh-CN": "正在机器上设置项目"
+ },
+ {
+  "en": "Running .bb-env-setup.sh",
+  "zh-CN": "正在运行 .bb-env-setup.sh"
+ },
+ {
+  "en": ".bb-env-setup.sh finished",
+  "zh-CN": ".bb-env-setup.sh 已完成"
+ },
+ {
+  "en": ".bb-env-setup.sh failed",
+  "zh-CN": ".bb-env-setup.sh 失败"
+ },
+ {
+  "en": ".bb-env-setup.sh cancelled",
+  "zh-CN": ".bb-env-setup.sh 已取消"
+ },
+ {
+  "en": "Removing the worktree an earlier attempt left behind",
+  "zh-CN": "正在删除先前尝试留下的工作树"
+ },
+ {
+  "en": "Removed the worktree an earlier attempt left behind",
+  "zh-CN": "已删除先前尝试留下的工作树"
+ },
+ {
+  "en": "Creating worktree",
+  "zh-CN": "正在创建工作树"
+ },
+ {
+  "en": "Created worktree",
+  "zh-CN": "已创建工作树"
+ },
+ {
+  "en": "Preparing Worktree…",
+  "zh-CN": "正在准备工作树…"
+ },
+ {
+  "en": "Preparing Project checkout…",
+  "zh-CN": "正在准备项目工作副本…"
+ },
+ {
+  "en": "Preparing Personal folder…",
+  "zh-CN": "正在准备个人文件夹…"
+ },
+ {
+  "en": "Restoring Worktree…",
+  "zh-CN": "正在恢复工作树…"
+ },
+ {
+  "en": "Restoring Project checkout…",
+  "zh-CN": "正在恢复项目工作副本…"
+ },
+ {
+  "en": "Restoring Personal folder…",
+  "zh-CN": "正在恢复个人文件夹…"
+ },
+ {
+  "en": "Creating Modal Sandbox…",
+  "zh-CN": "正在创建 Modal Sandbox…"
+ },
+ {
+  "en": "Creating Manual machine setup…",
+  "zh-CN": "正在创建 Manual machine setup…"
+ }
+]

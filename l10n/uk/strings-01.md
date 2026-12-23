@@ -16,6 +16,9 @@
 | (offline) | (не в мережі) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (недоступно) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (ти) | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh скасовано |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | Збій .bb-env-setup.sh |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh завершено |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | Файли .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | файли .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 вкладення | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -48,6 +51,7 @@
 | A message is already being submitted. | Повідомлення вже надсилається. | thread-detail (text) | `src/bb-0.51-01.json` |
 | A more reliable bb | Надійніший bb | SettingsView (headline) | `src/bb-0.51-01.json` |
 | A much faster mobile app | Значно швидший мобільний застосунок | SettingsView (headline) | `src/bb-0.51-01.json` |
+| A new API key, which you enter next | Новий API-ключ — введеш його наступним кроком | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | Нова машина має дістатися до цього сервера мережею. Налаштуй принаймні один маршрут, яким вона сюди потрапить. | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | Потрібна новіша версія. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | Одноразовий код, дійсний 10 хвилин. | SettingsView (description) | `src/bb-0.52-01.json` |
@@ -155,7 +159,7 @@
 | Added | Додано | plugin git, plugin provider-acp (added, label) | `src/bb-0.51-08.json` |
 | Adding the marketplace failed | Не вдалося додати маркетплейс | SettingsView (text) | `src/bb-0.51-01.json` |
 | Adding… | Додавання… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
-| Address | Адреса |  | `src/bb-0.52-05.json` |
+| Address | Адреса | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 | Address and search bar | Рядок адреси й пошуку | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | Адресу скопійовано | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | Адресу приховано | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -247,6 +251,7 @@
 | Already connected. | Уже під’єднано. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | Уже відкрито — перейти до області | index (label) | `src/bb-0.51-01.json` |
 | Already ran. Edit to reschedule. | Уже виконано. Відредагуй, щоб запланувати знову. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
+| Also deleted | Також видаляється | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Also from the CLI: | Також із CLI: | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | Також пов’язано з | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | Також шукати в цій абсолютній теці проєкту на тій машині | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -256,6 +261,7 @@
 | Always allowed | Завжди дозволені | SettingsView (text) | `src/bb-0.51-01.json` |
 | Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | Завжди починати з найвищого в списку облікового запису, у якого є запас, тож пул повертається до нього, щойно він відновиться. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Агент, який працює всередині сервера bb і дістається до твоїх машин через свої інструменти, тож для старту треду не потрібні ні проєкт, ні машина. Додає bb harness до вибору моделі; увійти до провайдера моделі можна в Налаштування → Плагіни → bb harness. Поки це вимкнено, треди bb harness можна читати, але не продовжувати. | SettingsView (description) | `src/bb-0.52-01.json` |
+| An API key, which you enter next | API-ключ — введеш його наступним кроком | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Не вдалося сформувати опис виразу. Перевір синтаксис cron-виразу. | plugin automations (text) | `src/bb-0.52-04.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | Анотувати елементи | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1011,11 +1017,5 @@
 | Copy pairing code | Копіювати код сполучення | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | Копіювати шлях | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | Копіювати відносний шлях | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
-| Copy setup log | Копіювати журнал налаштування | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
-| Copy source checkout path | Копіювати шлях до робочої копії вихідного коду | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Copy the upgrade command | Копіювати команду оновлення | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | Скопіюй усю адресу з адресного рядка браузера, починаючи з http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Copy this key from the scan (repeat or give additional keys) | Скопіювати цей ключ із результатів сканування (повтори або вкажи додаткові ключі) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy to clipboard | Копіювати в буфер обміну | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

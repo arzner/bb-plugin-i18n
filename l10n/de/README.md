@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6388 |
+| translated | 6437 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 840 |
-| hints with the name their place shows | 230 |
+| templates | 848 |
+| hints with the name their place shows | 255 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
-| sentences translated as one unit | 125 |
+| sentences translated as one unit | 129 |
 | window titles | 37 |
 
 ## Strings
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code expired |
-| [2](strings-02.md) | Code expired, start again. | Failed to delete plugin |
-| [3](strings-03.md) | Failed to delete queued message | Make prompt box smaller |
-| [4](strings-04.md) | Make sure no agent is still working in t… | Plugin updated |
-| [5](strings-05.md) | Plugin updates | Server machine |
-| [6](strings-06.md) | Server move | Turn failed |
-| [7](strings-07.md) | Turn finished — reply needed | 🧠 Extended |
+| [1](strings-01.md) | % left | Closing agent |
+| [2](strings-02.md) | Cloud | Failed to close terminal. |
+| [3](strings-03.md) | Failed to connect to bb on this device | Machine removed |
+| [4](strings-04.md) | Machine setup cancelled | Plugin installation queued |
+| [5](strings-05.md) | Plugin installed | Selected microphone is unavailable. |
+| [6](strings-06.md) | Selected microphone was not found | Tomorrow morning |
+| [7](strings-07.md) | Too many sign-in attempts from this netw… | 🧠 Extended |
 
 ## Templates
 
@@ -891,6 +891,9 @@ examples of the numbers it is used for.
 | Revoke all (`{n}`) shared ports on `{name}` | Alle geteilten Ports auf `{name}` widerrufen (`{n}`) |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | Dein Konto bei `{name}` hat sein Gerätelimit erreicht. Widerrufe im Dashboard ein Gerät, das du nicht mehr nutzt, um dieses Handy zu koppeln. |
 | · `{n}` viewing remotely | · `{n}` per Fernzugriff verbunden |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | Host `{name}` wurde entfernt. Führe \`bb connect unexpose `{n}` --host `{name}`\` aus, um diese Freigabe zu entfernen. |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | Port `{n}` von Host „`{name}`“ (`{name2}`) kann nicht geteilt werden: Dieser Host hat keine Rechner-Zugangsdaten für bb connect. Registriere ihn über Connect unter Einstellungen \> Rechner. |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | Port `{n}` von Host „`{name}`“ (`{name2}`) kann nicht geteilt werden: Dieser Host ist gerade nicht verbunden. Verbinde den Host wieder und versuche es erneut. |
 | Failed to send to main thread: {message} | Senden an den Haupt-Thread fehlgeschlagen: {message} |
 | Failed to start side chat: {message} | Nebenchat konnte nicht gestartet werden: {message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | Gibt bb die private HTTPS-Adresse `{name}`. Nur Geräte in deinem Tailnet können sie öffnen. |
@@ -933,6 +936,11 @@ examples of the numbers it is used for.
 | Kimi Code device token request failed (status `{n}`) | Die Anfrage des Geräte-Tokens von Kimi Code ist fehlgeschlagen (Status `{n}`) |
 | Meta device token request failed with status `{n}` | Die Anfrage des Geräte-Tokens von Meta ist mit Status `{n}` fehlgeschlagen |
 | OpenAI Codex device auth failed with status `{n}` | Die Geräteautorisierung von OpenAI Codex ist mit Status `{n}` fehlgeschlagen |
+| Its tools are named `{name}`\_\_\<tool\>. | Ihre Tools heißen `{name}`\_\_\<tool\>. |
+| Now `{name}`. Its sign-in is forgotten. | Derzeit `{name}`. Ihre Anmeldung wird verworfen. |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Projekt `{name}`. Nur die Definitionen werden kopiert: keine Schlüssel, und nichts wird ausgeführt. |
+| `{n}` keys, which you enter next | **1:** `{n}` Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` Schlüssel, die du als Nächstes eingibst |
+| `{n}` new keys, which you enter next | **1:** `{n}` neuer Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` neue Schlüssel, die du als Nächstes eingibst |
 
 ## Hints with the name their place shows
 
@@ -1155,6 +1163,31 @@ in its place, never for another label of the same shape.
 | `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`. Der Agent kann diesen Ordner erst nutzen, wenn es ihn gibt. |
 | `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`. Der Agent kann diese Ordner erst nutzen, wenn es sie gibt. |
 | No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Keine Aktivität des Anbieters für `{name}` s nach `{name2}` |
+| Using folder: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Verwendeter Ordner: `{name}` |
+| Using branch: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Verwendeter Branch: `{name}` |
+| Using branch: `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Verwendeter Branch: `{name}` (`{name2}`) |
+| Using a warm worktree at `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Vorbereiteter Worktree auf `{name}` (`{name2}`) wird verwendet |
+| Using a warm worktree at the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Vorbereiteter Worktree auf dem zuletzt abgerufenen `{name}` (`{name2}`) wird verwendet; er ist eventuell veraltet |
+| Moved the warm worktree from `{name}` to `{name2}`; setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Vorbereiteten Worktree von `{name}` auf `{name2}` verschoben; die Einrichtung läuft erneut |
+| Moved the warm worktree of `{name}` from `{name2}` to `{name3}`; its setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Vorbereiteten Worktree für `{name}` von `{name2}` auf `{name3}` verschoben; seine Einrichtung läuft erneut |
+| Skipped `{name}`: it is no longer one of this project's folders | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` übersprungen: gehört nicht mehr zu den Ordnern dieses Projekts |
+| Fetching `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` wird abgerufen |
+| Fetched `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` abgerufen |
+| Using the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Zuletzt abgerufener Stand von `{name}` (`{name2}`) wird verwendet; er ist eventuell veraltet |
+| Copied `{name}` file(s) from .worktreeinclude | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` Datei(en) aus .worktreeinclude kopiert |
+| Worktree at `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Worktree unter `{name}` |
+| Created branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Branch `{name}` erstellt |
+| Building the `{name}` Modal image (first launch)… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal-Image `{name}` wird gebaut (erster Start)… |
+| Preparing the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal-Image `{name}` wird vorbereitet… |
+| Using the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal-Image `{name}` wird verwendet… |
+| Waiting to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Warte darauf, Branch `{name}` zu erstellen |
+| Ready to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Bereit, Branch `{name}` zu erstellen |
+| Creating branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Branch `{name}` wird erstellt |
+| Waiting to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Warte darauf, zu Branch `{name}` zu wechseln |
+| Ready to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Bereit, zu Branch `{name}` zu wechseln |
+| Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Wechsel zu Branch `{name}` |
+| Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Zu Branch `{name}` gewechselt |
+| Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Bereits auf Branch `{name}` |
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — in geteilter Ansicht geöffnet; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — enthält einen Thread in geteilter Ansicht |
@@ -1392,6 +1425,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | Alle widerrufen ( │ \[…\] │ ) | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | seit │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | Nicht verfügbar — │ unbekannter Grund | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | Nicht verfügbar — │ Die URL der Freigabe wurde noch nicht ermittelt. | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | Nicht verfügbar — │ Host `{name}` wurde entfernt. Führe \`bb connect unexpose `{n}` --host `{name2}`\` aus, um diese Freigabe zu entfernen. | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | Nicht verfügbar — │ Port `{n}` von Host „`{name}`“ (`{name2}`) kann nicht geteilt werden: Dieser Host hat keine Rechner-Zugangsdaten für bb connect. Registriere ihn über Connect unter Einstellungen \> Rechner. | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | Nicht verfügbar — │ Port `{n}` von Host „`{name}`“ (`{name2}`) kann nicht geteilt werden: Dieser Host ist gerade nicht verbunden. Verbinde den Host wieder und versuche es erneut. | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | Nicht verfügbar — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles

@@ -1,0 +1,110 @@
+[
+ {
+  "en": "Also deleted",
+  "de": "Auch gelöscht"
+ },
+ {
+  "en": "Key",
+  "de": "Schlüssel"
+ },
+ {
+  "en": "Protocol",
+  "de": "Protokoll"
+ },
+ {
+  "en": "This thread",
+  "de": "Dieser Thread"
+ },
+ {
+  "en": "Turn on tools",
+  "de": "Tools einschalten"
+ },
+ {
+  "en": "Used by",
+  "de": "Genutzt von"
+ },
+ {
+  "en": "Where it exists",
+  "de": "Wo sie existiert"
+ },
+ {
+  "en": "A new API key, which you enter next",
+  "de": "Ein neuer API-Schlüssel, den du als Nächstes eingibst"
+ },
+ {
+  "en": "An API key, which you enter next",
+  "de": "Ein API-Schlüssel, den du als Nächstes eingibst"
+ },
+ {
+  "en": "Delete every stored header",
+  "de": "Alle gespeicherten Header löschen"
+ },
+ {
+  "en": "Every project",
+  "de": "Jedes Projekt"
+ },
+ {
+  "en": "Follow its project",
+  "de": "Wie im Projekt"
+ },
+ {
+  "en": "Follow the default",
+  "de": "Wie der Standard"
+ },
+ {
+  "en": "None, or a sign-in if the server asks for one",
+  "de": "Keine, oder eine Anmeldung, falls der Server eine verlangt"
+ },
+ {
+  "en": "Every project in its home gets it unless switched off there.",
+  "de": "Jedes Projekt, in dem sie existiert, erhält sie, sofern sie dort nicht ausgeschaltet wird."
+ },
+ {
+  "en": "Every project, now and later.",
+  "de": "Jedes Projekt, jetzt und künftig."
+ },
+ {
+  "en": "Every thread in every project can use it.",
+  "de": "Jeder Thread in jedem Projekt kann sie nutzen."
+ },
+ {
+  "en": "Every thread in that project can use it.",
+  "de": "Jeder Thread in jenem Projekt kann sie nutzen."
+ },
+ {
+  "en": "Every thread in the project is affected.",
+  "de": "Betrifft jeden Thread im Projekt."
+ },
+ {
+  "en": "Every thread in this project can use it.",
+  "de": "Jeder Thread in diesem Projekt kann sie nutzen."
+ },
+ {
+  "en": "Every thread there can use it.",
+  "de": "Jeder Thread dort kann sie nutzen."
+ },
+ {
+  "en": "If it asks, you sign in next.",
+  "de": "Falls er fragt, meldest du dich als Nächstes an."
+ },
+ {
+  "en": "Off until it is switched on for a project or thread.",
+  "de": "Aus, bis sie für ein Projekt oder einen Thread eingeschaltet wird."
+ },
+ {
+  "en": "Only the definitions are copied: no keys, and nothing runs.",
+  "de": "Nur die Definitionen werden kopiert: keine Schlüssel, und nichts wird ausgeführt."
+ },
+ {
+  "en": "Only threads in this project.",
+  "de": "Nur Threads in diesem Projekt."
+ },
+ {
+  "en": "Other threads get it only if it is switched on for them.",
+  "de": "Andere Threads erhalten sie nur, wenn sie für sie eingeschaltet wird."
+ },
+ {
+  "en": "Someone switched these off. They come back for every agent.",
+  "de": "Jemand hat diese ausgeschaltet. Sie kommen für jeden Agenten zurück."
+ }
+]

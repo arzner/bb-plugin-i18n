@@ -1,0 +1,86 @@
+[
+ {
+  "en": "Preparing environment",
+  "de": "Umgebung wird vorbereitet"
+ },
+ {
+  "en": "Creating environment",
+  "de": "Umgebung wird erstellt"
+ },
+ {
+  "en": "Environment setup interrupted",
+  "de": "Einrichtung der Umgebung unterbrochen"
+ },
+ {
+  "en": "Provisioning stopped by user request",
+  "de": "Bereitstellung auf Wunsch des Benutzers gestoppt"
+ },
+ {
+  "en": "Setting up project on machine",
+  "de": "Projekt wird auf dem Rechner eingerichtet"
+ },
+ {
+  "en": "Running .bb-env-setup.sh",
+  "de": ".bb-env-setup.sh wird ausgeführt"
+ },
+ {
+  "en": ".bb-env-setup.sh finished",
+  "de": ".bb-env-setup.sh abgeschlossen"
+ },
+ {
+  "en": ".bb-env-setup.sh failed",
+  "de": ".bb-env-setup.sh fehlgeschlagen"
+ },
+ {
+  "en": ".bb-env-setup.sh cancelled",
+  "de": ".bb-env-setup.sh abgebrochen"
+ },
+ {
+  "en": "Removing the worktree an earlier attempt left behind",
+  "de": "Worktree eines früheren Versuchs wird entfernt"
+ },
+ {
+  "en": "Removed the worktree an earlier attempt left behind",
+  "de": "Worktree eines früheren Versuchs entfernt"
+ },
+ {
+  "en": "Creating worktree",
+  "de": "Worktree wird erstellt"
+ },
+ {
+  "en": "Created worktree",
+  "de": "Worktree erstellt"
+ },
+ {
+  "en": "Preparing Worktree…",
+  "de": "Worktree wird vorbereitet…"
+ },
+ {
+  "en": "Preparing Project checkout…",
+  "de": "Projekt-Checkout wird vorbereitet…"
+ },
+ {
+  "en": "Preparing Personal folder…",
+  "de": "Persönlicher Ordner wird vorbereitet…"
+ },
+ {
+  "en": "Restoring Worktree…",
+  "de": "Worktree wird wiederhergestellt…"
+ },
+ {
+  "en": "Restoring Project checkout…",
+  "de": "Projekt-Checkout wird wiederhergestellt…"
+ },
+ {
+  "en": "Restoring Personal folder…",
+  "de": "Persönlicher Ordner wird wiederhergestellt…"
+ },
+ {
+  "en": "Creating Modal Sandbox…",
+  "de": "Modal Sandbox wird erstellt…"
+ },
+ {
+  "en": "Creating Manual machine setup…",
+  "de": "Manual machine setup wird erstellt…"
+ }
+]

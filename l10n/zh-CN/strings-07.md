@@ -6,6 +6,53 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unable to read clipboard. Use your keyboard’s Paste action. | 无法读取剪贴板。请使用键盘的粘贴操作。 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
+| Unarchive | 取消归档 | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-07.json` |
+| Unarchive the parent thread first or choose another parent. | 请先取消归档父对话，或选择其他父对话。 | index (body) | `src/bb-0.51-07.json` |
+| Unarchive the thread first. | 请先取消归档该对话。 | index (body) | `src/bb-0.51-07.json` |
+| Unarchive thread | 取消归档对话 | thread-unarchive-button (aria-label) | `src/bb-0.51-13.json` |
+| Unarchiving... | 正在取消归档… | thread-detail (pendingLabel) | `src/bb-0.51-13.json` |
+| Unassign me | 取消分配给我 | plugin github (text) | `src/bb-0.51-09.json` |
+| Unassigned | 未分配 | SettingsView (text) | `src/bb-0.51-13.json` |
+| unassigned | 已取消分配 |  | `core.json` |
+| Unattributed | 未归类 |  | `src/claude-code-context.json` |
+| Unavailable | 不可用 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
+| Unavailable for this version of BB. | 不适用于此版本的 BB。 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Unavailable method | 不可用的方式 |  | `src/bb-0.51-05.json` |
+| Unavailable microphone | 不可用的麦克风 |  | `src/bb-0.51-05.json` |
+| Unavailable plugin | 不可用的插件 | SettingsView (title) | `src/bb-0.51-13.json` |
+| Unavailable thread | 不可用的对话 | index, root-compose (label, text) | `src/bb-0.51-07.json` |
+| Unavailable while offline | 离线时不可用 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
+| Unavailable — machine removed | 不可用 — 机器已移除 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Uncommitted | 未提交 | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/bb-0.51-09.json` |
+| Uncommitted changes | 未提交的更改 | plugin git (label) | `src/bb-0.51-05.json` |
+| Uncommitted files | 未提交的文件 | plugin git (label) | `src/bb-0.51-09.json` |
+| Understand or control token, context-window, and provider-quota use. | 了解或控制 token、上下文窗口和提供商配额的使用。 | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Understand, inspect, build, or debug bb and its plugin surfaces. | 了解、检查、构建或调试 bb 及其插件接口。 | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Undo | 撤销 | index, plugin docs, plugin monaco-editor (text, label) | `src/bb-0.51-07.json` |
+| Unexpected cleanup result | 意外的清理结果 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Unexpected status payload. | 意外的状态数据。 | plugin connect, plugin tailscale (text) | `src/bb-0.51-11.json` |
+| Unidentified sources | 无法识别的来源 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Unified | 统一 | plugin git (text) | `src/bb-0.51-05.json` |
+| Unified and split diffs from the bb code theme. | 来自 bb 代码主题的统一视图和分栏视图差异。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
+| Uninstall | 卸载 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Uninstall ACP providers | 卸载 ACP 提供商 |  | `src/bb-0.51-05.json` |
+| Uninstall Advisor | 卸载 Advisor |  | `src/bb-0.51-05.json` |
+| Uninstall Agent Proxy | 卸载 Agent Proxy |  | `src/bb-0.51-05.json` |
+| Uninstall Ask User Question | 卸载“向用户提问” |  | `src/bb-0.51-05.json` |
+| Uninstall Automations | 卸载“自动化” |  | `src/bb-0.51-05.json` |
+| Uninstall Claude Code provider | 卸载“Claude Code 提供商” |  | `src/bb-0.51-05.json` |
+| Uninstall Codex provider | 卸载“Codex 提供商” |  | `src/bb-0.51-05.json` |
+| Uninstall Custom instructions | 卸载“自定义指令” |  | `src/bb-0.51-05.json` |
+| Uninstall Dispatch | 卸载 Dispatch |  | `src/bb-0.51-05.json` |
+| Uninstall Handoff | 卸载“交接” |  | `src/bb-0.51-05.json` |
+| Uninstall Headroom | 卸载 Headroom |  | `src/bb-0.51-05.json` |
+| Uninstall Inline visualizations | 卸载“内联可视化” |  | `src/bb-0.51-05.json` |
+| Uninstall Keep Awake | 卸载“保持唤醒” |  | `src/bb-0.51-05.json` |
+| Uninstall Lanes | 卸载 Lanes |  | `src/bb-0.51-05.json` |
+| Uninstall Memory | 卸载“记忆” |  | `src/bb-0.51-05.json` |
+| Uninstall Pi provider | 卸载“Pi 提供商” |  | `src/bb-0.51-05.json` |
+| Uninstall plugin? | 卸载插件？ | ToolsView (title) | `src/bb-0.51-14.json` |
 | Uninstall Provider retry | 卸载“提供商重试” |  | `src/bb-0.51-05.json` |
 | Uninstall Remote access | 卸载“远程访问” |  | `src/bb-0.51-05.json` |
 | Uninstall Secrets | 卸载“机密” |  | `src/bb-0.51-05.json` |
@@ -157,6 +204,7 @@
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大写字母、数字和下划线，并以字母或下划线开头。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | 使用你自己的域名或共享网络中的地址。你的设备必须能够访问此地址；localhost 无法使用。 |  | `src/bb-0.51-05.json` |
 | Use your own OAuth app in Settings | 在设置中使用你自己的 OAuth 应用 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | 使用范围 | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used by builders at | 使用者来自 |  | `src/bb-0.51-05.json` |
 | Used for prompt voice input. | 用于提示词的语音输入。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | Used just now | 使用：刚刚 |  | `src/bb-0.52-templates.json` |
@@ -297,6 +345,7 @@
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | 远程使用 BB 时，告诉智能体通过 Connect 共享服务器。适用于新的智能体会话。 | plugin connect (description) | `src/bb-0.51-08.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | 对于未关联到 BB 项目的仓库，智能体对话在何处启动。 | plugin github (description) | `src/bb-0.51-09.json` |
 | Where agents run | 智能体运行的位置 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where it exists | 所在范围 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the API key lives | API 密钥存放位置 |  | `src/bb-0.51-05.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 连接所在位置："global" 表示所有项目（默认），项目 ID 表示仅该项目。在对话中，"project" 指对话所属的项目，用户可以在卡片上更改 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | 连接所在位置："global" 表示所有项目，项目 ID 表示仅该项目 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |

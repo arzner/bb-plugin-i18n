@@ -6,10 +6,58 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be refreshed. | 無法重新整理用量。 |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | 無法重新整理用量，顯示上次更新的資料。 |  | `core.json` |
+| Usage has not been observed for this account. | 尚未觀察到此帳號的用量。 |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | 尚未觀察到此帳號的用量，顯示上次更新的資料。 |  | `core.json` |
+| Usage limit | 用量限額 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage limits | 用量限額 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
+| Usage machine | 用量所在機器 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage machine: | 用量所在機器： | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not provided. | 未提供用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not reported. | 未回報用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage provider | 用量提供者 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage refreshed | 已重新整理用量 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage resources could not be listed. | 無法列出用量資源。 |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 無法列出用量資源，顯示上次更新的資料。 |  | `core.json` |
+| Usage source | 用量來源 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
+| Usage unavailable. | 用量無法使用。 | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | 使用 1–10 個大寫字母和數字，並以字母開頭。 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Use a private getbb.app address. | 使用私有的 getbb.app 位址。 | plugin connect (description) | `src/bb-0.51-11.json` |
+| Use a whole number from 0 to 10000, or leave blank. | 請輸入 0 到 10000 之間的整數，或留空。 |  | `src/bb-0.52-templates.json` |
+| Use a worktree you already have | 使用你已有的工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
+| Use an API key | 使用 API 金鑰 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | 使用 API 金鑰或標頭 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | 離開這台電腦也能使用 bb | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
+| Use bb from your phone | 在手機上使用 bb |  | `src/bb-0.51-07.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語或烏克蘭語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語或西班牙語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語或巴西葡萄牙語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語、巴西葡萄牙語或韓語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語、巴西葡萄牙語、韓語或繁體中文使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
+| Use Command, Control, or Alt with a key. | 請將 Command、Control 或 Alt 與一個按鍵組合使用。 | SettingsView (text) | `src/bb-0.51-07.json` |
+| Use Escape to close the command palette. | 按 Escape 關閉命令面板。 | PaletteInputBand (description) | `src/bb-0.51-07.json` |
+| Use Escape to return to commands. | 按 Esc 返回命令清單。 | ThreadSearchPaletteMode (text) | `src/bb-0.51-07.json` |
+| Use folder \& continue | 使用資料夾並繼續 | root-compose (text) | `src/bb-0.51-07.json` |
+| Use my own OAuth app | 使用我自己的 OAuth 應用程式 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use template | 使用範本 | plugin automations (tooltipLabel) | `src/bb-0.52-04.json` |
+| Use template: CI failure triage | 使用範本：CI 失敗分類處理 |  | `src/bb-0.52-templates.json` |
+| Use template: Dependency drift | 使用範本：相依性偏移 |  | `src/bb-0.52-templates.json` |
+| Use template: Release readiness | 使用範本：發行準備狀況 |  | `src/bb-0.52-templates.json` |
+| Use template: Stale worktrees | 使用範本：過時的工作樹 |  | `src/bb-0.52-templates.json` |
+| Use Test to check this server. | 使用「測試」檢查此伺服器。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use the parent Account Pooler | 使用上層 Account Pooler | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
+| Use the repository's default branch | 使用存放庫的預設分支 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
+| Use the repository’s default branch | 使用存放庫的預設分支 | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
+| Use theirs | 使用對方的版本 | plugin docs (text) | `src/bb-0.51-10.json` |
+| Use this bb from any device, anywhere — powered by getbb.app. | 在任何地方、任何裝置上使用此 bb — 由 getbb.app 提供支援。 | plugin connect (description) | `src/bb-0.51-10.json` |
+| Use this destination | 使用此目標 | root-compose (aria-label) | `src/bb-0.51-07.json` |
+| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 使用此伺服器的私有 tailnet 位址（Tailscale Serve）。各機器必須在同一個 tailnet 中。 | plugin tailscale (description) | `src/bb-0.51-11.json` |
 | Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | 僅當代理程式卡在一個確實應由使用者做出的決定上時才使用此工具：即無法從要求、程式碼或合理的預設值中得出的決定。使用說明： - 使用者隨時可以選擇「其他」來輸入自訂文字 - 使用 multiSelect: true 可讓一個問題選擇多個答案 - 如果代理程式推薦某個選項，會將其放在清單第一位，並在其標籤結尾加上「(Recommended)」。此工具用於使用者的回答會改變代理程式下一步行動的決定，而不是有慣常預設值的選擇，或代理程式可以自行在程式碼庫中確認的事實。在這些情況下，代理程式會選擇顯而易見的選項，在回應中提及，然後繼續。預覽功能：在呈現需要使用者以視覺方式比較的具體內容時，可使用選項的選用 \`preview\` 欄位： - UI 版面配置或元件的 ASCII 草圖 - 展示不同實作的程式碼片段 - 圖表的不同變化 - 設定範例。預覽內容會以 Markdown 形式在等寬方塊中呈現。支援含換行的多行文字。選項被選取後，預覽會顯示在其下方。對於標籤和描述就足以說明的簡單偏好問題，不使用預覽。注意：預覽僅支援單選問題（不支援 multiSelect）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 以要求的結構化格式傳回代理程式的最終回應。代理程式必須在回應結尾以 {"value": ...} 呼叫此工具恰好一次，以提供結構化輸出。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大寫字母、數字和底線，並以字母或底線開頭。 | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | 在設定中使用你自己的 OAuth 應用程式 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | 使用範圍 | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | 用於提示詞的語音輸入。 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Used just now | 使用：剛剛 |  | `src/bb-0.52-templates.json` |
 | used just now | 上次使用 剛剛 |  | `core.json` |
@@ -106,6 +154,7 @@
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | 遠端使用 BB 時，告訴代理程式透過 Connect 共用伺服器。適用於新的代理程式工作階段。 | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | 對於未關聯到 BB 專案的存放庫，代理程式對話在何處啟動。 | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | 代理程式執行的位置 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where it exists | 所在範圍 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 連線所在位置："global" 表示所有專案（預設），專案 ID 表示僅該專案。在對話中，"project" 指對話所屬的專案，使用者可以在卡片上變更 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | 連線所在位置："global" 表示所有專案，專案 ID 表示僅該專案 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 此專案在每台機器上的位置，以及其對話在該機器上還可以讀寫的其他資料夾。機器需要先有主資料夾，才能為此專案執行對話。資料夾變更從每個對話的下一個回合開始生效。 | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |

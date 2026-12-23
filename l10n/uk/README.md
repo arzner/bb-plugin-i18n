@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5162 |
+| translated | 5211 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 842 |
-| hints with the name their place shows | 230 |
+| templates | 850 |
+| hints with the name their place shows | 255 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 32 |
-| sentences translated as one unit | 121 |
+| sentences translated as one unit | 125 |
 | window titles | 40 |
 
 ## Strings
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy to clipboard |
-| [2](strings-02.md) | Copy update log | Host paused |
-| [3](strings-03.md) | Host removed | Open thread 7 |
-| [4](strings-04.md) | Open thread 8 | Set priority, currently Medium |
-| [5](strings-05.md) | Set priority, currently No priority | used just now |
-| [6](strings-06.md) | User | ⚡ agent |
+| [1](strings-01.md) | % left | Copy relative path |
+| [2](strings-02.md) | Copy setup log | Hide notifications |
+| [3](strings-03.md) | Hide right panel | Open server settings |
+| [4](strings-04.md) | Open settings | Send to main thread |
+| [5](strings-05.md) | Send voice input | Usage machine |
+| [6](strings-06.md) | Usage machine: | ⚡ agent |
 
 ## Templates
 
@@ -892,6 +892,9 @@ examples of the numbers it is used for.
 | Revoke all (`{n}`) shared ports on `{name}` | Відкликати всі спільні порти на `{name}` (`{n}`) |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | Твій обліковий запис `{name}` досяг ліміту пристроїв. Щоб сполучити цей телефон, відклич на панелі керування пристрій, яким більше не користуєшся. |
 | · `{n}` viewing remotely | · віддалено переглядають: `{n}` |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | Хост `{name}` видалено. Щоб прибрати цей спільний доступ, виконай \`bb connect unexpose `{n}` --host `{name}`\`. |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | Не вдається відкрити спільний доступ до порту `{n}` з хоста «`{name}`» (`{name2}`): цей хост не має облікових даних машини bb connect. Зареєструй його через Connect у «Налаштування \> Машини». |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | Не вдається відкрити спільний доступ до порту `{n}` з хоста «`{name}`» (`{name2}`): цей хост зараз не під’єднано. Під’єднай хост до мережі й спробуй знову. |
 | Failed to send to main thread: {message} | Не вдалося надіслати в основний тред: {message} |
 | Failed to start side chat: {message} | Не вдалося запустити бічний чат: {message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | Дає bb приватну HTTPS-адресу `{name}`. Відкрити її можуть лише пристрої у твоєму tailnet. |
@@ -934,6 +937,11 @@ examples of the numbers it is used for.
 | Kimi Code device token request failed (status `{n}`) | Запит токена пристрою Kimi Code не вдався (статус `{n}`) |
 | Meta device token request failed with status `{n}` | Запит токена пристрою Meta не вдався, статус `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | Авторизація пристрою OpenAI Codex не вдалася, статус `{n}` |
+| Its tools are named `{name}`\_\_\<tool\>. | Його інструменти називаються `{name}`\_\_\<tool\>. |
+| Now `{name}`. Its sign-in is forgotten. | Зараз `{name}`. Вхід буде забуто. |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Проєкт `{name}`. Копіюються лише визначення: без ключів, і нічого не запускається. |
+| `{n}` keys, which you enter next | **1, 21, 31:** `{n}` ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` ключів — введеш їх наступним кроком<br>**0.5:** `{n}` ключа — введеш їх наступним кроком |
+| `{n}` new keys, which you enter next | **1, 21, 31:** `{n}` новий ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` нові ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` нових ключів — введеш їх наступним кроком<br>**0.5:** `{n}` нового ключа — введеш їх наступним кроком |
 
 ## Hints with the name their place shows
 
@@ -1156,6 +1164,31 @@ in its place, never for another label of the same shape.
 | `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`. Агент не зможе використовувати цю теку, доки вона не з’явиться. |
 | `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`. Агент не зможе використовувати ці теки, доки вони не з’являться. |
 | No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Немає активності провайдера протягом `{name}` с після `{name2}` |
+| Using folder: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Використовується тека: `{name}` |
+| Using branch: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Використовується гілка: `{name}` |
+| Using branch: `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Використовується гілка: `{name}` (`{name2}`) |
+| Using a warm worktree at `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Використовується готове робоче дерево на `{name}` (`{name2}`) |
+| Using a warm worktree at the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Використовується готове робоче дерево на останній отриманій версії `{name}` (`{name2}`); воно може бути застарілим |
+| Moved the warm worktree from `{name}` to `{name2}`; setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Готове робоче дерево перенесено з `{name}` на `{name2}`; налаштування запуститься знову |
+| Moved the warm worktree of `{name}` from `{name2}` to `{name3}`; its setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Готове робоче дерево теки `{name}` перенесено з `{name2}` на `{name3}`; його налаштування запуститься знову |
+| Skipped `{name}`: it is no longer one of this project's folders | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Пропущено теку `{name}`: вона більше не входить до цього проєкту |
+| Fetching `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Отримання `{name}` |
+| Fetched `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Отримано: `{name}` |
+| Using the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Використовується остання отримана версія `{name}` (`{name2}`); вона може бути застарілою |
+| Copied `{name}` file(s) from .worktreeinclude | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Скопійовано файлів із .worktreeinclude: `{name}` |
+| Worktree at `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Робоче дерево: `{name}` |
+| Created branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Створено гілку `{name}` |
+| Building the `{name}` Modal image (first launch)… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Збирання образу Modal «`{name}`» (перший запуск)… |
+| Preparing the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Підготовка образу Modal «`{name}`»… |
+| Using the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Використовується образ Modal «`{name}`»… |
+| Waiting to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Очікування створення гілки `{name}` |
+| Ready to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Усе готово до створення гілки `{name}` |
+| Creating branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Створення гілки `{name}` |
+| Waiting to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Очікування переходу на гілку `{name}` |
+| Ready to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Усе готово до переходу на гілку `{name}` |
+| Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Перехід на гілку `{name}` |
+| Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Виконано перехід на гілку `{name}` |
+| Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Уже на гілці `{name}` |
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — відкритий поруч |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — відкритий поруч; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — є тред, відкритий поруч |
@@ -1394,6 +1427,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | Відкликати всі ( │ \[…\] │ ) | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | з │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | Недоступно — │ невідома причина | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | Недоступно — │ URL спільного порту ще не отримано. | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | Недоступно — │ Хост `{name}` видалено. Щоб прибрати цей спільний доступ, виконай \`bb connect unexpose `{n}` --host `{name2}`\`. | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | Недоступно — │ Не вдається відкрити спільний доступ до порту `{n}` з хоста «`{name}`» (`{name2}`): цей хост не має облікових даних машини bb connect. Зареєструй його через Connect у «Налаштування \> Машини». | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | Недоступно — │ Не вдається відкрити спільний доступ до порту `{n}` з хоста «`{name}`» (`{name2}`): цей хост зараз не під’єднано. Під’єднай хост до мережі й спробуй знову. | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | Недоступно — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles
