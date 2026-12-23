@@ -1556,6 +1556,12 @@ const PICKER_SHA = 'span[class~="font-mono"][class~="text-muted-foreground"]';
 /** bb's row of an installed plugin (Plugins → Installed) carries its id. */
 const PLUGIN_ROW = "plugin-row-";
 
+/** Whether `element` has a hint the translator reads (`TRANSLATABLE_ATTRIBUTES`). */
+function hasTranslatableAttribute(element: Element): boolean {
+  for (const attribute of TRANSLATABLE_ATTRIBUTES) if (element.hasAttribute(attribute)) return true;
+  return false;
+}
+
 /** Translation is off for `element` and nothing inside can turn it back on. */
 function translationOffThroughout(element: Element): boolean {
   return translationOff(element) && element.querySelector("[translate]") === null;
@@ -1707,6 +1713,28 @@ export class Translator {
   private readonly rowMisses = new Set<Text>();
   /** Whether each row bb moved stands, read once per pass (`rowStands`). */
   private readonly rowsStanding = new Map<RowState, boolean>();
+  /**
+   * Bumped by every change of the page that may change what a selector
+   * matches or what bb's words around a name read (#402): a hint written
+   * (ours, given back, or a custom element's answer to it), a text of ours
+   * that turns empty or stops being empty (`:empty`), a stylesheet of ours,
+   * bb's changes taken in (`receive`), and the start of each walk of
+   * `translateSubtree` from outside, as bb may have changed the page since
+   * in ways the observer does not report (a class). What `clearOfNames`
+   * knows holds while it stays the same.
+   */
+  private pageEpoch = 0;
+  /** How deep `translateSubtree` runs: only there is `clearOfNames` read and written. */
+  private walkDepth = 0;
+  /**
+   * Elements known, in a walk of `translateSubtree`, not to be nor be
+   * inside a name a person gave (`inPersonsName` false), with the
+   * `pageEpoch` that was known at (#402). The walk knows it for each
+   * element it takes in whose parent it knew it for, and a full look knows
+   * it for the element and its ancestors, so a text or a hint the walk
+   * reaches asks no selector of its ancestors again.
+   */
+  private readonly clearOfNames = new WeakMap<Element, number>();
 
   private readonly writtenAttributes = new WeakMap<
     Element,
@@ -1863,7 +1891,9 @@ export class Translator {
   private receive(records: readonly MutationRecord[]): void {
     // bb changed the page, maybe in the middle of a pass (a custom
     // element's callback on a hint the plugin wrote): what the pass read of
-    // it for the rows is read again.
+    // it for the rows is read again, and what a walk knew of names
+    // (`clearOfNames`).
+    this.pageEpoch += 1;
     if (this.rowReadCache.size > 0) this.rowReadCache.clear();
     if (this.rowLocks.size > 0) this.rowLocks.clear();
     if (this.onePieceRows.size > 0) this.onePieceRows.clear();
@@ -2482,6 +2512,18 @@ export class Translator {
    * `moved`: bb added `node` (`RowLook`), so a text of ours in it moved.
    */
   private translateSubtree(node: Node, protectedAreas: boolean, moved = false): void {
+    // What a walk knows of names (`clearOfNames`) holds for that walk only.
+    if (this.walkDepth === 0) this.pageEpoch += 1;
+    this.walkDepth += 1;
+    try {
+      this.walkSubtree(node, protectedAreas, moved);
+    } finally {
+      this.walkDepth -= 1;
+    }
+  }
+
+  /** `translateSubtree`, inside its walk. */
+  private walkSubtree(node: Node, protectedAreas: boolean, moved: boolean): void {
     const look: RowLook = moved ? "moved" : "no";
     if (node.nodeType === Node.TEXT_NODE) {
       this.translateTextNode(node as Text, look);
@@ -2534,6 +2576,7 @@ export class Translator {
           // bb's editor is translate="no" itself, for what is typed there;
           // its placeholder is bb's and is read before the check below.
           if (candidateElement.matches(EDITOR_SELECTOR)) this.notePlaceholders(candidateElement);
+          const epoch = this.pageEpoch;
           if (
             (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) ||
             (candidateElement.matches(USER_CONTENT_SELECTOR) && !this.namedByBb(candidateElement)) ||
@@ -2542,6 +2585,14 @@ export class Translator {
           ) {
             this.restoreWithin(candidateElement, moved);
             return NodeFilter.FILTER_REJECT;
+          }
+          // No name itself, in a parent known to be none and not inside
+          // one: neither is it inside one (`inPersonsName`; an account's
+          // title is looked for in the closest `h2`, itself or the
+          // parent's).
+          const parent = candidateElement.parentElement;
+          if (parent !== null && this.pageEpoch === epoch && this.clearOfNames.get(parent) === epoch) {
+            this.clearOfNames.set(candidateElement, epoch);
           }
           return NodeFilter.FILTER_ACCEPT;
         },
@@ -2864,6 +2915,11 @@ export class Translator {
   }
 
   private translateAttributes(element: Element): void {
+    // No hint to read and none of ours to give back: nothing to look up
+    // either (#402).
+    if (!this.originalAttributes.has(element) && !this.writtenAttributes.has(element) && !hasTranslatableAttribute(element)) {
+      return;
+    }
     // Hints of ours in a protected area, under translate="no" or on a name
     // a person gave get their English back (never in the prompt editor).
     if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null || this.keptAsWritten(element)) {
@@ -5673,6 +5729,10 @@ export class Translator {
    * that shows an account's details (`accountDetailsTitle`).
    */
   private inPersonsName(element: Element): boolean {
+    // What the walk knows (#402): asked of every text and hint it reaches,
+    // the selectors' lists on every ancestor were most of its time.
+    const epoch = this.pageEpoch;
+    if (this.walkDepth > 0 && this.clearOfNames.get(element) === epoch) return false;
     for (let name = closestOf(element, USER_CONTENT_SELECTOR); name !== null; ) {
       if (!this.namedByBb(name)) return true;
       name = name.parentElement === null ? null : closestOf(name.parentElement, USER_CONTENT_SELECTOR);
@@ -5681,7 +5741,24 @@ export class Translator {
       if (this.pickerShowsName(picked)) return true;
       picked = picked.parentElement === null ? null : closestOf(picked.parentElement, PICKER_NAMES);
     }
-    return this.accountDetailsTitle(element);
+    if (this.accountDetailsTitle(element)) return true;
+    if (this.walkDepth > 0 && this.pageEpoch === epoch) this.knowClearOfNames(element, epoch);
+    return false;
+  }
+
+  /**
+   * Notes that `element` is no name a person gave nor inside one
+   * (`inPersonsName` false at `epoch`), and so are its ancestors, up to the
+   * closest `h2`: an account's title is looked for there only
+   * (`accountDetailsTitle`), so nothing is known of the ancestors above it.
+   */
+  private knowClearOfNames(element: Element, epoch: number): void {
+    for (let current: Element | null = element; current !== null; current = current.parentElement) {
+      if (this.clearOfNames.get(current) === epoch) return;
+      this.clearOfNames.set(current, epoch);
+      // Any element `closest("h2")` can stop at (an HTML one of any case).
+      if (current.localName.toLowerCase() === "h2") return;
+    }
   }
 
   /**
@@ -7585,6 +7662,7 @@ export class Translator {
       this.foundPlaceholders,
     );
     this.removePlaceholderStyle = installPlaceholderStyle(this.root.ownerDocument, css);
+    this.pageEpoch += 1;
   }
 
   /**
@@ -7702,6 +7780,8 @@ export class Translator {
   /** Writes a text of ours (`settleWrite`). */
   private writeText(node: Text, value: string): void {
     if (this.longBlank.size > 0) this.longBlank.delete(node);
+    // A selector sees a text only by whether its element is empty (`pageEpoch`).
+    if ((node.data.length === 0) !== (value.length === 0)) this.pageEpoch += 1;
     node.data = value;
     this.settleWrite(node, "characterData", null);
   }
@@ -7710,6 +7790,8 @@ export class Translator {
   private writeAttribute(element: Element, attribute: string, value: string | null): void {
     if (value === null) element.removeAttribute(attribute);
     else element.setAttribute(attribute, value);
+    // After the write, and whatever a custom element's callback did with it (`pageEpoch`).
+    this.pageEpoch += 1;
     this.settleWrite(element, "attributes", attribute);
   }
 
