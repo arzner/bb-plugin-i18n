@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not list files | 파일을 나열할 수 없습니다 | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
+| Could not list the machines. | 머신 목록을 가져올 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not load machine variables. Try refreshing this page. | 머신 변수를 불러올 수 없습니다. 이 페이지를 새로 고쳐 보세요. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Could not load models. | 모델을 불러올 수 없습니다. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Could not load phone pairing: | 휴대폰 페어링을 불러오지 못함: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Could not load plugin settings. | 플러그인 설정을 불러올 수 없습니다. | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not load the project's execution defaults. | 프로젝트의 기본 실행 설정을 불러올 수 없습니다. | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | 보관소를 불러올 수 없음: | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | 워크트리를 불러올 수 없습니다. 다시 시도하려면 기존 워크트리를 선택하세요. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | 불러올 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
@@ -194,6 +201,7 @@
 | Default apps | 기본 앱 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | 기본 BB 프로젝트 | plugin github (label) | `src/bb-0.51-11.json` |
 | Default branch | 기본 브랜치 | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Default Dockerfile | 기본 이미지 Dockerfile |  | `src/bb-0.52-templates.json` |
 | Default is bundled and always first; several add a picker to the composer. | 기본값은 포함되어 있으며 항상 맨 앞에 있습니다. 여러 개가 있으면 입력창에 선택기가 추가됩니다. | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | 기본 머신 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Default mode | 기본 모드 |  | `src/bb-0.52-templates.json` |
@@ -536,6 +544,7 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 총 실행 시간이 이 밀리초를 넘으면 워크플로를 실패 처리합니다(60000-604800000). | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | 실패 | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.51-02.json` |
 | failed | 실패함 |  | `core.json` |
+| Failed automation | 실패한 자동화 |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | 하위 에이전트 실패: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | 폴더를 추가하지 못했습니다. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | 로컬 소스를 추가하지 못했습니다. | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -747,6 +756,9 @@
 | Filter — is:open assignee:@me label:bug, or plain text | 필터 — is:open assignee:@me label:bug 또는 일반 텍스트 | plugin github (placeholder) | `src/bb-0.51-09.json` |
 | Filters | 필터 | plugin automations, plugin skills (mobileTitle, text) | `src/bb-0.51-03.json` |
 | Filters: All | 필터: 전체 | plugin automations, plugin skills (tooltip) | `src/bb-0.51-03.json` |
+| Filters: Status: Active | 필터: 상태: 활성 |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | 필터: 상태: 활성, 일시 중지됨 |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Paused | 필터: 상태: 일시 중지됨 |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | 모든 프로젝트에서 보관된 스레드를 찾아 복원합니다. |  | `src/bb-0.51-03.json` |
 | Find in page | 페이지에서 찾기 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | 터미널에서 찾기 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -933,6 +945,9 @@
 | Help | 도움말 | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | 도움말 및 커뮤니티 | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | 유휴 후 최대 절전(분) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
+| Hidden machines | 숨긴 머신 |  | `src/bb-0.52-templates.json` |
+| Hidden projects | 숨긴 프로젝트 |  | `src/bb-0.52-templates.json` |
+| Hidden sections | 숨긴 섹션 |  | `src/bb-0.52-templates.json` |
 | Hide | 숨기기 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | 에이전트가 bb로 위임하도록 Claude Code 자체 하위 에이전트 도구를 숨깁니다. 변경하면 다음 턴 전에 대화를 유지한 채 Claude를 다시 시작합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Hide Claude Code's native Workflow tool for bb threads. | bb 스레드에서 Claude Code 자체 Workflow 도구를 숨깁니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
@@ -997,20 +1012,5 @@
 | Images | 이미지 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Import | 가져오기 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
 | Import failed. | 가져오지 못했습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import from .env | .env에서 가져오기 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | 한 번에 최대 50개까지 가져올 수 있습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Importance | 중요도 | plugin memory (text) | `src/bb-0.51-09.json` |
-| Imported | 가져옴 | plugin skills (label) | `src/bb-0.51-03.json` |
-| Importing from this browser isn't possible on this platform. | 이 플랫폼에서는 이 브라우저에서 가져올 수 없습니다. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
-| Importing… | 가져오는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import… | 가져오기… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
-| In 1 hour | 1시간 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 10 minutes | 10분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 2 hours | 2시간 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 30 minutes | 30분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 5 minutes | 5분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In another project | 다른 프로젝트에 있음 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| In context | 컨텍스트에 포함됨 | thread-detail (text) | `src/bb-0.51-03.json` |
-| In Progress | 진행 중 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

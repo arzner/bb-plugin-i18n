@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not list files | Não foi possível listar os arquivos | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
+| Could not list the machines. | Não foi possível listar as máquinas. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not load machine variables. Try refreshing this page. | Não foi possível carregar as variáveis da máquina. Tente atualizar esta página. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Could not load models. | Não foi possível carregar os modelos. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Could not load phone pairing: | Não foi possível carregar o pareamento do celular: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Could not load plugin settings. | Não foi possível carregar os ajustes do plugin. | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not load the project's execution defaults. | Não foi possível carregar os padrões de execução do projeto. | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | Não foi possível carregar os cofres: | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | Não foi possível carregar os worktrees. Selecione Worktree existente para tentar de novo. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | Não foi possível carregar. | index (text) | `src/bb-0.51-02.json` |
@@ -194,6 +201,7 @@
 | Default apps | Apps padrão | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | Projeto padrão do BB | plugin github (label) | `src/bb-0.51-11.json` |
 | Default branch | Branch padrão | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Default Dockerfile | Dockerfile da imagem padrão |  | `src/bb-0.52-templates.json` |
 | Default is bundled and always first; several add a picker to the composer. | A padrão vem incluída e é sempre a primeira; várias adicionam um seletor à caixa de mensagem. | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | Máquina padrão | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Default mode | Modo padrão |  | `src/bb-0.52-templates.json` |
@@ -535,6 +543,7 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Falhar um fluxo de trabalho após esta duração total em milissegundos (60000-604800000). | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Failed | Falhou | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.51-02.json` |
 | failed | falhou |  | `core.json` |
+| Failed automation | Automação com falha |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | Subagente com falha: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | Falha ao adicionar a pasta. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | Falha ao adicionar a origem local. | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -746,6 +755,9 @@
 | Filter — is:open assignee:@me label:bug, or plain text | Filtro — is:open assignee:@me label:bug, ou texto simples | plugin github (placeholder) | `src/bb-0.51-09.json` |
 | Filters | Filtros | plugin automations, plugin skills (mobileTitle, text) | `src/bb-0.51-03.json` |
 | Filters: All | Filtros: Todos | plugin automations, plugin skills (tooltip) | `src/bb-0.51-03.json` |
+| Filters: Status: Active | Filtros: Status: Ativo |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | Filtros: Status: Ativo, Pausado |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Paused | Filtros: Status: Pausado |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | Encontre e restaure conversas arquivadas de todos os seus projetos. |  | `src/bb-0.51-03.json` |
 | Find in page | Buscar na página | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | Buscar no terminal | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -932,6 +944,9 @@
 | Help | Ajuda | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | Ajuda e comunidade | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | Hibernar após inatividade (minutos) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
+| Hidden machines | Máquinas ocultas |  | `src/bb-0.52-templates.json` |
+| Hidden projects | Projetos ocultos |  | `src/bb-0.52-templates.json` |
+| Hidden sections | Seções ocultas |  | `src/bb-0.52-templates.json` |
 | Hide | Ocultar | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Ocultar as ferramentas de subagentes nativas do Claude Code para que os agentes usem o bb para delegar. Mudanças reiniciam o Claude antes do próximo turno, preservando a conversa. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Hide Claude Code's native Workflow tool for bb threads. | Ocultar a ferramenta Workflow nativa do Claude Code nas conversas do bb. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
@@ -997,21 +1012,5 @@
 | Import | Importar | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
 | Import failed. | Falha na importação. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import from .env | Importar de .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | Importe até 50 de cada vez. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Importance | Importância | plugin memory (text) | `src/bb-0.51-09.json` |
-| Imported | Importado | plugin skills (label) | `src/bb-0.51-03.json` |
-| Importing from this browser isn't possible on this platform. | Não é possível importar deste navegador nesta plataforma. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
-| Importing… | Importando… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import… | Importar… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
-| In 1 hour | Em 1 hora | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 10 minutes | Em 10 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 2 hours | Em 2 horas | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 30 minutes | Em 30 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 5 minutes | Em 5 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In another project | Em outro projeto | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| In context | No contexto | thread-detail (text) | `src/bb-0.51-03.json` |
-| In Progress | Em andamento | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
-| In progress | Em andamento | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | no repositório<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -912,3 +912,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: „bestanden: 3, fehlgeschlagen: 1, ausstehend: 2“; alone in a badge the count first: „2 schlagen fehl“, „1 läuft“ |
 | the Git plugin's tally ("3 files, +10 -2") after a label | „Geänderte Dateien (Nicht committet): 3, +10 -2“, „Alle Änderungen – Dateien: 3, +10 -2“ |
 | paused (worktrees on a paused machine) | pausiert: „· pausiert: 1“ |
+
+## Automations, thread list, MCP gateway, Modal, bb harness, Account Pooler (#273, tier 2, part 3)
+
+| English | de |
+|---|---|
+| image (a Modal sandbox's container image: "Image 2", "Image 2 Dockerfile") | Image, as "Images": „Name von Image 2“, „Dockerfile von Image 2“; "Image 2" alone reads as English and has no entry |
+| a script's environment variables ("3 env vars") | „3 Umgebungsvariablen“, „1 Umgebungsvariable“ |
+| a thread open in split (the sidebar's mini-map: "<title> — open in split") | „<title> — in geteilter Ansicht geöffnet“, as „In geteilter Ansicht öffnen“ |
+| a row action's slot ("Row action 1: Archive") | „Zeilenaktion 1: Archivieren“, as „Zeilenaktionen“ |
+| the Account Pooler's parent pool | „an den Pool auf <host> gesendet“; a provider's own credentials „eigene Anmeldedaten“ |

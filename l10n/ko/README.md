@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4999 |
+| translated | 5080 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 766 |
-| hints with the name their place shows | 154 |
+| templates | 797 |
+| hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
 | sentences translated as one unit | 115 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load the project's execution d… |
-| [2](strings-02.md) | Could not load vaults: | In Progress |
-| [3](strings-03.md) | In progress | Page blocked |
-| [4](strings-04.md) | Page unavailable | Sidebar navigation plugin crashed |
-| [5](strings-05.md) | Sidebar pagination | Writing files |
-| [6](strings-06.md) | Writing plan | ⚡ agent |
+| [1](strings-01.md) | % left | Could not derive a project name from tha… |
+| [2](strings-02.md) | Could not list files | Import failed. |
+| [3](strings-03.md) | Import from .env | Other |
+| [4](strings-04.md) | Other 7 day | Show all notifications |
+| [5](strings-05.md) | Show an environment's git status | What should change? |
+| [6](strings-06.md) | What you can build with bb plugins | ⚡ agent |
 
 ## Templates
 
@@ -855,6 +855,37 @@ of the same label. ko has no plural forms: a translation is a single line.
 | · `{n}` passed, `{n2}` pending | · 통과 `{n}`개, 대기 중 `{n2}`개 |
 | · `{n}` passed, `{n2}` failed, `{n3}` pending | · 통과 `{n}`개, 실패 `{n2}`개, 대기 중 `{n3}`개 |
 | · `{n}` paused | · 일시 중지됨 `{n}`개 |
+| Couldn't load automation: {message} | 자동화를 불러올 수 없습니다: {message} |
+| Failed to delete automation: {message} | 자동화를 삭제할 수 없습니다: {message} |
+| Failed to run automation: {message} | 자동화를 실행할 수 없습니다: {message} |
+| Failed to update automation: {message} | 자동화를 업데이트할 수 없습니다: {message} |
+| Failed to pause automation: {message} | 자동화를 일시 중지할 수 없습니다: {message} |
+| Failed to resume automation: {message} | 자동화를 재개할 수 없습니다: {message} |
+| No automations match "`{name}`" | "`{name}`"에 일치하는 자동화가 없습니다 |
+| No automations match "`{name}`" with these filters. | 이 필터에서 "`{name}`"에 일치하는 자동화가 없습니다. |
+| Working directory: \~`{name}` | 작업 디렉터리: \~`{name}` |
+| Working directory: /`{name}` | 작업 디렉터리: /`{name}` |
+| `{n}` env var<br>`{n}` env vars | 환경 변수 `{n}`개 |
+| `{n}` environment variable: `{name}`<br>`{n}` environment variables: `{name}` | 환경 변수 `{n}`개: `{name}` |
+| `{n}`–`{n2}` of `{n3}` | `{n}`–`{n2}` / `{n3}` |
+| Agents in `{name}`, and nowhere else. | `{name}`의 에이전트만 사용할 수 있습니다. |
+| Imported `{n}`. | `{n}`개를 가져왔습니다. |
+| `{n}` of `{n2}` tools. | 도구 `{n2}`개 중 `{n}`개. |
+| The sign-ins could not be read: {message} | 로그인 정보를 읽을 수 없습니다: {message} |
+| Threads that use this account switch to `{name}`. | 이 계정을 사용하는 스레드는 `{name}` 계정으로 전환됩니다. |
+| This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | 이 서버는 `{name}`의 스레드에서 시작되었습니다. 켜면 아래 계정 대신 Claude 및 Codex 요청을 해당 풀로 보냅니다. |
+| `{name}` has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials. | `{name}`에 지금 사용할 수 있는 계정이 없어 아무것도 보내지 않습니다. 요청은 각 공급자의 자체 자격 증명을 사용합니다. |
+| Claude and Codex requests are sent to the pool on `{name}`. Accounts on this server are not used while this is on. | Claude 및 Codex 요청은 `{name}`의 풀로 보내집니다. 켜져 있는 동안에는 이 서버의 계정을 사용하지 않습니다. |
+| Claude requests are sent to the pool on `{name}`. Codex has no accounts there, so those requests fall back to their own credentials. | Claude 요청은 `{name}`의 풀로 보내집니다. Codex는 그곳에 계정이 없어 해당 요청은 자체 자격 증명을 사용합니다. |
+| Codex requests are sent to the pool on `{name}`. Claude has no accounts there, so those requests fall back to their own credentials. | Codex 요청은 `{name}`의 풀로 보내집니다. Claude는 그곳에 계정이 없어 해당 요청은 자체 자격 증명을 사용합니다. |
+| Image `{n}` | 이미지 `{n}` |
+| Image `{n}` name | 이미지 `{n}` 이름 |
+| Preset `{n}` name | 프리셋 `{n}` 이름 |
+| Preset `{n}` CPU | 프리셋 `{n}` CPU |
+| Preset `{n}` memory MiB | 프리셋 `{n}` 메모리(MiB) |
+| Image `{n}` Dockerfile | 이미지 `{n}` Dockerfile |
+| Image `{n}` Modal image ID | 이미지 `{n}`의 Modal 이미지 ID |
+| Image `{n}` source | 이미지 `{n}` 소스 |
 
 ## Hints with the name their place shows
 
@@ -1022,6 +1053,9 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 모델 응답 종료, 중지 이유: `{name}` |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code 결과 실패: `{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API 재시도 `{name}`/`{name2}`, `{name3}`ms 후: `{name4}` |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림 |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림; {label} |
+| `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 분할 창에서 열린 스레드 있음 |
 
 ## The sidebar's usage panel
 

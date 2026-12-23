@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4947 |
+| translated | 5028 |
 | kept in English on purpose | 55 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 764 |
-| hints with the name their place shows | 154 |
+| templates | 795 |
+| hints with the name their place shows | 157 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 30 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load the project's execution d… |
-| [2](strings-02.md) | Could not load vaults: | in repository |
-| [3](strings-03.md) | In Review | Page blocked |
-| [4](strings-04.md) | Page unavailable | Sidebar navigation plugin crashed |
-| [5](strings-05.md) | Sidebar pagination | Writing files |
-| [6](strings-06.md) | Writing plan | ⚡ agent |
+| [1](strings-01.md) | % left | Could not derive a project name from tha… |
+| [2](strings-02.md) | Could not list files | Import from .env |
+| [3](strings-03.md) | Import up to 50 at a time. | Other |
+| [4](strings-04.md) | Other 7 day | Show all notifications |
+| [5](strings-05.md) | Show an environment's git status | What should change? |
+| [6](strings-06.md) | What you can build with bb plugins | ⚡ agent |
 
 ## Templates
 
@@ -856,6 +856,37 @@ examples of the numbers it is used for.
 | · `{n}` passed, `{n2}` pending | · aprovadas: `{n}`, pendentes: `{n2}` |
 | · `{n}` passed, `{n2}` failed, `{n3}` pending | · aprovadas: `{n}`, com falha: `{n2}`, pendentes: `{n3}` |
 | · `{n}` paused | · pausados: `{n}` |
+| Couldn't load automation: {message} | Não foi possível carregar a automação: {message} |
+| Failed to delete automation: {message} | Não foi possível excluir a automação: {message} |
+| Failed to run automation: {message} | Não foi possível executar a automação: {message} |
+| Failed to update automation: {message} | Não foi possível atualizar a automação: {message} |
+| Failed to pause automation: {message} | Não foi possível pausar a automação: {message} |
+| Failed to resume automation: {message} | Não foi possível retomar a automação: {message} |
+| No automations match "`{name}`" | Nenhuma automação corresponde a “`{name}`” |
+| No automations match "`{name}`" with these filters. | Nenhuma automação corresponde a “`{name}`” com estes filtros. |
+| Working directory: \~`{name}` | Diretório de trabalho: \~`{name}` |
+| Working directory: /`{name}` | Diretório de trabalho: /`{name}` |
+| `{n}` env var<br>`{n}` env vars | **0, 1:** `{n}` variável de ambiente<br>**1000000:** `{n}` variáveis de ambiente<br>**2, 3, 4:** `{n}` variáveis de ambiente |
+| `{n}` environment variable: `{name}`<br>`{n}` environment variables: `{name}` | **0, 1:** `{n}` variável de ambiente: `{name}`<br>**1000000:** `{n}` variáveis de ambiente: `{name}`<br>**2, 3, 4:** `{n}` variáveis de ambiente: `{name}` |
+| `{n}`–`{n2}` of `{n3}` | `{n}`–`{n2}` de `{n3}` |
+| Agents in `{name}`, and nowhere else. | Agentes em `{name}` e em nenhum outro lugar. |
+| Imported `{n}`. | Importados: `{n}`. |
+| `{n}` of `{n2}` tools. | **0, 1:** `{n}` de `{n2}` ferramenta.<br>**1000000:** `{n}` de `{n2}` ferramentas.<br>**2, 3, 4:** `{n}` de `{n2}` ferramentas. |
+| The sign-ins could not be read: {message} | Não foi possível ler os logins: {message} |
+| Threads that use this account switch to `{name}`. | As conversas que usam esta conta passam para `{name}`. |
+| This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | Este servidor foi iniciado a partir de uma conversa em `{name}`. Ative para enviar as solicitações do Claude e do Codex ao pool dele em vez de usar as contas abaixo. |
+| `{name}` has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials. | `{name}` não tem contas disponíveis no momento, então nada está sendo enviado para lá. As solicitações usam as credenciais próprias de cada provedor. |
+| Claude and Codex requests are sent to the pool on `{name}`. Accounts on this server are not used while this is on. | As solicitações do Claude e do Codex são enviadas ao pool em `{name}`. Enquanto isto estiver ativado, as contas deste servidor não são usadas. |
+| Claude requests are sent to the pool on `{name}`. Codex has no accounts there, so those requests fall back to their own credentials. | As solicitações do Claude são enviadas ao pool em `{name}`. O Codex não tem contas lá, então essas solicitações usam as próprias credenciais. |
+| Codex requests are sent to the pool on `{name}`. Claude has no accounts there, so those requests fall back to their own credentials. | As solicitações do Codex são enviadas ao pool em `{name}`. O Claude não tem contas lá, então essas solicitações usam as próprias credenciais. |
+| Image `{n}` | Imagem `{n}` |
+| Image `{n}` name | Nome da imagem `{n}` |
+| Preset `{n}` name | Nome da predefinição `{n}` |
+| Preset `{n}` CPU | CPU da predefinição `{n}` |
+| Preset `{n}` memory MiB | Memória da predefinição `{n}` (MiB) |
+| Image `{n}` Dockerfile | Dockerfile da imagem `{n}` |
+| Image `{n}` Modal image ID | ID da imagem Modal da imagem `{n}` |
+| Image `{n}` source | Origem da imagem `{n}` |
 
 ## Hints with the name their place shows
 
@@ -1023,6 +1054,9 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | A resposta do modelo terminou com o motivo de parada `{name}` |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O resultado do Claude Code falhou: `{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Nova tentativa da API do Claude Code `{name}`/`{name2}` após `{name3}` ms: `{name4}` |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — aberta em divisão |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — aberta em divisão; {label} |
+| `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — contém uma conversa aberta em divisão |
 
 ## The sidebar's usage panel
 

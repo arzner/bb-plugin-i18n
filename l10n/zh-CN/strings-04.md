@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mergeable | 可合并 |  | `src/bb-0.51-03.json` |
+| MERGED | 已合并 | plugin github (merged) | `src/bb-0.51-09.json` |
+| Merged | 已合并 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
+| merged | 已合并<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| Merged Pull Request | 已合并的 Pull Request |  | `src/bb-0.51-03.json` |
+| Merging pull request | 正在合并 Pull Request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
+| Mermaid diagram | Mermaid 图表 | thread-detail (aria-label, text) | `src/bb-0.51-13.json` |
+| Message | 消息 | ThreadOutline (text) | `src/bb-0.51-14.json` |
+| Message actions | 消息操作 | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.51-09.json` |
+| Message from | 消息来自 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Message from Agent | 来自智能体的消息 |  | `src/bb-0.51-03.json` |
+| Message link copied | 已复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Message metadata | 消息元数据 | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.51-09.json` |
+| Message not found | 未找到消息 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Message queue edge cases: | 消息队列边缘情况： |  | `src/bb-0.51-03.json` |
+| Message this thread | 给此对话发消息 |  | `src/bb-0.51-03.json` |
 | Messaged agent | 已向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Messages | 消息 |  | `src/claude-code-context.json` |
 | Messages above send together | 以上消息将一起发送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-12.json` |
@@ -66,6 +82,7 @@
 | More footer actions | 更多页脚操作 | index (aria-label, mobileTitle) | `src/bb-0.51-06.json` |
 | More from this author | 该作者的更多插件 | ToolsView (label) | `src/bb-0.51-14.json` |
 | More keys to copy with --apply | 要通过 --apply 复制的更多密钥 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines | 更多机器 |  | `src/bb-0.52-templates.json` |
 | More machines options | 更多机器选项 |  | `src/bb-0.52-templates.json` |
 | More menu | “更多”菜单 | SidebarFooterCustomize (label) | `src/bb-0.51-13.json` |
 | More menu items | “更多”菜单项 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
@@ -73,7 +90,9 @@
 | More pages | 更多页面 |  | `src/bb-0.51-03.json` |
 | More plugin actions | 更多插件操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | More plugins | 更多插件 | index (label) | `src/bb-0.51-06.json` |
+| More projects | 更多项目 |  | `src/bb-0.52-templates.json` |
 | More projects options | 更多项目选项 |  | `src/bb-0.52-templates.json` |
+| More sections | 更多分区 |  | `src/bb-0.52-templates.json` |
 | More sections options | 更多分区选项 |  | `src/bb-0.52-templates.json` |
 | More sidebar navigation | 更多侧边栏导航 |  | `src/bb-0.51-03.json` |
 | More terminal keys | 更多终端按键 | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
@@ -287,6 +306,7 @@
 | No machine | 无机器 | plugin thread-list (label) | `src/bb-0.51-11.json` |
 | No machine has a token yet. | 还没有机器拥有令牌。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | 没有在线的机器。请启动一台机器以选择项目文件夹。 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
+| No machine — contains a thread open in split | 无机器 — 包含已在分屏中打开的对话 |  | `src/bb-0.52-templates.json` |
 | No machines | 没有机器 | TerminalHostSelector (value) | `src/bb-0.51-11.json` |
 | No machines are enrolled. | 没有已注册的机器。 |  | `core.json` |
 | No machines are paired yet. | 还没有配对的机器。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
@@ -473,6 +493,7 @@
 | One page | 单页 |  | `src/bb-0.51-03.json` |
 | One preset becomes the default; several add a picker to the composer. With none, new sandboxes reserve 1 CPU and 2 GiB. | 一个预设会成为默认值；有多个预设时会在输入框中添加选择器。如果没有预设，新沙箱将预留 1 个 CPU 和 2 GiB。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | One project only | 仅一个项目 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| One project only · off until turned on | 仅一个项目 · 开启前保持关闭 |  | `src/bb-0.52-templates.json` |
 | One request in flight; everyone awaits it. Simplest. | 只有一个请求在进行，所有人都等待它。最简单。 |  | `src/bb-0.51-03.json` |
 | One thread is waiting on you: | 有一个对话在等你： |  | `src/bb-0.51-03.json` |
 | One time | 一次性 | plugin automations (text) | `src/bb-0.51-03.json` |
@@ -777,6 +798,7 @@
 | Personal actions | “个人”分区操作 |  | `core.json` |
 | Personal folder | 个人文件夹 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | 个人工作区 |  | `src/bb-0.51-07.json` |
+| Personal — contains a thread open in split | 个人 — 包含已在分屏中打开的对话 |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | 个性化 bb 的外观和使用感受。 | index, marketplace (description) | `src/bb-0.51-06.json` |
 | Perspectives | *same as English* |  | `src/bb-0.51-03.json` |
 | Perspectives plugin details | Perspectives 插件详情 |  | `src/bb-0.51-03.json` |
@@ -813,6 +835,7 @@
 | Pinned threads are never archived or deleted. | 置顶的对话永远不会被归档或删除。 |  | `src/bb-0.51-03.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 已置顶的对话永远不会被归档、移入冷存储或删除。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 置顶对话、自定义分区、项目、机器和嵌套对话。 | plugin thread-list (description) | `src/bb-0.51-11.json` |
+| Pinned — contains a thread open in split | 已置顶 — 包含已在分屏中打开的对话 |  | `src/bb-0.52-templates.json` |
 | Plan | 计划 | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-08.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | 在 BB 中规划和跟踪工作，将任务委派给智能体，并保持任务上下文与执行对话关联。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-07.json` |
 | Plan Mode | 计划模式 | thread-and-compose (label) | `src/bb-0.51-08.json` |
@@ -991,27 +1014,5 @@
 | Prompt cache expired | 提示词缓存已过期 | thread-detail (label) | `src/bb-0.51-13.json` |
 | Prompt Library | 提示词库 | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.51-07.json` |
 | Prompt mentions | 提示词提及 | thread-detail (label) | `src/bb-0.51-14.json` |
-| Prompt mode | 提示词模式 |  | `src/bb-0.51-03.json` |
-| Prompt preview | 提示词预览 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
-| Prompt required | 需要提示词 | plugin automations (text) | `src/bb-0.51-03.json` |
-| Prompt title | 提示词标题 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
-| Prompts | 提示词 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
-| Prompts… | 提示词… | plugin prompt-library (label) | `src/bb-0.51-09.json` |
-| Properties | 属性 | plugin tasks (text) | `src/bb-0.51-11.json` |
-| Proposed deletion | 建议删除 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Protect credentials or prevent unsafe code. | 保护凭据或防止不安全的代码。 | index, marketplace (description) | `src/bb-0.51-06.json` |
-| Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | 使用的协议版本：auto 会探测服务器，modern 为 2026-07-28，legacy 为 2025-11-25 及更早 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Prototyping lab | 原型实验室 | thread-detail (title) | `src/bb-0.51-14.json` |
-| Provider | 提供商 | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.51-11.json` |
-| Provider authorization failed | 提供商授权失败 |  | `src/bb-0.51-03.json` |
-| Provider billing issue | 提供商计费问题 |  | `src/bb-0.51-03.json` |
-| Provider budget exceeded | 超出提供商预算 |  | `src/bb-0.51-03.json` |
-| Provider CLI install did not finish | 提供商 CLI 安装未完成 | index, root-compose (text) | `src/bb-0.51-06.json` |
-| Provider CLIs | 提供商 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-07.json` |
-| Provider connection failed | 提供商连接失败 |  | `src/bb-0.51-03.json` |
-| Provider environment resolved | 已解析提供商环境 |  | `src/bb-0.52-notices.json` |
-| Provider error | 提供商错误 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-09.json` |
-| Provider error (error) | 提供商错误（error） |  | `src/bb-0.51-03.json` |
-| Provider failed after too many attempts | 提供商多次尝试后失败 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

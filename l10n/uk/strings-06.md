@@ -6,6 +6,87 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Коли користуєшся BB віддалено, кажи агентам ділитися серверами через Connect. Діє для нових сеансів агентів. | plugin connect (description) | `src/bb-0.51-11.json` |
+| Where agent threads spawn for repos that are not attached to a BB project. | Де запускаються треди агентів для репозиторіїв, не прив’язаних до проєкту BB. | plugin github (description) | `src/bb-0.51-11.json` |
+| Where agents run | Де працюють агенти | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Де існує підключення: "global" — для всіх проєктів (типово) або ID проєкту — лише для нього. З треду "project" — це проєкт треду, і людина може змінити це в картці | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where the connection exists: "global" for every project, or a project id for that project only | Де існує підключення: "global" — для всіх проєктів або ID проєкту — лише для нього | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | Де цей проєкт розташований на кожній машині, а також додаткові теки, які його треди там можуть читати й змінювати. Машині потрібна основна тека, перш ніж вона зможе виконувати треди цього проєкту. Зміни тек застосовуються з наступного ходу кожного треду. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| Where you use bb | Де ти користуєшся bb | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | Чи показувати оновлення CLI агентів у кнопці оновлень на бічній панелі. false не враховує їх у лічильнику, картці та кнопці оновлення на картці; Налаштування → Оновлення та bb updates усе одно їх показують. | index (text) | `src/bb-0.51-07.json` |
+| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | Чи згортаються в один рядок сусідні треди, що ділять робоче дерево. auto групує їх у всіх режимах організації, окрім хронологічного. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | Чи згортаються в один рядок сусідні треди, що ділять середовище робочого дерева. auto групує їх у всіх режимах організації, окрім «Власний». | index (text) | `src/bb-0.51-07.json` |
+| Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it. | З якого облікового запису починаються нові розмови. Поточні розмови зберігають свій обліковий запис, доки провайдер не відмовить йому. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Which connections agents can use in this project. A thread can still switch one off for itself. | Якими підключеннями агенти можуть користуватися в цьому проєкті. Тред однаково може вимкнути будь-яке з них для себе. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Which plugin draws your threads in the sidebar. | Який плагін малює твої треди на бічній панелі. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| Which profile's cookies should be copied into the BB browser? | Cookie якого профілю скопіювати в браузер BB? | SettingsView (text) | `src/bb-0.51-07.json` |
+| While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | Поки це ввімкнено, старі мобільні застосунки під’єднуються лише через bb connect, а плагіни, що звертаються до API bb напряму, отримують відмову, доки їх не оновлять. | SettingsView (text) | `src/bb-0.52-01.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | Поки цей плагін увімкнено, bb надає кінцеву точку Model Context Protocol. Віддалені застосунки входять через твій обліковий запис bb і звертаються до неї за адресою bb connect; застосунки на цій машині можуть використовувати локальну адресу напряму. |  | `src/bb-0.51-11.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | Поки цей плагін увімкнено, bb надає ендпоінт Model Context Protocol. Віддалені застосунки входять через твій bb account і звертаються до нього за твоєю адресою bb connect; застосунки на цій машині можуть використовувати локальну адресу з локальним токеном цієї машини. | plugin mcp (description) | `src/bb-0.52-02.json` |
+| While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | Поки ти користуєшся bb на телефоні, у браузері чи в застосунку для ПК, пристрій цього типу отримує сповіщення одразу, а інші — через 90 секунд і лише якщо тред досі непрочитаний. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
+| Who can use it | Хто може користуватися | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
+| Window and layout | Вікно й розкладка | app-command-metadata (label) | `src/bb-0.51-07.json` |
+| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Мережеві шляхи Windows не підтримуються. Під’єднай спільний ресурс як диск і використай шлях на кшталт C:\\Users\\me\\repo. | index (text) | `src/bb-0.51-07.json` |
+| Work in a project | Працювати в проєкті | root-compose (text) | `src/bb-0.51-07.json` |
+| Work in a project checkout on this machine. | Працювати в робочій копії проєкту на цій машині. | plugin environment-project-checkout (description) | `src/bb-0.51-11.json` |
+| Work in: | Працювати в: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | Працюй із репозиторіями, збірками, змінами, пул-реквестами, задачами й рев’ю. | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work with shells and command-line programs inside bb. | Працюй з оболонками й програмами командного рядка всередині bb. | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work, Personal… | Робочий, особистий… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
+| Worked | Працював | thread-detail (text, verb) | `src/bb-0.51-07.json` |
+| Worked for | Працював | thread-detail (text) | `src/bb-0.51-07.json` |
+| Workflow | Робочий процес | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-07.json` |
+| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | Файл робочого процесу всередині вихідної теки; відносні шляхи відраховуються від робочого каталогу CLI | plugin workflows (description) | `src/bb-0.52-02.json` |
+| Workflow finished | Робочий процес завершено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Workflow run | Запуск робочого процесу | plugin workflows (title) | `src/bb-0.51-10.json` |
+| Workflow run not found. | Запуск робочого процесу не знайдено. | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Workflow running | Виконується робочий процес | plugin-frontend (workflow) | `src/bb-0.51-07.json` |
+| Workflows | Робочі процеси | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
+| Working | Працює | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-07.json` |
+| Working directory unavailable | Робочий каталог недоступний | plugin automations (text) | `src/bb-0.52-04.json` |
+| Working directory: / | Робочий каталог: / |  | `src/bb-0.52-templates.json` |
+| Working directory: \~ | Робочий каталог: \~ |  | `src/bb-0.52-templates.json` |
+| Working for you | Працює на тебе | ToolsView (text) | `src/bb-0.51-07.json` |
+| Working locally | Локальна робота | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Working remotely | Віддалена робота | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Working... | Працюю... | thread-detail (text) | `src/bb-0.51-07.json` |
+| Workspace | Робочий простір |  | `src/bb-0.51-07.json` |
+| Workspace is not available yet. | Робочий простір ще недоступний. |  | `src/bb-0.51-07.json` |
+| Workspace is still starting. | Робочий простір ще запускається. |  | `src/bb-0.51-07.json` |
+| Workspace is unavailable. | Робочий простір недоступний. |  | `src/bb-0.51-07.json` |
+| Workspace no longer exists. | Робочого простору більше не існує. |  | `src/bb-0.51-07.json` |
+| Workspace setup failed | Не вдалося налаштувати робочий простір |  | `src/bb-0.51-07.json` |
+| Workspace setup failed. | Не вдалося налаштувати робочий простір. |  | `src/bb-0.51-07.json` |
+| Workspace starting | Запуск робочого простору |  | `src/bb-0.51-07.json` |
+| Workspace status unavailable | Статус робочого простору недоступний |  | `src/bb-0.51-07.json` |
+| Workspace status unavailable. | Статус робочого простору недоступний. |  | `src/bb-0.51-07.json` |
+| Workspace unavailable | Робочий простір недоступний |  | `src/bb-0.51-07.json` |
+| Worktree | Робоче дерево | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-10.json` |
+| Worktree group | Група робочого дерева | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Worktree removal started. | Видалення робочого дерева почато. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | Робоче дерево видалено | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | Налаштування робочих дерев | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | Робоче дерево · типово · типово |  | `src/bb-0.52-templates.json` |
+| Worktrees | Робочі дерева | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | Робочі дерева за проєктами | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | Робочі дерева, створені поза BB | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | Робочі дерева видалено | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Робочі дерева, підготовлені заздалегідь, щоб нові треди на типовій гілці запускалися одразу. Кожна машина зберігає кількість проєкту, якщо ти не задаси власну. | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Wrap lines | Переносити рядки | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Write 1 path | Записати 1 шлях | thread-detail (text) | `src/bb-0.51-07.json` |
+| Write a follow-up | Напиши уточнення | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | Запиши заголовок у вигляді "Name: value", наприклад --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | Напиши щось … | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Записує область у локальний каталог із маніфестом .bb-docs-state.json. Зміни файли звичайними інструментами, а тоді виконай bb docs status і bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | Записує файл | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Writing files | Записує файли | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
+| Writing plan | Пише план | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Writing visualization… | Створення візуалізації… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
+| Written when you use the Commit action. | Записується, коли ти використовуєш дію «Коміт». | SettingsView (hint) | `src/bb-0.51-07.json` |
+| Wrote file | Файл записано | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Wrote files | Файли записано | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
+| Wrote plan | План записано | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI (підписка Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | Дуже високий | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | Жовтий | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
 | Yes | Так | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |

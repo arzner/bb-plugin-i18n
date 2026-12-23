@@ -267,7 +267,9 @@
 | Agents \& Providers | Agents \& Anbieter | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Agents can expose their dev servers too — same owner sign-in required to view. | Agents können auch ihre Dev-Server freigeben – zum Ansehen ist dieselbe Anmeldung des Eigentümers nötig. | plugin connect (text) | `src/bb-0.50-29.json` |
 | Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | Agents aus der offiziellen ACP-Registry. Ein hinzugefügter Agent wird zum Anbieter im Eingabefeld des Threads; er läuft über npx oder uvx auf dem Rechner, auf dem der Thread läuft. | plugin provider-acp (description) | `src/bb-0.50-32.json` |
+| Agents in its project, and nowhere else. | Agents in seinem Projekt und nirgendwo sonst. |  | `src/bb-0.52-templates.json` |
 | Agents in these projects: | Agents in diesen Projekten: | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Agents in this project, and nowhere else. | Agents in diesem Projekt und nirgendwo sonst. |  | `src/bb-0.52-templates.json` |
 | Agents lose its tools at once. Its stored headers are deleted. | Agents verlieren sofort ihre Tools. Die gespeicherten Header werden gelöscht. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Agents run on your machine. bb needs one installed and signed in. | Agents laufen auf deinem Rechner. bb braucht mindestens einen installierten und angemeldeten Agent. | OnboardingFirstRun (description) | `src/bb-0.50-02.json` |
 | Agents: | *same as English* |  | `src/bb-0.50-05.json` |
@@ -864,6 +866,7 @@
 | Claude Artifacts | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51.json` |
 | Claude Artifacts setting changed | Einstellung für Claude Artifacts geändert | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Claude authorization code | Claude-Autorisierungscode | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
+| Claude authorization URL | Claude-Autorisierungs-URL |  | `src/bb-0.52-templates.json` |
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51.json` |
 | Claude Code 1M context setting changed | Einstellung für den 1M-Kontext von Claude Code geändert | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Claude Code and Codex updates available | Updates für Claude Code und Codex verfügbar |  | `src/bb-0.50-06.json` |
@@ -1009,8 +1012,5 @@
 | Codex | *kept in English on purpose* | plugin account-pool (text, label, title) | `src/bb-0.51.json` |
 | Codex account | Codex-Konto | plugin account-pool (label) | `src/bb-0.50-35.json` |
 | Codex account could not be saved. Start again. | Das Codex-Konto konnte nicht gespeichert werden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Codex and Claude Code updates available | Updates für Codex und Claude Code verfügbar |  | `src/bb-0.50-07.json` |
-| Codex authorization returned an invalid response. Start again. | Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Codex authorization was declined. Start again. | Die Codex-Autorisierung wurde abgelehnt. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

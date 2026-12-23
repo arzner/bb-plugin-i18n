@@ -406,5 +406,329 @@
   {
     "en": "New Canceled task",
     "de": "Neue Aufgabe: Abgebrochen"
+  },
+  {
+    "en": "Working directory: ~",
+    "de": "Arbeitsverzeichnis: ~"
+  },
+  {
+    "en": "Use template: CI failure triage",
+    "de": "Vorlage verwenden: Triage von CI-Fehlern"
+  },
+  {
+    "en": "Use template: Dependency drift",
+    "de": "Vorlage verwenden: Abweichende Abhängigkeiten"
+  },
+  {
+    "en": "Use template: Release readiness",
+    "de": "Vorlage verwenden: Release-Bereitschaft"
+  },
+  {
+    "en": "Use template: Stale worktrees",
+    "de": "Vorlage verwenden: Veraltete Worktrees"
+  },
+  {
+    "en": "Running automation",
+    "de": "Automatisierung läuft"
+  },
+  {
+    "en": "Failed automation",
+    "de": "Automatisierung fehlgeschlagen"
+  },
+  {
+    "en": "Skipped automation",
+    "de": "Automatisierung übersprungen"
+  },
+  {
+    "en": "Completed automation",
+    "de": "Automatisierung abgeschlossen"
+  },
+  {
+    "en": "More sections",
+    "de": "Weitere Abschnitte"
+  },
+  {
+    "en": "Hidden sections",
+    "de": "Ausgeblendete Abschnitte"
+  },
+  {
+    "en": "More projects",
+    "de": "Weitere Projekte"
+  },
+  {
+    "en": "Hidden projects",
+    "de": "Ausgeblendete Projekte"
+  },
+  {
+    "en": "More machines",
+    "de": "Weitere Rechner"
+  },
+  {
+    "en": "Hidden machines",
+    "de": "Ausgeblendete Rechner"
+  },
+  {
+    "en": "One project only · off until turned on",
+    "de": "Nur ein Projekt · aus, bis eingeschaltet"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use this account.",
+    "de": "Die Anmeldung ist abgelaufen. Melde dich erneut an, um dieses Konto zu nutzen."
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use its models.",
+    "de": "Die Anmeldung ist abgelaufen. Melde dich erneut an, um seine Modelle zu nutzen."
+  },
+  {
+    "en": "Claude authorization URL",
+    "de": "Claude-Autorisierungs-URL"
+  },
+  {
+    "en": "Copy Claude authorization URL",
+    "de": "Claude-Autorisierungs-URL kopieren"
+  },
+  {
+    "en": "Route Claude threads",
+    "de": "Claude-Threads über den Pool leiten"
+  },
+  {
+    "en": "Codex authorization URL",
+    "de": "Codex-Autorisierungs-URL"
+  },
+  {
+    "en": "Copy Codex authorization URL",
+    "de": "Codex-Autorisierungs-URL kopieren"
+  },
+  {
+    "en": "Route Codex threads",
+    "de": "Codex-Threads über den Pool leiten"
+  },
+  {
+    "en": "Default Dockerfile",
+    "de": "Dockerfile des Standard-Images"
+  },
+  {
+    "en": "Working directory: /",
+    "de": "Arbeitsverzeichnis: /"
+  },
+  {
+    "en": "Agents in this project, and nowhere else.",
+    "de": "Agents in diesem Projekt und nirgendwo sonst."
+  },
+  {
+    "en": "Agents in its project, and nowhere else.",
+    "de": "Agents in seinem Projekt und nirgendwo sonst."
+  },
+  {
+    "en": "Row action 1: Empty",
+    "de": "Zeilenaktion 1: Leer"
+  },
+  {
+    "en": "Row action 1: Open in split",
+    "de": "Zeilenaktion 1: In geteilter Ansicht öffnen"
+  },
+  {
+    "en": "Row action 1: Copy link",
+    "de": "Zeilenaktion 1: Link kopieren"
+  },
+  {
+    "en": "Row action 1: New thread in environment",
+    "de": "Zeilenaktion 1: Neuer Thread in der Umgebung"
+  },
+  {
+    "en": "Row action 1: Pin",
+    "de": "Zeilenaktion 1: Anheften"
+  },
+  {
+    "en": "Row action 1: Mark read / unread",
+    "de": "Zeilenaktion 1: Als gelesen / ungelesen markieren"
+  },
+  {
+    "en": "Row action 1: Notify parent",
+    "de": "Zeilenaktion 1: Übergeordneten Thread benachrichtigen"
+  },
+  {
+    "en": "Row action 1: Rename",
+    "de": "Zeilenaktion 1: Umbenennen"
+  },
+  {
+    "en": "Row action 1: Regenerate title",
+    "de": "Zeilenaktion 1: Titel neu erzeugen"
+  },
+  {
+    "en": "Row action 1: Move to section",
+    "de": "Zeilenaktion 1: In Abschnitt verschieben"
+  },
+  {
+    "en": "Row action 1: Archive",
+    "de": "Zeilenaktion 1: Archivieren"
+  },
+  {
+    "en": "Row action 1: Delete",
+    "de": "Zeilenaktion 1: Löschen"
+  },
+  {
+    "en": "Row action 1: Reply to threads",
+    "de": "Zeilenaktion 1: Threads antworten"
+  },
+  {
+    "en": "Row action 1: Notifications",
+    "de": "Zeilenaktion 1: Benachrichtigungen"
+  },
+  {
+    "en": "Row action 2: Empty",
+    "de": "Zeilenaktion 2: Leer"
+  },
+  {
+    "en": "Row action 2: Open in split",
+    "de": "Zeilenaktion 2: In geteilter Ansicht öffnen"
+  },
+  {
+    "en": "Row action 2: Copy link",
+    "de": "Zeilenaktion 2: Link kopieren"
+  },
+  {
+    "en": "Row action 2: New thread in environment",
+    "de": "Zeilenaktion 2: Neuer Thread in der Umgebung"
+  },
+  {
+    "en": "Row action 2: Pin",
+    "de": "Zeilenaktion 2: Anheften"
+  },
+  {
+    "en": "Row action 2: Mark read / unread",
+    "de": "Zeilenaktion 2: Als gelesen / ungelesen markieren"
+  },
+  {
+    "en": "Row action 2: Notify parent",
+    "de": "Zeilenaktion 2: Übergeordneten Thread benachrichtigen"
+  },
+  {
+    "en": "Row action 2: Rename",
+    "de": "Zeilenaktion 2: Umbenennen"
+  },
+  {
+    "en": "Row action 2: Regenerate title",
+    "de": "Zeilenaktion 2: Titel neu erzeugen"
+  },
+  {
+    "en": "Row action 2: Move to section",
+    "de": "Zeilenaktion 2: In Abschnitt verschieben"
+  },
+  {
+    "en": "Row action 2: Archive",
+    "de": "Zeilenaktion 2: Archivieren"
+  },
+  {
+    "en": "Row action 2: Delete",
+    "de": "Zeilenaktion 2: Löschen"
+  },
+  {
+    "en": "Row action 2: Reply to threads",
+    "de": "Zeilenaktion 2: Threads antworten"
+  },
+  {
+    "en": "Row action 2: Notifications",
+    "de": "Zeilenaktion 2: Benachrichtigungen"
+  },
+  {
+    "en": "Row action 3: Empty",
+    "de": "Zeilenaktion 3: Leer"
+  },
+  {
+    "en": "Row action 3: Open in split",
+    "de": "Zeilenaktion 3: In geteilter Ansicht öffnen"
+  },
+  {
+    "en": "Row action 3: Copy link",
+    "de": "Zeilenaktion 3: Link kopieren"
+  },
+  {
+    "en": "Row action 3: New thread in environment",
+    "de": "Zeilenaktion 3: Neuer Thread in der Umgebung"
+  },
+  {
+    "en": "Row action 3: Pin",
+    "de": "Zeilenaktion 3: Anheften"
+  },
+  {
+    "en": "Row action 3: Mark read / unread",
+    "de": "Zeilenaktion 3: Als gelesen / ungelesen markieren"
+  },
+  {
+    "en": "Row action 3: Notify parent",
+    "de": "Zeilenaktion 3: Übergeordneten Thread benachrichtigen"
+  },
+  {
+    "en": "Row action 3: Rename",
+    "de": "Zeilenaktion 3: Umbenennen"
+  },
+  {
+    "en": "Row action 3: Regenerate title",
+    "de": "Zeilenaktion 3: Titel neu erzeugen"
+  },
+  {
+    "en": "Row action 3: Move to section",
+    "de": "Zeilenaktion 3: In Abschnitt verschieben"
+  },
+  {
+    "en": "Row action 3: Archive",
+    "de": "Zeilenaktion 3: Archivieren"
+  },
+  {
+    "en": "Row action 3: Delete",
+    "de": "Zeilenaktion 3: Löschen"
+  },
+  {
+    "en": "Row action 3: Reply to threads",
+    "de": "Zeilenaktion 3: Threads antworten"
+  },
+  {
+    "en": "Row action 3: Notifications",
+    "de": "Zeilenaktion 3: Benachrichtigungen"
+  },
+  {
+    "en": "Pinned — contains a thread open in split",
+    "de": "Angeheftet — enthält einen Thread in geteilter Ansicht"
+  },
+  {
+    "en": "Threads — contains a thread open in split",
+    "de": "Threads — enthält einen Thread in geteilter Ansicht"
+  },
+  {
+    "en": "Personal — contains a thread open in split",
+    "de": "Persönlich — enthält einen Thread in geteilter Ansicht"
+  },
+  {
+    "en": "Unknown machine — contains a thread open in split",
+    "de": "Unbekannter Rechner — enthält einen Thread in geteilter Ansicht"
+  },
+  {
+    "en": "No machine — contains a thread open in split",
+    "de": "Kein Rechner — enthält einen Thread in geteilter Ansicht"
+  },
+  {
+    "en": "Status: Active",
+    "de": "Status: Aktiv"
+  },
+  {
+    "en": "Filters: Status: Active",
+    "de": "Filter: Status: Aktiv"
+  },
+  {
+    "en": "Status: Paused",
+    "de": "Status: Pausiert"
+  },
+  {
+    "en": "Filters: Status: Paused",
+    "de": "Filter: Status: Pausiert"
+  },
+  {
+    "en": "Status: Active, Paused",
+    "de": "Status: Aktiv, Pausiert"
+  },
+  {
+    "en": "Filters: Status: Active, Paused",
+    "de": "Filter: Status: Aktiv, Pausiert"
   }
 ]

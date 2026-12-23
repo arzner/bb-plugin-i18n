@@ -1004,3 +1004,13 @@ full-width colon above
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 成功 3件、失敗 1件、保留中 2件; alone in a badge: 2件失敗, 1件実行中 |
 | the Git plugin's tally ("3 files, +10 -2") | 3個のファイル、+10 -2 |
 | paused (worktrees on a paused machine) | 一時停止中：· 一時停止中 1件 |
+
+## Automations, thread list, MCP gateway, Modal, bb harness, Account Pooler (#273, tier 2, part 3)
+
+| English | ja |
+|---|---|
+| image (a Modal sandbox's container image) | イメージ：イメージ 2、イメージ 2 の Dockerfile（画像 is a picture） |
+| a script's environment variables ("3 env vars") | 3個の環境変数 |
+| a thread open in split (the sidebar's mini-map) | <title> — 分割で開いています; a section: <name> — 分割で開いているスレッドがあります |
+| a row action's slot ("Row action 1: Archive") | 行の操作 1：アーカイブ |
+| the Account Pooler's parent pool | <host> のプールに送られます; a provider's own credentials: 自身の認証情報 |
