@@ -2,25 +2,27 @@
 # builds this image and runs it (tools/livecheck-docker.mjs).
 #
 # Build context: the repository root; Dockerfile.dockerignore next to this file
-# limits it to package.json, package-lock.json and the entrypoint.
+# limits it to package.json, package-lock.json, the CJK font's pin and the
+# entrypoint.
 #
 # Layers, from the one that changes least:
-#   1. Debian, Google Chrome and Debian's CJK font (shared by every tag);
-#   2. bb-app at BB_APP_VERSION (one per bb version, from dict/source/meta.json);
-#   3. the plugin's npm dependencies from package-lock.json;
-#   4. the entrypoint.
+#   1. Debian and Google Chrome (shared by every tag);
+#   2. CI's CJK font, the pinned package of .github/actions/cjk-font (#417);
+#   3. bb-app at BB_APP_VERSION (one per bb version, from dict/source/meta.json);
+#   4. the plugin's npm dependencies from package-lock.json;
+#   5. the entrypoint.
 
 FROM node:24-bookworm-slim
 
 # Google Chrome stable, the browser CI's runner has and `channel: "chrome"`
-# finds; Debian's fonts-noto-cjk (CI pins Ubuntu 26.04's, a newer version:
-# #417), so zh-CN renders Han characters;
-# iproute2 and iptables for the entrypoint's isolation; git because bb expects it.
+# finds (with fontconfig and its only other font, fonts-liberation); iproute2
+# and iptables for the entrypoint's isolation; git because bb expects it. Not
+# Debian's fonts-noto-cjk: an older version than CI's (#417).
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
     [ "$arch" = amd64 ] || { echo "Google Chrome has no Linux build for $arch" >&2; exit 1; }; \
     apt-get update -qq; \
-    apt-get install -y -qq --no-install-recommends ca-certificates curl gnupg git iproute2 iptables fonts-noto-cjk; \
+    apt-get install -y -qq --no-install-recommends ca-certificates curl gnupg git iproute2 iptables; \
     install -d -m 0755 /etc/apt/keyrings; \
     curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg; \
     echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" \
@@ -30,8 +32,43 @@ RUN set -eux; \
     apt-get purge -y -qq gnupg; \
     apt-get autoremove -y -qq; \
     rm -rf /var/lib/apt/lists/*; \
-    test -n "$(fc-list :lang=zh-cn family)"; \
+    command -v fc-list; \
     google-chrome-stable --version
+
+# The CJK font CI installs (#417): fonts-noto-cjk of Ubuntu 26.04, the file
+# pinned by version and SHA-256 in .github/actions/cjk-font/fonts-noto-cjk.env,
+# which CI's action reads too. It has no dependencies; dpkg installs it on
+# Debian (and would replace Debian's own, were it there). From the Ubuntu
+# archive, a minute per try, two mirrors, two rounds; the checksum decides.
+# Without it zh-CN, zh-TW, ja and ko render boxes, and so does the language
+# menu of every language.
+COPY .github/actions/cjk-font/fonts-noto-cjk.env /opt/livecheck/fonts-noto-cjk.env
+RUN set -eux; \
+    pin=/opt/livecheck/fonts-noto-cjk.env; \
+    version="$(sed -n 's/^VERSION=//p' "$pin")"; \
+    sha256="$(sed -n 's/^SHA256=//p' "$pin")"; \
+    echo "$version" | grep -Eqx '[0-9]+:[0-9A-Za-z.+~-]+'; \
+    echo "$sha256" | grep -Eqx '[0-9a-f]{64}'; \
+    file="fonts-noto-cjk_${version#*:}_all.deb"; \
+    deb="/tmp/$file"; \
+    for round in 1 2; do \
+      for mirror in http://archive.ubuntu.com/ubuntu https://mirrors.edge.kernel.org/ubuntu; do \
+        if curl --fail --silent --show-error --location --connect-timeout 15 --max-time 60 \
+             --speed-limit 1000000 --speed-time 15 --output "$deb" "$mirror/pool/main/f/fonts-noto-cjk/$file" && \
+           echo "$sha256  $deb" | sha256sum --check --quiet --strict; then \
+          break 2; \
+        fi; \
+        rm -f "$deb"; \
+        echo "$file not fetched from $mirror (round $round)" >&2; \
+      done; \
+      sleep 10; \
+    done; \
+    echo "$sha256  $deb" | sha256sum --check --quiet --strict; \
+    dpkg -i "$deb"; \
+    rm -f "$deb"; \
+    [ "$(dpkg-query -W -f '${Version}' fonts-noto-cjk)" = "$version" ]; \
+    fc-cache -f; \
+    for lang in zh-cn zh-tw ja ko; do test -n "$(fc-list ":lang=$lang" family)"; done
 
 # Declared here, not at the top: a new bb version reuses the layers above.
 ARG BB_APP_VERSION

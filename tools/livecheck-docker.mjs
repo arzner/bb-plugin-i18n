@@ -44,6 +44,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { BUILD_PREFIX, removeDir, startOf, sweep, writeMarker } from "./livecheck-cleanup.mjs";
+import { LIVE_PORTS } from "./livecheck-report.mjs";
 
 export const IMAGE = "bb-plugin-i18n-livecheck";
 
@@ -96,8 +97,8 @@ export function plan(argv, { cwd = process.cwd(), meta } = {}) {
   if (values.port) {
     // The container rejects 38886-38887 even on its own loopback.
     const port = Number(values.port);
-    if ([port, port + 1].some((used) => used === 38886 || used === 38887)) {
-      throw new Error(`--port ${values.port}: 38886 and 38887 belong to the bb you work in`);
+    if ([port, port + 1].some((used) => LIVE_PORTS.includes(used))) {
+      throw new Error(`--port ${values.port}: ${LIVE_PORTS.join(" and ")} belong to the bb you work in`);
     }
     args.push("--port", values.port);
   }

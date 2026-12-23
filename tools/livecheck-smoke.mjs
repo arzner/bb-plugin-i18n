@@ -4,7 +4,7 @@
  * tool does not read as a broken translation.
  *
  * Builds and runs the image of `npm run livecheck:docker` (same isolation:
- * the bb you work in cannot be reached) and, inside it, runs the check three
+ * the bb you work in cannot be reached) and, inside it, runs the check four
  * times:
  *
  *   screen       one screen in one language on a throwaway bb: exit code 0,
@@ -14,11 +14,18 @@
  *                the check does not crash but writes a report whose only
  *                problem ("Not checked") is the port in use, exit code 1;
  *   no-page      against a server (--base) with a page that shows no
- *                translated label, one whose connection drops, and two
- *                translated pages covered by the first-run guide's stepper
- *                and by a dialog: one "Not checked" entry per page and
+ *                translated label, two translated pages covered by the
+ *                first-run guide's stepper and by a dialog, and one whose
+ *                connection drops: one "Not checked" entry per page and
  *                window size, and one for the phone's drawer, exit code 1;
- *                no covered page is scored.
+ *                no covered page is scored. The translated page right after
+ *                the dropped connection must be scored (#85);
+ *   guard        against the stand-in server (--base), whose page redirects
+ *                on its own origin and then to a stand-in port of the bb you
+ *                work in, which the check's browser is kept off
+ *                (LIVECHECK_BLOCK_PORTS, #346): the navigation fails at
+ *                every window size, the log names the port it was kept
+ *                off, and nothing reaches the stand-in, exit code 1.
  *
  * No scenario may leave a temp directory of the check behind
  * (tools/livecheck-cleanup.mjs). Before `screen` the smoke plants the
@@ -32,7 +39,7 @@
  *   --locale <l>       the language to check (default de)
  *   --bb-version <v>   bb-app version (default: dict/source/meta.json)
  *   --out <dir>        where each smoke run writes the reports and logs of
- *                      its three checks, in a new smoke-XXXXXX directory
+ *                      its four checks, in a new smoke-XXXXXX directory
  *                      (default livecheck-report-smoke)
  *   --rebuild          build the image from scratch
  *
@@ -60,8 +67,20 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SCREEN = "/settings/appearance";
 /** Port of the throwaway bb in the container (the check's default). */
 export const PORT = 39886;
-/** Port of the server that stands in for a bb in the `no-page` scenario. */
+/** Port of the server that stands in for a bb in the `no-page` and `guard` scenarios. */
 export const FAKE_PORT = 39890;
+/**
+ * The `guard` scenario's stand-in for a port of the bb you work in: the
+ * check's browser is kept off it as off 38886 and 38887
+ * (LIVECHECK_BLOCK_PORTS), and what listens there must get nothing.
+ */
+export const GUARDED_PORT = 39894;
+/** The `guard` scenario's route, and where the stand-in server sends it: once on its own origin, then to GUARDED_PORT. */
+export const GUARD_ROUTE = "/hop";
+export const REDIRECTS = {
+  [GUARD_ROUTE]: "/redirect",
+  "/redirect": `http://127.0.0.1:${GUARDED_PORT}/`,
+};
 /** The window sizes the check opens every screen in (tools/livecheck.mjs). */
 export const WIDTHS = LAYOUTS.map(({ viewport }) => viewport.width);
 /** Phone-only screens after the routes: the drawer and a thread's long-press menu. */
@@ -71,10 +90,13 @@ export const NO_PAGE_ROUTES = {
   "/blank": "no translated label",
   "/guide": "translated, under the first-run guide",
   "/dialog": "translated, under a dialog",
-  // Last: Chrome commits its error page after page.goto has failed, which
-  // would interrupt the navigation to the next page.
   "/drop": "connection dropped",
+  // Chrome commits its error page after page.goto of /drop has failed; the
+  // next page must still be opened and scored (#85).
+  "/after": "translated, scored",
 };
+/** The one page of the stand-in server that is scored. */
+export const SCORED = "/after";
 /** What the check reports for a covered page of the stand-in server. */
 export const COVERED = {
   "/guide": "the first-run guide (Projects) covers the screen",
@@ -140,6 +162,7 @@ export function fakePage(route, label) {
       '<header><nav aria-label="Setup steps"><button type="button" aria-label="Agent">1</button>' +
       `<button type="button" aria-current="step" aria-label="Projects">2</button></nav></header><h1>${text}</h1>`,
     "/dialog": `<main><p>${text}</p></main><div role="dialog" aria-label="Smoke notice"><p>${text}</p></div>`,
+    [SCORED]: `<main><h1>${text}</h1></main>`,
   }[route];
   return body === undefined ? null : `<!doctype html><html><body>${body}</body></html>`;
 }
@@ -296,17 +319,61 @@ export function portTakenErrors(run, { port }) {
   return errors;
 }
 
-/** The `no-page` scenario: one problem per page and window size, no abort. */
-export function noPageErrors(run, { locale }) {
+/**
+ * The `guard` scenario (#346): the redirect to GUARDED_PORT fails as a
+ * navigation at every window size (and the phone's drawer finds no bb), the
+ * check's log names the address it kept the browser off, and the stand-in
+ * got no request (`hits`: what reached it).
+ */
+export function guardErrors(run, { locale, hits = [] }) {
+  const { errors, usable } = runErrors(run, 1);
+  const check = (ok, text) => ok || errors.push(text);
+  check(!hits.length, `the browser reached the stand-in of the bb you work in: ${hits.join(", ")}`);
+  check(
+    run.log?.includes(`kept the browser off ${REDIRECTS["/redirect"]}`),
+    `the log does not say the browser was kept off ${REDIRECTS["/redirect"]}`,
+  );
+  if (!usable) return errors;
+  const problems = run.report.problems ?? [];
+  const name = slug(GUARD_ROUTE);
+  for (const width of WIDTHS) {
+    const found = problems.filter((item) => item.startsWith(`${locale} ${name}@${width}: `));
+    check(
+      found.length === 1 && /page\.goto: net::ERR_NAME_NOT_RESOLVED/.test(found[0]),
+      `${name}@${width} is not reported as kept off the stand-in: ${JSON.stringify(found)}`,
+    );
+  }
+  check(
+    problems.length === WIDTHS.length + 1 && problems.some((item) => item.startsWith(`${locale} drawer@${PHONE_WIDTH}: `)),
+    `${problems.length} problems, expected one per window size and the phone's drawer: ${JSON.stringify(problems)}`,
+  );
+  check(!problems.some((item) => item.startsWith("aborted")), "the check aborted");
+  return errors;
+}
+
+/**
+ * The `no-page` scenario: one problem per page that fails and window size,
+ * none for SCORED, which is scored right after the dropped connection (#85)
+ * and opened once at every window size (`visits`: how often the stand-in
+ * served it; the window size between desktop and phone keeps no screen of
+ * its own); no abort.
+ */
+export function noPageErrors(run, { locale, visits }) {
   const { errors, usable } = runErrors(run, 1);
   const { report, markdown = "" } = run;
-  if (!usable) return errors;
   const check = (ok, text) => ok || errors.push(text);
-  check(report.complete === false, "complete although no page loaded");
+  check(
+    visits === WIDTHS.length,
+    `${SCORED} was opened ${visits} times, expected once per window size (${WIDTHS.length})`,
+  );
+  if (!usable) return errors;
+  check(report.complete === false, "complete although most pages did not load");
   const problems = report.problems ?? [];
   const expected = [];
   for (const width of WIDTHS) {
-    for (const route of Object.keys(NO_PAGE_ROUTES)) expected.push(`${locale} ${slug(route)}@${width}: `);
+    for (const route of Object.keys(NO_PAGE_ROUTES)) {
+      if (route !== SCORED) expected.push(`${locale} ${slug(route)}@${width}: `);
+    }
   }
   // Without a bb there is no drawer to open on the phone.
   expected.push(`${locale} drawer@${PHONE_WIDTH}: `);
@@ -337,14 +404,28 @@ export function noPageErrors(run, { locale }) {
     );
   }
   check(!problems.some((item) => item.startsWith("aborted")), "the check aborted");
+  const scored = slug(SCORED);
+  for (const width of WIDTHS) {
+    const found = problems.filter((item) => item.startsWith(`${locale} ${scored}@${width}: `));
+    check(!found.length, `${scored}@${width}, right after the dropped connection, was not checked: ${JSON.stringify(found)}`);
+  }
+  // Only the page after the dropped connection, and with translated labels.
+  const only = (data, screen) =>
+    JSON.stringify(data?.screens?.map(({ screen: name }) => name)) === JSON.stringify([screen]) &&
+    data.screens[0].translated > 0 &&
+    data.translatedNodes === data.screens[0].translated;
   const data = report.locales?.[locale];
-  check(data?.screens?.length === 0 && data.translatedNodes === 0, "a screen was counted although none loaded or was free");
+  check(only(data, scored), `the screens counted are not just ${scored}: ${JSON.stringify(data?.screens)}`);
   const phone = report.compact?.locales?.[locale];
-  check(phone?.screens?.length === 0 && phone.translatedNodes === 0, "a phone screen was counted although none loaded or was free");
+  check(
+    only(phone, `${scored}@${PHONE_WIDTH}`),
+    `the phone screens counted are not just ${scored}@${PHONE_WIDTH}: ${JSON.stringify(phone?.screens)}`,
+  );
   check(markdown.includes("### Not checked"), "report.md lists nothing as not checked");
-  for (const name of ["blank", ...Object.keys(COVERED).map(slug)]) {
+  for (const name of ["blank", ...Object.keys(COVERED).map(slug), scored]) {
     check(run.files?.includes(`${locale}/${name}.png`), `no screenshot of ${name}`);
   }
+  check(run.files?.includes(`${locale}/${scored}@${PHONE_WIDTH}.png`), `no phone screenshot of ${scored}`);
   return errors;
 }
 
@@ -362,8 +443,11 @@ function listFiles(dir) {
     .sort();
 }
 
-/** Runs tools/livecheck.mjs with `args` and collects what it left in its own report directory. */
-async function runCheck(out, name, args, timeoutMs) {
+/**
+ * Runs tools/livecheck.mjs with `args` (and `env` added to this process's)
+ * and collects what it left in its own report directory, and its log.
+ */
+async function runCheck(out, name, args, timeoutMs, env = {}) {
   const dir = join(out, name);
   mkdirSync(dir);
   const logPath = join(out, `${name}.log`);
@@ -371,6 +455,7 @@ async function runCheck(out, name, args, timeoutMs) {
   const started = Date.now();
   const child = spawn(process.execPath, [join(root, "tools", "livecheck.mjs"), ...args, "--out", dir], {
     cwd: root,
+    env: { ...process.env, ...env },
     stdio: ["ignore", logFile, logFile],
   });
   let timedOut = false;
@@ -386,6 +471,7 @@ async function runCheck(out, name, args, timeoutMs) {
   });
   clearTimeout(timer);
   const run = { code, timedOut, seconds: Math.round((Date.now() - started) / 1000), logPath, files: listFiles(dir) };
+  run.log = readFileSync(logPath, "utf8");
   try {
     run.report = JSON.parse(readFileSync(join(dir, "report.json"), "utf8"));
   } catch (error) {
@@ -494,7 +580,9 @@ async function inContainer(values) {
         const { default: dictionary } = await import(
           pathToFileURL(join(root, "src", "dictionaries", `${locale}.ts`)).href
         );
+        let visits = 0;
         const fake = createServer((request, response) => {
+          if (request.url === SCORED) visits += 1;
           const html = fakePage(request.url, dictionary.Settings);
           if (html === null) {
             request.socket.destroy();
@@ -507,10 +595,47 @@ async function inContainer(values) {
         try {
           const base = `http://127.0.0.1:${FAKE_PORT}`;
           const run = await runCheck(out, "no-page", [...common, "--base", base, ...Object.keys(NO_PAGE_ROUTES)], 240000);
-          return { run, errors: noPageErrors(run, { locale }) };
+          return { run, errors: noPageErrors(run, { locale, visits }) };
         } finally {
           fake.closeAllConnections();
           await close(fake);
+        }
+      },
+    },
+    {
+      name: "guard",
+      async run() {
+        // What reaches the stand-in for the bb you work in: nothing may.
+        const hits = [];
+        const trap = createServer((request, response) => {
+          hits.push(request.url);
+          response.end("the bb you work in");
+        });
+        trap.on("upgrade", (request, socket) => {
+          hits.push(`upgrade ${request.url}`);
+          socket.destroy();
+        });
+        const fake = createServer((request, response) => {
+          const location = REDIRECTS[request.url];
+          if (location) response.writeHead(302, { location });
+          response.end();
+        });
+        await listen(trap, GUARDED_PORT);
+        try {
+          await listen(fake, FAKE_PORT);
+          try {
+            const base = `http://127.0.0.1:${FAKE_PORT}`;
+            const run = await runCheck(out, "guard", [...common, "--base", base, GUARD_ROUTE], 240000, {
+              LIVECHECK_BLOCK_PORTS: String(GUARDED_PORT),
+            });
+            return { run, errors: guardErrors(run, { locale, hits }) };
+          } finally {
+            fake.closeAllConnections();
+            await close(fake);
+          }
+        } finally {
+          trap.closeAllConnections();
+          await close(trap);
         }
       },
     },

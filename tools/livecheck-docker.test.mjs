@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { describe, expect, it } from "vitest";
@@ -129,5 +132,45 @@ describe("runArgs", () => {
     expect(args).toContain("LIVECHECK_BLOCK=192.168.143.49 172.17.0.1");
     expect(args).toContain("LIVECHECK_UID=1000");
     expect(args.slice(-6)).toEqual([`${IMAGE}:bb-0.51.0`, "--no-threads", "--bb-version", "0.51.0", "--out", "/out"]);
+  });
+});
+
+describe("the CJK font of the image and of CI (#417)", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const read = (path) => readFileSync(join(root, path), "utf8");
+  const PIN = ".github/actions/cjk-font/fonts-noto-cjk.env";
+  const pin = read(PIN);
+  const values = (key) => [...pin.matchAll(new RegExp(`^${key}=(.*)$`, "gm"))].map((match) => match[1]);
+  const [version] = values("VERSION");
+  const [sha256] = values("SHA256");
+
+  it("is pinned once, by a version and a SHA-256", () => {
+    expect(values("VERSION")).toHaveLength(1);
+    expect(values("SHA256")).toHaveLength(1);
+    expect(version).toMatch(/^[0-9]+:[0-9A-Za-z.+~-]+$/);
+    expect(sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it("is read from that one place by CI's action and by the image, which repeat neither", () => {
+    const action = read(".github/actions/cjk-font/action.yml");
+    const dockerfile = read("docker/livecheck/Dockerfile");
+    expect(action).toContain('PIN="$GITHUB_ACTION_PATH/fonts-noto-cjk.env"');
+    expect(dockerfile).toContain(`COPY ${PIN} /opt/livecheck/fonts-noto-cjk.env`);
+    for (const text of [action, dockerfile]) {
+      expect(text).not.toContain(version.split(":")[1]);
+      expect(text).not.toContain(sha256.slice(0, 16));
+    }
+    // The build context lets the pin in.
+    expect(read("docker/livecheck/Dockerfile.dockerignore").split("\n")).toContain(`!${PIN}`);
+  });
+
+  it("is not Debian's in the image: apt installs no fonts-noto-cjk, dpkg the pinned file", () => {
+    const dockerfile = read("docker/livecheck/Dockerfile");
+    const aptInstalls = dockerfile.split("\n").filter((line) => /apt-get install/.test(line));
+    expect(aptInstalls.length).toBeGreaterThan(0);
+    for (const line of aptInstalls) expect(line).not.toMatch(/fonts-noto-cjk/);
+    expect(dockerfile).toMatch(/dpkg -i "\$deb"/);
+    expect(dockerfile).toMatch(/sha256sum --check --quiet --strict/);
+    expect(dockerfile).toMatch(/dpkg-query -W -f '\$\{Version\}' fonts-noto-cjk\)" = "\$version"/);
   });
 });
