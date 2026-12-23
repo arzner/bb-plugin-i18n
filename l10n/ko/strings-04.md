@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open quick palette | 빠른 팔레트 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open server settings | 서버 설정 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open settings | 설정 열기 | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
+| Open settings to add or manage bb servers. | bb 서버를 추가하거나 관리하려면 설정을 여세요. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open source | 소스 열기 | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
+| Open System Settings | 시스템 설정 열기 | SettingsView (text) | `src/bb-0.51-04.json` |
+| Open Tasks | 작업 열기 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Open terminal | 터미널 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open terminal link? | 터미널 링크를 여시겠습니까? | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open TestFlight | TestFlight 열기 | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
+| Open the bb app and scan this code: | bb 앱을 열고 이 코드를 스캔하세요: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Open the bb app download | bb 앱 다운로드 열기 | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
+| Open the bb app in TestFlight | TestFlight에서 bb 앱 열기 | SettingsView (label) | `src/bb-0.52-01.json` |
+| Open the dashboard | 대시보드 열기 | plugin connect (linkLabel) | `src/bb-0.52-04.json` |
+| Open the find bar for the active embedded browser page. | 활성 내장 브라우저 페이지의 찾기 표시줄을 엽니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the new address | 새 주소 열기 | ServerMoveOverlayController (text) | `src/bb-0.51-04.json` |
+| Open the next visible sidebar thread. | 사이드바에 보이는 다음 스레드를 엽니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the notification center to read and clear past notifications. | 알림 센터를 열어 지난 알림을 읽고 지웁니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the previous visible sidebar thread. | 사이드바에 보이는 이전 스레드를 엽니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the sign-in page again | 로그인 페이지 다시 열기 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Open the thread's folder in the preferred editor or terminal. | 스레드 폴더를 기본 편집기나 터미널에서 엽니다. | app-command-metadata (text) | `src/bb-0.52-01.json` |
 | Open the verification page, sign in to ChatGPT, and enter this code. | 확인 페이지를 열고 ChatGPT에 로그인한 다음 이 코드를 입력하세요. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Open the workspace in the preferred editor or terminal. | 기본 설정 편집기나 터미널에서 작업 영역을 엽니다. |  | `src/bb-0.51-04.json` |
@@ -70,6 +90,7 @@
 | Other machines and your phone connect to bb over these routes. | 다른 머신과 휴대폰은 이 경로로 bb에 연결합니다. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
 | Other machines cannot reach localhost. Use a domain or shared-network address. | 다른 머신은 localhost에 접속할 수 없습니다. 도메인이나 공유 네트워크 주소를 사용하세요. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Other requirements | 기타 요구 사항 | ToolsView (summary) | `src/bb-0.51-05.json` |
+| Other threads get it only if it is switched on for them. | 다른 스레드는 해당 스레드에서 켠 경우에만 사용할 수 있습니다. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Other work | 기타 작업 | plugin workflows (title) | `src/bb-0.51-09.json` |
 | Other worktrees | 기타 워크트리 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Other… | 기타… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
@@ -315,6 +336,7 @@
 | Properties | 속성 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Proposed deletion | 삭제 제안됨 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Protect credentials or prevent unsafe code. | 자격 증명을 보호하거나 안전하지 않은 코드를 막습니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Protocol | 프로토콜 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | 사용할 프로토콜 세대: auto는 서버를 조사하고, modern은 2026-07-28, legacy는 2025-11-25 이전입니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | 프로토타이핑 랩 | thread-detail (title) | `src/bb-0.51-05.json` |
 | Provider | 공급자 | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.51-05.json` |
@@ -986,27 +1008,5 @@
 | Send options | 보내기 옵션 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | 등록된 휴대폰과 태블릿으로 푸시 메시지를 보냅니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | 테스트 알림 보내기 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Send time removed | 보낼 시간 제거됨 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send to main thread | 메인 스레드로 보내기 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Send voice input | 음성 입력 보내기 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Sender thread unavailable | 보낸 스레드를 사용할 수 없음 | index (text) | `src/bb-0.51-06.json` |
-| Sending after bb restarts to update | bb 업데이트 후 전송 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sending response… | 응답 보내는 중… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
-| Sending when the thread stops | 스레드가 멈추면 전송 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sending… | 보내는 중… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Sends | 전송 예정: | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
-| Sent | 보냄 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent a BB system message | BB 시스템 메시지 보냄 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent an agent message | 에이전트 메시지 보냄 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent attachments | 보낸 첨부 파일 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent to main thread | 메인 스레드로 보냄 | plugin side-chat (text) | `src/bb-0.51-10.json` |
-| Serve ports are in use | Serve 포트가 사용 중입니다 | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Server | 서버 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
-| Server (detected) | 서버 (감지됨) |  | `src/bb-0.52-02.json` |
-| Server address | 서버 주소 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
-| Server machine | 서버 머신 | plugin docs (text) | `src/bb-0.51-10.json` |
-| Server move | 서버 이전 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Server move abandoned | 서버 이전 중단됨 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server move cancelled | 서버 이전 취소됨 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

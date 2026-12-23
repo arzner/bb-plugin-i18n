@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5191 |
+| translated | 5218 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 843 |
+| templates | 848 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy setup log |
-| [2](strings-02.md) | Copy source checkout path | Homepage section |
-| [3](strings-03.md) | Host | Open the sign-in page again |
-| [4](strings-04.md) | Open the thread's folder in the preferre… | Server move cancelled |
-| [5](strings-05.md) | Server move stopped | Use bb in Russian, German, Simplified Ch… |
-| [6](strings-06.md) | Use bb in Russian, German, Simplified Ch… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy pairing code |
+| [2](strings-02.md) | Copy path | Hide from sidebar |
+| [3](strings-03.md) | Hide machines | Open PRs |
+| [4](strings-04.md) | Open quick palette | Send test notification |
+| [5](strings-05.md) | Send time removed | Usage could not be refreshed. |
+| [6](strings-06.md) | Usage could not be refreshed. Showing la… | ⚡ agent |
 
 ## Templates
 
@@ -932,6 +932,11 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 기기 토큰 요청 실패(상태 `{n}`) |
 | Meta device token request failed with status `{n}` | Meta 기기 토큰 요청 실패(상태 `{n}`) |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 기기 인증 실패(상태 `{n}`) |
+| Its tools are named `{name}`\_\_\<tool\>. | 도구 이름은 `{name}`\_\_\<도구\> 형식입니다. |
+| Now `{name}`. Its sign-in is forgotten. | 현재: `{name}`. 로그인 정보는 삭제됩니다. |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 프로젝트 `{name}`. 정의만 복사됩니다. 키는 복사되지 않고 아무것도 실행되지 않습니다. |
+| `{n}` keys, which you enter next | 키 `{n}`개(다음 단계에서 입력) |
+| `{n}` new keys, which you enter next | 새 키 `{n}`개(다음 단계에서 입력) |
 
 ## Hints with the name their place shows
 

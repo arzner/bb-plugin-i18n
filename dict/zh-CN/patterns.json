@@ -1093,5 +1093,10 @@
   { "en": "Kimi Code device token request failed with status {n}", "zh-CN": "Kimi Code 设备令牌请求失败，状态 {n}" },
   { "en": "Kimi Code device token request failed (status {n})", "zh-CN": "Kimi Code 设备令牌请求失败（状态 {n}）" },
   { "en": "Meta device token request failed with status {n}", "zh-CN": "Meta 设备令牌请求失败，状态 {n}" },
-  { "en": "OpenAI Codex device auth failed with status {n}", "zh-CN": "OpenAI Codex 设备授权失败，状态 {n}" }
+  { "en": "OpenAI Codex device auth failed with status {n}", "zh-CN": "OpenAI Codex 设备授权失败，状态 {n}" },
+  { "en": "Its tools are named {name}__<tool>.", "zh-CN": "其工具名称为 {name}__<工具>。" },
+  { "en": "Now {name}. Its sign-in is forgotten.", "zh-CN": "当前为 {name}。其登录信息将被清除。" },
+  { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "zh-CN": "项目 {name}。只复制定义：不复制密钥，也不运行任何内容。" },
+  { "en": "{n} keys, which you enter next", "zh-CN": "{n} 个密钥（接下来输入）" },
+  { "en": "{n} new keys, which you enter next", "zh-CN": "{n} 个新密钥（接下来输入）" }
 ]

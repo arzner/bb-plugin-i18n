@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set priority, currently High | 设置优先级，当前为“高” |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | 设置优先级，当前为“低” |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | 设置优先级，当前为“中” |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | 设置优先级，当前为“无优先级” |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | 设置优先级，当前为“紧急” |  | `src/bb-0.52-templates.json` |
+| Set priority… | 设置优先级… | plugin account-pool (text) | `src/bb-0.51-04.json` |
+| Set the count for one machine's checkout only, as \`bb host list\` prints its id | 仅为某台机器的工作副本设置数量，使用 \`bb host list\` 输出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
+| Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | 设置默认智能体及其在提供商选择器中的顺序。在“插件”中各提供商的插件页面上配置该提供商。 |  | `src/bb-0.51-04.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | 请在插件设置中设置 tokenId 和 tokenSecret。 |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | 请在插件设置中设置 tokenId。 |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | 请在插件设置中设置 tokenSecret。 |  | `src/bb-0.52-templates.json` |
+| Set up | 设置 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-05.json` |
+| Set up a project on it → | 在其上设置项目 → |  | `src/bb-0.51-04.json` |
+| Set up by bb | 由 bb 设置 | plugin tailscale (text) | `src/bb-0.51-11.json` |
+| Set up machine access | 设置机器访问 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-05.json` |
+| Set up outside bb, so bb won't remove it | 在 bb 之外设置，因此 bb 不会删除它 | plugin tailscale (text) | `src/bb-0.51-11.json` |
+| Set up remote access | 设置远程访问 |  | `src/bb-0.51-04.json` |
+| Set up remote access first, then come back here to get a pairing command that works from anywhere. | 请先设置远程访问，然后回到这里获取可在任何地方使用的配对命令。 |  | `src/bb-0.51-04.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | 在“设置 → Tailscale”中为 bb 设置 Tailscale Serve，或运行 bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | 为此 bb 设置 Tailscale Serve（端口 443；若 443 被占用则使用 bb 自己的端口） | plugin tailscale (summary) | `src/bb-0.51-11.json` |
+| Set up, but not answering yet | 已设置，但尚未响应 | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | 设置在机器的预热工作树中哪些项目文件夹会获得工作树 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 设置机器的图标以及离线时是否提醒。bb 会根据硬件识别类型。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | 设置中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | 正在设置环境… | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -40,7 +62,7 @@
 | Ship the release | 发布版本 |  | `src/bb-0.51-04.json` |
 | Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | 仅以可下载的二进制文件形式提供。请自行安装，然后在“自定义智能体”中连同其命令一起添加。 | plugin provider-acp (text) | `src/bb-0.51-09.json` |
 | Ships with bb | 随 bb 提供 | plugin skills (tooltip) | `src/bb-0.51-14.json` |
-| Short name | 短名称 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name | 短名称 | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 作为服务器工具名前缀的短名称，如 linear\_\_create\_issue：小写字母、数字和单个下划线，最多 32 个字符。默认根据名称生成 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Short TTL cache | 短 TTL 缓存 |  | `src/bb-0.51-04.json` |
 | Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | 短时有效的配对码，以及账号操作（如注册或撤销机器）的审计日志。 |  | `src/bb-0.51-04.json` |
@@ -184,7 +206,7 @@
 | Sign out of your bb account? | 退出你的 bb 账号？ | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | 使用 bb account 将此 bb 登录或退出其 getbb.app 账号，并查看远程访问和托管服务使用的是哪个账号。 |  | `src/bb-0.51-04.json` |
 | Sign this bb in to your getbb.app account | 将此 bb 登录到你的 getbb.app 账号 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 登录 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in | 登录 | SettingsView, plugin mcp-gateway (cardRow.label, text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | 登录代码 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-08.json` |
 | Sign-in code copied | 登录代码已复制 | plugin account-pool (text) | `src/bb-0.51-04.json` |
 | Sign-in didn't finish · try again | 登录未完成 · 重试 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-07.json` |
@@ -234,6 +256,7 @@
 | Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 | Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Some ticked models are in no catalogue seen here. They will be saved by name only. | 部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。 |  | `src/bb-0.51-04.json` |
+| Someone switched these off. They come back for every agent. | 有人关闭了这些工具。它们将对所有智能体恢复可用。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Something went wrong. Please close this window and try again. | 出了点问题。请关闭此窗口后重试。 | index (message) | `src/bb-0.51-06.json` |
 | Something went wrong. Try again. | 出了点问题，请重试。 |  | `src/bb-0.51-04.json` |
 | Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.51-04.json` |
@@ -780,6 +803,7 @@
 | This tab is open in another bb window | 此标签页已在另一个 bb 窗口中打开 | BrowserTabDeck (title) | `src/bb-0.51-05.json` |
 | This tab is open in the bb desktop app. | 此标签页已在 bb 桌面应用中打开。 | BrowserTabDeck (body) | `src/bb-0.51-05.json` |
 | This tab is open on another computer | 此标签页已在另一台计算机上打开 | BrowserTabDeck (title) | `src/bb-0.51-05.json` |
+| This thread | 此对话 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | This thread failed and cannot continue. | 此对话已失败，无法继续。 | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | 此对话是以下对话的子对话： | thread-detail (bodyLead) | `src/bb-0.51-13.json` |
 | This thread is a side chat of | 此对话是以下对话的侧边对话： |  | `src/bb-0.51-05.json` |
@@ -956,6 +980,7 @@
 | Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在通过本地网络路由、Tailscale 或代理向其他设备开放 bb 之前，请先开启“要求登录”。这台电脑永远无需登录。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on tools | 开启工具 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 如果你的智能体 CLI 在 bb 之外更新，请关闭此项。此页面仍会列出它们的更新。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 关闭后，所有新轮次（包括来自排队消息和自动化的轮次）都使用默认服务等级。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Turning off keeps this bb signed in to your bb account. | 关闭后，此 bb 仍保持登录你的 bb 账号。 | plugin connect (note) | `src/bb-0.51-05.json` |
@@ -983,30 +1008,5 @@
 | Ultrafast mode | Ultrafast 模式 |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | 无法检查更新。你仍然可以下载最新的 APK。 |  | `src/bb-0.51-13.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | 无法读取剪贴板。请使用键盘的粘贴操作。 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
-| Unarchive | 取消归档 | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-07.json` |
-| Unarchive the parent thread first or choose another parent. | 请先取消归档父对话，或选择其他父对话。 | index (body) | `src/bb-0.51-07.json` |
-| Unarchive the thread first. | 请先取消归档该对话。 | index (body) | `src/bb-0.51-07.json` |
-| Unarchive thread | 取消归档对话 | thread-unarchive-button (aria-label) | `src/bb-0.51-13.json` |
-| Unarchiving... | 正在取消归档… | thread-detail (pendingLabel) | `src/bb-0.51-13.json` |
-| Unassign me | 取消分配给我 | plugin github (text) | `src/bb-0.51-09.json` |
-| Unassigned | 未分配 | SettingsView (text) | `src/bb-0.51-13.json` |
-| unassigned | 已取消分配 |  | `core.json` |
-| Unattributed | 未归类 |  | `src/claude-code-context.json` |
-| Unavailable | 不可用 | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/bb-0.51-07.json` |
-| Unavailable for this version of BB. | 不适用于此版本的 BB。 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Unavailable method | 不可用的方式 |  | `src/bb-0.51-05.json` |
-| Unavailable microphone | 不可用的麦克风 |  | `src/bb-0.51-05.json` |
-| Unavailable plugin | 不可用的插件 | SettingsView (title) | `src/bb-0.51-13.json` |
-| Unavailable thread | 不可用的对话 | index, root-compose (label, text) | `src/bb-0.51-07.json` |
-| Unavailable while offline | 离线时不可用 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
-| Unavailable — machine removed | 不可用 — 机器已移除 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Uncommitted | 未提交 | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/bb-0.51-09.json` |
-| Uncommitted changes | 未提交的更改 | plugin git (label) | `src/bb-0.51-05.json` |
-| Uncommitted files | 未提交的文件 | plugin git (label) | `src/bb-0.51-09.json` |
-| Understand or control token, context-window, and provider-quota use. | 了解或控制 token、上下文窗口和提供商配额的使用。 | index, marketplace (description) | `src/bb-0.51-07.json` |
-| Understand, inspect, build, or debug bb and its plugin surfaces. | 了解、检查、构建或调试 bb 及其插件接口。 | index, marketplace (description) | `src/bb-0.51-07.json` |
-| Undo | 撤销 | index, plugin docs, plugin monaco-editor (text, label) | `src/bb-0.51-07.json` |
-| Unexpected cleanup result | 意外的清理结果 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Unexpected status payload. | 意外的状态数据。 | plugin connect, plugin tailscale (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

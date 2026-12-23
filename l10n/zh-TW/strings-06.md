@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be refreshed. Showing last update. | 無法重新整理用量，顯示上次更新的資料。 |  | `core.json` |
+| Usage has not been observed for this account. | 尚未觀察到此帳號的用量。 |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | 尚未觀察到此帳號的用量，顯示上次更新的資料。 |  | `core.json` |
+| Usage limit | 用量限額 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage limits | 用量限額 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
+| Usage machine | 用量所在機器 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage machine: | 用量所在機器： | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not provided. | 未提供用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not reported. | 未回報用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage provider | 用量提供者 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage refreshed | 已重新整理用量 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage resources could not be listed. | 無法列出用量資源。 |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 無法列出用量資源，顯示上次更新的資料。 |  | `core.json` |
+| Usage source | 用量來源 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
+| Usage unavailable. | 用量無法使用。 | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | 使用 1–10 個大寫字母和數字，並以字母開頭。 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Use a private getbb.app address. | 使用私有的 getbb.app 位址。 | plugin connect (description) | `src/bb-0.51-11.json` |
+| Use a whole number from 0 to 10000, or leave blank. | 請輸入 0 到 10000 之間的整數，或留空。 |  | `src/bb-0.52-templates.json` |
+| Use a worktree you already have | 使用你已有的工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
+| Use an API key | 使用 API 金鑰 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | 使用 API 金鑰或標頭 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | 離開這台電腦也能使用 bb | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
+| Use bb from your phone | 在手機上使用 bb |  | `src/bb-0.51-07.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語或烏克蘭語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語或西班牙語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語或巴西葡萄牙語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語、巴西葡萄牙語或韓語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語、巴西葡萄牙語、韓語或繁體中文使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
@@ -31,6 +56,7 @@
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 以要求的結構化格式傳回代理程式的最終回應。代理程式必須在回應結尾以 {"value": ...} 呼叫此工具恰好一次，以提供結構化輸出。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大寫字母、數字和底線，並以字母或底線開頭。 | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | 在設定中使用你自己的 OAuth 應用程式 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | 使用範圍 | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | 用於提示詞的語音輸入。 | SettingsView (text) | `src/bb-0.51-07.json` |
 | Used just now | 使用：剛剛 |  | `src/bb-0.52-templates.json` |
 | used just now | 上次使用 剛剛 |  | `core.json` |
@@ -127,6 +153,7 @@
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | 遠端使用 BB 時，告訴代理程式透過 Connect 共用伺服器。適用於新的代理程式工作階段。 | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | 對於未關聯到 BB 專案的存放庫，代理程式對話在何處啟動。 | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | 代理程式執行的位置 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where it exists | 所在範圍 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 連線所在位置："global" 表示所有專案（預設），專案 ID 表示僅該專案。在對話中，"project" 指對話所屬的專案，使用者可以在卡片上變更 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | 連線所在位置："global" 表示所有專案，專案 ID 表示僅該專案 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 此專案在每台機器上的位置，以及其對話在該機器上還可以讀寫的其他資料夾。機器需要先有主資料夾，才能為此專案執行對話。資料夾變更從每個對話的下一個回合開始生效。 | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |

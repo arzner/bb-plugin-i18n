@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open settings | Відкрити налаштування | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
+| Open settings to add or manage bb servers. | Відкрити налаштування, щоб додати сервери bb або керувати ними. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open source | Вихідний код | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
+| Open System Settings | Відкрити «Системні параметри» | SettingsView (text) | `src/bb-0.51-04.json` |
+| Open Tasks | Відкрити завдання | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Open terminal | Відкрити термінал | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open terminal link? | Відкрити посилання з термінала? | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open TestFlight | Відкрити TestFlight | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
+| Open the bb app and scan this code: | Відкрий застосунок bb і відскануй цей код: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Open the bb app download | Відкрити завантаження застосунку bb | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
+| Open the bb app in TestFlight | Відкрити застосунок bb у TestFlight | SettingsView (label) | `src/bb-0.52-01.json` |
+| Open the dashboard | Відкрити панель керування | plugin connect (linkLabel) | `src/bb-0.52-04.json` |
+| Open the find bar for the active embedded browser page. | Відкрити рядок пошуку для активної сторінки вбудованого браузера. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the new address | Відкрити нову адресу | ServerMoveOverlayController (text) | `src/bb-0.51-04.json` |
+| Open the next visible sidebar thread. | Відкрити наступний видимий тред на бічній панелі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the notification center to read and clear past notifications. | Відкрити центр сповіщень, щоб прочитати й очистити минулі сповіщення. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the previous visible sidebar thread. | Відкрити попередній видимий тред на бічній панелі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the sign-in page again | Знову відкрити сторінку входу | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Open the thread's folder in the preferred editor or terminal. | Відкрити теку треду в бажаному редакторі чи терміналі. | app-command-metadata (text) | `src/bb-0.52-01.json` |
+| Open the verification page, sign in to ChatGPT, and enter this code. | Відкрий сторінку перевірки, увійди в ChatGPT і введи цей код. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Open the workspace in the preferred editor or terminal. | Відкрити робочий простір у бажаному редакторі чи терміналі. |  | `src/bb-0.51-04.json` |
 | Open thread | Відкрити тред | plugin storage-retention, plugin tasks (text) | `src/bb-0.51-09.json` |
 | Open thread 1 | Відкрити тред 1 |  | `src/bb-0.51-12.json` |
@@ -68,6 +88,7 @@
 | Other machines and your phone connect to bb over these routes. | Інші машини й твій телефон під’єднуються до bb цими маршрутами. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
 | Other machines cannot reach localhost. Use a domain or shared-network address. | Інші машини не можуть дістатися до localhost. Використай домен або адресу в спільній мережі. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Other requirements | Інші вимоги | ToolsView (summary) | `src/bb-0.51-05.json` |
+| Other threads get it only if it is switched on for them. | Інші треди отримають його, лише якщо його ввімкнуть для них. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Other work | Інша робота | plugin workflows (title) | `src/bb-0.51-09.json` |
 | Other worktrees | Інші робочі дерева | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Other… | Інше… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
@@ -313,6 +334,7 @@
 | Properties | Властивості | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Proposed deletion | Запропоноване видалення | plugin docs (text) | `src/bb-0.51-09.json` |
 | Protect credentials or prevent unsafe code. | Захищай облікові дані або запобігай небезпечному коду. | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Protocol | Протокол | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | Версія протоколу: auto опитує сервер, modern — 2026-07-28, legacy — 2025-11-25 і старші | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | Прототипування | thread-detail (title) | `src/bb-0.51-05.json` |
 | Provider | Провайдер | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.51-05.json` |
@@ -986,27 +1008,5 @@
 | Send test notification | Надіслати тестове сповіщення | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Send time removed | Час надсилання прибрано | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send to main thread | Надіслати в основний тред | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Send voice input | Надіслати голосове введення | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Sender thread unavailable | Тред відправника недоступний | index (text) | `src/bb-0.51-06.json` |
-| Sending after bb restarts to update | Надішлеться після оновлення bb | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sending response… | Надсилання відповіді… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
-| Sending when the thread stops | Після зупинки треду | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sending… | Надсилання… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Sends | Надсилання | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
-| Sent | Надіслано | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent a BB system message | Надіслано системне повідомлення BB | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent an agent message | Надіслано повідомлення агента | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent attachments | Надіслані вкладення | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent to main thread | Надіслано в основний тред | plugin side-chat (text) | `src/bb-0.51-10.json` |
-| Serve ports are in use | Порти Serve зайняті | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
-| Server (detected) | Сервер (автовизначення) |  | `src/bb-0.52-02.json` |
-| Server address | Адреса сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
-| Server machine | Машина сервера | plugin docs (text) | `src/bb-0.51-10.json` |
-| Server move | Перенесення сервера | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Server move abandoned | Перенесення сервера перервано | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server move cancelled | Перенесення сервера скасовано | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server move stopped | Перенесення сервера зупинено | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server not reachable | Сервер недоступний | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

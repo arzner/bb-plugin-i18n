@@ -53,6 +53,7 @@
 | A message is already being submitted. | Uma mensagem já está sendo enviada. | thread-detail (text) | `src/bb-0.51-01.json` |
 | A more reliable bb | Um bb mais confiável | SettingsView (headline) | `src/bb-0.51-01.json` |
 | A much faster mobile app | Um app para celular muito mais rápido | SettingsView (headline) | `src/bb-0.51-01.json` |
+| A new API key, which you enter next | Uma nova chave de API, que você informa a seguir | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | Uma máquina nova precisa alcançar este servidor pela rede. Configure pelo menos uma rota para ela chegar aqui. | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | É necessária uma versão mais nova. | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | Um código de uso único, válido por 10 minutos. | SettingsView (description) | `src/bb-0.52-01.json` |
@@ -160,7 +161,7 @@
 | Added | Adicionado | plugin git, plugin provider-acp (added, label) | `src/bb-0.51-08.json` |
 | Adding the marketplace failed | Falha ao adicionar o marketplace | SettingsView (text) | `src/bb-0.51-01.json` |
 | Adding… | Adicionando… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
-| Address | Endereço |  | `src/bb-0.52-04.json` |
+| Address | Endereço | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
 | Address and search bar | Barra de endereço e busca | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | Endereço copiado | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | Endereço oculto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -252,6 +253,7 @@
 | Already connected. | Já conectado. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | Já aberto — focar painel | index (label) | `src/bb-0.51-01.json` |
 | Already ran. Edit to reschedule. | Já foi executada. Edite para reagendar. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
+| Also deleted | Também excluídos | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Also from the CLI: | Também pela CLI: | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | Também vinculado a | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | Procurar também neste diretório absoluto do projeto naquela máquina | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -261,6 +263,7 @@
 | Always allowed | Sempre permitido | SettingsView (text) | `src/bb-0.51-01.json` |
 | Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | Sempre começar pela conta mais alta da lista que tenha folga, para que o pool volte a ela assim que ela se recuperar. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Um agente que roda dentro do servidor do bb e alcança suas máquinas pelas ferramentas dele, então uma conversa não precisa de projeto nem de máquina para começar. Adiciona o bb harness ao seletor de modelos; entre em um provedor de modelos em Ajustes → Plugins → bb harness. Enquanto estiver desativado, as conversas do bb harness podem ser lidas, mas não continuadas. | SettingsView (description) | `src/bb-0.52-01.json` |
+| An API key, which you enter next | Uma chave de API, que você informa a seguir | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Ocorreu um erro ao gerar a descrição da expressão. Verifique a sintaxe da expressão cron. | plugin automations (text) | `src/bb-0.52-04.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | Anotar elementos | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1014,8 +1017,5 @@
 | Copy notification | Copiar notificação | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Copiar ao selecionar | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | Copiar código de pareamento | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
-| Copy path | Copiar caminho | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
-| Copy relative path | Copiar caminho relativo | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
-| Copy setup log | Copiar log da configuração | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

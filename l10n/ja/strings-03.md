@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Gray | グレー | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Green | 緑 | SettingsView, plugin tasks (green, label) | `src/bb-0.51-03.json` |
+| grok usage printed an unexpected answer. | grok usage が予期しない結果を出力しました。 | plugin provider-acp (message) | `src/bb-0.51-10.json` |
+| Group tab here | ここにタブをグループ化 | ThreadSecondaryPanel (label) | `src/bb-0.51-03.json` |
+| Groups | グループ | plugin thread-list (aria-label, text) | `src/bb-0.51-08.json` |
+| Guided | ガイド付き |  | `src/bb-0.51-11.json` |
+| Haiku 7 day | Haiku 7日間 | plugin account-pool (haiku) | `src/bb-0.52-03.json` |
+| Hand off to a new thread | 新しいスレッドに引き継ぐ | thread-detail (description) | `src/bb-0.51-03.json` |
+| Hand off to new thread | 新しいスレッドに引き継ぐ | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
+| Handoff to new thread | 新しいスレッドに引き継ぐ | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | ラベルあり<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
+| Have a pairing code? | ペアリングコードをお持ちですか？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
+| Header | ヘッダー | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Headers | ヘッダー | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
+| Headers supplied by a command cannot be imported. | コマンドが提供するヘッダーはインポートできません。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 見出し | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Headless browser | ヘッドレスブラウザー | plugin browser-automation (text) | `src/bb-0.51-08.json` |
 | Held | 保留中 |  | `core.json` |
@@ -70,6 +85,7 @@
 | I've turned it on | オンにしました | SettingsView (text) | `src/bb-0.51-03.json` |
 | Icons on the left edge | 左端のアイコン | plugin navigation (description) | `src/bb-0.51-08.json` |
 | Idle | 待機中 | plugin tasks (label) | `src/bb-0.51-08.json` |
+| If it asks, you sign in next. | 求められた場合は、次にサインインします。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Ignored invalid realtime message | 無効なリアルタイムメッセージを無視しました | index (text) | `src/bb-0.51-03.json` |
 | Image | 画像 | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
 | Image | イメージ<br>*only in the plugin "environment-modal-sandbox"* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) | `context.json` |
@@ -226,6 +242,7 @@
 | Keeps selected macOS and Windows hosts awake while bb is running. | bb の実行中は、選択した macOS と Windows のホストをスリープさせません。 | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-08.json` |
 | Kept because a program is still running in this folder | このフォルダーでまだプログラムが実行中のため、残しています | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | このマシンの BB はまだ実行中のプログラムを確認できないため、残しています。このマシンの BB をアップデートしてください | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Key | キー | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Key to re-enter | 再入力するキー | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Keyboard | キーボード | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | Keyboard shortcuts | キーボードショートカット |  | `src/bb-0.51-03.json` |
@@ -421,7 +438,7 @@
 | Low | 低 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +3 (label, low) | `src/bb-0.51-03.json` |
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | CPU 使用率の低下、起動の高速化、ターンの安定化 — さらに bb harness、MCP 接続、デバイスのサインイン、一括返信 | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | フェイルオーバーの順序では小さい数字が先になります。同じ数字の場合はアカウントを追加した順です。既存の会話は固定されたままです。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Machine | マシン | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.51-03.json` |
+| Machine | マシン | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +3 (aria-label, cardRow.label, text +3) | `src/bb-0.51-03.json` |
 | Machine cleanup failed | マシンのクリーンアップに失敗しました | plugin-frontend (cleanup-failed, text) | `src/bb-0.51-03.json` |
 | Machine connected | マシンが接続されました | server (report.step) | `src/bb-0.52-05.json` |
 | Machine creation cancelled | マシンの作成をキャンセルしました | index (text) | `src/bb-0.51-03.json` |
@@ -649,7 +666,7 @@
 | Must be greater than 0. | 0より大きくしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Muted | ミュート | plugin push-notifications (muted) | `src/bb-0.51-08.json` |
 | My skills | マイスキル | plugin skills (label, text) | `src/bb-0.51-03.json` |
-| Name | 名前 | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.51-08.json` |
+| Name | 名前 | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (cardRow.label, text, label +1) | `src/bb-0.51-08.json` |
 | Name cannot be empty. | 名前を空にすることはできません。 | index, plugin thread-list (text) | `src/bb-0.51-03.json` |
 | Native Windows support, service tiers, and faster conversations | Windows のネイティブ対応、サービスティア、会話の高速化 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | Navigate to threads on creation | 作成時にスレッドへ移動 | SettingsView, thread-detail (text, title) | `src/bb-0.51-03.json` |
@@ -882,6 +899,7 @@
 | None detected | 検出されませんでした | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | インストールなし | MachineSettingsView (text) | `src/bb-0.51-04.json` |
 | None yet | まだありません | plugin github (text) | `src/bb-0.51-08.json` |
+| None, or a sign-in if the server asks for one | なし（サーバーが求めた場合はサインイン） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Not available | 利用不可 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Not available on this server. | このサーバーでは利用できません。 | OnboardingFirstRun (text) | `src/bb-0.51-04.json` |
@@ -936,6 +954,7 @@
 | npm package | npm パッケージ | ToolsView (label) | `src/bb-0.51-07.json` |
 | Off | オフ | SettingsView, ThreadInfoEntries, index +7 (badge, text, label +3) | `src/bb-0.51-04.json` |
 | Off until I turn it on | 自分でオンにするまでオフ | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
+| Off until it is switched on for a project or thread. | プロジェクトかスレッドでオンにするまでオフです。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Off until turned on | オンにするまでオフ | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Off until turned on for a project or thread (\`bb mcp-gateway access\`) | プロジェクトまたはスレッドでオンにするまでオフ（\`bb mcp-gateway access\`） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Off: anyone who can reach bb gets full access. | オフ：bb にアクセスできる人は誰でもフルアクセスを得ます。 | SettingsView (text) | `src/bb-0.52-01.json` |
@@ -947,7 +966,7 @@
 | Old | 旧 | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | 古いサーバーのコピー | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | 古い順 | ToolsView (asc) | `src/bb-0.51-04.json` |
-| On | オン | plugin mcp-gateway, thread-and-compose, thread-detail +1 (text, label, selectedLabel) | `src/bb-0.51-04.json` |
+| On | オン | plugin mcp-gateway, thread-and-compose, thread-detail +1 (cardRow.value, text, label +1) | `src/bb-0.51-04.json` |
 | On the other machine, run: | もう一方のマシンで次を実行してください： | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | On this page | このページの内容 | plugin theme-preview (text) | `core.json` |
 | One file's patch per key. Build keys with the contract's gitPatchKey from a files entry's path and revision. | キーごとに1ファイルのパッチ。キーは、files エントリのパスとリビジョンから契約の gitPatchKey で作成します。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -971,9 +990,11 @@
 | Only SKILL.md can be edited | 編集できるのは SKILL.md だけです | plugin skills (disabledReason) | `src/bb-0.51-04.json` |
 | Only some projects | 一部のプロジェクトのみ | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
 | only the connect plugin can read the server credential | *kept in English on purpose* | plugin bb-account (message) | `src/bb-0.51-10.json` |
+| Only the definitions are copied: no keys, and nothing runs. | コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only this computer can reach bb right now. Add a route so other machines and your phone can connect. | 現在 bb に接続できるのはこのコンピューターだけです。ほかのマシンやスマートフォンから接続できるよう、ルートを追加してください。 | AddMachineDialog (emptyMessage) | `src/bb-0.51-04.json` |
 | Only this connection's tools | この接続のツールのみ | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Only this project ID | このプロジェクト ID のみ | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Only threads in this project. | このプロジェクトのスレッドのみ。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only threads whose title contains this text | タイトルにこのテキストを含むスレッドのみ | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Only whitespace changes. | 空白のみの変更です。 | plugin git (text) | `src/bb-0.52-03.json` |
 | OPEN | オープン | plugin github (open) | `src/bb-0.51-08.json` |
@@ -995,25 +1016,5 @@
 | Open DNS settings | DNS 設定を開く | plugin tailscale (text) | `src/bb-0.51-08.json` |
 | Open externally | 外部で開く | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open file | ファイルを開く |  | `src/bb-0.52-04.json` |
-| Open file externally | ファイルを外部で開く | plugin docs (aria-label) | `src/bb-0.51-08.json` |
-| Open file in tab | タブでファイルを開く | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
-| Open Folder | フォルダーを開く | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
-| Open folder in… | フォルダーを開くアプリ… | thread-detail (label) | `src/bb-0.52-01.json` |
-| Open getbb.app | getbb.app を開く | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
-| Open GitHub details | GitHub の詳細を開く |  | `src/bb-0.52-04.json` |
-| Open in | アプリで開く | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
-| Open in browser | ブラウザーで開く | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | Docs で開く | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
-| Open in editor | エディターで開く | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
-| Open in external browser | 外部ブラウザーで開く | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
-| Open in preferred app | 優先アプリで開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open in right panel | 右パネルで開く | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Open in sidebar | サイドバーで開く | plugin inline-vis (title) | `src/bb-0.51-08.json` |
-| Open in split | 分割で開く | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
-| Open in tab | タブで開く | plugin docs (label) | `src/bb-0.51-08.json` |
-| Open Link | リンクを開く | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
-| Open link again | リンクをもう一度開く | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Open links in the in-app browser | リンクをアプリ内ブラウザーで開く | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
-| Open local desktop, server, and host daemon logs. | ローカルのデスクトップ、サーバー、ホストデーモンのログを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

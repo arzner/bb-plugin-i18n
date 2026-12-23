@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Вставь содержимое файла .env. Существующие переменные с тем же именем заменяются; ничего не сохраняется, пока ты не сохранишь раздел. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
+| Paste the key; bb sends it as Bearer | Вставь ключ; bb отправит его как Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| path is covered now. | теперь путь покрыт. |  | `src/wave2-12.json` |
+| Path not found | Путь не найден |  | `src/bb-0.50.json` |
+| path:\<directory\> | *same as English* |  | `src/wave2-12.json` |
+| pathSuggestions.suggestions .filter(isFilePathSuggestion) .map(toFileSearchSuggestion), \[pathSuggestions.suggestions\], ); const suggestions = useMemo | *same as English* |  | `src/wave2-12.json` |
+| Patrick Lee | *kept in English on purpose* |  | `src/wave2-03.json` |
+| Pattern-matched security warnings for code the agent writes. | Предупреждения безопасности по шаблонам для кода, создаваемого агентом. |  | `src/wave4-plugins.json` |
+| Pause automation | Приостановить автоматизацию | plugin automations (label) | `src/bb-0.50-plugins.json` |
+| Pause company logos | Приостановить показ логотипов |  | `src/wave2-10.json` |
+| Paused | Приостановлено | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.50.json` |
+| Pausing | Приостановка | plugin-frontend, plugin git (text) | `src/bb-0.50.json` |
+| Pay as you go | Оплата за использование | plugin provider-acp (label) | `src/bb-0.51.json` |
+| PDF preview | Предпросмотр PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
+| PDF viewer | Просмотр PDF | plugin pdf-preview (title) | `src/bb-0.50-plugins.json` |
+| pendingSkillIds.has(skill.id) ? ( | *same as English* |  | `src/wave2-12.json` |
+| Per-repo provisioning scripts, logs, and git-hook wiring for fresh bb worktrees. | Скрипты инициализации для каждого репозитория, логи и настройка git-хуков для новых рабочих деревьев bb. |  | `src/wave4-plugins.json` |
+| Per-run agent concurrency | Параллельность агентов на запуск | plugin workflows (label) | `src/bb-0.50-plugins.json` |
+| Performance | Производительность |  | `src/wave5.json` |
+| Permanently delete a thread in cold storage | Безвозвратно удалить тред из холодного хранилища | plugin storage-retention (summary) | `src/bb-0.51.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Безвозвратно удалять файлы после архивации, включая уже архивированные треды. Разговоры и загруженные вложения сохраняются. Закреплённые треды пропускаются. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Permanently, after this long in the archive. | Безвозвратно, после стольких дней в архиве. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
 | Permission denied | Доступ запрещён | thread-detail (text) | `src/wave2-10.json` |
 | Permission denied: | Доступ запрещен: | thread-detail (text) | `src/wave2-01.json` |
@@ -270,6 +291,7 @@
 | Properties | Свойства | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Proposed deletion | Предложенное удаление | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Protect credentials or prevent unsafe code. | Защищай учётные данные и предотвращай небезопасный код. | index, marketplace (description) | `src/bb-0.50.json` |
+| Protocol | Протокол | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | Версия протокола: auto опрашивает сервер, modern — 2026-07-28, legacy — 2025-11-25 и старше | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | Прототипы | thread-detail (title) | `src/wave2-03.json` |
 | Provider | Провайдер | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `core.json` |
@@ -985,27 +1007,5 @@
 | Scanned | Просканировано | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | scanned just now | просканировано только что |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | Сканирование в фоне. Большие папки могут занять несколько минут. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Scanning this machine | Сканирование этой машины | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Scanning… | Сканирование… | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| scanning… | сканирование… |  | `src/bb-0.52-templates.json` |
-| Schedule | Расписание | plugin automations (iconLabel) | `src/bb-0.50-plugins.json` |
-| Schedule or manage recurring and one-shot BB agent or script automations. | Планирование и управление периодическими и разовыми автоматизациями агентов или скриптов BB. |  | `src/wave6.json` |
-| Schedule recurring and one-shot agent or script work. | Планирует повторяющиеся и разовые запуски агентов и скриптов. | marketplace, plugin automations (description, manifest.description) | `core.json` |
-| Schedule send | Запланировать отправку | plugin scheduled-send (text) | `src/wave5.json` |
-| Schedule the current composer draft to send at a later time. | Запланировать отправку текущего черновика поля ввода на более позднее время. | marketplace, plugin scheduled-send (description, manifest.description) | `src/bb-0.50-plugins.json` |
-| Schedule the current draft to send at a time you pick. | Запланировать отправку текущего черновика на выбранное время. | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |
-| Scheduled | Запланировано | ToolsView, thread-detail (label, text) | `src/batch2.json` |
-| Scheduled jobs | Запланированные задачи | ToolsView (label) | `src/batch4.json` |
-| Scheduled sends, concurrency limits, and a rebuilt mobile app | Отложенная отправка, лимиты параллельности и переработанное мобильное приложение | SettingsView (headline) | `src/bb-0.50.json` |
-| Scheduled wake-up | Пробуждение запланировано | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Scheduling wake-up | Планирует пробуждение | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Scheduling… | Планирование… | plugin scheduled-send (text) | `src/wave6.json` |
-| Scope | Область | ProjectsSettingsSection, plugin memory (text, label) | `src/wave5.json` |
-| Scott Sunarto | *kept in English on purpose* |  | `src/wave2-04.json` |
-| Script | Скрипт | plugin automations (text) | `src/bb-0.50-plugins.json` |
-| Script content unavailable. | Содержимое скрипта недоступно. | plugin automations (text) | `src/bb-0.50-plugins.json` |
-| Script contents | Содержимое скрипта | plugin automations (aria-label) | `src/bb-0.50-plugins.json` |
-| Scripts running at once | Скриптов одновременно | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Scroll tabs left | Прокрутить вкладки влево | ThreadSecondaryPanel (text) | `src/wave2-02.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

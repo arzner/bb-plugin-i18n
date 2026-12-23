@@ -9,10 +9,20 @@
  *   steps (with bb's duration after it, after a folder's label, only
  *   where bb writes them so) by its exact entry or a `notice-row` entry of
  *   the setup body only, every other line (the setup's output) as written.
+ * - #419: the MCP gateway's cards in a thread (an agent's request to add,
+ *   change, import or remove a connection): the rows' labels, values and
+ *   details and the audience picker's detail (the plugin's server `Ot`,
+ *   `homeLabel`, `audienceFor`, read by tools/extract-strings.mjs as
+ *   `cardRow.*`) by exact entries and templates; a connection's address and
+ *   the free names in a few common words (#375) as written.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { afterEach, describe, expect, it } from "vitest";
 
 import { approvalLabelsFor, contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { DICTIONARIES } from "./dictionaries/index.js";
 import { readNotice, SETUP_BODY_LEADS } from "./name-hints.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
@@ -204,6 +214,102 @@ describe("the setup body's entries (#418)", () => {
   });
 });
 
+// ---------------------------------------------------------------------------
+// #419: bb 0.52.0's markup of the MCP gateway's cards (mcp-gateway app `oi`, `ei`)
+// ---------------------------------------------------------------------------
+
+/** The snapshot's strings (tools/extract-strings.mjs). */
+const SNAPSHOT: readonly { en: string; as: string[] }[] = readFileSync(join(process.cwd(), "dict", "source", "bb-app.jsonl"), "utf8")
+  .trim()
+  .split("\n")
+  .map((line) => JSON.parse(line));
+
+/** A row of a card (`Ot`): its label, its value (a connection's address `mono`) and the detail under it. */
+interface CardRow {
+  readonly id: string;
+  readonly label: string;
+  readonly value: string;
+  readonly mono?: boolean;
+  readonly detail?: string;
+}
+
+/** An audience picker's half (`ei`): its label, its options' labels, the chosen option's detail. */
+interface Picker {
+  readonly id: string;
+  readonly label: string;
+  readonly options: readonly string[];
+  readonly detail: string;
+}
+
+/** A card of the MCP gateway in a thread (`oi`): title, rows, the audience picker, who asks and the agent's reason. */
+function mcpCard(title: string, rows: readonly CardRow[], pickers: readonly Picker[] = [], reason: string | null = null): string {
+  const rowMarkup = rows
+    .map(
+      (row) =>
+        `<div class="contents"><dt id="${row.id}-label" class="text-muted-foreground">${escape(row.label)}</dt><dd class="min-w-0">` +
+        `<span id="${row.id}-value" class="${row.mono === true ? "break-all font-mono text-xs text-foreground" : "text-foreground"}">${escape(row.value)}</span>` +
+        (row.detail === undefined ? "" : `<span id="${row.id}-detail" class="block text-xs text-muted-foreground">${escape(row.detail)}</span>`) +
+        `</dd></div>`,
+    )
+    .join("");
+  const pickerMarkup = pickers
+    .map(
+      (picker) =>
+        `<div class="contents"><dt id="${picker.id}-label" class="text-muted-foreground">${escape(picker.label)}</dt><dd class="min-w-0">` +
+        `<div role="radiogroup" aria-labelledby="${picker.id}-label" class="flex flex-wrap gap-x-4 gap-y-1.5">` +
+        picker.options
+          .map(
+            (option, index) =>
+              `<div class="flex items-center gap-2"><button type="button" role="radio" aria-checked="${index === 0}" id="${picker.id}-${index}"></button>` +
+              `<label id="${picker.id}-option-${index}" for="${picker.id}-${index}" class="text-sm font-normal text-foreground">${escape(option)}</label></div>`,
+          )
+          .join("") +
+        `</div><span id="${picker.id}-detail" class="mt-1 block text-xs text-muted-foreground">${escape(picker.detail)}</span></dd></div>`,
+    )
+    .join("");
+  const asked =
+    `<p class="text-xs text-muted-foreground">The agent in this thread asks.` +
+    (reason === null ? "" : `<!-- --> <!-- -->It says: <q id="reason" class="text-foreground">${escape(reason)}</q>`) +
+    `</p>`;
+  return (
+    `<div data-bb-plugin="mcp-gateway"><section class="@container/approval flex min-w-0 flex-col gap-3" aria-label="${escape(title)}">` +
+    `<h3 class="text-sm font-semibold text-foreground">${escape(title)}</h3>` +
+    `<dl class="grid grid-cols-[minmax(6rem,auto)_minmax(0,1fr)] gap-x-6 gap-y-2 text-sm">${rowMarkup}${pickerMarkup}</dl>${asked}</section></div>`
+  );
+}
+
+/** The cards' words a language writes as English does (the build drops such an entry: dict/de "Name"). */
+const SAME_AS_ENGLISH: Partial<Record<keyof typeof DICTIONARIES, readonly string[]>> = { de: ["Name"] };
+
+describe("the MCP gateway's card rows (#419)", () => {
+  const strings = SNAPSHOT.filter(({ as }) => as.some((position) => position.startsWith("cardRow."))).map(({ en }) => en);
+
+  it("translates every label, value and detail of the cards' rows of bb's snapshot in every language", () => {
+    // tools/extract-strings.mjs files them as `cardRow.label`,
+    // `cardRow.value`, `cardRow.detail`; a bb release that adds one fails
+    // here until every language has it.
+    expect(strings).toEqual(
+      expect.arrayContaining([
+        "Where it exists",
+        "This thread",
+        "None, or a sign-in if the server asks for one",
+        "A new API key, which you enter next",
+        "Follow its project",
+        "Every project, now and later.",
+        "Someone switched these off. They come back for every agent.",
+      ]),
+    );
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      const same = SAME_AS_ENGLISH[locale as keyof typeof SAME_AS_ENGLISH] ?? [];
+      expect(strings.filter((text) => !dictionary[text] && !same.includes(text)), locale).toEqual([]);
+    }
+  });
+
+  it("reads no option's id of the audience picker as text", () => {
+    for (const id of ["all", "project", "every", "thread", "none"]) expect(strings).not.toContain(id);
+  });
+});
+
 describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (locale) => {
   const dictionary = dictionaryFor(locale);
   const hints = nameHintsFor(locale)!;
@@ -349,6 +455,121 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       byId("s-detail").firstChild!.textContent = "npm ci\nadded 3 packages";
       await settle();
       expect(detailOf("s")).toBe("npm ci\nadded 3 packages");
+    });
+  });
+  describe("the MCP gateway's cards (#419)", () => {
+    const templates = patternsFor(locale);
+    /** A label of bb's by its exact entry or a template, as the page reads it. */
+    const label = (english: string) => {
+      const output = translateValue(dictionary, english, templates);
+      expect(output, english).not.toBeNull();
+      return output!;
+    };
+    const text = (id: string) => byId(id).textContent;
+
+    it("reads the add card's rows and its audience picker: bb's words translated, the address and the project as written", () => {
+      start(
+        mcpCard(
+          "Add Linear?",
+          [
+            { id: "address", label: "Address", value: "https://mcp.linear.app/mcp", mono: true },
+            { id: "sign-in", label: "Sign-in", value: "None, or a sign-in if the server asks for one", detail: "If it asks, you sign in next." },
+            { id: "short", label: "Short name", value: "linear", mono: true, detail: "Its tools are named linear__<tool>." },
+          ],
+          [
+            { id: "projects", label: "Projects", options: ["All projects", "This project (QA)"], detail: "Every project, now and later." },
+            { id: "threads", label: "Threads", options: ["Every thread", "This thread only", "Nobody until switched on"], detail: "Every thread there can use it." },
+          ],
+          "Track the issues of this sprint",
+        ),
+      );
+      expect(text("address-label")).toBe(label("Address"));
+      expect(text("address-value")).toBe("https://mcp.linear.app/mcp");
+      expect(text("sign-in-value")).toBe(label("None, or a sign-in if the server asks for one"));
+      expect(text("sign-in-detail")).toBe(label("If it asks, you sign in next."));
+      expect(text("short-value")).toBe("linear");
+      expect(text("short-detail")).toBe(label("Its tools are named linear__<tool>."));
+      expect(text("short-detail")).toContain("linear__");
+      expect(text("projects-detail")).toBe(label("Every project, now and later."));
+      expect(text("threads-detail")).toBe(label("Every thread there can use it."));
+      expect(text("projects-option-0")).toBe(label("All projects"));
+      // A free name in a few common words waits for a reading bound to its place (#375).
+      expect(text("projects-option-1")).toBe("This project (QA)");
+      expect(text("reason")).toBe("Track the issues of this sprint");
+    });
+
+    it("reads the change card's rows, bb's values through its local names too", () => {
+      start(
+        mcpCard("Change Linear?", [
+          { id: "address", label: "Address", value: "https://mcp.linear.app/v2", mono: true, detail: "Now https://mcp.linear.app/mcp. Its sign-in is forgotten." },
+          { id: "key", label: "Key", value: "2 new keys, which you enter next", detail: "Sent as the Authorization, X-Team headers." },
+          { id: "single", label: "Key", value: "A new API key, which you enter next", detail: "Sent as the Authorization header." },
+          { id: "headers", label: "Headers", value: "Delete every stored header", detail: "Authorization, X-Team" },
+          { id: "home", label: "Where it exists", value: "Every project", detail: "Every thread in every project can use it." },
+          { id: "other", label: "Where it exists", value: "Project QA", detail: "Every thread in that project can use it." },
+          { id: "default", label: "Default", value: "On", detail: "Every project in its home gets it unless switched off there." },
+          { id: "thread", label: "This thread", value: "Follow its project" },
+          { id: "project", label: "This project (QA)", value: "Follow the default", detail: "Every thread in the project is affected." },
+          { id: "tools", label: "Turn on tools", value: "create_issue, delete_issue", mono: true, detail: "Someone switched these off. They come back for every agent." },
+        ]),
+      );
+      expect(text("address-detail")).toBe(label("Now https://mcp.linear.app/mcp. Its sign-in is forgotten."));
+      expect(text("address-detail")).toContain("https://mcp.linear.app/mcp");
+      expect(text("key-label")).toBe(label("Key"));
+      expect(text("key-value")).toBe(label("2 new keys, which you enter next"));
+      expect(text("key-value")).toContain("2");
+      expect(text("single-value")).toBe(label("A new API key, which you enter next"));
+      // The header a key is sent as: an agent's reason in the same card may say so (#375).
+      expect(text("key-detail")).toBe("Sent as the Authorization, X-Team headers.");
+      expect(text("single-detail")).toBe("Sent as the Authorization header.");
+      expect(text("headers-value")).toBe(label("Delete every stored header"));
+      expect(text("headers-detail")).toBe("Authorization, X-Team");
+      expect(text("home-label")).toBe(label("Where it exists"));
+      expect(text("home-value")).toBe(label("Every project"));
+      expect(text("home-detail")).toBe(label("Every thread in every project can use it."));
+      expect(text("other-value")).toBe("Project QA");
+      expect(text("other-detail")).toBe(label("Every thread in that project can use it."));
+      expect(text("default-value")).toBe(label("On"));
+      expect(text("default-detail")).toBe(label("Every project in its home gets it unless switched off there."));
+      expect(text("thread-label")).toBe(label("This thread"));
+      expect(text("thread-value")).toBe(label("Follow its project"));
+      expect(text("project-label")).toBe("This project (QA)");
+      expect(text("project-value")).toBe(label("Follow the default"));
+      expect(text("project-detail")).toBe(label("Every thread in the project is affected."));
+      expect(text("tools-label")).toBe(label("Turn on tools"));
+      expect(text("tools-value")).toBe("create_issue, delete_issue");
+      expect(text("tools-detail")).toBe(label("Someone switched these off. They come back for every agent."));
+    });
+
+    it("reads the import and remove cards' rows; a server's source as written", () => {
+      start(
+        mcpCard("Import 2 connections?", [
+          { id: "server", label: "linear", value: "https://mcp.linear.app/mcp", mono: true, detail: "From Claude Code, ~/.claude.json. You enter next: LINEAR_KEY" },
+          { id: "machine", label: "Machine", value: "studio-mac", detail: "Project /work/api. Only the definitions are copied: no keys, and nothing runs." },
+          { id: "bare", label: "Machine", value: "studio-mac", detail: "Only the definitions are copied: no keys, and nothing runs." },
+          { id: "used", label: "Used by", value: "Every project", detail: "Every thread in every project can use it." },
+          { id: "deleted", label: "Also deleted", value: "its switches" },
+        ]),
+      );
+      expect(text("server-detail")).toBe("From Claude Code, ~/.claude.json. You enter next: LINEAR_KEY");
+      expect(text("machine-detail")).toBe(label("Project /work/api. Only the definitions are copied: no keys, and nothing runs."));
+      expect(text("machine-detail")).toContain("/work/api");
+      expect(text("bare-detail")).toBe(label("Only the definitions are copied: no keys, and nothing runs."));
+      expect(text("used-label")).toBe(label("Used by"));
+      expect(text("deleted-label")).toBe(label("Also deleted"));
+      // The joined list of what goes with it is #427's.
+      expect(text("deleted-value")).toBe("its switches");
+    });
+
+    it.each(["2", "3", "5", "21", "22"])("gives %s keys the language's plural form", (count) => {
+      expect(label(`${count} keys, which you enter next`)).toContain(count);
+      expect(label(`${count} new keys, which you enter next`)).toContain(count);
+    });
+
+    it("leaves the card's free names in a few common words to their place (#375)", () => {
+      for (const english of ["Project QA", "This project (QA)", "From Codex, ~/.codex/config.toml", "Sent as the Authorization header.", "Thread thr_42"]) {
+        expect(translateValue(dictionary, english, templates), english).toBeNull();
+      }
     });
   });
 });

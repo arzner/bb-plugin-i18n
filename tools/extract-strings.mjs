@@ -830,6 +830,139 @@ export function isCapabilityDetail(node) {
   );
 }
 
+/** What the label, the value and the detail of a card's row are recorded as (`cardRowPosition`, #419). */
+export const CARD_ROW_LABEL = "cardRow.label";
+export const CARD_ROW_VALUE = "cardRow.value";
+export const CARD_ROW_DETAIL = "cardRow.detail";
+
+/**
+ * The top-level functions of a plugin server's bundle that build a row of
+ * a card from their first two parameters (#419): one that returns an
+ * object literal with `label` its first parameter, `value` its second and
+ * a `detail` (bb 0.52's MCP gateway: `function Ot(e, t, r = {}) { return {
+ * label: e, value: t, mono: r.mono ?? !1, detail: r.detail ?? null } }`,
+ * the rows of its cards in a thread).
+ */
+export function cardRowBuilders(file) {
+  const builders = new Set();
+  for (const statement of file.statements) {
+    if (!ts.isFunctionDeclaration(statement) || statement.name === undefined || statement.body === undefined) continue;
+    const [label, value] = statement.parameters;
+    if (label === undefined || value === undefined || !ts.isIdentifier(label.name) || !ts.isIdentifier(value.name)) continue;
+    let object = statement.body.statements.find((inner) => ts.isReturnStatement(inner))?.expression;
+    while (object !== undefined && ts.isParenthesizedExpression(object)) object = object.expression;
+    if (object === undefined || !ts.isObjectLiteralExpression(object) || !hasProperty(object, "detail")) continue;
+    const holds = (name, parameter) => {
+      const property = propertyOf(object, name);
+      return property !== undefined && ts.isIdentifier(property.initializer) && property.initializer.text === parameter.name.text;
+    };
+    if (holds("label", label) && holds("value", value)) builders.add(statement.name.text);
+  }
+  return builders;
+}
+
+/**
+ * The value an element of a list joins into, when the list is joined
+ * (`[\`From ${agent}, ${path}\`, ...more ? [\`You enter next: …\`] : []].join(". ")`,
+ * the MCP gateway's detail of a server it imports): the call of `join`,
+ * else `value` itself. Through a spread of a branch of a list.
+ */
+function joinedInto(value) {
+  let list = value.parent;
+  if (list === undefined || !ts.isArrayLiteralExpression(list)) return value;
+  for (;;) {
+    let outer = list;
+    while (outer.parent !== undefined && (ts.isParenthesizedExpression(outer.parent) || (ts.isConditionalExpression(outer.parent) && outer.parent.condition !== outer))) {
+      outer = outer.parent;
+    }
+    const parent = outer.parent;
+    if (parent !== undefined && ts.isSpreadElement(parent) && parent.parent !== undefined && ts.isArrayLiteralExpression(parent.parent)) {
+      list = parent.parent;
+      continue;
+    }
+    const call = parent?.parent;
+    return outer === list &&
+      parent !== undefined &&
+      ts.isPropertyAccessExpression(parent) &&
+      parent.name.text === "join" &&
+      call !== undefined &&
+      ts.isCallExpression(call) &&
+      call.expression === parent
+      ? valueOf(call)
+      : value;
+  }
+}
+
+/** The index of the argument `name` is in every call of one of `builders` in `scope`, or `-1` (none, or two indexes). */
+function builderArgument(scope, name, builders) {
+  let found = -1;
+  let mixed = false;
+  const visit = (node) => {
+    if (mixed) return;
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && builders.has(node.expression.text)) {
+      node.arguments.forEach((argument, index) => {
+        if (!ts.isIdentifier(argument) || argument.text !== name) return;
+        if (found !== -1 && found !== index) mixed = true;
+        found = index;
+      });
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(scope);
+  return mixed ? -1 : found;
+}
+
+/**
+ * What a literal of a plugin server is in a row of a card (#419), or
+ * `null`: bb 0.52's MCP gateway builds the rows of its cards in a thread
+ * (an agent's request to add, change, import or remove a connection) with
+ * a row builder (`cardRowBuilders`): its first argument the row's label
+ * (`CARD_ROW_LABEL`), its second the value (`CARD_ROW_VALUE`), the
+ * `detail` of its third the line under the value (`CARD_ROW_DETAIL`), each
+ * the literal or a branch of it, also the elements of a list joined into
+ * it, and also through a variable declared with it and passed to the
+ * builder in the same block (`let N = own ? "This thread" : …; Ot(N, T)`).
+ * Its helpers' objects with both a `value` and a `detail` give them too:
+ * `homeLabel`'s (where a connection exists) both, `audienceFor`'s (the
+ * audience picker's options, whose `detail` shows under the picker) the
+ * `detail` only, as their `value` beside a `label` is the option's id
+ * (`"all"`). Read as one line (`isPlaceLineText`), not by the filters of
+ * `looksLikeText`: a detail may name a placeholder ("Its tools are named
+ * <short name>__<tool>.").
+ */
+export function cardRowPosition(node, builders) {
+  const value = joinedInto(valueOf(node));
+  const parent = value.parent;
+  if (parent === undefined) return null;
+  const position = (index) => (index === 0 ? CARD_ROW_LABEL : index === 1 ? CARD_ROW_VALUE : null);
+  if (ts.isCallExpression(parent) && ts.isIdentifier(parent.expression) && builders.has(parent.expression.text)) {
+    return position(parent.arguments.indexOf(value));
+  }
+  if (ts.isVariableDeclaration(parent) && parent.initializer === value && ts.isIdentifier(parent.name)) {
+    const scope = parent.parent?.parent?.parent;
+    return scope === undefined ? null : position(builderArgument(scope, parent.name.text, builders));
+  }
+  if (!ts.isPropertyAssignment(parent) || parent.initializer !== value) return null;
+  const name = keyOf(parent);
+  const object = parent.parent;
+  if (!ts.isObjectLiteralExpression(object) || (name !== "value" && name !== "detail")) return null;
+  const call = object.parent;
+  if (
+    name === "detail" &&
+    call !== undefined &&
+    ts.isCallExpression(call) &&
+    ts.isIdentifier(call.expression) &&
+    builders.has(call.expression.text) &&
+    call.arguments[2] === object
+  ) {
+    return CARD_ROW_DETAIL;
+  }
+  // An option's `value` beside its `label` is its id ("all", "every").
+  if (!hasProperty(object, "value") || !hasProperty(object, "detail")) return null;
+  if (name === "detail") return CARD_ROW_DETAIL;
+  return hasProperty(object, "label") ? null : CARD_ROW_VALUE;
+}
+
 /**
  * Climbs from an expression to the value it is part of: through parentheses,
  * the branches of `a ? "x" : "y"` (never its condition), a fallback (`a ??
@@ -1117,6 +1250,8 @@ function extractFrom(bundle, found, templates) {
   // its other templates keep their slots.
   const pluginServer = kind === "backend" && bundle.where.endsWith("/server");
   const constants = pluginServer ? stringConstants(file) : null;
+  // The rows of a plugin server's cards (#419): their builders, once a bundle.
+  const builders = pluginServer ? cardRowBuilders(file) : null;
   const visit = (node) => {
     // An agent tool's description, filed as `registerTool.description`
     // (#342), not under the property's name: a test requires it in every
@@ -1146,6 +1281,10 @@ function extractFrom(bundle, found, templates) {
           // Filed as `capabilitySummary.detail` (#363): a test requires it in every language.
           record(into, key, bundle.where, CAPABILITY_DETAIL);
         }
+      } else if (builders !== null && cardRowPosition(node, builders) !== null) {
+        // Filed as `cardRow.label`, `cardRow.value`, `cardRow.detail`
+        // (#419): a test requires each in every language.
+        if (isPlaceLineText(raw)) record(into, key, bundle.where, cardRowPosition(node, builders));
       } else if (pluginServer && isCliCommandSummary(node)) {
         // Filed as `cli.register.summary` (#363), not under `summary`: a
         // test requires it in every language.

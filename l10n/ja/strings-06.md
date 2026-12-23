@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unsupported | 非対応 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Untitled thread | 無題のスレッド | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/bb-0.51-09.json` |
+| Untracked | 未追跡 | plugin git (label, text, untracked) | `src/bb-0.52-03.json` |
+| Up to date | 最新です | MachineSettingsView, plugin git, update-state (label, text) | `src/bb-0.51-06.json` |
+| Update | 更新 | OnboardingFirstRun, SettingsView, ToolsView +7 (buttonLabel, text, label) | `src/bb-0.51-06.json` |
+| Update all | すべて更新 | SettingsView (tooltipLabel, visibleLabel) | `src/bb-0.51-06.json` |
+| Update and restart | 更新して再起動 | sidebar-update-preferences (confirmLabel) | `src/bb-0.51-06.json` |
+| Update available | アップデートあり | ToolsView, plugin provider-acp, update-state (label, text, update-available) | `src/bb-0.51-06.json` |
+| Update bb | bb をアップデート | SettingsView (mobileTitle) | `src/bb-0.51-06.json` |
+| Update bb now? | 今すぐ bb をアップデートしますか？ | sidebar-update-preferences (title) | `src/bb-0.51-06.json` |
+| Update bb to install this plugin | このプラグインをインストールするには bb をアップデートしてください | ToolsView (title) | `src/bb-0.51-06.json` |
+| Update bb. | bb をアップデートしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Update blocked | 更新がブロックされました | ToolsView (aria-label) | `src/bb-0.51-06.json` |
+| Update check failed | アップデートの確認に失敗しました | SettingsView (text) | `src/bb-0.51-06.json` |
+| Update completed without a job; this BB server predates background updates | ジョブなしでアップデートが完了しました。この BB サーバーはバックグラウンドアップデートより前のバージョンです | index (text) | `src/bb-0.51-06.json` |
+| Update didn't finish | アップデートが完了しませんでした | SettingsView (text) | `src/bb-0.51-06.json` |
+| Update failed | 更新に失敗しました | ToolsView (aria-label, text, label) | `src/bb-0.51-06.json` |
+| Update in terminal | ターミナルでアップデート | update-state (label) | `src/bb-0.51-06.json` |
+| Update it to keep using bb when sign-in is required. | サインインが必須の場合も bb を使い続けるには、アプリを更新してください。 | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
+| Update log copied | 更新ログをコピーしました | AppUpdateHostViews (successMessage) | `src/bb-0.51-06.json` |
+| Update needed | アップデートが必要 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-06.json` |
+| Update needs attention | 更新に対応が必要です | ToolsView (aria-label) | `src/bb-0.51-06.json` |
+| Update now | 今すぐ更新 | SettingsView (label) | `src/bb-0.51-06.json` |
+| Update or reinstall bb. | bb をアップデートするか、再インストールしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Update outside the version range | バージョン範囲外の更新 | ToolsView (aria-label) | `src/bb-0.51-06.json` |
 | Update preferences | アップデートの設定 | SettingsView (title) | `src/bb-0.51-06.json` |
 | Update project path | プロジェクトのパスを更新 | ProjectPathDialog (text) | `src/bb-0.51-06.json` |
 | Update retry failed | アップデートの再試行に失敗しました | SettingsView (text) | `src/bb-0.51-06.json` |
@@ -92,6 +117,7 @@
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 要求された構造化形式でエージェントの最終的な応答を返します。エージェントは応答の最後に {"value": ...} を指定してこのツールを必ずちょうど1回呼び出し、構造化された出力を渡します。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 英大文字、数字、アンダースコアを使い、英字かアンダースコアで始めてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Use your own OAuth app in Settings | 設定で独自の OAuth アプリを使ってください | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | 利用範囲 | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | プロンプトの音声入力に使います。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Used just now | 使用：たった今 |  | `src/bb-0.52-templates.json` |
 | used just now | 最終使用 たった今 |  | `core.json` |
@@ -188,6 +214,7 @@
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | BB をリモートで使うとき、Connect を通じてサーバーを共有するようエージェントに伝えます。新しいエージェントのセッションに適用されます。 | plugin connect (description) | `src/bb-0.51-10.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | BB のプロジェクトに関連付けられていないリポジトリについて、エージェントのスレッドを起動する場所。 | plugin github (description) | `src/bb-0.51-10.json` |
 | Where agents run | エージェントが実行される場所 | OnboardingFirstRun (label) | `src/bb-0.51-06.json` |
+| Where it exists | 存在範囲 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 接続の所属先："global" はすべてのプロジェクト（デフォルト）、プロジェクト ID はそのプロジェクトのみです。スレッドからの場合、"project" はそのスレッドのプロジェクトで、ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | 接続の所属先："global" はすべてのプロジェクト、プロジェクト ID はそのプロジェクトのみです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 各マシンでこのプロジェクトが存在する場所と、そのマシン上のスレッドが追加で読み書きできるフォルダーです。マシンがこのプロジェクトのスレッドを実行するにはメインフォルダーが必要です。フォルダーの変更は各スレッドの次回のターンから適用されます。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |

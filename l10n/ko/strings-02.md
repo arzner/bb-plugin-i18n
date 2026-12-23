@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy path | 경로 복사 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
+| Copy relative path | 상대 경로 복사 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Copy setup log | 설정 로그 복사 | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | 소스 작업 사본 경로 복사 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | 업그레이드 명령 복사 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
 | Copy the whole address from the browser's address bar, starting with http. | 브라우저 주소 표시줄에서 http로 시작하는 전체 주소를 복사하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
@@ -218,7 +221,7 @@
 | December | 12월 | plugin automations (text) | `src/bb-0.52-04.json` |
 | December 2, 2026 | 2026년 12월 2일 | SettingsView (date) | `src/bb-0.51-02.json` |
 | Decline | 거절 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.51-08.json` |
-| Default | 기본값 | ModelReasoningMenu, SettingsView, ToolsView +6 (text, default, label +2) | `src/bb-0.51-02.json` |
+| Default | 기본값 | ModelReasoningMenu, SettingsView, ToolsView +7 (cardRow.label, text, default +3) | `src/bb-0.51-02.json` |
 | Default App | 기본 앱 | thread-detail (default-app) | `src/bb-0.51-02.json` |
 | Default apps | 기본 앱 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | 기본 BB 프로젝트 | plugin github (label) | `src/bb-0.51-11.json` |
@@ -244,6 +247,7 @@
 | Delete automation? | 자동화를 삭제하시겠습니까? | plugin automations (text) | `src/bb-0.52-04.json` |
 | Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | 이전 bb 릴리스가 남긴 버전처럼 설치된 플러그인이 사용하지 않는 캐시된 플러그인 버전을 삭제합니다. | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Delete development data when its checkout is removed | 작업 사본이 제거되면 개발 데이터 삭제 | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.51-08.json` |
+| Delete every stored header | 저장된 헤더 모두 삭제 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Delete folder | 폴더 삭제 | plugin tasks (confirmLabel) | `src/bb-0.51-08.json` |
 | Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone. | 더 이상 스레드에 연결되지 않은 폴더를 삭제합니다. 기존 스레드와 그 파일은 유지됩니다. 이 작업은 되돌릴 수 없습니다. | plugin storage-retention (detail) | `src/bb-0.51-08.json` |
 | Delete label | 레이블 삭제 | plugin tasks (confirmLabel) | `src/bb-0.51-08.json` |
@@ -511,9 +515,17 @@
 | Every finished turn, failure, and blocker | 완료된 모든 턴, 실패, 차단 요인 | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 연결된 모든 스레드가 보관됨 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Every machine is offline. Bring one online to browse its folders. | 모든 머신이 오프라인입니다. 폴더를 찾아보려면 머신 하나를 온라인 상태로 만드세요. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
+| Every project | 모든 프로젝트 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Every project in its home gets it unless switched off there. | 해당 범위의 모든 프로젝트에서 사용됩니다. 그곳에서 끈 경우는 제외됩니다. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every project, now and later. | 모든 프로젝트(앞으로 추가될 프로젝트 포함). | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Every secret must be a non-empty single-line value no larger than 16 KiB. | 모든 시크릿은 비어 있지 않은 한 줄 값이어야 하며 16 KiB를 넘을 수 없습니다. | plugin secrets (text) | `src/bb-0.51-08.json` |
 | Every task matching the filters, unpaged, for views that show a whole project or filter. | 프로젝트 전체나 필터를 표시하는 보기를 위해, 필터와 일치하는 모든 작업을 페이지 없이 제공합니다. | plugin tasks (experimental\_description) | `src/bb-0.51-08.json` |
 | Every thread | 모든 스레드 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Every thread in every project can use it. | 모든 프로젝트의 모든 스레드에서 사용할 수 있습니다. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in that project can use it. | 그 프로젝트의 모든 스레드에서 사용할 수 있습니다. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in the project is affected. | 프로젝트의 모든 스레드에 적용됩니다. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in this project can use it. | 이 프로젝트의 모든 스레드에서 사용할 수 있습니다. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread there can use it. | 그곳의 모든 스레드에서 사용할 수 있습니다. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Examples | 예시 | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-02.json` |
 | Exchanging authorization code for an API key... | 인증 코드를 API 키로 교환하는 중… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | 인증 코드를 토큰으로 교환하는 중… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -866,6 +878,8 @@
 | Folder worktrees: | 폴더 워크트리: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | 폴더 | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
 | Folders missing on this machine | 이 머신에 폴더가 없음 |  | `src/bb-0.52-notices.json` |
+| Follow its project | 프로젝트 설정 따름 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Follow the default | 기본값 따름 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Footer icons | 바닥글 아이콘 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | 각주 | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | 따로 설정하지 않은 하위 스레드에 적용됩니다. 스레드의 수준은 그 하위 스레드도 제한합니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -977,7 +991,7 @@
 | has label | 레이블 있음<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 페어링 코드가 있나요? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | 헤더 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | 헤더 |  | `src/bb-0.52-04.json` |
+| Headers | 헤더 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
 | Headers supplied by a command cannot be imported. | 명령이 제공하는 헤더는 가져올 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 제목 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | 헤드리스 브라우저 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
@@ -998,19 +1012,5 @@
 | Hide from footer | 바닥글에서 숨기기 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 목록에서 숨기기 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | 사이드바에서 숨기기 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Hide machines | 머신 숨기기 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Hide notifications | 알림 숨기기 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
-| Hide right panel | 오른쪽 패널 숨기기 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
-| Hide source | 소스 숨기기 | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Hide terminal | 터미널 숨기기 | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
-| Hide the custom models from config.json in every model picker, so a screen share does not show them. | 화면 공유에 보이지 않도록 모든 모델 선택기에서 config.json의 사용자 지정 모델을 숨깁니다. | SettingsView (description) | `src/bb-0.51-03.json` |
-| Hide value | 값 숨기기 | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Hide whitespace | 공백 숨기기 | plugin git (text) | `src/bb-0.52-04.json` |
-| Hides the microphone. | 마이크를 숨깁니다. | SettingsView (offDescription) | `src/bb-0.51-03.json` |
-| High | 높음 | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
-| High risk | 높은 위험 | plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | 선택한 머신의 스레드가 실행될 수 있는 가장 높은 권한 모드입니다. 더 높은 권한을 요청하는 스레드는 이 모드로 낮춰지며, 이만큼 낮은 모드를 지원하지 않는 공급자는 여기서 실행할 수 없습니다. | MachineSettingsView (text) | `src/bb-0.51-03.json` |
-| Home | 홈 | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
-| Homepage section | 홈페이지 섹션 | thread-detail (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

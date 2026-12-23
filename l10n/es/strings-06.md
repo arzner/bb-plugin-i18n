@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage not reported. | Uso no indicado. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage provider | Proveedor del uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage refreshed | Uso actualizado | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage resources could not be listed. | No se pudieron listar los recursos de uso. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | No se pudieron listar los recursos de uso. Se muestra la última actualización. |  | `core.json` |
+| Usage source | Origen del uso | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
+| Usage unavailable. | Uso no disponible. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | Usa de 1 a 10 letras mayúsculas y dígitos, empezando por una letra. | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Use a private getbb.app address. | Usa una dirección privada de getbb.app. | plugin connect (description) | `src/bb-0.51-11.json` |
+| Use a whole number from 0 to 10000, or leave blank. | Usa un número entero de 0 a 10000 o déjalo en blanco. |  | `src/bb-0.52-templates.json` |
+| Use a worktree you already have | Usar un worktree que ya tienes | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
+| Use an API key | Usar una clave de API | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | Usar una clave de API o un encabezado | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | Usa bb lejos de este equipo | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
+| Use bb from your phone | Usa bb desde tu teléfono |  | `src/bb-0.51-07.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Usa bb en ruso, alemán, chino simplificado, japonés o ucraniano: menús, ajustes, diálogos y plugins integrados. Diccionarios sin conexión; los mensajes, el código y lo que escribes no se tocan. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Usa bb en ruso, alemán, chino simplificado, japonés, ucraniano o español: menús, ajustes, diálogos y plugins integrados. Diccionarios sin conexión; los mensajes, el código y lo que escribes no se tocan. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Usa bb en ruso, alemán, chino simplificado, japonés, ucraniano, español o portugués de Brasil: menús, ajustes, diálogos y plugins integrados. Diccionarios sin conexión; los mensajes, el código y lo que escribes no se tocan. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Usa bb en ruso, alemán, chino simplificado, japonés, ucraniano, español, portugués de Brasil o coreano: menús, ajustes, diálogos y plugins integrados. Diccionarios sin conexión; los mensajes, el código y lo que escribes no se tocan. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Usa bb en ruso, alemán, chino simplificado, japonés, ucraniano, español, portugués de Brasil, coreano o chino tradicional: menús, ajustes, diálogos y plugins integrados. Diccionarios sin conexión; los mensajes, el código y lo que escribes no se tocan. |  | `core.json` |
+| Use Command, Control, or Alt with a key. | Usa Comando, Control o Alt con una tecla. | SettingsView (text) | `src/bb-0.51-07.json` |
+| Use Escape to close the command palette. | Usa Escape para cerrar la paleta de comandos. | PaletteInputBand (description) | `src/bb-0.51-07.json` |
+| Use Escape to return to commands. | Usa Escape para volver a los comandos. | ThreadSearchPaletteMode (text) | `src/bb-0.51-07.json` |
+| Use folder \& continue | Usar carpeta y continuar | root-compose (text) | `src/bb-0.51-07.json` |
+| Use my own OAuth app | Usar mi propia app OAuth | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use template | Usar plantilla | plugin automations (tooltipLabel) | `src/bb-0.52-04.json` |
 | Use template: CI failure triage | Usar plantilla: Triaje de fallos de CI |  | `src/bb-0.52-templates.json` |
 | Use template: Dependency drift | Usar plantilla: Deriva de dependencias |  | `src/bb-0.52-templates.json` |
@@ -23,6 +48,7 @@
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | Devuelve la respuesta final del agente en el formato estructurado solicitado. El agente DEBE llamar a esta herramienta exactamente una vez al final de su respuesta con {"value": ...} para entregar la salida estructurada. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Usa mayúsculas, números y guiones bajos; empieza por una letra o un guion bajo. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | Usa tu propia app OAuth en Ajustes | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | Usada por | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | Se usa para la entrada de voz del prompt. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Used just now | Usado hace un momento |  | `src/bb-0.52-templates.json` |
 | used just now | usado hace un momento |  | `core.json` |
@@ -119,6 +145,7 @@
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Cuando usas BB en remoto, indica a los agentes que compartan servidores mediante Connect. Se aplica a las sesiones de agente nuevas. | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | Dónde se crean los hilos de agentes para los repos que no están vinculados a un proyecto de BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | Dónde se ejecutan los agentes | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where it exists | Dónde existe | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Dónde existe la conexión: "global" para todos los proyectos (por defecto) o un ID de proyecto solo para ese proyecto. Desde un hilo, "project" es el proyecto del hilo, y la persona puede cambiarlo en la tarjeta | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | Dónde existe la conexión: "global" para todos los proyectos o un ID de proyecto solo para ese proyecto | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | Dónde está este proyecto en cada máquina, más carpetas extra que sus hilos allí también pueden leer y escribir. Una máquina necesita una carpeta principal para poder ejecutar hilos de este proyecto. Los cambios de carpeta se aplican desde el siguiente turno de cada hilo. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |

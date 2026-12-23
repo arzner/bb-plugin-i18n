@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6450 |
+| translated | 6477 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 843 |
+| templates | 848 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex authorization URL |
-| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to load connect next status: |
-| [3](strings-03.md) | Failed to load details. | Marketplace source |
-| [4](strings-04.md) | Marketplace subdirectory | Previous New tab item |
-| [5](strings-05.md) | Previous over the list | Set which project folders get worktrees… |
-| [6](strings-06.md) | Sets the machine's icon and whether it w… | Unexpected status payload. |
-| [7](strings-07.md) | Unidentified sources | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex account could not be saved. Start… |
+| [2](strings-02.md) | Codex and Claude Code updates available | Failed to edit queued message |
+| [3](strings-03.md) | Failed to edit the message | Mark as unread |
+| [4](strings-04.md) | Mark read | Preparing Worktree… |
+| [5](strings-05.md) | Presented plan | Set priority to… |
+| [6](strings-06.md) | Set priority, currently High | Unable to read clipboard. Use your keybo… |
+| [7](strings-07.md) | Unarchive | 🧠 Extended |
 
 ## Templates
 
@@ -933,6 +933,11 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 设备令牌请求失败（状态 `{n}`） |
 | Meta device token request failed with status `{n}` | Meta 设备令牌请求失败，状态 `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 设备授权失败，状态 `{n}` |
+| Its tools are named `{name}`\_\_\<tool\>. | 其工具名称为 `{name}`\_\_\<工具\>。 |
+| Now `{name}`. Its sign-in is forgotten. | 当前为 `{name}`。其登录信息将被清除。 |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 项目 `{name}`。只复制定义：不复制密钥，也不运行任何内容。 |
+| `{n}` keys, which you enter next | `{n}` 个密钥（接下来输入） |
+| `{n}` new keys, which you enter next | `{n}` 个新密钥（接下来输入） |
 
 ## Hints with the name their place shows
 

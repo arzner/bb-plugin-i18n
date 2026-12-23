@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine setup cancelled | Einrichtung des Rechners abgebrochen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Machine setup closed | Einrichtung des Rechners geschlossen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Machine status | Rechnerstatus | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
+| Machine storage | Speicher des Rechners | plugin storage-retention (text, title) | `src/bb-0.50-33.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Das Pausieren des Rechners wurde unterbrochen; die Wiederherstellung verwendet die zuletzt gespeicherte Ressource des Anbieters. | server (statusMessage) | `src/bb-0.52-03.json` |
+| Machine tokens | Rechner-Tokens | plugin account-pool (label, title) | `src/bb-0.50-27.json` |
+| machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | Tunnel der Rechner geben einen hängenden Handshake auf, etwa wenn der Computer mitten im Verbindungsaufbau schläft, und verbinden sich neu. bb connect next zeigt eine bb-Seite statt der Fehlerseite von frp. |  | `src/bb-0.50-09.json` |
+| Machine type | Rechnertyp | MachineSettingsView (title) | `src/bb-0.52-01.json` |
+| Machine updates | Updates der Rechner |  | `src/bb-0.50-09.json` |
+| Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Rechner, dessen Checkout eingestellt wird, mit der ID aus \`bb host list\`; optional, wenn das Projekt nur einen Checkout hat | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| Machine: Loading… | Rechner: Wird geladen… |  | `core.json` |
+| Machine: No machines | Rechner: Keine Rechner |  | `core.json` |
+| Machines | Rechner | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.50-15.json` |
+| Machines and apps use this address to reach the server on | Rechner und Apps erreichen den Server über diese Adresse auf | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| Machines and configuration | Rechner und Konfiguration |  | `src/bb-0.50-09.json` |
+| Machines cannot reach this bb yet | Rechner können dieses bb noch nicht erreichen | root-compose (text, title) | `src/bb-0.50-16.json` |
 | Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | Rechner lernen jede Route aus Einstellungen → Rechner (etwa bb connect, Tailscale, das lokale Netzwerk oder deine eigene Adresse) und verbinden sich über die oberste in deiner Reihenfolge, die antwortet; fällt sie aus, nehmen sie die nächste. Ermöglicht eine Route über das lokale Netzwerk. Gilt ab der nächsten Verbindung jedes Rechners. |  | `src/bb-0.51.json` |
 | Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Rechner lernen jede Route aus Einstellungen → Rechner (etwa bb connect, Tailscale, das lokale Netzwerk oder deine eigene Adresse) und verbinden sich über die oberste in deiner Reihenfolge, die antwortet. Fügt Einstellungen → Geräte hinzu, wo du andere Browser, Handys und Computer anmeldest und eine Anmeldung verlangen kannst, die die Route über das lokale Netzwerk braucht. Wer dies ausschaltet, schaltet auch „Anmeldung verlangen“ aus. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Machines offline | Rechner offline | sidebar-update-preferences (text) | `src/bb-0.50-03.json` |
@@ -235,7 +251,7 @@
 | Must fix | Muss behoben werden |  | `src/bb-0.50-10.json` |
 | Muted | Stumm | plugin push-notifications (muted) | `src/bb-0.50-32.json` |
 | My skills | Meine Skills | plugin skills (label, text) | `src/bb-0.50-03.json` |
-| Name | *same as English* | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.50-29.json` |
+| Name | *same as English* | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (cardRow.label, text, label +1) | `src/bb-0.50-29.json` |
 | Name cannot be empty. | Der Name darf nicht leer sein. | index, plugin thread-list (text) | `src/bb-0.50-05.json` |
 | Native Windows support, service tiers, and faster conversations | Native Windows-Unterstützung, Service-Stufen und schnellere Unterhaltungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Navigate to threads on creation | Beim Erstellen zu Threads wechseln | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
@@ -508,6 +524,7 @@
 | None detected | Nichts erkannt | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
 | None installed | Nichts installiert | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | None yet | Noch keine | plugin github (text) | `src/bb-0.50-31.json` |
+| None, or a sign-in if the server asks for one | Keine, oder eine Anmeldung, falls der Server eine verlangt | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Not an issue | Kein Problem |  | `src/bb-0.50-10.json` |
 | Not available | Nicht verfügbar | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
@@ -575,6 +592,7 @@
 | ntfy notifications plugin details | Details zum Plugin ntfy notifications |  | `src/bb-0.50-10.json` |
 | Off | Aus | SettingsView, ThreadInfoEntries, index +7 (badge, text, label +3) | `src/bb-0.50-21.json` |
 | Off until I turn it on | Aus, bis ich es einschalte | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
+| Off until it is switched on for a project or thread. | Aus, bis sie für ein Projekt oder einen Thread eingeschaltet wird. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Off until turned on | Aus, bis eingeschaltet | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Off until turned on for a project or thread (\`bb mcp-gateway access\`) | Aus, bis für ein Projekt oder einen Thread eingeschaltet (\`bb mcp-gateway access\`) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Off: anyone who can reach bb gets full access. | Aus: Wer bb erreicht, hat vollen Zugriff. | SettingsView (text) | `src/bb-0.52-01.json` |
@@ -586,7 +604,7 @@
 | Old | Alt | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.50-24.json` |
 | Old server copy | Alte Serverkopie | MachineSettingsView (title) | `src/bb-0.50-15.json` |
 | Oldest first | Älteste zuerst | ToolsView (asc) | `src/bb-0.50-25.json` |
-| On | An | plugin mcp-gateway, thread-and-compose, thread-detail +1 (text, label, selectedLabel) | `src/bb-0.50-17.json` |
+| On | An | plugin mcp-gateway, thread-and-compose, thread-detail +1 (cardRow.value, text, label +1) | `src/bb-0.50-17.json` |
 | On desktop, right-click a link to | Klicke auf dem Desktop mit der rechten Maustaste auf einen Link, um |  | `src/bb-0.50-10.json` |
 | On it. Spawning a worker thread. | Mach ich. Starte einen Worker-Thread. |  | `src/bb-0.50-10.json` |
 | On mobile, fix long-pressing a sidebar thread opening more than its menu, double taps starting a rename, closing a header menu moving the timeline, and sidebar and Thread Info icon alignment and safe-area padding. | Auf Mobilgeräten behoben: Langes Drücken auf einen Thread in der Seitenleiste öffnete mehr als sein Menü, Doppeltippen startete das Umbenennen, das Schließen eines Kopfzeilenmenüs verschob den Verlauf, dazu die Ausrichtung der Symbole in Seitenleiste und Thread Info sowie der Abstand zum sicheren Bereich. |  | `src/bb-0.50-10.json` |
@@ -619,9 +637,11 @@
 | Only plugins included with bb are running. | Es laufen nur die mit bb ausgelieferten Plugins. | index (description) | `src/bb-0.50-03.json` |
 | Only SKILL.md can be edited | Nur SKILL.md kann bearbeitet werden | plugin skills (disabledReason) | `src/bb-0.50-25.json` |
 | Only some projects | Nur einige Projekte | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
+| Only the definitions are copied: no keys, and nothing runs. | Nur die Definitionen werden kopiert: keine Schlüssel, und nichts wird ausgeführt. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only this computer can reach bb right now. Add a route so other machines and your phone can connect. | Gerade erreicht nur dieser Computer bb. Füge eine Route hinzu, damit sich andere Rechner und dein Handy verbinden können. | AddMachineDialog (emptyMessage) | `src/bb-0.51.json` |
 | Only this connection's tools | Nur die Tools dieser Verbindung | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Only this project ID | Nur diese Projekt-ID | plugin storage-retention (description) | `src/bb-0.51.json` |
+| Only threads in this project. | Nur Threads in diesem Projekt. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only threads whose title contains this text | Nur Threads, deren Titel diesen Text enthält | plugin storage-retention (description) | `src/bb-0.51.json` |
 | Only ticked | Nur angehakte |  | `src/bb-0.50-10.json` |
 | Only whitespace changes. | Nur Änderungen am Leerraum. | plugin git (text) | `src/bb-0.50-30.json` |
@@ -829,6 +849,7 @@
 | Other machines cannot reach localhost. Use a domain or shared-network address. | Andere Rechner können localhost nicht erreichen. Verwende eine Domain oder eine Adresse im gemeinsamen Netzwerk. | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Other options | Weitere Optionen |  | `src/bb-0.50-11.json` |
 | Other requirements | Weitere Anforderungen | ToolsView (summary) | `src/bb-0.50-25.json` |
+| Other threads get it only if it is switched on for them. | Andere Threads erhalten sie nur, wenn sie für sie eingeschaltet wird. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Other work | Andere Arbeit | plugin workflows (title) | `src/bb-0.50-35.json` |
 | Other worktrees | Andere Worktrees | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Other… | Sonstiges… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.50-17.json` |
@@ -993,26 +1014,5 @@
 | Plugin install cancelled | Plugin-Installation abgebrochen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin installation failed | Plugin-Installation fehlgeschlagen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin installation queued | Plugin-Installation in der Warteschlange | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin installed | Plugin installiert | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin interaction pending | Plugin-Interaktion ausstehend |  | `src/bb-0.50-11.json` |
-| Plugin is up to date | Plugin ist aktuell | PluginUpdateJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin marketplaces | Plugin-Marktplätze | index (label) | `src/bb-0.50-22.json` |
-| Plugin marketplaces settings | Einstellungen der Plugin-Marktplätze |  | `src/bb-0.50-11.json` |
-| Plugin name | Plugin-Name |  | `src/bb-0.50-11.json` |
-| Plugin not found | Plugin nicht gefunden |  | `src/bb-0.50-11.json` |
-| Plugin not found. | Plugin nicht gefunden. | ToolsView (message) | `src/bb-0.50-25.json` |
-| Plugin pages | Plugin-Seiten | CommandPaletteBody (group) | `src/bb-0.50-01.json` |
-| Plugin publishing skill | Skill zum Veröffentlichen von Plugins | plugin bb-guide (label) | `src/bb-0.51.json` |
-| Plugin removal failed | Entfernen des Plugins fehlgeschlagen | ToolsView (text) | `src/bb-0.50-25.json` |
-| Plugin removed from bb | Plugin aus bb entfernt | ToolsView (text) | `src/bb-0.50-25.json` |
-| Plugin returned an unexpected createSideChat response. | Das Plugin hat eine unerwartete createSideChat-Antwort zurückgegeben. | plugin side-chat (text) | `src/bb-0.50-32.json` |
-| Plugin RPC request failed | RPC-Anfrage des Plugins fehlgeschlagen | plugin-frontend, plugin git (message) | `src/bb-0.50-17.json` |
-| Plugin safe mode is off | Plugin-Sicherheitsmodus ist aus | index (text) | `src/bb-0.50-03.json` |
-| Plugin safe mode is on | Plugin-Sicherheitsmodus ist an | index (text) | `src/bb-0.50-03.json` |
-| Plugin settings | Plugin-Einstellungen | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50-01.json` |
-| Plugin settings saved | Plugin-Einstellungen gespeichert |  | `src/bb-0.50-11.json` |
-| Plugin source | Plugin-Quelle | ToolsView (aria-label) | `src/bb-0.50-25.json` |
-| Plugin submission skill | Skill zum Einreichen von Plugins |  | `src/bb-0.50-35.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin, das das Eingabefeld zeichnet: ein Plugin-Schlüssel wie bb--composer/composer oder \_\_automatic\_\_ für das erste Eingabefeld aus einem von dir installierten Plugin, danach das mitgelieferte Plugin „Eingabefeld“. Ein Plugin-Schlüssel, dessen Plugin deaktiviert oder deinstalliert ist, verhält sich wie \_\_automatic\_\_. Ist kein Eingabefeld-Plugin aktiviert, wird kein Eingabefeld angezeigt. | index (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5139 |
+| translated | 5166 |
 | kept in English on purpose | 57 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 846 |
+| templates | 851 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy the upgrade command |
-| [2](strings-02.md) | Copy the whole address from the browser'… | Host file preview target is incomplete |
-| [3](strings-03.md) | Host holding --script-file or a new/path… | Open the workspace in the preferred edit… |
-| [4](strings-04.md) | Open thread | Server performance diagnostics |
-| [5](strings-05.md) | Server switcher | Use my own OAuth app |
-| [6](strings-06.md) | Use template | ⚡ agent |
+| [1](strings-01.md) | % left | Copy relative path |
+| [2](strings-02.md) | Copy setup log | Hide right panel |
+| [3](strings-03.md) | Hide source | Open settings |
+| [4](strings-04.md) | Open settings to add or manage bb server… | Send voice input |
+| [5](strings-05.md) | Sender thread unavailable | Usage not provided. |
+| [6](strings-06.md) | Usage not reported. | ⚡ agent |
 
 ## Templates
 
@@ -938,6 +938,11 @@ examples of the numbers it is used for.
 | Kimi Code device token request failed (status `{n}`) | La solicitud del token de dispositivo de Kimi Code falló (estado `{n}`) |
 | Meta device token request failed with status `{n}` | La solicitud del token de dispositivo de Meta falló con el estado `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | La autorización del dispositivo de OpenAI Codex falló con el estado `{n}` |
+| Its tools are named `{name}`\_\_\<tool\>. | Sus herramientas se llaman `{name}`\_\_\<herramienta\>. |
+| Now `{name}`. Its sign-in is forgotten. | Ahora `{name}`. Se olvida su inicio de sesión. |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Proyecto `{name}`. Solo se copian las definiciones: sin claves, y no se ejecuta nada. |
+| `{n}` keys, which you enter next | **1:** `{n}` clave, que introduces a continuación<br>**1000000, 0, 2, 3:** `{n}` claves, que introduces a continuación |
+| `{n}` new keys, which you enter next | **1:** `{n}` clave nueva, que introduces a continuación<br>**1000000, 0, 2, 3:** `{n}` claves nuevas, que introduces a continuación |
 
 ## Hints with the name their place shows
 

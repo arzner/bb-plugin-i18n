@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage not provided. | Дані про використання не надано. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not reported. | Використання не повідомлено. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage provider | Провайдер використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage refreshed | Використання оновлено | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage resources could not be listed. | Не вдалося отримати список ресурсів використання. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Не вдалося отримати список ресурсів використання. Показано останнє оновлення. |  | `core.json` |
+| Usage source | Джерело даних про використання | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
+| Usage unavailable. | Дані про використання недоступні. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | Використовуй 1–10 великих літер і цифр, починаючи з літери. | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Use a private getbb.app address. | Використовувати приватну адресу getbb.app. | plugin connect (description) | `src/bb-0.51-11.json` |
+| Use a whole number from 0 to 10000, or leave blank. | Введи ціле число від 0 до 10000 або залиш поле порожнім. |  | `src/bb-0.52-templates.json` |
+| Use a worktree you already have | Використати наявне робоче дерево | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
+| Use an API key | Використати API-ключ | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | Використати API-ключ або заголовок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | Користуйся bb не лише за цим комп’ютером | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
+| Use bb from your phone | Користуйся bb з телефона |  | `src/bb-0.51-07.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Користуйся bb російською, німецькою, спрощеною китайською, японською або українською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Користуйся bb російською, німецькою, спрощеною китайською, японською, українською або іспанською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Користуйся bb російською, німецькою, спрощеною китайською, японською, українською, іспанською або бразильською португальською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Користуйся bb російською, німецькою, спрощеною китайською, японською, українською, іспанською, бразильською португальською або корейською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Користуйся bb російською, німецькою, спрощеною китайською, японською, українською, іспанською, бразильською португальською, корейською або традиційною китайською: меню, налаштування, діалоги й вбудовані плагіни. Офлайн-словники; повідомлення, код і те, що ти вводиш, не змінюються. |  | `core.json` |
+| Use Command, Control, or Alt with a key. | Використовуй Command, Control або Alt разом із клавішею. | SettingsView (text) | `src/bb-0.51-07.json` |
+| Use Escape to close the command palette. | Натисни Escape, щоб закрити палітру команд. | PaletteInputBand (description) | `src/bb-0.51-07.json` |
+| Use Escape to return to commands. | Натисни Escape, щоб повернутися до команд. | ThreadSearchPaletteMode (text) | `src/bb-0.51-07.json` |
+| Use folder \& continue | Використати теку й продовжити | root-compose (text) | `src/bb-0.51-07.json` |
 | Use my own OAuth app | Використати власний OAuth-застосунок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use template | Використати шаблон | plugin automations (tooltipLabel) | `src/bb-0.52-04.json` |
 | Use template: CI failure triage | Використати шаблон: Розбір збоїв CI |  | `src/bb-0.52-templates.json` |
@@ -24,6 +49,7 @@
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | Повертає остаточну відповідь агента в запитаному структурованому форматі. Агент МУСИТЬ викликати цей інструмент рівно один раз наприкінці відповіді з {"value": ...}, щоб передати структурований результат. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Використовуй великі літери, цифри й підкреслення; починай з літери або підкреслення. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | Використай власний OAuth-застосунок у налаштуваннях | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | Хто користується | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | Використовується для голосового введення промптів. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Used just now | Використано щойно |  | `src/bb-0.52-templates.json` |
 | used just now | використано щойно |  | `core.json` |
@@ -120,6 +146,7 @@
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Коли користуєшся BB віддалено, кажи агентам ділитися серверами через Connect. Діє для нових сеансів агентів. | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | Де запускаються треди агентів для репозиторіїв, не прив’язаних до проєкту BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | Де працюють агенти | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where it exists | Де існує | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Де існує підключення: "global" — для всіх проєктів (типово) або ID проєкту — лише для нього. З треду "project" — це проєкт треду, і людина може змінити це в картці | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | Де існує підключення: "global" — для всіх проєктів або ID проєкту — лише для нього | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | Де цей проєкт розташований на кожній машині, а також додаткові теки, які його треди там можуть читати й змінювати. Машині потрібна основна тека, перш ніж вона зможе виконувати треди цього проєкту. Зміни тек застосовуються з наступного ходу кожного треду. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |

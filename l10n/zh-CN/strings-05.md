@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Presented plan | 已提交计划 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Presenting plan | 正在提交计划 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | 正在保留此机器。保存文件系统之前，进行中的轮次将被中断，打开的终端将被关闭。 | server (statusMessage) | `src/bb-0.52-03.json` |
+| Preset | 预设 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Presets | 预设 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Presets available when dispatching a task to an agent. | 将任务派发给智能体时可用的预设。 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Presets pick the provider, model, and guardrails for dispatched threads. | 预设决定派发对话所用的提供商、模型和防护规则。 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Press a non-modifier key. | 请按一个非修饰键。 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Press keys | 按下按键 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Press the question card's Cancel button. | 按下问题卡片的“取消”按钮。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Press the question card's Next or Submit button. | 按下问题卡片的“下一步”或“提交”按钮。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Press ⌘C | 按 ⌘C | plugin connect (text) | `src/bb-0.51-03.json` |
+| Prevent Codex from starting native subagents so agents use bb for delegation. | 阻止 Codex 启动自带的子智能体，让智能体通过 bb 委派任务。 | plugin provider-codex (description) | `src/bb-0.51-10.json` |
+| Prevent idle sleep | 防止空闲睡眠 | plugin keep-awake (title) | `src/bb-0.51-09.json` |
+| Preview | 预览 | FilePreview, plugin theme-preview (text, mock) | `src/bb-0.51-05.json` |
+| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | 在代表性的应用界面、组件、浮层、样式令牌和对比度检查中预览并验证 bb 主题。 | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.51-07.json` |
+| Preview PDF files with the browser's built-in viewer. | 使用浏览器内置的查看器预览 PDF 文件。 | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.51-07.json` |
+| Previous | 上一页 | plugin automations, plugin plugin-api-docs (text) | `src/bb-0.51-09.json` |
+| Previous image | 上一张图片 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
+| Previous match | 上一个匹配项 | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/bb-0.51-05.json` |
+| Previous New tab item | 上一个新标签页项目 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Previous over the list | 列表中的上一个 |  | `src/bb-0.51-03.json` |
 | Previous panel tab | 上一个面板标签页 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Previous question | 上一个问题 | app-command-metadata, thread-detail (aria-label, text) | `src/bb-0.51-06.json` |
@@ -80,6 +101,7 @@
 | Properties | 属性 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Proposed deletion | 建议删除 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Protect credentials or prevent unsafe code. | 保护凭据或防止不安全的代码。 | index, marketplace (description) | `src/bb-0.51-06.json` |
+| Protocol | 协议 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | 使用的协议版本：auto 会探测服务器，modern 为 2026-07-28，legacy 为 2025-11-25 及更早 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | 原型实验室 | thread-detail (title) | `src/bb-0.51-14.json` |
 | Provider | 提供商 | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.51-11.json` |
@@ -984,27 +1006,5 @@
 | Set how many warm worktrees a project keeps | 设置项目保留多少个预热工作树 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
 | Set priority | 设置优先级 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-11.json` |
 | Set priority to… | 将优先级设为… | plugin tasks (label) | `src/bb-0.51-11.json` |
-| Set priority, currently High | 设置优先级，当前为“高” |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | 设置优先级，当前为“低” |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | 设置优先级，当前为“中” |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | 设置优先级，当前为“无优先级” |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | 设置优先级，当前为“紧急” |  | `src/bb-0.52-templates.json` |
-| Set priority… | 设置优先级… | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | 仅为某台机器的工作副本设置数量，使用 \`bb host list\` 输出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
-| Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | 设置默认智能体及其在提供商选择器中的顺序。在“插件”中各提供商的插件页面上配置该提供商。 |  | `src/bb-0.51-04.json` |
-| Set tokenId and tokenSecret in the plugin's settings. | 请在插件设置中设置 tokenId 和 tokenSecret。 |  | `src/bb-0.52-templates.json` |
-| Set tokenId in the plugin's settings. | 请在插件设置中设置 tokenId。 |  | `src/bb-0.52-templates.json` |
-| Set tokenSecret in the plugin's settings. | 请在插件设置中设置 tokenSecret。 |  | `src/bb-0.52-templates.json` |
-| Set up | 设置 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-05.json` |
-| Set up a project on it → | 在其上设置项目 → |  | `src/bb-0.51-04.json` |
-| Set up by bb | 由 bb 设置 | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| Set up machine access | 设置机器访问 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-05.json` |
-| Set up outside bb, so bb won't remove it | 在 bb 之外设置，因此 bb 不会删除它 | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| Set up remote access | 设置远程访问 |  | `src/bb-0.51-04.json` |
-| Set up remote access first, then come back here to get a pairing command that works from anywhere. | 请先设置远程访问，然后回到这里获取可在任何地方使用的配对命令。 |  | `src/bb-0.51-04.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | 在“设置 → Tailscale”中为 bb 设置 Tailscale Serve，或运行 bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | 为此 bb 设置 Tailscale Serve（端口 443；若 443 被占用则使用 bb 自己的端口） | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Set up, but not answering yet | 已设置，但尚未响应 | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | 设置在机器的预热工作树中哪些项目文件夹会获得工作树 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

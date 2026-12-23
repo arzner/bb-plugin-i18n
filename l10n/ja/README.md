@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5252 |
+| translated | 5279 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 838 |
+| templates | 843 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy absolute path |
-| [2](strings-02.md) | Copy address | Headers supplied by a command cannot be… |
-| [3](strings-03.md) | Heading | Open local desktop, server, and host dae… |
-| [4](strings-04.md) | Open local logs | Select a project… |
-| [5](strings-05.md) | Select a provider. | Update outside the version range |
-| [6](strings-06.md) | Update preferences | ⚡ agent |
+| [1](strings-01.md) | % left | Copied text; image could not be copied |
+| [2](strings-02.md) | Copied to clipboard | Grant access… |
+| [3](strings-03.md) | Gray | Open file |
+| [4](strings-04.md) | Open file externally | Searching mentions… |
+| [5](strings-05.md) | Searching prompts | Unstar |
+| [6](strings-06.md) | Unsupported | ⚡ agent |
 
 ## Templates
 
@@ -927,6 +927,11 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code のデバイストークンの要求に失敗しました（ステータス `{n}`） |
 | Meta device token request failed with status `{n}` | Meta のデバイストークンの要求がステータス `{n}` で失敗しました |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex のデバイス認可がステータス `{n}` で失敗しました |
+| Its tools are named `{name}`\_\_\<tool\>. | ツール名は `{name}`\_\_\<ツール\> になります。 |
+| Now `{name}`. Its sign-in is forgotten. | 現在は `{name}` です。サインイン情報は消去されます。 |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | プロジェクト `{name}`。コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 |
+| `{n}` keys, which you enter next | `{n}` 個のキー（次に入力します） |
+| `{n}` new keys, which you enter next | `{n}` 個の新しいキー（次に入力します） |
 
 ## Hints with the name their place shows
 

@@ -1,0 +1,110 @@
+[
+ {
+  "en": "Also deleted",
+  "es": "También se elimina"
+ },
+ {
+  "en": "Key",
+  "es": "Clave"
+ },
+ {
+  "en": "Protocol",
+  "es": "Protocolo"
+ },
+ {
+  "en": "This thread",
+  "es": "Este hilo"
+ },
+ {
+  "en": "Turn on tools",
+  "es": "Activar herramientas"
+ },
+ {
+  "en": "Used by",
+  "es": "Usada por"
+ },
+ {
+  "en": "Where it exists",
+  "es": "Dónde existe"
+ },
+ {
+  "en": "A new API key, which you enter next",
+  "es": "Una clave de API nueva, que introduces a continuación"
+ },
+ {
+  "en": "An API key, which you enter next",
+  "es": "Una clave de API, que introduces a continuación"
+ },
+ {
+  "en": "Delete every stored header",
+  "es": "Eliminar todos los encabezados guardados"
+ },
+ {
+  "en": "Every project",
+  "es": "Todos los proyectos"
+ },
+ {
+  "en": "Follow its project",
+  "es": "Seguir su proyecto"
+ },
+ {
+  "en": "Follow the default",
+  "es": "Seguir el valor por defecto"
+ },
+ {
+  "en": "None, or a sign-in if the server asks for one",
+  "es": "Ninguno, o un inicio de sesión si el servidor lo pide"
+ },
+ {
+  "en": "Every project in its home gets it unless switched off there.",
+  "es": "Todos los proyectos donde existe la reciben, salvo que se desactive allí."
+ },
+ {
+  "en": "Every project, now and later.",
+  "es": "Todos los proyectos, ahora y en el futuro."
+ },
+ {
+  "en": "Every thread in every project can use it.",
+  "es": "Cualquier hilo de cualquier proyecto puede usarla."
+ },
+ {
+  "en": "Every thread in that project can use it.",
+  "es": "Cualquier hilo de ese proyecto puede usarla."
+ },
+ {
+  "en": "Every thread in the project is affected.",
+  "es": "Afecta a todos los hilos del proyecto."
+ },
+ {
+  "en": "Every thread in this project can use it.",
+  "es": "Cualquier hilo de este proyecto puede usarla."
+ },
+ {
+  "en": "Every thread there can use it.",
+  "es": "Cualquier hilo de allí puede usarla."
+ },
+ {
+  "en": "If it asks, you sign in next.",
+  "es": "Si lo pide, inicias sesión a continuación."
+ },
+ {
+  "en": "Off until it is switched on for a project or thread.",
+  "es": "Desactivada hasta que se active para un proyecto o hilo."
+ },
+ {
+  "en": "Only the definitions are copied: no keys, and nothing runs.",
+  "es": "Solo se copian las definiciones: sin claves, y no se ejecuta nada."
+ },
+ {
+  "en": "Only threads in this project.",
+  "es": "Solo los hilos de este proyecto."
+ },
+ {
+  "en": "Other threads get it only if it is switched on for them.",
+  "es": "Los demás hilos la reciben solo si se activa para ellos."
+ },
+ {
+  "en": "Someone switched these off. They come back for every agent.",
+  "es": "Alguien las desactivó. Vuelven para todos los agentes."
+ }
+]

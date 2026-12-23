@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5191 |
+| translated | 5218 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 843 |
+| templates | 848 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 27 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy setup log |
-| [2](strings-02.md) | Copy source checkout path | Homepage section |
-| [3](strings-03.md) | Host | Open the sign-in page again |
-| [4](strings-04.md) | Open the thread's folder in the preferre… | Server move cancelled |
-| [5](strings-05.md) | Server move stopped | Use bb in Russian, German, Simplified Ch… |
-| [6](strings-06.md) | Use bb in Russian, German, Simplified Ch… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy pairing code |
+| [2](strings-02.md) | Copy path | Hide from sidebar |
+| [3](strings-03.md) | Hide machines | Open PRs |
+| [4](strings-04.md) | Open quick palette | Send test notification |
+| [5](strings-05.md) | Send time removed | Usage could not be refreshed. |
+| [6](strings-06.md) | Usage could not be refreshed. Showing la… | ⚡ agent |
 
 ## Templates
 
@@ -932,6 +932,11 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 裝置權杖請求失敗（狀態 `{n}`） |
 | Meta device token request failed with status `{n}` | Meta 裝置權杖請求失敗，狀態 `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 裝置授權失敗，狀態 `{n}` |
+| Its tools are named `{name}`\_\_\<tool\>. | 其工具名稱為 `{name}`\_\_\<工具\>。 |
+| Now `{name}`. Its sign-in is forgotten. | 目前為 `{name}`。其登入資訊將被清除。 |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 專案 `{name}`。只複製定義：不複製金鑰，也不執行任何內容。 |
+| `{n}` keys, which you enter next | `{n}` 個金鑰（接下來輸入） |
+| `{n}` new keys, which you enter next | `{n}` 個新金鑰（接下來輸入） |
 
 ## Hints with the name their place shows
 

@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open quick palette | 開啟快速面板 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open server settings | 開啟伺服器設定 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open settings | 開啟設定 | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
+| Open settings to add or manage bb servers. | 開啟設定以新增或管理 bb 伺服器。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open source | 開啟原始檔 | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
+| Open System Settings | 開啟系統設定 | SettingsView (text) | `src/bb-0.51-04.json` |
+| Open Tasks | 開啟「任務」 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Open terminal | 開啟終端機 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open terminal link? | 開啟終端機中的連結？ | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open TestFlight | 開啟 TestFlight | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
+| Open the bb app and scan this code: | 開啟 bb 應用程式並掃描此代碼： | plugin connect (text) | `src/bb-0.52-04.json` |
+| Open the bb app download | 開啟 bb 應用程式下載頁 | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
+| Open the bb app in TestFlight | 在 TestFlight 中開啟 bb 應用程式 | SettingsView (label) | `src/bb-0.52-01.json` |
+| Open the dashboard | 開啟儀表板 | plugin connect (linkLabel) | `src/bb-0.52-04.json` |
+| Open the find bar for the active embedded browser page. | 為使用中的內嵌瀏覽器頁面開啟尋找列。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the new address | 開啟新位址 | ServerMoveOverlayController (text) | `src/bb-0.51-04.json` |
+| Open the next visible sidebar thread. | 開啟側邊欄中下一個可見的對話。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the notification center to read and clear past notifications. | 開啟通知中心，檢視和清除過去的通知。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the previous visible sidebar thread. | 開啟側邊欄中上一個可見的對話。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open the sign-in page again | 再次開啟登入頁面 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Open the thread's folder in the preferred editor or terminal. | 在偏好的編輯器或終端機中開啟對話的資料夾。 | app-command-metadata (text) | `src/bb-0.52-01.json` |
 | Open the verification page, sign in to ChatGPT, and enter this code. | 開啟驗證頁面，登入 ChatGPT 並輸入此代碼。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Open the workspace in the preferred editor or terminal. | 在首選編輯器或終端機中開啟工作區。 |  | `src/bb-0.51-04.json` |
@@ -70,6 +90,7 @@
 | Other machines and your phone connect to bb over these routes. | 其他機器和你的手機透過這些路由連線到 bb。 | AddMachineDialog (description) | `src/bb-0.51-04.json` |
 | Other machines cannot reach localhost. Use a domain or shared-network address. | 其他機器無法連線到 localhost。請使用網域名稱或共用網路位址。 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Other requirements | 其他需求 | ToolsView (summary) | `src/bb-0.51-05.json` |
+| Other threads get it only if it is switched on for them. | 其他對話只有在為其開啟後才能取得它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Other work | 其他工作 | plugin workflows (title) | `src/bb-0.51-09.json` |
 | Other worktrees | 其他工作樹 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Other… | 其他… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-05.json` |
@@ -315,6 +336,7 @@
 | Properties | 屬性 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Proposed deletion | 建議刪除 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Protect credentials or prevent unsafe code. | 保護認證資料或防止不安全的程式碼。 | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Protocol | 通訊協定 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | 使用的通訊協定版本：auto 會探測伺服器，modern 為 2026-07-28，legacy 為 2025-11-25 及更早 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | 原型實驗室 | thread-detail (title) | `src/bb-0.51-05.json` |
 | Provider | 提供者 | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.51-05.json` |
@@ -986,27 +1008,5 @@
 | Send options | 傳送選項 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | 向你已註冊的手機和平板電腦傳送推播訊息。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | 傳送測試通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Send time removed | 已移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send to main thread | 傳送到主對話 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
-| Send voice input | 傳送語音輸入 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Sender thread unavailable | 傳送方對話無法使用 | index (text) | `src/bb-0.51-06.json` |
-| Sending after bb restarts to update | 將在 bb 重新啟動更新後傳送 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sending response… | 正在傳送回覆… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
-| Sending when the thread stops | 將在對話停止時傳送 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sending… | 正在傳送… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Sends | 傳送於 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
-| Sent | 已傳送 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent a BB system message | 已傳送一則 BB 系統訊息 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent an agent message | 已傳送一則代理程式訊息 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent attachments | 已傳送的附件 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Sent to main thread | 已傳送到主對話 | plugin side-chat (text) | `src/bb-0.51-10.json` |
-| Serve ports are in use | Serve 連接埠已被佔用 | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Server | 伺服器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
-| Server (detected) | 伺服器（自動偵測） |  | `src/bb-0.52-02.json` |
-| Server address | 伺服器位址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
-| Server machine | 伺服器所在機器 | plugin docs (text) | `src/bb-0.51-10.json` |
-| Server move | 伺服器遷移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Server move abandoned | 已放棄伺服器遷移 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
-| Server move cancelled | 已取消伺服器遷移 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

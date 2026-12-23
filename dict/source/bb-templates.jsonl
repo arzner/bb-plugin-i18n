@@ -349,6 +349,7 @@
 {"shape":"Freed {}","where":["index"],"as":["text"]}
 {"shape":"From the {} plugin.","where":["PluginChoiceSettings","SettingsView"],"as":["description","text"]}
 {"shape":"From {}","where":["QueuedMessagesList"],"as":["title"]}
+{"shape":"From {}, {}","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"shape":"Fulfilling input required by '{}' (round {})","where":["plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
 {"shape":"GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ({})","where":["plugin:github/app"],"as":["message"]}
 {"shape":"GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ({})","where":["plugin:github/app"],"as":["message"]}
@@ -426,6 +427,7 @@
 {"shape":"Invalid {} panel layout: {}","where":["workspace-route"],"as":["text"]}
 {"shape":"It goes to {} only; the agent never sees it.","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"shape":"Item: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Its tools are named {}__<tool>.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"shape":"Keep all {} tokens of history","where":["thread-detail"],"as":["text"]}
 {"shape":"Keep the {} with changes","where":["plugin:storage-retention/app"],"as":["action"]}
 {"shape":"Kept as direct installs: {}","where":["SettingsView"],"as":["description"]}
@@ -557,6 +559,7 @@
 {"shape":"Nothing to update across {} plugins.","where":["SettingsView"],"as":["children"]}
 {"shape":"Nothing to update {}.{}","where":["SettingsView"],"as":["message"]}
 {"shape":"Notify {}","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"Now {}. Its sign-in is forgotten.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"shape":"OAuth · {}","where":["plugin:account-pool/app"],"as":["children"]}
 {"shape":"Offline · last seen {}","where":["plugin:storage-retention/app"],"as":["children"]}
 {"shape":"On {}","where":["OnboardingFirstRun","plugin:plugin-api-docs/app","root-compose"],"as":["text","title"]}
@@ -630,6 +633,8 @@
 {"shape":"Previous layout not found for panel index {}","where":["workspace-route"],"as":["text"]}
 {"shape":"Primitive.{}","where":["plugin:account-pool/app","plugin:automations/app","plugin:environment-git-worktree/app","plugin:git/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app"],"as":["text"]}
 {"shape":"Project ({})","where":["plugin:environment-git-worktree/app"],"as":["followProjectLabel"]}
+{"shape":"Project {}","where":["plugin:mcp-gateway/server"],"as":["cardRow.label","cardRow.value"]}
+{"shape":"Project {}. Only the definitions are copied: no keys, and nothing runs.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"shape":"Project: {}","where":["plugin:automations/app","plugin:composer/app","root-compose"],"as":["iconLabel","text"]}
 {"shape":"Prompt cache expired: compacting {} tokens before sending","where":["thread-detail"],"as":["text"]}
 {"shape":"Prompt cache expired: keeping all {} tokens","where":["thread-detail"],"as":["text"]}
@@ -730,6 +735,7 @@
 {"shape":"Send with all {} tokens.","where":["thread-detail"],"as":["text"]}
 {"shape":"Sending data to {}","where":["server-move"],"as":["text"]}
 {"shape":"Sending {}","where":["QueuedMessagesList","plugin:scheduled-send/app"],"as":["text"]}
+{"shape":"Sent as the {} {}.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"shape":"Sent to {}","where":["plugin:bulk-reply/app"],"as":["text"]}
 {"shape":"Server moved to {}","where":["ServerMoveOverlayController"],"as":["text"]}
 {"shape":"Set priority, currently {}","where":["plugin:tasks/app"],"as":["aria-label"]}
@@ -834,13 +840,13 @@
 {"shape":"This computer, {},","where":["OnboardingFirstRun"],"as":["text"]}
 {"shape":"This directory belongs to environment {}; reuse that environment instead.","where":["plugin:environment-project-checkout/server"],"as":["message"]}
 {"shape":"This file is too large to edit ({} MB)","where":["plugin:monaco-editor/server"],"as":["reason"]}
-{"shape":"This project ({})","where":["plugin:mcp-gateway/server"],"as":["label"]}
+{"shape":"This project ({})","where":["plugin:mcp-gateway/server"],"as":["cardRow.label","cardRow.value","label"]}
 {"shape":"This server was started from a thread on {}. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below.","where":["plugin:account-pool/app"],"as":["text"]}
 {"shape":"This thread is {}; re-run with bb pool bypass {}","where":["plugin:account-pool/server"],"as":["hint"]}
 {"shape":"This thread sat idle past its prompt cache, so your next message re-processes all {} tokens, which is slower and costs more.","where":["thread-detail"],"as":["text"]}
 {"shape":"This thread's project is {}; re-run with --project {}","where":["plugin:automations/server"],"as":["hint"]}
 {"shape":"Thread details: {}","where":["thread-detail"],"as":["text"]}
-{"shape":"Thread {}","where":["ThreadInfoEntries","index"],"as":["text"]}
+{"shape":"Thread {}","where":["ThreadInfoEntries","index","plugin:mcp-gateway/server"],"as":["cardRow.label","text"]}
 {"shape":"Thread {} is in status {} and will not reach idle by waiting alone. Inspect it with 'bb thread show {}' and recover by sending a follow-up.","where":["index"],"as":["text"]}
 {"shape":"Thread: {}","where":["ThreadOutline"],"as":["text"]}
 {"shape":"Threads that use this account switch to {}.","where":["plugin:bb-harness/app"],"as":["text"]}
@@ -959,6 +965,7 @@
 {"shape":"Write root: {}","where":["thread-detail"],"as":["text"]}
 {"shape":"Write {} paths","where":["thread-detail"],"as":["text"]}
 {"shape":"You can’t set content on a block node. Tried to set content on {} at {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"You enter next: {}","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"shape":"You, from {}","where":["ToolsView"],"as":["children"]}
 {"shape":"Your {} account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone.","where":["plugin:connect/app"],"as":["text"]}
 {"shape":"a retry ({}) is queued in thread {}","where":["plugin:automations/server","plugin:workflows/server"],"as":["reason"]}
@@ -1174,6 +1181,7 @@
 {"shape":"{} isn't available. Start the machine and try again.","where":["plugin:github-pr-status/server"],"as":["message"]}
 {"shape":"{} isn’t compatible with this bb","where":["SettingsView"],"as":["text"]}
 {"shape":"{} isn’t compatible with this bb.","where":["ToolsView"],"as":["text"]}
+{"shape":"{} keys, which you enter next","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
 {"shape":"{} labels","where":["plugin:tasks/app"],"as":["children"]}
 {"shape":"{} machines are offline","where":["SettingsView"],"as":["title"]}
 {"shape":"{} machines need attention","where":["SettingsView","sidebar-update-preferences"],"as":["text","title"]}
@@ -1200,6 +1208,7 @@
 {"shape":"{} needs prompt missing prompt","where":["plugin:automations/app"],"as":["text"]}
 {"shape":"{} needs setting up.","where":["root-compose"],"as":["text"]}
 {"shape":"{} new commit{} on main","where":["SettingsView"],"as":["text"]}
+{"shape":"{} new keys, which you enter next","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
 {"shape":"{} not installed","where":["root-compose"],"as":["text"]}
 {"shape":"{} of them {}","where":["plugin:storage-retention/app"],"as":["text"]}
 {"shape":"{} of {}","where":["ProjectDetailSettingsView","ThreadTerminalView","thread-detail"],"as":["text"]}

@@ -1273,6 +1273,23 @@ A test fails until every language translates every one of them, and
 theme's detail is the description of its plugin's manifest; no built-in
 plugin of bb 0.52.0 ships a theme.
 
+The MCP gateway's cards in a thread (an agent's request to add, change,
+import or remove a connection) are built by its server (#419): a row's
+label, value and the line under it come from a row builder, a top-level
+function that returns an object with `label` its first parameter, `value`
+its second and a `detail` (bb 0.52.0: `Ot(label, value, { mono, detail })`).
+Its arguments are read (`as: cardRow.label`, `cardRow.value`; the `detail`
+of its third, `cardRow.detail`), the literal or a branch of it, the
+pieces of a list it joins (`[…].join(". ")`), and a local name declared
+with one and passed to the builder in the same block (`let N = own ? "This
+thread" : …; Ot(N, T)`); so are the `value` and `detail` of its helpers'
+objects that have both (where a connection exists, `homeLabel`) and the
+`detail` of the audience picker's options, whose `value` beside a `label`
+is the option's id. They are read as one line, like a command's summary
+(a detail names `<tool>`). A test fails until every language translates
+every one of them; their templates go through the template check
+("{n} keys, which you enter next", "Its tools are named {name}__<tool>.").
+
 ### Strings seen at runtime
 
 The plugin can collect strings its dictionary does not know, per language.
@@ -3230,15 +3247,16 @@ section.
   gateway's card titles around a connection's name ("Add <connection>?",
   "Keys for <connection>"), its audience picker's "This project
   (<project>)" (the same card quotes the agent's reason unprotected), bb
-  harness's "<provider> account" and "Enter <provider> API key" (#375), and
+  harness's "<provider> account" and "Enter <provider> API key", the rows
+  of its cards around a free name ("Project <project>", "From <agent>,
+  <path>", "Sent as the <header> header.") (#375), and
   labels led by a free name before bb's words ("<command> install is not
   available on this host.", "<machine> isn't available. Start the machine
   and try again."), which a template would read before "Project: {name}"; a sign-in's failure with
   the sign-in server's own reply after bb's words ("Kimi Code device token
   request failed with status 500: <body>"), GitHub PR Status's failed
   action ("gh pr merge … failed: <gh's error>") and a skipped automation
-  run's reason, written with ids; the rows of the MCP gateway's cards,
-  which the snapshot does not read yet (#419). Claude Code's own settings checks in the Claude Agent SDK
+  run's reason, written with ids. Claude Code's own settings checks in the Claude Agent SDK
   reach no screen of bb. A Codex usage error in the usage panel stays
   English: the panel's note reads bb's own notes only (#219).
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)

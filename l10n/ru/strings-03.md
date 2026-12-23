@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Expires in | Истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Expiring quota first | По сроку сброса | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
+| Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
+| Explore plugin workshop | Исследовать мастерскую плагинов |  | `src/wave6.json` |
+| Explore project threads | Исследовать треды проекта |  | `src/wave6.json` |
+| Explored | Исследовано |  | `src/wave2-08.json` |
+| Explored 14 commits | Изучено 14 коммитов |  | `src/wave2-05.json` |
+| Exploring | Исследует |  | `src/wave2-08.json` |
+| Expo push relay URL | URL ретранслятора push-уведомлений Expo | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
+| Exporting server data | Экспорт данных сервера | server-move (text) | `src/bb-0.50.json` |
+| Expose | Открыть доступ | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Expose a port | Открыть порт | plugin connect (text) | `src/wave2-05.json` |
 | Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | Сделать этот bb доступным по адресу https://\<handle\>.getbb.app, когда он войдёт в твой аккаунт bb | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Express | *same as English* |  | `src/wave2-05.json` |
 | Extended | Расширенное |  | `src/wave6.json` |
@@ -355,7 +367,9 @@
 | Folder worktrees: | Рабочие деревья папок: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Папки | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-plugins.json` |
 | Folders missing on this machine | Папки не найдены на этой машине |  | `src/bb-0.52-notices.json` |
+| Follow its project | Как в его проекте | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Follow primary thread | Перейти в основной тред |  | `core.json` |
+| Follow the default | Как по умолчанию | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Follow-up started | Ход исправления запущен |  | `core.json` |
 | Footer icons | Иконки в подвале | SidebarFooterCustomize (aria-label) | `src/wave6.json` |
 | Footnotes | Сноски | thread-detail (text) | `src/bb-0.50.json` |
@@ -522,7 +536,7 @@
 | Have a pairing code? | Есть код сопряжения? | plugin bb-account, plugin connect (text) | `src/bb-0.50-plugins.json` |
 | have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here. | играюсь с тайловым управлением окнами для диалогов агентов. это чересчур безумно, но мне кажется, тут что-то есть. |  | `src/wave2-12.json` |
 | Header | Заголовок | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | Заголовки |  | `src/pi-gateways.json` |
+| Headers | Заголовки | plugin mcp-gateway (cardRow.label) | `src/pi-gateways.json` |
 | Headers supplied by a command cannot be imported. | Заголовки, которые задаёт команда, импортировать нельзя. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Заголовок | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | Headless browser | Безголовый браузер | plugin browser-automation (text) | `src/bb-0.50-plugins.json` |
@@ -609,6 +623,7 @@
 | id !== inlineEditor.queuedMessageId) : combinedIds, \[combinedIds, inlineEditor\], ); const sortingStrategy = useCallback | *same as English* |  | `src/wave2-12.json` |
 | Idle | Простой | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | Idle provider session release | Освобождение неактивной сессии провайдера |  | `src/wave2-05.json` |
+| If it asks, you sign in next. | Если сервер попросит, следующим шагом ты войдёшь. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | If you give us your email address to follow releases, we keep it to send you those emails, and nothing else. Every email has an unsubscribe link. | Если ты укажешь свой адрес эл. почты, чтобы следить за релизами, мы будем использовать его только для этих рассылок. В каждом письме есть ссылка для отписки. |  | `src/wave2-09.json` |
 | Ignored invalid realtime message | Некорректное сообщение реального времени проигнорировано | index (text) | `src/wave2-09.json` |
 | Image | Изображение | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.50.json` |
@@ -830,6 +845,7 @@
 | Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window. | Держит треды в комфортной зоне: считает контекст относительно заданного тобой предела, а не полного окна провайдера. |  | `core.json` |
 | Kept because a program is still running in this folder | Сохранено, потому что в этой папке всё ещё работает программа | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | Сохранено, потому что BB на этой машине пока не умеет проверять запущенные программы; обнови BB на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Key | Ключ | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | key found automatically | ключ находится сам |  | `src/pi-gateways.json` |
 | key from a command | ключ из команды |  | `src/pi-gateways.json` |
 | key from a template | ключ из шаблона |  | `src/pi-gateways.json` |
@@ -995,21 +1011,5 @@
 | Loading older messages... | Загрузка более ранних сообщений... | thread-detail (text) | `src/wave2-09.json` |
 | Loading older messages… | Загрузка более ранних сообщений… | thread-detail (text) | `src/wave2-09.json` |
 | Loading page | Загрузка страницы | index (aria-label) | `src/wave5.json` |
-| Loading PDF… | Загрузка PDF… | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
-| Loading plugin | Загрузка плагина | ToolsView (message) | `src/wave2-03.json` |
-| Loading plugin settings… | Загрузка настроек плагина… | ToolsView (text) | `src/batch3.json` |
-| Loading plugins | Загрузка плагинов | ToolsView (text, message) | `core.json` |
-| Loading preview… | Загрузка превью… | FilePreview (text) | `src/wave5.json` |
-| Loading projects | Загрузка проектов |  | `src/wave2-09.json` |
-| Loading projects… | Загрузка проектов… | plugin environment-git-worktree, root-compose (text) | `src/wave2-09.json` |
-| Loading prompts timed out. Try again. | Время загрузки промптов истекло. Попробуй снова. | plugin prompt-library (text) | `src/bb-0.50-plugins.json` |
-| Loading prototype | Загрузка prototype |  | `src/wave2-03.json` |
-| Loading provider usage… | Загрузка расхода провайдеров… |  | `core.json` |
-| Loading providers and usage… | Загрузка провайдеров и расхода… |  | `src/wave2-06.json` |
-| Loading providers… | Загрузка провайдеров… | SettingsView (text) | `src/batch3.json` |
-| Loading queued message details… | Загрузка деталей сообщения в очереди… |  | `src/wave5.json` |
-| Loading queued messages | Загрузка сообщений в очереди | thread-detail (aria-label) | `src/wave5.json` |
-| Loading reasoning levels | Загрузка уровней рассуждения | ModelReasoningMenu (aria-label) | `src/bb-0.50.json` |
-| Loading registry skill | Загрузка навыка из реестра | plugin skills (message) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

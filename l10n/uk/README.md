@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5183 |
+| translated | 5210 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 842 |
+| templates | 847 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy the upgrade command |
-| [2](strings-02.md) | Copy the whole address from the browser'… | Host disconnected |
-| [3](strings-03.md) | Host file preview target is incomplete | Open the verification page, sign in to C… |
-| [4](strings-04.md) | Open the workspace in the preferred edit… | Server not reachable |
-| [5](strings-05.md) | Server performance diagnostics | Use folder \& continue |
-| [6](strings-06.md) | Use my own OAuth app | ⚡ agent |
+| [1](strings-01.md) | % left | Copy relative path |
+| [2](strings-02.md) | Copy setup log | Hide notifications |
+| [3](strings-03.md) | Hide right panel | Open server settings |
+| [4](strings-04.md) | Open settings | Send to main thread |
+| [5](strings-05.md) | Send voice input | Usage machine: |
+| [6](strings-06.md) | Usage not provided. | ⚡ agent |
 
 ## Templates
 
@@ -934,6 +934,11 @@ examples of the numbers it is used for.
 | Kimi Code device token request failed (status `{n}`) | Запит токена пристрою Kimi Code не вдався (статус `{n}`) |
 | Meta device token request failed with status `{n}` | Запит токена пристрою Meta не вдався, статус `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | Авторизація пристрою OpenAI Codex не вдалася, статус `{n}` |
+| Its tools are named `{name}`\_\_\<tool\>. | Його інструменти називаються `{name}`\_\_\<інструмент\>. |
+| Now `{name}`. Its sign-in is forgotten. | Зараз `{name}`. Вхід буде забуто. |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Проєкт `{name}`. Копіюються лише визначення: без ключів, і нічого не запускається. |
+| `{n}` keys, which you enter next | **1, 21, 31:** `{n}` ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` ключів — введеш їх наступним кроком<br>**0.5:** `{n}` ключа — введеш їх наступним кроком |
+| `{n}` new keys, which you enter next | **1, 21, 31:** `{n}` новий ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` нові ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` нових ключів — введеш їх наступним кроком<br>**0.5:** `{n}` нового ключа — введеш їх наступним кроком |
 
 ## Hints with the name their place shows
 

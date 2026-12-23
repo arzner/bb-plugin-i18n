@@ -1095,5 +1095,10 @@
   { "en": "Kimi Code device token request failed with status {n}", "ru": "Запрос токена устройства Kimi Code не удался, статус {n}" },
   { "en": "Kimi Code device token request failed (status {n})", "ru": "Запрос токена устройства Kimi Code не удался (статус {n})" },
   { "en": "Meta device token request failed with status {n}", "ru": "Запрос токена устройства Meta не удался, статус {n}" },
-  { "en": "OpenAI Codex device auth failed with status {n}", "ru": "Авторизация устройства OpenAI Codex не удалась, статус {n}" }
+  { "en": "OpenAI Codex device auth failed with status {n}", "ru": "Авторизация устройства OpenAI Codex не удалась, статус {n}" },
+  { "en": "Its tools are named {name}__<tool>.", "ru": "Его инструменты называются {name}__<инструмент>." },
+  { "en": "Now {name}. Its sign-in is forgotten.", "ru": "Сейчас {name}. Вход будет забыт." },
+  { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "ru": "Проект {name}. Копируются только определения: без ключей, и ничего не запускается." },
+  { "en": "{n} keys, which you enter next", "ru": "{n} ключ — введёшь их следующим шагом|{n} ключа — введёшь их следующим шагом|{n} ключей — введёшь их следующим шагом" },
+  { "en": "{n} new keys, which you enter next", "ru": "{n} новый ключ — введёшь их следующим шагом|{n} новых ключа — введёшь их следующим шагом|{n} новых ключей — введёшь их следующим шагом" }
 ]

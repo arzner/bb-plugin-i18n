@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Searching prompts | プロンプトを検索中 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
+| Searching the web | Web を検索中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Searching threads | スレッドを検索中 | ThreadSearchPaletteMode (text) | `src/bb-0.51-05.json` |
+| Searching tools | ツールを検索中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Secondary limit | 副次的な上限 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Secrets | シークレット | marketplace, plugin plugin-api-docs, plugin secrets (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Secrets will be written directly to | シークレットの書き込み先： | plugin secrets (text) | `src/bb-0.51-09.json` |
+| Section | セクション | index (text) | `src/bb-0.51-05.json` |
+| Section name | セクション名 | plugin thread-list (aria-label, label) | `src/bb-0.51-09.json` |
+| Section name already exists. | このセクション名はすでに存在します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| Section name cannot be empty. | セクション名を空にすることはできません。 | plugin thread-list (emptyMessage) | `src/bb-0.51-09.json` |
+| Sections | セクション | plugin-frontend, plugin thread-list (aria-label, text, groupLabel +1) | `src/bb-0.51-05.json` |
+| Secure connection | 安全な接続 | BrowserTabDeck (aria-label) | `src/bb-0.51-05.json` |
+| Securely request credentials and write them to a dotenv file. | 認証情報を安全に要求し、dotenv ファイルに書き込みます。 | plugin secrets (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Securely request credentials from a user and reconcile them into dotenv files. | ユーザーに認証情報を安全に要求し、dotenv ファイルに反映します。 | marketplace, plugin secrets (description, manifest.description) | `src/bb-0.51-09.json` |
+| Security | セキュリティ | marketplace (displayName) | `src/bb-0.51-09.json` |
+| See what’s taking up space | 容量を使っているものを確認 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Select | 選択 | plugin-frontend, plugin provider-pi (shortLabel, text) | `src/bb-0.51-05.json` |
+| Select a machine | マシンを選択 | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
+| Select a model. | モデルを選んでください。 | root-compose (message) | `src/bb-0.51-05.json` |
+| Select a note or HTML page. | メモまたは HTML ページを選んでください。 | plugin docs (text) | `src/bb-0.51-09.json` |
+| Select a project… | プロジェクトを選択… | ToolsView (text) | `src/bb-0.51-05.json` |
 | Select a provider. | プロバイダーを選んでください。 | root-compose (message) | `src/bb-0.51-05.json` |
 | Select all | すべて選択 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
 | Select all archived threads | アーカイブ済みスレッドをすべて選択 |  | `src/bb-0.52-templates.json` |
@@ -136,7 +158,7 @@
 | Ship a board your agents move cards across while they work. | 作業中のエージェントがカードを動かすボードを用意しましょう。 | thread-detail (hook) | `src/bb-0.51-05.json` |
 | Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | ダウンロード可能なバイナリとしてのみ提供されています。自分でインストールしてから、「カスタムエージェント」にコマンドとともに追加してください。 | plugin provider-acp (text) | `src/bb-0.51-09.json` |
 | Ships with bb | bb に同梱 | plugin skills (tooltip) | `src/bb-0.51-05.json` |
-| Short name | 短い名前 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name | 短い名前 | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | サーバーのツール名の先頭に付く短い名前（例：linear\_\_create\_issue）。小文字、数字、単一のアンダースコアで、32文字まで。デフォルトは名前から作成されます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | このショートカットは次で使用中： | SettingsView (text) | `src/bb-0.51-05.json` |
 | Show | 表示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-05.json` |
@@ -247,7 +269,7 @@
 | Sign out of a connection's server and delete the stored token | 接続先サーバーからサインアウトし、保存されたトークンを削除 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | bb アカウントからサインアウトしますか？ | plugin bb-account (text) | `src/bb-0.51-09.json` |
 | Sign this bb in to your getbb.app account | この bb を getbb.app のアカウントにサインイン | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | サインイン | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in | サインイン | SettingsView, plugin mcp-gateway (cardRow.label, text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | サインインコード | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-09.json` |
 | Sign-in code copied | サインインコードをコピーしました | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign-in didn't finish · try again | サインインが完了しませんでした · 再試行 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-05.json` |
@@ -288,6 +310,7 @@
 | Some plugins did not start | 一部のプラグインが起動しませんでした | index (text) | `src/bb-0.51-05.json` |
 | Some terminal output was unavailable after reconnect | 再接続後、ターミナルの出力の一部を取得できませんでした | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
 | Some threads are limited by a parent thread | 一部のスレッドは親スレッドによって制限されています | plugin push-notifications (text) | `src/bb-0.51-09.json` |
+| Someone switched these off. They come back for every agent. | 誰かがこれらをオフにしました。すべてのエージェントで再び使えるようになります。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Something went wrong. Please close this window and try again. | 問題が発生しました。このウィンドウを閉じて、もう一度お試しください。 | index (message) | `src/bb-0.51-05.json` |
 | Sonnet 7 day | Sonnet 7日間 | plugin account-pool (sonnet) | `src/bb-0.52-03.json` |
 | Soothing pastel — Latte light, Mocha dark | やさしいパステル — ライトは Latte、ダークは Mocha | index (description) | `src/bb-0.51-05.json` |
@@ -749,6 +772,7 @@
 | This tab is open in another bb window | このタブは別の bb ウィンドウで開かれています | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
 | This tab is open in the bb desktop app. | このタブは bb のデスクトップアプリで開かれています。 | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
 | This tab is open on another computer | このタブは別のコンピューターで開かれています | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
+| This thread | このスレッド | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | This thread failed and cannot continue. | このスレッドは失敗したため、続行できません。 | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | このスレッドの親： | thread-detail (bodyLead) | `src/bb-0.51-06.json` |
 | This thread is no longer available. | このスレッドはもう利用できません。 | PluginThreadChat (text) | `src/bb-0.51-06.json` |
@@ -909,6 +933,7 @@
 | Turn on MagicDNS | MagicDNS をオンにする | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Turn on plugin safe mode | プラグインのセーフモードをオンにする | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | ローカルネットワークのルート、Tailscale、プロキシを通じて bb を他のデバイスに公開する前に、「サインインを必須にする」をオンにしてください。このコンピューターはサインイン不要です。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on tools | ツールをオンにする | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | エージェントの CLI を bb の外で更新している場合は、これをオフにしてください。このページには引き続きアップデートが表示されます。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | オフにすると、キュー内メッセージやオートメーションを含むすべての新規ターンでデフォルトのサービスティアを使用します。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Turning off keeps this bb signed in to your bb account. | オフにしても、この bb は bb アカウントにサインインしたままです。 | plugin connect (note) | `src/bb-0.52-03.json` |
@@ -983,30 +1008,5 @@
 | Unread thread succeeded | 成功した未読のスレッド | plugin-frontend (unread-success) | `src/bb-0.51-06.json` |
 | Unsaved changes | 未保存の変更 | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Unstar | スターを外す | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
-| Unsupported | 非対応 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Untitled thread | 無題のスレッド | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/bb-0.51-09.json` |
-| Untracked | 未追跡 | plugin git (label, text, untracked) | `src/bb-0.52-03.json` |
-| Up to date | 最新です | MachineSettingsView, plugin git, update-state (label, text) | `src/bb-0.51-06.json` |
-| Update | 更新 | OnboardingFirstRun, SettingsView, ToolsView +7 (buttonLabel, text, label) | `src/bb-0.51-06.json` |
-| Update all | すべて更新 | SettingsView (tooltipLabel, visibleLabel) | `src/bb-0.51-06.json` |
-| Update and restart | 更新して再起動 | sidebar-update-preferences (confirmLabel) | `src/bb-0.51-06.json` |
-| Update available | アップデートあり | ToolsView, plugin provider-acp, update-state (label, text, update-available) | `src/bb-0.51-06.json` |
-| Update bb | bb をアップデート | SettingsView (mobileTitle) | `src/bb-0.51-06.json` |
-| Update bb now? | 今すぐ bb をアップデートしますか？ | sidebar-update-preferences (title) | `src/bb-0.51-06.json` |
-| Update bb to install this plugin | このプラグインをインストールするには bb をアップデートしてください | ToolsView (title) | `src/bb-0.51-06.json` |
-| Update bb. | bb をアップデートしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Update blocked | 更新がブロックされました | ToolsView (aria-label) | `src/bb-0.51-06.json` |
-| Update check failed | アップデートの確認に失敗しました | SettingsView (text) | `src/bb-0.51-06.json` |
-| Update completed without a job; this BB server predates background updates | ジョブなしでアップデートが完了しました。この BB サーバーはバックグラウンドアップデートより前のバージョンです | index (text) | `src/bb-0.51-06.json` |
-| Update didn't finish | アップデートが完了しませんでした | SettingsView (text) | `src/bb-0.51-06.json` |
-| Update failed | 更新に失敗しました | ToolsView (aria-label, text, label) | `src/bb-0.51-06.json` |
-| Update in terminal | ターミナルでアップデート | update-state (label) | `src/bb-0.51-06.json` |
-| Update it to keep using bb when sign-in is required. | サインインが必須の場合も bb を使い続けるには、アプリを更新してください。 | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
-| Update log copied | 更新ログをコピーしました | AppUpdateHostViews (successMessage) | `src/bb-0.51-06.json` |
-| Update needed | アップデートが必要 | OnboardingFirstRun (updateNeeded) | `src/bb-0.51-06.json` |
-| Update needs attention | 更新に対応が必要です | ToolsView (aria-label) | `src/bb-0.51-06.json` |
-| Update now | 今すぐ更新 | SettingsView (label) | `src/bb-0.51-06.json` |
-| Update or reinstall bb. | bb をアップデートするか、再インストールしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Update outside the version range | バージョン範囲外の更新 | ToolsView (aria-label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

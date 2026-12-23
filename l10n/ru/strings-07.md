@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This form uses fields or constraints BB cannot display. | Эта форма использует поля или ограничения, которые BB не может показать. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (reason) | `src/bb-0.50-plugins.json` |
+| This gateway token is not valid for the calling machine or owner | Этот токен шлюза недействителен для вызывающей машины или владельца | plugin mcp-gateway (message) | `src/bb-0.52-02.json` |
+| This item no longer exists. | Этот элемент больше не существует. | index, plugin thread-list (error) | `src/bb-0.50.json` |
+| This key is written in models.json. Replace it with a reference? | Этот ключ записан прямо в models.json. Заменить его ссылкой? |  | `src/pi-gateways.json` |
+| This label isn't used by any tasks. | Эта метка не используется ни в одной задаче. | plugin tasks (description) | `src/bb-0.50-plugins.json` |
+| This link is not a valid HTTP or HTTPS URL, or its request identifier is missing. | Эта ссылка не является допустимым HTTP- или HTTPS-URL, или у неё нет идентификатора запроса. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (reason) | `src/bb-0.50-plugins.json` |
+| This machine | Эта машина | MachineSettingsView, SettingsView (text) | `src/batch2.json` |
+| this machine | эта машина | SettingsView, root-compose (text) | `src/batch1.json` |
+| This machine is offline. Scanning and cleanup are available once it reconnects. | Эта машина не в сети. Сканирование и очистка станут доступны, когда она переподключится. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| This machine is waiting for approval in your tailnet. | Эта машина ждёт одобрения в твоём tailnet. | plugin tailscale (body) | `src/bb-0.51.json` |
+| This only takes a moment. | Это займёт всего мгновение. | SettingsView (text) | `src/bb-0.50.json` |
+| This pane has no right panel. | В этой области нет правой панели. | workspace-route (text) | `src/batch4.json` |
+| This panel view is unavailable. | Этот вид панели недоступен. | ThreadSecondaryPanel (text) | `src/batch4.json` |
+| This phone | Этот телефон | SettingsSidebar (text) | `src/wave5.json` |
+| This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | Этот телефон больше не авторизован в этом bb. Открой в приложении «Настройки» → «Серверы» и выбери «Войти снова». | PairingScreen (text) | `src/bb-0.52-01.json` |
+| This plugin does not describe itself. | Этот плагин не содержит описания. | ToolsView (description) | `src/batch4.json` |
+| This plugin is configured from | Этот плагин настроен из<br>*not used: sentence fragment* |  | `src/wave2-07.json` |
+| This plugin is not installed. | Этот плагин не установлен. | ToolsView (text) | `src/batch4.json` |
+| This plugin isn't running, so its commands, settings, agent tools, app surfaces, and thread integrations can't be listed. | Этот плагин не запущен, поэтому нельзя получить список его команд, настроек, агентских инструментов, разделов приложения и интеграций с тредами. | ToolsView (text) | `src/wave2-11.json` |
+| This plugin panel is not available. The plugin may have been disabled or removed. | Эта панель плагина недоступна. Возможно, плагин отключён или удалён. | workspace-route (text) | `src/wave2-11.json` |
+| This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | Этот плагин делает память общей для всех провайдеров. Рекомендуем отключить встроенную память провайдеров в «Настройки» → «Плагины» → «Провайдер Claude Code» и «Провайдер Codex», чтобы избежать дублирующихся или конфликтующих хранилищ. | plugin memory (text) | `src/bb-0.50-plugins.json` |
+| This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers to avoid duplicate or conflicting stores. | Этот плагин делит память между провайдерами. Встроенную память провайдера лучше отключить в «Настройки → Провайдеры», чтобы не держать дублирующие и спорящие хранилища. |  | `core.json` |
+| This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers. | Этот плагин делит память между провайдерами. Встроенную память провайдера лучше отключить в «Настройки → Провайдеры». |  | `core.json` |
 | This plugin tab is not available. The plugin may still be loading, or it has been disabled or removed. | Эта вкладка плагина недоступна. Возможно, плагин ещё загружается, отключён или удалён. | thread-and-compose (text) | `src/wave2-11.json` |
 | This plugin version isn't compatible with your version of bb. | Эта версия плагина несовместима с твоей версией bb. |  | `src/wave2-07.json` |
 | This policy covers three separate things. You can use the first one alone. | Эта политика охватывает три разные вещи. Первую можно использовать отдельно. |  | `src/wave2-11.json` |
@@ -30,6 +53,7 @@
 | This tab is open in another bb window | Эта вкладка открыта в другом окне bb | BrowserTabDeck (title) | `src/bb-0.50.json` |
 | This tab is open in the bb desktop app. | Эта вкладка открыта в приложении bb для ПК. | BrowserTabDeck (body) | `src/bb-0.50.json` |
 | This tab is open on another computer | Эта вкладка открыта на другом компьютере | BrowserTabDeck (title) | `src/bb-0.50.json` |
+| This thread | Этот тред | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | This thread failed and cannot continue. | Тред завершился с ошибкой и не может продолжить. | index (body) | `src/wave2-02.json` |
 | This thread is a child of | Этот тред — дочерний для | thread-detail (bodyLead) | `src/wave2-11.json` |
 | This thread is a side chat of | Этот тред — сайд-чат для |  | `src/wave2-11.json` |
@@ -214,6 +238,7 @@
 | Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on tools | Включить инструменты | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
 | Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
@@ -440,6 +465,7 @@
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Используй заглавные латинские буквы, цифры и подчёркивания; начинай с буквы или подчёркивания. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
 | Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Используй свой домен или адрес в общей сети. Твои устройства должны достучаться до этого адреса; localhost не подойдёт. |  | `src/bb-0.50-plugins.json` |
 | Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | Кто пользуется | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |
 | Used for prompt voice input. | Используется для голосового ввода промптов. | SettingsView (text) | `src/wave2-11.json` |
 | Used just now | Использован только что |  | `src/bb-0.52-templates.json` |
@@ -632,6 +658,7 @@
 | when your local branch is behind, falling back to the last fetched copy when the fetch fails. | когда твоя локальная ветка отстаёт, с откатом к последней полученной копии при неудачном fetch. |  | `src/wave5.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | Где запускаются треды агентов для репозиториев, не привязанных к проекту BB. | plugin github (description) | `src/bb-0.50-plugins.json` |
 | Where agents run | Где работают агенты | OnboardingFirstRun (label) | `src/wave6.json` |
+| Where it exists | Где существует | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the API key lives | Где лежит ключ API |  | `src/pi-gateways.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Где существует подключение: "global" — для всех проектов (по умолчанию) или ID проекта — только для него. Из треда "project" — это проект треда, и человек может изменить это в карточке | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | Где существует подключение: "global" — для всех проектов или ID проекта — только для него | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |

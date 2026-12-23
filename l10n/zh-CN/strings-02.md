@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex and Claude Code updates available | Codex 和 Claude Code 有可用更新 |  | `src/bb-0.51-01.json` |
+| Codex authorization returned an invalid response. Start again. | Codex 授权返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
+| Codex authorization URL | Codex 授权 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex 授权被拒绝，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex ID token does not include a ChatGPT account id. Start again. | Codex ID 令牌中没有 ChatGPT 账号 ID，请重新开始。 |  | `src/bb-0.52-templates.json` |
 | Codex install is no longer available on this host. | 此主机上已不再提供 Codex 的安装。 |  | `src/bb-0.52-templates.json` |
@@ -484,7 +487,7 @@
 | December 2, 2026 | 2026 年 12 月 2 日 | SettingsView (date) | `src/bb-0.51-12.json` |
 | Decided | 已决定 |  | `src/bb-0.51-02.json` |
 | Decline | 拒绝 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.51-09.json` |
-| Default | 默认 | ModelReasoningMenu, SettingsView, ToolsView +6 (text, default, label +2) | `src/bb-0.51-07.json` |
+| Default | 默认 | ModelReasoningMenu, SettingsView, ToolsView +7 (cardRow.label, text, default +3) | `src/bb-0.51-07.json` |
 | Default App | 默认应用 | thread-detail (default-app) | `src/bb-0.51-13.json` |
 | Default apps | 默认应用 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | 默认 BB 项目 | plugin github (label) | `src/bb-0.51-09.json` |
@@ -535,6 +538,7 @@
 | Delete automation? | 删除自动化？ | plugin automations (text) | `src/bb-0.51-02.json` |
 | Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | 删除没有任何已安装插件使用的缓存插件版本，例如早期 bb 版本遗留的版本。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Delete development data when its checkout is removed | 在工作副本被删除时删除开发数据 | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.51-10.json` |
+| Delete every stored header | 删除所有已保存的请求头 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Delete folder | 删除文件夹 | plugin tasks (confirmLabel) | `src/bb-0.51-11.json` |
 | Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone. | 删除不再关联任何对话的文件夹。现有对话及其文件会保留。此操作无法撤销。 | plugin storage-retention (detail) | `src/bb-0.51-10.json` |
 | Delete label | 删除标签 | plugin tasks (confirmLabel) | `src/bb-0.51-11.json` |
@@ -873,9 +877,17 @@
 | Every free model will be saved | 将保存所有免费模型 |  | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 所有关联的对话都已归档 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Every machine is offline. Bring one online to browse its folders. | 所有机器都已离线。请让一台机器上线以浏览其文件夹。 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
+| Every project | 所有项目 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Every project in its home gets it unless switched off there. | 其所在范围内的每个项目都会获得它，除非在那里关闭。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every project, now and later. | 所有项目，包括今后的项目。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Every secret must be a non-empty single-line value no larger than 16 KiB. | 每个机密都必须是非空的单行值，且不超过 16 KiB。 | plugin secrets (text) | `src/bb-0.51-10.json` |
 | Every task matching the filters, unpaged, for views that show a whole project or filter. | 符合筛选条件的所有任务（不分页），用于显示整个项目或筛选结果的视图。 | plugin tasks (experimental\_description) | `src/bb-0.51-11.json` |
 | Every thread | 每个对话 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Every thread in every project can use it. | 每个项目中的每个对话都可以使用它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in that project can use it. | 该项目中的每个对话都可以使用它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in the project is affected. | 项目中的每个对话都会受到影响。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in this project can use it. | 此项目中的每个对话都可以使用它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread there can use it. | 那里的每个对话都可以使用它。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Everything after that message stays out of the handoff. | 该消息之后的所有内容都不会包含在交接中。 |  | `src/bb-0.51-02.json` |
 | Examples | 示例 | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-14.json` |
 | Exchanging authorization code for an API key... | 正在用授权码换取 API 密钥… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -999,17 +1011,5 @@
 | Failed to edit | 编辑失败 |  | `core.json` |
 | Failed to edit message | 无法编辑消息 | index (text) | `src/bb-0.51-06.json` |
 | Failed to edit queued message | 无法编辑排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to edit the message | 无法编辑消息 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to edit the message. | 无法编辑消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to enable plugin | 启用插件失败 |  | `src/bb-0.52-templates.json` |
-| Failed to exit Plan mode. | 无法退出计划模式。 | thread-detail (failureMessage) | `src/bb-0.51-13.json` |
-| Failed to fetch | 获取失败 |  | `src/bb-0.51-02.json` |
-| Failed to fork thread. | 无法分叉对话。 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to group queued messages | 无法对排队消息分组 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to group queued messages. | 无法将排队的消息分组。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to install the bb CLI skills. | 无法安装 bb CLI 技能。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to load | 加载失败 | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Failed to load commands | 无法加载命令 | plugin composer (text) | `src/bb-0.51-08.json` |
-| Failed to load connect next status: | 无法加载 connect next 状态： |  | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be refreshed. Showing last update. | Não foi possível atualizar o uso. Mostrando a última atualização. |  | `core.json` |
+| Usage has not been observed for this account. | O uso desta conta ainda não foi observado. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | O uso desta conta ainda não foi observado. Mostrando a última atualização. |  | `core.json` |
+| Usage limit | Limite de uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage limits | Limites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
+| Usage machine | Máquina de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage machine: | Máquina de uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not provided. | Uso não fornecido. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not reported. | Uso não informado. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage provider | Provedor de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage refreshed | Uso atualizado | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage resources could not be listed. | Não foi possível listar os recursos de uso. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Não foi possível listar os recursos de uso. Mostrando a última atualização. |  | `core.json` |
+| Usage source | Fonte de uso | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
+| Usage unavailable. | Uso indisponível. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | Use de 1 a 10 letras maiúsculas e dígitos, começando com uma letra. | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Use a private getbb.app address. | Usar um endereço getbb.app privado. | plugin connect (description) | `src/bb-0.51-11.json` |
+| Use a whole number from 0 to 10000, or leave blank. | Use um número inteiro de 0 a 10000 ou deixe em branco. |  | `src/bb-0.52-templates.json` |
+| Use a worktree you already have | Usar um worktree que você já tem | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
+| Use an API key | Usar uma chave de API | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | Usar uma chave de API ou um cabeçalho | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | Use o bb longe deste computador | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
+| Use bb from your phone | Use o bb pelo celular |  | `src/bb-0.51-07.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês ou ucraniano: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano ou espanhol: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano, espanhol ou português do Brasil: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano, espanhol, português do Brasil ou coreano: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano, espanhol, português do Brasil, coreano ou chinês tradicional: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
@@ -31,6 +56,7 @@
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | Retorna a resposta final do agente no formato estruturado solicitado. O agente PRECISA chamar esta ferramenta exatamente uma vez no fim da resposta com {"value": ...} para entregar a saída estruturada. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Use letras maiúsculas, números e sublinhados; comece com uma letra ou sublinhado. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | Use seu próprio app OAuth em Ajustes | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | Usada por | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | Usado para a entrada de voz no prompt. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Used just now | Usado agora mesmo |  | `src/bb-0.52-templates.json` |
 | used just now | usado agora mesmo |  | `core.json` |
@@ -127,6 +153,7 @@
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Quando você usar o BB remotamente, peça aos agentes que compartilhem servidores pelo Connect. Vale para novas sessões de agentes. | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | Onde as conversas de agentes são criadas para repositórios que não estão vinculados a um projeto do BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | Onde os agentes rodam | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where it exists | Onde existe | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Onde a conexão existe: "global" para todos os projetos (padrão) ou um ID de projeto só para esse projeto. A partir de uma conversa, "project" é o projeto da conversa, e a pessoa pode mudar isso no cartão | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | Onde a conexão existe: "global" para todos os projetos ou um ID de projeto só para esse projeto | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | Onde este projeto fica em cada máquina, mais pastas extras que as conversas dele ali também podem ler e gravar. Uma máquina precisa de uma pasta principal antes de rodar conversas deste projeto. As mudanças de pasta valem a partir do próximo turno de cada conversa. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |

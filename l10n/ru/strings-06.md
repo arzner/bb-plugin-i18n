@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Scanning this machine | Сканирование этой машины | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Scanning… | Сканирование… | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| scanning… | сканирование… |  | `src/bb-0.52-templates.json` |
+| Schedule | Расписание | plugin automations (iconLabel) | `src/bb-0.50-plugins.json` |
+| Schedule or manage recurring and one-shot BB agent or script automations. | Планирование и управление периодическими и разовыми автоматизациями агентов или скриптов BB. |  | `src/wave6.json` |
+| Schedule recurring and one-shot agent or script work. | Планирует повторяющиеся и разовые запуски агентов и скриптов. | marketplace, plugin automations (description, manifest.description) | `core.json` |
+| Schedule send | Запланировать отправку | plugin scheduled-send (text) | `src/wave5.json` |
+| Schedule the current composer draft to send at a later time. | Запланировать отправку текущего черновика поля ввода на более позднее время. | marketplace, plugin scheduled-send (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Schedule the current draft to send at a time you pick. | Запланировать отправку текущего черновика на выбранное время. | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |
+| Scheduled | Запланировано | ToolsView, thread-detail (label, text) | `src/batch2.json` |
+| Scheduled jobs | Запланированные задачи | ToolsView (label) | `src/batch4.json` |
+| Scheduled sends, concurrency limits, and a rebuilt mobile app | Отложенная отправка, лимиты параллельности и переработанное мобильное приложение | SettingsView (headline) | `src/bb-0.50.json` |
+| Scheduled wake-up | Пробуждение запланировано | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Scheduling wake-up | Планирует пробуждение | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Scheduling… | Планирование… | plugin scheduled-send (text) | `src/wave6.json` |
+| Scope | Область | ProjectsSettingsSection, plugin memory (text, label) | `src/wave5.json` |
+| Scott Sunarto | *kept in English on purpose* |  | `src/wave2-04.json` |
+| Script | Скрипт | plugin automations (text) | `src/bb-0.50-plugins.json` |
+| Script content unavailable. | Содержимое скрипта недоступно. | plugin automations (text) | `src/bb-0.50-plugins.json` |
+| Script contents | Содержимое скрипта | plugin automations (aria-label) | `src/bb-0.50-plugins.json` |
+| Scripts running at once | Скриптов одновременно | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Scroll tabs left | Прокрутить вкладки влево | ThreadSecondaryPanel (text) | `src/wave2-02.json` |
 | Scroll tabs right | Прокрутить вкладки вправо | ThreadSecondaryPanel (text) | `src/wave2-02.json` |
 | Scroll to latest event | К последнему событию | thread-detail (aria-label) | `src/batch2.json` |
 | Scroll to top | Наверх | index (aria-label) | `src/wave5.json` |
@@ -262,7 +284,7 @@
 | Ship the release | Выкатить релиз |  | `src/wave2-10.json` |
 | Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Поставляется только как скачиваемый бинарник. Установи его сам, затем добавь в «Свои агенты» с его командой. | plugin provider-acp (text) | `src/bb-0.50-plugins.json` |
 | Ships with bb | В комплекте с bb | plugin skills (tooltip) | `src/batch2.json` |
-| Short name | Короткое имя | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name | Короткое имя | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Короткое имя, с которого начинаются имена инструментов сервера, как в linear\_\_create\_issue: строчные буквы, цифры и одиночные подчёркивания, не больше 32 символов. По умолчанию составляется из имени | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Short TTL cache | Кеш с коротким TTL |  | `src/wave2-07.json` |
 | Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | Недолговечные коды сопряжения и журнал действий с аккаунтом — например, подключение или отзыв машины. |  | `src/wave2-10.json` |
@@ -408,7 +430,7 @@
 | Sign out of your bb account? | Выйти из аккаунта bb? | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | Вход или выход из аккаунта getbb.app через bb account, проверка аккаунта для удаленного доступа и сервисов. |  | `src/wave6.json` |
 | Sign this bb in to your getbb.app account | Выполнить вход этого bb в твой аккаунт getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | Вход | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in | Вход | SettingsView, plugin mcp-gateway (cardRow.label, text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | Код входа | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.50-plugins.json` |
 | Sign-in code copied | Код входа скопирован | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Sign-in didn't finish · try again | Вход не завершился · попробуй снова | OnboardingFirstRun (signInFailed) | `src/bb-0.50.json` |
@@ -461,6 +483,7 @@
 | Some threads are limited by a parent thread | Некоторые треды ограничены родительским тредом | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
 | Some ticked models are in no catalogue seen here. They will be saved by name only. | Части отмеченных моделей нет ни в одном известном каталоге. Они сохранятся только по имени. |  | `src/pi-gateways.json` |
 | Someone on this page renders a diff | *kept in English on purpose* |  | `src/wave2-10.json` |
+| Someone switched these off. They come back for every agent. | Их кто-то выключил. Они вернутся для каждого агента. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Something went wrong. Please close this window and try again. | Что-то пошло не так. Закрой это окно и попробуй снова. | index (message) | `src/batch4.json` |
 | Something went wrong. Try again. | Что-то пошло не так. Попробуй ещё раз. |  | `src/wave2-10.json` |
 | Sonnet 4.6 | *kept in English on purpose* |  | `src/wave2-10.json` |
@@ -984,28 +1007,5 @@
 | This file was deleted. | Этот файл был удалён. | TimelineFileDiffBlock, plugin git (text) | `core.json` |
 | This finding is no longer open. | Замечание уже закрыто. |  | `core.json` |
 | This folder is empty. | Эта папка пуста. | RemotePathBrowser (message) | `src/wave2-02.json` |
-| This form uses fields or constraints BB cannot display. | Эта форма использует поля или ограничения, которые BB не может показать. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (reason) | `src/bb-0.50-plugins.json` |
-| This gateway token is not valid for the calling machine or owner | Этот токен шлюза недействителен для вызывающей машины или владельца | plugin mcp-gateway (message) | `src/bb-0.52-02.json` |
-| This item no longer exists. | Этот элемент больше не существует. | index, plugin thread-list (error) | `src/bb-0.50.json` |
-| This key is written in models.json. Replace it with a reference? | Этот ключ записан прямо в models.json. Заменить его ссылкой? |  | `src/pi-gateways.json` |
-| This label isn't used by any tasks. | Эта метка не используется ни в одной задаче. | plugin tasks (description) | `src/bb-0.50-plugins.json` |
-| This link is not a valid HTTP or HTTPS URL, or its request identifier is missing. | Эта ссылка не является допустимым HTTP- или HTTPS-URL, или у неё нет идентификатора запроса. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (reason) | `src/bb-0.50-plugins.json` |
-| This machine | Эта машина | MachineSettingsView, SettingsView (text) | `src/batch2.json` |
-| this machine | эта машина | SettingsView, root-compose (text) | `src/batch1.json` |
-| This machine is offline. Scanning and cleanup are available once it reconnects. | Эта машина не в сети. Сканирование и очистка станут доступны, когда она переподключится. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| This machine is waiting for approval in your tailnet. | Эта машина ждёт одобрения в твоём tailnet. | plugin tailscale (body) | `src/bb-0.51.json` |
-| This only takes a moment. | Это займёт всего мгновение. | SettingsView (text) | `src/bb-0.50.json` |
-| This pane has no right panel. | В этой области нет правой панели. | workspace-route (text) | `src/batch4.json` |
-| This panel view is unavailable. | Этот вид панели недоступен. | ThreadSecondaryPanel (text) | `src/batch4.json` |
-| This phone | Этот телефон | SettingsSidebar (text) | `src/wave5.json` |
-| This phone isn't signed in to this bb anymore. Open the app's Settings → Servers and choose Sign in again. | Этот телефон больше не авторизован в этом bb. Открой в приложении «Настройки» → «Серверы» и выбери «Войти снова». | PairingScreen (text) | `src/bb-0.52-01.json` |
-| This plugin does not describe itself. | Этот плагин не содержит описания. | ToolsView (description) | `src/batch4.json` |
-| This plugin is configured from | Этот плагин настроен из<br>*not used: sentence fragment* |  | `src/wave2-07.json` |
-| This plugin is not installed. | Этот плагин не установлен. | ToolsView (text) | `src/batch4.json` |
-| This plugin isn't running, so its commands, settings, agent tools, app surfaces, and thread integrations can't be listed. | Этот плагин не запущен, поэтому нельзя получить список его команд, настроек, агентских инструментов, разделов приложения и интеграций с тредами. | ToolsView (text) | `src/wave2-11.json` |
-| This plugin panel is not available. The plugin may have been disabled or removed. | Эта панель плагина недоступна. Возможно, плагин отключён или удалён. | workspace-route (text) | `src/wave2-11.json` |
-| This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Plugins → Claude Code provider and Codex provider to avoid duplicate or conflicting stores. | Этот плагин делает память общей для всех провайдеров. Рекомендуем отключить встроенную память провайдеров в «Настройки» → «Плагины» → «Провайдер Claude Code» и «Провайдер Codex», чтобы избежать дублирующихся или конфликтующих хранилищ. | plugin memory (text) | `src/bb-0.50-plugins.json` |
-| This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers to avoid duplicate or conflicting stores. | Этот плагин делит память между провайдерами. Встроенную память провайдера лучше отключить в «Настройки → Провайдеры», чтобы не держать дублирующие и спорящие хранилища. |  | `core.json` |
-| This plugin shares memory across providers. We recommend disabling provider-native memory under Settings → Providers. | Этот плагин делит память между провайдерами. Встроенную память провайдера лучше отключить в «Настройки → Провайдеры». |  | `core.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide right panel | Приховати праву панель | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
+| Hide source | Приховати вихідний код | plugin inline-vis (text) | `src/bb-0.51-09.json` |
+| Hide terminal | Приховати термінал | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Hide the custom models from config.json in every model picker, so a screen share does not show them. | Приховувати власні моделі з config.json у кожному виборі моделі, щоб їх не було видно під час показу екрана. | SettingsView (description) | `src/bb-0.51-03.json` |
+| Hide value | Приховати значення | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Hide whitespace | Приховати пробіли | plugin git (text) | `src/bb-0.52-04.json` |
+| Hides the microphone. | Мікрофон приховано. | SettingsView (offDescription) | `src/bb-0.51-03.json` |
+| High | Високий | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
+| High risk | Високий ризик | plugin provider-codex (text) | `src/bb-0.51-09.json` |
+| Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | Найвищий режим доступу, з яким може працювати будь-який тред на вибраній машині. Треди, що просять більше, отримують цей рівень, а провайдер, який не підтримує жодного такого низького режиму, тут не запуститься. | MachineSettingsView (text) | `src/bb-0.51-03.json` |
+| Home | Головна | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
+| Homepage section | Розділ головної сторінки | thread-detail (label) | `src/bb-0.51-03.json` |
+| Host | Хост | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
+| Host disconnected | Хост від’єднано |  | `src/bb-0.52-05.json` |
 | Host file preview target is incomplete | Ціль перегляду файлу на хості вказано не повністю | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
 | Host holding --script-file or a new/path environment; required when the calling thread has no environment | Хост із --script-file або з новим середовищем чи середовищем за шляхом; обов’язковий, якщо в треду, що викликає, немає середовища | plugin automations (description) | `src/bb-0.52-02.json` |
 | Host holding the local directory; required for file operations from a thread without an environment | Хост із локальною текою; обов’язковий для операцій із файлами з треду без середовища | plugin docs (description) | `src/bb-0.52-02.json` |
@@ -35,6 +49,7 @@
 | I've turned it on | Я ввімкнув його | SettingsView (text) | `src/bb-0.51-03.json` |
 | Icons on the left edge | Значки біля лівого краю | plugin navigation (description) | `src/bb-0.51-09.json` |
 | Idle | Простоює | plugin tasks (label) | `src/bb-0.51-09.json` |
+| If it asks, you sign in next. | Якщо сервер попросить, наступним кроком ти ввійдеш. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Ignored invalid realtime message | Проігноровано некоректне повідомлення реального часу | index (text) | `src/bb-0.51-03.json` |
 | Image | Зображення | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
 | Image | Образ<br>*only in the plugin "environment-modal-sandbox"* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) | `context.json` |
@@ -191,6 +206,7 @@
 | Keeps selected macOS and Windows hosts awake while bb is running. | Не дає вибраним хостам macOS і Windows засинати, поки працює bb. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-09.json` |
 | Kept because a program is still running in this folder | Залишено, бо в цій теці ще працює програма | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | Залишено, бо BB на цій машині ще не вміє перевіряти запущені програми; онови BB на цій машині | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Key | Ключ | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Key to re-enter | Ключ для повторного введення | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Keyboard | Клавіатура | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | Keyboard shortcuts | Сполучення клавіш |  | `src/bb-0.51-03.json` |
@@ -387,7 +403,7 @@
 | Low | Низький | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +3 (label, low) | `src/bb-0.51-04.json` |
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Менше навантаження на CPU, швидший запуск і стабільніші ходи — а ще bb harness, MCP-підключення, вхід пристроїв і масова відповідь | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Менші числа йдуть першими в порядку перемикання при збої. За однакових чисел діє порядок додавання облікових записів. Наявні розмови залишаються закріпленими. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.51-04.json` |
+| Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +3 (aria-label, cardRow.label, text +3) | `src/bb-0.51-04.json` |
 | Machine cleanup failed | Не вдалося очистити машину | plugin-frontend (cleanup-failed, text) | `src/bb-0.51-04.json` |
 | Machine connected | Машину під’єднано | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | Створення машини скасовано | index (text) | `src/bb-0.51-04.json` |
@@ -615,7 +631,7 @@
 | Must be greater than 0. | Має бути більше 0. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Muted | Без звуку | plugin push-notifications (muted) | `src/bb-0.51-09.json` |
 | My skills | Мої навички | plugin skills (label, text) | `src/bb-0.51-04.json` |
-| Name | Назва | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.51-09.json` |
+| Name | Назва | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (cardRow.label, text, label +1) | `src/bb-0.51-09.json` |
 | Name cannot be empty. | Назва не може бути порожньою. | index, plugin thread-list (text) | `src/bb-0.51-04.json` |
 | Native Windows support, service tiers, and faster conversations | Нативна підтримка Windows, рівні сервісу й швидші розмови | SettingsView (headline) | `src/bb-0.51-04.json` |
 | Navigate to threads on creation | Переходити до тредів після створення | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
@@ -849,6 +865,7 @@
 | None detected | Не виявлено | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | Нічого не встановлено | MachineSettingsView (text) | `src/bb-0.51-04.json` |
 | None yet | Поки немає | plugin github (text) | `src/bb-0.51-09.json` |
+| None, or a sign-in if the server asks for one | Ні, або вхід, якщо сервер його вимагатиме | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Not available | Недоступно | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Not available on this server. | Недоступно на цьому сервері. | OnboardingFirstRun (text) | `src/bb-0.51-04.json` |
@@ -903,6 +920,7 @@
 | npm package | пакет npm | ToolsView (label) | `src/bb-0.51-07.json` |
 | Off | Вимк. | SettingsView, ThreadInfoEntries, index +7 (badge, text, label +3) | `src/bb-0.51-04.json` |
 | Off until I turn it on | Вимкнено, поки я не ввімкну | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
+| Off until it is switched on for a project or thread. | Вимкнено, доки його не ввімкнуть для проєкту чи треду. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Off until turned on | Вимкнено, поки не ввімкнуть | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Off until turned on for a project or thread (\`bb mcp-gateway access\`) | Вимкнено, доки не ввімкнуть для проєкту чи треду (\`bb mcp-gateway access\`) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Off: anyone who can reach bb gets full access. | Вимк.: будь-хто, хто може зв’язатися з bb, отримує повний доступ. | SettingsView (text) | `src/bb-0.52-01.json` |
@@ -914,7 +932,7 @@
 | Old | Старе | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | Стара копія сервера | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | Спершу старі | ToolsView (asc) | `src/bb-0.51-04.json` |
-| On | Увімк. | plugin mcp-gateway, thread-and-compose, thread-detail +1 (text, label, selectedLabel) | `src/bb-0.51-04.json` |
+| On | Увімк. | plugin mcp-gateway, thread-and-compose, thread-detail +1 (cardRow.value, text, label +1) | `src/bb-0.51-04.json` |
 | On the other machine, run: | На іншій машині виконай: | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | On this page | На цій сторінці | plugin theme-preview (text) | `core.json` |
 | One file's patch per key. Build keys with the contract's gitPatchKey from a files entry's path and revision. | Патч одного файлу на ключ. Ключі будуй за допомогою gitPatchKey контракту зі шляху й ревізії запису files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-04.json` |
@@ -938,9 +956,11 @@
 | Only SKILL.md can be edited | Редагувати можна лише SKILL.md | plugin skills (disabledReason) | `src/bb-0.51-04.json` |
 | Only some projects | Лише деякі проєкти | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
 | only the connect plugin can read the server credential | *kept in English on purpose* | plugin bb-account (message) | `src/bb-0.51-11.json` |
+| Only the definitions are copied: no keys, and nothing runs. | Копіюються лише визначення: без ключів, і нічого не запускається. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only this computer can reach bb right now. Add a route so other machines and your phone can connect. | Зараз лише цей комп’ютер може дістатися до bb. Додай маршрут, щоб інші машини й твій телефон могли під’єднатися. | AddMachineDialog (emptyMessage) | `src/bb-0.51-04.json` |
 | Only this connection's tools | Лише інструменти цього підключення | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Only this project ID | Лише цей ID проєкту | plugin storage-retention (description) | `src/bb-0.51-11.json` |
+| Only threads in this project. | Лише треди цього проєкту. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only threads whose title contains this text | Лише треди, назва яких містить цей текст | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | Only whitespace changes. | Змінено лише пробіли. | plugin git (text) | `src/bb-0.52-04.json` |
 | OPEN | ВІДКРИТО | plugin github (open) | `src/bb-0.51-09.json` |
@@ -996,25 +1016,5 @@
 | Open PRs | Відкриті PR | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | Відкрити швидку палітру | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open server settings | Відкрити налаштування серверів | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open settings | Відкрити налаштування | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
-| Open settings to add or manage bb servers. | Відкрити налаштування, щоб додати сервери bb або керувати ними. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open source | Вихідний код | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
-| Open System Settings | Відкрити «Системні параметри» | SettingsView (text) | `src/bb-0.51-04.json` |
-| Open Tasks | Відкрити завдання | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Open terminal | Відкрити термінал | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open terminal link? | Відкрити посилання з термінала? | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
-| Open TestFlight | Відкрити TestFlight | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
-| Open the bb app and scan this code: | Відкрий застосунок bb і відскануй цей код: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Open the bb app download | Відкрити завантаження застосунку bb | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
-| Open the bb app in TestFlight | Відкрити застосунок bb у TestFlight | SettingsView (label) | `src/bb-0.52-01.json` |
-| Open the dashboard | Відкрити панель керування | plugin connect (linkLabel) | `src/bb-0.52-04.json` |
-| Open the find bar for the active embedded browser page. | Відкрити рядок пошуку для активної сторінки вбудованого браузера. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open the new address | Відкрити нову адресу | ServerMoveOverlayController (text) | `src/bb-0.51-04.json` |
-| Open the next visible sidebar thread. | Відкрити наступний видимий тред на бічній панелі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open the notification center to read and clear past notifications. | Відкрити центр сповіщень, щоб прочитати й очистити минулі сповіщення. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open the previous visible sidebar thread. | Відкрити попередній видимий тред на бічній панелі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open the sign-in page again | Знову відкрити сторінку входу | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Open the thread's folder in the preferred editor or terminal. | Відкрити теку треду в бажаному редакторі чи терміналі. | app-command-metadata (text) | `src/bb-0.52-01.json` |
-| Open the verification page, sign in to ChatGPT, and enter this code. | Відкрий сторінку перевірки, увійди в ChatGPT і введи цей код. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Click a shortcut, then press its new keys. Changes sync to every bb window. | Нажми на горячую клавишу, затем нажми новую комбинацию. Изменения синхронизируются во всех окнах bb. |  | `src/wave2-01.json` |
+| Click to collapse | Нажми, чтобы свернуть | thread-detail (text) | `src/wave2-08.json` |
+| Click to open voice preferences. | Нажми, чтобы открыть настройки голоса. | plugin-frontend (text) | `src/bb-0.50.json` |
 | Client ID | ID клиента | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Client secret, if it has one | Секрет клиента, если есть | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | CLIs and plugins | CLI и плагины | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
@@ -554,7 +557,7 @@
 | December 2, 2026 | 2 декабря 2026 г. | SettingsView (date) | `src/bb-0.51.json` |
 | Decided | Решено |  | `core.json` |
 | Decline | Отклонить | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.50-plugins.json` |
-| Default | Стандарт | ModelReasoningMenu, SettingsView, ToolsView +6 (text, default, label +2) | `src/batch1.json` |
+| Default | Стандарт | ModelReasoningMenu, SettingsView, ToolsView +7 (cardRow.label, text, default +3) | `src/batch1.json` |
 | Default | По умолчанию<br>*only in the settings section "Providers"* | the badge of the default provider in Settings → Providers; elsewhere "Default" is an option | `context.json` |
 | Default App | Приложение по умолчанию | thread-detail (default-app) | `src/wave2-01.json` |
 | Default apps | Приложения по умолчанию | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -607,6 +610,7 @@
 | Delete automation? | Удалить автоматизацию? | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | Удалить кэшированные версии плагинов, которые не использует ни один установленный плагин, например оставшиеся от прежних релизов bb. | app-command-metadata (text) | `src/wave5.json` |
 | Delete development data when its checkout is removed | Удалять данные разработки, когда удаляется их рабочая копия | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.50-plugins.json` |
+| Delete every stored header | Удалить все сохранённые заголовки | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Delete folder | Удалить папку | plugin tasks (confirmLabel) | `src/bb-0.50-plugins.json` |
 | Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone. | Удалить папки, которые больше не привязаны к треду. Существующие треды и их файлы сохранятся. Это нельзя отменить. | plugin storage-retention (detail) | `src/bb-0.50-plugins.json` |
 | Delete label | Удалить метку | plugin tasks (confirmLabel) | `src/bb-0.50-plugins.json` |
@@ -959,9 +963,17 @@
 | Every free model will be saved | Сохранятся все бесплатные модели |  | `src/pi-gateways.json` |
 | Every linked thread is archived | Все связанные треды в архиве | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
 | Every machine is offline. Bring one online to browse its folders. | Все машины офлайн. Включи одну из них, чтобы просматривать папки. | ProjectPathDialog (text) | `src/batch3.json` |
+| Every project | Все проекты | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Every project in its home gets it unless switched off there. | Подключение получает каждый проект, где оно существует, если его там не выключили. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every project, now and later. | Все проекты, нынешние и будущие. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Every secret must be a non-empty single-line value no larger than 16 KiB. | Каждый секрет должен быть непустым однострочным значением не больше 16 КиБ. | plugin secrets (text) | `src/bb-0.50-plugins.json` |
 | Every task matching the filters, unpaged, for views that show a whole project or filter. | Все задачи под фильтры, без постраничной разбивки, для представлений с целым проектом или фильтром. | plugin tasks (experimental\_description) | `src/bb-0.50-plugins.json` |
 | Every thread | Каждый тред | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Every thread in every project can use it. | Им может пользоваться каждый тред в каждом проекте. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in that project can use it. | Им может пользоваться каждый тред в том проекте. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in the project is affected. | Это касается каждого треда в проекте. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in this project can use it. | Им может пользоваться каждый тред в этом проекте. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread there can use it. | Им может пользоваться каждый тред там. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Everything after that message stays out of the handoff. | Всё после этого сообщения не включается в передачу. |  | `src/wave6.json` |
 | Examples | Примеры | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/batch3.json` |
 | Exchanging authorization code for an API key... | Обмен кода авторизации на API-ключ… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -1003,17 +1015,5 @@
 | Experiments | Эксперименты | index (label) | `src/batch1.json` |
 | Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
-| Expires in | Истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Expiring quota first | По сроку сброса | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
-| Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
-| Explore plugin workshop | Исследовать мастерскую плагинов |  | `src/wave6.json` |
-| Explore project threads | Исследовать треды проекта |  | `src/wave6.json` |
-| Explored | Исследовано |  | `src/wave2-08.json` |
-| Explored 14 commits | Изучено 14 коммитов |  | `src/wave2-05.json` |
-| Exploring | Исследует |  | `src/wave2-08.json` |
-| Expo push relay URL | URL ретранслятора push-уведомлений Expo | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
-| Exporting server data | Экспорт данных сервера | server-move (text) | `src/bb-0.50.json` |
-| Expose | Открыть доступ | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Expose a port | Открыть порт | plugin connect (text) | `src/wave2-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

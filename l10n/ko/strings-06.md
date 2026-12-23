@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be refreshed. Showing last update. | 사용량을 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Usage has not been observed for this account. | 이 계정의 사용량이 아직 확인되지 않았습니다. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | 이 계정의 사용량이 아직 확인되지 않았습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Usage limit | 사용 한도 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage limits | 사용 한도 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
+| Usage machine | 사용량 머신 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage machine: | 사용량 머신: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not provided. | 사용량이 제공되지 않았습니다. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage not reported. | 사용량이 보고되지 않았습니다. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Usage provider | 사용량 공급자 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage refreshed | 사용량 새로 고침됨 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Usage resources could not be listed. | 사용량 리소스 목록을 가져올 수 없습니다. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 사용량 리소스 목록을 가져올 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Usage source | 사용량 소스 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
+| Usage unavailable. | 사용량을 사용할 수 없습니다. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | 문자로 시작하는 1–10자의 대문자와 숫자를 사용하세요. | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Use a private getbb.app address. | 비공개 getbb.app 주소를 사용합니다. | plugin connect (description) | `src/bb-0.51-11.json` |
+| Use a whole number from 0 to 10000, or leave blank. | 0\~10000 사이의 정수를 입력하거나 비워 두세요. |  | `src/bb-0.52-templates.json` |
+| Use a worktree you already have | 이미 있는 워크트리 사용 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
+| Use an API key | API 키 사용 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | API 키 또는 헤더 사용 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | 이 컴퓨터를 떠나서도 bb 사용 | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
+| Use bb from your phone | 휴대폰에서 bb 사용 |  | `src/bb-0.51-07.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어, 스페인어로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어, 스페인어, 브라질 포르투갈어로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어, 스페인어, 브라질 포르투갈어, 한국어로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어, 스페인어, 브라질 포르투갈어, 한국어, 중국어(번체)로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
@@ -31,6 +56,7 @@
 | Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 요청된 구조화 형식으로 에이전트의 최종 응답을 반환합니다. 에이전트는 구조화된 출력을 제공하기 위해 응답 끝에 {"value": ...}로 이 도구를 반드시 정확히 한 번 호출해야 합니다. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 대문자, 숫자, 밑줄을 사용하고 문자나 밑줄로 시작하세요. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | 설정에서 자체 OAuth 앱을 사용하세요 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by | 사용 대상 | plugin mcp-gateway, plugin plugin-api-docs (aria-label, cardRow.label, text) | `src/bb-0.52-mcp-cards.json` |
 | Used for prompt voice input. | 프롬프트 음성 입력에 사용됩니다. | SettingsView (text) | `src/bb-0.51-07.json` |
 | Used just now | 사용: 방금 |  | `src/bb-0.52-templates.json` |
 | used just now | 마지막 사용: 방금 |  | `core.json` |
@@ -127,6 +153,7 @@
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | BB를 원격으로 사용할 때 Connect로 서버를 공유하라고 에이전트에게 알립니다. 새 에이전트 세션에 적용됩니다. | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | BB 프로젝트에 연결되지 않은 리포지토리의 에이전트 스레드가 생성되는 위치입니다. | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | 에이전트 실행 위치 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where it exists | 존재 범위 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 연결이 있는 위치: "global"은 모든 프로젝트(기본값), 프로젝트 ID는 해당 프로젝트만입니다. 스레드에서 실행하면 "project"는 해당 스레드의 프로젝트이며, 사용자는 카드에서 변경할 수 있습니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | 연결이 있는 위치: "global"은 모든 프로젝트, 프로젝트 ID는 해당 프로젝트만입니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 각 머신에서 이 프로젝트가 있는 위치와, 그 머신의 스레드가 추가로 읽고 쓸 수 있는 폴더입니다. 머신이 이 프로젝트의 스레드를 실행하려면 기본 폴더가 필요합니다. 폴더 변경은 각 스레드의 다음 턴부터 적용됩니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |

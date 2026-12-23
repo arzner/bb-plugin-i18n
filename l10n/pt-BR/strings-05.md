@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send time removed | Horário de envio removido | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send to main thread | Enviar para a conversa principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
+| Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Sender thread unavailable | Conversa remetente indisponível | index (text) | `src/bb-0.51-06.json` |
+| Sending after bb restarts to update | Será enviada após o bb atualizar | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending response… | Enviando resposta… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
+| Sending when the thread stops | Envio ao parar a conversa | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending… | Enviando… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Sends | Envia | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
+| Sent | Enviada | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent a BB system message | Enviou uma mensagem de sistema do BB | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent an agent message | Enviou uma mensagem de agente | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent attachments | Anexos enviados | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent to main thread | Enviado para a conversa principal | plugin side-chat (text) | `src/bb-0.51-10.json` |
+| Serve ports are in use | As portas do Serve estão em uso | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Server | Servidor | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
+| Server (detected) | Servidor (detectado) |  | `src/bb-0.52-02.json` |
+| Server address | Endereço do servidor | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
+| Server machine | Máquina do servidor | plugin docs (text) | `src/bb-0.51-10.json` |
+| Server move | Mudança de servidor | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Server move abandoned | Mudança de servidor abandonada | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server move cancelled | Mudança de servidor cancelada | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
 | Server move stopped | Mudança de servidor interrompida | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
 | Server not reachable | Servidor inacessível | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | Server performance diagnostics | Diagnóstico de desempenho do servidor | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
@@ -72,7 +94,7 @@
 | Ship a board your agents move cards across while they work. | Entregue um quadro onde seus agentes movem os cartões enquanto trabalham. | thread-detail (hook) | `src/bb-0.51-06.json` |
 | Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | Disponível só como binário para download. Instale você mesmo e depois adicione em Agentes personalizados com o comando dele. | plugin provider-acp (text) | `src/bb-0.51-10.json` |
 | Ships with bb | Vem com o bb | plugin skills (tooltip) | `src/bb-0.51-06.json` |
-| Short name | Nome curto | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name | Nome curto | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | Nome curto que prefixa as ferramentas do servidor, como em linear\_\_create\_issue: letras minúsculas, dígitos e sublinhados únicos, no máximo 32 caracteres. Por padrão, um criado a partir do nome | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | Atalho já usado por | SettingsView (text) | `src/bb-0.51-06.json` |
 | Show | Mostrar | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
@@ -183,7 +205,7 @@
 | Sign out of a connection's server and delete the stored token | Sair do servidor de uma conexão e excluir o token guardado | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | Sair da sua conta bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Sign this bb in to your getbb.app account | Fazer login deste bb na sua conta getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | Login | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in | Login | SettingsView, plugin mcp-gateway (cardRow.label, text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | Código de login | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
 | Sign-in code copied | Código de login copiado | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Sign-in didn't finish · try again | O login não terminou · tente de novo | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
@@ -227,6 +249,7 @@
 | Some plugins did not start | Alguns plugins não iniciaram | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | Parte da saída do terminal ficou indisponível após reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Some threads are limited by a parent thread | Algumas conversas são limitadas por uma conversa mãe | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Someone switched these off. They come back for every agent. | Alguém as desativou. Elas voltam para todos os agentes. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Something went wrong. Please close this window and try again. | Algo deu errado. Feche esta janela e tente de novo. | index (message) | `src/bb-0.51-06.json` |
 | Sonnet 7 day | Sonnet 7 dias | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
 | Soothing pastel — Latte light, Mocha dark | Pastel suave — Latte claro, Mocha escuro | index (description) | `src/bb-0.51-06.json` |
@@ -688,6 +711,7 @@
 | This tab is open in another bb window | Esta aba está aberta em outra janela do bb | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
 | This tab is open in the bb desktop app. | Esta aba está aberta no app para desktop do bb. | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
 | This tab is open on another computer | Esta aba está aberta em outro computador | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
+| This thread | Esta conversa | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | This thread failed and cannot continue. | Esta conversa falhou e não pode continuar. | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | Esta conversa é filha de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread is no longer available. | Esta conversa não está mais disponível. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
@@ -848,6 +872,7 @@
 | Turn on MagicDNS | Ativar MagicDNS | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on plugin safe mode | Ativar modo seguro de plugins | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Ative Exigir login antes de abrir o bb para outros dispositivos pela rota de rede local, pelo Tailscale ou por um proxy. Este computador nunca precisa entrar. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on tools | Ativar ferramentas | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Desative isto se as CLIs dos seus agentes forem atualizadas fora do bb. Esta página continua listando as atualizações delas. | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Desative isto para usar o nível de serviço padrão em todos os turnos novos, incluindo os de mensagens na fila e automações. | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turning off keeps this bb signed in to your bb account. | Desativar mantém este bb conectado à sua conta bb. | plugin connect (note) | `src/bb-0.52-04.json` |
@@ -983,30 +1008,5 @@
 | Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | Não foi possível coletar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage could not be refreshed. | Não foi possível atualizar o uso. |  | `core.json` |
-| Usage could not be refreshed. Showing last update. | Não foi possível atualizar o uso. Mostrando a última atualização. |  | `core.json` |
-| Usage has not been observed for this account. | O uso desta conta ainda não foi observado. |  | `core.json` |
-| Usage has not been observed for this account. Showing last update. | O uso desta conta ainda não foi observado. Mostrando a última atualização. |  | `core.json` |
-| Usage limit | Limite de uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Usage limits | Limites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
-| Usage machine | Máquina de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Usage machine: | Máquina de uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage not provided. | Uso não fornecido. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage not reported. | Uso não informado. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage provider | Provedor de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Usage refreshed | Uso atualizado | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Usage resources could not be listed. | Não foi possível listar os recursos de uso. |  | `core.json` |
-| Usage resources could not be listed. Showing last update. | Não foi possível listar os recursos de uso. Mostrando a última atualização. |  | `core.json` |
-| Usage source | Fonte de uso | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
-| Usage unavailable. | Uso indisponível. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | Use de 1 a 10 letras maiúsculas e dígitos, começando com uma letra. | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Use a private getbb.app address. | Usar um endereço getbb.app privado. | plugin connect (description) | `src/bb-0.51-11.json` |
-| Use a whole number from 0 to 10000, or leave blank. | Use um número inteiro de 0 a 10000 ou deixe em branco. |  | `src/bb-0.52-templates.json` |
-| Use a worktree you already have | Usar um worktree que você já tem | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
-| Use an API key | Usar uma chave de API | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Use an API key or header | Usar uma chave de API ou um cabeçalho | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | Use o bb longe deste computador | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
-| Use bb from your phone | Use o bb pelo celular |  | `src/bb-0.51-07.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês ou ucraniano: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Use o bb em russo, alemão, chinês simplificado, japonês, ucraniano ou espanhol: menus, ajustes, diálogos e plugins integrados. Dicionários offline; mensagens, código e o que você digita ficam intocados. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

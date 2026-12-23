@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6515 |
+| translated | 6542 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 842 |
+| templates | 847 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Click to open voice preferences. |
-| [2](strings-02.md) | Client ID | Expose a port |
-| [3](strings-03.md) | Expose this bb at https://\<handle\>.getbb… | Loading registry skill |
-| [4](strings-04.md) | Loading research | Permanently remove files after archiving… |
-| [5](strings-05.md) | Permanently, after this long in the arch… | Scroll tabs left |
-| [6](strings-06.md) | Scroll tabs right | This plugin shares memory across provide… |
-| [7](strings-07.md) | This plugin tab is not available. The pl… | 🧠 Extended |
+| [1](strings-01.md) | % left | CLI not found |
+| [2](strings-02.md) | Click a shortcut, then press its new key… | Expired — edit to reschedule |
+| [3](strings-03.md) | Expires in | Loading page |
+| [4](strings-04.md) | Loading PDF… | Paste the code here |
+| [5](strings-05.md) | Paste the contents of a .env file. Exist… | Scanning in the background. Large direct… |
+| [6](strings-06.md) | Scanning this machine | This folder is empty. |
+| [7](strings-07.md) | This form uses fields or constraints BB… | 🧠 Extended |
 
 ## Templates
 
@@ -935,6 +935,11 @@ examples of the numbers it is used for.
 | Kimi Code device token request failed (status `{n}`) | Запрос токена устройства Kimi Code не удался (статус `{n}`) |
 | Meta device token request failed with status `{n}` | Запрос токена устройства Meta не удался, статус `{n}` |
 | OpenAI Codex device auth failed with status `{n}` | Авторизация устройства OpenAI Codex не удалась, статус `{n}` |
+| Its tools are named `{name}`\_\_\<tool\>. | Его инструменты называются `{name}`\_\_\<инструмент\>. |
+| Now `{name}`. Its sign-in is forgotten. | Сейчас `{name}`. Вход будет забыт. |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Проект `{name}`. Копируются только определения: без ключей, и ничего не запускается. |
+| `{n}` keys, which you enter next | **1, 21, 31:** `{n}` ключ — введёшь их следующим шагом<br>**2, 3, 4:** `{n}` ключа — введёшь их следующим шагом<br>**0, 5, 6, 0.5:** `{n}` ключей — введёшь их следующим шагом |
+| `{n}` new keys, which you enter next | **1, 21, 31:** `{n}` новый ключ — введёшь их следующим шагом<br>**2, 3, 4:** `{n}` новых ключа — введёшь их следующим шагом<br>**0, 5, 6, 0.5:** `{n}` новых ключей — введёшь их следующим шагом |
 
 ## Hints with the name their place shows
 

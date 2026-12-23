@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open file externally | ファイルを外部で開く | plugin docs (aria-label) | `src/bb-0.51-08.json` |
+| Open file in tab | タブでファイルを開く | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
+| Open Folder | フォルダーを開く | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
+| Open folder in… | フォルダーを開くアプリ… | thread-detail (label) | `src/bb-0.52-01.json` |
+| Open getbb.app | getbb.app を開く | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
+| Open GitHub details | GitHub の詳細を開く |  | `src/bb-0.52-04.json` |
+| Open in | アプリで開く | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
+| Open in browser | ブラウザーで開く | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
+| Open in Docs | Docs で開く | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
+| Open in editor | エディターで開く | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
+| Open in external browser | 外部ブラウザーで開く | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
+| Open in preferred app | 優先アプリで開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open in right panel | 右パネルで開く | plugin workflows (text) | `src/bb-0.51-08.json` |
+| Open in sidebar | サイドバーで開く | plugin inline-vis (title) | `src/bb-0.51-08.json` |
+| Open in split | 分割で開く | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/bb-0.51-04.json` |
+| Open in tab | タブで開く | plugin docs (label) | `src/bb-0.51-08.json` |
+| Open Link | リンクを開く | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open link again | リンクをもう一度開く | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Open links in the in-app browser | リンクをアプリ内ブラウザーで開く | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| Open local desktop, server, and host daemon logs. | ローカルのデスクトップ、サーバー、ホストデーモンのログを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open local logs | ローカルログを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open machine | マシンを開く | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Open machines | マシン一覧を開く | plugin tailscale (text) | `src/bb-0.51-08.json` |
@@ -103,6 +123,7 @@
 | Other machines and your phone connect to bb over these routes. | ほかのマシンやスマートフォンは、これらのルートで bb に接続します。 | AddMachineDialog (description) | `src/bb-0.51-04.json` |
 | Other machines cannot reach localhost. Use a domain or shared-network address. | ほかのマシンは localhost に接続できません。ドメインか共有ネットワークのアドレスを使ってください。 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Other requirements | その他の要件 | ToolsView (summary) | `src/bb-0.51-04.json` |
+| Other threads get it only if it is switched on for them. | ほかのスレッドは、そのスレッドでオンにした場合にのみ使えます。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Other work | その他の作業 | plugin workflows (title) | `src/bb-0.51-08.json` |
 | Other worktrees | その他のワークツリー | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Other… | その他… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/bb-0.51-04.json` |
@@ -348,6 +369,7 @@
 | Properties | プロパティ | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Proposed deletion | 削除の提案 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Protect credentials or prevent unsafe code. | 認証情報を保護し、安全でないコードを防ぎます。 | index, marketplace (description) | `src/bb-0.51-04.json` |
+| Protocol | プロトコル | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | 使用するプロトコル世代：auto はサーバーを調べ、modern は 2026-07-28、legacy は 2025-11-25 以前です | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | プロトタイピングラボ | thread-detail (title) | `src/bb-0.51-04.json` |
 | Provider | プロバイダー | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.51-04.json` |
@@ -986,27 +1008,5 @@
 | Searching files... | ファイルを検索中… | NewTabPage (message) | `src/bb-0.51-05.json` |
 | Searching MCP tools | MCP ツールを検索中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Searching mentions… | メンション候補を検索中… | plugin composer (text) | `src/bb-0.51-09.json` |
-| Searching prompts | プロンプトを検索中 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
-| Searching the web | Web を検索中 | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Searching threads | スレッドを検索中 | ThreadSearchPaletteMode (text) | `src/bb-0.51-05.json` |
-| Searching tools | ツールを検索中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Secondary limit | 副次的な上限 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Secrets | シークレット | marketplace, plugin plugin-api-docs, plugin secrets (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Secrets will be written directly to | シークレットの書き込み先： | plugin secrets (text) | `src/bb-0.51-09.json` |
-| Section | セクション | index (text) | `src/bb-0.51-05.json` |
-| Section name | セクション名 | plugin thread-list (aria-label, label) | `src/bb-0.51-09.json` |
-| Section name already exists. | このセクション名はすでに存在します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Section name cannot be empty. | セクション名を空にすることはできません。 | plugin thread-list (emptyMessage) | `src/bb-0.51-09.json` |
-| Sections | セクション | plugin-frontend, plugin thread-list (aria-label, text, groupLabel +1) | `src/bb-0.51-05.json` |
-| Secure connection | 安全な接続 | BrowserTabDeck (aria-label) | `src/bb-0.51-05.json` |
-| Securely request credentials and write them to a dotenv file. | 認証情報を安全に要求し、dotenv ファイルに書き込みます。 | plugin secrets (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Securely request credentials from a user and reconcile them into dotenv files. | ユーザーに認証情報を安全に要求し、dotenv ファイルに反映します。 | marketplace, plugin secrets (description, manifest.description) | `src/bb-0.51-09.json` |
-| Security | セキュリティ | marketplace (displayName) | `src/bb-0.51-09.json` |
-| See what’s taking up space | 容量を使っているものを確認 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Select | 選択 | plugin-frontend, plugin provider-pi (shortLabel, text) | `src/bb-0.51-05.json` |
-| Select a machine | マシンを選択 | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
-| Select a model. | モデルを選んでください。 | root-compose (message) | `src/bb-0.51-05.json` |
-| Select a note or HTML page. | メモまたは HTML ページを選んでください。 | plugin docs (text) | `src/bb-0.51-09.json` |
-| Select a project… | プロジェクトを選択… | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

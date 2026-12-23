@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6409 |
+| translated | 6436 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 840 |
+| templates | 845 |
 | hints with the name their place shows | 241 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code |
-| [2](strings-02.md) | Code \& Reviews | Failed to copy selection |
-| [3](strings-03.md) | Failed to copy thread link | Machines cannot reach this bb yet |
-| [4](strings-04.md) | Machines learn every route in Settings →… | Plugin that draws the composer's input b… |
-| [5](strings-05.md) | Plugin that draws the composer's input b… | Send to main thread |
-| [6](strings-06.md) | Send voice input | Transcribes the microphone in the compos… |
-| [7](strings-07.md) | Transcribing | 🧠 Extended |
+| [1](strings-01.md) | % left | Closing agent |
+| [2](strings-02.md) | Cloud | Failed to close terminal. |
+| [3](strings-03.md) | Failed to connect to bb on this device | Machine removed |
+| [4](strings-04.md) | Machine setup cancelled | Plugin installation queued |
+| [5](strings-05.md) | Plugin installed | Selected microphone is unavailable. |
+| [6](strings-06.md) | Selected microphone was not found | Too many sign-in attempts from this netw… |
+| [7](strings-07.md) | Too many wrong codes. Wait a few minutes… | 🧠 Extended |
 
 ## Templates
 
@@ -933,6 +933,11 @@ examples of the numbers it is used for.
 | Kimi Code device token request failed (status `{n}`) | Die Anfrage des Geräte-Tokens von Kimi Code ist fehlgeschlagen (Status `{n}`) |
 | Meta device token request failed with status `{n}` | Die Anfrage des Geräte-Tokens von Meta ist mit Status `{n}` fehlgeschlagen |
 | OpenAI Codex device auth failed with status `{n}` | Die Geräteautorisierung von OpenAI Codex ist mit Status `{n}` fehlgeschlagen |
+| Its tools are named `{name}`\_\_\<tool\>. | Ihre Tools heißen `{name}`\_\_\<tool\>. |
+| Now `{name}`. Its sign-in is forgotten. | Derzeit `{name}`. Ihre Anmeldung wird verworfen. |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Projekt `{name}`. Nur die Definitionen werden kopiert: keine Schlüssel, und nichts wird ausgeführt. |
+| `{n}` keys, which you enter next | **1:** `{n}` Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` Schlüssel, die du als Nächstes eingibst |
+| `{n}` new keys, which you enter next | **1:** `{n}` neuer Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` neue Schlüssel, die du als Nächstes eingibst |
 
 ## Hints with the name their place shows
 

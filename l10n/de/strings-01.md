@@ -76,6 +76,7 @@
 | A message is already being submitted. | Eine Nachricht wird bereits gesendet. | thread-detail (text) | `src/bb-0.50-22.json` |
 | A more reliable bb | Ein zuverlässigeres bb | SettingsView (headline) | `src/bb-0.50-19.json` |
 | A much faster mobile app | Eine viel schnellere mobile App | SettingsView (headline) | `src/bb-0.50-19.json` |
+| A new API key, which you enter next | Ein neuer API-Schlüssel, den du als Nächstes eingibst | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | A new machine has to reach this server over the network. Choose the address it should use. | Ein neuer Rechner muss diesen Server über das Netzwerk erreichen. Wähle die Adresse, die er verwenden soll. |  | `src/bb-0.50-01.json` |
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | Ein neuer Rechner muss diesen Server über das Netzwerk erreichen. Richte mindestens eine Route dafür ein. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | A newer version is required. | Eine neuere Version ist erforderlich. | root-compose (text) | `src/bb-0.50-19.json` |
@@ -207,7 +208,7 @@
 | Added the debounce and a test. Verifying. | Debounce und einen Test ergänzt. Wird geprüft. |  | `src/bb-0.50-05.json` |
 | Adding the marketplace failed | Hinzufügen des Marktplatzes fehlgeschlagen | SettingsView (text) | `src/bb-0.50-19.json` |
 | Adding… | Wird hinzugefügt… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.50-19.json` |
-| Address | Adresse |  | `src/bb-0.50-05.json` |
+| Address | Adresse | plugin mcp-gateway (cardRow.label) | `src/bb-0.50-05.json` |
 | Address and search bar | Adress- und Suchleiste | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
 | Address copied | Adresse kopiert | AddMachineDialog (successMessage) | `src/bb-0.51.json` |
 | Address withheld | Adresse verborgen | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -317,6 +318,7 @@
 | Already open — focus pane | Bereits geöffnet – Bereich fokussieren | index (label) | `src/bb-0.50-02.json` |
 | Already ran. Edit to reschedule. | Bereits ausgeführt. Bearbeite sie, um sie neu zu planen. | plugin automations (disabledReason, text) | `src/bb-0.50-28.json` |
 | Already registered? | Bereits registriert? |  | `src/bb-0.50-05.json` |
+| Also deleted | Auch gelöscht | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Also from the CLI: | Auch über die CLI: | SettingsView (text) | `src/bb-0.50-19.json` |
 | Also linked to | Auch verknüpft mit | plugin storage-retention (text) | `src/bb-0.50-32.json` |
 | Also look in this absolute project directory on that machine | Auch in diesem absoluten Projektordner auf jenem Rechner suchen | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -328,6 +330,7 @@
 | Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | Immer mit dem obersten Konto der Liste beginnen, das noch Spielraum hat, damit der Pool zu ihm zurückkehrt, sobald es sich erholt. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An active promo on an empty | Ein aktiver Rabattcode auf einen leeren |  | `src/bb-0.50-05.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Ein Agent, der im bb-Server läuft und deine Rechner über seine Tools erreicht, sodass ein Thread zum Start weder Projekt noch Rechner braucht. Fügt bb harness zur Modellauswahl hinzu; bei einem Modellanbieter meldest du dich unter Einstellungen → Plugins → bb harness an. Solange dies aus ist, lassen sich Threads von bb harness lesen, aber nicht fortsetzen. | SettingsView (description) | `src/bb-0.52-01.json` |
+| An API key, which you enter next | Ein API-Schlüssel, den du als Nächstes eingibst | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Beim Erzeugen der Beschreibung des Ausdrucks ist ein Fehler aufgetreten. Prüfe die Syntax des Cron-Ausdrucks. | plugin automations (text) | `src/bb-0.50-28.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51.json` |
 | Annotate elements | Elemente annotieren | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
@@ -1009,8 +1012,5 @@
 | Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
 | Closing agent | Schließt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
-| Cloud | *same as English* | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
-| Cloud (detected) | Cloud (erkannt) |  | `src/bb-0.52-02.json` |
-| Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

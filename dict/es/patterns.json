@@ -1099,5 +1099,10 @@
   { "en": "Kimi Code device token request failed with status {n}", "es": "La solicitud del token de dispositivo de Kimi Code falló con el estado {n}" },
   { "en": "Kimi Code device token request failed (status {n})", "es": "La solicitud del token de dispositivo de Kimi Code falló (estado {n})" },
   { "en": "Meta device token request failed with status {n}", "es": "La solicitud del token de dispositivo de Meta falló con el estado {n}" },
-  { "en": "OpenAI Codex device auth failed with status {n}", "es": "La autorización del dispositivo de OpenAI Codex falló con el estado {n}" }
+  { "en": "OpenAI Codex device auth failed with status {n}", "es": "La autorización del dispositivo de OpenAI Codex falló con el estado {n}" },
+  { "en": "Its tools are named {name}__<tool>.", "es": "Sus herramientas se llaman {name}__<herramienta>." },
+  { "en": "Now {name}. Its sign-in is forgotten.", "es": "Ahora {name}. Se olvida su inicio de sesión." },
+  { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "es": "Proyecto {name}. Solo se copian las definiciones: sin claves, y no se ejecuta nada." },
+  { "en": "{n} keys, which you enter next", "es": "{n} clave, que introduces a continuación|{n} claves, que introduces a continuación" },
+  { "en": "{n} new keys, which you enter next", "es": "{n} clave nueva, que introduces a continuación|{n} claves nuevas, que introduces a continuación" }
 ]
