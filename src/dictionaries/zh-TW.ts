@@ -6357,6 +6357,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} is paused", text: "機器「{name}」已暫停", place: "worktree-paused" },
   { en: "Behind {name}", text: "落後於 {name}", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "與 {name} 衝突", place: "pull-request-status" },
+  { en: "Remove {name}", text: "移除附件「{name}」", place: "attachment" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

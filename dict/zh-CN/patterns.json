@@ -1121,5 +1121,6 @@
   { "en": "Set up on {name}…", "zh-CN": "在 {name} 上设置…", "place": "machine-setup" },
   { "en": "{name} is paused", "zh-CN": "机器“{name}”已暂停", "place": "worktree-paused" },
   { "en": "Behind {name}", "zh-CN": "落后于 {name}", "place": "pull-request-status" },
-  { "en": "Conflicts with {name}", "zh-CN": "与 {name} 冲突", "place": "pull-request-status" }
+  { "en": "Conflicts with {name}", "zh-CN": "与 {name} 冲突", "place": "pull-request-status" },
+  { "en": "Remove {name}", "zh-CN": "移除附件“{name}”", "place": "attachment" }
 ]

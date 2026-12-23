@@ -1123,5 +1123,6 @@
   { "en": "Set up on {name}…", "uk": "Налаштувати на {name}…", "place": "machine-setup" },
   { "en": "{name} is paused", "uk": "Машину «{name}» призупинено", "place": "worktree-paused" },
   { "en": "Behind {name}", "uk": "Позаду {name}", "place": "pull-request-status" },
-  { "en": "Conflicts with {name}", "uk": "Конфлікти з {name}", "place": "pull-request-status" }
+  { "en": "Conflicts with {name}", "uk": "Конфлікти з {name}", "place": "pull-request-status" },
+  { "en": "Remove {name}", "uk": "Прибрати вкладення «{name}»", "place": "attachment" }
 ]

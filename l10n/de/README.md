@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 854 |
-| hints with the name their place shows | 255 |
+| hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
@@ -1215,6 +1215,7 @@ in its place, never for another label of the same shape.
 | `{name}` is paused | the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name) | Rechner „`{name}`“ ist pausiert |
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Hinter `{name}` |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Konflikte mit `{name}` |
+| Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | Anhang „`{name}`“ entfernen |
 
 ## The sidebar's usage panel
 

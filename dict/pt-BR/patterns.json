@@ -1122,5 +1122,6 @@
   { "en": "Set up on {name}…", "pt-BR": "Configurar em {name}…", "place": "machine-setup" },
   { "en": "{name} is paused", "pt-BR": "A máquina “{name}” está pausada", "place": "worktree-paused" },
   { "en": "Behind {name}", "pt-BR": "Atrás de {name}", "place": "pull-request-status" },
-  { "en": "Conflicts with {name}", "pt-BR": "Conflitos com {name}", "place": "pull-request-status" }
+  { "en": "Conflicts with {name}", "pt-BR": "Conflitos com {name}", "place": "pull-request-status" },
+  { "en": "Remove {name}", "pt-BR": "Remover o anexo “{name}”", "place": "attachment" }
 ]

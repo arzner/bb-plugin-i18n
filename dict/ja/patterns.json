@@ -1116,5 +1116,6 @@
   { "en": "Set up on {name}…", "ja": "{name} でセットアップ…", "place": "machine-setup" },
   { "en": "{name} is paused", "ja": "マシン「{name}」は一時停止中です", "place": "worktree-paused" },
   { "en": "Behind {name}", "ja": "{name} より遅れ", "place": "pull-request-status" },
-  { "en": "Conflicts with {name}", "ja": "{name} とコンフリクト", "place": "pull-request-status" }
+  { "en": "Conflicts with {name}", "ja": "{name} とコンフリクト", "place": "pull-request-status" },
+  { "en": "Remove {name}", "ja": "添付ファイル「{name}」を外す", "place": "attachment" }
 ]

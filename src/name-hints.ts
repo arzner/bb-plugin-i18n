@@ -214,7 +214,7 @@
  *   of bb's that tell it, and what its value may be; one reader for all
  *   (translator.ts `labelPlace`). `plugin-install`, `bundled-plugin-install`, `plugin-update`,
  *   `ai-service`, `provider-setup`, `machine-setup`, `worktree-paused`,
- *   `pull-request-status`.
+ *   `pull-request-status`, `attachment`.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -610,6 +610,17 @@ export const LABEL_PLACES = [
     shapes: ["Behind {name}", "Conflicts with {name}"],
     holds: ["text"],
     element: '[data-bb-plugin="bb--github-pr-status"] span.flex.min-w-0.items-center.gap-1 > span.min-w-0.truncate',
+  },
+  // The composer's attachment chips (composer `hd`, #343): the button that
+  // removes an image (beside the image's own button) or a file (in the
+  // file's chip), labelled with the attachment's name. The button's own
+  // class names the place: no other element of bb has it.
+  {
+    place: "attachment",
+    where: "the composer's attachment chips, the button that removes an image or a file (the attachment's name)",
+    shapes: ["Remove {name}"],
+    holds: ["aria-label"],
+    element: 'button[class~="group/attachment-remove-image"], button[class~="group/attachment-remove-file"]',
   },
 ] as const satisfies readonly LabelPlace[];
 
