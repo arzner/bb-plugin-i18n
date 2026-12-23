@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 854 |
-| hints with the name their place shows | 272 |
+| hints with the name their place shows | 337 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
@@ -1231,6 +1231,71 @@ in its place, never for another label of the same shape.
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | No se pudo actualizar `{name}` |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Registro de instalación de `{name}` |
 | `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Registro de actualización de `{name}` |
+| Parent of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Carpeta superior de «`{name}`» |
+| Rename folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Renombrar la carpeta «`{name}`» |
+| Delete folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Eliminar la carpeta «`{name}`» |
+| Edit label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Editar la etiqueta «`{name}`» |
+| Delete label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Eliminar la etiqueta «`{name}`» |
+| Edit preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Editar el preajuste «`{name}`» |
+| Delete preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Eliminar el preajuste «`{name}`» |
+| Detach `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Desvincular el hilo «`{name}`» |
+| Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Notificar al hilo «`{name}`» |
+| View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Ver «`{name}`» |
+| Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Reintentar la subida de «`{name}`» |
+| Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Abrir la tarea `{name}`: `{name2}` |
+| Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Abrir `{name}` en «Tareas» |
+| Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | Acciones del proveedor «`{name}`» |
+| Override `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | Sustituir `{name}` |
+| Value for `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | Valor de `{name}` |
+| Value for variable `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | Valor de la variable `{name}` |
+| Set up on `{name}` | a project's settings page, the button that sets the project up on a machine (the machine's name) | Configurar en `{name}` |
+| Add `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | Añadir `{name}` |
+| Copy `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | Copiar `{name}` |
+| Settings (`{name}`) | the sidebar's settings button, with its shortcut | Ajustes (`{name}`) |
+| View all `{name}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | Ver todo: `{name}` |
+| `{name}` screenshots | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}`: capturas de pantalla |
+| Update `{name}` to `{name2}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | Actualizar `{name}` a `{name2}` |
+| `{name}` failed | Settings → Updates, a machine's status while its provider CLIs failed to update (the provider's name, or their count) | Error de actualización: `{name}` |
+| Next `{name}` | a thread's info panel, the automations section: an automation's next run (the time) | Próxima ejecución: `{name}` |
+| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` (`{name2}`) dejó de funcionar. |
+| Update to `{name}` failed | the toast of bb's update that failed (the version) | Error al actualizar a `{name}` |
+| Configure `{name}` | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | Configura `{name}` |
+| Configure `{name}`. | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | Configura `{name}`. |
+| Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Visto: `{name}` |
+| Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Expandir el diff de `{name}` |
+| Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Contraer el diff de `{name}` |
+| `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | El plugin «`{name}`» no se está ejecutando |
+| `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | El plugin «`{name}`» es incompatible |
+| `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | El plugin «`{name}`» no se está ejecutando: `{name2}` |
+| `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | El plugin «`{name}`» es incompatible: `{name2}` |
+| In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | En el proyecto «`{name}`» |
+| Search: `{name}` | a list's folded search button, its tooltip (the query typed) | Buscar: `{name}` |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar | Abrir el hilo «`{name}`» — {label} |
+| Clear `{name}` | a plugin's form field, its clear button (the field's title) | Borrar «`{name}`» |
+| `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` en este hilo |
+| `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` activado para agentes |
+| `{name}` needs more access | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` necesita más acceso |
+| Add `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | ¿Añadir `{name}`? |
+| Change `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | ¿Cambiar `{name}`? |
+| This project (`{name}`) | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Este proyecto (`{name}`) |
+| Project `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Proyecto `{name}` |
+| Sent as the `{name}` header. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Se envía en el encabezado `{name}`. |
+| Sent as the `{name}` headers. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Se envían en los encabezados `{name}`. |
+| Keys for `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Claves de `{name}` |
+| Sign in to another `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Iniciar sesión en otra cuenta de `{name}` |
+| Sign in to `{name}` again | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Volver a iniciar sesión en `{name}` |
+| Add an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Añadir una clave de API para `{name}` |
+| Use an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Usar una clave de API para `{name}` |
+| Actions for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Acciones de la cuenta «`{name}`» |
+| New `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Nueva cuenta de `{name}` |
+| `{name}` API key | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Clave de API de `{name}` |
+| Name of `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Nombre de «`{name}`» |
+| Use `{name}` | the checkout picker, the row that uses the branch typed (the branch) | Usar `{name}` |
+| Rendering `{name}` | the PDF viewer, its status while it renders the file (the file) | Renderizando `{name}` |
+| Runs `{name}` | the ACP agent registry, an agent's command (the command) | Ejecuta `{name}` |
+| Select `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | Seleccionar «`{name}`» |
+| Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | Acciones de «`{name}`» |
+| `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`, `{name2}` puertos compartidos |
 
 ## The sidebar's usage panel
 

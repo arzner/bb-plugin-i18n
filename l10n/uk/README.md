@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 850 |
-| hints with the name their place shows | 272 |
+| hints with the name their place shows | 337 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 32 |
@@ -1227,6 +1227,71 @@ in its place, never for another label of the same shape.
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Не вдалося оновити `{name}` |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Журнал встановлення `{name}` |
 | `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Журнал оновлення `{name}` |
+| Parent of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Батьківська тека для «`{name}`» |
+| Rename folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Перейменувати теку «`{name}`» |
+| Delete folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Видалити теку «`{name}`» |
+| Edit label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Редагувати мітку «`{name}`» |
+| Delete label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Видалити мітку «`{name}`» |
+| Edit preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Редагувати пресет «`{name}`» |
+| Delete preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Видалити пресет «`{name}`» |
+| Detach `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Від’єднати тред «`{name}`» |
+| Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Сповістити тред «`{name}`» |
+| View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Переглянути «`{name}`» |
+| Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Повторити завантаження «`{name}`» |
+| Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Відкрити завдання `{name}`: `{name2}` |
+| Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Відкрити `{name}` у «Завданнях» |
+| Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | Дії з провайдером «`{name}`» |
+| Override `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | Перевизначити `{name}` |
+| Value for `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | Значення `{name}` |
+| Value for variable `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | Значення змінної `{name}` |
+| Set up on `{name}` | a project's settings page, the button that sets the project up on a machine (the machine's name) | Налаштувати на `{name}` |
+| Add `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | Додати `{name}` |
+| Copy `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | Копіювати `{name}` |
+| Settings (`{name}`) | the sidebar's settings button, with its shortcut | Налаштування (`{name}`) |
+| View all `{name}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | Переглянути все: `{name}` |
+| `{name}` screenshots | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}`: знімки екрана |
+| Update `{name}` to `{name2}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | Оновити `{name}` до `{name2}` |
+| `{name}` failed | Settings → Updates, a machine's status while its provider CLIs failed to update (the provider's name, or their count) | Не вдалося оновити: `{name}` |
+| Next `{name}` | a thread's info panel, the automations section: an automation's next run (the time) | Наступний запуск: `{name}` |
+| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | «`{name}`» (`{name2}`) більше не працює. |
+| Update to `{name}` failed | the toast of bb's update that failed (the version) | Не вдалося оновитися до `{name}` |
+| Configure `{name}` | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | Налаштуй `{name}` |
+| Configure `{name}`. | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | Налаштуй `{name}`. |
+| Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Переглянуто: `{name}` |
+| Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Розгорнути диф `{name}` |
+| Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | Згорнути диф `{name}` |
+| `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» не запущено |
+| `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» несумісний |
+| `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» не запущено: `{name2}` |
+| `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | Плагін «`{name}`» несумісний: `{name2}` |
+| In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | У проєкті «`{name}`» |
+| Search: `{name}` | a list's folded search button, its tooltip (the query typed) | Пошук: `{name}` |
+| Open `{name}` — {label} | the link over a thread's row in the sidebar | Відкрити тред «`{name}`» — {label} |
+| Clear `{name}` | a plugin's form field, its clear button (the field's title) | Очистити «`{name}`» |
+| `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` у цьому треді |
+| `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}`: увімкнено для агентів |
+| `{name}` needs more access | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}`: потрібно більше доступу |
+| Add `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Додати `{name}`? |
+| Change `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Змінити `{name}`? |
+| This project (`{name}`) | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Цей проєкт (`{name}`) |
+| Project `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Проєкт `{name}` |
+| Sent as the `{name}` header. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Передається в заголовку `{name}`. |
+| Sent as the `{name}` headers. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Передаються в заголовках `{name}`. |
+| Keys for `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | Ключі для `{name}` |
+| Sign in to another `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Увійти ще в один акаунт `{name}` |
+| Sign in to `{name}` again | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Увійти в `{name}` знову |
+| Add an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Додати API-ключ для `{name}` |
+| Use an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Використати API-ключ для `{name}` |
+| Actions for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Дії з акаунтом «`{name}`» |
+| New `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Новий акаунт `{name}` |
+| `{name}` API key | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | API-ключ `{name}` |
+| Name of `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | Назва акаунта «`{name}`» |
+| Use `{name}` | the checkout picker, the row that uses the branch typed (the branch) | Використати `{name}` |
+| Rendering `{name}` | the PDF viewer, its status while it renders the file (the file) | Малювання `{name}` |
+| Runs `{name}` | the ACP agent registry, an agent's command (the command) | Запускає `{name}` |
+| Select `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | Вибрати «`{name}`» |
+| Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | Дії з «`{name}`» |
+| `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`, спільних портів: `{name2}` |
 
 ## The sidebar's usage panel
 

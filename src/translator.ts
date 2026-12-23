@@ -403,6 +403,33 @@ const THREAD_TITLE = ".bb-thread-title";
  */
 const THREAD_SPLIT_MAP = '[data-sidebar-thread-trailing-indicator] svg[role="img"]';
 /**
+ * A recent thread's link on a phone's home screen (bb 0.52 root-compose
+ * `Ll`, in `Rl`'s section): its `aria-label` "Open <title>", with bb's
+ * status after " — " where the row has one; the title is the text of its
+ * `ThreadTitleText` (no `title` there). Read by the `thread` place's name
+ * hints only (#375, part 3).
+ */
+const PHONE_RECENT_THREAD = "section[data-root-compose-mobile-recents] a[aria-label]";
+/**
+ * bb's own statuses of a thread row's indicator (bb 0.52 plugin-frontend
+ * `Td`, `kd`); a plugin may set a row status of its own instead
+ * (`experimental_setThreadRowStatus`), which stays as written.
+ */
+const THREAD_INDICATOR_LABELS: ReadonlySet<string> = new Set([
+  "Unread thread failed",
+  "Thread needs user input",
+  "Thread working with unsubmitted draft",
+  "Workflow running",
+  "Background agent running",
+  "Background command running",
+  "Plan mode active",
+  "Thread working",
+  "Queued message failed to send",
+  "Thread has a message waiting to send",
+  "Thread has unsubmitted draft",
+  "Unread thread succeeded",
+]);
+/**
  * The split mini-map in a sidebar group's header (the same `$r`, while the
  * folded group holds a thread open in a split pane): its `aria-label`
  * "<name> — contains a thread open in split", read by the `group` place's
@@ -706,8 +733,18 @@ const TOLD_TEXT_LENGTH = 400;
 const TOLD_TEXT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPlace[]).filter(
   (row) => row.told !== undefined && row.holds.includes("text"),
 );
+/**
+ * The rows whose label is a hint, or the text of a tooltip read in the
+ * place of its trigger, that bb's words beside it tell (#375, part 3,
+ * `queueToldLabels`).
+ */
+const TOLD_HINT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPlace[]).filter(
+  (row) => row.told !== undefined && row.holds.some((holder) => holder !== "text"),
+);
+/** An editor: what a person types, never bb's words that tell a place. */
+const EDITABLE = '[contenteditable="true"], [contenteditable=""]';
 /** Their scopes, one selector. */
-const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
+const TOLD_SCOPES = [...new Set([...TOLD_TEXT_ROWS, ...TOLD_HINT_ROWS].flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
 /** bb's icon, the root of one, or the element that labels one (a glyph). */
 const GLYPH = '[data-icon], [data-icon-root], [role="img"]';
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
@@ -2255,7 +2292,7 @@ export class Translator {
         this.queueUsagePanel(record.target);
         if (places !== null) this.queueProviderNotice(record.target);
         if (places !== null) this.queueToldTitle(record.target);
-        if (places !== null) this.queueToldLabels(record.target);
+        if (places !== null) this.queueToldLabels(record.target, places);
         if (places !== null) this.queueToolCard(record.target);
         this.queueChildToggle(record.target);
       } else if (record.type === "attributes") {
@@ -2350,7 +2387,7 @@ export class Translator {
           this.queueLabelledMenus(added);
           this.queueUsagePanel(added, true);
           if (places !== null) this.queueProviderNotice(added, true);
-          if (places !== null) this.queueToldLabels(added);
+          if (places !== null) this.queueToldLabels(added, places);
           // A timeline row's leading icon bb added beside its title (#358).
           if (added.nodeType === Node.ELEMENT_NODE) this.queueIconRow(added as Element);
           // A schedule's glyph bb drew anew (#375).
@@ -2363,7 +2400,7 @@ export class Translator {
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
           if (places !== null) this.queueProviderNotice(record.target);
-          if (places !== null) this.queueToldLabels(record.target);
+          if (places !== null) this.queueToldLabels(record.target, places);
           for (const removed of record.removedNodes) {
             places?.removed(removed, record.target);
             // A provider's notice lost its alert: the section's hint is
@@ -2553,18 +2590,32 @@ export class Translator {
    * place's, or no longer: where a row's label may stand (`reread`, its
    * element by default: a description that is no longer the title's
    * neighbour is read again too). A change inside the label itself is
-   * queued anyway. Only the rows whose label is a text: a hint's place there (a
-   * provider's notice's section) is read again by its own place's code
-   * (`queueProviderNotice`).
+   * queued anyway. A row whose label is a hint (part 3): its element is read
+   * again, also where the told words stand inside it (a preset's button
+   * around its name), the scope itself included; one that holds a
+   * tooltip's text has its open tooltip read again (`NamedPlaces.linked`).
+   * A hint's place of its own code (a provider's notice's section) is read
+   * again there (`queueProviderNotice`).
    */
-  private queueToldLabels(node: Node): void {
+  private queueToldLabels(node: Node, places: NamedPlaces): void {
     const changed = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    if (changed == null) return;
+    // bb's words that tell a place never stand in an editor (the composer's
+    // text, in the same scope as its send button, changes as a person types).
+    if (changed == null || changed.closest(EDITABLE) !== null) return;
     for (let scope = changed.closest(TOLD_SCOPES); scope !== null; scope = scope.parentElement?.closest(TOLD_SCOPES) ?? null) {
       for (const row of TOLD_TEXT_ROWS) {
         if (!toldOf(row).some((told) => scope.matches(told.scope))) continue;
         for (const label of scope.querySelectorAll(row.reread ?? row.element)) {
           if (!label.contains(changed)) this.requeueTexts(label);
+        }
+      }
+      for (const row of TOLD_HINT_ROWS) {
+        if (!toldOf(row).some((told) => scope.matches(told.scope))) continue;
+        const selector = row.reread ?? row.element;
+        const elements = [...(scope.matches(selector) ? [scope] : []), ...scope.querySelectorAll(selector)];
+        for (const element of elements) {
+          this.queue.add(element);
+          if (row.holds.includes("tooltip")) places.linked(element, null);
         }
       }
     }
@@ -2641,6 +2692,12 @@ export class Translator {
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     const element = node as Element;
     const title = element.matches(THREAD_TITLE) ? element : element.querySelector(THREAD_TITLE);
+    // A phone's recent thread reads its link by the title in it (#375, part 3).
+    const recent = title?.closest(PHONE_RECENT_THREAD);
+    if (recent != null) {
+      this.queue.add(recent);
+      return;
+    }
     const row = title?.closest(SIDEBAR_ROW);
     if (row == null) {
       if (this.nameHints !== null) this.queueGroupSplitMap(element);
@@ -3560,6 +3617,13 @@ export class Translator {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title, title, this.labelValue) ?? null);
     }
+    // A recent thread's link on a phone's home screen (#375, part 3): its
+    // title, the text bb shows in the link, then the row's status after
+    // " — ", bb's own in the language's words, a plugin's as written.
+    if (element.matches(PHONE_RECENT_THREAD)) {
+      const title = element.querySelector(THREAD_TITLE)?.textContent ?? "";
+      return title.trim().length === 0 ? null : (this.nameHints?.translate("thread", english, title, title, this.threadStatusLabel) ?? null);
+    }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
     // A label around one free value in a place of the table (#375).
@@ -3579,6 +3643,14 @@ export class Translator {
     // reading: no other entry reads it.
     return ONLY_NAME_HINTS.has(place.place) ? null : undefined;
   }
+
+  /**
+   * A thread row's status after its title in a hint (#375, part 3): bb's
+   * own status of its indicator (`THREAD_INDICATOR_LABELS`) by its exact
+   * entry, any other (a plugin's own row status) as written.
+   */
+  private readonly threadStatusLabel = (value: string): string =>
+    THREAD_INDICATOR_LABELS.has(value) ? (resolveValue(this.dictionary, value).output ?? value) : value;
 
   /**
    * The `{label}` a hint of `place` may hold, translated (`labelValue`):
@@ -3629,6 +3701,21 @@ export class Translator {
       `[aria-describedby~="${id.replace(/["\\]/g, "\\$&")}"]`,
     );
     if (trigger === null || content!.contains(trigger)) return undefined;
+    // A label around one free value in a place of the table, read in the
+    // place of the tooltip's trigger (#375, part 3: the composer's reason a
+    // send is blocked over the wrapper of its button, a list's search
+    // button with its query), where the trigger's own hints are not kept as
+    // written. A tooltip that repeats its trigger's hint reads below, as the
+    // hint does.
+    if (
+      this.nameHints.labelRows(english, "tooltip").length > 0 &&
+      trigger.closest(ATTRIBUTE_PROTECTED_SELECTOR) === null &&
+      !this.keptAsWritten(trigger) &&
+      !developerPlugin(trigger)
+    ) {
+      const label = this.labelPlace(node, trigger, "tooltip", english);
+      if (label !== undefined) return label;
+    }
     const hint = this.englishAttribute(trigger, "aria-label");
     if (hint === null) return undefined;
     if (hint !== english) {
@@ -3949,9 +4036,10 @@ export class Translator {
   /**
    * The translation of `english`, a label bb builds around one free value
    * in a place of the table (name-hints.ts `LABEL_PLACES`, #375): `self` is
-   * its text (`holder` "text") or the element whose hint it is, `element`
-   * the label's element. The place is the first row whose element `element`
-   * is (a text its only child, unless the row's text is a `piece`) and whose
+   * its text (`holder` "text", or "tooltip" for a tooltip's text) or the
+   * element whose hint it is, `element` the label's element (a tooltip's
+   * trigger). The place is the first row whose element `element` is (a
+   * text its only child, unless the row's text is a `piece`) and whose
    * `told` words stand beside it, read as bb's English, with the value the
    * label holds (`labelTold`). There the user's own entry for the whole
    * label is theirs (`undefined`, the usual way, #191); else the place's
@@ -3980,7 +4068,7 @@ export class Translator {
         return undefined;
       }
       if (reading === null) return null;
-      const shown = row.shown === "bb-plugin" ? reading.names.map((name) => this.bundledPluginName(name)) : reading.names;
+      const shown = row.shown === undefined ? reading.names : reading.names.map((name) => this.bundledPluginName(name));
       return this.nameHints.translate(row.place as NamePlace, english, reading.names, shown) ?? null;
     }
     return undefined;
@@ -3989,7 +4077,9 @@ export class Translator {
   /**
    * `name`, a plugin bb bundles, as its row on the Plugins page shows it:
    * its exact entry (the glossary's plugin names, "Theme Preview" →
-   * «Предпросмотр темы»), or as written where none knows it.
+   * «Предпросмотр темы»), or as written where none knows it; so is a label
+   * of bb's own beside a label of the table (`LabelPlace.shown`, a catalog
+   * shelf's heading).
    */
   private bundledPluginName(name: string): string {
     const resolution = resolveValue(this.dictionary, name);
@@ -4051,7 +4141,7 @@ export class Translator {
   /** Whether `english` has the words of a text place's label (`namedTextPlace`), whatever the place. */
   private mayBeNamedText(english: string): boolean {
     if (this.nameHints === null) return false;
-    if (this.nameHints.labelRows(english, "text").length > 0) return true;
+    if (this.nameHints.labelRows(english, "text").length > 0 || this.nameHints.labelRows(english, "tooltip").length > 0) return true;
     if (
       !english.endsWith(HOST_DISCONNECTED) &&
       !MENU_ITEM_LEADS.some(([word]) => english.startsWith(word)) &&

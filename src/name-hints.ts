@@ -338,10 +338,13 @@ export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage
 export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row", "queued-notice", "queued-wait"]);
 
 /**
- * What holds a label of a table place (`LABEL_PLACES`): a text node, or one
- * of the element's hints.
+ * What holds a label of a table place (`LABEL_PLACES`): a text node, one
+ * of the element's hints, or the text of the tooltip (Radix's, in its
+ * portal) whose trigger is the element (part 3: the trigger is the element
+ * whose `aria-describedby` names the open tooltip, translator.ts
+ * `tooltipHint`).
  */
-export type LabelHolder = "text" | "aria-label" | "title";
+export type LabelHolder = "text" | "aria-label" | "title" | "tooltip";
 
 /**
  * What a value read from a label may be (`LABEL_VALUES`): a line of text, a
@@ -349,9 +352,14 @@ export type LabelHolder = "text" | "aria-label" | "title";
  * time as the browser writes it with the year in full (`toLocaleString`,
  * `toLocaleDateString` with `year: "numeric"`: "12/23/2026, 7:15:00 AM",
  * "Dec 23, 2026", "23 дек. 2026 г.", "٢٣ ديسمبر ٢٠٢٦"; four digits of any
- * script in a row), or an id, one word without a space (a plugin's id).
+ * script in a row), an id, one word without a space (a plugin's id); part
+ * 3: a count, digits as bb writes a number ("3"), a release of bb, a
+ * version or the 7 characters of a commit bb shows for a source checkout
+ * ("0.53.0", "a1b2c3d"), and a time as the browser writes one without the
+ * year (`Intl.DateTimeFormat` with the month, the day, the hour and the
+ * minute: "Dec 24, 7:15 PM", "24 дек., 19:15"; a digit of any script).
  */
-export type LabelValue = "line" | "version" | "date" | "id";
+export type LabelValue = "line" | "version" | "date" | "id" | "count" | "release" | "time";
 
 /**
  * bb's own words beside a label that tell its place (`LabelPlace.told`): an
@@ -412,10 +420,12 @@ export interface LabelPlace {
   /**
    * How the value shows in the translation: as written (by default), or a
    * plugin bb bundles in the language's words, its exact entry, as its row
-   * on the Plugins page shows it (the glossary's plugin names); a name no
-   * entry knows stays as written.
+   * on the Plugins page shows it (the glossary's plugin names); or (part 3)
+   * a label of bb's own, its exact entry, as the place shows it beside the
+   * label (a catalog shelf's heading). A name no entry knows stays as
+   * written.
    */
-  readonly shown?: "bb-plugin";
+  readonly shown?: "bb-plugin" | "bb-label";
   /**
    * The values bb writes in the place itself (#375, part 2): the titles of
    * its built-in registrations ("Composer", "Thread list"). A label around
@@ -431,6 +441,29 @@ export interface LabelPlace {
 export function toldOf(row: LabelPlace): readonly LabelTold[] {
   return row.told === undefined ? [] : "scope" in row.told ? [row.told as LabelTold] : (row.told as readonly LabelTold[]);
 }
+
+/**
+ * The environment provider the new thread's composer shows (root-compose
+ * `Gs`: the environment picker, its compact label, which the project's
+ * picker beside it, `ic`, writes without `data-promptbox-hide-tiny`).
+ */
+const COMPOSER_PROVIDER =
+  "[data-new-thread-footer] button[data-promptbox-shrinkable-control] [data-promptbox-compact-label][data-promptbox-hide-tiny]";
+
+/**
+ * A plugin form's field header (mcp-gateway `Zr`, the same in the Claude
+ * Code and Codex settings): its label, "Optional", the clear button.
+ */
+const PLUGIN_FORM_ROWS = ["bb--mcp-gateway", "provider-claude-code", "provider-codex"].map(
+  (id) => `[data-bb-plugin="${id}"] div.flex.items-center.gap-2`,
+);
+/** The MCP gateway's approval card in a thread (`oi`) and its approving button, the last of its footer. */
+const MCP_CARD = '[data-bb-plugin="bb--mcp-gateway"] section.\\@container\\/approval';
+const MCP_CARD_APPROVE = ":scope > div.flex.flex-wrap.items-center.justify-end.gap-2 > button:last-child";
+/** Its form for several keys (`ri`): each key's label shown (`At`), not only for screen readers. */
+const MCP_KEYS_FORM = '[data-bb-plugin="bb--mcp-gateway"] form:has(> div.min-w-0 > label.font-mono[for^="mcp-secret-"])';
+/** Storage retention's row of a BB development instance (`nl`). */
+const STORAGE_DEV_ROW = '[data-bb-plugin="bb--storage-retention"] div.flex.items-start.justify-between.gap-3';
 
 /**
  * A menu of bb's choices (PluginChoiceSettings `z`): Radix's `role="menu"`,
@@ -860,6 +893,569 @@ export const LABEL_PLACES = [
     holds: ["text"],
     element: '[role="dialog"]:has(> div.relative > pre) > div > h2, [role="dialog"] div.grid:has(> div.relative > pre) > div > h2',
   },
+  // Part 3 (#375). Tasks (`[data-bb-plugin="tasks"]`, its page, panel and
+  // portals): the buttons of a row that name the row's own item, each told
+  // by the name the row shows (`{name}`).
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Parent of {name}", "Rename folder {name}", "Delete folder {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] div.flex.items-center.gap-2.px-3.py-2 > [aria-label]',
+    told: { scope: '[data-bb-plugin="tasks"] div.flex.items-center.gap-2.px-3.py-2', at: ":scope > span.flex-1.truncate.text-sm", english: ["{name}"] },
+  },
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Edit label {name}", "Delete label {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] div.group.flex.items-center.gap-2 > button[aria-label]',
+    told: { scope: '[data-bb-plugin="tasks"] div.group.flex.items-center.gap-2', at: ":scope > span.flex-1.text-sm", english: ["{name}"] },
+  },
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Edit preset {name}", "Delete preset {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] tr > td:last-child > span > button[aria-label]',
+    told: { scope: '[data-bb-plugin="tasks"] tr', at: ":scope > td:first-child > span.flex.items-center.gap-2", english: ["{name}"] },
+  },
+  // The panel's list of agent presets (`vi`): a preset's button, its hint.
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Edit preset {name}"],
+    holds: ["title"],
+    element: '[data-bb-plugin="tasks"] button[title]',
+    told: { scope: '[data-bb-plugin="tasks"] button[title]', at: ":scope > span.min-w-0.flex-1.truncate", english: ["{name}"] },
+  },
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Detach {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] div.mb-2.flex.items-center.gap-3 > button[aria-label]',
+    told: {
+      scope: '[data-bb-plugin="tasks"] div.mb-2.flex.items-center.gap-3',
+      at: ":scope > div.min-w-0.flex-1 > div.truncate.text-sm.font-medium",
+      english: ["{name}"],
+    },
+  },
+  // The comment box's switch that notifies the agent that replied last
+  // (`iz`; the thread's title stands in the activity above, not beside it):
+  // bb's own words when there is none.
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Notify {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] button[role="switch"].mr-auto[aria-checked][aria-disabled][aria-label]',
+  },
+  // An attached image (`ez`) and an upload that failed (`qs`, told by the file's name in its chip).
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["View {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] figure > button[aria-label]',
+  },
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Retry upload of {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] span.inline-flex.rounded-md.border > button[aria-label]',
+    told: { scope: '[data-bb-plugin="tasks"] span.inline-flex.rounded-md.border', at: ":scope > span.max-w-40.truncate", english: ["{name}"] },
+  },
+  // A task's row in the list (`[data-task-key]`): the button over it, told
+  // by the key and the title it shows; the button that opens a task in the
+  // Tasks panel (`Hb`), around the task's key alone.
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Open {name}: {name2}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] [data-task-key] > button.absolute.inset-0[aria-label]',
+    value: ["id", "line"],
+    told: [
+      { scope: '[data-bb-plugin="tasks"] [data-task-key]', at: ":scope > span.col-start-2.row-start-2", english: ["{name}"] },
+      { scope: '[data-bb-plugin="tasks"] [data-task-key]', at: ":scope > span.col-span-2.row-start-1", english: ["{name2}"] },
+    ],
+  },
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Open {name} in Tasks"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] button.relative.z-10.size-8.shrink-0[aria-label]',
+    value: "id",
+  },
+  // Settings → Providers, a provider's row (SettingsView `ea`, `na`;
+  // settings-section `d`): its menu, told by the name the row shows.
+  {
+    place: "provider-row",
+    where: "Settings → Providers, a provider's menu (the provider's name)",
+    shapes: ["Actions for {name}"],
+    holds: ["aria-label"],
+    element: 'div.flex.items-center.gap-3.py-2\\.5 > button[aria-haspopup="menu"][aria-label]',
+    told: { scope: "div.flex.items-center.gap-3.py-2\\.5", at: ":scope > span.min-w-0.flex-1.truncate.font-medium", english: ["{name}"] },
+  },
+  // Settings → Projects, a variable's row (ProjectsSettingsSection `Ce`,
+  // `we`): a global variable's override button, its saved key of one word;
+  // a variable's value field, around what its name field holds.
+  {
+    place: "project-variable",
+    where: "Settings → Projects, a variable's override button and its value field (the variable's name)",
+    shapes: ["Override {name}"],
+    holds: ["aria-label"],
+    element: "div.\\@container\\/variable button[aria-label]",
+    value: "id",
+  },
+  // The value field is named by the variable's name field, the first in
+  // the row; bb's "variable 2" while that field is empty (React keeps an
+  // input's `value` attribute in step with what it holds), the row before
+  // the one of a name.
+  {
+    place: "project-variable",
+    where: "Settings → Projects, a variable's override button and its value field (the variable's name)",
+    shapes: ["Value for variable {name}"],
+    holds: ["aria-label"],
+    element: 'div.\\@container\\/variable:has(> div > input:first-child[value=""]) div.relative > input[aria-label]',
+    value: "count",
+  },
+  {
+    place: "project-variable",
+    where: "Settings → Projects, a variable's override button and its value field (the variable's name)",
+    shapes: ["Value for {name}"],
+    holds: ["aria-label"],
+    element: "div.\\@container\\/variable div.relative > input[aria-label]",
+  },
+  // A project's settings page, a machine's row without a checkout
+  // (ProjectDetailSettingsView `Ie`): its "Set up" button, told by the
+  // machine's link in the row.
+  {
+    place: "project-machine",
+    where: "a project's settings page, the button that sets the project up on a machine (the machine's name)",
+    shapes: ["Set up on {name}"],
+    holds: ["aria-label"],
+    element: '[role="listitem"] [data-settings-control] > button[aria-label]',
+    told: { scope: '[role="listitem"]', at: ':scope > div:first-child > div > span > a[href*="/settings/machines/"]', english: ["{name}"] },
+  },
+  // The dialog that adds a machine, its routes (AddMachineDialog `xe`,
+  // `be`): the local network's "Add" button, told by the route's name in
+  // its row; an address's copy button, told by the address before it.
+  {
+    place: "machine-route",
+    where: "the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address)",
+    shapes: ["Add {name}"],
+    holds: ["aria-label"],
+    element: '[role="listitem"] div.flex.min-h-8.items-center.gap-3 > button[aria-label]',
+    told: { scope: "div.flex.min-h-8.items-center.gap-3", at: ":scope > div.min-w-0.flex-1 > p.text-sm.text-foreground", english: ["{name}"] },
+  },
+  {
+    place: "machine-route",
+    where: "the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address)",
+    shapes: ["Copy {name}"],
+    holds: ["aria-label"],
+    element: "span.flex.min-w-0.items-center.gap-1 > button[aria-label]",
+    told: { scope: "span.flex.min-w-0.items-center.gap-1", at: ":scope > span.truncate", english: ["{name}"] },
+  },
+  // The sidebar's settings button (index `Sfe`) with its shortcut, bb's
+  // or the one a person recorded, kept as written; its tooltip repeats it.
+  {
+    place: "settings-button",
+    where: "the sidebar's settings button, with its shortcut",
+    shapes: ["Settings ({name})"],
+    holds: ["aria-label"],
+    element: 'button[aria-keyshortcuts][aria-label]:has(> svg[data-icon="Settings"])',
+  },
+  // The Plugins page (ToolsView): a catalog shelf's link (`Qo`, the
+  // shelf's `browseAction`, resource-list `xt`), told by the shelf's
+  // heading, bb's own label in the language's words; the carousel of a
+  // plugin's screenshots (`Va`); a plugin's update button in its page's
+  // Details (`oc`, resource-list `be`), its name and the version.
+  {
+    place: "plugin-page",
+    where: "the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version)",
+    shapes: ["View all {name}"],
+    holds: ["aria-label"],
+    element: "section.\\@container\\/resource-shelf > div:first-child > div.shrink-0 > a[aria-label]",
+    told: {
+      scope: "section.\\@container\\/resource-shelf",
+      at: ":scope > div:first-child > div.min-w-0.flex-1 > div.flex.min-w-0.items-center > .truncate",
+      english: ["{name}"],
+    },
+    shown: "bb-label",
+  },
+  {
+    place: "plugin-page",
+    where: "the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version)",
+    shapes: ["{name} screenshots"],
+    holds: ["aria-label"],
+    element: 'div[role="region"][aria-roledescription="carousel"][aria-label]',
+  },
+  // A screenshot opened in bb's lightbox (plugin-sdk-thread-members `ct`,
+  // `st`): its title for screen readers, right before the image, which only
+  // a plugin's screenshots load without a referrer (ToolsView `fo`).
+  {
+    place: "plugin-page",
+    where: "the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version)",
+    shapes: ["{name} screenshots"],
+    holds: ["text"],
+    element: 'div[role="dialog"][aria-modal="true"] > h2.sr-only:first-child:has(+ img[referrerpolicy="no-referrer"])',
+  },
+  {
+    place: "plugin-page",
+    where: "the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version)",
+    shapes: ["Update {name} to {name2}"],
+    holds: ["aria-label"],
+    element: 'section[data-resource-detail-section] > div:first-child > div > button[aria-label]:has(> svg[data-icon="Download"])',
+    value: ["line", "release"],
+    told: { scope: "section[data-resource-detail-section]", at: ":scope > div:first-child > h2", english: ["Details"] },
+  },
+  // Settings → Updates, a machine's row (SettingsView `is`, `No`): the
+  // status of its provider CLIs' failed updates, one provider's name or,
+  // for several, their count; one wording reads both ("failed to update:
+  // Codex", "… : 3").
+  {
+    place: "updates-failed",
+    where: "Settings → Updates, a machine's status while its provider CLIs failed to update (the provider's name, or their count)",
+    shapes: ["{name} failed"],
+    holds: ["text"],
+    element: "[data-updates-machine] span.font-semibold.text-destructive",
+  },
+  // The automations plugin's section of a thread's info panel (`Pg`,
+  // `Ul`, the host's `experimental_InfoListRow`): an automation's next run,
+  // a time without the year, at the row's end, where only bb's words of
+  // its state stand ("Running", "Paused").
+  {
+    place: "automation-next",
+    where: "a thread's info panel, the automations section: an automation's next run (the time)",
+    shapes: ["Next {name}"],
+    holds: ["text"],
+    element: '[data-bb-plugin="automations"] li > span.shrink-0.text-2xs.text-subtle-foreground.tabular-nums',
+    value: "time",
+  },
+  // A sidebar slot's plugin that crashed (index `Rfe`, `Ife`): the error
+  // toast's description, told by bb's title; the slot's title and the
+  // plugin's id.
+  {
+    place: "plugin-crash",
+    where: "a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title)",
+    shapes: ["{name} ({name2}) stopped working."],
+    holds: ["text"],
+    element: '[data-sonner-toast] [data-testid="app-toast-description"]',
+    value: ["line", "id"],
+    told: {
+      scope: "[data-sonner-toast]",
+      at: '[data-testid="app-toast-title"]',
+      english: ["Sidebar header plugin crashed", "Sidebar navigation plugin crashed"],
+    },
+  },
+  // bb's update that failed (index `n$`): the error toast's title, told by
+  // bb's action "Details"; a version, or a source checkout's commit.
+  {
+    place: "bb-update",
+    where: "the toast of bb's update that failed (the version)",
+    shapes: ["Update to {name} failed"],
+    holds: ["text"],
+    element: '[data-sonner-toast] [data-testid="app-toast-title"]',
+    value: "release",
+    told: { scope: "[data-sonner-toast]", at: "div.flex-wrap > button", english: ["Details"] },
+  },
+  // The composer's send button (bb's composer, `VO`): its hint is the
+  // reason a send is blocked, and so is the tooltip over its wrapper
+  // (`[data-promptbox-submit-disabled-reason]`, the tooltip's trigger).
+  // bb's own reason names the environment provider whose input is not
+  // set yet (root-compose: "Configure <provider>", the machine provider's
+  // "Configure <provider>."), the provider the environment picker of the
+  // same composer shows (`compactModeLabel`); a provider's own reason in
+  // the same place is read only where it names that provider so.
+  // Two rows: a provider named "Acme." would let both shapes read
+  // "Configure Acme." (`readLabel`), each has what tells it. A provider
+  // whose picker shows another name (a composed one) stays English.
+  {
+    place: "compose-blocked",
+    where: "the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name)",
+    shapes: ["Configure {name}"],
+    holds: ["aria-label", "tooltip"],
+    element: "button[data-promptbox-submit-action][aria-label], span[data-promptbox-submit-disabled-reason]",
+    told: { scope: "[data-promptbox-shell]", at: COMPOSER_PROVIDER, english: ["{name}"] },
+  },
+  {
+    place: "compose-blocked",
+    where: "the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name)",
+    shapes: ["Configure {name}."],
+    holds: ["aria-label", "tooltip"],
+    element: "button[data-promptbox-submit-action][aria-label], span[data-promptbox-submit-disabled-reason]",
+    told: { scope: "[data-promptbox-shell]", at: COMPOSER_PROVIDER, english: ["{name}"] },
+  },
+  // A file's header in a diff: the Git plugin's checkbox "Viewed" (told
+  // by bb's word beside it), the GitHub plugin's toggle (told by the path
+  // after it).
+  {
+    place: "diff-file",
+    where: "a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file)",
+    shapes: ["Viewed {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="bb--git"] label > button[role="checkbox"][aria-label]',
+    told: { scope: '[data-bb-plugin="bb--git"] label', at: ":scope > span", english: ["Viewed"] },
+  },
+  {
+    place: "diff-file",
+    where: "a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file)",
+    shapes: ["Expand {name} diff", "Collapse {name} diff"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="github"] div.relative.flex.w-full.select-none > button[aria-label][aria-expanded]',
+    told: { scope: '[data-bb-plugin="github"] div.relative.flex.w-full.select-none', at: ":scope > .truncate.font-mono", english: ["{name}"] },
+  },
+  // The sidebar's warning of a plugin that is not running (index `Uue`,
+  // `Vue`): its link's hint, its text for screen readers and the tooltip
+  // that repeats them; the plugin's name and its own detail as written.
+  {
+    place: "plugin-warning",
+    where: "the sidebar's warning of a plugin that is not running (the plugin's name, its detail)",
+    shapes: ["{name} is not running", "{name} is incompatible", "{name} is not running: {name2}", "{name} is incompatible: {name2}"],
+    holds: ["aria-label"],
+    element: 'a[data-testid="sidebar-plugin-attention-glyph"][aria-label]',
+  },
+  {
+    place: "plugin-warning",
+    where: "the sidebar's warning of a plugin that is not running (the plugin's name, its detail)",
+    shapes: ["{name} is not running", "{name} is incompatible", "{name} is not running: {name2}", "{name} is incompatible: {name2}"],
+    holds: ["text"],
+    element: 'a[data-testid="sidebar-plugin-attention-glyph"] > span.sr-only',
+  },
+  // The thread list's icon of a thread from another project (`dC`), its
+  // hint and the tooltip that repeats it.
+  {
+    place: "thread-project",
+    where: "the thread list, the icon of a thread from another project (the project's name)",
+    shapes: ["In project {name}"],
+    holds: ["aria-label"],
+    element: "span[data-sidebar-thread-cross-project][aria-label]",
+  },
+  // A resource list's search button while its field is folded (resource-list
+  // `K`, also the automations and skills lists): the tooltip over it holds
+  // the query, which the button's own hint does not.
+  {
+    place: "resource-search",
+    where: "a list's folded search button, its tooltip (the query typed)",
+    shapes: ["Search: {name}"],
+    holds: ["tooltip"],
+    element: 'form[role="search"] button[aria-label]:has([data-icon="Search"])',
+  },
+  // Rank D, cheap rows (#375, part 3). A form field of a plugin's settings
+  // or of an MCP server's form (mcp-gateway `Zr`, the same in the Claude
+  // Code and Codex settings): its clear button, told by the field's label.
+  {
+    place: "plugin-form",
+    where: "a plugin's form field, its clear button (the field's title)",
+    shapes: ["Clear {name}"],
+    holds: ["aria-label"],
+    element: PLUGIN_FORM_ROWS.map((row) => `${row} > label ~ button[aria-label]`).join(", "),
+    told: { scope: PLUGIN_FORM_ROWS.join(", "), at: ":scope > label", english: ["{name}"] },
+  },
+  // The MCP gateway (`bb--mcp-gateway`): a connection's switch in a thread
+  // (`ld`), a tool's switch (`Yc`, told by the tool's name in its row), the
+  // heading of a sign-in that needs more access (told by the connection's
+  // name above it).
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["{name} in this thread"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="bb--mcp-gateway"] button[role="switch"][aria-label]',
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["{name} on for agents"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="bb--mcp-gateway"] div[role="listitem"] > button[role="switch"][aria-label]',
+    told: { scope: '[data-bb-plugin="bb--mcp-gateway"] div[role="listitem"]', at: ":scope > div > p.font-mono", english: ["{name}"] },
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["{name} needs more access"],
+    holds: ["text"],
+    element: '[data-bb-plugin="bb--mcp-gateway"] div.space-y-3.text-sm > div.space-y-1 > p.font-medium',
+    told: {
+      scope: '[data-bb-plugin="bb--mcp-gateway"] div.space-y-3.text-sm',
+      at: ":scope > div:first-child > span.truncate:not(.font-mono)",
+      english: ["{name}"],
+    },
+  },
+  // Its approval card in a thread (`oi`): the title and the card's hint,
+  // told by bb's button that approves ("Add", "Apply"); a project's row,
+  // its value told by bb's detail under it, its label told by the detail
+  // of its value, the audience's option of this project; the headers a key
+  // is sent as, told by bb's value of the row ("An API key, which you enter
+  // next"). Its form of several keys (`ri`, a label of each key): the title.
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["Add {name}?"],
+    holds: ["text", "aria-label"],
+    element: `${MCP_CARD} > h3, ${MCP_CARD}[aria-label]`,
+    told: { scope: MCP_CARD, at: MCP_CARD_APPROVE, english: ["Add"] },
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["Change {name}?"],
+    holds: ["text", "aria-label"],
+    element: `${MCP_CARD} > h3, ${MCP_CARD}[aria-label]`,
+    told: { scope: MCP_CARD, at: MCP_CARD_APPROVE, english: ["Apply"] },
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["This project ({name})"],
+    holds: ["text"],
+    element: `${MCP_CARD} dd > span:first-child`,
+    told: { scope: `${MCP_CARD} dd`, at: ":scope > span.block", english: ["Every thread in this project can use it."] },
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["Project {name}"],
+    holds: ["text"],
+    element: `${MCP_CARD} dd > span:first-child`,
+    told: { scope: `${MCP_CARD} dd`, at: ":scope > span.block", english: ["Every thread in that project can use it."] },
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["This project ({name})", "Project {name}"],
+    holds: ["text"],
+    element: `${MCP_CARD} dl > div.contents > dt`,
+    told: { scope: `${MCP_CARD} dl > div.contents`, at: ":scope > dd > span.block", english: ["Every thread in the project is affected."] },
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["This project ({name})"],
+    holds: ["text"],
+    element: `${MCP_CARD} label[for$="-projects-project"]`,
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["Sent as the {name} header.", "Sent as the {name} headers."],
+    holds: ["text"],
+    element: `${MCP_CARD} dd > span.block`,
+    told: {
+      scope: `${MCP_CARD} dd`,
+      at: ":scope > span:first-child",
+      english: ["An API key, which you enter next", "{} keys, which you enter next", "A new API key, which you enter next", "{} new keys, which you enter next"],
+    },
+  },
+  {
+    place: "mcp",
+    where: "the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers)",
+    shapes: ["Keys for {name}"],
+    holds: ["text", "aria-label"],
+    element: `${MCP_KEYS_FORM} > div.space-y-0\\.5 > h3, ${MCP_KEYS_FORM}[aria-label]`,
+  },
+  // bb harness (`bb--harness`), its sign-ins in Settings (`Pr`, `Ir`,
+  // `xn`, `Cr`, `Sr`): an account's and a provider's buttons in a row's
+  // control, the heading of a new account (no meta after it: a heading with
+  // meta is an account's own label, kept as written), the API key's and
+  // the account name's fields.
+  {
+    place: "harness",
+    where: "bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account)",
+    shapes: ["Sign in to another {name} account", "Sign in to {name} again", "Add an API key for {name}", "Use an API key for {name}", "Actions for {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="bb--harness"] [role="listitem"] [data-settings-control] button[aria-label]',
+  },
+  {
+    place: "harness",
+    where: "bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account)",
+    shapes: ["New {name} account"],
+    holds: ["text"],
+    element: '[data-bb-plugin="bb--harness"] [role="listitem"] > div:first-child > div.break-words > span:first-child:last-child',
+  },
+  {
+    place: "harness",
+    where: "bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account)",
+    shapes: ["{name} API key"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="bb--harness"] form div.flex.max-w-md.items-center.gap-2 > input[type="password"][aria-label]',
+  },
+  {
+    place: "harness",
+    where: "bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account)",
+    shapes: ["Name of {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="bb--harness"] form div.flex.max-w-md.items-center.gap-2 > input[aria-label]:not([type="password"])',
+  },
+  // The checkout picker (environment-project-checkout `Q`, `q`): the row
+  // that uses the branch typed, bb's own `data-value`; its hint and its text.
+  {
+    place: "branch-picker",
+    where: "the checkout picker, the row that uses the branch typed (the branch)",
+    shapes: ["Use {name}"],
+    holds: ["title"],
+    element: 'button[data-branch-picker-row][data-value="use-query"]',
+  },
+  {
+    place: "branch-picker",
+    where: "the checkout picker, the row that uses the branch typed (the branch)",
+    shapes: ["Use {name}"],
+    holds: ["text"],
+    element: 'button[data-branch-picker-row][data-value="use-query"] > span.flex-1',
+  },
+  // The PDF viewer (pdf-preview `Y`): its status while the viewer beside it renders the file.
+  {
+    place: "pdf-preview",
+    where: "the PDF viewer, its status while it renders the file (the file)",
+    shapes: ["Rendering {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="pdf-preview"] div[role="status"][aria-label]:has(+ iframe)',
+  },
+  // The ACP registry (provider-acp `yt`, `Nt`): an agent's command, a line
+  // of its own under the agent's own description.
+  {
+    place: "acp-registry",
+    where: "the ACP agent registry, an agent's command (the command)",
+    shapes: ["Runs {name}"],
+    holds: ["text"],
+    element: '[data-bb-plugin="provider-acp"] span.block.break-all',
+  },
+  // Storage retention (`bb--storage-retention`), a BB development
+  // instance's row (`nl`): its checkbox and its menu, told by the thread's
+  // title or the folder's name the row shows.
+  {
+    place: "storage",
+    where: "storage retention, a BB development instance's checkbox and menu (the thread's title or the folder)",
+    shapes: ["Select {name}", "Actions for {name}"],
+    holds: ["aria-label"],
+    element:
+      `${STORAGE_DEV_ROW} > button[role="checkbox"][aria-label], ` +
+      `${STORAGE_DEV_ROW} > div.flex.h-5 > button[aria-haspopup="menu"][aria-label]`,
+    told: {
+      scope: STORAGE_DEV_ROW,
+      at: ":scope > div.min-w-0.flex-1 > p.truncate.text-sm, :scope > div.min-w-0.flex-1 > button.group > span:first-child",
+      english: ["{name}"],
+    },
+  },
+  // bb connect (`connect`, `zn`): a machine's group of shared ports, its
+  // button, told by the machine's name and the count it shows.
+  {
+    place: "shared-ports",
+    where: "bb connect, a machine's group of shared ports (the machine's name, the count)",
+    shapes: ["{name}, {name2} shared ports"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="connect"] button[aria-expanded][aria-label]',
+    value: ["line", "count"],
+    told: [
+      { scope: '[data-bb-plugin="connect"] button[aria-expanded][aria-label]', at: ":scope > span.font-medium", english: ["{name}"] },
+      { scope: '[data-bb-plugin="connect"] button[aria-expanded][aria-label]', at: ":scope > span.text-muted-foreground", english: ["{name2}"] },
+    ],
+  },
 ] as const satisfies readonly LabelPlace[];
 
 /** The places of `LABEL_PLACES`. */
@@ -980,6 +1576,24 @@ const slotsOf = (en: string): number[] =>
 
 function isNamePlace(value: unknown): value is NamePlace {
   return typeof value === "string" && ((NAME_PLACES as readonly string[]).includes(value) || isLabelPlace(value));
+}
+
+/**
+ * Whether every row of the table place `place` that reads `shape` takes its
+ * value in the `slot`-th slot (0 for `{name}`) as one word without a space,
+ * an id or a count (`LabelPlace.value`).
+ */
+function idValue(place: NamePlace, shape: string, slot: number): boolean {
+  if (!isLabelPlace(place)) return false;
+  const rows = labelRows(place).filter((row) => row.shapes.includes(shape));
+  return (
+    rows.length > 0 &&
+    rows.every((row) => {
+      const kinds: readonly LabelValue[] = row.value === undefined ? ["line"] : typeof row.value === "string" ? [row.value as LabelValue] : row.value;
+      const kind = kinds[Math.min(slot, kinds.length - 1)];
+      return kind === "id" || kind === "count";
+    })
+  );
 }
 
 /** How many names a hint of `place` holds at most: a table place's shapes tell it. */
@@ -1132,11 +1746,19 @@ export function checkNameHintEntry(
   // could split "Pool A B C" two ways. Where the page gives the first name
   // (`ADJACENT_NAMES`), something between them is enough, a space.
   // Where the names are read from the hint itself (`TEXT_NAMES`), a mark
-  // of bb's between them is enough ("{name} → {name2}").
-  const between = ADJACENT_NAMES.has(place) ? /\S|^ $/ : TEXT_NAMES.has(place) ? /\S/ : /[A-Za-z]{2}/;
+  // of bb's between them is enough ("{name} → {name2}"), and so it is in a
+  // table place beside a value that is one word (`id`, `count`): "{name}
+  // ({name2}) stopped working.", "Open {name}: {name2}", "{name}, {name2}
+  // shared ports" split one way, that value holds no space (#375, part 3).
+  const between = (next: number): RegExp =>
+    ADJACENT_NAMES.has(place) ? /\S|^ $/ : TEXT_NAMES.has(place) || idValue(place, en, next) || idValue(place, en, next - 1)
+      ? /\S/
+      : /[A-Za-z]{2}/;
   const named = en.replace(LABEL_SLOT, "\u0000");
   if (
-    named.split(PLACEHOLDER).some((piece, index, parts) => index % 2 === 0 && index > 0 && index < parts.length - 1 && !between.test(piece))
+    named
+      .split(PLACEHOLDER)
+      .some((piece, index, parts) => index % 2 === 0 && index > 0 && index < parts.length - 1 && !between(index / 2).test(piece))
   ) {
     throw new Error(`${where}: "${en}": two names without English words between them`);
   }
@@ -1973,13 +2595,19 @@ export function namesIn(en: string, hint: string): readonly string[] | null {
  * one line; a version ("1.4.0", "v2.0.0-beta.1", "2026.12.1+build.7"); a
  * date or a time as the browser writes it, one line with the year's four
  * digits (of any script) and no longer than any locale writes one; an id,
- * one word without a space.
+ * one word without a space; a count, ASCII digits only; a release, a
+ * version or a commit's 7 hex digits; a time without the year, one line
+ * with a digit (of any script), as long as a date at most.
  */
+const VERSION = /^v?\d+(?:\.\d+)+(?:[-+][0-9A-Za-z.+-]+)?$/;
 const LABEL_VALUES: Readonly<Record<LabelValue, SlotRule>> = {
   line: ONE_LINE,
-  version: { pattern: /^v?\d+(?:\.\d+)+(?:[-+][0-9A-Za-z.+-]+)?$/ },
+  version: { pattern: VERSION },
   date: { pattern: /^(?=[^\n\r\u2028\u2029]*\p{Nd}{4})[^\n\r\u2028\u2029]{1,64}$/u },
   id: { pattern: /^\S+$/u },
+  count: { pattern: /^\d+$/ },
+  release: { pattern: new RegExp(`${VERSION.source}|^[0-9a-f]{7}$`) },
+  time: { pattern: /^(?=[^\n\r\u2028\u2029]*\p{Nd})[^\n\r\u2028\u2029]{1,64}$/u },
 };
 
 /** A label of a table place as its row reads it (`readLabel`). */
@@ -1991,30 +2619,25 @@ export interface LabelReading {
 }
 
 /**
- * How `row` reads `label`, a label of its place: the shape whose words
- * split the label one way, each value of the row's kind (`LABEL_VALUES`),
- * and of several the one with the most words of its own ("Configure
- * {name}." before "Configure {name}" in "Configure Pi.", as `readNotice`
- * does). `null` where none reads it, or two read it with as many words.
+ * How `row` reads `label`, a label of its place: the one shape whose words
+ * split the label one way, each value of the row's kind (`LABEL_VALUES`).
+ * `null` where none reads it, a shape splits it two ways, or two shapes
+ * read it ("A is not running: B is incompatible", part 3): bb's words then
+ * do not tell which value is whose, and the label stays English. Shapes
+ * that one value would let read the same label ("Configure {name}" and
+ * "Configure {name}.") belong in rows of their own, each with what tells
+ * it.
  */
 export function readLabel(row: LabelPlace, label: string): LabelReading | null {
   const kinds: readonly LabelValue[] = row.value === undefined ? ["line"] : typeof row.value === "string" ? [row.value as LabelValue] : row.value;
   const rules = [0, 1, 2].map((slot) => LABEL_VALUES[kinds[Math.min(slot, kinds.length - 1)]!]);
-  let best: LabelReading | null = null;
-  let bestWords = -1;
-  let tied = false;
+  let found: LabelReading | null = null;
   for (const shape of row.shapes) {
     const readings = readingsIn(shape, label, rules, 2);
-    if (readings.length !== 1) continue;
-    const words = shape.replace(PLACEHOLDER, "").length;
-    if (words < bestWords) continue;
-    tied = words === bestWords;
-    if (!tied) {
-      best = { shape, names: readings[0]! };
-      bestWords = words;
-    }
+    if (readings.length > 1 || (readings.length === 1 && found !== null)) return null;
+    if (readings.length === 1) found = { shape, names: readings[0]! };
   }
-  return tied ? null : best;
+  return found;
 }
 
 /**
