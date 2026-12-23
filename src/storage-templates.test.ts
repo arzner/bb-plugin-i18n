@@ -406,6 +406,13 @@ describe("labels of the Storage & retention plugin (#273, tier 2, part 1)", () =
         // Counts in the browser's number format: a comma, a dot (German, Brazilian Portuguese), read as written (review round 3).
         `<details><summary id="comma">1,000 worktrees<!-- --> found</summary></details>` +
         `<details><summary id="dot">1.000 worktrees<!-- --> found</summary></details>` +
+        // A space or an apostrophe between groups (a Russian, French or Swiss browser, #400).
+        `<details><summary id="space">1\u00a0000 worktrees<!-- --> found</summary></details>` +
+        `<details><summary id="narrow">1\u202f000 worktrees<!-- --> found</summary></details>` +
+        `<details><summary id="apostrophe">1\u2019000 worktrees<!-- --> found</summary></details>` +
+        `<p id="spaced">1\u00a0000 instances<!-- --> selected ·<!-- --> <!-- -->1.2 GB</p>` +
+        // bb never groups with an ASCII space: two numbers written apart.
+        `<details><summary id="ascii">1 000 worktrees<!-- --> found</summary></details>` +
         `<span id="after1">After <!-- -->1 week</span><span id="after30">After <!-- -->30 days</span><span id="after1y">After <!-- -->1 year</span>` +
         `</div>`;
       translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows, root: document.body, editorPlaceholders: [] });
@@ -427,18 +434,48 @@ describe("labels of the Storage & retention plugin (#273, tier 2, part 1)", () =
       }
       expect(text("selected")).toContain("1.2 GB");
       // No word agrees with a count bb writes with toLocaleString: "1.000" is no singular.
-      for (const id of ["comma", "dot"]) {
+      const counts = { comma: "1,000", dot: "1.000", space: "1\u00a0000", narrow: "1\u202f000", apostrophe: "1\u2019000", spaced: "1\u00a0000" };
+      for (const [id, count] of Object.entries(counts)) {
         expect(text(id), id).not.toContain("found");
-        expect(text(id), id).toContain(id === "comma" ? "1,000" : "1.000");
+        expect(text(id), id).not.toContain("selected");
+        expect(text(id), id).toContain(count);
       }
+      expect(text("spaced")).toContain("1.2 GB");
+      expect(text("ascii")).toContain("found");
       const expected: Partial<Record<DictionaryLocale, Record<string, string>>> = {
-        ru: { found: "Найдено рабочих деревьев: 3", after1: "Через 1 неделю", after30: "Через 30 дней", linked: "Также связан с другими тредами: 2" },
+        ru: { found: "Найдено рабочих деревьев: 3", space: "Найдено рабочих деревьев: 1\u00a0000", after1: "Через 1 неделю", after30: "Через 30 дней", linked: "Также связан с другими тредами: 2" },
         de: { after30: "Nach 30 Tagen", after1: "Nach 1 Woche", awaiting: "Checkouts, die auf Entfernung warten: 2", dot: "Gefundene Worktrees: 1.000" },
         es: { after1: "Tras 1 semana", after30: "Tras 30 días" },
         ja: { after30: "30日後", found: "見つかったワークツリー：3件" },
       };
       // A slot left empty keeps the space bb wrote after "After ", which the line collapses.
       for (const [id, value] of Object.entries(expected[locale] ?? {})) expect(text(id).trim(), id).toBe(value);
+    });
+
+    it(`${locale}: reads the row again when bb writes the count with another separator (#400)`, async () => {
+      document.body.innerHTML =
+        `<div data-bb-plugin="bb--storage-retention"><details><summary id="found">1 000 worktrees<!-- --> found</summary></details></div>`;
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
+      translator.start();
+      const summary = document.getElementById("found")!;
+      const count = summary.firstChild as Text;
+      const settle = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        translator!.flush();
+      };
+      // An ASCII space: two numbers bb wrote apart, no count of a browser's.
+      expect(summary.textContent).toContain("found");
+      count.data = "1\u00a0000 worktrees";
+      await settle();
+      expect(summary.textContent).not.toContain("found");
+      expect(summary.textContent).toContain("1\u00a0000");
+      // bb writes it back with an ASCII space: the row's pieces read one by one again.
+      summary.firstChild!.textContent = "1 000 worktrees";
+      await settle();
+      expect(summary.textContent).toContain("found");
+      translator.stop();
+      translator = null;
+      expect(summary.textContent).toBe("1 000 worktrees found");
     });
 
     it(`${locale}: translates the machine row's pieces on bb's DOM`, () => {

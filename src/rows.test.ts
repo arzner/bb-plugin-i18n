@@ -11,7 +11,9 @@ import {
   splitMarkers,
   type RowEntry,
   type RowPiece,
+  type RowRules,
 } from "./rows.js";
+import { translateValue } from "./translate.js";
 
 const A = "__BB_NODE_A__";
 const B = "__BB_NODE_B__";
@@ -447,6 +449,139 @@ describe("a row's {list} (#122)", () => {
       "1 поиск, 1,024 файла",
     ]);
     expect(ITEMS.translate("1,024 files")).toBe("1,024 файла");
+  });
+});
+
+describe("a row's {n} grouped as a browser writes it (#400)", () => {
+  const NBSP = "\u00a0";
+  const NNBSP = "\u202f";
+  /** Storage & retention's "<n> worktrees" + " found" (#397), with plural forms. */
+  const FOUND: RowEntry = {
+    en: `${A}{n} worktree ${B}found|${A}{n} worktrees ${B}found`,
+    text:
+      `${A}Найдено {n} рабочее дерево${B}|${A}Найдено {n} рабочих дерева${B}|` +
+      `${A}Найдено {n} рабочих деревьев${B}|${A}Найдено {n} рабочего дерева${B}`,
+  };
+  const strict = { onInvalid: (error: Error) => { throw error; } };
+  const rules = compileRows("ru", [FOUND], { ...strict, numberLocale: "ru-RU" })!;
+  /** The pieces as the translator reads them: the key, and bb's text as written. */
+  const found = (written: string, withRaw = true): RowPiece[] => [
+    { text: written.replace(/\s+/g, " ").trim(), ...(withRaw ? { raw: written } : {}), locked: false },
+    { text: "found", raw: " found", locked: false },
+  ];
+  const texts = (row: readonly RowPiece[], at = 1) => rules.match(row, at)?.texts ?? null;
+
+  it("reads a count grouped with a no-break or a narrow no-break space, as bb wrote it", () => {
+    expect(texts(found(`1${NBSP}000 worktrees`))).toEqual([`Найдено 1${NBSP}000 рабочих деревьев`, ""]);
+    expect(texts(found(`1${NNBSP}000 worktrees`))).toEqual([`Найдено 1${NNBSP}000 рабочих деревьев`, ""]);
+    expect(texts(found(`1${NBSP}000${NBSP}000 worktrees`))).toEqual([`Найдено 1${NBSP}000${NBSP}000 рабочих деревьев`, ""]);
+    // From either piece.
+    expect(texts(found(`2${NBSP}000 worktrees`), 0)).toEqual([`Найдено 2${NBSP}000 рабочих деревьев`, ""]);
+  });
+
+  it("picks the plural form from the whole count", () => {
+    expect(texts(found(`1${NBSP}001 worktree`))).toEqual([`Найдено 1${NBSP}001 рабочее дерево`, ""]);
+    expect(texts(found(`1${NBSP}002 worktrees`))).toEqual([`Найдено 1${NBSP}002 рабочих дерева`, ""]);
+    expect(texts(found(`5${NBSP}000 worktrees`))).toEqual([`Найдено 5${NBSP}000 рабочих деревьев`, ""]);
+    expect(texts(found(`21${NBSP}001 worktree`))).toEqual([`Найдено 21${NBSP}001 рабочее дерево`, ""]);
+  });
+
+  it("reads a count grouped with an apostrophe, also from the key alone", () => {
+    for (const mark of ["\u2019", "'"]) {
+      expect(texts(found(`1${mark}000 worktrees`)), mark).toEqual([`Найдено 1${mark}000 рабочих деревьев`, ""]);
+      expect(texts(found(`1${mark}001 worktree`, false)), mark).toEqual([`Найдено 1${mark}001 рабочее дерево`, ""]);
+    }
+  });
+
+  it("never joins digits an ASCII space or mixed marks stand between", () => {
+    expect(texts(found("1 000 worktrees"))).toBeNull();
+    // The key alone cannot tell a browser's space from bb's.
+    expect(texts(found(`1${NBSP}000 worktrees`, false))).toBeNull();
+    expect(texts(found(`1${NBSP}000'000 worktrees`))).toBeNull();
+    expect(texts(found(`1${NBSP}00 worktrees`))).toBeNull();
+    expect(texts(found(`1${NBSP}0000 worktrees`))).toBeNull();
+    expect(rules.slotsOf("1 000 worktrees", "1 000 worktrees")).toBe("");
+    expect(rules.slotsOf("1 000 worktrees", `1${NBSP}000 worktrees`)).not.toBe("");
+    expect(rules.triggers("1 000 worktrees")).toBe(true);
+  });
+
+  it("reads a count grouped with dots where the browser's number format groups so", () => {
+    const german = compileRows("ru", [FOUND], { ...strict, numberLocale: "de-DE" })!;
+    const english = compileRows("ru", [FOUND], { ...strict, numberLocale: "en-US" })!;
+    const of = (row: RowRules, written: string) => row.match(found(written), 1)?.texts ?? null;
+    expect(of(german, "1.000 worktrees")).toEqual(["Найдено 1.000 рабочих деревьев", ""]);
+    expect(of(german, "1.001 worktree")).toEqual(["Найдено 1.001 рабочее дерево", ""]);
+    expect(of(german, "1.000.000 worktrees")).toEqual(["Найдено 1.000.000 рабочих деревьев", ""]);
+    expect(of(german, "1.000,000 worktrees")).toBeNull();
+    // Elsewhere a dot is a decimal point, as for templates.
+    expect(of(english, "1.000 worktree")).toEqual(["Найдено 1.000 рабочее дерево", ""]);
+    expect(of(english, "1.000.000 worktrees")).toBeNull();
+    expect(of(english, "1,000 worktrees")).toEqual(["Найдено 1,000 рабочих деревьев", ""]);
+  });
+
+  it("reads a grouped count only where no entry takes the pieces as before", () => {
+    // "<name> found": a worktree named "1 000 worktrees" is that name.
+    const named: RowEntry = { en: `${A}{name} ${B}found`, text: `${A}Найдено: {name}${B}` };
+    const both = compileRows("ru", [FOUND, named], strict)!;
+    expect(both.match(found(`1${NBSP}000 worktrees`), 1)?.entry).toBe(named);
+    expect(both.match(found(`1${NBSP}000 worktrees`), 0)?.entry).toBe(named);
+    expect(both.match(found("3 worktrees"), 1)?.entry).toBe(FOUND);
+  });
+
+  it("reads a grouped count from a search that starts at a word of bb's, and two in one row", () => {
+    // Storage & retention's "After " + "<n> days" (`ao`), the question card's "<n>" + " of " + "<n2>".
+    const after: RowEntry = {
+      en: `${A}After ${B}{n} day|${A}After ${B}{n} days`,
+      text: `${A}Через ${B}{n} день|${A}Через ${B}{n} дня|${A}Через ${B}{n} дней`,
+    };
+    const of: RowEntry = { en: `${A}{n} ${B}of ${C}{n2}`, text: `${A}{n} ${B}из ${C}{n2}` };
+    const both = compileRows("ru", [after, of], strict)!;
+    const days: RowPiece[] = [
+      { text: "After", raw: "After ", locked: false },
+      { text: "1 001 days", raw: `1${NBSP}001 days`, locked: false },
+    ];
+    expect(both.match(days, 0)?.texts).toEqual(["Через", `1${NBSP}001 день`]);
+    expect(both.match(days, 1)?.texts).toEqual(["Через", `1${NBSP}001 день`]);
+    const counter: RowPiece[] = [
+      { text: "1 000", raw: `1${NBSP}000`, locked: false },
+      { text: "of", raw: " of ", locked: false },
+      { text: "2 000", raw: `2${NBSP}000`, locked: false },
+    ];
+    for (const at of [0, 1, 2]) expect(both.match(counter, at)?.texts, String(at)).toEqual([`1${NBSP}000`, "из", `2${NBSP}000`]);
+    // One count written apart with an ASCII space leaves the row.
+    expect(both.match([counter[0]!, counter[1]!, { text: "2 000", raw: "2 000", locked: false }], 1)).toBeNull();
+  });
+
+  it("reads counts as templates do, in the browser formats of the registry", () => {
+    const forms = (locale: string) => {
+      const used = new Set(new Intl.PluralRules(locale).resolvedOptions().pluralCategories);
+      return ["zero", "one", "two", "few", "many", "other"].filter((category) => used.has(category as Intl.LDMLPluralRule));
+    };
+    let read = 0;
+    for (const locale of ["ru", "de", "ja", "uk"]) {
+      const categories = forms(locale);
+      const entry: RowEntry = {
+        en: `${A}{n} file ${B}found|${A}{n} files ${B}found`,
+        text: categories.map((form) => `${A}{n} ${form}${B}`).join("|"),
+      };
+      for (const numberLocale of ["ru-RU", "fr-FR", "de-CH", "de-DE", "pt-BR", "en-US"]) {
+        const templates = compilePatterns(
+          locale,
+          [{ en: "{n} file found|{n} files found", text: categories.map((form) => `{n} ${form}`).join("|") }],
+          { numberLocale },
+        );
+        const local = compileRows(locale, [entry], { ...strict, numberLocale })!;
+        for (const count of [1000, 1001, 1002, 21000, 1000000]) {
+          const written = `${count.toLocaleString(numberLocale)} files`;
+          const label = translateValue({}, `${written} found`, templates);
+          const shown = local.match(found(written), 1)?.texts[0] ?? null;
+          expect(shown, `${locale} ${numberLocale} ${count}`).toBe(label);
+          if (shown !== null) read += 1;
+        }
+      }
+    }
+    // Every format but en-US's "1,000" is one the rows did not read before.
+    expect(read).toBeGreaterThan(4 * 5 * 5);
   });
 });
 

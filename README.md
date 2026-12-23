@@ -2122,6 +2122,14 @@ translates such a row as one unit:
 - `note` says where the entry is meant for; the review sheet shows it.
 
 Safety rules, checked by `npm run dict`, the dictionary tests and again when
+- A `{n}` reads a count as a template's does: a count the browser grouped
+  with a no-break space, a narrow no-break space, an apostrophe or (where
+  its number format groups so) a dot ("1 000", "1’000", "1.000.000") only
+  where no entry lays over the pieces with digits, a comma-grouped count
+  or a decimal first, and only as bb wrote it with one such mark
+  throughout, never an ASCII space; its plural form comes from the whole
+  count ("1 001" is one in Russian) and it passes through as written
+  (#400).
 the plugin loads (an invalid entry is dropped, the row stays English):
 
 - The translation has the same markers as `en`, each exactly once, in the
@@ -2841,8 +2849,9 @@ section.
   read words as one ("Showing the first 10 non-empty rows."). A
   "1.000" reads as a thousand where the browser's own number format
   groups with dots (#208), as a decimal elsewhere. A row's
-  `{n}` reads bb's raw digits only (bb 0.52 writes every row's count so);
-  a count bb writes with the browser's format in a text node of its own
+  `{n}` reads a count as a template's does (#400), the grouped reading
+  only where no entry lays over the row's pieces as before; a count bb
+  writes with the browser's format in a text node of its own
   is a row's fixed slot (the long-file note, "Too large to display (…)",
   the Diff tab's and the Monaco editor's notes of a cut-off list, #230),
   read in any format. Those sentences are worded so that no word agrees
@@ -3062,10 +3071,10 @@ section.
   " (archived)" after a worktree's thread (translated before). Its
   sentences that bb splits into text nodes are rows ("3 worktrees found",
   "4 instances selected · 1.2 GB"), whose count bb writes with the
-  browser's number format: a row reads "1,000" and "1.000" (the wording
-  agrees with no count), but a count grouped with a space ("1 000", a
-  Russian browser) leaves the row unmatched, and its pieces are read one
-  by one («1 000 рабочих деревьев found»). A development instance's checkbox ("Select <thread or
+  browser's number format: a row reads it as a template does ("1,000",
+  "1.000", "1 000" of a Russian browser, "1’000" of a Swiss one, #400),
+  and the wording agrees with no count («Найдено рабочих деревьев:
+  1 000»). A development instance's checkbox ("Select <thread or
   folder>") and the toast after a worktree or an instance is removed
   ("<path> · 12 MB freed") stay English (#375): a template around the
   free name would read "Project: SDK · 12 MB freed" before "Project:
