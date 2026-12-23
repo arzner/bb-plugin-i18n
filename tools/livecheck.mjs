@@ -2077,8 +2077,15 @@ function uniqueName(ctx, base, number) {
   return name;
 }
 
-/** How long a trigger gets after the pointer came onto it, before it is read again and clicked. */
-const HOVER_SETTLE_MS = 150;
+/**
+ * How long a trigger gets after the pointer came onto it, before it is read
+ * again and clicked: longer than bb's hover delays (its split view's menu
+ * opens 400 ms after the pointer came), so that a menu a hover opens is
+ * seen and scored without a click.
+ */
+const HOVER_SETTLE_MS = 450;
+/** How long a trigger that opens on a hover (`hoverIntent`) gets to show its popup; it is never clicked. */
+const HOVER_MENU_MS = 1000;
 
 /** How long a popup gets to come in and be translated before it is scored. */
 const POPUP_SETTLE_MS = 400;
@@ -2292,7 +2299,6 @@ async function openPopover(page, trigger, ctx) {
   // shown is marked (a tooltip the hover brought too), and the button goes
   // down and up there, without another move.
   let found = null;
-  let byHover = false;
   try {
     await page.evaluate(markPopups, [POPUPS, POPUP_SEEN_MARK, selector]);
     const [before] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index)]);
@@ -2302,10 +2308,20 @@ async function openPopover(page, trigger, ctx) {
     }
     const [x, y] = before.point;
     await page.mouse.move(x, y);
-    await page.waitForTimeout(HOVER_SETTLE_MS);
-    found = await page.evaluate(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK]);
+    // One that opens on a hover is only hovered: its click may act otherwise.
+    found = await page
+      .waitForFunction(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK], {
+        timeout: trigger.hoverIntent ? HOVER_MENU_MS : HOVER_SETTLE_MS,
+        polling: 50,
+      })
+      .then((handle) => handle.jsonValue())
+      .catch(() => null);
+    if (!found && trigger.hoverIntent) {
+      notOpened("opens on a hover only");
+      return true;
+    }
     if (found) {
-      byHover = true;
+      // Opened by the hover: scored and closed without a click.
       ctx.budget.left -= 1;
     } else {
       const [now] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index), [x, y]]);
@@ -2336,7 +2352,6 @@ async function openPopover(page, trigger, ctx) {
     notOpened("opened nothing");
     return true;
   }
-  if (byHover) target.unopened["opened on a hover"] = (target.unopened["opened on a hover"] ?? 0) + 1;
   let name = null;
   let kind = found;
   try {

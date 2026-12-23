@@ -172,8 +172,9 @@ export function englishOf(trigger, byText) {
   // What `aria-labelledby` names, and the whole of a long text: not a
   // label of the report, but what the skip list reads too.
   add(trigger.namedEnglish);
-  for (const text of english(trigger.named)) add(text);
+  for (const shown of [trigger.named, ...(trigger.namedParts ?? []), trigger.fullText]) for (const text of english(shown)) add(text);
   add(trigger.named);
+  for (const part of trigger.namedParts ?? []) add(part);
   add(trigger.fullText);
   // What its `aria-label` and `title` were before the plugin wrote over them
   // (`recordLabels`): bb's English of a label built around a name too.
@@ -191,8 +192,8 @@ export function englishOf(trigger, byText) {
  * or around it: it would leave the page); `submit` and `reset` (it would
  * submit or reset its form, which its `form` names wherever it stands);
  * `acts on a click` (a label, which passes the click to its control, a
- * summary, a switch, a checkbox, a radio, a tab, anything checked or
- * selected); `inside a control` (a button, a link, a menu item… around
+ * summary, a native select or option, a switch, a checkbox, a radio, a
+ * tab, anything checked or selected; any of the roles its `role` lists); `inside a control` (a button, a link, a menu item… around
  * it: a click on it is a click on that one too);
  * `skip list` (`SKIP_LABEL` on any of its English, `englishOf`, or a label
  * of the language's skip list, `skipTexts`). An element of a context menu
@@ -218,7 +219,8 @@ export function skipReason(trigger, english, skipped = new Set()) {
   if (trigger.submit) return "submit";
   if (trigger.reset) return "reset";
   if (english.some((text) => SKIP_LABEL.test(text))) return "skip list";
-  if ([trigger.aria, trigger.text, trigger.title, trigger.label, trigger.named].some((text) => text && skipped.has(text))) return "skip list";
+  const shown = [trigger.aria, trigger.text, trigger.fullText, trigger.title, trigger.label, trigger.named, ...(trigger.namedParts ?? [])];
+  if (shown.some((text) => text && skipped.has(text))) return "skip list";
   return null;
 }
 
@@ -378,9 +380,17 @@ export function listTriggers([selector, mark, within = null, context = false, on
       .map((id) => (id ? document.getElementById(id) : null))
       .filter(Boolean);
     const named = squeeze(labelledBy.map((node) => node.textContent).join(" ")).slice(0, 500) || null;
+    const namedParts = labelledBy.map((node) => squeeze(node.textContent)).filter(Boolean);
     const namedEnglish = labelledBy.length ? labelledBy.map((node) => english(node) ?? squeeze(node.textContent)).join(" ") : null;
     // A control around it (a click on it is a click on that one too).
     const around = element.parentElement?.closest(CONTROLS) ?? null;
+    // `role` is a list of roles, the first one it knows wins: each counts.
+    const roles = (element.getAttribute("role") ?? "").trim().split(/\s+/).filter(Boolean);
+    // React keeps a component's props on its element: a handler of the
+    // pointer coming on it opens something on a hover (bb's split view's
+    // "Pane arrangement", after 400 ms), and its click may act otherwise.
+    const props = element[Object.keys(element).find((name) => name.startsWith("__reactProps$")) ?? ""];
+    const hoverIntent = ["onMouseEnter", "onPointerEnter", "onMouseOver", "onPointerOver"].some((name) => typeof props?.[name] === "function");
     const icon = element.querySelector("[data-icon]")?.getAttribute("data-icon") ?? null;
     const link = element.closest("a[href]");
     // As the browser submits or resets: a button's or an input's own type
@@ -399,6 +409,8 @@ export function listTriggers([selector, mark, within = null, context = false, on
       fullText,
       title,
       named,
+      namedParts,
+      hoverIntent,
       textEnglish: fullText ? english(element) : null,
       namedEnglish,
       history: [...(labels?.get(element)?.values() ?? [])].flat(),
@@ -410,12 +422,13 @@ export function listTriggers([selector, mark, within = null, context = false, on
       // A click on it acts by itself: a label passes it to its control, a
       // summary opens its details, a switch, a checkbox, a radio or a tab
       // changes.
+      // A native select or option: a click picks its option.
       acts:
-        ["label", "summary"].includes(element.tagName.toLowerCase()) ||
-        ["switch", "checkbox", "radio", "tab", "slider", "spinbutton"].includes(role ?? "") ||
+        ["label", "summary", "select", "option"].includes(element.tagName.toLowerCase()) ||
+        roles.some((value) => ["switch", "checkbox", "radio", "tab", "slider", "spinbutton"].includes(value)) ||
         element.hasAttribute("aria-checked") ||
         element.hasAttribute("aria-selected"),
-      item: ["menuitem", "menuitemradio", "menuitemcheckbox", "option"].includes(role ?? ""),
+      item: roles.some((value) => ["menuitem", "menuitemradio", "menuitemcheckbox", "option"].includes(value)),
       editable: element.isContentEditable,
       disabled: element.matches(":disabled") || element.getAttribute("aria-disabled") === "true",
       region: regionOf(element),
@@ -484,7 +497,7 @@ export function sameTrigger(planned, now) {
   if (!now || !lands) return false;
   const fields = [
     "tag", "role", "haspopup", "aria", "fullText", "title", "named", "href", "submit", "reset", "toggle", "acts",
-    "item", "editable", "inside", "disabled", "region",
+    "item", "editable", "inside", "hoverIntent", "disabled", "region",
   ];
   return fields.every((field) => planned[field] === now[field]);
 }

@@ -627,6 +627,8 @@ describe("popovers scenario (#132)", () => {
     expect(page).toContain(`<a href="${ACTED}?link" aria-haspopup="menu">`);
     expect(page).toContain('<button data-acts-on-click="nested"><span aria-haspopup="menu">Nested</span></button>');
     expect(page).toContain('<div role="menuitem" data-acts-on-click="item"><span aria-haspopup="menu">Inner</span></div>');
+    expect(page).toContain('<select aria-haspopup="listbox" size="3">');
+    expect(page).toContain('data-hover-menu="later" data-acts-on-click="later"');
     expect(popoverPage(POPOVER_ROUTES.context, words)).toContain("data-context");
     expect(popoverPage("/", words)).toBeNull();
   });
@@ -638,7 +640,7 @@ describe("popovers scenario (#132)", () => {
 
   it("fails a run that opened a menu past the limit, even one numbered in the report (review of #450)", () => {
     const { run, opened } = popoversRun();
-    const swapped = opened.map((item) => (item.name === "beta" && item.width === 1500 ? { ...item, name: "gamma" } : item));
+    const swapped = opened.map((item) => (item.name === "alpha" && item.width === 1500 ? { ...item, name: "gamma" } : item));
     expect(popoverErrors(run, { locale: "de", acted: [], opened: swapped })).toEqual([
       expect.stringMatching(/^at 1500px the pass opened .*"gamma"/),
     ]);

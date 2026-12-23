@@ -2909,8 +2909,8 @@ stays closed when it is disabled, a link (it would leave the page), a
 form's submit or reset button (wherever it stands: `form="…"`), a toggle
 (`aria-pressed`: bb's "Maximize pane" toggles on a click and opens its
 menu on a hover), an element that acts on a click by itself (a label,
-which passes the click to its control, a summary, a switch, a checkbox, a
-radio, a tab, anything checked or selected), an item of a menu already
+which passes the click to its control, a summary, a native select, a
+switch, a checkbox, a radio, a tab, anything checked or selected), an item of a menu already
 open, inside another control (a click on it is one on that button, link
 or menu item too), a text field, or its label says it acts (`SKIP_LABEL`: it deletes, sends, signs
 in, installs, changes a state or a layout, or leaves bb; tested on bb's
@@ -2918,8 +2918,10 @@ English, which the check keeps for every label the plugin writes over, a
 label built around a name too, on what `aria-labelledby` names, on the
 whole of a long text, and on the language's translations of the list).
 The pointer goes onto a trigger first, at the point the click is to land
-(the middle of its part in the window); a popup that hover opens is scored
-and closed without a click. Else the trigger is read again with what is
+(the middle of its part in the window), for 450 ms, longer than bb's hover
+delays; a popup that hover opens is scored and closed without a click, and
+a trigger React gives a handler of the pointer coming on it is only
+hovered (up to a second), never clicked. Else the trigger is read again with what is
 at that very point, and one that changed, that the skip list now holds or
 where the click would land on something else (it moved, a control inside
 it, a cover) is left alone; else the button goes down and up there. Each trigger is opened once per layout, on the first screen

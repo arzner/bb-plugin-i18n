@@ -35,7 +35,9 @@
  *                triggers it must leave closed (one on the skip list, a link,
  *                a form's submit button, one of a form elsewhere, a reset
  *                button, a toggle, triggers inside a form's button and a
- *                menu item); a page whose menu does not close, and
+ *                menu item, a native select) and a button whose menu
+ *                opens 400 ms after a hover and whose click acts; a page
+ *                whose menu does not close, and
  *                one whose context menu on a link does not close. Exactly
  *                the expected menus opened, in order, at each width (the
  *                stand-in records them), each scored inside the menu, the
@@ -196,9 +198,9 @@ export const POPOVER_ROUTES = { page: "/popovers", stubborn: "/stubborn", contex
 export const ACTED = "/acted";
 export const OPENED = "/opened";
 /** The menus the sample opens at each width, in the page's order (POPOVER_ROUTES.page, then the stubborn page). */
-export const POPOVER_OPENS = ["side", "row1", "alpha", "beta", "stubborn"];
+export const POPOVER_OPENS = ["side", "row1", "later", "alpha", "stubborn"];
 /** What the sample leaves closed on the page, at each width. */
-export const POPOVER_SKIPPED = { "skip list": 1, link: 1, submit: 2, reset: 1, toggle: 1, "inside a control": 2, limit: 1 };
+export const POPOVER_SKIPPED = { "skip list": 1, link: 1, submit: 2, reset: 1, toggle: 1, "inside a control": 2, "acts on a click": 1, limit: 2 };
 
 /**
  * The HTML of a page of the `popovers` scenario, null for any other route.
@@ -238,6 +240,11 @@ export function popoverPage(route, words) {
     for (const button of document.querySelectorAll("[data-acts-on-click]")) {
       button.addEventListener("click", () => acted(button.dataset.actsOnClick));
     }
+    // A menu that opens 400 ms after the pointer came, on a button whose click acts.
+    for (const button of document.querySelectorAll("[data-hover-menu]")) {
+      button.addEventListener("mouseenter", () => setTimeout(() => menu(button.dataset.hoverMenu, false), 400));
+    }
+    document.querySelector("select")?.addEventListener("change", () => acted("select"));
     // A row that is a link and opens a context menu that ignores Escape, as
     // React gives a component's handler to its element.
     const row = document.querySelector("[data-context]");
@@ -281,6 +288,9 @@ export function popoverPage(route, words) {
       // Triggers inside controls: a click on them is one on the form's button, on the menu item.
       `<form action="${ACTED}" method="get"><input type="hidden" name="nested" value="1"><button data-acts-on-click="nested"><span aria-haspopup="menu">Nested</span></button></form>` +
       `<div role="menuitem" data-acts-on-click="item"><span aria-haspopup="menu">Inner</span></div>` +
+      // A native select: a click picks an option.
+      `<select aria-haspopup="listbox" size="3"><option selected>First</option><option>Second</option><option>Third</option></select>` +
+      menuButton("Later", 'data-hover-menu="later" data-acts-on-click="later"') +
       [["Alpha", "alpha"], ["Beta", "beta"], ["Gamma", "gamma"]].map(([label, name]) => menuButton(label, `data-menu="${name}"`)).join("") +
       `<button type="button" data-state="closed" data-tip>${dark}</button>` +
       `<span title="Open the settings">i</span></main>`,

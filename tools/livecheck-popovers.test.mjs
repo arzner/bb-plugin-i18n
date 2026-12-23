@@ -519,6 +519,43 @@ describe("the pass in the page", () => {
     });
   });
 
+  it("leaves closed a native select, a role list with an item's role, and sees what opens on a hover (confirming round of #450)", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div id="r6"><select aria-haspopup="listbox" size="3"><option selected>First</option><option>Second</option></select>' +
+            '<div role="menuitem button" aria-haspopup="menu" tabindex="0">Item</div>' +
+            '<button type="button" aria-haspopup="menu" id="hovering">More</button>' +
+            '<span id="p1">Удалить тред</span><span id="p2">Example</span><button type="button" aria-haspopup="menu" aria-labelledby="p1 p2">⋯</button></div>',
+        );
+        // A handler of the pointer coming on it, as React keeps it on the element.
+        document.getElementById("hovering")["__reactProps$test"] = { onPointerEnter: () => {} };
+      });
+      const own = (await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "#r6"])).filter(({ region }) => region === "main");
+      expect(own.map(({ tag }) => tag)).toEqual(["select", "div", "button", "button"]);
+      expect(own[0].acts).toBe(true);
+      expect(own[1].item).toBe(true);
+      expect(own[2].hoverIntent).toBe(true);
+      expect(own[3].namedParts).toEqual(["Удалить тред", "Example"]);
+      const byText = englishByText({ "Delete thread": "Удалить тред" });
+      const skipped = new Set(["Удалить тред"]);
+      expect(skipReason(own[3], englishOf(own[3], byText), skipped)).toBe("skip list");
+      const { open } = planTriggers(own, { byText, skipped, seen: new Set(), limit: 10 });
+      // The one that opens on a hover is planned; the pass only hovers it.
+      expect(open.map(({ tag, hoverIntent }) => `${tag} ${hoverIntent}`)).toEqual(["button true"]);
+    });
+  });
+
+  it("reads a long translated text back through the dictionary for the skip list", () => {
+    const long = "Установить Tailscale на машину этого сервера, чтобы открывать bb через ваш tailnet";
+    const byText = englishByText({ "Install Tailscale on this server's machine to reach bb over your tailnet": long });
+    const button = trigger({ aria: null, text: null, fullText: long, label: long.slice(0, 80) });
+    expect(skipReason(button, englishOf(button, byText))).toBe("skip list");
+    expect(skipReason(button, [], new Set([long]))).toBe("skip list");
+  });
+
   it("reads what is at the very point a click will land, not at the middle it moved to (review round 3 of #450)", async (context) => {
     if (browser === null) context.skip();
     await withPage(async (page) => {
