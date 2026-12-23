@@ -1,0 +1,110 @@
+[
+ {
+  "en": "Also deleted",
+  "zh-CN": "同时删除"
+ },
+ {
+  "en": "Key",
+  "zh-CN": "密钥"
+ },
+ {
+  "en": "Protocol",
+  "zh-CN": "协议"
+ },
+ {
+  "en": "This thread",
+  "zh-CN": "此对话"
+ },
+ {
+  "en": "Turn on tools",
+  "zh-CN": "开启工具"
+ },
+ {
+  "en": "Used by",
+  "zh-CN": "使用范围"
+ },
+ {
+  "en": "Where it exists",
+  "zh-CN": "所在范围"
+ },
+ {
+  "en": "A new API key, which you enter next",
+  "zh-CN": "新的 API 密钥（接下来输入）"
+ },
+ {
+  "en": "An API key, which you enter next",
+  "zh-CN": "一个 API 密钥（接下来输入）"
+ },
+ {
+  "en": "Delete every stored header",
+  "zh-CN": "删除所有已保存的请求头"
+ },
+ {
+  "en": "Every project",
+  "zh-CN": "所有项目"
+ },
+ {
+  "en": "Follow its project",
+  "zh-CN": "跟随其项目"
+ },
+ {
+  "en": "Follow the default",
+  "zh-CN": "跟随默认设置"
+ },
+ {
+  "en": "None, or a sign-in if the server asks for one",
+  "zh-CN": "无，或在服务器要求时登录"
+ },
+ {
+  "en": "Every project in its home gets it unless switched off there.",
+  "zh-CN": "其所在范围内的每个项目都会获得它，除非在那里关闭。"
+ },
+ {
+  "en": "Every project, now and later.",
+  "zh-CN": "所有项目，包括今后的项目。"
+ },
+ {
+  "en": "Every thread in every project can use it.",
+  "zh-CN": "每个项目中的每个对话都可以使用它。"
+ },
+ {
+  "en": "Every thread in that project can use it.",
+  "zh-CN": "该项目中的每个对话都可以使用它。"
+ },
+ {
+  "en": "Every thread in the project is affected.",
+  "zh-CN": "项目中的每个对话都会受到影响。"
+ },
+ {
+  "en": "Every thread in this project can use it.",
+  "zh-CN": "此项目中的每个对话都可以使用它。"
+ },
+ {
+  "en": "Every thread there can use it.",
+  "zh-CN": "那里的每个对话都可以使用它。"
+ },
+ {
+  "en": "If it asks, you sign in next.",
+  "zh-CN": "如果服务器要求，接下来你需要登录。"
+ },
+ {
+  "en": "Off until it is switched on for a project or thread.",
+  "zh-CN": "在为某个项目或对话开启之前保持关闭。"
+ },
+ {
+  "en": "Only the definitions are copied: no keys, and nothing runs.",
+  "zh-CN": "只复制定义：不复制密钥，也不运行任何内容。"
+ },
+ {
+  "en": "Only threads in this project.",
+  "zh-CN": "仅此项目中的对话。"
+ },
+ {
+  "en": "Other threads get it only if it is switched on for them.",
+  "zh-CN": "其他对话只有在为其开启后才能获得它。"
+ },
+ {
+  "en": "Someone switched these off. They come back for every agent.",
+  "zh-CN": "有人关闭了这些工具。它们将对所有智能体恢复可用。"
+ }
+]

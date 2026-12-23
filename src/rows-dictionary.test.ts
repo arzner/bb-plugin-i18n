@@ -75,23 +75,37 @@ const COUNTS = [1, 2, 5, 21];
  * «1m 34s no total», #366), and "worktree", the Git word both glossaries keep
  * (Storage & retention's «3 worktrees encontrados», #273). German and
  * Brazilian Portuguese write GitHub PR Status's "3 PRs" as English does
- * ("PR" stays in every glossary, #273 tier 2 part 2).
+ * ("PR" stays in every glossary, #273 tier 2 part 2). German, Spanish and
+ * Brazilian Portuguese keep "host", their glossaries' word (bb connect's
+ * reasons, #421).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "plugins", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs"],
-  es: ["plan", "plugin", "plugins", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees"],
+  "pt-BR": ["branch", "plugin", "plugins", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs", "host"],
+  es: ["plan", "plugin", "plugins", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "host"],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
   uk: ["URL"],
   // bb connect's "private URL like …" (#330), German's adjective spelled
   // as the English one («eine private URL»); German, Spanish and Brazilian
   // Portuguese say "Hub" for the Account Pooler's hub, as in its settings.
   ru: ["URL"],
-  de: ["URL", "private", "Hub", "PRs"],
+  de: ["URL", "private", "Hub", "PRs", "Host"],
   "zh-CN": ["URL"],
   ja: ["URL"],
   // Latin abbreviations stay in zh-TW (glossary: API, CLI, SSH, URL).
   "zh-TW": ["URL"],
 };
+
+/**
+ * bb's words a translated slot keeps as bb writes them, left out of its
+ * English before its words are looked for in the translation: a command in
+ * backticks (bb connect's reason "Run `bb connect unexpose 5173 --host
+ * host_2` to prune this share.", #421), the product's name "bb connect"
+ * and its section in Settings > Machines ("via Connect"). The command's
+ * survival is checked in server-text-leftovers.test.ts.
+ */
+function keptAsWritten(english: string): string {
+  return english.replace(/`[^`]*`/g, " ").replace(/\bbb connect\b/g, " ").replace(/\bvia Connect\b/g, "via");
+}
 
 /**
  * An entry's English as a test's title, its markers short: `[A]` for a
@@ -156,7 +170,7 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
             } else {
               // A translated slot reads no English word of its piece.
               const shown = new Set(text.match(/\p{L}+/gu) ?? []);
-              const words = before[index * 2]!.match(/[A-Za-z]{3,}/g) ?? [];
+              const words = keptAsWritten(before[index * 2]!).match(/[A-Za-z]{3,}/g) ?? [];
               for (const word of words) {
                 if (word === "src" || word === "app") continue;
                 if (KEPT_ENGLISH[locale]?.includes(word)) continue;

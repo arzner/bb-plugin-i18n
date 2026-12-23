@@ -28,6 +28,9 @@
 | . SDK RPC calls also accept an abort signal. | 。SDK RPC 调用也接受中止信号。 |  | `src/bb-0.51-01.json` |
 | . The old "Show Git changes and Commit button" setting is now | 。旧的“Show Git changes and Commit button”设置现在是 |  | `src/bb-0.51-01.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | 。旧成员仍可使用，插件构建时会提示替代项。 |  | `src/bb-0.51-01.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh 已取消 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh 失败 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh 已完成 |  | `src/bb-0.52-setup.json` |
 | .markdown files | .markdown 文件 |  | `src/bb-0.51-01.json` |
 | .markdown, .md, .mdx files | .markdown, .md, .mdx 文件 |  | `src/bb-0.52-templates.json` |
 | .md files | .md 文件 |  | `src/bb-0.51-01.json` |
@@ -73,6 +76,7 @@
 | A message is already being submitted. | 已有一条消息正在提交。 | thread-detail (text) | `src/bb-0.51-13.json` |
 | A more reliable bb | 更可靠的 bb | SettingsView (headline) | `src/bb-0.51-12.json` |
 | A much faster mobile app | 快得多的移动应用 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| A new API key, which you enter next | 新的 API 密钥（接下来输入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | A new machine has to reach this server over the network. Choose the address it should use. | 新机器需要通过网络访问此服务器。请选择它应使用的地址。 |  | `src/bb-0.51-01.json` |
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | 新机器需要通过网络访问此服务器。请为它至少设置一条路由。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | A newer version is required. | 需要更新的版本。 | root-compose (text) | `src/bb-0.51-12.json` |
@@ -203,7 +207,7 @@
 | Added the debounce and a test. Verifying. | 已添加防抖和一个测试，正在验证。 |  | `src/bb-0.51-01.json` |
 | Adding the marketplace failed | 添加插件市场失败 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Adding… | 正在添加… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-12.json` |
-| Address | 地址 |  | `src/bb-0.51-01.json` |
+| Address | 地址 | plugin mcp-gateway (cardRow.label) | `src/bb-0.51-01.json` |
 | Address and search bar | 地址和搜索栏 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Address copied | 地址已复制 | AddMachineDialog (successMessage) | `src/bb-0.51-05.json` |
 | Address withheld | 地址已隐藏 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -311,6 +315,7 @@
 | Already open — focus pane | 已打开 — 聚焦窗格 | index (label) | `src/bb-0.51-05.json` |
 | Already ran. Edit to reschedule. | 已运行过。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-01.json` |
 | Already registered? | 已经注册？ |  | `src/bb-0.51-01.json` |
+| Also deleted | 同时删除 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Also from the CLI: | 也可通过 CLI： | SettingsView (text) | `src/bb-0.51-12.json` |
 | Also linked to | 也关联到 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Also look in this absolute project directory on that machine | 同时在那台机器上的这个绝对项目目录中查找 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -320,6 +325,7 @@
 | Always show chats waiting for you | 始终显示等待你的对话 |  | `src/bb-0.51-01.json` |
 | Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | 始终从列表中仍有余量的最靠前账号开始，这样它一恢复，池就会回到它。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | 一个在 bb 服务器内运行、通过自身工具访问你的机器的智能体，因此对话无需项目和机器即可开始。会把 bb harness 加入模型选择器；请在“设置 → 插件 → bb harness”中登录模型提供商。关闭时，bb harness 对话可以查看，但无法继续。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| An API key, which you enter next | 一个 API 密钥（接下来输入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 生成表达式描述时出错。请检查 cron 表达式语法。 | plugin automations (text) | `src/bb-0.51-01.json` |
 | Annotate elements | 批注元素 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotate elements is available in the desktop app | “批注元素”仅在桌面应用中可用 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1006,11 +1012,5 @@
 | Codex | *same as English* | plugin account-pool (text, label, title) | `src/bb-0.51-08.json` |
 | Codex account | Codex 账号 | plugin account-pool (label) | `src/bb-0.51-08.json` |
 | Codex account could not be saved. Start again. | 无法保存 Codex 账号，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
-| Codex and Claude Code updates available | Codex 和 Claude Code 有可用更新 |  | `src/bb-0.51-01.json` |
-| Codex authorization returned an invalid response. Start again. | Codex 授权返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
-| Codex authorization URL | Codex 授权 URL |  | `src/bb-0.52-templates.json` |
-| Codex authorization was declined. Start again. | Codex 授权被拒绝，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
-| Codex ID token does not include a ChatGPT account id. Start again. | Codex ID 令牌中没有 ChatGPT 账号 ID，请重新开始。 |  | `src/bb-0.52-templates.json` |
-| Codex install is no longer available on this host. | 此主机上已不再提供 Codex 的安装。 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

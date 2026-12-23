@@ -29,6 +29,9 @@
 | . SDK RPC calls also accept an abort signal. | . RPC-вызовы SDK также принимают сигнал прерывания. |  | `src/wave5.json` |
 | . The old "Show Git changes and Commit button" setting is now | . Старая настройка «Show Git changes and Commit button» теперь |  | `src/wave5.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Старые члены продолжают работать, а сборка плагина предупреждает о замене. |  | `src/wave5.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh отменён |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | Сбой .bb-env-setup.sh |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh завершён |  | `src/bb-0.52-setup.json` |
 | .markdown files | файлы .markdown |  | `core.json` |
 | .markdown, .md, .mdx files | Файлы .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .md files | файлы .md |  | `core.json` |
@@ -78,6 +81,7 @@
 | A message is already being submitted. | Сообщение уже отправляется. | thread-detail (text) | `src/bb-0.50.json` |
 | A more reliable bb | Более надёжный bb | SettingsView (headline) | `src/bb-0.50.json` |
 | A much faster mobile app | Гораздо более быстрое мобильное приложение | SettingsView (headline) | `src/bb-0.50.json` |
+| A new API key, which you enter next | Новый ключ API — введёшь его следующим шагом | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | A new machine has to reach this server over the network. Choose the address it should use. | Новая машина должна достучаться до этого сервера по сети. Выбери адрес, который она будет использовать. |  | `src/bb-0.50.json` |
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | Новая машина должна достучаться до этого сервера по сети. Настрой хотя бы один маршрут к нему. | AddMachineDialog (text) | `src/bb-0.51.json` |
 | A newer version is required. | Нужна более новая версия. | root-compose (text) | `src/bb-0.50.json` |
@@ -213,7 +217,7 @@
 | Adding… | Добавление… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.50.json` |
 | additionalMention.start | *same as English* |  | `src/wave2-11.json` |
 | addPermissionModeCompactLabels(options), \[options\], ); if ( !supported \|\| value === undefined \|\| (!showWhenSingleOption \&\& options.length | *same as English* |  | `src/wave2-11.json` |
-| Address | Адрес |  | `src/wave2-04.json` |
+| Address | Адрес | plugin mcp-gateway (cardRow.label) | `src/wave2-04.json` |
 | Address and search bar | Адресная строка и поиск | BrowserTabDeck (text) | `src/wave2-02.json` |
 | Address copied | Адрес скопирован | AddMachineDialog (successMessage) | `src/bb-0.51.json` |
 | Address withheld | Адрес скрыт | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -326,6 +330,7 @@
 | Already open — focus pane | Уже открыто — переключиться на область | index (label) | `src/wave2-01.json` |
 | Already ran. Edit to reschedule. | Уже выполнено. Измени, чтобы перепланировать. | plugin automations (disabledReason, text) | `src/bb-0.50-plugins.json` |
 | Already registered? | Уже зарегистрирован? |  | `src/wave2-07.json` |
+| Also deleted | Также удаляется | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Also from the CLI: | Также из CLI: | SettingsView (text) | `src/bb-0.50.json` |
 | Also linked to | Также связано с | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Also look in this absolute project directory on that machine | Также искать в этой абсолютной папке проекта на той машине | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -337,6 +342,7 @@
 | Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | Всегда начинать с самого верхнего аккаунта в списке, у которого есть запас, чтобы пул возвращался к нему, как только он восстановится. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An active promo on an empty | Активная акция на пустую |  | `src/wave2-07.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Агент, который работает внутри сервера bb и достаёт до твоих машин через свои инструменты, поэтому для старта треду не нужны ни проект, ни машина. Добавляет bb harness в выбор модели; войти к провайдеру модели можно в «Настройки» → «Плагины» → bb harness. Пока это выключено, треды bb harness можно читать, но не продолжать. | SettingsView (description) | `src/bb-0.52-01.json` |
+| An API key, which you enter next | Ключ API — введёшь его следующим шагом | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Не удалось сформировать описание выражения. Проверь синтаксис cron-выражения. | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | An https manifest URL, | URL-адрес манифеста https,<br>*not used: sentence fragment* | SettingsView (text) | `src/batch2.json` |
 | and opened PR #418. | и открыл пул-реквест #418.<br>*not used: sentence fragment* |  | `src/wave2-11.json` |
@@ -1007,11 +1013,5 @@
 | clearThreadBannerActivity(thread, threadId, kind)), ); queryClient.setQueriesData | *same as English* |  | `src/wave2-12.json` |
 | CLI command | Команда CLI | thread-detail (label) | `src/wave2-07.json` |
 | CLI not found | CLI не найден | thread-and-compose (text) | `src/bb-0.50.json` |
-| Click a shortcut, then press its new keys. Changes sync to every bb window. | Нажми на горячую клавишу, затем нажми новую комбинацию. Изменения синхронизируются во всех окнах bb. |  | `src/wave2-01.json` |
-| Click to collapse | Нажми, чтобы свернуть | thread-detail (text) | `src/wave2-08.json` |
-| Click to open voice preferences. | Нажми, чтобы открыть настройки голоса. | plugin-frontend (text) | `src/bb-0.50.json` |
-| Client ID | ID клиента | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Client secret, if it has one | Секрет клиента, если есть | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| CLIs and plugins | CLI и плагины | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

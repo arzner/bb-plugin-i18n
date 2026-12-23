@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copied to clipboard | クリップボードにコピーしました | FilePreview (successMessage) | `src/bb-0.51-01.json` |
+| Copy | コピー | AddMachineDialog, NotificationCenterPanel, SettingsView +6 (actionIcon, text, label) | `src/bb-0.51-01.json` |
+| Copy absolute path | 絶対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
+| Copy address | アドレスをコピー | plugin tailscale (label) | `src/bb-0.51-07.json` |
+| Copy branch name | ブランチ名をコピー | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
+| Copy checkout value | 作業コピーの値をコピー | plugin git (label) | `src/bb-0.51-07.json` |
 | Copy Claude authorization URL | Claude の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
 | Copy code | コードをコピー | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy code login (headless) | コードをコピーしてログイン（ヘッドレス） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -194,11 +200,16 @@
 | Created | 作成 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | 作成日時 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | タスクを作成しました | plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Created worktree | ワークツリーを作成しました |  | `src/bb-0.52-setup.json` |
 | Creating | 作成中 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | コミットを作成中 | plugin git (text) | `src/bb-0.52-03.json` |
+| Creating environment | 環境を作成しています |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | Manual machine setup を作成しています… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | Modal Sandbox を作成しています… |  | `src/bb-0.52-setup.json` |
 | Creating task | タスクを作成中 | plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Creating the sandbox… | サンドボックスを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 | Creating thread | スレッドを作成中 | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating worktree | ワークツリーを作成しています |  | `src/bb-0.52-setup.json` |
 | Creating... | 作成しています… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 作成しています… | plugin github (text) | `src/bb-0.51-07.json` |
 | CSV view mode | CSV の表示モード | FilePreview (text) | `src/bb-0.51-01.json` |
@@ -243,7 +254,7 @@
 | December | 12月 | plugin automations (text) | `src/bb-0.52-03.json` |
 | December 2, 2026 | 2026年12月2日 | SettingsView (date) | `src/bb-0.51-02.json` |
 | Decline | 拒否 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.51-07.json` |
-| Default | デフォルト | ModelReasoningMenu, SettingsView, ToolsView +6 (text, default, label +2) | `src/bb-0.51-02.json` |
+| Default | デフォルト | ModelReasoningMenu, SettingsView, ToolsView +7 (cardRow.label, text, default +3) | `src/bb-0.51-02.json` |
 | Default App | デフォルトのアプリ | thread-detail (default-app) | `src/bb-0.51-02.json` |
 | Default apps | 既定のアプリ | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | デフォルトの BB プロジェクト | plugin github (label) | `src/bb-0.51-09.json` |
@@ -269,6 +280,7 @@
 | Delete automation? | オートメーションを削除しますか？ | plugin automations (text) | `src/bb-0.52-03.json` |
 | Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | インストール済みのどのプラグインも使っていないキャッシュ済みのプラグインバージョン（以前の bb リリースが残したものなど）を削除します。 | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Delete development data when its checkout is removed | 作業コピーが削除されたら開発データを削除 | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.51-07.json` |
+| Delete every stored header | 保存済みのヘッダーをすべて削除 | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Delete folder | フォルダーを削除 | plugin tasks (confirmLabel) | `src/bb-0.51-07.json` |
 | Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone. | スレッドに関連付けられていないフォルダーを削除します。既存のスレッドとそのファイルは残ります。この操作は元に戻せません。 | plugin storage-retention (detail) | `src/bb-0.51-07.json` |
 | Delete label | ラベルを削除 | plugin tasks (confirmLabel) | `src/bb-0.51-07.json` |
@@ -517,6 +529,7 @@
 | Environment not found | 環境が見つかりません | index, plugin git (message, text) | `src/bb-0.51-02.json` |
 | Environment setup failed | 環境のセットアップに失敗しました | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | 環境のセットアップに失敗しました。 | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | 環境のセットアップが中断されました |  | `src/bb-0.52-setup.json` |
 | Environment starting | 環境を起動中 | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | 環境を利用できません | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | 環境を利用できません。このスレッドの履歴は引き続き表示できます。 | thread-detail (description) | `src/bb-0.51-02.json` |
@@ -535,9 +548,17 @@
 | Every finished turn, failure, and blocker | 完了したターン、失敗、ブロッカーのすべて | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 関連するすべてのスレッドがアーカイブ済み | plugin storage-retention (description) | `src/bb-0.51-07.json` |
 | Every machine is offline. Bring one online to browse its folders. | すべてのマシンがオフラインです。フォルダーを参照するには、いずれかのマシンをオンラインにしてください。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
+| Every project | すべてのプロジェクト | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Every project in its home gets it unless switched off there. | 存在する範囲のすべてのプロジェクトで使えます（そこでオフにした場合を除く）。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every project, now and later. | すべてのプロジェクト（今後追加されるものも含む）。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Every secret must be a non-empty single-line value no larger than 16 KiB. | シークレットはすべて、空でない1行の値で、16 KiB 以下である必要があります。 | plugin secrets (text) | `src/bb-0.51-07.json` |
 | Every task matching the filters, unpaged, for views that show a whole project or filter. | プロジェクト全体やフィルター結果を表示するビュー向けの、フィルターに一致するすべてのタスク（ページ分割なし）。 | plugin tasks (experimental\_description) | `src/bb-0.51-07.json` |
 | Every thread | すべてのスレッド | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Every thread in every project can use it. | すべてのプロジェクトのすべてのスレッドが使えます。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in that project can use it. | そのプロジェクトのすべてのスレッドが使えます。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in the project is affected. | プロジェクト内のすべてのスレッドに影響します。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in this project can use it. | このプロジェクトのすべてのスレッドが使えます。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread there can use it. | そこにあるすべてのスレッドが使えます。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Examples | 例 | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-02.json` |
 | Exchanging authorization code for an API key... | 認可コードを API キーと交換中… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | 認可コードをトークンと交換中… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -890,6 +911,8 @@
 | Folder worktrees: | フォルダーのワークツリー： | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
 | Folders | フォルダー | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
 | Folders missing on this machine | このマシンにフォルダーがありません |  | `src/bb-0.52-notices.json` |
+| Follow its project | プロジェクトの設定に従う | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Follow the default | デフォルトに従う | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Footer icons | フッターアイコン | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | 脚注 | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | 個別に設定していない子スレッドに適用されます。スレッドのレベルは、その子スレッドの上限にもなります。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
@@ -988,29 +1011,5 @@
 | Google AI Ultra plan | Google AI Ultra プラン | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play での公開は審査中です。当面は、アップデートをここから入手してください。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | アクセスを許可… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
-| Gray | グレー | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Green | 緑 | SettingsView, plugin tasks (green, label) | `src/bb-0.51-03.json` |
-| grok usage printed an unexpected answer. | grok usage が予期しない結果を出力しました。 | plugin provider-acp (message) | `src/bb-0.51-10.json` |
-| Group tab here | ここにタブをグループ化 | ThreadSecondaryPanel (label) | `src/bb-0.51-03.json` |
-| Groups | グループ | plugin thread-list (aria-label, text) | `src/bb-0.51-08.json` |
-| Guided | ガイド付き |  | `src/bb-0.51-11.json` |
-| Haiku 7 day | Haiku 7日間 | plugin account-pool (haiku) | `src/bb-0.52-03.json` |
-| Hand off to a new thread | 新しいスレッドに引き継ぐ | thread-detail (description) | `src/bb-0.51-03.json` |
-| Hand off to new thread | 新しいスレッドに引き継ぐ | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
-| Handoff to new thread | 新しいスレッドに引き継ぐ | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | ラベルあり<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
-| Have a pairing code? | ペアリングコードをお持ちですか？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
-| Header | ヘッダー | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | ヘッダー |  | `src/bb-0.52-04.json` |
-| Headers supplied by a command cannot be imported. | コマンドが提供するヘッダーはインポートできません。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Heading | 見出し | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Headless browser | ヘッドレスブラウザー | plugin browser-automation (text) | `src/bb-0.51-08.json` |
-| Held | 保留中 |  | `core.json` |
-| Help | ヘルプ | SettingsView (title) | `src/bb-0.52-01.json` |
-| Help \& community | ヘルプとコミュニティ | index (label) | `src/bb-0.52-01.json` |
-| Hibernate after idle (minutes) | アイドル後に休止するまでの時間（分） | plugin environment-modal-sandbox (label) | `src/bb-0.51-10.json` |
-| Hidden machines | 非表示のマシン |  | `src/bb-0.52-templates.json` |
-| Hidden projects | 非表示のプロジェクト |  | `src/bb-0.52-templates.json` |
-| Hidden sections | 非表示のセクション |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,48 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send time removed | 보낼 시간 제거됨 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send to main thread | 메인 스레드로 보내기 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
+| Send voice input | 음성 입력 보내기 | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Sender thread unavailable | 보낸 스레드를 사용할 수 없음 | index (text) | `src/bb-0.51-06.json` |
+| Sending after bb restarts to update | bb 업데이트 후 전송 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending response… | 응답 보내는 중… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
+| Sending when the thread stops | 스레드가 멈추면 전송 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending… | 보내는 중… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Sends | 전송 예정: | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
+| Sent | 보냄 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent a BB system message | BB 시스템 메시지 보냄 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent an agent message | 에이전트 메시지 보냄 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent attachments | 보낸 첨부 파일 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent to main thread | 메인 스레드로 보냄 | plugin side-chat (text) | `src/bb-0.51-10.json` |
+| Serve ports are in use | Serve 포트가 사용 중입니다 | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Server | 서버 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
+| Server (detected) | 서버 (감지됨) |  | `src/bb-0.52-02.json` |
+| Server address | 서버 주소 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
+| Server machine | 서버 머신 | plugin docs (text) | `src/bb-0.51-10.json` |
+| Server move | 서버 이전 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Server move abandoned | 서버 이전 중단됨 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server move cancelled | 서버 이전 취소됨 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server move stopped | 서버 이전 중지됨 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server not reachable | 서버에 접속할 수 없음 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
+| Server performance diagnostics | 서버 성능 진단 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Server switcher | 서버 전환 | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
+| Servers | 서버 | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-06.json` |
+| Service | 서비스 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Session cost | 세션 비용 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant | 세션 허용 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant: Network access | 세션 허용: 네트워크 액세스 |  | `core.json` |
+| Session Mode: Build | 세션 모드: 빌드 |  | `core.json` |
+| Session Mode: build | 세션 모드: build |  | `core.json` |
+| Session Mode: Bypass Permissions | 세션 모드: 권한 우회 |  | `core.json` |
+| Session Mode: Code | 세션 모드: Code |  | `core.json` |
+| Session Mode: Plan | 세션 모드: 계획 |  | `core.json` |
+| Set a subdirectory when the repository keeps marketplace.json outside its root. | 리포지토리 루트 밖에 marketplace.json이 있으면 하위 디렉터리를 지정하세요. | SettingsView (text) | `src/bb-0.51-06.json` |
+| Set due date | 마감일 설정 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Set how many warm worktrees a project keeps | 프로젝트가 유지할 준비된 워크트리 수 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Set priority | 우선순위 설정 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
+| Set priority to… | 우선순위 설정… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | 우선순위 설정, 현재 높음 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Low | 우선순위 설정, 현재 낮음 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | 우선순위 설정, 현재 중간 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently No priority | 우선순위 설정, 현재 우선순위 없음 |  | `src/bb-0.52-templates.json` |
@@ -26,6 +68,7 @@
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 머신 아이콘과 오프라인일 때 경고할지 여부를 설정합니다. bb가 하드웨어로 유형을 감지합니다. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | 설정 중 | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | 환경 설정 중… | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up project on machine | 머신에서 프로젝트를 설정하는 중 |  | `src/bb-0.52-setup.json` |
 | Setting up Tailscale Serve… | Tailscale Serve 설정하는 중… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
 | Setting up... | 설정하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -43,6 +86,7 @@
 | Setup runs again in the warm worktree after its folders moved | 폴더가 이동되어 준비된 워크트리에서 설정을 다시 실행합니다 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 설정 단계 | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | 익명 사용 데이터 공유 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
+| Share URL has not been resolved yet. | 공유 URL이 아직 확인되지 않았습니다. |  | `src/bb-0.52-connect.json` |
 | Shared | 공유됨 | plugin skills (label, text) | `src/bb-0.51-06.json` |
 | Shared ports | 공유된 포트 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Shared · project | 공유됨 · 프로젝트 | plugin skills (shared-project) | `src/bb-0.51-06.json` |
@@ -51,7 +95,7 @@
 | Ship a board your agents move cards across while they work. | 에이전트가 작업하면서 카드를 옮기는 보드를 만들어 보세요. | thread-detail (hook) | `src/bb-0.51-06.json` |
 | Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | 다운로드 가능한 바이너리로만 제공됩니다. 직접 설치한 다음 사용자 지정 에이전트에 명령과 함께 추가하세요. | plugin provider-acp (text) | `src/bb-0.51-10.json` |
 | Ships with bb | bb와 함께 제공 | plugin skills (tooltip) | `src/bb-0.51-06.json` |
-| Short name | 짧은 이름 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name | 짧은 이름 | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 서버 도구 이름 앞에 붙는 짧은 이름(예: linear\_\_create\_issue). 소문자, 숫자, 단일 밑줄로 최대 32자입니다. 기본값은 이름에서 만듭니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | 이미 사용 중인 바로 가기: | SettingsView (text) | `src/bb-0.51-06.json` |
 | Show | 표시 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
@@ -162,7 +206,7 @@
 | Sign out of a connection's server and delete the stored token | 연결된 서버에서 로그아웃하고 저장된 토큰 삭제 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | bb 계정에서 로그아웃하시겠습니까? | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Sign this bb in to your getbb.app account | 이 bb를 getbb.app 계정에 로그인 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 로그인 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in | 로그인 | SettingsView, plugin mcp-gateway (cardRow.label, text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | 로그인 코드 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
 | Sign-in code copied | 로그인 코드 복사됨 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Sign-in didn't finish · try again | 로그인이 끝나지 않았습니다 · 다시 시도하세요 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
@@ -206,6 +250,7 @@
 | Some plugins did not start | 일부 플러그인이 시작되지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | 다시 연결한 후 일부 터미널 출력을 사용할 수 없었습니다 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Some threads are limited by a parent thread | 일부 스레드가 상위 스레드에 의해 제한됩니다 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Someone switched these off. They come back for every agent. | 누군가 이 도구들을 껐습니다. 모든 에이전트에서 다시 사용할 수 있게 됩니다. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Something went wrong. Please close this window and try again. | 문제가 발생했습니다. 이 창을 닫고 다시 시도하세요. | index (message) | `src/bb-0.51-06.json` |
 | Sonnet 7 day | Sonnet 7일 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
 | Soothing pastel — Latte light, Mocha dark | 부드러운 파스텔 — 라이트는 Latte, 다크는 Mocha | index (description) | `src/bb-0.51-06.json` |
@@ -667,6 +712,7 @@
 | This tab is open in another bb window | 이 탭은 다른 bb 창에서 열려 있습니다 | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
 | This tab is open in the bb desktop app. | 이 탭은 bb 데스크톱 앱에서 열려 있습니다. | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
 | This tab is open on another computer | 이 탭은 다른 컴퓨터에서 열려 있습니다 | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
+| This thread | 이 스레드 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | This thread failed and cannot continue. | 이 스레드는 실패하여 계속할 수 없습니다. | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | 이 스레드의 상위 스레드: | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread is no longer available. | 이 스레드를 더 이상 사용할 수 없습니다. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
@@ -827,6 +873,7 @@
 | Turn on MagicDNS | MagicDNS 켜기 | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on plugin safe mode | 플러그인 안전 모드 켜기 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 로컬 네트워크 경로, Tailscale 또는 프록시를 통해 다른 기기에 bb를 열기 전에 로그인 필수를 켜세요. 이 컴퓨터는 로그인할 필요가 없습니다. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on tools | 도구 켜기 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 에이전트 CLI를 bb 밖에서 업데이트한다면 이 옵션을 끄세요. 이 페이지에는 계속 업데이트가 표시됩니다. | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 끄면 대기 중인 메시지와 자동화에서 온 턴을 포함한 모든 새 턴에 기본 서비스 등급을 사용합니다. | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turning off keeps this bb signed in to your bb account. | 꺼도 이 bb는 bb 계정에 로그인된 상태로 유지됩니다. | plugin connect (note) | `src/bb-0.52-04.json` |
@@ -961,52 +1008,5 @@
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | 이 계정의 사용량을 수집할 수 없습니다. 사용량을 새로 고쳐 보세요. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Usage could not be collected. | 사용량을 수집할 수 없습니다. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | 사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
-| Usage could not be refreshed. | 사용량을 새로 고칠 수 없습니다. |  | `core.json` |
-| Usage could not be refreshed. Showing last update. | 사용량을 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
-| Usage has not been observed for this account. | 이 계정의 사용량이 아직 확인되지 않았습니다. |  | `core.json` |
-| Usage has not been observed for this account. Showing last update. | 이 계정의 사용량이 아직 확인되지 않았습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
-| Usage limit | 사용 한도 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Usage limits | 사용 한도 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
-| Usage machine | 사용량 머신 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Usage machine: | 사용량 머신: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage not provided. | 사용량이 제공되지 않았습니다. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage not reported. | 사용량이 보고되지 않았습니다. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage provider | 사용량 공급자 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Usage refreshed | 사용량 새로 고침됨 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Usage resources could not be listed. | 사용량 리소스 목록을 가져올 수 없습니다. |  | `core.json` |
-| Usage resources could not be listed. Showing last update. | 사용량 리소스 목록을 가져올 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
-| Usage source | 사용량 소스 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
-| Usage unavailable. | 사용량을 사용할 수 없습니다. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | 문자로 시작하는 1–10자의 대문자와 숫자를 사용하세요. | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Use a private getbb.app address. | 비공개 getbb.app 주소를 사용합니다. | plugin connect (description) | `src/bb-0.51-11.json` |
-| Use a whole number from 0 to 10000, or leave blank. | 0\~10000 사이의 정수를 입력하거나 비워 두세요. |  | `src/bb-0.52-templates.json` |
-| Use a worktree you already have | 이미 있는 워크트리 사용 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
-| Use an API key | API 키 사용 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Use an API key or header | API 키 또는 헤더 사용 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | 이 컴퓨터를 떠나서도 bb 사용 | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
-| Use bb from your phone | 휴대폰에서 bb 사용 |  | `src/bb-0.51-07.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어, 스페인어로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어, 스페인어, 브라질 포르투갈어로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어, 스페인어, 브라질 포르투갈어, 한국어로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb를 러시아어, 독일어, 중국어(간체), 일본어, 우크라이나어, 스페인어, 브라질 포르투갈어, 한국어, 중국어(번체)로 사용하세요: 메뉴, 설정, 대화 상자, 기본 제공 플러그인. 오프라인 사전을 사용하며 메시지, 코드, 입력한 내용은 그대로 유지됩니다. |  | `core.json` |
-| Use Command, Control, or Alt with a key. | Command, Control 또는 Alt를 키와 함께 사용하세요. | SettingsView (text) | `src/bb-0.51-07.json` |
-| Use Escape to close the command palette. | Escape를 눌러 명령 팔레트를 닫습니다. | PaletteInputBand (description) | `src/bb-0.51-07.json` |
-| Use Escape to return to commands. | Escape를 눌러 명령으로 돌아갑니다. | ThreadSearchPaletteMode (text) | `src/bb-0.51-07.json` |
-| Use folder \& continue | 폴더 사용 후 계속 | root-compose (text) | `src/bb-0.51-07.json` |
-| Use my own OAuth app | 내 OAuth 앱 사용 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | 템플릿 사용 | plugin automations (tooltipLabel) | `src/bb-0.52-04.json` |
-| Use template: CI failure triage | 템플릿 사용: CI 실패 분류 |  | `src/bb-0.52-templates.json` |
-| Use template: Dependency drift | 템플릿 사용: 오래된 의존성 |  | `src/bb-0.52-templates.json` |
-| Use template: Release readiness | 템플릿 사용: 릴리스 준비 상태 |  | `src/bb-0.52-templates.json` |
-| Use template: Stale worktrees | 템플릿 사용: 오래된 워크트리 |  | `src/bb-0.52-templates.json` |
-| Use Test to check this server. | 테스트로 이 서버를 확인하세요. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the parent Account Pooler | 상위 Account Pooler 사용 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
-| Use the repository's default branch | 리포지토리의 기본 브랜치 사용 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
-| Use the repository’s default branch | 리포지토리의 기본 브랜치 사용 | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
-| Use theirs | 상대 버전 사용 | plugin docs (text) | `src/bb-0.51-10.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | 어떤 기기에서든 어디서나 이 bb를 사용하세요 — getbb.app 제공. | plugin connect (description) | `src/bb-0.51-10.json` |
-| Use this destination | 이 대상 사용 | root-compose (aria-label) | `src/bb-0.51-07.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 이 서버의 비공개 tailnet 주소(Tailscale Serve)를 사용합니다. 머신이 같은 tailnet에 있어야 합니다. | plugin tailscale (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

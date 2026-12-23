@@ -1573,6 +1573,53 @@ const OPERATION_BODY_NOTICES: ReadonlySet<string> = new Set([
   "{name}. The agent can't use this until they exist.",
   "No provider activity for {name}s after {name2}",
 ]);
+/**
+ * The entries of `notice-row` that read only a line of a thread's setup
+ * body (#418, translator.ts `setupBodyText`): bb's steps of a thread's
+ * setup around a value (bb 0.52): the server's and the host daemon's
+ * folder and branch (`buildCwdBranchEntries`, the daemon's), the Worktree
+ * plugin's own steps of a warm worktree
+ * (`report.step`) and those its host reports (a fetch, a worktree, a
+ * branch, the files `.worktreeinclude` names), the Modal plugin's image
+ * and the project checkout's branch (its host's `tn`). A failed step of
+ * an environment provider's host never reaches the thread
+ * (`reportHostProgress`).
+ */
+const SETUP_BODY_NOTICES: ReadonlySet<string> = new Set([
+  "Using folder: {name}",
+  "Using branch: {name}",
+  "Using branch: {name} ({name2})",
+  "Using a warm worktree at {name} ({name2})",
+  "Using a warm worktree at the last fetched {name} ({name2}); it may be out of date",
+  "Moved the warm worktree from {name} to {name2}; setup runs again",
+  "Moved the warm worktree of {name} from {name2} to {name3}; its setup runs again",
+  "Skipped {name}: it is no longer one of this project's folders",
+  "Fetching {name}",
+  "Fetched {name}",
+  "Using the last fetched {name} ({name2}); it may be out of date",
+  "Copied {name} file(s) from .worktreeinclude",
+  "Worktree at {name}",
+  "Created branch {name}",
+  "Building the {name} Modal image (first launch)\u2026",
+  "Preparing the {name} Modal image\u2026",
+  "Using the {name} Modal image\u2026",
+  "Waiting to create branch {name}",
+  "Ready to create branch {name}",
+  "Creating branch {name}",
+  "Waiting to switch to branch {name}",
+  "Ready to switch to branch {name}",
+  "Switching to branch {name}",
+  "Switched to branch {name}",
+  "Already on branch {name}",
+]);
+/**
+ * The words each entry of a setup body starts with (`SETUP_BODY_NOTICES`,
+ * up to its first value): a line that starts with none is no such step,
+ * and no entry is tried on it (translator.ts `setupStep`).
+ */
+export const SETUP_BODY_LEADS: readonly string[] = [...new Set([...SETUP_BODY_NOTICES].map((en) => en.slice(0, en.indexOf("{"))))];
+/** The first word of each of them (`SETUP_BODY_LEADS`): a line whose first word is none is tried by none (one `Set` lookup). */
+export const SETUP_BODY_FIRST_WORDS: ReadonlySet<string> = new Set(SETUP_BODY_LEADS.map((lead) => lead.slice(0, lead.indexOf(" "))));
 
 /**
  * What the slots of some `notice-row` entries take (`readNotice`,
@@ -1612,6 +1659,21 @@ const EVENT_TYPE: SlotRule = { pattern: /^[\w./-]+$/ };
  * request" never reads ACP's "the agent's <method>" nor a word.
  */
 const METHOD: SlotRule = { pattern: /^[\w.-]+(?:\/[\w.-]+)+$/ };
+/**
+ * A thread's setup (#418): a git branch as bb writes it, without
+ * whitespace (git allows none in a ref), so "main (abc1234)" is no branch;
+ * a commit as bb shortens it (`slice(0, 7)`).
+ */
+const BRANCH: SlotRule = { pattern: /^\S+$/ };
+/**
+ * The branch the Worktree plugin's host fetches (`resolveRemoteBaseBranch`:
+ * a remote's name, "/", a branch), so "Fetching dependencies…" in the
+ * setup's output is no fetch of bb's.
+ */
+const REMOTE_BRANCH: SlotRule = { pattern: /^[^\s/]+\/\S+$/ };
+const COMMIT: SlotRule = { pattern: /^[0-9a-f]{7}$/ };
+/** A commit as git abbreviates it (`git rev-parse --short`: at least four, as many as it takes). */
+const ABBREVIATED_COMMIT: SlotRule = { pattern: /^[0-9a-f]{4,40}$/ };
 const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>([
   ['Provider "{name}" exited unexpectedly with code {name2}', [PROVIDER_ID, EXIT_CODE]],
   ['Provider "{name}" exited unexpectedly with signal {name2}', [PROVIDER_ID]],
@@ -1662,19 +1724,54 @@ const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>(
   ["Missing answer for user question '{name}'", [ONE_LINE]],
   ["Unknown selected option '{name}' for user question '{name2}'", [ONE_LINE, ONE_LINE]],
   ["Answer for user question '{name}' is empty", [ONE_LINE]],
+  // A thread's setup (#418): a branch without whitespace, a commit as bb
+  // shortens it, a count digits, any other value (a path, a provider's or
+  // an image's name) on one line.
+  ["Using folder: {name}", [ONE_LINE]],
+  ["Using branch: {name}", [BRANCH]],
+  ["Using branch: {name} ({name2})", [BRANCH, COMMIT]],
+  ["Using a warm worktree at {name} ({name2})", [BRANCH, COMMIT]],
+  ["Using a warm worktree at the last fetched {name} ({name2}); it may be out of date", [BRANCH, COMMIT]],
+  ["Moved the warm worktree from {name} to {name2}; setup runs again", [COMMIT, COMMIT]],
+  ["Moved the warm worktree of {name} from {name2} to {name3}; its setup runs again", [ONE_LINE, COMMIT, COMMIT]],
+  ["Skipped {name}: it is no longer one of this project's folders", [ONE_LINE]],
+  ["Fetching {name}", [REMOTE_BRANCH]],
+  ["Fetched {name}", [REMOTE_BRANCH]],
+  ["Using the last fetched {name} ({name2}); it may be out of date", [REMOTE_BRANCH, ABBREVIATED_COMMIT]],
+  ["Copied {name} file(s) from .worktreeinclude", [DIGITS]],
+  ["Worktree at {name}", [ONE_LINE]],
+  ["Created branch {name}", [BRANCH]],
+  ["Building the {name} Modal image (first launch)\u2026", [ONE_LINE]],
+  ["Preparing the {name} Modal image\u2026", [ONE_LINE]],
+  ["Using the {name} Modal image\u2026", [ONE_LINE]],
+  ["Waiting to create branch {name}", [BRANCH]],
+  ["Ready to create branch {name}", [BRANCH]],
+  ["Creating branch {name}", [BRANCH]],
+  ["Waiting to switch to branch {name}", [BRANCH]],
+  ["Ready to switch to branch {name}", [BRANCH]],
+  ["Switching to branch {name}", [BRANCH]],
+  ["Switched to branch {name}", [BRANCH]],
+  ["Already on branch {name}", [BRANCH]],
 ]);
 
 /** The row a warning's, an error's or a diagnostic event's message stands in (`readNotice`). */
 export type NoticeRow = "warning" | "error" | "diagnostic";
 
-/** The body of a warning's or an operation's row, its detail whole (#394, `WARNING_BODY_NOTICES`, `OPERATION_BODY_NOTICES`). */
-export type NoticeBody = "warning-body" | "operation-body";
+/**
+ * The body of a warning's or an operation's row, its detail whole (#394,
+ * `WARNING_BODY_NOTICES`, `OPERATION_BODY_NOTICES`), or a line of a
+ * thread's setup body (#418, `SETUP_BODY_NOTICES`).
+ */
+export type NoticeBody = "warning-body" | "operation-body" | "setup-body";
 
 /** The entries that read only a body (`NoticeBody`), by the body. */
-const BODY_NOTICES: ReadonlyMap<NoticeBody, ReadonlySet<string>> = new Map([
+const BODY_NOTICES: ReadonlyMap<NoticeBody | NoticeRow, ReadonlySet<string>> = new Map([
   ["warning-body", WARNING_BODY_NOTICES],
   ["operation-body", OPERATION_BODY_NOTICES],
+  ["setup-body", SETUP_BODY_NOTICES],
 ]);
+/** Every entry that reads only a body (`BODY_NOTICES`). */
+const ONLY_IN_BODIES: ReadonlySet<string> = new Set([...BODY_NOTICES.values()].flatMap((entries) => [...entries]));
 
 /**
  * Whether the entry `en` of `notice-row` reads a message in `row`
@@ -1688,8 +1785,9 @@ const BODY_NOTICES: ReadonlyMap<NoticeBody, ReadonlySet<string>> = new Map([
 function readsIn(en: string, row: NoticeRow | NoticeBody | undefined): boolean {
   if (UNANSWERED_CAUSES.has(en)) return false;
   if (row === undefined) return true;
-  if (row === "warning-body" || row === "operation-body") return BODY_NOTICES.get(row)!.has(en);
-  if (WARNING_BODY_NOTICES.has(en) || OPERATION_BODY_NOTICES.has(en)) return false;
+  const body = BODY_NOTICES.get(row);
+  if (body !== undefined) return body.has(en);
+  if (ONLY_IN_BODIES.has(en)) return false;
   if (row === "diagnostic") return DIAGNOSTIC_NOTICES.has(en);
   if (DIAGNOSTIC_NOTICES.has(en)) return false;
   return row === "error" ? !WARNING_NOTICES.has(en) : !ERROR_NOTICES.has(en);
@@ -1736,7 +1834,7 @@ export function readNotice(entries: readonly NameHintEntry[], message: string, r
   // environment directory to /work/a. The agent can't use this until it
   // exists." of a path that ends so, #394), and the message stays as
   // written.
-  const one = row === "warning-body" || row === "operation-body";
+  const one = row !== undefined && BODY_NOTICES.has(row);
   let reading = 0;
   for (const entry of entries) {
     if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY || !readsIn(entry.en, row)) continue;

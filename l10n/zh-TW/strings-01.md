@@ -16,6 +16,9 @@
 | (offline) | （離線） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （無法使用） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （你） | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh 已取消 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh 失敗 |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh 已完成 |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | .markdown, .md, .mdx 檔案 |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf 檔案 |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 個附件 | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -50,6 +53,7 @@
 | A message is already being submitted. | 已有一則訊息正在送出。 | thread-detail (text) | `src/bb-0.51-01.json` |
 | A more reliable bb | 更可靠的 bb | SettingsView (headline) | `src/bb-0.51-01.json` |
 | A much faster mobile app | 快得多的行動應用程式 | SettingsView (headline) | `src/bb-0.51-01.json` |
+| A new API key, which you enter next | 新的 API 金鑰（接下來輸入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | 新機器需要透過網路連線到此伺服器。請為它至少設定一條路由。 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | 需要較新的版本。 | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 一次性代碼，10 分鐘內有效。 | SettingsView (description) | `src/bb-0.52-01.json` |
@@ -156,7 +160,7 @@
 | Added | 已新增 | plugin git, plugin provider-acp (added, label) | `src/bb-0.51-08.json` |
 | Adding the marketplace failed | 新增外掛市集失敗 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Adding… | 正在新增… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
-| Address | 位址 |  | `src/bb-0.52-05.json` |
+| Address | 位址 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-05.json` |
 | Address and search bar | 網址列和搜尋列 | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | 位址已複製 | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | 位址已隱藏 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -248,6 +252,7 @@
 | Already connected. | 已連線。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | 已開啟 — 聚焦窗格 | index (label) | `src/bb-0.51-01.json` |
 | Already ran. Edit to reschedule. | 已執行過。編輯以重新排程。 | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
+| Also deleted | 同時刪除 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Also from the CLI: | 也可透過 CLI： | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | 也關聯到 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | 同時在那台機器上的這個絕對專案目錄中尋找 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -257,6 +262,7 @@
 | Always allowed | 已一律允許 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | 一律從清單中仍有餘量的最前面帳號開始，這樣它一恢復，池就會回到它。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | 一個在 bb 伺服器內執行、透過自身工具存取你的機器的代理程式，因此對話無需專案和機器即可開始。會把 bb harness 加入模型選擇器；請在「設定 → 外掛 → bb harness」中登入模型提供者。關閉時，bb harness 對話可以檢視，但無法繼續。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| An API key, which you enter next | 一個 API 金鑰（接下來輸入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 產生運算式描述時發生錯誤。請檢查 cron 運算式語法。 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 註解元素 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1007,11 +1013,5 @@
 | Copy notification | 複製通知 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 選取即複製 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | 複製配對碼 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
-| Copy path | 複製路徑 | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
-| Copy relative path | 複製相對路徑 | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
-| Copy setup log | 複製設定記錄 | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
-| Copy source checkout path | 複製來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Copy the upgrade command | 複製升級命令 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
-| Copy the whole address from the browser's address bar, starting with http. | 從瀏覽器網址列複製完整位址，以 http 開頭。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

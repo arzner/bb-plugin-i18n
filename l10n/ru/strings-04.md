@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading PDF… | Загрузка PDF… | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
+| Loading plugin | Загрузка плагина | ToolsView (message) | `src/wave2-03.json` |
+| Loading plugin settings… | Загрузка настроек плагина… | ToolsView (text) | `src/batch3.json` |
+| Loading plugins | Загрузка плагинов | ToolsView (text, message) | `core.json` |
+| Loading preview… | Загрузка превью… | FilePreview (text) | `src/wave5.json` |
+| Loading projects | Загрузка проектов |  | `src/wave2-09.json` |
+| Loading projects… | Загрузка проектов… | plugin environment-git-worktree, root-compose (text) | `src/wave2-09.json` |
+| Loading prompts timed out. Try again. | Время загрузки промптов истекло. Попробуй снова. | plugin prompt-library (text) | `src/bb-0.50-plugins.json` |
+| Loading prototype | Загрузка prototype |  | `src/wave2-03.json` |
+| Loading provider usage… | Загрузка расхода провайдеров… |  | `core.json` |
+| Loading providers and usage… | Загрузка провайдеров и расхода… |  | `src/wave2-06.json` |
+| Loading providers… | Загрузка провайдеров… | SettingsView (text) | `src/batch3.json` |
+| Loading queued message details… | Загрузка деталей сообщения в очереди… |  | `src/wave5.json` |
+| Loading queued messages | Загрузка сообщений в очереди | thread-detail (aria-label) | `src/wave5.json` |
+| Loading reasoning levels | Загрузка уровней рассуждения | ModelReasoningMenu (aria-label) | `src/bb-0.50.json` |
+| Loading registry skill | Загрузка навыка из реестра | plugin skills (message) | `src/wave2-09.json` |
+| Loading research | Загрузка research |  | `src/wave2-06.json` |
+| Loading reviews… | Загрузка проверок… |  | `core.json` |
+| Loading runs | Загрузка запусков | plugin automations (aria-label) | `src/bb-0.50-plugins.json` |
+| Loading servers | Загрузка серверов | plugin server-switcher (aria-label) | `src/bb-0.51.json` |
+| Loading settings navigation | Загрузка навигации по настройкам | index (aria-label) | `src/bb-0.50.json` |
+| Loading sidebar customization | Загрузка настройки боковой панели | SidebarNavigationCustomize (aria-label) | `src/bb-0.50.json` |
+| Loading sidebar navigation | Загрузка навигации боковой панели | index, plugin thread-list (aria-label) | `src/batch1.json` |
+| Loading skill | Загрузка навыка | plugin provider-claude-code, plugin skills (message, pending) | `src/wave2-03.json` |
+| Loading skills | Загрузка навыков | plugin skills (message) | `src/wave2-06.json` |
 | Loading skills.sh skills | Загрузка навыков skills.sh | plugin skills (text) | `src/wave2-03.json` |
 | Loading storage | Загрузка хранилища | plugin storage-retention (aria-label) | `src/bb-0.50-plugins.json` |
 | Loading subagent activity... | Загрузка активности субагента... | thread-detail (text) | `src/bb-0.50.json` |
@@ -50,7 +75,7 @@
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Меньше нагрузка на CPU, быстрее запуск и стабильнее ходы — а ещё bb harness, MCP-подключения, вход устройств и массовый ответ | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Меньшие числа идут первыми в порядке переключения при сбое. При равенстве — в порядке добавления аккаунтов. Существующие разговоры остаются закреплёнными. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Lowercase letters, numbers, and dashes only. | Только строчные буквы, цифры и дефисы. |  | `src/wave2-09.json` |
-| Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `core.json` |
+| Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +3 (aria-label, cardRow.label, text +3) | `core.json` |
 | Machine access | Доступ к машинам |  | `src/wave5.json` |
 | Machine cleanup failed | Не удалось очистить машину | plugin-frontend (cleanup-failed, text) | `src/bb-0.50.json` |
 | Machine connected | Машина подключена | server (report.step) | `src/bb-0.52-03.json` |
@@ -323,7 +348,7 @@
 | Must fix | Нужно исправить |  | `core.json` |
 | Muted | Без звука | plugin push-notifications (muted) | `src/bb-0.50-plugins.json` |
 | My skills | Мои навыки | plugin skills (label, text) | `src/wave2-01.json` |
-| Name | Имя | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/wave2-03.json` |
+| Name | Имя | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (cardRow.label, text, label +1) | `src/wave2-03.json` |
 | Name cannot be empty. | Название не может быть пустым. | index, plugin thread-list (text) | `src/bb-0.50.json` |
 | Native Windows support, service tiers, and faster conversations | Нативная поддержка Windows, уровни сервиса и более быстрые разговоры | SettingsView (headline) | `src/bb-0.50.json` |
 | Navigate to threads on creation | Переходить к тредам при создании | SettingsView, thread-detail (text, title) | `src/wave2-03.json` |
@@ -604,6 +629,7 @@
 | None detected | Не обнаружено | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
 | None installed | Ничего не установлено | MachineSettingsView (text) | `src/batch3.json` |
 | None yet | Пока нет | plugin github (text) | `src/bb-0.50-plugins.json` |
+| None, or a sign-in if the server asks for one | Нет, или вход, если сервер его потребует | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | normalizePromptBlockquoteBoundaries(promptMentionSubstitution.content), \[promptMentionSubstitution.content\], ); const components = useMemo | *same as English* |  | `src/wave2-12.json` |
 | not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Not an issue | Не проблема |  | `core.json` |
@@ -674,6 +700,7 @@
 | Number(left.id !== machines.localDaemonHostId) - Number(right.id !== machines.localDaemonHostId), ); return ( | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Off | Выкл | SettingsView, ThreadInfoEntries, index +7 (badge, text, label +3) | `src/bb-0.50.json` |
 | Off until I turn it on | Выключено, пока я не включу | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
+| Off until it is switched on for a project or thread. | Выключено, пока его не включат для проекта или треда. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Off until turned on | Выключено, пока не включат | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Off until turned on for a project or thread (\`bb mcp-gateway access\`) | Выключено, пока не включат для проекта или треда (\`bb mcp-gateway access\`) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Off: anyone who can reach bb gets full access. | Выкл.: любой, кто может связаться с bb, получает полный доступ. | SettingsView (text) | `src/bb-0.52-01.json` |
@@ -685,7 +712,7 @@
 | Old | Старое | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.50.json` |
 | Old server copy | Старая копия сервера | MachineSettingsView (title) | `src/bb-0.50.json` |
 | Oldest first | Сначала старые | ToolsView (asc) | `src/bb-0.50.json` |
-| On | Вкл | plugin mcp-gateway, thread-and-compose, thread-detail +1 (text, label, selectedLabel) | `src/bb-0.50.json` |
+| On | Вкл | plugin mcp-gateway, thread-and-compose, thread-detail +1 (cardRow.value, text, label +1) | `src/bb-0.50.json` |
 | On desktop, right-click a link to | На десктопе кликни правой кнопкой по ссылке, чтобы |  | `src/wave5.json` |
 | On it. Spawning a worker thread. | Делаю. Создаю рабочий тред. |  | `src/wave2-09.json` |
 | On mobile, fix long-pressing a sidebar thread opening more than its menu, double taps starting a rename, closing a header menu moving the timeline, and sidebar and Thread Info icon alignment and safe-area padding. | На мобильных исправлено: долгое нажатие на тред в боковой панели открывало больше, чем его меню; двойные касания начинали переименование; закрытие меню заголовка двигало ленту; выравнивание иконок боковой панели и Thread Info и отступы безопасной области. |  | `src/wave5.json` |
@@ -719,9 +746,11 @@
 | Only plugins included with bb are running. | Запущены только плагины, входящие в bb. | index (description) | `src/bb-0.50.json` |
 | Only SKILL.md can be edited | Редактировать можно только SKILL.md | plugin skills (disabledReason) | `src/wave2-09.json` |
 | Only some projects | Только некоторые проекты | plugin mcp-gateway (title) | `src/bb-0.52-01.json` |
+| Only the definitions are copied: no keys, and nothing runs. | Копируются только определения: без ключей, и ничего не запускается. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only this computer can reach bb right now. Add a route so other machines and your phone can connect. | Сейчас bb доступен только с этого компьютера. Добавь маршрут, чтобы могли подключиться другие машины и телефон. | AddMachineDialog (emptyMessage) | `src/bb-0.51.json` |
 | Only this connection's tools | Только инструменты этого подключения | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Only this project ID | Только этот ID проекта | plugin storage-retention (description) | `src/bb-0.51.json` |
+| Only threads in this project. | Только треды этого проекта. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Only threads whose title contains this text | Только треды, в названии которых есть этот текст | plugin storage-retention (description) | `src/bb-0.51.json` |
 | Only ticked | Только отмеченные |  | `src/pi-gateways.json` |
 | Only whitespace changes. | Изменены только пробелы. | plugin git (text) | `src/bb-0.50-plugins.json` |
@@ -932,6 +961,7 @@
 | Other machines cannot reach localhost. Use a domain or shared-network address. | Другие машины не могут достучаться до localhost. Используй домен или адрес в общей сети. | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Other options | Другие варианты |  | `src/batch3.json` |
 | Other requirements | Другие требования | ToolsView (summary) | `src/wave2-06.json` |
+| Other threads get it only if it is switched on for them. | Другие треды получат его, только если его включат для них. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Other work | Другая работа | plugin workflows (title) | `src/bb-0.50-plugins.json` |
 | Other worktrees | Другие рабочие деревья | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Other… | Другое… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (text) | `src/wave5.json` |
@@ -985,35 +1015,5 @@
 | Paste the code | Вставь код | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code Anthropic shows after you sign in: | Вставь код, который Anthropic покажет после входа: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code here | Вставь код сюда | AddMachineDialog (placeholder) | `src/bb-0.50.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Вставь содержимое файла .env. Существующие переменные с тем же именем заменяются; ничего не сохраняется, пока ты не сохранишь раздел. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
-| Paste the key; bb sends it as Bearer | Вставь ключ; bb отправит его как Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| path is covered now. | теперь путь покрыт. |  | `src/wave2-12.json` |
-| Path not found | Путь не найден |  | `src/bb-0.50.json` |
-| path:\<directory\> | *same as English* |  | `src/wave2-12.json` |
-| pathSuggestions.suggestions .filter(isFilePathSuggestion) .map(toFileSearchSuggestion), \[pathSuggestions.suggestions\], ); const suggestions = useMemo | *same as English* |  | `src/wave2-12.json` |
-| Patrick Lee | *kept in English on purpose* |  | `src/wave2-03.json` |
-| Pattern-matched security warnings for code the agent writes. | Предупреждения безопасности по шаблонам для кода, создаваемого агентом. |  | `src/wave4-plugins.json` |
-| Pause automation | Приостановить автоматизацию | plugin automations (label) | `src/bb-0.50-plugins.json` |
-| Pause company logos | Приостановить показ логотипов |  | `src/wave2-10.json` |
-| Paused | Приостановлено | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.50.json` |
-| Pausing | Приостановка | plugin-frontend, plugin git (text) | `src/bb-0.50.json` |
-| Pay as you go | Оплата за использование | plugin provider-acp (label) | `src/bb-0.51.json` |
-| PDF preview | Предпросмотр PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
-| PDF viewer | Просмотр PDF | plugin pdf-preview (title) | `src/bb-0.50-plugins.json` |
-| pendingSkillIds.has(skill.id) ? ( | *same as English* |  | `src/wave2-12.json` |
-| Per-repo provisioning scripts, logs, and git-hook wiring for fresh bb worktrees. | Скрипты инициализации для каждого репозитория, логи и настройка git-хуков для новых рабочих деревьев bb. |  | `src/wave4-plugins.json` |
-| Per-run agent concurrency | Параллельность агентов на запуск | plugin workflows (label) | `src/bb-0.50-plugins.json` |
-| Performance | Производительность |  | `src/wave5.json` |
-| Permanently delete a thread in cold storage | Безвозвратно удалить тред из холодного хранилища | plugin storage-retention (summary) | `src/bb-0.51.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Безвозвратно удалять файлы после архивации, включая уже архивированные треды. Разговоры и загруженные вложения сохраняются. Закреплённые треды пропускаются. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Permanently, after this long in the archive. | Безвозвратно, после стольких дней в архиве. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
-| Permission denied | Доступ запрещён | thread-detail (text) | `src/wave2-10.json` |
-| Permission denied: | Доступ запрещен: | thread-detail (text) | `src/wave2-01.json` |
-| Permission grant interrupted | Выдача доступа прервана | thread-detail (text) | `src/wave2-10.json` |
-| Permission grant interrupted: | Выдача доступа прервана: | thread-detail (text) | `src/wave2-10.json` |
-| Permission granted | Доступ выдан | thread-detail (text) | `src/wave2-10.json` |
-| Permission granted for this session | Доступ выдан на эту сессию |  | `core.json` |
-| Permission granted for this turn | Доступ выдан на этот ход |  | `core.json` |
-| Permission granted: | Доступ выдан: | thread-detail (text) | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

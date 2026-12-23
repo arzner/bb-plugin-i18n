@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cloud | *same as English* | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
+| Cloud (detected) | Cloud (erkannt) |  | `src/bb-0.52-02.json` |
+| Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51.json` |
+| Code \& Reviews | *same as English* | marketplace (displayName) | `src/bb-0.50-26.json` |
+| Code block | Codeblock | plugin tasks (label) | `src/bb-0.50-34.json` |
+| Code expired | Code abgelaufen | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
 | Code expired, start again. | Code abgelaufen, beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Code expires in | Code läuft ab in | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
 | Code mode and direct tools | Code und direkt | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
@@ -437,12 +443,17 @@
 | Created | Erstellt | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.50-18.json` |
 | Created at | Erstellt am | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.50-24.json` |
 | Created task | Aufgabe erstellt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Created worktree | Worktree erstellt |  | `src/bb-0.52-setup.json` |
 | Creating | Erstellt | thread-detail (created, text) | `src/bb-0.50-22.json` |
 | Creating a join code… | Beitrittscode wird erstellt… |  | `src/bb-0.50-07.json` |
 | Creating commit | Commit wird erstellt | plugin git (text) | `src/bb-0.50-30.json` |
+| Creating environment | Umgebung wird erstellt |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | Manual machine setup wird erstellt… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | Modal Sandbox wird erstellt… |  | `src/bb-0.52-setup.json` |
 | Creating task | Erstellt Aufgabe | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Creating the sandbox… | Sandbox wird erstellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Thread wird erstellt | root-compose (text) | `src/bb-0.50-19.json` |
+| Creating worktree | Worktree wird erstellt |  | `src/bb-0.52-setup.json` |
 | Creating... | Wird erstellt… | root-compose (text) | `src/bb-0.50-16.json` |
 | Creating… | Wird erstellt… | plugin github (text) | `src/bb-0.50-31.json` |
 | Credential refused | Zugangsdaten abgelehnt |  | `src/bb-0.50-29.json` |
@@ -498,7 +509,7 @@
 | December 2, 2026 | 2. Dezember 2026 | SettingsView (date) | `src/bb-0.51.json` |
 | Decided | Entschieden |  | `src/bb-0.50-07.json` |
 | Decline | Ablehnen | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.50-32.json` |
-| Default | Standard | ModelReasoningMenu, SettingsView, ToolsView +6 (text, default, label +2) | `src/bb-0.50-16.json` |
+| Default | Standard | ModelReasoningMenu, SettingsView, ToolsView +7 (cardRow.label, text, default +3) | `src/bb-0.50-16.json` |
 | Default App | Standard-App | thread-detail (default-app) | `src/bb-0.50-22.json` |
 | Default apps | Standard-Apps | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | Standard-BB-Projekt | plugin github (label) | `src/bb-0.50-35.json` |
@@ -550,6 +561,7 @@
 | Delete automation? | Automatisierung löschen? | plugin automations (text) | `src/bb-0.50-28.json` |
 | Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | Zwischengespeicherte Plugin-Versionen löschen, die kein installiertes Plugin verwendet, etwa Reste früherer bb-Releases. | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Delete development data when its checkout is removed | Entwicklungsdaten löschen, wenn ihr Checkout entfernt wird | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.50-33.json` |
+| Delete every stored header | Alle gespeicherten Header löschen | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Delete folder | Ordner löschen | plugin tasks (confirmLabel) | `src/bb-0.50-34.json` |
 | Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone. | Ordner löschen, die keinem Thread mehr zugeordnet sind. Bestehende Threads und ihre Dateien bleiben erhalten. Das lässt sich nicht rückgängig machen. | plugin storage-retention (detail) | `src/bb-0.50-33.json` |
 | Delete label | Label löschen | plugin tasks (confirmLabel) | `src/bb-0.50-34.json` |
@@ -868,6 +880,7 @@
 | Environment not found | Umgebung nicht gefunden | index, plugin git (message, text) | `src/bb-0.50-05.json` |
 | Environment setup failed | Einrichtung der Umgebung fehlgeschlagen | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | Einrichtung der Umgebung fehlgeschlagen. | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | Einrichtung der Umgebung unterbrochen |  | `src/bb-0.52-setup.json` |
 | Environment starting | Umgebung startet | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | Umgebung nicht verfügbar | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.50-04.json` |
 | Environment unavailable. You can still view this thread’s history. | Umgebung nicht verfügbar. Du kannst den Verlauf dieses Threads weiterhin ansehen. | thread-detail (description) | `src/bb-0.50-22.json` |
@@ -894,9 +907,17 @@
 | Every free model will be saved | Alle kostenlosen Modelle werden gespeichert |  | `src/bb-0.50-08.json` |
 | Every linked thread is archived | Jeder verknüpfte Thread ist archiviert | plugin storage-retention (description) | `src/bb-0.50-33.json` |
 | Every machine is offline. Bring one online to browse its folders. | Alle Rechner sind offline. Bring einen online, um seine Ordner zu durchsuchen. | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
+| Every project | Jedes Projekt | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Every project in its home gets it unless switched off there. | Jedes Projekt, in dem sie existiert, erhält sie, sofern sie dort nicht ausgeschaltet wird. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every project, now and later. | Jedes Projekt, jetzt und künftig. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Every secret must be a non-empty single-line value no larger than 16 KiB. | Jedes Secret muss ein nicht leerer einzeiliger Wert von höchstens 16 KiB sein. | plugin secrets (text) | `src/bb-0.50-32.json` |
 | Every task matching the filters, unpaged, for views that show a whole project or filter. | Alle Aufgaben, die zu den Filtern passen, ohne Seitenaufteilung, für Ansichten, die ein ganzes Projekt oder einen Filter zeigen. | plugin tasks (experimental\_description) | `src/bb-0.50-34.json` |
 | Every thread | Jeder Thread | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Every thread in every project can use it. | Jeder Thread in jedem Projekt kann sie nutzen. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in that project can use it. | Jeder Thread in jenem Projekt kann sie nutzen. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in the project is affected. | Betrifft jeden Thread im Projekt. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in this project can use it. | Jeder Thread in diesem Projekt kann sie nutzen. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread there can use it. | Jeder Thread dort kann sie nutzen. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Everything after that message stays out of the handoff. | Alles nach dieser Nachricht bleibt außerhalb der Übergabe. |  | `src/bb-0.50-08.json` |
 | Examples | Beispiele | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.50-26.json` |
 | Exchanging authorization code for an API key... | Autorisierungscode wird gegen einen API-Schlüssel getauscht… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -990,26 +1011,5 @@
 | Failed to clean up plugin cache | Plugin-Cache konnte nicht bereinigt werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to clear Goal. | Ziel konnte nicht gelöscht werden. | plugin provider-codex (failureMessage) | `src/bb-0.50-32.json` |
 | Failed to close terminal. | Terminal konnte nicht geschlossen werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to connect to bb on this device | Verbindung zu bb auf diesem Gerät fehlgeschlagen | SettingsView (fallbackMessage) | `src/bb-0.50-20.json` |
-| Failed to copy | Kopieren fehlgeschlagen | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/bb-0.50-24.json` |
-| Failed to copy branch name | Branch-Name konnte nicht kopiert werden | plugin git, thread-detail (copyErrorMessage) | `src/bb-0.50-18.json` |
-| Failed to copy commit SHA | Commit-SHA konnte nicht kopiert werden | plugin git, thread-detail (copyErrorMessage, text) | `src/bb-0.50-18.json` |
-| Failed to copy directory | Verzeichnis konnte nicht kopiert werden | ThreadInfoEntries (text) | `src/bb-0.50-22.json` |
-| Failed to copy file contents | Dateiinhalt konnte nicht kopiert werden | FilePreview (errorMessage) | `src/bb-0.50-01.json` |
-| Failed to copy file name | Dateiname konnte nicht kopiert werden | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/bb-0.50-01.json` |
-| Failed to copy file path | Dateipfad konnte nicht kopiert werden | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/bb-0.50-01.json` |
-| Failed to copy marketplace link. | Marktplatz-Link konnte nicht kopiert werden. | ToolsView (errorMessage) | `src/bb-0.50-25.json` |
-| Failed to copy message link | Nachrichtenlink konnte nicht kopiert werden | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed to copy path. | Pfad konnte nicht kopiert werden. | ToolsView, plugin skills (errorMessage, text) | `src/bb-0.50-25.json` |
-| Failed to copy selection | Auswahl konnte nicht kopiert werden | ThreadTerminalView (errorMessage) | `src/bb-0.50-24.json` |
-| Failed to copy thread link | Thread-Link konnte nicht kopiert werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to copy value | Wert konnte nicht kopiert werden | plugin git, thread-detail (errorMessage) | `src/bb-0.50-18.json` |
-| Failed to create | Erstellen fehlgeschlagen |  | `core.json` |
-| Failed to create project. | Projekt konnte nicht erstellt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to create section. | Abschnitt konnte nicht erstellt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Failed to create thread | Thread konnte nicht erstellt werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to create thread. | Thread konnte nicht erstellt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to delete | Löschen fehlgeschlagen |  | `core.json` |
-| Failed to delete plugin | Plugin konnte nicht gelöscht werden |  | `src/bb-0.50-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

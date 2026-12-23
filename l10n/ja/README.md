@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5231 |
+| translated | 5280 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 838 |
-| hints with the name their place shows | 247 |
+| templates | 846 |
+| hints with the name their place shows | 272 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 122 |
+| sentences translated as one unit | 126 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy checkout value |
-| [2](strings-02.md) | Copy Claude authorization URL | Hidden sections |
-| [3](strings-03.md) | Hide | Open on skills.sh |
-| [4](strings-04.md) | Open or close the focused composer's mod… | Select the previous model of the compose… |
-| [5](strings-05.md) | Select the previous provider for the com… | Updating plan |
-| [6](strings-06.md) | Updating plugin… | ⚡ agent |
+| [1](strings-01.md) | % left | Copied text; image could not be copied |
+| [2](strings-02.md) | Copied to clipboard | Grant access… |
+| [3](strings-03.md) | Gray | Open file |
+| [4](strings-04.md) | Open file externally | Searching mentions… |
+| [5](strings-05.md) | Searching prompts | Unsaved changes |
+| [6](strings-06.md) | Unstar | ⚡ agent |
 
 ## Templates
 
@@ -885,6 +885,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Revoke all (`{n}`) shared ports on `{name}` | `{name}` の共有中のポートをすべて取り消す（`{n}`） |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | `{name}` アカウントのデバイス数が上限に達しました。このスマートフォンをペアリングするには、使わなくなったデバイスをダッシュボードで取り消してください。 |
 | · `{n}` viewing remotely | · リモートで閲覧中：`{n}` |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | ホスト `{name}` は削除されました。この共有を整理するには \`bb connect unexpose `{n}` --host `{name}`\` を実行してください。 |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | ホスト「`{name}`」（`{name2}`）のポート `{n}` を共有できません：このホストには bb connect のマシン認証情報がありません。設定 \> マシン の Connect から登録してください。 |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | ホスト「`{name}`」（`{name2}`）のポート `{n}` を共有できません：このホストは現在接続されていません。ホストをオンラインにしてから、もう一度お試しください。 |
 | Failed to send to main thread: {message} | メインのスレッドに送信できませんでした：{message} |
 | Failed to start side chat: {message} | サイドチャットを開始できませんでした：{message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | bb に `{name}` のプライベートな HTTPS アドレスを割り当てます。開けるのは tailnet 上のデバイスだけです。 |
@@ -927,6 +930,11 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code のデバイストークンの要求に失敗しました（ステータス `{n}`） |
 | Meta device token request failed with status `{n}` | Meta のデバイストークンの要求がステータス `{n}` で失敗しました |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex のデバイス認可がステータス `{n}` で失敗しました |
+| Its tools are named `{name}`\_\_\<tool\>. | ツール名は `{name}`\_\_\<tool\> になります。 |
+| Now `{name}`. Its sign-in is forgotten. | 現在は `{name}` です。サインイン情報は消去されます。 |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | プロジェクト `{name}`。コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 |
+| `{n}` keys, which you enter next | `{n}` 個のキー（次に入力します） |
+| `{n}` new keys, which you enter next | `{n}` 個の新しいキー（次に入力します） |
 
 ## Hints with the name their place shows
 
@@ -1149,6 +1157,31 @@ in its place, never for another label of the same shape.
 | `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`。このフォルダーが存在するまで、エージェントは使用できません。 |
 | `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`。これらのフォルダーが存在するまで、エージェントは使用できません。 |
 | No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name2}` の後 `{name}`秒間、プロバイダーの動きがありません |
+| Using folder: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 使用するフォルダー：`{name}` |
+| Using branch: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 使用するブランチ：`{name}` |
+| Using branch: `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 使用するブランチ：`{name}`（`{name2}`） |
+| Using a warm worktree at `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`（`{name2}`）の準備済みワークツリーを使用しています |
+| Using a warm worktree at the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 最後に取得した `{name}`（`{name2}`）の準備済みワークツリーを使用しています。最新でない可能性があります |
+| Moved the warm worktree from `{name}` to `{name2}`; setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 準備済みワークツリーを `{name}` から `{name2}` に移動しました。セットアップを再実行します |
+| Moved the warm worktree of `{name}` from `{name2}` to `{name3}`; its setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` の準備済みワークツリーを `{name2}` から `{name3}` に移動しました。セットアップを再実行します |
+| Skipped `{name}`: it is no longer one of this project's folders | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` をスキップしました：このプロジェクトのフォルダーではなくなりました |
+| Fetching `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` を取得しています |
+| Fetched `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` を取得しました |
+| Using the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 最後に取得した `{name}`（`{name2}`）を使用しています。最新でない可能性があります |
+| Copied `{name}` file(s) from .worktreeinclude | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | .worktreeinclude から `{name}` 件のファイルをコピーしました |
+| Worktree at `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ワークツリー：`{name}` |
+| Created branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` を作成しました |
+| Building the `{name}` Modal image (first launch)… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal イメージ `{name}` をビルドしています（初回起動）… |
+| Preparing the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal イメージ `{name}` を準備しています… |
+| Using the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal イメージ `{name}` を使用しています… |
+| Waiting to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` の作成を待っています |
+| Ready to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` を作成する準備ができました |
+| Creating branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` を作成しています |
+| Waiting to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` への切り替えを待っています |
+| Ready to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` に切り替える準備ができました |
+| Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` に切り替えています |
+| Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | ブランチ `{name}` に切り替えました |
+| Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | すでにブランチ `{name}` にいます |
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 分割で開いています |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 分割で開いています；{label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 分割で開いているスレッドがあります |
@@ -1382,6 +1415,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | すべて取り消す（ │ \[…\] │ ） | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | 接続開始 │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | 利用不可 — │ 不明な理由 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | 利用不可 — │ 共有 URL はまだ確定していません。 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | 利用不可 — │ ホスト `{name}` は削除されました。この共有を整理するには \`bb connect unexpose `{n}` --host `{name2}`\` を実行してください。 | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 利用不可 — │ ホスト「`{name}`」（`{name2}`）のポート `{n}` を共有できません：このホストには bb connect のマシン認証情報がありません。設定 \> マシン の Connect から登録してください。 | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 利用不可 — │ ホスト「`{name}`」（`{name2}`）のポート `{n}` を共有できません：このホストは現在接続されていません。ホストをオンラインにしてから、もう一度お試しください。 | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | 利用不可 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 | `{n}` │ plugins · | `{n}` │ 件のプラグイン · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
 | `{n}` │ plugins · │ Refreshed `{name}` | `{n}` │ 件のプラグイン · │ 更新日時：`{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |

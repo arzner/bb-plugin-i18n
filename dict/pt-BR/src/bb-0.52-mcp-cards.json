@@ -1,0 +1,110 @@
+[
+ {
+  "en": "Also deleted",
+  "pt-BR": "Também excluídos"
+ },
+ {
+  "en": "Key",
+  "pt-BR": "Chave"
+ },
+ {
+  "en": "Protocol",
+  "pt-BR": "Protocolo"
+ },
+ {
+  "en": "This thread",
+  "pt-BR": "Esta conversa"
+ },
+ {
+  "en": "Turn on tools",
+  "pt-BR": "Ativar ferramentas"
+ },
+ {
+  "en": "Used by",
+  "pt-BR": "Usada por"
+ },
+ {
+  "en": "Where it exists",
+  "pt-BR": "Onde existe"
+ },
+ {
+  "en": "A new API key, which you enter next",
+  "pt-BR": "Uma nova chave de API, que você informa a seguir"
+ },
+ {
+  "en": "An API key, which you enter next",
+  "pt-BR": "Uma chave de API, que você informa a seguir"
+ },
+ {
+  "en": "Delete every stored header",
+  "pt-BR": "Excluir todos os cabeçalhos salvos"
+ },
+ {
+  "en": "Every project",
+  "pt-BR": "Todos os projetos"
+ },
+ {
+  "en": "Follow its project",
+  "pt-BR": "Seguir o projeto dela"
+ },
+ {
+  "en": "Follow the default",
+  "pt-BR": "Seguir o padrão"
+ },
+ {
+  "en": "None, or a sign-in if the server asks for one",
+  "pt-BR": "Nenhum, ou um login se o servidor pedir"
+ },
+ {
+  "en": "Every project in its home gets it unless switched off there.",
+  "pt-BR": "Todo projeto onde ela existe a recebe, a menos que seja desativada lá."
+ },
+ {
+  "en": "Every project, now and later.",
+  "pt-BR": "Todos os projetos, agora e no futuro."
+ },
+ {
+  "en": "Every thread in every project can use it.",
+  "pt-BR": "Qualquer conversa de qualquer projeto pode usá-la."
+ },
+ {
+  "en": "Every thread in that project can use it.",
+  "pt-BR": "Qualquer conversa daquele projeto pode usá-la."
+ },
+ {
+  "en": "Every thread in the project is affected.",
+  "pt-BR": "Afeta todas as conversas do projeto."
+ },
+ {
+  "en": "Every thread in this project can use it.",
+  "pt-BR": "Qualquer conversa deste projeto pode usá-la."
+ },
+ {
+  "en": "Every thread there can use it.",
+  "pt-BR": "Qualquer conversa ali pode usá-la."
+ },
+ {
+  "en": "If it asks, you sign in next.",
+  "pt-BR": "Se ele pedir, você faz login a seguir."
+ },
+ {
+  "en": "Off until it is switched on for a project or thread.",
+  "pt-BR": "Desativada até ser ativada para um projeto ou conversa."
+ },
+ {
+  "en": "Only the definitions are copied: no keys, and nothing runs.",
+  "pt-BR": "Só as definições são copiadas: sem chaves, e nada é executado."
+ },
+ {
+  "en": "Only threads in this project.",
+  "pt-BR": "Só conversas deste projeto."
+ },
+ {
+  "en": "Other threads get it only if it is switched on for them.",
+  "pt-BR": "Outras conversas só a recebem se ela for ativada para elas."
+ },
+ {
+  "en": "Someone switched these off. They come back for every agent.",
+  "pt-BR": "Alguém as desativou. Elas voltam para todos os agentes."
+ }
+]

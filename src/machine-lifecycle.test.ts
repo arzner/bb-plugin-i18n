@@ -299,9 +299,10 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
     expect(text("issue")).toBe(long);
   });
 
-  it("keeps the machine's wait reason in a thread's setup transcript, like every line of it", () => {
-    // The transcript is a `pre`, which the plugin never translates: its
-    // other steps ("Creating environment", a provider's output) stay too.
+  it("keeps a setup transcript outside a thread's setup row, like any `pre`", () => {
+    // Only the body of a thread's setup row is read line by line (#418,
+    // translate.ts `SETUP_ROW_ID`, server-text-leftovers.test.ts): a `pre`
+    // anywhere else stays protected, bb's steps in it too.
     const lines = "Creating Modal Sandbox…\nBootstrapping machine\nCreating environment";
     start(setupTranscript(lines));
     expect(text("setup")).toBe(lines);

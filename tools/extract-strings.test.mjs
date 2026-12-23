@@ -7,6 +7,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import {
   CAPABILITY_DETAIL,
+  CARD_ROW_DETAIL,
+  CARD_ROW_LABEL,
+  CARD_ROW_VALUE,
   CLI_COMMAND_SUMMARY,
   extract,
   extractTemplates,
@@ -561,6 +564,34 @@ describe("extract", () => {
         'const computedKind = { kind: k, id: "x", label: "x", detail: "Computed kind fixture detail" };',
       ].join("\n"),
     );
+    // The rows of a plugin server's cards (#419), as bb 0.52's MCP gateway
+    // builds them: a row builder, its helpers' `{ value, detail }`, the
+    // audience picker's options, values through a local name, a joined
+    // detail; and what is no row.
+    file(
+      "server/dist/builtin-plugins/cards-fixture/dist/server.js",
+      [
+        "function o(f,n){return f}",
+        "function Ot(e,t,r={}){return{label:e,value:t,mono:r.mono??!1,detail:r.detail??null}}o(Ot,`row`);",
+        "function Px(e,t){return{label:e,value:t,tone:null}}",
+        "var u=o(async(E,g)=>g===null?{value:`Every fixture project`,detail:`Every fixture thread can use it.`}:{value:`Fixture project ${g}`,detail:`Fixture threads there can use it.`},`homeLabel`);",
+        "var d=[{value:`all`,label:`All fixture projects`,detail:`Every fixture project, now and later.`},{value:`every`,label:`Every fixture thread`,detail:`Every fixture thread there.`}];",
+        "function card(w,C,A,N){let rows=[Ot(`Fixture sign-in`,w.length===1?`A fixture key, which you enter next`:`${w.length} fixture keys, which you enter next`,{detail:`Sent as the ${w.join(`, `)} fixture ${w.length===1?`header`:`headers`}.`}),Ot(`Fixture address`,C.url,{mono:!0}),Ot(C.slug,`x`,{mono:!0,detail:`Its fixture tools are named ${C.slug}__<tool>.`})];",
+        "  if(A){let N=A.own?`This fixture thread`:`Fixture thread ${A.id}`,T=A.on?`On`:`Follow its fixture project`;rows.push(Ot(N,T))}",
+        "  if(A){let T=A.on?`Fixture other`:`Fixture another`;rows.push(Px(T,`Fixture not a row`))}",
+        "  rows.push(Ot(C.name,C.url,{detail:[`From fixture ${C.agent}, ${C.path}`,...C.needs.length===0?[]:[`You enter fixture next: ${C.needs.join(`, `)}`]].join(`. `)}));",
+        "  let label=`Fixture unused label`;",
+        // A name declared again in a block or a function inside, and a local value named like the builder (review of #419).
+        "  {let S=`Fixture outer only`;{let S=`Fixture inner label`;rows.push(Ot(S,`x`))}const f=S=>Ot(S,`x`);f(1)}",
+        "  const local=Ot=>Ot(`Fixture shadowed label`,`Fixture shadowed value`);local(Px);",
+        "  {let L=`Fixture loop outer`;for(let L of C.list)rows.push(Ot(L,`x`));try{f()}catch(L){rows.push(Ot(L,`x`))}}",
+        // A `var` of a loop is the same name as before it.
+        "  {var V=`Fixture var label`;for(var V,i=0;i<C.list.length;i++)rows.push(Ot(V,C.list[i]))}",
+        // A caught error named like the builder holds in its `catch` only: the call after it is the builder's.
+        "  try{f()}catch(Ot){g(Ot)}rows.push(Ot(`Fixture after catch`,`x`));",
+        "  return{rows,warnings:[{value:`x`,note:`Fixture value without detail`}],message:`Fixture message`}}",
+      ].join("\n"),
+    );
   });
 
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -796,6 +827,60 @@ describe("extract", () => {
     }
     const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
     expect(shapes.get("Mentions fixture with {}")).toEqual({ shape: "Mentions fixture with {}", where: ["server"], as: DETAIL });
+  });
+
+  it("reads the label, value and detail of a plugin server's card rows (#419)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    const where = ["plugin:cards-fixture/server"];
+    const as = (position) => ({ where, as: [position] });
+    for (const [text, position] of [
+      ["Fixture sign-in", CARD_ROW_LABEL],
+      ["Fixture address", CARD_ROW_LABEL],
+      ["This fixture thread", CARD_ROW_LABEL],
+      ["A fixture key, which you enter next", CARD_ROW_VALUE],
+      ["Follow its fixture project", CARD_ROW_VALUE],
+      ["Every fixture project", CARD_ROW_VALUE],
+      ["Every fixture thread can use it.", CARD_ROW_DETAIL],
+      ["Fixture threads there can use it.", CARD_ROW_DETAIL],
+      ["Every fixture project, now and later.", CARD_ROW_DETAIL],
+      ["Every fixture thread there.", CARD_ROW_DETAIL],
+    ]) {
+      expect(byText.get(text), text).toEqual({ en: text, ...as(position) });
+    }
+    // An option's id beside its label, `On` (a value both ways), and what no
+    // card's row holds: another builder's, a value without a detail, a local
+    // name passed to no builder.
+    expect(byText.get("Fixture inner label"), "Fixture inner label").toEqual({ en: "Fixture inner label", ...as(CARD_ROW_LABEL) });
+    expect(byText.get("Fixture after catch"), "Fixture after catch").toEqual({ en: "Fixture after catch", ...as(CARD_ROW_LABEL) });
+    expect(byText.get("Fixture var label"), "Fixture var label").toEqual({ en: "Fixture var label", ...as(CARD_ROW_LABEL) });
+    for (const absent of [
+      "all",
+      "every",
+      "Fixture not a row",
+      "Fixture other",
+      "Fixture value without detail",
+      "Fixture unused label",
+      "Fixture outer only",
+      "Fixture loop outer",
+      "Fixture shadowed label",
+      "Fixture shadowed value",
+    ]) {
+      expect(byText.get(absent)?.as.some((position) => position.startsWith("cardRow.")) ?? false, absent).toBe(false);
+    }
+    expect(byText.get("All fixture projects")?.as).toEqual(["label"]);
+    const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
+    for (const [shape, position] of [
+      ["Fixture thread {}", CARD_ROW_LABEL],
+      ["{} fixture keys, which you enter next", CARD_ROW_VALUE],
+      ["Fixture project {}", CARD_ROW_VALUE],
+      ["Sent as the {} fixture {}.", CARD_ROW_DETAIL],
+      // A placeholder of bb's own in a detail (`isPlaceLineText`), the pieces of a joined detail.
+      ["Its fixture tools are named {}__<tool>.", CARD_ROW_DETAIL],
+      ["From fixture {}, {}", CARD_ROW_DETAIL],
+      ["You enter fixture next: {}", CARD_ROW_DETAIL],
+    ]) {
+      expect(shapes.get(shape), shape).toEqual({ shape, ...as(position) });
+    }
   });
 
   it.each([

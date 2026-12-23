@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to connect to bb on this device | Verbindung zu bb auf diesem Gerät fehlgeschlagen | SettingsView (fallbackMessage) | `src/bb-0.50-20.json` |
+| Failed to copy | Kopieren fehlgeschlagen | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/bb-0.50-24.json` |
+| Failed to copy branch name | Branch-Name konnte nicht kopiert werden | plugin git, thread-detail (copyErrorMessage) | `src/bb-0.50-18.json` |
+| Failed to copy commit SHA | Commit-SHA konnte nicht kopiert werden | plugin git, thread-detail (copyErrorMessage, text) | `src/bb-0.50-18.json` |
+| Failed to copy directory | Verzeichnis konnte nicht kopiert werden | ThreadInfoEntries (text) | `src/bb-0.50-22.json` |
+| Failed to copy file contents | Dateiinhalt konnte nicht kopiert werden | FilePreview (errorMessage) | `src/bb-0.50-01.json` |
+| Failed to copy file name | Dateiname konnte nicht kopiert werden | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/bb-0.50-01.json` |
+| Failed to copy file path | Dateipfad konnte nicht kopiert werden | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/bb-0.50-01.json` |
+| Failed to copy marketplace link. | Marktplatz-Link konnte nicht kopiert werden. | ToolsView (errorMessage) | `src/bb-0.50-25.json` |
+| Failed to copy message link | Nachrichtenlink konnte nicht kopiert werden | thread-detail (text) | `src/bb-0.50-22.json` |
+| Failed to copy path. | Pfad konnte nicht kopiert werden. | ToolsView, plugin skills (errorMessage, text) | `src/bb-0.50-25.json` |
+| Failed to copy selection | Auswahl konnte nicht kopiert werden | ThreadTerminalView (errorMessage) | `src/bb-0.50-24.json` |
+| Failed to copy thread link | Thread-Link konnte nicht kopiert werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to copy value | Wert konnte nicht kopiert werden | plugin git, thread-detail (errorMessage) | `src/bb-0.50-18.json` |
+| Failed to create | Erstellen fehlgeschlagen |  | `core.json` |
+| Failed to create project. | Projekt konnte nicht erstellt werden. | index (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to create section. | Abschnitt konnte nicht erstellt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Failed to create thread | Thread konnte nicht erstellt werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to create thread. | Thread konnte nicht erstellt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to delete | Löschen fehlgeschlagen |  | `core.json` |
+| Failed to delete plugin | Plugin konnte nicht gelöscht werden |  | `src/bb-0.50-08.json` |
 | Failed to delete queued message | Nachricht aus der Warteschlange konnte nicht gelöscht werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to delete queued message. | Nachricht aus der Warteschlange konnte nicht gelöscht werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to delete skill. | Skill konnte nicht gelöscht werden. | plugin skills (text) | `src/bb-0.50-25.json` |
@@ -290,7 +311,9 @@
 | Folder worktrees: | Ordner-Worktrees: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Ordner | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-34.json` |
 | Folders missing on this machine | Ordner fehlen auf diesem Rechner |  | `src/bb-0.52-notices.json` |
+| Follow its project | Wie im Projekt | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Follow primary thread | Dem Haupt-Thread folgen |  | `src/bb-0.50-08.json` |
+| Follow the default | Wie der Standard | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Follow-up started | Nachfrage gestartet |  | `src/bb-0.50-08.json` |
 | Footer icons | Symbole der Fußzeile | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
 | Footnotes | Fußnoten | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -443,7 +466,7 @@
 | Have a pairing code? | Hast du einen Kopplungscode? | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
 | have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here. | spiele gerade mit Tiling-Fensterverwaltung für Agent-Unterhaltungen herum. ist ein bisschen zu verrückt, aber ich glaube, da steckt was drin. |  | `src/bb-0.50-09.json` |
 | Header | *same as English* | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | Header |  | `src/bb-0.50-09.json` |
+| Headers | Header | plugin mcp-gateway (cardRow.label) | `src/bb-0.50-09.json` |
 | Headers supplied by a command cannot be imported. | Header, die ein Befehl liefert, können nicht importiert werden. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Überschrift | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Headless browser | Headless-Browser | plugin browser-automation (text) | `src/bb-0.50-28.json` |
@@ -522,6 +545,7 @@
 | Icons on the left edge | Symbole am linken Rand | plugin navigation (description) | `src/bb-0.50-31.json` |
 | Idle | Inaktiv | plugin tasks (label) | `src/bb-0.50-29.json` |
 | Idle provider session release | Freigabe inaktiver Anbieter-Sitzungen |  | `src/bb-0.50-09.json` |
+| If it asks, you sign in next. | Falls er fragt, meldest du dich als Nächstes an. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | If you give us your email address to follow releases, we keep it to send you those emails, and nothing else. Every email has an unsubscribe link. | Wenn du uns deine E-Mail-Adresse gibst, um Releases zu verfolgen, speichern wir sie, um dir diese E-Mails zu schicken, und für nichts anderes. Jede E-Mail enthält einen Abmeldelink. |  | `src/bb-0.50-09.json` |
 | Ignored invalid realtime message | Ungültige Echtzeitnachricht ignoriert | index (text) | `src/bb-0.50-03.json` |
 | Image | Bild | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.50-18.json` |
@@ -736,6 +760,7 @@
 | Keeps threads in the smart zone, by tracking context against a limit you set rather than the provider's full window. | Hält Threads im grünen Bereich, indem der Kontext gegen ein von dir gesetztes Limit statt gegen das volle Fenster des Anbieters gemessen wird. |  | `src/bb-0.50-09.json` |
 | Kept because a program is still running in this folder | Behalten, weil in diesem Ordner noch ein Programm läuft | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | Behalten, weil BB auf diesem Rechner noch nicht nach laufenden Programmen suchen kann; aktualisiere BB auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Key | Schlüssel | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | key found automatically | Schlüssel wird automatisch gefunden |  | `src/bb-0.50-09.json` |
 | key from a command | Schlüssel aus einem Befehl |  | `src/bb-0.50-09.json` |
 | key from a template | Schlüssel aus einer Vorlage |  | `src/bb-0.50-09.json` |
@@ -967,7 +992,7 @@
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Weniger CPU, schnellerer Start und stabilere Runden – dazu bb harness, MCP-Verbindungen, Geräteanmeldung und Sammelantwort | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Kleinere Zahlen kommen in der Failover-Reihenfolge zuerst. Bei Gleichstand gilt die Reihenfolge, in der die Konten hinzugefügt wurden. Bestehende Unterhaltungen bleiben angeheftet. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Lowercase letters, numbers, and dashes only. | Nur Kleinbuchstaben, Ziffern und Bindestriche. |  | `src/bb-0.50-09.json` |
-| Machine | Rechner | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.50-18.json` |
+| Machine | Rechner | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +3 (aria-label, cardRow.label, text +3) | `src/bb-0.50-18.json` |
 | Machine access | Rechnerzugriff |  | `src/bb-0.50-01.json` |
 | Machine cleanup failed | Aufräumen des Rechners fehlgeschlagen | plugin-frontend (cleanup-failed, text) | `src/bb-0.50-16.json` |
 | Machine connected | Rechner verbunden | server (report.step) | `src/bb-0.52-03.json` |
@@ -986,30 +1011,5 @@
 | Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Rechner wird entfernt | plugin-frontend (removing, text) | `src/bb-0.50-16.json` |
 | Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
-| Machine setup cancelled | Einrichtung des Rechners abgebrochen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
-| Machine setup closed | Einrichtung des Rechners geschlossen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
-| Machine status | Rechnerstatus | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
-| Machine storage | Speicher des Rechners | plugin storage-retention (text, title) | `src/bb-0.50-33.json` |
-| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Das Pausieren des Rechners wurde unterbrochen; die Wiederherstellung verwendet die zuletzt gespeicherte Ressource des Anbieters. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Machine tokens | Rechner-Tokens | plugin account-pool (label, title) | `src/bb-0.50-27.json` |
-| machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | Tunnel der Rechner geben einen hängenden Handshake auf, etwa wenn der Computer mitten im Verbindungsaufbau schläft, und verbinden sich neu. bb connect next zeigt eine bb-Seite statt der Fehlerseite von frp. |  | `src/bb-0.50-09.json` |
-| Machine type | Rechnertyp | MachineSettingsView (title) | `src/bb-0.52-01.json` |
-| Machine updates | Updates der Rechner |  | `src/bb-0.50-09.json` |
-| Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Rechner, dessen Checkout eingestellt wird, mit der ID aus \`bb host list\`; optional, wenn das Projekt nur einen Checkout hat | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Machine: Loading… | Rechner: Wird geladen… |  | `core.json` |
-| Machine: No machines | Rechner: Keine Rechner |  | `core.json` |
-| Machines | Rechner | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `src/bb-0.50-15.json` |
-| Machines and apps use this address to reach the server on | Rechner und Apps erreichen den Server über diese Adresse auf | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
-| Machines and configuration | Rechner und Konfiguration |  | `src/bb-0.50-09.json` |
-| Machines cannot reach this bb yet | Rechner können dieses bb noch nicht erreichen | root-compose (text, title) | `src/bb-0.50-16.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | Rechner lernen jede Route aus Einstellungen → Rechner (etwa bb connect, Tailscale, das lokale Netzwerk oder deine eigene Adresse) und verbinden sich über die oberste in deiner Reihenfolge, die antwortet; fällt sie aus, nehmen sie die nächste. Ermöglicht eine Route über das lokale Netzwerk. Gilt ab der nächsten Verbindung jedes Rechners. |  | `src/bb-0.51.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Rechner lernen jede Route aus Einstellungen → Rechner (etwa bb connect, Tailscale, das lokale Netzwerk oder deine eigene Adresse) und verbinden sich über die oberste in deiner Reihenfolge, die antwortet. Fügt Einstellungen → Geräte hinzu, wo du andere Browser, Handys und Computer anmeldest und eine Anmeldung verlangen kannst, die die Route über das lokale Netzwerk braucht. Wer dies ausschaltet, schaltet auch „Anmeldung verlangen“ aus. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Machines offline | Rechner offline | sidebar-update-preferences (text) | `src/bb-0.50-03.json` |
-| macOS or Linux | macOS oder Linux | AddMachineDialog (label) | `src/bb-0.50-01.json` |
-| Main | Haupt | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
-| Make bb yours | Passe bb an dich an | OnboardingFirstRun (title) | `src/bb-0.50-03.json` |
-| Make default | Als Standard festlegen | plugin bb-harness (text) | `src/bb-0.50-09.json` |
-| Make prompt box larger | Eingabefeld vergrößern |  | `src/bb-0.50-09.json` |
-| Make prompt box smaller | Eingabefeld verkleinern |  | `src/bb-0.50-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

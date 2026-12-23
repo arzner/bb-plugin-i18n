@@ -19,6 +19,8 @@ import {
   LABEL_PLACES,
   readLabel,
   readNotice,
+  SETUP_BODY_FIRST_WORDS,
+  SETUP_BODY_LEADS,
   toldHolds,
   toldOf,
   translateNotice,
@@ -134,6 +136,7 @@ import {
   WARNING_ROW_ID,
   DIAGNOSTIC_ROW_ID,
   OPERATION_ROW_ID,
+  SETUP_ROW_ID,
   ROW_DETAIL_SELECTOR,
   PROTECTED_BESIDES_PRE,
   ONGOING_TITLE_SELECTOR,
@@ -793,8 +796,50 @@ const LABELLED_MENU = '[role="menu"][aria-labelledby],[role="dialog"][aria-label
 const MENU_LABEL = 'button[aria-haspopup="menu"][id],h2[id]';
 /** Where a machine picker's `title` reads "Machine: <name>": its value, or the span of its menu's button. */
 const PICKER_TITLE = '[data-option-display],button[aria-haspopup="menu"] > span[title]:first-child';
-/** Where a picker shows the name of what it picks, a machine's or a usage location's (`pickerShowsName`). */
-const PICKER_NAMES = `${PICKER_NAME_SELECTOR},${USAGE_PICKER_NAME_SELECTOR}`;
+/**
+ * A piece of a row of the MCP gateway's cards in a thread (#419,
+ * mcp-gateway app `oi`, its server's `Ot`): the row's label (`dt`), its
+ * value and the line under it (the spans of `dd`). Where one is a name or
+ * a value of the connection's (`mcpCardShowsName`), it stays as written.
+ */
+const MCP_CARD_ROW = '[data-bb-plugin="bb--mcp-gateway"] section > dl > div[class~="contents"]';
+const MCP_CARD_PIECE = `${MCP_CARD_ROW} > dt, ${MCP_CARD_ROW} > dd > span`;
+/**
+ * bb's labels of a card's rows (bb 0.52 mcp-gateway server `Ot`'s first
+ * argument, the audience picker's `ei`): any other label is a server's
+ * name (the import card's row of a server) or one of bb's around a free
+ * name (`MCP_CARD_LABEL_SHAPES`).
+ */
+const MCP_CARD_LABELS: ReadonlySet<string> = new Set([
+  "Address",
+  "Sign-in",
+  "Short name",
+  "Protocol",
+  "Machine",
+  "Name",
+  "Key",
+  "Headers",
+  "Where it exists",
+  "Default",
+  "This thread",
+  "Turn on tools",
+  "Used by",
+  "Also deleted",
+  "Projects",
+  "Threads",
+]);
+/** The import card's title starts so; its one row of bb's is the machine's (the others are servers'). */
+const MCP_IMPORT_TITLE = "Import ";
+/** The audience picker in a row of a card (`ei`: Radix's radio group in the value's place). */
+const MCP_CARD_PICKER = ':scope > dd > [role="radiogroup"]';
+const MCP_IMPORT_LABEL = "Machine";
+/** bb's labels of a row around a free name: a project's and another thread's switch (the change card). */
+const MCP_CARD_LABEL_SHAPES = /^(?:This project \(.+\)|Project .+|Thread .+)$/s;
+/** bb's rows whose value is a name of the connection's (a machine's, the old and the new name) and whose line under it lists names (the headers). */
+const MCP_CARD_NAMED_VALUES: ReadonlySet<string> = new Set(["Machine", "Name"]);
+const MCP_CARD_NAMED_DETAILS: ReadonlySet<string> = new Set(["Headers"]);
+/** Where a picker shows the name of what it picks, a machine's or a usage location's (`pickerShowsName`), or a card's row of the MCP gateway a name (#419). */
+const PICKER_NAMES = `${PICKER_NAME_SELECTOR},${USAGE_PICKER_NAME_SELECTOR},${MCP_CARD_PIECE}`;
 /** The usage panel's picker of a machine or a usage source: the header's one menu button (bb 0.43 to 0.52). */
 const USAGE_PANEL_PICKER = '[data-provider-usage-header] button[aria-haspopup="menu"]';
 /** The usage panel's header (bb 0.52's `provider-usage`), right before its tab panel. */
@@ -1089,12 +1134,123 @@ const OPERATION_DETAILS: ReadonlySet<string> = new Set([
   "Thread released from parent",
   "Thread transferred to new parent",
 ]);
+/**
+ * bb's steps of a thread's setup that stand on a line of the setup row's
+ * body exactly so (#418, `rowDetail`, `setupBodyText`; traced in bb 0.52):
+ * the server's own (its first step of a thread whose environment bb
+ * prepares, an environment provider's environment before its first step
+ * (`Preparing <provider>…`, `Restoring <provider>…`; a machine provider's
+ * `Creating <provider>…`), by the built-in providers' names; its failure
+ * entry, a stop on request, the project's set-up on a new machine); the
+ * host daemon's step of the project's setup script (`.bb-env-setup.sh`);
+ * a machine provider's (bb's enrolled machine) and an environment
+ * provider's steps (`report.step`: the Modal plugin's, the Worktree
+ * plugin's own and those its host reports, which reach the thread through
+ * the plugin's server without their time). Only these exact entries read
+ * a line; bb's steps around a value are `notice-row` entries of the body
+ * (name-hints.ts `SETUP_BODY_NOTICES`).
+ */
+const SETUP_STEPS: ReadonlySet<string> = new Set([
+  "Preparing environment",
+  "Creating environment",
+  "Preparing Worktree\u2026",
+  "Preparing Project checkout\u2026",
+  "Preparing Personal folder\u2026",
+  "Restoring Worktree\u2026",
+  "Restoring Project checkout\u2026",
+  "Restoring Personal folder\u2026",
+  "Creating Modal Sandbox\u2026",
+  "Creating Manual machine setup\u2026",
+  "Environment setup failed",
+  "Provisioning stopped by user request",
+  "Setting up project on machine",
+  "Running .bb-env-setup.sh",
+  "Preparing machine enrollment",
+  "Run the enrollment command shown below",
+  "Machine connected",
+  "Starting enrolled machine",
+  "Bootstrapping machine",
+  "Waiting for machine connection",
+  "Creating the sandbox\u2026",
+  "Restoring the sandbox\u2026",
+  "Snapshotting the filesystem\u2026",
+  "Setup runs again in the warm worktree after its folders moved",
+  "Removing the worktree an earlier attempt left behind",
+  "Removed the worktree an earlier attempt left behind",
+  "Creating worktree",
+  "Created worktree",
+]);
+/**
+ * bb's steps that it writes with their duration after them (server
+ * `formatProvisioningTranscriptEntryText`: a completed or failed step with
+ * `metadata.durationMs`): the host daemon's end of the setup script, the
+ * server's failure and interruption entries, and its line of how long the
+ * setup took (`provisioningTerminalDetailLine`, the row's titles). Only
+ * these are read with a duration (`SETUP_DURATION`), and these only so
+ * but the failure, which bb also writes without one.
+ */
+const SETUP_TIMED_STEPS: ReadonlySet<string> = new Set([
+  ".bb-env-setup.sh finished",
+  ".bb-env-setup.sh failed",
+  ".bb-env-setup.sh cancelled",
+  "Environment setup failed",
+  "Environment setup interrupted",
+  "Provisioned thread",
+  "Provisioning thread failed",
+  "Provisioning thread interrupted",
+]);
+/**
+ * bb's steps that it writes after a folder's label ("api: Running
+ * .bb-env-setup.sh"): the host daemon's steps of a folder's setup script
+ * (`labelledHookProgress`) and the Worktree plugin's host's steps of a
+ * folder's worktree (`createFolders` → `prefixProgress`: its fetch, the
+ * worktree, the files `.worktreeinclude` names, where it is) and of a
+ * folder's branch (the server's `labelledReport` around `nameBranch`: the
+ * branch, a worktree an earlier attempt left behind). An entry of the body
+ * is named by its English (`SETUP_BODY_NOTICES`).
+ */
+const SETUP_LABELLED_STEPS: ReadonlySet<string> = new Set([
+  "Running .bb-env-setup.sh",
+  ".bb-env-setup.sh finished",
+  ".bb-env-setup.sh failed",
+  ".bb-env-setup.sh cancelled",
+  "Removing the worktree an earlier attempt left behind",
+  "Removed the worktree an earlier attempt left behind",
+  "Creating worktree",
+  "Created worktree",
+  "Fetching {name}",
+  "Fetched {name}",
+  "Using the last fetched {name} ({name2}); it may be out of date",
+  "Copied {name} file(s) from .worktreeinclude",
+  "Worktree at {name}",
+  "Created branch {name}",
+]);
+/**
+ * The words of the steps bb writes only after a folder's label: where a
+ * folder's worktree is (the workspace's own is "Using folder: …").
+ */
+const SETUP_LABELLED_ONLY_LEADS: readonly string[] = ["Worktree at "];
+/** The words the labelled entries of the body start with (`SETUP_LABELLED_STEPS`, up to the value). */
+const SETUP_LABELLED_LEADS: readonly string[] = [...SETUP_LABELLED_STEPS].filter((en) => en.includes("{")).map((en) => en.slice(0, en.indexOf("{")));
+/**
+ * bb's duration after a step on a line of a setup body
+ * (`durationToCompactString`): " (450ms)", " (3s)", " (1m 5s)", " (2h
+ * 3m)", kept as written.
+ */
+const SETUP_DURATION = / \((?:\d+ms|\d+h(?: \d+m)?(?: \d+s)?|\d+m(?: \d+s)?|\d+s)\)$/;
+/**
+ * A line of a setup body longer than this is the setup's output, never a
+ * step (a step with a folder's label, a path and two commits is far
+ * shorter).
+ */
+const SETUP_LINE_LENGTH = MAX_STRING_LENGTH * 2;
 /** A row whose body (`ROW_DETAIL_SELECTOR`) is read (`rowDetail`), its exact details and the body its `notice-row` entries read. */
-type DetailRow = "error" | "warning" | "operation";
+type DetailRow = "error" | "warning" | "operation" | "setup";
 const DETAILS: Readonly<Record<DetailRow, { readonly exact: ReadonlySet<string>; readonly notices: NoticeRow | NoticeBody }>> = {
   error: { exact: ERROR_DETAILS, notices: "error" },
   warning: { exact: WARNING_DETAILS, notices: "warning-body" },
   operation: { exact: OPERATION_DETAILS, notices: "operation-body" },
+  setup: { exact: SETUP_STEPS, notices: "setup-body" },
 };
 /** bb's wrapper around a plugin's request (thread-detail `IJ`). */
 const PLUGIN_REQUEST = 'div[data-testid="plugin-request-banner"]';
@@ -4045,12 +4201,14 @@ export class Translator {
    * `ROW_DETAIL_SELECTOR` in the row of an error (#385, `ERROR_ROW_ID`), a
    * warning (#394, `WARNING_ROW_ID`) or an operation (#394,
    * `OPERATION_ROW_ID`: a generic operation, a parent change, the turn
-   * watchdog), the nearest; `null` for any other. The body is the row's
-   * detail whole, bb's own sentence ("Please retry the thread to
-   * continue.", a title over 80 characters that bb moved there, "Updated
-   * environment directory to <path>") or the provider's (its stderr, a
-   * reconnect's cause, an error's text, a warning's details). The one
-   * `pre` read (`rowDetailText`); any other stays protected.
+   * watchdog) or a thread's setup (#418, `SETUP_ROW_ID`), the nearest;
+   * `null` for any other. The body is the row's detail whole, bb's own
+   * sentence ("Please retry the thread to continue.", a title over 80
+   * characters that bb moved there, "Updated environment directory to
+   * <path>") or the provider's (its stderr, a reconnect's cause, an
+   * error's text, a warning's details); a setup's, its steps and output
+   * one per line. The one `pre` read (`rowDetailText`); any other stays
+   * protected.
    */
   private rowDetail(element: Element): DetailRow | null {
     if (!element.matches(ROW_DETAIL_SELECTOR) || element.matches(PROTECTED_BESIDES_PRE)) return null;
@@ -4062,7 +4220,9 @@ export class Translator {
         ? "warning"
         : OPERATION_ROW_ID.test(id)
           ? "operation"
-          : null;
+          : SETUP_ROW_ID.test(id)
+            ? "setup"
+            : null;
     if (row === null) return null;
     // Inside another protected area (a message, `data-bb-i18n-skip`, an
     // editor), or marked so itself, it stays protected.
@@ -4079,19 +4239,89 @@ export class Translator {
    * `OPERATION_DETAILS`) by its entry, else one of bb's sentences around a
    * provider's values by an entry of `notice-row` for that body
    * (`noticeText`: an error's row, a warning's or an operation's body);
-   * never by another exact entry or a template, as the provider's detail
-   * there may read like a key ("Permission denied"). `null` (as written)
-   * for none, and where the `pre` holds more than this one text.
+   * a setup's body line by line (`setupBodyText`, #418); never by another
+   * exact entry or a template, as the provider's detail there may read
+   * like a key ("Permission denied"). `null` (as written) for none, and
+   * where the `pre` holds more than this one text.
    */
   private rowDetailText(node: Text, english: string, row: DetailRow): string | null {
     const parent = node.parentElement!;
     if (parent.childNodes.length !== 1) return null;
+    if (row === "setup") return this.setupBodyText(node, parent, english);
     const { exact: details, notices } = DETAILS[row];
-    if (details.has(english)) {
-      const exact = resolveValue(this.dictionary, english, null, this.contextAt(node, parent));
-      return exact.via !== undefined && exact.entry === english ? exact.output : null;
-    }
+    if (details.has(english)) return this.detailExact(english, this.contextAt(node, parent));
     return this.noticeText(english, notices);
+  }
+
+  /** `english`, one of bb's details or steps of a row's body (`DETAILS`), by its own exact entry; `null` for none. */
+  private detailExact(english: string, context: ContextLookup | null): string | null {
+    const exact = resolveValue(this.dictionary, english, null, context);
+    return exact.via !== undefined && exact.entry === english ? exact.output : null;
+  }
+
+  /**
+   * The translation of `english`, the text `node` of a thread's setup body
+   * (#418, `rowDetail`), read line by line (bb 0.52 server
+   * `buildTimelineOperationDetail`: the setup's steps and output, one per
+   * line): a line that is one of bb's steps (`setupLine`) in the
+   * language's words, every other line (the setup's output, a path, a
+   * provider's reason) as written. `null` where no line is a step.
+   */
+  private setupBodyText(node: Text, parent: Element, english: string): string | null {
+    const context = this.contextAt(node, parent);
+    let read = false;
+    const lines = english.split("\n").map((line) => {
+      const output = line.length > SETUP_LINE_LENGTH ? null : this.setupLine(line, context);
+      if (output === null) return line;
+      read = true;
+      return output;
+    });
+    return read ? lines.join("\n") : null;
+  }
+
+  /**
+   * A line of a setup body (`setupBodyText`) in the language's words, or
+   * `null` to keep it as written: one of bb's steps (`setupStep`), also
+   * after a folder's label where bb writes one (`SETUP_LABELLED_STEPS`:
+   * "api: Running .bb-env-setup.sh"), the label as written. A line read
+   * both whole and after a label ("Using folder: Running .bb-env-setup.sh")
+   * tells no one way and stays as written.
+   */
+  private setupLine(line: string, context: ContextLookup | null): string | null {
+    const whole = this.setupStep(line, context, false);
+    const colon = line.indexOf(": ");
+    // The label is a folder's last part (`folderLabel`): no separator, no
+    // blank edge.
+    const label = colon <= 0 ? null : line.slice(0, colon);
+    if (label === null || /[/\\]|^\s|\s$/.test(label)) return whole;
+    const step = this.setupStep(line.slice(colon + 2), context, true);
+    if (step === null) return whole;
+    return whole === null ? `${label}: ${step}` : null;
+  }
+
+  /**
+   * `text`, one of bb's steps of a thread's setup in the language's words,
+   * or `null`: an exact entry of `SETUP_STEPS`, else the body's own
+   * `notice-row` entries (`SETUP_BODY_NOTICES`, one reading only), tried
+   * only on a text that starts with the words of one of them
+   * (`SETUP_BODY_FIRST_WORDS`, then `SETUP_BODY_LEADS`); with bb's duration after it (`SETUP_DURATION`,
+   * as written) one of `SETUP_TIMED_STEPS`; after a folder's label
+   * (`labelled`) one of `SETUP_LABELLED_STEPS` only.
+   */
+  private setupStep(text: string, context: ContextLookup | null, labelled: boolean): string | null {
+    const duration = text.endsWith(")") ? SETUP_DURATION.exec(text) : null;
+    if (duration !== null) {
+      const step = text.slice(0, duration.index);
+      if (SETUP_TIMED_STEPS.has(step) && (!labelled || SETUP_LABELLED_STEPS.has(step))) {
+        const words = this.detailExact(step, context);
+        return words === null ? null : words + duration[0];
+      }
+    }
+    if (SETUP_STEPS.has(text)) return labelled && !SETUP_LABELLED_STEPS.has(text) ? null : this.detailExact(text, context);
+    if (!SETUP_BODY_FIRST_WORDS.has(text.slice(0, text.indexOf(" ")))) return null;
+    if (!labelled && SETUP_LABELLED_ONLY_LEADS.some((lead) => text.startsWith(lead))) return null;
+    const leads = labelled ? SETUP_LABELLED_LEADS : SETUP_BODY_LEADS;
+    return leads.some((lead) => text.startsWith(lead)) ? this.noticeText(text, "setup-body") : null;
   }
 
   /**
@@ -4562,8 +4792,49 @@ export class Translator {
   private pickerShowsName(element: Element): boolean {
     return (
       (element.matches(PICKER_NAME_SELECTOR) && this.machineInPicker(element)) ||
-      (element.matches(USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element))
+      (element.matches(USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element)) ||
+      (element.matches(MCP_CARD_PIECE) && this.mcpCardShowsName(element))
     );
+  }
+
+  /**
+   * Whether `element`, a piece of a row of the MCP gateway's cards
+   * (`MCP_CARD_PIECE`, #419), shows a name or a value of the connection's,
+   * by the row's label read in English as bb wrote it: a row whose label
+   * is none of bb's (`MCP_CARD_LABELS`, `MCP_CARD_LABEL_SHAPES`; in the
+   * import card, whose title starts with "Import ", every row but the
+   * machine's, the last before the picker's) is a server's, its label,
+   * value and line all its own; the audience picker's rows are bb's; a
+   * value in code's font (an address, a short name, tools); the value of a
+   * machine's and a name's row, the line under the headers' (their names).
+   * A header named "Key" or a tool named "Default" stays so.
+   */
+  private mcpCardShowsName(element: Element): boolean {
+    const row = element.parentElement?.localName === "dd" ? element.parentElement.parentElement : element.parentElement;
+    const label = row?.firstElementChild ?? null;
+    if (label === null || label.localName !== "dt") return false;
+    const english = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    // The audience picker's rows (`ei`: a radio group in the value's place)
+    // are bb's in every card.
+    if (row!.querySelector(MCP_CARD_PICKER) !== null) return false;
+    // The import card (titled "Import <server>?" or "Import 3 connections?")
+    // has a row per server, labelled by its name, then bb's "Machine", the
+    // last row before the picker's.
+    const card = label.closest("section");
+    const importing = card !== null && (this.originalAttribute(card, "aria-label") ?? "").startsWith(MCP_IMPORT_TITLE);
+    const bbs = importing
+      ? english === MCP_IMPORT_LABEL && this.lastMcpRow(row!)
+      : MCP_CARD_LABELS.has(english) || MCP_CARD_LABEL_SHAPES.test(english);
+    if (element === label) return !bbs;
+    if (!bbs) return true;
+    if (element.previousElementSibling === null) return element.classList.contains("font-mono") || MCP_CARD_NAMED_VALUES.has(english);
+    return MCP_CARD_NAMED_DETAILS.has(english);
+  }
+
+  /** Whether `row`, a row of an MCP gateway card (`MCP_CARD_ROW`), is the last before the audience picker's rows, or the last of all. */
+  private lastMcpRow(row: Element): boolean {
+    const next = row.nextElementSibling;
+    return next === null || next.querySelector(MCP_CARD_PICKER) !== null;
   }
 
   /**

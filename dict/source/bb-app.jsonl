@@ -114,6 +114,7 @@
 {"en":"A more reliable bb","where":["SettingsView"],"as":["headline"]}
 {"en":"A much faster mobile app","where":["SettingsView"],"as":["headline"]}
 {"en":"A nested tool call was answered from its stored result.","where":["plugin:bb-harness/server"],"as":["description"]}
+{"en":"A new API key, which you enter next","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
 {"en":"A new machine has to reach this server over the network. Set up at least one route for it to get here.","where":["AddMachineDialog"],"as":["children"]}
 {"en":"A newer version is required.","where":["root-compose"],"as":["text"]}
 {"en":"A node can have at most one anchor","where":["plugin:docs/app"],"as":["text"]}
@@ -302,6 +303,7 @@
 {"en":"Adding different instances of a keyed plugin (","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Adding the marketplace failed","where":["SettingsView"],"as":["text"]}
 {"en":"Adding…","where":["SettingsView","plugin:mcp-gateway/app"],"as":["children","text"]}
+{"en":"Address","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
 {"en":"Address and search bar","where":["BrowserTabDeck"],"as":["text"]}
 {"en":"Address copied","where":["AddMachineDialog"],"as":["successMessage"]}
 {"en":"Address withheld","where":["plugin:mcp-gateway/app"],"as":["children"]}
@@ -402,6 +404,7 @@
 {"en":"Already open — focus pane","where":["index"],"as":["label"]}
 {"en":"Already ran. Edit to reschedule.","where":["plugin:automations/app"],"as":["disabledReason","text"]}
 {"en":"Also apply local file and empty-directory deletions to the vault","where":["plugin:docs/server"],"as":["description"]}
+{"en":"Also deleted","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
 {"en":"Also from the CLI:","where":["SettingsView"],"as":["children"]}
 {"en":"Also linked to","where":["plugin:storage-retention/app"],"as":["children"]}
 {"en":"Also look in this absolute project directory on that machine","where":["plugin:mcp-gateway/server"],"as":["description"]}
@@ -418,6 +421,7 @@
 {"en":"Always allowed","where":["SettingsView"],"as":["children"]}
 {"en":"Always show","where":["thread-detail"],"as":["children"]}
 {"en":"Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.","where":["plugin:account-pool/app"],"as":["text"]}
+{"en":"An API key, which you enter next","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
 {"en":"An HTTP route with auth \"local\" and experimental_oauthScope also admits OAuth clients a gate let in with that scope; a client without it gets 403 before the handler runs","where":["plugin:plugin-api-docs/app"],"as":["reference"]}
 {"en":"An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued.","where":["SettingsView"],"as":["description"]}
 {"en":"An alias node must not specify any properties","where":["plugin:docs/app"],"as":["text"]}
@@ -1531,7 +1535,7 @@
 {"en":"Decide whether a message may go","where":["plugin:plugin-api-docs/app"],"as":["tagline"]}
 {"en":"Declare text, number, toggle, choice, or project fields as data","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Decline","where":["plugin:mcp-gateway/app","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/app","plugin:provider-codex/app"],"as":["children","label"]}
-{"en":"Default","where":["ModelReasoningMenu","SettingsView","ToolsView","plugin:automations/app","plugin:bb-harness/app","plugin:provider-acp/server","plugin:provider-claude-code/server","plugin:provider-codex/server","plugin:theme-preview/app"],"as":["children","default","label","meta","placeholderLabel","text"]}
+{"en":"Default","where":["ModelReasoningMenu","SettingsView","ToolsView","plugin:automations/app","plugin:bb-harness/app","plugin:mcp-gateway/server","plugin:provider-acp/server","plugin:provider-claude-code/server","plugin:provider-codex/server","plugin:theme-preview/app"],"as":["cardRow.label","children","default","label","meta","placeholderLabel","text"]}
 {"en":"Default App","where":["thread-detail"],"as":["default-app"]}
 {"en":"Default BB project","where":["plugin:github/server"],"as":["label"]}
 {"en":"Default apps","where":["SettingsView","thread-detail"],"as":["title"]}
@@ -1560,6 +1564,7 @@
 {"en":"Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases.","where":["app-command-metadata"],"as":["text"]}
 {"en":"Delete development data for missing checkouts: true or false","where":["plugin:storage-retention/server"],"as":["description"]}
 {"en":"Delete development data when its checkout is removed","where":["plugin:storage-retention/app"],"as":["aria-label","children","deleteDevDataOnCheckoutRemoval"]}
+{"en":"Delete every stored header","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
 {"en":"Delete files of 10 MB or more from archived threads on --machine, or on every scanned online machine","where":["plugin:storage-retention/server"],"as":["summary"]}
 {"en":"Delete finalize hook","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["title"]}
 {"en":"Delete folder","where":["plugin:tasks/app"],"as":["confirmLabel"]}
@@ -1915,10 +1920,18 @@
 {"en":"Every finished turn, failure, and blocker","where":["ThreadInfoEntries"],"as":["description"]}
 {"en":"Every linked thread is archived","where":["plugin:storage-retention/app"],"as":["description"]}
 {"en":"Every machine is offline. Bring one online to browse its folders.","where":["ProjectPathDialog"],"as":["children"]}
+{"en":"Every project","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
+{"en":"Every project in its home gets it unless switched off there.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
+{"en":"Every project, now and later.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"en":"Every schema needs a 'text' type","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Every secret must be a non-empty single-line value no larger than 16 KiB.","where":["plugin:secrets/app"],"as":["text"]}
 {"en":"Every task matching the filters, unpaged, for views that show a whole project or filter.","where":["plugin:tasks/app"],"as":["experimental_description"]}
 {"en":"Every thread","where":["plugin:mcp-gateway/server"],"as":["label"]}
+{"en":"Every thread in every project can use it.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
+{"en":"Every thread in that project can use it.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
+{"en":"Every thread in the project is affected.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
+{"en":"Every thread in this project can use it.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
+{"en":"Every thread there can use it.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"en":"Everything after `--` is the command; it is never parsed as options.","where":["plugin:environment-modal-sandbox/server"],"as":["description"]}
 {"en":"Exactly one terminal scope must be provided: threadId, environmentId, or hostId","where":["index"],"as":["message"]}
 {"en":"Example","where":["plugin:plugin-api-docs/app"],"as":["children"]}
@@ -2323,7 +2336,9 @@
 {"en":"Folder worktrees:","where":["plugin:environment-git-worktree/app"],"as":["label"]}
 {"en":"Folder02","where":["plugin-frontend"],"as":["text"]}
 {"en":"Folders","where":["ProjectDetailSettingsView","plugin:tasks/app"],"as":["children","title"]}
+{"en":"Follow its project","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
 {"en":"Follow queued messages, including ones cancelled before dispatch","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
+{"en":"Follow the default","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
 {"en":"Follow the user's order and visibility choices in Appearance","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Footer icons","where":["SidebarFooterCustomize"],"as":["aria-label"]}
 {"en":"Footnotes","where":["thread-detail"],"as":["text"]}
@@ -2463,6 +2478,7 @@
 {"en":"Have a pairing code?","where":["plugin:bb-account/app","plugin:connect/app"],"as":["children"]}
 {"en":"Have each field found by Settings search through its label, key, or description","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Header","where":["plugin:mcp-gateway/app"],"as":["children"]}
+{"en":"Headers","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
 {"en":"Headers cannot be blank","where":["plugin:ask-user-question/app"],"as":["text"]}
 {"en":"Headers supplied by a command cannot be imported.","where":["plugin:mcp-gateway/server"],"as":["reason"]}
 {"en":"Heading","where":["plugin:tasks/app"],"as":["label"]}
@@ -2555,6 +2571,7 @@
 {"en":"Idempotency-Key","where":["index"],"as":["text"]}
 {"en":"Idle","where":["plugin:tasks/app"],"as":["label"]}
 {"en":"Idle days before archiving, or never","where":["plugin:storage-retention/server"],"as":["description"]}
+{"en":"If it asks, you sign in next.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"en":"Ignored invalid realtime message","where":["index"],"as":["text"]}
 {"en":"Illegal constructor","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
 {"en":"Image","where":["plugin:environment-modal-sandbox/app","thread-detail"],"as":["aria-label","children","text"]}
@@ -2819,6 +2836,7 @@
 {"en":"Keeps selected macOS and Windows hosts awake while bb is running.","where":["marketplace","plugin:keep-awake"],"as":["description","manifest.description"]}
 {"en":"Kept because a program is still running in this folder","where":["plugin:storage-retention/app"],"as":["text"]}
 {"en":"Kept because this machine’s BB can’t check for running programs yet; update BB on this machine","where":["plugin:storage-retention/app"],"as":["text"]}
+{"en":"Key","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
 {"en":"Key to re-enter","where":["plugin:mcp-gateway/app"],"as":["children"]}
 {"en":"KeyT","where":["plugin-frontend"],"as":["text"]}
 {"en":"Keyboard","where":["index","plugin:theme-preview/app"],"as":["label"]}
@@ -3094,7 +3112,7 @@
 {"en":"MERGED","where":["plugin:github/app"],"as":["merged"]}
 {"en":"Mac","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Mac/Linux","where":["AddMachineDialog"],"as":["shortLabel"]}
-{"en":"Machine","where":["ProjectPathDialog","TerminalHostSelector","ThreadInfoEntries","plugin:tasks/app","root-compose"],"as":["aria-label","children","label","mobileTitle","placeholder"]}
+{"en":"Machine","where":["ProjectPathDialog","TerminalHostSelector","ThreadInfoEntries","plugin:mcp-gateway/server","plugin:tasks/app","root-compose"],"as":["aria-label","cardRow.label","children","label","mobileTitle","placeholder"]}
 {"en":"Machine ID","where":["plugin:storage-retention/server"],"as":["description"]}
 {"en":"Machine ID; defaults to the thread's host","where":["plugin:connect/server"],"as":["description"]}
 {"en":"Machine cleanup failed","where":["plugin-frontend"],"as":["cleanup-failed","text"]}
@@ -3389,7 +3407,7 @@
 {"en":"My skills","where":["plugin:skills/app"],"as":["label","text"]}
 {"en":"NAME","where":["plugin:memory/server"],"as":["placeholder"]}
 {"en":"NAME=TEXT","where":["plugin:secrets/server"],"as":["placeholder"]}
-{"en":"Name","where":["plugin:docs/app","plugin:environment-modal-sandbox/app","plugin:mcp-gateway/app","plugin:tasks/app"],"as":["children","label","placeholder"]}
+{"en":"Name","where":["plugin:docs/app","plugin:environment-modal-sandbox/app","plugin:mcp-gateway/app","plugin:mcp-gateway/server","plugin:tasks/app"],"as":["cardRow.label","children","label","placeholder"]}
 {"en":"Name cannot be empty.","where":["index","plugin:thread-list/app"],"as":["text"]}
 {"en":"Named character references cannot be empty","where":["thread-detail"],"as":["text"]}
 {"en":"Named character references must be known","where":["thread-detail"],"as":["text"]}
@@ -3635,6 +3653,7 @@
 {"en":"None detected","where":["ProjectDetailSettingsView"],"as":["children"]}
 {"en":"None installed","where":["MachineSettingsView"],"as":["children"]}
 {"en":"None yet","where":["plugin:github/app"],"as":["children"]}
+{"en":"None, or a sign-in if the server asks for one","where":["plugin:mcp-gateway/server"],"as":["cardRow.value"]}
 {"en":"Normalized stop reason.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Not a table node:","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Not available","where":["ProjectsSettingsSection"],"as":["text"]}
@@ -3705,6 +3724,7 @@
 {"en":"October 9, 2026","where":["SettingsView"],"as":["date"]}
 {"en":"Off","where":["SettingsView","ThreadInfoEntries","index","plugin:bb-harness/server","plugin:environment-git-worktree/app","plugin:mcp-gateway/app","plugin:storage-retention/app","thread-and-compose","thread-detail","workspace-route"],"as":["badge","children","label","off","selectedLabel","text","title"]}
 {"en":"Off until I turn it on","where":["plugin:mcp-gateway/app"],"as":["title"]}
+{"en":"Off until it is switched on for a project or thread.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"en":"Off until turned on","where":["plugin:mcp-gateway/app"],"as":["text"]}
 {"en":"Off until turned on for a project or thread (`bb mcp-gateway access`)","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"en":"Off: anyone who can reach bb gets full access.","where":["SettingsView"],"as":["text"]}
@@ -3717,7 +3737,7 @@
 {"en":"Old server copy","where":["MachineSettingsView"],"as":["title"]}
 {"en":"Oldest first","where":["ToolsView"],"as":["asc"]}
 {"en":"Omarchy","where":["index"],"as":["title"]}
-{"en":"On","where":["plugin:mcp-gateway/app","thread-and-compose","thread-detail","workspace-route"],"as":["children","label","selectedLabel","text"]}
+{"en":"On","where":["plugin:mcp-gateway/app","plugin:mcp-gateway/server","thread-and-compose","thread-detail","workspace-route"],"as":["cardRow.value","children","label","selectedLabel","text"]}
 {"en":"On the other machine, run:","where":["AddMachineDialog"],"as":["children"]}
 {"en":"On the server machine run","where":["PairingScreen"],"as":["children"]}
 {"en":"On this page","where":["plugin:theme-preview/app"],"as":["children"]}
@@ -3752,9 +3772,11 @@
 {"en":"Only project roots may walk ancestors","where":["plugin:bb-harness/host","plugin:bb-harness/server","plugin:browser-automation/host","plugin:concurrency-limit/host","plugin:environment-git-worktree/host","plugin:environment-personal-workspace/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:github/server","plugin:keep-awake/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-claude-code/server","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host","plugin:provider-pi/server","plugin:storage-retention/host"],"as":["message"]}
 {"en":"Only report a frame newer than this sequence number","where":["plugin:browser-automation/server"],"as":["description"]}
 {"en":"Only some projects","where":["plugin:mcp-gateway/app"],"as":["title"]}
+{"en":"Only the definitions are copied: no keys, and nothing runs.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"en":"Only this computer can reach bb right now. Add a route so other machines and your phone can connect.","where":["AddMachineDialog"],"as":["emptyMessage"]}
 {"en":"Only this connection's tools","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"en":"Only this project ID","where":["plugin:storage-retention/server"],"as":["description"]}
+{"en":"Only threads in this project.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"en":"Only threads whose title contains this text","where":["plugin:storage-retention/server"],"as":["description"]}
 {"en":"Only whitespace changes.","where":["plugin:git/app"],"as":["children"]}
 {"en":"Only your","where":["plugin:connect/app"],"as":["children"]}
@@ -3890,6 +3912,7 @@
 {"en":"Other machines and your phone connect to bb over these routes.","where":["AddMachineDialog"],"as":["description"]}
 {"en":"Other machines cannot reach localhost. Use a domain or shared-network address.","where":["AddMachineDialog"],"as":["text"]}
 {"en":"Other requirements","where":["ToolsView"],"as":["summary"]}
+{"en":"Other threads get it only if it is switched on for them.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"en":"Other work","where":["plugin:workflows/app"],"as":["title"]}
 {"en":"Other worktrees","where":["plugin:storage-retention/app"],"as":["children"]}
 {"en":"Other…","where":["plugin:ask-user-question/app","plugin:provider-codex/app","plugin:provider-pi/app","thread-detail"],"as":["text"]}
@@ -4224,6 +4247,7 @@
 {"en":"ProseMirror-trailingBreak","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"ProseMirror-widget","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Protect credentials or prevent unsafe code.","where":["index","marketplace"],"as":["description"]}
+{"en":"Protocol","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
 {"en":"Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"en":"Prototyping lab","where":["thread-detail"],"as":["title"]}
 {"en":"Provide a route machines and apps use to reach their bb server. With this, a plugin can:","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["summary"]}
@@ -5172,7 +5196,7 @@
 {"en":"Ships with bb","where":["plugin:skills/app"],"as":["tooltip"]}
 {"en":"Short","where":["thread-detail"],"as":["text"]}
 {"en":"Short description of one requested variable, written as NAME=TEXT or as the two-token form NAME TEXT; repeat per variable","where":["plugin:secrets/server"],"as":["description"]}
-{"en":"Short name","where":["plugin:mcp-gateway/app"],"as":["label"]}
+{"en":"Short name","where":["plugin:mcp-gateway/app","plugin:mcp-gateway/server"],"as":["cardRow.label","label"]}
 {"en":"Short name that prefixes the server's tools, as in linear__create_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"en":"Shortcut already used by","where":["SettingsView"],"as":["children"]}
 {"en":"Show","where":["ProjectsSettingsSection","plugin:mcp-gateway/app","plugin:secrets/app"],"as":["text"]}
@@ -5340,7 +5364,7 @@
 {"en":"Sign out of a connection's server and delete the stored token","where":["plugin:mcp-gateway/server"],"as":["summary"]}
 {"en":"Sign out of your bb account?","where":["plugin:bb-account/app"],"as":["children"]}
 {"en":"Sign this bb in to your getbb.app account","where":["plugin:bb-account/server"],"as":["cli.register.summary"]}
-{"en":"Sign-in","where":["SettingsView","plugin:mcp-gateway/app"],"as":["children","title"]}
+{"en":"Sign-in","where":["SettingsView","plugin:mcp-gateway/app","plugin:mcp-gateway/server"],"as":["cardRow.label","children","title"]}
 {"en":"Sign-in code","where":["plugin:bb-account/app","plugin:bb-harness/app","plugin:connect/app"],"as":["aria-label"]}
 {"en":"Sign-in code copied","where":["plugin:account-pool/app"],"as":["children"]}
 {"en":"Sign-in didn't finish · try again","where":["OnboardingFirstRun"],"as":["signInFailed"]}
@@ -5389,6 +5413,7 @@
 {"en":"Some plugins did not start","where":["index"],"as":["text"]}
 {"en":"Some terminal output was unavailable after reconnect","where":["ThreadTerminalView"],"as":["text"]}
 {"en":"Some threads are limited by a parent thread","where":["plugin:push-notifications/app"],"as":["text"]}
+{"en":"Someone switched these off. They come back for every agent.","where":["plugin:mcp-gateway/server"],"as":["cardRow.detail"]}
 {"en":"Something went wrong. Please close this window and try again.","where":["index"],"as":["message"]}
 {"en":"Sonnet 7 day","where":["plugin:account-pool/app"],"as":["sonnet"]}
 {"en":"Soothing pastel — Latte light, Mocha dark","where":["index"],"as":["description"]}
@@ -5972,6 +5997,7 @@
 {"en":"This tab is open in another bb window","where":["BrowserTabDeck"],"as":["title"]}
 {"en":"This tab is open in the bb desktop app.","where":["BrowserTabDeck"],"as":["body"]}
 {"en":"This tab is open on another computer","where":["BrowserTabDeck"],"as":["title"]}
+{"en":"This thread","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
 {"en":"This thread failed and cannot continue.","where":["index"],"as":["body"]}
 {"en":"This thread is a child of","where":["thread-detail"],"as":["bodyLead"]}
 {"en":"This thread is no longer available.","where":["PluginThreadChat"],"as":["children"]}
@@ -6183,6 +6209,7 @@
 {"en":"Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in.","where":["SettingsView"],"as":["children"]}
 {"en":"Turn on plugin safe mode","where":["app-command-metadata"],"as":["text"]}
 {"en":"Turn on remote access with bb connect on","where":["plugin:connect/server"],"as":["message"]}
+{"en":"Turn on tools","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
 {"en":"Turn remote access back on","where":["plugin:connect/server"],"as":["summary"]}
 {"en":"Turn remote access off and stay signed in","where":["plugin:connect/server"],"as":["summary"]}
 {"en":"Turn this off if your agent CLIs are updated outside bb. This page still lists their updates.","where":["SettingsView"],"as":["description"]}
@@ -6402,7 +6429,7 @@
 {"en":"Use uppercase letters, numbers, and underscores; start with a letter or underscore.","where":["ProjectsSettingsSection"],"as":["text"]}
 {"en":"Use your automation tool on BB-owned tabs","where":["plugin:plugin-api-docs/app"],"as":["tagline"]}
 {"en":"Use your own OAuth app in Settings","where":["plugin:mcp-gateway/app"],"as":["children"]}
-{"en":"Used by","where":["plugin:plugin-api-docs/app"],"as":["aria-label","children"]}
+{"en":"Used by","where":["plugin:mcp-gateway/server","plugin:plugin-api-docs/app"],"as":["aria-label","cardRow.label","children"]}
 {"en":"Used for prompt voice input.","where":["SettingsView"],"as":["text"]}
 {"en":"User","where":["plugin:skills/app","thread-detail"],"as":["text"]}
 {"en":"User answer requested","where":["thread-detail"],"as":["text"]}
@@ -6540,6 +6567,7 @@
 {"en":"When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions.","where":["plugin:connect/server"],"as":["description"]}
 {"en":"Where agent threads spawn for repos that are not attached to a BB project.","where":["plugin:github/server"],"as":["description"]}
 {"en":"Where agents run","where":["OnboardingFirstRun"],"as":["label"]}
+{"en":"Where it exists","where":["plugin:mcp-gateway/server"],"as":["cardRow.label"]}
 {"en":"Where the connection exists: \"global\" for every project (the default), or a project id for that project only. From a thread, \"project\" is the thread's project, and the person can change it on the card","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"en":"Where the connection exists: \"global\" for every project, or a project id for that project only","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"en":"Where the script runs: automation-storage, project, or an absolute path on the bb server host","where":["plugin:automations/server"],"as":["description"]}

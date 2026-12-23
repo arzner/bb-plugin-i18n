@@ -1,0 +1,86 @@
+[
+ {
+  "en": "Preparing environment",
+  "ko": "환경을 준비하는 중"
+ },
+ {
+  "en": "Creating environment",
+  "ko": "환경을 만드는 중"
+ },
+ {
+  "en": "Environment setup interrupted",
+  "ko": "환경 설정 중단됨"
+ },
+ {
+  "en": "Provisioning stopped by user request",
+  "ko": "사용자 요청으로 프로비저닝 중지됨"
+ },
+ {
+  "en": "Setting up project on machine",
+  "ko": "머신에서 프로젝트를 설정하는 중"
+ },
+ {
+  "en": "Running .bb-env-setup.sh",
+  "ko": ".bb-env-setup.sh 실행 중"
+ },
+ {
+  "en": ".bb-env-setup.sh finished",
+  "ko": ".bb-env-setup.sh 완료됨"
+ },
+ {
+  "en": ".bb-env-setup.sh failed",
+  "ko": ".bb-env-setup.sh 실패"
+ },
+ {
+  "en": ".bb-env-setup.sh cancelled",
+  "ko": ".bb-env-setup.sh 취소됨"
+ },
+ {
+  "en": "Removing the worktree an earlier attempt left behind",
+  "ko": "이전 시도가 남긴 워크트리를 제거하는 중"
+ },
+ {
+  "en": "Removed the worktree an earlier attempt left behind",
+  "ko": "이전 시도가 남긴 워크트리를 제거함"
+ },
+ {
+  "en": "Creating worktree",
+  "ko": "워크트리를 만드는 중"
+ },
+ {
+  "en": "Created worktree",
+  "ko": "워크트리를 만듦"
+ },
+ {
+  "en": "Preparing Worktree…",
+  "ko": "워크트리 준비 중…"
+ },
+ {
+  "en": "Preparing Project checkout…",
+  "ko": "프로젝트 작업 사본 준비 중…"
+ },
+ {
+  "en": "Preparing Personal folder…",
+  "ko": "개인 폴더 준비 중…"
+ },
+ {
+  "en": "Restoring Worktree…",
+  "ko": "워크트리 복원 중…"
+ },
+ {
+  "en": "Restoring Project checkout…",
+  "ko": "프로젝트 작업 사본 복원 중…"
+ },
+ {
+  "en": "Restoring Personal folder…",
+  "ko": "개인 폴더 복원 중…"
+ },
+ {
+  "en": "Creating Modal Sandbox…",
+  "ko": "Modal Sandbox 만드는 중…"
+ },
+ {
+  "en": "Creating Manual machine setup…",
+  "ko": "Manual machine setup 만드는 중…"
+ }
+]

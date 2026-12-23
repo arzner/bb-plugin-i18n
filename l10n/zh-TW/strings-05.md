@@ -6,6 +6,48 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send time removed | 已移除傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send to main thread | 傳送到主對話 | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
+| Send voice input | 傳送語音輸入 | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Sender thread unavailable | 傳送方對話無法使用 | index (text) | `src/bb-0.51-06.json` |
+| Sending after bb restarts to update | 將在 bb 重新啟動更新後傳送 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending response… | 正在傳送回覆… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
+| Sending when the thread stops | 將在對話停止時傳送 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending… | 正在傳送… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Sends | 傳送於 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
+| Sent | 已傳送 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent a BB system message | 已傳送一則 BB 系統訊息 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent an agent message | 已傳送一則代理程式訊息 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent attachments | 已傳送的附件 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sent to main thread | 已傳送到主對話 | plugin side-chat (text) | `src/bb-0.51-10.json` |
+| Serve ports are in use | Serve 連接埠已被佔用 | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Server | 伺服器 | MachineSettingsView, SettingsView, index (text, server) | `src/bb-0.51-06.json` |
+| Server (detected) | 伺服器（自動偵測） |  | `src/bb-0.52-02.json` |
+| Server address | 伺服器位址 | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.51-06.json` |
+| Server machine | 伺服器所在機器 | plugin docs (text) | `src/bb-0.51-10.json` |
+| Server move | 伺服器遷移 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Server move abandoned | 已放棄伺服器遷移 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server move cancelled | 已取消伺服器遷移 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server move stopped | 伺服器遷移已停止 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
+| Server not reachable | 無法連線到伺服器 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
+| Server performance diagnostics | 伺服器效能診斷 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Server switcher | 伺服器切換器 | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
+| Servers | 伺服器 | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-06.json` |
+| Service | 服務 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Session cost | 工作階段費用 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant | 工作階段授權 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Session grant: Network access | 工作階段授權：網路存取 |  | `core.json` |
+| Session Mode: Build | 工作階段模式：建置 |  | `core.json` |
+| Session Mode: build | 工作階段模式：build |  | `core.json` |
+| Session Mode: Bypass Permissions | 工作階段模式：略過權限 |  | `core.json` |
+| Session Mode: Code | 工作階段模式：程式碼 |  | `core.json` |
+| Session Mode: Plan | 工作階段模式：計畫 |  | `core.json` |
+| Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果存放庫的 marketplace.json 不在根目錄，請設定子目錄。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Set due date | 設定截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Set how many warm worktrees a project keeps | 設定專案保留多少個預熱工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Set priority | 設定優先順序 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
+| Set priority to… | 將優先順序設為… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | 設定優先順序，目前為「高」 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Low | 設定優先順序，目前為「低」 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | 設定優先順序，目前為「中」 |  | `src/bb-0.52-templates.json` |
 | Set priority, currently No priority | 設定優先順序，目前為「無優先順序」 |  | `src/bb-0.52-templates.json` |
@@ -26,6 +68,7 @@
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 設定機器的圖示以及離線時是否警告。bb 會依硬體偵測類型。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | 設定中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | 正在設定環境… | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up project on machine | 正在機器上設定專案 |  | `src/bb-0.52-setup.json` |
 | Setting up Tailscale Serve… | 正在設定 Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
 | Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -43,6 +86,7 @@
 | Setup runs again in the warm worktree after its folders moved | 預熱工作樹的資料夾已移動，設定將在其中重新執行 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 設定步驟 | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | 分享匿名使用資料 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
+| Share URL has not been resolved yet. | 共用 URL 尚未解析。 |  | `src/bb-0.52-connect.json` |
 | Shared | 共用 | plugin skills (label, text) | `src/bb-0.51-06.json` |
 | Shared ports | 共用的連接埠 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Shared · project | 共用 · 專案 | plugin skills (shared-project) | `src/bb-0.51-06.json` |
@@ -51,7 +95,7 @@
 | Ship a board your agents move cards across while they work. | 打造一個看板，讓代理程式在工作時移動卡片。 | thread-detail (hook) | `src/bb-0.51-06.json` |
 | Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | 僅以可下載的二進位檔案形式提供。請自行安裝，然後在「自訂代理程式」中連同其命令一起新增。 | plugin provider-acp (text) | `src/bb-0.51-10.json` |
 | Ships with bb | 隨 bb 提供 | plugin skills (tooltip) | `src/bb-0.51-06.json` |
-| Short name | 簡短名稱 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name | 簡短名稱 | plugin mcp-gateway (cardRow.label, label) | `src/bb-0.52-02.json` |
 | Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 作為伺服器工具名稱前綴的簡短名稱，如 linear\_\_create\_issue：小寫字母、數字和單個底線，最多 32 個字元。預設依名稱產生 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Shortcut already used by | 此快速鍵已被以下項目使用： | SettingsView (text) | `src/bb-0.51-06.json` |
 | Show | 顯示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
@@ -162,7 +206,7 @@
 | Sign out of a connection's server and delete the stored token | 登出連線的伺服器並刪除已儲存的權杖 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | 登出你的 bb 帳號？ | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Sign this bb in to your getbb.app account | 將此 bb 登入到你的 getbb.app 帳號 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 登入 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in | 登入 | SettingsView, plugin mcp-gateway (cardRow.label, text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | 登入代碼 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
 | Sign-in code copied | 已複製登入代碼 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Sign-in didn't finish · try again | 登入未完成 · 重試 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
@@ -206,6 +250,7 @@
 | Some plugins did not start | 部分外掛未能啟動 | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | 重新連線後，部分終端機輸出無法使用 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Some threads are limited by a parent thread | 部分對話受父對話限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Someone switched these off. They come back for every agent. | 有人關閉了這些工具。它們將對所有代理程式恢復可用。 | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Something went wrong. Please close this window and try again. | 出了點問題。請關閉此視窗後重試。 | index (message) | `src/bb-0.51-06.json` |
 | Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
 | Soothing pastel — Latte light, Mocha dark | 舒緩的柔和色調 — Latte 淺色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
@@ -667,6 +712,7 @@
 | This tab is open in another bb window | 此分頁已在另一個 bb 視窗中開啟 | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
 | This tab is open in the bb desktop app. | 此分頁已在 bb 桌面應用程式中開啟。 | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
 | This tab is open on another computer | 此分頁已在另一台電腦上開啟 | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
+| This thread | 此對話 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | This thread failed and cannot continue. | 此對話已失敗，無法繼續。 | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | 此對話是以下對話的子對話： | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread is no longer available. | 此對話已無法使用。 | PluginThreadChat (text) | `src/bb-0.51-07.json` |
@@ -827,6 +873,7 @@
 | Turn on MagicDNS | 開啟 MagicDNS | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Turn on plugin safe mode | 開啟外掛安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在透過本機網路路由、Tailscale 或 Proxy 向其他裝置開放 bb 之前，請先開啟「要求登入」。這台電腦永遠不需要登入。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn on tools | 開啟工具 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 如果你的代理程式 CLI 在 bb 之外更新，請關閉此項。此頁面仍會列出它們的更新。 | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 關閉後，所有新回合（包括來自已排入佇列的訊息和自動化的回合）都使用預設服務等級。 | SettingsView (description) | `src/bb-0.51-07.json` |
 | Turning off keeps this bb signed in to your bb account. | 關閉後，此 bb 仍會保持登入你的 bb 帳號。 | plugin connect (note) | `src/bb-0.52-04.json` |
@@ -961,52 +1008,5 @@
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | 無法收集此帳號的用量。請嘗試重新整理用量。顯示上次更新的資料。 |  | `core.json` |
 | Usage could not be collected. | 無法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | 無法收集用量，顯示上次更新的資料。 |  | `core.json` |
-| Usage could not be refreshed. | 無法重新整理用量。 |  | `core.json` |
-| Usage could not be refreshed. Showing last update. | 無法重新整理用量，顯示上次更新的資料。 |  | `core.json` |
-| Usage has not been observed for this account. | 尚未觀察到此帳號的用量。 |  | `core.json` |
-| Usage has not been observed for this account. Showing last update. | 尚未觀察到此帳號的用量，顯示上次更新的資料。 |  | `core.json` |
-| Usage limit | 用量限額 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Usage limits | 用量限額 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
-| Usage machine | 用量所在機器 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Usage machine: | 用量所在機器： | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage not provided. | 未提供用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage not reported. | 未回報用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Usage provider | 用量提供者 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Usage refreshed | 已重新整理用量 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Usage resources could not be listed. | 無法列出用量資源。 |  | `core.json` |
-| Usage resources could not be listed. Showing last update. | 無法列出用量資源，顯示上次更新的資料。 |  | `core.json` |
-| Usage source | 用量來源 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
-| Usage unavailable. | 用量無法使用。 | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | 使用 1–10 個大寫字母和數字，並以字母開頭。 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Use a private getbb.app address. | 使用私有的 getbb.app 位址。 | plugin connect (description) | `src/bb-0.51-11.json` |
-| Use a whole number from 0 to 10000, or leave blank. | 請輸入 0 到 10000 之間的整數，或留空。 |  | `src/bb-0.52-templates.json` |
-| Use a worktree you already have | 使用你已有的工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
-| Use an API key | 使用 API 金鑰 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Use an API key or header | 使用 API 金鑰或標頭 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | 離開這台電腦也能使用 bb | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
-| Use bb from your phone | 在手機上使用 bb |  | `src/bb-0.51-07.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語或烏克蘭語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語或西班牙語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語或巴西葡萄牙語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語、巴西葡萄牙語或韓語使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | 以俄語、德語、簡體中文、日語、烏克蘭語、西班牙語、巴西葡萄牙語、韓語或繁體中文使用 bb：選單、設定、對話方塊和內建外掛。離線字典；訊息、程式碼和你輸入的內容保持不變。 |  | `core.json` |
-| Use Command, Control, or Alt with a key. | 請將 Command、Control 或 Alt 與一個按鍵組合使用。 | SettingsView (text) | `src/bb-0.51-07.json` |
-| Use Escape to close the command palette. | 按 Escape 關閉命令面板。 | PaletteInputBand (description) | `src/bb-0.51-07.json` |
-| Use Escape to return to commands. | 按 Esc 返回命令清單。 | ThreadSearchPaletteMode (text) | `src/bb-0.51-07.json` |
-| Use folder \& continue | 使用資料夾並繼續 | root-compose (text) | `src/bb-0.51-07.json` |
-| Use my own OAuth app | 使用我自己的 OAuth 應用程式 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | 使用範本 | plugin automations (tooltipLabel) | `src/bb-0.52-04.json` |
-| Use template: CI failure triage | 使用範本：CI 失敗分類處理 |  | `src/bb-0.52-templates.json` |
-| Use template: Dependency drift | 使用範本：相依性偏移 |  | `src/bb-0.52-templates.json` |
-| Use template: Release readiness | 使用範本：發行準備狀況 |  | `src/bb-0.52-templates.json` |
-| Use template: Stale worktrees | 使用範本：過時的工作樹 |  | `src/bb-0.52-templates.json` |
-| Use Test to check this server. | 使用「測試」檢查此伺服器。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the parent Account Pooler | 使用上層 Account Pooler | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
-| Use the repository's default branch | 使用存放庫的預設分支 | plugin environment-git-worktree (title) | `src/bb-0.51-10.json` |
-| Use the repository’s default branch | 使用存放庫的預設分支 | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
-| Use theirs | 使用對方的版本 | plugin docs (text) | `src/bb-0.51-10.json` |
-| Use this bb from any device, anywhere — powered by getbb.app. | 在任何地方、任何裝置上使用此 bb — 由 getbb.app 提供支援。 | plugin connect (description) | `src/bb-0.51-10.json` |
-| Use this destination | 使用此目標 | root-compose (aria-label) | `src/bb-0.51-07.json` |
-| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 使用此伺服器的私有 tailnet 位址（Tailscale Serve）。各機器必須在同一個 tailnet 中。 | plugin tailscale (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

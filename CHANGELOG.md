@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.112 (bb 0.52.0)
+## 0.12.113 (bb 0.52.0)
 
 - The composer's notice of a machine provider that needs configuration
   keeps the provider's name as written in its button "Configure <name>"
@@ -29,6 +29,32 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - An environment whose provider is not installed, the phone app's build
   number, the thread list's drag chip of a group, the MCP gateway's probe
   line and the Monaco editor's stylesheet error stay English on purpose.
+
+## 0.12.112 (bb 0.52.0)
+
+- The body of a thread's setup row ("Provisioning thread", "Provisioned
+  thread") shows bb's steps in the language's words (#418), read line by
+  line: the server's ("Preparing environment", "Preparing Worktree…",
+  "Creating Modal Sandbox…", "Environment setup failed", "Provisioned
+  thread (15s)"), the host daemon's setup script ("Running
+  .bb-env-setup.sh", ".bb-env-setup.sh finished (12s)", also after a
+  folder's label), the Worktree plugin's, the Modal plugin's, the project
+  checkout's and bb's enrolled machine's. The setup's output, paths,
+  branches, commits and bb's durations stay as written.
+- The rows of the MCP gateway's cards in a thread are translated (#419):
+  their labels ("Where it exists", "Turn on tools"), values ("None, or a
+  sign-in if the server asks for one", "Follow the default", "3 keys,
+  which you enter next") and the lines under them ("Every thread in this
+  project can use it.", "Only the definitions are copied: no keys, and
+  nothing runs."), and the audience picker's line. The extractor reads
+  them (`cardRow.*`). A connection's address, a free name in a few common
+  words ("Project <project>", #375) and the remove card's "Also deleted"
+  value (#427) stay as written.
+- bb connect's own reasons after "Unavailable —" are translated (#421),
+  in the row and its tooltip: a share whose URL is not resolved yet, a
+  share of a removed machine (its `bb connect unexpose` command as
+  written), a machine without its bb connect credential, a machine
+  offline. A wrapped error stays as written.
 
 ## 0.12.111 (bb 0.52.0)
 

@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5170 |
+| translated | 5219 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 843 |
-| hints with the name their place shows | 247 |
+| templates | 851 |
+| hints with the name their place shows | 272 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 122 |
+| sentences translated as one unit | 126 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy the whole address from the browser'… |
-| [2](strings-02.md) | Copy this key from the scan (repeat or g… | Host limits |
-| [3](strings-03.md) | Host offline | Open thread 5 |
-| [4](strings-04.md) | Open thread 6 | Set priority, currently High |
-| [5](strings-05.md) | Set priority, currently Low | Use this server's private tailnet addres… |
-| [6](strings-06.md) | Use this tool only when you are blocked… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy pairing code |
+| [2](strings-02.md) | Copy path | Hide from sidebar |
+| [3](strings-03.md) | Hide machines | Open PRs |
+| [4](strings-04.md) | Open quick palette | Send test notification |
+| [5](strings-05.md) | Send time removed | Usage could not be collected. Showing la… |
+| [6](strings-06.md) | Usage could not be refreshed. | ⚡ agent |
 
 ## Templates
 
@@ -890,6 +890,9 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Revoke all (`{n}`) shared ports on `{name}` | `{name}`의 공유된 포트 `{n}`개 모두 해지 |
 | Your `{name}` account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone. | `{name}` 계정의 기기 수가 한도에 도달했습니다. 이 휴대폰을 페어링하려면 대시보드에서 더 이상 사용하지 않는 기기를 해지하세요. |
 | · `{n}` viewing remotely | · 원격으로 보는 중: `{n}` |
+| Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name}`\` to prune this share. | 호스트가 제거되었습니다: `{name}`. 이 공유를 정리하려면 다음을 실행하세요: \`bb connect unexpose `{n}` --host `{name}`\` |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트에는 bb connect 머신 자격 증명이 없습니다. 설정 \> 머신의 Connect에서 등록하세요. |
+| Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트는 지금 연결되어 있지 않습니다. 호스트를 온라인으로 전환한 뒤 다시 시도하세요. |
 | Failed to send to main thread: {message} | 메인 스레드로 보내지 못함: {message} |
 | Failed to start side chat: {message} | 사이드 채팅을 시작하지 못함: {message} |
 | Gives bb a private HTTPS address at `{name}`. Only devices on your tailnet can open it. | bb에 `{name}`의 비공개 HTTPS 주소를 제공합니다. tailnet의 기기에서만 열 수 있습니다. |
@@ -932,6 +935,11 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 기기 토큰 요청 실패(상태 `{n}`) |
 | Meta device token request failed with status `{n}` | Meta 기기 토큰 요청 실패(상태 `{n}`) |
 | OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 기기 인증 실패(상태 `{n}`) |
+| Its tools are named `{name}`\_\_\<tool\>. | 도구 이름은 `{name}`\_\_\<tool\> 형식입니다. |
+| Now `{name}`. Its sign-in is forgotten. | 현재: `{name}`. 로그인 정보는 삭제됩니다. |
+| Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | 프로젝트 `{name}`. 정의만 복사됩니다. 키는 복사되지 않고 아무것도 실행되지 않습니다. |
+| `{n}` keys, which you enter next | 키 `{n}`개(다음 단계에서 입력) |
+| `{n}` new keys, which you enter next | 새 키 `{n}`개(다음 단계에서 입력) |
 
 ## Hints with the name their place shows
 
@@ -1154,6 +1162,31 @@ in its place, never for another label of the same shape.
 | `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`. 이 폴더가 생길 때까지 에이전트가 사용할 수 없습니다. |
 | `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`. 이 폴더들이 생길 때까지 에이전트가 사용할 수 없습니다. |
 | No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name2}` 이후 `{name}`초 동안 공급자 활동이 없음 |
+| Using folder: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 사용할 폴더: `{name}` |
+| Using branch: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 사용할 브랜치: `{name}` |
+| Using branch: `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 사용할 브랜치: `{name}` (`{name2}`) |
+| Using a warm worktree at `{name}` (`{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 준비된 워크트리 사용 중: `{name}` (`{name2}`) |
+| Using a warm worktree at the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 마지막으로 가져온 준비된 워크트리 사용 중: `{name}` (`{name2}`). 최신이 아닐 수 있음 |
+| Moved the warm worktree from `{name}` to `{name2}`; setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 준비된 워크트리를 옮김: `{name}` → `{name2}`. 설정을 다시 실행함 |
+| Moved the warm worktree of `{name}` from `{name2}` to `{name3}`; its setup runs again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}`의 준비된 워크트리를 옮김: `{name2}` → `{name3}`. 설정을 다시 실행함 |
+| Skipped `{name}`: it is no longer one of this project's folders | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 건너뜀: `{name}`. 더 이상 이 프로젝트의 폴더가 아님 |
+| Fetching `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 가져오는 중: `{name}` |
+| Fetched `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 가져옴: `{name}` |
+| Using the last fetched `{name}` (`{name2}`); it may be out of date | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 마지막으로 가져온 브랜치 사용 중: `{name}` (`{name2}`). 최신이 아닐 수 있음 |
+| Copied `{name}` file(s) from .worktreeinclude | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | .worktreeinclude에서 파일 `{name}`개 복사함 |
+| Worktree at `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 워크트리: `{name}` |
+| Created branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 만듦: `{name}` |
+| Building the `{name}` Modal image (first launch)… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal 이미지 `{name}` 빌드 중(첫 실행)… |
+| Preparing the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal 이미지 `{name}` 준비 중… |
+| Using the `{name}` Modal image… | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Modal 이미지 `{name}` 사용 중… |
+| Waiting to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 생성 대기 중: `{name}` |
+| Ready to create branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 생성 준비됨: `{name}` |
+| Creating branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 만드는 중: `{name}` |
+| Waiting to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 전환 대기 중: `{name}` |
+| Ready to switch to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 전환 준비됨: `{name}` |
+| Switching to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 전환 중: `{name}` |
+| Switched to branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 브랜치 전환됨: `{name}` |
+| Already on branch `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 이미 이 브랜치에 있음: `{name}` |
 | `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림 |
 | `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 분할 창에서 열림; {label} |
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 분할 창에서 열린 스레드 있음 |
@@ -1387,6 +1420,10 @@ Lines of the English column are spellings of the same sentence.
 | Revoke all ( │ \[…\] │ ) | 모두 해지 ( │ \[…\] │ ) | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
 | since │ \[…\] | 연결 시작: │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | 사용할 수 없음 — │ 알 수 없는 이유 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ Share URL has not been resolved yet. | 사용할 수 없음 — │ 공유 URL이 아직 확인되지 않았습니다. | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the connect server's reason as three text nodes: its reason before the share's URL is known (\`seededListing\`, #421) |
+| Unavailable — │ Host `{name}` was removed. Run \`bb connect unexpose `{n}` --host `{name2}`\` to prune this share. | 사용할 수 없음 — │ 호스트가 제거되었습니다: `{name}`. 이 공유를 정리하려면 다음을 실행하세요: \`bb connect unexpose `{n}` --host `{name2}`\` | bb connect: … the connect server's reason for a share of a removed machine (\`unavailableReason\`); the command as written (#421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 사용할 수 없음 — │ 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트에는 bb connect 머신 자격 증명이 없습니다. 설정 \> 머신의 Connect에서 등록하세요. | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
+| Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 사용할 수 없음 — │ 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트는 지금 연결되어 있지 않습니다. 호스트를 온라인으로 전환한 뒤 다시 시도하세요. | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | 사용할 수 없음 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 | `{n}` │ plugins · | `{n}` │ 개 플러그인 · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
 | `{n}` │ plugins · │ Refreshed `{name}` | `{n}` │ 개 플러그인 · │ 마지막 새로 고침: `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |

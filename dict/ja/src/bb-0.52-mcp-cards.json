@@ -1,0 +1,110 @@
+[
+ {
+  "en": "Also deleted",
+  "ja": "同時に削除"
+ },
+ {
+  "en": "Key",
+  "ja": "キー"
+ },
+ {
+  "en": "Protocol",
+  "ja": "プロトコル"
+ },
+ {
+  "en": "This thread",
+  "ja": "このスレッド"
+ },
+ {
+  "en": "Turn on tools",
+  "ja": "ツールをオンにする"
+ },
+ {
+  "en": "Used by",
+  "ja": "利用範囲"
+ },
+ {
+  "en": "Where it exists",
+  "ja": "存在範囲"
+ },
+ {
+  "en": "A new API key, which you enter next",
+  "ja": "新しい API キー（次に入力します）"
+ },
+ {
+  "en": "An API key, which you enter next",
+  "ja": "API キー（次に入力します）"
+ },
+ {
+  "en": "Delete every stored header",
+  "ja": "保存済みのヘッダーをすべて削除"
+ },
+ {
+  "en": "Every project",
+  "ja": "すべてのプロジェクト"
+ },
+ {
+  "en": "Follow its project",
+  "ja": "プロジェクトの設定に従う"
+ },
+ {
+  "en": "Follow the default",
+  "ja": "デフォルトに従う"
+ },
+ {
+  "en": "None, or a sign-in if the server asks for one",
+  "ja": "なし（サーバーが求めた場合はサインイン）"
+ },
+ {
+  "en": "Every project in its home gets it unless switched off there.",
+  "ja": "存在する範囲のすべてのプロジェクトで使えます（そこでオフにした場合を除く）。"
+ },
+ {
+  "en": "Every project, now and later.",
+  "ja": "すべてのプロジェクト（今後追加されるものも含む）。"
+ },
+ {
+  "en": "Every thread in every project can use it.",
+  "ja": "すべてのプロジェクトのすべてのスレッドが使えます。"
+ },
+ {
+  "en": "Every thread in that project can use it.",
+  "ja": "そのプロジェクトのすべてのスレッドが使えます。"
+ },
+ {
+  "en": "Every thread in the project is affected.",
+  "ja": "プロジェクト内のすべてのスレッドに影響します。"
+ },
+ {
+  "en": "Every thread in this project can use it.",
+  "ja": "このプロジェクトのすべてのスレッドが使えます。"
+ },
+ {
+  "en": "Every thread there can use it.",
+  "ja": "そこにあるすべてのスレッドが使えます。"
+ },
+ {
+  "en": "If it asks, you sign in next.",
+  "ja": "求められた場合は、次にサインインします。"
+ },
+ {
+  "en": "Off until it is switched on for a project or thread.",
+  "ja": "プロジェクトかスレッドでオンにするまでオフです。"
+ },
+ {
+  "en": "Only the definitions are copied: no keys, and nothing runs.",
+  "ja": "コピーされるのは定義だけです。キーはコピーされず、何も実行されません。"
+ },
+ {
+  "en": "Only threads in this project.",
+  "ja": "このプロジェクトのスレッドのみ。"
+ },
+ {
+  "en": "Other threads get it only if it is switched on for them.",
+  "ja": "ほかのスレッドは、そのスレッドでオンにした場合にのみ使えます。"
+ },
+ {
+  "en": "Someone switched these off. They come back for every agent.",
+  "ja": "誰かがこれらをオフにしました。すべてのエージェントで再び使えるようになります。"
+ }
+]

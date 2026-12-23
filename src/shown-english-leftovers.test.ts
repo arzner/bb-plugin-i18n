@@ -502,7 +502,8 @@ describe.each(REGISTRY)("text bb shows that stayed English, in %s", (locale) => 
     });
 
     it("reads a share without a URL as one row: bb's fallback reason translated, the server's as written", () => {
-      const reason = 'Host host_2 was removed. Run `bb connect unexpose 5174 --host host_2` to prune this share.';
+      // A wrapped error stays as written; the connect server's own reasons are read since #421 (server-text-leftovers.test.ts).
+      const reason = "Share URL unavailable: connect ECONNREFUSED 127.0.0.1:443";
       start(sharedPorts("studio-mac", [null, reason]));
       expect(byId("share-0").textContent).toBe(unknownReason());
       expect(byId("share-1").textContent).toBe(unavailable(reason));
@@ -514,10 +515,11 @@ describe.each(REGISTRY)("text bb shows that stayed English, in %s", (locale) => 
       const share = byId("share-0");
       const reasonNode = share.lastChild!;
       expect(share.textContent).toBe(unknownReason());
-      reasonNode.textContent = "Share URL has not been resolved yet.";
-      share.setAttribute("title", "Share URL has not been resolved yet.");
+      const wrapped = 'Cannot share port 5173 from host "studio-mac" (host_1): fetch failed';
+      reasonNode.textContent = wrapped;
+      share.setAttribute("title", wrapped);
       await settle();
-      expect(share.textContent).toBe(unavailable("Share URL has not been resolved yet."));
+      expect(share.textContent).toBe(unavailable(wrapped));
       reasonNode.textContent = "unknown reason";
       share.removeAttribute("title");
       await settle();

@@ -16,6 +16,9 @@
 | (offline) | （オフライン） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （利用不可） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （自分） | plugin github (text) | `src/bb-0.51-07.json` |
+| .bb-env-setup.sh cancelled | .bb-env-setup.sh がキャンセルされました |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh failed | .bb-env-setup.sh が失敗しました |  | `src/bb-0.52-setup.json` |
+| .bb-env-setup.sh finished | .bb-env-setup.sh が完了しました |  | `src/bb-0.52-setup.json` |
 | .markdown, .md, .mdx files | .markdown, .md, .mdx ファイル |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf ファイル |  | `src/bb-0.51-11.json` |
 | 1 attachment | 1件の添付ファイル | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
@@ -50,6 +53,7 @@
 | A message is already being submitted. | メッセージはすでに送信中です。 | thread-detail (text) | `src/bb-0.51-01.json` |
 | A more reliable bb | より信頼性の高い bb | SettingsView (headline) | `src/bb-0.51-01.json` |
 | A much faster mobile app | 大幅に高速化したモバイルアプリ | SettingsView (headline) | `src/bb-0.51-01.json` |
+| A new API key, which you enter next | 新しい API キー（次に入力します） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | A new machine has to reach this server over the network. Set up at least one route for it to get here. | 新しいマシンはネットワーク経由でこのサーバーに到達する必要があります。到達するためのルートを少なくとも1つ設定してください。 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | A newer version is required. | より新しいバージョンが必要です。 | root-compose (text) | `src/bb-0.51-01.json` |
 | A one-time code, valid for 10 minutes. | 1回限りのコードで、10分間有効です。 | SettingsView (description) | `src/bb-0.52-01.json` |
@@ -156,7 +160,7 @@
 | Added | 追加済み | plugin git, plugin provider-acp (added, label) | `src/bb-0.51-07.json` |
 | Adding the marketplace failed | マーケットプレイスを追加できませんでした | SettingsView (text) | `src/bb-0.51-01.json` |
 | Adding… | 追加中… | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
-| Address | アドレス |  | `src/bb-0.52-04.json` |
+| Address | アドレス | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
 | Address and search bar | アドレス・検索バー | BrowserTabDeck (text) | `src/bb-0.51-01.json` |
 | Address copied | アドレスをコピーしました | AddMachineDialog (successMessage) | `src/bb-0.51-01.json` |
 | Address withheld | アドレス非表示 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -248,6 +252,7 @@
 | Already connected. | 接続済みです。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | すでに開いています — ペインにフォーカス | index (label) | `src/bb-0.51-01.json` |
 | Already ran. Edit to reschedule. | 実行済みです。スケジュールし直すには編集してください。 | plugin automations (disabledReason, text) | `src/bb-0.52-03.json` |
+| Also deleted | 同時に削除 | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-mcp-cards.json` |
 | Also from the CLI: | CLI からも： | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | ほかのリンク先： | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Also look in this absolute project directory on that machine | そのマシン上のこの絶対パスのプロジェクトディレクトリも検索 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -257,6 +262,7 @@
 | Always allowed | 常に許可済み | SettingsView (text) | `src/bb-0.51-01.json` |
 | Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | 常にリストの中で余裕のある最上位のアカウントから始めます。そのため、上位のアカウントが回復するとすぐにそのアカウントに戻ります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | bb サーバー内で動作し、自身のツールでマシンにアクセスするエージェントです。そのため、スレッドの開始にプロジェクトやマシンは不要です。モデル選択に bb harness が追加されます。モデルプロバイダーへのサインインは「設定 → プラグイン → bb harness」で行います。オフの間、bb harness のスレッドは閲覧できますが、続行はできません。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| An API key, which you enter next | API キー（次に入力します） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 式の説明を生成中にエラーが発生しました。cron 式の構文を確認してください。 | plugin automations (text) | `src/bb-0.52-03.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 要素に注釈を付ける | plugin agent-annotations (text) | `src/bb-0.51-07.json` |
@@ -1007,11 +1013,5 @@
 | Copied image is empty | コピーした画像が空です | index (text) | `src/bb-0.51-01.json` |
 | Copied image unavailable | コピーした画像を利用できません | index (text) | `src/bb-0.51-01.json` |
 | Copied text; image could not be copied | テキストをコピーしました。画像はコピーできませんでした | index, thread-detail (text) | `src/bb-0.51-01.json` |
-| Copied to clipboard | クリップボードにコピーしました | FilePreview (successMessage) | `src/bb-0.51-01.json` |
-| Copy | コピー | AddMachineDialog, NotificationCenterPanel, SettingsView +6 (actionIcon, text, label) | `src/bb-0.51-01.json` |
-| Copy absolute path | 絶対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
-| Copy address | アドレスをコピー | plugin tailscale (label) | `src/bb-0.51-07.json` |
-| Copy branch name | ブランチ名をコピー | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
-| Copy checkout value | 作業コピーの値をコピー | plugin git (label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

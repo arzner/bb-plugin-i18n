@@ -1,0 +1,110 @@
+[
+ {
+  "en": "Also deleted",
+  "zh-TW": "同時刪除"
+ },
+ {
+  "en": "Key",
+  "zh-TW": "金鑰"
+ },
+ {
+  "en": "Protocol",
+  "zh-TW": "通訊協定"
+ },
+ {
+  "en": "This thread",
+  "zh-TW": "此對話"
+ },
+ {
+  "en": "Turn on tools",
+  "zh-TW": "開啟工具"
+ },
+ {
+  "en": "Used by",
+  "zh-TW": "使用範圍"
+ },
+ {
+  "en": "Where it exists",
+  "zh-TW": "所在範圍"
+ },
+ {
+  "en": "A new API key, which you enter next",
+  "zh-TW": "新的 API 金鑰（接下來輸入）"
+ },
+ {
+  "en": "An API key, which you enter next",
+  "zh-TW": "一個 API 金鑰（接下來輸入）"
+ },
+ {
+  "en": "Delete every stored header",
+  "zh-TW": "刪除所有已儲存的標頭"
+ },
+ {
+  "en": "Every project",
+  "zh-TW": "所有專案"
+ },
+ {
+  "en": "Follow its project",
+  "zh-TW": "跟隨其專案"
+ },
+ {
+  "en": "Follow the default",
+  "zh-TW": "跟隨預設設定"
+ },
+ {
+  "en": "None, or a sign-in if the server asks for one",
+  "zh-TW": "無，或在伺服器要求時登入"
+ },
+ {
+  "en": "Every project in its home gets it unless switched off there.",
+  "zh-TW": "其所在範圍內的每個專案都會取得它，除非在那裡關閉。"
+ },
+ {
+  "en": "Every project, now and later.",
+  "zh-TW": "所有專案，包括今後的專案。"
+ },
+ {
+  "en": "Every thread in every project can use it.",
+  "zh-TW": "每個專案中的每個對話都可以使用它。"
+ },
+ {
+  "en": "Every thread in that project can use it.",
+  "zh-TW": "該專案中的每個對話都可以使用它。"
+ },
+ {
+  "en": "Every thread in the project is affected.",
+  "zh-TW": "專案中的每個對話都會受到影響。"
+ },
+ {
+  "en": "Every thread in this project can use it.",
+  "zh-TW": "此專案中的每個對話都可以使用它。"
+ },
+ {
+  "en": "Every thread there can use it.",
+  "zh-TW": "那裡的每個對話都可以使用它。"
+ },
+ {
+  "en": "If it asks, you sign in next.",
+  "zh-TW": "如果伺服器要求，接下來你需要登入。"
+ },
+ {
+  "en": "Off until it is switched on for a project or thread.",
+  "zh-TW": "在為某個專案或對話開啟之前保持關閉。"
+ },
+ {
+  "en": "Only the definitions are copied: no keys, and nothing runs.",
+  "zh-TW": "只複製定義：不複製金鑰，也不執行任何內容。"
+ },
+ {
+  "en": "Only threads in this project.",
+  "zh-TW": "僅此專案中的對話。"
+ },
+ {
+  "en": "Other threads get it only if it is switched on for them.",
+  "zh-TW": "其他對話只有在為其開啟後才能取得它。"
+ },
+ {
+  "en": "Someone switched these off. They come back for every agent.",
+  "zh-TW": "有人關閉了這些工具。它們將對所有代理程式恢復可用。"
+ }
+]

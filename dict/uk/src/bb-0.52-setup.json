@@ -1,0 +1,86 @@
+[
+ {
+  "en": "Preparing environment",
+  "uk": "Підготовка середовища"
+ },
+ {
+  "en": "Creating environment",
+  "uk": "Створення середовища"
+ },
+ {
+  "en": "Environment setup interrupted",
+  "uk": "Налаштування середовища перервано"
+ },
+ {
+  "en": "Provisioning stopped by user request",
+  "uk": "Підготовку зупинено на запит користувача"
+ },
+ {
+  "en": "Setting up project on machine",
+  "uk": "Налаштування проєкту на машині"
+ },
+ {
+  "en": "Running .bb-env-setup.sh",
+  "uk": "Запуск .bb-env-setup.sh"
+ },
+ {
+  "en": ".bb-env-setup.sh finished",
+  "uk": ".bb-env-setup.sh завершено"
+ },
+ {
+  "en": ".bb-env-setup.sh failed",
+  "uk": "Збій .bb-env-setup.sh"
+ },
+ {
+  "en": ".bb-env-setup.sh cancelled",
+  "uk": ".bb-env-setup.sh скасовано"
+ },
+ {
+  "en": "Removing the worktree an earlier attempt left behind",
+  "uk": "Видалення робочого дерева, що лишилося від попередньої спроби"
+ },
+ {
+  "en": "Removed the worktree an earlier attempt left behind",
+  "uk": "Робоче дерево, що лишилося від попередньої спроби, видалено"
+ },
+ {
+  "en": "Creating worktree",
+  "uk": "Створення робочого дерева"
+ },
+ {
+  "en": "Created worktree",
+  "uk": "Робоче дерево створено"
+ },
+ {
+  "en": "Preparing Worktree…",
+  "uk": "Підготовка робочого дерева…"
+ },
+ {
+  "en": "Preparing Project checkout…",
+  "uk": "Підготовка робочої копії проєкту…"
+ },
+ {
+  "en": "Preparing Personal folder…",
+  "uk": "Підготовка особистої теки…"
+ },
+ {
+  "en": "Restoring Worktree…",
+  "uk": "Відновлення робочого дерева…"
+ },
+ {
+  "en": "Restoring Project checkout…",
+  "uk": "Відновлення робочої копії проєкту…"
+ },
+ {
+  "en": "Restoring Personal folder…",
+  "uk": "Відновлення особистої теки…"
+ },
+ {
+  "en": "Creating Modal Sandbox…",
+  "uk": "Створення Modal Sandbox…"
+ },
+ {
+  "en": "Creating Manual machine setup…",
+  "uk": "Створення Manual machine setup…"
+ }
+]

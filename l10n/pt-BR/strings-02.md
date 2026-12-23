@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy path | Copiar caminho | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
+| Copy relative path | Copiar caminho relativo | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
+| Copy setup log | Copiar log da configuração | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
+| Copy source checkout path | Copiar caminho da cópia local de origem | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Copy the upgrade command | Copiar o comando de atualização | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
+| Copy the whole address from the browser's address bar, starting with http. | Copie o endereço inteiro da barra de endereço do navegador, começando com http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Copy this key from the scan (repeat or give additional keys) | Copiar esta chave do escaneamento (repita ou informe chaves adicionais) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy to clipboard | Copiar para a área de transferência | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
 | Copy update log | Copiar log da atualização | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
@@ -161,11 +167,16 @@
 | Created | Criado | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
 | Created at | Criada em | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
 | Created task | Tarefa criada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Created worktree | Worktree criado |  | `src/bb-0.52-setup.json` |
 | Creating | Criando | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | Criando commit | plugin git (text) | `src/bb-0.52-04.json` |
+| Creating environment | Criando o ambiente |  | `src/bb-0.52-setup.json` |
+| Creating Manual machine setup… | Criando Manual machine setup… |  | `src/bb-0.52-setup.json` |
+| Creating Modal Sandbox… | Criando Modal Sandbox… |  | `src/bb-0.52-setup.json` |
 | Creating task | Criando tarefa | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Creating the sandbox… | Criando o sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Criando conversa | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating worktree | Criando o worktree |  | `src/bb-0.52-setup.json` |
 | Creating... | Criando... | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | Criando… | plugin github (text) | `src/bb-0.51-08.json` |
 | CSV view mode | Modo de exibição do CSV | FilePreview (text) | `src/bb-0.51-01.json` |
@@ -210,7 +221,7 @@
 | December | Dezembro | plugin automations (text) | `src/bb-0.52-04.json` |
 | December 2, 2026 | 2 de dezembro de 2026 | SettingsView (date) | `src/bb-0.51-02.json` |
 | Decline | Recusar | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.51-08.json` |
-| Default | Padrão | ModelReasoningMenu, SettingsView, ToolsView +6 (text, default, label +2) | `src/bb-0.51-02.json` |
+| Default | Padrão | ModelReasoningMenu, SettingsView, ToolsView +7 (cardRow.label, text, default +3) | `src/bb-0.51-02.json` |
 | Default App | App padrão | thread-detail (default-app) | `src/bb-0.51-02.json` |
 | Default apps | Apps padrão | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | Projeto padrão do BB | plugin github (label) | `src/bb-0.51-11.json` |
@@ -236,6 +247,7 @@
 | Delete automation? | Excluir automação? | plugin automations (text) | `src/bb-0.52-04.json` |
 | Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | Excluir versões de plugins em cache que nenhum plugin instalado usa, como versões deixadas por versões anteriores do bb. | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Delete development data when its checkout is removed | Excluir os dados de desenvolvimento quando a cópia local for removida | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.51-08.json` |
+| Delete every stored header | Excluir todos os cabeçalhos salvos | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Delete folder | Excluir pasta | plugin tasks (confirmLabel) | `src/bb-0.51-08.json` |
 | Delete folders no longer attached to a thread. Existing threads and their files will be kept. This can’t be undone. | Excluir pastas que não estão mais ligadas a uma conversa. As conversas existentes e os arquivos delas serão mantidos. Isto não pode ser desfeito. | plugin storage-retention (detail) | `src/bb-0.51-08.json` |
 | Delete label | Excluir etiqueta | plugin tasks (confirmLabel) | `src/bb-0.51-08.json` |
@@ -484,6 +496,7 @@
 | Environment not found | Ambiente não encontrado | index, plugin git (message, text) | `src/bb-0.51-02.json` |
 | Environment setup failed | Falha na configuração do ambiente | index (title) | `src/bb-0.52-01.json` |
 | Environment setup failed. | Falha na configuração do ambiente. | index, plugin git (body, description, text) | `src/bb-0.52-01.json` |
+| Environment setup interrupted | Configuração do ambiente interrompida |  | `src/bb-0.52-setup.json` |
 | Environment starting | Iniciando ambiente | index (title) | `src/bb-0.52-01.json` |
 | Environment unavailable | Ambiente indisponível | index, plugin-frontend, plugin git +1 (text, label, message +1) | `src/bb-0.51-02.json` |
 | Environment unavailable. You can still view this thread’s history. | Ambiente indisponível. Você ainda pode ver o histórico desta conversa. | thread-detail (description) | `src/bb-0.51-02.json` |
@@ -501,9 +514,17 @@
 | Every finished turn, failure, and blocker | Cada turno concluído, falha e bloqueio | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | Todas as conversas vinculadas estão arquivadas | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Every machine is offline. Bring one online to browse its folders. | Todas as máquinas estão offline. Coloque uma online para navegar nas pastas dela. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
+| Every project | Todos os projetos | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Every project in its home gets it unless switched off there. | Todo projeto onde ela existe a recebe, a menos que seja desativada lá. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every project, now and later. | Todos os projetos, agora e no futuro. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Every secret must be a non-empty single-line value no larger than 16 KiB. | Cada segredo deve ser um valor não vazio de uma linha, com no máximo 16 KiB. | plugin secrets (text) | `src/bb-0.51-08.json` |
 | Every task matching the filters, unpaged, for views that show a whole project or filter. | Todas as tarefas que correspondem aos filtros, sem paginação, para visualizações que mostram um projeto ou filtro inteiro. | plugin tasks (experimental\_description) | `src/bb-0.51-08.json` |
 | Every thread | Qualquer conversa | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Every thread in every project can use it. | Qualquer conversa de qualquer projeto pode usá-la. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in that project can use it. | Qualquer conversa daquele projeto pode usá-la. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in the project is affected. | Afeta todas as conversas do projeto. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread in this project can use it. | Qualquer conversa deste projeto pode usá-la. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
+| Every thread there can use it. | Qualquer conversa ali pode usá-la. | plugin mcp-gateway (cardRow.detail) | `src/bb-0.52-mcp-cards.json` |
 | Examples | Exemplos | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-02.json` |
 | Exchanging authorization code for an API key... | Trocando o código de autorização por uma chave de API... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | Trocando o código de autorização por tokens... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -856,6 +877,8 @@
 | Folder worktrees: | Worktrees de pastas: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | Pastas | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
 | Folders missing on this machine | Pastas ausentes nesta máquina |  | `src/bb-0.52-notices.json` |
+| Follow its project | Seguir o projeto dela | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
+| Follow the default | Seguir o padrão | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | Footer icons | Ícones do rodapé | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | Notas de rodapé | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | Para conversas filhas que você não definiu. O nível de uma conversa também limita as filhas dela. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -967,7 +990,7 @@
 | has label | com etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | Tem um código de pareamento? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Cabeçalho | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Headers | Cabeçalhos |  | `src/bb-0.52-04.json` |
+| Headers | Cabeçalhos | plugin mcp-gateway (cardRow.label) | `src/bb-0.52-04.json` |
 | Headers supplied by a command cannot be imported. | Cabeçalhos fornecidos por um comando não podem ser importados. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Navegador headless | plugin browser-automation (text) | `src/bb-0.51-09.json` |
@@ -989,28 +1012,5 @@
 | Hide from list | Ocultar da lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Ocultar da barra lateral | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
-| Hide notifications | Ocultar notificações | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
-| Hide right panel | Ocultar painel direito | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
-| Hide source | Ocultar código | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Hide terminal | Ocultar terminal | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
-| Hide the custom models from config.json in every model picker, so a screen share does not show them. | Ocultar os modelos personalizados do config.json em todos os seletores de modelo, para que um compartilhamento de tela não os mostre. | SettingsView (description) | `src/bb-0.51-03.json` |
-| Hide value | Ocultar valor | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Hide whitespace | Ocultar espaços em branco | plugin git (text) | `src/bb-0.52-04.json` |
-| Hides the microphone. | Oculta o microfone. | SettingsView (offDescription) | `src/bb-0.51-03.json` |
-| High | Alto | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
-| High risk | Alto risco | plugin provider-codex (text) | `src/bb-0.51-09.json` |
-| Highest permission mode any thread on the selected machine may run with. Threads that ask for more resolve down to it, and a provider that supports nothing this low can't run here. | Modo de permissão mais alto com que qualquer conversa na máquina selecionada pode rodar. Conversas que pedem mais são reduzidas a ele, e um provedor que não suporta nada tão baixo não pode rodar aqui. | MachineSettingsView (text) | `src/bb-0.51-03.json` |
-| Home | Início | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
-| Homepage section | Seção da página inicial | thread-detail (label) | `src/bb-0.51-03.json` |
-| Host | *same as English* | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
-| Host disconnected | Host desconectado |  | `src/bb-0.52-04.json` |
-| Host file preview target is incomplete | O destino da prévia de arquivo do host está incompleto | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
-| Host holding --script-file or a new/path environment; required when the calling thread has no environment | Host que tem o --script-file ou um ambiente novo ou de caminho; obrigatório quando a conversa que chama não tem ambiente | plugin automations (description) | `src/bb-0.52-02.json` |
-| Host holding the local directory; required for file operations from a thread without an environment | Host que tem o diretório local; obrigatório para operações com arquivos a partir de uma conversa sem ambiente | plugin docs (description) | `src/bb-0.52-02.json` |
-| Host is offline | O host está offline | root-compose (text) | `src/bb-0.51-03.json` |
-| Host is offline. | O host está offline. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host is paused. | O host está pausado. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host limits | Limites por host | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Host offline | *same as English* | index (title) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
