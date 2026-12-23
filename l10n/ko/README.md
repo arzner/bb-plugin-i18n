@@ -56,10 +56,10 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 843 |
-| hints with the name their place shows | 230 |
+| hints with the name their place shows | 247 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 120 |
+| sentences translated as one unit | 122 |
 | window titles | 40 |
 
 ## Strings
@@ -1175,6 +1175,23 @@ in its place, never for another label of the same shape.
 | `{name}` is paused | the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name) | “`{name}`” 머신이 일시 중지됨 |
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | `{name}` 브랜치보다 뒤처짐 |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | `{name}` 브랜치와 충돌 |
+| Next `{name}` | a plugin's page, a schedule's next run (the date) | 다음 실행: `{name}` |
+| Checking `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | `{name}` 확인하는 중… |
+| Importing from `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | `{name}`에서 가져오는 중… |
+| Import from `{name}` | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | `{name}`에서 가져오기 |
+| Sending data to `{name}` | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에 데이터 보내는 중 |
+| Starting the server on `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에서 서버를 시작하는 중… |
+| Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에 다시 연결하는 중… |
+| Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에서 서버를 여는 중… |
+| Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | 이미 “`{name}`” 프로젝트에서 사용 중입니다. |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 코드 블록 |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 플러그인. `{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`에서 충돌이 발생했습니다 |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`의 작동이 멈췄습니다. |
+| `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 설치 실패 |
+| `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 업데이트 실패 |
+| `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 설치 로그 |
+| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 업데이트 로그 |
 
 ## The sidebar's usage panel
 
@@ -1371,6 +1388,8 @@ Lines of the English column are spellings of the same sentence.
 | since │ \[…\] | 연결 시작: │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | 사용할 수 없음 — │ 알 수 없는 이유 | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
 | Unavailable — │ \[…\] | 사용할 수 없음 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
+| `{n}` │ plugins · | `{n}` │ 개 플러그인 · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
+| `{n}` │ plugins · │ Refreshed `{name}` | `{n}` │ 개 플러그인 · │ 마지막 새로 고침: `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 
 ## Window titles
 

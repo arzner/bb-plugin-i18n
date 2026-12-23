@@ -6321,6 +6321,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} is paused", text: "マシン「{name}」は一時停止中です", place: "worktree-paused" },
   { en: "Behind {name}", text: "{name} より遅れ", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "{name} とコンフリクト", place: "pull-request-status" },
+  { en: "Next {name}", text: "次回の実行：{name}", place: "plugin-schedule" },
+  { en: "Checking {name}…", text: "{name} を確認しています…", place: "cookie-import" },
+  { en: "Importing from {name}…", text: "{name} からインポートしています…", place: "cookie-import" },
+  { en: "Import from {name}", text: "{name} からインポート", place: "cookie-import" },
+  { en: "Sending data to {name}", text: "{name} にデータを送信しています", place: "server-move" },
+  { en: "Starting the server on {name}…", text: "{name} 上のサーバーを起動しています…", place: "server-move" },
+  { en: "Reconnecting to {name}…", text: "{name} に再接続しています…", place: "server-move" },
+  { en: "Opening the server at {name}…", text: "{name} のサーバーを開いています…", place: "server-move" },
+  { en: "Already used by {name}.", text: "プロジェクト「{name}」ですでに使われています。", place: "task-prefix" },
+  { en: "{name} code blocks", text: "{name} コードブロック", place: "renderer-choice" },
+  { en: "{name} plugin. {name2}", text: "{name} プラグイン。{name2}", place: "renderer-choice" },
+  { en: "{name} crashed", text: "{name} がクラッシュしました", place: "plugin-crash" },
+  { en: "{name} stopped working.", text: "{name} が動作しなくなりました。", place: "plugin-crash" },
+  { en: "{name} install failed", text: "{name} をインストールできませんでした", place: "provider-cli-job" },
+  { en: "{name} update failed", text: "{name} を更新できませんでした", place: "provider-cli-job" },
+  { en: "{name} install log", text: "{name} のインストールログ", place: "provider-cli-job" },
+  { en: "{name} update log", text: "{name} の更新ログ", place: "provider-cli-job" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -6532,4 +6549,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__since__BB_FIXED_B__", text: "__BB_NODE_A__接続開始 __BB_FIXED_B__", note: "bb connect: the line under \"Connected\" (`tl`), \"since \" and the time or date in the browser's format (`ja`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node \" · 2 viewing remotely\" after them is the template \"· {n} viewing remotely\" (#413)" },
   { en: "__BB_NODE_A__Unavailable —__BB_NODE_B__unknown reason", text: "__BB_NODE_A__利用不可 — __BB_NODE_B__不明な理由", note: "bb connect: a shared port without a URL (`zn`), \"Unavailable —\", a space and bb's fallback \"unknown reason\" as three text nodes; the reason translated with the row (#413)" },
   { en: "__BB_NODE_A__Unavailable —__BB_FIXED_B__", text: "__BB_NODE_A__利用不可 — __BB_FIXED_B__", note: "bb connect: a shared port without a URL (`zn`), \"Unavailable —\", a space and the server's reason (its `title` too) as three text nodes; the reason stays as written (#413)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·", text: "__BB_NODE_A__{n}__BB_NODE_B__ 件のプラグイン ·", note: "Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView `ql`), its plugin count and \" plugins ·\" as two text nodes before a space and its state (`Kl`: \"Never refreshed\", \"Last refresh failed: …\", \"Disabled. …\", each translated alone) (#375)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·__BB_NODE_C__Refreshed {name}", text: "__BB_NODE_A__{n}__BB_NODE_B__ 件のプラグイン · __BB_NODE_C__更新日時：{name}", note: "Settings → Plugin marketplaces: a marketplace's line with its last refresh, \"Refreshed\" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375)" },
 ];

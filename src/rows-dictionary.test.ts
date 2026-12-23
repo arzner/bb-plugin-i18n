@@ -78,8 +78,8 @@ const COUNTS = [1, 2, 5, 21];
  * ("PR" stays in every glossary, #273 tier 2 part 2).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs"],
-  es: ["plan", "plugin", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees"],
+  "pt-BR": ["branch", "plugin", "plugins", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs"],
+  es: ["plan", "plugin", "plugins", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees"],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
   uk: ["URL"],
   // bb connect's "private URL like …" (#330), German's adjective spelled

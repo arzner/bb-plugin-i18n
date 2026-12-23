@@ -7588,6 +7588,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} is paused", text: "Машина «{name}» приостановлена", place: "worktree-paused" },
   { en: "Behind {name}", text: "Позади {name}", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "Конфликты с {name}", place: "pull-request-status" },
+  { en: "Next {name}", text: "Следующий запуск: {name}", place: "plugin-schedule" },
+  { en: "Checking {name}…", text: "Проверка {name}…", place: "cookie-import" },
+  { en: "Importing from {name}…", text: "Импорт из {name}…", place: "cookie-import" },
+  { en: "Import from {name}", text: "Импорт из {name}", place: "cookie-import" },
+  { en: "Sending data to {name}", text: "Отправка данных на {name}", place: "server-move" },
+  { en: "Starting the server on {name}…", text: "Запуск сервера на {name}…", place: "server-move" },
+  { en: "Reconnecting to {name}…", text: "Повторное подключение к {name}…", place: "server-move" },
+  { en: "Opening the server at {name}…", text: "Открывается сервер по адресу {name}…", place: "server-move" },
+  { en: "Already used by {name}.", text: "Уже используется проектом «{name}».", place: "task-prefix" },
+  { en: "{name} code blocks", text: "Блоки кода {name}", place: "renderer-choice" },
+  { en: "{name} plugin. {name2}", text: "Плагин {name}. {name2}", place: "renderer-choice" },
+  { en: "{name} crashed", text: "{name}: сбой", place: "plugin-crash" },
+  { en: "{name} stopped working.", text: "{name} больше не работает.", place: "plugin-crash" },
+  { en: "{name} install failed", text: "Не удалось установить {name}", place: "provider-cli-job" },
+  { en: "{name} update failed", text: "Не удалось обновить {name}", place: "provider-cli-job" },
+  { en: "{name} install log", text: "Лог установки {name}", place: "provider-cli-job" },
+  { en: "{name} update log", text: "Лог обновления {name}", place: "provider-cli-job" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -7813,4 +7830,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__since__BB_FIXED_B__", text: "__BB_NODE_A__с __BB_FIXED_B__", note: "bb connect: the line under \"Connected\" (`tl`), \"since \" and the time or date in the browser's format (`ja`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node \" · 2 viewing remotely\" after them is the template \"· {n} viewing remotely\" (#413)" },
   { en: "__BB_NODE_A__Unavailable —__BB_NODE_B__unknown reason", text: "__BB_NODE_A__Недоступно — __BB_NODE_B__неизвестная причина", note: "bb connect: a shared port without a URL (`zn`), \"Unavailable —\", a space and bb's fallback \"unknown reason\" as three text nodes; the reason translated with the row (#413)" },
   { en: "__BB_NODE_A__Unavailable —__BB_FIXED_B__", text: "__BB_NODE_A__Недоступно — __BB_FIXED_B__", note: "bb connect: a shared port without a URL (`zn`), \"Unavailable —\", a space and the server's reason (its `title` too) as three text nodes; the reason stays as written (#413)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·", text: "__BB_NODE_A__{n}__BB_NODE_B__ плагин ·|__BB_NODE_A__{n}__BB_NODE_B__ плагина ·|__BB_NODE_A__{n}__BB_NODE_B__ плагинов ·", note: "Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView `ql`), its plugin count and \" plugins ·\" as two text nodes before a space and its state (`Kl`: \"Never refreshed\", \"Last refresh failed: …\", \"Disabled. …\", each translated alone) (#375)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·__BB_NODE_C__Refreshed {name}", text: "__BB_NODE_A__{n}__BB_NODE_B__ плагин · __BB_NODE_C__Обновлено {name}|__BB_NODE_A__{n}__BB_NODE_B__ плагина · __BB_NODE_C__Обновлено {name}|__BB_NODE_A__{n}__BB_NODE_B__ плагинов · __BB_NODE_C__Обновлено {name}", note: "Settings → Plugin marketplaces: a marketplace's line with its last refresh, \"Refreshed\" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375)" },
 ];

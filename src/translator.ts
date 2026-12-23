@@ -754,6 +754,13 @@ const PROVIDER_NOTICE_OWN_BUTTON = ":scope > div:nth-child(2):last-child > butto
 const PROVIDER_NOTICE_TITLE = `${PROVIDER_NOTICE} > div:first-child > div > p:first-child`;
 const PROVIDER_NOTICE_BUTTON = `${PROVIDER_NOTICE} > div:nth-child(2):last-child > button`;
 /**
+ * The same markup's notice of a machine provider whose plugin needs
+ * configuration (root-compose `fo`, #428): its title ends so, and its
+ * button is this verb and the provider's name, two texts.
+ */
+const SETUP_NOTICE_VERB = "Configure ";
+const SETUP_NOTICE_TITLE_ENDING = " needs configuration";
+/**
  * The end of the `aria-label` bb 0.52's file preview gives a CSV file's
  * table (FilePreview: `${name} CSV preview`), the place `csv` of the name
  * hints: the file's name is the rest of the hint.
@@ -3785,6 +3792,16 @@ export class Translator {
       const reading = readLabel(row, english);
       if (!toldOf(row).every((told) => this.labelTold(element, told, reading?.names ?? []))) continue;
       if (this.userLabel(self, element, english)) return undefined;
+      // bb's own value in the place (a built-in registration's title): the
+      // label is bb's own words and reads their exact entry ("Composer crashed").
+      if (
+        reading !== null &&
+        row.own !== undefined &&
+        reading.names.every((name) => row.own!.includes(name)) &&
+        resolveValue(this.dictionary, english, null, this.contextAt(self, element)).output !== null
+      ) {
+        return undefined;
+      }
       if (reading === null) return null;
       const shown = row.shown === "bb-plugin" ? reading.names.map((name) => this.bundledPluginName(name)) : reading.names;
       return this.nameHints.translate(row.place as NamePlace, english, reading.names, shown) ?? null;
@@ -4752,11 +4769,28 @@ export class Translator {
     if (parent === null || (parent.localName !== "p" && parent.localName !== "button")) return undefined;
     const title = parent.matches(PROVIDER_NOTICE_TITLE);
     if (!title && !parent.matches(PROVIDER_NOTICE_BUTTON)) return undefined;
+    if (!title && this.setupNoticeProvider(node, parent, english)) return null;
     const notice = this.providerNoticeName(parent.closest('[role="alert"]')!);
     if (notice === null) return undefined;
     if (english !== (title ? notice.title : `${notice.verb} ${notice.name}`)) return undefined;
     if (this.userLabel(node, parent, english)) return undefined;
     return this.nameHints?.translate("provider-notice", english, notice.name) ?? null;
+  }
+
+  /**
+   * Whether `node` (`english` as bb wrote it) is the provider's name in the
+   * button of a machine provider's notice that needs configuration (#428,
+   * root-compose `fo` with the action of `Jc`): bb writes "Configure " and
+   * the name as two texts, under the title "<name> needs configuration".
+   * The name is kept as written there (a provider named "Settings" is no
+   * «Настроить Настройки»); "Configure " is a label like any other.
+   */
+  private setupNoticeProvider(node: Text, button: Element, english: string): boolean {
+    const verb = node.previousSibling;
+    if (button.childNodes.length !== 2 || button.lastChild !== node || verb?.nodeType !== Node.TEXT_NODE) return false;
+    if (this.englishOf(verb as Text) !== SETUP_NOTICE_VERB || english.trim().length === 0) return false;
+    const heading = button.closest('[role="alert"]')?.querySelector(PROVIDER_NOTICE_OWN_TITLE);
+    return heading != null && this.englishTextOf(heading, true).trim() === `${english}${SETUP_NOTICE_TITLE_ENDING}`;
   }
 
   /**

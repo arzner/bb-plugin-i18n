@@ -56,11 +56,11 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 842 |
-| hints with the name their place shows | 230 |
+| hints with the name their place shows | 247 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
-| sentences translated as one unit | 123 |
+| sentences translated as one unit | 125 |
 | window titles | 40 |
 
 ## Strings
@@ -1178,6 +1178,23 @@ in its place, never for another label of the same shape.
 | `{name}` is paused | the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name) | Машина «`{name}`» приостановлена |
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Позади `{name}` |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Конфликты с `{name}` |
+| Next `{name}` | a plugin's page, a schedule's next run (the date) | Следующий запуск: `{name}` |
+| Checking `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | Проверка `{name}`… |
+| Importing from `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | Импорт из `{name}`… |
+| Import from `{name}` | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | Импорт из `{name}` |
+| Sending data to `{name}` | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Отправка данных на `{name}` |
+| Starting the server on `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Запуск сервера на `{name}`… |
+| Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Повторное подключение к `{name}`… |
+| Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Открывается сервер по адресу `{name}`… |
+| Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | Уже используется проектом «`{name}`». |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Блоки кода `{name}` |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Плагин `{name}`. `{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`: сбой |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` больше не работает. |
+| `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Не удалось установить `{name}` |
+| `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Не удалось обновить `{name}` |
+| `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Лог установки `{name}` |
+| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Лог обновления `{name}` |
 
 ## The sidebar's usage panel
 
@@ -1399,6 +1416,8 @@ Lines of the English column are spellings of the same sentence.
 | since │ \[…\] | с │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
 | Unavailable — │ unknown reason | Недоступно — │ неизвестная причина | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
 | Unavailable — │ \[…\] | Недоступно — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
+| `{n}` │ plugins · | **1, 21, 31:** `{n}` │ плагин ·<br>**2, 3, 4:** `{n}` │ плагина ·<br>**0, 5, 6, 0.5:** `{n}` │ плагинов · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
+| `{n}` │ plugins · │ Refreshed `{name}` | **1, 21, 31:** `{n}` │ плагин · │ Обновлено `{name}`<br>**2, 3, 4:** `{n}` │ плагина · │ Обновлено `{name}`<br>**0, 5, 6, 0.5:** `{n}` │ плагинов · │ Обновлено `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 
 ## Window titles
 

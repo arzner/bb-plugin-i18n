@@ -7480,6 +7480,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} is paused", text: "Rechner „{name}“ ist pausiert", place: "worktree-paused" },
   { en: "Behind {name}", text: "Hinter {name}", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "Konflikte mit {name}", place: "pull-request-status" },
+  { en: "Next {name}", text: "Nächster Lauf: {name}", place: "plugin-schedule" },
+  { en: "Checking {name}…", text: "{name} wird geprüft…", place: "cookie-import" },
+  { en: "Importing from {name}…", text: "Import aus {name}…", place: "cookie-import" },
+  { en: "Import from {name}", text: "Import aus {name}", place: "cookie-import" },
+  { en: "Sending data to {name}", text: "Daten werden an {name} gesendet", place: "server-move" },
+  { en: "Starting the server on {name}…", text: "Server auf {name} wird gestartet…", place: "server-move" },
+  { en: "Reconnecting to {name}…", text: "Verbindung zu {name} wird wiederhergestellt…", place: "server-move" },
+  { en: "Opening the server at {name}…", text: "Server unter {name} wird geöffnet…", place: "server-move" },
+  { en: "Already used by {name}.", text: "Wird bereits vom Projekt „{name}“ verwendet.", place: "task-prefix" },
+  { en: "{name} code blocks", text: "Codeblöcke {name}", place: "renderer-choice" },
+  { en: "{name} plugin. {name2}", text: "Plugin {name}. {name2}", place: "renderer-choice" },
+  { en: "{name} crashed", text: "{name} ist abgestürzt", place: "plugin-crash" },
+  { en: "{name} stopped working.", text: "{name} funktioniert nicht mehr.", place: "plugin-crash" },
+  { en: "{name} install failed", text: "Installation von {name} fehlgeschlagen", place: "provider-cli-job" },
+  { en: "{name} update failed", text: "Update von {name} fehlgeschlagen", place: "provider-cli-job" },
+  { en: "{name} install log", text: "Installationsprotokoll von {name}", place: "provider-cli-job" },
+  { en: "{name} update log", text: "Updateprotokoll von {name}", place: "provider-cli-job" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -7698,4 +7715,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__since__BB_FIXED_B__", text: "__BB_NODE_A__seit __BB_FIXED_B__", note: "bb connect: the line under \"Connected\" (`tl`), \"since \" and the time or date in the browser's format (`ja`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node \" · 2 viewing remotely\" after them is the template \"· {n} viewing remotely\" (#413)" },
   { en: "__BB_NODE_A__Unavailable —__BB_NODE_B__unknown reason", text: "__BB_NODE_A__Nicht verfügbar — __BB_NODE_B__unbekannter Grund", note: "bb connect: a shared port without a URL (`zn`), \"Unavailable —\", a space and bb's fallback \"unknown reason\" as three text nodes; the reason translated with the row (#413)" },
   { en: "__BB_NODE_A__Unavailable —__BB_FIXED_B__", text: "__BB_NODE_A__Nicht verfügbar — __BB_FIXED_B__", note: "bb connect: a shared port without a URL (`zn`), \"Unavailable —\", a space and the server's reason (its `title` too) as three text nodes; the reason stays as written (#413)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·", text: "__BB_NODE_A__{n}__BB_NODE_B__ Plugin ·|__BB_NODE_A__{n}__BB_NODE_B__ Plugins ·", note: "Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView `ql`), its plugin count and \" plugins ·\" as two text nodes before a space and its state (`Kl`: \"Never refreshed\", \"Last refresh failed: …\", \"Disabled. …\", each translated alone) (#375)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·__BB_NODE_C__Refreshed {name}", text: "__BB_NODE_A__{n}__BB_NODE_B__ Plugin · __BB_NODE_C__Aktualisiert am {name}|__BB_NODE_A__{n}__BB_NODE_B__ Plugins · __BB_NODE_C__Aktualisiert am {name}", note: "Settings → Plugin marketplaces: a marketplace's line with its last refresh, \"Refreshed\" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375)" },
 ];
