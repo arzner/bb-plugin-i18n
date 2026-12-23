@@ -529,6 +529,12 @@ describe("the readings of queued-status.ts (#389, #390)", () => {
     ["x · retrying at 5:30 p.m. · attempt 2", null, { head: "x", hold: null, time: { resuming: false, at: "5:30 p.m." }, attempt: "2" }],
     ["x · retrying at 下午5:30 · attempt 2", null, { head: "x", hold: null, time: { resuming: false, at: "下午5:30" }, attempt: "2" }],
     ["x · retrying at 192.168.10.11 · attempt 2", null, { head: "x · retrying at 192.168.10.11", hold: null, time: null, attempt: "2" }],
+    ["x · retrying at 5:30 p. m. · attempt 2", null, { head: "x", hold: null, time: { resuming: false, at: "5:30 p. m." }, attempt: "2" }],
+    ["x · retrying at ۱۷:۳۰ · attempt 2", null, { head: "x", hold: null, time: { resuming: false, at: "۱۷:۳۰" }, attempt: "2" }],
+    ["x · retrying at Dec 5 5:30 PM · attempt 2", null, { head: "x", hold: null, time: { resuming: false, at: "Dec 5 5:30 PM" }, attempt: "2" }],
+    ...["0.25s", "v1.23", "99:99", "12:345", "5:30 PMX"].map(
+      (at) => [`x · retrying at ${at} · attempt 2`, null, { head: `x · retrying at ${at}`, hold: null, time: null, attempt: "2" }] as const,
+    ),
   ] as const)("reads the retry's status %j (bb restarted: %s)", (text, restarted, expected) => {
     expect(readRetryStatus(text, restarted)).toEqual(expected);
   });

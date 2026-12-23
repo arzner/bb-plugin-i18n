@@ -2971,8 +2971,10 @@ section.
   digits at the end, a mark of the day after them or not: a reason that
   ends in "· retrying at 17:30" while bb shows no time reads as bb's
   time (the status does not tell), and a browser's clock of other marks
-  ("17 h 30" in Canadian French) is none, so a retry's status with one
-  stays as written. A retry's status counts as English
+  ("17 h 30" in Canadian French) is none, so the time of a retry's status
+  with one stays as written (and so does all of a resume after bb
+  restarted without a plugin's hold, which then reads as no status of
+  bb's). A retry's status counts as English
   left in the live check where its reason is English (the provider's). The skills
   registry's descriptions are skills.sh's: each skill's author wrote it,
   bb fetches it at run time and its strings do not carry it, so no

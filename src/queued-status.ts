@@ -191,13 +191,16 @@ const RETRY_ATTEMPT = /^attempt (\d+)$/;
 /**
  * bb's time of a retry (plugin-frontend `a_`): the browser's time
  * (`toLocaleTimeString`, an hour and two-digit minutes), after "Tomorrow "
- * or a date where it is a later day. It ends in a clock's digits of any
- * script, a mark of the day after them ("PM", "p.m.", "م") or not; the
- * digits stand after no digit or dot, so an address "192.168.10.11" is no
- * time. A clock of other marks ("17 h 30", fr-CA) is none either.
+ * or a date where it is a later day. It ends in a clock, an hour to 23 and
+ * minutes to 59 (or two digits each of another script), with a mark of the
+ * day after it ("PM", "p.m.", "p. m.", "م") or none; the clock stands
+ * after no digit, dot, colon or Latin letter, so an address
+ * "192.168.10.11", "v1.23", "0.25s" or "99:99" is no time. A clock of
+ * other marks ("17 h 30", fr-CA) is none either.
  */
 const RETRY_TIME = /^(resuming|retrying) at (\S.{0,38}\S)$/;
-const CLOCK = /(?<![\p{Nd}.])\p{Nd}{1,2}[:.]\p{Nd}{2}(?:\s?\p{L}[\p{L}.]{0,5})?$/u;
+const CLOCK =
+  /(?<![\p{Nd}.:A-Za-z])(?:(?:[01]?[0-9]|2[0-3])[:.][0-5][0-9]|[^\P{Nd}0-9]{1,2}[:.][^\P{Nd}0-9]{2})(?:\s?(?:[AaPp]\.?\s?[Mm]\.?|\p{Script=Arabic}{1,2}))?$/u;
 
 /**
  * A retry's status as bb builds it (`MZ`), from its end: the parts, each
