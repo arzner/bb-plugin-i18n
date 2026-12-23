@@ -197,7 +197,9 @@ export function evaluate(
   }
   // The popover pass (#132): a table of its own, compared with main where
   // main's baseline has it; its clipped labels fail only when asked to.
-  const basePopovers = new Map(popoverLayouts(baseline?.popovers));
+  // An optional part of the baseline: one the gate cannot read is left out, the rest still compared.
+  const readable = (part) => isObject(part) && isObject(part.locales) && (part.compact === undefined || isObject(part.compact));
+  const basePopovers = new Map(readable(baseline?.popovers) ? popoverLayouts(baseline.popovers) : []);
   for (const [code, data] of popoverLayouts(report.popovers)) {
     const before = basePopovers.get(code)?.coverage;
     const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;
@@ -217,33 +219,42 @@ export function evaluate(
 
 /**
  * The strings the plugin's collector found in this run (#133) that main's
- * baseline does not list, per language: `{ locales: { <code>: { total,
- * fresh } } }`, `fresh` the texts in the run's order (the most frequent
- * first). `compared` is false when the baseline has no collection (or there
- * is no baseline): then every string is listed as `fresh`, and the comment
- * says that nothing was compared. Null when the run collected nothing.
+ * baseline does not list, per language: `{ compared, locales: { <code>: {
+ * total, fresh, onMain } }, missing }`, `fresh` the texts in the run's
+ * order (the most frequent first). A language main's baseline has no
+ * collection of (`onMain` false: main's run could not read it, or the
+ * baseline predates the collection) is not compared: its `fresh` is empty,
+ * not every string. `compared`: main's baseline has a collection of at
+ * least one language. `missing`: the run's languages whose collection this
+ * run could not read (a problem of `collected`), so that the comment does
+ * not call them free of new strings. A part of the baseline the gate cannot
+ * read (not texts) counts as none. Null when the run has no collection (a
+ * run on a bb given with --base).
  */
 export function newlyCollected(report, baseline) {
   if (!report?.collected) return null;
-  const known = baseline?.collected;
-  const compared = isObject(known);
+  const known = isObject(baseline?.collected) ? baseline.collected : null;
+  const texts = (list) => (Array.isArray(list) ? list.filter((text) => typeof text === "string") : null);
   // A baseline's texts per language (`summarize`), or a report.json's strings (a `livecheck` artifact).
   const textsOf = (code) => {
-    if (!compared) return null;
+    if (!known) return null;
     if (isObject(known.locales)) {
       const strings = known.locales[code]?.strings;
-      return Array.isArray(strings) ? strings.map(({ text }) => text) : null;
+      return Array.isArray(strings) ? texts(strings.map((item) => item?.text)) : null;
     }
-    return Array.isArray(known[code]) ? known[code] : null;
+    return texts(known[code]);
   };
   const locales = {};
+  let compared = false;
   for (const [code, data] of Object.entries(report.collected.locales ?? {})) {
-    const texts = textsOf(code);
-    const before = new Set(texts ?? []);
-    const fresh = (data.strings ?? []).map(({ text }) => text).filter((text) => !before.has(text));
-    locales[code] = { total: data.total ?? data.strings?.length ?? 0, fresh, onMain: texts !== null };
+    const before = textsOf(code);
+    if (before !== null) compared = true;
+    const seen = new Set(before ?? []);
+    const fresh = before === null ? [] : (texts((data.strings ?? []).map((item) => item?.text)) ?? []).filter((text) => !seen.has(text));
+    locales[code] = { total: data.total ?? data.strings?.length ?? 0, fresh, onMain: before !== null };
   }
-  return { compared, locales };
+  const missing = Object.keys(report.locales ?? {}).filter((code) => !locales[code]);
+  return { compared, locales, missing };
 }
 
 /** The numbers of one layout table of a report (`locales` or `compact.locales`). */
@@ -292,10 +303,11 @@ export function summarize(report, { commit = null, run = null, date = null } = {
       compact: { width: report.popovers.compact?.width ?? report.compact?.width ?? null, locales: numbers(report.popovers.compact?.locales) },
     };
   }
-  if (report.collected) {
-    summary.collected = Object.fromEntries(
-      Object.entries(report.collected.locales ?? {}).map(([code, data]) => [code, (data.strings ?? []).map(({ text }) => text)]),
-    );
+  // Only the languages whose collection was read: one that was not is no
+  // empty collection, and the next pull request does not compare with it.
+  const collected = Object.entries(report.collected?.locales ?? {}).filter(([, data]) => Array.isArray(data?.strings));
+  if (collected.length) {
+    summary.collected = Object.fromEntries(collected.map(([code, data]) => [code, data.strings.map(({ text }) => text)]));
   }
   return summary;
 }
@@ -417,6 +429,8 @@ export function comment({ failures, warnings = [], notes, rows, popovers = [], c
   }
   if (collected) {
     const languages = Object.entries(collected.locales);
+    const notOnMain = languages.filter(([, data]) => !data.onMain).map(([code]) => code);
+    const missing = collected.missing ?? [];
     if (!collected.compared) {
       lines.push(
         `Untranslated strings the plugin collected (#133): ${languages.map(([code, data]) => `${code} ${data.total}`).join(", ") || "none"}; ` +
@@ -425,19 +439,23 @@ export function comment({ failures, warnings = [], notes, rows, popovers = [], c
       );
     } else {
       const fresh = languages.filter(([, data]) => data.fresh.length);
+      const all = !notOnMain.length && !missing.length;
       lines.push(
         fresh.length
           ? `New untranslated strings against main, collected by the plugin during the walk (#133): ${fresh.map(([code, data]) => `${code} ${data.fresh.length}`).join(", ")}.`
-          : "No untranslated string the plugin collected is new against main (#133).",
+          : `No untranslated string the plugin collected is new against main${all ? "" : " in the languages compared"} (#133).`,
         "",
       );
+      if (notOnMain.length) lines.push(`Not compared, main's baseline has no collection of: ${notOnMain.join(", ")}.`, "");
       for (const [code, data] of fresh) {
-        const note = data.onMain ? "" : " (main collected nothing in this language)";
-        lines.push(`<details><summary>${code}: ${data.fresh.length} new${note}</summary>`, "");
+        lines.push(`<details><summary>${code}: ${data.fresh.length} new</summary>`, "");
         for (const text of data.fresh.slice(0, NEW_STRINGS_LISTED)) lines.push(`- ${text.slice(0, 100).replace(/\s+/g, " ").replace(/[|<>]/g, " ")}`);
         if (data.fresh.length > NEW_STRINGS_LISTED) lines.push(`- … and ${data.fresh.length - NEW_STRINGS_LISTED} more in report.json`);
         lines.push("", "</details>", "");
       }
+    }
+    if (missing.length) {
+      lines.push(`> [!WARNING]`, `> The plugin's collection could not be read in ${missing.join(", ")}: see report.md (#133). It fails nothing.`, "");
     }
   }
   for (const item of notes) lines.push(`${item}`, "");

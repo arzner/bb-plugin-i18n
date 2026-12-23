@@ -37,6 +37,8 @@ import {
   popupKind,
   popupOpen,
   quietTooltipCopy,
+  recordLabels,
+  sameTrigger,
   skipReason,
   skipTexts,
   submenuItems,
@@ -132,6 +134,15 @@ describe("skipReason", () => {
     expect(skipReason(trigger({ disabled: true }), ["More"])).toBe("disabled");
     // A search field that is a combobox: a click only focuses it.
     expect(skipReason(trigger({ tag: "input", role: "combobox", haspopup: null }), ["Search settings"])).toBe("text field");
+    expect(skipReason(trigger({ tag: "div", role: "combobox", haspopup: null, editable: true }), ["Prompt"])).toBe("text field");
+    // bb's "Maximize pane": a click toggles it, its menu opens on a hover.
+    expect(skipReason(trigger({ toggle: true }), ["Pane arrangement"])).toBe("toggle");
+    expect(SKIP_LABEL.test("Maximize pane")).toBe(true);
+    expect(skipReason(trigger({ item: true, role: "menuitem" }), ["Notifications"])).toBe("menu item");
+    expect(skipReason(trigger({ reset: true }), ["Options"])).toBe("reset");
+    // bb's English under a label the plugin wrote around a name, with a mark.
+    expect(skipReason(trigger({ aria: "Установить плагин «X»", history: ["Install X"] }), englishOf(trigger({ aria: "Установить плагин «X»", history: ["Install X"] }), new Map()))).toBe("skip list");
+    expect(skipReason(trigger({ aria: "Удалить тред…" }), englishOf(trigger({ aria: "Удалить тред…", history: ["Delete thread…"] }), new Map()))).toBe("skip list");
     expect(skipReason(trigger({ href: "/settings" }), ["More"])).toBe("link");
     expect(skipReason(trigger({ href: "" }), ["More"])).toBe("link");
     expect(skipReason(trigger({ submit: true }), ["More"])).toBe("submit");
@@ -156,9 +167,14 @@ describe("planTriggers", () => {
     ];
     const first = planTriggers(list, { byText, seen, limit: 10 });
     expect(first.open.map(({ index }) => index)).toEqual([0, 1, 3, 4]);
+    // The caller marks what it tried.
+    for (const { key } of first.open) seen.add(key);
     // bb's frame and a list's rows on the next screen: opened already.
     const next = planTriggers([...list, trigger({ index: 5, aria: "Theme", label: "Theme" })], { byText, seen, limit: 10 });
     expect(next.open.map(({ index }) => index)).toEqual([5]);
+    // Planned and never tried (the screen's pass ended early): tried on a later screen.
+    const unseen = planTriggers(list, { byText, seen: new Set(), limit: 10 });
+    expect(unseen.open.map(({ index }) => index)).toEqual([0, 1, 3, 4]);
     expect(triggerKey(list[0], ["New thread options"])).toBe("sidebar|menu|New thread options");
   });
 
@@ -190,13 +206,25 @@ describe("planTriggers", () => {
       trigger({ index: 2, region: "sidebar", aria: "A", label: "A" }),
       trigger({ index: 3, region: "sidebar", aria: "B", label: "B" }),
     ];
-    const first = planTriggers(list, { byText, seen, limit: 1 });
+    const left = new Set();
+    const first = planTriggers(list, { byText, seen, left, limit: 1 });
     expect(first.open.map(({ index }) => index)).toEqual([2]);
     expect(first.skipped).toEqual({ "skip list": 1, link: 1, limit: 1 });
-    const next = planTriggers(list, { byText, seen, limit: 1 });
+    for (const { key } of first.open) seen.add(key);
+    const next = planTriggers(list, { byText, seen, left, limit: 1 });
     expect(next.open.map(({ index }) => index)).toEqual([3]);
-    // What was left closed for what it is stays closed, uncounted.
+    // What was left closed for what it is stays closed, counted once.
     expect(next.skipped).toEqual({});
+  });
+
+  it("opens the next trigger of a key when the first is disabled (review of #450)", () => {
+    const list = [
+      trigger({ index: 0, aria: "More", label: "More", disabled: true }),
+      trigger({ index: 1, aria: "More", label: "More" }),
+    ];
+    const { open, skipped } = planTriggers(list, { byText, seen: new Set(), limit: 10 });
+    expect(open.map(({ index }) => index)).toEqual([1]);
+    expect(skipped).toEqual({ disabled: 1 });
   });
 
   it("keeps the limits of a sample below the full pass's", () => {
@@ -337,6 +365,79 @@ describe("the pass in the page", () => {
     });
   });
 
+  it("leaves closed what would act: a button of a form elsewhere, a reset, a toggle, an open menu's item (review of #450)", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div id="extra"><form id="filters"></form>' +
+            '<button form="filters" aria-haspopup="menu">Filter</button>' +
+            '<form><button type="reset" aria-haspopup="menu">Options</button><button type="button" aria-haspopup="menu">Plain</button></form>' +
+            '<button aria-haspopup="menu" aria-pressed="false">Maximize</button>' +
+            '<div role="menu"><div role="menuitem" aria-haspopup="menu">Notifications</div></div>' +
+            '<div role="combobox" contenteditable="true">Prompt</div></div>',
+        );
+      });
+      const list = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "#extra"]);
+      const byLabel = Object.fromEntries(list.filter(({ region }) => region === "main").map((item) => [item.label, item]));
+      expect(byLabel.Filter.submit).toBe(true);
+      expect(byLabel.Options).toMatchObject({ reset: true, submit: false });
+      expect(byLabel.Plain).toMatchObject({ reset: false, submit: false });
+      expect(byLabel.Maximize.toggle).toBe(true);
+      expect(byLabel.Notifications.item).toBe(true);
+      expect(byLabel.Prompt.editable).toBe(true);
+      const { open, skipped } = planTriggers(list, { byText: new Map(), seen: new Set(), limit: 20 });
+      expect(open.filter(({ region }) => region === "main").map(({ label }) => label)).toEqual(["Plain"]);
+      expect(skipped).toEqual({ submit: 1, reset: 1, toggle: 1, "menu item": 1, "text field": 1 });
+    });
+  });
+
+  it("sees a trigger that changed since it was listed, and keeps bb's English of its label", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.addScriptTag({ content: `window.__livecheckLabels = (${recordLabels})();` });
+      // The plugin writes its translation over bb's English.
+      await page.evaluate(() => document.getElementById("side").setAttribute("aria-label", "Удалить тред…"));
+      await page.waitForTimeout(50);
+      const [side] = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK]);
+      expect(side.history).toEqual(["Mehr"]);
+      const [same] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, false, "0"]);
+      expect(sameTrigger(side, same)).toBe(true);
+      await page.evaluate(() => document.getElementById("side").setAttribute("aria-pressed", "true"));
+      const [now] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, false, "0"]);
+      expect(sameTrigger(side, now)).toBe(false);
+      await page.evaluate(() => document.getElementById("side").remove());
+      expect(await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, false, "0"])).toEqual([]);
+      expect(sameTrigger(side, undefined)).toBe(false);
+    });
+  });
+
+  it("finds a popup that was hidden before the click, and not a section the trigger names that was shown already", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<button id="unhide" aria-haspopup="dialog">Unhide</button><div role="dialog" id="hidden-dialog" hidden><p>Hell</p></div>' +
+            '<button id="names" aria-haspopup="menu" aria-controls="section">Names</button><section id="section"><p>Hell</p></section>' +
+            '<div role="dialog" id="first-closed"><button data-state="closed">Hell</button></div>',
+        );
+      });
+      await page.evaluate(markPopups, [POPUPS, SEEN_MARK, "#unhide"]);
+      await page.evaluate(() => document.getElementById("hidden-dialog").removeAttribute("hidden"));
+      expect(await page.evaluate(findPopup, ["#unhide", POPUPS, SEEN_MARK, POPUP_MARK])).toBe("dialog");
+      expect(await page.locator(`#hidden-dialog[${POPUP_MARK}]`).count()).toBe(1);
+      await page.evaluate(clearMarks, [POPUP_MARK, SEEN_MARK]);
+      await page.evaluate(markPopups, [POPUPS, SEEN_MARK, "#names"]);
+      expect(await page.evaluate(findPopup, ["#names", POPUPS, SEEN_MARK, POPUP_MARK])).toBeNull();
+      // A dialog whose first child is a closed control is open.
+      await page.evaluate(clearMarks, [POPUP_MARK, SEEN_MARK]);
+      await page.evaluate((mark) => document.getElementById("first-closed").setAttribute(mark, ""), POPUP_MARK);
+      expect(await page.evaluate(popupOpen, POPUP_MARK)).toBe(true);
+    });
+  });
+
   it("tells a phone's drawer of menu items or options for the menu or the select it is", async (context) => {
     if (browser === null) context.skip();
     await withPage(async (page) => {
@@ -415,6 +516,26 @@ describe("the pass in the page", () => {
       expect(await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, true])).toMatchObject([
         { region: "sidebar", text: "Release", signature: "div data-sidebar-thread-id" },
       ]);
+    });
+  });
+
+  it("reads the titles of a form whose fields cover its members, and of a closed trigger of Radix's (review of #450)", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<form translate="inherit"><input name="parentElement"><input name="closest"><input name="getAttribute">' +
+            '<button type="button" title="Help">?</button></form><button type="button" data-state="closed" title="Theme">T</button>',
+        );
+      });
+      const titles = await page.evaluate(titleTexts, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      expect(titles.map(({ text }) => text)).toEqual(["Thema", "Settings", "Help", "Theme"]);
     });
   });
 

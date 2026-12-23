@@ -13,33 +13,46 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   row, the sidebar footer's items), their submenus one level deep, the
   tooltips (a hover) and the title tooltips (read as the browser shows
   them). Each popup is scored inside itself alone and closed with
-  Escape. It only opens: no item is ever clicked, and a trigger stays
-  closed when it is disabled, a link, a form's submit button, a text
-  field, or its label says it acts (a skip list in bb's English and in
-  the language: delete, send, sign in, install, turn on, leave bb, …).
-  Each trigger is opened once per layout (bb's frame and every row's
-  "More" once), at most 12 per screen and 150 per layout (`--popovers
-  sample`: 4 and 40; `--popovers off`). A popup that does not close or a
-  trigger that leaves the page is a problem of the pass; the route is
-  opened again. The pass is reported apart from the screens (`popovers` of
-  report.json, a section of report.md, screenshots in
-  `<language>/popovers/` only where there is something to report, a label
-  built around a name numbered instead): the coverage of the screens and
-  the gate are as before. The pull request comment shows it against
+  Escape, twice at most. It only opens: no item is ever clicked, nor a
+  trigger twice, and a trigger stays closed when it is disabled, a link, a
+  form's submit or reset button (`form="…"` too), a toggle
+  (`aria-pressed`), an item of an open menu, a text field, or its label
+  says it acts (a skip list on bb's English, which the check keeps for
+  every label the plugin writes over, and on the language's translations:
+  delete, send, sign in, install, turn on, maximize, leave bb, …); a
+  trigger that changed since it was listed is left alone. Each trigger is
+  opened once per layout (bb's frame and every row's "More" once), at most
+  12 per screen and 150 per layout, submenus included (`--popovers sample`:
+  4 and 40; `--popovers off`, also through `livecheck:docker`). A popup
+  that does not close, a trigger that leaves the page or a screen left
+  covered is a problem of the pass; the route is opened again. The pass is
+  reported apart from the screens (`popovers` of report.json, a section of
+  report.md, screenshots in `<language>/popovers/` only where there is
+  something to report), without names: a popover is named by its
+  trigger's label only where that is one of bb's strings, a text left is
+  listed as bb's string or its template, else as "none of bb's strings",
+  and a clipped label by its text only where that is a translation of the
+  dictionary. The coverage of the screens and the gate are as before. The pull request comment shows it against
   main's baseline, which keeps its numbers from now on;
   `--fail-on-popovers` of the gate makes its clipped labels fail. CI runs
   the full pass, about a minute and a half per language.
 - The plugin's own collection of untranslated strings runs on the live
   check's throwaway bb during the whole walk (#133), the popover pass and
   the dialogs included: `collected` of report.json and a section of
-  report.md per language. main's baseline keeps it, and the pull request
-  comment lists the strings main's baseline does not have, the gaps a new
-  bb release or screen brings, by name. Informational only.
-- The live check's smoke has a scenario `popovers`: a stand-in page whose
-  menus, tooltip and title the sample must score once each within its
-  limit, whose skip-list trigger, link, submit button and menu items must
-  never act (none of them may reach the stand-in), and whose stubborn menu
-  must end as a problem of the pass, not of the run.
+  report.md per language. main's baseline keeps the languages whose
+  collection was read, and the pull request comment lists the strings
+  main's baseline does not have, the gaps a new bb release or screen
+  brings, by name; a language main has no collection of is named, not
+  compared, and one this run could not read is a warning. Informational
+  only; a part of the baseline the gate cannot read is left out.
+- The live check's smoke has a fifth scenario, `popovers`: stand-in pages
+  whose menus the sample must open exactly once each, in order, within its
+  limit (the stand-in records what opens), whose tooltip, title and a
+  link's context menu it must score at desktop width, whose skip-list
+  trigger, link, submit and reset buttons, button of a form elsewhere,
+  toggle and menu items must never act (none of them may reach the
+  stand-in), and whose stubborn menus must end as problems of the pass,
+  not of the run.
 
 ## 0.12.120 (bb 0.52.0)
 

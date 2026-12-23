@@ -2880,37 +2880,55 @@ tab's title (the plugin's name over the shelf, whole in its tooltip) and the
 category link beside the publisher, which bb lets give way first (at 390 px
 it cuts "BB Official" too).
 
-On every screen, at desktop width (1500 px) and on the phone, the popover
-pass then opens what opens a popup there (#132,
-`tools/livecheck-popovers.mjs`): menus, selects, popovers and pickers (bb's
-drawers on a phone), by their triggers' role and `aria-haspopup` only;
-at desktop width also the context menus (a right click on what has one:
-a thread's row, the sidebar footer's items), their submenus one level
-deep (a hover on the item), the tooltips (a hover) and the title
-tooltips (read: the browser shows a `title` as it is). Each popup is
-scored inside itself alone and closed again with Escape. It is generic,
-not a script per screen, and opens, never acts: no item of what opens is
-ever clicked, and a trigger stays closed when it is disabled, a link (it
-would leave the page), a form's submit button, a text field, or its label
-says it acts (`SKIP_LABEL`: it deletes, sends, signs in, installs, changes
-a state or leaves bb, in bb's English and as the language writes it). Each
-trigger is opened once per layout, on the first screen that has it, by the
-part of bb it is in, what it opens and its English label (bb's frame and
-the "More" of every row of a list once), in the page's order, at most 12
-per screen and 150 per layout (`POPOVER_LIMITS`; `--popovers sample`: 4
-and 40, `--popovers off`: none). CI runs the full pass: it adds about a
-minute and a half to a language's job. A popup that does not close, or
-a trigger that leaves the page, is a problem of the pass, and the route is
-opened again. report.md and report.json list the pass apart (`popovers`:
-per layout its coverage, the English strings left, the clipped labels,
-what it left closed and why, its time; screenshots
+On every route's screen and every agent thread's, at desktop width (1500
+px) and on the phone, and in the phone's drawer, the popover pass then
+opens what opens a popup there (#132, `tools/livecheck-popovers.mjs`):
+menus, selects, popovers and pickers (bb's drawers on a phone), by their
+triggers' role and `aria-haspopup` only; at desktop width also the
+context menus (a right click on what React gives an `onContextMenu`: a
+thread's row, the sidebar footer's items), their submenus one level deep
+(a hover on the item), the tooltips (a hover) and the title tooltips
+(read: the browser shows a `title` as it is). The queue's screens, the
+usage panels, the menus of `ROUTE_STEPS` and the dialogs of the run with
+agent threads are checked by their own steps, and the pass adds nothing
+there. Each popup is scored inside itself alone and closed with Escape,
+twice at most; one that stays, or a trigger that leaves the page, is a
+problem of the pass, and the route is opened again (so is a screen left
+covered after its pass).
+
+It is generic, not a script per screen, and opens, never acts: no item of
+what opens is ever clicked, nor a trigger a second time, and a trigger
+stays closed when it is disabled, a link (it would leave the page), a
+form's submit or reset button (wherever it stands: `form="…"`), a toggle
+(`aria-pressed`: bb's "Maximize pane" toggles on a click and opens its
+menu on a hover), an item of a menu already open, a text field, or its
+label says it acts (`SKIP_LABEL`: it deletes, sends, signs in, installs,
+changes a state or a layout, or leaves bb; tested on bb's English, which
+the check keeps for every label the plugin writes over, a label built
+around a name too, and on the language's translations of the list). Right
+before its click a trigger is read again, and one that changed is left
+alone. Each trigger is opened once per layout, on the first screen that
+has it, by the part of bb it is in, what it opens and its English label
+(bb's frame and the "More" of every row of a list once; a disabled one
+does not stand in for the next), in the page's order, at most 12 per
+screen and 150 per layout, submenus included (`POPOVER_LIMITS`;
+`--popovers sample`: 4 and 40; `--popovers off`: none). CI runs the full
+pass: about a minute and a half more per language.
+
+report.md and report.json list the pass apart (`popovers`: per layout its
+coverage, the English strings left, the clipped labels, what it left
+closed and why, what it found nothing to score in, its time; screenshots
 `<language>/popovers/<screen>~<kind>-<label>.png` only of a popover with
-something to report; a label bb builds around a name is numbered
-instead), so the coverage of the screens stays comparable with main's
-baseline. The gate counts none of it yet: the pull request comment shows
-its table against main and notes its clipped labels; `--fail-on-popovers`
-of `tools/livecheck-gate.mjs` makes them fail like a screen's. A toast is
-not opened: no control shows one without acting (#453).
+something to report), so the coverage of the screens stays comparable
+with main's baseline. Names never reach it: a popover is named by its
+trigger's label where that is one of bb's strings, else numbered; an
+English text left is listed as one of bb's strings or as the template it
+is an instance of ("{name} actions"), else as "none of bb's strings", and
+a clipped label by its text only where that is a translation of the
+dictionary. The gate counts none of it yet: the pull request comment
+shows its table against main and notes its clipped labels;
+`--fail-on-popovers` of `tools/livecheck-gate.mjs` makes them fail like a
+screen's. A toast is not opened: bb shows one after an action (#453).
 
 On its throwaway bb the check also turns the plugin's own collection of
 untranslated strings on before the first screen (#133, `bb plugin config
@@ -3013,7 +3031,7 @@ later runs reuse it, and a new bb version only adds its own layers.
 
 `npm run livecheck:smoke` tests the live check itself, so that a broken tool
 does not read as a broken translation. In the same image and isolation as
-`livecheck:docker` it runs the check four times: one screen in one language
+`livecheck:docker` it runs the check five times: one screen in one language
 (it must pass, with a report of the documented shape and a screenshot, and
 bb's plugin build toolchain taken from the image: no download by bb or by
 the check, unless the seed does not apply to that bb), with
@@ -3028,7 +3046,15 @@ against a stand-in server whose page redirects on its own origin and then to
 a stand-in port of the bb you work in, which the browser is kept off like
 38886 and 38887 (`LIVECHECK_BLOCK_PORTS`, #346): nothing may reach that port.
 Those three runs must end in "Not checked" entries of the report, not in a
-crash, and no covered page may be scored. No run may leave a temp directory of the check
+crash, and no covered page may be scored. The fifth runs the popover pass's
+sample against stand-in pages (#132): menus in the sidebar and in two rows
+of a list, more than the sample opens on a screen, a tooltip, a title, a
+link, submit and reset buttons, a button of a form elsewhere and a toggle,
+all with `aria-haspopup`, a menu that does not close and a link's context
+menu that does not close. The stand-in records what opens: exactly the
+expected menus, in order, at each width, and nothing that acts (no
+request of a control, an item, a link or a form may reach it); the stubborn
+menus are problems of the pass, not of the run. No run may leave a temp directory of the check
 behind, and before the first-screen run the smoke plants six leftovers next
 to it: that run must remove the two that may go (two days old, nothing uses
 them) and keep the four that may not (changed an hour ago, in a process's

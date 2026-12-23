@@ -10,12 +10,14 @@
  * It is generic and bounded, not a script per screen:
  *
  * - a trigger is found by its role and `aria-haspopup` only
- *   (POPOVER_TRIGGERS), and only the trigger is ever clicked: never an item
- *   of what opens. It is left closed when it is disabled, a link (it would
- *   leave the page), a form's submit button, or its label is on the skip
- *   list (`skipReason`: a control that deletes, sends, signs in, installs,
- *   changes a state or leaves bb, in bb's English and as the language
- *   writes it);
+ *   (POPOVER_TRIGGERS), and only the trigger is ever clicked, once: never
+ *   an item of what opens, and a popup is closed with Escape only. It is
+ *   left closed when it is disabled, a link (it would leave the page), a
+ *   form's submit or reset button, a toggle, an item of an open menu, a
+ *   text field, or its label is on the skip list (`skipReason`: a control
+ *   that deletes, sends, signs in, installs, changes a state or a layout,
+ *   or leaves bb, in bb's English, `recordLabels`, and as the language
+ *   writes it), and when it changed since it was listed (`sameTrigger`);
  * - each trigger is opened once per layout of a language (`triggerKey`):
  *   the sidebar's on its first screen, a screen's own once on that screen
  *   (the "More" of every row of a list once), in the page's order;
@@ -97,6 +99,8 @@ export const SKIP_VERBS = Object.freeze([
   "rotate", "run", "save", "send", "share", "sign in", "sign out", "sign up", "start", "stop", "submit",
   "switch to", "transfer", "turn off", "turn on", "unarchive", "uninstall", "unpair", "update", "upgrade",
   "upload",
+  // What changes a layout or a mark (bb's split view: "Maximize pane" toggles on a click, its menu opens on a hover).
+  "collapse", "expand", "hide", "maximize", "minimize", "pin", "toggle", "unpin",
 ]);
 export const SKIP_WORDS = Object.freeze([
   "delete", "remove", "uninstall", "sign in", "sign out", "log in", "log out", "revoke", "discard", "publish",
@@ -165,29 +169,42 @@ export function englishOf(trigger, byText) {
   add(trigger.textEnglish);
   for (const shown of [trigger.text, trigger.title]) for (const text of english(shown)) add(text);
   for (const shown of [trigger.text, trigger.title, trigger.label]) add(shown);
+  // What its `aria-label` and `title` were before the plugin wrote over them
+  // (`recordLabels`): bb's English of a label built around a name too.
+  for (const text of trigger.history ?? []) add(text);
   return out;
 }
 
 /**
  * Why a trigger stays closed, or null when it may be opened: `disabled`;
- * `text field` (a combobox one types into: a click only focuses it);
- * `link` (an `href` on it or around it: it would leave the page);
- * `submit` (it would submit its form); `skip list` (`SKIP_LABEL` on any of
- * its English, `englishOf`, or its label is one of the language's skip list,
- * `skipTexts`). An element of a context menu (`signature`) is right-clicked,
- * which activates nothing: only its `aria-label` can say it acts (a
- * control's "Start voice input"); its text is a name (a thread titled
- * "Release"), and a row that is a link is clicked nowhere.
+ * `text field` (a combobox one types into, an input or an editable
+ * element: a click only focuses it); `menu item` (an item of a menu that
+ * is open already: its submenu opens on a hover, `submenuItems`, and a
+ * click on it may act); `toggle` (`aria-pressed`: a click toggles it, bb's
+ * "Maximize pane", whose menu opens on a hover); `link` (an `href` on it
+ * or around it: it would leave the page); `submit` and `reset` (it would
+ * submit or reset its form, which its `form` names wherever it stands);
+ * `skip list` (`SKIP_LABEL` on any of its English, `englishOf`, or a label
+ * of the language's skip list, `skipTexts`). An element of a context menu
+ * (`signature`) is right-clicked only, which activates nothing: only its
+ * own label can say it acts (a control's "Start voice input"), not its
+ * text, which is a name (a thread titled "Release"), and a row that is a
+ * link is clicked nowhere.
  */
 export function skipReason(trigger, english, skipped = new Set()) {
   if (trigger.disabled) return "disabled";
-  if (trigger.tag === "input" || trigger.tag === "textarea") return "text field";
+  if (trigger.tag === "input" || trigger.tag === "textarea" || trigger.editable) return "text field";
   if (trigger.signature) {
-    const own = trigger.aria ? english.filter((text) => text !== trigger.text && text !== trigger.title && text !== trigger.textEnglish) : [];
+    const own = trigger.aria
+      ? english.filter((text) => text !== trigger.text && text !== trigger.title && text !== trigger.textEnglish)
+      : [];
     return own.some((text) => SKIP_LABEL.test(text)) || (trigger.aria && skipped.has(trigger.aria)) ? "skip list" : null;
   }
+  if (trigger.item) return "menu item";
+  if (trigger.toggle) return "toggle";
   if (trigger.href !== null && trigger.href !== undefined) return "link";
   if (trigger.submit) return "submit";
+  if (trigger.reset) return "reset";
   if (english.some((text) => SKIP_LABEL.test(text))) return "skip list";
   if ([trigger.aria, trigger.text, trigger.title, trigger.label].some((text) => text && skipped.has(text))) return "skip list";
   return null;
@@ -211,31 +228,36 @@ export function triggerKey(trigger, english) {
 
 /**
  * The triggers of a screen to open now, in the page's order: those not
- * skipped (`skipReason`) and not opened before in this layout (`seen`, keys
- * of `triggerKey`, which takes the chosen ones), at most `limit`. `skipped`
- * counts the others by why, `limit` among them: one the limit left closed.
- * `hover`: the triggers are only hovered (a tooltip's), which acts on
- * nothing, so none is skipped for what it is.
+ * skipped (`skipReason`) and not opened before in this layout (`seen`, the
+ * keys of `triggerKey` the caller adds when it opens one: a trigger planned
+ * and never tried, after the screen's pass ended early, is tried on a later
+ * screen), each key once, at most `limit`. `skipped` counts the others by
+ * why, each key once in a layout (`left`, which it adds to), `limit` among
+ * them: one the limit left closed. A trigger left closed for its state
+ * (disabled) does not stand in for another with its key: the next one is
+ * opened. `hover`: the triggers are only hovered (a tooltip's), which acts
+ * on nothing, so none is skipped for what it is.
  */
-export function planTriggers(triggers, { byText, skipped: skipList = new Set(), seen, limit, hover = false }) {
+export function planTriggers(triggers, { byText, skipped: skipList = new Set(), seen, left = new Set(), limit, hover = false }) {
   const open = [];
   const skipped = {};
+  const planned = new Set();
   for (const trigger of triggers) {
     const english = englishOf(trigger, byText);
     const key = `${hover ? "hover|" : ""}${triggerKey(trigger, english)}`;
-    if (seen.has(key)) continue;
+    if (seen.has(key) || planned.has(key)) continue;
     // A hover acts on nothing; without a label there is nothing to tell the tooltip by.
     const why = hover ? (trigger.label ? null : "no label") : skipReason(trigger, english, skipList);
     if (why) {
-      skipped[why] = (skipped[why] ?? 0) + 1;
-      seen.add(key);
+      if (!left.has(`${why}|${key}`)) skipped[why] = (skipped[why] ?? 0) + 1;
+      left.add(`${why}|${key}`);
       continue;
     }
     if (open.length >= limit) {
       skipped.limit = (skipped.limit ?? 0) + 1;
       continue;
     }
-    seen.add(key);
+    planned.add(key);
     open.push({ ...trigger, english: english[0] ?? trigger.label, key });
   }
   return { open, skipped };
@@ -263,9 +285,15 @@ export const labelSlug = (label) =>
  * In the page: every shown trigger of `selector` in the page's order, each
  * marked with `mark` and its index (`[mark="<index>"]` finds it again), as
  * `{ index, tag, role, haspopup, label, aria, text, title, textEnglish,
- * href, submit, disabled, region }`. `textEnglish` is bb's English of its
- * text where the plugin wrote over it (`window.__i18nOriginals`), else
- * null; `region` the part of bb it is in (`sidebar`, `rail`: the
+ * history, href, submit, reset, toggle, item, editable, disabled, region,
+ * signature }`. `textEnglish` is bb's English of its text where the
+ * plugin wrote over it (`window.__i18nOriginals`), else null; `history`
+ * what its `aria-label` and `title` were before they changed
+ * (`recordLabels`, `window.__livecheckLabels`): bb's English under the
+ * plugin's translation. `submit` and `reset` as the browser has them (its
+ * type, its form wherever it stands: `form="…"`); `toggle`: it has
+ * `aria-pressed`; `item`: it is an item of a menu or a list; `editable`: one
+ * types into it. `region` the part of bb it is in (`sidebar`, `rail`: the
  * navigation rail, `dialog`, `aside`, `header`, else `main`). With
  * `within` (a selector, a route's screen: livecheck-screens.mjs ROUTE_STEPS
  * `screen`) only the sidebar's, the rail's and those inside it. With
@@ -273,11 +301,14 @@ export const labelSlug = (label) =>
  * `selector` says: those React gives an `onContextMenu` (bb's thread rows,
  * its sidebar's footer items), each with its `signature`, the kind of
  * element it is (its tag and the names of its attributes). Marks of an
- * earlier call are taken away first. Uses nothing outside its arguments
- * and the page script.
+ * earlier call are taken away first. With `only` (an index), the element
+ * marked so is described again as it is now and nothing is marked anew:
+ * what a click is about to hit (`sameTrigger`); [] when it is gone or no
+ * longer shown. Uses nothing outside its arguments and the page script.
  */
-export function listTriggers([selector, mark, within = null, context = false]) {
+export function listTriggers([selector, mark, within = null, context = false, only = null]) {
   const originals = window.__i18nOriginals;
+  const labels = window.__livecheckLabels;
   const squeeze = (text) => (text ?? "").replace(/\s+/g, " ").trim();
   const shown = (element) => {
     if (!element.getClientRects().length) return false;
@@ -309,6 +340,45 @@ export function listTriggers([selector, mark, within = null, context = false]) {
     if (element.closest("header")) return "header";
     return "main";
   };
+  const describe = (element, index) => {
+    const aria = squeeze(element.getAttribute("aria-label")) || null;
+    const text = squeeze(element.innerText) || null;
+    const title = squeeze(element.getAttribute("title")) || null;
+    const icon = element.querySelector("[data-icon]")?.getAttribute("data-icon") ?? null;
+    const link = element.closest("a[href]");
+    // As the browser submits or resets: a button's or an input's own type
+    // and form, `form="…"` included.
+    const control = element instanceof HTMLButtonElement || element instanceof HTMLInputElement;
+    const type = control ? element.type : null;
+    const role = element.getAttribute("role");
+    return {
+      index,
+      tag: element.tagName.toLowerCase(),
+      role,
+      haspopup: element.getAttribute("aria-haspopup"),
+      label: (aria ?? text ?? title ?? (icon ? `icon ${icon}` : "")).slice(0, 80),
+      aria,
+      text: text && text.length <= 80 ? text : null,
+      title,
+      textEnglish: text && text.length <= 80 ? english(element) : null,
+      history: [...(labels?.get(element) ?? [])],
+      href: link ? link.getAttribute("href") : null,
+      submit: control && (type === "submit" || type === "image") && element.form !== null,
+      reset: control && type === "reset",
+      toggle: element.hasAttribute("aria-pressed"),
+      item: ["menuitem", "menuitemradio", "menuitemcheckbox", "option"].includes(role ?? ""),
+      editable: element.isContentEditable,
+      disabled: element.matches(":disabled") || element.getAttribute("aria-disabled") === "true",
+      region: regionOf(element),
+      signature: context
+        ? [element.tagName.toLowerCase(), ...[...element.attributes].map(({ name }) => name).filter((name) => name !== mark && !name.startsWith("data-livecheck")).sort()].join(" ")
+        : null,
+    };
+  };
+  if (only !== null) {
+    const element = document.querySelector(`[${mark}="${only}"]`);
+    return element && shown(element) ? [describe(element, Number(only))] : [];
+  }
   for (const old of document.querySelectorAll(`[${mark}]`)) old.removeAttribute(mark);
   const list = [];
   // React keeps a component's props on its element (`__reactProps$…`).
@@ -323,34 +393,43 @@ export function listTriggers([selector, mark, within = null, context = false]) {
     if (within && region !== "sidebar" && region !== "rail" && !element.closest(within)) continue;
     const index = list.length;
     element.setAttribute(mark, String(index));
-    const aria = squeeze(element.getAttribute("aria-label")) || null;
-    const text = squeeze(element.innerText) || null;
-    const title = squeeze(element.getAttribute("title")) || null;
-    const icon = element.querySelector("[data-icon]")?.getAttribute("data-icon") ?? null;
-    const link = element.closest("a[href]");
-    const form = element.closest("form");
-    const type = (element.getAttribute("type") ?? "").toLowerCase();
-    list.push({
-      index,
-      tag: element.tagName.toLowerCase(),
-      role: element.getAttribute("role"),
-      haspopup: element.getAttribute("aria-haspopup"),
-      label: (aria ?? text ?? title ?? (icon ? `icon ${icon}` : "")).slice(0, 80),
-      aria,
-      text: text && text.length <= 80 ? text : null,
-      title,
-      textEnglish: text && text.length <= 80 ? english(element) : null,
-      href: link ? link.getAttribute("href") : null,
-      // A button in a form submits it unless its type says otherwise.
-      submit: type === "submit" || (element.tagName === "BUTTON" && !type && form !== null),
-      disabled: element.matches(":disabled") || element.getAttribute("aria-disabled") === "true",
-      region,
-      signature: context
-        ? [element.tagName.toLowerCase(), ...[...element.attributes].map(({ name }) => name).filter((name) => name !== mark && !name.startsWith("data-livecheck")).sort()].join(" ")
-        : null,
-    });
+    list.push(describe(element, index));
   }
   return list;
+}
+
+/**
+ * Whether the trigger `now` (`listTriggers` with `only`) is still the one
+ * `planned` was: the same element, role, popup, labels and the same answers
+ * to what keeps a trigger closed. React may have given the element another
+ * purpose since it was listed; then it is not clicked.
+ */
+export function sameTrigger(planned, now) {
+  if (!now) return false;
+  const fields = ["tag", "role", "haspopup", "aria", "text", "title", "href", "submit", "reset", "toggle", "item", "editable", "disabled", "region"];
+  return fields.every((field) => planned[field] === now[field]);
+}
+
+/**
+ * In the page (an init script, before the page's own code): what the
+ * `aria-label` and `title` of each element were before they changed, up to
+ * eight values each, in a WeakMap by element. The plugin writes its
+ * translation over bb's English, so bb's English of a label is there, a
+ * label bb built around a name too, which no dictionary entry reads back.
+ */
+export function recordLabels() {
+  const history = new WeakMap();
+  if (typeof MutationObserver === "undefined" || typeof document === "undefined") return history;
+  new MutationObserver((records) => {
+    for (const record of records) {
+      if (record.type !== "attributes" || !record.oldValue) continue;
+      const value = record.oldValue.replace(/\s+/g, " ").trim();
+      const list = history.get(record.target) ?? [];
+      if (value && !list.includes(value) && list.length < 8) list.push(value);
+      history.set(record.target, list);
+    }
+  }).observe(document, { subtree: true, attributes: true, attributeFilter: ["aria-label", "title"], attributeOldValue: true });
+  return history;
 }
 
 /**
@@ -381,9 +460,20 @@ export function submenuItems([mark, itemMark]) {
   return list;
 }
 
-/** In the page: marks every popup of `popups` there is now with `seen`, so that `findPopup` takes only a new one. */
-export function markPopups([popups, seen]) {
-  for (const element of document.querySelectorAll(popups)) element.setAttribute(seen, "");
+/**
+ * In the page: marks every popup of `popups` that is shown now with `seen`,
+ * and what `trigger` (a selector) names with `aria-controls` where that is
+ * shown, so that `findPopup` takes only one that shows after the click. A
+ * hidden one stays unmarked: shown later, it is new.
+ */
+export function markPopups([popups, seen, trigger = null]) {
+  const shown = (element) =>
+    element.getClientRects().length > 0 &&
+    (!element.checkVisibility || element.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+  for (const element of document.querySelectorAll(popups)) if (shown(element)) element.setAttribute(seen, "");
+  const controls = trigger ? document.querySelector(trigger)?.getAttribute("aria-controls") : null;
+  const named = controls ? document.getElementById(controls) : null;
+  if (named && shown(named)) named.setAttribute(seen, "");
 }
 
 /**
@@ -391,10 +481,10 @@ export function markPopups([popups, seen]) {
  * with `mark`, as its kind (`menu`, `listbox`, `dialog`, `tooltip`; a
  * dialog of menu items or options, the drawer of a menu on a phone, is a
  * `menu` or a `listbox`), or null
- * while there is none. The one the trigger names (`aria-controls`), else a
- * new shown one of `popups` (not marked `seen` by `markPopups`, nor inside
- * one that is) that does not hold the trigger. Uses nothing outside its
- * arguments.
+ * while there is none. The one the trigger names (`aria-controls`) where
+ * that is a popup that was not shown before (`markPopups`), else a new
+ * shown one of `popups` (not marked `seen`, nor inside one that is) that
+ * does not hold the trigger. Uses nothing outside its arguments.
  */
 export function findPopup([trigger, popups, seen, mark]) {
   const shown = (element) =>
@@ -405,8 +495,10 @@ export function findPopup([trigger, popups, seen, mark]) {
   let popup = null;
   const controls = button?.getAttribute("aria-controls");
   if (controls) {
+    // What it names, if that is a popup and was not shown before the click.
     const named = document.getElementById(controls);
-    if (named && shown(named) && !named.contains(button)) popup = named;
+    const popupLike = named && (named.matches(popups) || named.closest(popups) !== null);
+    if (popupLike && !named.closest(`[${seen}]`) && shown(named) && !named.contains(button)) popup = named;
   }
   popup ??=
     [...document.querySelectorAll(popups)].find(
@@ -448,14 +540,17 @@ export function popupKind(mark) {
 
 /**
  * In the page: whether the popup marked `mark` is still shown, and not on
- * its way out (Radix marks it, or the content in its wrapper,
- * `data-state="closed"` while it fades).
+ * its way out (Radix marks it, or the content in its positioned wrapper,
+ * `data-state="closed"` while it fades; a dialog whose first child is a
+ * closed control is still open).
  */
 export function popupOpen(mark) {
   const popup = document.querySelector(`[${mark}]`);
   if (!popup || popup.getClientRects().length === 0) return false;
-  const closing = (element) => element?.getAttribute("data-state") === "closed";
-  return !popup.closest('[data-state="closed"]') && !closing(popup.firstElementChild);
+  // Only Radix's wrapper says it by its content; any other popup by itself.
+  const wrapper = popup.hasAttribute("data-radix-popper-content-wrapper");
+  const closing = wrapper && popup.firstElementChild?.getAttribute("data-state") === "closed";
+  return !popup.closest('[data-state="closed"]') && !closing;
 }
 
 /**
@@ -490,30 +585,45 @@ export function clearMarks(marks) {
  * `window.__i18nEnglish`): the browser shows a title on a hover as it is,
  * so reading it is the hover. Not those the plugin leaves as written, as it
  * reads a hint: protected for its attributes (`hintProtected`), a name a
- * person gave (`userContentSelector`) or under `translate="no"`. Uses
- * nothing outside its arguments and the page script.
+ * person gave (`userContentSelector`) or under `translate="no"`. Reads the
+ * page as the prototypes have it, as `scanPage` does (#361). Uses nothing
+ * outside its arguments and the page script.
  */
 export function titleTexts([userContentSelector, translateNo, translateYes, hintProtected]) {
   const off = new RegExp(translateNo, "i");
   const on = new RegExp(translateYes, "i");
+  // The DOM as the prototypes have it (src/dom.ts, #361): a form's named
+  // fields cover its members (`<input name="parentElement">`).
+  const dom = window.__i18nDom;
+  const member = (prototype, name) => {
+    const own = Object.getOwnPropertyDescriptor(prototype, name);
+    return own.get ? (node) => own.get.call(node) : (node, ...args) => own.value.apply(node, args);
+  };
+  const rectsOf = member(Element.prototype, "getClientRects");
+  const visible = member(Element.prototype, "checkVisibility");
   const translationOff = (element) => {
-    for (let current = element.closest("[translate]"); current; current = current.parentElement?.closest("[translate]") ?? null) {
-      const value = current.getAttribute("translate") ?? "";
+    let current = dom.closest(element, "[translate]");
+    while (current) {
+      const value = dom.attribute(current, "translate") ?? "";
       if (off.test(value)) return true;
       if (on.test(value)) return false;
+      const parent = dom.parent(current);
+      current = parent ? dom.closest(parent, "[translate]") : null;
     }
     return false;
   };
+  // Put away by bb: inert, hidden from all, a closed drawer; a closed
+  // trigger of Radix's (`data-state="closed"` on itself) is shown.
   const shown = (element) =>
-    element.getClientRects().length > 0 &&
-    !element.closest('[inert], [aria-hidden="true"], [data-state="closed"]') &&
-    (!element.checkVisibility || element.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+    rectsOf(element).length > 0 &&
+    !dom.closest(element, '[inert], [aria-hidden="true"], [role="dialog"][data-state="closed"]') &&
+    visible(element, { visibilityProperty: true, opacityProperty: true });
   const seen = new Set();
   const out = [];
-  for (const element of document.querySelectorAll("[title]")) {
+  for (const element of member(Document.prototype, "querySelectorAll")(document, "[title]")) {
     if (!(element instanceof HTMLElement) || !shown(element)) continue;
-    if (element.closest(hintProtected) || element.closest(userContentSelector) || translationOff(element)) continue;
-    const text = (element.getAttribute("title") ?? "").replace(/\s+/g, " ").trim();
+    if (dom.closest(element, hintProtected) || dom.closest(element, userContentSelector) || translationOff(element)) continue;
+    const text = (dom.attribute(element, "title") ?? "").replace(/\s+/g, " ").trim();
     if (!text || seen.has(text)) continue;
     seen.add(text);
     out.push({ text, translated: Boolean(window.__i18nTranslated(text)), english: Boolean(window.__i18nEnglish(text)) });

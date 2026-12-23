@@ -931,11 +931,15 @@ labels are not part of the coverage above, and CI's gate does not fail on
 them yet; the pull request comment compares the pass with main. Fix a
 clipped label there like any other, and translate what is a whole string
 of bb's, as on the screens (the names of models, themes and providers
-stay English). Look at "left closed" and "nothing to score": a new bb
-that names a trigger otherwise (a label on the skip list, a trigger
-without `aria-haspopup`) shows there. "Popover problems" (a popup that did
-not close, a trigger that left the page) fail nothing, but say where the
-pass could not go on: the route was opened again and the rest of that
+stay English); the report lists a text left as bb's string or as its
+template, and one that is neither (a name, someone's words) only as
+"none of bb's strings". Look at "left closed" and "nothing to score": a
+new bb whose trigger's label comes onto the skip list, or that becomes a
+toggle, shows there. A trigger that loses its `aria-haspopup` is not
+found at all: compare the number of popovers scored with the last release
+pull request. "Popover problems" (a popup that did not close, a trigger
+that left the page, a screen left covered) fail nothing, but say where
+the pass could not go on: the route was opened again and the rest of that
 screen's pass skipped. CI runs the same full pass; `--popovers sample`
 runs a smaller one, `--popovers off` none.
 
