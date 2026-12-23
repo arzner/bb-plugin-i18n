@@ -23,6 +23,17 @@
  * drawer and the long-press menu of a thread row. The phone numbers are
  * reported apart (`compact` in report.json, `<code>@390` in report.md).
  *
+ * The window title of each route's screen is read as well (#110): counted
+ * apart from the labels (`titles` of a layout in report.json), translated
+ * or left English by the language's title entries at the screen's address;
+ * a thread's title is not counted, and on the screen of a thread the check
+ * knows it must be the thread's own title (#106).
+ *
+ * The sidebar's usage panel (#206) is opened on the home screen at desktop
+ * widths (`home-usage`) and in the phone's drawer (`drawer-usage`), each
+ * scored inside the panel only (USAGE_PANEL of tools/livecheck-screens.mjs).
+ * The screenshots mask the names of a provider's accounts.
+ *
  * Before the screens the throwaway bb gets what the settings of two
  * experiments need (EXPERIMENTS in tools/livecheck-screens.mjs, #328): the
  * bb harness experiment, the Account Pooler plugin and a token of the
@@ -104,8 +115,16 @@
  * 1 also when the report itself cannot be written (a full disk): the log
  * says so. 130, 143 or 129 after SIGINT, SIGTERM or SIGHUP.
  *
+ * Before the throwaway bb starts, its data directory gets bb's plugin build
+ * toolchain (esbuild and Tailwind at the versions that bb pins), kept in
+ * the cache beside bb-app, so that `bb plugin install` downloads nothing
+ * (#425, tools/livecheck-toolchain.mjs). A bb whose toolchain code is not
+ * the one checked gets none and downloads its own, as before; the log says
+ * which, and report.json too (`toolchain`).
+ *
  * Needs `playwright-core` (a dev dependency), Google Chrome (or CHROME_PATH),
- * npm for downloading bb-app, and for the threads: Claude Code and Codex
+ * npm for downloading bb-app and the toolchain (once per version, three
+ * tries), and for the threads: Claude Code and Codex
  * logged in for the current user. Agent threads run in a demo repository in a
  * temp directory. Chrome and the bb server need a real network stack, so run it
  * outside a command sandbox.
@@ -154,8 +173,10 @@ import {
   guardedPorts,
   newLocaleResult,
   noteClipped,
+  noteNested,
   notePlaceholders,
   noteScan,
+  noteTitle,
   pageUrl,
   portOf,
   registryLocales,
@@ -194,6 +215,7 @@ import {
   overlaysFor,
   PHONE_WIDTH,
   PLACEHOLDER_FIELDS,
+  USAGE_PANEL,
   pageScript,
   routeSteps,
   scanPage,
@@ -201,8 +223,14 @@ import {
   cssString,
   slug,
   pageInputs,
+  countsAsEnglish,
+  titleRules,
+  titleVerdict,
+  usageInputs,
+  usagePanelState,
 } from "./livecheck-screens.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
+import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
 
 const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
 
@@ -237,6 +265,9 @@ const GUARDED = guardedPorts(process.env.LIVECHECK_BLOCK_PORTS);
 guardNet(GUARDED);
 
 const {
+  ACCOUNT_NAME_SELECTOR,
+  USAGE_WINDOW_LEFT_SELECTOR,
+  USAGE_WINDOW_NAME_SELECTOR,
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_BESIDES_QUEUED_ROW,
   PROTECTED_SELECTOR,
@@ -252,6 +283,10 @@ const {
 // How the engine tells and joins a work summary of several concepts (#280),
 // and the engine itself, for the page: it reads bb's English of one.
 const { compilePatterns, workSummaryRules } = await import(pathToFileURL(join(root, "src", "patterns.ts")).href);
+// The texts of the usage panel's window buttons bb shortens (#193, #206).
+const { USAGE_LEFT_TEXTS, USAGE_NAME_TEXTS } = await import(pathToFileURL(join(root, "src", "usage-panel.ts")).href);
+// A language's window title entries, compiled as the plugin compiles them (#110).
+const { compileTitles, TITLE_PATTERN_OPTIONS } = await import(pathToFileURL(join(root, "src", "titles.ts")).href);
 // bb's strings, which tell a template's leading label (src/engine.ts `patternsFor`).
 const { BB_STRINGS } = await import(pathToFileURL(join(root, "src", "dictionaries", "bb-strings.ts")).href);
 const engine = engineSource(root);
@@ -275,10 +310,13 @@ const contextEntries = {};
 const inputs = {};
 /** bb's statuses of a queued message and what the plugin writes for each, per language (`queuedStatusClips`, #393). */
 const queueStatuses = {};
+/** A language's window title entries, compiled as the plugin compiles them (`titleRules`, #110). */
+const titleRulesOf = {};
 for (const code of locales) {
-  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [] } = await import(
+  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [], titles = [], usageWindow = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
+  titleRulesOf[code] = titleRules({ locale: code, titles, dictionary, compileTitles, compilePatterns, options: TITLE_PATTERN_OPTIONS });
   dictionaries[code] = dictionary;
   contextEntries[code] = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
   inputs[code] = pageInputs({
@@ -295,6 +333,11 @@ for (const code of locales) {
     engine,
     protection,
     dom: domReads,
+    // The usage panel's window buttons, read in their spans (#206).
+    usage: usageInputs(usageWindow, {
+      name: { texts: USAGE_NAME_TEXTS, selector: USAGE_WINDOW_NAME_SELECTOR },
+      left: { texts: USAGE_LEFT_TEXTS, selector: USAGE_WINDOW_LEFT_SELECTOR },
+    }),
   });
   // As the plugin reads them in a queued row (`translateValue` with its
   // templates, engine.ts `patternsFor`).
@@ -393,6 +436,12 @@ function findBbApp(version) {
 }
 
 let bb = null;
+/**
+ * The throwaway bb's plugin build toolchain (#425): `{ seeded, name, from }`
+ * or `{ seeded: false, reason }` (tools/livecheck-toolchain.mjs `seed`), and
+ * after the plugin's install `downloaded`, whether bb downloaded one itself.
+ */
+let toolchain = null;
 /** This run's temp directory (WORK_PREFIX): the throwaway bb's, or with --base the demo repository's. */
 let work = null;
 /** `dirId` of `work` when it was made: what is removed at the end must still be that directory. */
@@ -465,13 +514,15 @@ const bbJson = (args) => JSON.parse(bbCli([...args, "--json"]));
 /** How long the check before the start waits for an answer on the throwaway bb's ports. */
 const PORT_PROBE_MS = 10000;
 
-async function startBb() {
-  base = `http://127.0.0.1:${port}`;
-  // Free only where the connection is refused (`answers`: false). A probe
-  // that runs out of time on a busy machine tells nothing; taken for free,
-  // it started bb beside what held the port, and the run went on with that
-  // (#347). Both at once: at most PORT_PROBE_MS in all. (`resolveTarget`
-  // refused the ports fetch never tries.)
+/**
+ * Throws unless the throwaway bb's ports are free: only where the
+ * connection is refused (`answers`: false). A probe that runs out of time
+ * on a busy machine tells nothing; taken for free, it started bb beside
+ * what held the port, and the run went on with that (#347). Both at once:
+ * at most PORT_PROBE_MS in all. (`resolveTarget` refused the ports fetch
+ * never tries.)
+ */
+async function portsFree() {
   const probed = await Promise.all([
     answers(base, { timeout: PORT_PROBE_MS }),
     answers(`http://127.0.0.1:${port + 1}`, { timeout: PORT_PROBE_MS }),
@@ -482,11 +533,44 @@ async function startBb() {
       : `something there neither refused the connection nor answered within ${PORT_PROBE_MS / 1000}s`;
     throw new Error(`port ${port} or ${port + 1} is in use (${why}); stop it or pass another --port`);
   }
+}
+
+/** Calls off the preparation of the throwaway bb's toolchain when the run ends on a signal (#425). */
+const preparing = new AbortController();
+/** That preparation while it runs (`seed`): the end of the run waits for it to stop. */
+let preparation = null;
+
+async function startBb() {
+  base = `http://127.0.0.1:${port}`;
+  await portsFree();
   const app = findBbApp(bbVersion);
   // Which run made it: a later run's sweep leaves it while this one lives.
   makeWork({ base });
   const dataDir = join(work, "data");
   mkdirSync(dataDir);
+  // bb's plugin build toolchain, there before bb starts (#425): `plugin
+  // install` builds without a download. Optional: without it bb downloads
+  // its own, as before.
+  // Its npm and checks carry this run's mark (RUN_ENV): the end of the run,
+  // after a signal too, stops what is left of them.
+  preparation = seedToolchain({
+    app,
+    dataDir,
+    env: { ...guardEnv(process.env, GUARDED), [RUN_ENV]: work },
+    log,
+    abort: preparing.signal,
+  });
+  toolchain = await preparation;
+  if (toolchain.code === "aborted") throw new Error("the run is ending: no bb started");
+  log(
+    toolchain.seeded
+      ? `toolchain ${toolchain.name}: seeded from ${toolchain.from}`
+      : `toolchain not seeded (${toolchain.reason}); bb downloads its own at plugin install`,
+  );
+  // The toolchain may have taken minutes (an install, a lock of another
+  // run): the ports again, right before bb starts, unless the run ends.
+  await portsFree();
+  if (preparing.signal.aborted) throw new Error("the run is ending: no bb started");
   const logPath = join(work, "bb.log");
   const logFile = openSync(logPath, "a");
   const child = spawn(
@@ -602,6 +686,11 @@ function finish() {
       // A signal that came during the synchronous end of the run (the
       // report) is handled first: it decides what --keep keeps.
       await signalsHandled();
+      // A toolchain still in the making stops first (`preparing`): its
+      // process group and its lock go with it. At most 15 s.
+      if (preparation) {
+        await Promise.race([preparation.catch(() => {}), sleep(15000)]);
+      }
       if (external) {
         if (!work) return;
         if (demoAsked) {
@@ -655,6 +744,13 @@ function finish() {
 // ---------------------------------------------------------------------------
 // The browser
 // ---------------------------------------------------------------------------
+
+/**
+ * A screenshot of `page` to `path`, every one of the run's: the names of a
+ * provider's accounts (an e-mail, `ACCOUNT_NAME_SELECTOR`) are masked, also
+ * on a screen that did not load as it should.
+ */
+const screenshot = (page, path) => page.screenshot({ path, mask: [page.locator(ACCOUNT_NAME_SELECTOR)] });
 
 /**
  * A browser context of the check. The browser never reaches the ports of
@@ -831,7 +927,7 @@ async function finishOnboarding(browser) {
   } catch (error) {
     // What bb showed instead goes into the report directory.
     mkdirSync(values.out, { recursive: true });
-    await page.screenshot({ path: join(values.out, "first-run-guide.png") }).catch(() => {});
+    await screenshot(page, join(values.out, "first-run-guide.png")).catch(() => {});
     throw error;
   } finally {
     await context.close();
@@ -1060,8 +1156,11 @@ async function settle(page) {
  * bb itself cuts some labels; a label counts as clipped only when the English
  * it replaced fits: the English goes back into every translated text node of
  * the element (window.__i18nOriginals) for one synchronous layout, then the
- * translation is restored. Only an element's own text is checked: labels
- * whose words sit in child elements are not yet (issue #72).
+ * translation is restored. An element with a translation of its own is
+ * checked by its own text; a label whose words sit in child elements (a
+ * clamped `<p>` around a `<span>`, #72) by the element that cuts it, when
+ * that holds at most three texts. Those are reported apart (`nested`,
+ * `clippedNested` of report.json), and the CI gate does not count them yet.
  *
  * The placeholders the plugin translated are measured too, where a field
  * shows one (`placeholders`, #336), by the same rule: a cut one counts when
@@ -1088,8 +1187,9 @@ function scan(page, unclipped = null, scope = null) {
   ]);
 }
 
-/** For the log line of a screen: its clipped placeholders, when there are any. */
-const cutPlaceholders = ({ placeholders = [] }) => (placeholders.length ? `  placeholders ${placeholders.length}` : "");
+/** For the log line of a screen: its clipped labels in child elements and placeholders, when there are any. */
+const cutPlaceholders = ({ nested = [], placeholders = [] }) =>
+  `${nested.length ? `  in child elements ${nested.length}` : ""}${placeholders.length ? `  placeholders ${placeholders.length}` : ""}`;
 
 /**
  * `agentWords`: per agent thread, what the agent or its provider wrote into
@@ -1104,9 +1204,10 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
     const share = coverage(scanned.translated, scanned.left.length);
     log(`${code} ${screen.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}${cutPlaceholders(scanned)}`);
   };
-  /** What is clipped where only clipping counts: labels and placeholders. */
+  /** What is clipped where only clipping counts: labels, those in child elements, placeholders. */
   const noteCut = (target, screen, scanned) => {
     noteClipped(target, screen, scanned.clipped);
+    noteNested(target, screen, scanned.nested);
     notePlaceholders(target, screen, scanned.placeholders);
   };
 
@@ -1144,7 +1245,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      * behind it; a scope without a label is not scored either.
      */
     const record = async (name, justOpened = false, agent = [], scope = null) => {
-      if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
+      if (shots) await screenshot(page, join(dir, `${name}${suffix}.png`));
       const overlay = await page.evaluate(coveringOverlay, overlaysFor(justOpened, scope));
       if (overlay) {
         problem(`${code} ${name}@${width}: ${overlay} covers the screen`);
@@ -1175,20 +1276,44 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       return scanned.clipped.length;
     };
     const steps = { code, width, record, clipsOf, change: Boolean(bb) };
+    // The usage panel shows this machine's providers' windows: with the agent threads' logins (#206).
+    const windows = !values["no-threads"];
+    /**
+     * The window title of the route just scored (#110, `titleVerdict`),
+     * counted apart from its labels. On a thread's screen it is the
+     * thread's title, which is not counted; where the check knows the
+     * thread (`thread`, its title), a title that is not the thread's is a
+     * problem (#106).
+     */
+    const checkTitle = async (name, thread) => {
+      // The title and the address as they are now, with what the page recorded.
+      const { history, now } = await page.evaluate(() => ({
+        history: (window.__i18nTitles ?? []).slice(),
+        now: { title: document.title, pathname: location.pathname, search: location.search },
+      }));
+      const verdict = titleVerdict(history, titleRulesOf[code], countsAsEnglish, thread, now);
+      if (verdict?.trap) {
+        problem(`${code} ${name}@${width}: the window title is "${verdict.title}", not the thread's title "${verdict.english}" (#106)`);
+      }
+      noteTitle(target, `${name}${suffix}`, verdict);
+    };
     /**
      * `prepare`: what is done on the route after it settled, before it is
-     * scored; `screen`: the part of the page that is its screen (ROUTE_STEPS).
+     * scored; `screen`: the part of the page that is its screen (ROUTE_STEPS);
+     * `thread`: the title of the thread whose screen it is, where known.
      */
-    const visit = async (route, name, agent = [], prepare = null, screen = null) => {
+    const visit = async (route, name, agent = [], prepare = null, screen = null, thread = null) => {
       try {
         await open(route);
         if (!(await settle(page))) {
           problem(`${code} ${name}@${width}: no translated label appeared`);
-          if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
+          if (shots) await screenshot(page, join(dir, `${name}${suffix}.png`));
           return false;
         }
         if (prepare) await prepare();
-        return await record(name, true, agent, screen);
+        const scored = await record(name, true, agent, screen);
+        if (scored && shots) await checkTitle(name, thread);
+        return scored;
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
         return false;
@@ -1210,6 +1335,9 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
             }
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
+      // The sidebar's usage panel, on the home screen (#206); the phone's
+      // is in its drawer (`checkPhoneMenus`).
+      if (route === "/" && !phone) await checkUsagePanel(page, USAGE_PANEL.desktop, USAGE_PANEL.home, { code, width, record, windows });
       // A select's reopen that failed leaves a fresh, empty page (a dropped
       // connection, `open`, #85) or one without the app (no translated
       // label): the route's steps after it are not checked, each a problem
@@ -1236,9 +1364,9 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
       }
     }
     if (shots) {
-      for (const { id } of threads) {
+      for (const { id, title } of threads) {
         const agent = agentWords.get(id) ?? [];
-        if (!(await visit(`/threads/${id}`, `thread-${id}`, agent))) continue;
+        if (!(await visit(`/threads/${id}`, `thread-${id}`, agent, null, null, title))) continue;
         // Scroll to the end, then expand collapsed tool groups and look again.
         if (phone) {
           await page.evaluate(() => {
@@ -1289,7 +1417,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         // The header bb renders anew is translated in the plugin's next pass.
         await settle(page);
       };
-      if (await visit(`/threads/${queue.id}`, folded.name, [], shown, folded.scope)) {
+      if (await visit(`/threads/${queue.id}`, folded.name, [], shown, folded.scope, queue.title)) {
         try {
           await page.locator(toggle).first().click({ timeout: 5000 });
           await page.waitForSelector(row, { state: "visible", timeout: 15000 });
@@ -1307,6 +1435,83 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
     await context.close();
   }
   return result;
+}
+
+/**
+ * The sidebar's usage panel (#206, USAGE_PANEL): opened with its trigger in
+ * the sidebar `within`, scored as the screen `name` inside the panel only
+ * (`record`; in the layout that only measures clipped labels, measured),
+ * then closed again. What fails is a problem of that screen.
+ *
+ * bb opens it on a usage source of its own choosing: with Account Pooler
+ * turned on (EXPERIMENTS) that is the pool, which has no account, so the
+ * panel shows its empty state (CI's, without provider logins). With
+ * `windows` (a run with the agent threads, whose providers are signed in)
+ * this machine is picked in the panel's source menu instead, and its
+ * providers' accounts must be shown before the panel is scored: each with
+ * its usage windows where the provider reports them, else with bb's word
+ * why not (a provider signed in with an API key reads no plan usage). The
+ * log says how many of each.
+ */
+async function checkUsagePanel(page, within, name, { code, width, record, windows = false }) {
+  // What `usagePanelState` reads: the panel, bb's loading text in this language's spellings, accounts, windows.
+  const usageState = [`${within} ${USAGE_PANEL.panel}`, spellings(code, USAGE_PANEL.loading), USAGE_PANEL.account, USAGE_PANEL.window];
+  const trigger = page.locator(`${within} ${USAGE_PANEL.trigger}`).filter({ visible: true }).first();
+  const panel = page.locator(`${within} ${USAGE_PANEL.panel}`).first();
+  const loaded = async () => {
+    const done = await page
+      .waitForFunction(
+        `(() => { const state = (${usagePanelState})(${JSON.stringify(usageState)}); return Boolean(state) && !state.refreshing && !state.loading && (${!windows} || state.accounts > 0); })()`,
+        undefined,
+        { timeout: 30000, polling: 300 },
+      )
+      .then(() => true)
+      .catch(() => false);
+    if (!done) {
+      const state = await page.evaluate(usagePanelState, usageState);
+      throw new Error(`the usage panel did not finish loading${windows ? " this machine's providers" : ""} (${JSON.stringify(state)})`);
+    }
+  };
+  try {
+    await trigger.scrollIntoViewIfNeeded({ timeout: 10000 });
+    if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click({ timeout: 5000 });
+    await panel.waitFor({ state: "visible", timeout: 5000 });
+    // It grows open, then bb loads the usage into it and the plugin
+    // translates what came.
+    await page.waitForTimeout(1500);
+    if (windows) {
+      await panel.locator(USAGE_PANEL.picker).first().click({ timeout: 5000 });
+      const machine = page.locator(OPEN_MENUS.map((menu) => `${menu} ${USAGE_PANEL.machine}`).join(", ")).first();
+      await machine.waitFor({ state: "visible", timeout: 5000 }).catch(() => {
+        throw new Error("the usage panel's source menu offers no machine");
+      });
+      await machine.click({ timeout: 5000 });
+      await page.locator(OPEN_MENU).first().waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+    }
+    // As bb shows it once its usage came, not while bb still loads it: with
+    // `windows`, each provider's account (its windows, or bb's word why
+    // there are none: a sign-in hint, a plan it cannot read); without, the
+    // pool's empty state. Again after the translation settled.
+    await loaded();
+    await settle(page);
+    await loaded();
+    if (windows) {
+      const { accounts, windows: shown } = await page.evaluate(usagePanelState, usageState);
+      log(`${code} ${name}@${width}: this machine, ${accounts} provider account(s), ${shown} usage window(s)`);
+    }
+    await record(name, false, [], `${within} ${USAGE_PANEL.panel}`);
+  } catch (error) {
+    problem(`${code} ${name}@${width}: ${stepFailure(error)}`);
+  } finally {
+    try {
+      if ((await trigger.getAttribute("aria-expanded", { timeout: 2000 })) === "true") {
+        await trigger.click({ timeout: 5000 });
+        await panel.waitFor({ state: "hidden", timeout: 5000 });
+      }
+    } catch (error) {
+      problem(`${code} ${name}@${width}: the usage panel did not close: ${stepFailure(error)}`);
+    }
+  }
 }
 
 /** Presses and holds like a finger: bb opens the thread menu on a long press. */
@@ -1343,6 +1548,8 @@ async function checkPhoneMenus(page, code, menuThread, record) {
     problem(`${code} drawer@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
     return;
   }
+  // The usage panel in the drawer's footer (#206), closed again before the row's menu.
+  await checkUsagePanel(page, USAGE_PANEL.phone, USAGE_PANEL.drawer, { code, width, record, windows: !values["no-threads"] });
   try {
     const titles = sidebar.locator(".bb-thread-title");
     const row = menuThread
@@ -1705,7 +1912,7 @@ async function checkLocaleDialogs(browser, code, fixtures) {
   await prepareContext(context, code);
   const page = await context.newPage();
   const record = async (name) => {
-    await page.screenshot({ path: join(dir, `${name}.png`) });
+    await screenshot(page, join(dir, `${name}.png`));
     const guide = await page.evaluate(coveringOverlay, overlaysFor(false));
     if (guide) {
       dialogProblem(`${code} ${name}: ${guide} covers the screen`);
@@ -1802,7 +2009,7 @@ async function marketplaceShots(browser, threads) {
     const page = await context.newPage();
     await page.goto(pageUrl(base, shot.route), { waitUntil: "domcontentloaded", timeout: 25000 });
     if (!(await settle(page))) problem(`marketplace screenshot ${shot.file}: no translated label appeared`);
-    await page.screenshot({ path: join(values.shots, shot.file) });
+    await screenshot(page, join(values.shots, shot.file));
     log(`marketplace screenshot ${shot.file}`);
     await context.close();
   }
@@ -1822,6 +2029,7 @@ function writeReport(results, threads, dialogs) {
     results,
     phoneWidth: PHONE_WIDTH,
     dialogs: dialogs ?? undefined,
+    toolchain: toolchain ?? undefined,
   });
   const markdown = renderMarkdown(json);
   mkdirSync(values.out, { recursive: true });
@@ -1838,6 +2046,8 @@ let signalled = null;
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
   process.on(signal, () => {
     signalled ??= 128 + (signal === "SIGINT" ? 2 : signal === "SIGTERM" ? 15 : 1);
+    // A toolchain still in the making stops, its processes with it, and no bb starts.
+    preparing.abort();
     finish().finally(() => process.exit(signalled));
   });
 }
@@ -1859,6 +2069,11 @@ try {
     const list = installed.plugins ?? installed;
     if (!JSON.stringify(list).includes('"i18n"')) throw new Error("the plugin is not installed in the test bb");
     log("plugin installed from", root);
+    // A seed bb did not take: it looks for its toolchain elsewhere now.
+    toolchain.downloaded = downloadedItself(bb.dataDir);
+    if (toolchain.downloaded) {
+      log(`bb downloaded its plugin build toolchain itself${toolchain.seeded ? ": it did not take the seed" : ""}`);
+    }
     turnOnExperiments();
   }
   // Playwright's own signal handlers would exit before finish() is done

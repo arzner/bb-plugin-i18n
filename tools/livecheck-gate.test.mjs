@@ -122,6 +122,24 @@ describe("phone layout", () => {
     expect(evaluate(clipped, null).failures).toEqual(["ru@390: 1 clipped label(s)"]);
   });
 
+  it("notes clipped labels in child elements without failing, unless asked to (#72)", () => {
+    const cut = withPhone({ ru: 90, de: 88 }, { ru: 80, de: 78 });
+    const label = (text) => ({ text, screen: "extensions_plugins", width: 300, needed: 300, height: 40, neededHeight: 60, widthCut: false });
+    cut.locales.de.clippedNested = [label("Das Eingabefeld von bb"), label("Die Thread-Liste")];
+    cut.compact.locales.ru.clippedNested = [label("Поле ввода bb")];
+    const noted = evaluate(cut, null);
+    expect(noted.failures).toEqual([]);
+    expect(noted.notes).toContain(
+      "Clipped labels in child elements, not counted by this check yet (#72): de 2, ru@390 1; see report.md.",
+    );
+    expect(noted.rows.map(({ clipped }) => clipped)).toEqual([0, 0, 0, 0]);
+    const failed = evaluate(cut, null, { failOnNested: true });
+    expect(failed.failures).toEqual(["de: 2 clipped label(s) in child elements", "ru@390: 1 clipped label(s) in child elements"]);
+    expect(failed.notes.join(" ")).not.toContain("child elements");
+    // A report without the list (written before #72) has none.
+    expect(evaluate(withPhone({ ru: 90 }, { ru: 80 }), null).notes.join(" ")).not.toContain("child elements");
+  });
+
   it("notes clipped placeholders without failing, unless asked to (#336)", () => {
     const cut = withPhone({ ru: 90, de: 88 }, { ru: 80, de: 78 });
     cut.compact.locales.ru.clippedPlaceholders = [
@@ -454,6 +472,18 @@ describe("gate with --baseline and --summary", () => {
     const failed = run(["--report", join(dir, "report"), "--fail-on-placeholders"]);
     expect(failed.status).toBe(1);
     expect(failed.stdout).toContain("::error::ru@390: 1 clipped placeholder(s)");
+  });
+
+  it("fails on a clipped label in child elements only with --fail-on-nested (#72)", () => {
+    const current = withPhone({ ru: 90 }, { ru: 80 });
+    current.locales.ru.clippedNested = [{ text: "Поле ввода bb", screen: "extensions_plugins", width: 300, needed: 320 }];
+    setUp(current);
+    const noted = run(["--report", join(dir, "report")]);
+    expect(noted.status).toBe(0);
+    expect(noted.stdout).toContain("note: Clipped labels in child elements, not counted by this check yet (#72): ru 1");
+    const failed = run(["--report", join(dir, "report"), "--fail-on-nested"]);
+    expect(failed.status).toBe(1);
+    expect(failed.stdout).toContain("::error::ru: 1 clipped label(s) in child elements");
   });
 
   it("fails a drop against a report directory given as --baseline, as before", () => {

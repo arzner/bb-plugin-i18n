@@ -9,7 +9,9 @@
  *
  *   screen       one screen in one language on a throwaway bb: exit code 0,
  *                a complete report.json of the documented shape, report.md
- *                and the screenshot;
+ *                and the screenshot; the screen's window title translated
+ *                (#110); bb's plugin build toolchain taken from the image,
+ *                no download (#425);
  *   port-taken   something already answers on the port of the throwaway bb:
  *                the check does not crash but writes a report whose only
  *                problem ("Not checked") is the port in use, exit code 1;
@@ -83,8 +85,8 @@ export const REDIRECTS = {
 };
 /** The window sizes the check opens every screen in (tools/livecheck.mjs). */
 export const WIDTHS = LAYOUTS.map(({ viewport }) => viewport.width);
-/** Phone-only screens after the routes: the drawer and a thread's long-press menu. */
-export const PHONE_SCREENS = ["drawer", "thread-menu"];
+/** Phone-only screens after the routes: the drawer, its usage panel (#206) and a thread's long-press menu. */
+export const PHONE_SCREENS = ["drawer", "drawer-usage", "thread-menu"];
 /** Pages of the stand-in server: what each one does. */
 export const NO_PAGE_ROUTES = {
   "/blank": "no translated label",
@@ -187,6 +189,16 @@ export function shapeErrors(report) {
     Array.isArray(report.threads) && report.threads.every((thread) => isText(thread?.id) && isText(thread?.provider)),
     "threads is not a list of threads",
   );
+  // bb's plugin build toolchain of a throwaway bb (#425): seeded, or why not.
+  if (report.toolchain !== undefined) {
+    const { toolchain } = report;
+    check(
+      typeof toolchain?.seeded === "boolean" &&
+        (toolchain.seeded ? isText(toolchain.name) : isText(toolchain.reason) && isText(toolchain.code)) &&
+        (toolchain.downloaded === undefined || typeof toolchain.downloaded === "boolean"),
+      "toolchain is not a seed with its name or the reason there is none",
+    );
+  }
   if (!report.locales || typeof report.locales !== "object" || Array.isArray(report.locales)) {
     errors.push("locales is not an object");
     return errors;
@@ -219,12 +231,19 @@ export function shapeErrors(report) {
     const tall = (item) =>
       (item.height === undefined && item.neededHeight === undefined && item.widthCut === undefined) ||
       (isCount(item.height) && isCount(item.neededHeight) && typeof item.widthCut === "boolean");
+    const label = (item) => isText(item?.text) && isText(item.screen) && isCount(item.width) && isCount(item.needed) && tall(item);
+    check(Array.isArray(data?.clipped) && data.clipped.every(label), at("clipped is not a list of labels"));
+    // Labels whose words sit in child elements (#72), apart.
+    check(Array.isArray(data?.clippedNested) && data.clippedNested.every(label), at("clippedNested is not a list of labels"));
+    // The window titles (#110), apart.
+    const titles = data?.titles;
     check(
-      Array.isArray(data?.clipped) &&
-        data.clipped.every(
-          (item) => isText(item?.text) && isText(item.screen) && isCount(item.width) && isCount(item.needed) && tall(item),
-        ),
-      at("clipped is not a list of labels"),
+      isCount(titles?.checked) &&
+        isCount(titles.translated) &&
+        titles.translated <= titles.checked &&
+        Array.isArray(titles.english) &&
+        titles.english.every((item) => isText(item?.text) && Array.isArray(item.screens) && typeof item.covered === "boolean"),
+      at("titles is not a count of window titles with those left English"),
     );
     // An input's widths, or a textarea's lines (#336).
     const cut = (item) => (isCount(item.width) && isCount(item.needed)) || (isCount(item.rows) && isCount(item.lines));
@@ -263,12 +282,38 @@ function runErrors(run, code) {
   return { errors, usable: shape.length === 0 };
 }
 
-/** The `screen` scenario: one screen, one language, everything checked. */
+/**
+ * What the check logs when it installs bb's plugin build toolchain itself
+ * (tools/livecheck-toolchain.mjs `prepare`): in the image it takes the
+ * image's.
+ */
+export const TOOLCHAIN_INSTALL = "toolchain: npm install ";
+/**
+ * Why a bb gets no toolchain seed that is no fault of the check: the seed
+ * does not apply to it (#425, tools/livecheck-toolchain.mjs UNCHECKED: its
+ * toolchain code is not the one checked, or not where the seed knows it).
+ */
+export const UNCHECKED_TOOLCHAIN = "unchecked-bb";
+
+/**
+ * The `screen` scenario: one screen, one language, everything checked.
+ * bb's plugin build toolchain came from the image and bb took it (#425):
+ * no download at `plugin install`, by bb or by the check. Only a bb whose
+ * toolchain code the seed was not checked against gets none.
+ */
 export function screenErrors(run, { locale, bbApp }) {
   const { errors, usable } = runErrors(run, 0);
   const { report, markdown = "" } = run;
   if (!usable) return errors;
   const check = (ok, text) => ok || errors.push(text);
+  const { toolchain } = report;
+  if (!toolchain) errors.push("report.json does not say whether bb's plugin build toolchain was seeded");
+  else if (toolchain.seeded) {
+    check(toolchain.downloaded === false, "bb downloaded its plugin build toolchain although one was seeded");
+    check(!run.log?.includes(TOOLCHAIN_INSTALL), "the check installed bb's plugin build toolchain instead of taking the image's");
+  } else {
+    check(toolchain.code === UNCHECKED_TOOLCHAIN, `bb's plugin build toolchain was not seeded (${toolchain.code}): ${toolchain.reason}`);
+  }
   check(report.complete === true, `not complete: ${JSON.stringify(report.problems)}`);
   check(report.bbApp === bbApp, `bbApp ${report.bbApp}, expected ${bbApp}`);
   check(report.routes === 1 && report.threadsPlanned === 0 && report.threads?.length === 0, "not one route without threads");
@@ -279,6 +324,8 @@ export function screenErrors(run, { locale, bbApp }) {
     `screens are not just ${slug(SCREEN)}`,
   );
   check(data?.translatedNodes > 0, "no translated label counted");
+  // Its window title ("Appearance · Settings"), translated (#110).
+  check(data?.titles?.checked === 1 && data.titles.translated === 1, `the window title is not counted as translated: ${JSON.stringify(data?.titles)}`);
   const phone = report.compact?.locales?.[locale];
   check(
     JSON.stringify(phone?.screens?.map(({ screen }) => screen)) ===
@@ -289,6 +336,10 @@ export function screenErrors(run, { locale, bbApp }) {
     .filter(({ translated }) => !(translated > 0))
     .map(({ screen }) => screen);
   check(phone?.translatedNodes > 0 && !untranslated.length, `no translated label counted on the phone${untranslated.length ? `: ${untranslated.join(", ")}` : ""}`);
+  check(
+    phone?.titles?.checked === 1 && phone.titles.translated === 1,
+    `the window title is not counted as translated on the phone: ${JSON.stringify(phone?.titles)}`,
+  );
   check(markdown.includes(`\n| ${locale}@${PHONE_WIDTH} | `), `report.md has no row for ${locale}@${PHONE_WIDTH}`);
   check(markdown.startsWith(`## Live check on bb ${bbApp}\n`), "report.md does not start with its heading");
   check(markdown.includes(`\n| ${locale} | `), `report.md has no row for ${locale}`);

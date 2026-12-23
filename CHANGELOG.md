@@ -19,6 +19,84 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   limitations says what they are; each issue's repro is a test that runs
   with `ROWS_KNOWN_LIMITS=1`.
 
+## 0.12.119 (bb 0.52.0)
+
+- The live check's throwaway bb gets bb's plugin build toolchain before it
+  starts (#425): esbuild and Tailwind at the versions that bb-app pins,
+  read from its server bundle, installed as bb installs them and with
+  bb's marker, so bb's own check takes them and `bb plugin install`
+  downloads nothing during the run (twice on 2026-12-23 CI's smoke failed
+  there on `EAI_AGAIN registry.npmjs.org`). The toolchain is kept per set
+  of versions next to the bb-app of the cache, in the Actions cache in CI
+  (`.github/actions/bb-toolchain`) and in the Docker image, installed with
+  a time limit per try, three tries and six minutes for all of them
+  (seven in CI's action; npm
+  retries no failed DNS lookup; a try that runs out of time loses its
+  whole process group), and checked before each use as bb checks it (its
+  marker with this bb's pins, each package at its version) and for what
+  bb does not check: each package lies in the toolchain itself and loads
+  with its native binary, esbuild's binary runs (#347). The copy in the
+  data directory is checked again where bb reads it and taken away when
+  it fails; a cached toolchain that fails is installed again under a
+  lock of its own. It is put only beside the code it was checked against
+  (a fingerprint of how bb names and accepts the directory, the pinned
+  versions left out, every string and the packages' names kept): a bb
+  whose code reads otherwise downloads its own as before, and the log and
+  report.json (`toolchain`, with a code for why) say why. When CI's
+  install fails, `LIVECHECK_TOOLCHAIN_SEED=off` keeps the run from trying
+  again. The image's other npm
+  downloads (bb-app, the plugin's dependencies) get three tries too, and
+  the smoke's `screen` run fails when bb or the check downloaded the
+  toolchain, unless the seed does not apply to that bb. The ports are
+  probed again right before bb starts, after the toolchain, and a run that
+  ends on a signal calls the toolchain's preparation off and starts no
+  bb.
+- The live check measures labels whose words sit in child elements (#72):
+  the element that cuts them has no translation of its own, and the child
+  that holds the words does not overflow (a plugin card's description
+  `<p class="line-clamp-2"><span>…</span></p>`, a `truncate` button
+  around a `<span>`). Such an element is measured with bb's English back
+  in its label's texts where it holds at most three (a container that
+  clips a list is no label), deepest first. They are listed apart
+  (`clippedNested` in report.json, "clipped labels in child elements" in
+  report.md, a note of the pull request comment); the CI gate does not
+  count them yet (`--fail-on-nested` of tools/livecheck-gate.mjs will,
+  once #442 shortened them). Only the texts the counts count make up such
+  a label (shown, not an agent's); an element is not measured where all
+  its translations lie in elements inside it measured before.
+- The live check reads the window title of each route's screen (#110):
+  the page records every title it gets with its address, and a title is
+  translated where it is the plugin's translation of bb's title right
+  before it, by the language's title entries compiled as the plugin
+  compiles them (tested against src/engine.ts `titlesFor` on every
+  screen's title in every language), or bb's title an entry keeps as it
+  is. Otherwise it is left English, with whether an entry covers it at
+  that address: a renamed title or a moved screen shows up in report.md
+  ("window titles left English", once per title and why) instead of in a
+  survey by hand; the title and the address are read as the window has
+  them at the check. Counted
+  apart from the labels (`titles` of each layout in report.json, a column
+  in report.md, a note of the pull request comment), so the coverage of
+  the labels stays comparable. A thread's title, a name a person gave, is
+  not counted; on the screen of a thread the check knows, a title that is
+  not the thread's own is a problem (#106).
+- The live check opens the sidebar's usage panel (#206, bb 0.52's
+  `provider-usage` in the main sidebar's footer): on the home screen at
+  desktop widths (`home-usage`) and in the phone's drawer
+  (`drawer-usage`), each scored inside the panel only and closed again.
+  The throwaway bb signs in to no provider and stores no key: without
+  provider logins (CI) the panel shows its own labels and the source bb
+  picks, Account Pooler's empty state; with the agent threads' logins the
+  check picks this machine in the panel's source menu, and its providers'
+  accounts must show: their windows where a provider reports them, else
+  bb's word why not (a provider signed in with an API key reads no plan
+  usage). The windows' short names and the time left ("5 Std.",
+  "2 Std. 33 Min.") are counted as translated, and measured for clipping,
+  in their spans of a window's button only. An account's name and plan
+  are not scored, as before, and every screenshot of the run now masks
+  the names of a provider's accounts. Two new screens: the coverage of a
+  language moves with them.
+
 ## 0.12.118 (bb 0.52.0)
 
 - A file's or an attachment's name is never translated, also where a file

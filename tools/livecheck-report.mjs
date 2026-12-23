@@ -250,7 +250,16 @@ export const coverage = (translated, english) => (100 * translated) / (translate
 
 /** What tools/livecheck.mjs collects for one language before the report. */
 export function newLocaleResult() {
-  return { translated: 0, english: 0, left: new Map(), clipped: new Map(), placeholders: new Map(), screens: [] };
+  return {
+    translated: 0,
+    english: 0,
+    left: new Map(),
+    clipped: new Map(),
+    nested: new Map(),
+    placeholders: new Map(),
+    titles: { checked: 0, translated: 0, english: new Map() },
+    screens: [],
+  };
 }
 
 /** Adds clipped labels; the first screen a label was clipped on is the one reported. */
@@ -258,6 +267,41 @@ export function noteClipped(result, screen, clipped) {
   for (const item of clipped) {
     if (!result.clipped.has(item.text)) result.clipped.set(item.text, { ...item, screen });
   }
+}
+
+/**
+ * Adds clipped labels whose words sit in child elements (#72), apart from
+ * the clipped labels: the CI gate does not count them yet. The first
+ * screen a label was clipped on is the one reported.
+ */
+export function noteNested(result, screen, nested = []) {
+  for (const item of nested) {
+    if (!result.nested.has(item.text)) result.nested.set(item.text, { ...item, screen });
+  }
+}
+
+/**
+ * Adds the window title of a screen (#110, livecheck-screens.mjs
+ * `titleVerdict`), counted apart from its labels (`checked`, `translated`:
+ * screens): translated, or English, listed once per title and why
+ * (whether an entry covers it where it was seen: the same title can be
+ * covered on one screen and not on another, a screen bb moved), with the
+ * screens it was on, up to three. A thread's title and one with no English
+ * are not counted.
+ */
+export function noteTitle(result, screen, verdict) {
+  if (!verdict || (verdict.state !== "translated" && verdict.state !== "english")) return;
+  const titles = result.titles;
+  titles.checked += 1;
+  if (verdict.state === "translated") {
+    titles.translated += 1;
+    return;
+  }
+  const covered = Boolean(verdict.covered);
+  const key = JSON.stringify([verdict.title, covered]);
+  const entry = titles.english.get(key) ?? { text: verdict.title, screens: [], covered };
+  if (entry.screens.length < 3 && !entry.screens.includes(screen)) entry.screens.push(screen);
+  titles.english.set(key, entry);
 }
 
 /**
@@ -272,9 +316,10 @@ export function notePlaceholders(result, screen, placeholders = []) {
 }
 
 /**
- * Adds the scan of a screen (`{ translated, left, clipped, placeholders }`):
- * its counts, the English strings left with up to three screens each, its
- * clipped labels and its clipped placeholders.
+ * Adds the scan of a screen (`{ translated, left, clipped, nested,
+ * placeholders }`): its counts, the English strings left with up to three
+ * screens each, its clipped labels, those in child elements and its clipped
+ * placeholders.
  */
 export function noteScan(result, screen, scanned) {
   result.translated += scanned.translated;
@@ -286,6 +331,7 @@ export function noteScan(result, screen, scanned) {
     result.left.set(text, entry);
   }
   noteClipped(result, screen, scanned.clipped);
+  noteNested(result, screen, scanned.nested);
   notePlaceholders(result, screen, scanned.placeholders);
   result.screens.push({ screen, translated: scanned.translated, english: scanned.left.length });
 }
@@ -302,7 +348,13 @@ function localeEntry(result) {
       .sort((a, b) => b[1].count - a[1].count)
       .map(([text, entry]) => ({ text, ...entry })),
     clipped: [...result.clipped.values()],
+    clippedNested: [...(result.nested?.values() ?? [])],
     clippedPlaceholders: [...(result.placeholders?.values() ?? [])],
+    titles: {
+      checked: result.titles?.checked ?? 0,
+      translated: result.titles?.translated ?? 0,
+      english: [...(result.titles?.english?.values() ?? [])],
+    },
   };
 }
 
@@ -316,11 +368,23 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * `<code>@<width>`. Every layout lists its clipped labels (`clipped`:
  * `{ text, screen }` with `width` and `needed`, and `height`,
  * `neededHeight` and `widthCut` where the label's height cuts it,
- * livecheck-screens.mjs `clipSize`) and, apart from them, its clipped placeholders
+ * livecheck-screens.mjs `clipSize`) and, apart from them, its clipped labels
+ * whose words sit in child elements (`clippedNested`, #72, the same shape)
+ * and its clipped placeholders
  * (`clippedPlaceholders`, #336:
  * `{ text, english, screen }` with `width` and `needed` of an input or of
  * a textarea's line that does not wrap, or `rows` and `lines` of a
- * textarea), which the gate does not fail on yet.
+ * textarea); the gate fails on neither of these two yet. Its window
+ * titles (`titles`, #110: `{ checked, translated, english }`, `english`
+ * listing `{ text, screens, covered }`) are counted apart from the labels,
+ * so the coverage stays comparable with the baseline of main.
+ *
+ * `toolchain` (the throwaway bb's plugin build toolchain, #425,
+ * tools/livecheck-toolchain.mjs) adds `toolchain: { seeded, name }` or
+ * `{ seeded: false, code, reason }` (`code`: why, as `seed` tells it),
+ * with `downloaded` once the plugin is
+ * installed: whether bb downloaded a toolchain itself. A run with --base
+ * has none.
  *
  * `dialogs` (`{ width, planned, threads, problems }`, given when the local
  * run with agent threads opened bb's dialogs and menus, see
@@ -333,7 +397,7 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * the gate never reads it; tools/livecheck.mjs still exits with 1 on a
  * dialog problem.
  */
-export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth, dialogs }) {
+export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth, dialogs, toolchain }) {
   const json = {
     bbApp,
     complete: problems.length === 0,
@@ -343,6 +407,16 @@ export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, 
     threads: threads.map(threadEntry),
     locales: {},
   };
+  if (toolchain) {
+    json.toolchain = toolchain.seeded
+      ? { seeded: true, name: toolchain.name, ...(toolchain.downloaded === undefined ? {} : { downloaded: toolchain.downloaded }) }
+      : {
+          seeded: false,
+          code: toolchain.code,
+          reason: toolchain.reason,
+          ...(toolchain.downloaded === undefined ? {} : { downloaded: toolchain.downloaded }),
+        };
+  }
   if (dialogs) {
     json.dialogs = {
       width: dialogs.width ?? null,
@@ -389,6 +463,9 @@ function clipRoom({ width, needed, height, neededHeight, widthCut }) {
   return (widthCut ?? needed > width + 1) ? `${wide}; ${tall}` : tall;
 }
 
+/** "27 of 30" window titles translated; "–" for a report without them (#110). */
+const titleCount = (data) => (data.titles ? `${data.titles.translated} of ${data.titles.checked}` : "–");
+
 /** report.md (the summary for a pull request) from report.json. */
 export function renderMarkdown(report) {
   const locales = sections(report);
@@ -407,12 +484,14 @@ export function renderMarkdown(report) {
       `${report.threads?.length ?? 0} of ${report.threadsPlanned ?? 0} agent threads).`,
     "",
   );
-  lines.push("| Language | Coverage of visible labels | English strings left | Clipped labels | Clipped placeholders |");
-  lines.push("|---|---|---|---|---|");
+  lines.push(
+    "| Language | Coverage of visible labels | English strings left | Clipped labels | Clipped in child elements | Clipped placeholders | Window titles translated |",
+  );
+  lines.push("|---|---|---|---|---|---|---|");
   for (const [code, data] of locales) {
     lines.push(
       `| ${code} | ${share(data).toFixed(1)} % | ${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} | ` +
-        `${data.clippedPlaceholders?.length ?? 0} |`,
+        `${data.clippedNested?.length ?? 0} | ${data.clippedPlaceholders?.length ?? 0} | ${titleCount(data)} |`,
     );
   }
   if (report.problems?.length) {
@@ -424,6 +503,10 @@ export function renderMarkdown(report) {
       lines.push("", `### ${label}: clipped labels`, "");
       for (const item of data.clipped) lines.push(`- "${item.text}" on ${item.screen} (${clipRoom(item)})`);
     }
+    if (data.clippedNested?.length) {
+      lines.push("", `### ${label}: clipped labels in child elements (not in the CI gate yet)`, "");
+      for (const item of data.clippedNested) lines.push(`- "${item.text}" on ${item.screen} (${clipRoom(item)})`);
+    }
     if (data.clippedPlaceholders?.length) {
       lines.push("", `### ${label}: clipped placeholders (not in the CI gate yet)`, "");
       for (const item of data.clippedPlaceholders) {
@@ -431,6 +514,13 @@ export function renderMarkdown(report) {
           ? `${item.width}px, needs ${item.needed}px`
           : `${item.rows} line${item.rows === 1 ? "" : "s"}, needs ${item.lines}`;
         lines.push(`- "${item.text}" (English "${item.english}") on ${item.screen} (${room})`);
+      }
+    }
+    if (data.titles?.english?.length) {
+      lines.push("", `### ${label}: window titles left English`, "");
+      for (const item of data.titles.english) {
+        const why = item.covered ? "an entry holds, not translated" : "no entry";
+        lines.push(`- "${item.text}" on ${item.screens.join(", ")} (${why})`);
       }
     }
     lines.push("", `<details><summary>${label}: most frequent English strings left</summary>`, "");
@@ -452,13 +542,14 @@ export function renderMarkdown(report) {
         "opened by the local run with agent threads. Counted apart: not in the coverage above and " +
         "never in the CI gate or the baseline of main.",
       "",
-      "| Language | Dialogs checked | Coverage of dialog labels | English strings left | Clipped labels | Clipped placeholders |",
-      "|---|---|---|---|---|---|",
+      "| Language | Dialogs checked | Coverage of dialog labels | English strings left | Clipped labels | Clipped in child elements | Clipped placeholders |",
+      "|---|---|---|---|---|---|---|",
     );
     for (const [code, data] of dialogs) {
       lines.push(
         `| ${code} | ${data.screens?.length ?? 0} of ${planned.length} | ${share(data).toFixed(1)} % | ` +
-          `${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} | ${data.clippedPlaceholders?.length ?? 0} |`,
+          `${data.english?.length ?? 0} | ${data.clipped?.length ?? 0} | ${data.clippedNested?.length ?? 0} | ` +
+          `${data.clippedPlaceholders?.length ?? 0} |`,
       );
     }
     if (problems.length) {

@@ -20,7 +20,18 @@ import {
   USER_CONTENT_SELECTOR,
 } from "../src/translate.ts";
 import { domSource, queuedSource } from "./livecheck-engine.mjs";
-import { PLACEHOLDER_FIELDS, pageScript, scanPage } from "./livecheck-screens.mjs";
+import {
+  PLACEHOLDER_FIELDS,
+  USAGE_PANEL,
+  countsAsEnglish,
+  pageScript,
+  recordTitles,
+  scanPage,
+  titleRules,
+  titleVerdict,
+  usageInputs,
+  usagePanelState,
+} from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -121,5 +132,303 @@ describe("scanPage over a form whose named fields cover its members (#361)", () 
     expect(covered).toEqual(await scanned(null, false));
     // A queued message's wait above the queue that is such a form too (src/queued-status.ts).
     expect(covered).toMatchObject({ translated: 4, left: ["Archive", "Settings"] });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Labels whose words sit in child elements (#72)
+// ---------------------------------------------------------------------------
+
+/** English → German of the page below, as the plugin would write them. */
+const NESTED_PAIRS = [
+  ["Plugins", "Erweiterungen der Oberfläche"],
+  ["Short note.", "Eine Notiz, die in der übersetzten Fassung so lang ist, dass sie zwei Zeilen der Karte sprengt."],
+  ["Short tip.", "Ein Hinweis, der in der übersetzten Fassung so lang ist, dass zwei Zeilen der Karte nicht reichen."],
+  ["Hidden part", "Versteckter Teil"],
+  ["Own words", "Eigene Worte, die übersetzt so lang sind, dass sie mit dem Rest zwei Zeilen der Karte überschreiten"],
+  ["Heading", "Eine Überschrift, die übersetzt viel länger ist als die eine Zeile des äußeren Kastens"],
+  ["Remove", "Diese Erweiterung von allen Geräten und aus allen Projekten entfernen"],
+  ["New", "Neu"],
+  ["An agent's words", "Die Worte eines Agenten, übersetzt und so lang, dass sie die Zeile sprengen"],
+  ["A long label that bb cuts in English too", "Eine lange Beschriftung, die bb auch auf Englisch abschneidet"],
+  ["Short description.", "Eine sehr viel längere Beschreibung, die in zwei Zeilen dieser schmalen Karte nicht passt und abgeschnitten wird."],
+  [
+    "A long description that does not fit two lines of this narrow card either, so bb cuts it.",
+    "Eine lange Beschreibung, die auch auf Englisch nicht in zwei Zeilen passt, so dass bb sie abschneidet.",
+  ],
+  ["Archive", "Archivieren und sofort auf allen Geräten ausblenden"],
+  ["Settings", "Einstellungen"],
+];
+
+/** The German of `english` in NESTED_PAIRS. */
+const t = (english) => NESTED_PAIRS.find(([en]) => en === english)[1];
+
+const nestedScript = pageScript({
+  list: NESTED_PAIRS.map(([, text]) => text),
+  punctuation: TRAILING_PUNCTUATION.source,
+  sources: [],
+  entries: NESTED_PAIRS,
+  protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+  dom: domSource(root),
+});
+
+/** Two lines of a card's description, cut with an ellipsis (`line-clamp-2`). */
+const CLAMP = "display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; width: 220px; font: 14px/20px sans-serif";
+/** One line cut with an ellipsis (`truncate`). */
+const TRUNCATE = "display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; width: 120px; font: 14px sans-serif";
+
+const NESTED_PAGE = `<!doctype html><html><body><main>
+  <p id="clamped" style="${CLAMP}"><span>Short description.</span></p>
+  <p id="cut-in-english" style="${CLAMP}"><span>A long description that does not fit two lines of this narrow card either, so bb cuts it.</span></p>
+  <button id="button" type="button" style="${TRUNCATE}"><span>Archive</span></button>
+  <div id="own" style="${TRUNCATE}"><span id="inner" style="${TRUNCATE}; width: 80px">Plugins</span></div>
+  <div id="list" style="overflow: hidden; height: 20px; width: 200px; font: 14px/20px sans-serif">
+    <span>Settings</span> <span>Settings</span> <span>Settings</span> <span>Settings</span>
+  </div>
+  <p id="name" style="${CLAMP}"><span class="bb-thread-title">Short description.</span></p>
+  <p id="hidden" style="${CLAMP}"><span>Short note.</span><span hidden>Hidden part</span><span style="display: none">x1</span><span style="display: none">x2</span><span style="display: none">x3</span></p>
+  <p id="mixed" style="${CLAMP}">Own words <span>Archive</span></p>
+  <p id="agent" style="${CLAMP}"><span>Short tip.</span> <span>Agent words</span></p>
+  <div id="outer" style="overflow: hidden; height: 20px; width: 400px; font: 14px/20px sans-serif">Heading <div style="${TRUNCATE}; width: 120px"><span>Remove</span></div></div>
+  <div id="agent-cut" style="${TRUNCATE}; width: 160px"><span>New</span> <span>An agent's words</span></div>
+  <div id="siblings" style="${TRUNCATE}; width: 200px"><span style="display: inline-block; vertical-align: top; width: 40px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">A long label that bb cuts in English too</span> <span>Archive</span></div>
+</main></body></html>`;
+
+async function scanNested(scope = null, unclipped = null) {
+  const page = await browser.newPage();
+  try {
+    await page.setContent(NESTED_PAGE);
+    await page.addScriptTag({ content: nestedScript });
+    // The plugin's writes: bb's English becomes the translation, which the
+    // page script records with its English.
+    await page.evaluate((pairs) => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
+      for (const node of nodes) {
+        const pair = pairs.find(([english]) => english === node.data.trim());
+        if (pair) node.data = pair[1];
+      }
+    }, NESTED_PAIRS);
+    // What an agent wrote, which no count takes (`markAgentText`): one left English, one the plugin translated.
+    await page.evaluate((agentWords) => {
+      const span = [...document.querySelectorAll("#agent span")].find((element) => element.textContent === "Agent words");
+      const translated = [...document.querySelectorAll("#agent-cut span")].find((element) => element.textContent === agentWords);
+      window.__livecheckAgentText = new Set([span.firstChild, translated.firstChild]);
+    }, t("An agent's words"));
+    await page.waitForTimeout(50);
+    const result = await page.evaluate(scanPage, [
+      USER_CONTENT_SELECTOR,
+      TRANSLATE_NO.source,
+      TRANSLATE_YES.source,
+      unclipped,
+      scope,
+      PLACEHOLDER_FIELDS,
+      ATTRIBUTE_PROTECTED_SELECTOR,
+    ]);
+    // The translation is back in every node after the measuring.
+    const shown = await page.evaluate(() => document.body.innerText);
+    return { ...result, shown };
+  } finally {
+    await page.close();
+  }
+}
+
+describe("scanPage: labels whose words sit in child elements (#72)", () => {
+  it("measures the element that cuts them, where bb's English fits", async (context) => {
+    if (browser === null) context.skip();
+    const { clipped, nested, shown } = await scanNested();
+    const texts = nested.map(({ text }) => text);
+    // A clamped description and a truncated button with their words in a span.
+    expect(texts).toContain(t("Short description."));
+    expect(texts).toContain(t("Archive"));
+    const clamp = nested.find(({ text }) => text === t("Short description."));
+    // Cut by its height: a line clamp.
+    expect(clamp).toMatchObject({ width: 220, needed: 220, height: 40, widthCut: false });
+    expect(clamp.neededHeight).toBeGreaterThan(40);
+    const button = nested.find(({ text }) => text === t("Archive"));
+    expect(button.needed).toBeGreaterThan(button.width);
+    // Not where the English is cut as well, not a list of four labels, not a person's name.
+    expect(texts).not.toContain(t("A long description that does not fit two lines of this narrow card either, so bb cuts it."));
+    expect(texts.some((text) => text.includes("Einstellungen"))).toBe(false);
+    // Hidden texts and an agent's words are no part of a label, and count for nothing.
+    expect(texts).toContain(t("Short note."));
+    expect(texts).toContain(t("Short tip."));
+    expect(texts.some((text) => text.includes("Versteckter") || text.includes("x1") || text.includes("Agent words"))).toBe(false);
+    // A translation cut only by what holds it, beside a label measured by its own box.
+    expect(texts).toContain(`${t("A long label that bb cuts in English too")} ${t("Archive")}`);
+    // A label in a box of its own inside a container measured by its own text (and cut in English too).
+    expect(texts).toContain(t("Remove"));
+    // An agent's translated words stay as shown while the label's English is put back: "Neu" is not what cuts.
+    expect(texts.some((text) => text.includes("Neu"))).toBe(false);
+    expect(nested).toHaveLength(6);
+    // A label with a text of its own is measured by it, once: not again by what holds it.
+    // A parent with a text of its own is measured by it, its child's words included: once.
+    expect(clipped.map(({ text }) => text)).toEqual([t("Plugins"), t("Own words")]);
+    expect(texts.some((text) => text.includes(t("Own words")))).toBe(false);
+    expect(shown).toContain(t("Short description."));
+    expect(shown).not.toContain("Short description.");
+  });
+
+  it("measures no label bb cuts by design through what holds it", async (context) => {
+    if (browser === null) context.skip();
+    // The span of the clamped description stands for a label of UNCLIPPED_SELECTOR.
+    const { nested } = await scanNested(null, "#clamped > span");
+    const texts = nested.map(({ text }) => text);
+    expect(texts).not.toContain(t("Short description."));
+    expect(texts).toContain(t("Archive"));
+    expect(texts).toHaveLength(5);
+  });
+
+  it("measures them inside a scope too", async (context) => {
+    if (browser === null) context.skip();
+    const { nested } = await scanNested("#button");
+    expect(nested.map(({ text }) => text)).toEqual([t("Archive")]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The texts of the usage panel's window buttons (#206)
+// ---------------------------------------------------------------------------
+
+describe("scanPage: the usage panel's window buttons, in their spans only (#206)", () => {
+  it("counts their translations and measures their clipping, and nowhere else", async (context) => {
+    if (browser === null) context.skip();
+    const { usageWindow } = await import("../src/dictionaries/de.ts");
+    const { USAGE_LEFT_TEXTS, USAGE_NAME_TEXTS } = await import("../src/usage-panel.ts");
+    const { USAGE_WINDOW_LEFT_SELECTOR, USAGE_WINDOW_NAME_SELECTOR } = await import("../src/translate.ts");
+    const usage = usageInputs(usageWindow, {
+      name: { texts: USAGE_NAME_TEXTS, selector: USAGE_WINDOW_NAME_SELECTOR },
+      left: { texts: USAGE_LEFT_TEXTS, selector: USAGE_WINDOW_LEFT_SELECTOR },
+    });
+    const script = pageScript({
+      list: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      sources: [],
+      usage,
+      protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+      dom: domSource(root),
+    });
+    // bb 0.52's markup of a window's button (provider-usage `dt`), its short name in a narrow span.
+    const button = (name, left) =>
+      '<button type="button" title="Five-hour limit · Resets 5 PM" aria-label="Five-hour limit: 42% used. Resets 5 PM" aria-expanded="false">' +
+      `<span style="display: grid; grid-template-columns: 22px 1fr auto auto; font: 12px sans-serif"><span style="overflow: hidden; white-space: nowrap; text-overflow: ellipsis">${name}</span><span>&nbsp;</span><span>42%</span><span aria-hidden="true">${left}</span></span></button>`;
+    const html = `<!doctype html><html><body>
+      <div data-provider-usage-header=""><span>Usage</span></div>
+      <div role="tabpanel"><section aria-label="Claude Code"><div><h3>Claude Code</h3></div>${button("5h", "2h 33m")}${button("7d", "now")}</section></div>
+      <p id="age" style="width: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 12px sans-serif">5h</p><p id="elsewhere">5 Std.</p>
+    </body></html>`;
+    const page = await browser.newPage();
+    try {
+      await page.setContent(html);
+      await page.addScriptTag({ content: script });
+      // The plugin's writes in the button's spans.
+      await page.evaluate(() => {
+        const spans = document.querySelectorAll('[role="tabpanel"] button > span > span');
+        const write = (span, text) => (span.firstChild.data = text);
+        write(spans[0], "5 Std.");
+        write(spans[3], "2 Std. 33 Min.");
+        write(spans[4], "7 Tg.");
+        write(spans[7], "jetzt");
+        // The same change outside the panel ("5h", a thread's age): not the plugin's usage text.
+        write(document.getElementById("age"), "5 Std.");
+      });
+      await page.waitForTimeout(50);
+      const result = await page.evaluate(scanPage, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        null,
+        null,
+        PLACEHOLDER_FIELDS,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      // "5 Std.", "2 Std. 33 Min.", "7 Tg.", "jetzt": translated; outside the panel "5 Std." is no usage text.
+      expect(result.translated).toBe(4);
+      // The account's name is not scored (ACCOUNT_NAME_SELECTOR); outside the panel "5 Std." is English twice.
+      expect(result.left).toEqual(["Usage", "5 Std.", "5 Std."]);
+      // The short names cut in their 22 px, where bb's English fits; the age outside has no English recorded.
+      expect(result.clipped.map(({ text }) => text)).toEqual(["5 Std.", "7 Tg."]);
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+describe("usagePanelState: the usage panel once bb loaded it (#206)", () => {
+  it("tells bb's loading and refreshing from the panel it loaded, with and without windows", async (context) => {
+    if (browser === null) context.skip();
+    const panel = (header, body) =>
+      `<section id="usage-panel"><div data-provider-usage-header=""><span>Usage</span><div><button aria-haspopup="menu">bb</button></div>` +
+      `<button type="button" aria-label="Reload provider usage"${header}>↻</button><button aria-label="Collapse provider usage">x</button></div>` +
+      `<div role="tabpanel">${body}</div></section>`;
+    const account = (inside) => `<section aria-label="Codex"><div><h3>Codex</h3></div>${inside}</section>`;
+    const windowButton = '<button type="button" aria-expanded="false"><span><span>5 Std.</span></span></button>';
+    const loading = ["Loading usage…", "Nutzung wird geladen…"];
+    const states = {
+      refreshing: panel(" disabled", account("<p>Run `codex` on the machine to sign in.</p>")),
+      account: panel("", account("<p>Nutzung wird geladen…</p>")),
+      skeleton: panel("", '<div role="status" aria-label="Nutzung wird geladen…"><div></div></div>'),
+      signedOut: panel("", account("<p>Run `codex` on the machine to sign in.</p>")),
+      windows: panel("", account(windowButton + windowButton)),
+    };
+    const page = await browser.newPage();
+    try {
+      const read = {};
+      for (const [name, html] of Object.entries(states)) {
+        await page.setContent(`<!doctype html><html><body>${html}</body></html>`);
+        read[name] = await page.evaluate(usagePanelState, ["#usage-panel", loading, USAGE_PANEL.account, USAGE_PANEL.window]);
+      }
+      expect(read).toEqual({
+        refreshing: { refreshing: true, loading: false, accounts: 1, windows: 0 },
+        account: { refreshing: false, loading: true, accounts: 1, windows: 0 },
+        skeleton: { refreshing: false, loading: true, accounts: 0, windows: 0 },
+        signedOut: { refreshing: false, loading: false, accounts: 1, windows: 0 },
+        windows: { refreshing: false, loading: false, accounts: 1, windows: 2 },
+      });
+      expect(await page.evaluate(usagePanelState, ["#none", loading, USAGE_PANEL.account, USAGE_PANEL.window])).toBeNull();
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+describe("recordTitles: an address that changes while the title stays (#110)", () => {
+  it("records bb's title at the new address before the plugin translates it there", async (context) => {
+    if (browser === null) context.skip();
+    const { DICTIONARIES, TITLES } = await import("../src/dictionaries/index.ts");
+    const { compilePatterns } = await import("../src/patterns.ts");
+    const { TITLE_PATTERN_OPTIONS, compileTitles } = await import("../src/titles.ts");
+    const rules = titleRules({ locale: "de", titles: TITLES.de, dictionary: DICTIONARIES.de, compileTitles, compilePatterns, options: TITLE_PATTERN_OPTIONS });
+    const page = await browser.newPage();
+    try {
+      await page.route("http://livecheck.test/**", (route) =>
+        route.fulfill({ contentType: "text/html", body: "<!doctype html><html><head><title>bb</title></head><body></body></html>" }),
+      );
+      await page.addInitScript({ content: `window.__titles = (${recordTitles})();` });
+      await page.goto("http://livecheck.test/settings/usage");
+      const { history, now } = await page.evaluate(async () => {
+        const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+        document.title = "Provider usage · Settings";
+        await tick();
+        // bb's router replaces the address; the title stays, then the plugin translates it there.
+        history.replaceState(null, "", "/settings/plugins/bb--provider-usage");
+        await tick();
+        document.title = "Anbieter-Nutzung · Einstellungen";
+        await tick();
+        return { history: window.__titles.slice(), now: { title: document.title, pathname: location.pathname, search: location.search } };
+      });
+      expect(history.slice(-2)).toEqual([
+        { title: "Provider usage · Settings", pathname: "/settings/plugins/bb--provider-usage", search: "" },
+        { title: "Anbieter-Nutzung · Einstellungen", pathname: "/settings/plugins/bb--provider-usage", search: "" },
+      ]);
+      expect(titleVerdict(history, rules, countsAsEnglish, null, now)).toEqual({
+        state: "translated",
+        title: "Anbieter-Nutzung · Einstellungen",
+        english: "Provider usage · Settings",
+      });
+    } finally {
+      await page.close();
+    }
   });
 });
