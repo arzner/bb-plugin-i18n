@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "commit": "f3ee51040f2bf0d61874ecd6ad4a107c206bd561",
- "run": 51374663239,
- "date": "2026-12-23T16:12:12.967Z",
+ "commit": "d11aad51befe45501b765f22cf96c20eb380703c",
+ "run": 51401427660,
+ "date": "2026-12-23T18:17:06.372Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
@@ -27,9 +27,9 @@
    "clipped": 0
   },
   "ko": {
-   "coverage": 79.3,
-   "translatedNodes": 1667,
-   "englishNodes": 434,
+   "coverage": 80.2,
+   "translatedNodes": 1668,
+   "englishNodes": 413,
    "screens": 30,
    "clipped": 0
   },
