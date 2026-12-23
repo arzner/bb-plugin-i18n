@@ -2057,6 +2057,12 @@ export class Translator {
   private missingTimer: ReturnType<typeof setTimeout> | null = null;
 
   private queue = new Set<Node>();
+  /**
+   * Forms whose controls came, went or were renamed since the last flush:
+   * whether they hide a member of the form changed, and so whether their
+   * own hints are read (`hidesMembers`, #414).
+   */
+  private formHints = new Set<Element>();
   /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
   private readonly placedTexts = new WeakSet<Text>();
   /**
@@ -2166,6 +2172,8 @@ export class Translator {
       // one, which rows keep to (`keepsToControls`, #164).
       // `data-queued-message-failed`: a queued message's wait turns into a
       // failed turn's or back, its status maybe the same text (#352).
+      // `id`, `name`: a form's control named like a member of the form, or
+      // no longer (`queueFormHints`, #414).
       attributeFilter: [
         ...TRANSLATABLE_ATTRIBUTES,
         "aria-describedby",
@@ -2175,6 +2183,8 @@ export class Translator {
         "data-queued-message-failed",
         "href",
         "role",
+        "id",
+        "name",
       ],
       attributeOldValue: true,
       // A text that turns from whitespace into words or back changes which
@@ -2232,13 +2242,19 @@ export class Translator {
           seen.add(target);
         }
         last = target;
-        this.rowTextChanged(target as Text, record, seen !== null);
+        try {
+          this.rowTextChanged(target as Text, record, seen !== null);
+        } catch (error) {
+          this.survive(error, target);
+        }
       }
       if (this.waitsSeen.size > 0) this.waitsSeen.clear();
     }
     this.forgetOverwritten(records);
     const places = this.nameHints === null ? null : new NamedPlaces(this.root);
-    for (const record of records) {
+    // Each record on its own: what goes wrong for one on a page with a form
+    // whose controls hide its members ends with it (`survive`).
+    for (const record of records) try {
       if (record.type === "characterData") {
         this.queue.add(record.target);
         this.queueMentionRow(record.target);
@@ -2251,6 +2267,11 @@ export class Translator {
         if (places !== null) this.queueToolCard(record.target);
         this.queueChildToggle(record.target);
       } else if (record.type === "attributes") {
+        // A control renamed: whether its form hides a member may change.
+        if (record.attributeName === "id" || record.attributeName === "name") {
+          this.queueFormHints(record.target);
+          continue;
+        }
         if (record.attributeName === "aria-describedby") {
           places?.linked(record.target, record.oldValue);
           // A dialog described by another text: its title may name a
@@ -2371,6 +2392,8 @@ export class Translator {
         }
         this.queueMachineCheckbox(record.target);
         this.queueMentionRow(record.target);
+        // A control came or went: whether its form hides a member may change.
+        this.queueFormHints(record.target);
         this.queueCommitSubject(record);
         this.queueLabelButton(record);
         this.queueAccountDialog(record.target);
@@ -2385,15 +2408,35 @@ export class Translator {
         this.queueUsagePanel(record.target);
         // A piece replaced, added or removed: the rows around are read
         // again, and so are the row words that wait there.
-        if (record.target.nodeType === Node.ELEMENT_NODE) {
+        if (dom.isElement(record.target)) {
           this.touch(record.target as Element, true);
           this.queueQueuedWait(record.target as Element);
           this.queueQueuedChange(record.target as Element);
         }
       }
+    } catch (error) {
+      this.survive(error, record.target);
     }
-    if (places !== null) this.queueNamedPlaces(places);
-    if (this.queue.size > 0 || this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
+    if (places !== null) {
+      try {
+        this.queueNamedPlaces(places);
+      } catch (error) {
+        this.survive(error, this.root);
+      }
+    }
+    if (this.queue.size > 0 || this.formHints.size > 0 || this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
+  }
+
+  /**
+   * bb changed something in a form (`node`: the parent of what it added or
+   * removed, an element it renamed): its own hints are read in the next
+   * flush (`rereadFormHints`), as a control named like a member of the
+   * form may have come or gone (`dom.hidesMembers`, #414).
+   */
+  private queueFormHints(node: Node): void {
+    const element = dom.elementOf(node);
+    const form = element === null ? null : dom.closest(element, "form");
+    if (form !== null) this.formHints.add(form);
   }
 
   /**
@@ -2490,7 +2533,7 @@ export class Translator {
    */
   private queueUsagePanelWithout(removed: Node, parent: Node): void {
     if (!dom.isElement(removed) || !dom.isElement(parent)) return;
-    const panel = (parent as Element).querySelector(':scope > [role="tabpanel"]');
+    const panel = dom.querySelector(parent as Element, ':scope > [role="tabpanel"]');
     if (panel === null) return;
     const element = removed as Element;
     if (dom.matches(element, USAGE_PANEL_HEADER) || dom.querySelector(element, USAGE_PANEL_HEADER) !== null) this.queue.add(panel);
@@ -2505,10 +2548,11 @@ export class Translator {
   private queueAccountDialog(node: Node): void {
     const element = dom.elementOf(node);
     const dialog = element === null ? null : dom.closest(element, ACCOUNT_DIALOG_SELECTOR);
-    const ids = dialog?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
+    // The dialog, and the title its id names: either may be a form (`dom`).
+    const ids = (dialog === null ? null : dom.attribute(dialog, "aria-labelledby"))?.split(/\s+/) ?? [];
     for (const id of ids) {
-      const title = id.length === 0 ? null : dialog!.ownerDocument.getElementById(id);
-      if (title !== null && dialog!.contains(title) && !title.contains(element!)) this.requeueTexts(title);
+      const title = id.length === 0 ? null : dom.ownerDocument(dialog!)!.getElementById(id);
+      if (title !== null && dom.contains(dialog!, title) && !dom.contains(title, element!)) this.requeueTexts(title);
     }
   }
 
@@ -2554,8 +2598,8 @@ export class Translator {
     };
     for (let scope = dom.closest(changed, TOLD_SCOPES); scope !== null; scope = above(scope)) {
       for (const row of TOLD_TEXT_ROWS) {
-        if (!toldOf(row).some((told) => scope.matches(told.scope))) continue;
-        for (const label of scope.querySelectorAll(row.reread ?? row.element)) {
+        if (!toldOf(row).some((told) => dom.matches(scope, told.scope))) continue;
+        for (const label of dom.querySelectorAll(scope, row.reread ?? row.element)) {
           if (!label.contains(changed)) this.requeueTexts(label);
         }
       }
@@ -2567,9 +2611,10 @@ export class Translator {
    * read again, but one that holds `changed`, bb's own change.
    */
   private queueDialogTitle(dialog: Element, changed: Element | null, before: string | null = null): void {
-    for (const id of `${dialog.getAttribute("aria-labelledby") ?? ""} ${before ?? ""}`.split(/\s+/)) {
-      const title = id.length === 0 ? null : dialog.ownerDocument.getElementById(id);
-      if (title !== null && dialog.contains(title) && (changed === null || !title.contains(changed))) this.requeueTexts(title);
+    for (const id of `${dom.attribute(dialog, "aria-labelledby") ?? ""} ${before ?? ""}`.split(/\s+/)) {
+      // The dialog, and the title its id names: either may be a form (`dom`).
+      const title = id.length === 0 ? null : dom.ownerDocument(dialog)!.getElementById(id);
+      if (title !== null && dom.contains(dialog, title) && (changed === null || !dom.contains(title, changed))) this.requeueTexts(title);
     }
   }
 
@@ -2693,7 +2738,7 @@ export class Translator {
         // The row's controls name its label too (#243).
         // Each of them, also one that no longer reads a label (a second
         // handle came), which gets its usual reading back.
-        for (const control of at.querySelectorAll(SORT_ROW_CONTROLS)) this.queue.add(control);
+        for (const control of dom.querySelectorAll(at, SORT_ROW_CONTROLS)) this.queue.add(control);
       }
     }
   }
@@ -2707,7 +2752,7 @@ export class Translator {
   private queueSortRowControls(element: Element, handle: boolean): void {
     const row = handle ? (dom.matches(element, SORT_HANDLE) ? dom.parent(element) : null) : element;
     if (row === null) return;
-    for (const control of row.querySelectorAll(SORT_ROW_CONTROLS)) {
+    for (const control of dom.querySelectorAll(row, SORT_ROW_CONTROLS)) {
       if (control !== element) this.queue.add(control);
     }
   }
@@ -2785,6 +2830,8 @@ export class Translator {
     this.cancelFlush();
     const queued = this.queue;
     this.queue = new Set();
+    const forms = this.formHints;
+    if (forms.size > 0) this.formHints = new Set();
     const stale = this.staleRows;
     this.staleRows = new Set();
     // The spares change places with what this flush takes: each is empty
@@ -2797,13 +2844,14 @@ export class Translator {
     try {
       // First the rows around bb's changes, so that a new piece joins its
       // row instead of being translated alone.
-      this.rereadRows(stale, touched);
+      this.rereadRowsSurviving(stale, touched);
       touched.clear();
       for (const node of queued) {
         // As the prototype has it: it may be a form (`dom`).
         if (!dom.isConnected(node)) continue;
         this.translateSubtree(node, true, added.has(node));
       }
+      for (const form of forms) this.rereadFormHints(form);
       // A text bb changed that fits other row slots now, a row word that
       // would take a piece of a row after it (`translateRow`), a row bb
       // moved that reads otherwise now (`rowStands`): read again.
@@ -2813,7 +2861,7 @@ export class Translator {
         this.spareTouched = late;
         const lateStale = this.staleRows;
         this.staleRows = new Set();
-        this.rereadRows(lateStale, late);
+        this.rereadRowsSurviving(lateStale, late);
       }
     } finally {
       this.spareTouched.clear();
@@ -2827,6 +2875,33 @@ export class Translator {
     if (this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
     this.pruneTouched();
     this.flushMissingSoon();
+  }
+
+  /**
+   * The hints of `form`, whose controls changed (`queueFormHints`): read
+   * again where it has one or one of ours, translated or kept as bb wrote
+   * them as `translateAttributes` reads a form (`dom.hidesMembers`).
+   */
+  private rereadFormHints(form: Element): void {
+    if (!dom.isConnected(form) || (!this.originalAttributes.has(form) && !hasTranslatableAttribute(form))) return;
+    try {
+      this.translateAttributes(form);
+    } catch (error) {
+      this.survive(error, form);
+    }
+  }
+
+  /**
+   * `rereadRows`; what goes wrong there on a page with a form whose
+   * controls hide its members ends that reading, and the flush goes on
+   * (`survive`).
+   */
+  private rereadRowsSurviving(stale: ReadonlySet<RowState>, touched: Touched): void {
+    try {
+      this.rereadRows(stale, touched);
+    } catch (error) {
+      this.survive(error, this.root);
+    }
   }
 
   /** Forgets what a pass knew of the page: the next one reads it as bb left it. */
@@ -2892,8 +2967,8 @@ export class Translator {
    * `translateSubtree`, inside its walk. The walk reads every node it goes
    * by as the prototypes have it (`dom`): any of them may be a form whose
    * controls hide its members (#414). Code of bb's markup it calls for a
-   * node may still read one directly; what goes wrong there for a node in
-   * or around such a form ends with that node (`survive`).
+   * node may still read one directly; what goes wrong there on a page with
+   * such a form ends with that node (`survive`).
    */
   private walkSubtree(node: Node, protectedAreas: boolean, moved: boolean): void {
     const look: RowLook = moved ? "moved" : "no";
@@ -2928,14 +3003,19 @@ export class Translator {
         this.restoreWithin(element, moved);
         return;
       }
-
+    } catch (error) {
+      // Whether it is kept as written is not known: what it holds is left as it is.
+      this.survive(error, element);
+      return;
+    }
+    try {
       this.translateAttributes(element);
       this.rereadChildPrompt(element);
       this.rereadQuestionShell(element);
       this.rereadWorkflowPhases(element);
     } catch (error) {
+      // Its own hints and what it reads again: what it holds is walked still.
       this.survive(error, element);
-      return;
     }
 
     const walker = dom.ownerDocument(element)!.createTreeWalker(
@@ -3003,15 +3083,16 @@ export class Translator {
   }
 
   /**
-   * What went wrong while the walk read `node` (#414). Where a form whose
-   * controls hide its members is in reach (`node` is one, is in one or
-   * holds one: `dom.nearHidingForm`), code of bb's markup read one of
-   * those members directly and took a control for it: the work on `node`
-   * ends here, and the walk goes on. Anywhere else the error is the
-   * translator's own and goes on too.
+   * What went wrong while the translator read `node` (#414). Where the
+   * page holds a form whose controls hide its members
+   * (`dom.hidingFormOnPage`: a row, a place or a card around `node` may
+   * reach it), code of bb's markup read one of those members directly and
+   * took a control for it: the work on `node` ends here, and the walk, the
+   * batch of bb's changes or the flush goes on. On any other page the
+   * error is the translator's own and goes on too.
    */
   private survive(error: unknown, node: Node): void {
-    if (!dom.nearHidingForm(node)) throw error;
+    if (!dom.hidingFormOnPage(node)) throw error;
   }
 
   private translateTextNode(node: Text, look: RowLook = "no"): void {
@@ -5903,7 +5984,7 @@ export class Translator {
    */
   private searchRow(node: Text): { readonly row: FoundRow | null; readonly searched: readonly Element[] } {
     const rows = this.rows!;
-    let container = node.parentElement;
+    let container: Element | null = node.parentElement;
     let smaller: Element | null = null;
     const searched: Element[] = [];
     for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
@@ -5924,12 +6005,12 @@ export class Translator {
         const shape =
           (match.entry.trailingSibling === true
             ? smaller !== null && trailingSiblingRow(found, match, smaller)
-            : smaller === null || !this.translatedMembers(found, match).every((member) => smaller!.contains(member))) &&
+            : smaller === null || !this.translatedMembers(found, match).every((member) => dom.contains(smaller!, member))) &&
           keepsToControls(found, match);
         return { row: shape ? { found, match } : null, searched };
       }
       smaller = container;
-      container = container === this.root ? null : container.parentElement;
+      container = container === this.root ? null : dom.parent(container);
     }
     return { row: null, searched };
   }
@@ -6083,7 +6164,8 @@ export class Translator {
     const blank: boolean[] = [];
     let count = 0;
     // What is never seen inside was not walked; an element in it has no piece.
-    const unseen = container.closest(INVISIBLE) !== null;
+    // Any element above a row word: it may be a form (`dom`).
+    const unseen = dom.closest(container, INVISIBLE) !== null;
     for (const text of walked) {
       if (unseen || text.parentElement === null) continue;
       const space = this.rowBlank(text, this.englishOf(text));
@@ -6310,7 +6392,8 @@ export class Translator {
    * order holds with it then, and it reads the text no more.
    */
   private rowHolds(row: RowState, text: Text): boolean {
-    return row.container.contains(text) && row.container.contains(row.lead);
+    // A row's element may be a form (`dom`).
+    return dom.contains(row.container, text) && dom.contains(row.container, row.lead);
   }
 
   /**
@@ -6483,7 +6566,7 @@ export class Translator {
       if (this.rowTranslates(text)) continue;
       const parent = text.parentElement;
       if (parent === null || !this.rowWord(this.englishOf(text))) continue;
-      if (parent.closest(INVISIBLE) !== null || parent.closest(PROTECTED_SELECTOR) !== null) continue;
+      if (dom.closest(parent, INVISIBLE) !== null || dom.closest(parent, PROTECTED_SELECTOR) !== null) continue;
       found.push(text);
     }
     for (const text of found) list(text);
@@ -6512,7 +6595,8 @@ export class Translator {
 
   /** `lockedPiece`, read from the page; `key` is the text's key. */
   private locksPiece(text: Text, parent: Element, key: string | null): boolean {
-    if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
+    // A row piece's parent: it may be a form (`dom`).
+    if (dom.closest(parent, PROTECTED_SELECTOR) !== null || dom.closest(parent, ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
       return true;
     }
     // A developer plugin's words: no row reads them, also one that starts
@@ -7209,8 +7293,8 @@ export class Translator {
    */
   private queueIconRow(element: Element): boolean {
     const title = dom.nextElementSibling(element);
-    if (title === null || !dom.hasAttribute(element, "data-icon-root") || !title.hasAttribute("title")) return false;
-    if (!title.matches(TIMELINE_TITLE_SELECTOR)) return false;
+    if (title === null || !dom.hasAttribute(element, "data-icon-root") || !dom.hasAttribute(title, "title")) return false;
+    if (!dom.matches(title, TIMELINE_TITLE_SELECTOR)) return false;
     this.queue.add(title);
     return true;
   }
@@ -8299,9 +8383,9 @@ export class Translator {
     if (element.matches(TOAST_DESCRIPTION)) {
       let current: Element | null = parent;
       for (let level = 0; current !== null && level < TOAST_TITLE_DEPTH; level += 1) {
-        const titles = current.querySelectorAll(TOAST_TITLE);
+        const titles = dom.querySelectorAll(current, TOAST_TITLE);
         if (titles.length > 0) return titles.length === 1 && isPluginCaption(this.englishTextOf(titles[0]!));
-        current = current.parentElement;
+        current = dom.parent(current);
       }
       return false;
     }
@@ -8483,7 +8567,8 @@ export class Translator {
 
   /** An attribute as bb wrote it: our translation reads as its original. */
   private originalAttribute(element: Element, attribute: string): string | null {
-    const value = element.getAttribute(attribute);
+    // Asked of every ancestor (`ancestorAriaLabels`): one may be a form (`dom`).
+    const value = dom.attribute(element, attribute);
     if (value === null) return null;
     if (this.writtenAttributes.get(element)?.get(attribute) === value) {
       return this.originalAttributes.get(element)?.get(attribute) ?? value;
@@ -9109,7 +9194,9 @@ class NamedPlaces {
     if (!dom.isElement(trigger)) return;
     const now = dom.attribute(trigger, "aria-describedby") ?? "";
     for (const id of `${now} ${before ?? ""}`.split(/\s+/)) {
-      const content = id.length === 0 ? null : this.document.getElementById(id)?.closest(TOOLTIP_CONTENT);
+      // The element named may be a form (`dom`).
+      const named = id.length === 0 ? null : this.document.getElementById(id);
+      const content = named === null ? null : dom.closest(named, TOOLTIP_CONTENT);
       if (content != null) this.tooltips.add(content);
     }
   }
@@ -9375,7 +9462,7 @@ function isMarketplaceTitle(node: Node): boolean {
 function notRunningRowOf(element: Element): Element | null {
   // Anything bb changed: it may be a form (`dom`).
   const item = dom.closest(element, "section > ul > li");
-  if (item === null || item.childElementCount !== 2 || !item.lastElementChild!.matches("button")) return null;
+  if (item === null || dom.children(item).length !== 2 || !dom.matches(dom.lastElementChild(item)!, "button")) return null;
   return item.closest(CATALOG_RESULTS) === null ? null : item;
 }
 

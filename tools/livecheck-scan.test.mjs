@@ -35,7 +35,7 @@ const script = pageScript({
 /**
  * A form of the page and its fields, a label of ours, one left English, a
  * name and a protected text; an SVG and a MathML element, which have no
- * `offsetParent`.
+ * `offsetParent`; a wait of the queue that is a form.
  */
 const PAGE = `<!doctype html><html><body><main>
   <p>Archivieren</p><p>Archive</p>
@@ -45,6 +45,7 @@ const PAGE = `<!doctype html><html><body><main>
     <div data-bb-i18n-skip><p>Search</p></div>
     <button type="button">Archivieren</button>
   </form>
+  <form data-queued-message-wait><span class="truncate">Archivieren</span></form>
 </main></body></html>`;
 
 let browser = null;
@@ -73,17 +74,20 @@ async function scanned(scope, hide) {
     // As the check's init script would have it, before the page's own code.
     await page.addScriptTag({ content: script });
     await page.evaluate((hide) => {
-      const form = document.getElementById("form");
+      const forms = [...Element.prototype.querySelectorAll.call(document.body, "form")];
+      const form = forms[0];
       const names = new Set();
       for (let prototype = Object.getPrototypeOf(form); prototype; prototype = Object.getPrototypeOf(prototype)) {
         for (const name of Object.getOwnPropertyNames(prototype)) names.add(name);
       }
       const append = Node.prototype.appendChild;
-      for (const name of names) {
-        const field = document.createElement("input");
-        field.type = "hidden";
-        field.name = hide ? name : `field-${name}`;
-        append.call(form, field);
+      for (const each of forms) {
+        for (const name of names) {
+          const field = document.createElement("input");
+          field.type = "hidden";
+          field.name = hide ? name : `field-${name}`;
+          append.call(each, field);
+        }
       }
       // The fields cover the form's members, or none of them.
       window.__covered = typeof form.querySelectorAll !== "function";
@@ -115,6 +119,7 @@ describe("scanPage over a form whose named fields cover its members (#361)", () 
     if (browser === null) context.skip();
     const covered = await scanned(null, true);
     expect(covered).toEqual(await scanned(null, false));
-    expect(covered).toMatchObject({ translated: 3, left: ["Archive", "Settings"] });
+    // A queued message's wait above the queue that is such a form too (src/queued-status.ts).
+    expect(covered).toMatchObject({ translated: 4, left: ["Archive", "Settings"] });
   });
 });

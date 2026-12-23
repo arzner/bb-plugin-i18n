@@ -13,10 +13,14 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   prototypes (`src/dom.ts`): the nodes of a walk, bb's changes, a text's
   parent and grandparent, every loop over parents, children and siblings.
   What such a form holds is read as in any other form; its own hints stay
-  as bb wrote them; where code of bb's markup is still misled by one, that
-  node is left as it is and the walk goes on. No measurable cost (Chrome,
-  the catalog's, a timeline's and ten timelines' pages, the pages after
-  each run identical to main's).
+  as bb wrote them while its controls hide a member, and are read again as
+  controls come, go or are renamed; where code of bb's markup is still
+  misled on a page with such a form, that node, change or row reading is
+  left as it is and the rest goes on. Whether a form hides a member is
+  read from its controls' names, never from the form, whose past names
+  would keep a renamed control hiding a member for the page's own code.
+  No measurable cost (Chrome, the catalog's, a timeline's and ten
+  timelines' pages, the pages after each run identical to main's).
 - The live check's scan reads a screen whose scope is such a form, or a
   page that holds one, as any other (#361): its page side (`scanPage`,
   tools/livecheck-screens.mjs) reads through src/dom.ts too, which the page

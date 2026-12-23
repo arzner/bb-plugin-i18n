@@ -121,10 +121,12 @@ export function queuedPlace(element: Element, row: Element | null = dom.closest(
   // Any text's parent: it may be a form (`dom`).
   if (dom.matches(element, COUNTDOWN)) return "countdown";
   if (dom.matches(element, WAIT_STATUS)) {
-    if (element.parentElement!.hasAttribute("data-queued-message-failed")) return null;
-    if (row === null) return element.previousElementSibling?.matches(RETRY_ICON) === true ? "retry" : null;
-    if (row.querySelector(QUEUED_RETRY_CELL) === null) return "status";
-    return element.previousElementSibling?.matches(QUEUED_NOT_SENT_ICON) === true ? "status" : "retry";
+    // The wait, its icon and the row: any may be a form too.
+    if (dom.hasAttribute(dom.parent(element)!, "data-queued-message-failed")) return null;
+    const icon = dom.previousElementSibling(element);
+    if (row === null) return icon !== null && dom.matches(icon, RETRY_ICON) ? "retry" : null;
+    if (dom.querySelector(row, QUEUED_RETRY_CELL) === null) return "status";
+    return icon !== null && dom.matches(icon, QUEUED_NOT_SENT_ICON) ? "status" : "retry";
   }
   if (row === null) return null;
   if (dom.matches(element, QUEUED_RETRY_CELL) || dom.matches(element, PROCESSING)) return "status";

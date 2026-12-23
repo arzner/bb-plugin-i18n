@@ -31,6 +31,7 @@ function member(prototype: object | undefined, name: string): PropertyDescriptor
 
 const NODE: object | undefined = globalThis.Node?.prototype;
 const ELEMENT: object | undefined = globalThis.Element?.prototype;
+const FORM: object | undefined = globalThis.HTMLFormElement?.prototype;
 
 /**
  * The getter `name` of `prototype`. Where the module loads without a DOM (a
@@ -85,6 +86,8 @@ const QUERY_SELECTOR = method(ELEMENT, "querySelector");
 const QUERY_SELECTOR_ALL = method(ELEMENT, "querySelectorAll");
 const SET_ATTRIBUTE = method(ELEMENT, "setAttribute");
 const REMOVE_ATTRIBUTE = method(ELEMENT, "removeAttribute");
+const GET_ROOT_NODE = method(NODE, "getRootNode");
+const FORM_ELEMENTS = getter(FORM, "elements");
 
 /** `node.nodeType`. */
 export function nodeType(node: Node): number {
@@ -247,56 +250,59 @@ export function isForm(node: Node): node is HTMLFormElement {
   return NODE_TYPE.call(node) === 1 && LOCAL_NAME.call(node) === "form" && NAMESPACE_URI.call(node) === HTML;
 }
 
-/** The names of the members of a prototype and of those above it (`hidesMembers`), by prototype. */
-const MEMBER_NAMES = new WeakMap<object, readonly string[]>();
-
-function memberNames(prototype: object): readonly string[] {
-  let names = MEMBER_NAMES.get(prototype);
-  if (names === undefined) {
-    const all = new Set<string>();
-    for (let current: object | null = prototype; current !== null; current = Object.getPrototypeOf(current) as object | null) {
-      for (const name of Object.getOwnPropertyNames(current)) all.add(name);
-    }
-    names = [...all];
-    MEMBER_NAMES.set(prototype, names);
-  }
-  return names;
+/**
+ * Whether one of the names `element` gives its form (its `name`, its `id`)
+ * is a member of `prototype`, the form's.
+ */
+function namesMember(element: Element, prototype: object): boolean {
+  const name = GET_ATTRIBUTE.call(element, "name") as string | null;
+  if (name !== null && name.length > 0 && name in prototype) return true;
+  const id = GET_ATTRIBUTE.call(element, "id") as string | null;
+  return id !== null && id.length > 0 && id in prototype;
 }
-
-const HAS_OWN = Object.prototype.hasOwnProperty;
 
 /**
  * Whether `node` is a form whose controls hide one of its members (a
  * control named `id`, `title`, `matches`): code that reads an element
- * directly would read a control there. A name the form's controls give
- * (also an `id`, an image's name, and a name a control had before it was
- * renamed, which the form keeps) is an own property of the form, though
- * Chrome lists none of them (`[LegacyUnenumerableNamedProperties]`): each
- * member of its prototypes is asked for, about 400, some 60 µs a form in
- * Chrome.
+ * directly would read a control there. A form's named properties are the
+ * names (`name`, `id`) of its controls (`form.elements`, also one outside
+ * it with `form="…"`) and of its images: read from them, never from the
+ * form. Asking the form for one (`form.matches`, even `hasOwnProperty`)
+ * would put the control into the form's past names: renamed later, it
+ * would still hide that member for the page's own code. A name only the
+ * past names still hold (the page's code read it, then renamed its
+ * control) is not seen.
  */
 export function hidesMembers(node: Node): boolean {
   if (!isForm(node)) return false;
   const prototype = Object.getPrototypeOf(node) as object | null;
   if (prototype === null) return false;
-  for (const name of memberNames(prototype)) {
-    if (HAS_OWN.call(node, name)) return true;
+  for (const control of FORM_ELEMENTS.call(node) as HTMLFormControlsCollection) {
+    if (namesMember(control, prototype)) return true;
+  }
+  for (const image of QUERY_SELECTOR_ALL.call(node, "img") as NodeListOf<Element>) {
+    if (namesMember(image, prototype)) return true;
   }
   return false;
 }
 
 /**
- * Whether `node` is, is in or holds a form whose controls hide its members
- * (`hidesMembers`). Read where something went wrong only: it climbs the
- * page and searches the subtree.
+ * Whether the page of `node` (the document, or the subtree it is in off
+ * the page) holds a form whose controls hide its members (`hidesMembers`).
+ * Read where something went wrong only: it searches the whole page.
  */
-export function nearHidingForm(node: Node): boolean {
-  for (let current: Element | null = elementOf(node); current !== null; current = PARENT_ELEMENT.call(current) as Element | null) {
-    if (hidesMembers(current)) return true;
-  }
-  if (NODE_TYPE.call(node) !== 1) return false;
-  for (const form of QUERY_SELECTOR_ALL.call(node, "form") as NodeListOf<Element>) {
-    if (hidesMembers(form)) return true;
+export function hidingFormOnPage(node: Node): boolean {
+  const root = GET_ROOT_NODE.call(node) as Node;
+  if (hidesMembers(root)) return true;
+  // A document or a fragment: each element in it, and what it holds.
+  const tops: Element[] = [];
+  if (isElement(root)) tops.push(root);
+  else for (let child = firstChild(root); child !== null; child = nextSibling(child)) if (isElement(child)) tops.push(child);
+  for (const top of tops) {
+    if (hidesMembers(top)) return true;
+    for (const form of QUERY_SELECTOR_ALL.call(top, "form") as NodeListOf<Element>) {
+      if (hidesMembers(form)) return true;
+    }
   }
   return false;
 }

@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { guardEnv } from "./livecheck-report.mjs";
+import { LIVE_PORTS, guardEnv } from "./livecheck-report.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TOOL = join(root, "tools", "repo-images.mjs");
@@ -41,6 +41,19 @@ const listen = (server, host) =>
     server.listen(0, host, () => resolve(server.address().port));
   });
 const close = (server) => new Promise((resolve) => server.close(() => resolve()));
+
+/**
+ * `listen`, on a port the tool takes for `--base`: none of the bb you work
+ * in, nor the one before them (its host daemon would be 38886), which a
+ * free port the system picks may be.
+ */
+async function listenAsBase(server, host) {
+  for (;;) {
+    const port = await listen(server, host);
+    if (![...LIVE_PORTS, LIVE_PORTS[0] - 1].includes(port)) return port;
+    await close(server);
+  }
+}
 
 /** What reaches the stand-in for the bb you work in. */
 const hits = [];
@@ -84,7 +97,7 @@ beforeAll(async () => {
       </script></body></html>`,
     );
   });
-  base = `http://127.0.0.1:${await listen(site, "127.0.0.1")}`;
+  base = `http://127.0.0.1:${await listenAsBase(site, "127.0.0.1")}`;
   out = mkdtempSync(join(tmpdir(), "repo-images-test-"));
 });
 

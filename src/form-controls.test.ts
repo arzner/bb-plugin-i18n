@@ -54,15 +54,19 @@ function formMembers(): string[] {
 }
 
 /**
- * Hides `names` of `form` behind a control of the form, as a browser's
- * named properties do: a hidden control in the form, and an own getter of
- * the form that returns it.
+ * A hidden control of `form` named after each of `names`, which hides that
+ * member of the form as a browser's named properties do (an own getter of
+ * the form that returns it), or, without `hiding`, named with a prefix:
+ * the same controls, hiding nothing.
  */
-function hide(form: Element, names: readonly string[]): void {
-  const control = document.createElement("input");
-  control.type = "hidden";
-  Node.prototype.appendChild.call(form, control);
-  for (const name of names) Object.defineProperty(form, name, { configurable: true, get: () => control });
+function hide(form: Element, names: readonly string[], hiding = true): void {
+  for (const name of names) {
+    const control = document.createElement("input");
+    control.type = "hidden";
+    control.name = hiding ? name : `field-${name}`;
+    Node.prototype.appendChild.call(form, control);
+    if (hiding) Object.defineProperty(form, name, { configurable: true, get: () => control });
+  }
 }
 
 /** Every member jsdom lets a form's control hide. */
@@ -85,12 +89,37 @@ describe("dom.hidesMembers (#414)", () => {
     expect(dom.hidesMembers(svg)).toBe(false);
   });
 
-  it("finds a form that a node is in, is or holds, and none elsewhere (`nearHidingForm`)", () => {
-    document.body.innerHTML = `<main><section id="outer"><form id="form"><p id="inside">a</p></form></section><p id="beside">b</p></main>`;
-    hide(document.getElementById("form")!, ["matches"]);
-    for (const id of ["form", "inside", "outer"]) expect(dom.nearHidingForm(document.getElementById(id)!), id).toBe(true);
-    expect(dom.nearHidingForm(document.getElementById("inside")!.firstChild!)).toBe(true);
-    expect(dom.nearHidingForm(document.getElementById("beside")!)).toBe(false);
+  it("reads the names the form's controls and images give, not the form", () => {
+    document.body.innerHTML = `<form id="form"><img id="image"><input id="field" name="email"></form><input id="outside" form="form">`;
+    const form = document.getElementById("form")!;
+    expect(dom.hidesMembers(form)).toBe(false);
+    for (const [id, attribute, value] of [
+      ["field", "name", "matches"],
+      ["field", "id", "title"],
+      ["image", "name", "children"],
+      ["outside", "name", "reset"],
+    ] as const) {
+      const element = document.getElementById(id)!;
+      const before = element.getAttribute(attribute);
+      element.setAttribute(attribute, value);
+      expect(dom.hidesMembers(form), `${id} ${attribute}="${value}"`).toBe(true);
+      if (before === null) element.removeAttribute(attribute);
+      else element.setAttribute(attribute, before);
+    }
+    expect(dom.hidesMembers(form)).toBe(false);
+  });
+
+  it("finds such a form on a node's page, also off the page, and none on a page without (`hidingFormOnPage`)", () => {
+    document.body.innerHTML = `<main><section><form id="form"><p id="inside">a</p></form></section><p id="beside">b</p></main>`;
+    const form = document.getElementById("form")!;
+    const beside = document.getElementById("beside")!;
+    expect(dom.hidingFormOnPage(beside)).toBe(false);
+    hide(form, ["matches"]);
+    for (const node of [form, beside, beside.firstChild!, document.getElementById("inside")!]) expect(dom.hidingFormOnPage(node)).toBe(true);
+    const away = document.createElement("div");
+    away.append(form);
+    expect(dom.hidingFormOnPage(beside)).toBe(false);
+    expect(dom.hidingFormOnPage(document.getElementById("inside") ?? away.querySelector("p")!)).toBe(true);
   });
 });
 
@@ -141,12 +170,12 @@ describe.each(["de", "ru"] as const)("a form whose controls hide its members in 
       const holder = document.createElement("div");
       holder.innerHTML = PAGE;
       const main = holder.querySelector("main")!;
-      for (const form of main.querySelectorAll("form")) hide(form, hiding ? HIDDEN : []);
+      for (const form of main.querySelectorAll("form")) hide(form, HIDDEN, hiding);
       document.querySelector("main")!.replaceWith(main);
       await settle();
     } else {
       document.body.innerHTML = PAGE;
-      for (const form of forms()) hide(form, hiding ? HIDDEN : []);
+      for (const form of forms()) hide(form, HIDDEN, hiding);
       make().start();
     }
     const page = read();
@@ -190,19 +219,47 @@ describe.each(["de", "ru"] as const)("a form whose controls hide its members in 
     expect(byId("added").textContent).toBe(translated(other));
   });
 
-  it("keeps the form's own hints as bb wrote them, and gives back ours once its controls hide its members", async () => {
-    document.body.innerHTML = `<main><form id="form" aria-label="${label}"><p id="text">${label}</p></form></main>`;
+  it("keeps the form's own hints as bb wrote them while its controls hide a member, and reads them again as they come and go", async () => {
+    document.body.innerHTML = `<main><form id="form" aria-label="${label}"><div><input id="field" name="email"></div><p id="text">${label}</p></form></main>`;
     const form = document.getElementById("form")!;
     make().start();
     expect(form.getAttribute("aria-label")).toBe(translated(label));
-    // A control comes that hides the form's members; bb changes something in the form.
-    hide(form, HIDDEN);
-    document.getElementById("text")!.textContent = other;
-    Element.prototype.setAttribute.call(form, "title", other);
+    // bb adds a control named like a member, deep in the form, and changes nothing else.
+    const control = document.createElement("input");
+    control.name = "id";
+    form.querySelector("div")!.append(control);
     await settle();
-    expect(dom.attribute(form, "aria-label")).toBe(label);
-    expect(dom.attribute(form, "title")).toBe(other);
-    expect(document.getElementById("text")!.textContent).toBe(translated(other));
+    expect(form.getAttribute("aria-label")).toBe(label);
+    // And takes it away: the hint is translated again.
+    control.remove();
+    await settle();
+    expect(form.getAttribute("aria-label")).toBe(translated(label));
+    // A control renamed into a member's name, and out of it.
+    const field = document.getElementById("field")!;
+    field.setAttribute("name", "title");
+    await settle();
+    expect(form.getAttribute("aria-label")).toBe(label);
+    field.setAttribute("name", "email");
+    await settle();
+    expect(form.getAttribute("aria-label")).toBe(translated(label));
+    expect(document.getElementById("text")!.textContent).toBe(translated(label));
+  });
+
+  it("reads bb's changes after one in such a form that code of bb's markup could not read", async () => {
+    document.body.innerHTML = `<main><form id="form"><p id="removed">${label}</p><p id="kept">${label}</p></form><p id="after">${other}</p></main>`;
+    const form = document.getElementById("form")!;
+    hide(form, HIDDEN);
+    make().start();
+    document.getElementById("removed")!.remove();
+    const added = document.createElement("p");
+    added.id = "added";
+    added.textContent = other;
+    document.querySelector("main")!.append(added);
+    document.getElementById("after")!.textContent = label;
+    await settle();
+    expect(document.getElementById("kept")!.textContent).toBe(translated(label));
+    expect(document.getElementById("added")!.textContent).toBe(translated(other));
+    expect(document.getElementById("after")!.textContent).toBe(translated(label));
   });
 
   it("ends a node's work where code of bb's markup is misled by such a form, and goes on; an error elsewhere stays one", () => {
