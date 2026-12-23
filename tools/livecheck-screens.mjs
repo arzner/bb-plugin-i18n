@@ -1715,6 +1715,76 @@ export function clipSize(box, clipped) {
   return { ...size, height: box.clientHeight, neededHeight: box.scrollHeight, widthCut };
 }
 
+/**
+ * What the page takes to tell the name of a usage location (#443): the
+ * selectors of the places a picker of one shows it (src/translate.ts
+ * `USAGE_PICKER_BUTTON_NAME_SELECTOR`, `USAGE_SOURCE_BUTTON_NAME_SELECTOR`,
+ * `USAGE_PICKER_ITEM_NAME_SELECTOR`), and bb's labels of those pickers in
+ * English and as the language writes them, which tell a name there as the
+ * translator tells it (`usageLocationShown` of src/translator.ts):
+ * `machine`, the text around the name in the usage panel's button's
+ * `aria-label` ("Usage machine: <name>", the language's entry of place
+ * `usage-machine` in `nameHints`); `sources`, the `aria-label` of
+ * Settings → Usage's button ("Usage source"); `menus`, what labels either
+ * menu (also "Usage machine", a phone's drawer's heading "Usage source").
+ */
+export function usageNameInputs({ dictionary, nameHints = [], selectors }) {
+  const machine = [["Usage machine: ", ""]];
+  for (const { en, text, place } of nameHints) {
+    if (place !== "usage-machine" || en !== "Usage machine: {name}" || !text.includes("{name}")) continue;
+    const [before, after] = text.split("{name}");
+    machine.push([before, after]);
+  }
+  const words = (en) => [en, ...(dictionary[en] && dictionary[en] !== en ? [dictionary[en]] : [])];
+  return { ...selectors, machine, sources: words("Usage source"), menus: [...words("Usage source"), ...words("Usage machine")] };
+}
+
+/**
+ * In the page: whether `element` shows the name of a usage location (#443),
+ * a machine's or a usage source's (an Account Pooler's own label, else the
+ * plugin's name), which the plugin keeps as bb wrote it (#217) and the
+ * check does not score, as it does not score a person's names: by the
+ * inputs of `usageNameInputs`, the usage panel's button whose
+ * `aria-label` is "Usage machine: <the name it shows>" (in English or the
+ * language's words; its "Usage" while it shows none is bb's), Settings →
+ * Usage's button labelled "Usage source", and an item of a menu either
+ * labels. Read through the prototypes (#361).
+ */
+export function usageNameMatcher({ button, panel, source, item, machine, sources, menus }) {
+  const element = Element.prototype;
+  const matches = (node, selector) => element.matches.call(node, selector);
+  const closest = (node, selector) => element.closest.call(node, selector);
+  const attribute = (node, name) => element.getAttribute.call(node, name);
+  const parentOf = Object.getOwnPropertyDescriptor(Node.prototype, "parentElement").get;
+  const textOf = Object.getOwnPropertyDescriptor(Node.prototype, "textContent").get;
+  const byId = Document.prototype.getElementById;
+  const squeeze = (node) => textOf.call(node).replace(/\s+/g, " ").trim();
+  const machineLabel = (label, name) => machine.some(([before, after]) => label === `${before}${name}${after}`);
+  return (node) => {
+    if (matches(node, button)) {
+      const picker = closest(node, panel);
+      const name = squeeze(node);
+      return picker !== null && name.length > 0 && squeeze(picker) === name && machineLabel(attribute(picker, "aria-label"), name);
+    }
+    if (matches(node, source)) {
+      const picker = parentOf.call(node);
+      return picker !== null && sources.includes(attribute(picker, "aria-label"));
+    }
+    if (!matches(node, item)) return false;
+    const menu = closest(node, '[role="menu"][aria-labelledby],[role="dialog"][aria-labelledby]');
+    const ids = (menu === null ? "" : attribute(menu, "aria-labelledby") ?? "").split(/\s+/).filter(Boolean);
+    return ids.some((id) => {
+      const label = byId.call(document, id);
+      if (label === null || element.contains.call(label, node)) return false;
+      const name = attribute(label, "aria-label") ?? squeeze(label);
+      return (
+        menus.includes(name) ||
+        machine.some(([before, after]) => name.length > before.length + after.length && name.startsWith(before) && name.endsWith(after))
+      );
+    });
+  };
+}
+
 /** A usage text of a template (a number or a name in it), not an exact text ("now"). */
 const USAGE_TEMPLATE = /\{(?:n|name)\d*\}/;
 
@@ -1783,6 +1853,7 @@ export function pageInputs({
   protection = null,
   dom = null,
   usage = null,
+  usageNames = null,
 }) {
   // Translations of dict/<lang>/context.json count as translations too; an
   // entry that keeps its label English in one place does not, or that label
@@ -1808,6 +1879,7 @@ export function pageInputs({
     entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
     templatePairs: templatePairSources([...patterns, ...slots, ...lines, ...placed], lists),
     usage,
+    usageNames,
     summary:
       engine === null
         ? null
@@ -1861,8 +1933,13 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // where bb repeats it, on a thread's screen and in a dialog
   // (livecheck-dialogs.mjs markAgentText): its words, in whatever
   // language it likes, are no label of bb's.
+  // Nor the name of a usage location, where a picker's label of bb's says
+  // it is one (#443), as the translator keeps it.
   const unscored = (element) =>
-    window.__i18nProtected(element) || dom.closest(element, userContentSelector) !== null || translationOff(element);
+    window.__i18nProtected(element) ||
+    dom.closest(element, userContentSelector) !== null ||
+    translationOff(element) ||
+    Boolean(window.__i18nUsageName?.(element));
   const agent = window.__livecheckAgentText;
   const body = member(Document.prototype, "body")(document);
   const roots = scope ? [...member(Document.prototype, "querySelectorAll")(document, scope)] : [body];
@@ -2099,7 +2176,9 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
  * have it, which `scanPage` reads (#361); `window.__i18nTitles`, the
  * window titles the page had (`recordTitles`, #110); and
  * `window.__i18nUsage` (null without `usage`), the texts of the usage
- * panel's window buttons by their spans (`usageInputs`, #206).
+ * panel's window buttons by their spans (`usageInputs`, #206); and
+ * `window.__i18nUsageName` (null without `usageNames`), whether an element
+ * shows a usage location's name (`usageNameMatcher`, #443).
  */
 export function pageScript({
   list,
@@ -2111,6 +2190,7 @@ export function pageScript({
   protection = null,
   dom = null,
   usage = null,
+  usageNames = null,
 }) {
   const reads = summary && {
     locale: summary.locale,
@@ -2144,5 +2224,8 @@ export function pageScript({
     usage === null
       ? "window.__i18nUsage = null;"
       : `window.__i18nUsage = ${JSON.stringify(usage)}.map(({ selector, list, sources }) => ({ selector, translated: (${translatedMatcher})({ list, punctuation: ${JSON.stringify(punctuation)}, sources }) }));`,
+    usageNames === null
+      ? "window.__i18nUsageName = null;"
+      : `window.__i18nUsageName = (${usageNameMatcher})(${JSON.stringify(usageNames)});`,
   ].join("\n");
 }

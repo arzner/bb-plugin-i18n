@@ -2782,7 +2782,9 @@ Account Pooler's empty state, and with the agent threads' logins this
 machine's provider accounts, picked in the panel's source menu: their
 windows where a provider reports them, else bb's word why not (an
 account's name and plan are not scored, and the screenshots mask the
-names). The window title of each route's screen is read too
+names). Nor is the name of a usage location (a machine's, an Account
+Pooler's) where its picker's label of bb's says it is one, as the plugin
+keeps it (#443, `usageNameMatcher` in `tools/livecheck-screens.mjs`). The window title of each route's screen is read too
 (#110): counted apart from the labels as translated (the plugin's
 translation of bb's title, by the language's title entries at that address)
 or left English (with "no entry" where none covers it there), and a thread's

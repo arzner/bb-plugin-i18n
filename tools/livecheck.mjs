@@ -32,7 +32,9 @@
  * The sidebar's usage panel (#206) is opened on the home screen at desktop
  * widths (`home-usage`) and in the phone's drawer (`drawer-usage`), each
  * scored inside the panel only (USAGE_PANEL of tools/livecheck-screens.mjs).
- * The screenshots mask the names of a provider's accounts.
+ * The screenshots mask the names of a provider's accounts. The name of a
+ * usage location in a picker labelled by bb as one ("Usage machine: <name>",
+ * "Usage source") is not scored on any screen (#443, `usageNameMatcher`).
  *
  * Before the screens the throwaway bb gets what the settings of two
  * experiments need (EXPERIMENTS in tools/livecheck-screens.mjs, #328): the
@@ -227,6 +229,7 @@ import {
   titleRules,
   titleVerdict,
   usageInputs,
+  usageNameInputs,
   usagePanelState,
 } from "./livecheck-screens.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
@@ -268,6 +271,10 @@ const {
   ACCOUNT_NAME_SELECTOR,
   USAGE_WINDOW_LEFT_SELECTOR,
   USAGE_WINDOW_NAME_SELECTOR,
+  USAGE_PANEL_PICKER_SELECTOR,
+  USAGE_PICKER_BUTTON_NAME_SELECTOR,
+  USAGE_PICKER_ITEM_NAME_SELECTOR,
+  USAGE_SOURCE_BUTTON_NAME_SELECTOR,
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_BESIDES_QUEUED_ROW,
   PROTECTED_SELECTOR,
@@ -337,6 +344,17 @@ for (const code of locales) {
     usage: usageInputs(usageWindow, {
       name: { texts: USAGE_NAME_TEXTS, selector: USAGE_WINDOW_NAME_SELECTOR },
       left: { texts: USAGE_LEFT_TEXTS, selector: USAGE_WINDOW_LEFT_SELECTOR },
+    }),
+    // The names of a usage location in its pickers, not scored (#443).
+    usageNames: usageNameInputs({
+      dictionary,
+      nameHints,
+      selectors: {
+        button: USAGE_PICKER_BUTTON_NAME_SELECTOR,
+        panel: USAGE_PANEL_PICKER_SELECTOR,
+        source: USAGE_SOURCE_BUTTON_NAME_SELECTOR,
+        item: USAGE_PICKER_ITEM_NAME_SELECTOR,
+      },
     }),
   });
   // As the plugin reads them in a queued row (`translateValue` with its
