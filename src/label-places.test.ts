@@ -467,12 +467,33 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
     expect(byId("paused").textContent).toBe("Studio is paused");
   });
 
+  it("gives a description or a button its English back once its neighbours no longer make it the place's", async () => {
+    // The title before the description goes: the description is no title's neighbour any more.
+    start(updateDialog("Tasks", "1.3.0", "Currently 1.2.0"));
+    expectPlaced(byId("up-desc").textContent, "plugin-update", "Currently 1.2.0", "1.2.0");
+    byId("up-title").remove();
+    await settle();
+    expect(byId("up-desc").textContent).toBe("Currently 1.2.0");
+    // A button bb adds after the install button: it is no longer the footer's last.
+    start(installDialog("Install Acme?", "Install this Acme Labs plugin from its listed npm package.", "Install Acme"));
+    expectPlaced(byId("dlg-install").textContent, "plugin-install", "Install Acme", "Acme");
+    const next = document.createElement("button");
+    next.textContent = "Details";
+    byId("dlg-install").after(next);
+    await settle();
+    expect(byId("dlg-install").textContent).toBe("Install Acme");
+  });
+
   it("explains a label of a table place as the translator reads it (bb i18n translate)", () => {
     const places = (text: string) => (explain(locale, text).nameHints ?? []).map(({ place, template, name }) => [place, template, name]);
     expect(places("Currently using AI Gateway.")).toEqual([["ai-service", "Currently using {name}.", "AI Gateway"]]);
     expect(places("Currently 1.2.0")).toEqual([["plugin-update", "Currently {name}", "1.2.0"]]);
     expect(places("Currently investigating")).toEqual([]);
     expect(places("Failed on Monday.")).toEqual([]);
+    // A plugin bb bundles reads in the language's words, also where a third-party plugin shares its name.
+    const shared = [{ name: "Theme Preview", ids: ["acme-theme-preview"], descriptions: [] }];
+    const bundled = (explain(locale, "Install Theme Preview?", undefined, shared).nameHints ?? []).find(({ place }) => place === "bundled-plugin-install");
+    expect(bundled?.translation).toBe(hints.translate("bundled-plugin-install", "Install Theme Preview?", "Theme Preview", translate("Theme Preview") ?? "Theme Preview"));
   });
 
   it("lets the user's own entry for the whole label win", () => {

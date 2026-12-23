@@ -391,6 +391,15 @@ export interface LabelPlace {
   readonly element: string;
   /** A text that stands among other nodes of its element (a spinner before it, a count before it). */
   readonly piece?: true;
+  /**
+   * Where a label of the place may still stand once bb changes what is
+   * around it, as a CSS selector (`element` by default): broader than
+   * `element`, which may name the label's place by its neighbours (`h2 +
+   * p`, `:last-child`). When the told words change, the labels there are
+   * read again (translator.ts `queueToldLabels`), so one that is no longer
+   * the place's gets its English back.
+   */
+  readonly reread?: string;
   /** bb's words beside the label that tell the place and, with `{name}`, check its value; several must all stand there. */
   readonly told?: LabelTold | readonly LabelTold[];
   /** What the value may be; a line by default. */
@@ -457,6 +466,7 @@ export const LABEL_PLACES = [
     shapes: ["Install {name}"],
     holds: ["text"],
     element: '[role="dialog"] div.flex-col-reverse.gap-2 > button:last-child',
+    reread: '[role="dialog"] button',
     piece: true,
     told: [
       { scope: '[role="dialog"]', at: "h2", english: ["Install {name}?"] },
@@ -470,6 +480,7 @@ export const LABEL_PLACES = [
     shapes: ["Install {name}"],
     holds: ["text"],
     element: '[role="dialog"] div.flex-col-reverse.gap-2 > button:last-child',
+    reread: '[role="dialog"] button',
     piece: true,
     told: [
       { scope: '[role="dialog"]', at: "h2", english: ["Install {name}?"] },
@@ -491,6 +502,7 @@ export const LABEL_PLACES = [
     shapes: ["Currently {name}"],
     holds: ["text"],
     element: '[role="dialog"] h2 + p',
+    reread: '[role="dialog"] p',
     value: "version",
     told: { scope: '[role="dialog"]', at: "h2", english: ["Update {} to {}?"] },
   },
@@ -500,6 +512,7 @@ export const LABEL_PLACES = [
     shapes: ["Failed on {name}."],
     holds: ["text"],
     element: '[role="dialog"] h2 + p',
+    reread: '[role="dialog"] p',
     value: "date",
     told: { scope: '[role="dialog"]', at: "h2", english: ["Update failed"] },
   },

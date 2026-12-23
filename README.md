@@ -608,7 +608,8 @@ else it stays English: no other entry reads it there, an exact one neither
 (a machine named "Machine" keeps its name in «Машина «Machine»
 приостановлена», not bb's own "Machine is paused"). The label is read again
 when the words that tell its place come, change or go, whichever bb wrote
-first. The places (bb 0.52):
+first, and so is one whose neighbours no longer make it the place's (a
+description whose title went, a button no longer the footer's last). The places (bb 0.52):
 
 | Place | Labels | Where, and what tells it |
 | --- | --- | --- |

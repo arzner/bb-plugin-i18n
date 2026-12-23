@@ -2378,8 +2378,10 @@ export class Translator {
    * (#375, `LABEL_PLACES`' `told`): the labels that read them in that scope
    * are read again, also those of ours that look done, whichever bb wrote
    * first; told words that came, changed or went make the label the
-   * place's, or no longer. A change inside the label itself is queued
-   * anyway. Only the rows whose label is a text: a hint's place there (a
+   * place's, or no longer: where a row's label may stand (`reread`, its
+   * element by default: a description that is no longer the title's
+   * neighbour is read again too). A change inside the label itself is
+   * queued anyway. Only the rows whose label is a text: a hint's place there (a
    * provider's notice's section) is read again by its own place's code
    * (`queueProviderNotice`).
    */
@@ -2389,7 +2391,7 @@ export class Translator {
     for (let scope = changed.closest(TOLD_SCOPES); scope !== null; scope = scope.parentElement?.closest(TOLD_SCOPES) ?? null) {
       for (const row of TOLD_TEXT_ROWS) {
         if (!toldOf(row).some((told) => scope.matches(told.scope))) continue;
-        for (const label of scope.querySelectorAll(row.element)) {
+        for (const label of scope.querySelectorAll(row.reread ?? row.element)) {
           if (!label.contains(changed)) this.requeueTexts(label);
         }
       }
