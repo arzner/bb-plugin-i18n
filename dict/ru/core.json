@@ -609,7 +609,7 @@
   },
   {
     "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
-    "ru": "Планирует и отслеживает работу в BB, раздаёт задачи агентам, связывает контекст с тредами."
+    "ru": "Планирование и учёт работы в BB: задачи агентам, их контекст связан с рабочими тредами."
   },
   {
     "en": "Plugin",

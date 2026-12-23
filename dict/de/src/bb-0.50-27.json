@@ -205,7 +205,7 @@
  },
  {
   "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
-  "de": "Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents, verbinde ihren Kontext mit den Threads."
+  "de": "Aufgaben in BB planen, verfolgen, an Agents vergeben, Kontext mit Worker-Threads verknüpfen."
  },
  {
   "en": "Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks.",

@@ -597,7 +597,7 @@
  },
  {
   "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
-  "ja": "bb デスクトップ版とモバイルアプリのフッターで、サーバーの切り替え・追加や bb Connect へのサインイン。"
+  "ja": "bb Desktop とモバイルアプリのサイドバーフッターでサーバーの切替・追加や bb Connect へのサインインができます。"
  },
  {
   "en": "Sync failed — check `gh auth status`",

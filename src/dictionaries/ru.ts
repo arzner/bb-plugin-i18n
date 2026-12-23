@@ -3817,7 +3817,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Pinned — contains a thread open in split": "Закреплённые — есть тред, открытый рядом",
   "Plan": "План",
   "Plan Mode": "Режим плана",
-  "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.": "Планирует и отслеживает работу в BB, раздаёт задачи агентам, связывает контекст с тредами.",
+  "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.": "Планирование и учёт работы в BB: задачи агентам, их контекст связан с рабочими тредами.",
   "Plan mode active": "Режим плана включён",
   "Plan mode controls": "Управление режимом плана",
   "Plan ready for review": "План готов к проверке",

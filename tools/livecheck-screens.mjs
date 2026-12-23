@@ -557,7 +557,8 @@ export function catalogDescriptions(records) {
  * measures a label in child elements (#448): cut by the card's line clamp
  * with the translation and not with the English. One card of each width
  * the screen shows (the catalog's shelves and lists, the phone's one
- * column): the element that clamps a description bb shows there (the
+ * column; a card hidden or transparent is none): the element that
+ * clamps a description bb shows there (the
  * nearest one with a `-webkit-line-clamp`, holding that text only). Each
  * is measured in a copy of that element beside it, as wide and hidden, so
  * the card, the plugin's records and the check's own stay as they are.
@@ -588,6 +589,8 @@ export function catalogDescriptionClips(descriptions, root = document) {
     if (!known.has(squeeze(node.data)) || !node.parentElement) continue;
     const holder = clampOf(node.parentElement);
     if (!holder || holder.clientWidth < 4 || textsIn(holder).length !== 1) continue;
+    // Shown: not a card bb keeps hidden or transparent (a closed shelf).
+    if (!holder.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
     if (!holders.has(holder.clientWidth)) holders.set(holder.clientWidth, holder);
   }
   if (!holders.size) throw new Error("no plugin card with a catalog description to measure");

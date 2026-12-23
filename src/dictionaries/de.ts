@@ -3756,7 +3756,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Pinned threads, custom sections, projects, machines, and nested threads.": "Angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads.",
   "Pinned — contains a thread open in split": "Angeheftet — enthält einen Thread in geteilter Ansicht",
   "Plan Mode": "Planmodus",
-  "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.": "Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents, verbinde ihren Kontext mit den Threads.",
+  "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.": "Aufgaben in BB planen, verfolgen, an Agents vergeben, Kontext mit Worker-Threads verknüpfen.",
   "Plan mode active": "Planmodus aktiv",
   "Plan mode controls": "Steuerung des Planmodus",
   "Plan ready for review": "Plan bereit zum Review",

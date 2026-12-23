@@ -2783,7 +2783,7 @@ text it is, and a label whose words sit in a child element (a clamped
 Every description of the plugin catalog is measured that way on the
 Plugins page, in a hidden copy of a card's description at each card width
 the page shows, also those on cards no screen shows (#448, the screens
-`<route>-descriptions`). The translated placeholders of
+`<route>-descriptions` where no card the page shows cut it first). The translated placeholders of
 empty inputs and textareas are measured too, with the placeholder's font
 against the room Chrome gives it (an input's width, a textarea's lines),
 counted only where bb's English placeholder fits the field's twin in a copy

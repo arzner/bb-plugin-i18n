@@ -4343,7 +4343,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Switch": "切り替え",
   "Switch it on per project or thread.": "プロジェクトまたはスレッドごとにオンにします。",
   "Switch one tool of a connection on or off for every agent": "接続のツールを1つ、すべてのエージェントに対してオン/オフ",
-  "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.": "bb デスクトップ版とモバイルアプリのフッターで、サーバーの切り替え・追加や bb Connect へのサインイン。",
+  "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.": "bb Desktop とモバイルアプリのサイドバーフッターでサーバーの切替・追加や bb Connect へのサインインができます。",
   "Switch to that window to keep browsing.": "閲覧を続けるには、そのウィンドウに切り替えてください。",
   "Switched mode": "モードを切り替えました",
   "Switching machines over": "マシンを切り替えています",

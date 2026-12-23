@@ -194,7 +194,7 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | Conversas fixadas, seções personalizadas, projetos, máquinas e conversas aninhadas. | plugin thread-list (description) | `src/bb-0.51-09.json` |
 | Pinned — contains a thread open in split | Fixada — contém uma conversa aberta em divisão |  | `src/bb-0.52-templates.json` |
 | Plan | Plano | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planeje e acompanhe o trabalho no BB, delegue tarefas a agentes e ligue o contexto às conversas. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planeje e acompanhe tarefas no BB, delegue a agentes, ligue o contexto às conversas de trabalho. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
 | Plan Mode | Modo plano | thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Plan mode active | Modo plano ativo | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
 | Plan ready for review | Plano pronto para revisão | thread-detail (text) | `src/bb-0.51-05.json` |

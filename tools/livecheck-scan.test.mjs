@@ -517,8 +517,9 @@ describe("catalogDescriptionClips: every catalog description in a card of each w
     { english: words(40, "i"), text: words(110, "j") },
   ];
   // bb 0.52's plugin card (its row of the description, `line-clamp-2`, around a span of two lines at least), in monospace.
+  // `hidden`: true for `display: none`, else a style that keeps the card laid out but unseen.
   const card = (width, text, hidden = false) =>
-    `<div style="display: ${hidden ? "none" : "grid"}; grid-template-columns: minmax(0, 1fr) 0px; width: ${width}px; font: 12px/1.375 monospace">` +
+    `<div style="display: ${hidden === true ? "none" : "grid"}; ${typeof hidden === "string" ? hidden : ""}; grid-template-columns: minmax(0, 1fr) 0px; width: ${width}px; font: 12px/1.375 monospace">` +
     '<span style="grid-column: 1"><span>A plugin</span></span>' +
     '<span style="grid-column: span 2; grid-row-start: 2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2">' +
     `<span style="display: block; min-height: 2lh">${text}</span></span></div>`;
@@ -556,6 +557,26 @@ describe("catalogDescriptionClips: every catalog description in a card of each w
       expect(widths).toEqual([300]);
       // "d" fits at 300 px in both; "j" is cut there in the translation only.
       expect(clipped.map(({ text }) => text)).toEqual([descriptions[5].text]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("measures no card bb keeps laid out but unseen (hidden or transparent)", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(
+        `<!doctype html><html><body>${card(300, "Kurz.")}${card(160, "Kurz.", "visibility: hidden")}${card(180, "Kurz.", "opacity: 0")}</body></html>`,
+      );
+      await page.addScriptTag({ content: script });
+      const { widths, clipped } = await page.evaluate(catalogDescriptionClips, descriptions);
+      expect(widths).toEqual([300]);
+      expect(clipped.map(({ text }) => text)).toEqual([descriptions[5].text]);
+      // Only unseen cards: nothing to measure.
+      await page.setContent(`<!doctype html><html><body>${card(160, "Kurz.", "visibility: hidden")}</body></html>`);
+      await page.addScriptTag({ content: script });
+      await expect(page.evaluate(catalogDescriptionClips, descriptions)).rejects.toThrow(/no plugin card with a catalog description/);
     } finally {
       await page.close();
     }

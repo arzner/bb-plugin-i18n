@@ -192,7 +192,7 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закріплені треди, власні розділи, проєкти, машини й вкладені треди. | plugin thread-list (description) | `src/bb-0.51-09.json` |
 | Pinned — contains a thread open in split | Закріплені — є тред, відкритий поруч |  | `src/bb-0.52-templates.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Плануй і відстежуй роботу в BB, делегуй завдання агентам, пов’язуй контекст із тредами. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Плануй і відстежуй роботу в BB, доручай завдання агентам, контекст — у робочих тредах. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
 | Plan Mode | Режим плану | thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Plan mode active | Режим плану ввімкнено | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
 | Plan ready for review | План готовий до перевірки | thread-detail (text) | `src/bb-0.51-05.json` |

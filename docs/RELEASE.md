@@ -853,8 +853,10 @@ the same rules:
   (`where` "marketplace" in `dict/source/bb-app.jsonl`) goes into a copy of
   a card's description beside it, one card per width the screen shows
   (297 px at 1500, 334 px at 1100, 332 px with the phone's 14 px type in
-  bb 0.52), and is listed as the screen `<route>-descriptions` where the
-  translation is cut and bb's English is not. So a new release's long
+  bb 0.52), and is listed where the translation is cut and bb's English
+  is not: as the screen `<route>-descriptions`, or as the route itself
+  where the description was cut on a card the screen shows (the report
+  keeps the first screen of a text). So a new release's long
   descriptions show in the report without a screen for each card: shorten
   them in the glossary's words, keeping the whole meaning.
 - **Clipped placeholders**: the same for the translated placeholder of an

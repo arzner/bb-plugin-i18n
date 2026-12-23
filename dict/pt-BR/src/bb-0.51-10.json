@@ -797,7 +797,7 @@
  },
  {
   "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
-  "pt-BR": "Troque ou adicione servidores e entre no bb Connect pelo rodapé da barra lateral do bb Desktop e do app móvel."
+  "pt-BR": "Troque ou adicione servidores ou entre no bb Connect no rodapé da barra lateral (bb Desktop e app para celular)."
  },
  {
   "en": "Sync failed — check `gh auth status`",
