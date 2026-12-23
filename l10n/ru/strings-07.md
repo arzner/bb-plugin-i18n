@@ -6,8 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread name | Название треда | index, plugin thread-list, thread-detail (label) | `src/wave2-01.json` |
+| Thread needs user input | Тред ждёт ввода | plugin-frontend (waiting-for-input) | `src/wave5.json` |
+| Thread nesting is limited to 4 levels. | Вложенность тредов ограничена 4 уровнями. | index (body) | `src/wave2-02.json` |
+| Thread not running | Тред не выполняется | index (title) | `src/wave2-02.json` |
+| Thread outline | Оглавление треда | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
+| Thread released from parent | Тред освобождён от родительского треда |  | `src/bb-0.52-notices.json` |
+| Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
+| Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
+| Thread start was interrupted | Запуск треда прерван |  | `src/bb-0.52-notices.json` |
+| Thread starting | Запуск треда | index (title) | `src/wave2-01.json` |
+| Thread stopping | Тред останавливается | index (title) | `src/wave2-02.json` |
+| Thread storage | Хранилище треда | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/batch4.json` |
+| Thread storage file tree | Дерево файлов хранилища треда |  | `src/batch2.json` |
+| Thread storage path is not available yet. | Путь к хранилищу треда пока недоступен. |  | `src/batch2.json` |
+| Thread table of contents | Содержание треда | ThreadOutline, plugin theme-preview (aria-label, text) | `src/batch2.json` |
+| Thread timeline renderer context is missing | Отсутствует контекст рендерера ленты треда | thread-detail (text) | `src/wave2-11.json` |
+| Thread timeline sender metadata context is missing | Отсутствует контекст метаданных отправителя ленты треда |  | `src/wave2-11.json` |
+| Thread timeline turn-state context is missing | Отсутствует контекст состояния хода в ленте треда | thread-detail (text) | `src/wave3.json` |
 | Thread titles | Названия тредов | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Названия тредов, сообщения коммитов и голосовой ввод от bb cloud, включённые в твой аккаунт bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/wave5.json` |
+| Thread transferred to new parent | Тред передан новому родительскому треду |  | `src/bb-0.52-notices.json` |
 | Thread working | Тред работает | plugin-frontend (runtime) | `core.json` |
 | Thread working with unsubmitted draft | Тред работает, есть неотправленный черновик | plugin-frontend (working-draft) | `src/bb-0.50.json` |
 | thread.id)); const threadIdsWithChildren = new Set | *same as English* |  | `src/wave2-12.json` |

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Images | 이미지 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Import | 가져오기 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
+| Import failed. | 가져오지 못했습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import from .env | .env에서 가져오기 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Import up to 50 at a time. | 한 번에 최대 50개까지 가져올 수 있습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Importance | 중요도 | plugin memory (text) | `src/bb-0.51-09.json` |
@@ -611,6 +614,7 @@
 | New plugin options | ‘새 플러그인’ 옵션 |  | `src/bb-0.52-04.json` |
 | New preset | 새 프리셋 | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | 새 프로젝트 | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 새 프롬프트에는 위의 메시지가 포함되지 않습니다. 스레드 기록과 파일은 바뀌지 않습니다. |  | `src/bb-0.52-notices.json` |
 | New section | 새 섹션 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | 새 서버 주소 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 새 탭 | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Order of sidebar navigation destinations. | 사이드바 탐색 대상의 순서입니다. | index (text) | `src/bb-0.51-04.json` |
 | Organize | 구성 | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Orphan cleanup started in the background. | 분리된 파일 정리를 백그라운드에서 시작했습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Orphaned | 분리됨 | plugin storage-retention (label) | `src/bb-0.51-09.json` |
-| Orphaned files deleted | 분리된 파일 삭제됨 | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
-| Orphaned storage | 분리된 저장 공간 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | 기타 | plugin provider-acp (title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

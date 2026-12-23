@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Orphaned | 孤立 | plugin storage-retention (label) | `src/bb-0.51-09.json` |
+| Orphaned files deleted | 已刪除孤立檔案 | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
+| Orphaned storage | 孤立的儲存空間 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other | 其他 | plugin provider-acp (title) | `src/bb-0.51-11.json` |
 | Other 7 day | 其他 7 天 | plugin account-pool (other) | `src/bb-0.52-04.json` |
 | Other devices sign in once with a pairing code. | 其他裝置使用配對碼登入一次即可。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Other instances | 其他執行個體 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -86,6 +90,8 @@
 | Pi provider | Pi 提供者 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 執行失敗 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 執行意外中斷；未嘗試自動繼續 |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的工作階段檔案不是有效的 pi 工作階段，因此對話將在新的工作階段中繼續，沒有先前的上下文。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 的工作階段檔案遺失，因此對話將在沒有先前上下文的情況下繼續。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。 | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 請選擇未來的時間。 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 請選擇一年以內的時間。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -674,6 +680,7 @@
 | Row action 3: Reply to threads | 列操作 3：回覆對話 |  | `src/bb-0.52-templates.json` |
 | Row actions | 列操作 | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | 列 | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 在執行此對話的機器上於 Claude Code 中執行 /mcp 並登入，然後傳送一則訊息。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 執行 \`bb mcp-gateway add --help\` 查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 執行 \`bb mcp-gateway list\` 查看連線。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 在機器上執行 \`claude\` 登入。 |  | `src/bb-0.51-12.json` |
@@ -1000,12 +1007,5 @@
 | Show | 顯示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | 再顯示 1 行 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 此機器離線時在側邊欄顯示警告。雲端機器預設：開。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | 此機器離線時在側邊欄顯示警告。電腦預設：開。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 此機器離線時在側邊欄顯示警告。筆電預設：關。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 此機器離線時在側邊欄顯示警告。未知類型的機器預設：開。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | 此機器離線時在側邊欄顯示警告。伺服器預設：開。 |  | `src/bb-0.52-02.json` |
-| Show all | 全部顯示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
-| Show all machines | 顯示所有機器 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show all notifications | 顯示所有通知 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

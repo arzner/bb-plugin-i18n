@@ -426,6 +426,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (integrado) |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb respondió al agente con un error porque no pudo leer la respuesta que recibió. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb respondió al agente con un error porque retiró la pregunta: empezó un prompt nuevo antes de que respondieras. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb respondió al agente sin ti |  | `src/bb-0.52-notices.json` |
 | bb app update | Actualización de la app de bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB pregunta antes de abrir enlaces como linear:// en otra app. Las aprobaciones se quedan en este dispositivo y no se sincronizan. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1015,7 +1017,5 @@
 | Could not copy the document | No se pudo copiar el documento | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | No se pudo copiar el enlace | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | No se pudo deducir un nombre de proyecto de esa ruta. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | No se pudieron listar los archivos | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
-| Could not list the machines. | No se pudieron listar las máquinas. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

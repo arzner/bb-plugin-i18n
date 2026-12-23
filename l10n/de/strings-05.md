@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Preview | Vorschau | FilePreview, plugin theme-preview (text, mock) | `src/bb-0.50-01.json` |
+| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | Zeige bb-Themes in der Vorschau und prüfe sie auf typischen App-Bildschirmen, Komponenten, Overlays, Style-Tokens und mit Kontrastprüfungen. | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.50-27.json` |
+| Preview PDF files with the browser's built-in viewer. | Zeigt PDF-Dateien im integrierten Viewer des Browsers an. | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.50-27.json` |
+| Previous | Zurück | plugin automations, plugin plugin-api-docs (text) | `src/bb-0.50-28.json` |
+| Previous image | Vorheriges Bild | plugin-sdk-thread-members (aria-label) | `src/bb-0.50-17.json` |
+| Previous match | Vorheriger Treffer | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/bb-0.50-01.json` |
 | Previous New tab item | Vorheriger Eintrag in „Neuer Tab“ | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Previous over the list | Vorheriger in der Liste |  | `src/bb-0.50-11.json` |
 | Previous panel tab | Vorheriger Tab im Seitenbereich | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -659,6 +665,7 @@
 | Row actions | Zeilenaktionen | plugin thread-list (aria-label) | `src/bb-0.50-35.json` |
 | Rows | Zeilen | plugin thread-list (aria-label, text) | `src/bb-0.50-35.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | Regeln, Hooks, die mit „ask“ antworten, und die eigenen Sicherheitsprüfungen von Claude Code. |  | `src/bb-0.50-12.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Führe /mcp in Claude Code auf dem Rechner aus, auf dem dieser Thread läuft, melde dich an und sende dann eine Nachricht. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Führe \`bb mcp-gateway add --help\` aus, um die zulässigen Werte zu sehen. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Führe \`bb mcp-gateway list\` aus, um die Verbindungen zu sehen. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Führe \`claude\` auf dem Rechner aus, um dich anzumelden. |  | `src/runtime.json` |
@@ -1000,12 +1007,5 @@
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Legt das Symbol des Rechners fest und ob er warnt, wenn er offline ist. bb erkennt ihn an der Hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | setting to keep being asked about | -Einstellung, um weiterhin gefragt zu werden bei |  | `src/bb-0.50-13.json` |
 | Setting up | Wird eingerichtet | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | Umgebung wird eingerichtet… | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Tailscale Serve wird eingerichtet… | plugin tailscale (text) | `src/bb-0.51.json` |
-| Setting up workspace... | Arbeitsbereich wird eingerichtet… |  | `src/bb-0.50-23.json` |
-| Setting up... | Wird eingerichtet… | thread-detail (text) | `src/bb-0.50-23.json` |
-| Settings | Einstellungen | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.50-01.json` |
-| Settings (Ctrl + ,) | Einstellungen (Ctrl + ,) |  | `src/bb-0.50-13.json` |
-| Settings (⌘ ,) | Einstellungen (⌘ ,) |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

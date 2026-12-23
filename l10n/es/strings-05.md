@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show all | Mostrar todo | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Show all machines | Mostrar todas las máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
+| Show all notifications | Mostrar todas las notificaciones | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Show an environment's git status | Mostrar el estado de Git de un entorno | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | Mostrar como texto | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
+| Show changed files and the merge base above the composer. | Muestra los archivos cambiados y la base de fusión encima del cuadro de mensaje. | plugin git (description) | `src/bb-0.51-11.json` |
+| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Muestra las solicitudes de aprobación propias de Claude Code en Acceso total: reglas permissions.ask, hooks PreToolUse que responden ask y las comprobaciones de seguridad integradas de Claude Code. Desactivado aprueba todas las solicitudes, así que los hilos desatendidos nunca esperan. Se aplica en el siguiente turno. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Show Commit button | Mostrar botón Commit | plugin git (label) | `src/bb-0.51-11.json` |
 | Show Commit in the thread header and actions menu. | Muestra Commit en la cabecera del hilo y en el menú de acciones. | plugin git (description) | `src/bb-0.51-11.json` |
 | Show details | Mostrar detalles | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
@@ -367,13 +374,19 @@
 | That prefix is already used by another project. | Ese prefijo ya lo usa otro proyecto. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | That time has just passed. Pick another. | Esa hora acaba de pasar. Elige otra. | plugin scheduled-send (text) | `src/bb-0.51-10.json` |
 | The account new threads use | La cuenta que usan los hilos nuevos | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| The ACP agent exited unexpectedly; its session was rebuilt before continuing. | El agente ACP terminó de forma inesperada; su sesión se reconstruyó antes de continuar. |  | `src/bb-0.52-notices.json` |
+| The ACP agent exited while idle; its session was rebuilt before continuing. | El agente ACP terminó mientras estaba inactivo; su sesión se reconstruyó antes de continuar. |  | `src/bb-0.52-notices.json` |
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | El agente ACP terminó mientras se restauraba su sesión; la sesión se restauró antes de continuar. | plugin provider-acp (reason) | `src/bb-0.51-11.json` |
+| The ACP agent failed during cancellation; its session was rebuilt before continuing. | El agente ACP falló durante la cancelación; su sesión se reconstruyó antes de continuar. |  | `src/bb-0.52-notices.json` |
+| The ACP agent lost its session; the session was rebuilt before continuing. | El agente ACP perdió su sesión; la sesión se reconstruyó antes de continuar. |  | `src/bb-0.52-notices.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | La dirección en la que abres bb, a la que vuelve el inicio de sesión, como https://you.getbb.app. Por defecto, la dirección pública de bb o esta máquina | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The agent cancelled context compaction | El agente canceló la compactación del contexto |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | El agente se negó a continuar | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | El agente terminó el turno sin responder | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | El agente nunca recibió este mensaje. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reached its limit of model requests for a single turn. | El agente alcanzó su límite de solicitudes al modelo en un solo turno. |  | `src/bb-0.52-notices.json` |
+| The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | El agente no informó de ningún error ni devolvió nada. Si sigue pasando, comprueba que el agente se ejecuta y tiene la sesión iniciada en la máquina que aloja el hilo. |  | `src/bb-0.52-notices.json` |
 | The agent reported that context compaction failed | El agente informó que falló la compactación del contexto |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | El agente alcanzó su límite de salida | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped at its request limit | El agente alcanzó su límite de solicitudes | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
@@ -395,6 +408,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | El ID de cliente de una app OAuth que registraste en el servicio de inicio de sesión del servidor, para servicios que no permiten que bb se registre solo | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | No se pudo cargar el cuadro de mensaje. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Se eliminan los recursos de cómputo y sus instantáneas guardadas. Sus entornos quedan como historial de solo lectura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation changed before the summary could take its place, so it was left as it is | La conversación cambió antes de que el resumen pudiera ocupar su lugar, así que se dejó tal cual |  | `src/bb-0.52-notices.json` |
 | The conversation has nothing to answer | La conversación no tiene nada que responder |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | No se pudo adjuntar la imagen copiada | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | La cuenta actual de Account Pooler tiene temporalmente limitadas las solicitudes. | plugin account-pool (message) | `src/bb-0.51-11.json` |
@@ -419,6 +433,7 @@
 | The message left the queue before the edit was saved. | El mensaje salió de la cola antes de que se guardara la edición. | thread-detail (description) | `src/bb-0.51-06.json` |
 | The message to send | El mensaje que enviar | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | The Modal app the sandboxes are created in. | La app de Modal en la que se crean los sandboxes. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| The model reached its maximum output length before finishing this turn. | El modelo alcanzó su longitud máxima de salida antes de terminar este turno. |  | `src/bb-0.52-notices.json` |
 | The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | Los modelos que puede usar este agente. Un único conjunto para todo el servidor de bb: todos los hilos de bb harness los usan, los inicie quien los inicie. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | El máximo de scripts que este servidor de bb ejecuta a la vez, en todos los hilos, incluidos los scripts en segundo plano. Cada uno es un hilo de trabajo con su propio motor de JavaScript. Un script que supere el límite se rechaza. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The move stopped before it finished. | El traslado se detuvo antes de terminar. | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
@@ -448,6 +463,7 @@
 | The restored version can keep running. Try again when a compatible update becomes available. | La versión restaurada puede seguir funcionando. Vuelve a intentarlo cuando haya una actualización compatible. | ToolsView (text) | `src/bb-0.51-06.json` |
 | The scan ran out of time, so some repos may be missing. | La búsqueda se quedó sin tiempo, así que pueden faltar algunos repos. | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
 | The selected model is still loading. | El modelo elegido aún se está cargando. | thread-detail (text) | `src/bb-0.51-06.json` |
+| The selected model refused the request and no fallback model was available. | El modelo seleccionado rechazó la solicitud y no había ningún modelo alternativo. |  | `src/bb-0.52-notices.json` |
 | The selection is not valid. | La selección no es válida. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The sender thread is archived. | El hilo remitente está archivado. | index (body) | `src/bb-0.51-06.json` |
 | The sender thread no longer exists. | El hilo remitente ya no existe. | index (body) | `src/bb-0.51-06.json` |
@@ -496,6 +512,7 @@
 | Themes \& Appearance | Temas y apariencia | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Then reload. | Luego recarga. | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | No hay ningún mensaje nuevo que programar ni al que adjuntar datos. | thread-detail (text) | `src/bb-0.51-06.json` |
+| There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is | Aún no hay nada que compactar: la conversación no es más larga que lo que una compactación deja tal cual |  | `src/bb-0.52-notices.json` |
 | There is nothing to send right now. | Ahora mismo no hay nada que enviar. | thread-detail (text) | `src/bb-0.51-06.json` |
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Todas tienen cambios sin commit, que se pierden al quitarlas. Sus ramas se conservan. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | Thinking | Pensando | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -603,6 +620,7 @@
 | Thread already running | El hilo ya está en curso | index (title) | `src/bb-0.51-07.json` |
 | Thread archive confirmation | Confirmación al archivar hilos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
 | Thread archived | Hilo archivado | index (text, title) | `src/bb-0.51-07.json` |
+| Thread assigned to parent | Hilo asignado a un hilo padre |  | `src/bb-0.52-notices.json` |
 | Thread Content | Contenido del hilo | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread context | Contexto del hilo | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | Contexto del hilo antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
@@ -639,6 +657,7 @@
 | Thread nesting is limited to 4 levels. | Los hilos se pueden anidar como máximo 4 niveles. | index (body) | `src/bb-0.51-07.json` |
 | Thread not running | El hilo no está en curso | index (title) | `src/bb-0.51-07.json` |
 | Thread outline | Índice del hilo | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
+| Thread released from parent | Hilo liberado de su hilo padre |  | `src/bb-0.52-notices.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Hilo restaurado | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | No se pudo revertir el hilo |  | `src/bb-0.52-05.json` |
@@ -651,6 +670,7 @@
 | Thread timeline turn-state context is missing | Falta el contexto del estado de turno del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | Títulos de hilos | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Títulos de hilos, mensajes de commit y entrada de voz de bb cloud, incluidos con tu cuenta de bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
+| Thread transferred to new parent | Hilo transferido a un nuevo hilo padre |  | `src/bb-0.52-notices.json` |
 | Thread working | El hilo está trabajando | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
 | Thread working with unsubmitted draft | El hilo trabaja y tiene un borrador sin enviar | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
 | ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -989,25 +1009,5 @@
 | Warn when offline | Avisar cuando esté sin conexión | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
 | Warning | Advertencia |  | `src/bb-0.52-notices.json` |
 | Warnings | Advertencias | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| was interrupted | se interrumpió |  | `core.json` |
-| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |
-| Web notifications | Notificaciones web | plugin push-notifications (label) | `src/bb-0.51-11.json` |
-| web search | búsqueda web |  | `core.json` |
-| Weekly | Semanal | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
-| Weekly limit | Límite semanal | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Weekly usage | Uso semanal |  | `core.json` |
-| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Qué dibuja Nuevo hilo, Plugins, Habilidades y las páginas de plugins en la barra lateral. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
-| What Enter does in the prompt box while the thread runs. | Qué hace Intro en el cuadro del prompt mientras el hilo se ejecuta. | SettingsView (description) | `src/bb-0.51-07.json` |
-| What is thread storage? | ¿Qué es el almacenamiento del hilo? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
-| What new threads in this project start with. bb remembers the last options you used here. | Con qué empiezan los hilos nuevos de este proyecto. bb recuerda las últimas opciones que usaste aquí. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
-| What should change? | ¿Qué debe cambiar? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| What you can build with bb plugins | Qué puedes crear con plugins de bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
-| What's new in bb | Novedades de bb | SettingsView (text) | `src/bb-0.51-07.json` |
-| When | Cuándo | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | Cuando termina un turno, agrupa su trabajo en una fila «Trabajó durante» y deja visible la respuesta final. Desactiva la contracción para ver todos los pasos de un turno terminado. | SettingsView (text) | `src/bb-0.51-07.json` |
-| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | Cuando un hilo inactivo tiene al menos 100k tokens y la caché de su prompt caducó, el cuadro de mensaje ofrece compactar antes del siguiente envío. Funciona con los proveedores compatibles (p. ej., Claude Code, Pi). | SettingsView (description) | `src/bb-0.51-07.json` |
-| When stuck | Si se atasca | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
-| When to send | Cuándo enviar | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
-| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Cuando usas BB en remoto, indica a los agentes que compartan servidores mediante Connect. Se aplica a las sesiones de agente nuevas. | plugin connect (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

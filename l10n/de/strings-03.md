@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to fork thread. | Thread konnte nicht geforkt werden. | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to group queued messages | Nachrichten in der Warteschlange konnten nicht gruppiert werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to group queued messages. | Nachrichten in der Warteschlange konnten nicht gruppiert werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to install the bb CLI skills. | Die Skills der bb CLI konnten nicht installiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to load | Laden fehlgeschlagen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
 | Failed to load commands | Befehle konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
@@ -1007,8 +1010,5 @@
 | Mark unread | Als ungelesen markieren | index (label) | `src/bb-0.50-03.json` |
 | Markdown formatting in prompt box | Markdown-Formatierung im Eingabefeld |  | `src/bb-0.50-09.json` |
 | Markdown view mode | Markdown-Ansichtsmodus | FilePreview (text) | `src/bb-0.50-01.json` |
-| Marketplace | Marktplatz | ToolsView (label) | `src/bb-0.50-25.json` |
-| Marketplace link copied | Marktplatz-Link kopiert | ToolsView (successMessage) | `src/bb-0.50-25.json` |
-| Marketplace refreshed | Marktplatz aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Warnings | Попередження | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | перервано |  | `core.json` |
+| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web notifications | Вебсповіщення | plugin push-notifications (label) | `src/bb-0.51-11.json` |
+| web search | вебпошук |  | `core.json` |
+| Weekly | Щотижня | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
+| Weekly limit | Тижневий ліміт | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | Використання за тиждень |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Що малює «Новий тред», «Плагіни», «Навички» й сторінки плагінів на бічній панелі. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| What Enter does in the prompt box while the thread runs. | Що робить Enter у полі промпту, поки тред виконується. | SettingsView (description) | `src/bb-0.51-07.json` |
+| What is thread storage? | Що таке сховище треду? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | З чим починаються нові треди в цьому проєкті. bb запам’ятовує останні параметри, які ти тут використовував. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| What should change? | Що треба змінити? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| What you can build with bb plugins | Що можна створити за допомогою плагінів bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
+| What's new in bb | Що нового в bb | SettingsView (text) | `src/bb-0.51-07.json` |
+| When | Коли | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | Коли хід завершується, згортати його роботу в один рядок «Працював» і лишати видимою остаточну відповідь. Вимкни згортання, щоб бачити кожен крок завершеного ходу. | SettingsView (text) | `src/bb-0.51-07.json` |
+| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | Коли тред, що простоює, містить щонайменше 100 тис. токенів і його кеш промпту застарів, поле введення пропонує стиснути контекст перед наступним надсиланням. Працює з підтримуваними провайдерами (напр., Claude Code, Pi). | SettingsView (description) | `src/bb-0.51-07.json` |
+| When stuck | Коли застряг | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
+| When to send | Коли надіслати | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
 | When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Коли користуєшся BB віддалено, кажи агентам ділитися серверами через Connect. Діє для нових сеансів агентів. | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | Де запускаються треди агентів для репозиторіїв, не прив’язаних до проєкту BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | Де працюють агенти | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |

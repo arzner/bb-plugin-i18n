@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updates | 更新 | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.51-07.json` |
+| Updates settings | 更新设置 |  | `src/bb-0.51-05.json` |
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | 从侧边栏更新按钮的卡片中跳过的更新。只要按钮会显示的每个更新都在此列表中，按钮就保持隐藏，有新更新时重新出现；设为 \[\] 会再次显示。“设置 → 更新”和 bb updates 仍会列出已跳过的更新。 | index (text) | `src/bb-0.51-07.json` |
+| Updates with bb | 随 bb 更新 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-14.json` |
+| Updating | 正在更新 | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.51-13.json` |
+| Updating bb | 正在更新 bb | SettingsView (text) | `src/bb-0.51-13.json` |
+| Updating bb to | 正在将 bb 更新到 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| Updating document… | 正在更新文档… | plugin docs (text) | `src/bb-0.51-08.json` |
+| Updating plan | 正在更新计划 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.51-09.json` |
+| Updating plugin… | 正在更新插件… | PluginUpdateJobsHost (text) | `src/bb-0.51-07.json` |
+| Updating results | 正在更新结果 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
+| Updating task | 正在更新任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Updating todos | 正在更新待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Updating… | 正在更新… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
+| Upgrade command copied | 已复制升级命令 | SettingsView (successMessage) | `src/bb-0.51-13.json` |
+| Uploading | 正在上传 | plugin composer (text) | `src/bb-0.51-08.json` |
+| Uploading attachments... | 正在上传附件… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-08.json` |
+| Urgent | 紧急 | plugin tasks (urgent) | `src/bb-0.51-11.json` |
+| Usability | 易用性 |  | `src/bb-0.51-05.json` |
+| Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected for this account. Try refreshing usage. | 无法收集此账号的用量。请尝试刷新用量。 |  | `core.json` |
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | 无法收集此账号的用量。请尝试刷新用量。显示上次更新的数据。 |  | `core.json` |
 | Usage could not be collected. | 无法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |

@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| User commands | ユーザーのコマンド | plugin-frontend (user-command) | `src/bb-0.51-06.json` |
+| User messages | ユーザーのメッセージ |  | `src/bb-0.52-04.json` |
+| Using the parent Account Pooler | 親の Account Pooler を使用中 | plugin account-pool (label) | `src/bb-0.52-03.json` |
+| Utilities | ユーティリティ | marketplace (displayName) | `src/bb-0.51-09.json` |
+| Value | 値 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-06.json` |
+| Value copied | 値をコピーしました | plugin git, thread-detail (successMessage) | `src/bb-0.51-06.json` |
+| Variable name already exists. | この変数名はすでに存在します。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Vault | 保管庫 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
+| Vault host | 保管庫のホスト | plugin docs (aria-label) | `src/bb-0.51-09.json` |
+| Version | バージョン | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
+| Video | 動画 | ToolsView, thread-detail (label, text) | `src/bb-0.51-06.json` |
+| Video editor | 動画エディター | thread-detail (title) | `src/bb-0.51-06.json` |
+| View all | すべて表示 | ToolsView (text) | `src/bb-0.51-06.json` |
+| View details | 詳細を見る | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-06.json` |
+| View installed plugin | インストール済みのプラグインを表示 | ToolsView (label) | `src/bb-0.51-06.json` |
+| View listing | 掲載ページを見る | ToolsView (label) | `src/bb-0.51-06.json` |
+| View log | ログを表示 | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-06.json` |
+| View on GitHub | GitHub で見る | SettingsView (openLabel) | `src/bb-0.51-06.json` |
+| view on GitHub ↗ | GitHub で見る ↗ | plugin github (text) | `src/bb-0.51-09.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | プラグインの設定と、任意のサイドバーのフッターカードで、プロバイダーの使用量を確認します。 | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-09.json` |
 | View the failed bb update | 失敗した bb のアップデートを表示 | SettingsView (openLabel) | `src/bb-0.51-06.json` |
 | Viewed | 確認済み | plugin git, thread-detail (text) | `src/bb-0.51-06.json` |
 | Viewed files | 確認済みのファイル | plugin git (text) | `src/bb-0.52-03.json` |

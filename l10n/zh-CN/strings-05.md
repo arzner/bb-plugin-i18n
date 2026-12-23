@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Projects, sections, and nested threads. | 项目、分区和嵌套对话。 |  | `src/bb-0.51-03.json` |
+| Prompt | 提示词 | plugin automations (text) | `src/bb-0.51-03.json` |
+| Prompt actions | 提示词操作 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Prompt cache expired | 提示词缓存已过期 | thread-detail (label) | `src/bb-0.51-13.json` |
+| Prompt Library | 提示词库 | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.51-07.json` |
+| Prompt mentions | 提示词提及 | thread-detail (label) | `src/bb-0.51-14.json` |
 | Prompt mode | 提示词模式 |  | `src/bb-0.51-03.json` |
 | Prompt preview | 提示词预览 | plugin prompt-library (aria-label) | `src/bb-0.51-09.json` |
 | Prompt required | 需要提示词 | plugin automations (text) | `src/bb-0.51-03.json` |
@@ -591,6 +597,7 @@
 | Row actions | 行操作 | plugin thread-list (aria-label) | `src/bb-0.51-11.json` |
 | Rows | 行 | plugin thread-list (aria-label, text) | `src/bb-0.51-11.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | 规则、回答“ask”的钩子，以及 Claude Code 自身的安全检查。 |  | `src/bb-0.51-04.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 在运行此对话的机器上于 Claude Code 中运行 /mcp 并登录，然后发送一条消息。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 运行 \`bb mcp-gateway add --help\` 查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 运行 \`bb mcp-gateway list\` 查看连接。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 在机器上运行 \`claude\` 登录。 |  | `src/bb-0.51-04.json` |
@@ -999,12 +1006,5 @@
 | Show full description | 显示完整描述 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Show full diff | 显示完整差异 |  | `src/bb-0.51-04.json` |
 | Show full message | 显示完整消息 | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Show Git changes above the composer | 在输入框上方显示 Git 更改 | plugin git (label) | `src/bb-0.51-09.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | 在助手消息中内联显示 HTML 可视化内容（在回复中以围栏代码块编写，或从工作区或对话存储文件中读取），以及来自文件的 Markdown 文档。 | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.51-07.json` |
-| Show images in remote inline visualizations | 在远程内联可视化中显示图片 | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | 在文件中显示 | plugin monaco-editor (label) | `src/bb-0.51-09.json` |
-| Show in sidebar | 在侧边栏中显示 |  | `src/bb-0.51-04.json` |
-| Show keyboard hints when holding CMD / Control | 按住 CMD / Control 时显示键盘提示 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-12.json` |
-| Show less | 收起 | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

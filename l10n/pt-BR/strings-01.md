@@ -428,6 +428,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (integrado) |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | O bb respondeu ao agente com um erro porque não conseguiu ler a resposta que recebeu. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | O bb respondeu ao agente com um erro porque retirou a pergunta: um novo prompt começou antes da sua resposta. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | O bb respondeu ao agente sem você |  | `src/bb-0.52-notices.json` |
 | bb app update | Atualização do app do bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | O BB pergunta antes de abrir links como linear:// em outro app. As aprovações ficam neste dispositivo e não são sincronizadas. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1015,7 +1017,5 @@
 | Could not copy dev data path | Não foi possível copiar o caminho dos dados de dev |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | Não foi possível copiar o caminho da cópia local de origem |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | Não foi possível copiar o documento | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not copy the link | Não foi possível copiar o link | plugin github (text) | `src/bb-0.51-08.json` |
-| Could not derive a project name from that path. | Não foi possível obter um nome de projeto a partir desse caminho. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

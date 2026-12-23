@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Images | 映像 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Import | 匯入 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
+| Import failed. | 匯入失敗。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import from .env | 從 .env 匯入 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Import up to 50 at a time. | 一次最多匯入 50 個。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Importance | 重要性 | plugin memory (text) | `src/bb-0.51-09.json` |
@@ -611,6 +614,7 @@
 | New plugin options | 「新增外掛」選項 |  | `src/bb-0.52-05.json` |
 | New preset | 新增預設組合 | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | 新增專案 | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新的提示詞不會包含上方的訊息。對話歷史和檔案保持不變。 |  | `src/bb-0.52-notices.json` |
 | New section | 新增區段 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | 新伺服器位址 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 新分頁 | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Order of sidebar navigation destinations. | 側邊欄導覽目標的順序。 | index (text) | `src/bb-0.51-04.json` |
 | Organize | 整理方式 | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Orphan cleanup started in the background. | 已在背景開始清理孤立檔案。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Orphaned | 孤立 | plugin storage-retention (label) | `src/bb-0.51-09.json` |
-| Orphaned files deleted | 已刪除孤立檔案 | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
-| Orphaned storage | 孤立的儲存空間 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | 其他 | plugin provider-acp (title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick your address | Выбери свой адрес |  | `src/wave2-10.json` |
+| Pin | Закрепить | index (label, title) | `core.json` |
+| Pin or unpin the focused thread. | Закрепить или открепить выбранный тред. | app-command-metadata (text) | `src/wave5.json` |
+| Pin or unpin thread | Закрепить или открепить тред | app-command-metadata (text) | `src/wave5.json` |
+| Pin thread context | Закрепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
+| Pink | Розовый | SettingsView, plugin tasks (label, pink) | `core.json` |
 | Pinned | Закреплённые | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/batch3.json` |
 | Pinned actions | Действия с разделом «Закреплённые» |  | `core.json` |
 | Pinned memory | Закреплённое воспоминание | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
@@ -796,6 +802,7 @@
 | Row actions | Действия со строкой | plugin thread-list (aria-label) | `src/bb-0.50-plugins.json` |
 | Rows | Строки | plugin thread-list (aria-label, text) | `src/bb-0.50-plugins.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | правилах, хуках, отвечающих «ask», и собственных проверках безопасности Claude Code. |  | `src/wave5.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Выполни /mcp в Claude Code на машине, где работает этот тред, войди и затем отправь сообщение. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Выполни \`bb mcp-gateway add --help\`, чтобы увидеть допустимые значения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Выполни \`bb mcp-gateway list\`, чтобы увидеть подключения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машине, чтобы войти. |  | `src/runtime.json` |
@@ -1000,12 +1007,5 @@
 | Searching MCP tools | Поиск инструментов MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Searching mentions… | Поиск упоминаний… | plugin composer (text) | `src/wave2-10.json` |
 | Searching prompts | Поиск промптов | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
-| Searching the web | Поиск в вебе | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (pending) | `src/wave6.json` |
-| Searching threads | Поиск тредов | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Searching threads... | Поиск тредов… |  | `src/wave2-07.json` |
-| Searching tools | Ищет инструменты | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Secondary limit | Вторичный лимит | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Secrets | Секреты | marketplace, plugin plugin-api-docs, plugin secrets (displayName, firstParty, manifest.name) | `core.json` |
-| Secrets will be written directly to | Секреты будут записаны прямо в | plugin secrets (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

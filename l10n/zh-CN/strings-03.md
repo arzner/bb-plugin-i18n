@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to mark thread read | 无法将对话标记为已读 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to mark thread read. | 无法将对话标记为已读。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to mark thread unread | 无法将对话标记为未读 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to mark thread unread. | 无法将对话标记为未读。 | index (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to mark threads read | 无法将对话标记为已读 | index (text) | `src/bb-0.51-06.json` |
 | Failed to mark threads unread | 无法将对话标记为未读 | index (text) | `src/bb-0.51-06.json` |
@@ -1007,8 +1010,5 @@
 | Menu | 菜单 | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.51-06.json` |
 | Merge | 合并 | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.51-09.json` |
 | Merge base | 合并基准 | plugin git (text, label) | `src/bb-0.51-09.json` |
-| Merge pull request | 合并 Pull Request | plugin github-pr-status (mobileTitle) | `src/bb-0.51-09.json` |
-| Merge the environment's pull request with the given method. | 使用指定方式合并环境的 Pull Request。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-08.json` |
-| Mergeability unknown | 可合并性未知 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uninstall Advisor | Advisor deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Agent Proxy | Agent Proxy deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Ask User Question | „Rückfrage an den Nutzer“ deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Automations | Automations deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Claude Code provider | Claude Code provider deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Codex provider | Codex provider deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Custom instructions | Custom instructions deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Dispatch | Dispatch deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Handoff | Handoff deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Headroom | Headroom deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Inline visualizations | Inline visualizations deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Keep Awake | „Wach halten“ deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Lanes | Lanes deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Memory | „Erinnerungen“ deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Pi provider | Pi provider deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall plugin? | Plugin deinstallieren? | ToolsView (title) | `src/bb-0.50-26.json` |
+| Uninstall Provider retry | „Anbieter-Wiederholung“ deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Remote access | Remote access deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Secrets | Secrets deinstallieren |  | `src/bb-0.50-14.json` |
+| Uninstall Side chat | Side chat deinstallieren |  | `src/bb-0.50-14.json` |
 | Uninstall Tasks | Tasks deinstallieren |  | `src/bb-0.50-14.json` |
 | Uninstall Workflows | Workflows deinstallieren |  | `src/bb-0.50-14.json` |
 | Unknown | Unbekannt | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.50-30.json` |

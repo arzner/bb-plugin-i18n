@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open visible sidebar thread 8. | サイドバーに表示されている8番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
+| Open visible sidebar thread 9. | サイドバーに表示されている9番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
+| Open web links inside bb. | bb 内で Web リンクを開きます。 | SettingsView (description) | `src/bb-0.51-04.json` |
+| Open with | アプリで開く | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open with built-in preview | 組み込みプレビューで開く | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | ワークスペースを開く |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 準備済みワークツリーなど、ワークツリーの設定を開く | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
@@ -120,6 +124,8 @@
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Pi run failed | Pi の実行に失敗しました |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi の実行が予期せず中断されました。自動再開は試行されていません |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi のセッションファイルが有効な pi セッションではないため、以前のコンテキストなしで新しいセッションで会話を続けます。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi のセッションファイルがなかったため、以前のコンテキストなしで会話を続けます。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
 | Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
 | Pick a time within the next year. | 1年以内の時刻を選んでください。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-04.json` |
@@ -739,6 +745,7 @@
 | Row action 3: Reply to threads | 行の操作 3：スレッドに返信 |  | `src/bb-0.52-templates.json` |
 | Row actions | 行の操作 | plugin thread-list (aria-label) | `src/bb-0.51-09.json` |
 | Rows | 行 | plugin thread-list (aria-label, text) | `src/bb-0.51-09.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | このスレッドを実行しているマシンの Claude Code で /mcp を実行してサインインし、メッセージを送信してください。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 使用できる値は \`bb mcp-gateway add --help\` で確認してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 接続を確認するには \`bb mcp-gateway list\` を実行してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | サインインするには、マシンで \`claude\` を実行してください。 |  | `src/bb-0.51-11.json` |
@@ -1001,12 +1008,5 @@
 | Server not reachable | サーバーに接続できません | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Server performance diagnostics | サーバーのパフォーマンス診断 | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
 | Server switcher | サーバー切り替え | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Servers | サーバー | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.51-05.json` |
-| Service | サービス | ToolsView (text) | `src/bb-0.51-05.json` |
-| Session cost | セッションの費用 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Session grant | セッション単位の許可 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Session grant: Network access | セッション単位の許可：ネットワークアクセス |  | `core.json` |
-| Session Mode: Build | セッションモード：ビルド |  | `core.json` |
-| Session Mode: build | セッションモード：build |  | `core.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Merge pull request | 合并 Pull Request | plugin github-pr-status (mobileTitle) | `src/bb-0.51-09.json` |
+| Merge the environment's pull request with the given method. | 使用指定方式合并环境的 Pull Request。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-08.json` |
+| Mergeability unknown | 可合并性未知 |  | `src/bb-0.51-03.json` |
 | Mergeable | 可合并 |  | `src/bb-0.51-03.json` |
 | MERGED | 已合并 | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | 已合并 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
@@ -194,6 +197,7 @@
 | New plugin options | 新建插件选项 |  | `src/bb-0.51-03.json` |
 | New preset | 新建预设 | plugin tasks (text, title) | `src/bb-0.51-11.json` |
 | New project | 新建项目 | plugin tasks, root-compose (text, title) | `src/bb-0.51-08.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新的提示词不会包含上方的消息。对话历史和文件保持不变。 |  | `src/bb-0.52-notices.json` |
 | New section | 新建分区 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | New server address | 新服务器地址 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-07.json` |
 | New surfaces: | 新界面： |  | `src/bb-0.51-03.json` |
@@ -813,6 +817,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 运行意外中断；未尝试自动恢复 |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi 有可用更新 |  | `src/bb-0.51-03.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | 未找到 pi 自身的目录 — 在可以检查之前无法保存。 |  | `src/bb-0.51-03.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的会话文件不是有效的 pi 会话，因此对话将在新会话中继续，没有先前的上下文。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 的会话文件缺失，因此对话将在没有先前上下文的情况下继续。 |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi：正在加载模型… |  | `src/bb-0.51-03.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 请选择其他目标，或使用“已有文件夹”选项指向已存在的内容。 | root-compose (text) | `src/bb-0.51-12.json` |
 | Pick a time in the future. | 请选择未来的时间。 | plugin-frontend (text) | `src/bb-0.51-08.json` |
@@ -1008,11 +1014,5 @@
 | Projects group tasks under a shared key prefix. | 项目将任务归入同一个编号前缀下。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Projects settings | 项目设置 |  | `src/bb-0.51-03.json` |
 | Projects unavailable | 项目不可用 |  | `src/bb-0.51-03.json` |
-| Projects, sections, and nested threads. | 项目、分区和嵌套对话。 |  | `src/bb-0.51-03.json` |
-| Prompt | 提示词 | plugin automations (text) | `src/bb-0.51-03.json` |
-| Prompt actions | 提示词操作 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
-| Prompt cache expired | 提示词缓存已过期 | thread-detail (label) | `src/bb-0.51-13.json` |
-| Prompt Library | 提示词库 | marketplace, plugin prompt-library (displayName, manifest.name) | `src/bb-0.51-07.json` |
-| Prompt mentions | 提示词提及 | thread-detail (label) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

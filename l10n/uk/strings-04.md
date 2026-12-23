@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Orphaned storage | Осиротіле сховище | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other | Інше | plugin provider-acp (title) | `src/bb-0.51-11.json` |
+| Other 7 day | Інші за 7 днів | plugin account-pool (other) | `src/bb-0.52-04.json` |
+| Other devices sign in once with a pairing code. | Інші пристрої входять один раз із кодом сполучення. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Other instances | Інші екземпляри | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Other machines and your phone connect to bb over these routes. | Інші машини й твій телефон під’єднуються до bb цими маршрутами. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
 | Other machines cannot reach localhost. Use a domain or shared-network address. | Інші машини не можуть дістатися до localhost. Використай домен або адресу в спільній мережі. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -84,6 +88,8 @@
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Запуск Pi не вдався |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi несподівано перервано; автоматичне відновлення не виконувалося |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сеансу pi не є коректним сеансом pi, тому розмова продовжується в новому сеансі без попереднього контексту. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Файлу сеансу pi не було, тому розмова продовжується без попереднього контексту. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Вибери час у майбутньому. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -672,6 +678,7 @@
 | Row action 3: Reply to threads | Дія з рядком 3: Відповісти в треди |  | `src/bb-0.52-templates.json` |
 | Row actions | Дії з рядком | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Рядки | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Виконай /mcp у Claude Code на машині, де працює цей тред, увійди й потім надішли повідомлення. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Виконай \`bb mcp-gateway add --help\`, щоб побачити допустимі значення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Виконай \`bb mcp-gateway list\`, щоб побачити підключення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машині, щоб увійти. |  | `src/bb-0.51-12.json` |
@@ -1000,12 +1007,5 @@
 | Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ПК: увімкнено. |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для ноутбуків: вимкнено. |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для машин невідомого типу: увімкнено. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для серверів: увімкнено. |  | `src/bb-0.52-02.json` |
-| Show all | Показати все | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
-| Show all machines | Показати всі машини | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show all notifications | Показати всі сповіщення | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show an environment's git status | Показати статус Git середовища | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | Показати як текст | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
-| Show changed files and the merge base above the composer. | Показувати змінені файли й базу злиття над полем введення. | plugin git (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

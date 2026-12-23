@@ -162,5 +162,85 @@
  {
   "en": "The conversation has nothing to answer",
   "zh-TW": "對話沒有需要回答的內容"
+ },
+ {
+  "en": "The model reached its maximum output length before finishing this turn.",
+  "zh-TW": "模型在完成本回合前達到了最大輸出長度。"
+ },
+ {
+  "en": "The agent reached its limit of model requests for a single turn.",
+  "zh-TW": "代理程式達到了單一回合的模型請求上限。"
+ },
+ {
+  "en": "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",
+  "zh-TW": "代理程式未回報錯誤，也沒有傳回任何內容。如果持續發生，請確認託管此對話的機器上代理程式正在執行且已登入。"
+ },
+ {
+  "en": "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.",
+  "zh-TW": "在執行此對話的機器上於 Claude Code 中執行 /mcp 並登入，然後傳送一則訊息。"
+ },
+ {
+  "en": "The selected model refused the request and no fallback model was available.",
+  "zh-TW": "所選模型拒絕了請求，且沒有可用的備用模型。"
+ },
+ {
+  "en": "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is",
+  "zh-TW": "目前沒有可壓縮的內容：對話的長度未超過壓縮會原樣保留的部分"
+ },
+ {
+  "en": "The conversation changed before the summary could take its place, so it was left as it is",
+  "zh-TW": "在摘要取代之前對話已經變更，因此保持原樣"
+ },
+ {
+  "en": "bb answered the agent with an error because it could not read the answer it received.",
+  "zh-TW": "bb 無法讀取收到的回答，因此以錯誤回覆了代理程式。"
+ },
+ {
+  "en": "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.",
+  "zh-TW": "bb 撤回了問題（在你回答之前開始了新的提示詞），因此以錯誤回覆了代理程式。"
+ },
+ {
+  "en": "The ACP agent exited while idle; its session was rebuilt before continuing.",
+  "zh-TW": "ACP 代理程式在閒置時結束；工作階段已在繼續之前重建。"
+ },
+ {
+  "en": "The ACP agent exited unexpectedly; its session was rebuilt before continuing.",
+  "zh-TW": "ACP 代理程式意外結束；工作階段已在繼續之前重建。"
+ },
+ {
+  "en": "The ACP agent failed during cancellation; its session was rebuilt before continuing.",
+  "zh-TW": "ACP 代理程式在取消時失敗；工作階段已在繼續之前重建。"
+ },
+ {
+  "en": "The ACP agent lost its session; the session was rebuilt before continuing.",
+  "zh-TW": "ACP 代理程式遺失了工作階段；工作階段已在繼續之前重建。"
+ },
+ {
+  "en": "Execution settings changed; the ACP session was rebuilt to apply them.",
+  "zh-TW": "執行設定已變更；已重建 ACP 工作階段以套用這些設定。"
+ },
+ {
+  "en": "pi's session file was missing, so the conversation continues without its earlier context.",
+  "zh-TW": "pi 的工作階段檔案遺失，因此對話將在沒有先前上下文的情況下繼續。"
+ },
+ {
+  "en": "pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context.",
+  "zh-TW": "pi 的工作階段檔案不是有效的 pi 工作階段，因此對話將在新的工作階段中繼續，沒有先前的上下文。"
+ },
+ {
+  "en": "New prompts won’t include messages above. Thread history and files are unchanged.",
+  "zh-TW": "新的提示詞不會包含上方的訊息。對話歷史和檔案保持不變。"
+ },
+ {
+  "en": "Thread assigned to parent",
+  "zh-TW": "對話已指派給父對話"
+ },
+ {
+  "en": "Thread released from parent",
+  "zh-TW": "對話已脫離父對話"
+ },
+ {
+  "en": "Thread transferred to new parent",
+  "zh-TW": "對話已轉移給新的父對話"
  }
 ]

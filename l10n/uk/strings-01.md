@@ -426,6 +426,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (вбудований) |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb відповів агенту помилкою, бо не зміг прочитати отриману відповідь. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb відповів агенту помилкою, бо відкликав запитання: новий промпт почався до твоєї відповіді. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb відповів агенту за тебе |  | `src/bb-0.52-notices.json` |
 | bb app update | Оновлення застосунку bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB питає, перш ніж відкривати посилання на кшталт linear:// в іншому застосунку. Дозволи зберігаються на цьому пристрої й не синхронізуються. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1015,7 +1017,5 @@
 | Could not copy the document | Не вдалося скопіювати документ | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | Не вдалося скопіювати посилання | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | Не вдалося визначити назву проєкту з цього шляху. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | Не вдалося отримати список файлів | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
-| Could not list the machines. | Не вдалося отримати список машин. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

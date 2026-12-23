@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Marketplace | Marktplatz | ToolsView (label) | `src/bb-0.50-25.json` |
+| Marketplace link copied | Marktplatz-Link kopiert | ToolsView (successMessage) | `src/bb-0.50-25.json` |
+| Marketplace refreshed | Marktplatz aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
 | Marketplace removed | Marktplatz entfernt | SettingsView (text) | `src/bb-0.50-20.json` |
 | Marketplace source | Quelle des Marktplatzes | SettingsView (aria-label) | `src/bb-0.50-20.json` |
 | Marketplace subdirectory | Unterverzeichnis des Marktplatzes | SettingsView (aria-label) | `src/bb-0.50-20.json` |
@@ -239,6 +242,7 @@
 | New plugin options | Optionen für neues Plugin |  | `src/bb-0.50-10.json` |
 | New preset | Neue Voreinstellung | plugin tasks (text, title) | `src/bb-0.50-34.json` |
 | New project | Neues Projekt | plugin tasks, root-compose (text, title) | `src/bb-0.50-17.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Neue Prompts enthalten die Nachrichten darüber nicht. Thread-Verlauf und Dateien bleiben unverändert. |  | `src/bb-0.52-notices.json` |
 | New section | Neuer Abschnitt | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | New server address | Neue Serveradresse | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.50-15.json` |
 | New surfaces: | Neue Oberflächen: |  | `src/bb-0.50-10.json` |
@@ -878,6 +882,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi-Lauf unerwartet unterbrochen; keine automatische Fortsetzung versucht |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi-Update verfügbar |  | `src/bb-0.50-11.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Der eigene Katalog von pi wurde nicht gefunden – Speichern ist blockiert, bis er geprüft werden kann. |  | `src/bb-0.50-11.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Die Sitzungsdatei von pi ist keine gültige pi-Sitzung, daher geht die Unterhaltung in einer neuen Sitzung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Die Sitzungsdatei von pi fehlte, daher geht die Unterhaltung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi: Modelle werden geladen… |  | `src/bb-0.50-11.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Wähle ein anderes Ziel oder nutze die Option für einen vorhandenen Ordner, um auf das zu verweisen, was schon da ist. | root-compose (text) | `src/bb-0.50-19.json` |
 | Pick a time in the future. | Wähle einen Zeitpunkt in der Zukunft. | plugin-frontend (text) | `src/bb-0.50-17.json` |
@@ -1008,11 +1014,5 @@
 | Press ⌘C | Drücke ⌘C | plugin connect (text) | `src/bb-0.50-29.json` |
 | Prevent Codex from starting native subagents so agents use bb for delegation. | Verhindern, dass Codex eigene Subagents startet, damit Agents über bb delegieren. | plugin provider-codex (description) | `src/bb-0.50-37.json` |
 | Prevent idle sleep | Ruhezustand bei Inaktivität verhindern | plugin keep-awake (title) | `src/bb-0.50-31.json` |
-| Preview | Vorschau | FilePreview, plugin theme-preview (text, mock) | `src/bb-0.50-01.json` |
-| Preview and validate bb themes across representative app screens, components, overlays, style tokens, and contrast checks. | Zeige bb-Themes in der Vorschau und prüfe sie auf typischen App-Bildschirmen, Komponenten, Overlays, Style-Tokens und mit Kontrastprüfungen. | marketplace, plugin theme-preview (description, manifest.description) | `src/bb-0.50-27.json` |
-| Preview PDF files with the browser's built-in viewer. | Zeigt PDF-Dateien im integrierten Viewer des Browsers an. | marketplace, plugin pdf-preview (description, manifest.description) | `src/bb-0.50-27.json` |
-| Previous | Zurück | plugin automations, plugin plugin-api-docs (text) | `src/bb-0.50-28.json` |
-| Previous image | Vorheriges Bild | plugin-sdk-thread-members (aria-label) | `src/bb-0.50-17.json` |
-| Previous match | Vorheriger Treffer | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/bb-0.50-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

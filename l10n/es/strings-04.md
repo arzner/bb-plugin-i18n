@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Other | Otro | plugin provider-acp (title) | `src/bb-0.51-11.json` |
+| Other 7 day | Otros 7 días | plugin account-pool (other) | `src/bb-0.52-04.json` |
+| Other devices sign in once with a pairing code. | Los demás dispositivos inician sesión una vez con un código de vinculación. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Other instances | Otras instancias | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Other machines and your phone connect to bb over these routes. | Otras máquinas y tu teléfono se conectan a bb por estas rutas. | AddMachineDialog (description) | `src/bb-0.51-04.json` |
 | Other machines cannot reach localhost. Use a domain or shared-network address. | Otras máquinas no pueden llegar a localhost. Usa un dominio o una dirección de red compartida. | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Other requirements | Otros requisitos | ToolsView (summary) | `src/bb-0.51-05.json` |
@@ -83,6 +87,8 @@
 | Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | El archivo de sesión de pi no es una sesión de pi válida, así que la conversación continúa en una sesión nueva sin su contexto anterior. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Faltaba el archivo de sesión de pi, así que la conversación continúa sin su contexto anterior. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Elige una hora futura. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Elige una hora dentro del próximo año. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -673,6 +679,7 @@
 | Row action 3: Reply to threads | Acción de la fila 3: Responder a hilos |  | `src/bb-0.52-templates.json` |
 | Row actions | Acciones de la fila | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Filas | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Ejecuta /mcp en Claude Code en la máquina donde se ejecuta este hilo, inicia sesión y luego envía un mensaje. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Ejecuta \`bb mcp-gateway add --help\` para ver los valores aceptados. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Ejecuta \`bb mcp-gateway list\` para ver las conexiones. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Ejecuta \`claude\` en la máquina para iniciar sesión. |  | `src/bb-0.51-12.json` |
@@ -1002,12 +1009,5 @@
 | Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para portátiles: desactivado. |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para máquinas de tipo desconocido: activado. |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for servers: on. | Muestra un aviso en la barra lateral mientras esta máquina esté sin conexión. Por defecto para servidores: activado. |  | `src/bb-0.52-02.json` |
-| Show all | Mostrar todo | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
-| Show all machines | Mostrar todas las máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show all notifications | Mostrar todas las notificaciones | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Show an environment's git status | Mostrar el estado de Git de un entorno | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | Mostrar como texto | PluginChoiceSettings (title) | `src/bb-0.51-06.json` |
-| Show changed files and the merge base above the composer. | Muestra los archivos cambiados y la base de fusión encima del cuadro de mensaje. | plugin git (description) | `src/bb-0.51-11.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Muestra las solicitudes de aprobación propias de Claude Code en Acceso total: reglas permissions.ask, hooks PreToolUse que responden ask y las comprobaciones de seguridad integradas de Claude Code. Desactivado aprueba todas las solicitudes, así que los hilos desatendidos nunca esperan. Se aplica en el siguiente turno. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

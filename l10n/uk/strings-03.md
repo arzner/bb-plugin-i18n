@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import failed. | Не вдалося імпортувати. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import from .env | Імпорт із .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Import up to 50 at a time. | Імпортуй до 50 за раз. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Importance | Важливість | plugin memory (text) | `src/bb-0.51-09.json` |
 | Imported | Імпортовано | plugin skills (label) | `src/bb-0.51-03.json` |
 | Importing from this browser isn't possible on this platform. | Імпорт із цього браузера неможливий на цій платформі. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
@@ -610,6 +613,7 @@
 | New plugin options | Параметри нового плагіна |  | `src/bb-0.52-05.json` |
 | New preset | Новий пресет | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Новий проєкт | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Нові промпти не включатимуть повідомлення вище. Історія треду й файли не змінилися. |  | `src/bb-0.52-notices.json` |
 | New section | Новий розділ | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Нова адреса сервера | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Нова вкладка | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Orphan cleanup started in the background. | Очищення осиротілих файлів запущено у фоні. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Orphaned | Осиротілі | plugin storage-retention (label) | `src/bb-0.51-09.json` |
 | Orphaned files deleted | Осиротілі файли видалено | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
-| Orphaned storage | Осиротіле сховище | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | Інше | plugin provider-acp (title) | `src/bb-0.51-11.json` |
-| Other 7 day | Інші за 7 днів | plugin account-pool (other) | `src/bb-0.52-04.json` |
-| Other devices sign in once with a pairing code. | Інші пристрої входять один раз із кодом сполучення. | SettingsView (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

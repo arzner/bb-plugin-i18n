@@ -3,6 +3,38 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.104 (bb 0.52.0)
+
+- A thread's timeline: bb's system message "Delivered <tool> result" is
+  one row in all nine languages, the tool's name as written, worded as
+  the queue's notice («Доставлен результат Bash», „Ergebnis von Bash
+  zugestellt"); in Japanese and Korean bb's words come first, in the row
+  and in the queue (配信済み：Bash の結果, 전달됨: Bash 결과). Japanese reads
+  "Continued in <path>" as a directory (続行先：), as the queue does, and
+  the path stays as written in every language (#403).
+- A row's count reads as a template's does (#400): grouped with a
+  no-break space, a narrow no-break space, an apostrophe or (where the
+  browser's number format groups so) a dot ("1 000", "1’000",
+  "1.000.000"), only where no entry takes the row's pieces as before and
+  only as bb wrote it, the plural form from the whole count: the Storage
+  & retention panel's "1 000 worktrees found" in a Russian browser.
+- The bodies of a warning's and an operation's row in a thread's timeline
+  are read as an error's is since #385 (#394): bb's own details exactly
+  (ACP's stop notices and its turn without a reply, Claude Code's MCP
+  sign-in and refusal, bb harness's skipped compaction, why the
+  provider's session was replaced, the context clear's detail, a parent
+  change's) and bb's sentences around a provider's values by entries that
+  read only that body (ACP's stop reason, Codex's MCP sign-in, Claude
+  Code's model switch, "bb answered the agent with … because …", bb
+  harness's pictures not shown, the environment directory, the folders
+  missing on a machine, the watchdog's detail): 20 exact and 19 name hint
+  entries per language. The provider's words there stay as written.
+  bb's own reasons after the colon of "bb answered the agent …" stay
+  English for now (#410), but for ACP's withdrawn question, read whole.
+- Ukrainian: "Execution settings changed; …" reads «Налаштування
+  виконання змінилися; …» for Claude Code too, as the glossary's
+  "settings" (#394 review).
+
 ## 0.12.103 (bb 0.52.0)
 
 - Templates in all nine languages for the labels that the automations,

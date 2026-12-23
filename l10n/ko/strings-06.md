@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Walk through connecting an agent, adding projects, plugins, and devices again. | 에이전트 연결, 프로젝트·플러그인·기기 추가 과정을 다시 안내합니다. | SettingsView (description) | `src/bb-0.51-07.json` |
+| warm | 준비됨 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
+| Warm retro earth tones | 따뜻한 레트로 어스 톤 | index (description) | `src/bb-0.51-07.json` |
+| Warm worktrees | 준비된 워크트리 | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
+| Warm worktrees, multi-folder projects, and new agents | 준비된 워크트리, 다중 폴더 프로젝트, 새 에이전트 | SettingsView (headline) | `src/bb-0.51-07.json` |
+| Warn when offline | 오프라인일 때 경고 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | 경고 |  | `src/bb-0.52-notices.json` |
+| Warnings | 경고 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | 중단됨 |  | `core.json` |
+| Web | 웹 | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web notifications | 웹 알림 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
+| web search | 웹 검색 |  | `core.json` |
+| Weekly | 주간 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
+| Weekly limit | 주간 한도 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | 주간 사용량 |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 사이드바의 새 스레드, 플러그인, 스킬, 플러그인 페이지를 그리는 요소입니다. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| What Enter does in the prompt box while the thread runs. | 스레드가 실행 중일 때 프롬프트 입력란에서 Enter의 동작입니다. | SettingsView (description) | `src/bb-0.51-07.json` |
+| What is thread storage? | 스레드 저장소란? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | 이 프로젝트의 새 스레드가 시작할 때의 설정입니다. bb는 여기서 마지막으로 사용한 옵션을 기억합니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| What should change? | 무엇을 바꿀까요? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
 | What you can build with bb plugins | bb 플러그인으로 만들 수 있는 것 | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
 | What's new in bb | bb의 새로운 기능 | SettingsView (text) | `src/bb-0.51-07.json` |
 | When | 시기 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |

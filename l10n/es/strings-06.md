@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| was interrupted | se interrumpió |  | `core.json` |
+| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web notifications | Notificaciones web | plugin push-notifications (label) | `src/bb-0.51-11.json` |
+| web search | búsqueda web |  | `core.json` |
+| Weekly | Semanal | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
+| Weekly limit | Límite semanal | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | Uso semanal |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Qué dibuja Nuevo hilo, Plugins, Habilidades y las páginas de plugins en la barra lateral. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| What Enter does in the prompt box while the thread runs. | Qué hace Intro en el cuadro del prompt mientras el hilo se ejecuta. | SettingsView (description) | `src/bb-0.51-07.json` |
+| What is thread storage? | ¿Qué es el almacenamiento del hilo? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | Con qué empiezan los hilos nuevos de este proyecto. bb recuerda las últimas opciones que usaste aquí. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| What should change? | ¿Qué debe cambiar? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| What you can build with bb plugins | Qué puedes crear con plugins de bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
+| What's new in bb | Novedades de bb | SettingsView (text) | `src/bb-0.51-07.json` |
+| When | Cuándo | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | Cuando termina un turno, agrupa su trabajo en una fila «Trabajó durante» y deja visible la respuesta final. Desactiva la contracción para ver todos los pasos de un turno terminado. | SettingsView (text) | `src/bb-0.51-07.json` |
+| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | Cuando un hilo inactivo tiene al menos 100k tokens y la caché de su prompt caducó, el cuadro de mensaje ofrece compactar antes del siguiente envío. Funciona con los proveedores compatibles (p. ej., Claude Code, Pi). | SettingsView (description) | `src/bb-0.51-07.json` |
+| When stuck | Si se atasca | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
+| When to send | Cuándo enviar | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
+| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | Cuando usas BB en remoto, indica a los agentes que compartan servidores mediante Connect. Se aplica a las sesiones de agente nuevas. | plugin connect (description) | `src/bb-0.51-11.json` |
 | Where agent threads spawn for repos that are not attached to a BB project. | Dónde se crean los hilos de agentes para los repos que no están vinculados a un proyecto de BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Where agents run | Dónde se ejecutan los agentes | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
 | Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | Dónde existe la conexión: "global" para todos los proyectos (por defecto) o un ID de proyecto solo para ese proyecto. Desde un hilo, "project" es el proyecto del hilo, y la persona puede cambiarlo en la tarjeta | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |

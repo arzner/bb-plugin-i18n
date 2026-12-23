@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import | Importar | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
+| Import failed. | Falha na importação. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import from .env | Importar de .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Import up to 50 at a time. | Importe até 50 de cada vez. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Importance | Importância | plugin memory (text) | `src/bb-0.51-09.json` |
 | Imported | Importado | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -611,6 +614,7 @@
 | New plugin options | Opções de “Novo plugin” |  | `src/bb-0.52-04.json` |
 | New preset | Nova predefinição | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Novo projeto | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Novos prompts não incluirão as mensagens acima. O histórico da conversa e os arquivos não mudam. |  | `src/bb-0.52-notices.json` |
 | New section | Nova seção | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Novo endereço do servidor | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Nova aba | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Order of sidebar navigation destinations. | Ordem dos destinos de navegação da barra lateral. | index (text) | `src/bb-0.51-04.json` |
 | Organize | Organizar | plugin thread-list (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Orphan cleanup started in the background. | Limpeza de órfãos iniciada em segundo plano. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Orphaned | Órfão | plugin storage-retention (label) | `src/bb-0.51-09.json` |
-| Orphaned files deleted | Arquivos órfãos excluídos | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
-| Orphaned storage | Armazenamento órfão | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | Outro | plugin provider-acp (title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

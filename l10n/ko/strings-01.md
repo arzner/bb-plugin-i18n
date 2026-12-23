@@ -424,6 +424,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (기본 제공) |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | 받은 답변을 읽지 못해 bb가 오류로 에이전트에 답했습니다. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | 질문을 철회해(답변 전에 새 프롬프트가 시작됨) bb가 오류로 에이전트에 답했습니다. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb가 사용자 대신 에이전트에 답함 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 앱 업데이트 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | bb는 linear:// 같은 링크를 다른 앱에서 열기 전에 묻습니다. 승인은 이 기기에만 저장되며 동기화되지 않습니다. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1011,7 +1013,5 @@
 | Could not copy dev data path | 개발 데이터 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | 소스 작업 사본 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | 문서를 복사할 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not copy the link | 링크를 복사할 수 없습니다 | plugin github (text) | `src/bb-0.51-08.json` |
-| Could not derive a project name from that path. | 해당 경로에서 프로젝트 이름을 알아낼 수 없습니다. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

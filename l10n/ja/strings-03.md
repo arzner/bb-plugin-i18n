@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host holding the local directory; required for file operations from a thread without an environment | ローカルディレクトリがあるホスト。環境のないスレッドからファイル操作を行う場合は必須です | plugin docs (description) | `src/bb-0.52-02.json` |
+| Host is offline | ホストがオフラインです | root-compose (text) | `src/bb-0.51-03.json` |
+| Host is offline. | ホストがオフラインです。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Host is paused. | ホストは一時停止中です。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Host limits | ホストごとの上限 | plugin concurrency-limit (title) | `src/bb-0.51-08.json` |
 | Host offline | ホストがオフライン | index (title) | `src/bb-0.51-03.json` |
@@ -643,6 +646,7 @@
 | New plugin options | 「新しいプラグイン」のオプション |  | `src/bb-0.52-04.json` |
 | New preset | 新しいプリセット | plugin tasks (text, title) | `src/bb-0.51-08.json` |
 | New project | 新しいプロジェクト | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新しいプロンプトには上のメッセージが含まれません。スレッドの履歴とファイルは変わりません。 |  | `src/bb-0.52-notices.json` |
 | New section | 新しいセクション | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | New server address | 新しいサーバーアドレス | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 新しいタブ | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1010,9 +1014,5 @@
 | Open visible sidebar thread 5. | サイドバーに表示されている5番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
 | Open visible sidebar thread 6. | サイドバーに表示されている6番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
 | Open visible sidebar thread 7. | サイドバーに表示されている7番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 8. | サイドバーに表示されている8番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open visible sidebar thread 9. | サイドバーに表示されている9番目のスレッドを開きます。 |  | `src/bb-0.51-11.json` |
-| Open web links inside bb. | bb 内で Web リンクを開きます。 | SettingsView (description) | `src/bb-0.51-04.json` |
-| Open with | アプリで開く | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

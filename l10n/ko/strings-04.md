@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Orphaned | 분리됨 | plugin storage-retention (label) | `src/bb-0.51-09.json` |
+| Orphaned files deleted | 분리된 파일 삭제됨 | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
+| Orphaned storage | 분리된 저장 공간 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Other | 기타 | plugin provider-acp (title) | `src/bb-0.51-11.json` |
 | Other 7 day | 기타 7일 | plugin account-pool (other) | `src/bb-0.52-04.json` |
 | Other devices sign in once with a pairing code. | 다른 기기는 페어링 코드로 한 번만 로그인합니다. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Other instances | 기타 인스턴스 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
@@ -86,6 +90,8 @@
 | Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 실행 실패 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음 |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 세션 파일이 유효한 pi 세션이 아니어서 이전 컨텍스트 없이 새 세션에서 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 세션 파일이 없어 이전 컨텍스트 없이 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -674,6 +680,7 @@
 | Row action 3: Reply to threads | 행 작업 3: 스레드에 답장 |  | `src/bb-0.52-templates.json` |
 | Row actions | 행 작업 | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | 행 | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 이 스레드를 실행하는 머신의 Claude Code에서 /mcp를 실행해 로그인한 다음 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 허용되는 값은 \`bb mcp-gateway add --help\`를 실행해 확인하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 연결을 보려면 \`bb mcp-gateway list\`를 실행하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 로그인하려면 머신에서 \`claude\`를 실행하세요. |  | `src/bb-0.51-12.json` |
@@ -1000,12 +1007,5 @@
 | Show | 표시 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-06.json` |
 | Show 1 more line | 1줄 더 보기 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 클라우드 머신 기본값: 켬. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 데스크톱 기본값: 켬. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 노트북 기본값: 끔. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 유형을 알 수 없는 머신 기본값: 켬. |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | 이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 서버 기본값: 켬. |  | `src/bb-0.52-02.json` |
-| Show all | 모두 표시 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
-| Show all machines | 모든 머신 표시 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
-| Show all notifications | 모든 알림 표시 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

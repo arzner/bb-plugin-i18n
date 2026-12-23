@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to archive environment threads | Не удалось перенести треды окружения в архив | index (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to archive some threads | Не удалось перенести некоторые треды в архив | index (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to archive thread | Не удалось архивировать тред | index (text) | `src/wave2-08.json` |
 | Failed to archive thread and children | Не удалось переместить в архив тред и дочерние элементы |  | `src/wave2-03.json` |
 | Failed to archive thread and children. | Не удалось архивировать тред и дочерние треды. |  | `src/wave2-08.json` |
 | Failed to archive thread and its child threads. | Не удалось перенести тред и его дочерние треды в архив. | index (errorMessage) | `src/bb-0.50.json` |
@@ -1007,8 +1010,5 @@
 | Local and remote branches to compare an environment against. | Локальные и удалённые ветки, с которыми можно сравнить окружение. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
 | Local command | Локальная команда | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Local commands come in a later version (phase 2). | Локальные команды появятся в следующей версии (этап 2). | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Local commits pending merge. | Локальные коммиты ожидают слияния. | plugin git (text) | `src/wave2-06.json` |
-| Local editor integration | Интеграция с локальным редактором | SettingsView (label) | `src/batch3.json` |
-| Local host daemon is unavailable. | Демон локального хоста недоступен. | plugin-frontend (text) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

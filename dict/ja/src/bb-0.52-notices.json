@@ -162,5 +162,85 @@
  {
   "en": "The conversation has nothing to answer",
   "ja": "会話に応答するものがありません"
+ },
+ {
+  "en": "The model reached its maximum output length before finishing this turn.",
+  "ja": "このターンを終える前に、モデルが出力の最大長に達しました。"
+ },
+ {
+  "en": "The agent reached its limit of model requests for a single turn.",
+  "ja": "エージェントが1ターンあたりのモデルへのリクエスト上限に達しました。"
+ },
+ {
+  "en": "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",
+  "ja": "エージェントはエラーを報告せず、何も返しませんでした。繰り返し起きる場合は、スレッドをホストしているマシンでエージェントが動作し、サインインしていることを確認してください。"
+ },
+ {
+  "en": "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.",
+  "ja": "このスレッドを実行しているマシンの Claude Code で /mcp を実行してサインインし、メッセージを送信してください。"
+ },
+ {
+  "en": "The selected model refused the request and no fallback model was available.",
+  "ja": "選択したモデルがリクエストを拒否し、フォールバックモデルもありませんでした。"
+ },
+ {
+  "en": "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is",
+  "ja": "まだ圧縮するものがありません：会話は、圧縮でそのまま残る分より長くありません"
+ },
+ {
+  "en": "The conversation changed before the summary could take its place, so it was left as it is",
+  "ja": "要約に置き換わる前に会話が変わったため、そのままにしました"
+ },
+ {
+  "en": "bb answered the agent with an error because it could not read the answer it received.",
+  "ja": "受け取った回答を読み取れなかったため、bb がエラーでエージェントに回答しました。"
+ },
+ {
+  "en": "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.",
+  "ja": "質問を取り下げたため（回答の前に新しいプロンプトが始まりました）、bb がエラーでエージェントに回答しました。"
+ },
+ {
+  "en": "The ACP agent exited while idle; its session was rebuilt before continuing.",
+  "ja": "アイドル中に ACP エージェントが終了しました。続行する前にセッションを作り直しました。"
+ },
+ {
+  "en": "The ACP agent exited unexpectedly; its session was rebuilt before continuing.",
+  "ja": "ACP エージェントが予期せず終了しました。続行する前にセッションを作り直しました。"
+ },
+ {
+  "en": "The ACP agent failed during cancellation; its session was rebuilt before continuing.",
+  "ja": "キャンセル中に ACP エージェントが失敗しました。続行する前にセッションを作り直しました。"
+ },
+ {
+  "en": "The ACP agent lost its session; the session was rebuilt before continuing.",
+  "ja": "ACP エージェントがセッションを失いました。続行する前にセッションを作り直しました。"
+ },
+ {
+  "en": "Execution settings changed; the ACP session was rebuilt to apply them.",
+  "ja": "実行設定が変更されたため、反映のために ACP のセッションを作り直しました。"
+ },
+ {
+  "en": "pi's session file was missing, so the conversation continues without its earlier context.",
+  "ja": "pi のセッションファイルがなかったため、以前のコンテキストなしで会話を続けます。"
+ },
+ {
+  "en": "pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context.",
+  "ja": "pi のセッションファイルが有効な pi セッションではないため、以前のコンテキストなしで新しいセッションで会話を続けます。"
+ },
+ {
+  "en": "New prompts won’t include messages above. Thread history and files are unchanged.",
+  "ja": "新しいプロンプトには上のメッセージが含まれません。スレッドの履歴とファイルは変わりません。"
+ },
+ {
+  "en": "Thread assigned to parent",
+  "ja": "スレッドを親スレッドに割り当てました"
+ },
+ {
+  "en": "Thread released from parent",
+  "ja": "スレッドを親スレッドから解除しました"
+ },
+ {
+  "en": "Thread transferred to new parent",
+  "ja": "スレッドを新しい親スレッドに移動しました"
  }
 ]

@@ -501,14 +501,15 @@
     ]
   },
   {
-    "why": "Errors bb throws or a bundled library builds whose message no screen of bb 0.52.0 shows (#273): the changelog's and its release metadata's requests in Settings → Updates (SettingsView `co`, `fo`: the page shows its own \"Couldn't load the changelog.\" or nothing), a module bb prefetches in the background (index: \"Prefetch failed: {}\", caught and dropped), the discovery of the apps a file opens in (index `mV`: a failed request leaves the menu without targets) and the HTTP error of sonner's `toast.promise` for a `Response` (plugin-frontend), which bb never calls. Also (#273, tier 2, part 2): the Docs app's path check with a required extension (`LM`: its only caller in the app passes no extension, so \"Path must end with .md: <path>\" is never built there).",
+    "why": "Errors bb throws or a bundled library builds whose message no screen of bb 0.52.0 shows (#273): the changelog's and its release metadata's requests in Settings → Updates (SettingsView `co`, `fo`: the page shows its own \"Couldn't load the changelog.\" or nothing), a module bb prefetches in the background (index: \"Prefetch failed: {}\", caught and dropped), the discovery of the apps a file opens in (index `mV`: a failed request leaves the menu without targets) and the HTTP error of sonner's `toast.promise` for a `Response` (plugin-frontend), which bb never calls. Also (#273, tier 2, part 2): the Docs app's path check with a required extension (`LM`: its only caller in the app passes no extension, so \"Path must end with .md: <path>\" is never built there). Also (#394): bb harness's failure of a compaction on request (`compactOnRequest`: \"The compaction could not be followed to its end: <message>\"), which it ends with the compaction's item closed before the failed turn, so the timeline's compaction row reads \"Context compacted\" and the turn's error reaches no row (the server folds a turn's error only into a compaction still open, `getCompactionTurnFinalization`).",
     "shapes": [
       "Changelog request failed ({})",
       "HTTP error! status: {}",
       "Open-in-app target discovery failed: HTTP {}",
       "Path must end with {}: {}",
       "Prefetch failed: {}",
-      "Release metadata request failed ({})"
+      "Release metadata request failed ({})",
+      "The compaction could not be followed to its end: {}"
     ]
   },
   {
@@ -976,11 +977,9 @@
       "Skills injected by bb ({}).",
       "Skipped {}: it is no longer one of this project's folders",
       "Starred {}",
-      "Switched from {} to {}.",
       "Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with `tailscale funnel --https={} off`.",
       "Test sent to connected {} clients with notification permission.",
       "The Account Pooler cannot route plugin \"{}\".",
-      "The compaction could not be followed to its end: {}",
       "The live interaction connection closed with code {}.",
       "The most bytes of output to return. Default {}, at most {}.",
       "The most bytes to return. Default {}, at most {}.",

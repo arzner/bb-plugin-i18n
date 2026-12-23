@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not list files | Не вдалося отримати список файлів | plugin monaco-editor (error) | `src/bb-0.51-08.json` |
+| Could not list the machines. | Не вдалося отримати список машин. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not load machine variables. Try refreshing this page. | Не вдалося завантажити змінні машини. Спробуй оновити сторінку. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Could not load models. | Не вдалося завантажити моделі. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
 | Could not load phone pairing: | Не вдалося завантажити сполучення з телефоном: | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -492,7 +494,8 @@
 | Exchanging authorization code for tokens... | Обмін коду авторизації на токени... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Виконує скрипт робочого процесу, який детерміновано керує кількома субагентами. Робочі процеси виконуються у фоні — інструмент одразу повертає ID запуску та `previewDirective`. Після успішного виклику агент виводить цю директиву рівно один раз окремим рядком (не в блоці коду), щоб BB показував хід виконання в чаті наживо. Сповіщення про завершення надходить у тред, з якого запущено робочий процес. Короткий підсумок дає `bb workflows status <run-id>`. Для докладної історії обмежена сторінка JSONL з `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` перенаправляється у файл на вибраній машині (у тредів без хоста немає `$BB_THREAD_STORAGE`), а тоді файл переглядається звичайними інструментами файлової системи.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Середовище виконання | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
-| Execution settings changed; the Claude session was rebuilt to apply them. | Параметри виконання змінилися; сеанс Claude перебудовано, щоб застосувати їх. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Налаштування виконання змінилися; сеанс ACP перебудовано, щоб застосувати їх. |  | `src/bb-0.52-notices.json` |
+| Execution settings changed; the Claude session was rebuilt to apply them. | Налаштування виконання змінилися; сеанс Claude перебудовано, щоб застосувати їх. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Випробовуй і досліджуй поверхні API плагінів bb під час розробки. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | Ліміт вичерпано |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | ID наявного середовища або шлях до теки на машині треду, що викликає (треди без хоста мають передати --host) | plugin automations (description) | `src/bb-0.52-02.json` |
@@ -1009,8 +1012,5 @@
 | Image preview unavailable. | Перегляд зображення недоступний. | thread-detail (text) | `src/bb-0.51-03.json` |
 | Images | Образи | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Import | Імпорт | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
-| Import failed. | Не вдалося імпортувати. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import from .env | Імпорт із .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | Імпортуй до 50 за раз. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

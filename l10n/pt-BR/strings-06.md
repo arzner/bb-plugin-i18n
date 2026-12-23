@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Walk through connecting an agent, adding projects, plugins, and devices again. | Repassar de novo a conexão de um agente e a adição de projetos, plugins e dispositivos. | SettingsView (description) | `src/bb-0.51-07.json` |
+| warm | de reserva | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
+| Warm retro earth tones | Tons terrosos quentes e retrô | index (description) | `src/bb-0.51-07.json` |
+| Warm worktrees | Worktrees prontos | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
+| Warm worktrees, multi-folder projects, and new agents | Worktrees prontos, projetos com várias pastas e novos agentes | SettingsView (headline) | `src/bb-0.51-07.json` |
+| Warn when offline | Avisar quando offline | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Aviso |  | `src/bb-0.52-notices.json` |
+| Warnings | Avisos | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | foi interrompida |  | `core.json` |
+| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |
+| Web notifications | Notificações na web | plugin push-notifications (label) | `src/bb-0.51-11.json` |
+| web search | busca na web |  | `core.json` |
+| Weekly | Semanal | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-11.json` |
+| Weekly limit | Limite semanal | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Weekly usage | Uso semanal |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | O que desenha Nova conversa, Plugins, Habilidades e páginas de plugins na barra lateral. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| What Enter does in the prompt box while the thread runs. | O que o Enter faz na caixa de prompt enquanto a conversa roda. | SettingsView (description) | `src/bb-0.51-07.json` |
+| What is thread storage? | O que é o armazenamento da conversa? | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | Com o que as novas conversas deste projeto começam. O bb lembra as últimas opções que você usou aqui. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| What should change? | O que deve mudar? | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
 | What you can build with bb plugins | O que você pode criar com plugins do bb | ToolsView (ariaLabel) | `src/bb-0.51-07.json` |
 | What's new in bb | Novidades do bb | SettingsView (text) | `src/bb-0.51-07.json` |
 | When | Quando | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-07.json` |

@@ -516,6 +516,8 @@
 | bb (built-in) | bb（内置） |  | `src/bb-0.51-01.json` |
 | BB actions | BB 操作 |  | `src/bb-0.51-01.json` |
 | bb advisor | *same as English* |  | `src/bb-0.51-01.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb 无法读取收到的回答，因此以错误回复了智能体。 |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb 撤回了问题（在你回答之前开始了新的提示词），因此以错误回复了智能体。 |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb 已代你回复智能体 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 应用更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | 在其他应用中打开 linear:// 之类的链接前，BB 会先询问。批准记录保存在此设备上，不会同步。 | SettingsView (description) | `src/bb-0.51-12.json` |
@@ -1010,7 +1012,5 @@
 | Codex threads route through these ChatGPT accounts. | Codex 对话通过这些 ChatGPT 账号运行。 | plugin account-pool (description) | `src/bb-0.51-01.json` |
 | Codex token exchange returned an invalid response. Start again. | Codex 令牌交换返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex update available | Codex 有可用更新 |  | `src/bb-0.51-01.json` |
-| Codex upstream base URL | Codex 上游基础 URL |  | `src/bb-0.51-01.json` |
-| Codex user code | Codex 用户代码 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

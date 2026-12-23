@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Import from .env | Importar desde .env | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Import up to 50 at a time. | Importa hasta 50 a la vez. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | Importancia | plugin memory (text) | `src/bb-0.51-09.json` |
 | Imported | Importado | plugin skills (label) | `src/bb-0.51-03.json` |
 | Importing from this browser isn't possible on this platform. | Importar desde este navegador no es posible en esta plataforma. | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
 | Importing… | Importando… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -609,6 +612,7 @@
 | New plugin options | Opciones de nuevo plugin |  | `src/bb-0.52-05.json` |
 | New preset | Nuevo preajuste | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Nuevo proyecto | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Los prompts nuevos no incluirán los mensajes de arriba. El historial del hilo y los archivos no cambian. |  | `src/bb-0.52-notices.json` |
 | New section | Nueva sección | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Nueva dirección del servidor | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Nueva pestaña | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Orphaned | Huérfano | plugin storage-retention (label) | `src/bb-0.51-09.json` |
 | Orphaned files deleted | Archivos huérfanos eliminados | plugin storage-retention (orphans) | `src/bb-0.51-09.json` |
 | Orphaned storage | Almacenamiento huérfano | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Other | Otro | plugin provider-acp (title) | `src/bb-0.51-11.json` |
-| Other 7 day | Otros 7 días | plugin account-pool (other) | `src/bb-0.52-04.json` |
-| Other devices sign in once with a pairing code. | Los demás dispositivos inician sesión una vez con un código de vinculación. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Other instances | Otras instancias | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
