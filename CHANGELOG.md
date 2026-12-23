@@ -3,6 +3,44 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.121 (bb 0.52.0)
+
+- The live check has a popover pass (#132, `tools/livecheck-popovers.mjs`):
+  on every screen, at desktop width and on the phone (its drawer
+  included), it opens the menus, selects, popovers and pickers by their
+  triggers' role and `aria-haspopup`, and at desktop width the context
+  menus (a right click on what React gives an `onContextMenu`: a thread's
+  row, the sidebar footer's items), their submenus one level deep, the
+  tooltips (a hover) and the title tooltips (read as the browser shows
+  them). Each popup is scored inside itself alone and closed with
+  Escape. It only opens: no item is ever clicked, and a trigger stays
+  closed when it is disabled, a link, a form's submit button, a text
+  field, or its label says it acts (a skip list in bb's English and in
+  the language: delete, send, sign in, install, turn on, leave bb, …).
+  Each trigger is opened once per layout (bb's frame and every row's
+  "More" once), at most 12 per screen and 150 per layout (`--popovers
+  sample`: 4 and 40; `--popovers off`). A popup that does not close or a
+  trigger that leaves the page is a problem of the pass; the route is
+  opened again. The pass is reported apart from the screens (`popovers` of
+  report.json, a section of report.md, screenshots in
+  `<language>/popovers/` only where there is something to report, a label
+  built around a name numbered instead): the coverage of the screens and
+  the gate are as before. The pull request comment shows it against
+  main's baseline, which keeps its numbers from now on;
+  `--fail-on-popovers` of the gate makes its clipped labels fail. CI runs
+  the full pass, about a minute and a half per language.
+- The plugin's own collection of untranslated strings runs on the live
+  check's throwaway bb during the whole walk (#133), the popover pass and
+  the dialogs included: `collected` of report.json and a section of
+  report.md per language. main's baseline keeps it, and the pull request
+  comment lists the strings main's baseline does not have, the gaps a new
+  bb release or screen brings, by name. Informational only.
+- The live check's smoke has a scenario `popovers`: a stand-in page whose
+  menus, tooltip and title the sample must score once each within its
+  limit, whose skip-list trigger, link, submit button and menu items must
+  never act (none of them may reach the stand-in), and whose stubborn menu
+  must end as a problem of the pass, not of the run.
+
 ## 0.12.119 (bb 0.52.0)
 
 - The live check's throwaway bb gets bb's plugin build toolchain before it
