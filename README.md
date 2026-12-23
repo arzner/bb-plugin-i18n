@@ -2696,9 +2696,11 @@ thread's long-press menu open); the phone numbers are reported apart as
 widths (`home-usage`) and in the phone's drawer (`drawer-usage`), each
 scored inside the panel only: the throwaway bb signs in to no provider and
 stores no key, so without provider logins (CI) it shows its own labels and
-Account Pooler's empty state, and with the agent threads' logins also
-their accounts' windows (an account's name and plan are not scored, and
-the screenshots mask the names). The window title of each route's screen is read too
+Account Pooler's empty state, and with the agent threads' logins this
+machine's provider accounts, picked in the panel's source menu: their
+windows where a provider reports them, else bb's word why not (an
+account's name and plan are not scored, and the screenshots mask the
+names). The window title of each route's screen is read too
 (#110): counted apart from the labels as translated (the plugin's
 translation of bb's title, by the language's title entries at that address)
 or left English (with "no entry" where none covers it there), and a thread's

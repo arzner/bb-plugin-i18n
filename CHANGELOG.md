@@ -69,7 +69,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   provider logins (CI) the panel shows its own labels and the source bb
   picks, Account Pooler's empty state; with the agent threads' logins the
   check picks this machine in the panel's source menu, and its providers'
-  windows must show. Their short names and the time left ("5 Std.",
+  accounts must show: their windows where a provider reports them, else
+  bb's word why not (a provider signed in with an API key reads no plan
+  usage). The windows' short names and the time left ("5 Std.",
   "2 Std. 33 Min.") are counted as translated, and measured for clipping,
   in their spans of a window's button only. An account's name and plan
   are not scored, as before, and every screenshot of the run now masks

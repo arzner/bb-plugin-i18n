@@ -138,8 +138,9 @@ follow it in the lists and the entries. The live check opens the panel
 (#206, a disclosure of the main sidebar's footer, its chart button) on the
 home screen (`home-usage`) and in the phone's drawer (`drawer-usage`):
 without agent threads (CI) on the source bb picks, the Account Pooler's
-empty state; with them on this machine, whose providers' windows it must
-show (their short names and the time left are counted in their spans).
+empty state; with them on this machine, whose providers' accounts it must
+show, with their windows where a provider reports them (their short names
+and the time left are counted in their spans; the log says how many).
 A hint is an attribute, which the check does not read: for the hints, open
 the panel by hand on the throwaway bb of a local run (`--keep`) in a few
 languages, then stop that bb and remove its directory as the run printed.

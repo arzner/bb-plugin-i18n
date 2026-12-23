@@ -1418,7 +1418,10 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
  * panel shows its empty state (CI's, without provider logins). With
  * `windows` (a run with the agent threads, whose providers are signed in)
  * this machine is picked in the panel's source menu instead, and its
- * providers' windows must be shown before the panel is scored.
+ * providers' accounts must be shown before the panel is scored: each with
+ * its usage windows where the provider reports them, else with bb's word
+ * why not (a provider signed in with an API key reads no plan usage). The
+ * log says how many of each.
  */
 async function checkUsagePanel(page, within, name, { code, width, record, windows = false }) {
   const trigger = page.locator(`${within} ${USAGE_PANEL.trigger}`).filter({ visible: true }).first();
@@ -1438,14 +1441,19 @@ async function checkUsagePanel(page, within, name, { code, width, record, window
       });
       await machine.click({ timeout: 5000 });
       await page.locator(OPEN_MENU).first().waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
+      // Each provider's account as bb shows it: its windows, or bb's word
+      // why there are none (a sign-in hint, a plan it cannot read).
       await panel
-        .locator(USAGE_PANEL.window)
+        .locator(USAGE_PANEL.account)
         .first()
         .waitFor({ state: "visible", timeout: 20000 })
         .catch(() => {
-          throw new Error("no usage window of this machine's providers appeared (are they signed in?)");
+          throw new Error("the usage panel shows no provider of this machine");
         });
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(1000);
+      const providers = await panel.locator(USAGE_PANEL.account).count();
+      const windowsShown = await panel.locator(USAGE_PANEL.window).count();
+      log(`${code} ${name}@${width}: this machine, ${providers} provider account(s), ${windowsShown} usage window(s)`);
     }
     await settle(page);
     await record(name, false, [], `${within} ${USAGE_PANEL.panel}`);

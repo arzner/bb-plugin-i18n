@@ -169,9 +169,10 @@ export const ROUTE_STEPS = Object.freeze({
  * stores no key for it: without logins (CI, `--no-threads`) the panel shows
  * its own labels and the Account Pooler's empty state, the source bb picks
  * there; with the agent threads' provider logins the check picks this
- * machine in the panel's source menu, and its providers' windows must
- * show (their short names and the time left are read in their spans,
- * `usageInputs`). An account's name and plan badge are no labels of bb's
+ * machine in the panel's source menu, and its providers' accounts must
+ * show: their windows where a provider reports them (their short names and
+ * the time left are read in their spans, `usageInputs`), else bb's word
+ * why not. An account's name and plan badge are no labels of bb's
  * (`ACCOUNT_NAME_SELECTOR` and the plan badge are not scored, and the
  * screenshots mask the names).
  */
@@ -192,6 +193,8 @@ export const USAGE_PANEL = Object.freeze({
   picker: '[data-provider-usage-header] button[aria-haspopup="menu"]',
   machine: '[role="menuitemradio"]:has(> [data-icon="Laptop"]:first-child)',
   window: '[role="tabpanel"] button[aria-expanded]:not([aria-haspopup])',
+  /** A provider's account in the panel (provider-usage `mt`): its windows, or bb's word why there are none. */
+  account: '[role="tabpanel"] section[aria-label]',
 });
 
 /**
