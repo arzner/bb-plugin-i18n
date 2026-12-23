@@ -524,3 +524,170 @@ describe("gate with --baseline and --summary", () => {
     expect(existsSync(join(dir, "summary.json"))).toBe(false);
   });
 });
+
+// ---------------------------------------------------------------------------
+// The popover pass (#132) and the plugin's collection (#133)
+// ---------------------------------------------------------------------------
+
+describe("the popover pass and the plugin's collection", () => {
+  const popoverRow = (coverage, clipped = []) => ({
+    coverage,
+    translatedNodes: coverage,
+    englishNodes: 100 - coverage,
+    screens: [{ screen: "home~menu-theme" }],
+    english: [{ text: "Nord", count: 1, screens: ["home~menu-theme"] }],
+    clipped,
+    opened: { menu: 3, tooltip: 2 },
+  });
+  const cut = [{ text: "Тёмная", screen: "home~menu-theme", width: 40, needed: 60 }];
+  const withPopovers = (extra = {}) =>
+    report(
+      { ru: 90 },
+      {
+        popovers: {
+          mode: "sample",
+          problems: [],
+          locales: { ru: popoverRow(80, cut) },
+          compact: { width: 390, locales: { ru: popoverRow(70) } },
+        },
+        collected: { problems: [], locales: { ru: { total: 3, strings: [{ text: "Codex", count: 2 }, { text: "Merge base", count: 1 }, { text: "Rebase", count: 1 }] } } },
+        ...extra,
+      },
+    );
+
+  it("lists the popovers in a table of their own and fails on none of them unless asked to", () => {
+    const result = evaluate(withPopovers(), null);
+    expect(result.failures).toEqual([]);
+    expect(result.popovers).toEqual([
+      { code: "ru", opened: 5, coverage: 80, before: undefined, delta: null, english: 1, clipped: 1 },
+      { code: "ru@390", opened: 5, coverage: 70, before: undefined, delta: null, english: 1, clipped: 0 },
+    ]);
+    expect(result.notes.join(" ")).toMatch(/Clipped labels in popovers, not counted by this check yet \(#132\): ru 1/);
+    expect(evaluate(withPopovers(), null, { failOnPopovers: true }).failures).toEqual(["ru: 1 clipped label(s) in popovers"]);
+    // The screens' verdict and rows are the same without the pass.
+    const plain = evaluate(report({ ru: 90 }), null);
+    expect(result.rows).toEqual(plain.rows);
+  });
+
+  it("keeps them in the baseline, compares the next run with it, and lists only new strings", () => {
+    const summary = summarize(withPopovers(), { commit: "abc", run: 1, date: "2026-12-23" });
+    expect(() => checkBaseline(summary)).not.toThrow();
+    expect(parseBaseline(JSON.stringify(summary))).toEqual(summary);
+    expect(summary.popovers.locales.ru).toMatchObject({ coverage: 80, clipped: 1, opened: 5 });
+    expect(summary.popovers.compact).toMatchObject({ width: 390, locales: { ru: { coverage: 70 } } });
+    expect(summary.collected).toEqual({ ru: ["Codex", "Merge base", "Rebase"] });
+    const next = withPopovers({
+      collected: { problems: [], locales: { ru: { total: 3, strings: [{ text: "Codex", count: 2 }, { text: "Archive all", count: 1 }, { text: "Rebase", count: 1 }] } } },
+    });
+    next.popovers.locales.ru.coverage = 85;
+    const result = evaluate(next, summary);
+    expect(result.failures).toEqual([]);
+    expect(result.popovers[0]).toMatchObject({ before: 80, delta: 5 });
+    expect(result.collected).toEqual({ compared: true, locales: { ru: { total: 3, fresh: ["Archive all"], onMain: true, cut: false } }, missing: [] });
+    const text = comment(result, "", null);
+    expect(text).toContain("| ru | 5 | 85 % | 80 % | +5 | 1 | 1 |");
+    expect(text).toContain("New untranslated strings against main, collected by the plugin during the walk (#133): ru 1.");
+    expect(text).toContain("<details><summary>ru: 1 new</summary>\n\n- Archive all\n");
+  });
+
+  it("says that nothing is compared while main's baseline has no collection", () => {
+    const result = evaluate(withPopovers(), summarize(report({ ru: 90 })));
+    expect(result.collected.compared).toBe(false);
+    expect(comment(result, "", null)).toContain("Untranslated strings the plugin collected (#133): ru 3; main's baseline has no collection yet");
+    // A run without the collection (a --base run) has no such part.
+    expect(evaluate(report({ ru: 90 }), null).collected).toBeNull();
+    expect(comment(evaluate(report({ ru: 90 }), null), "", null)).not.toContain("#133");
+  });
+
+  it("does not take a collection that could not be read for one with nothing new (review of #450)", () => {
+    // main's run read no collection: its baseline has none, and the next run is not compared.
+    const failedOnMain = withPopovers({ collected: { problems: ["ru: the collection could not be read"], locales: {} } });
+    const summary = summarize(failedOnMain);
+    expect(summary.collected).toBeUndefined();
+    const next = evaluate(withPopovers(), summary);
+    expect(next.collected.compared).toBe(false);
+    expect(next.collected.locales.ru.fresh).toEqual([]);
+    // Two languages, main collected one of them: the other is named, not listed as all new.
+    const two = withPopovers();
+    two.locales.de = two.locales.ru;
+    two.compact.locales.de = two.compact.locales.ru;
+    two.collected.locales.de = { total: 1, strings: [{ text: "Merge base", count: 1 }] };
+    const partial = evaluate(two, { ...summarize(report({ ru: 90 })), collected: { ru: ["Codex"] } });
+    expect(partial.collected.locales.de).toEqual({ total: 1, fresh: [], onMain: false, cut: false });
+    const text = comment(partial, "", null);
+    expect(text).toContain("Not compared, main's baseline has no collection of: de.");
+    expect(text).toContain("ru: 2 new");
+    // This run could not read a language's collection: a warning, not "nothing new".
+    const lost = withPopovers({ collected: { problems: ["ru: the collection could not be read: boom"], locales: {} } });
+    const result = evaluate(lost, summarize(withPopovers()));
+    expect(result.failures).toEqual([]);
+    expect(result.collected.missing).toEqual(["ru"]);
+    expect(comment(result, "", null)).toContain("The plugin's collection could not be read in ru");
+    expect(comment(result, "", null)).not.toContain("No untranslated string the plugin collected is new against main (#133).");
+  });
+
+  it("leaves out a part of the baseline it cannot read, and compares the rest (review of #450)", () => {
+    const baseline = summarize(withPopovers());
+    for (const broken of [
+      { ...baseline, collected: { ru: [null, 3, "Codex"] }, popovers: { locales: "nonsense" } },
+      { ...baseline, collected: { ru: [null] }, popovers: { locales: { ru: { coverage: 102 } }, compact: { width: { toString: null }, locales: { ru: { coverage: 50 } } } } },
+    ]) {
+      expect(() => parseBaseline(JSON.stringify(broken))).not.toThrow();
+      const result = evaluate(withPopovers(), parseBaseline(JSON.stringify(broken)));
+      expect(result.failures).toEqual([]);
+      // A list with anything but texts is no collection: not compared, nothing "new".
+      expect(result.collected.locales.ru).toMatchObject({ onMain: false, fresh: [] });
+      expect(result.popovers.map(({ before }) => before)).toEqual([undefined, undefined]);
+      expect(result.rows).toEqual(evaluate(withPopovers(), baseline).rows);
+      expect(() => comment(result, "", null)).not.toThrow();
+    }
+  });
+
+  it("does not say main has no collection when this run read none (review of #450)", () => {
+    const lost = withPopovers({ collected: { problems: ["ru: the collection could not be read"], locales: {} } });
+    const result = evaluate(lost, { ...summarize(report({ ru: 90 })), collected: { ru: ["Existing"] } });
+    expect(result.collected).toMatchObject({ compared: true, missing: ["ru"] });
+    const text = comment(result, "", null);
+    expect(text).not.toContain("main's baseline has no collection yet");
+    expect(text).not.toContain("is new against main");
+    expect(text).toContain("The plugin's collection could not be read in ru");
+  });
+
+  it("says where a list was cut at bb's limit, here or on main", () => {
+    const big = withPopovers();
+    big.collected.locales.ru.total = 501;
+    const summary = summarize(big);
+    expect(summary.collectedCut).toEqual(["ru"]);
+    const result = evaluate(withPopovers(), summary);
+    expect(result.collected.locales.ru.cut).toBe(true);
+    expect(comment(result, "", null)).toContain("was cut at its 500 most frequent strings");
+  });
+
+  it("compares no pass of another mode with main, and says when its clipped labels fail", () => {
+    const baseline = summarize(withPopovers());
+    expect(baseline.popovers.mode).toBe("sample");
+    const full = withPopovers();
+    full.popovers.mode = "full";
+    expect(evaluate(full, baseline).popovers[0].before).toBeUndefined();
+    expect(evaluate(withPopovers(), baseline).popovers[0].before).toBe(80);
+    // Mixed modes in this run or on main: not compared either.
+    const mixed = withPopovers();
+    mixed.popovers.mixed = true;
+    expect(evaluate(mixed, baseline).popovers[0].before).toBeUndefined();
+    expect(summarize(mixed).popovers.mixed).toBe(true);
+    expect(evaluate(withPopovers(), summarize(mixed)).popovers[0].before).toBeUndefined();
+    // main collected only another language than this run read: said, not dropped.
+    const deOnly = evaluate(withPopovers(), { ...summarize(report({ ru: 90 })), collected: { de: ["Codex"] } });
+    expect(comment(deOnly, "", null)).toContain("not compared, main's baseline has no collection of: ru");
+    const gated = evaluate(withPopovers(), null, { failOnPopovers: true });
+    expect(comment(gated, "", null)).toContain("Popover pass (#132): its clipped labels fail this check");
+    expect(comment(evaluate(withPopovers(), null), "", null)).toContain("Popover pass (#132), not counted by this check yet");
+  });
+
+  it("reads main's collection from a report directory's report.json too", () => {
+    const old = withPopovers();
+    const result = evaluate(withPopovers(), old);
+    expect(result.collected).toEqual({ compared: true, locales: { ru: { total: 3, fresh: [], onMain: true, cut: false } }, missing: [] });
+    expect(comment(result, "", null)).toContain("No untranslated string the plugin collected is new against main (#133).");
+  });
+});

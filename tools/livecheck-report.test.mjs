@@ -21,6 +21,7 @@ import {
   guardedPorts,
   mergeReports,
   newLocaleResult,
+  newPopoverResult,
   noteClipped,
   notePlaceholders,
   noteScan,
@@ -940,5 +941,110 @@ describe("gate with --reports", () => {
     expect(failed).toContain("| de | 90 % |");
     expect(failed).toContain("- ru: report.json unreadable");
     expect(failed).toContain("- zh-CN: no report");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The popover pass (#132) and the plugin's collection (#133)
+// ---------------------------------------------------------------------------
+
+describe("the popover pass and the plugin's collection in the report", () => {
+  const popovers = (screen, scanned, extra = {}) => {
+    const result = newPopoverResult();
+    noteScan(result, screen, { clipped: [], nested: [], placeholders: [], ...scanned });
+    result.opened.menu = 1;
+    Object.assign(result, extra);
+    return result;
+  };
+  const results = () => {
+    const desktop = newLocaleResult();
+    noteScan(desktop, "home", { translated: 9, left: ["Hello"], clipped: [] });
+    const phone = newLocaleResult();
+    noteScan(phone, "home@390", { translated: 4, left: [], clipped: [] });
+    return {
+      ru: {
+        ...desktop,
+        compact: phone,
+        popovers: {
+          ...popovers("home~menu-theme", { translated: 3, left: ["Nord"], clipped: [{ text: "Тёмная", width: 40, needed: 60 }] }, {
+            skipped: { "skip list": 2 },
+            unopened: { "opened nothing": 1 },
+            notOpened: [{ label: "Search", screen: "settings", why: "opened nothing" }],
+            seconds: 12.4,
+          }),
+          compact: popovers("home~dialog-model@390", { translated: 2, left: [] }),
+        },
+      },
+    };
+  };
+  const meta = { mode: "full", limits: { perScreen: 12, perLayout: 150, hover: 4, context: 2, submenus: 2 }, problems: ["ru home~menu-x@1500: the popup did not close"] };
+  const collected = { problems: [], locales: { ru: { total: 2, strings: [{ text: "Codex", count: 3, extra: 1 }, { text: "Merge base", count: 1 }] } } };
+
+  it("keeps the popovers and the collection apart from the screens", () => {
+    const base = { bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], phoneWidth: 390 };
+    const plain = buildReport({ ...base, results: results() });
+    const report = buildReport({ ...base, results: results(), popovers: meta, collected });
+    // The screens' numbers, the gate's, are the same with and without them.
+    expect(report.locales).toEqual(plain.locales);
+    expect(report.compact).toEqual(plain.compact);
+    expect(report.complete).toBe(true);
+    expect(plain.popovers).toBeUndefined();
+    expect(report.popovers).toMatchObject({
+      mode: "full",
+      problems: meta.problems,
+      locales: { ru: { coverage: 75, translatedNodes: 3, englishNodes: 1, opened: { menu: 1 }, skipped: { "skip list": 2 }, unopened: { "opened nothing": 1 }, seconds: 12 } },
+      compact: { width: 390, locales: { ru: { coverage: 100, opened: { menu: 1 } } } },
+    });
+    expect(report.popovers.locales.ru.titles).toBeUndefined();
+    expect(report.popovers.locales.ru.clipped).toEqual([{ text: "Тёмная", width: 40, needed: 60, screen: "home~menu-theme" }]);
+    expect(report.collected).toEqual({ problems: [], locales: { ru: { total: 2, strings: [{ text: "Codex", count: 3 }, { text: "Merge base", count: 1 }] } } });
+  });
+
+  it("renders them in sections of their own", () => {
+    const report = buildReport({ bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], phoneWidth: 390, results: results(), popovers: meta, collected });
+    const text = renderMarkdown(report);
+    expect(text).toContain("## Popovers (not in the CI gate yet)");
+    expect(text).toContain("| ru | 1 | 75.0 % | 1 | 1 | 0 | 0 | 2 | 1 | 12 s |\n| ru@390 | 1 | 100.0 % | 0 | 0 | 0 | 0 | 0 | 0 | 0 s |");
+    expect(text).toContain("### Popover problems");
+    expect(text).toContain('- "Тёмная" on home~menu-theme (40px, needs 60px)');
+    expect(text).toContain("- 1× Nord (home~menu-theme)");
+    expect(text).toContain('ru popovers: scored 1 menu; left closed 2 skip list; nothing to score 1 opened nothing; of those "Search" on settings (opened nothing).');
+    expect(text).toContain("## Untranslated strings the plugin collected (not in the CI gate)");
+    expect(text).toContain("| ru | 2 |");
+    expect(text).toContain("- 3× Codex");
+    // Neither section moves the screens' table.
+    expect(text.indexOf("## Popovers")).toBeGreaterThan(text.indexOf("| ru@390 | "));
+  });
+
+  it("merges them from the language jobs, each job's own rows", () => {
+    const base = { bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], phoneWidth: 390 };
+    const ru = buildReport({ ...base, results: results(), popovers: meta, collected });
+    const de = JSON.parse(JSON.stringify(ru).replaceAll('"ru"', '"de"').replaceAll("ru home", "de home"));
+    // A stray row of another language in a job's report is not taken.
+    de.popovers.locales.ru = { coverage: 1 };
+    const merged = mergeReports([ru, de], ["de", "ru"]);
+    expect(Object.keys(merged.popovers.locales)).toEqual(["de", "ru"]);
+    expect(merged.popovers.locales.ru.coverage).toBe(75);
+    expect(Object.keys(merged.popovers.compact.locales)).toEqual(["de", "ru"]);
+    expect(merged.popovers.problems).toEqual(["ru home~menu-x@1500: the popup did not close", "de home~menu-x@1500: the popup did not close"]);
+    expect(Object.keys(merged.collected.locales)).toEqual(["de", "ru"]);
+    expect(merged.complete).toBe(true);
+    expect(mergeReports([one("ru")], ["ru"]).popovers).toBeUndefined();
+  });
+
+  it("names a job whose pass has another mode or phone width (review of #450)", () => {
+    const base = { bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], phoneWidth: 390 };
+    const ru = buildReport({ ...base, results: results(), popovers: meta, collected });
+    const de = JSON.parse(JSON.stringify(ru).replaceAll('"ru"', '"de"').replaceAll("ru home", "de home"));
+    de.popovers.mode = "sample";
+    de.popovers.compact.width = 375;
+    const merged = mergeReports([ru, de], ["de", "ru"]);
+    expect(merged.popovers).toMatchObject({ mode: "full", mixed: true });
+    expect(merged.popovers.problems).toEqual(["ru home~menu-x@1500: the popup did not close", "de: popover pass sample@375, not full@390", "de home~menu-x@1500: the popup did not close"]);
+    // A third job like the first is no problem.
+    const es = JSON.parse(JSON.stringify(ru).replaceAll('"ru"', '"es"').replaceAll("ru home", "es home"));
+    expect(mergeReports([ru, de, es], ["de", "es", "ru"]).popovers.problems.filter((item) => item.includes("popover pass"))).toEqual([
+      "de: popover pass sample@375, not full@390",
+    ]);
   });
 });

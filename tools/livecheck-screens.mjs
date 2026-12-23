@@ -112,7 +112,8 @@ export const FULL_DESCRIPTION = inside(PLUGIN_DETAILS, 'button[aria-expanded="fa
  *   scored as a screen of its own (`<screen>-<name>`, only `panel`) and
  *   closed again with its button `close`; nothing is saved.
  *
- * Every other menu, tooltip and toast is the popover pass of #132.
+ * Every other menu and tooltip is the popover pass's (#132,
+ * tools/livecheck-popovers.mjs), which opens them on every screen.
  */
 export const ROUTE_STEPS = Object.freeze({
   "/settings/plugins/account-pool": Object.freeze({

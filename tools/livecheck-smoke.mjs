@@ -4,7 +4,7 @@
  * tool does not read as a broken translation.
  *
  * Builds and runs the image of `npm run livecheck:docker` (same isolation:
- * the bb you work in cannot be reached) and, inside it, runs the check four
+ * the bb you work in cannot be reached) and, inside it, runs the check five
  * times:
  *
  *   screen       one screen in one language on a throwaway bb: exit code 0,
@@ -27,7 +27,25 @@
  *                work in, which the check's browser is kept off
  *                (LIVECHECK_BLOCK_PORTS, #346): the navigation fails at
  *                every window size, the log names the port it was kept
- *                off, and nothing reaches the stand-in, exit code 1.
+ *                off, and nothing reaches the stand-in, exit code 1;
+ *   popovers     against the stand-in server (--base) with the popover
+ *                pass's sample (#132): a page with menus (one in the
+ *                sidebar, the same one in two rows of a list, more than the
+ *                pass may open on a screen), a tooltip, a title, and
+ *                triggers it must leave closed (one on the skip list, a link,
+ *                a form's submit button, one of a form elsewhere, a reset
+ *                button, a toggle, triggers inside a form's button and a
+ *                menu item, a native select) and a button whose menu
+ *                opens 400 ms after a hover and whose click acts; a page
+ *                whose menu does not close, and
+ *                one whose context menu on a link does not close. Exactly
+ *                the expected menus opened, in order, at each width (the
+ *                stand-in records them), each scored inside the menu, the
+ *                limit kept, the tooltip, the title and the context menu
+ *                scored at desktop width, the stubborn menus problems of
+ *                the pass (not of the run), every page scored as a screen,
+ *                and nothing of the pages acted: no request for /acted,
+ *                which every control and item that acts would send.
  *
  * No scenario may leave a temp directory of the check behind
  * (tools/livecheck-cleanup.mjs). Before `screen` the smoke plants the
@@ -41,7 +59,7 @@
  *   --locale <l>       the language to check (default de)
  *   --bb-version <v>   bb-app version (default: dict/source/meta.json)
  *   --out <dir>        where each smoke run writes the reports and logs of
- *                      its four checks, in a new smoke-XXXXXX directory
+ *                      its five checks, in a new smoke-XXXXXX directory
  *                      (default livecheck-report-smoke)
  *   --rebuild          build the image from scratch
  *
@@ -167,6 +185,121 @@ export function fakePage(route, label) {
     [SCORED]: `<main><h1>${text}</h1></main>`,
   }[route];
   return body === undefined ? null : `<!doctype html><html><body>${body}</body></html>`;
+}
+
+/**
+ * The `popovers` scenario's pages (#132): what the pass meets, the one
+ * whose menu does not close, and the one whose context menu on a link does
+ * not close. Every control and menu item that acts sends a request for
+ * ACTED (a fetch, a link, a form), which must never come; every menu that
+ * opens tells OPENED its name and the window's width.
+ */
+export const POPOVER_ROUTES = { page: "/popovers", stubborn: "/stubborn", context: "/stubborn-context" };
+export const ACTED = "/acted";
+export const OPENED = "/opened";
+/** The menus the sample opens at each width, in the page's order (POPOVER_ROUTES.page, then the stubborn page). */
+export const POPOVER_OPENS = ["side", "row1", "later", "alpha", "stubborn"];
+/** What the sample leaves closed on the page, at each width. */
+export const POPOVER_SKIPPED = { "skip list": 1, link: 1, submit: 2, reset: 1, toggle: 1, "inside a control": 2, "acts on a click": 1, limit: 2 };
+
+/**
+ * The HTML of a page of the `popovers` scenario, null for any other route.
+ * `words`: the checked language's translations of More, Settings, Dark
+ * (`{ more, settings, dark }`), so that the pages pass the wait for a
+ * translated label and their menus hold one translated label and one left
+ * English ("Nord").
+ */
+export function popoverPage(route, words) {
+  const more = escapeHtml(words.more);
+  const settings = escapeHtml(words.settings);
+  const dark = escapeHtml(words.dark);
+  const menuButton = (label, extra = "") => `<button type="button" aria-haspopup="menu" ${extra}>${label}</button>`;
+  // A menu like Radix's: in a positioned wrapper, gone on Escape (unless stubborn).
+  const script = `<script>
+    const acted = (what) => fetch(${JSON.stringify(ACTED)} + "?" + what);
+    const menu = (name, stubborn) => {
+      fetch(${JSON.stringify(OPENED)} + "?name=" + name + "&width=" + innerWidth);
+      const wrapper = document.createElement("div");
+      wrapper.setAttribute("data-radix-popper-content-wrapper", "");
+      wrapper.style.cssText = "position: fixed; left: 40px; top: 40px; background: white; border: 1px solid";
+      wrapper.innerHTML = '<div role="menu" data-state="open"><div role="menuitem" data-acts>${dark}</div><div role="menuitem" data-acts>Nord</div></div>';
+      for (const item of wrapper.querySelectorAll("[data-acts]")) item.addEventListener("click", () => acted("item"));
+      if (!stubborn) {
+        const close = (event) => {
+          if (event.key !== "Escape") return;
+          wrapper.remove();
+          document.removeEventListener("keydown", close);
+        };
+        document.addEventListener("keydown", close);
+      }
+      document.body.appendChild(wrapper);
+    };
+    for (const button of document.querySelectorAll("[data-menu]")) {
+      button.addEventListener("click", () => menu(button.dataset.menu, button.hasAttribute("data-stubborn")));
+    }
+    for (const button of document.querySelectorAll("[data-acts-on-click]")) {
+      button.addEventListener("click", () => acted(button.dataset.actsOnClick));
+    }
+    // A menu that opens 400 ms after the pointer came, on a button whose click acts.
+    for (const button of document.querySelectorAll("[data-hover-menu]")) {
+      button.addEventListener("mouseenter", () => setTimeout(() => menu(button.dataset.hoverMenu, false), 400));
+    }
+    document.querySelector("select")?.addEventListener("change", () => acted("select"));
+    // A row that is a link and opens a context menu that ignores Escape, as
+    // React gives a component's handler to its element.
+    const row = document.querySelector("[data-context]");
+    if (row) {
+      const open = (event) => {
+        event.preventDefault();
+        menu("context", true);
+      };
+      row.addEventListener("contextmenu", open);
+      row.__reactProps$smoke = { onContextMenu: open };
+    }
+    const tip = document.querySelector("[data-tip]");
+    if (tip) {
+      tip.addEventListener("mouseenter", () => {
+        tip.setAttribute("data-state", "delayed-open");
+        const wrapper = document.createElement("div");
+        wrapper.setAttribute("data-radix-popper-content-wrapper", "");
+        wrapper.id = "tooltip";
+        wrapper.style.cssText = "position: fixed; left: 300px; top: 300px";
+        wrapper.innerHTML = '<div data-state="delayed-open" role="tooltip">${dark}</div>';
+        document.body.appendChild(wrapper);
+      });
+      tip.addEventListener("mouseleave", () => {
+        tip.setAttribute("data-state", "closed");
+        document.getElementById("tooltip")?.remove();
+      });
+    }
+  </script>`;
+  const body = {
+    [POPOVER_ROUTES.page]:
+      `<div data-sidebar="sidebar">${menuButton("⋯", `aria-label="${more}" data-menu="side"`)}</div>` +
+      `<main><h1>${settings}</h1>` +
+      `<ul><li>${menuButton("⋯", `aria-label="${more}" data-menu="row1"`)}</li><li>${menuButton("⋯", `aria-label="${more}" data-menu="row2"`)}</li></ul>` +
+      menuButton("Delete everything", 'data-acts-on-click="delete"') +
+      `<a href="${ACTED}?link" aria-haspopup="menu">Elsewhere</a>` +
+      `<form action="${ACTED}" method="get"><input type="hidden" name="submit" value="1"><button aria-haspopup="dialog">Options</button></form>` +
+      `<form id="outside" action="${ACTED}" method="get"><input type="hidden" name="outside" value="1"></form>` +
+      `<button form="outside" aria-haspopup="menu">Filter</button>` +
+      `<form action="${ACTED}"><input name="q" value="x"><button type="reset" aria-haspopup="menu" data-acts-on-click="reset">Reset</button></form>` +
+      menuButton("Pane", 'aria-pressed="false" data-acts-on-click="toggle"') +
+      // Triggers inside controls: a click on them is one on the form's button, on the menu item.
+      `<form action="${ACTED}" method="get"><input type="hidden" name="nested" value="1"><button data-acts-on-click="nested"><span aria-haspopup="menu">Nested</span></button></form>` +
+      `<div role="menuitem" data-acts-on-click="item"><span aria-haspopup="menu">Inner</span></div>` +
+      // A native select: a click picks an option.
+      `<select aria-haspopup="listbox" size="3"><option selected>First</option><option>Second</option><option>Third</option></select>` +
+      menuButton("Later", 'data-hover-menu="later" data-acts-on-click="later"') +
+      [["Alpha", "alpha"], ["Beta", "beta"], ["Gamma", "gamma"]].map(([label, name]) => menuButton(label, `data-menu="${name}"`)).join("") +
+      `<button type="button" data-state="closed" data-tip>${dark}</button>` +
+      `<span title="Open the settings">i</span></main>`,
+    [POPOVER_ROUTES.stubborn]: `<main><h1>${settings}</h1>${menuButton("Stubborn", 'data-menu="stubborn" data-stubborn')}</main>`,
+    [POPOVER_ROUTES.context]: `<main><h1>${settings}</h1><a href="${ACTED}?row" data-context>Row</a></main>`,
+  }[route];
+  // A phone's window is as wide as bb's (it has the same viewport), so the page tells 390, not 980.
+  const head = '<head><meta name="viewport" content="width=device-width, initial-scale=1"></head>';
+  return body === undefined ? null : `<!doctype html><html>${head}<body>${body}${script}</body></html>`;
 }
 
 const isCount = (value) => Number.isInteger(value) && value >= 0;
@@ -480,6 +613,101 @@ export function noPageErrors(run, { locale, visits }) {
   return errors;
 }
 
+/**
+ * The `popovers` scenario (#132): at desktop width and on the phone the
+ * sample opened exactly POPOVER_OPENS, in that order (`opened`: what the
+ * stand-in was told, `{ name, width }`), and at desktop width the context
+ * menu too; it left POPOVER_SKIPPED closed on the page and scored each menu
+ * once inside the menu, the tooltip and the title at desktop width only;
+ * the stubborn menu (both widths) and the stubborn context menu (desktop)
+ * are problems of the pass, nothing else is; the run's own problems are
+ * only the stand-in's missing drawer, and every page was scored as a
+ * screen; nothing acted (`acted`: the requests for ACTED).
+ */
+export function popoverErrors(run, { locale, acted = [], opened = [] }) {
+  const { errors, usable } = runErrors(run, 1);
+  const check = (ok, text) => ok || errors.push(text);
+  check(!acted.length, `the pass acted on the page: ${acted.join(", ")}`);
+  const desktop = WIDTHS[0];
+  for (const [width, expected] of [
+    [desktop, [...POPOVER_OPENS, "context"]],
+    [PHONE_WIDTH, POPOVER_OPENS],
+  ]) {
+    const names = opened.filter((item) => item.width === width).map(({ name }) => name);
+    check(JSON.stringify(names) === JSON.stringify(expected), `at ${width}px the pass opened ${JSON.stringify(names)}, expected ${JSON.stringify(expected)}`);
+  }
+  check(
+    opened.every(({ width }) => width === desktop || width === PHONE_WIDTH),
+    `the pass opened menus at another width: ${JSON.stringify(opened)}`,
+  );
+  if (!usable) return errors;
+  const { report, markdown = "" } = run;
+  const routes = Object.values(POPOVER_ROUTES).map(slug);
+  check(
+    JSON.stringify(report.locales?.[locale]?.screens?.map(({ screen }) => screen)) === JSON.stringify(routes),
+    `the screens scored are not ${routes.join(", ")}: ${JSON.stringify(report.locales?.[locale]?.screens)}`,
+  );
+  check(
+    JSON.stringify(report.compact?.locales?.[locale]?.screens?.map(({ screen }) => screen)) ===
+      JSON.stringify(routes.map((name) => `${name}@${PHONE_WIDTH}`)),
+    `the phone screens scored are not ${routes.join(", ")}: ${JSON.stringify(report.compact?.locales?.[locale]?.screens)}`,
+  );
+  check(
+    JSON.stringify(report.problems) === JSON.stringify([`${locale} drawer@${PHONE_WIDTH}: no translated label appeared`]),
+    `the run's problems are not just the stand-in's drawer: ${JSON.stringify(report.problems)}`,
+  );
+  const popovers = report.popovers;
+  if (!popovers || popovers.mode !== "sample") {
+    errors.push(`report.json has no popover section of the sample: ${JSON.stringify(popovers)?.slice(0, 200)}`);
+    return errors;
+  }
+  const sorted = (object) => JSON.stringify(Object.fromEntries(Object.entries(object ?? {}).sort()));
+  for (const [layout, data, suffix] of [
+    ["desktop", popovers.locales?.[locale], ""],
+    ["phone", popovers.compact?.locales?.[locale], `@${PHONE_WIDTH}`],
+  ]) {
+    if (!data) {
+      errors.push(`no popover row of ${locale} on the ${layout}`);
+      continue;
+    }
+    const page = slug(POPOVER_ROUTES.page);
+    const screens = data.screens ?? [];
+    const menus = screens.filter(({ screen }) => screen.startsWith(`${page}~menu-`));
+    check(menus.length === 4 && menus.every(({ screen }) => screen.endsWith(suffix)), `${layout}: the page's menus scored are ${JSON.stringify(menus)}`);
+    // Each menu inside itself only: its translated label and its English one, nothing of the page behind.
+    const exact = (prefix, translated, english) => {
+      const found = screens.filter(({ screen }) => screen.startsWith(prefix) && screen.endsWith(suffix));
+      return found.length > 0 && found.every((item) => item.translated === translated && item.english === english);
+    };
+    check(exact(`${page}~menu-`, 1, 1), `${layout}: a menu of the page was not scored as its two items: ${JSON.stringify(menus)}`);
+    check(exact(`${slug(POPOVER_ROUTES.stubborn)}~menu-`, 1, 1), `${layout}: the stubborn menu was not scored as its two items: ${JSON.stringify(screens)}`);
+    check(data.opened?.menu === 5, `${layout}: ${data.opened?.menu} menus scored, expected the page's 4 and the stubborn one`);
+    check(sorted(data.skipped) === sorted(POPOVER_SKIPPED), `${layout}: left closed ${JSON.stringify(data.skipped)}, expected ${JSON.stringify(POPOVER_SKIPPED)}`);
+    check(data.english?.some(({ text }) => text === "Nord" || text.startsWith("(none of bb")), `${layout}: the menus' English is not counted`);
+    check(data.translatedNodes > 0, `${layout}: no translated label counted in the popovers`);
+    const tooltips = data.opened?.tooltip ?? 0;
+    const titles = data.opened?.title ?? 0;
+    const context = data.opened?.context ?? 0;
+    if (layout === "desktop") {
+      check(tooltips === 1 && titles === 1 && context === 1, `desktop: ${tooltips} tooltips, ${titles} titles, ${context} context menus scored, expected one each`);
+      check(exact(`${page}~tooltip-`, 1, 0), `desktop: the tooltip was not scored as its one translated label: ${JSON.stringify(screens)}`);
+      check(exact(`${page}~titles`, 0, 1), `desktop: the title was not scored as one English text: ${JSON.stringify(screens)}`);
+      check(exact(`${slug(POPOVER_ROUTES.context)}~context-`, 1, 1), `desktop: the context menu was not scored as its two items: ${JSON.stringify(screens)}`);
+    } else {
+      check(!tooltips && !titles && !context, `phone: ${tooltips} tooltips, ${titles} titles, ${context} context menus scored; the phone has no hover or right click`);
+    }
+  }
+  const problems = popovers.problems ?? [];
+  const closedNot = (prefix, width) =>
+    problems.filter((item) => item.startsWith(`${locale} ${prefix}`) && item.includes(`@${width}`) && item.includes("did not close")).length === 1;
+  check(closedNot(`${slug(POPOVER_ROUTES.stubborn)}~menu-`, desktop), `the stubborn menu at ${desktop}px is not one problem of the pass: ${JSON.stringify(problems)}`);
+  check(closedNot(`${slug(POPOVER_ROUTES.stubborn)}~menu-`, PHONE_WIDTH), `the stubborn menu at ${PHONE_WIDTH}px is not one problem of the pass: ${JSON.stringify(problems)}`);
+  check(closedNot(`${slug(POPOVER_ROUTES.context)}~context-`, desktop), `the stubborn context menu is not one problem of the pass: ${JSON.stringify(problems)}`);
+  check(problems.length === 3, `the pass has ${problems.length} problems, expected the stubborn menus' three: ${JSON.stringify(problems)}`);
+  check(markdown.includes("## Popovers (not in the CI gate yet)"), "report.md has no popover section");
+  return errors;
+}
+
 // ---------------------------------------------------------------------------
 // Inside the container
 // ---------------------------------------------------------------------------
@@ -687,6 +915,38 @@ async function inContainer(values) {
         } finally {
           trap.closeAllConnections();
           await close(trap);
+        }
+      },
+    },
+    {
+      name: "popovers",
+      async run() {
+        const { default: dictionary } = await import(
+          pathToFileURL(join(root, "src", "dictionaries", `${locale}.ts`)).href
+        );
+        const words = { more: dictionary.More, settings: dictionary.Settings, dark: dictionary.Dark };
+        // What would have acted: a click on a trigger that acts or an item, a link, a form.
+        const acted = [];
+        // What the pass opened, by name and window width.
+        const opened = [];
+        const fake = createServer((request, response) => {
+          if (request.url.startsWith(ACTED)) acted.push(request.url);
+          if (request.url.startsWith(`${OPENED}?`)) {
+            const query = new URLSearchParams(request.url.slice(OPENED.length + 1));
+            opened.push({ name: query.get("name"), width: Number(query.get("width")) });
+          }
+          const html = popoverPage(request.url, words);
+          response.setHeader("content-type", "text/html; charset=utf-8");
+          response.end(html ?? "");
+        });
+        await listen(fake, FAKE_PORT);
+        try {
+          const base = `http://127.0.0.1:${FAKE_PORT}`;
+          const run = await runCheck(out, "popovers", [...common, "--base", base, "--popovers", "sample", ...Object.values(POPOVER_ROUTES)], 300000);
+          return { run, errors: popoverErrors(run, { locale, acted, opened }) };
+        } finally {
+          fake.closeAllConnections();
+          await close(fake);
         }
       },
     },

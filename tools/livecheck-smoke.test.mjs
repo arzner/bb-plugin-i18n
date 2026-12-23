@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
-import { LIVE_PORTS, buildReport, guardedPorts, newLocaleResult, noteScan, noteTitle, pageUrl, renderMarkdown } from "./livecheck-report.mjs";
+import { LIVE_PORTS, buildReport, guardedPorts, newLocaleResult, newPopoverResult, noteScan, noteTitle, pageUrl, renderMarkdown } from "./livecheck-report.mjs";
 import { PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 import { STALE_MS, keepReason } from "./livecheck-cleanup.mjs";
 import {
+  ACTED,
   ANSWERING_PORT,
   COVERED,
   FAKE_PORT,
@@ -14,6 +15,9 @@ import {
   LEFTOVERS,
   NO_PAGE_ROUTES,
   PHONE_SCREENS,
+  POPOVER_OPENS,
+  POPOVER_ROUTES,
+  POPOVER_SKIPPED,
   PORT,
   REDIRECTS,
   SCORED,
@@ -24,6 +28,8 @@ import {
   fakePage,
   guardErrors,
   noPageErrors,
+  popoverErrors,
+  popoverPage,
   portTakenErrors,
   TOOLCHAIN_INSTALL,
   screenErrors,
@@ -554,5 +560,119 @@ describe("leftovers of the check", () => {
     const earlier = "/tmp/bb-livecheck-Old001";
     expect(cleanupErrors({ left: [earlier, own], before: [earlier] })).toEqual([`the check left ${own} behind`]);
     expect(cleanupErrors({ left: [...stays, own], planted })).toEqual([`the check left ${own} behind`]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The popovers scenario (#132)
+// ---------------------------------------------------------------------------
+
+/** A run of the `popovers` scenario as it should end, with what the stand-in was told it opened. */
+function popoversRun() {
+  const routes = Object.values(POPOVER_ROUTES).map(slug);
+  const desktop = newLocaleResult();
+  const phone = newLocaleResult();
+  for (const name of routes) {
+    noteScan(desktop, name, { translated: 1, left: [], clipped: [] });
+    noteScan(phone, `${name}@${PHONE_WIDTH}`, { translated: 1, left: [], clipped: [] });
+  }
+  const pass = (suffix, desktopOnly) => {
+    const result = newPopoverResult();
+    for (const name of ["more", "more-2", "7", "8"]) {
+      noteScan(result, `popovers~menu-${name}${suffix}`, { translated: 1, left: ["Nord"], clipped: [], nested: [], placeholders: [] });
+    }
+    noteScan(result, `stubborn~menu-1${suffix}`, { translated: 1, left: ["Nord"], clipped: [], nested: [], placeholders: [] });
+    if (desktopOnly) {
+      noteScan(result, "popovers~titles", { translated: 0, left: ["Open the settings"], clipped: [], nested: [], placeholders: [] });
+      noteScan(result, "popovers~tooltip-14", { translated: 1, left: [], clipped: [], nested: [], placeholders: [] });
+      noteScan(result, "stubborn_context~context-1", { translated: 1, left: ["Nord"], clipped: [], nested: [], placeholders: [] });
+    }
+    result.opened = { menu: 5, ...(desktopOnly ? { tooltip: 1, title: 1, context: 1 } : {}) };
+    result.skipped = { ...POPOVER_SKIPPED };
+    return result;
+  };
+  const json = buildReport({
+    bbApp: "0.51.0",
+    problems: [`de drawer@${PHONE_WIDTH}: no translated label appeared`],
+    routes: routes.length,
+    threadsPlanned: 0,
+    threads: [],
+    results: { de: { ...withPhone(desktop, phone), popovers: { ...pass("", true), compact: pass(`@${PHONE_WIDTH}`, false) } } },
+    phoneWidth: PHONE_WIDTH,
+    popovers: {
+      mode: "sample",
+      limits: {},
+      problems: [
+        "de stubborn~menu-1@1500: the popup did not close; the route is opened again",
+        `de stubborn~menu-1@${PHONE_WIDTH}: the popup did not close; the route is opened again`,
+        "de stubborn_context~context-1@1500: the popup did not close; the route is opened again",
+      ],
+    },
+  });
+  const opened = [
+    ...[...POPOVER_OPENS, "context"].map((name) => ({ name, width: 1500 })),
+    ...POPOVER_OPENS.map((name) => ({ name, width: PHONE_WIDTH })),
+  ];
+  return { run: asRun(json, 1), opened };
+}
+
+describe("popovers scenario (#132)", () => {
+  it("serves pages with what the pass must open and leave closed", () => {
+    const words = { more: "Mehr", settings: "Einstellungen", dark: "Dunkel" };
+    const page = popoverPage(POPOVER_ROUTES.page, words);
+    expect(page).toContain('aria-label="Mehr" data-menu="side"');
+    expect(page).toContain('<button form="outside" aria-haspopup="menu">Filter</button>');
+    expect(page).toContain('type="reset"');
+    expect(page).toContain('aria-pressed="false"');
+    expect(page).toContain(`<a href="${ACTED}?link" aria-haspopup="menu">`);
+    expect(page).toContain('<button data-acts-on-click="nested"><span aria-haspopup="menu">Nested</span></button>');
+    expect(page).toContain('<div role="menuitem" data-acts-on-click="item"><span aria-haspopup="menu">Inner</span></div>');
+    expect(page).toContain('<select aria-haspopup="listbox" size="3">');
+    expect(page).toContain('data-hover-menu="later" data-acts-on-click="later"');
+    expect(popoverPage(POPOVER_ROUTES.context, words)).toContain("data-context");
+    expect(popoverPage("/", words)).toBeNull();
+  });
+
+  it("passes the run that opened exactly what it should and acted on nothing", () => {
+    const { run, opened } = popoversRun();
+    expect(popoverErrors(run, { locale: "de", acted: [], opened })).toEqual([]);
+  });
+
+  it("fails a run that opened a menu past the limit, even one numbered in the report (review of #450)", () => {
+    const { run, opened } = popoversRun();
+    const swapped = opened.map((item) => (item.name === "alpha" && item.width === 1500 ? { ...item, name: "gamma" } : item));
+    expect(popoverErrors(run, { locale: "de", acted: [], opened: swapped })).toEqual([
+      expect.stringMatching(/^at 1500px the pass opened .*"gamma"/),
+    ]);
+  });
+
+  it("fails a run that acted, a problem of the run beyond the stand-in's drawer, a screen not scored", () => {
+    const { run, opened } = popoversRun();
+    run.report.problems.push("de popovers@1500: the first-run guide covers the screen");
+    run.markdown = renderMarkdown(run.report);
+    run.report.locales.de.screens = run.report.locales.de.screens.slice(1);
+    const errors = popoverErrors(run, { locale: "de", acted: ["/acted?reset"], opened });
+    expect(errors).toContain("the pass acted on the page: /acted?reset");
+    expect(errors.some((item) => item.startsWith("the run's problems are not just the stand-in's drawer"))).toBe(true);
+    expect(errors.some((item) => item.startsWith("the screens scored are not "))).toBe(true);
+  });
+
+  it("fails a menu scored with the page behind it, and a tooltip that was counted but not scored (review of #450)", () => {
+    const { run, opened } = popoversRun();
+    const screens = run.report.popovers.locales.de.screens;
+    Object.assign(screens.find(({ screen }) => screen === "popovers~menu-7"), { translated: 8, english: 12 });
+    run.report.popovers.locales.de.screens = screens.filter(({ screen }) => !screen.includes("~tooltip-"));
+    const errors = popoverErrors(run, { locale: "de", acted: [], opened });
+    expect(errors.some((item) => item.startsWith("desktop: a menu of the page was not scored as its two items"))).toBe(true);
+    expect(errors.some((item) => item.startsWith("desktop: the tooltip was not scored"))).toBe(true);
+  });
+
+  it("fails a stubborn context menu that was not reported, and a skip that changed", () => {
+    const { run, opened } = popoversRun();
+    run.report.popovers.problems = run.report.popovers.problems.slice(0, 2);
+    run.report.popovers.locales.de.skipped = { ...POPOVER_SKIPPED, reset: 0, toggle: 0 };
+    const errors = popoverErrors(run, { locale: "de", acted: [], opened });
+    expect(errors.some((item) => item.startsWith("the stubborn context menu is not one problem"))).toBe(true);
+    expect(errors.some((item) => item.startsWith("desktop: left closed"))).toBe(true);
   });
 });
