@@ -283,7 +283,9 @@ export function popoverPage(route, words) {
     [POPOVER_ROUTES.stubborn]: `<main><h1>${settings}</h1>${menuButton("Stubborn", 'data-menu="stubborn" data-stubborn')}</main>`,
     [POPOVER_ROUTES.context]: `<main><h1>${settings}</h1><a href="${ACTED}?row" data-context>Row</a></main>`,
   }[route];
-  return body === undefined ? null : `<!doctype html><html><body>${body}${script}</body></html>`;
+  // A phone's window is as wide as bb's (it has the same viewport), so the page tells 390, not 980.
+  const head = '<head><meta name="viewport" content="width=device-width, initial-scale=1"></head>';
+  return body === undefined ? null : `<!doctype html><html>${head}<body>${body}${script}</body></html>`;
 }
 
 const isCount = (value) => Number.isInteger(value) && value >= 0;
