@@ -1117,5 +1117,22 @@
   { "en": "Set up on {name}…", "uk": "Налаштувати на {name}…", "place": "machine-setup" },
   { "en": "{name} is paused", "uk": "Машину «{name}» призупинено", "place": "worktree-paused" },
   { "en": "Behind {name}", "uk": "Позаду {name}", "place": "pull-request-status" },
-  { "en": "Conflicts with {name}", "uk": "Конфлікти з {name}", "place": "pull-request-status" }
+  { "en": "Conflicts with {name}", "uk": "Конфлікти з {name}", "place": "pull-request-status" },
+  { "en": "Next {name}", "uk": "Наступний запуск: {name}", "place": "plugin-schedule" },
+  { "en": "Checking {name}…", "uk": "Перевірка {name}…", "place": "cookie-import" },
+  { "en": "Importing from {name}…", "uk": "Імпорт із {name}…", "place": "cookie-import" },
+  { "en": "Import from {name}", "uk": "Імпорт із {name}", "place": "cookie-import" },
+  { "en": "Sending data to {name}", "uk": "Надсилання даних на {name}", "place": "server-move" },
+  { "en": "Starting the server on {name}…", "uk": "Запуск сервера на {name}…", "place": "server-move" },
+  { "en": "Reconnecting to {name}…", "uk": "Повторне під’єднання до {name}…", "place": "server-move" },
+  { "en": "Opening the server at {name}…", "uk": "Відкривається сервер за адресою {name}…", "place": "server-move" },
+  { "en": "Already used by {name}.", "uk": "Уже використовується проєктом «{name}».", "place": "task-prefix" },
+  { "en": "{name} code blocks", "uk": "Блоки коду {name}", "place": "renderer-choice" },
+  { "en": "{name} plugin. {name2}", "uk": "Плагін {name}. {name2}", "place": "renderer-choice" },
+  { "en": "{name} crashed", "uk": "{name}: збій", "place": "plugin-crash" },
+  { "en": "{name} stopped working.", "uk": "«{name}» більше не працює.", "place": "plugin-crash" },
+  { "en": "{name} install failed", "uk": "Не вдалося встановити {name}", "place": "provider-cli-job" },
+  { "en": "{name} update failed", "uk": "Не вдалося оновити {name}", "place": "provider-cli-job" },
+  { "en": "{name} install log", "uk": "Журнал встановлення {name}", "place": "provider-cli-job" },
+  { "en": "{name} update log", "uk": "Журнал оновлення {name}", "place": "provider-cli-job" }
 ]

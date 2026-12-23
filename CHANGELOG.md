@@ -32,6 +32,33 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   (`browserArgs`, `LIVECHECK_BLOCK_PORTS` for a test's stand-in), and so is
   the tool's own process; a route stays on the base (`pageUrl`).
 
+## 0.12.113 (bb 0.52.0)
+
+- The composer's notice of a machine provider that needs configuration
+  keeps the provider's name as written in its button "Configure <name>"
+  (#428): a provider named like a label of bb's ("Settings") was half
+  translated («Настроить Настройки»).
+- More labels around one free value, read in their places only (#375,
+  part 2), in all nine languages: a plugin's schedule ("Next <date>", only
+  where its last run did not fail), the desktop app's cookie import
+  ("Checking <browser>…", "Importing from <browser>…", "Import from
+  <browser>"), the server's move ("Sending data to <machine>", "Starting
+  the server on <machine>…", "Reconnecting to <machine>…", "Opening the
+  server at <address>…"), Tasks' prefix field ("Already used by
+  <project>."), Settings → Markdown's code block choices ("<languages>
+  code blocks", "<plugin id> plugin. <description>"), a plugin's composer
+  or thread list that crashed ("<title> crashed", "<title> stopped
+  working."; bb's own composer and thread list keep their exact entries)
+  and a provider CLI's failed install or update ("<provider> install
+  failed", its log's title). A marketplace's line in Settings → Plugin
+  marketplaces reads as a row: its count, " plugins ·" (English on every
+  screen before) and its last refresh.
+- A row of the table may give each value its own kind and name bb's own
+  values of its place (`own`); a new kind, an id of one word.
+- An environment whose provider is not installed, the phone app's build
+  number, the thread list's drag chip of a group, the MCP gateway's probe
+  line and the Monaco editor's stylesheet error stay English on purpose.
+
 ## 0.12.112 (bb 0.52.0)
 
 - The body of a thread's setup row ("Provisioning thread", "Provisioned

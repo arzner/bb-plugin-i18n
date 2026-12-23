@@ -1115,5 +1115,22 @@
   { "en": "Set up on {name}…", "zh-CN": "在 {name} 上设置…", "place": "machine-setup" },
   { "en": "{name} is paused", "zh-CN": "机器“{name}”已暂停", "place": "worktree-paused" },
   { "en": "Behind {name}", "zh-CN": "落后于 {name}", "place": "pull-request-status" },
-  { "en": "Conflicts with {name}", "zh-CN": "与 {name} 冲突", "place": "pull-request-status" }
+  { "en": "Conflicts with {name}", "zh-CN": "与 {name} 冲突", "place": "pull-request-status" },
+  { "en": "Next {name}", "zh-CN": "下次运行：{name}", "place": "plugin-schedule" },
+  { "en": "Checking {name}…", "zh-CN": "正在检查 {name}…", "place": "cookie-import" },
+  { "en": "Importing from {name}…", "zh-CN": "正在从 {name} 导入…", "place": "cookie-import" },
+  { "en": "Import from {name}", "zh-CN": "从 {name} 导入", "place": "cookie-import" },
+  { "en": "Sending data to {name}", "zh-CN": "正在将数据发送到 {name}", "place": "server-move" },
+  { "en": "Starting the server on {name}…", "zh-CN": "正在启动 {name} 上的服务器…", "place": "server-move" },
+  { "en": "Reconnecting to {name}…", "zh-CN": "正在重新连接 {name}…", "place": "server-move" },
+  { "en": "Opening the server at {name}…", "zh-CN": "正在打开位于 {name} 的服务器…", "place": "server-move" },
+  { "en": "Already used by {name}.", "zh-CN": "已被项目“{name}”使用。", "place": "task-prefix" },
+  { "en": "{name} code blocks", "zh-CN": "{name} 代码块", "place": "renderer-choice" },
+  { "en": "{name} plugin. {name2}", "zh-CN": "{name} 插件。{name2}", "place": "renderer-choice" },
+  { "en": "{name} crashed", "zh-CN": "{name} 崩溃", "place": "plugin-crash" },
+  { "en": "{name} stopped working.", "zh-CN": "{name} 已停止工作。", "place": "plugin-crash" },
+  { "en": "{name} install failed", "zh-CN": "{name} 安装失败", "place": "provider-cli-job" },
+  { "en": "{name} update failed", "zh-CN": "{name} 更新失败", "place": "provider-cli-job" },
+  { "en": "{name} install log", "zh-CN": "{name} 安装日志", "place": "provider-cli-job" },
+  { "en": "{name} update log", "zh-CN": "{name} 更新日志", "place": "provider-cli-job" }
 ]

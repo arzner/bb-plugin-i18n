@@ -709,6 +709,8 @@ const TOLD_TEXT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPla
 );
 /** Their scopes, one selector. */
 const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
+/** bb's icon, the root of one, or the element that labels one (a glyph). */
+const GLYPH = '[data-icon], [data-icon-root], [role="img"]';
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
 const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
 /** The developer plugins (#160): their pages and panels, by the plugin bb names on their root. */
@@ -757,6 +759,13 @@ const PROVIDER_NOTICE_OWN_TITLE = ":scope > div:first-child > div > p:first-chil
 const PROVIDER_NOTICE_OWN_BUTTON = ":scope > div:nth-child(2):last-child > button";
 const PROVIDER_NOTICE_TITLE = `${PROVIDER_NOTICE} > div:first-child > div > p:first-child`;
 const PROVIDER_NOTICE_BUTTON = `${PROVIDER_NOTICE} > div:nth-child(2):last-child > button`;
+/**
+ * The same markup's notice of a machine provider whose plugin needs
+ * configuration (root-compose `fo`, #428): its title ends so, and its
+ * button is this verb and the provider's name, two texts.
+ */
+const SETUP_NOTICE_VERB = "Configure ";
+const SETUP_NOTICE_TITLE_ENDING = " needs configuration";
 /**
  * The end of the `aria-label` bb 0.52's file preview gives a CSV file's
  * table (FilePreview: `${name} CSV preview`), the place `csv` of the name
@@ -2290,6 +2299,7 @@ export class Translator {
           // Above the queue a retry's wait is told by its icon (#390), and a
           // system notice's kind anywhere (#389).
           if (parent !== null && dom.matches(parent, QUEUED_CHANGES)) this.queue.add(parent);
+          if (places !== null) this.queueGlyphRow(target);
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -2351,6 +2361,8 @@ export class Translator {
           if (places !== null) this.queueToldLabels(added);
           // A timeline row's leading icon bb added beside its title (#358).
           if (dom.isElement(added)) this.queueIconRow(added as Element);
+          // A schedule's glyph bb drew anew (#375).
+          if (places !== null && dom.isElement(added) && dom.matches(added, GLYPH)) this.queueGlyphRow(added);
           // A tool card's ask bb put in place of another (#379).
           if (places !== null && dom.isElement(added) && dom.matches(added, APPROVAL_TOOL_SELECTOR)) {
             this.queueToolCard(added);
@@ -2368,6 +2380,10 @@ export class Translator {
               this.queueProviderNoticeSection(record.target);
             }
             this.queueUsagePanelWithout(removed, record.target);
+            // A schedule's glyph bb took away (#375).
+            if (places !== null && dom.isElement(removed) && dom.matches(removed, GLYPH)) {
+              this.queueGlyphRow(record.target as Element);
+            }
             // A sortable row lost its handle: its controls name no label
             // of the place any more (#243).
             if (places !== null && dom.isElement(removed) && dom.matches(removed, SORT_HANDLE)) {
@@ -2575,6 +2591,20 @@ export class Translator {
         }
       }
     }
+  }
+
+  /**
+   * bb's glyph in a row's header changed (`element`, an icon or its root):
+   * a plugin's schedule tells its next run from the last run's error by it
+   * (#375, `plugin-schedule`), also where the error reads like the date, so
+   * the row's cells are read again.
+   */
+  private queueGlyphRow(element: Element): void {
+    // What bb changed, the cell's row and its cells: any may be a form (`dom`).
+    const header = dom.closest(element, 'th[scope="row"]');
+    const row = header === null ? null : dom.parent(header);
+    if (row === null || dom.localName(row) !== "tr") return;
+    for (const cell of dom.children(row)) if (dom.localName(cell) === "td") this.requeueTexts(cell);
   }
 
   /**
@@ -4079,6 +4109,16 @@ export class Translator {
       const reading = readLabel(row, english);
       if (!toldOf(row).every((told) => this.labelTold(element, told, reading?.names ?? []))) continue;
       if (this.userLabel(self, element, english)) return undefined;
+      // bb's own value in the place (a built-in registration's title): the
+      // label is bb's own words and reads their exact entry ("Composer crashed").
+      if (
+        reading !== null &&
+        row.own !== undefined &&
+        reading.names.every((name) => row.own!.includes(name)) &&
+        resolveValue(this.dictionary, english, null, this.contextAt(self, element)).output !== null
+      ) {
+        return undefined;
+      }
       if (reading === null) return null;
       const shown = row.shown === "bb-plugin" ? reading.names.map((name) => this.bundledPluginName(name)) : reading.names;
       return this.nameHints.translate(row.place as NamePlace, english, reading.names, shown) ?? null;
@@ -4101,17 +4141,18 @@ export class Translator {
    * in a place of the table (#375): an element `told.at` in its closest
    * `told.scope`, not the label's own nor one around it, whose whole text read
    * as bb's English (our translations under it read as their originals) is
-   * one of `told.english` with `names`, the values the label holds.
+   * one of `told.english` with `names`, the values the label holds; with
+   * `told.absent`, whether none is.
    */
   private labelTold(element: Element, told: LabelTold, names: readonly string[]): boolean {
     const scope = dom.closest(element, told.scope);
-    if (scope === null) return false;
+    if (scope === null) return told.absent === true;
     for (const candidate of scope.querySelectorAll(told.at)) {
       if (candidate.contains(element)) continue;
       const text = this.englishTextOf(candidate, true, TOLD_TEXT_LENGTH).trim();
-      if (text.length > 0 && told.english.some((english) => toldHolds(english, names, text))) return true;
+      if (text.length > 0 && told.english.some((english) => toldHolds(english, names, text))) return told.absent !== true;
     }
-    return false;
+    return told.absent === true;
   }
 
   /**
@@ -5173,11 +5214,28 @@ export class Translator {
     if (parent === null || (dom.localName(parent) !== "p" && dom.localName(parent) !== "button")) return undefined;
     const title = parent.matches(PROVIDER_NOTICE_TITLE);
     if (!title && !parent.matches(PROVIDER_NOTICE_BUTTON)) return undefined;
+    if (!title && this.setupNoticeProvider(node, parent, english)) return null;
     const notice = this.providerNoticeName(parent.closest('[role="alert"]')!);
     if (notice === null) return undefined;
     if (english !== (title ? notice.title : `${notice.verb} ${notice.name}`)) return undefined;
     if (this.userLabel(node, parent, english)) return undefined;
     return this.nameHints?.translate("provider-notice", english, notice.name) ?? null;
+  }
+
+  /**
+   * Whether `node` (`english` as bb wrote it) is the provider's name in the
+   * button of a machine provider's notice that needs configuration (#428,
+   * root-compose `fo` with the action of `Jc`): bb writes "Configure " and
+   * the name as two texts, under the title "<name> needs configuration".
+   * The name is kept as written there (a provider named "Settings" is no
+   * «Настроить Настройки»); "Configure " is a label like any other.
+   */
+  private setupNoticeProvider(node: Text, button: Element, english: string): boolean {
+    const verb = node.previousSibling;
+    if (button.childNodes.length !== 2 || button.lastChild !== node || verb?.nodeType !== Node.TEXT_NODE) return false;
+    if (this.englishOf(verb as Text) !== SETUP_NOTICE_VERB || english.trim().length === 0) return false;
+    const heading = button.closest('[role="alert"]')?.querySelector(PROVIDER_NOTICE_OWN_TITLE);
+    return heading != null && this.englishTextOf(heading, true).trim() === `${english}${SETUP_NOTICE_TITLE_ENDING}`;
   }
 
   /**

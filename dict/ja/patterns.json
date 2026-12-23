@@ -1110,5 +1110,22 @@
   { "en": "Set up on {name}…", "ja": "{name} でセットアップ…", "place": "machine-setup" },
   { "en": "{name} is paused", "ja": "マシン「{name}」は一時停止中です", "place": "worktree-paused" },
   { "en": "Behind {name}", "ja": "{name} より遅れ", "place": "pull-request-status" },
-  { "en": "Conflicts with {name}", "ja": "{name} とコンフリクト", "place": "pull-request-status" }
+  { "en": "Conflicts with {name}", "ja": "{name} とコンフリクト", "place": "pull-request-status" },
+  { "en": "Next {name}", "ja": "次回の実行：{name}", "place": "plugin-schedule" },
+  { "en": "Checking {name}…", "ja": "{name} を確認しています…", "place": "cookie-import" },
+  { "en": "Importing from {name}…", "ja": "{name} からインポートしています…", "place": "cookie-import" },
+  { "en": "Import from {name}", "ja": "{name} からインポート", "place": "cookie-import" },
+  { "en": "Sending data to {name}", "ja": "{name} にデータを送信しています", "place": "server-move" },
+  { "en": "Starting the server on {name}…", "ja": "{name} 上のサーバーを起動しています…", "place": "server-move" },
+  { "en": "Reconnecting to {name}…", "ja": "{name} に再接続しています…", "place": "server-move" },
+  { "en": "Opening the server at {name}…", "ja": "{name} のサーバーを開いています…", "place": "server-move" },
+  { "en": "Already used by {name}.", "ja": "プロジェクト「{name}」ですでに使われています。", "place": "task-prefix" },
+  { "en": "{name} code blocks", "ja": "{name} コードブロック", "place": "renderer-choice" },
+  { "en": "{name} plugin. {name2}", "ja": "{name} プラグイン。{name2}", "place": "renderer-choice" },
+  { "en": "{name} crashed", "ja": "{name} がクラッシュしました", "place": "plugin-crash" },
+  { "en": "{name} stopped working.", "ja": "{name} が動作しなくなりました。", "place": "plugin-crash" },
+  { "en": "{name} install failed", "ja": "{name} をインストールできませんでした", "place": "provider-cli-job" },
+  { "en": "{name} update failed", "ja": "{name} を更新できませんでした", "place": "provider-cli-job" },
+  { "en": "{name} install log", "ja": "{name} のインストールログ", "place": "provider-cli-job" },
+  { "en": "{name} update log", "ja": "{name} の更新ログ", "place": "provider-cli-job" }
 ]
