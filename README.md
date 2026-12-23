@@ -2593,6 +2593,17 @@ plus one), a wait for one of the translator's timers runs on fake timers,
 and only a test whose size is the point (bb's cap of 100 CSV columns) gets a
 timeout of its own, with the reason beside it.
 
+A form's controls named like one of its members hide that member on the
+form (`<form><input name="matches"></form>`: `form.matches` is the input;
+`name="parentElement"` turns a climb up the page into a cycle). So the
+translator reads a node that may be any element through `src/dom.ts`, the
+prototypes' members (#414): the nodes of a walk, bb's changes, a text's
+parent and every element a climb or a loop over children or siblings
+reaches. Code that reads an element a selector of bb's markup found reads
+it directly. jsdom has no named properties: `src/form-controls.test.ts`
+stands in with own getters, `src/form-controls-chrome.test.ts` checks
+every member in Chrome.
+
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
@@ -2842,6 +2853,12 @@ section.
 
 ## Known limitations
 
+- In a form whose controls are named like a member of a form (`id`,
+  `title`, `children`, `matches`: a plugin's form inside bb), the form's
+  own hints stay as bb wrote them, and a text or a hint whose place the
+  translator asks of the form itself through code that reads it directly
+  stays English; the rest of the form and of the page is translated
+  (#414).
 - A sentence split by a link or inline code into several text nodes can only
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in

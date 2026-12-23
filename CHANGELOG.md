@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.114 (bb 0.52.0)
+
+- A form whose controls are named like its members (`<input name="matches">`,
+  `name="parentElement"`, `name="id"`: a plugin's form inside bb) no longer
+  stops the translator nor turns a climb up the page into a cycle (#414).
+  HTMLFormElement's named properties hide the form's own members; the
+  translator now reads every node it walks or climbs by through their
+  prototypes (`src/dom.ts`): the nodes of a walk, bb's changes, a text's
+  parent and grandparent, every loop over parents, children and siblings.
+  What such a form holds is read as in any other form; its own hints stay
+  as bb wrote them; where code of bb's markup is still misled by one, that
+  node is left as it is and the walk goes on. No measurable cost (Chrome,
+  the catalog's, a timeline's and ten timelines' pages, the pages after
+  each run identical to main's).
+
 ## 0.12.112 (bb 0.52.0)
 
 - The body of a thread's setup row ("Provisioning thread", "Provisioned

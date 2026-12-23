@@ -57,10 +57,13 @@
  * The rest of the row stays protected: the message and its cell's `title`,
  * a failed turn's reason, a thread's mention.
  *
- * The module has no imports: the live check runs it in the page
- * (tools/livecheck-engine.mjs `queuedSource`), so it scores and measures
- * the texts the plugin translates there, no others.
+ * The live check runs the module in the page (tools/livecheck-engine.mjs
+ * `queuedSource`), so it scores and measures the texts the plugin
+ * translates there, no others. Its one import is src/dom.ts, which has
+ * none: the live check inlines it.
  */
+
+import * as dom from "./dom.js";
 
 /** The row of a queued message (QueuedMessagesList `Ut`), a protected area (translate.ts `PROTECTED_SELECTOR`). */
 export const QUEUED_ROW = "[data-queued-message-row]";
@@ -114,25 +117,26 @@ export type QueuedPlace = "status" | "retry" | "countdown" | "notice" | "sender-
  * `AlertCircle`). Above the queue there is no cell: there bb's retry icon
  * tells it, and the retry's shape (`readRetryStatus`) where it is read.
  */
-export function queuedPlace(element: Element, row: Element | null = element.closest(QUEUED_ROW)): QueuedPlace | null {
-  if (element.matches(COUNTDOWN)) return "countdown";
-  if (element.matches(WAIT_STATUS)) {
+export function queuedPlace(element: Element, row: Element | null = dom.closest(element, QUEUED_ROW)): QueuedPlace | null {
+  // Any text's parent: it may be a form (`dom`).
+  if (dom.matches(element, COUNTDOWN)) return "countdown";
+  if (dom.matches(element, WAIT_STATUS)) {
     if (element.parentElement!.hasAttribute("data-queued-message-failed")) return null;
     if (row === null) return element.previousElementSibling?.matches(RETRY_ICON) === true ? "retry" : null;
     if (row.querySelector(QUEUED_RETRY_CELL) === null) return "status";
     return element.previousElementSibling?.matches(QUEUED_NOT_SENT_ICON) === true ? "status" : "retry";
   }
   if (row === null) return null;
-  if (element.matches(QUEUED_RETRY_CELL) || element.matches(PROCESSING)) return "status";
-  if (element.matches(NOTICE_TEXT)) return "notice";
-  if (element.matches(SENDER_LEAD)) return "sender-lead";
-  if (element.matches(SENDER_AGENT)) return "sender-agent";
+  if (dom.matches(element, QUEUED_RETRY_CELL) || dom.matches(element, PROCESSING)) return "status";
+  if (dom.matches(element, NOTICE_TEXT)) return "notice";
+  if (dom.matches(element, SENDER_LEAD)) return "sender-lead";
+  if (dom.matches(element, SENDER_AGENT)) return "sender-agent";
   return null;
 }
 
 /** Whether a text right inside `element` is bb's words in a queued message's row (`queuedPlace`). */
 export function queuedStatus(element: Element): boolean {
-  return element.closest(QUEUED_ROW) !== null && queuedPlace(element) !== null;
+  return dom.closest(element, QUEUED_ROW) !== null && queuedPlace(element) !== null;
 }
 
 /**
@@ -166,14 +170,16 @@ const UNPLACED: QueuedReading = Object.freeze({ protected: false, place: null })
  * in a row the place's own (`queuedPlace`, the row given).
  */
 export function queuedReading(element: Element, areas: ProtectedAreas): QueuedReading {
-  const area = element.closest(areas.all);
+  // Any text's parent, and the area around it: either may be a form (`dom`).
+  const area = dom.closest(element, areas.all);
   if (area === null) {
-    if (!element.matches(WAIT_TEXT)) return UNPLACED;
+    if (!dom.matches(element, WAIT_TEXT)) return UNPLACED;
     const place = queuedPlace(element, null);
     return place === null ? UNPLACED : { protected: false, place };
   }
-  if (!area.matches(QUEUED_ROW) || area.matches(areas.others)) return PROTECTED;
-  if (area.parentElement?.closest(areas.others) != null) return PROTECTED;
+  if (!dom.matches(area, QUEUED_ROW) || dom.matches(area, areas.others)) return PROTECTED;
+  const above = dom.parent(area);
+  if (above !== null && dom.closest(above, areas.others) !== null) return PROTECTED;
   const place = queuedPlace(element, area);
   return place === null ? PROTECTED : { protected: false, place };
 }
