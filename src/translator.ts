@@ -9033,6 +9033,12 @@ export class Translator {
    * element) is someone else's and taken in at once, before the pass goes
    * on. Nothing else can be pending in a flush: it starts by taking what
    * the observer holds.
+   *
+   * Code that took the written node off the page, or an element around it
+   * (a custom element that removes itself when the plugin writes its
+   * hint), ends the walk the write was in there: what the walk would have
+   * read after it is read in the next flush, as if bb had moved it in
+   * (`added`): the element the node was taken out of, whole (#251).
    */
   private settleWrite(target: Node, type: MutationRecordType, attribute: string | null): void {
     const records = this.observer?.takeRecords();
@@ -9040,7 +9046,19 @@ export class Translator {
     const [first] = records;
     const own = first!.target === target && first!.type === type && first!.attributeName === attribute;
     const others = own ? records.slice(1) : records;
-    if (others.length > 0) this.receive(others);
+    if (others.length === 0) return;
+    if (!dom.isConnected(target)) {
+      for (const record of others) {
+        if (record.type !== "childList" || !dom.isConnected(record.target)) continue;
+        for (const removed of record.removedNodes) {
+          if (!dom.contains(removed, target)) continue;
+          this.queue.add(record.target);
+          if (this.rows !== null) this.added.add(record.target);
+          break;
+        }
+      }
+    }
+    this.receive(others);
   }
 
   /**

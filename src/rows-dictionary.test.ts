@@ -2219,3 +2219,187 @@ describe.each(REGISTRY)("a text bb writes between a row's pieces, in an element 
     }
   });
 });
+
+/**
+ * Defines `x-vanish-around-r251`, a custom element that removes the
+ * element around it when the plugin writes its hint.
+ */
+function defineVanishAround(): void {
+  if (customElements.get("x-vanish-around-r251") !== undefined) return;
+  customElements.define(
+    "x-vanish-around-r251",
+    class extends HTMLElement {
+      static observedAttributes = ["title"];
+      attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+        if (value !== "Settings" && this.isConnected) this.parentElement?.remove();
+      }
+    },
+  );
+}
+
+/**
+ * A row bb changes off the page and puts back behind a custom element that
+ * removes itself, or the element around it, when the plugin writes its
+ * hint (#251): the walk through what bb put back stops there, so the
+ * element it was taken out of is walked again in the next flush, as bb's
+ * move. The element is the block's first child (`self`), in an element of
+ * its own there that it removes (`around`), or put back with the block in
+ * a new element (`beside`). A word written into the space between
+ * "Waiting for approval" and "to run", or a mention after "Sent to" filled
+ * off the page and changed once the block is back, reads as a first render
+ * of the final page, in every language, and nothing is written after. On
+ * main's engine every space case kept the old row, and the mention put
+ * back beside the element left "Sent to Bob" English in 9 of the 18
+ * combinations. The same cases run in Chrome in `rows-walk-chrome.test.ts`.
+ */
+describe.each(REGISTRY)("a row bb changes off the page and puts back behind an element that removes itself (#251) in %s", (locale) => {
+  const SPACE =
+    `<span id="row"><span>Waiting for approval</span><span data-message-column="" id="changed"> </span>` +
+    `<span>to run</span> <span>Settings</span></span>`;
+  const MENTION = `<span id="row"><span>Sent to</span> <a data-prompt-mention="true" href="/t"><span id="changed"></span></a></span>`;
+  type Place = "self" | "around" | "beside";
+  /** bb puts the block back into `host` with the element that removes itself (`x-vanish-r9`) or the one around it. */
+  const putBack = (host: Element, box: Element, place: Place) => {
+    defineVanish();
+    defineVanishAround();
+    const element = document.createElement(place === "around" ? "x-vanish-around-r251" : "x-vanish-r9");
+    element.setAttribute("title", "Settings");
+    if (place === "beside") {
+      const block = document.createElement("div");
+      block.append(element, box);
+      host.append(block);
+      return;
+    }
+    if (place === "self") {
+      box.prepend(element);
+    } else {
+      const around = document.createElement("span");
+      around.append(element);
+      box.prepend(around);
+    }
+    host.append(box);
+  };
+  const CASES: readonly (readonly [string, string, Place, string, string | null])[] = [
+    ["a word written between its pieces off the page, the element first in the block", SPACE, "self", "Alice", null],
+    ["a word written between its pieces off the page, the element around the callback's first in the block", SPACE, "around", "Alice", null],
+    ["a word written between its pieces off the page, the element put back beside the block", SPACE, "beside", "Alice", null],
+    ["its mention filled off the page and changed once it is back, the element first in the block", MENTION, "self", "Alice", "Bob"],
+    ["its mention filled off the page and changed once it is back, the element around the callback's first in the block", MENTION, "around", "Alice", "Bob"],
+    ["its mention filled off the page and changed once it is back, the element put back beside the block", MENTION, "beside", "Alice", "Bob"],
+  ];
+
+  describe.each(USERS)("%s", (_, user) => {
+    it.each(CASES)("reads as a first render with %s", async (_case, row, place, offPage, after) => {
+      /** The page, the block inside the element bb put it back in (`within`); the text bb changes. */
+      const build = (within = false) => {
+        const block = `<div id="box">${row}</div>`;
+        document.body.innerHTML = `<main>${within ? `<div>${block}</div>` : block}</main>`;
+        const changed = document.getElementById("changed")!;
+        if (changed.firstChild === null) changed.append("");
+        return changed.firstChild as Text;
+      };
+      const text = build();
+      const tr = begin(locale, user);
+      const box = document.getElementById("box")!;
+      const host = box.parentElement!;
+      box.remove();
+      await settle(tr);
+      text.data = offPage;
+      putBack(host, box, place);
+      await settle(tr);
+      if (after !== null) text.data = after;
+      for (let flush = 0; flush < 3; flush += 1) await settle(tr);
+      const late = shown();
+      const records: MutationRecord[] = [];
+      const watch = new MutationObserver((batch) => records.push(...batch));
+      watch.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
+      for (let flush = 0; flush < 2; flush += 1) await settle(tr);
+      records.push(...watch.takeRecords());
+      watch.disconnect();
+      tr.stop();
+      translator = null;
+      expect(document.querySelector("x-vanish-r9, x-vanish-around-r251")).toBeNull();
+      expect(records).toEqual([]);
+      expect(late).toEqual(firstRender(locale, user, () => (build(place === "beside").data = after ?? offPage)));
+    });
+  });
+});
+
+/**
+ * The rows engine's known limitations (README → Known limitations): the
+ * repro of each issue, closed as not planned (the evidence is on each
+ * issue). They run only with
+ * `ROWS_KNOWN_LIMITS=1` and fail there, until a fix makes one pass; the
+ * fix then runs it always.
+ */
+const knownLimit = it.runIf(process.env.ROWS_KNOWN_LIMITS === "1");
+
+describe.each(REGISTRY)("known limitations of rows, not planned, in %s", (locale) => {
+  const byId = (id: string) => document.getElementById(id)!;
+
+  /**
+   * #311: "1 of 2" yields its "1" to "Waiting for approval to run", which
+   * holds it as its command, and "2 to fix" takes the "2". bb changes "to
+   * run": the first row comes apart, and a first render reads "1 of 2"
+   * with "to fix" alone; the word that yielded does not look again.
+   */
+  knownLimit("a word that yielded looks again once its piece is a third row's translated piece (#311)", async () => {
+    const page =
+      `<main>Waiting for approval <i id="to">to run</i> ` +
+      `<div><span><b><u><em>1<!-- --> of</em></u></b> 2</span> to fix</div></main>`;
+    const change = () => (byId("to").firstChild!.textContent = "to walk");
+    document.body.innerHTML = page;
+    const tr = begin(locale, undefined);
+    change();
+    for (let flush = 0; flush < 4; flush += 1) await settle(tr);
+    const late = shown();
+    tr.stop();
+    translator = null;
+    expect(late).toEqual(
+      firstRender(locale, undefined, () => {
+        document.body.innerHTML = page;
+        change();
+      }),
+    );
+  });
+
+  /**
+   * #317: the page of #250. bb takes both rows off the page, puts the first
+   * row's lead into a `<code>` of its own there (a protected area: the
+   * plugin takes the row apart as it reads the text, `dissolveRow`) and puts
+   * both rows back side by side. A first render reads "New branch", with
+   * "assigned to" alone; the waiting words above the freed "New" are not
+   * read again.
+   */
+  describe.each(USERS)("%s", (_, user) => {
+    knownLimit("a row taken apart as the plugin reads a text rereads the row words waiting above its pieces (#317)", async () => {
+      const page =
+        `<main><div id="a"><span id="r1"><span>Waiting for approval</span> <span>to run</span> <span><b><i><u>New</u></i></b></span></span></div>` +
+        `<div id="b"><span id="r2"><span>branch</span> <span>assigned to</span> <span>parent</span></span></div><div id="c"></div></main>`;
+      const steps = async (pause: () => Promise<void>) => {
+        const [r1, r2] = [byId("r1"), byId("r2")];
+        r1.remove();
+        r2.remove();
+        await pause();
+        const lead = r1.firstElementChild!;
+        const code = document.createElement("code");
+        lead.replaceWith(code);
+        code.append(lead);
+        byId("c").append(r2);
+        byId("c").prepend(r1, " ");
+      };
+      document.body.innerHTML = page;
+      const tr = begin(locale, user);
+      await steps(() => settle(tr));
+      for (let flush = 0; flush < 4; flush += 1) await settle(tr);
+      const late = shown();
+      tr.stop();
+      translator = null;
+      document.body.innerHTML = page;
+      await steps(async () => {});
+      const final = document.body.cloneNode(true) as HTMLElement;
+      expect(late).toEqual(firstRender(locale, user, () => document.body.replaceChildren(...final.childNodes)));
+    });
+
+  });
+});

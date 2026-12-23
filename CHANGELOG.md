@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.118 (bb 0.52.0)
+
+- A row bb changes off the page and puts back behind a custom element
+  that removes itself, or the element around it, when the plugin writes
+  its hint reads as a first render (#251): the plugin's walk through what
+  bb put back ends at that element, so the element it was taken out of is
+  read again in the next update, as one bb moved in. Only a write that
+  sets off code of someone else's that takes the written element off the
+  page does anything new; bb 0.52 renders no such element.
+- The rows engine's other gaps on synthetic pages stay, by decision
+  (#311, #317, #252): no row of the shipped dictionaries reaches them on
+  bb 0.52's screens, or they cost microseconds there. README → Known
+  limitations says what they are; each issue's repro is a test that runs
+  with `ROWS_KNOWN_LIMITS=1`.
+
 ## 0.12.117 (bb 0.52.0)
 
 - The last labels around one free value, read in their places only (#375,

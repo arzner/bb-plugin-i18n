@@ -2749,4 +2749,150 @@ describe("bb's changes outside rows", () => {
     };
     expect(await reads(12)).toBe(await reads(1));
   });
+
+  /**
+   * Costs beyond the envelope of #242 in synthetic pages (#252), closed as
+   * not planned: bb 0.52 renders no text longer than a row's piece can be
+   * in an element a row word reads (the evidence is on the issue). Each
+   * states what the envelope asks; they run only with
+   * `ROWS_KNOWN_LIMITS=1` and fail there.
+   */
+  describe("known limitations: costs of long texts beside row words (#252), not planned", () => {
+    const knownLimit = it.runIf(process.env.ROWS_KNOWN_LIMITS === "1");
+    const OPEN: RowEntry = {
+      en: "__BB_NODE_A__Open __BB_FIXED_B__ __BB_NODE_C__and discard your unsaved changes?",
+      text: "__BB_NODE_A__Открыть __BB_FIXED_B__ __BB_NODE_C__и отбросить несохранённые изменения?",
+    };
+    const startOpen = () =>
+      start({
+        dictionary: { ...DICT, Open: "Открыть", Settings: "Настройки" },
+        rows: compileRows("ru", [OPEN, ...ENTRIES], { onInvalid: (error) => { throw error; } }),
+      });
+    /** The `RegExp.prototype.test` calls on a text of 50,000 characters or more: searches of a long text. */
+    const longSearches = (test: { mock: { calls: unknown[][] } }) =>
+      test.mock.calls.filter(([value]) => typeof value === "string" && value.length >= 50000).length;
+
+    knownLimit("read no old value of a long message once bb removed the row word that waited beside it off the page (1)", async () => {
+      const block = document.createElement("div");
+      block.innerHTML = `<button>Open</button><div data-message-column=""><p></p></div>`;
+      const message = document.createTextNode("word ".repeat(4096));
+      block.querySelector("p")!.append(message);
+      root.append(block);
+      const tr = startOpen();
+      block.remove();
+      await settle(tr);
+      block.querySelector("button")!.remove();
+      root.append(block);
+      await settle(tr);
+      const reads = await oldValueReads(async () => {
+        for (let append = 0; append < 6; append += 1) {
+          message.appendData(" more");
+          await settle(tr);
+        }
+      });
+      // Six today: the block still waits for the "Open" bb removed.
+      expect(reads).toBe(0);
+    });
+
+    knownLimit("read the text of a long message beside a waiting row word once in a pass (2)", async () => {
+      const box = document.createElement("div");
+      box.innerHTML = `<button>Open</button><div data-message-column=""><p></p></div>`;
+      const message = document.createTextNode("Я".repeat(100000));
+      box.querySelector("p")!.append(message);
+      root.append(box);
+      const tr = startOpen();
+      const descriptor = Object.getOwnPropertyDescriptor(CharacterData.prototype, "data")!;
+      let reads = 0;
+      Object.defineProperty(CharacterData.prototype, "data", {
+        configurable: true,
+        get() {
+          if (this === message) reads += 1;
+          return descriptor.get!.call(this);
+        },
+        set(value: string) {
+          descriptor.set!.call(this, value);
+        },
+      });
+      try {
+        box.append(document.createElement("br"));
+        await settle(tr);
+      } finally {
+        Object.defineProperty(CharacterData.prototype, "data", descriptor);
+      }
+      // Twelve today: `readRow` and `rowWordsIn` read it through `englishOf`.
+      expect(reads).toBeLessThanOrEqual(1);
+    });
+
+    knownLimit("search a long whitespace beside a waiting row word once per change (3)", async () => {
+      const box = document.createElement("div");
+      box.innerHTML = `<button>Open</button><p></p>`;
+      const spaces = document.createTextNode(" ".repeat(100000));
+      box.querySelector("p")!.append(spaces);
+      root.append(box);
+      const tr = startOpen();
+      const test = vi.spyOn(RegExp.prototype, "test");
+      const searches: number[] = [];
+      for (const change of [() => (spaces.data = " ".repeat(100000)), () => spaces.appendData(" ")]) {
+        test.mockClear();
+        change();
+        await settle(tr);
+        searches.push(longSearches(test));
+      }
+      // Two each today: the old value and the new one.
+      expect(searches).toEqual([1, 1]);
+    });
+
+    knownLimit("search a long whitespace between a row's pieces once when the row empties it (4)", async () => {
+      const JA: RowEntry = {
+        en: `${A}Waiting for approval ${B}to run ${FC}`,
+        text: `${A}承認待ち${B}実行: ${FC}`,
+      };
+      const tr = start({ rows: compileRows("ja", [JA], { onInvalid: (error) => { throw error; } }) });
+      const test = vi.spyOn(RegExp.prototype, "test");
+      const row = document.createElement("span");
+      row.innerHTML = `<span>Waiting for approval</span><span></span><span>to run</span> <span>ls</span>`;
+      row.children[1]!.append(" ".repeat(100000));
+      root.append(row);
+      await settle(tr);
+      expect(row.textContent).toBe("承認待ち実行: ls");
+      // Two today: the write that empties it drops what the pass knew.
+      expect(longSearches(test)).toBe(1);
+    });
+
+    knownLimit("search a long message beside row words once in a pass where hint callbacks change an unrelated timer (4)", async () => {
+      const timer = document.createElement("span");
+      timer.textContent = "1s";
+      root.append(timer);
+      if (customElements.get("x-tick-252") === undefined) {
+        customElements.define(
+          "x-tick-252",
+          class extends HTMLElement {
+            static observedAttributes = ["title"];
+            attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+              if (value === "Settings") return;
+              const now = timer.firstChild as Text;
+              now.data = `${Number.parseInt(now.data, 10) + 1}s`;
+            }
+          },
+        );
+      }
+      const tr = startOpen();
+      const test = vi.spyOn(RegExp.prototype, "test");
+      const box = document.createElement("div");
+      for (let index = 0; index < 5; index += 1) {
+        const tick = document.createElement("x-tick-252");
+        tick.setAttribute("title", "Settings");
+        const button = document.createElement("button");
+        button.textContent = "Open";
+        box.append(tick, button);
+      }
+      box.appendChild(document.createElement("p")).append(" ".repeat(100000) + "x ");
+      root.append(box);
+      await settle(tr);
+      expect(timer.textContent).toBe("6s");
+      // Five today: each callback's record, read in the middle of
+      // the pass, drops what the pass knew of every long text.
+      expect(longSearches(test)).toBe(1);
+    });
+  });
 });
