@@ -2521,7 +2521,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "New thread in environment": "Nova conversa no ambiente",
   "New thread in this environment": "Nova conversa neste ambiente",
   "New thread options": "Opções de “Nova conversa”",
-  "New thread, open in split": "Nova conversa, aberto em divisão",
+  "New thread, open in split": "Nova conversa, aberta em divisão",
   "New window": "Nova janela",
   "New worktree": "Novo worktree",
   "Newest compatible": "Mais recente compatível",

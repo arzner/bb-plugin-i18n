@@ -229,6 +229,20 @@ const promptRow = (title: string, text: string, meta: string) =>
   `<span id="prompt-meta" class="w-full truncate text-2xs text-subtle-foreground">${escape(meta)}</span></button>` +
   `<button type="button" id="star" aria-label="Unstar" title="Unstar"></button></div></div>`;
 
+/**
+ * The Prompt Library's preview (`bt`): the starred prompt's title in the
+ * button "Edit title" (`Vt`), the prompt as the SDK's Markdown, and bb's meta
+ * in the footer.
+ */
+const promptPreview = (title: string, text: string, meta: string) =>
+  `<div data-bb-plugin="bb--prompt-library"><div class="flex min-h-0 min-w-0 flex-1 flex-col" aria-label="Prompt preview" role="region">` +
+  `<div class="border-b border-border px-1 py-1"><button type="button" id="preview-back" class="flex items-center gap-1 rounded px-2 py-1 text-xs">Back</button></div>` +
+  `<div class="border-b border-border px-3 py-2"><button type="button" id="edit-title" aria-label="Edit title" class="flex w-full items-center gap-2 rounded text-left text-sm font-medium">` +
+  `<span id="preview-title" class="min-w-0 flex-1 truncate">${escape(title)}</span></button></div>` +
+  `<div class="min-h-0 flex-1 overflow-y-auto px-3 py-2"><div data-markdown-preview class="text-sm"><p id="preview-text">${escape(text)}</p></div></div>` +
+  `<div class="flex items-center gap-2 border-t border-border px-3 py-1.5"><span id="preview-meta" class="min-w-0 flex-1 truncate text-xs text-subtle-foreground">${escape(meta)}</span></div>` +
+  `</div></div>`;
+
 describe("labels of bb 0.52.0's remaining built-in plugin apps (#273, tier 2, part 4)", () => {
   it("covers every language", () => {
     expect(Object.keys(EXPECTED).sort()).toEqual([...REGISTRY].sort());
@@ -312,6 +326,21 @@ describe("labels of bb 0.52.0's remaining built-in plugin apps (#273, tier 2, pa
       expect(byId("prompt-meta").textContent).toBe(translate("Starred 3m ago"));
       expect(byId("prompt-meta").textContent).not.toBe("Starred 3m ago");
       expect(byId("star").getAttribute("aria-label")).toBe(dictionary.Unstar ?? "Unstar");
+    });
+
+    it(`${locale}: keeps a prompt's own title in the Prompt Library's preview as in its list, and translates bb's labels around it`, () => {
+      start(
+        locale,
+        promptRow("Starred 3m ago", "500 tokens", "Starred 3m ago") +
+          promptPreview("Starred 3m ago", "500 tokens", "Starred 3m ago"),
+      );
+      expect(byId("prompt-title").textContent).toBe("Starred 3m ago");
+      expect(byId("preview-title").textContent).toBe("Starred 3m ago");
+      expect(byId("preview-text").textContent).toBe("500 tokens");
+      expect(byId("preview-meta").textContent).toBe(translate("Starred 3m ago"));
+      expect(byId("preview-meta").textContent).not.toBe("Starred 3m ago");
+      expect(byId("edit-title").getAttribute("aria-label")).toBe(dictionary["Edit title"] ?? "Edit title");
+      expect(dictionary["Edit title"], locale).toBeDefined();
     });
 
     it(`${locale}: reads the Modal plugin's "Image" as a container image in its picker and its settings (#407)`, () => {

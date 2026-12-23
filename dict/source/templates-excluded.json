@@ -787,7 +787,7 @@
     ]
   },
   {
-    "why": "Translated by a template of every language that has a slot where bb writes a fixed number (#273, tier 2, part 3): the Account Pooler's steps of adding an account (`hp`: \"Step 1 of 3\" to \"Step 3 of 3\", read by \"Step {n} of {n2}\"). The shape check reads the number as a word no template has. Also (#273, tier 2, part 4): the warning in the `title` of a provider's tab in the sidebar's usage panel (provider-usage `Le`: \"<provider>: an account usage window is at least 80% used.\", or 95%), read by two name hints of the place `usage-tab`, one per threshold, around the provider's name that the tab's `aria-label` holds; the tab's `title` without a warning is the name, kept as written.",
+    "why": "Translated by a template of every language that has a slot where bb writes a fixed number (#273, tier 2, part 3): the Account Pooler's steps of adding an account (`hp`: \"Step 1 of 3\" to \"Step 3 of 3\", read by \"Step {n} of {n2}\"). The shape check reads the number as a word no template has. Also (#273, tier 2, part 4): the warning in the `title` of a provider's tab in the sidebar's usage panel (provider-usage `ft`: \"<provider>: an account usage window is at least 80% used.\", or 95%), read by two name hints of the place `usage-tab`, one per threshold, around the provider's name that the tab's `aria-label` holds; the tab's `title` without a warning is the name, kept as written.",
     "shapes": [
       "Step {} of 3",
       "{}: an account usage window is at least {}% used."

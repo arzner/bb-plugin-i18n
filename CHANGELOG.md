@@ -31,8 +31,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   its composer picker and its settings in Russian, Ukrainian, German,
   Japanese and Chinese (#407): a context entry with a new condition,
   `plugin`, the part of the page a plugin draws (`data-bb-plugin`).
-- A prompt's text and title in the Prompt Library's list are kept as
-  written; the meta beside them is translated.
+- A prompt's text and title in the Prompt Library's list, and its title
+  at the top of the preview, are kept as written; the meta beside them and
+  the hint "Edit title" are translated.
 - templates-excluded.json: the last 56 tier 2 shapes leave "Not looked at
   yet", and the 23 of the developer plugins (tier 4) go to a group of
   their own, English on purpose (#160); the group keeps the 277 shapes of

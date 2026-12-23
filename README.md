@@ -167,7 +167,7 @@ Matches are exact and only outside protected subtrees:
 | queued messages | `[data-queued-message-row]`, but for bb's words in it (#352, #389, #390, below): the message's status, a system notice, the sender's "From" and bb's "Agent", the countdown and bb's words of a retry's status; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
 | code and command output | `pre`, `code`, `kbd`, `samp`; but an error's body in a thread's timeline, its detail whole (#385, the `pre` of thread-detail `QU` in a row `…:error:<seq>`, outside any other protected area and without another mark of one on itself), where only bb's own details and its sentences around a provider's values are read, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
 | what you type | `textarea`, `input`, `contenteditable` |
-| your prompts in the Prompt Library's list (bb 0.52, #273): a prompt's text and a starred prompt's title in its row; the row's meta beside them ("Starred 3m ago", "Used 2d ago") is bb's and translated | `span.w-full.truncate` but the meta's `text-2xs` in the row's button, `[data-bb-plugin="bb--prompt-library"] [role="option"] > button` (`PROMPT_SNIPPET_SELECTOR`) |
+| your prompts in the Prompt Library (bb 0.52, #273): a prompt's text and a starred prompt's title in its row of the list, and the title again at the top of the preview; the row's meta beside them ("Starred 3m ago", "Used 2d ago") and the hint "Edit title" are bb's and translated | `span.w-full.truncate` but the meta's `text-2xs` in the row's button, `[data-bb-plugin="bb--prompt-library"] [role="option"] > button`; the preview's title, the span in the button of the region's `div.border-b.px-3` (`PROMPT_SNIPPET_SELECTOR`) |
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
 | anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
@@ -929,7 +929,9 @@ provider gives; it stays as bb wrote it (`USAGE_PANEL_PLAN_SELECTOR`), as
 on Settings → Usage. So do the account's name, its hint and the e-mail
 under it, and the account's `aria-label` (`ACCOUNT_NAME_SELECTOR`, see
 [Names you gave](#names-you-gave)), and a provider's tab in the header
-where the panel shows several (`USAGE_PROVIDER_TAB_SELECTOR`): an Account Pooler account labelled
+where the panel shows several (`USAGE_PROVIDER_TAB_SELECTOR`; bb's warning
+in the tab's `title`, "<provider>: an account usage window is at least 80%
+used.", is translated around the name, place `usage-tab`): an Account Pooler account labelled
 "Personal" or "Main" keeps its label, while bb's "Loading usage…" in its
 place is translated.
 

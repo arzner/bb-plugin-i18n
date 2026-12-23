@@ -651,7 +651,7 @@
 | New thread in this environment | Nova conversa neste ambiente | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | Nova conversa na seção “Conversas” |  | `core.json` |
 | New thread options | Opções de “Nova conversa” |  | `src/bb-0.52-04.json` |
-| New thread, open in split | Nova conversa, aberto em divisão |  | `src/bb-0.52-templates.json` |
+| New thread, open in split | Nova conversa, aberta em divisão |  | `src/bb-0.52-templates.json` |
 | New Todo task | Nova tarefa: A fazer |  | `src/bb-0.52-templates.json` |
 | New window | Nova janela | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | Novo worktree | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |

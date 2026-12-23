@@ -3486,7 +3486,7 @@ export class Translator {
       const tool = this.cardToolName(element, english);
       if (tool !== null) return { place: "tool-row", names: [tool] };
       // A provider's tab in the usage panel with bb's warning in its
-      // `title` (provider-usage `Le`): the provider's name is the tab's
+      // `title` (provider-usage `ft`): the provider's name is the tab's
       // `aria-label`, as bb wrote it.
       if (element.matches(USAGE_PROVIDER_TAB_SELECTOR)) {
         const provider = this.originalAttribute(element, "aria-label");
@@ -7186,8 +7186,10 @@ export class Translator {
    * it is the name beside the checkbox), an account's name (the
    * `aria-label` of an account in the usage panel, which holds the
    * provider's and the account's names and no word of bb's), a provider's
-   * name (the `aria-label` and the `title` of a provider's tab in the usage
-   * panel, `USAGE_PROVIDER_TAB_SELECTOR`), a question
+   * name (the `aria-label` of a provider's tab in the usage panel,
+   * `USAGE_PROVIDER_TAB_SELECTOR`, and its `title` where it is that name;
+   * bb's warning in the `title` is translated around the name, `namePlace`),
+   * a question
    * as the agent wrote it (the `title` of a question's tab, and of its row
    * in the timeline, which reads the row's pieces whole: "Waiting for
    * answer <question>"), a thread's title (the `title` of a timeline row
