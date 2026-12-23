@@ -1,0 +1,103 @@
+name: cjk-font
+description: >
+  Installs the CJK font of the live check, fonts-noto-cjk of Ubuntu 26.04,
+  pinned by version and SHA-256. The package comes from the Actions cache;
+  only a cache miss downloads it, straight from the Ubuntu archive with a
+  time limit per try, three mirrors and a second round. dpkg installs that
+  file; apt is not used at all: the package lists of every source on the
+  runner (a third-party one that answered 403, a fetch that hung for 30
+  minutes) made the old install fail now and then (#121), and with the
+  runner's lists apt fetches the package from its mirror even when given
+  the file. Fails unless fontconfig then lists a font for Simplified and
+  Traditional Chinese, Japanese and Korean.
+runs:
+  using: composite
+  steps:
+    - id: meta
+      shell: bash
+      run: |
+        # The package `apt-get install fonts-noto-cjk` installed on the
+        # ubuntu-26.04 runner before this action (Ubuntu 26.04 "resolute",
+        # main; it has no dependencies): the font the coverage baseline was
+        # measured with. A new version goes here with its SHA-256 (the
+        # Packages index of the release) and may move clipped labels.
+        version="1:20240730+repack1-1build1"
+        sha256="be378a571b8f49b4b9146f7d13b31990950d35ee3e0bf1999f554c3ed5670dc0"
+        file="fonts-noto-cjk_${version#*:}_all.deb"
+        {
+          echo "version=$version"
+          echo "sha256=$sha256"
+          echo "file=$file"
+          echo "pool=pool/main/f/fonts-noto-cjk/$file"
+          echo "dir=$HOME/.cache/cjk-font"
+          echo "key=fonts-noto-cjk-${version#*:}-${sha256:0:16}"
+        } >> "$GITHUB_OUTPUT"
+    - id: cache
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ steps.meta.outputs.dir }}
+        key: ${{ steps.meta.outputs.key }}
+    - name: Download fonts-noto-cjk (cache miss)
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        DIR: ${{ steps.meta.outputs.dir }}
+        FILE: ${{ steps.meta.outputs.file }}
+        POOL: ${{ steps.meta.outputs.pool }}
+        SHA256: ${{ steps.meta.outputs.sha256 }}
+      run: |
+        mkdir -p "$DIR"
+        part="$DIR/$FILE.part"
+        # The runner's own mirror first. A try ends after a minute, or after
+        # 15 seconds below 1 MB/s (the file is 61 MB); the checksum decides.
+        for round in 1 2; do
+          for mirror in http://azure.archive.ubuntu.com/ubuntu http://archive.ubuntu.com/ubuntu \
+                        https://mirrors.edge.kernel.org/ubuntu; do
+            if curl --fail --silent --show-error --location --connect-timeout 15 --max-time 60 \
+                 --speed-limit 1000000 --speed-time 15 --output "$part" "$mirror/$POOL" &&
+               echo "$SHA256  $part" | sha256sum --check --quiet --strict; then
+              mv "$part" "$DIR/$FILE"
+              echo "fetched $FILE from $mirror"
+              exit 0
+            fi
+            rm -f "$part"
+            echo "::warning::$FILE not fetched from $mirror (round $round)"
+          done
+          sleep 10
+        done
+        echo "::error::$FILE could not be downloaded"
+        exit 1
+    # Saved right after the download: a later failing step must not throw it
+    # away. When another job of the run saved it first, this only warns.
+    - if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ steps.meta.outputs.dir }}
+        key: ${{ steps.meta.outputs.key }}
+    - name: Install fonts-noto-cjk
+      shell: bash
+      env:
+        DEB: ${{ steps.meta.outputs.dir }}/${{ steps.meta.outputs.file }}
+        SHA256: ${{ steps.meta.outputs.sha256 }}
+        VERSION: ${{ steps.meta.outputs.version }}
+      run: |
+        # Also on a cache hit: what dpkg installs as root is exactly the pinned file.
+        echo "$SHA256  $DEB" | sha256sum --check --quiet --strict ||
+          { echo "::error::$DEB is not the pinned package"; exit 1; }
+        # dpkg, not apt: the package has no dependencies, and apt, given the
+        # file, still fetches the package from the runner's mirror (its
+        # package lists have it). Three tries, for a dpkg lock that is held.
+        for try in 1 2 3; do
+          sudo env DEBIAN_FRONTEND=noninteractive timeout 60 dpkg -i "$DEB" && break
+          [ "$try" -lt 3 ] || { echo "::error::dpkg -i $DEB failed 3 times"; exit 1; }
+          echo "::warning::dpkg -i failed on try $try of 3; trying again in 20 s"
+          sleep 20
+        done
+        installed=$(dpkg-query -W -f '${Version}' fonts-noto-cjk)
+        [ "$installed" = "$VERSION" ] ||
+          { echo "::error::fonts-noto-cjk $installed installed, expected $VERSION"; exit 1; }
+        for lang in zh-cn zh-tw ja ko; do
+          test -n "$(fc-list ":lang=$lang" family)" ||
+            { echo "::error::no font for $lang"; exit 1; }
+        done
+        echo "fonts-noto-cjk $installed (cache hit: ${{ steps.cache.outputs.cache-hit == 'true' }})"

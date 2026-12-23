@@ -12,6 +12,12 @@ env:
   # `livecheck-baseline` writes it on every green push to main, the job
   # `livecheck` of a pull request compares with it.
   BASELINE_BRANCH: livecheck-baseline
+  # A cache restore (actions/cache, setup-node's npm cache) whose download
+  # stalls counts as a miss after three minutes instead of ten: what was not
+  # restored is then downloaded, with a retry (#121). The caches are below
+  # 100 MB. The rest of a restore (looking the cache up, unpacking it) is
+  # bounded by the steps' own time limits.
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: 3
 
 jobs:
   check:
@@ -21,12 +27,17 @@ jobs:
       locales: ${{ steps.locales.outputs.locales }}
       matrix: ${{ steps.locales.outputs.matrix }}
     steps:
+      # The steps that download have time limits, as in the live check jobs.
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
+        timeout-minutes: 5
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: npm ci
+        timeout-minutes: 8
+        run: bash .github/scripts/retry.sh 2 npm ci
       - name: Generated dictionaries are up to date
         run: |
           npm run dict
@@ -42,6 +53,7 @@ jobs:
           cat "$GITHUB_OUTPUT"
       - name: Install the bb version the dictionaries target
         id: bb
+        timeout-minutes: 12
         uses: ./.github/actions/bb-app
       - run: npm run build
       - name: bb plugin publish --check (bb 0.51 and later)
@@ -94,28 +106,34 @@ jobs:
         locale: ${{ fromJSON(needs.check.outputs.matrix) }}
     permissions:
       contents: read
+    # Each step that downloads has a time limit, above the worst case of its
+    # own tries (npm ci and bb-app: .github/scripts/retry.sh; the font: its
+    # action), so that a fetch that stalls fails or is tried again in minutes
+    # instead of holding the job until its timeout (#121). A cache restore
+    # whose download stalls counts as a miss after SEGMENT_DOWNLOAD_TIMEOUT_MINS.
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
+        timeout-minutes: 5
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: npm ci
+        timeout-minutes: 8
+        run: bash .github/scripts/retry.sh 2 npm ci
       # The runner has no CJK font: without it Chinese, Japanese and Korean
       # text shows boxes, in those languages and in the language menu of every
       # other one (it names each language in its own script). Noto CJK covers
       # Hangul and Traditional Chinese too. Cyrillic (ru, uk) and Latin (de, es,
-      # pt-BR) need no extra font.
-      - name: Install a CJK font
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
-          test -n "$(fc-list :lang=zh-cn family)" || { echo "::error::no CJK font"; exit 1; }
-          test -n "$(fc-list :lang=ja family)" || { echo "::error::no Japanese font"; exit 1; }
-          test -n "$(fc-list :lang=ko family)" || { echo "::error::no Korean font"; exit 1; }
-          test -n "$(fc-list :lang=zh-tw family)" || { echo "::error::no Traditional Chinese font"; exit 1; }
+      # pt-BR) need no extra font. The package is pinned and cached, and
+      # installed without apt (see the action).
+      - name: Install the CJK font
+        timeout-minutes: 15
+        uses: ./.github/actions/cjk-font
       - name: Install the bb version the dictionaries target
         id: bb
+        timeout-minutes: 12
         uses: ./.github/actions/bb-app
       - name: Live check
         env:
