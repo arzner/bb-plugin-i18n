@@ -1148,9 +1148,10 @@ export const LABEL_PLACES = [
     shapes: ["View all {name}"],
     holds: ["aria-label"],
     element: "section.\\@container\\/resource-shelf > div:first-child > div.shrink-0 > a[aria-label]",
+    // The shelf's header (its heading and its link), not the shelf: its cards change often.
     told: {
-      scope: "section.\\@container\\/resource-shelf",
-      at: ":scope > div:first-child > div.min-w-0.flex-1 > div.flex.min-w-0.items-center > .truncate",
+      scope: "section.\\@container\\/resource-shelf > div:first-child",
+      at: ":scope > div.min-w-0.flex-1 > div.flex.min-w-0.items-center > .truncate",
       english: ["{name}"],
     },
     shown: "bb-label",

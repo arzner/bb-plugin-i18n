@@ -413,6 +413,8 @@ const THREAD_SPLIT_MAP = '[data-sidebar-thread-trailing-indicator] svg[role="img
  * hints only (#375, part 3).
  */
 const PHONE_RECENT_THREAD = "section[data-root-compose-mobile-recents] a[aria-label]";
+/** A recent thread's title on a phone's home screen, and what it holds (`queueRecentThread`). */
+const PHONE_RECENT_TITLE = `${PHONE_RECENT_THREAD} ${THREAD_TITLE}, ${PHONE_RECENT_THREAD} ${THREAD_TITLE} *`;
 /** A project variable's row in Settings → Projects (ProjectsSettingsSection `Ce`, `we`) and its value field. */
 const VARIABLE_ROW = "div.\\@container\\/variable";
 const VARIABLE_VALUE = "div.relative > input[aria-label]";
@@ -722,17 +724,58 @@ const TOLD_TEXT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPla
   (row) => row.told !== undefined && row.holds.includes("text"),
 );
 /**
+ * The places of the table whose hints the code of their own place reads
+ * again (`queueProviderNotice`: the notice's section, #294, #428), not
+ * `queueToldLabels`: their scope ("section[aria-label]") holds bb's
+ * toaster and other sections whose texts change often.
+ */
+const OWN_REREAD_PLACES: ReadonlySet<string> = new Set(["provider-setup"]);
+/**
  * The rows whose label is a hint, or the text of a tooltip read in the
  * place of its trigger, that bb's words beside it tell (#375, part 3,
  * `queueToldLabels`).
  */
 const TOLD_HINT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPlace[]).filter(
-  (row) => row.told !== undefined && row.holds.some((holder) => holder !== "text"),
+  (row) => row.told !== undefined && row.holds.some((holder) => holder !== "text") && !OWN_REREAD_PLACES.has(row.place),
 );
 /** An editor: what a person types, never bb's words that tell a place. */
 const EDITABLE = '[contenteditable="true"], [contenteditable=""]';
-/** Their scopes, one selector. */
-const TOLD_SCOPES = [...new Set([...TOLD_TEXT_ROWS, ...TOLD_HINT_ROWS].flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
+/** The scopes of each kind of row, one selector each. */
+const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
+const TOLD_HINT_SCOPES = [...new Set(TOLD_HINT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
+/** The parts of a selector list, split at its commas outside brackets and parentheses. */
+function selectorParts(list: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < list.length; index += 1) {
+    const char = list[index]!;
+    if (char === "(" || char === "[") depth += 1;
+    else if (char === ")" || char === "]") depth -= 1;
+    else if (char === "," && depth === 0) {
+      parts.push(list.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  parts.push(list.slice(start).trim());
+  return parts.filter((part) => part.length > 0);
+}
+/**
+ * The told words of the hint rows as elements of the page, each `at` in its
+ * scope: a text bb changes in place is one of them, or no hint's place
+ * changes (`queueToldLabels`).
+ */
+const TOLD_HINT_WORDS = [
+  ...new Set(
+    TOLD_HINT_ROWS.flatMap((row) =>
+      toldOf(row).flatMap((told) =>
+        selectorParts(told.scope).flatMap((scope) =>
+          selectorParts(told.at).map((at) => (at.startsWith(":scope") ? `${scope}${at.slice(":scope".length)}` : `${scope} ${at}`)),
+        ),
+      ),
+    ),
+  ),
+].join(",");
 /** bb's icon, the root of one, or the element that labels one (a glyph). */
 const GLYPH = '[data-icon], [data-icon-root], [role="img"]';
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
@@ -2615,20 +2658,29 @@ export class Translator {
     // What bb changed, and each scope above it, as the prototypes have them:
     // any may be a form (`dom`).
     const changed = dom.elementOf(node);
-    // bb's words that tell a place never stand in an editor (the composer's
-    // text, in the same scope as its send button, changes as a person types).
-    if (changed === null || dom.closest(changed, EDITABLE) !== null) return;
-    const above = (scope: Element): Element | null => {
+    if (changed === null) return;
+    const above = (scopes: string) => (scope: Element): Element | null => {
       const parent = dom.parent(scope);
-      return parent === null ? null : dom.closest(parent, TOLD_SCOPES);
+      return parent === null ? null : dom.closest(parent, scopes);
     };
-    for (let scope = dom.closest(changed, TOLD_SCOPES); scope !== null; scope = above(scope)) {
+    const aboveText = above(TOLD_SCOPES);
+    for (let scope = dom.closest(changed, TOLD_SCOPES); scope !== null; scope = aboveText(scope)) {
       for (const row of TOLD_TEXT_ROWS) {
         if (!toldOf(row).some((told) => dom.matches(scope, told.scope))) continue;
         for (const label of dom.querySelectorAll(scope, row.reread ?? row.element)) {
           if (!label.contains(changed)) this.requeueTexts(label);
         }
       }
+    }
+    // The hint rows (part 3): a text bb changed in place counts only where
+    // it is told words themselves (one `matches`; texts change all the time
+    // in a timeline); nodes bb added or removed, anywhere in a scope. bb's
+    // words that tell a place never stand in an editor (the composer's text,
+    // in the same scope as its send button, changes as a person types).
+    if (dom.isElement(node) ? false : !dom.matches(changed, TOLD_HINT_WORDS)) return;
+    if (dom.closest(changed, EDITABLE) !== null) return;
+    const aboveHint = above(TOLD_HINT_SCOPES);
+    for (let scope = dom.closest(changed, TOLD_HINT_SCOPES); scope !== null; scope = aboveHint(scope)) {
       for (const row of TOLD_HINT_ROWS) {
         if (!toldOf(row).some((told) => dom.matches(scope, told.scope))) continue;
         const selector = row.reread ?? row.element;
@@ -2648,7 +2700,10 @@ export class Translator {
    */
   private queueRecentThread(node: Node): void {
     const changed = dom.elementOf(node);
-    const link = changed === null ? null : dom.closest(changed, PHONE_RECENT_THREAD);
+    if (changed === null) return;
+    // A text bb changed: only one of a recent thread's title (one `matches`).
+    if (!dom.isElement(node) && !dom.matches(changed, PHONE_RECENT_TITLE)) return;
+    const link = dom.closest(changed, PHONE_RECENT_THREAD);
     if (link !== null) this.queue.add(link);
   }
 
