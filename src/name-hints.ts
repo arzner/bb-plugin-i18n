@@ -925,8 +925,9 @@ const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>(
   ["The generation was interrupted {name} times in a row in its {name2} phase", [DIGITS]],
   ["Claude Code API retry {name}/{name2} after {name3}ms: {name4}", [DIGITS, DIGITS, DIGITS]],
   // The bodies' entries (#394): bb's numbers digits only, a picture's size
-  // as bb harness writes it, an answer's value as the plugins write it, any
-  // other value on one line, so a provider's notice of several lines (a
+  // as bb harness writes it, an answer's value as the plugins write it, the
+  // cause after "bb answered the agent … because …:" as it comes, any other
+  // value on one line, so a provider's notice of several lines (a
   // configuration warning's summary and details) is none.
   ["Stop reason: {name}", [ONE_LINE]],
   ["Run codex mcp login {name} on the machine running this thread, then send a message.", [ONE_LINE]],

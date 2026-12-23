@@ -1068,7 +1068,7 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       ["bb answered the agent without you", "bb answered the agent with an error because it could not read the answer it received.", null],
       ["bb answered the agent without you", "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.", null],
       ["bb answered the agent without you", "bb answered the agent with an error because it could not show the question: the AskUserQuestion input is invalid.", ["the AskUserQuestion input is invalid"]],
-      ["bb answered the agent without you", 'bb answered the agent with "cancelled" because it could not show the question: a confirm dialog needs yes or no.', ['"cancelled"', "a confirm dialog needs yes or no"]],
+      ["bb answered the agent without you", 'bb answered the agent with "cancelled" because it could not show the question: select requests require a non-empty options list.', ['"cancelled"', "select requests require a non-empty options list"]],
       ["bb answered the agent without you", 'bb answered the agent with "cancel" because it stopped waiting for your answer: the interaction was cancelled.', ['"cancel"', "the interaction was cancelled"]],
       ["bb answered the agent without you", "bb answered the agent with an error because it stopped waiting for your answer: Thread session not found.", ["Thread session not found"]],
       ["bb answered the agent without you", 'bb answered the agent with "cancelled" because it could not read the answer it received.', ['"cancelled"']],
