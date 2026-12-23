@@ -38,6 +38,13 @@ describe("plan", () => {
     ]);
   });
 
+  it("passes the popover pass's mode on (#132)", () => {
+    expect(plan(["--popovers", "off", "--locale", "ru"], { meta }).args).toEqual([
+      "--no-threads", "--bb-version", "0.51.0", "--out", "/out", "--locale", "ru", "--popovers", "off",
+    ]);
+    expect(plan([], { meta }).args).not.toContain("--popovers");
+  });
+
   it("passes routes after --, so that the check never reads them as options", () => {
     expect(plan(["/settings", "/automations"], { meta }).args.slice(-3)).toEqual(["--", "/settings", "/automations"]);
     const planned = plan(["--", "--keep", "--locale"], { meta });

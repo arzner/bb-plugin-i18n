@@ -65,6 +65,7 @@ const OPTIONS = {
   "no-threads": { type: "boolean", default: false },
   shots: { type: "string" },
   keep: { type: "boolean", default: false },
+  popovers: { type: "string" },
   rebuild: { type: "boolean", default: false },
 };
 
@@ -94,6 +95,8 @@ export function plan(argv, { cwd = process.cwd(), meta } = {}) {
     args.push("--shots", "/shots");
   }
   if (values.locale) args.push("--locale", values.locale);
+  // The popover pass (#132): its mode as given, checked inside by the check itself.
+  if (values.popovers !== undefined) args.push("--popovers", values.popovers);
   if (values.port) {
     // The container rejects 38886-38887 even on its own loopback.
     const port = Number(values.port);

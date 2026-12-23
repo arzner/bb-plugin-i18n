@@ -3,6 +3,70 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.123 (bb 0.52.0)
+
+- The live check has a popover pass (#132, `tools/livecheck-popovers.mjs`):
+  on every screen, at desktop width and on the phone (its drawer
+  included), it opens the menus, selects, popovers and pickers by their
+  triggers' role and `aria-haspopup`, and at desktop width the context
+  menus (a right click on what React gives an `onContextMenu`: a thread's
+  row, the sidebar footer's items), their submenus one level deep, the
+  tooltips (a hover) and the title tooltips (read as the browser shows
+  them). Each popup is scored inside itself alone and closed with
+  Escape, twice at most. It only opens: no item is ever clicked, nor a
+  trigger twice, and a trigger stays closed when it is disabled, a link, a
+  form's submit or reset button (`form="…"` too), a toggle
+  (`aria-pressed`), an item of an open menu, a text field, or its label
+  says it acts (a skip list on bb's English, which the check keeps for
+  every label the plugin writes over, on what `aria-labelledby` names and
+  on a long text whole, and on the language's translations: delete, send,
+  sign in, install, turn on, maximize, leave bb, …), when it acts on a
+  click by itself (a label, a summary, a native select, a switch, a
+  checkbox, a tab) and when it sits inside another control. The pointer
+  goes onto a trigger first, at the point the click is to land, for 450 ms
+  (longer than bb's hover delays); a popup the hover opens is scored
+  without a click, a trigger with a hover handler is only hovered, and a
+  trigger that then changed, falls under the skip list or has something
+  else at that point is left alone, else the button goes down and up
+  there. Each trigger is opened once per layout (bb's frame and every
+  row's "More" once), at most 12 triggers per screen and 150 popups per
+  layout, submenus (two per menu) and tooltips included (`--popovers
+  sample`: 4 and 40; `--popovers off`, also through `livecheck:docker`). A
+  popup that does not close, a trigger that leaves the page or a screen
+  left covered is a problem of the pass, named without labels that may be
+  names; the route is opened again in a fresh page, as is a route that is a
+  fragment of the page open before. The pass is
+  reported apart from the screens (`popovers` of report.json, a section of
+  report.md, screenshots in `<language>/popovers/` only where there is
+  something to report), without names: a popover is named by its
+  trigger's label only where that is one of bb's strings, a text left is
+  listed as bb's string or its template, else as "none of bb's strings",
+  and a clipped label by its text only where that is a translation of the
+  dictionary. The coverage of the screens and the gate are as before. The pull request comment shows it against
+  main's baseline, which keeps its numbers from now on;
+  `--fail-on-popovers` of the gate makes its clipped labels fail. CI runs
+  the full pass, about a minute and a half per language.
+- The plugin's own collection of untranslated strings runs on the live
+  check's throwaway bb during the whole walk (#133), the popover pass and
+  the dialogs included: `collected` of report.json and a section of
+  report.md per language. main's baseline keeps the languages whose
+  collection was read, and the pull request comment lists the strings
+  main's baseline does not have, the gaps a new bb release or screen
+  brings, by name; a language main has no collection of is named, not
+  compared, one this run could not read is a warning, and a list cut at
+  500 strings here or on main is said to be. Informational only; a part of
+  the baseline the gate cannot read is left out, and a popover pass of
+  another mode than main's is not compared (a merge of mixed modes says
+  so).
+- The live check's smoke has a fifth scenario, `popovers`: stand-in pages
+  whose menus the sample must open exactly once each, in order, within its
+  limit (the stand-in records what opens), whose tooltip, title and a
+  link's context menu it must score at desktop width, whose skip-list
+  trigger, link, submit and reset buttons, button of a form elsewhere,
+  toggle and menu items must never act (none of them may reach the
+  stand-in), and whose stubborn menus must end as problems of the pass,
+  not of the run.
+
 ## 0.12.122 (bb 0.52.0)
 
 - Every description of the plugin catalog fits its card's two lines
