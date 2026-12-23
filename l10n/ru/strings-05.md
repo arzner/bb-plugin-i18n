@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Password | Пароль |  | `src/wave2-10.json` |
 | Paste | Вставить | ThreadTerminalView (text, label) | `src/bb-0.50.json` |
 | Paste code#state here | Вставь сюда code#state | plugin account-pool (placeholder) | `src/bb-0.50-plugins.json` |
 | Paste the address the browser ended on | Вставь адрес, на котором остановился браузер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -909,7 +910,7 @@
 | Run bb mcp-gateway import --help. | Выполни bb mcp-gateway import --help. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run bb threads in on-demand, isolated sandboxes | Запускать треды bb в изолированных песочницах по требованию | marketplace, plugin environment-modal-sandbox (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Run bb threads with ACP agents (supports Cursor, opencode, omp and more). | Ведёт треды bb на агентах ACP (поддерживаются Cursor, opencode, omp и другие). |  | `core.json` |
-| Run bb threads with ACP agents (supports Grok Build, opencode, omp and more). | Ведёт треды bb на агентах ACP (поддерживаются Grok Build, opencode, omp и другие). | marketplace, plugin provider-acp (description, manifest.description) | `src/bb-0.51.json` |
+| Run bb threads with ACP agents (supports Grok Build, opencode, omp and more). | Ведёт треды bb на агентах ACP (поддержка Grok Build, opencode, omp и других). | marketplace, plugin provider-acp (description, manifest.description) | `src/bb-0.51.json` |
 | Run bb threads with agy, the Antigravity CLI. | Запуск тредов bb через agy, CLI Antigravity. |  | `src/wave6.json` |
 | Run bb threads with Claude Code. | Ведёт треды bb на Claude Code. | marketplace, plugin provider-claude-code (description, manifest.description) | `core.json` |
 | Run bb threads with Codex. | Ведёт треды bb на Codex. | marketplace, plugin provider-codex (description, manifest.description) | `core.json` |
@@ -1006,6 +1007,5 @@
 | Scan machine | Сканировать машину | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scan or enter a code. | Отсканируй или введи код. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan. | Просканируй эту машину, чтобы оценить файлы тредов и найти то, что можно очистить. При сканировании ничего не удаляется. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Scan this on the other device, or enter the code on its sign-in screen. | Отсканируй это на другом устройстве или введи код на его экране входа. | SettingsView (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

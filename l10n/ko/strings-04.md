@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open on GitHub | GitHub에서 열기 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | GitHub에서 열기 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | skills.sh에서 열기 | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | 포커스된 입력창의 모델 선택기를 열거나 닫습니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1007,6 +1008,5 @@
 | Send agent | 에이전트 보내기 | plugin github (text) | `src/bb-0.51-10.json` |
 | Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | bb 개선에 도움이 되도록 앱 시작, 설정 진행 상황, 기능 사용 같은 익명 사용 데이터를 보냅니다. 끄면 이 서버에 즉시 적용됩니다. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Send BB introduction | BB 소개 보내기 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Send later | 나중에 보내기 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

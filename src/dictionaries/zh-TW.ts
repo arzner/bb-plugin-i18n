@@ -133,6 +133,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Add address": "新增位址",
   "Add an Anthropic API key": "新增 Anthropic API 金鑰",
   "Add an account to": "新增帳號至",
+  "Add and enable a Claude or Codex account with `bb pool account add`.": "使用 `bb pool account add` 新增並啟用 Claude 或 Codex 帳號。",
   "Add another": "再新增一個",
   "Add another account": "新增其他帳號",
   "Add another machine": "新增另一台機器",

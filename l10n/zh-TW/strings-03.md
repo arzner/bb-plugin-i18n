@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide footer | 隱藏頁尾 | index (text) | `src/bb-0.51-03.json` |
 | Hide from | 隱藏自 | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 從清單中隱藏 | plugin thread-list (label) | `src/bb-0.51-09.json` |
@@ -1017,6 +1018,5 @@
 | Open Mermaid diagram | 開啟 Mermaid 圖表 | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Open new tab | 開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open new tab in this pane | 在此窗格中開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open on GitHub | 在 GitHub 上開啟 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

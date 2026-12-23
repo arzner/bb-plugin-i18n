@@ -374,7 +374,8 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * (`clippedPlaceholders`, #336:
  * `{ text, english, screen }` with `width` and `needed` of an input or of
  * a textarea's line that does not wrap, or `rows` and `lines` of a
- * textarea); the gate fails on neither of these two yet. Its window
+ * textarea); CI's gate fails on the first (`--fail-on-nested` of
+ * tools/livecheck-gate.mjs, #442), not yet on the placeholders. Its window
  * titles (`titles`, #110: `{ checked, translated, english }`, `english`
  * listing `{ text, screens, covered }`) are counted apart from the labels,
  * so the coverage stays comparable with the baseline of main.
@@ -504,7 +505,7 @@ export function renderMarkdown(report) {
       for (const item of data.clipped) lines.push(`- "${item.text}" on ${item.screen} (${clipRoom(item)})`);
     }
     if (data.clippedNested?.length) {
-      lines.push("", `### ${label}: clipped labels in child elements (not in the CI gate yet)`, "");
+      lines.push("", `### ${label}: clipped labels in child elements`, "");
       for (const item of data.clippedNested) lines.push(`- "${item.text}" on ${item.screen} (${clipRoom(item)})`);
     }
     if (data.clippedPlaceholders?.length) {

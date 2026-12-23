@@ -25,7 +25,7 @@
   },
   {
     "en": "Add persistent custom instructions to agent tasks on this bb host.",
-    "ru": "Добавляет постоянные пользовательские инструкции к задачам агентов на этом хосте bb."
+    "ru": "Добавляет постоянные пользовательские инструкции к задачам агентов на хосте bb."
   },
   {
     "en": "Add to chat",
@@ -341,7 +341,7 @@
   },
   {
     "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
-    "ru": "Позволяет любому провайдеру задать пользователю вопрос с вариантами ответа — так же, как это умеет AskUserQuestion в Claude Code."
+    "ru": "Любой провайдер может задать пользователю вопрос с вариантами, как AskUserQuestion в Claude Code."
   },
   {
     "en": "Loading",
@@ -773,7 +773,7 @@
   },
   {
     "en": "Securely request credentials from a user and reconcile them into dotenv files.",
-    "ru": "Безопасно запрашивает у пользователя учётные данные и складывает их в файлы dotenv."
+    "ru": "Безопасно запрашивает учётные данные у пользователя и сводит их в файлы dotenv."
   },
   {
     "en": "See what's taking up disk space on the bb server host, with drill-down by directory.",
@@ -889,7 +889,7 @@
   },
   {
     "en": "Top threads needing you on the homepage: errors, pending input, unread finished turns.",
-    "ru": "Показывает на главной треды, которым нужен ты: ошибки, ожидание ввода, непрочитанные завершённые ходы."
+    "ru": "На главной — треды, которым нужен ты: ошибки, ожидание ввода, непрочитанные ходы."
   },
   {
     "en": "Turn finished — reply needed",

@@ -173,6 +173,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Add address": "添加地址",
   "Add an Anthropic API key": "添加 Anthropic API 密钥",
   "Add an account to": "添加账号到",
+  "Add and enable a Claude or Codex account with `bb pool account add`.": "使用 `bb pool account add` 添加并启用 Claude 或 Codex 账号。",
   "Add another": "再添加一个",
   "Add another account": "添加其他账号",
   "Add another machine": "添加另一台机器",

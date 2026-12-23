@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5217 |
+| translated | 5218 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy notification |
-| [2](strings-02.md) | Copy on select | Hide from footer |
-| [3](strings-03.md) | Hide from list | Open on skills.sh |
-| [4](strings-04.md) | Open or close the focused composer's mod… | Send now |
-| [5](strings-05.md) | Send one message to several threads | Usage could not be collected. Showing la… |
-| [6](strings-06.md) | Usage could not be refreshed. | ⚡ agent |
+| [1](strings-01.md) | % left | Copy message |
+| [2](strings-02.md) | Copy notification | Hide from |
+| [3](strings-03.md) | Hide from footer | Open on GitHub ↗ |
+| [4](strings-04.md) | Open on skills.sh | Send later… |
+| [5](strings-05.md) | Send now | Usage could not be collected. |
+| [6](strings-06.md) | Usage could not be collected. Showing la… | ⚡ agent |
 
 ## Templates
 

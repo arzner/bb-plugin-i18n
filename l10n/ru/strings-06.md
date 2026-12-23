@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Scan this on the other device, or enter the code on its sign-in screen. | Отсканируй это на другом устройстве или введи код на его экране входа. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Scan this with the bb mobile app, or enter the code by hand. | Отсканируй его мобильным приложением bb или введи код вручную. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | scan to open on another device | отсканируй, чтобы открыть на другом устройстве |  | `src/wave2-07.json` |
 | Scan with your phone's camera. | Отсканируй камерой телефона. | plugin connect (text) | `src/bb-0.50-plugins.json` |
@@ -120,7 +121,7 @@
 | Sections | Разделы | plugin-frontend, plugin thread-list (aria-label, text, groupLabel +1) | `src/bb-0.50.json` |
 | Secure connection | Защищённое соединение | BrowserTabDeck (aria-label) | `src/batch2.json` |
 | Securely request credentials and write them to a dotenv file. | Безопасно запрашивать учётные данные и записывать их в файл dotenv. | plugin secrets (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Securely request credentials from a user and reconcile them into dotenv files. | Безопасно запрашивает у пользователя учётные данные и складывает их в файлы dotenv. | marketplace, plugin secrets (description, manifest.description) | `core.json` |
+| Securely request credentials from a user and reconcile them into dotenv files. | Безопасно запрашивает учётные данные у пользователя и сводит их в файлы dotenv. | marketplace, plugin secrets (description, manifest.description) | `core.json` |
 | Security | Безопасность | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Security Guidance | Рекомендации по безопасности |  | `src/wave6.json` |
 | Security Guidance plugin details | Сведения о плагине Security Guidance |  | `src/wave2-02.json` |
@@ -457,7 +458,7 @@
 | Signed-in devices | Устройства с выполненным входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Вход… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Выход… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.50-plugins.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Входит в аккаунт getbb.app от имени этого bb и хранит его серверные учётные данные для удалённого доступа и облачных сервисов. | marketplace, plugin bb-account (description, manifest.description) | `src/wave5.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Входит в getbb.app от имени этого bb и хранит учётные данные для удалённого доступа и облачных сервисов. | marketplace, plugin bb-account (description, manifest.description) | `src/wave5.json` |
 | Singleton context-management group has no message | В синглтон-группе управления контекстом нет сообщения |  | `src/wave3.json` |
 | Size | Размер | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Size preset | Пресет размера | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
@@ -1006,6 +1007,5 @@
 | This document was moved or deleted. | Этот документ переместили или удалили. | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | This environment has been archived. | Это окружение перемещено в архив. |  | `src/wave2-07.json` |
 | This environment is being archived. | Это окружение перемещается в архив. |  | `src/wave2-11.json` |
-| This evening | Сегодня вечером | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

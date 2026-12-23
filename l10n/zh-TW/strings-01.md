@@ -123,6 +123,7 @@
 | Add address | 新增位址 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | 新增帳號至 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | 新增 Anthropic API 金鑰 | plugin account-pool (title) | `src/bb-0.52-04.json` |
+| Add and enable a Claude or Codex account with \`bb pool account add\`. | 使用 \`bb pool account add\` 新增並啟用 Claude 或 Codex 帳號。 |  | `src/bb-0.52-catalog.json` |
 | Add another | 再新增一個 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Add another account | 新增其他帳號 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | 新增另一台機器 | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -1013,6 +1014,5 @@
 | Copy Markdown | 複製 Markdown | plugin inline-vis (title) | `src/bb-0.51-08.json` |
 | Copy markdown | 複製 Markdown | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy marketplace link | 複製外掛市集連結 | ToolsView (label) | `src/bb-0.51-02.json` |
-| Copy Mermaid source | 複製 Mermaid 原始碼 | thread-detail (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

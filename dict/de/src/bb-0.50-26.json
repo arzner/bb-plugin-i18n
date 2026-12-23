@@ -537,7 +537,7 @@
  },
  {
   "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
-  "de": "Lässt jeden Anbieter dem Nutzer eine Multiple-Choice-Frage stellen, so wie es AskUserQuestion in Claude Code nativ tut."
+  "de": "Lässt jeden Anbieter dem Nutzer eine Multiple-Choice-Frage stellen, wie AskUserQuestion in Claude Code."
  },
  {
   "en": "Schedule recurring and one-shot agent or script work.",
@@ -553,11 +553,11 @@
  },
  {
   "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
-  "de": "Meldet dieses bb bei deinem getbb.app-Konto an und verwahrt seine Server-Zugangsdaten für Fernzugriff und gehostete Dienste."
+  "de": "Meldet dieses bb bei getbb.app an, mit Server-Zugangsdaten für Fernzugriff und gehostete Dienste."
  },
  {
   "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
-  "de": "Thread-Titel, Commit-Nachrichten und Spracheingabe von bb cloud, in deinem bb-Konto enthalten."
+  "de": "Thread-Titel, Commit-Nachrichten und Spracheingabe von bb cloud, im bb-Konto."
  },
  {
   "en": "Control the BB introduction and bundled agent skills.",
@@ -569,7 +569,7 @@
  },
  {
   "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
-  "de": "Das Eingabefeld von bb: das Prompt-Feld mit Rich Text, @-Erwähnungen, Slash-Befehlen, Sprache und Anhängen."
+  "de": "Das Eingabefeld von bb: Rich Text, @-Erwähnungen, Slash-Befehle, Sprache, Anhänge."
  },
  {
   "en": "Concurrency limit",

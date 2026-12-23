@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send later | 나중에 보내기 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | 나중에 보내기… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | 지금 보내기 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | 여러 스레드에 메시지 하나 보내기 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
@@ -1007,6 +1008,5 @@
 | Updating todos | 할 일 업데이트 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Updating… | 업데이트하는 중… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.51-07.json` |
 | Upgrade command copied | 업그레이드 명령 복사됨 | SettingsView (successMessage) | `src/bb-0.51-07.json` |
-| Uploading | 업로드 중 | plugin composer (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

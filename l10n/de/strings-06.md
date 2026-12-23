@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the next provider for the composer, wrapping at the end. | Den nächsten Anbieter für das Eingabefeld wählen, am Ende wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Den nächsten sichtbaren Tab im rechten Bereich wählen, über geteilte Bereiche hinweg. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Select the previous model of the composer's provider, wrapping at the beginning. | Das vorherige Modell des Anbieters im Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Select the previous provider for the composer, wrapping at the beginning. | Den vorherigen Anbieter für das Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
@@ -304,7 +305,7 @@
 | Signed-in devices | Angemeldete Geräte | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Anmeldung läuft… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Wird abgemeldet… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.50-28.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Meldet dieses bb bei deinem getbb.app-Konto an und verwahrt seine Server-Zugangsdaten für Fernzugriff und gehostete Dienste. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.50-26.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Meldet dieses bb bei getbb.app an, mit Server-Zugangsdaten für Fernzugriff und gehostete Dienste. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.50-26.json` |
 | Singleton context-management group has no message | Die Singleton-Gruppe der Kontextverwaltung hat keine Nachricht |  | `src/bb-0.50-13.json` |
 | Size | Größe | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Size preset | Größenvoreinstellung | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
@@ -968,7 +969,7 @@
 | Thread timeline sender metadata context is missing | Kontext der Absender-Metadaten im Thread-Verlauf fehlt |  | `src/bb-0.50-14.json` |
 | Thread timeline turn-state context is missing | Kontext des Rundenstatus im Verlauf fehlt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Thread titles | Thread-Titel | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Thread-Titel, Commit-Nachrichten und Spracheingabe von bb cloud, in deinem bb-Konto enthalten. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.50-26.json` |
+| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Thread-Titel, Commit-Nachrichten und Spracheingabe von bb cloud, im bb-Konto. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.50-26.json` |
 | Thread transferred to new parent | Thread an einen neuen übergeordneten Thread übertragen |  | `src/bb-0.52-notices.json` |
 | Thread working | Thread arbeitet | plugin-frontend (runtime) | `src/bb-0.50-17.json` |
 | Thread working with unsubmitted draft | Thread arbeitet, nicht gesendeter Entwurf vorhanden | plugin-frontend (working-draft) | `src/bb-0.50-17.json` |
@@ -1006,6 +1007,5 @@
 | Toggle diff | Diff ein-/ausblenden | plugin git (title) | `src/bb-0.50-30.json` |
 | Toggle focused chat pane size | Größe des fokussierten Chatbereichs umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle model picker | Modellauswahl umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Toggle panel | Bereich umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

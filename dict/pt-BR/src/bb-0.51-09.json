@@ -277,7 +277,7 @@
  },
  {
   "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
-  "pt-BR": "Inspecionar o armazenamento das máquinas e arquivar, mover para o armazenamento frio ou excluir conversas antigas automaticamente."
+  "pt-BR": "Armazenamento das máquinas: arquiva, move para o armazenamento frio ou exclui conversas antigas."
  },
  {
   "en": "Install Tailscale",
@@ -433,7 +433,7 @@
  },
  {
   "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
-  "pt-BR": "Deixe qualquer provedor fazer ao usuário uma pergunta de múltipla escolha, como o AskUserQuestion do Claude Code faz nativamente."
+  "pt-BR": "Deixe qualquer provedor fazer uma pergunta de múltipla escolha, como o AskUserQuestion do Claude Code."
  },
  {
   "en": "Limited by a parent thread",

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6549 |
+| translated | 6550 |
 | kept in English on purpose | 91 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Clear shortcut for Toggle sidebar |
-| [2](strings-02.md) | Clear sort | Expected squash merge action response. |
-| [3](strings-03.md) | Experimental | Loading models from the selected machine… |
-| [4](strings-04.md) | Loading models... | Password |
-| [5](strings-05.md) | Paste | Scan this on the other device, or enter… |
-| [6](strings-06.md) | Scan this with the bb mobile app, or ent… | This evening |
-| [7](strings-07.md) | This field is required. | 🧠 Extended |
+| [1](strings-01.md) | % left | Clear shortcut for Toggle panel |
+| [2](strings-02.md) | Clear shortcut for Toggle sidebar | Expected pull request ready action respo… |
+| [3](strings-03.md) | Expected squash merge action response. | Loading models |
+| [4](strings-04.md) | Loading models from the selected machine… | Passing |
+| [5](strings-05.md) | Password | Scan this machine to measure thread file… |
+| [6](strings-06.md) | Scan this on the other device, or enter… | This environment is being archived. |
+| [7](strings-07.md) | This evening | 🧠 Extended |
 
 ## Templates
 

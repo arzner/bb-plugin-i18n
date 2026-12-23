@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Preparing a reconnect command… | 正在准备重新连接命令… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Preparing an enrollment command… | 正在准备注册命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing environment | 正在准备环境 |  | `src/bb-0.52-setup.json` |
 | Preparing machine enrollment | 正在准备机器注册 | server (report.step) | `src/bb-0.52-03.json` |
@@ -1005,6 +1006,5 @@
 | Session Mode: build | 会话模式：build |  | `src/bb-0.51-04.json` |
 | Session Mode: Bypass Permissions | 会话模式：绕过权限 |  | `src/bb-0.51-04.json` |
 | Session Mode: Code | 会话模式：Code |  | `src/bb-0.51-04.json` |
-| Session Mode: Plan | 会话模式：计划 |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5285 |
+| translated | 5286 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copied |
-| [2](strings-02.md) | Copied image exceeds 35 MB | Goal usage limited |
-| [3](strings-03.md) | Good to know | Open bb settings. |
-| [4](strings-04.md) | Open browser | Searching |
-| [5](strings-05.md) | Searching bb tools | Unlimited |
-| [6](strings-06.md) | Unlink | ⚡ agent |
+| [1](strings-01.md) | % left | Cool, muted arctic blues |
+| [2](strings-02.md) | Copied | Goal paused |
+| [3](strings-03.md) | Goal usage limited | Open another bb desktop window. |
+| [4](strings-04.md) | Open bb settings. | Searched tools |
+| [5](strings-05.md) | Searching | unknown reason |
+| [6](strings-06.md) | Unlimited | ⚡ agent |
 
 ## Templates
 

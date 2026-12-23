@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send now | Надіслати зараз | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | Надіслати одне повідомлення в кілька тредів | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | Параметри надсилання | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | Надсилай push-повідомлення на свої зареєстровані телефони й планшети. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -227,7 +228,7 @@
 | Signed-in devices | Пристрої з виконаним входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Вхід… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Вихід… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Виконує вхід цього bb у твій обліковий запис getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Підключає цей bb до getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
 | Size | Розмір | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Size preset | Пресет розміру | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
 | Skill | Навичка | index, plugin skills (text) | `src/bb-0.51-06.json` |
@@ -784,7 +785,7 @@
 | Thread timeline renderer context is missing | Відсутній контекст рендерера стрічки треду | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | Відсутній контекст стану ходу в стрічці треду | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | Назви тредів | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Назви тредів, повідомлення комітів і голосове введення від bb cloud, що входять до твого облікового запису bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
+| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Назви тредів, повідомлення комітів і голосове введення від bb cloud у складі акаунта bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
 | Thread transferred to new parent | Тред передано новому батьківському треду |  | `src/bb-0.52-notices.json` |
 | Thread working | Тред працює | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
 | Thread working with unsubmitted draft | Тред працює, є ненадіслана чернетка | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
@@ -836,7 +837,7 @@
 | Tools | Інструменти | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Верхній рівень | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Верхній список | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Головні треди, яким потрібен ти, на головній сторінці: помилки, очікуване введення, непрочитані завершені ходи. |  | `src/bb-0.51-12.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Треди, яким потрібен ти, на головній: помилки, очікуване введення, непрочитані ходи. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | Порядок верхнього рівня, коли список упорядковано за машинами. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | Порядок верхнього рівня, коли список упорядковано за проєктами. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | Порядок верхнього рівня, коли список упорядковано хронологічно. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -1008,6 +1009,5 @@
 | Usage could not be collected for this account. Try refreshing usage. | Не вдалося зібрати дані про використання цього облікового запису. Спробуй оновити використання. |  | `core.json` |
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | Не вдалося зібрати дані про використання цього облікового запису. Спробуй оновити використання. Показано останнє оновлення. |  | `core.json` |
 | Usage could not be collected. | Не вдалося зібрати дані про використання. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
-| Usage could not be collected. Showing last update. | Не вдалося зібрати дані про використання. Показано останнє оновлення. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

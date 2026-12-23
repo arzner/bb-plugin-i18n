@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be refreshed. | No se pudo actualizar el uso. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | No se pudo actualizar el uso. Se muestra la última actualización. |  | `core.json` |
 | Usage has not been observed for this account. | Aún no se ha observado el uso de esta cuenta. |  | `core.json` |
 | Usage has not been observed for this account. Showing last update. | Aún no se ha observado el uso de esta cuenta. Se muestra la última actualización. |  | `core.json` |

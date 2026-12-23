@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading models from the selected machine... | Загрузка моделей с выбранной машины... | root-compose (text) | `src/wave2-03.json` |
 | Loading models... | Загрузка моделей... | root-compose, thread-and-compose, thread-detail (text) | `core.json` |
 | Loading more… | Загрузка ещё… | ToolsView, plugin skills (text) | `core.json` |
 | Loading new tab | Загрузка новой вкладки | workspace-route (aria-label) | `src/bb-0.50.json` |
@@ -1017,6 +1018,5 @@
 | part !== null); return ( | *same as English* |  | `src/wave2-12.json` |
 | Pass --origin with the address you open bb at. | Передай --origin с адресом, по которому ты открываешь bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Passing | Проверки прошли | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
-| Password | Пароль |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

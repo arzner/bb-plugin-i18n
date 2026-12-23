@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin dispatch hook failed | Dispatch-Hook des Plugins fehlgeschlagen | index (title) | `src/bb-0.50-03.json` |
 | Plugin examples | Plugin-Beispiele | ToolsView (tablistLabel) | `src/bb-0.50-25.json` |
 | Plugin files are missing. | Plugin-Dateien fehlen. | ToolsView (text) | `src/bb-0.50-03.json` |
 | Plugin Guide is unavailable in the catalog. | Plugin Guide ist im Katalog nicht verfügbar. | ToolsView (text) | `src/bb-0.50-25.json` |
@@ -531,7 +532,7 @@
 | Replaces the thread title in the thread header. | Ersetzt den Thread-Titel in der Kopfzeile des Threads. | ToolsView (text) | `src/bb-0.50-25.json` |
 | reply drafted | Antwortentwurf erstellt | ToolsView (text) | `src/bb-0.50-25.json` |
 | Reply in side chat | Im Nebenchat antworten | plugin side-chat (label, title) | `src/bb-0.50-32.json` |
-| Reply to messages in hidden side-chat forks rendered in a thread panel. | Auf Nachrichten in versteckten Nebenchat-Forks antworten, die in einem Thread-Bereich angezeigt werden. | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.50-27.json` |
+| Reply to messages in hidden side-chat forks rendered in a thread panel. | Auf Nachrichten in versteckten Nebenchat-Forks im Thread-Bereich antworten. | marketplace, plugin side-chat (description, manifest.description) | `src/bb-0.50-27.json` |
 | Reply to several selected threads at once from the sidebar. | Mehreren ausgewählten Threads auf einmal aus der Seitenleiste antworten. | marketplace, plugin bulk-reply (description, manifest.description) | `src/bb-0.52-01.json` |
 | Reply to several threads | Mehreren Threads antworten | SettingsView (label) | `src/bb-0.52-01.json` |
 | Reply to threads | Threads antworten | plugin bulk-reply (title) | `src/bb-0.52-01.json` |
@@ -829,7 +830,7 @@
 | Same workspace sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Dieselbe Sandbox des Arbeitsbereichs, Anfragen werden automatisch geprüft. Riskante Aktionen können trotzdem bei dir landen. |  | `src/bb-0.50-17.json` |
 | Sandbox sizes | Sandbox-Größen | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | Save | Speichern | AddMachineDialog, QueuedMessagesList, plugin account-pool +6 (text, label, submitLabel) | `src/bb-0.50-01.json` |
-| Save a composer draft as a manually sent queued message. | Einen Entwurf aus dem Eingabefeld als manuell zu sendende Nachricht in der Warteschlange speichern. | marketplace, plugin drafts (description, manifest.description) | `src/bb-0.50-27.json` |
+| Save a composer draft as a manually sent queued message. | Einen Entwurf aus dem Eingabefeld zum manuellen Senden in die Warteschlange stellen. | marketplace, plugin drafts (description, manifest.description) | `src/bb-0.50-27.json` |
 | Save a copy | Kopie speichern | plugin docs (text) | `src/bb-0.50-29.json` |
 | Save anyway | Trotzdem speichern |  | `src/bb-0.50-13.json` |
 | Save changes | Änderungen speichern | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
@@ -1006,6 +1007,5 @@
 | Select the next higher supported reasoning effort, wrapping after the highest. | Die nächsthöhere unterstützte Stufe des Denkaufwands wählen, nach der höchsten wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Select the next lower supported reasoning effort, wrapping before the lowest. | Die nächstniedrigere unterstützte Stufe des Denkaufwands wählen, vor der niedrigsten wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Select the next model of the composer's provider, wrapping at the end. | Das nächste Modell des Anbieters im Eingabefeld wählen, am Ende wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Select the next provider for the composer, wrapping at the end. | Den nächsten Anbieter für das Eingabefeld wählen, am Ende wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

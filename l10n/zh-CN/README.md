@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6483 |
+| translated | 6484 |
 | kept in English on purpose | 7 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code theme JSON must include a non-empty… |
-| [2](strings-02.md) | Code theme names may use letters, digits… | Failed to delete threads. |
-| [3](strings-03.md) | Failed to disable plugin | Manual |
-| [4](strings-04.md) | Manual compact buffer | Preparing a reconnect command… |
-| [5](strings-05.md) | Preparing an enrollment command… | Session Mode: Plan |
-| [6](strings-06.md) | Set a goal — keep working until the cond… | Type: Included in plugin |
-| [7](strings-07.md) | Type: Included in plugin, BB Official | 🧠 Extended |
+| [1](strings-01.md) | % left | Code mode only: the agent writes scripts… |
+| [2](strings-02.md) | Code theme JSON must include a non-empty… | Failed to delete thread. |
+| [3](strings-03.md) | Failed to delete threads. | Managed in |
+| [4](strings-04.md) | Manual | Preparing a command… |
+| [5](strings-05.md) | Preparing a reconnect command… | Session Mode: Code |
+| [6](strings-06.md) | Session Mode: Plan | Type: BB Official, User |
+| [7](strings-07.md) | Type: Included in plugin | 🧠 Extended |
 
 ## Templates
 

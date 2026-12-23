@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from footer | Прибрати з нижньої панелі | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | Приховати зі списку | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Приховати з бічної панелі | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | Приховати машини | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -107,7 +108,7 @@
 | Inspect and manage an environment's GitHub pull request | Переглядати пул-реквест GitHub середовища й керувати ним | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | Переглядати автоматизації (заплановані запуски агентів і скриптів) і керувати ними | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Досліджуй BB і керуй ним через CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Сховище машин: старі треди автоматично йдуть в архів, у холодне сховище або видаляються. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | Переглядати сховище й керувати зберіганням тредів (виведення в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Встановити | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
@@ -255,7 +256,7 @@
 | Leftover worktree cleanup finished | Очищення залишкових робочих дерев завершено | plugin storage-retention (worktrees) | `src/bb-0.51-09.json` |
 | Leftover worktrees | Залишкові робочі дерева | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Legacy HTTP+SSE is not supported. | Застарілий HTTP+SSE не підтримується. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Дозволяє будь-якому провайдерові ставити користувачу запитання з варіантами відповідей, як це нативно робить AskUserQuestion у Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
+| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Будь-який провайдер ставить користувачу запитання з варіантами, як AskUserQuestion у Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Дозволь BB керувати вбудованим браузером і браузерами на під’єднаних машинах, із вбудованим переглядом для сеансів без інтерфейсу. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let ChatGPT, Claude and other MCP clients control this bb | Дозволити ChatGPT, Claude та іншим клієнтам MCP керувати цим bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | Світла | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
@@ -1018,6 +1019,5 @@
 | Open new tab in this pane | Відкрити нову вкладку в цій області | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | Відкрити на GitHub | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | Відкрити на GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
-| Open on skills.sh | Відкрити на skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

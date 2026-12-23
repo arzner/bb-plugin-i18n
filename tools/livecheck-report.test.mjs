@@ -812,7 +812,7 @@ describe("renderMarkdown", () => {
     const text = renderMarkdown(mergeReports([one("de", {}, { clippedNested })], ["de"]));
     expect(text).toContain("| de | 90.0 % | 1 | 0 | 1 | 0 | – |\n| de@390 | 90.0 % | 1 | 0 | 0 | 0 | – |");
     expect(text).toContain(
-      "### de: clipped labels in child elements (not in the CI gate yet)\n\n" +
+      "### de: clipped labels in child elements\n\n" +
         '- "Das Eingabefeld von bb: das Prompt-Feld mit Rich Text." on extensions_plugins (40px high, needs 60px)\n',
     );
     expect(text).not.toContain("### de: clipped labels\n");

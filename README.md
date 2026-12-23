@@ -3019,10 +3019,10 @@ against the baseline of `main`; the label
 `coverage-drop-ok` allows a drop. Clipped placeholders do not fail it yet:
 the comment lists the rows that have some, and report.md the placeholders
 (`--fail-on-placeholders` of `tools/livecheck-gate.mjs` makes them fail
-like clipped labels; CI does not pass it yet, #336). Nor do clipped labels
-in child elements (#72; `--fail-on-nested`, not passed yet, #442) and
-window titles left English (#110, the count of distinct titles per row):
-the comment lists those rows too. The baseline is `baseline.json` on the
+like clipped labels; CI does not pass it yet, #336). Clipped labels in
+child elements (#72) do fail it, like clipped labels (`--fail-on-nested`,
+since #442). Window titles left English (#110, the count of distinct titles
+per row) do not: the comment lists those rows too. The baseline is `baseline.json` on the
 branch `livecheck-baseline`: the coverage numbers of the latest green push to
 `main`, committed there by the job `livecheck-baseline` (a branch does not
 expire like a workflow artifact). Without it the coverage is not compared, and

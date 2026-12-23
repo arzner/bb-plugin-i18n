@@ -509,7 +509,7 @@
  },
  {
   "en": "A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own.",
-  "pt-BR": "Um ambiente de agente ajustado para o bb, baseado no pi-durable: um agente que roda dentro do servidor do bb, sem máquina própria."
+  "pt-BR": "Ambiente de agente para o bb baseado no pi-durable: roda dentro do servidor do bb, sem máquina própria."
  },
  {
   "en": "A tool that is off is hidden from every agent.",

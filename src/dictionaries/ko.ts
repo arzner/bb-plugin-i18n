@@ -133,6 +133,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Add address": "주소 추가",
   "Add an Anthropic API key": "Anthropic API 키 추가",
   "Add an account to": "계정 추가 대상",
+  "Add and enable a Claude or Codex account with `bb pool account add`.": "`bb pool account add`로 Claude 또는 Codex 계정을 추가하고 활성화하세요.",
   "Add another": "하나 더 추가",
   "Add another account": "다른 계정 추가",
   "Add another machine": "다른 머신 추가",

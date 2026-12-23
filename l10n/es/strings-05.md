@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send one message to several threads | Enviar un mensaje a varios hilos | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | Opciones de envío | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | Envía mensajes push a tus teléfonos y tabletas registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | Enviar notificación de prueba | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -226,7 +227,7 @@
 | Signed-in devices | Dispositivos con sesión iniciada | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Iniciando sesión… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Cerrando sesión… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Inicia sesión de este bb en tu cuenta de getbb.app y guarda su credencial de servidor para el acceso remoto y los servicios alojados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Inicia sesión de este bb en getbb.app y guarda su credencial para el acceso remoto y los servicios alojados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
 | Size | Tamaño | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Size preset | Preajuste de tamaño | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
 | Skill | Habilidad | index, plugin skills (text) | `src/bb-0.51-06.json` |
@@ -835,7 +836,7 @@
 | Tools | Herramientas | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
 | Top level | Nivel superior | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Top list | Lista superior | plugin navigation (title) | `src/bb-0.51-10.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Los hilos que más te necesitan, en la página de inicio: errores, respuestas pendientes, turnos terminados sin leer. |  | `src/bb-0.51-12.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | En el inicio, los hilos que te necesitan: errores, respuestas pendientes, turnos sin leer. |  | `src/bb-0.51-12.json` |
 | Top-level order when organized by machine. | Orden superior al organizar por máquina. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized by project. | Orden superior al organizar por proyecto. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Top-level order when organized chronologically. | Orden superior al organizar cronológicamente. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -1008,6 +1009,5 @@
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | No se pudo recoger el uso de esta cuenta. Prueba a actualizar el uso. Se muestra la última actualización. |  | `core.json` |
 | Usage could not be collected. | No se pudo recoger el uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
 | Usage could not be collected. Showing last update. | No se pudo recoger el uso. Se muestra la última actualización. |  | `core.json` |
-| Usage could not be refreshed. | No se pudo actualizar el uso. |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

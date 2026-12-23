@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy Mermaid source | Mermaid 소스 복사 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | 메시지 복사 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 알림 복사 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 선택 시 복사 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
@@ -1013,6 +1014,5 @@
 | Hide Claude Code's native Workflow tool for bb threads. | bb 스레드에서 Claude Code 자체 Workflow 도구를 숨깁니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Hide details | 세부 정보 숨기기 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
 | Hide files | 파일 숨기기 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
-| Hide footer | 바닥글 숨기기 | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
