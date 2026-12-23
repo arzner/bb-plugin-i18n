@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 854 |
-| hints with the name their place shows | 278 |
+| hints with the name their place shows | 344 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 136 |
@@ -1220,10 +1220,10 @@ in its place, never for another label of the same shape.
 | Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}` に再接続しています… |
 | Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}` のサーバーを開いています… |
 | Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | プロジェクト「`{name}`」ですでに使われています。 |
-| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` コードブロック |
-| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` プラグイン。`{name2}` |
-| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` がクラッシュしました |
-| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` が動作しなくなりました。 |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | `{name}` コードブロック |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | `{name}` プラグイン。`{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}` がクラッシュしました |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}` が動作しなくなりました。 |
 | `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` をインストールできませんでした |
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` を更新できませんでした |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` のインストールログ |
@@ -1234,6 +1234,72 @@ in its place, never for another label of the same shape.
 | Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | ワークツリー `{name}` |
 | conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | `{name}` とコンフリクト |
 | behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | `{name}` より遅れ |
+| Parent of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 「`{name}`」の親フォルダー |
+| Rename folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | フォルダー「`{name}`」の名前を変更 |
+| Delete folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | フォルダー「`{name}`」を削除 |
+| Edit label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | ラベル「`{name}`」を編集 |
+| Delete label `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | ラベル「`{name}`」を削除 |
+| Edit preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | プリセット「`{name}`」を編集 |
+| Delete preset `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | プリセット「`{name}`」を削除 |
+| Detach `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | スレッド「`{name}`」の関連付けを解除 |
+| Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | スレッド「`{name}`」に通知 |
+| View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 「`{name}`」を表示 |
+| Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 「`{name}`」のアップロードを再試行 |
+| Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | タスク `{name}` を開く：`{name2}` |
+| Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | `{name}` を「タスク」で開く |
+| Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | プロバイダー「`{name}`」の操作 |
+| Override `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | `{name}` を上書き |
+| Value for `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | `{name}` の値 |
+| Value for variable `{name}` | Settings → Projects, a variable's override button and its value field (the variable's name) | 変数 `{name}` の値 |
+| Set up on `{name}` | a project's settings page, the button that sets the project up on a machine (the machine's name) | `{name}` でセットアップ |
+| Add `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | `{name}` を追加 |
+| Copy `{name}` | the dialog that adds a machine: a route's Add button (the route's name) and an address's copy button (the address) | `{name}` をコピー |
+| Settings (`{name}`) | the sidebar's settings button, with its shortcut | 設定（`{name}`） |
+| View all `{name}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | すべて表示：`{name}` |
+| `{name}` screenshots | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}` のスクリーンショット |
+| Update `{name}` to `{name2}` | the Plugins page: a catalog shelf's link (the shelf), a plugin's screenshots and its update button (the plugin, the version) | `{name}` を `{name2}` に更新 |
+| `{name}` failed | Settings → Updates, a machine's status while its provider CLIs failed to update (the provider's name, or their count) | 更新に失敗：`{name}` |
+| Next `{name}` | a thread's info panel, the automations section: an automation's next run (the time) | 次回の実行：`{name}` |
+| `{name}` (`{name2}`) stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title); a sidebar slot's plugin that crashed: the toast's description (the slot's title, the plugin's id) | `{name}`（`{name2}`）が動作しなくなりました。 |
+| Update to `{name}` failed | the toast of bb's update that failed (the version) | `{name}` への更新に失敗しました |
+| Configure `{name}` | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | `{name}` を設定してください |
+| Configure `{name}`. | the composer's send button while a send is blocked: its hint and its tooltip (the environment provider's name) | `{name}` を設定してください。 |
+| Viewed `{name}` | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | 確認済み：`{name}` |
+| Expand `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | `{name}` の差分を展開 |
+| Collapse `{name}` diff | a file's header in a diff: the Git plugin's Viewed checkbox and the GitHub plugin's toggle (the file) | `{name}` の差分を折りたたむ |
+| `{name}` is not running | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | プラグイン「`{name}`」が実行されていません |
+| `{name}` is incompatible | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | プラグイン「`{name}`」は互換性がありません |
+| `{name}` is not running: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | プラグイン「`{name}`」が実行されていません：`{name2}` |
+| `{name}` is incompatible: `{name2}` | the sidebar's warning of a plugin that is not running (the plugin's name, its detail) | プラグイン「`{name}`」は互換性がありません：`{name2}` |
+| In project `{name}` | the thread list, the icon of a thread from another project (the project's name) | プロジェクト「`{name}`」 |
+| Search: `{name}` | a list's folded search button, its tooltip (the query typed) | 検索：`{name}` |
+| Open `{name}` — {label} | a recent thread's link on a phone's home screen, its title and the row's status (bb's own in the language's words, a plugin's as written) | スレッド「`{name}`」を開く — {label} |
+| Clear `{name}` | a plugin's form field, its clear button (the field's title) | 「`{name}`」をクリア |
+| `{name}` in this thread | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | このスレッドの `{name}` |
+| `{name}` on for agents | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` をエージェントに有効化 |
+| `{name}` needs more access | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` に追加のアクセス権が必要です |
+| Add `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` を追加しますか？ |
+| Change `{name}`? | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` を変更しますか？ |
+| This project (`{name}`) | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | このプロジェクト（`{name}`） |
+| Project `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | プロジェクト `{name}` |
+| Sent as the `{name}` header. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` ヘッダーとして送信されます。 |
+| Sent as the `{name}` headers. | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` ヘッダーとして送信されます。 |
+| Keys for `{name}` | the MCP gateway: a connection's switch, a tool's switch, a sign-in's heading, an approval card's title and rows (the connection, the tool, the project, the headers) | `{name}` のキー |
+| Sign in to another `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | 別の `{name}` アカウントにサインイン |
+| Sign in to `{name}` again | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}` にもう一度サインイン |
+| Add an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}` の API キーを追加 |
+| Use an API key for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}` に API キーを使う |
+| Actions for `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | アカウント「`{name}`」の操作 |
+| New `{name}` account | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | 新しい `{name}` アカウント |
+| `{name}` API key | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | `{name}` の API キー |
+| Name of `{name}` | bb harness's sign-ins: the buttons of a provider and an account, a new account's heading, the API key's and the name's fields (the provider, the account) | 「`{name}`」の名前 |
+| Use `{name}` | the checkout picker, the row that uses the branch typed (the branch) | `{name}` を使用 |
+| Rendering `{name}` | the PDF viewer, its status while it renders the file (the file) | `{name}` を描画しています |
+| Runs `{name}` | the ACP agent registry, an agent's command (the command) | `{name}` を実行します |
+| Select `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | 「`{name}`」を選択 |
+| Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | 「`{name}`」の操作 |
+| `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`、共有中のポート`{name2}`件 |
+| .`{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | .`{name}` ファイル |
 
 ## The sidebar's usage panel
 

@@ -162,7 +162,7 @@ describe("the table of places (#375)", () => {
     }
   });
 
-  it("reads a value by the shape's words one way, of the row's kind", () => {
+  it("reads a value by one shape's words one way, of the row's kind", () => {
     const row = (shapes: readonly string[], value?: LabelPlace["value"]): LabelPlace => ({
       place: "test",
       where: "",
@@ -171,7 +171,10 @@ describe("the table of places (#375)", () => {
       element: "p",
       ...(value === undefined ? {} : { value }),
     });
-    expect(readLabel(row(["Configure {name}", "Configure {name}."]), "Configure Pi.")).toEqual({ shape: "Configure {name}.", names: ["Pi"] });
+    // Two shapes that read the same label leave it English (#375, part 3).
+    expect(readLabel(row(["Configure {name}", "Configure {name}."]), "Configure Pi.")).toBeNull();
+    expect(readLabel(row(["Configure {name}", "Configure {name}."]), "Configure Pi")).toEqual({ shape: "Configure {name}", names: ["Pi"] });
+    expect(readLabel(row(["{name} is not running: {name2}", "{name} is incompatible"]), "A is not running: B is incompatible")).toBeNull();
     expect(readLabel(row(["Currently {name}"], "version"), "Currently 1.4.0")).toEqual({ shape: "Currently {name}", names: ["1.4.0"] });
     expect(readLabel(row(["Currently {name}"], "version"), "Currently v2.0.0-beta.1")?.names).toEqual(["v2.0.0-beta.1"]);
     expect(readLabel(row(["Currently {name}"], "version"), "Currently investigating")).toBeNull();

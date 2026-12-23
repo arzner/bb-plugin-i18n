@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.117 (bb 0.52.0)
+## 0.12.118 (bb 0.52.0)
 
 - The live check's throwaway bb gets bb's plugin build toolchain before it
   starts (#425): esbuild and Tailwind at the versions that bb-app pins,
@@ -80,6 +80,41 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   are not scored, as before, and every screenshot of the run now masks
   the names of a provider's accounts. Two new screens: the coverage of a
   language moves with them.
+
+## 0.12.117 (bb 0.52.0)
+
+- The last labels around one free value, read in their places only (#375,
+  part 3), in all nine languages. Core screens: Tasks' row buttons
+  ("Delete folder <folder>", "Edit label <label>", "Edit preset <preset>",
+  "Detach <thread>", "Retry upload of <file>", "Open <key>: <title>",
+  "Open <key> in Tasks", …), Settings → Providers' menu ("Actions for
+  <provider>"), a project variable's override button and value field, a
+  project's "Set up on <machine>", the add-machine dialog's "Add <route>"
+  and "Copy <address>", the sidebar's "Settings (<shortcut>)", the Plugins
+  page ("View all <shelf>", "<plugin> screenshots" in the carousel and the
+  lightbox, a plugin page's "Update <plugin> to <version>"), Settings →
+  Updates' "<provider> failed" (and its count), an automation's next run
+  in a thread's info panel, the toasts of a sidebar slot's crashed plugin
+  and of bb's failed update, the composer's reason a send is blocked
+  ("Configure <provider>", its hint and its tooltip, told by the
+  environment picker), a diff's file header (Git's "Viewed <file>",
+  GitHub's "Expand <path> diff"), the sidebar's plugin warning ("<plugin>
+  is not running: <detail>"), the thread list's "In project <project>", a
+  list's folded search ("Search: <query>"), a phone's recent thread
+  ("Open <title> — <status>"), Settings → File openers ("<extensions>
+  files"). Rarer plugins: the MCP gateway's switches, sign-in heading and
+  approval card, bb harness's sign-ins, the checkout picker's "Use
+  <branch>", the PDF viewer's status, the ACP registry's command, storage
+  retention's development instances, bb connect's shared ports.
+- The table can read a tooltip in the place of its trigger, values of a
+  count, a release of bb and a time without the year, and a shelf's own
+  label in the language's words; a hint or an open tooltip is read again
+  when the words that tell its place change; a label two shapes of a row
+  read stays English.
+- English on purpose, with reasons in `dict/source/templates-excluded.json`:
+  toasts with no words of bb's beside them, the MCP gateway's import card
+  and project lists, and the rarest plugins' labels. Settings → Updates'
+  hints of a state and its action wait for #437.
 
 ## 0.12.116 (bb 0.52.0)
 

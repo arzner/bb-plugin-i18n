@@ -17,6 +17,7 @@ import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
 import {
   LABEL_PLACES,
+  THREAD_INDICATOR_LABELS,
   readLabel,
   readNotice,
   SETUP_BODY_FIRST_WORDS,
@@ -405,6 +406,20 @@ const THREAD_TITLE = ".bb-thread-title";
  */
 const THREAD_SPLIT_MAP = '[data-sidebar-thread-trailing-indicator] svg[role="img"]';
 /**
+ * A recent thread's link on a phone's home screen (bb 0.52 root-compose
+ * `Ll`, in `Rl`'s section): its `aria-label` "Open <title>", with bb's
+ * status after " — " where the row has one; the title is the text of its
+ * `ThreadTitleText` (no `title` there). Read by the `thread` place's name
+ * hints only (#375, part 3).
+ */
+const PHONE_RECENT_THREAD = "section[data-root-compose-mobile-recents] a[aria-label]";
+/** A recent thread's title on a phone's home screen, and what it holds (`queueRecentThread`). */
+const PHONE_RECENT_TITLE = `${PHONE_RECENT_THREAD} ${THREAD_TITLE}, ${PHONE_RECENT_THREAD} ${THREAD_TITLE} *`;
+/** A project variable's row in Settings → Projects (ProjectsSettingsSection `Ce`, `we`) and its value field. */
+const VARIABLE_ROW = "div.\\@container\\/variable";
+const VARIABLE_VALUE = "div.relative > input[aria-label]";
+
+/**
  * The split mini-map in a sidebar group's header (the same `$r`, while the
  * folded group holds a thread open in a split pane): its `aria-label`
  * "<name> — contains a thread open in split", read by the `group` place's
@@ -708,8 +723,63 @@ const TOLD_TEXT_LENGTH = 400;
 const TOLD_TEXT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPlace[]).filter(
   (row) => row.told !== undefined && row.holds.includes("text"),
 );
-/** Their scopes, one selector. */
+/**
+ * The places of the table whose hints the code of their own place reads
+ * again (`queueProviderNotice`: the notice's section, #294, #428), not
+ * `queueToldLabels`: their scope ("section[aria-label]") holds bb's
+ * toaster and other sections whose texts change often.
+ */
+const OWN_REREAD_PLACES: ReadonlySet<string> = new Set(["provider-setup"]);
+/**
+ * The rows whose label is a hint, or the text of a tooltip read in the
+ * place of its trigger, that bb's words beside it tell (#375, part 3,
+ * `queueToldLabels`).
+ */
+const TOLD_HINT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPlace[]).filter(
+  (row) => row.told !== undefined && row.holds.some((holder) => holder !== "text") && !OWN_REREAD_PLACES.has(row.place),
+);
+/** An editor: what a person types, never bb's words that tell a place. */
+const EDITABLE = '[contenteditable="true"], [contenteditable=""]';
+/** The scopes of each kind of row, one selector each. */
 const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
+const TOLD_HINT_SCOPES = [...new Set(TOLD_HINT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
+/** The parts of a selector list, split at its commas outside brackets and parentheses. */
+function selectorParts(list: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < list.length; index += 1) {
+    const char = list[index]!;
+    if (char === "(" || char === "[") depth += 1;
+    else if (char === ")" || char === "]") depth -= 1;
+    else if (char === "," && depth === 0) {
+      parts.push(list.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  parts.push(list.slice(start).trim());
+  return parts.filter((part) => part.length > 0);
+}
+/**
+ * The told words of the hint rows as elements of the page, each `at` in its
+ * scope, and what they hold: a text bb changes in place stands in one of
+ * them, or no hint's place changes (`queueToldLabels`; `labelTold` reads an
+ * `at` element's whole text).
+ */
+const TOLD_HINT_WORDS = [
+  ...new Set(
+    TOLD_HINT_ROWS.flatMap((row) =>
+      toldOf(row).flatMap((told) =>
+        selectorParts(told.scope).flatMap((scope) =>
+          selectorParts(told.at).flatMap((at) => {
+            const words = at.startsWith(":scope") ? `${scope}${at.slice(":scope".length)}` : `${scope} ${at}`;
+            return [words, `${words} *`];
+          }),
+        ),
+      ),
+    ),
+  ),
+].join(",");
 /** bb's icon, the root of one, or the element that labels one (a glyph). */
 const GLYPH = '[data-icon], [data-icon-root], [role="img"]';
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
@@ -2262,8 +2332,9 @@ export class Translator {
         this.queueMachineCheckbox(record.target);
         this.queueUsagePanel(record.target);
         if (places !== null) this.queueProviderNotice(record.target);
+        if (places !== null) this.queueRecentThread(record.target);
         if (places !== null) this.queueToldTitle(record.target);
-        if (places !== null) this.queueToldLabels(record.target);
+        if (places !== null) this.queueToldLabels(record.target, places);
         if (places !== null) this.queueToolCard(record.target);
         this.queueChildToggle(record.target);
       } else if (record.type === "attributes") {
@@ -2342,6 +2413,9 @@ export class Translator {
         // A sortable row's handle names another label now: the row's
         // controls read their label through it (#243).
         if (places !== null && record.attributeName === "aria-label") this.queueSortRowControls(record.target as Element, true);
+        // A variable's row named again (its Show and Remove buttons): its
+        // value field reads the name field, bb's fallback or a name (#375).
+        if (places !== null && record.attributeName === "aria-label") this.queueVariableValue(record.target as Element);
         // A provider's notice named again: its title and button read the
         // section's notice (#294).
         if (places !== null && record.attributeName === "aria-label" && dom.localName(record.target as Element) === "section") {
@@ -2351,6 +2425,8 @@ export class Translator {
         // changed: a touch sheet it titles is read again.
         if (places !== null && !places.groups && dom.matches(record.target as Element, MACHINE_SHEET_NAMERS)) places.groups = true;
       } else {
+        // A phone's recent thread whose title bb changed in place (#375, part 3).
+        if (places !== null) this.queueRecentThread(record.target);
         for (const added of record.addedNodes) {
           this.queue.add(added);
           if (this.rows !== null) this.added.add(added);
@@ -2359,7 +2435,7 @@ export class Translator {
           this.queueLabelledMenus(added);
           this.queueUsagePanel(added, true);
           if (places !== null) this.queueProviderNotice(added, true);
-          if (places !== null) this.queueToldLabels(added);
+          if (places !== null) this.queueToldLabels(added, places);
           // A timeline row's leading icon bb added beside its title (#358).
           if (dom.isElement(added)) this.queueIconRow(added as Element);
           // A schedule's glyph bb drew anew (#375).
@@ -2372,7 +2448,7 @@ export class Translator {
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
           if (places !== null) this.queueProviderNotice(record.target);
-          if (places !== null) this.queueToldLabels(record.target);
+          if (places !== null) this.queueToldLabels(record.target, places);
           for (const removed of record.removedNodes) {
             places?.removed(removed, record.target);
             // A provider's notice lost its alert: the section's hint is
@@ -2575,20 +2651,24 @@ export class Translator {
    * place's, or no longer: where a row's label may stand (`reread`, its
    * element by default: a description that is no longer the title's
    * neighbour is read again too). A change inside the label itself is
-   * queued anyway. Only the rows whose label is a text: a hint's place there (a
-   * provider's notice's section) is read again by its own place's code
-   * (`queueProviderNotice`).
+   * queued anyway. A row whose label is a hint (part 3): its element is read
+   * again, also where the told words stand inside it (a preset's button
+   * around its name), the scope itself included; one that holds a
+   * tooltip's text has its open tooltip read again (`NamedPlaces.linked`).
+   * A hint's place of its own code (a provider's notice's section) is read
+   * again there (`queueProviderNotice`).
    */
-  private queueToldLabels(node: Node): void {
+  private queueToldLabels(node: Node, places: NamedPlaces): void {
     // What bb changed, and each scope above it, as the prototypes have them:
     // any may be a form (`dom`).
     const changed = dom.elementOf(node);
     if (changed === null) return;
-    const above = (scope: Element): Element | null => {
+    const above = (scopes: string) => (scope: Element): Element | null => {
       const parent = dom.parent(scope);
-      return parent === null ? null : dom.closest(parent, TOLD_SCOPES);
+      return parent === null ? null : dom.closest(parent, scopes);
     };
-    for (let scope = dom.closest(changed, TOLD_SCOPES); scope !== null; scope = above(scope)) {
+    const aboveText = above(TOLD_SCOPES);
+    for (let scope = dom.closest(changed, TOLD_SCOPES); scope !== null; scope = aboveText(scope)) {
       for (const row of TOLD_TEXT_ROWS) {
         if (!toldOf(row).some((told) => dom.matches(scope, told.scope))) continue;
         for (const label of dom.querySelectorAll(scope, row.reread ?? row.element)) {
@@ -2596,6 +2676,53 @@ export class Translator {
         }
       }
     }
+    // The hint rows (part 3): a text bb changed in place counts only where
+    // it is told words themselves (one `matches`; texts change all the time
+    // in a timeline); nodes bb added or removed, anywhere in a scope. bb's
+    // words that tell a place never stand in an editor (the composer's text,
+    // in the same scope as its send button, changes as a person types).
+    if (dom.isElement(node) ? false : !dom.matches(changed, TOLD_HINT_WORDS)) return;
+    if (dom.closest(changed, EDITABLE) !== null) return;
+    const aboveHint = above(TOLD_HINT_SCOPES);
+    for (let scope = dom.closest(changed, TOLD_HINT_SCOPES); scope !== null; scope = aboveHint(scope)) {
+      for (const row of TOLD_HINT_ROWS) {
+        if (!toldOf(row).some((told) => dom.matches(scope, told.scope))) continue;
+        const selector = row.reread ?? row.element;
+        const elements = [...(dom.matches(scope, selector) ? [scope] : []), ...dom.querySelectorAll(scope, selector)];
+        for (const element of elements) {
+          this.queue.add(element);
+          if (row.holds.includes("tooltip")) places.linked(element, null);
+        }
+      }
+    }
+  }
+
+  /**
+   * bb changed something inside a phone's recent thread's link (`node`, a
+   * text, an element, the parent of a removed node): the link reads its
+   * hint by the title in it (`nameHint`), so it is read again (#375, part 3).
+   */
+  private queueRecentThread(node: Node): void {
+    const changed = dom.elementOf(node);
+    if (changed === null) return;
+    // A text bb changed: only one of a recent thread's title (one `matches`).
+    if (!dom.isElement(node) && !dom.matches(changed, PHONE_RECENT_TITLE)) return;
+    const link = dom.closest(changed, PHONE_RECENT_THREAD);
+    if (link !== null) this.queue.add(link);
+  }
+
+  /**
+   * A hint in a project variable's row changed (`element`): bb names the
+   * row's buttons by what its name field holds ("Show <name>", "Remove
+   * <name>", bb's "value" and "variable" while it is empty), and its value
+   * field reads that field (`project-variable`), which React fills without
+   * a change bb's markup shows otherwise, so the field is read again (#375,
+   * part 3).
+   */
+  private queueVariableValue(element: Element): void {
+    const row = dom.closest(element, VARIABLE_ROW);
+    if (row === null) return;
+    for (const field of dom.querySelectorAll(row, VARIABLE_VALUE)) if (field !== element) this.queue.add(field);
   }
 
   /**
@@ -2672,6 +2799,12 @@ export class Translator {
     if (!dom.isElement(node)) return;
     const element = node as Element;
     const title = dom.matches(element, THREAD_TITLE) ? element : dom.querySelector(element, THREAD_TITLE);
+    // A phone's recent thread reads its link by the title in it (#375, part 3).
+    const recent = title?.closest(PHONE_RECENT_THREAD);
+    if (recent != null) {
+      this.queue.add(recent);
+      return;
+    }
     const row = title?.closest(SIDEBAR_ROW);
     if (row == null) {
       if (this.nameHints !== null) this.queueGroupSplitMap(element);
@@ -3673,6 +3806,13 @@ export class Translator {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title, title, this.labelValue) ?? null);
     }
+    // A recent thread's link on a phone's home screen (#375, part 3): its
+    // title, the text bb shows in the link, then the row's status after
+    // " — ", bb's own in the language's words, a plugin's as written.
+    if (dom.matches(element, PHONE_RECENT_THREAD)) {
+      const title = dom.querySelector(element, THREAD_TITLE)?.textContent ?? "";
+      return title.trim().length === 0 ? null : (this.nameHints?.translate("thread", english, title, title, this.threadStatusLabel) ?? null);
+    }
     // GitHub PR Status's labels that join a pull request's number, title or
     // branches with bb's words of its state (#404): read piece by piece on
     // the plugin's elements that bb writes them on, or English whole.
@@ -3699,6 +3839,14 @@ export class Translator {
     // reading: no other entry reads it.
     return ONLY_NAME_HINTS.has(place.place) ? null : undefined;
   }
+
+  /**
+   * A thread row's status after its title in a hint (#375, part 3): bb's
+   * own status of its indicator (`THREAD_INDICATOR_LABELS`) by its exact
+   * entry, any other (a plugin's own row status) as written.
+   */
+  private readonly threadStatusLabel = (value: string): string =>
+    THREAD_INDICATOR_LABELS.has(value) ? (resolveValue(this.dictionary, value).output ?? value) : value;
 
   /**
    * The `{label}` a hint of `place` may hold, translated (`labelValue`):
@@ -3750,6 +3898,21 @@ export class Translator {
       `[aria-describedby~="${id.replace(/["\\]/g, "\\$&")}"]`,
     );
     if (trigger === null || content!.contains(trigger)) return undefined;
+    // A label around one free value in a place of the table, read in the
+    // place of the tooltip's trigger (#375, part 3: the composer's reason a
+    // send is blocked over the wrapper of its button, a list's search
+    // button with its query), where the trigger's own hints are not kept as
+    // written. A tooltip that repeats its trigger's hint reads below, as the
+    // hint does.
+    if (
+      this.nameHints.labelRows(english, "tooltip").length > 0 &&
+      dom.closest(trigger, ATTRIBUTE_PROTECTED_SELECTOR) === null &&
+      !this.keptAsWritten(trigger) &&
+      !developerPlugin(trigger)
+    ) {
+      const label = this.labelPlace(node, trigger, "tooltip", english);
+      if (label !== undefined) return label;
+    }
     const hint = this.englishAttribute(trigger, "aria-label");
     if (hint === null) return undefined;
     if (hint !== english) {
@@ -4071,9 +4234,10 @@ export class Translator {
   /**
    * The translation of `english`, a label bb builds around one free value
    * in a place of the table (name-hints.ts `LABEL_PLACES`, #375): `self` is
-   * its text (`holder` "text") or the element whose hint it is, `element`
-   * the label's element. The place is the first row whose element `element`
-   * is (a text its only child, unless the row's text is a `piece`) and whose
+   * its text (`holder` "text", or "tooltip" for a tooltip's text) or the
+   * element whose hint it is, `element` the label's element (a tooltip's
+   * trigger). The place is the first row whose element `element` is (a
+   * text its only child, unless the row's text is a `piece`) and whose
    * `told` words stand beside it, read as bb's English, with the value the
    * label holds (`labelTold`). There the user's own entry for the whole
    * label is theirs (`undefined`, the usual way, #191); else the place's
@@ -4103,7 +4267,7 @@ export class Translator {
         return undefined;
       }
       if (reading === null) return null;
-      const shown = row.shown === "bb-plugin" ? reading.names.map((name) => this.bundledPluginName(name)) : reading.names;
+      const shown = row.shown === undefined ? reading.names : reading.names.map((name) => this.bundledPluginName(name));
       return this.nameHints.translate(row.place as NamePlace, english, reading.names, shown) ?? null;
     }
     return undefined;
@@ -4126,7 +4290,9 @@ export class Translator {
   /**
    * `name`, a plugin bb bundles, as its row on the Plugins page shows it:
    * its exact entry (the glossary's plugin names, "Theme Preview" →
-   * «Предпросмотр темы»), or as written where none knows it.
+   * «Предпросмотр темы»), or as written where none knows it; so is a label
+   * of bb's own beside a label of the table (`LabelPlace.shown`, a catalog
+   * shelf's heading).
    */
   private bundledPluginName(name: string): string {
     const resolution = resolveValue(this.dictionary, name);
@@ -4196,7 +4362,7 @@ export class Translator {
   private mayBeNamedText(english: string): boolean {
     if (this.nameHints === null) return false;
     if (mayBePullRequestLabel(english)) return true;
-    if (this.nameHints.labelRows(english, "text").length > 0) return true;
+    if (this.nameHints.labelRows(english, "text").length > 0 || this.nameHints.labelRows(english, "tooltip").length > 0) return true;
     if (
       !english.endsWith(HOST_DISCONNECTED) &&
       !MENU_ITEM_LEADS.some(([word]) => english.startsWith(word)) &&
