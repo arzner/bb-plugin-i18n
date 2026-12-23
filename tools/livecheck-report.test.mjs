@@ -1031,4 +1031,15 @@ describe("the popover pass and the plugin's collection in the report", () => {
     expect(merged.complete).toBe(true);
     expect(mergeReports([one("ru")], ["ru"]).popovers).toBeUndefined();
   });
+
+  it("names a job whose pass has another mode or phone width (review of #450)", () => {
+    const base = { bbApp: "0.52.0", problems: [], routes: 1, threadsPlanned: 0, threads: [], phoneWidth: 390 };
+    const ru = buildReport({ ...base, results: results(), popovers: meta, collected });
+    const de = JSON.parse(JSON.stringify(ru).replaceAll('"ru"', '"de"').replaceAll("ru home", "de home"));
+    de.popovers.mode = "sample";
+    de.popovers.compact.width = 375;
+    const merged = mergeReports([ru, de], ["de", "ru"]);
+    expect(merged.popovers.mode).toBe("mixed");
+    expect(merged.popovers.problems).toContain("de: popover pass sample@375, not full@390");
+  });
 });

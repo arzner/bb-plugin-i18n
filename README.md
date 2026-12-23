@@ -2897,27 +2897,35 @@ usage panels, the menus of `ROUTE_STEPS` and the dialogs of the run with
 agent threads are checked by their own steps, and the pass adds nothing
 there. Each popup is scored inside itself alone and closed with Escape,
 twice at most; one that stays, or a trigger that leaves the page, is a
-problem of the pass, and the route is opened again (so is a screen left
-covered after its pass).
+problem of the pass, and the route is opened again in a fresh page (so is
+a screen left covered after its pass, and a route that is a fragment of
+the page open before, which would keep its document); a problem names
+the trigger by bb's label or its number, and what covers a screen by its
+kind only.
 
 It is generic, not a script per screen, and opens, never acts: no item of
 what opens is ever clicked, nor a trigger a second time, and a trigger
 stays closed when it is disabled, a link (it would leave the page), a
 form's submit or reset button (wherever it stands: `form="…"`), a toggle
 (`aria-pressed`: bb's "Maximize pane" toggles on a click and opens its
-menu on a hover), an item of a menu already open, a text field, or its
-label says it acts (`SKIP_LABEL`: it deletes, sends, signs in, installs,
-changes a state or a layout, or leaves bb; tested on bb's English, which
-the check keeps for every label the plugin writes over, a label built
-around a name too, and on the language's translations of the list). Right
-before its click a trigger is read again, and one that changed is left
-alone. Each trigger is opened once per layout, on the first screen that
-has it, by the part of bb it is in, what it opens and its English label
-(bb's frame and the "More" of every row of a list once; a disabled one
-does not stand in for the next), in the page's order, at most 12 per
-screen and 150 per layout, submenus included (`POPOVER_LIMITS`;
-`--popovers sample`: 4 and 40; `--popovers off`: none). CI runs the full
-pass: about a minute and a half more per language.
+menu on a hover), an item of a menu already open, inside another control
+(a click on it is one on that button, link or menu item too), a text
+field, or its label says it acts (`SKIP_LABEL`: it deletes, sends, signs
+in, installs, changes a state or a layout, or leaves bb; tested on bb's
+English, which the check keeps for every label the plugin writes over, a
+label built around a name too, on what `aria-labelledby` names, on the
+whole of a long text, and on the language's translations of the list).
+The pointer goes onto a trigger first; then it is read again, and one
+that changed, that the skip list now holds or where a click would land on
+something else is left alone; else the button goes down and up where the
+pointer is. Each trigger is opened once per layout, on the first screen
+that has it, by the part of bb it is in, what it opens and its English
+label (bb's frame and the "More" of every row of a list once; a disabled
+one does not stand in for the next), in the page's order: at most 12
+triggers per screen, two submenus per menu, and 150 popups per layout,
+submenus and tooltips included (`POPOVER_LIMITS`; `--popovers sample`: 4
+triggers and 40 popups; `--popovers off`: none). CI runs the full pass:
+about a minute and a half more per language.
 
 report.md and report.json list the pass apart (`popovers`: per layout its
 coverage, the English strings left, the clipped labels, what it left

@@ -251,6 +251,7 @@ import {
   TRIGGER_MARK,
   clearMarks,
   englishByText,
+  englishOf,
   findPopup,
   labelSlug,
   listTriggers,
@@ -261,7 +262,9 @@ import {
   popupOpen,
   quietTooltipCopy,
   recordLabels,
+  sameDocument,
   sameTrigger,
+  skipReason,
   skipTexts,
   submenuItems,
   titleTexts,
@@ -1352,8 +1355,16 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      * same page (#85): the next one gets a fresh page of this context.
      */
     const open = async (route) => {
+      const url = pageUrl(base, route);
+      // A fragment of the page that is open now would keep its document,
+      // and what a step left in it (#132): such a route gets a fresh page.
+      if (sameDocument(page.url(), url)) {
+        const old = page;
+        page = await context.newPage();
+        await old.close().catch(() => {});
+      }
       try {
-        await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
+        await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
       } catch (error) {
         const failed = page;
         page = await context.newPage();
@@ -1467,9 +1478,14 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
             names: new Set(),
             budget: { left: POPOVERS.limits.perLayout },
             page: () => page,
-            // The route anew, after a popover that did not close or left it.
+            // The route anew, after a popover that did not close or left it,
+            // in a fresh page: a route with a fragment would keep the document
+            // and what the pass left in it.
             reopen: async (route) => {
               try {
+                const old = page;
+                page = await context.newPage();
+                await old.close().catch(() => {});
                 await open(route);
                 await settle(page);
               } catch {}
@@ -2049,15 +2065,6 @@ function publicScan(code, scanned) {
   };
 }
 
-/** Where a page is, for a problem: its path, no query (it may hold a name). */
-const pathOf = (url) => {
-  try {
-    return new URL(url).pathname;
-  } catch {
-    return "?";
-  }
-};
-
 /**
  * A popover's screen name once in a layout (`ctx.names`): the same label
  * in another part of bb (the sidebar's "More" and a row's) gets its
@@ -2069,6 +2076,9 @@ function uniqueName(ctx, base, number) {
   ctx.names.add(name);
   return name;
 }
+
+/** How long a trigger gets after the pointer came onto it, before it is read again and clicked. */
+const HOVER_SETTLE_MS = 150;
 
 /** How long a popup gets to come in and be translated before it is scored. */
 const POPUP_SETTLE_MS = 400;
@@ -2184,7 +2194,9 @@ async function checkPopovers(ctx, screen, route, within = null) {
     if (!reopened && !before) {
       const after = await covered();
       if (after) {
-        popoverProblem(`${code} ${screen}${suffix || `@${width}`}: ${after} was left over the screen after the pass; the route is opened again`);
+        // Its kind only: its label may be a name (`coveringOverlay` names it "a dialog (<label>)").
+        const kind = after.replace(/ \(.*$/s, "");
+        popoverProblem(`${code} ${screen}${suffix || `@${width}`}: ${kind} was left over the screen after the pass; the route is opened again`);
         await ctx.reopen(route);
       }
     }
@@ -2269,30 +2281,42 @@ async function openPopover(page, trigger, ctx) {
       target.notOpened.push({ label: label ?? `#${trigger.index + 1}`, screen: `${screen}${suffix}`, why });
     }
   };
-  // What a click is about to hit is still what was planned: React may have
-  // given the element another purpose since the screen's triggers were listed.
-  const [now] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index)]);
-  if (!sameTrigger(trigger, now)) {
-    notOpened("changed");
-    return true;
-  }
   ctx.seen.add(trigger.key);
-  ctx.budget.left -= 1;
-  await page.evaluate(markPopups, [POPUPS, POPUP_SEEN_MARK, selector]);
+  // What a click is about to hit is still what was planned, now that the
+  // pointer is on it (React may have given the element another purpose since
+  // the screen's triggers were listed, or on that hover): the same trigger,
+  // nothing that keeps it closed, and the click lands on it. Then what is
+  // shown is marked (a tooltip the hover brought too), and the button goes
+  // down and up where the pointer is, without another move.
+  let found = null;
   try {
-    await page.locator(selector).click({ timeout: POPUP_WAIT_MS, ...(context ? { button: "right" } : {}) });
-  } catch {
-    notOpened("not clickable");
-    return true;
+    try {
+      await page.locator(selector).hover({ timeout: POPUP_WAIT_MS });
+    } catch {
+      notOpened("not clickable");
+      return true;
+    }
+    await page.waitForTimeout(HOVER_SETTLE_MS);
+    const [now] = await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, context, String(trigger.index)]);
+    if (!sameTrigger(trigger, now) || skipReason(now, englishOf(now, popoverWords[code].byText), popoverWords[code].skipped)) {
+      notOpened("changed");
+      return true;
+    }
+    ctx.budget.left -= 1;
+    await page.evaluate(markPopups, [POPUPS, POPUP_SEEN_MARK, selector]);
+    const button = context ? "right" : "left";
+    await page.mouse.down({ button });
+    await page.mouse.up({ button });
+    found = await page
+      .waitForFunction(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK], { timeout: POPUP_WAIT_MS, polling: 100 })
+      .then((handle) => handle.jsonValue())
+      .catch(() => null);
+  } finally {
+    // The popups marked before the click are no concern of the next attempt.
+    if (!found) await page.evaluate(clearMarks, [POPUP_SEEN_MARK]).catch(() => {});
   }
-  const found = await page
-    .waitForFunction(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK], { timeout: POPUP_WAIT_MS, polling: 100 })
-    .then((handle) => handle.jsonValue())
-    .catch(() => null);
   if (page.url() !== url) {
-    popoverProblem(
-      `${code} ${screen}${suffix || `@${width}`}: "${label ?? `#${trigger.index + 1}`}" left the page (for ${pathOf(page.url())}); the route is opened again`,
-    );
+    popoverProblem(`${code} ${screen}${suffix || `@${width}`}: "${label ?? `#${trigger.index + 1}`}" left the page; the route is opened again`);
     await reopen(route);
     return false;
   }

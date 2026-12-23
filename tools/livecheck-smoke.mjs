@@ -34,7 +34,8 @@
  *                pass may open on a screen), a tooltip, a title, and
  *                triggers it must leave closed (one on the skip list, a link,
  *                a form's submit button, one of a form elsewhere, a reset
- *                button, a toggle); a page whose menu does not close, and
+ *                button, a toggle, triggers inside a form's button and a
+ *                menu item); a page whose menu does not close, and
  *                one whose context menu on a link does not close. Exactly
  *                the expected menus opened, in order, at each width (the
  *                stand-in records them), each scored inside the menu, the
@@ -197,7 +198,7 @@ export const OPENED = "/opened";
 /** The menus the sample opens at each width, in the page's order (POPOVER_ROUTES.page, then the stubborn page). */
 export const POPOVER_OPENS = ["side", "row1", "alpha", "beta", "stubborn"];
 /** What the sample leaves closed on the page, at each width. */
-export const POPOVER_SKIPPED = { "skip list": 1, link: 1, submit: 2, reset: 1, toggle: 1, limit: 1 };
+export const POPOVER_SKIPPED = { "skip list": 1, link: 1, submit: 2, reset: 1, toggle: 1, "inside a control": 2, limit: 1 };
 
 /**
  * The HTML of a page of the `popovers` scenario, null for any other route.
@@ -277,6 +278,9 @@ export function popoverPage(route, words) {
       `<button form="outside" aria-haspopup="menu">Filter</button>` +
       `<form action="${ACTED}"><input name="q" value="x"><button type="reset" aria-haspopup="menu" data-acts-on-click="reset">Reset</button></form>` +
       menuButton("Pane", 'aria-pressed="false" data-acts-on-click="toggle"') +
+      // Triggers inside controls: a click on them is one on the form's button, on the menu item.
+      `<form action="${ACTED}" method="get"><input type="hidden" name="nested" value="1"><button data-acts-on-click="nested"><span aria-haspopup="menu">Nested</span></button></form>` +
+      `<div role="menuitem" data-acts-on-click="item"><span aria-haspopup="menu">Inner</span></div>` +
       [["Alpha", "alpha"], ["Beta", "beta"], ["Gamma", "gamma"]].map(([label, name]) => menuButton(label, `data-menu="${name}"`)).join("") +
       `<button type="button" data-state="closed" data-tip>${dark}</button>` +
       `<span title="Open the settings">i</span></main>`,
@@ -657,8 +661,16 @@ export function popoverErrors(run, { locale, acted = [], opened = [] }) {
       continue;
     }
     const page = slug(POPOVER_ROUTES.page);
-    const menus = (data.screens ?? []).filter(({ screen }) => screen.startsWith(`${page}~menu-`));
+    const screens = data.screens ?? [];
+    const menus = screens.filter(({ screen }) => screen.startsWith(`${page}~menu-`));
     check(menus.length === 4 && menus.every(({ screen }) => screen.endsWith(suffix)), `${layout}: the page's menus scored are ${JSON.stringify(menus)}`);
+    // Each menu inside itself only: its translated label and its English one, nothing of the page behind.
+    const exact = (prefix, translated, english) => {
+      const found = screens.filter(({ screen }) => screen.startsWith(prefix) && screen.endsWith(suffix));
+      return found.length > 0 && found.every((item) => item.translated === translated && item.english === english);
+    };
+    check(exact(`${page}~menu-`, 1, 1), `${layout}: a menu of the page was not scored as its two items: ${JSON.stringify(menus)}`);
+    check(exact(`${slug(POPOVER_ROUTES.stubborn)}~menu-`, 1, 1), `${layout}: the stubborn menu was not scored as its two items: ${JSON.stringify(screens)}`);
     check(data.opened?.menu === 5, `${layout}: ${data.opened?.menu} menus scored, expected the page's 4 and the stubborn one`);
     check(sorted(data.skipped) === sorted(POPOVER_SKIPPED), `${layout}: left closed ${JSON.stringify(data.skipped)}, expected ${JSON.stringify(POPOVER_SKIPPED)}`);
     check(data.english?.some(({ text }) => text === "Nord" || text.startsWith("(none of bb")), `${layout}: the menus' English is not counted`);
@@ -668,6 +680,9 @@ export function popoverErrors(run, { locale, acted = [], opened = [] }) {
     const context = data.opened?.context ?? 0;
     if (layout === "desktop") {
       check(tooltips === 1 && titles === 1 && context === 1, `desktop: ${tooltips} tooltips, ${titles} titles, ${context} context menus scored, expected one each`);
+      check(exact(`${page}~tooltip-`, 1, 0), `desktop: the tooltip was not scored as its one translated label: ${JSON.stringify(screens)}`);
+      check(exact(`${page}~titles`, 0, 1), `desktop: the title was not scored as one English text: ${JSON.stringify(screens)}`);
+      check(exact(`${slug(POPOVER_ROUTES.context)}~context-`, 1, 1), `desktop: the context menu was not scored as its two items: ${JSON.stringify(screens)}`);
     } else {
       check(!tooltips && !titles && !context, `phone: ${tooltips} tooltips, ${titles} titles, ${context} context menus scored; the phone has no hover or right click`);
     }

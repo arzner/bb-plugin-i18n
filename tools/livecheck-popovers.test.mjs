@@ -38,6 +38,7 @@ import {
   popupOpen,
   quietTooltipCopy,
   recordLabels,
+  sameDocument,
   sameTrigger,
   skipReason,
   skipTexts,
@@ -435,6 +436,106 @@ describe("the pass in the page", () => {
       await page.evaluate(clearMarks, [POPUP_MARK, SEEN_MARK]);
       await page.evaluate((mark) => document.getElementById("first-closed").setAttribute(mark, ""), POPUP_MARK);
       expect(await page.evaluate(popupOpen, POPUP_MARK)).toBe(true);
+    });
+  });
+
+  it("leaves closed a trigger inside a control, one named by aria-labelledby, and one whose long text says it acts (review round 2 of #450)", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        const long = "x".repeat(90);
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div id="r2"><form><button><span aria-haspopup="menu">Filter</span></button></form>' +
+            '<div role="menuitem"><span aria-haspopup="menu">Inner</span></div>' +
+            '<span id="lbl">Delete thread</span><button type="button" aria-haspopup="menu" aria-labelledby="lbl">⋯</button>' +
+            `<button type="button" aria-haspopup="menu" id="long">Delete ${long}</button></div>`,
+        );
+      });
+      const list = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "#r2"]);
+      const own = list.filter(({ region }) => region === "main");
+      expect(own.map(({ inside }) => inside)).toEqual(["button", "div menuitem", null, null]);
+      expect(own[2]).toMatchObject({ named: "Delete thread" });
+      expect(own[3].text).toBeNull();
+      expect(own[3].fullText).toMatch(/^Delete x+$/);
+      const { open, skipped } = planTriggers(own, { byText: new Map(), seen: new Set(), limit: 10 });
+      expect(open).toEqual([]);
+      expect(skipped).toEqual({ "inside a control": 2, "skip list": 2 });
+    });
+  });
+
+  it("sees a long text that changed, and a click that would land on something else (review round 2 of #450)", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          `<div id="r3"><button type="button" aria-haspopup="menu" id="sel">Select ${"y".repeat(90)}</button></div>`,
+        );
+      });
+      const list = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "#r3"]);
+      const planned = list.find(({ region, fullText }) => region === "main" && fullText?.startsWith("Select"));
+      const again = () => page.evaluate(listTriggers, [null, TRIGGER_MARK, null, false, String(planned.index)]);
+      expect(sameTrigger(planned, (await again())[0])).toBe(true);
+      await page.evaluate(() => (document.getElementById("sel").textContent = `Delete ${"y".repeat(90)}`));
+      const [changed] = await again();
+      expect(sameTrigger(planned, changed)).toBe(false);
+      expect(skipReason(changed, englishOf(changed, new Map()))).toBe("skip list");
+      // Back as it was, but covered: the click would land elsewhere.
+      await page.evaluate(() => {
+        document.getElementById("sel").textContent = `Select ${"y".repeat(90)}`;
+        const box = document.getElementById("sel").getBoundingClientRect();
+        const cover = document.createElement("div");
+        cover.style.cssText = `position: fixed; left: ${box.left}px; top: ${box.top}px; width: ${box.width}px; height: ${box.height}px; z-index: 9`;
+        document.body.appendChild(cover);
+      });
+      const [covered] = await again();
+      expect(covered.hit).toBe("covered");
+      expect(sameTrigger(planned, covered)).toBe(false);
+    });
+  });
+
+  it("finds a menu that opens inside a section shown before, and leaves a tooltip to the hover", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<button id="sec-trigger" aria-haspopup="menu" aria-controls="sec">Sec</button><section id="sec" role="dialog"><p>Hell</p></section>' +
+            '<div data-radix-popper-content-wrapper id="tip"><div>Thema<span role="tooltip">Thema</span></div></div>',
+        );
+      });
+      await page.evaluate(clearMarks, [SEEN_MARK]);
+      // The tooltip shows after the marks were set (a hover), and a menu opens inside the section.
+      await page.evaluate(() => document.getElementById("tip").remove());
+      await page.evaluate(markPopups, [POPUPS, SEEN_MARK, "#sec-trigger"]);
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML("beforeend", '<div data-radix-popper-content-wrapper id="tip2"><div>Thema<span role="tooltip">Thema</span></div></div>');
+        document.getElementById("sec").insertAdjacentHTML("beforeend", '<div role="menu" id="inner"><div role="menuitem">Hell</div></div>');
+      });
+      expect(await page.evaluate(findPopup, ["#sec-trigger", POPUPS, SEEN_MARK, POPUP_MARK])).toBe("menu");
+      expect(await page.locator(`#inner[${POPUP_MARK}]`).count()).toBe(1);
+    });
+  });
+
+  it("keeps the latest values of each label, and tells a fragment of the same page", async (context) => {
+    expect(sameDocument("http://127.0.0.1:39886/screen#one", "http://127.0.0.1:39886/screen#two")).toBe(true);
+    expect(sameDocument("http://127.0.0.1:39886/screen", "http://127.0.0.1:39886/screen#two")).toBe(true);
+    expect(sameDocument("http://127.0.0.1:39886/screen#one", "http://127.0.0.1:39886/screen")).toBe(false);
+    expect(sameDocument("http://127.0.0.1:39886/a", "http://127.0.0.1:39886/b#x")).toBe(false);
+    expect(sameDocument("about:blank", "nonsense")).toBe(false);
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.addScriptTag({ content: `window.__livecheckLabels = (${recordLabels})();` });
+      await page.evaluate(async () => {
+        const side = document.getElementById("side");
+        for (let i = 0; i < 10; i += 1) side.setAttribute("title", `t${i}`);
+        side.setAttribute("aria-label", "Установить Example");
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      const [side] = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK]);
+      // The title's latest eight values before its last (t0 dropped), and the aria-label's own.
+      expect(side.history).toEqual(["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "Mehr"]);
     });
   });
 

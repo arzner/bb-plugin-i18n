@@ -18,14 +18,20 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   form's submit or reset button (`form="…"` too), a toggle
   (`aria-pressed`), an item of an open menu, a text field, or its label
   says it acts (a skip list on bb's English, which the check keeps for
-  every label the plugin writes over, and on the language's translations:
-  delete, send, sign in, install, turn on, maximize, leave bb, …); a
-  trigger that changed since it was listed is left alone. Each trigger is
-  opened once per layout (bb's frame and every row's "More" once), at most
-  12 per screen and 150 per layout, submenus included (`--popovers sample`:
-  4 and 40; `--popovers off`, also through `livecheck:docker`). A popup
-  that does not close, a trigger that leaves the page or a screen left
-  covered is a problem of the pass; the route is opened again. The pass is
+  every label the plugin writes over, on what `aria-labelledby` names and
+  on a long text whole, and on the language's translations: delete, send,
+  sign in, install, turn on, maximize, leave bb, …), and when it sits
+  inside another control. The pointer goes onto a trigger first; one
+  that then changed, falls under the skip list or would take the click
+  elsewhere is left alone, else the button goes down and up where the
+  pointer is. Each trigger is opened once per layout (bb's frame and every
+  row's "More" once), at most 12 triggers per screen and 150 popups per
+  layout, submenus (two per menu) and tooltips included (`--popovers
+  sample`: 4 and 40; `--popovers off`, also through `livecheck:docker`). A
+  popup that does not close, a trigger that leaves the page or a screen
+  left covered is a problem of the pass, named without labels that may be
+  names; the route is opened again in a fresh page, as is a route that is a
+  fragment of the page open before. The pass is
   reported apart from the screens (`popovers` of report.json, a section of
   report.md, screenshots in `<language>/popovers/` only where there is
   something to report), without names: a popover is named by its
@@ -43,8 +49,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   collection was read, and the pull request comment lists the strings
   main's baseline does not have, the gaps a new bb release or screen
   brings, by name; a language main has no collection of is named, not
-  compared, and one this run could not read is a warning. Informational
-  only; a part of the baseline the gate cannot read is left out.
+  compared, one this run could not read is a warning, and a list cut at
+  500 strings here or on main is said to be. Informational only; a part of
+  the baseline the gate cannot read is left out, and a popover pass of
+  another mode than main's is not compared (a merge of mixed modes says
+  so).
 - The live check's smoke has a fifth scenario, `popovers`: stand-in pages
   whose menus the sample must open exactly once each, in order, within its
   limit (the stand-in records what opens), whose tooltip, title and a

@@ -582,6 +582,11 @@ function popoversRun() {
       noteScan(result, `popovers~menu-${name}${suffix}`, { translated: 1, left: ["Nord"], clipped: [], nested: [], placeholders: [] });
     }
     noteScan(result, `stubborn~menu-1${suffix}`, { translated: 1, left: ["Nord"], clipped: [], nested: [], placeholders: [] });
+    if (desktopOnly) {
+      noteScan(result, "popovers~titles", { translated: 0, left: ["Open the settings"], clipped: [], nested: [], placeholders: [] });
+      noteScan(result, "popovers~tooltip-14", { translated: 1, left: [], clipped: [], nested: [], placeholders: [] });
+      noteScan(result, "stubborn_context~context-1", { translated: 1, left: ["Nord"], clipped: [], nested: [], placeholders: [] });
+    }
     result.opened = { menu: 5, ...(desktopOnly ? { tooltip: 1, title: 1, context: 1 } : {}) };
     result.skipped = { ...POPOVER_SKIPPED };
     return result;
@@ -620,6 +625,8 @@ describe("popovers scenario (#132)", () => {
     expect(page).toContain('type="reset"');
     expect(page).toContain('aria-pressed="false"');
     expect(page).toContain(`<a href="${ACTED}?link" aria-haspopup="menu">`);
+    expect(page).toContain('<button data-acts-on-click="nested"><span aria-haspopup="menu">Nested</span></button>');
+    expect(page).toContain('<div role="menuitem" data-acts-on-click="item"><span aria-haspopup="menu">Inner</span></div>');
     expect(popoverPage(POPOVER_ROUTES.context, words)).toContain("data-context");
     expect(popoverPage("/", words)).toBeNull();
   });
@@ -646,6 +653,16 @@ describe("popovers scenario (#132)", () => {
     expect(errors).toContain("the pass acted on the page: /acted?reset");
     expect(errors.some((item) => item.startsWith("the run's problems are not just the stand-in's drawer"))).toBe(true);
     expect(errors.some((item) => item.startsWith("the screens scored are not "))).toBe(true);
+  });
+
+  it("fails a menu scored with the page behind it, and a tooltip that was counted but not scored (review of #450)", () => {
+    const { run, opened } = popoversRun();
+    const screens = run.report.popovers.locales.de.screens;
+    Object.assign(screens.find(({ screen }) => screen === "popovers~menu-7"), { translated: 8, english: 12 });
+    run.report.popovers.locales.de.screens = screens.filter(({ screen }) => !screen.includes("~tooltip-"));
+    const errors = popoverErrors(run, { locale: "de", acted: [], opened });
+    expect(errors.some((item) => item.startsWith("desktop: a menu of the page was not scored as its two items"))).toBe(true);
+    expect(errors.some((item) => item.startsWith("desktop: the tooltip was not scored"))).toBe(true);
   });
 
   it("fails a stubborn context menu that was not reported, and a skip that changed", () => {

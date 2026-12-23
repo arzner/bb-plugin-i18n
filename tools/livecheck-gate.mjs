@@ -197,9 +197,11 @@ export function evaluate(
   }
   // The popover pass (#132): a table of its own, compared with main where
   // main's baseline has it; its clipped labels fail only when asked to.
-  // An optional part of the baseline: one the gate cannot read is left out, the rest still compared.
-  const readable = (part) => isObject(part) && isObject(part.locales) && (part.compact === undefined || isObject(part.compact));
-  const basePopovers = new Map(readable(baseline?.popovers) ? popoverLayouts(baseline.popovers) : []);
+  // An optional part of the baseline: rows the gate cannot read are left
+  // out, the rest still compared; a pass of another mode is not compared.
+  const basePopovers = new Map(
+    baseline?.popovers?.mode === undefined || baseline.popovers.mode === report.popovers?.mode ? popoverRows(baseline?.popovers) : [],
+  );
   for (const [code, data] of popoverLayouts(report.popovers)) {
     const before = basePopovers.get(code)?.coverage;
     const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;
@@ -214,7 +216,30 @@ export function evaluate(
   if (report.popovers?.problems?.length) {
     notes.push(`The popover pass had ${report.popovers.problems.length} problem(s), not counted by this check (#132); see report.md.`);
   }
-  return { failures, warnings, notes, rows, popovers, collected: newlyCollected(report, baseline) };
+  return { failures, warnings, notes, rows, popovers, popoversGated: failOnPopovers, collected: newlyCollected(report, baseline) };
+}
+
+/** A coverage the gate can compare: a number from 0 to 100. */
+const isShare = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
+
+/**
+ * The rows of a popover section (a report's or a baseline's, `popovers`) the
+ * gate can compare, as [label, row]: each with a coverage it can read, the
+ * phone's only with a width; none of a part it cannot read.
+ */
+export function popoverRows(popovers) {
+  if (!isObject(popovers)) return [];
+  const rows = [];
+  for (const [code, data] of Object.entries(isObject(popovers.locales) ? popovers.locales : {})) {
+    if (isObject(data) && isShare(data.coverage)) rows.push([code, data]);
+  }
+  const compact = popovers.compact;
+  if (isObject(compact) && Number.isInteger(compact.width) && compact.width > 0 && isObject(compact.locales)) {
+    for (const [code, data] of Object.entries(compact.locales)) {
+      if (isObject(data) && isShare(data.coverage)) rows.push([`${code}@${compact.width}`, data]);
+    }
+  }
+  return rows;
 }
 
 /**
@@ -234,7 +259,8 @@ export function evaluate(
 export function newlyCollected(report, baseline) {
   if (!report?.collected) return null;
   const known = isObject(baseline?.collected) ? baseline.collected : null;
-  const texts = (list) => (Array.isArray(list) ? list.filter((text) => typeof text === "string") : null);
+  // A list of texts, or nothing: one with anything else is no collection the gate can trust.
+  const texts = (list) => (Array.isArray(list) && list.every((text) => typeof text === "string") ? list : null);
   // A baseline's texts per language (`summarize`), or a report.json's strings (a `livecheck` artifact).
   const textsOf = (code) => {
     if (!known) return null;
@@ -244,17 +270,23 @@ export function newlyCollected(report, baseline) {
     }
     return texts(known[code]);
   };
+  // Whether main's baseline has a collection at all, of any language.
+  const languages = known ? (isObject(known.locales) ? Object.keys(known.locales) : Object.keys(known)) : [];
+  const onMain = languages.some((code) => textsOf(code) !== null);
+  const cutOnMain = new Set(Array.isArray(baseline?.collectedCut) ? baseline.collectedCut : []);
   const locales = {};
-  let compared = false;
   for (const [code, data] of Object.entries(report.collected.locales ?? {})) {
     const before = textsOf(code);
-    if (before !== null) compared = true;
     const seen = new Set(before ?? []);
-    const fresh = before === null ? [] : (texts((data.strings ?? []).map((item) => item?.text)) ?? []).filter((text) => !seen.has(text));
-    locales[code] = { total: data.total ?? data.strings?.length ?? 0, fresh, onMain: before !== null };
+    const strings = texts((data.strings ?? []).map((item) => item?.text)) ?? [];
+    const fresh = before === null ? [] : strings.filter((text) => !seen.has(text));
+    const total = data.total ?? strings.length;
+    // A list cut at bb's limit (500) here or on main: a string past it on one side reads as new.
+    const cut = total > strings.length || cutOnMain.has(code);
+    locales[code] = { total, fresh, onMain: before !== null, cut };
   }
   const missing = Object.keys(report.locales ?? {}).filter((code) => !locales[code]);
-  return { compared, locales, missing };
+  return { compared: onMain, locales, missing };
 }
 
 /** The numbers of one layout table of a report (`locales` or `compact.locales`). */
@@ -299,6 +331,7 @@ export function summarize(report, { commit = null, run = null, date = null } = {
         Object.entries(layoutNumbers(table)).map(([code, data]) => [code, { ...data, opened: popoversOpened(table[code]) }]),
       );
     summary.popovers = {
+      mode: report.popovers.mode ?? null,
       locales: numbers(report.popovers.locales),
       compact: { width: report.popovers.compact?.width ?? report.compact?.width ?? null, locales: numbers(report.popovers.compact?.locales) },
     };
@@ -308,6 +341,9 @@ export function summarize(report, { commit = null, run = null, date = null } = {
   const collected = Object.entries(report.collected?.locales ?? {}).filter(([, data]) => Array.isArray(data?.strings));
   if (collected.length) {
     summary.collected = Object.fromEntries(collected.map(([code, data]) => [code, data.strings.map(({ text }) => text)]));
+    // The languages whose list is cut at bb's limit: the next comparison says so.
+    const cut = collected.filter(([, data]) => (data.total ?? 0) > data.strings.length).map(([code]) => code);
+    if (cut.length) summary.collectedCut = cut;
   }
   return summary;
 }
@@ -398,7 +434,7 @@ const signed = (value) => (value > 0 ? `+${value}` : String(value));
 export const NEW_STRINGS_LISTED = 40;
 
 /** The pull request comment: verdict, comparison with main, then the full report.md. */
-export function comment({ failures, warnings = [], notes, rows, popovers = [], collected = null }, reportMarkdown, runUrl) {
+export function comment({ failures, warnings = [], notes, rows, popovers = [], popoversGated = false, collected = null }, reportMarkdown, runUrl) {
   const lines = [COMMENT_MARKER, ""];
   lines.push(failures.length ? "### ❌ Live check failed" : "### ✅ Live check passed", "");
   for (const item of warnings) lines.push("> [!WARNING]", `> ${item}`, "");
@@ -415,7 +451,7 @@ export function comment({ failures, warnings = [], notes, rows, popovers = [], c
   }
   if (popovers.length) {
     lines.push(
-      "Popover pass (#132), not counted by this check yet: menus, selects, popovers and tooltips, each scored inside the popover alone.",
+      `Popover pass (#132)${popoversGated ? ": its clipped labels fail this check" : ", not counted by this check yet"}: menus, selects, popovers and tooltips, each scored inside the popover alone.`,
       "",
       "| Language | Popovers | Coverage | On main | Change | English left | Clipped |",
       "|---|---|---|---|---|---|---|",
@@ -437,7 +473,7 @@ export function comment({ failures, warnings = [], notes, rows, popovers = [], c
           "main's baseline has no collection yet, so nothing is compared (see report.md).",
         "",
       );
-    } else {
+    } else if (languages.some(([, data]) => data.onMain)) {
       const fresh = languages.filter(([, data]) => data.fresh.length);
       const all = !notOnMain.length && !missing.length;
       lines.push(
@@ -447,6 +483,10 @@ export function comment({ failures, warnings = [], notes, rows, popovers = [], c
         "",
       );
       if (notOnMain.length) lines.push(`Not compared, main's baseline has no collection of: ${notOnMain.join(", ")}.`, "");
+      const cut = languages.filter(([, data]) => data.onMain && data.cut).map(([code]) => code);
+      if (cut.length) {
+        lines.push(`The collection of ${cut.join(", ")} was cut at its 500 most frequent strings here or on main: a string listed as new may be one past the cut.`, "");
+      }
       for (const [code, data] of fresh) {
         lines.push(`<details><summary>${code}: ${data.fresh.length} new</summary>`, "");
         for (const text of data.fresh.slice(0, NEW_STRINGS_LISTED)) lines.push(`- ${text.slice(0, 100).replace(/\s+/g, " ").replace(/[|<>]/g, " ")}`);

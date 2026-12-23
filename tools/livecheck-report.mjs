@@ -825,6 +825,14 @@ export function mergeReports(reports, expected = [], broken = []) {
         locales: {},
         compact: { width: report.popovers.compact?.width ?? merged.compact?.width ?? null, locales: {} },
       };
+      // One pass for all: a job of another mode or phone width is named, and
+      // the gate compares no pass of mixed modes with main.
+      const mode = report.popovers.mode ?? null;
+      const width = report.popovers.compact?.width ?? null;
+      if (mode !== merged.popovers.mode || (width !== null && width !== merged.popovers.compact.width)) {
+        merged.popovers.problems.push(`${tag}: popover pass ${mode}@${width}, not ${merged.popovers.mode}@${merged.popovers.compact.width}`);
+        merged.popovers.mode = "mixed";
+      }
       for (const item of report.popovers.problems ?? []) {
         merged.popovers.problems.push(codes.some((code) => item.startsWith(`${code} `)) ? item : `${tag}: ${item}`);
       }
