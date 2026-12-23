@@ -708,8 +708,8 @@ const TOLD_TEXT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPla
 );
 /** Their scopes, one selector. */
 const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
-/** bb's icon, or the root of one (a glyph). */
-const GLYPH = "[data-icon], [data-icon-root]";
+/** bb's icon, the root of one, or the element that labels one (a glyph). */
+const GLYPH = '[data-icon], [data-icon-root], [role="img"]';
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
 const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
 /** The developer plugins (#160): their pages and panels, by the plugin bb names on their root. */
@@ -2372,6 +2372,10 @@ export class Translator {
               this.queueProviderNoticeSection(record.target);
             }
             this.queueUsagePanelWithout(removed, record.target);
+            // A schedule's glyph bb took away (#375).
+            if (places !== null && removed.nodeType === Node.ELEMENT_NODE && (removed as Element).matches(GLYPH)) {
+              this.queueGlyphRow(record.target as Element);
+            }
             // A sortable row lost its handle: its controls name no label
             // of the place any more (#243).
             if (places !== null && removed.nodeType === Node.ELEMENT_NODE && (removed as Element).matches(SORT_HANDLE)) {

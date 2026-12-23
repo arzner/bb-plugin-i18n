@@ -280,17 +280,17 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
 
   describe("a plugin marketplace's line", () => {
     it("reads the count, bb's words and the last refresh, the date as the browser wrote it", () => {
-      start(marketplaceRow("12", "Refreshed 12/23/2026, 9:54:05 AM"));
+      start(marketplaceRow("37", "Refreshed 12/23/2026, 9:54:05 AM"));
       const text = byId("line").textContent!;
       // Spanish and Portuguese write the plural as English does.
       if (locale !== "es" && locale !== "pt-BR") expect(text).not.toContain("plugins ·");
       expect(text).not.toContain("Refreshed");
       expect(text).toContain("12/23/2026, 9:54:05 AM");
-      expect(text).toContain("12");
-      if (locale === "ja") expect(text).toBe("12個のプラグイン · 更新日時：12/23/2026, 9:54:05 AM");
-      if (locale === "ko") expect(text).toBe("플러그인 12개 · 마지막 새로 고침: 12/23/2026, 9:54:05 AM");
-      if (locale === "ru") expect(text).toBe("12 плагинов · Обновлено 12/23/2026, 9:54:05 AM");
-      if (locale === "de") expect(text).toBe("12 Plugins · Aktualisiert am 12/23/2026, 9:54:05 AM");
+      expect(byId("line").firstChild!.textContent).toContain("37");
+      if (locale === "ja") expect(text).toBe("37個のプラグイン · 更新日時：12/23/2026, 9:54:05 AM");
+      if (locale === "ko") expect(text).toBe("플러그인 37개 · 마지막 새로 고침: 12/23/2026, 9:54:05 AM");
+      if (locale === "ru") expect(text).toBe("37 плагинов · Обновлено 12/23/2026, 9:54:05 AM");
+      if (locale === "de") expect(text).toBe("37 Plugins · Aktualisiert am 12/23/2026, 9:54:05 AM");
     });
 
     it("counts one plugin in the language's form, and each state by its own entry", () => {
@@ -342,12 +342,21 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
       document.querySelector("svg[data-icon]")!.setAttribute("data-icon", "CircleCheck");
       await settle();
       expectPlaced(byId("detail").textContent, "plugin-schedule", "Next Dec 23, 2026", "Dec 23, 2026");
-      // bb draws the glyph anew.
-      const root = document.querySelector("[data-icon-root]")!;
-      const glyph = document.createElement("span");
-      glyph.dataset.iconRoot = "";
-      glyph.innerHTML = '<svg data-icon="CircleX"></svg>';
-      root.replaceWith(glyph);
+      // bb draws the glyph anew, its root or the whole labelled glyph, or takes it away.
+      for (const replace of ["[data-icon-root]", '[role="img"]']) {
+        document.querySelector("svg[data-icon]")!.setAttribute("data-icon", "Clock");
+        await settle();
+        expectPlaced(byId("detail").textContent, "plugin-schedule", "Next Dec 23, 2026", "Dec 23, 2026");
+        const old = document.querySelector(replace)!;
+        const glyph = document.createElement("span");
+        if (replace === "[data-icon-root]") glyph.dataset.iconRoot = "";
+        else glyph.setAttribute("role", "img");
+        glyph.innerHTML = replace === "[data-icon-root]" ? '<svg data-icon="CircleX"></svg>' : '<span data-icon-root=""><svg data-icon="CircleX"></svg></span>';
+        old.replaceWith(glyph);
+        await settle();
+        expect(byId("detail").textContent, replace).toBe("Next Dec 23, 2026");
+      }
+      document.querySelector('[role="img"]')!.remove();
       await settle();
       expect(byId("detail").textContent).toBe("Next Dec 23, 2026");
     });
