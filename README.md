@@ -2661,6 +2661,18 @@ plus one), a wait for one of the translator's timers runs on fake timers,
 and only a test whose size is the point (bb's cap of 100 CSV columns) gets a
 timeout of its own, with the reason beside it.
 
+A form's controls named like one of its members hide that member on the
+form (`<form><input name="matches"></form>`: `form.matches` is the input;
+`name="parentElement"` turns a climb up the page into a cycle). So the
+translator reads a node that may be any element through `src/dom.ts`, the
+prototypes' members (#414): the nodes of a walk, bb's changes, a text's
+parent and every element a climb or a loop over children or siblings
+reaches. Code that reads an element a selector of bb's markup found reads
+it directly. jsdom has no named properties: `src/form-controls.test.ts`
+stands in with own getters, `src/form-controls-chrome.test.ts` checks
+every member in Chrome. The live check's scan reads the page the same way
+(#361).
+
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
@@ -2860,6 +2872,9 @@ node tools/repo-images.mjs --base http://127.0.0.1:39886
 ```
 
 Look at every image before committing it: no account e-mail, no names.
+The tool keeps off the bb you work in as the live check does (#424): ports
+38886 and 38887 are refused for `--base`, a `--route` that leaves its origin
+too, and Chrome cannot reach either port, by a redirect neither.
 
 CI runs the same check without agent threads on every pull request and on
 `main`, one job per language of `src/dictionaries/` (`livecheck (<language>)`
@@ -2910,6 +2925,11 @@ section.
 
 ## Known limitations
 
+- In a form whose controls are named like a member of a form (`id`,
+  `title`, `children`, `matches`: a plugin's form inside bb), where code
+  of bb's markup still reads the form directly, that text, hint or row is
+  left as bb wrote it and the error goes to the console (`reportError`);
+  the rest of the form and of the page is translated (#414).
 - A sentence split by a link or inline code into several text nodes can only
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in

@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.114 (bb 0.52.0)
+## 0.12.115 (bb 0.52.0)
 
 - The MCP gateway's cards translate the rest of bb's words (#427): the
   remove card's "Also deleted" value ("its stored header (Authorization),
@@ -28,6 +28,35 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   with the file's name as written, and the chips keep an attachment's
   name as written where it reads like one of bb's labels ("Settings",
   "README").
+
+## 0.12.114 (bb 0.52.0)
+
+- A form whose controls are named like its members (`<input name="matches">`,
+  `name="parentElement"`, `name="id"`: a plugin's form inside bb) no longer
+  stops the translator nor turns a climb up the page into a cycle (#414).
+  HTMLFormElement's named properties hide the form's own members; the
+  translator now reads every node it walks or climbs by through their
+  prototypes (`src/dom.ts`): the nodes of a walk, bb's changes, a text's
+  parent and grandparent, every loop over parents, children and siblings.
+  What such a form holds, and its own hints, are read as in any other
+  form; where code of bb's markup is still misled on a page with such a
+  form, that node, change or row is left as it is, the error goes to the
+  console (`reportError`) and the rest goes on. The translator reads no
+  hidden member of such a form: the form would keep the control under
+  that name after a rename (its past names), for the page's own code too;
+  whether a form hides a member is read from its controls' and images'
+  names.
+  No measurable cost (Chrome, the catalog's, a timeline's and ten
+  timelines' pages, the pages after each run identical to main's).
+- The live check's scan reads a screen whose scope is such a form, or a
+  page that holds one, as any other (#361): its page side (`scanPage`,
+  tools/livecheck-screens.mjs) reads through src/dom.ts too, which the page
+  gets inlined (`domSource`), as src/queued-status.ts does.
+- `tools/repo-images.mjs` keeps off the bb you work in as the live check
+  does (#424): `--base` at 38886 or 38887 is refused (`resolveTarget`, which
+  takes `--base` alone now), Chrome is kept off both ports by any request
+  (`browserArgs`, `LIVECHECK_BLOCK_PORTS` for a test's stand-in), and so is
+  the tool's own process; a route stays on the base (`pageUrl`).
 
 ## 0.12.113 (bb 0.52.0)
 
