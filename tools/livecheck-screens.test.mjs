@@ -55,6 +55,7 @@ import {
   screenRoutes,
   checksQueue,
   queuedStatusClips,
+  catalogDescriptions,
   QUEUE_SCREEN_STEPS,
   QUEUE_STATUSES,
   QUEUE_SCREENS,
@@ -1790,5 +1791,34 @@ describe("the queue's screens (#393)", () => {
     expect(QUEUE_STATUSES).toHaveLength(12);
     expect(QUEUE_SCREEN_STEPS.folded.scope).toBe("header[data-queued-messages-mode]");
     expect(QUEUE_SCREEN_STEPS.open.scope).toBe("[data-queued-message-row]");
+  });
+});
+
+describe("catalogDescriptions (#448)", () => {
+  it("takes the descriptions of bb's marketplace entries, each once", () => {
+    const records = [
+      { en: "B plugin does b.", where: ["marketplace", "plugin:b"], as: ["description", "manifest.description"] },
+      { en: "A plugin does a.", where: ["marketplace"], as: ["description"] },
+      { en: "A plugin does a.", where: ["marketplace"], as: ["description"] },
+      { en: "A Plugin", where: ["marketplace"], as: ["displayName"] },
+      { en: "A plugin's own words.", where: ["plugin:a/app"], as: ["description"] },
+    ];
+    expect(catalogDescriptions(records)).toEqual(["A plugin does a.", "B plugin does b."]);
+  });
+
+  it("finds every catalog description of the snapshot", () => {
+    const records = readFileSync(new URL("../dict/source/bb-app.jsonl", import.meta.url), "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line));
+    const found = catalogDescriptions(records);
+    expect(found.length).toBeGreaterThanOrEqual(70);
+    expect(found).toContain("Browse agent skills from skills.sh and manage the skills available to your agents in bb.");
+    expect(found).toContain("Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.");
+  });
+
+  it("is measured on the catalog's screens", () => {
+    expect(ROUTE_STEPS["/extensions/plugins"].descriptions).toBe(true);
+    expect(ROUTE_STEPS["/extensions/plugins?view=installed"].descriptions).toBe(true);
   });
 });

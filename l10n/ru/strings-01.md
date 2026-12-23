@@ -211,7 +211,7 @@
 | Add variable | Добавить переменную | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Add vault | Добавить хранилище | plugin docs (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Add your projects | Добавь свои проекты | OnboardingFirstRun (title) | `src/bb-0.50.json` |
-| Add, choose, configure, route, or coordinate who runs a thread. | Добавляй, выбирай, настраивай, маршрутизируй и координируй тех, кто выполняет тред. | index, marketplace (description) | `src/bb-0.50.json` |
+| Add, choose, configure, route, or coordinate who runs a thread. | Добавляй, выбирай, настраивай, направляй и координируй тех, кто выполняет тред. | index, marketplace (description) | `src/bb-0.50.json` |
 | Added | Добавлено | plugin git, plugin provider-acp (added, label) | `src/wave5.json` |
 | Added a case for an empty cart with an active promo. | Добавлена обработка пустой корзины с активной промоакцией. |  | `src/wave2-04.json` |
 | Added the debounce and a test. Verifying. | Добавил дебаунс и тест. Проверяю. |  | `src/wave2-04.json` |
@@ -664,7 +664,7 @@
 | Bring their signed-in sessions into the bb browser so previews and agent tabs open logged in. | Переносит их сессии с выполненным входом в браузер bb, чтобы превью и вкладки агентов открывались уже авторизованными. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Bring this machine online to change its folder. | Подключи эту машину к сети, чтобы сменить её папку. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
 | Browse | Обзор | index, plugin automations, plugin skills +1 (text, label, title) | `src/batch2.json` |
-| Browse agent skills from skills.sh and manage the skills available to your agents in bb. | Просматривай навыки агентов из skills.sh и управляй навыками, доступными твоим агентам в bb. | marketplace, plugin skills (description, manifest.description) | `src/bb-0.52-01.json` |
+| Browse agent skills from skills.sh and manage the skills available to your agents in bb. | Просматривай навыки агентов из skills.sh и управляй навыками своих агентов в bb. | marketplace, plugin skills (description, manifest.description) | `src/bb-0.52-01.json` |
 | Browse GitHub issues and pull requests in BB, then send them to agents. | Просматривай issues и пул-реквесты GitHub в BB и отправляй их агентам. | marketplace, plugin github (description, manifest.description) | `src/wave2-02.json` |
 | Browse plugins | Каталог плагинов | ToolsView, index (text, label) | `core.json` |
 | Browse skills | Каталог навыков | plugin skills (label) | `core.json` |

@@ -201,7 +201,7 @@
  },
  {
   "en": "Retry turns after transient provider errors and when subscription limits reset.",
-  "es": "Reintenta turnos tras errores transitorios del proveedor y cuando se restablecen los límites de la suscripción."
+  "es": "Reintenta turnos tras fallos temporales del proveedor y al renovarse el límite de suscripción."
  },
  {
   "en": "Reuse:",
@@ -253,7 +253,7 @@
  },
  {
   "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
-  "es": "Ejecuta un hilo en la propia copia de trabajo del proyecto en una máquina registrada, en la rama que elijas"
+  "es": "Ejecuta un hilo en la copia de trabajo del propio proyecto, en máquina registrada y rama elegida"
  },
  {
   "en": "Run bb threads in on-demand, isolated sandboxes",
@@ -797,7 +797,7 @@
  },
  {
   "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
-  "es": "Cambia de servidor, añade uno o inicia sesión en bb Connect desde el pie de la barra lateral en bb Desktop y en la app móvil."
+  "es": "Cambia o añade servidores, o entra en bb Connect desde el pie de la barra lateral de bb Desktop y la app móvil."
  },
  {
   "en": "Sync failed — check `gh auth status`",
@@ -1281,7 +1281,7 @@
  },
  {
   "en": "View provider usage in plugin settings and an optional sidebar footer card.",
-  "es": "Consulta el uso de proveedores en los ajustes del plugin y en una tarjeta opcional del pie de la barra lateral."
+  "es": "Uso de proveedores en los ajustes del plugin y en una tarjeta opcional del pie de la barra lateral."
  },
  {
   "en": "Waiting for you to approve it. You can approve from any device.",

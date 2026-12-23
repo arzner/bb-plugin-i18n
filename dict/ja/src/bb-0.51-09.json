@@ -1,7 +1,7 @@
 [
  {
   "en": "Retry turns after transient provider errors and when subscription limits reset.",
-  "ja": "プロバイダーの一時的なエラーの後や、サブスクリプションの上限がリセットされたときにターンを再試行します。"
+  "ja": "プロバイダーの一時的なエラー後やサブスクリプション上限のリセット時に、ターンを再試行します。"
  },
  {
   "en": "Reuse:",
@@ -597,7 +597,7 @@
  },
  {
   "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
-  "ja": "bb のデスクトップ版とモバイルアプリのサイドバーのフッターから、サーバーの切り替え・追加や bb Connect へのサインインができます。"
+  "ja": "bb デスクトップ版とモバイルアプリのフッターで、サーバーの切り替え・追加や bb Connect へのサインイン。"
  },
  {
   "en": "Sync failed — check `gh auth status`",

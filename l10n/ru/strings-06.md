@@ -693,7 +693,7 @@
 | Switch it on per project or thread. | Включай его для проекта или треда. | plugin mcp-gateway (detail) | `src/bb-0.52-02.json` |
 | Switch one tool of a connection on or off for every agent | Включить или выключить один инструмент подключения для всех агентов | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Switch server | Сменить сервер |  | `src/wave5.json` |
-| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Переключай серверы, добавляй новые или входи в bb Connect из нижней части боковой панели в bb для ПК и мобильном приложении. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51.json` |
+| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Переключай и добавляй серверы, входи в bb Connect из подвала боковой панели bb для ПК и телефона. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51.json` |
 | Switch to | Переключиться на |  | `src/wave6.json` |
 | Switch to that window to keep browsing. | Переключись в то окно, чтобы продолжить просмотр. | BrowserTabDeck (body) | `src/bb-0.50.json` |
 | Switched mode | Режим переключён | plugin provider-acp (completed) | `src/bb-0.50-plugins.json` |

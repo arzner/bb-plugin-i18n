@@ -419,7 +419,7 @@
 | Switch | Trocar | plugin account-pool, plugin automations, plugin keep-awake +6 (text) | `src/bb-0.51-06.json` |
 | Switch it on per project or thread. | Ative por projeto ou por conversa. | plugin mcp-gateway (detail) | `src/bb-0.52-02.json` |
 | Switch one tool of a connection on or off for every agent | Ativar ou desativar uma ferramenta de uma conexão para todos os agentes | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Troque de servidor, adicione um ou entre no bb Connect pelo rodapé da barra lateral no bb Desktop e no app para celular. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-10.json` |
+| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Troque ou adicione servidores e entre no bb Connect pelo rodapé da barra lateral do bb Desktop e do app móvel. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-10.json` |
 | Switch to that window to keep browsing. | Mude para essa janela para continuar navegando. | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
 | Switched mode | Modo trocado | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Switching machines over | Passando as máquinas | server-move (text) | `src/bb-0.51-06.json` |

@@ -24,6 +24,7 @@ import { domSource, queuedSource } from "./livecheck-engine.mjs";
 import {
   PLACEHOLDER_FIELDS,
   USAGE_PANEL,
+  catalogDescriptionClips,
   countsAsEnglish,
   pageScript,
   recordTitles,
@@ -489,6 +490,85 @@ describe("recordTitles: an address that changes while the title stays (#110)", (
         title: "Anbieter-Nutzung · Einstellungen",
         english: "Provider usage · Settings",
       });
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Every description of the plugin catalog in a card of each width (#448)
+// ---------------------------------------------------------------------------
+
+describe("catalogDescriptionClips: every catalog description in a card of each width (#448)", () => {
+  /** `count` characters of words, wrapped at their spaces. */
+  const words = (count, letter) => `${`${letter.repeat(4)} `.repeat(Math.ceil(count / 5))}`.slice(0, count).trim();
+  const descriptions = [
+    { english: "Short one.", text: "Kurz." },
+    // Cut at 200 px in the translation only.
+    { english: words(40, "b"), text: words(70, "c") },
+    // At 200 px cut in English too; fits at 300 px.
+    { english: words(70, "d"), text: words(75, "e") },
+    // Cut in both, at both widths.
+    { english: words(110, "f"), text: words(120, "g") },
+    // Left as it is by the plugin: not measured.
+    { english: words(120, "h"), text: words(120, "h") },
+    // Cut at both widths in the translation only: reported once.
+    { english: words(40, "i"), text: words(110, "j") },
+  ];
+  // bb 0.52's plugin card (its row of the description, `line-clamp-2`, around a span of two lines at least), in monospace.
+  const card = (width, text, hidden = false) =>
+    `<div style="display: ${hidden ? "none" : "grid"}; grid-template-columns: minmax(0, 1fr) 0px; width: ${width}px; font: 12px/1.375 monospace">` +
+    '<span style="grid-column: 1"><span>A plugin</span></span>' +
+    '<span style="grid-column: span 2; grid-row-start: 2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2">' +
+    `<span style="display: block; min-height: 2lh">${text}</span></span></div>`;
+  const script = pageScript({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: [] });
+
+  it("reports the ones cut with the translation where bb's English fits, once each, and leaves the page as it was", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(
+        `<!doctype html><html><body>${card(200, "Kurz.")}${card(200, descriptions[1].text)}${card(300, descriptions[5].english)}${card(500, "Kurz.", true)}<p>${words(300, "z")}</p></body></html>`,
+      );
+      await page.addScriptTag({ content: script });
+      const before = await page.evaluate(() => document.body.innerHTML);
+      const { widths, clipped } = await page.evaluate(catalogDescriptionClips, descriptions);
+      expect(widths).toEqual([200, 300]);
+      expect(clipped.map(({ text, english, width }) => ({ text, english, width }))).toEqual([
+        { text: descriptions[1].text, english: descriptions[1].english, width: 200 },
+        { text: descriptions[5].text, english: descriptions[5].english, width: 200 },
+      ]);
+      for (const item of clipped) expect(item.neededHeight).toBeGreaterThan(item.height);
+      expect(await page.evaluate(() => document.body.innerHTML)).toBe(before);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("measures at 300 px what fits at 200 px in English only there", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      await page.setContent(`<!doctype html><html><body>${card(300, "Kurz.")}</body></html>`);
+      await page.addScriptTag({ content: script });
+      const { widths, clipped } = await page.evaluate(catalogDescriptionClips, descriptions);
+      expect(widths).toEqual([300]);
+      // "d" fits at 300 px in both; "j" is cut there in the translation only.
+      expect(clipped.map(({ text }) => text)).toEqual([descriptions[5].text]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it("fails where the screen shows no card with a catalog description", async (context) => {
+    if (chrome.browser === null) context.skip();
+    const page = await chrome.browser.newPage();
+    try {
+      // A description outside a clamp, and a card that is not shown.
+      await page.setContent(`<!doctype html><html><body><p>Kurz.</p>${card(200, "Kurz.", true)}</body></html>`);
+      await page.addScriptTag({ content: script });
+      await expect(page.evaluate(catalogDescriptionClips, descriptions)).rejects.toThrow(/no plugin card with a catalog description/);
     } finally {
       await page.close();
     }

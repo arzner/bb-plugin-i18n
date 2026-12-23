@@ -194,7 +194,7 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | Conversas fixadas, seções personalizadas, projetos, máquinas e conversas aninhadas. | plugin thread-list (description) | `src/bb-0.51-09.json` |
 | Pinned — contains a thread open in split | Fixada — contém uma conversa aberta em divisão |  | `src/bb-0.52-templates.json` |
 | Plan | Plano | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planeje e acompanhe trabalho no BB, delegue tarefas a agentes e mantenha o contexto das tarefas ligado às conversas que as executam. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planeje e acompanhe o trabalho no BB, delegue tarefas a agentes e ligue o contexto às conversas. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
 | Plan Mode | Modo plano | thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Plan mode active | Modo plano ativo | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
 | Plan ready for review | Plano pronto para revisão | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -690,7 +690,7 @@
 | Retry the download | Tentar o download de novo | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Retry the release check | Tentar de novo a verificação de versão | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Tente os envios abaixo de novo, remova um arquivo para pulá-lo, ou pule todos e abra a tarefa. | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Retry turns after transient provider errors and when subscription limits reset. | Tentar os turnos de novo após erros temporários do provedor e quando os limites da assinatura forem redefinidos. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
+| Retry turns after transient provider errors and when subscription limits reset. | Tentar de novo turnos após falhas temporárias do provedor e ao renovar os limites da assinatura. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
 | Retry update | Tentar a atualização de novo | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
 | Retrying the update on the requested machine | Tentando a atualização de novo na máquina solicitada |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Tentando a atualização de novo… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
@@ -783,7 +783,7 @@
 | Run \`claude\` on the machine to sign in. | Execute \`claude\` na máquina para entrar. |  | `src/bb-0.51-12.json` |
 | Run \`codex\` on the machine to sign in. | Execute \`codex\` na máquina para entrar. |  | `src/bb-0.51-12.json` |
 | Run a thread in a fresh git worktree on an enrolled machine | Rodar uma conversa num worktree git novo numa máquina registrada | marketplace, plugin environment-git-worktree (description, manifest.description) | `src/bb-0.51-10.json` |
-| Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Rodar uma conversa na própria cópia local do projeto numa máquina registrada, na branch que você escolher | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.51-10.json` |
+| Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Conversa na própria cópia local do projeto, numa máquina registrada, na branch que você escolher | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.51-10.json` |
 | Run and inspect durable BB workflows | Rodar e inspecionar fluxos de trabalho persistentes do BB | plugin workflows (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead. | Rodar comandos Bash no sandbox do Claude Code nos modos Aceitar edições e Aprove por mim. Desative para usar as aprovações de comandos e os ajustes de sandbox do próprio Claude Code. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Run bb mcp-gateway import --help. | Execute bb mcp-gateway import --help. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |

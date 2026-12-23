@@ -133,7 +133,7 @@
  },
  {
   "en": "Reply to messages in hidden side-chat forks rendered in a thread panel.",
-  "uk": "Відповідай на повідомлення в прихованих форках бічного чату, що відображаються в панелі треду."
+  "uk": "Відповідай на повідомлення в прихованих форках бічного чату, показаних у панелі треду."
  },
  {
   "en": "Replying to",
@@ -253,7 +253,7 @@
  },
  {
   "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
-  "uk": "Запускати тред у власній робочій копії проєкту на зареєстрованій машині, на гілці, яку ти вибереш"
+  "uk": "Запускати тред у власній робочій копії проєкту на зареєстрованій машині, на вибраній гілці"
  },
  {
   "en": "Run bb threads in on-demand, isolated sandboxes",
@@ -797,7 +797,7 @@
  },
  {
   "en": "Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app.",
-  "uk": "Перемикай сервери, додавай нові або входь у bb Connect з нижньої частини бічної панелі в bb Desktop і мобільному застосунку."
+  "uk": "Перемикай і додавай сервери, входь у bb Connect з нижньої панелі в bb Desktop і мобільному застосунку."
  },
  {
   "en": "Sync failed — check `gh auth status`",

@@ -1189,7 +1189,7 @@
  },
  {
   "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
-  "uk": "Плануй і відстежуй роботу в BB, делегуй завдання агентам і тримай контекст завдань пов’язаним із робочими тредами."
+  "uk": "Плануй і відстежуй роботу в BB, делегуй завдання агентам, пов’язуй контекст із тредами."
  },
  {
   "en": "Plugin Development",

@@ -846,7 +846,17 @@ the same rules:
   most three (a container that clips a list is no label), and not where
   all its translations lie in elements inside it measured already. Listed
   apart in report.md and `clippedNested` of report.json; CI fails on them
-  like on clipped labels (`--fail-on-nested`, #442).
+  like on clipped labels (`--fail-on-nested`, #442). Every description of
+  the plugin catalog is measured this way too, also those on cards no
+  screen shows (#448): on `/extensions/plugins` and its installed view, in
+  each layout, each of bb's marketplace descriptions of the snapshot
+  (`where` "marketplace" in `dict/source/bb-app.jsonl`) goes into a copy of
+  a card's description beside it, one card per width the screen shows
+  (297 px at 1500, 334 px at 1100, 332 px with the phone's 14 px type in
+  bb 0.52), and is listed as the screen `<route>-descriptions` where the
+  translation is cut and bb's English is not. So a new release's long
+  descriptions show in the report without a screen for each card: shorten
+  them in the glossary's words, keeping the whole meaning.
 - **Clipped placeholders**: the same for the translated placeholder of an
   empty input or textarea, measured with its font against the room Chrome
   gives it (an input's width, a textarea's lines), counted only where the

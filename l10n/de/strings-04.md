@@ -994,7 +994,7 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | Angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads. | plugin thread-list (description) | `src/bb-0.50-35.json` |
 | Pinned — contains a thread open in split | Angeheftet — enthält einen Thread in geteilter Ansicht |  | `src/bb-0.52-templates.json` |
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.50-17.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents und halte den Aufgabenkontext mit den ausführenden Threads verbunden. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents, verbinde ihren Kontext mit den Threads. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
 | Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
 | Plan mode active | Planmodus aktiv | plugin-frontend (plan-mode) | `src/bb-0.50-17.json` |
 | Plan mode controls | Steuerung des Planmodus |  | `src/bb-0.50-11.json` |

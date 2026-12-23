@@ -3591,7 +3591,7 @@
  },
  {
   "en": "Retry turns after transient provider errors and when subscription limits reset.",
-  "ru": "Повторять ходы после временных ошибок провайдера и когда сбрасываются лимиты подписки.",
+  "ru": "Повторять ходы после временных ошибок провайдера и при сбросе лимитов подписки.",
   "context": "marketplace,plugin:provider-retry · description,manifest.description"
  },
  {
@@ -3651,7 +3651,7 @@
  },
  {
   "en": "Run a thread in the project's own checkout on an enrolled machine, on the branch you choose",
-  "ru": "Запускать тред в собственной рабочей копии проекта на подключённой машине, в выбранной ветке",
+  "ru": "Тред в собственной рабочей копии проекта на подключённой машине, в выбранной ветке",
   "context": "marketplace,plugin:environment-project-checkout · description,manifest.description"
  },
  {
