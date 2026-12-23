@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How long a question card stays open waiting for your answer. | Quanto tempo um cartão de pergunta fica aberto aguardando sua resposta. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
+| How long the token lasts, from 1s to 24h. Defaults to 1h | Por quanto tempo o token vale, de 1s a 24h. Padrão: 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| How machines connect | Como as máquinas se conectam | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | Como funcionam os marketplaces | SettingsView (title) | `src/bb-0.52-01.json` |
 | How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Quanto de qualquer limite de uso uma conta pode usar antes que novas conversas prefiram outras contas. Depois disso, a conta continua atendendo as conversas dela até que o provedor a recuse. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | How the agent calls tools | Como o agente chama ferramentas | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -640,6 +643,7 @@
 | New plugin options | Opções de “Novo plugin” |  | `src/bb-0.52-04.json` |
 | New preset | Nova predefinição | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Novo projeto | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Novos prompts não incluirão as mensagens acima. O histórico da conversa e os arquivos não mudam. |  | `src/bb-0.52-notices.json` |
 | New section | Nova seção | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Novo endereço do servidor | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Nova aba | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1011,9 +1015,5 @@
 | Open visible sidebar thread 8. | Abrir a conversa visível 8 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 9. | Abrir a conversa visível 9 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open web links inside bb. | Abrir links da web dentro do bb. | SettingsView (description) | `src/bb-0.51-04.json` |
-| Open with | Abrir com | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open with built-in preview | Abrir com a prévia integrada | thread-detail (label) | `src/bb-0.51-04.json` |
-| Open Workspace | Abrir espaço de trabalho |  | `src/bb-0.51-04.json` |
-| Open worktree settings, such as warm worktrees | Abrir os ajustes de worktree, como os worktrees prontos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| MCP connections | MCP 连接 | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
+| MCP connections \[Early access\] | MCP 连接 \[抢先体验\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
+| MCP HTTP request failed | MCP HTTP 请求失败 | plugin provider-acp (message) | `src/bb-0.52-02.json` |
 | MCP in | MCP： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | MCP server | MCP 服务器 | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.51-07.json` |
 | MCP server · tool call approval | MCP 服务器 · 工具调用批准 | plugin provider-codex (detail) | `src/bb-0.51-10.json` |
@@ -223,6 +226,7 @@
 | New plugin options | 新建插件选项 |  | `src/bb-0.51-03.json` |
 | New preset | 新建预设 | plugin tasks (text, title) | `src/bb-0.51-11.json` |
 | New project | 新建项目 | plugin tasks, root-compose (text, title) | `src/bb-0.51-08.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新的提示词不会包含上方的消息。对话历史和文件保持不变。 |  | `src/bb-0.52-notices.json` |
 | New section | 新建分区 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | New server address | 新服务器地址 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-07.json` |
 | New surfaces: | 新界面： |  | `src/bb-0.51-03.json` |
@@ -843,6 +847,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 运行意外中断；未尝试自动恢复 |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi 有可用更新 |  | `src/bb-0.51-03.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | 未找到 pi 自身的目录 — 在可以检查之前无法保存。 |  | `src/bb-0.51-03.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的会话文件不是有效的 pi 会话，因此对话将在新会话中继续，没有先前的上下文。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 的会话文件缺失，因此对话将在没有先前上下文的情况下继续。 |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi：正在加载模型… |  | `src/bb-0.51-03.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 请选择其他目标，或使用“已有文件夹”选项指向已存在的内容。 | root-compose (text) | `src/bb-0.51-12.json` |
 | Pick a time in the future. | 请选择未来的时间。 | plugin-frontend (text) | `src/bb-0.51-08.json` |
@@ -1008,11 +1014,5 @@
 | Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | 项目工作副本会保留在其磁盘上，但其环境将变为只读历史记录，在重新配对之前它无法运行新的工作。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Project commands | 项目命令 | plugin-frontend (project-command) | `src/bb-0.51-08.json` |
 | Project default | 项目默认 | plugin automations, plugin tasks (project-default, text) | `src/bb-0.51-11.json` |
-| project default base — leave empty | 项目默认基准——留空即可 | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
-| Project deleted | 项目已删除 | index (title) | `src/bb-0.51-06.json` |
-| Project deletion in progress | 项目正在删除 | index (title) | `src/bb-0.51-06.json` |
-| Project directory | 项目目录 | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Project folder not found | 未找到项目文件夹 |  | `src/bb-0.51-03.json` |
-| Project ID | 项目 ID | ProjectDetailSettingsView (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

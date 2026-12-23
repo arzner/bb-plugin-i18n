@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not check which keys to re-enter. | Не вдалося перевірити, які ключі треба ввести знову. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | Не вдалося скопіювати шлях до даних розробки |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | Не вдалося скопіювати шлях до робочої копії вихідного коду |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | Не вдалося скопіювати документ | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | Не вдалося скопіювати посилання | plugin github (text) | `src/bb-0.51-08.json` |
@@ -500,7 +502,8 @@
 | Exchanging authorization code for tokens... | Обмін коду авторизації на токени... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Виконує скрипт робочого процесу, який детерміновано керує кількома субагентами. Робочі процеси виконуються у фоні — інструмент одразу повертає ID запуску та `previewDirective`. Після успішного виклику агент виводить цю директиву рівно один раз окремим рядком (не в блоці коду), щоб BB показував хід виконання в чаті наживо. Сповіщення про завершення надходить у тред, з якого запущено робочий процес. Короткий підсумок дає `bb workflows status <run-id>`. Для докладної історії обмежена сторінка JSONL з `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` перенаправляється у файл на вибраній машині (у тредів без хоста немає `$BB_THREAD_STORAGE`), а тоді файл переглядається звичайними інструментами файлової системи.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Середовище виконання | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
-| Execution settings changed; the Claude session was rebuilt to apply them. | Параметри виконання змінилися; сеанс Claude перебудовано, щоб застосувати їх. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Налаштування виконання змінилися; сеанс ACP перебудовано, щоб застосувати їх. |  | `src/bb-0.52-notices.json` |
+| Execution settings changed; the Claude session was rebuilt to apply them. | Налаштування виконання змінилися; сеанс Claude перебудовано, щоб застосувати їх. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Випробовуй і досліджуй поверхні API плагінів bb під час розробки. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | Ліміт вичерпано |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | ID наявного середовища або шлях до теки на машині треду, що викликає (треди без хоста мають передати --host) | plugin automations (description) | `src/bb-0.52-02.json` |
@@ -1009,8 +1012,5 @@
 | Hosts | Хости | plugin keep-awake (title) | `src/bb-0.51-09.json` |
 | How devices reach this server | Як пристрої дістаються до цього сервера | AddMachineDialog (title) | `src/bb-0.51-03.json` |
 | How long a question card stays open waiting for your answer. | Як довго картка запитання лишається відкритою в очікуванні твоєї відповіді. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
-| How long the token lasts, from 1s to 24h. Defaults to 1h | Термін дії токена, від 1s до 24h. Типово 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| How machines connect | Як під’єднуються машини | SettingsView (title) | `src/bb-0.51-03.json` |
-| How marketplaces work | Як працюють маркетплейси | SettingsView (title) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

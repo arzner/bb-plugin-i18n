@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open Workspace | Відкрити робочий простір |  | `src/bb-0.51-04.json` |
+| Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (підписка ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
 | opened by | хто відкрив<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -115,6 +119,8 @@
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Запуск Pi не вдався |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi несподівано перервано; автоматичне відновлення не виконувалося |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сеансу pi не є коректним сеансом pi, тому розмова продовжується в новому сеансі без попереднього контексту. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Файлу сеансу pi не було, тому розмова продовжується без попереднього контексту. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Вибери час у майбутньому. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -705,6 +711,7 @@
 | Row action 3: Reply to threads | Дія з рядком 3: Відповісти в треди |  | `src/bb-0.52-templates.json` |
 | Row actions | Дії з рядком | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Рядки | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Виконай /mcp у Claude Code на машині, де працює цей тред, увійди й потім надішли повідомлення. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Виконай \`bb mcp-gateway add --help\`, щоб побачити допустимі значення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Виконай \`bb mcp-gateway list\`, щоб побачити підключення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машині, щоб увійти. |  | `src/bb-0.51-12.json` |
@@ -1001,12 +1008,5 @@
 | Setting up environment... | Налаштування середовища... | thread-detail (text) | `src/bb-0.52-01.json` |
 | Setting up Tailscale Serve… | Налаштування Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | Налаштування робочого простору... |  | `src/bb-0.51-06.json` |
-| Setting up... | Налаштування... | thread-detail (text) | `src/bb-0.51-06.json` |
-| Settings | Налаштування | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings (Ctrl + ,) | Налаштування (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
-| Settings (⌘ ,) | Налаштування (⌘ ,) |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is error. | Налаштування недоступні, поки в плагіні помилка. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is incompatible. | Налаштування недоступні, поки плагін несумісний. |  | `src/bb-0.52-templates.json` |
-| Settings are unavailable while the plugin is missing. | Налаштування недоступні, поки плагін відсутній. |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

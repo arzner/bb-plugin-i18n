@@ -162,5 +162,85 @@
  {
   "en": "The conversation has nothing to answer",
   "de": "In der Unterhaltung gibt es nichts zu beantworten"
+ },
+ {
+  "en": "The model reached its maximum output length before finishing this turn.",
+  "de": "Das Modell hat seine maximale Ausgabelänge erreicht, bevor diese Runde fertig war."
+ },
+ {
+  "en": "The agent reached its limit of model requests for a single turn.",
+  "de": "Der Agent hat sein Limit an Modellanfragen für eine Runde erreicht."
+ },
+ {
+  "en": "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",
+  "de": "Der Agent hat keinen Fehler gemeldet und nichts zurückgeschickt. Wenn das wieder passiert, prüfe, ob der Agent läuft und angemeldet ist, auf dem Rechner, auf dem der Thread läuft."
+ },
+ {
+  "en": "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.",
+  "de": "Führe /mcp in Claude Code auf dem Rechner aus, auf dem dieser Thread läuft, melde dich an und sende dann eine Nachricht."
+ },
+ {
+  "en": "The selected model refused the request and no fallback model was available.",
+  "de": "Das gewählte Modell hat die Anfrage abgelehnt, und es gab kein Ersatzmodell."
+ },
+ {
+  "en": "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is",
+  "de": "Noch nichts zu komprimieren: Die Unterhaltung ist nicht länger als das, was eine Komprimierung unverändert lässt"
+ },
+ {
+  "en": "The conversation changed before the summary could take its place, so it was left as it is",
+  "de": "Die Unterhaltung hat sich geändert, bevor die Zusammenfassung ihren Platz einnehmen konnte, daher bleibt sie unverändert"
+ },
+ {
+  "en": "bb answered the agent with an error because it could not read the answer it received.",
+  "de": "bb antwortete dem Agenten mit einem Fehler, weil es die erhaltene Antwort nicht lesen konnte."
+ },
+ {
+  "en": "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.",
+  "de": "bb antwortete dem Agenten mit einem Fehler, weil es die Frage zurückgezogen hat: Ein neuer Prompt begann, bevor du geantwortet hast."
+ },
+ {
+  "en": "The ACP agent exited while idle; its session was rebuilt before continuing.",
+  "de": "Der ACP-Agent wurde im Leerlauf beendet; seine Sitzung wurde vor dem Fortfahren neu aufgebaut."
+ },
+ {
+  "en": "The ACP agent exited unexpectedly; its session was rebuilt before continuing.",
+  "de": "Der ACP-Agent wurde unerwartet beendet; seine Sitzung wurde vor dem Fortfahren neu aufgebaut."
+ },
+ {
+  "en": "The ACP agent failed during cancellation; its session was rebuilt before continuing.",
+  "de": "Der ACP-Agent ist beim Abbrechen fehlgeschlagen; seine Sitzung wurde vor dem Fortfahren neu aufgebaut."
+ },
+ {
+  "en": "The ACP agent lost its session; the session was rebuilt before continuing.",
+  "de": "Der ACP-Agent hat seine Sitzung verloren; die Sitzung wurde vor dem Fortfahren neu aufgebaut."
+ },
+ {
+  "en": "Execution settings changed; the ACP session was rebuilt to apply them.",
+  "de": "Ausführungseinstellungen geändert; die ACP-Sitzung wurde neu aufgebaut, um sie anzuwenden."
+ },
+ {
+  "en": "pi's session file was missing, so the conversation continues without its earlier context.",
+  "de": "Die Sitzungsdatei von pi fehlte, daher geht die Unterhaltung ohne ihren bisherigen Kontext weiter."
+ },
+ {
+  "en": "pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context.",
+  "de": "Die Sitzungsdatei von pi ist keine gültige pi-Sitzung, daher geht die Unterhaltung in einer neuen Sitzung ohne ihren bisherigen Kontext weiter."
+ },
+ {
+  "en": "New prompts won’t include messages above. Thread history and files are unchanged.",
+  "de": "Neue Prompts enthalten die Nachrichten darüber nicht. Thread-Verlauf und Dateien bleiben unverändert."
+ },
+ {
+  "en": "Thread assigned to parent",
+  "de": "Thread einem übergeordneten Thread zugewiesen"
+ },
+ {
+  "en": "Thread released from parent",
+  "de": "Thread vom übergeordneten Thread freigegeben"
+ },
+ {
+  "en": "Thread transferred to new parent",
+  "de": "Thread an einen neuen übergeordneten Thread übertragen"
  }
 ]

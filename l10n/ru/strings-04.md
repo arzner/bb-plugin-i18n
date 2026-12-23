@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading the changelog… | Загрузка списка изменений… | SettingsView (text) | `src/bb-0.50.json` |
+| Loading the connections… | Загрузка подключений… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Loading the project's execution defaults... | Загрузка параметров запуска проекта по умолчанию... | root-compose (text) | `src/wave2-09.json` |
 | Loading the registry… | Загрузка реестра… | plugin provider-acp (text) | `src/bb-0.50-plugins.json` |
 | Loading the reviewer's work… | Загрузка работы ревьюера… |  | `core.json` |
 | Loading the tools… | Загрузка инструментов… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -367,6 +370,7 @@
 | New plugin options | Новые опции плагинов |  | `src/wave2-06.json` |
 | New preset | Новый пресет | plugin tasks (text, title) | `src/wave5.json` |
 | New project | Новый проект | plugin tasks, root-compose (text, title) | `src/batch2.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Новые промпты не будут включать сообщения выше. История треда и файлы не изменились. |  | `src/bb-0.52-notices.json` |
 | New section | Новый раздел | plugin thread-list (text) | `src/batch2.json` |
 | New server address | Новый адрес сервера | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.50.json` |
 | new Set | *kept in English on purpose* |  | `src/wave2-02.json` |
@@ -1011,9 +1015,5 @@
 | Personal actions | Действия с разделом «Личное» |  | `core.json` |
 | Personal folder | Личная папка | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | Личное рабочее пространство |  | `src/bb-0.50-plugins.json` |
-| Personal — contains a thread open in split | Личное — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
-| Personalize how bb looks and feels. | Настраивай внешний вид и ощущения от bb. | index, marketplace (description) | `src/bb-0.50.json` |
-| Perspectives | Перспективы |  | `src/wave6.json` |
-| Perspectives plugin details | Сведения о плагине Perspectives |  | `src/wave2-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

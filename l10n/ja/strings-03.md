@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from | 非表示にする場所： | plugin navigation (text) | `src/bb-0.51-08.json` |
+| Hide from footer | フッターから隠す | index (text) | `src/bb-0.51-03.json` |
+| Hide from list | 一覧から隠す | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | Hide from sidebar | サイドバーから隠す | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Hide machines | マシンを隠す | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | 通知を隠す | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
@@ -673,6 +676,7 @@
 | New plugin options | 「新しいプラグイン」のオプション |  | `src/bb-0.52-04.json` |
 | New preset | 新しいプリセット | plugin tasks (text, title) | `src/bb-0.51-08.json` |
 | New project | 新しいプロジェクト | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新しいプロンプトには上のメッセージが含まれません。スレッドの履歴とファイルは変わりません。 |  | `src/bb-0.52-notices.json` |
 | New section | 新しいセクション | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | New server address | 新しいサーバーアドレス | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 新しいタブ | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1011,9 +1015,5 @@
 | Open terminal | ターミナルを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open terminal link? | ターミナルのリンクを開きますか？ | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | Open TestFlight | TestFlight を開く | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
-| Open the bb app and scan this code: | bb アプリを開いて、このコードをスキャンしてください： | plugin connect (text) | `src/bb-0.52-03.json` |
-| Open the bb app download | bb アプリのダウンロードを開く | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
-| Open the bb app in TestFlight | TestFlight で bb アプリを開く | SettingsView (label) | `src/bb-0.52-01.json` |
-| Open the dashboard | ダッシュボードを開く | plugin connect (linkLabel) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

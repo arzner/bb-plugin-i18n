@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How devices reach this server | 기기가 이 서버에 접속하는 방법 | AddMachineDialog (title) | `src/bb-0.51-03.json` |
+| How long a question card stays open waiting for your answer. | 질문 카드가 답변을 기다리며 열려 있는 시간입니다. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
+| How long the token lasts, from 1s to 24h. Defaults to 1h | 토큰 유효 기간(1s\~24h). 기본값은 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | 머신 연결 방법 | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | 마켓플레이스 작동 방식 | SettingsView (title) | `src/bb-0.52-01.json` |
 | How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 새 대화가 다른 계정을 우선하기 전까지 계정이 각 사용 한도를 얼마나 쓸 수 있는지입니다. 이를 넘어도 공급자가 거부할 때까지 그 계정은 맡은 대화를 계속 처리합니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -640,6 +643,7 @@
 | New plugin options | ‘새 플러그인’ 옵션 |  | `src/bb-0.52-04.json` |
 | New preset | 새 프리셋 | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | 새 프로젝트 | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 새 프롬프트에는 위의 메시지가 포함되지 않습니다. 스레드 기록과 파일은 바뀌지 않습니다. |  | `src/bb-0.52-notices.json` |
 | New section | 새 섹션 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | 새 서버 주소 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 새 탭 | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1011,9 +1015,5 @@
 | Open visible sidebar thread 8. | 사이드바에 보이는 8번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 9. | 사이드바에 보이는 9번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open web links inside bb. | bb 안에서 웹 링크를 엽니다. | SettingsView (description) | `src/bb-0.51-04.json` |
-| Open with | 다음으로 열기 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open with built-in preview | 기본 제공 미리 보기로 열기 | thread-detail (label) | `src/bb-0.51-04.json` |
-| Open Workspace | 작업 영역 열기 |  | `src/bb-0.51-04.json` |
-| Open worktree settings, such as warm worktrees | 준비된 워크트리 같은 워크트리 설정 열기 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

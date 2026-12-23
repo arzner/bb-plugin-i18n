@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not check installed browsers. | Não foi possível verificar os navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check whether the checkout exists | Não foi possível verificar se a cópia local existe | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Não foi possível verificar quais chaves digitar de novo. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | Não foi possível copiar o caminho dos dados de dev |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | Não foi possível copiar o caminho da cópia local de origem |  | `src/bb-0.52-templates.json` |
@@ -501,6 +503,7 @@
 | Exchanging authorization code for tokens... | Trocando o código de autorização por tokens... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Executa um script de fluxo de trabalho que orquestra vários subagentes de forma determinística. Os fluxos de trabalho rodam em segundo plano: esta ferramenta retorna na hora um ID da execução e um `previewDirective`. Depois de uma chamada bem-sucedida, o agente emite essa diretiva exatamente uma vez em uma linha própria (fora de um bloco de código) para que o BB mostre o progresso ao vivo no chat. Uma notificação de conclusão é enviada à conversa de origem. `bb workflows status <run-id>` dá um resumo compacto. Para o histórico detalhado, uma página JSONL limitada de `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` é redirecionada para um arquivo em uma máquina escolhida (conversas sem host não têm `$BB_THREAD_STORAGE`), e depois o arquivo é examinado com as ferramentas comuns do sistema de arquivos.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Ambiente de execução | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Os ajustes de execução mudaram; a sessão do ACP foi refeita para aplicá-los. |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Os ajustes de execução mudaram; a sessão do Claude foi refeita para aplicá-los. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Exercitar e inspecionar as superfícies da API de plugins do bb durante o desenvolvimento. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | Limite esgotado |  | `core.json` |
@@ -1009,8 +1012,5 @@
 | Host was removed. | O host foi removido. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Hosts | *same as English* | plugin keep-awake (title) | `src/bb-0.51-09.json` |
 | How devices reach this server | Como os dispositivos alcançam este servidor | AddMachineDialog (title) | `src/bb-0.51-03.json` |
-| How long a question card stays open waiting for your answer. | Quanto tempo um cartão de pergunta fica aberto aguardando sua resposta. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
-| How long the token lasts, from 1s to 24h. Defaults to 1h | Por quanto tempo o token vale, de 1s a 24h. Padrão: 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| How machines connect | Como as máquinas se conectam | SettingsView (title) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

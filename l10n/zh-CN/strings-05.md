@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| project default base — leave empty | 项目默认基准——留空即可 | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
+| Project deleted | 项目已删除 | index (title) | `src/bb-0.51-06.json` |
+| Project deletion in progress | 项目正在删除 | index (title) | `src/bb-0.51-06.json` |
+| Project directory | 项目目录 | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Project folder not found | 未找到项目文件夹 |  | `src/bb-0.51-03.json` |
+| Project ID | 项目 ID | ProjectDetailSettingsView (label) | `src/bb-0.51-11.json` |
 | Project id, as \`bb project list\` prints it | 项目 ID，与 \`bb project list\` 输出的一致 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
 | Project ids whose rows are collapsed. | 已折叠行的项目 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Project information | 项目信息 | ProjectDetailSettingsView (title) | `src/bb-0.51-11.json` |
@@ -623,6 +629,7 @@
 | Row actions | 行操作 | plugin thread-list (aria-label) | `src/bb-0.51-11.json` |
 | Rows | 行 | plugin thread-list (aria-label, text) | `src/bb-0.51-11.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | 规则、回答“ask”的钩子，以及 Claude Code 自身的安全检查。 |  | `src/bb-0.51-04.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 在运行此对话的机器上于 Claude Code 中运行 /mcp 并登录，然后发送一条消息。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 运行 \`bb mcp-gateway add --help\` 查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 运行 \`bb mcp-gateway list\` 查看连接。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 在机器上运行 \`claude\` 登录。 |  | `src/bb-0.51-04.json` |
@@ -999,12 +1006,5 @@
 | Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | 短时有效的配对码，以及账号操作（如注册或撤销机器）的审计日志。 |  | `src/bb-0.51-04.json` |
 | Should fix | 建议修复 |  | `src/bb-0.51-04.json` |
 | Show | 显示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-12.json` |
-| Show 1 more line | 再显示 1 行 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | 在每个对话窗格右上角的卡片中（而不是输入框上方）显示对话的更改、Pull Request 以及父对话和子对话。标题栏按钮可打开或固定它；宽窗格会将其显示在对话记录旁边。 |  | `src/bb-0.51-04.json` |
-| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 此机器离线时在侧边栏显示提醒。云端机器默认：开。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | 此机器离线时在侧边栏显示提醒。桌面端机器默认：开。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | 此机器离线时在侧边栏显示提醒。笔记本电脑默认：关。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | 此机器离线时在侧边栏显示提醒。未知类型的机器默认：开。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | 此机器离线时在侧边栏显示提醒。服务器默认：开。 |  | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

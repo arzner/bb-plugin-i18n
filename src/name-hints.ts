@@ -183,7 +183,9 @@
  *   exited unexpectedly with code 1", ACP's "Skipped MCP server "<name>"
  *   from <file>: …"), and the row's `title`, the message with bb's status
  *   after it; also the title of a diagnostic row ("Unhandled <provider>
- *   event", #385) and the body of an error's row, its detail whole (#385).
+ *   event", #385) and the body of an error's row, its detail whole (#385);
+ *   the body of a warning's and an operation's row by entries that read
+ *   only there (#394, `WARNING_BODY_NOTICES`, `OPERATION_BODY_NOTICES`).
  *   The names are read from the message itself (`TEXT_NAMES`): an entry
  *   holds only where its words split the message one way, and a
  *   reconnect's only around digits. No other template reads such a row:
@@ -478,7 +480,7 @@ export function describePlace(place: NamePlace): string {
     case "tool-row":
       return "the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name)";
     case "notice-row":
-      return "the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message)";
+      return "the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message)";
     case "queued-notice":
       return "a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind)";
     case "queued-wait":
@@ -830,6 +832,57 @@ const WARNING_NOTICES: ReadonlySet<string> = new Set([
 const DIAGNOSTIC_NOTICES: ReadonlySet<string> = new Set(["Unhandled {name} event"]);
 
 /**
+ * bb's answer to an agent's question it could not put to the person, as
+ * all four provider plugins write the detail of their warning "bb answered
+ * the agent without you" (ACP, Claude Code, Codex, Pi: `causeText`): with
+ * bb's error ("an error") or the answer's value as JSON (`ANSWER_VALUE`),
+ * and why, the cause's detail last. bb 0.52 withdraws a question only for
+ * ACP, with one reason of its own, and answers there with an error: that
+ * sentence, and the one whose cause has no value, are exact entries of
+ * bb's details (translator.ts `WARNING_DETAILS`).
+ */
+const UNANSWERED_DETAILS: readonly string[] = [
+  "bb answered the agent with {name} because it could not show the question: {name2}.",
+  "bb answered the agent with an error because it could not show the question: {name}.",
+  "bb answered the agent with {name} because it stopped waiting for your answer: {name2}.",
+  "bb answered the agent with an error because it stopped waiting for your answer: {name}.",
+  "bb answered the agent with {name} because it could not read the answer it received.",
+  "bb answered the agent with {name} because your answer did not fit the question: {name2}.",
+  "bb answered the agent with an error because your answer did not fit the question: {name}.",
+];
+
+/**
+ * The entries of `notice-row` that read only the body of a row (#394, bb
+ * 0.52 thread-detail `QU`: the detail whole, read by translator.ts
+ * `rowDetail`), and nothing else reads there:
+ *
+ * - a warning's (`WARNING_BODY_NOTICES`): the provider plugins' details
+ *   around a provider's values: ACP's stop reason it does not know, Codex's
+ *   MCP sign-in, Claude Code's model fallback, bb's answer without the
+ *   person (`UNANSWERED_DETAILS`), bb harness's pictures not shown;
+ * - an operation's (`OPERATION_BODY_NOTICES`): the server's messages of a
+ *   `system/operation` (the environment directory, the folders missing on
+ *   a machine) and its watchdog's detail.
+ */
+const WARNING_BODY_NOTICES: ReadonlySet<string> = new Set([
+  "Stop reason: {name}",
+  "Run codex mcp login {name} on the machine running this thread, then send a message.",
+  "Switched from {name} to {name2}.",
+  ...UNANSWERED_DETAILS,
+  "A message shows the model at most {name} pictures.",
+  "{name} cannot see pictures. It was told a picture was attached.",
+  "It is {name}; the most a picture can be is {name2}.",
+  "It is {name}; the most a picture can be is {name2}. The model was told of it as a file.",
+  "bb could not read it: {name}",
+]);
+const OPERATION_BODY_NOTICES: ReadonlySet<string> = new Set([
+  "Updated environment directory to {name}",
+  "{name}. The agent can't use this until it exists.",
+  "{name}. The agent can't use this until they exist.",
+  "No provider activity for {name}s after {name2}",
+]);
+
+/**
  * What the slots of some `notice-row` entries take (`readNotice`,
  * `SlotRules`): a number where bb writes one (an exit code, seconds,
  * minutes, an attempt, a retry's counts and its delay; only an exit code
@@ -843,6 +896,23 @@ const EXIT_CODE: SlotRule = { pattern: /^-?\d+$/, reads: /-?\d+/y };
 const ACP_COMMAND: SlotRule = { pattern: /^(?!.*" exited unexpectedly)[^\n]+$/, first: true };
 const PROVIDER_ID: SlotRule = { pattern: /^[^"\s]+$/, first: true };
 const MODEL_REF: SlotRule = { pattern: /^[^\s/]+\/\S+$/ };
+/** A value on one line (#394). */
+const ONE_LINE: SlotRule = { pattern: /^[^\n\r\u2028\u2029]+$/ };
+/**
+ * The answer's value bb's provider plugins give an agent without the
+ * person, as JSON (#394): Claude Code's and Codex's "cancel" where the
+ * person's answer was a cancel (bb stopped waiting for it, or could not
+ * read it), Pi's "cancelled" for every cause (`PI_ANSWER`).
+ */
+const ANSWER_VALUE: SlotRule = { pattern: /^"(?:cancel|cancelled)"$/ };
+const PI_ANSWER: SlotRule = { pattern: /^"cancelled"$/ };
+/**
+ * A picture's size where bb harness tells it is too large (`sizeText` of
+ * more than its 3538944 bytes: "4.2 MB", "3.5 MB").
+ */
+const PICTURE_SIZE: SlotRule = { pattern: /^\d+\.\d MB$/ };
+/** An event's type as bb's server names it ("item/agentMessage/delta"). */
+const EVENT_TYPE: SlotRule = { pattern: /^[\w./-]+$/ };
 const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>([
   ['Provider "{name}" exited unexpectedly with code {name2}', [PROVIDER_ID, EXIT_CODE]],
   ['Provider "{name}" exited unexpectedly with signal {name2}', [PROVIDER_ID]],
@@ -858,18 +928,54 @@ const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>(
   ["The host stopped while the deferred answer was fetched, on attempt {name}", [DIGITS]],
   ["The generation was interrupted {name} times in a row in its {name2} phase", [DIGITS]],
   ["Claude Code API retry {name}/{name2} after {name3}ms: {name4}", [DIGITS, DIGITS, DIGITS]],
+  // The bodies' entries (#394): bb's numbers digits only, a picture's size
+  // as bb harness writes it, an answer's value as the plugins write it, the
+  // cause after "bb answered the agent … because …:" as it comes, any other
+  // value on one line, so a provider's notice of several lines (a
+  // configuration warning's summary and details) is none.
+  ["Stop reason: {name}", [ONE_LINE]],
+  ["Run codex mcp login {name} on the machine running this thread, then send a message.", [ONE_LINE]],
+  ["Switched from {name} to {name2}.", [ONE_LINE, ONE_LINE]],
+  // The cause's detail after its colon may hold lines (Codex's envelope
+  // error with Zod's issues as JSON): bb's words before it tell the row.
+  ["bb answered the agent with {name} because it could not show the question: {name2}.", [PI_ANSWER]],
+  ["bb answered the agent with {name} because it stopped waiting for your answer: {name2}.", [ANSWER_VALUE]],
+  ["bb answered the agent with {name} because it could not read the answer it received.", [ANSWER_VALUE]],
+  ["bb answered the agent with {name} because your answer did not fit the question: {name2}.", [PI_ANSWER]],
+  ["A message shows the model at most {name} pictures.", [DIGITS]],
+  ["{name} cannot see pictures. It was told a picture was attached.", [ONE_LINE]],
+  ["It is {name}; the most a picture can be is {name2}.", [PICTURE_SIZE, PICTURE_SIZE]],
+  ["It is {name}; the most a picture can be is {name2}. The model was told of it as a file.", [PICTURE_SIZE, PICTURE_SIZE]],
+  ["bb could not read it: {name}", [ONE_LINE]],
+  ["Updated environment directory to {name}", [ONE_LINE]],
+  ["{name}. The agent can't use this until it exists.", [ONE_LINE]],
+  ["{name}. The agent can't use this until they exist.", [ONE_LINE]],
+  ["No provider activity for {name}s after {name2}", [DIGITS, EVENT_TYPE]],
 ]);
 
 /** The row a warning's, an error's or a diagnostic event's message stands in (`readNotice`). */
 export type NoticeRow = "warning" | "error" | "diagnostic";
 
+/** The body of a warning's or an operation's row, its detail whole (#394, `WARNING_BODY_NOTICES`, `OPERATION_BODY_NOTICES`). */
+export type NoticeBody = "warning-body" | "operation-body";
+
+/** The entries that read only a body (`NoticeBody`), by the body. */
+const BODY_NOTICES: ReadonlyMap<NoticeBody, ReadonlySet<string>> = new Map([
+  ["warning-body", WARNING_BODY_NOTICES],
+  ["operation-body", OPERATION_BODY_NOTICES],
+]);
+
 /**
  * Whether the entry `en` of `notice-row` reads a message in `row`
  * (`ERROR_NOTICES`, `WARNING_NOTICES`, `DIAGNOSTIC_NOTICES`); any row
- * without one. A diagnostic row reads its own entries only.
+ * without one. A diagnostic row reads its own entries only, and so does a
+ * warning's and an operation's body (`BODY_NOTICES`), whose entries read
+ * nowhere else.
  */
-function readsIn(en: string, row: NoticeRow | undefined): boolean {
+function readsIn(en: string, row: NoticeRow | NoticeBody | undefined): boolean {
   if (row === undefined) return true;
+  if (row === "warning-body" || row === "operation-body") return BODY_NOTICES.get(row)!.has(en);
+  if (WARNING_BODY_NOTICES.has(en) || OPERATION_BODY_NOTICES.has(en)) return false;
   if (row === "diagnostic") return DIAGNOSTIC_NOTICES.has(en);
   if (DIAGNOSTIC_NOTICES.has(en)) return false;
   return row === "error" ? !WARNING_NOTICES.has(en) : !ERROR_NOTICES.has(en);
@@ -897,9 +1003,10 @@ export interface NoticeReading {
  * Bash was denied automatically": the hook's reason is the provider's).
  * `row`, where the page tells it, leaves out the entries of the other rows
  * (`ERROR_NOTICES`, `WARNING_NOTICES`, `DIAGNOSTIC_NOTICES`). `null` where
- * none reads it, or two read it with as many words.
+ * none reads it, or two read it with as many words; in a warning's or an
+ * operation's body (#394), where two read it at all.
  */
-export function readNotice(entries: readonly NameHintEntry[], message: string, row?: NoticeRow): NoticeReading | null {
+export function readNotice(entries: readonly NameHintEntry[], message: string, row?: NoticeRow | NoticeBody): NoticeReading | null {
   const progress = RECONNECT_PROGRESS.exec(message);
   if (progress !== null && readsIn(RECONNECT_ENTRY, row)) {
     const names = [progress[1]!, progress[2]!];
@@ -910,11 +1017,20 @@ export function readNotice(entries: readonly NameHintEntry[], message: string, r
   let best: NoticeReading | null = null;
   let bestWords = -1;
   let tied = false;
+  // In a body, two entries that read the message tell no one way: each
+  // puts the other's words into a free value of its own ("Updated
+  // environment directory to /work/a. The agent can't use this until it
+  // exists." of a path that ends so, #394), and the message stays as
+  // written.
+  const one = row === "warning-body" || row === "operation-body";
+  let reading = 0;
   for (const entry of entries) {
     if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY || !readsIn(entry.en, row)) continue;
     // Two readings are enough to know there is no one way.
     const readings = readingsIn(entry.en, message, NOTICE_SLOTS.get(entry.en), 2);
     if (readings.length !== 1) continue;
+    reading += 1;
+    if (one && reading > 1) return null;
     const words = entry.en.replace(PLACEHOLDER, "").length;
     if (words < bestWords) continue;
     tied = words === bestWords;

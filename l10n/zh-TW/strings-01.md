@@ -425,6 +425,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb（內建） |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb 無法讀取收到的回答，因此以錯誤回覆了代理程式。 |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb 撤回了問題（在你回答之前開始了新的提示詞），因此以錯誤回覆了代理程式。 |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb 已代你回覆代理程式 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 應用程式更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | 在其他應用程式中開啟 linear:// 之類的連結前，BB 會先詢問。核准記錄儲存在此裝置上，不會同步。 | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1011,7 +1013,5 @@
 | Copy URL | 複製 URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
 | Could not change provider availability. | 無法變更提供者的可用狀態。 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | 無法變更 bb 是否要求登入。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not check installed browsers. | 無法檢查已安裝的瀏覽器。 | SettingsView (message) | `src/bb-0.51-02.json` |
-| Could not check whether the checkout exists | 無法檢查工作副本是否存在 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

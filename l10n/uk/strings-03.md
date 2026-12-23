@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How long the token lasts, from 1s to 24h. Defaults to 1h | Термін дії токена, від 1s до 24h. Типово 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| How machines connect | Як під’єднуються машини | SettingsView (title) | `src/bb-0.51-03.json` |
+| How marketplaces work | Як працюють маркетплейси | SettingsView (title) | `src/bb-0.52-01.json` |
 | How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Яку частку будь-якого ліміту використання обліковий запис може витратити, перш ніж нові розмови почнуть надавати перевагу іншим обліковим записам. Після цього порогу обліковий запис і далі обслуговує свої розмови, доки провайдер не відмовить йому. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | How the agent calls tools | Як агент викликає інструменти | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | Як список групує треди: за проєктами, хронологічно з власними розділами або за машинами. | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -640,6 +643,7 @@
 | New plugin options | Параметри нового плагіна |  | `src/bb-0.52-05.json` |
 | New preset | Новий пресет | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Новий проєкт | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Нові промпти не включатимуть повідомлення вище. Історія треду й файли не змінилися. |  | `src/bb-0.52-notices.json` |
 | New section | Новий розділ | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Нова адреса сервера | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Нова вкладка | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Open web links inside bb. | Відкривати вебпосилання всередині bb. | SettingsView (description) | `src/bb-0.51-04.json` |
 | Open with | Відкрити за допомогою | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open with built-in preview | Відкрити у вбудованому перегляді | thread-detail (label) | `src/bb-0.51-04.json` |
-| Open Workspace | Відкрити робочий простір |  | `src/bb-0.51-04.json` |
-| Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
-| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI (ChatGPT subscription) | OpenAI (підписка ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

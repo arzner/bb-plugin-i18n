@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Claude- und Codex-Konten verwalten und den Hub des Account Pooler ansehen | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage machines in bb | Rechner in bb verwalten |  | `src/bb-0.50-09.json` |
+| Manage mobile, web, and desktop notifications | Benachrichtigungen auf Mobilgerät, im Web und auf dem Desktop verwalten | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage pending automatic provider retries | Ausstehende automatische Anbieter-Wiederholungen verwalten | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Verwalte geplante bb-Arbeit über Projekte und Ordner hinweg. Automatisierungen führen wiederkehrende oder einmalige Aufgaben ohne manuelle Prompts aus. | plugin automations (description) | `src/bb-0.50-28.json` |
 | Managed in | Verwaltet in | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
@@ -268,6 +271,7 @@
 | New plugin options | Optionen für neues Plugin |  | `src/bb-0.50-10.json` |
 | New preset | Neue Voreinstellung | plugin tasks (text, title) | `src/bb-0.50-34.json` |
 | New project | Neues Projekt | plugin tasks, root-compose (text, title) | `src/bb-0.50-17.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Neue Prompts enthalten die Nachrichten darüber nicht. Thread-Verlauf und Dateien bleiben unverändert. |  | `src/bb-0.52-notices.json` |
 | New section | Neuer Abschnitt | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | New server address | Neue Serveradresse | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.50-15.json` |
 | New surfaces: | Neue Oberflächen: |  | `src/bb-0.50-10.json` |
@@ -908,6 +912,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi-Lauf unerwartet unterbrochen; keine automatische Fortsetzung versucht |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi-Update verfügbar |  | `src/bb-0.50-11.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Der eigene Katalog von pi wurde nicht gefunden – Speichern ist blockiert, bis er geprüft werden kann. |  | `src/bb-0.50-11.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Die Sitzungsdatei von pi ist keine gültige pi-Sitzung, daher geht die Unterhaltung in einer neuen Sitzung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Die Sitzungsdatei von pi fehlte, daher geht die Unterhaltung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi: Modelle werden geladen… |  | `src/bb-0.50-11.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Wähle ein anderes Ziel oder nutze die Option für einen vorhandenen Ordner, um auf das zu verweisen, was schon da ist. | root-compose (text) | `src/bb-0.50-19.json` |
 | Pick a time in the future. | Wähle einen Zeitpunkt in der Zukunft. | plugin-frontend (text) | `src/bb-0.50-17.json` |
@@ -1008,11 +1014,5 @@
 | Port to share | Freizugebender Port | plugin connect (aria-label) | `src/bb-0.50-29.json` |
 | Post front matter is not closed | Das Front Matter des Beitrags ist nicht geschlossen |  | `src/bb-0.50-11.json` |
 | Post must start with --- front matter | Der Beitrag muss mit Front Matter (---) beginnen |  | `src/bb-0.50-11.json` |
-| Posting… | Wird gepostet… | plugin github (text) | `src/bb-0.50-31.json` |
-| PR review | PR-Review | plugin skills (label) | `src/bb-0.50-25.json` |
-| PR unavailable | PR nicht verfügbar | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Konten unterhalb dieses Kontingentanteils bevorzugen. Konten darüber werden weiter genutzt, solange der Anbieter sie annimmt. |  | `src/bb-0.50-27.json` |
-| Preferences and drafts | Einstellungen und Entwürfe |  | `src/bb-0.50-11.json` |
-| Preferred microphone (unavailable) | Bevorzugtes Mikrofon (nicht verfügbar) | MicrophonePreferences (label) | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

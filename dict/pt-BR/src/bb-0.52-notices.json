@@ -162,5 +162,85 @@
  {
   "en": "The conversation has nothing to answer",
   "pt-BR": "A conversa não tem nada a responder"
+ },
+ {
+  "en": "The model reached its maximum output length before finishing this turn.",
+  "pt-BR": "O modelo atingiu o tamanho máximo de saída antes de terminar este turno."
+ },
+ {
+  "en": "The agent reached its limit of model requests for a single turn.",
+  "pt-BR": "O agente atingiu o limite de solicitações ao modelo em um só turno."
+ },
+ {
+  "en": "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",
+  "pt-BR": "O agente não relatou erro e não devolveu nada. Se isso continuar acontecendo, verifique se o agente está em execução e conectado na máquina que hospeda a conversa."
+ },
+ {
+  "en": "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.",
+  "pt-BR": "Execute /mcp no Claude Code na máquina em que esta conversa roda, entre e depois envie uma mensagem."
+ },
+ {
+  "en": "The selected model refused the request and no fallback model was available.",
+  "pt-BR": "O modelo selecionado recusou a solicitação e não havia modelo alternativo."
+ },
+ {
+  "en": "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is",
+  "pt-BR": "Ainda não há nada para compactar: a conversa não é mais longa do que o que uma compactação mantém como está"
+ },
+ {
+  "en": "The conversation changed before the summary could take its place, so it was left as it is",
+  "pt-BR": "A conversa mudou antes que o resumo pudesse tomar o lugar dela, então ela ficou como está"
+ },
+ {
+  "en": "bb answered the agent with an error because it could not read the answer it received.",
+  "pt-BR": "O bb respondeu ao agente com um erro porque não conseguiu ler a resposta que recebeu."
+ },
+ {
+  "en": "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.",
+  "pt-BR": "O bb respondeu ao agente com um erro porque retirou a pergunta: um novo prompt começou antes da sua resposta."
+ },
+ {
+  "en": "The ACP agent exited while idle; its session was rebuilt before continuing.",
+  "pt-BR": "O agente ACP saiu enquanto estava ocioso; a sessão dele foi refeita antes de continuar."
+ },
+ {
+  "en": "The ACP agent exited unexpectedly; its session was rebuilt before continuing.",
+  "pt-BR": "O agente ACP saiu inesperadamente; a sessão dele foi refeita antes de continuar."
+ },
+ {
+  "en": "The ACP agent failed during cancellation; its session was rebuilt before continuing.",
+  "pt-BR": "O agente ACP falhou durante o cancelamento; a sessão dele foi refeita antes de continuar."
+ },
+ {
+  "en": "The ACP agent lost its session; the session was rebuilt before continuing.",
+  "pt-BR": "O agente ACP perdeu a sessão; a sessão foi refeita antes de continuar."
+ },
+ {
+  "en": "Execution settings changed; the ACP session was rebuilt to apply them.",
+  "pt-BR": "Os ajustes de execução mudaram; a sessão do ACP foi refeita para aplicá-los."
+ },
+ {
+  "en": "pi's session file was missing, so the conversation continues without its earlier context.",
+  "pt-BR": "O arquivo de sessão do pi estava faltando, então a conversa continua sem o contexto anterior."
+ },
+ {
+  "en": "pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context.",
+  "pt-BR": "O arquivo de sessão do pi não é uma sessão do pi válida, então a conversa continua em uma nova sessão sem o contexto anterior."
+ },
+ {
+  "en": "New prompts won’t include messages above. Thread history and files are unchanged.",
+  "pt-BR": "Novos prompts não incluirão as mensagens acima. O histórico da conversa e os arquivos não mudam."
+ },
+ {
+  "en": "Thread assigned to parent",
+  "pt-BR": "Conversa atribuída a uma conversa mãe"
+ },
+ {
+  "en": "Thread released from parent",
+  "pt-BR": "Conversa liberada da conversa mãe"
+ },
+ {
+  "en": "Thread transferred to new parent",
+  "pt-BR": "Conversa transferida para uma nova conversa mãe"
  }
 ]

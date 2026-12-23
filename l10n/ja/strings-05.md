@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send later… | 後で送信… | plugin scheduled-send (label) | `src/bb-0.51-09.json` |
+| Send now | 今すぐ送信 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
+| Send one message to several threads | 複数のスレッドに1つのメッセージを送信 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
+| Send options | 送信オプション | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-09.json` |
+| Send push messages to your registered phones and tablets. | 登録済みのスマートフォンとタブレットにプッシュメッセージを送信します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
+| Send test notification | テスト通知を送信 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
+| Send time removed | 送信時刻を削除しました | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 | Send to main thread | メインのスレッドに送信 | plugin side-chat (label, title) | `src/bb-0.51-09.json` |
 | Send voice input | 音声入力を送信 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Sender thread unavailable | 送信元スレッドを利用できません | index (text) | `src/bb-0.51-05.json` |
@@ -474,13 +481,19 @@
 | That prefix is already used by another project. | そのプレフィックスは別のプロジェクトですでに使われています。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | That time has just passed. Pick another. | その時刻はちょうど過ぎました。別の時刻を選んでください。 | plugin scheduled-send (text) | `src/bb-0.51-09.json` |
 | The account new threads use | 新しいスレッドが使うアカウント | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| The ACP agent exited unexpectedly; its session was rebuilt before continuing. | ACP エージェントが予期せず終了しました。続行する前にセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
+| The ACP agent exited while idle; its session was rebuilt before continuing. | アイドル中に ACP エージェントが終了しました。続行する前にセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | セッションの復元中に ACP エージェントが終了しました。続行する前にセッションを復元しました。 | plugin provider-acp (reason) | `src/bb-0.51-10.json` |
+| The ACP agent failed during cancellation; its session was rebuilt before continuing. | キャンセル中に ACP エージェントが失敗しました。続行する前にセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
+| The ACP agent lost its session; the session was rebuilt before continuing. | ACP エージェントがセッションを失いました。続行する前にセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | bb を開くアドレスで、サインイン後にここへ戻ります（例：https://you.getbb.app）。デフォルトは bb の公開アドレス、またはこのマシンです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The agent cancelled context compaction | エージェントがコンテキストの圧縮をキャンセルしました |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | エージェントが続行を拒否しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | 応答なしでターンが終了しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | エージェントはこのメッセージを受け取っていません。 | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reached its limit of model requests for a single turn. | エージェントが1ターンあたりのモデルへのリクエスト上限に達しました。 |  | `src/bb-0.52-notices.json` |
+| The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | エージェントはエラーを報告せず、何も返しませんでした。繰り返し起きる場合は、スレッドをホストしているマシンでエージェントが動作し、サインインしていることを確認してください。 |  | `src/bb-0.52-notices.json` |
 | The agent reported that context compaction failed | エージェントからコンテキストの圧縮に失敗したと報告がありました |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | 出力上限に達し停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped at its request limit | リクエスト上限に達し停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
@@ -502,6 +515,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | サーバーのサインインサービスに登録した OAuth アプリのクライアント ID。bb が自分で登録できないサービス向けです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | 入力欄を読み込めませんでした。 | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | コンピューティングリソースと保存されたスナップショットは削除されます。環境は読み取り専用の履歴として残ります。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation changed before the summary could take its place, so it was left as it is | 要約に置き換わる前に会話が変わったため、そのままにしました |  | `src/bb-0.52-notices.json` |
 | The conversation has nothing to answer | 会話に応答するものがありません |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | コピーした画像を添付できませんでした | plugin composer (text) | `src/bb-0.51-09.json` |
 | The current Account Pooler account is temporarily rate limited. | 現在の Account Pooler のアカウントは、一時的にレート制限されています。 | plugin account-pool (message) | `src/bb-0.51-10.json` |
@@ -526,6 +540,7 @@
 | The message left the queue before the edit was saved. | 編集を保存する前に、メッセージがキューから出ました。 | thread-detail (description) | `src/bb-0.51-06.json` |
 | The message to send | 送信するメッセージ | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | The Modal app the sandboxes are created in. | サンドボックスを作成する Modal のアプリ。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
+| The model reached its maximum output length before finishing this turn. | このターンを終える前に、モデルが出力の最大長に達しました。 |  | `src/bb-0.52-notices.json` |
 | The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | このエージェントが使えるモデルです。bb サーバー全体で1セットで、誰が開始したかに関係なく、bb harness のすべてのスレッドがこれを使います。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | この bb サーバーが全スレッドで同時に実行するスクリプトの最大数です（バックグラウンドスクリプトを含む）。各スクリプトは専用の JavaScript エンジンを持つワーカースレッドです。上限を超えて開始されたスクリプトは拒否されます。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The move stopped before it finished. | 移行は完了前に停止しました。 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
@@ -555,6 +570,7 @@
 | The restored version can keep running. Try again when a compatible update becomes available. | 復元したバージョンは引き続き動作します。互換性のあるアップデートが出たら、もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | The scan ran out of time, so some repos may be missing. | スキャンが時間切れになったため、一部のリポジトリが漏れている可能性があります。 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
 | The selected model is still loading. | 選択したモデルはまだ読み込み中です。 | thread-detail (text) | `src/bb-0.51-06.json` |
+| The selected model refused the request and no fallback model was available. | 選択したモデルがリクエストを拒否し、フォールバックモデルもありませんでした。 |  | `src/bb-0.52-notices.json` |
 | The selection is not valid. | 選択が無効です。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The sender thread is archived. | 送信元のスレッドはアーカイブされています。 | index (body) | `src/bb-0.51-06.json` |
 | The sender thread no longer exists. | 送信元のスレッドはもう存在しません。 | index (body) | `src/bb-0.51-06.json` |
@@ -604,6 +620,7 @@
 | Themes \& Appearance | テーマと外観 | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Then reload. | その後、再読み込みしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | スケジュールやデータの添付ができる新しいメッセージがありません。 | thread-detail (text) | `src/bb-0.51-06.json` |
+| There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is | まだ圧縮するものがありません：会話は、圧縮でそのまま残る分より長くありません |  | `src/bb-0.52-notices.json` |
 | There is nothing to send right now. | 現在送信できるものはありません。 | thread-detail (text) | `src/bb-0.51-06.json` |
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | すべてに未コミットの変更があり、削除すると失われます。ブランチは残ります。この操作は元に戻せません。 |  | `src/bb-0.52-templates.json` |
 | Thinking | 思考中 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -711,6 +728,7 @@
 | Thread already running | スレッドはすでに実行中です | index (title) | `src/bb-0.51-06.json` |
 | Thread archive confirmation | スレッドアーカイブ時の確認 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
 | Thread archived | スレッドをアーカイブしました | index (text, title) | `src/bb-0.51-06.json` |
+| Thread assigned to parent | スレッドを親スレッドに割り当てました |  | `src/bb-0.52-notices.json` |
 | Thread Content | スレッドのコンテンツ | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Thread context | スレッドのコンテキスト | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-06.json` |
 | Thread context before sending | 送信前のスレッドのコンテキスト | thread-detail (ariaLabel) | `src/bb-0.51-06.json` |
@@ -747,6 +765,7 @@
 | Thread nesting is limited to 4 levels. | スレッドの入れ子は4階層までです。 | index (body) | `src/bb-0.51-06.json` |
 | Thread not running | スレッドは実行されていません | index (title) | `src/bb-0.51-06.json` |
 | Thread outline | スレッドのアウトライン | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Thread released from parent | スレッドを親スレッドから解除しました |  | `src/bb-0.52-notices.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-06.json` |
 | Thread restored | スレッドを復元しました | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Thread rollback failed | スレッドのロールバックに失敗しました |  | `src/bb-0.52-04.json` |
@@ -759,6 +778,7 @@
 | Thread timeline turn-state context is missing | スレッドのタイムラインのターン状態のコンテキストがありません | thread-detail (text) | `src/bb-0.51-06.json` |
 | Thread titles | スレッドタイトル | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | bb cloud によるスレッドのタイトル、コミットメッセージ、音声入力。bb アカウントに含まれています。 | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-09.json` |
+| Thread transferred to new parent | スレッドを新しい親スレッドに移動しました |  | `src/bb-0.52-notices.json` |
 | Thread working | スレッド実行中 | plugin-frontend (runtime) | `src/bb-0.51-06.json` |
 | Thread working with unsubmitted draft | 未送信の下書きがあるスレッドが実行中 | plugin-frontend (working-draft) | `src/bb-0.51-06.json` |
 | ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -988,25 +1008,5 @@
 | Usage limit | 使用量の上限 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Usage limits | 使用量の上限 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | Usage machine | 使用量を取得するマシン | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
-| Usage machine: | 使用量を取得するマシン： | plugin provider-usage (text) | `src/bb-0.51-09.json` |
-| Usage not provided. | 使用量は提供されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
-| Usage not reported. | 使用量は報告されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
-| Usage provider | 使用量のプロバイダー | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
-| Usage refreshed | 使用量を更新しました | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Usage resources could not be listed. | 使用量のリソースを一覧表示できませんでした。 |  | `core.json` |
-| Usage resources could not be listed. Showing last update. | 使用量のリソースを一覧表示できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
-| Usage source | 使用量のソース | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
-| Usage unavailable. | 使用量を取得できません。 | plugin provider-usage (unavailable) | `src/bb-0.51-09.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | 英大文字と数字を1〜10文字で使い、英字で始めてください。 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Use a private getbb.app address. | プライベートな getbb.app のアドレスを使います。 | plugin connect (description) | `src/bb-0.51-10.json` |
-| Use a whole number from 0 to 10000, or leave blank. | 0〜10000 の整数を入力するか、空欄のままにしてください。 |  | `src/bb-0.52-templates.json` |
-| Use a worktree you already have | 既存のワークツリーを使う | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
-| Use an API key | API キーを使う | plugin bb-harness (text) | `src/bb-0.52-03.json` |
-| Use an API key or header | API キーまたはヘッダーを使う | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | このコンピューターから離れても bb を使う | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
-| Use bb from your phone | スマートフォンで bb を使う |  | `src/bb-0.51-06.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

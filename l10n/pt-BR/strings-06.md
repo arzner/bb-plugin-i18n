@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View all | Ver tudo | ToolsView (text) | `src/bb-0.51-07.json` |
+| View details | Ver detalhes | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
+| View installed plugin | Ver plugin instalado | ToolsView (label) | `src/bb-0.51-07.json` |
+| View listing | Ver listagem | ToolsView (label) | `src/bb-0.51-07.json` |
+| View log | Ver log | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
+| View on GitHub | Ver no GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| view on GitHub ↗ | ver no GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | Ver o uso de provedores nos ajustes do plugin e num cartão opcional no rodapé da barra lateral. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
+| View the failed bb update | Ver a atualização do bb que falhou | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | Visto | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | Arquivos vistos | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | Imagem vista | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | Vendo | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | Vendo imagem | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | A captura de voz foi abortada | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | Entrada de voz |  | `src/bb-0.51-07.json` |
+| Voice input | Entrada de voz | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | Falha na entrada de voz | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | A entrada de voz não é suportada neste navegador | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | A entrada de voz precisa de uma conexão HTTPS com este servidor | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Voice preferences | Preferências de voz | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
 | Voice recording failed | Falha na gravação de voz | thread-and-compose (text) | `src/bb-0.51-07.json` |
 | Voice transcription was cancelled | A transcrição de voz foi cancelada |  | `src/bb-0.52-04.json` |

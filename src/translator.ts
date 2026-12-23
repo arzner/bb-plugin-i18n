@@ -15,7 +15,7 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
-import { readNotice, type NameHintEntry, type NoticeRow, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
+import { readNotice, type NameHintEntry, type NoticeBody, type NoticeRow, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
@@ -115,6 +115,7 @@ import {
   MENTION_PLUGIN_SUBTITLE_SELECTOR,
   NOTICE_ROW_ID,
   ERROR_ROW_ID,
+  WARNING_ROW_ID,
   DIAGNOSTIC_ROW_ID,
   OPERATION_ROW_ID,
   ROW_DETAIL_SELECTOR,
@@ -987,7 +988,7 @@ const STATUS_LEAD = "x";
 const CONFIRMED_CHILDREN = 64;
 /**
  * bb's own details that stand in an error's body exactly so (#385,
- * `errorDetail`; bb 0.52 server `interruptionFailureMessage`,
+ * `rowDetail`; bb 0.52 server `interruptionFailureMessage`,
  * `LOST_START_DETAIL`, a long title moved there by
  * `buildTimelineErrorDisplay`; Claude Code's details of a result that
  * failed without its own words). Only these exact entries read a body:
@@ -1006,6 +1007,61 @@ const ERROR_DETAILS: ReadonlySet<string> = new Set([
   "Claude Code exhausted structured output retries.",
   "Claude Code reached the maximum number of turns.",
 ]);
+/**
+ * bb's own details that stand in a warning's body exactly so (#394,
+ * `rowDetail`; bb 0.52's provider plugins): ACP's stop notices
+ * (`stopReasonNotice`) and its turn that ended without a reply (`runTurn`),
+ * Claude Code's MCP sign-in and its fallback for a refusal without the
+ * model's words, bb harness's compaction it skipped (`requestedEnd`),
+ * bb's answer of an error without the person where the cause has no
+ * value of the provider's, and why the provider's session was replaced.
+ * Only these exact entries read a warning's body; bb's sentences
+ * there around a provider's values are `notice-row` entries of the body
+ * (name-hints.ts `WARNING_BODY_NOTICES`).
+ */
+const WARNING_DETAILS: ReadonlySet<string> = new Set([
+  "The model reached its maximum output length before finishing this turn.",
+  "The agent reached its limit of model requests for a single turn.",
+  "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",
+  "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.",
+  "The selected model refused the request and no fallback model was available.",
+  "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is",
+  "The conversation changed before the summary could take its place, so it was left as it is",
+  "bb answered the agent with an error because it could not read the answer it received.",
+  "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.",
+  // Why the provider's session was replaced and its context lost (the
+  // host daemon's warning "Provider session was replaced; provider-side
+  // context was lost.", its `reason`): ACP's (`rebuildAgentSession`,
+  // `restoreUnrestoredThread`) and Pi's (`reconcileTurnOptions`).
+  "The ACP agent exited while idle; its session was rebuilt before continuing.",
+  "The ACP agent exited unexpectedly; its session was rebuilt before continuing.",
+  "The ACP agent failed during cancellation; its session was rebuilt before continuing.",
+  "The ACP agent lost its session; the session was rebuilt before continuing.",
+  "Execution settings changed; the ACP session was rebuilt to apply them.",
+  "The ACP agent exited while its session was being restored; the session was restored before continuing.",
+  "pi's session file was missing, so the conversation continues without its earlier context.",
+  "pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context.",
+]);
+/**
+ * bb's own details that stand in an operation's body exactly so (#394,
+ * `rowDetail`; bb 0.52 server): the context clear's
+ * (`THREAD_CONTEXT_CLEARED_DETAIL`) and a parent change's
+ * (`threadOwnershipChangeMessage`). bb's sentences there around a value
+ * are `notice-row` entries of the body (`OPERATION_BODY_NOTICES`).
+ */
+const OPERATION_DETAILS: ReadonlySet<string> = new Set([
+  "New prompts won’t include messages above. Thread history and files are unchanged.",
+  "Thread assigned to parent",
+  "Thread released from parent",
+  "Thread transferred to new parent",
+]);
+/** A row whose body (`ROW_DETAIL_SELECTOR`) is read (`rowDetail`), its exact details and the body its `notice-row` entries read. */
+type DetailRow = "error" | "warning" | "operation";
+const DETAILS: Readonly<Record<DetailRow, { readonly exact: ReadonlySet<string>; readonly notices: NoticeRow | NoticeBody }>> = {
+  error: { exact: ERROR_DETAILS, notices: "error" },
+  warning: { exact: WARNING_DETAILS, notices: "warning-body" },
+  operation: { exact: OPERATION_DETAILS, notices: "operation-body" },
+};
 /** bb's wrapper around a plugin's request (thread-detail `IJ`). */
 const PLUGIN_REQUEST = 'div[data-testid="plugin-request-banner"]';
 /** A child's card in the box bb adds it in, or in bb's wrapper of a plugin's request added in its place. */
@@ -2091,9 +2147,9 @@ export class Translator {
         if (places !== null) this.queueToldTitle(record.target);
         if (places !== null) this.queueToolCard(record.target);
         this.queueChildToggle(record.target);
-        // A text added to or removed from an error's body: its text is read
-        // whole again (#385, `errorDetail`).
-        if (record.target.nodeType === Node.ELEMENT_NODE && (record.target as Element).tagName === "PRE" && this.errorDetail(record.target as Element)) {
+        // A text added to or removed from a row's body: its text is read
+        // whole again (#385, #394, `rowDetail`).
+        if (record.target.nodeType === Node.ELEMENT_NODE && (record.target as Element).tagName === "PRE" && this.rowDetail(record.target as Element) !== null) {
           this.queue.add(record.target);
         }
         this.queueUsagePanel(record.target);
@@ -2570,9 +2626,9 @@ export class Translator {
     // A weak boundary: inside an input there are still hints to translate,
     // and its content is cut off by the check on every text node. A label
     // of ours that bb moved in here gets its English back. An editor's
-    // placeholder there is read for the stylesheet. An error's body is
-    // read (#385, `errorDetail`).
-    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null && !(element.tagName === "PRE" && this.errorDetail(element))) {
+    // placeholder there is read for the stylesheet. A row's body is
+    // read (#385, #394, `rowDetail`).
+    if (element.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null && !(element.tagName === "PRE" && this.rowDetail(element) !== null)) {
       this.notePlaceholders(element);
       this.restoreWithin(element, moved);
       return;
@@ -2601,8 +2657,8 @@ export class Translator {
           const candidateElement = candidate as Element;
           if (
             candidateElement.matches(ATTRIBUTE_PROTECTED_SELECTOR) &&
-            // An error's body is read whole (#385, `errorDetail`).
-            !(candidateElement.tagName === "PRE" && this.errorDetail(candidateElement))
+            // A row's body is read whole (#385, #394, `rowDetail`).
+            !(candidateElement.tagName === "PRE" && this.rowDetail(candidateElement) !== null)
           ) {
             this.notePlaceholders(candidateElement);
             if (protectedAreas) this.restoreWithin(candidateElement, moved);
@@ -2649,10 +2705,12 @@ export class Translator {
     const ours = this.writtenText.get(node) === node.data;
     const english = ours ? this.originalText.get(node) : node.data;
     if (english === undefined || node.parentElement === null) return;
-    // The body of an error's row (#385): its detail, a protected `pre`,
-    // read whole as the row's title is (`errorDetail`), or kept as written.
-    if (node.parentElement.tagName === "PRE" && this.errorDetail(node.parentElement)) {
-      const output = this.keptAsWritten(node.parentElement) ? null : this.errorDetailText(node, english);
+    // The body of an error's, a warning's or an operation's row (#385,
+    // #394): its detail, a protected `pre`, read whole (`rowDetail`), or
+    // kept as written.
+    const detailRow = node.parentElement.tagName === "PRE" ? this.rowDetail(node.parentElement) : null;
+    if (detailRow !== null) {
+      const output = this.keptAsWritten(node.parentElement) ? null : this.rowDetailText(node, english, detailRow);
       if (output !== null) {
         this.writeTranslation(node, english, output);
         // Moved out of the body, it is read where it is then.
@@ -3767,55 +3825,71 @@ export class Translator {
   }
 
   /**
-   * Whether `element`, a `pre`, is the body of an error's row in a thread's
-   * timeline (#385: `ROW_DETAIL_SELECTOR` in a row of `ERROR_ROW_ID`, the
-   * nearest): the error's detail whole, bb's own sentence ("Please retry
-   * the thread to continue.", a title over 80 characters that bb moved
-   * there) or the provider's (its stderr, a reconnect's cause, an error's
-   * text). The one `pre` read (`errorDetailText`); any other stays
-   * protected.
+   * Which row's body `element`, a `pre`, is in a thread's timeline:
+   * `ROW_DETAIL_SELECTOR` in the row of an error (#385, `ERROR_ROW_ID`), a
+   * warning (#394, `WARNING_ROW_ID`) or an operation (#394,
+   * `OPERATION_ROW_ID`: a generic operation, a parent change, the turn
+   * watchdog), the nearest; `null` for any other. The body is the row's
+   * detail whole, bb's own sentence ("Please retry the thread to
+   * continue.", a title over 80 characters that bb moved there, "Updated
+   * environment directory to <path>") or the provider's (its stderr, a
+   * reconnect's cause, an error's text, a warning's details). The one
+   * `pre` read (`rowDetailText`); any other stays protected.
    */
-  private errorDetail(element: Element): boolean {
-    if (!element.matches(ROW_DETAIL_SELECTOR) || element.matches(PROTECTED_BESIDES_PRE)) return false;
+  private rowDetail(element: Element): DetailRow | null {
+    if (!element.matches(ROW_DETAIL_SELECTOR) || element.matches(PROTECTED_BESIDES_PRE)) return null;
     const id = timelineRowId(element);
-    if (id === null || !ERROR_ROW_ID.test(id)) return false;
+    if (id === null) return null;
+    const row: DetailRow | null = ERROR_ROW_ID.test(id)
+      ? "error"
+      : WARNING_ROW_ID.test(id)
+        ? "warning"
+        : OPERATION_ROW_ID.test(id)
+          ? "operation"
+          : null;
+    if (row === null) return null;
     // Inside another protected area (a message, `data-bb-i18n-skip`, an
     // editor), or marked so itself, it stays protected.
     const outer = element.parentElement;
-    return outer === null || (outer.closest(PROTECTED_SELECTOR) === null && outer.closest(ATTRIBUTE_PROTECTED_SELECTOR) === null);
+    return outer === null || (outer.closest(PROTECTED_SELECTOR) === null && outer.closest(ATTRIBUTE_PROTECTED_SELECTOR) === null)
+      ? row
+      : null;
   }
 
   /**
-   * The translation of `english`, the text `node` of an error's body
-   * (`errorDetail`), read whole: one of bb's own details exactly as bb
-   * writes it (`ERROR_DETAILS`) by its entry, else one of bb's sentences
-   * around a provider's values by an entry of `notice-row` for an error's
-   * row (`noticeText`); never by another exact entry or a template, as the
-   * provider's detail there may read like a key ("Permission denied").
-   * `null` (as written) for none, and where the `pre` holds more than this
-   * one text.
+   * The translation of `english`, the text `node` of the body of the row
+   * `row` (`rowDetail`), read whole: one of bb's own details for that row
+   * exactly as bb writes it (`ERROR_DETAILS`, `WARNING_DETAILS`,
+   * `OPERATION_DETAILS`) by its entry, else one of bb's sentences around a
+   * provider's values by an entry of `notice-row` for that body
+   * (`noticeText`: an error's row, a warning's or an operation's body);
+   * never by another exact entry or a template, as the provider's detail
+   * there may read like a key ("Permission denied"). `null` (as written)
+   * for none, and where the `pre` holds more than this one text.
    */
-  private errorDetailText(node: Text, english: string): string | null {
+  private rowDetailText(node: Text, english: string, row: DetailRow): string | null {
     const parent = node.parentElement!;
     if (parent.childNodes.length !== 1) return null;
-    if (ERROR_DETAILS.has(english)) {
+    const { exact: details, notices } = DETAILS[row];
+    if (details.has(english)) {
       const exact = resolveValue(this.dictionary, english, null, this.contextAt(node, parent));
       return exact.via !== undefined && exact.entry === english ? exact.output : null;
     }
-    return this.noticeText(english, "error");
+    return this.noticeText(english, notices);
   }
 
   /**
    * The translation of `english`, a warning's, an error's or a diagnostic
-   * event's message in its row `row` (#380, #385; an error's body too), by
-   * an entry of `notice-row` for that row: one of bb's
+   * event's message in its row `row` (#380, #385; an error's body too), or
+   * a warning's or an operation's body (#394), by an entry of `notice-row`
+   * for that row or body: one of bb's
    * sentences around a provider's values ("Model fallback: <model> →
    * <model>", "<tool> was denied automatically"), the values read from the
    * message itself, as bb wrote them (`readNotice`: one way to split it, the
    * entry with the most words of its own, a reconnect's counts digits
    * only). `null` where none reads it.
    */
-  private noticeText(english: string, row: NoticeRow): string | null {
+  private noticeText(english: string, row: NoticeRow | NoticeBody): string | null {
     const hints = this.nameHints;
     if (hints === null) return null;
     // The row's piece and its `title` read the same message: once a pass.

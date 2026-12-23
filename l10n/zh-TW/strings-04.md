@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open with | 開啟方式 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open with built-in preview | 用內建預覽開啟 | thread-detail (label) | `src/bb-0.51-04.json` |
+| Open Workspace | 開啟工作區 |  | `src/bb-0.51-04.json` |
+| Open worktree settings, such as warm worktrees | 開啟工作樹設定，例如預熱工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI (ChatGPT subscription) | OpenAI（ChatGPT 訂閱） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
@@ -117,6 +121,8 @@
 | Pi provider | Pi 提供者 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 執行失敗 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 執行意外中斷；未嘗試自動繼續 |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的工作階段檔案不是有效的 pi 工作階段，因此對話將在新的工作階段中繼續，沒有先前的上下文。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 的工作階段檔案遺失，因此對話將在沒有先前上下文的情況下繼續。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。 | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 請選擇未來的時間。 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 請選擇一年以內的時間。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -707,6 +713,7 @@
 | Row action 3: Reply to threads | 列操作 3：回覆對話 |  | `src/bb-0.52-templates.json` |
 | Row actions | 列操作 | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | 列 | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 在執行此對話的機器上於 Claude Code 中執行 /mcp 並登入，然後傳送一則訊息。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 執行 \`bb mcp-gateway add --help\` 查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 執行 \`bb mcp-gateway list\` 查看連線。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 在機器上執行 \`claude\` 登入。 |  | `src/bb-0.51-12.json` |
@@ -1001,12 +1008,5 @@
 | Set which project folders get worktrees in a machine's warm worktrees | 設定在機器的預熱工作樹中哪些專案資料夾會獲得工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 設定機器的圖示以及離線時是否警告。bb 會依硬體偵測類型。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | 設定中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | 正在設定環境… | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | 正在設定 Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
-| Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings (Ctrl + ,) | 設定（Ctrl + ,） |  | `src/bb-0.52-templates.json` |
-| Settings (⌘ ,) | 設定（⌘ ,） |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

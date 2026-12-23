@@ -807,6 +807,13 @@ export const NOTICE_ROW_ID = /:(?:op:(?:warning|deprecation)|error):\d+$/;
 export const ERROR_ROW_ID = /:error:\d+$/;
 
 /**
+ * The id's end of a warning's row among them (`NOTICE_ROW_ID`), whose body
+ * is read (#394, translator.ts `rowDetail`): a deprecation's row holds
+ * only the provider's summary and details there.
+ */
+export const WARNING_ROW_ID = /:op:warning:\d+$/;
+
+/**
  * A timeline row's id (nearest) of a diagnostic event's row (#385, bb 0.52
  * server `parseOperationMessage`, shown only with Settings' "Show
  * diagnostic events"; no icon, `hW`): `<thread>:op:provider-unhandled:<seq>`
@@ -833,8 +840,10 @@ export const OPERATION_ROW_ID = /:op:(?:operation|provider-turn-watchdog):\d+$/;
 /**
  * The detail of a system row in the row's body (bb 0.52 thread-detail
  * `QU`, in the card `aV`): a `pre`, the detail whole as one text. Protected
- * like any `pre`, but in an error's row (`ERROR_ROW_ID`), where it is read
- * as the row's title is (#385, translator.ts `errorDetail`).
+ * like any `pre`, but in an error's row (`ERROR_ROW_ID`, #385), a
+ * warning's (`WARNING_ROW_ID`) and an operation's (`OPERATION_ROW_ID`,
+ * #394), where bb's own details and sentences are read (translator.ts
+ * `rowDetail`).
  */
 export const ROW_DETAIL_SELECTOR = 'pre[class~="whitespace-pre-wrap"][class~="font-mono"]';
 
@@ -2254,8 +2263,8 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = ATTRIBUTE_PROTECTED_AREAS.join(",");
 
 /**
  * What protects an element besides its being a `pre` (`PROTECTED_SELECTOR`,
- * `ATTRIBUTE_PROTECTED_SELECTOR` without "pre"): an error's body, a `pre`
- * read as the one exception (#385, translator.ts `errorDetail`), stays
+ * `ATTRIBUTE_PROTECTED_SELECTOR` without "pre"): a row's body, a `pre`
+ * read as the one exception (#385, #394, translator.ts `rowDetail`), stays
  * protected where it carries another mark itself (`data-bb-i18n-skip`,
  * `contenteditable`).
  */

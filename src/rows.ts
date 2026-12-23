@@ -248,11 +248,78 @@ const NUMBER_SLOT = /^n\d*$/;
 const NAME_SLOT = /^name\d*$/;
 const LIST_SLOT = /^list\d*$/;
 /**
- * A row's `{n}`: bb's raw digits, without the grouped reading of
- * patterns.ts (#230). bb 0.52 writes every row's count in `{n}` so; a count
- * in the browser's number format goes into a fixed slot.
+ * A row's `{n}`: digits, a count grouped with commas or a decimal. Where no
+ * entry lays over the pieces so, a count the browser grouped with another
+ * separator is read too (`groupedNumberSource`, #400), as templates read
+ * it (patterns.ts, #230).
  */
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
+
+/**
+ * A row's `{n}` that also reads a count as a browser writes it with
+ * `toLocaleString` where it groups the digits with a no-break space
+ * (Russian, Ukrainian: "1 000"), a narrow no-break space (French:
+ * "1 000") or an apostrophe (Swiss German: "1’000"), and with a dot where
+ * the browser's own number format groups so (German, Brazilian Portuguese:
+ * "1.000.000"; `dots`), as patterns.ts's `groupedNumberSource` (#230; this
+ * module has no runtime imports, rows.test.ts keeps the two alike).
+ * `written`: over bb's text as written, whose no-break spaces the key holds
+ * as ASCII spaces; the value then stands only with one separator of a
+ * browser's format throughout (`GroupedCounts.written`), never an ASCII
+ * space, which stands between two numbers bb wrote apart.
+ */
+function groupedNumberSource(dots: boolean, written: boolean): string {
+  const separators = `${written ? "\u00a0\u202f" : " "}'\u2019${dots ? "." : ""}`;
+  return String.raw`(\d{1,3}(?:,\d{3})+|\d{1,3}(?:[${separators}]\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
+}
+
+/** How a browser groups a count's digits, as `groupedNumberSource` reads them (patterns.ts `numberGroups`). */
+interface GroupedCounts {
+  /** A grouped count as bb wrote it: one separator throughout, a no-break space, a narrow one, an apostrophe or, with `dots`, a dot. */
+  readonly written: RegExp;
+  /** A value that only the grouped reading reads: digits grouped with a space, an apostrophe or a dot. */
+  readonly value: RegExp;
+  /** Cheap check before a grouped regex runs: digits, a separator, three digits. */
+  readonly hint: RegExp;
+  /** Whether a dot groups digits ("1.000" is a thousand). */
+  readonly dots: boolean;
+}
+
+function groupedCounts(dots: boolean): GroupedCounts {
+  const separators = dots ? "[ '\u2019.]" : "[ '\u2019]";
+  return {
+    written: new RegExp(String.raw`^\d{1,3}([\u00a0\u202f'\u2019${dots ? "." : ""}])\d{3}(?:\1\d{3})*$`),
+    value: new RegExp(String.raw`^\d{1,3}(?:${separators}\d{3})+$`),
+    hint: new RegExp(String.raw`\d${separators}\d{3}`),
+    dots,
+  };
+}
+
+/**
+ * Whether `locale`'s number format (the browser's own without one, as bb's
+ * `toLocaleString` writes counts) groups digits with a dot: "1.000.000"
+ * (patterns.ts `groupsWithDots`).
+ */
+function groupsWithDots(locale: string | undefined): boolean {
+  try {
+    return new Intl.NumberFormat(locale).formatToParts(1000000).some((part) => part.type === "group" && part.value === ".");
+  } catch {
+    return false;
+  }
+}
+
+/** A count grouped with dots: "1.000", "1.000.000". */
+const DOT_GROUPED = /^\d{1,3}(?:\.\d{3})+$/;
+
+/**
+ * The count a number slot's value stands for, to pick a plural form: its
+ * group separators dropped; with `dots`, a value grouped with dots is a
+ * whole number ("1.000" a thousand, not one), as patterns.ts `countOf`.
+ */
+function countOf(value: string, dots: boolean): number {
+  if (dots && DOT_GROUPED.test(value)) return Number(value.replace(/\./g, ""));
+  return Number(value.replace(/[,\s'\u2019]/g, ""));
+}
 /** A `{name}`: up to the 240 characters of a whole label, as in patterns.ts. */
 const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,238}\S)?)`;
 /**
@@ -282,6 +349,11 @@ interface CompiledSlot {
   readonly hint: string;
   /** Placeholder names of the slot, in order. */
   readonly names: readonly string[];
+  /**
+   * The slot's English, normalized, for the regexes of the grouped
+   * reading of its counts (`compileRows`); `null` where it has no `{n…}`.
+   */
+  readonly counted: string | null;
   /** Length of the slot's English without placeholders. */
   readonly length: number;
   /**
@@ -323,6 +395,27 @@ interface CompiledAlternative {
   readonly overridden?: true;
 }
 
+/**
+ * The regexes of a translated slot's English `text` with placeholders, a
+ * `{n…}` read by `numberSource`: over the key (`regex`) and over bb's text
+ * as written (`rawRegex`, any whitespace where the English has a space).
+ */
+function slotRegexes(text: string, numberSource: string): { readonly regex: RegExp; readonly rawRegex: RegExp } {
+  const loose = (literal: string) => escapeRegExp(literal).replace(/ /g, "\\s+");
+  const source = (name: string) => (NUMBER_SLOT.test(name) ? numberSource : sourceOf(name));
+  let regex = "^";
+  let rawRegex = "^";
+  let last = 0;
+  for (const match of text.matchAll(PLACEHOLDER)) {
+    const literal = text.slice(last, match.index);
+    regex += escapeRegExp(literal) + source(match[1]!);
+    rawRegex += loose(literal) + source(match[1]!);
+    last = match.index + match[0].length;
+  }
+  const tail = text.slice(last);
+  return { regex: new RegExp(`${regex}${escapeRegExp(tail)}$`), rawRegex: new RegExp(`${rawRegex}${loose(tail)}$`) };
+}
+
 function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot {
   const text = normalizeKey(slot.raw);
   if (slot.kind === "FIXED") {
@@ -334,6 +427,7 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
       rawRegex: null,
       hint: "",
       names: [],
+      counted: null,
       length: 0,
       nameAtStart: false,
       nameAtEnd: false,
@@ -344,9 +438,6 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
     throw new Error(`${where}: slot ${slot.letter} is longer than ${MAX_SLOT_LENGTH} characters`);
   }
   const names: string[] = [];
-  let source = "^";
-  let rawSource = "^";
-  const loose = (literal: string) => escapeRegExp(literal).replace(/ /g, "\\s+");
   let hint = "";
   let last = 0;
   for (const match of text.matchAll(PLACEHOLDER)) {
@@ -361,8 +452,6 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
     seen.add(name);
     const literal = text.slice(last, match.index);
     if (literal.trim().length > hint.length) hint = literal.trim();
-    source += escapeRegExp(literal) + sourceOf(name);
-    rawSource += loose(literal) + sourceOf(name);
     names.push(name);
     last = match.index + match[0].length;
   }
@@ -375,6 +464,7 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
       rawRegex: null,
       hint: "",
       names,
+      counted: null,
       length,
       nameAtStart: false,
       nameAtEnd: false,
@@ -382,15 +472,15 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
   }
   const tail = text.slice(last);
   if (tail.trim().length > hint.length) hint = tail.trim();
-  source += `${escapeRegExp(tail)}$`;
-  rawSource += `${loose(tail)}$`;
+  const { regex, rawRegex } = slotRegexes(text, NUMBER_SOURCE);
   return {
     kind: "NODE",
     literal: null,
-    regex: new RegExp(source),
-    rawRegex: new RegExp(rawSource),
+    regex,
+    rawRegex,
     hint,
     names,
+    counted: names.some((name) => NUMBER_SLOT.test(name)) ? text : null,
     length,
     nameAtStart: /^\{name\d*\}/.test(text),
     nameAtEnd: /\{name\d*\}$/.test(text),
@@ -542,6 +632,25 @@ export interface CompileRowsOptions {
    * after it. Without it no slot takes such a piece.
    */
   readonly summaryTail?: (key: string) => { readonly head: string; readonly text: string } | null;
+  /**
+   * The locale whose number format wrote bb's counts: the browser's own by
+   * default, as bb's `toLocaleString` uses it (patterns.ts
+   * `CompileOptions.numberLocale`). Where it groups digits with a dot
+   * (German: "1.000"), a count so grouped is a whole number for its plural
+   * form, and "1.000.000" is read where no entry lays over the pieces with
+   * the plain reading (#400).
+   */
+  readonly numberLocale?: string;
+}
+
+/** The regexes of a slot with a `{n…}` that read a count a browser grouped (`groupedNumberSource`, #400). */
+interface GroupedSlot {
+  /** Over the key, whose no-break spaces are ASCII spaces. */
+  readonly regex: RegExp;
+  /** Over bb's text as written, any whitespace where the English has a space: a slot without a `{name}`. */
+  readonly rawRegex: RegExp;
+  /** Over bb's text as written, the English's single spaces: a slot with a `{name}` (`valuesOf`). */
+  readonly nameRawRegex: RegExp;
 }
 
 /**
@@ -557,6 +666,7 @@ export function compileRows(
     onInvalid = () => {},
     list = () => null,
     summaryTail = () => null,
+    numberLocale,
   }: CompileRowsOptions = {},
 ): RowRules | null {
   /** Whether the user's own entries translate this English text as a label. */
@@ -600,10 +710,30 @@ export function compileRows(
       }
     });
   }
-  const fits = ([alternative, index]: [CompiledAlternative, number], key: string) => {
-    const slot = alternative.slots[index]!;
-    return key.includes(slot.hint) && slot.regex!.test(key);
+  const counts = groupedCounts(groupsWithDots(numberLocale));
+  /** The grouped reading's regexes of each slot with a `{n…}` (#400). */
+  const groupedOf = new Map<CompiledSlot, GroupedSlot>();
+  for (const alternative of alternatives) {
+    for (const slot of alternative.slots) {
+      if (slot.counted === null || groupedOf.has(slot)) continue;
+      const keyed = slotRegexes(slot.counted, groupedNumberSource(counts.dots, false));
+      const written = slotRegexes(slot.counted, groupedNumberSource(counts.dots, true));
+      groupedOf.set(slot, { regex: keyed.regex, rawRegex: written.rawRegex, nameRawRegex: written.regex });
+    }
+  }
+  /**
+   * Whether the slot takes `key`: as it reads numbers first; with
+   * `grouped`, also a count a browser grouped (`groupedNumberSource`),
+   * where the key has one (`GroupedCounts.hint`).
+   */
+  const fitsSlot = (slot: CompiledSlot, key: string, grouped: boolean): boolean => {
+    if (!key.includes(slot.hint)) return false;
+    if (slot.regex!.test(key)) return true;
+    const reading = grouped ? groupedOf.get(slot) : undefined;
+    return reading !== undefined && counts.hint.test(key) && reading.regex.test(key);
   };
+  const fits = ([alternative, index]: [CompiledAlternative, number], key: string) =>
+    fitsSlot(alternative.slots[index]!, key, true);
   /**
    * The values a slot with placeholders reads from a piece, by name, `key`
    * its key and `raw` bb's text as written, or `null` where the slot does
@@ -615,19 +745,35 @@ export function compileRows(
    * where the slot has a word of bb's (" at me.getbb.app" for "at {name}")
    * is bb's spacing, not the name's, and goes. A `{list}` is read from the
    * key and holds its translation: the slot takes the piece only where
-   * every item has a count template (`CompileRowsOptions.list`).
+   * every item has a count template (`CompileRowsOptions.list`). With
+   * `grouped`, where the slot does not take the piece so, a `{n…}` also
+   * reads a count a browser grouped (#400), one that stands only as bb
+   * wrote it with one separator of a browser's number format throughout,
+   * never an ASCII space (`GroupedCounts.written`; without `raw` the key's
+   * own text is bb's).
    */
-  const valuesOf = (slot: CompiledSlot, key: string, raw: string | undefined): Map<string, string> | null => {
+  const valuesOf = (slot: CompiledSlot, key: string, raw: string | undefined, grouped = false): Map<string, string> | null => {
     if (!key.includes(slot.hint)) return null;
-    const found = slot.regex!.exec(key);
-    if (found === null) return null;
-    const written =
-      raw === undefined
-        ? found
-        : slot.names.some((name) => NAME_SLOT.test(name))
-          ? slot.regex!.exec(edgesOf(raw, slot))
-          : slot.rawRegex!.exec(raw.trim());
-    if (written === null) return null;
+    const named = slot.names.some((name) => NAME_SLOT.test(name));
+    let found = slot.regex!.exec(key);
+    let written: RegExpExecArray | null = null;
+    if (found !== null) {
+      written = raw === undefined ? found : named ? slot.regex!.exec(edgesOf(raw, slot)) : slot.rawRegex!.exec(raw.trim());
+    }
+    if (written === null && grouped) {
+      const reading = groupedOf.get(slot);
+      if (reading === undefined || !counts.hint.test(key)) return null;
+      found = reading.regex.exec(key);
+      if (found === null) return null;
+      written = raw === undefined ? found : named ? reading.nameRawRegex.exec(edgesOf(raw, slot)) : reading.rawRegex.exec(raw.trim());
+      if (written === null) return null;
+      for (const [position, name] of slot.names.entries()) {
+        if (NUMBER_SLOT.test(name) && counts.value.test(found[position + 1]!) && !counts.written.test(written[position + 1]!)) {
+          return null;
+        }
+      }
+    }
+    if (found === null || written === null) return null;
     const values = new Map<string, string>();
     for (const [position, name] of slot.names.entries()) {
       if (!LIST_SLOT.test(name)) {
@@ -663,8 +809,8 @@ export function compileRows(
    * without placeholders that reads the same, `null` where it does not
    * take the piece (`valuesOf`).
    */
-  const read = (slot: CompiledSlot, key: string, raw: string | undefined): Map<string, string> | null =>
-    slot.literal !== null ? (key === slot.literal ? new Map() : null) : valuesOf(slot, key, raw);
+  const read = (slot: CompiledSlot, key: string, raw: string | undefined, grouped = false): Map<string, string> | null =>
+    slot.literal !== null ? (key === slot.literal ? new Map() : null) : valuesOf(slot, key, raw, grouped);
   /**
    * Where the last slot of a row that takes a work summary's later
    * concepts (`takesTail`) takes a piece only with them cut off: the values
@@ -686,13 +832,16 @@ export function compileRows(
   const categories = pluralCategories(locale);
   const formOf = (alternative: CompiledAlternative, values: ReadonlyMap<string, string>): number => {
     if (alternative.forms.length === 1 || alternative.pluralSlot === null) return 0;
-    const count = Number((values.get(alternative.pluralSlot) ?? "").replace(/,/g, ""));
+    const count = countOf(values.get(alternative.pluralSlot) ?? "", counts.dots);
     const index = categories.indexOf(rules.select(count));
     return Math.min(Math.max(index, 0), alternative.forms.length - 1);
   };
 
-  /** The alternative laid over `pieces` from `start`, or `null`. */
-  const lay = (alternative: CompiledAlternative, pieces: readonly RowPiece[], start: number): RowMatch | null => {
+  /**
+   * The alternative laid over `pieces` from `start`, or `null`; with
+   * `grouped`, its `{n…}` also read counts a browser grouped (`valuesOf`).
+   */
+  const lay = (alternative: CompiledAlternative, pieces: readonly RowPiece[], start: number, grouped = false): RowMatch | null => {
     if (start < 0 || start + alternative.slots.length > pieces.length) return null;
     const values = new Map<string, string>();
     let pieceWise = alternative.overridden === true;
@@ -704,7 +853,7 @@ export function compileRows(
       if (slot.kind === "FIXED") continue;
       const piece = pieces[start + index]!;
       if (piece.text === null) return null;
-      let found = read(slot, piece.text, piece.raw);
+      let found = read(slot, piece.text, piece.raw, grouped);
       let cut = false;
       if (found === null && index === last && alternative.takesTail) {
         const rest = readTail(slot, piece.text);
@@ -765,7 +914,7 @@ export function compileRows(
       const ids: string[] = [];
       for (const [alternative, index] of byLiteral.get(key) ?? []) ids.push(`${idOf.get(alternative)}.${index}`);
       for (const [alternative, index] of byPattern) {
-        if (valuesOf(alternative.slots[index]!, key, raw) !== null) ids.push(`${idOf.get(alternative)}.${index}`);
+        if (valuesOf(alternative.slots[index]!, key, raw, true) !== null) ids.push(`${idOf.get(alternative)}.${index}`);
       }
       for (const [alternative, index] of tailFits(key)) {
         const id = `${idOf.get(alternative)}.${index}`;
@@ -787,6 +936,15 @@ export function compileRows(
         // A row read piece by piece takes the pieces it takes without the
         // user's entries, so rows meet as they do without them.
         const found = lay(alternative, pieces, at - index);
+        if (found !== null) return found;
+      }
+      // A count a browser grouped is read only after no entry took the
+      // pieces as before, so a row that matched before matches the same
+      // way, a name that reads like a count included (#400, as templates
+      // do, #230), and only where a piece holds such a count.
+      if (groupedOf.size === 0 || !pieces.some((piece) => piece.text !== null && counts.hint.test(piece.text))) return null;
+      for (const [alternative, index] of candidates) {
+        const found = lay(alternative, pieces, at - index, true);
         if (found !== null) return found;
       }
       return null;

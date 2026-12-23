@@ -427,6 +427,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (вбудований) |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb відповів агенту помилкою, бо не зміг прочитати отриману відповідь. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb відповів агенту помилкою, бо відкликав запитання: новий промпт почався до твоєї відповіді. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb відповів агенту за тебе |  | `src/bb-0.52-notices.json` |
 | bb app update | Оновлення застосунку bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB питає, перш ніж відкривати посилання на кшталт linear:// в іншому застосунку. Дозволи зберігаються на цьому пристрої й не синхронізуються. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1015,7 +1017,5 @@
 | Could not change whether bb requires sign-in. | Не вдалося змінити, чи вимагає bb вхід. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | Не вдалося перевірити встановлені браузери. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | Не вдалося перевірити, чи існує робоча копія | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Could not check which keys to re-enter. | Не вдалося перевірити, які ключі треба ввести знову. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not copy dev data path | Не вдалося скопіювати шлях до даних розробки |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

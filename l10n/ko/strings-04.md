@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open with | 다음으로 열기 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open with built-in preview | 기본 제공 미리 보기로 열기 | thread-detail (label) | `src/bb-0.51-04.json` |
+| Open Workspace | 작업 영역 열기 |  | `src/bb-0.51-04.json` |
+| Open worktree settings, such as warm worktrees | 준비된 워크트리 같은 워크트리 설정 열기 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI (ChatGPT subscription) | OpenAI(ChatGPT 구독) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
@@ -117,6 +121,8 @@
 | Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 실행 실패 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음 |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 세션 파일이 유효한 pi 세션이 아니어서 이전 컨텍스트 없이 새 세션에서 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 세션 파일이 없어 이전 컨텍스트 없이 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -707,6 +713,7 @@
 | Row action 3: Reply to threads | 행 작업 3: 스레드에 답장 |  | `src/bb-0.52-templates.json` |
 | Row actions | 행 작업 | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | 행 | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 이 스레드를 실행하는 머신의 Claude Code에서 /mcp를 실행해 로그인한 다음 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 허용되는 값은 \`bb mcp-gateway add --help\`를 실행해 확인하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 연결을 보려면 \`bb mcp-gateway list\`를 실행하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 로그인하려면 머신에서 \`claude\`를 실행하세요. |  | `src/bb-0.51-12.json` |
@@ -1001,12 +1008,5 @@
 | Set which project folders get worktrees in a machine's warm worktrees | 머신의 준비된 워크트리에서 어떤 프로젝트 폴더에 워크트리를 만들지 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 머신 아이콘과 오프라인일 때 경고할지 여부를 설정합니다. bb가 하드웨어로 유형을 감지합니다. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | 설정 중 | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | 환경 설정 중… | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Tailscale Serve 설정하는 중… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
-| Setting up... | 설정하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Settings | 설정 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings (Ctrl + ,) | 설정(Ctrl + ,) |  | `src/bb-0.52-templates.json` |
-| Settings (⌘ ,) | 설정(⌘ ,) |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

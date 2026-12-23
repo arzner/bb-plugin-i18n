@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View all | 모두 보기 | ToolsView (text) | `src/bb-0.51-07.json` |
+| View details | 세부 정보 보기 | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
+| View installed plugin | 설치된 플러그인 보기 | ToolsView (label) | `src/bb-0.51-07.json` |
+| View listing | 등록 정보 보기 | ToolsView (label) | `src/bb-0.51-07.json` |
+| View log | 로그 보기 | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
+| View on GitHub | GitHub에서 보기 | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| view on GitHub ↗ | GitHub에서 보기 ↗ | plugin github (text) | `src/bb-0.51-11.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | 플러그인 설정과 선택적인 사이드바 바닥글 카드에서 공급자 사용량을 확인합니다. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
+| View the failed bb update | 실패한 bb 업데이트 보기 | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | 확인함 | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | 확인한 파일 | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | 이미지 봄 | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | 보는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | 이미지 보는 중 | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | 음성 캡처가 중단되었습니다 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | 음성 입력 |  | `src/bb-0.51-07.json` |
+| Voice input | 음성 입력 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | 음성 입력 실패 | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | 이 브라우저에서는 음성 입력을 지원하지 않습니다 | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | 음성 입력에는 이 서버에 대한 HTTPS 연결이 필요합니다 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Voice preferences | 음성 설정 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
 | Voice recording failed | 음성 녹음 실패 | thread-and-compose (text) | `src/bb-0.51-07.json` |
 | Voice transcription was cancelled | 음성 받아쓰기가 취소됨 |  | `src/bb-0.52-04.json` |

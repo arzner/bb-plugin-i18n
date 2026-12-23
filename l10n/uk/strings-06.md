@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View provider usage in plugin settings and an optional sidebar footer card. | Витрати провайдерів у налаштуваннях плагіна й, за бажанням, унизу бічної панелі. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
+| View the failed bb update | Переглянути невдале оновлення bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | Переглянуто | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | Переглянуті файли | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | Зображення переглянуто | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | Переглядає | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | Переглядає зображення | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | Запис голосу перервано | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | Голосове введення |  | `src/bb-0.51-07.json` |
+| Voice input | Голосове введення | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | Помилка голосового введення | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | Голосове введення не підтримується в цьому браузері | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | Для голосового введення потрібне з’єднання HTTPS із цим сервером | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice preferences | Налаштування голосу | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Voice recording failed | Не вдалося записати голос | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice transcription was cancelled | Розпізнавання голосу скасовано |  | `src/bb-0.52-05.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
+| Wait, then reload. | Зачекай і перезавантаж. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | Дочекався агентів | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Waiting | Очікування | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
 | Waiting for | Очікує | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for agents | Чекає на агентів | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Waiting for another install to finish. Click to cancel. | Очікування завершення іншого встановлення. Клацни, щоб скасувати. | ToolsView (text) | `src/bb-0.51-07.json` |

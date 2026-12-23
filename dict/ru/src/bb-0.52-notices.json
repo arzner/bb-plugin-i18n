@@ -162,5 +162,85 @@
  {
   "en": "The conversation has nothing to answer",
   "ru": "В разговоре не на что ответить"
+ },
+ {
+  "en": "The model reached its maximum output length before finishing this turn.",
+  "ru": "Модель достигла максимальной длины ответа, не закончив этот ход."
+ },
+ {
+  "en": "The agent reached its limit of model requests for a single turn.",
+  "ru": "Агент исчерпал лимит запросов к модели за один ход."
+ },
+ {
+  "en": "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",
+  "ru": "Агент не сообщил об ошибке и ничего не вернул. Если это повторяется, проверь, что агент запущен и в нём выполнен вход на машине, где работает тред."
+ },
+ {
+  "en": "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.",
+  "ru": "Выполни /mcp в Claude Code на машине, где работает этот тред, войди и затем отправь сообщение."
+ },
+ {
+  "en": "The selected model refused the request and no fallback model was available.",
+  "ru": "Выбранная модель отказалась выполнить запрос, а резервной модели не нашлось."
+ },
+ {
+  "en": "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is",
+  "ru": "Сжимать пока нечего: разговор не длиннее того, что сжатие оставляет без изменений"
+ },
+ {
+  "en": "The conversation changed before the summary could take its place, so it was left as it is",
+  "ru": "Разговор изменился раньше, чем сводка заняла его место, поэтому он оставлен без изменений"
+ },
+ {
+  "en": "bb answered the agent with an error because it could not read the answer it received.",
+  "ru": "bb ответил агенту ошибкой, потому что не смог прочитать полученный ответ."
+ },
+ {
+  "en": "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.",
+  "ru": "bb ответил агенту ошибкой, потому что отозвал вопрос: новый промпт начался до твоего ответа."
+ },
+ {
+  "en": "The ACP agent exited while idle; its session was rebuilt before continuing.",
+  "ru": "ACP-агент завершился во время простоя; его сессия пересоздана перед продолжением."
+ },
+ {
+  "en": "The ACP agent exited unexpectedly; its session was rebuilt before continuing.",
+  "ru": "ACP-агент неожиданно завершился; его сессия пересоздана перед продолжением."
+ },
+ {
+  "en": "The ACP agent failed during cancellation; its session was rebuilt before continuing.",
+  "ru": "ACP-агент дал сбой при отмене; его сессия пересоздана перед продолжением."
+ },
+ {
+  "en": "The ACP agent lost its session; the session was rebuilt before continuing.",
+  "ru": "ACP-агент потерял сессию; сессия пересоздана перед продолжением."
+ },
+ {
+  "en": "Execution settings changed; the ACP session was rebuilt to apply them.",
+  "ru": "Настройки выполнения изменились; сессия ACP пересоздана, чтобы их применить."
+ },
+ {
+  "en": "pi's session file was missing, so the conversation continues without its earlier context.",
+  "ru": "Файла сессии pi не было, поэтому разговор продолжается без прежнего контекста."
+ },
+ {
+  "en": "pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context.",
+  "ru": "Файл сессии pi не является корректной сессией pi, поэтому разговор продолжается в новой сессии без прежнего контекста."
+ },
+ {
+  "en": "New prompts won’t include messages above. Thread history and files are unchanged.",
+  "ru": "Новые промпты не будут включать сообщения выше. История треда и файлы не изменились."
+ },
+ {
+  "en": "Thread assigned to parent",
+  "ru": "Тред назначен родительскому треду"
+ },
+ {
+  "en": "Thread released from parent",
+  "ru": "Тред освобождён от родительского треда"
+ },
+ {
+  "en": "Thread transferred to new parent",
+  "ru": "Тред передан новому родительскому треду"
  }
 ]

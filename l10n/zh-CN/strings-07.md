@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unpin thread context | 取消固定对话上下文 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Unread | 未读 |  | `src/bb-0.51-05.json` |
+| Unread thread failed | 未读对话：失败 | plugin-frontend (unread-error) | `src/bb-0.51-08.json` |
+| Unread thread succeeded | 未读对话：成功 | plugin-frontend (unread-success) | `src/bb-0.51-08.json` |
+| Unsaved changes | 未保存的更改 | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-09.json` |
+| Unstar | 取消收藏 | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
+| Unsupported | 不受支持 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Untitled thread | 未命名对话 | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/bb-0.51-08.json` |
+| Untracked | 未跟踪 | plugin git (label, text, untracked) | `src/bb-0.51-05.json` |
+| Up to date | 已是最新 | MachineSettingsView, plugin git, update-state (label, text) | `src/bb-0.51-07.json` |
+| Update | 更新 | OnboardingFirstRun, SettingsView, ToolsView +7 (buttonLabel, text, label) | `src/bb-0.51-07.json` |
+| Update all | 全部更新 | SettingsView (tooltipLabel, visibleLabel) | `src/bb-0.51-13.json` |
+| Update and restart | 更新并重启 | sidebar-update-preferences (confirmLabel) | `src/bb-0.51-07.json` |
+| Update available | 有可用更新 | ToolsView, plugin provider-acp, update-state (label, text, update-available) | `src/bb-0.51-13.json` |
+| Update bb | 更新 bb | SettingsView (mobileTitle) | `src/bb-0.51-13.json` |
+| Update bb now? | 立即更新 bb？ | sidebar-update-preferences (title) | `src/bb-0.51-07.json` |
+| Update bb to install this plugin | 更新 bb 后才能安装此插件 | ToolsView (title) | `src/bb-0.51-14.json` |
+| Update bb to load a compatible bundled plugin. | 请更新 bb 以加载兼容的内置插件。 |  | `src/bb-0.51-05.json` |
+| Update bb. | 请更新 bb。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Update blocked | 更新被阻止 | ToolsView (aria-label) | `src/bb-0.51-14.json` |
 | Update check failed | 更新检查失败 | SettingsView (text) | `src/bb-0.51-13.json` |
 | Update check incomplete | 更新检查不完整 |  | `src/bb-0.51-05.json` |
 | Update completed without a job; this BB server predates background updates | 更新已完成但没有任务；此 BB 服务器的版本早于后台更新功能 | index (text) | `src/bb-0.51-07.json` |

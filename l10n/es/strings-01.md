@@ -427,6 +427,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (integrado) |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb respondió al agente con un error porque no pudo leer la respuesta que recibió. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb respondió al agente con un error porque retiró la pregunta: empezó un prompt nuevo antes de que respondieras. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb respondió al agente sin ti |  | `src/bb-0.52-notices.json` |
 | bb app update | Actualización de la app de bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB pregunta antes de abrir enlaces como linear:// en otra app. Las aprobaciones se quedan en este dispositivo y no se sincronizan. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1015,7 +1017,5 @@
 | Could not change whether bb requires sign-in. | No se pudo cambiar si bb exige iniciar sesión. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | No se pudieron comprobar los navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | No se pudo comprobar si existe la copia de trabajo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Could not check which keys to re-enter. | No se pudo comprobar qué claves hay que volver a introducir. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not copy dev data path | No se pudo copiar la ruta de datos de desarrollo |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

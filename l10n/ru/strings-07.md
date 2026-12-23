@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread | Тред | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `core.json` |
+| Thread actions | Действия с тредом | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `core.json` |
+| Thread already running | Тред уже выполняется | index (title) | `src/wave2-02.json` |
+| Thread archive confirmation | Подтверждение архивирования треда | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
+| Thread Archived | Тред заархивирован |  | `src/wave6.json` |
+| Thread archived | Тред в архиве | index (text, title) | `src/wave2-02.json` |
+| Thread assigned to parent | Тред назначен родительскому треду |  | `src/bb-0.52-notices.json` |
+| Thread Content | Содержимое треда | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Thread context | Контекст треда | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50.json` |
+| Thread context before sending | Контекст треда перед отправкой | thread-detail (ariaLabel) | `core.json` |
+| Thread defaults | Параметры тредов по умолчанию | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
+| Thread deleted | Тред удалён | index (title) | `src/wave2-02.json` |
+| Thread deleted from cold storage | Тред удалён из холодного хранилища | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Thread details | Сведения о треде | thread-detail (drawerLabel) | `src/wave2-11.json` |
+| Thread details: Project checkout | Детали треда: Рабочая копия проекта |  | `src/wave6.json` |
+| Thread failed | Тред завершился с ошибкой | index (title) | `src/wave2-02.json` |
+| Thread file links are only available when the thread has an environment. | Ссылки на файлы треда доступны, только когда у треда есть окружение. | thread-detail (text) | `src/wave2-04.json` |
+| Thread file links must use absolute file paths. | В ссылках на файлы треда нужно указывать абсолютные пути. | thread-detail (text) | `src/wave2-04.json` |
 | Thread files deleted | Файлы треда удалены | plugin storage-retention (completed) | `src/bb-0.50-plugins.json` |
 | Thread has a message waiting to send | В треде есть сообщение, ожидающее отправки | plugin-frontend (queued-waiting) | `src/wave6.json` |
 | Thread has unsubmitted draft | В треде есть неотправленный черновик | plugin-frontend (draft) | `src/wave6.json` |
@@ -33,6 +51,7 @@
 | Thread nesting is limited to 4 levels. | Вложенность тредов ограничена 4 уровнями. | index (body) | `src/wave2-02.json` |
 | Thread not running | Тред не выполняется | index (title) | `src/wave2-02.json` |
 | Thread outline | Оглавление треда | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
+| Thread released from parent | Тред освобождён от родительского треда |  | `src/bb-0.52-notices.json` |
 | Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
 | Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
@@ -48,6 +67,7 @@
 | Thread timeline turn-state context is missing | Отсутствует контекст состояния хода в ленте треда | thread-detail (text) | `src/wave3.json` |
 | Thread titles | Названия тредов | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Названия тредов, сообщения коммитов и голосовой ввод от bb cloud, включённые в твой аккаунт bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/wave5.json` |
+| Thread transferred to new parent | Тред передан новому родительскому треду |  | `src/bb-0.52-notices.json` |
 | Thread working | Тред работает | plugin-frontend (runtime) | `core.json` |
 | Thread working with unsubmitted draft | Тред работает, есть неотправленный черновик | plugin-frontend (working-draft) | `src/bb-0.50.json` |
 | thread.id)); const threadIdsWithChildren = new Set | *same as English* |  | `src/wave2-12.json` |

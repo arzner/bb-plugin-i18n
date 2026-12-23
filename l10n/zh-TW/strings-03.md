@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How devices reach this server | 裝置如何連線到此伺服器 | AddMachineDialog (title) | `src/bb-0.51-03.json` |
+| How long a question card stays open waiting for your answer. | 問題卡片等待你回答時保持開啟的時長。 | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
+| How long the token lasts, from 1s to 24h. Defaults to 1h | 權杖有效期，從 1s 到 24h。預設為 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | 機器如何連線 | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | 市集的運作方式 | SettingsView (title) | `src/bb-0.52-01.json` |
 | How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 帳號的任一用量限額達到此比例時，新對話會優先使用其他帳號。超過後，該帳號仍會繼續服務其現有對話，直到提供者拒絕它。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -641,6 +644,7 @@
 | New plugin options | 「新增外掛」選項 |  | `src/bb-0.52-05.json` |
 | New preset | 新增預設組合 | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | 新增專案 | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新的提示詞不會包含上方的訊息。對話歷史和檔案保持不變。 |  | `src/bb-0.52-notices.json` |
 | New section | 新增區段 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | 新伺服器位址 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 新分頁 | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Open visible sidebar thread 8. | 開啟側邊欄中第 8 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 9. | 開啟側邊欄中第 9 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open web links inside bb. | 在 bb 內開啟網頁連結。 | SettingsView (description) | `src/bb-0.51-04.json` |
-| Open with | 開啟方式 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open with built-in preview | 用內建預覽開啟 | thread-detail (label) | `src/bb-0.51-04.json` |
-| Open Workspace | 開啟工作區 |  | `src/bb-0.51-04.json` |
-| Open worktree settings, such as warm worktrees | 開啟工作樹設定，例如預熱工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

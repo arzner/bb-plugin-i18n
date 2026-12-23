@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Posting… | Wird gepostet… | plugin github (text) | `src/bb-0.50-31.json` |
+| PR review | PR-Review | plugin skills (label) | `src/bb-0.50-25.json` |
+| PR unavailable | PR nicht verfügbar | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Konten unterhalb dieses Kontingentanteils bevorzugen. Konten darüber werden weiter genutzt, solange der Anbieter sie annimmt. |  | `src/bb-0.50-27.json` |
+| Preferences and drafts | Einstellungen und Entwürfe |  | `src/bb-0.50-11.json` |
+| Preferred microphone (unavailable) | Bevorzugtes Mikrofon (nicht verfügbar) | MicrophonePreferences (label) | `src/bb-0.50-15.json` |
 | Preferred microphone is disconnected. Using another input until it reconnects. | Das bevorzugte Mikrofon ist getrennt. Bis es sich wieder verbindet, wird ein anderer Eingang verwendet. | SettingsView (text) | `src/bb-0.50-20.json` |
 | Preferred microphone unavailable. Using another input until it returns. | Bevorzugtes Mikrofon nicht verfügbar. Bis es zurück ist, wird ein anderer Eingang verwendet. | MicrophonePreferences (text) | `src/bb-0.50-15.json` |
 | Prefix | Präfix | plugin tasks (label) | `src/bb-0.50-34.json` |
@@ -691,6 +697,7 @@
 | Row actions | Zeilenaktionen | plugin thread-list (aria-label) | `src/bb-0.50-35.json` |
 | Rows | Zeilen | plugin thread-list (aria-label, text) | `src/bb-0.50-35.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | Regeln, Hooks, die mit „ask“ antworten, und die eigenen Sicherheitsprüfungen von Claude Code. |  | `src/bb-0.50-12.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Führe /mcp in Claude Code auf dem Rechner aus, auf dem dieser Thread läuft, melde dich an und sende dann eine Nachricht. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Führe \`bb mcp-gateway add --help\` aus, um die zulässigen Werte zu sehen. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Führe \`bb mcp-gateway list\` aus, um die Verbindungen zu sehen. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Führe \`claude\` auf dem Rechner aus, um dich anzumelden. |  | `src/runtime.json` |
@@ -1000,12 +1007,5 @@
 | Session grant | Freigabe für die Sitzung | thread-detail (text) | `src/bb-0.50-23.json` |
 | Session grant: Network access | Freigabe für die Sitzung: Netzwerkzugriff |  | `core.json` |
 | Session Mode: Build | Sitzungsmodus: Build |  | `core.json` |
-| Session Mode: build | Sitzungsmodus: build |  | `src/bb-0.50-13.json` |
-| Session Mode: Bypass Permissions | Sitzungsmodus: Berechtigungen umgehen |  | `src/bb-0.50-13.json` |
-| Session Mode: Code | Sitzungsmodus: Code |  | `src/bb-0.50-13.json` |
-| Session Mode: Plan | Sitzungsmodus: Plan |  | `core.json` |
-| Set a goal — keep working until the condition is met | Ziel setzen – weiterarbeiten, bis die Bedingung erfüllt ist |  | `src/bb-0.50-13.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | Gib ein Unterverzeichnis an, wenn das Repository marketplace.json nicht im Stammverzeichnis hat. | SettingsView (text) | `src/bb-0.50-21.json` |
-| Set due date | Fälligkeitsdatum festlegen | plugin tasks (text) | `src/bb-0.50-34.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

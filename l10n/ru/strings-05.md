@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Personal — contains a thread open in split | Личное — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
+| Personalize how bb looks and feels. | Настраивай внешний вид и ощущения от bb. | index, marketplace (description) | `src/bb-0.50.json` |
+| Perspectives | Перспективы |  | `src/wave6.json` |
+| Perspectives plugin details | Сведения о плагине Perspectives |  | `src/wave2-02.json` |
 | Perspectives settings | Настройки «Перспектив» |  | `src/wave6.json` |
 | Phases | Фазы | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Phone paired | Телефон сопряжён | plugin connect (text) | `src/bb-0.50-plugins.json` |
@@ -20,6 +24,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
 | Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сессии pi не является корректной сессией pi, поэтому разговор продолжается в новой сессии без прежнего контекста. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Файла сессии pi не было, поэтому разговор продолжается без прежнего контекста. |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi: Загрузка моделей... |  | `src/wave6.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Выбери другое место назначения или используй вариант существующей папки, чтобы указать на то, что там уже есть. | root-compose (text) | `src/wave3.json` |
 | Pick a time in the future. | Выбери время в будущем. | plugin-frontend (text) | `src/bb-0.50.json` |
@@ -828,6 +834,7 @@
 | Row actions | Действия со строкой | plugin thread-list (aria-label) | `src/bb-0.50-plugins.json` |
 | Rows | Строки | plugin thread-list (aria-label, text) | `src/bb-0.50-plugins.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | правилах, хуках, отвечающих «ask», и собственных проверках безопасности Claude Code. |  | `src/wave5.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Выполни /mcp в Claude Code на машине, где работает этот тред, войди и затем отправь сообщение. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Выполни \`bb mcp-gateway add --help\`, чтобы увидеть допустимые значения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Выполни \`bb mcp-gateway list\`, чтобы увидеть подключения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машине, чтобы войти. |  | `src/runtime.json` |
@@ -1000,12 +1007,5 @@
 | Search scope | Область поиска | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | Search settings | Поиск по настройкам | SettingsSidebar, app-command-metadata (aria-label, text) | `src/wave5.json` |
 | Search shortcuts | Поиск горячих клавиш | SettingsView (placeholder) | `src/batch4.json` |
-| Search skills | Поиск навыков | plugin skills (searchPlaceholder) | `src/wave2-01.json` |
-| Search tasks | Поиск задач | plugin tasks (aria-label) | `src/bb-0.51.json` |
-| Search the focused terminal scrollback. | Поиск по скроллбэку выбранного терминала. | app-command-metadata (text) | `src/wave5.json` |
-| Search the text shown in the current bb desktop window. | Поиск текста, показанного в текущем окне bb desktop. | app-command-metadata (text) | `src/wave5.json` |
-| Search the thread's files in a new panel tab. | Искать по файлам треда в новой вкладке панели. | app-command-metadata (text) | `src/bb-0.52-01.json` |
-| Search this vault | Поиск по этому хранилищу | plugin docs (placeholder) | `src/bb-0.50-plugins.json` |
-| Search threads | Поиск по тредам | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

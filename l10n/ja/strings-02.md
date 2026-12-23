@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy commit SHA | コミット SHA をコピー | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
+| Copy CSV | CSV をコピー | FilePreview (text) | `src/bb-0.51-01.json` |
 | Copy dev data path | 開発データのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Copy directory | ディレクトリをコピー | ThreadInfoEntries (label) | `src/bb-0.51-02.json` |
 | Copy every importable definition | インポート可能な定義をすべてコピー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -535,6 +537,7 @@
 | Exchanging authorization code for tokens... | 認可コードをトークンと交換中… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``複数のサブエージェントを決定的にオーケストレーションするワークフロースクリプトを実行します。ワークフローはバックグラウンドで動作し、このツールは実行 ID と `previewDirective` をすぐに返します。呼び出しが成功すると、エージェントはそのディレクティブを独立した行にちょうど1回出力し（コードブロックには入れません）、BB がチャットに進行状況をライブ表示します。完了通知は呼び出し元のスレッドに送られます。簡潔な要約は `bb workflows status <run-id>` で確認できます。詳しい履歴は、`bb workflows history <run-id> --cursor <call-index> --limit <1-100>` の上限付き JSONL ページを選択したマシン上のファイルにリダイレクトし（ホストのないスレッドには `$BB_THREAD_STORAGE` がありません）、通常のファイルシステムツールでそのファイルを確認します。`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | 実行環境 | plugin tasks (aria-label, label) | `src/bb-0.51-07.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | 実行設定が変更されたため、反映のために ACP のセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 実行設定が変更されたため、反映のために Claude のセッションを作り直しました。 | plugin provider-claude-code (reason) | `src/bb-0.51-10.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 開発中に bb のプラグイン API の各表示領域を試し、調べます。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-07.json` |
 | Exhausted | 上限に到達 |  | `core.json` |
@@ -1009,8 +1012,5 @@
 | Hide details | 詳細を隠す | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
 | Hide files | ファイルを隠す | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-08.json` |
 | Hide footer | フッターを隠す | index (text) | `src/bb-0.51-03.json` |
-| Hide from | 非表示にする場所： | plugin navigation (text) | `src/bb-0.51-08.json` |
-| Hide from footer | フッターから隠す | index (text) | `src/bb-0.51-03.json` |
-| Hide from list | 一覧から隠す | plugin thread-list (label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

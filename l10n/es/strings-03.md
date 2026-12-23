@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How machines connect | Cómo se conectan las máquinas | SettingsView (title) | `src/bb-0.51-03.json` |
+| How marketplaces work | Cómo funcionan los marketplaces | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Qué parte de cualquier límite de uso puede gastar una cuenta antes de que las conversaciones nuevas prefieran otras cuentas. Pasado ese punto, la cuenta sigue atendiendo sus conversaciones hasta que el proveedor la rechace. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | How the agent calls tools | Cómo llama el agente a las herramientas | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | Cómo agrupa la lista los hilos: por proyecto, cronológicamente con secciones personalizadas o por máquina. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | How variables apply | Cómo se aplican las variables | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
@@ -638,6 +641,7 @@
 | New plugin options | Opciones de nuevo plugin |  | `src/bb-0.52-05.json` |
 | New preset | Nuevo preajuste | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Nuevo proyecto | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Los prompts nuevos no incluirán los mensajes de arriba. El historial del hilo y los archivos no cambian. |  | `src/bb-0.52-notices.json` |
 | New section | Nueva sección | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Nueva dirección del servidor | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Nueva pestaña | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1011,9 +1015,5 @@
 | Open with | Abrir con | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open with built-in preview | Abrir con la vista previa integrada | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | Abrir espacio de trabajo |  | `src/bb-0.51-04.json` |
-| Open worktree settings, such as warm worktrees | Abrir ajustes de worktrees, como los worktrees listos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
-| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI (ChatGPT subscription) | OpenAI (suscripción a ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| OpenAI is rate-limiting usage checks for this account. | OpenAI está limitando la frecuencia de las comprobaciones de uso de esta cuenta. |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

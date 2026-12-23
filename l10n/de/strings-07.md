@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Type at least 2 characters | Gib mindestens 2 Zeichen ein | ThreadSearchPaletteMode (text) | `src/bb-0.50-24.json` |
+| Type to search files. | Tippe, um Dateien zu suchen. | NewTabPage (text) | `src/bb-0.50-16.json` |
+| Type to search mentions | Tippe, um Erwähnungen zu suchen | plugin composer (text) | `src/bb-0.50-28.json` |
+| Type to search threads. | Tippe, um Threads zu suchen. |  | `src/bb-0.50-14.json` |
+| Type your own answer… | Eigene Antwort eingeben… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.50-17.json` |
+| Type: BB Official | Typ: BB Official |  | `src/bb-0.52-templates.json` |
+| Type: BB Official, User | Typ: BB Official, Nutzer |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin | Typ: Im Plugin enthalten |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official | Typ: Im Plugin enthalten, BB Official |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, BB Official, User | Typ: Im Plugin enthalten, BB Official, Nutzer |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, User | Typ: Im Plugin enthalten, Nutzer |  | `src/bb-0.52-templates.json` |
+| Type: User | Typ: Nutzer |  | `src/bb-0.52-templates.json` |
+| Ultra | *same as English* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.50-17.json` |
+| Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51.json` |
+| Ultrafast mode | Ultrafast-Modus |  | `src/bb-0.52-templates.json` |
+| Unable to check for updates. You can still download the latest APK. | Updates konnten nicht geprüft werden. Du kannst die neueste APK trotzdem herunterladen. |  | `src/bb-0.50-21.json` |
+| Unable to read clipboard. Use your keyboard’s Paste action. | Die Zwischenablage konnte nicht gelesen werden. Verwende die Einfügen-Funktion deiner Tastatur. | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
+| Unarchive | Aus dem Archiv holen | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.50-05.json` |
+| Unarchive the parent thread first or choose another parent. | Hol zuerst den übergeordneten Thread aus dem Archiv oder wähle einen anderen. | index (body) | `src/bb-0.50-04.json` |
+| Unarchive the thread first. | Hol den Thread zuerst aus dem Archiv. | index (body) | `src/bb-0.50-04.json` |
 | Unarchive thread | Thread aus dem Archiv holen | thread-unarchive-button (aria-label) | `src/bb-0.50-23.json` |
 | Unarchiving... | Wird aus dem Archiv geholt… | thread-detail (pendingLabel) | `src/bb-0.50-23.json` |
 | Unassign me | Mich entfernen | plugin github (text) | `src/bb-0.50-31.json` |

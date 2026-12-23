@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open with | Abrir com | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open with built-in preview | Abrir com a prévia integrada | thread-detail (label) | `src/bb-0.51-04.json` |
+| Open Workspace | Abrir espaço de trabalho |  | `src/bb-0.51-04.json` |
+| Open worktree settings, such as warm worktrees | Abrir os ajustes de worktree, como os worktrees prontos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI (ChatGPT subscription) | OpenAI (assinatura do ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | A OpenAI está limitando a frequência das verificações de uso desta conta. |  | `core.json` |
@@ -117,6 +121,8 @@
 | Pi provider | Provedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | A execução do Pi falhou |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | A execução do Pi foi interrompida inesperadamente; nenhuma retomada automática foi tentada |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | O arquivo de sessão do pi não é uma sessão do pi válida, então a conversa continua em uma nova sessão sem o contexto anterior. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | O arquivo de sessão do pi estava faltando, então a conversa continua sem o contexto anterior. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Escolha outro destino, ou use a opção de pasta existente para apontar para o que já está lá. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Escolha um horário no futuro. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Escolha um horário dentro do próximo ano. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -707,6 +713,7 @@
 | Row action 3: Reply to threads | Ação da linha 3: Responder a conversas |  | `src/bb-0.52-templates.json` |
 | Row actions | Ações da linha | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Linhas | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Execute /mcp no Claude Code na máquina em que esta conversa roda, entre e depois envie uma mensagem. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Execute \`bb mcp-gateway add --help\` para ver os valores aceitos. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Execute \`bb mcp-gateway list\` para ver as conexões. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Execute \`claude\` na máquina para entrar. |  | `src/bb-0.51-12.json` |
@@ -1001,12 +1008,5 @@
 | Set which project folders get worktrees in a machine's warm worktrees | Definir quais pastas de projeto recebem worktrees nos worktrees prontos de uma máquina | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Define o ícone da máquina e se ela avisa quando fica offline. O bb detecta pelo hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
 | Setting up | Configurando | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | Configurando ambiente... | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Configurando o Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Setting up workspace... | Configurando espaço de trabalho... |  | `src/bb-0.51-06.json` |
-| Setting up... | Configurando... | thread-detail (text) | `src/bb-0.51-06.json` |
-| Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
-| Settings (Ctrl + ,) | Ajustes (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
-| Settings (⌘ ,) | Ajustes (⌘ ,) |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

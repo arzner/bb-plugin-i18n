@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load the board: | 无法加载看板： | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Failed to load this file's diff. | 无法加载此文件的差异。 | plugin git (text) | `src/bb-0.51-02.json` |
+| Failed to load thread storage | 无法加载对话存储 | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to load thread. | 无法加载对话。 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed to load timeline | 无法加载时间线 | thread-detail (label) | `src/bb-0.51-13.json` |
 | Failed to load turn details. | 无法加载轮次详情。 | thread-detail (label) | `src/bb-0.51-13.json` |
@@ -1008,8 +1011,5 @@
 | Maximum turns reached | 已达到最大轮次 |  | `src/bb-0.51-03.json` |
 | Maximum UTF-8 size of a completion notification (1024-262144). | 完成通知的最大 UTF-8 大小（1024–262144）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
 | MB | *same as English* | SettingsView (text) | `src/bb-0.51-12.json` |
-| MCP connections | MCP 连接 | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
-| MCP connections \[Early access\] | MCP 连接 \[抢先体验\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
-| MCP HTTP request failed | MCP HTTP 请求失败 | plugin provider-acp (message) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View the failed bb update | Ver la actualización fallida de bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| Viewed | Visto | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewed files | Archivos vistos | plugin git (text) | `src/bb-0.52-04.json` |
+| Viewed image | Imagen vista | thread-detail (completed) | `src/bb-0.51-07.json` |
+| Viewing | Viendo | thread-detail (text) | `src/bb-0.51-07.json` |
+| Viewing image | Viendo imagen | thread-detail (pending) | `src/bb-0.51-07.json` |
+| Voice capture was aborted | Se canceló la captura de voz | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice Input | Entrada de voz |  | `src/bb-0.51-07.json` |
+| Voice input | Entrada de voz | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
+| Voice input failed | Falló la entrada de voz | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-07.json` |
+| Voice input is not supported in this browser | La entrada de voz no es compatible con este navegador | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice input needs an HTTPS connection to this server | La entrada de voz necesita una conexión HTTPS con este servidor | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Voice preferences | Preferencias de voz | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Voice recording failed | Falló la grabación de voz | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Voice transcription was cancelled | Se canceló la transcripción de voz |  | `src/bb-0.52-05.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-07.json` |
+| Wait, then reload. | Espera y recarga. | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | Agentes esperados | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Waiting | Esperando | ServerMoveOverlayController (label) | `src/bb-0.51-07.json` |
+| Waiting for | Esperando | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for agents | Esperando a los agentes | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Waiting for another install to finish. Click to cancel. | Esperando a que termine otra instalación. Haz clic para cancelar. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Waiting for answer | Esperando respuesta | thread-detail (text) | `src/bb-0.51-07.json` |

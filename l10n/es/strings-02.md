@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not check which keys to re-enter. | No se pudo comprobar qué claves hay que volver a introducir. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | No se pudo copiar la ruta de datos de desarrollo |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | No se pudo copiar la ruta de la copia del código fuente |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | No se pudo copiar el documento | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | No se pudo copiar el enlace | plugin github (text) | `src/bb-0.51-08.json` |
@@ -499,6 +501,7 @@
 | Exchanging authorization code for tokens... | Intercambiando el código de autorización por tokens... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Ejecuta un script de flujo de trabajo que orquesta varios subagentes de forma determinista. Los flujos de trabajo se ejecutan en segundo plano: esta herramienta devuelve de inmediato un ID de ejecución y un `previewDirective`. Tras una llamada correcta, el agente emite esa directiva exactamente una vez en su propia línea (no en un bloque de código) para que BB muestre el progreso en directo en el chat. Se envía una notificación de finalización al hilo de origen. `bb workflows status <run-id>` da un resumen compacto. Para el historial detallado, una página JSONL acotada de `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` se redirige a un archivo en una máquina elegida (los hilos sin host no tienen `$BB_THREAD_STORAGE`), y luego el archivo se examina con las herramientas habituales del sistema de archivos.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Entorno de ejecución | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Cambiaron los ajustes de ejecución; se reconstruyó la sesión de ACP para aplicarlos. |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Cambiaron los ajustes de ejecución; se reconstruyó la sesión de Claude para aplicarlos. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Prueba e inspecciona las superficies de la API de plugins de bb durante el desarrollo. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | Límite agotado |  | `core.json` |
@@ -1009,8 +1012,5 @@
 | How devices reach this server | Cómo llegan los dispositivos a este servidor | AddMachineDialog (title) | `src/bb-0.51-03.json` |
 | How long a question card stays open waiting for your answer. | Cuánto tiempo sigue abierta una tarjeta de pregunta esperando tu respuesta. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
 | How long the token lasts, from 1s to 24h. Defaults to 1h | Cuánto dura el token, de 1s a 24h. Por defecto, 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| How machines connect | Cómo se conectan las máquinas | SettingsView (title) | `src/bb-0.51-03.json` |
-| How marketplaces work | Cómo funcionan los marketplaces | SettingsView (title) | `src/bb-0.52-01.json` |
-| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Qué parte de cualquier límite de uso puede gastar una cuenta antes de que las conversaciones nuevas prefieran otras cuentas. Pasado ese punto, la cuenta sigue atendiendo sus conversaciones hasta que el proveedor la rechace. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage machine: | 使用量を取得するマシン： | plugin provider-usage (text) | `src/bb-0.51-09.json` |
+| Usage not provided. | 使用量は提供されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
+| Usage not reported. | 使用量は報告されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
+| Usage provider | 使用量のプロバイダー | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
+| Usage refreshed | 使用量を更新しました | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Usage resources could not be listed. | 使用量のリソースを一覧表示できませんでした。 |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 使用量のリソースを一覧表示できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
+| Usage source | 使用量のソース | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
+| Usage unavailable. | 使用量を取得できません。 | plugin provider-usage (unavailable) | `src/bb-0.51-09.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | 英大文字と数字を1〜10文字で使い、英字で始めてください。 | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Use a private getbb.app address. | プライベートな getbb.app のアドレスを使います。 | plugin connect (description) | `src/bb-0.51-10.json` |
+| Use a whole number from 0 to 10000, or leave blank. | 0〜10000 の整数を入力するか、空欄のままにしてください。 |  | `src/bb-0.52-templates.json` |
+| Use a worktree you already have | 既存のワークツリーを使う | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| Use an API key | API キーを使う | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Use an API key or header | API キーまたはヘッダーを使う | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | このコンピューターから離れても bb を使う | OnboardingFirstRun (title) | `src/bb-0.51-06.json` |
+| Use bb from your phone | スマートフォンで bb を使う |  | `src/bb-0.51-06.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語、韓国語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb をロシア語、ドイツ語、簡体字中国語、日本語、ウクライナ語、スペイン語、ブラジルポルトガル語、韓国語、繁体字中国語で使えます：メニュー、設定、ダイアログ、組み込みプラグイン。オフラインの辞書を使い、メッセージ、コード、入力した内容はそのまま残ります。 |  | `core.json` |
 | Use Command, Control, or Alt with a key. | Command、Control、Alt のいずれかとキーを組み合わせてください。 | SettingsView (text) | `src/bb-0.51-06.json` |

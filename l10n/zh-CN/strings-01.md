@@ -517,6 +517,8 @@
 | bb (built-in) | bb（内置） |  | `src/bb-0.51-01.json` |
 | BB actions | BB 操作 |  | `src/bb-0.51-01.json` |
 | bb advisor | *same as English* |  | `src/bb-0.51-01.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb 无法读取收到的回答，因此以错误回复了智能体。 |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb 撤回了问题（在你回答之前开始了新的提示词），因此以错误回复了智能体。 |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb 已代你回复智能体 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 应用更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | 在其他应用中打开 linear:// 之类的链接前，BB 会先询问。批准记录保存在此设备上，不会同步。 | SettingsView (description) | `src/bb-0.51-12.json` |
@@ -1010,7 +1012,5 @@
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额，显示上次更新的数据。 |  | `core.json` |
 | Codex memory | Codex 记忆 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Codex Parent | Codex 父级 |  | `src/bb-0.51-01.json` |
-| Codex provider | Codex 提供商 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Codex provider routing changed; conversation history was preserved. | Codex 提供商路由已更改；对话历史已保留。 | plugin provider-codex (reason) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

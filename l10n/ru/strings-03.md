@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fail a workflow after this total duration in milliseconds (60000-604800000). | Завершать воркфлоу с ошибкой после такой общей длительности в миллисекундах (60000–604800000). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
+| Failed | Ошибка | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/batch1.json` |
+| failed | завершено с ошибкой |  | `core.json` |
 | Failed automation | Автоматизация с ошибкой |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | Ошибка субагента: | thread-detail (text) | `src/wave2-05.json` |
 | Failed to add folder. | Не удалось добавить папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
@@ -1008,8 +1011,5 @@
 | Loading tdd | Загрузка tdd |  | `src/wave2-03.json` |
 | Loading teach | Загрузка teach |  | `src/wave2-06.json` |
 | Loading terminal | Загрузка терминала | workspace-route (aria-label) | `src/bb-0.50.json` |
-| Loading the changelog… | Загрузка списка изменений… | SettingsView (text) | `src/bb-0.50.json` |
-| Loading the connections… | Загрузка подключений… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Loading the project's execution defaults... | Загрузка параметров запуска проекта по умолчанию... | root-compose (text) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to edit | Bearbeiten fehlgeschlagen |  | `core.json` |
+| Failed to edit message | Nachricht konnte nicht bearbeitet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to edit the message | Die Nachricht konnte nicht bearbeitet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to edit the message. | Die Nachricht konnte nicht bearbeitet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to enable plugin | Plugin konnte nicht aktiviert werden |  | `src/bb-0.52-templates.json` |
@@ -1008,8 +1011,5 @@
 | Manage | Verwalten | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.50-01.json` |
 | Manage bb and provider CLI updates across all machines. | Updates von bb und Anbieter-CLIs auf allen Rechnern verwalten. |  | `src/bb-0.50-09.json` |
 | Manage bb cloud AI for titles, commit messages, and voice input | bb cloud AI für Titel, Commit-Nachrichten und Spracheingabe verwalten | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage Claude and Codex accounts and inspect the Account Pooler hub | Claude- und Codex-Konten verwalten und den Hub des Account Pooler ansehen | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Manage machines in bb | Rechner in bb verwalten |  | `src/bb-0.50-09.json` |
-| Manage mobile, web, and desktop notifications | Benachrichtigungen auf Mobilgerät, im Web und auf dem Desktop verwalten | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

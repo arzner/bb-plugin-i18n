@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open the bb app and scan this code: | bb アプリを開いて、このコードをスキャンしてください： | plugin connect (text) | `src/bb-0.52-03.json` |
+| Open the bb app download | bb アプリのダウンロードを開く | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
+| Open the bb app in TestFlight | TestFlight で bb アプリを開く | SettingsView (label) | `src/bb-0.52-01.json` |
+| Open the dashboard | ダッシュボードを開く | plugin connect (linkLabel) | `src/bb-0.52-03.json` |
 | Open the find bar for the active embedded browser page. | アクティブな埋め込みブラウザーのページで検索バーを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open the new address | 新しいアドレスを開く | ServerMoveOverlayController (text) | `src/bb-0.51-04.json` |
 | Open the next visible sidebar thread. | サイドバーに表示されている次のスレッドを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -150,6 +154,8 @@
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Pi run failed | Pi の実行に失敗しました |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi の実行が予期せず中断されました。自動再開は試行されていません |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi のセッションファイルが有効な pi セッションではないため、以前のコンテキストなしで新しいセッションで会話を続けます。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi のセッションファイルがなかったため、以前のコンテキストなしで会話を続けます。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
 | Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
 | Pick a time within the next year. | 1年以内の時刻を選んでください。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-04.json` |
@@ -771,6 +777,7 @@
 | Row action 3: Reply to threads | 行の操作 3：スレッドに返信 |  | `src/bb-0.52-templates.json` |
 | Row actions | 行の操作 | plugin thread-list (aria-label) | `src/bb-0.51-09.json` |
 | Rows | 行 | plugin thread-list (aria-label, text) | `src/bb-0.51-09.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | このスレッドを実行しているマシンの Claude Code で /mcp を実行してサインインし、メッセージを送信してください。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 使用できる値は \`bb mcp-gateway add --help\` で確認してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 接続を確認するには \`bb mcp-gateway list\` を実行してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | サインインするには、マシンで \`claude\` を実行してください。 |  | `src/bb-0.51-11.json` |
@@ -1001,12 +1008,5 @@
 | Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | bb の改善のため、アプリの起動、セットアップの進み具合、機能の利用状況などの匿名の利用データを送信します。オフにすると、このサーバーではすぐに反映されます。 | SettingsView (description) | `src/bb-0.51-05.json` |
 | Send BB introduction | BB の紹介を送る | plugin bb-guide (label) | `src/bb-0.51-10.json` |
 | Send later | 後で送信 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-09.json` |
-| Send later… | 後で送信… | plugin scheduled-send (label) | `src/bb-0.51-09.json` |
-| Send now | 今すぐ送信 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Send one message to several threads | 複数のスレッドに1つのメッセージを送信 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | 送信オプション | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-09.json` |
-| Send push messages to your registered phones and tablets. | 登録済みのスマートフォンとタブレットにプッシュメッセージを送信します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
-| Send test notification | テスト通知を送信 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| Send time removed | 送信時刻を削除しました | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
