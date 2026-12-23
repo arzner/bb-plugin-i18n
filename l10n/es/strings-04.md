@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open or close the focused composer's model picker. | Abre o cierra el selector de modelo del cuadro de mensaje enfocado. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | Abrir plugin | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
 | Open preview | Abrir vista previa | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open PRs | PR abiertas | ToolsView (label) | `src/bb-0.51-04.json` |
@@ -1009,6 +1010,5 @@
 | Send later | Enviar más tarde | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | Enviar más tarde… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Enviar ahora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send one message to several threads | Enviar un mensaje a varios hilos | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

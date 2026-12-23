@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from list | Ocultar de la lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Ocultar de la barra lateral | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | Ocultar notificaciones | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
@@ -105,7 +106,7 @@
 | Inspect and manage an environment's GitHub pull request | Ver y gestionar la pull request de GitHub de un entorno | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | Ver y gestionar automatizaciones (ejecuciones programadas de agentes o scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Inspecciona y gestiona BB desde la CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecciona el almacenamiento de las máquinas y archiva, mueve al almacenamiento en frío o elimina automáticamente hilos antiguos. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Almacenamiento: archiva, pasa a almacenamiento en frío o elimina hilos antiguos automáticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | Inspecciona o controla los equipos en los que se ejecuta bb. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | Inspeccionar el almacenamiento y gestionar la retención de hilos (salida JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
@@ -253,7 +254,7 @@
 | Leftover worktree cleanup finished | Limpieza de worktrees sobrantes terminada | plugin storage-retention (worktrees) | `src/bb-0.51-09.json` |
 | Leftover worktrees | Worktrees sobrantes | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Legacy HTTP+SSE is not supported. | No se admite el HTTP+SSE heredado. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Permite a cualquier proveedor hacer al usuario una pregunta de opción múltiple, como hace de forma nativa AskUserQuestion de Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
+| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Permite a cualquier proveedor hacer una pregunta de opción múltiple, como AskUserQuestion de Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Deja que BB controle el navegador integrado y los navegadores de las máquinas conectadas, con vistas previas integradas para las sesiones headless. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let ChatGPT, Claude and other MCP clients control this bb | Dejar que ChatGPT, Claude y otros clientes MCP controlen este bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | Claro | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
@@ -1017,6 +1018,5 @@
 | Open on GitHub | Abrir en GitHub | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | Abrir en GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | Abrir en skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
-| Open or close the focused composer's model picker. | Abre o cierra el selector de modelo del cuadro de mensaje enfocado. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

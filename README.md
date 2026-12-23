@@ -645,7 +645,8 @@ hint and an open tooltip too. The places (bb 0.52):
 | `plugin-crash` | "{name} crashed", "{name} stopped working." | a plugin's composer or thread list that crashed: the toast's title, told by bb's description in it ("The <plugin> plugin's composer stopped working."), and the placeholder bb draws instead (`[data-composer-placeholder="crashed"]`, `[data-thread-list-placeholder="crashed"]`). The registration's title as written; bb's own composer and thread list keep their exact entries |
 | `provider-cli-job` | "{name} install failed", "{name} update failed", "{name} install log", "{name} update log" | a provider CLI's install or update that failed: the toast's title, told by its action "View log"; the title of the dialog with the log (`pre`) |
 | `attachment` | "Remove {name}" | the composer's attachment chips (composer `hd`): the `aria-label` of the button that removes an image (`button.group/attachment-remove-image`, beside the image's own button) or a file (`button.group/attachment-remove-file`, in the file's chip), the attachment's name; the button's own class tells the place, which no other element of bb has. bb's other "Remove <name>" labels ("Remove the title", …) are no attachment's |
-| `tasks` | "Parent of {name}", "Rename folder {name}", "Delete folder {name}", "Edit label {name}", "Delete label {name}", "Edit preset {name}", "Delete preset {name}", "Detach {name}", "Notify {name}", "View {name}", "Retry upload of {name}", "Open {name}: {name2}", "Open {name} in Tasks" | Tasks (`[data-bb-plugin="tasks"]`): a folder's, a label's and a preset's buttons, the preset's button in the panel's list, a thread's Detach button and an upload's Retry, each told by the name its row shows; the comment box's notify switch, an image's button; a task's row, told by its key and title; the task tab's button around the key (one word) |
+| `tasks` | "Parent of {name}", "Rename folder {name}", "Delete folder {name}", "Edit label {name}", "Delete label {name}", "Edit preset {name}", "Delete preset {name}", "Detach {name}", "Notify {name}", "View {name}", "Retry upload of {name}", "Remove {name}", "Open {name}: {name2}", "Open {name} in Tasks" | Tasks (`[data-bb-plugin="tasks"]`): a folder's, a label's and a preset's buttons, the preset's button in the panel's list, a thread's Detach button, an upload's Retry and Remove, a task's file's and image's Remove (#445), each told by the name its row, chip or tile shows; the comment box's notify switch, an image's button; a task's row, told by its key and title; the task tab's button around the key (one word) |
+| `attachment-size` | "{name} · {name2} KB", "{name} · {name2} MB" | Tasks: the `title` of a comment's file (`QB`), told by the name and the size it shows, and of a task's image (`Ty`), told by the name its tile shows on hover (#445); the name as written, the size (digits, one decimal for megabytes) in the words of the language's "{n} KB" and "{n} MB". A file under a kilobyte ("· 12 B") keeps the hint English, as bb's "12 B" stays |
 | `provider-row` | "Actions for {name}" | Settings → Providers, a provider's menu, told by the name its row shows |
 | `project-variable` | "Override {name}", "Value for {name}", "Value for variable {name}" | Settings → Projects: a global variable's override button (its saved key, one word); a variable's value field around what its name field holds, bb's "variable 2" while that field is empty |
 | `project-machine` | "Set up on {name}" | a project's settings page, a machine's "Set up" button, told by the machine's link in its row |
@@ -1218,10 +1219,11 @@ Screens and titles of bb 0.52.0:
 | `/settings/projects/:projectId`, `/settings/machines/:hostId` | `<project or machine name>` · Settings | the part after the name |
 | `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
 | `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | yes, where the category is one of bb's labels; a name keeps the whole title English: bb's collection "BB Official", a third-party marketplace's own category |
-| `/plugins/:pluginId` | `<plugin name>` · Plugins | yes for a built-in plugin's name (as the glossary has it); a third-party plugin's name stays as bb wrote it, the part after it is translated |
+| `/plugins/:pluginId` | `<plugin name>` · Plugins | yes for a built-in plugin's name (as the glossary has it); a third-party plugin's name stays as bb wrote it, the part after it is translated (in German, Spanish and Brazilian Portuguese, where "Plugins" reads the same, the title stays as it is) |
 | `/skills`, `/skills/registry` without `?shelf=` (bb 0.51) | Browse · Skills, My skills · Skills | yes |
-| `/plugins/bb--skills/library` (bb 0.52: `/extensions/skills` leads there) | Browse · Skills | not yet: no entry for this address (#444) |
-| `/skills/library/:id`, `/skills/registry/:id` | `<skill name>` · Skills | the part after the name |
+| `/skills/library/:id`, `/skills/registry/:id` (bb 0.51) | `<skill name>` · Skills | the part after the name |
+| `/plugins/bb--skills/library`, `…/library/registry`, `…/library/my-skills` (bb 0.52: `/skills` and `/extensions/skills` lead there) | Browse · Skills, My skills · Skills | yes |
+| `/plugins/bb--skills/library/skill/:id`, `…/library/registry/:id` (bb 0.52) | `<skill name>` · Skills | the part after the name (in German, where "Skills" reads the same, the title stays as it is) |
 | `/plugins/automations/automations` (also `/automations`) | Installed · Automations, Browse · Automations | yes |
 | `/plugins/automations/automations/:project/:automation`, its editor `…/edit` | `<automation name>` · Automations | the part after the name |
 | `/plugins/automations/automations/:project/:automation/<anything else>` | Installed · Automations (bb lists the automations) | no |
@@ -2787,7 +2789,9 @@ Account Pooler's empty state, and with the agent threads' logins this
 machine's provider accounts, picked in the panel's source menu: their
 windows where a provider reports them, else bb's word why not (an
 account's name and plan are not scored, and the screenshots mask the
-names). The window title of each route's screen is read too
+names). Nor is the name of a usage location (a machine's, an Account
+Pooler's) where its picker's label of bb's says it is one, as the plugin
+keeps it (#443, `usageNameMatcher` in `tools/livecheck-screens.mjs`). The window title of each route's screen is read too
 (#110): counted apart from the labels as translated (the plugin's
 translation of bb's title, by the language's title entries at that address)
 or left English (with "no entry" where none covers it there), and a thread's
@@ -3091,10 +3095,10 @@ against the baseline of `main`; the label
 `coverage-drop-ok` allows a drop. Clipped placeholders do not fail it yet:
 the comment lists the rows that have some, and report.md the placeholders
 (`--fail-on-placeholders` of `tools/livecheck-gate.mjs` makes them fail
-like clipped labels; CI does not pass it yet, #336). Nor do clipped labels
-in child elements (#72; `--fail-on-nested`, not passed yet, #442) and
-window titles left English (#110, the count of distinct titles per row):
-the comment lists those rows too. The baseline is `baseline.json` on the
+like clipped labels; CI does not pass it yet, #336). Clipped labels in
+child elements (#72) do fail it, like clipped labels (`--fail-on-nested`,
+since #442). Window titles left English (#110, the count of distinct titles
+per row) do not: the comment lists those rows too. The baseline is `baseline.json` on the
 branch `livecheck-baseline`: the coverage numbers of the latest green push to
 `main`, committed there by the job `livecheck-baseline` (a branch does not
 expire like a workflow artifact). Without it the coverage is not compared, and

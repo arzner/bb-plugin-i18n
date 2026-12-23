@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from | Ocultar de | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | Ocultar do rodapé | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | Ocultar da lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Ocultar da barra lateral | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -107,7 +108,7 @@
 | Inspect and manage an environment's GitHub pull request | Ver e gerenciar o pull request do GitHub de um ambiente | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | Ver e gerenciar automações (execuções agendadas de agentes ou scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Inspecionar e gerenciar o BB pela CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecionar o armazenamento das máquinas e arquivar, mover para o armazenamento frio ou excluir conversas antigas automaticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Armazenamento: arquiva, move ao armazenamento frio ou exclui conversas antigas automaticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | Inspecionar ou controlar os computadores onde o bb roda. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | Inspecionar o armazenamento e gerenciar a retenção de conversas (saída em JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
@@ -255,7 +256,7 @@
 | Leftover worktree cleanup finished | Limpeza dos worktrees restantes concluída | plugin storage-retention (worktrees) | `src/bb-0.51-09.json` |
 | Leftover worktrees | Worktrees restantes | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Legacy HTTP+SSE is not supported. | O HTTP+SSE legado não é compatível. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Deixe qualquer provedor fazer ao usuário uma pergunta de múltipla escolha, como o AskUserQuestion do Claude Code faz nativamente. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
+| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Deixe qualquer provedor fazer uma pergunta de múltipla escolha, como o AskUserQuestion do Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Deixe o BB controlar o navegador do app e os navegadores das máquinas conectadas, com prévias embutidas para sessões headless. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let ChatGPT, Claude and other MCP clients control this bb | Deixar o ChatGPT, o Claude e outros clientes MCP controlarem este bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | Claro | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
@@ -1017,6 +1018,5 @@
 | Open Mermaid diagram | Abrir diagrama Mermaid | thread-detail (aria-label) | `src/bb-0.51-04.json` |
 | Open new tab | Abrir nova aba | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open new tab in this pane | Abrir nova aba neste painel | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
-| Open on GitHub | Abrir no GitHub | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

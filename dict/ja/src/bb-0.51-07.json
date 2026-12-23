@@ -1477,7 +1477,7 @@
  },
  {
   "en": "Edit files in BB with the Monaco editor instead of the read-only preview.",
-  "ja": "読み取り専用のプレビューの代わりに、BB で Monaco エディターを使ってファイルを編集します。"
+  "ja": "BB のファイルを読み取り専用プレビューではなく Monaco エディターで編集します。"
  },
  {
   "en": "Edit labels",

@@ -46,7 +46,7 @@
 | A BB environment now uses this worktree | Це робоче дерево тепер використовує середовище BB | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
 | A bb mcp-gateway command run in this thread asks. | Просить команда bb mcp-gateway, запущена в цьому треді. |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Коротка назва або ID підключення з \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Середовище агента, налаштоване для bb, на основі pi-durable: агент, що працює всередині сервера bb, без власної машини. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
+| A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Середовище агента для bb на основі pi-durable: агент працює всередині сервера bb, без власної машини. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Заголовок, що надсилається з кожним запитом, у вигляді "Name: value". Повтори для кількох. Для токена краще --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | Ліміт тримає нові ходи в черзі, доки тред, що виконується, не почне простоювати. Автоматичний ліміт хоста — один тред на кожен доступний процесор. | plugin concurrency-limit (description) | `src/bb-0.51-11.json` |
 | A message is already being submitted. | Повідомлення вже надсилається. | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -122,6 +122,7 @@
 | Add address | Додати адресу | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | Додати обліковий запис до | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Додати API-ключ Anthropic | plugin account-pool (title) | `src/bb-0.52-04.json` |
+| Add and enable a Claude or Codex account with \`bb pool account add\`. | Додай і ввімкни акаунт Claude чи Codex: \`bb pool account add\`. |  | `src/bb-0.52-catalog.json` |
 | Add another | Додати ще | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Add another account | Додати ще обліковий запис | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | Додати ще одну машину | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -481,10 +482,10 @@
 | bb — | *kept in English on purpose* | ToolsView (frameTitlePrefix) | `src/bb-0.51-07.json` |
 | bb's code block. | Блок коду bb. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | bb's composer: rich text, @-mentions, slash commands, voice and attachments. | Поле введення bb: форматований текст, @-згадки, слеш-команди, голос і вкладення. | plugin composer (description) | `src/bb-0.51-10.json` |
-| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | Поле введення bb: поле промпту з форматованим текстом, @-згадками, слеш-командами, голосом і вкладеннями. | marketplace, plugin composer (description, manifest.description) | `src/bb-0.51-10.json` |
+| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | Поле введення bb: форматований текст, @-згадки, слеш-команди, голос і вкладення. | marketplace, plugin composer (description, manifest.description) | `src/bb-0.51-10.json` |
 | bb's file preview. | Перегляд файлів bb. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
 | bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels. | Навігація бічної панелі bb: розкладки «Смуга» й «Верхній список» для «Нового треду», «Плагінів», «Навичок», «Автоматизацій» і панелей плагінів. | marketplace, plugin navigation (description, manifest.description) | `src/bb-0.51-10.json` |
-| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | Список тредів на бічній панелі bb: закріплені треди, власні розділи, проєкти, машини й вкладені треди. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.51-10.json` |
+| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | Список тредів на бічній панелі bb: закріплені, власні розділи, проєкти, машини й вкладені. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.51-10.json` |
 | Become an early adopter | Стати раннім користувачем | SettingsView (text) | `src/bb-0.51-01.json` |
 | Before you move | Перед перенесенням | MachineRenameDialog (heading) | `src/bb-0.51-01.json` |
 | Behind | Позаду | plugin git (text) | `src/bb-0.52-04.json` |
@@ -1018,6 +1019,5 @@
 | Copy marketplace link | Копіювати посилання на маркетплейс | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Копіювати вихідний код Mermaid | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | Копіювати повідомлення | thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Copy notification | Копіювати сповіщення | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

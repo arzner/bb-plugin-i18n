@@ -183,6 +183,12 @@
     "note": "a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins"
   },
   {
+    "en": "{name} · Plugins",
+    "de": "{name} · Plugins",
+    "path": "/plugins/:pluginId",
+    "note": "a plugin's page whose name is no label (a third-party plugin, a name that reads the same, such as Workflows): \"Plugins\" reads the same in this language, so the entry keeps the title as it is"
+  },
+  {
     "en": "Browse · Skills",
     "de": "Durchsuchen · Skills",
     "path": "/skills",
@@ -208,6 +214,36 @@
       "shelf": null
     },
     "note": "the skill library (?view=library); a ?shelf= collection puts its own name first"
+  },
+  {
+    "en": "Browse · Skills",
+    "de": "Durchsuchen · Skills",
+    "path": "/plugins/bb--skills/library",
+    "note": "bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here)"
+  },
+  {
+    "en": "Browse · Skills",
+    "de": "Durchsuchen · Skills",
+    "path": "/plugins/bb--skills/library/registry",
+    "note": "bb 0.52: the skill catalog, the Skills plugin's panel"
+  },
+  {
+    "en": "My skills · Skills",
+    "de": "Meine Skills · Skills",
+    "path": "/plugins/bb--skills/library/my-skills",
+    "note": "bb 0.52: the skill library, the Skills plugin's panel"
+  },
+  {
+    "en": "{name} · Skills",
+    "de": "{name} · Skills",
+    "path": "/plugins/bb--skills/library/skill/:skillId",
+    "note": "bb 0.52: a skill of the library: its name; \"Skills\" reads the same in German, so the entry keeps the title as it is"
+  },
+  {
+    "en": "{name} · Skills",
+    "de": "{name} · Skills",
+    "path": "/plugins/bb--skills/library/registry/:registrySkillId",
+    "note": "bb 0.52: a skill of the catalog: its name; \"Skills\" reads the same in German, so the entry keeps the title as it is"
   },
   {
     "en": "Installed · Automations",

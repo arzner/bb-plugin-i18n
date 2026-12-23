@@ -74,7 +74,7 @@
 | A changed service URL must be tested before it can be saved. | Изменённый адрес сервиса нужно проверить, прежде чем сохранять. |  | `src/pi-gateways.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Короткое имя или ID подключения из \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | Тёмная палитра семейства Monokai для bb: один смысл на оттенок, единая шкала текста и подходящий терминал. |  | `core.json` |
-| A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Среда агента, настроенная для bb, на основе pi-durable: агент, который работает внутри сервера bb, без своей машины. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
+| A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Среда агента для bb на основе pi-durable: агент работает внутри сервера bb, без своей машины. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Заголовок, отправляемый с каждым запросом, в виде "Name: value". Повтори для нескольких. Для токена лучше --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | a kanban board | канбан-доска<br>*not used: sentence fragment* | thread-detail (noun) | `core.json` |
 | A limit holds new turns in line until a running thread goes idle. The automatic host limit is one thread per available processor. | Лимит держит новые ходы в очереди, пока выполняющийся тред не освободится. Автоматический лимит хоста — один тред на каждый доступный процессор. | plugin concurrency-limit (description) | `src/bb-0.50-plugins.json` |
@@ -167,6 +167,7 @@
 | Add address | Добавить адрес | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Add an account to | Добавить аккаунт для | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Добавить API-ключ Anthropic | plugin account-pool (title) | `src/bb-0.50-plugins.json` |
+| Add and enable a Claude or Codex account with \`bb pool account add\`. | Добавь и включи аккаунт Claude или Codex: \`bb pool account add\`. |  | `src/bb-0.52-catalog.json` |
 | Add another | Добавить ещё | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Add another account | Добавить ещё аккаунт | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | Добавить другую машину | OnboardingFirstRun (title) | `src/wave6.json` |
@@ -187,7 +188,7 @@
 | Add Metadata to the built-in thread list's Organize → Rows menu. When it is checked, plugins can show details such as a thread's pull request on a second line under its title. | Добавляет «Метаданные» в меню «Упорядочить» → «Строки» встроенного списка тредов. Когда пункт отмечен, плагины могут показывать детали вроде пул-реквеста треда на второй строке под его заголовком. |  | `src/wave5.json` |
 | Add mobile device | Добавить мобильное устройство | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Add on a machine | Добавить на машину |  | `src/batch2.json` |
-| Add persistent custom instructions to agent tasks on this bb host. | Добавляет постоянные пользовательские инструкции к задачам агентов на этом хосте bb. | marketplace, plugin custom-instructions (description, manifest.description) | `core.json` |
+| Add persistent custom instructions to agent tasks on this bb host. | Добавляет постоянные пользовательские инструкции к задачам агентов на хосте bb. | marketplace, plugin custom-instructions (description, manifest.description) | `core.json` |
 | Add plugin | Добавить плагин | ToolsView (text) | `src/wave2-07.json` |
 | Add preset | Добавить пресет | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | Add project | Добавить проект | ProjectPathDialog (text) | `src/wave2-01.json` |
@@ -617,10 +618,10 @@
 | bb — | *same as English* | ToolsView (frameTitlePrefix) | `src/wave2-11.json` |
 | bb's code block. | Блок кода bb. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | bb's composer: rich text, @-mentions, slash commands, voice and attachments. | Поле ввода bb: форматированный текст, @-упоминания, слэш-команды, голос и вложения. | plugin composer (description) | `src/bb-0.50-plugins.json` |
-| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | Поле ввода bb: поле промпта с rich-текстом, @-упоминаниями, слэш-командами, голосом и вложениями. | marketplace, plugin composer (description, manifest.description) | `src/wave5.json` |
+| bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments. | Поле ввода bb: rich-текст, @-упоминания, слэш-команды, голос и вложения. | marketplace, plugin composer (description, manifest.description) | `src/wave5.json` |
 | bb's file preview. | Предпросмотр файлов bb. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels. | Навигация в боковой панели bb: раскладки «Полоса» и «Верхний список» для нового треда, плагинов, навыков, автоматизаций и панелей плагинов. | marketplace, plugin navigation (description, manifest.description) | `src/bb-0.50-plugins.json` |
-| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | Список тредов в боковой панели bb: закреплённые треды, свои разделы, проекты, машины и вложенные треды. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads. | Треды в боковой панели: закреплённые, свои разделы, проекты, машины, вложенные. | marketplace, plugin thread-list (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Become an early adopter | Стать ранним последователем | SettingsView (text) | `src/wave5.json` |
 | Before you move | Перед переносом | MachineRenameDialog (heading) | `src/bb-0.50.json` |
 | Behind | Позади | plugin git (text) | `src/bb-0.50-plugins.json` |
@@ -1013,6 +1014,5 @@
 | Clear shortcut for Toggle focused chat pane size | Очистить горячую клавишу для «Развернуть/свернуть текущую область чата» |  | `src/wave2-05.json` |
 | Clear shortcut for Toggle model picker | Очистить горячую клавишу для «Показать/скрыть выбор модели» |  | `src/wave2-05.json` |
 | Clear shortcut for Toggle panel | Очистить горячую клавишу для «Показать/скрыть панель» |  | `src/wave2-05.json` |
-| Clear shortcut for Toggle sidebar | Очистить горячую клавишу для «Показать/скрыть боковую панель» |  | `src/wave2-05.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

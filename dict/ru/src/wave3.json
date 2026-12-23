@@ -291,7 +291,7 @@
  },
  {
   "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
-  "ru": "Позволяет любому провайдеру задавать пользователю вопрос с выбором варианта ответа, аналогично встроенному инструменту AskUserQuestion в Claude Code.",
+  "ru": "Любой провайдер может задать пользователю вопрос с вариантами, как AskUserQuestion в Claude Code.",
   "context": "видно в интерфейсе (замер покрытия)"
  },
  {

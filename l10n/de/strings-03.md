@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to change when the queued message sends | Sendezeit der Nachricht in der Warteschlange konnte nicht geändert werden | QueuedMessagesList (fallbackMessage) | `src/bb-0.50-19.json` |
 | Failed to check thread state | Thread-Status konnte nicht geprüft werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to clean up plugin cache | Plugin-Cache konnte nicht bereinigt werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to clear Goal. | Ziel konnte nicht gelöscht werden. | plugin provider-codex (failureMessage) | `src/bb-0.50-32.json` |
@@ -612,7 +613,7 @@
 | Inspect and manage BB through the CLI. | BB über die CLI untersuchen und verwalten. | plugin bb-guide (description) | `src/bb-0.50-35.json` |
 | Inspect BB Pi provider support for message editing and context compaction. | Unterstützung des BB-Pi-Anbieters für das Bearbeiten von Nachrichten und das Komprimieren des Kontexts prüfen. |  | `src/bb-0.50-09.json` |
 | Inspect machine storage and automatically archive or delete old threads. | Prüfe den Speicher der Rechner und archiviere oder lösche alte Threads automatisch. |  | `src/bb-0.50-27.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Prüfe den Speicher der Rechner und archiviere alte Threads automatisch, verschiebe sie in den Kaltspeicher oder lösche sie. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Rechnerspeicher prüfen, alte Threads automatisch archivieren, in den Kaltspeicher legen oder löschen. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51.json` |
 | Inspect or change global and per-host limits on concurrently running BB threads. | Globale und Host-spezifische Limits für gleichzeitig laufende BB-Threads ansehen oder ändern. |  | `src/bb-0.50-09.json` |
 | Inspect or control the computers bb runs on. | Die Computer prüfen oder steuern, auf denen bb läuft. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Inspect or manage BB state with the bb CLI; use for BB commands and configuration. | BB-Status mit der bb CLI ansehen oder verwalten; für BB-Befehle und Konfiguration. |  | `src/bb-0.50-09.json` |
@@ -818,7 +819,7 @@
 | Legacy HTTP+SSE is not supported. | Altes HTTP+SSE wird nicht unterstützt. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Less CPU on busy Macs: | Weniger CPU auf ausgelasteten Macs: |  | `src/bb-0.50-09.json` |
 | Less memory and bandwidth: | Weniger Arbeitsspeicher und Bandbreite: |  | `src/bb-0.50-09.json` |
-| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Lässt jeden Anbieter dem Nutzer eine Multiple-Choice-Frage stellen, so wie es AskUserQuestion in Claude Code nativ tut. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.50-26.json` |
+| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Lässt jeden Anbieter dem Nutzer eine Multiple-Choice-Frage stellen, wie AskUserQuestion in Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.50-26.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Lässt BB den integrierten Browser und Browser auf verbundenen Rechnern steuern, mit eingebetteten Vorschauen für Headless-Sitzungen. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.50-26.json` |
 | Let ChatGPT, Claude and other MCP clients control this bb | ChatGPT, Claude und andere MCP-Clients dieses bb steuern lassen | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | Hell | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.50-22.json` |
@@ -1010,6 +1011,5 @@
 | Machine is paused | Rechner ist pausiert |  | `src/bb-0.52-templates.json` |
 | Machine is pausing… | Rechner wird pausiert… |  | `src/bb-0.52-templates.json` |
 | Machine is resuming… | Rechner wird fortgesetzt… |  | `src/bb-0.52-templates.json` |
-| Machine maintenance | Wartung des Rechners | MachineSettingsView (aria-label) | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

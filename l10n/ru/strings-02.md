@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Clear shortcut for Toggle sidebar | Очистить горячую клавишу для «Показать/скрыть боковую панель» |  | `src/wave2-05.json` |
 | Clear sort | Сбросить сортировку | plugin automations, plugin skills, resource-list (text) | `src/bb-0.50.json` |
 | clearThreadBannerActivity(thread, threadId, kind)), ); queryClient.setQueriesData | *same as English* |  | `src/wave2-12.json` |
 | CLI command | Команда CLI | thread-detail (label) | `src/wave2-07.json` |
@@ -1016,6 +1017,5 @@
 | Expected pull request draft action response. | Ожидался ответ на действие перевода пул-реквеста в черновик. |  | `src/wave2-08.json` |
 | Expected pull request merge action response. | Ожидался ответ на действие слияния пул-реквеста. |  | `src/wave2-08.json` |
 | Expected pull request ready action response. | Ожидался ответ на действие готовности пул-реквеста. |  | `src/wave2-08.json` |
-| Expected squash merge action response. | Ожидался ответ на действие squash-слияния. |  | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

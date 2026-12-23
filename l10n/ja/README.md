@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5285 |
+| translated | 5286 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 854 |
-| hints with the name their place shows | 350 |
+| hints with the name their place shows | 353 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 32 |
 | sentences translated as one unit | 136 |
-| window titles | 40 |
+| window titles | 45 |
 
 ## Strings
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copied |
-| [2](strings-02.md) | Copied image exceeds 35 MB | Goal usage limited |
-| [3](strings-03.md) | Good to know | Open bb settings. |
-| [4](strings-04.md) | Open browser | Searching |
-| [5](strings-05.md) | Searching bb tools | Unlimited |
-| [6](strings-06.md) | Unlink | ⚡ agent |
+| [1](strings-01.md) | % left | Cool, muted arctic blues |
+| [2](strings-02.md) | Copied | Goal paused |
+| [3](strings-03.md) | Goal usage limited | Open another bb desktop window. |
+| [4](strings-04.md) | Open bb settings. | Searched tools |
+| [5](strings-05.md) | Searching | unknown reason |
+| [6](strings-06.md) | Unlimited | ⚡ agent |
 
 ## Templates
 
@@ -1245,6 +1245,9 @@ in its place, never for another label of the same shape.
 | Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | スレッド「`{name}`」に通知 |
 | View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 「`{name}`」を表示 |
 | Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 「`{name}`」のアップロードを再試行 |
+| Remove `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 添付ファイル「`{name}`」を外す |
+| `{name}` · `{name2}` KB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}` KB |
+| `{name}` · `{name2}` MB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}` MB |
 | Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | タスク `{name}` を開く：`{name2}` |
 | Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | `{name}` を「タスク」で開く |
 | Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | プロバイダー「`{name}`」の操作 |
@@ -1572,6 +1575,11 @@ screen is the thread's title, which is never translated.
 | My skills · Skills | `/skills !shelf` | マイスキル · スキル | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · スキル | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · スキル | a skill of the catalog: its name |
+| Browse · Skills | `/plugins/bb--skills/library` | 参照 · スキル | bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here) |
+| Browse · Skills | `/plugins/bb--skills/library/registry` | 参照 · スキル | bb 0.52: the skill catalog, the Skills plugin's panel |
+| My skills · Skills | `/plugins/bb--skills/library/my-skills` | マイスキル · スキル | bb 0.52: the skill library, the Skills plugin's panel |
+| `{name}` · Skills | `/plugins/bb--skills/library/skill/:skillId` | `{name}` · スキル | bb 0.52: a skill of the library: its name |
+| `{name}` · Skills | `/plugins/bb--skills/library/registry/:registrySkillId` | `{name}` · スキル | bb 0.52: a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | インストール済み · オートメーション | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | 参照 · オートメーション | the Automations panel, catalog |
 | `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · オートメーション | an automation, also in its editor: its name, or its id while it loads |

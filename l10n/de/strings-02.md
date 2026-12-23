@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| CLOSED | GESCHLOSSEN | plugin github (closed) | `src/bb-0.50-31.json` |
 | Closed | Geschlossen | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.50-31.json` |
 | Closed | Geschlossen<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | geschlossen<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
@@ -1015,6 +1016,5 @@
 | Failed to change parent notifications. | Benachrichtigungen an den übergeordneten Thread konnten nicht geändert werden. | ThreadInfoEntries, index (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to change the agent option. | Die Agent-Option konnte nicht geändert werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to change the bb CLI install. | Die Installation der bb CLI konnte nicht geändert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to change when the queued message sends | Sendezeit der Nachricht in der Warteschlange konnte nicht geändert werden | QueuedMessagesList (fallbackMessage) | `src/bb-0.50-19.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

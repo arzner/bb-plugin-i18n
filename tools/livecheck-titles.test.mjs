@@ -91,10 +91,16 @@ describe("titleVerdict", () => {
   });
 
   it("counts a title an entry keeps as it is as translated, and one no entry holds for as English", () => {
-    // German has no "{name} · Plugins" (it would read the same): the title stays as bb wrote it, uncovered.
+    // German's "{name} · Plugins" keeps a plugin's page as bb wrote it: "Plugins" reads the same (#444).
     expect(verdict(written("Workflows · Plugins", null, "/plugins/workflows"))).toEqual({
-      state: "english",
+      state: "translated",
       title: "Workflows · Plugins",
+      english: "Workflows · Plugins",
+    });
+    // A plugin panel's title: no entry holds there.
+    expect(verdict(written("Runs · Workflows", null, "/plugins/workflows/runs"))).toEqual({
+      state: "english",
+      title: "Runs · Workflows",
       covered: false,
     });
     // An entry whose translation is the English (titles.ts: it keeps the title).
@@ -107,10 +113,21 @@ describe("titleVerdict", () => {
   });
 
   it("finds bb's English: a shape no entry covers, or one an entry covers that stayed English", () => {
+    expect(verdict(written("Runs · Workflows", null, "/plugins/workflows/runs"))).toEqual({
+      state: "english",
+      title: "Runs · Workflows",
+      covered: false,
+    });
+    // bb 0.52's skills panel has its entries (#444).
     expect(verdict(written("Browse · Skills", null, "/plugins/bb--skills/library"))).toEqual({
       state: "english",
       title: "Browse · Skills",
-      covered: false,
+      covered: true,
+    });
+    expect(verdict(written("Browse · Skills", "Durchsuchen · Skills", "/plugins/bb--skills/library"))).toEqual({
+      state: "translated",
+      title: "Durchsuchen · Skills",
+      english: "Browse · Skills",
     });
     expect(verdict(written("Appearance · Settings", null, "/settings/appearance"))).toEqual({
       state: "english",

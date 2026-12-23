@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open bb settings. | bb の設定を開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open browser | ブラウザーを開く | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-04.json` |
 | Open data directory | データディレクトリを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open diff | 差分を開く | plugin git (label) | `src/bb-0.51-08.json` |
@@ -1007,6 +1008,5 @@
 | Searched MCP tools | MCP ツールを検索しました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Searched the web | Web を検索しました | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Searched tools | ツールを検索しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Searching | 検索中 | plugin provider-acp, thread-detail (pending, text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -521,7 +521,7 @@
  },
  {
   "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
-  "de": "Prüfe den Speicher der Rechner und archiviere alte Threads automatisch, verschiebe sie in den Kaltspeicher oder lösche sie."
+  "de": "Rechnerspeicher prüfen, alte Threads automatisch archivieren, in den Kaltspeicher legen oder löschen."
  },
  {
   "en": "Install Tailscale",

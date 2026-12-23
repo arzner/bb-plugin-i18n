@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unlimited | 無制限 | plugin concurrency-limit (placeholder) | `src/bb-0.51-09.json` |
 | Unlink | 関連付けを解除 | plugin tasks (text, noneLabel) | `src/bb-0.51-09.json` |
 | Unpaid Services terms | Unpaid Services の規約 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Unpin | ピン留めを解除 | index (label) | `src/bb-0.51-06.json` |

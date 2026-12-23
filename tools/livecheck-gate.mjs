@@ -31,7 +31,7 @@
  *                      a clipped placeholder fails like a clipped label
  *                      (not set in CI yet, #336)
  *   --fail-on-nested   a clipped label whose words sit in child elements
- *                      fails like any clipped label (not set in CI yet, #72)
+ *                      fails like any clipped label (#72; set in CI since #442)
  *   --fail-on-popovers a clipped label in a popover of the popover pass
  *                      fails like a clipped label on a screen (not set in CI
  *                      yet, #132)

@@ -845,8 +845,8 @@ the same rules:
   measured with bb's English back in the label's texts, where it holds at
   most three (a container that clips a list is no label), and not where
   all its translations lie in elements inside it measured already. Listed
-  apart in report.md and `clippedNested` of report.json; CI does not fail
-  on them yet, but fix them like clipped labels.
+  apart in report.md and `clippedNested` of report.json; CI fails on them
+  like on clipped labels (`--fail-on-nested`, #442).
 - **Clipped placeholders**: the same for the translated placeholder of an
   empty input or textarea, measured with its font against the room Chrome
   gives it (an input's width, a textarea's lines), counted only where the

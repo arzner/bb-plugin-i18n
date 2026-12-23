@@ -123,6 +123,7 @@
 | Add address | 주소 추가 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | 계정 추가 대상 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Anthropic API 키 추가 | plugin account-pool (title) | `src/bb-0.52-04.json` |
+| Add and enable a Claude or Codex account with \`bb pool account add\`. | \`bb pool account add\`로 Claude 또는 Codex 계정을 추가하고 활성화하세요. |  | `src/bb-0.52-catalog.json` |
 | Add another | 하나 더 추가 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Add another account | 다른 계정 추가 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | 다른 머신 추가 | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -1013,6 +1014,5 @@
 | Copy Markdown | Markdown 복사 | plugin inline-vis (title) | `src/bb-0.51-08.json` |
 | Copy markdown | Markdown 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy marketplace link | 마켓플레이스 링크 복사 | ToolsView (label) | `src/bb-0.51-02.json` |
-| Copy Mermaid source | Mermaid 소스 복사 | thread-detail (label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

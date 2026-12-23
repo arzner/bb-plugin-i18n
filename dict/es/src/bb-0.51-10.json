@@ -629,7 +629,7 @@
  },
  {
   "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
-  "es": "Inicia sesión de este bb en tu cuenta de getbb.app y guarda su credencial de servidor para el acceso remoto y los servicios alojados."
+  "es": "Inicia sesión de este bb en getbb.app y guarda su credencial para el acceso remoto y los servicios alojados."
  },
  {
   "en": "Size",
@@ -1385,7 +1385,7 @@
  },
  {
   "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
-  "es": "El cuadro de mensaje de bb: el cuadro del prompt con texto enriquecido, @menciones, comandos con barra, voz y adjuntos."
+  "es": "El cuadro de mensaje de bb: texto enriquecido, @menciones, comandos con barra, voz y adjuntos."
  },
  {
   "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
@@ -1393,7 +1393,7 @@
  },
  {
   "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
-  "es": "La lista de hilos de la barra lateral de bb: hilos fijados, secciones personalizadas, proyectos, máquinas e hilos anidados."
+  "es": "Lista de hilos de la barra lateral: fijados, anidados, secciones propias, proyectos y máquinas."
  },
  {
   "en": "changes requested",

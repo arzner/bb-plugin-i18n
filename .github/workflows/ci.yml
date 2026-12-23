@@ -214,7 +214,7 @@ jobs:
         run: |
           node tools/livecheck-gate.mjs --reports livecheck-reports --expect "$LOCALES" \
             --merged livecheck-report --summary livecheck-report/baseline.json \
-            --comment livecheck-comment.md \
+            --comment livecheck-comment.md --fail-on-nested \
             ${{ github.event_name == 'pull_request' && '--baseline livecheck-main/baseline.json' || '' }} \
             ${{ contains(github.event.pull_request.labels.*.name, 'coverage-drop-ok') && '--allow-drop' || '' }}
       - uses: actions/upload-artifact@v4

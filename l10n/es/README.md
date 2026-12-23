@@ -50,18 +50,18 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5173 |
+| translated | 5174 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 862 |
-| hints with the name their place shows | 350 |
+| hints with the name their place shows | 353 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 39 |
 | sentences translated as one unit | 140 |
-| window titles | 39 |
+| window titles | 45 |
 
 ## Strings
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy notification |
-| [2](strings-02.md) | Copy on select | Hide from list |
-| [3](strings-03.md) | Hide from sidebar | Open or close the focused composer's mod… |
-| [4](strings-04.md) | Open plugin | Send one message to several threads |
-| [5](strings-05.md) | Send options | Usage could not be refreshed. |
-| [6](strings-06.md) | Usage could not be refreshed. Showing la… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy message |
+| [2](strings-02.md) | Copy notification | Hide from footer |
+| [3](strings-03.md) | Hide from list | Open on skills.sh |
+| [4](strings-04.md) | Open or close the focused composer's mod… | Send now |
+| [5](strings-05.md) | Send one message to several threads | Usage could not be collected. Showing la… |
+| [6](strings-06.md) | Usage could not be refreshed. | ⚡ agent |
 
 ## Templates
 
@@ -1256,6 +1256,9 @@ in its place, never for another label of the same shape.
 | Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Notificar al hilo «`{name}`» |
 | View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Ver «`{name}`» |
 | Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Reintentar la subida de «`{name}`» |
+| Remove `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Quitar el adjunto «`{name}`» |
+| `{name}` · `{name2}` KB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}` KB |
+| `{name}` · `{name2}` MB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}` MB |
 | Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Abrir la tarea `{name}`: `{name2}` |
 | Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Abrir `{name}` en «Tareas» |
 | Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | Acciones del proveedor «`{name}`» |
@@ -1603,11 +1606,17 @@ screen is the thread's title, which is never translated.
 | Create a plugin · Plugins | `/plugins !shelf` | Crear un plugin · Plugins | ?view=create; a ?shelf= collection puts its own name first |
 | {label} · Plugins | `/plugins` | *same as English* | a catalog shelf (?shelf=): a category or collection, translated as the page translates it; one that is none of bb's labels (a third-party marketplace's own category) keeps the whole title English |
 | {label} · Plugins | `/plugins/:pluginId` | *same as English* | a built-in plugin's page: its name as the glossary has it; a third-party plugin's name, or a name that is no label, keeps the entry {name} · Plugins |
+| `{name}` · Plugins | `/plugins/:pluginId` | *same as English* | a plugin's page whose name is no label (a third-party plugin, or a name that reads the same in this language): "Plugins" reads the same in this language, so the entry keeps the title as it is |
 | Browse · Skills | `/skills !shelf` | Explorar · Habilidades | the skill catalog; a ?shelf= collection puts its own name first |
 | Browse · Skills | `/skills/registry !shelf` | Explorar · Habilidades | the skill catalog; a ?shelf= collection puts its own name first |
 | My skills · Skills | `/skills !shelf` | Mis habilidades · Habilidades | the skill library (?view=library); a ?shelf= collection puts its own name first |
 | `{name}` · Skills | `/skills/library/:skillId` | `{name}` · Habilidades | a skill of the library: its name |
 | `{name}` · Skills | `/skills/registry/:registrySkillId` | `{name}` · Habilidades | a skill of the catalog: its name |
+| Browse · Skills | `/plugins/bb--skills/library` | Explorar · Habilidades | bb 0.52: the skill catalog, the Skills plugin's panel (bb 0.52 sends /skills and /extensions/skills here) |
+| Browse · Skills | `/plugins/bb--skills/library/registry` | Explorar · Habilidades | bb 0.52: the skill catalog, the Skills plugin's panel |
+| My skills · Skills | `/plugins/bb--skills/library/my-skills` | Mis habilidades · Habilidades | bb 0.52: the skill library, the Skills plugin's panel |
+| `{name}` · Skills | `/plugins/bb--skills/library/skill/:skillId` | `{name}` · Habilidades | bb 0.52: a skill of the library: its name |
+| `{name}` · Skills | `/plugins/bb--skills/library/registry/:registrySkillId` | `{name}` · Habilidades | bb 0.52: a skill of the catalog: its name |
 | Installed · Automations | `/plugins/automations/automations` | Instaladas · Automatizaciones | the Automations panel |
 | Browse · Automations | `/plugins/automations/automations/browse` | Explorar · Automatizaciones | the Automations panel, catalog |
 | `{name}` · Automations | `/plugins/automations/automations/:projectId/:automationId` | `{name}` · Automatizaciones | an automation, also in its editor: its name, or its id while it loads |

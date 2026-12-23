@@ -437,7 +437,7 @@
  },
  {
   "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
-  "ru": "Просматривай хранилище машин и автоматически архивируй, переноси в холодное хранилище или удаляй старые треды."
+  "ru": "Хранилище машин: старые треды сами уходят в архив, в холодное хранилище или удаляются."
  },
  {
   "en": "Install Tailscale",
@@ -525,7 +525,7 @@
  },
  {
   "en": "Run bb threads with ACP agents (supports Grok Build, opencode, omp and more).",
-  "ru": "Ведёт треды bb на агентах ACP (поддерживаются Grok Build, opencode, omp и другие)."
+  "ru": "Ведёт треды bb на агентах ACP (поддержка Grok Build, opencode, omp и других)."
  },
  {
   "en": "Search cold storage",

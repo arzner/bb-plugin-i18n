@@ -277,7 +277,7 @@
  },
  {
   "en": "Inspect machine storage and automatically archive, move to cold storage, or delete old threads.",
-  "uk": "Переглядай сховище машин і автоматично архівуй, переноси в холодне сховище або видаляй старі треди."
+  "uk": "Сховище машин: старі треди автоматично йдуть в архів, у холодне сховище або видаляються."
  },
  {
   "en": "Install Tailscale",
@@ -433,7 +433,7 @@
  },
  {
   "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",
-  "uk": "Дозволяє будь-якому провайдерові ставити користувачу запитання з варіантами відповідей, як це нативно робить AskUserQuestion у Claude Code."
+  "uk": "Будь-який провайдер ставить користувачу запитання з варіантами, як AskUserQuestion у Claude Code."
  },
  {
   "en": "Limited by a parent thread",

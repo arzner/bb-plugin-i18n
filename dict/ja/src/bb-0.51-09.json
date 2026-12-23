@@ -429,7 +429,7 @@
  },
  {
   "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
-  "ja": "この bb を getbb.app のアカウントにサインインさせ、リモートアクセスとホスト型サービス用のサーバー認証情報を保持します。"
+  "ja": "この bb を getbb.app にサインインさせ、リモートアクセスとホスト型サービス用の認証情報を保持します。"
  },
  {
   "en": "Size",
@@ -845,7 +845,7 @@
  },
  {
   "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
-  "ja": "bb cloud によるスレッドのタイトル、コミットメッセージ、音声入力。bb アカウントに含まれています。"
+  "ja": "bb cloud のスレッドタイトル、コミットメッセージ、音声入力。bb アカウントに含まれます。"
  },
  {
   "en": "Threads in this section will move back to Threads.",
@@ -1185,7 +1185,7 @@
  },
  {
   "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
-  "ja": "bb の入力欄：リッチテキスト、@メンション、スラッシュコマンド、音声、添付ファイルに対応したプロンプト入力欄。"
+  "ja": "bb の入力欄：リッチテキスト、@メンション、スラッシュコマンド、音声、添付ファイルに対応。"
  },
  {
   "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
@@ -1193,7 +1193,7 @@
  },
  {
   "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
-  "ja": "bb のサイドバーのスレッド一覧：ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。"
+  "ja": "bb のサイドバーのスレッド一覧：ピン留め、カスタムセクション、プロジェクト、マシン、入れ子。"
  },
  {
   "en": "changes requested",

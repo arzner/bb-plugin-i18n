@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be collected. Showing last update. | Не вдалося зібрати дані про використання. Показано останнє оновлення. |  | `core.json` |
 | Usage could not be refreshed. | Не вдалося оновити дані про використання. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | Не вдалося оновити дані про використання. Показано останнє оновлення. |  | `core.json` |
 | Usage has not been observed for this account. | Дані про використання цього облікового запису ще не отримано. |  | `core.json` |

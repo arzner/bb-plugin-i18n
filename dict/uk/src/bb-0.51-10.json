@@ -261,7 +261,7 @@
  },
  {
   "en": "Run bb threads with ACP agents (supports Grok Build, opencode, omp and more).",
-  "uk": "Запускай треди bb з агентами ACP (підтримуються Grok Build, opencode, omp та інші)."
+  "uk": "Треди bb з агентами ACP (підтримуються Grok Build, opencode, omp та інші)."
  },
  {
   "en": "Run bb threads with Claude Code.",
@@ -629,7 +629,7 @@
  },
  {
   "en": "Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services.",
-  "uk": "Виконує вхід цього bb у твій обліковий запис getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів."
+  "uk": "Підключає цей bb до getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів."
  },
  {
   "en": "Size",
@@ -1045,7 +1045,7 @@
  },
  {
   "en": "Thread titles, commit messages, and voice input from bb cloud, included with your bb account.",
-  "uk": "Назви тредів, повідомлення комітів і голосове введення від bb cloud, що входять до твого облікового запису bb."
+  "uk": "Назви тредів, повідомлення комітів і голосове введення від bb cloud у складі акаунта bb."
  },
  {
   "en": "Threads in this section will move back to Threads.",
@@ -1385,7 +1385,7 @@
  },
  {
   "en": "bb's composer: the prompt box with rich text, @-mentions, slash commands, voice and attachments.",
-  "uk": "Поле введення bb: поле промпту з форматованим текстом, @-згадками, слеш-командами, голосом і вкладеннями."
+  "uk": "Поле введення bb: форматований текст, @-згадки, слеш-команди, голос і вкладення."
  },
  {
   "en": "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.",
@@ -1393,7 +1393,7 @@
  },
  {
   "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
-  "uk": "Список тредів на бічній панелі bb: закріплені треди, власні розділи, проєкти, машини й вкладені треди."
+  "uk": "Список тредів на бічній панелі bb: закріплені, власні розділи, проєкти, машини й вкладені."
  },
  {
   "en": "changes requested",

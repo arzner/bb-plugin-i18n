@@ -159,6 +159,7 @@
 | Add address | 添加地址 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Add an account to | 添加账号到 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | 添加 Anthropic API 密钥 | plugin account-pool (title) | `src/bb-0.51-01.json` |
+| Add and enable a Claude or Codex account with \`bb pool account add\`. | 使用 \`bb pool account add\` 添加并启用 Claude 或 Codex 账号。 |  | `src/bb-0.52-catalog.json` |
 | Add another | 再添加一个 | plugin account-pool (text) | `src/bb-0.51-01.json` |
 | Add another account | 添加其他账号 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | 添加另一台机器 | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
@@ -1012,6 +1013,5 @@
 | Code mode and direct tools | 代码模式和直接调用 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only | 仅代码模式 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 仅代码模式：智能体编写调用工具的脚本。两者：它也可以直接调用每个工具。仅直接：不使用脚本。更改从对话的下一条消息开始生效。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
-| Code theme JSON must include a non-empty name | 代码主题 JSON 必须包含非空名称 | index (message) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

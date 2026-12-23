@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Searching | 検索中 | plugin provider-acp, thread-detail (pending, text) | `src/bb-0.51-05.json` |
 | Searching bb tools | bb ツールを検索中 | plugin provider-acp (pending) | `src/bb-0.52-02.json` |
 | Searching commands… | コマンドを検索中… | plugin composer (text) | `src/bb-0.51-09.json` |
 | Searching files | ファイルを検索中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
@@ -293,7 +294,7 @@
 | Signed-in devices | サインイン済みのデバイス | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | サインイン中… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | サインアウトしています… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | この bb を getbb.app のアカウントにサインインさせ、リモートアクセスとホスト型サービス用のサーバー認証情報を保持します。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-09.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | この bb を getbb.app にサインインさせ、リモートアクセスとホスト型サービス用の認証情報を保持します。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-09.json` |
 | Size | サイズ | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Size preset | サイズのプリセット | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Skill | スキル | index, plugin skills (text) | `src/bb-0.51-05.json` |
@@ -851,7 +852,7 @@
 | Thread timeline renderer context is missing | スレッドのタイムラインのレンダラーのコンテキストがありません | thread-detail (text) | `src/bb-0.51-06.json` |
 | Thread timeline turn-state context is missing | スレッドのタイムラインのターン状態のコンテキストがありません | thread-detail (text) | `src/bb-0.51-06.json` |
 | Thread titles | スレッドタイトル | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | bb cloud によるスレッドのタイトル、コミットメッセージ、音声入力。bb アカウントに含まれています。 | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-09.json` |
+| Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | bb cloud のスレッドタイトル、コミットメッセージ、音声入力。bb アカウントに含まれます。 | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-09.json` |
 | Thread transferred to new parent | スレッドを新しい親スレッドに移動しました |  | `src/bb-0.52-notices.json` |
 | Thread working | スレッド実行中 | plugin-frontend (runtime) | `src/bb-0.51-06.json` |
 | Thread working with unsubmitted draft | 未送信の下書きがあるスレッドが実行中 | plugin-frontend (working-draft) | `src/bb-0.51-06.json` |
@@ -1007,6 +1008,5 @@
 | Unknown machine — contains a thread open in split | 不明なマシン — 分割で開いているスレッドがあります |  | `src/bb-0.52-templates.json` |
 | Unknown project | 不明なプロジェクト | SettingsView, plugin storage-retention (text) | `src/bb-0.51-06.json` |
 | unknown reason | 不明な理由 | plugin connect (text) | `src/bb-0.52-03.json` |
-| Unlimited | 無制限 | plugin concurrency-limit (placeholder) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

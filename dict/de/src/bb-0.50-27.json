@@ -9,7 +9,7 @@
  },
  {
   "en": "Save a composer draft as a manually sent queued message.",
-  "de": "Einen Entwurf aus dem Eingabefeld als manuell zu sendende Nachricht in der Warteschlange speichern."
+  "de": "Einen Entwurf aus dem Eingabefeld zum manuellen Senden in die Warteschlange stellen."
  },
  {
   "en": "Run a thread in a fresh git worktree on an enrolled machine",
@@ -185,7 +185,7 @@
  },
  {
   "en": "Notifications for threads that need attention on mobile, web, and desktop",
-  "de": "Benachrichtigungen über Threads, die Aufmerksamkeit brauchen, auf Mobilgerät, im Web und auf dem Desktop"
+  "de": "Benachrichtigungen zu Threads, die Aufmerksamkeit brauchen: mobil, Web, Desktop"
  },
  {
   "en": "Schedule the current composer draft to send at a later time.",
@@ -197,7 +197,7 @@
  },
  {
   "en": "Reply to messages in hidden side-chat forks rendered in a thread panel.",
-  "de": "Auf Nachrichten in versteckten Nebenchat-Forks antworten, die in einem Thread-Bereich angezeigt werden."
+  "de": "Auf Nachrichten in versteckten Nebenchat-Forks im Thread-Bereich antworten."
  },
  {
   "en": "Inspect machine storage and automatically archive or delete old threads.",
@@ -213,7 +213,7 @@
  },
  {
   "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
-  "de": "Die Thread-Liste der Seitenleiste von bb: angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads."
+  "de": "Die Thread-Liste: angeheftete und verschachtelte Threads, eigene Abschnitte, Projekte, Rechner."
  },
  {
   "en": "Run durable, provider-independent agent workflows.",

@@ -4981,7 +4981,7 @@
  },
  {
   "en": "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.",
-  "ru": "Список тредов в боковой панели bb: закреплённые треды, свои разделы, проекты, машины и вложенные треды.",
+  "ru": "Треды в боковой панели: закреплённые, свои разделы, проекты, машины, вложенные.",
   "context": "marketplace,plugin:thread-list · description,manifest.description"
  },
  {
