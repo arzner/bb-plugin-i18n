@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set up machine access | Налаштувати доступ машини | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
+| Set up outside bb, so bb won't remove it | Налаштовано поза bb, тому bb не прибиратиме це | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Налаштуй Tailscale Serve для bb в Налаштування → Tailscale або виконай bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Налаштувати Tailscale Serve для цього bb (порт 443 або власний порт bb, якщо 443 зайнятий) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
+| Set up, but not answering yet | Налаштовано, але ще не відповідає | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | Задати, для яких тек проєкту створюються робочі дерева серед готових робочих дерев машини | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задає значок машини й чи попереджати, коли вона не в мережі. bb визначає тип за обладнанням. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| Setting up | Налаштовується | plugin-frontend (text) | `src/bb-0.52-01.json` |
+| Setting up environment... | Налаштування середовища... | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up Tailscale Serve… | Налаштування Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Setting up workspace... | Налаштування робочого простору... |  | `src/bb-0.51-06.json` |
 | Setting up... | Налаштування... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Налаштування | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
 | Settings (Ctrl + ,) | Налаштування (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
@@ -558,6 +569,8 @@
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | У всіх є незакомічені зміни, їх буде втрачено під час видалення. Їхні гілки збережуться. Це не можна скасувати. |  | `src/bb-0.52-templates.json` |
 | Thinking | Думає | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | Думає… | thread-detail (text) | `src/bb-0.51-06.json` |
+| This ACP agent install is not available on this host. | Встановлення цього агента ACP недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | Оновлення цього агента ACP недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | Цю дію не можна скасувати. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | Цей застосунок не повідомляє номер збірки. Завантаж останній APK, щоб перевірити оновлення. |  | `src/bb-0.51-06.json` |
 | This application link is blocked or invalid. | Це посилання застосунку заблоковане або недійсне. | index (text) | `src/bb-0.51-06.json` |
@@ -996,18 +1009,5 @@
 | Utilities | Утиліти | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Value | Значення | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
 | Value copied | Значення скопійовано | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
-| Variable name already exists. | Змінна з такою назвою вже існує. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Vault | Сховище | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Vault host | Хост сховища | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Version | Версія | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
-| Video | Відео | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
-| Video editor | Відеоредактор | thread-detail (title) | `src/bb-0.51-07.json` |
-| View all | Переглянути все | ToolsView (text) | `src/bb-0.51-07.json` |
-| View details | Подробиці | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
-| View installed plugin | Переглянути встановлений плагін | ToolsView (label) | `src/bb-0.51-07.json` |
-| View listing | Переглянути запис у каталозі | ToolsView (label) | `src/bb-0.51-07.json` |
-| View log | Переглянути журнал | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
-| View on GitHub | Переглянути на GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
-| view on GitHub ↗ | переглянути на GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

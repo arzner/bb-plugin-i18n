@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host unavailable | Host no disponible | plugin docs (text) | `src/bb-0.51-09.json` |
+| Host was removed. | Se eliminó el host. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Hosts | *same as English* | plugin keep-awake (title) | `src/bb-0.51-09.json` |
+| How devices reach this server | Cómo llegan los dispositivos a este servidor | AddMachineDialog (title) | `src/bb-0.51-03.json` |
+| How long a question card stays open waiting for your answer. | Cuánto tiempo sigue abierta una tarjeta de pregunta esperando tu respuesta. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
+| How long the token lasts, from 1s to 24h. Defaults to 1h | Cuánto dura el token, de 1s a 24h. Por defecto, 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | Cómo se conectan las máquinas | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | Cómo funcionan los marketplaces | SettingsView (title) | `src/bb-0.52-01.json` |
 | How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Qué parte de cualquier límite de uso puede gastar una cuenta antes de que las conversaciones nuevas prefieran otras cuentas. Pasado ese punto, la cuenta sigue atendiendo sus conversaciones hasta que el proveedor la rechace. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -1009,11 +1015,5 @@
 | Open visible sidebar thread 5. | Abre el hilo visible 5 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 6. | Abre el hilo visible 6 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 7. | Abre el hilo visible 7 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 8. | Abre el hilo visible 8 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 9. | Abre el hilo visible 9 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open web links inside bb. | Abre los enlaces web dentro de bb. | SettingsView (description) | `src/bb-0.51-04.json` |
-| Open with | Abrir con | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open with built-in preview | Abrir con la vista previa integrada | thread-detail (label) | `src/bb-0.51-04.json` |
-| Open Workspace | Abrir espacio de trabajo |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

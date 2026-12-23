@@ -724,6 +724,7 @@
 | Claude Code exceeded the configured budget. | O Claude Code excedeu o orçamento configurado. |  | `src/bb-0.52-notices.json` |
 | Claude Code exhausted structured output retries. | O Claude Code esgotou as tentativas de saída estruturada. |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | O Claude Code falhou durante a execução. |  | `src/bb-0.52-notices.json` |
+| Claude Code install is no longer available on this host. | A instalação do Claude Code não está mais disponível neste host. |  | `src/bb-0.52-templates.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de \`claude setup-token\`, o que não permite ler o uso do plano. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de \`claude setup-token\`, o que não permite ler o uso do plano. Mostrando a última atualização. |  | `core.json` |
 | Claude Code memory | Memória do Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
@@ -734,6 +735,7 @@
 | Claude Code sandbox turned off | Sandbox do Claude Code desativado | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Ajuste de subagentes do Claude Code alterado | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code threads on every machine route through these accounts. | As conversas do Claude Code em todas as máquinas passam por estas contas. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Claude Code update is no longer available on this host. | A atualização do Claude Code não está mais disponível neste host. |  | `src/bb-0.52-templates.json` |
 | Claude Code writable folders changed | Pastas graváveis do Claude Code alteradas | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Falha ao inicializar a sessão do Claude | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
@@ -822,13 +824,17 @@
 | Codex authorization returned an invalid response. Start again. | A autorização do Codex retornou uma resposta inválida. Comece de novo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization URL | URL de autorização do Codex |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | A autorização do Codex foi recusada. Comece de novo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex ID token does not include a ChatGPT account id. Start again. | O token de ID do Codex não inclui um ID de conta do ChatGPT. Comece de novo. |  | `src/bb-0.52-templates.json` |
+| Codex install is no longer available on this host. | A instalação do Codex não está mais disponível neste host. |  | `src/bb-0.52-templates.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | O Codex está autenticado com uma chave de API, que não tem limites de uso de assinatura. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | O Codex está autenticado com uma chave de API, que não tem limites de uso de assinatura. Mostrando a última atualização. |  | `core.json` |
 | Codex memory | Memória do Codex | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Codex provider | Provedor Codex | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Codex provider routing changed; conversation history was preserved. | O roteamento do provedor Codex mudou; o histórico da conversa foi preservado. | plugin provider-codex (reason) | `src/bb-0.51-11.json` |
 | Codex threads route through these ChatGPT accounts. | As conversas do Codex passam por estas contas do ChatGPT. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Codex token exchange returned an invalid ID token. Start again. | A troca de token do Codex retornou um token de ID inválido. Comece de novo. |  | `src/bb-0.52-templates.json` |
 | Codex token exchange returned an invalid response. Start again. | A troca de token do Codex retornou uma resposta inválida. Comece de novo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex update is no longer available on this host. | A atualização do Codex não está mais disponível neste host. |  | `src/bb-0.52-templates.json` |
 | Codex user code | Código de usuário do Codex | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Cold storage | Armazenamento frio | plugin storage-retention (text, title) | `src/bb-0.51-08.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | O armazenamento frio move conversas arquivadas do banco de dados do bb para arquivos compactados. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1011,11 +1017,5 @@
 | Copy source checkout path | Copiar caminho da cópia local de origem | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | Copiar o comando de atualização | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
 | Copy the whole address from the browser's address bar, starting with http. | Copie o endereço inteiro da barra de endereço do navegador, começando com http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Copy this key from the scan (repeat or give additional keys) | Copiar esta chave do escaneamento (repita ou informe chaves adicionais) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy to clipboard | Copiar para a área de transferência | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
-| Copy update log | Copiar log da atualização | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
-| Copy URL | Copiar URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
-| Could not change provider availability. | Não foi possível alterar a disponibilidade do provedor. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Could not change whether bb requires sign-in. | Não foi possível alterar se o bb exige login. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

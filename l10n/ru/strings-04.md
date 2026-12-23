@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading skills.sh skills | Загрузка навыков skills.sh | plugin skills (text) | `src/wave2-03.json` |
+| Loading storage | Загрузка хранилища | plugin storage-retention (aria-label) | `src/bb-0.50-plugins.json` |
+| Loading subagent activity... | Загрузка активности субагента... | thread-detail (text) | `src/bb-0.50.json` |
+| Loading tdd | Загрузка tdd |  | `src/wave2-03.json` |
+| Loading teach | Загрузка teach |  | `src/wave2-06.json` |
+| Loading terminal | Загрузка терминала | workspace-route (aria-label) | `src/bb-0.50.json` |
 | Loading the changelog… | Загрузка списка изменений… | SettingsView (text) | `src/bb-0.50.json` |
 | Loading the connections… | Загрузка подключений… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Loading the project's execution defaults... | Загрузка параметров запуска проекта по умолчанию... | root-compose (text) | `src/wave2-09.json` |
@@ -1009,11 +1015,5 @@
 | Permission request | Запрос доступа | thread-detail (text) | `src/wave2-10.json` |
 | Permission: Network access | Разрешение: доступ к сети |  | `core.json` |
 | permissionModeRank(mode) | *same as English* |  | `src/wave2-12.json` |
-| Permissions | Разрешения | plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
-| Persistent DevBrowser desktop and headless sessions | Постоянные сессии DevBrowser на ПК и в безголовом режиме | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | Личное | plugin automations, plugin docs (placeholder, text) | `src/bb-0.50-plugins.json` |
-| Personal actions | Действия с разделом «Личное» |  | `core.json` |
-| Personal folder | Личная папка | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | Личное рабочее пространство |  | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

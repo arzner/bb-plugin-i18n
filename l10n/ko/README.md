@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5149 |
+| translated | 5162 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 818 |
-| hints with the name their place shows | 178 |
+| templates | 841 |
+| hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
 | sentences translated as one unit | 116 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not change whether bb requires sig… |
-| [2](strings-02.md) | Could not check installed browsers. | Hosts |
-| [3](strings-03.md) | How devices reach this server | Open web links inside bb. |
-| [4](strings-04.md) | Open with | Setting up |
-| [5](strings-05.md) | Setting up environment... | Video editor |
-| [6](strings-06.md) | View all | ⚡ agent |
+| [1](strings-01.md) | % left | Copy the whole address from the browser'… |
+| [2](strings-02.md) | Copy this key from the scan (repeat or g… | Host limits |
+| [3](strings-03.md) | Host offline | Open visible sidebar thread 4. |
+| [4](strings-04.md) | Open visible sidebar thread 5. | Set tokenId in the plugin's settings. |
+| [5](strings-05.md) | Set tokenSecret in the plugin's settings… | User |
+| [6](strings-06.md) | User answer requested | ⚡ agent |
 
 ## Templates
 
@@ -907,6 +907,29 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` tokens | 토큰 `{n}`개 |
 | `{n}` / `{n2}` tokens | 토큰 `{n}` / `{n2}`개 |
 | More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | 더 보기, 작업: 열린 작업 `{n}`개 |
+| Building the `{name}` Modal image (first launch)… | Modal 이미지 `{name}` 빌드 중(첫 실행)… |
+| Preparing the `{name}` Modal image… | Modal 이미지 `{name}` 준비 중… |
+| Using the `{name}` Modal image… | Modal 이미지 `{name}` 사용 중… |
+| Codex authorization failed (HTTP `{n}`). Start again. | Codex 인증에 실패했습니다(HTTP `{n}`). 다시 시작하세요. |
+| Codex token exchange failed (HTTP `{n}`). Start again. | Codex 토큰 교환에 실패했습니다(HTTP `{n}`). 다시 시작하세요. |
+| Codex usage request failed (HTTP `{n}`). | Codex 사용량을 요청하지 못했습니다(HTTP `{n}`). |
+| Codex usage request failed (HTTP `{n}`). Showing last update. | Codex 사용량을 요청하지 못했습니다(HTTP `{n}`). 마지막 업데이트를 표시합니다. |
+| `{name}` install is not available on this host. | 이 호스트에서는 `{name}` 설치를 사용할 수 없습니다. |
+| `{name}` update is not available on this host. | 이 호스트에서는 `{name}` 업데이트를 사용할 수 없습니다. |
+| Listening for OAuth callback on `{name}` | `{name}`에서 OAuth 콜백을 기다리는 중 |
+| Listening for OpenRouter OAuth callback on `{name}` | `{name}`에서 OpenRouter OAuth 콜백을 기다리는 중 |
+| Sign in to `{name}`: | `{name}`에 로그인: |
+| An agent in this thread wants to use `{name}`. | 이 스레드의 에이전트가 `{name}` 사용을 원합니다. |
+| It goes to `{name}` only; the agent never sees it. | `{name}`에만 전송되며 에이전트는 볼 수 없습니다. |
+| This project (`{name}`) | 이 프로젝트(`{name}`) |
+| This directory belongs to environment `{name}`; reuse that environment instead. | 이 폴더는 `{name}` 환경에 속합니다. 그 환경을 다시 사용하세요. |
+| Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | 이 주소에 Tailscale Funnel이 켜져 있어 인터넷의 누구나 bb에 접속할 수 있습니다. \`tailscale funnel --https=`{n}` off\`로 끄세요. |
+| `{n}` checkouts couldn’t be removed. First error: {message} | 작업 사본 `{n}`개를 제거하지 못했습니다. 첫 번째 오류: {message} |
+| Use "owner/repo" for every entry. Invalid: `{name}` | 모든 항목에 "owner/repo" 형식을 사용하세요. 잘못된 항목: `{name}` |
+| bb cloud answered HTTP `{n}` | bb cloud 응답: HTTP `{n}` |
+| Path does not exist: `{name}` | 경로가 없습니다: `{name}` |
+| Path is not a git repository: `{name}` | 경로가 Git 리포지토리가 아닙니다: `{name}` |
+| Environment not found: `{name}` | 환경을 찾을 수 없습니다: `{name}` |
 
 ## Hints with the name their place shows
 
@@ -1032,8 +1055,8 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}`에서 열기 |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` 서버로 전환 |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 연결 끊김 |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` 실행 중 |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` 실행함 |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}` 실행 중 |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}` 실행함 |
 | Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 모델 대체: `{name}` → `{name2}` |
 | Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 다시 연결하는 중… `{name}`/`{name2}` |
 | `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` 자동 거부됨 |
@@ -1098,6 +1121,8 @@ in its place, never for another label of the same shape.
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 분할 창에서 열린 스레드 있음 |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 80% 이상 사용되었습니다. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 95% 이상 사용되었습니다. |
+| Reading on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}`에서 읽는 중 |
+| Read on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}`에서 읽음 |
 
 ## The sidebar's usage panel
 

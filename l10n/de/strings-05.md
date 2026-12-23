@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Point localhost links at this host. | localhost-Links auf diesen Host leiten. |  | `src/bb-0.50-11.json` |
+| Port | *same as English* | plugin connect (placeholder) | `src/bb-0.50-29.json` |
+| Port module to TS | Modul auf TS portieren |  | `src/bb-0.50-11.json` |
+| Port must be an integer between 1 and 65535 | Der Port muss eine ganze Zahl zwischen 1 und 65535 sein | plugin connect (text) | `src/bb-0.50-29.json` |
+| Port the settings panel | Einstellungsbereich portieren |  | `src/bb-0.50-11.json` |
+| Port to share | Freizugebender Port | plugin connect (aria-label) | `src/bb-0.50-29.json` |
+| Post front matter is not closed | Das Front Matter des Beitrags ist nicht geschlossen |  | `src/bb-0.50-11.json` |
+| Post must start with --- front matter | Der Beitrag muss mit Front Matter (---) beginnen |  | `src/bb-0.50-11.json` |
 | Posting… | Wird gepostet… | plugin github (text) | `src/bb-0.50-31.json` |
 | PR review | PR-Review | plugin skills (label) | `src/bb-0.50-25.json` |
 | PR unavailable | PR nicht verfügbar | plugin tasks (text) | `src/bb-0.50-34.json` |
@@ -999,13 +1007,5 @@
 | Server performance diagnostics | Leistungsdiagnose des Servers | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
 | Server profiles | Serverprofile |  | `src/bb-0.50-13.json` |
 | Server Switcher | *same as English* |  | `src/bb-0.50-13.json` |
-| Server switcher | Serverwechsler | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
-| Servers | Server | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.50-01.json` |
-| Service | Dienst | ToolsView (text) | `src/bb-0.50-26.json` |
-| Service URL | Dienst-URL |  | `src/bb-0.50-13.json` |
-| Session cost | Sitzungskosten | thread-detail (text) | `src/bb-0.50-23.json` |
-| Session grant | Freigabe für die Sitzung | thread-detail (text) | `src/bb-0.50-23.json` |
-| Session grant: Network access | Freigabe für die Sitzung: Netzwerkzugriff |  | `core.json` |
-| Session Mode: Build | Sitzungsmodus: Build |  | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

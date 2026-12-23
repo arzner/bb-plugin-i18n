@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ship a board your agents move cards across while they work. | 打造一个看板，让智能体在工作时移动卡片。 | thread-detail (hook) | `src/bb-0.51-14.json` |
+| Ship task delegation | 发布任务委派功能 |  | `src/bb-0.51-04.json` |
+| Ship the release | 发布版本 |  | `src/bb-0.51-04.json` |
+| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | 仅以可下载的二进制文件形式提供。请自行安装，然后在“自定义智能体”中连同其命令一起添加。 | plugin provider-acp (text) | `src/bb-0.51-09.json` |
+| Ships with bb | 随 bb 提供 | plugin skills (tooltip) | `src/bb-0.51-14.json` |
+| Short name | 短名称 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
+| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 作为服务器工具名前缀的短名称，如 linear\_\_create\_issue：小写字母、数字和单个下划线，最多 32 个字符。默认根据名称生成 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Short TTL cache | 短 TTL 缓存 |  | `src/bb-0.51-04.json` |
+| Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | 短时有效的配对码，以及账号操作（如注册或撤销机器）的审计日志。 |  | `src/bb-0.51-04.json` |
+| Should fix | 建议修复 |  | `src/bb-0.51-04.json` |
+| Show | 显示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-12.json` |
 | Show 1 more line | 再显示 1 行 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | 在每个对话窗格右上角的卡片中（而不是输入框上方）显示对话的更改、Pull Request 以及父对话和子对话。标题栏按钮可打开或固定它；宽窗格会将其显示在对话记录旁边。 |  | `src/bb-0.51-04.json` |
 | Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | 此机器离线时在侧边栏显示提醒。云端机器默认：开。 |  | `src/bb-0.52-02.json` |
@@ -644,6 +655,8 @@
 | Thinking... | 思考中… |  | `src/bb-0.51-04.json` |
 | Thinking… | 思考中… | thread-detail (text) | `src/bb-0.51-13.json` |
 | third-party marketplace | 第三方市场 |  | `src/bb-0.51-04.json` |
+| This ACP agent install is not available on this host. | 此主机上不提供此 ACP 智能体的安装。 |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | 此主机上不提供此 ACP 智能体的更新。 |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | 此操作无法撤销。 | ThreadDeleteDialog (text) | `src/bb-0.51-13.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | 此应用不报告其构建号。请下载最新的 APK 以检查更新。 |  | `src/bb-0.51-13.json` |
 | This application link is blocked or invalid. | 此应用链接已被阻止或无效。 | index (text) | `src/bb-0.51-06.json` |
@@ -995,18 +1008,5 @@
 | Uninstall Workflows | 卸载“工作流” |  | `src/bb-0.51-05.json` |
 | Unknown | 未知 | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/bb-0.51-09.json` |
 | Unknown (detected) | 未知（自动检测） |  | `src/bb-0.52-02.json` |
-| Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-09.json` |
-| Unknown error | 未知错误 | SettingsView (text) | `src/bb-0.51-13.json` |
-| unknown error | 未知错误 |  | `src/bb-0.52-notices.json` |
-| Unknown folder resolution failure | 未知的文件夹解析错误 | plugin git (message) | `src/bb-0.52-02.json` |
-| Unknown machine | 未知机器 | plugin thread-list (label) | `src/bb-0.51-11.json` |
-| Unknown machine — contains a thread open in split | 未知机器 — 包含已在分屏中打开的对话 |  | `src/bb-0.52-templates.json` |
-| Unknown project | 未知项目 | SettingsView, plugin storage-retention (text) | `src/bb-0.51-13.json` |
-| unknown reason | 未知原因 | plugin connect (text) | `src/bb-0.51-05.json` |
-| Unlimited | 不限 | plugin concurrency-limit (placeholder) | `src/bb-0.51-08.json` |
-| Unlink | 取消关联 | plugin tasks (text, noneLabel) | `src/bb-0.51-11.json` |
-| Unpaid Services terms | Unpaid Services 条款 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Unpin | 取消置顶 | index (label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

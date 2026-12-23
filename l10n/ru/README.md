@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6473 |
+| translated | 6486 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 817 |
-| hints with the name their place shows | 178 |
+| templates | 840 |
+| hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Clone \& continue |
-| [2](strings-02.md) | Clone destination | Fade out splits that do not have focus. |
-| [3](strings-03.md) | Fail a workflow after this total duratio… | Loading terminal |
-| [4](strings-04.md) | Loading the changelog… | Personal workspace |
-| [5](strings-05.md) | Personal — contains a thread open in spl… | Search shortcuts |
-| [6](strings-06.md) | Search skills | Thought |
-| [7](strings-07.md) | Thread | 🧠 Extended |
+| [1](strings-01.md) | % left | CLIs and plugins |
+| [2](strings-02.md) | Clock | Extra instructions prepended to dispatch… |
+| [3](strings-03.md) | Extra repositories | Loading skills |
+| [4](strings-04.md) | Loading skills.sh skills | permissionModeRank(mode) |
+| [5](strings-05.md) | Permissions | Search plugins... |
+| [6](strings-06.md) | Search previous prompts and manage starr… | This thread is unavailable while its mac… |
+| [7](strings-07.md) | This thread is unavailable while machine… | 🧠 Extended |
 
 ## Templates
 
@@ -910,6 +910,29 @@ examples of the numbers it is used for.
 | `{n}` tokens | **1, 21, 31:** `{n}` токен<br>**2, 3, 4:** `{n}` токена<br>**0, 5, 6, 0.5:** `{n}` токенов |
 | `{n}` / `{n2}` tokens | **1, 21, 31:** `{n}` / `{n2}` токен<br>**2, 3, 4:** `{n}` / `{n2}` токена<br>**0, 5, 6, 0.5:** `{n}` / `{n2}` токенов |
 | More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | **1, 21, 31:** Ещё, Задачи: `{n}` открытая задача<br>**2, 3, 4:** Ещё, Задачи: `{n}` открытые задачи<br>**0, 5, 6, 0.5:** Ещё, Задачи: `{n}` открытых задач |
+| Building the `{name}` Modal image (first launch)… | Сборка образа Modal «`{name}`» (первый запуск)… |
+| Preparing the `{name}` Modal image… | Подготовка образа Modal «`{name}`»… |
+| Using the `{name}` Modal image… | Используется образ Modal «`{name}`»… |
+| Codex authorization failed (HTTP `{n}`). Start again. | Авторизация Codex не удалась (HTTP `{n}`). Начни заново. |
+| Codex token exchange failed (HTTP `{n}`). Start again. | Обмен токеном Codex не удался (HTTP `{n}`). Начни заново. |
+| Codex usage request failed (HTTP `{n}`). | Не удалось запросить расход Codex (HTTP `{n}`). |
+| Codex usage request failed (HTTP `{n}`). Showing last update. | Не удалось запросить расход Codex (HTTP `{n}`). Показано последнее обновление. |
+| `{name}` install is not available on this host. | Установка `{name}` недоступна на этом хосте. |
+| `{name}` update is not available on this host. | Обновление `{name}` недоступно на этом хосте. |
+| Listening for OAuth callback on `{name}` | Ожидание обратного вызова OAuth на `{name}` |
+| Listening for OpenRouter OAuth callback on `{name}` | Ожидание обратного вызова OAuth от OpenRouter на `{name}` |
+| Sign in to `{name}`: | Войти в `{name}`: |
+| An agent in this thread wants to use `{name}`. | Агент в этом треде хочет использовать `{name}`. |
+| It goes to `{name}` only; the agent never sees it. | Значение уходит только на `{name}`; агент его не видит. |
+| This project (`{name}`) | Этот проект (`{name}`) |
+| This directory belongs to environment `{name}`; reuse that environment instead. | Эта папка принадлежит окружению `{name}`; используй это окружение. |
+| Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | Для этого адреса включён Tailscale Funnel, поэтому bb доступен любому в интернете. Выключи его командой \`tailscale funnel --https=`{n}` off\`. |
+| `{n}` checkouts couldn’t be removed. First error: {message} | Не удалось удалить рабочие копии (`{n}`). Первая ошибка: {message} |
+| Use "owner/repo" for every entry. Invalid: `{name}` | Используй формат «owner/repo» для каждой записи. Неверные: `{name}` |
+| bb cloud answered HTTP `{n}` | bb cloud ответил HTTP `{n}` |
+| Path does not exist: `{name}` | Путь не существует: `{name}` |
+| Path is not a git repository: `{name}` | Путь не является git-репозиторием: `{name}` |
+| Environment not found: `{name}` | Окружение не найдено: `{name}` |
 
 ## Hints with the name their place shows
 
@@ -1035,8 +1058,8 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть с помощью `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Переключиться на `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | Машина «`{name}`» отключена |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Запуск: `{name}` |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Выполнено: `{name}` |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Запуск: `{name}` |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Выполнено: `{name}` |
 | Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Резервная модель: `{name}` → `{name2}` |
 | Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Переподключение... `{name}`/`{name2}` |
 | `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` был автоматически отклонён |
@@ -1101,6 +1124,8 @@ in its place, never for another label of the same shape.
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — есть тред, открытый рядом |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: в одном из окон лимита аккаунта использовано не меньше 80%. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: в одном из окон лимита аккаунта использовано не меньше 95%. |
+| Reading on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Читает на `{name}` |
+| Read on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Прочитано на `{name}` |
 
 ## The sidebar's usage panel
 

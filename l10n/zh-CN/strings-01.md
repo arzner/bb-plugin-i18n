@@ -870,6 +870,7 @@
 | Claude Code exceeded the configured budget. | Claude Code 超出了配置的预算。 |  | `src/bb-0.52-notices.json` |
 | Claude Code exhausted structured output retries. | Claude Code 已用尽结构化输出的重试次数。 |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code 在执行期间失败。 |  | `src/bb-0.52-notices.json` |
+| Claude Code install is no longer available on this host. | 此主机上已不再提供 Claude Code 的安装。 |  | `src/bb-0.52-templates.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code 使用 API 密钥、云提供商或 \`claude setup-token\` 令牌登录，无法读取套餐用量。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code 使用 API 密钥、云提供商或 \`claude setup-token\` 令牌登录，无法读取套餐用量，显示上次更新的数据。 |  | `core.json` |
 | Claude Code memory | Claude Code 记忆 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
@@ -881,6 +882,7 @@
 | Claude Code subagent setting changed | Claude Code 子智能体设置已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code threads on every machine route through these accounts. | 每台机器上的 Claude Code 对话都通过这些账号运行。 | plugin account-pool (description) | `src/bb-0.51-01.json` |
 | Claude Code update available | Claude Code 有可用更新 |  | `src/bb-0.51-01.json` |
+| Claude Code update is no longer available on this host. | 此主机上已不再提供 Claude Code 的更新。 |  | `src/bb-0.52-templates.json` |
 | Claude Code writable folders changed | Claude Code 可写文件夹已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code's Full Access approves everything again | Claude Code 的“完全访问”再次批准所有操作 |  | `src/bb-0.51-01.json` |
 | Claude Code, Codex, Cursor, Pi, OpenCode, Grok, omp, and Hermes all live in bb. Give a task to whichever fits, and have one agent spawn and manage another, each in its own thread. | Claude Code、Codex、Cursor、Pi、OpenCode、Grok、omp 和 Hermes 都在 bb 中。把任务交给最合适的那个，还可以让一个智能体启动和管理另一个，各自在自己的对话中运行。 |  | `src/bb-0.51-01.json` |
@@ -1008,9 +1010,7 @@
 | Codex authorization returned an invalid response. Start again. | Codex 授权返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex authorization URL | Codex 授权 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex 授权被拒绝，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
-| Codex is authenticated with an API key, which has no subscription usage limits. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额。 | plugin provider-codex (message) | `src/bb-0.51-10.json` |
-| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额，显示上次更新的数据。 |  | `core.json` |
-| Codex memory | Codex 记忆 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
-| Codex Parent | Codex 父级 |  | `src/bb-0.51-01.json` |
+| Codex ID token does not include a ChatGPT account id. Start again. | Codex ID 令牌中没有 ChatGPT 账号 ID，请重新开始。 |  | `src/bb-0.52-templates.json` |
+| Codex install is no longer available on this host. | 此主机上已不再提供 Codex 的安装。 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

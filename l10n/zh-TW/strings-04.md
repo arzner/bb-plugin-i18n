@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open visible sidebar thread 5. | 開啟側邊欄中第 5 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 6. | 開啟側邊欄中第 6 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 7. | 開啟側邊欄中第 7 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 8. | 開啟側邊欄中第 8 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 9. | 開啟側邊欄中第 9 個可見對話。 |  | `src/bb-0.51-12.json` |
+| Open web links inside bb. | 在 bb 內開啟網頁連結。 | SettingsView (description) | `src/bb-0.51-04.json` |
 | Open with | 開啟方式 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open with built-in preview | 用內建預覽開啟 | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | 開啟工作區 |  | `src/bb-0.51-04.json` |
@@ -118,9 +124,11 @@
 | Personalize how bb looks and feels. | 個人化 bb 的外觀和操作體驗。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | 階段 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | 手機已配對 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi install is no longer available on this host. | 此主機上已不再提供 Pi 的安裝。 |  | `src/bb-0.52-templates.json` |
 | Pi provider | Pi 提供者 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 執行失敗 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 執行意外中斷；未嘗試自動繼續 |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | 此主機上已不再提供 Pi 的更新。 |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的工作階段檔案不是有效的 pi 工作階段，因此對話將在新的工作階段中繼續，沒有先前的上下文。 |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | pi 的工作階段檔案遺失，因此對話將在沒有先前上下文的情況下繼續。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。 | root-compose (text) | `src/bb-0.51-05.json` |
@@ -998,15 +1006,7 @@
 | Set priority, currently Urgent | 設定優先順序，目前為「緊急」 |  | `src/bb-0.52-templates.json` |
 | Set priority… | 設定優先順序… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 僅為某台機器的工作副本設定數量，使用 \`bb host list\` 輸出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set up | 設定 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
-| Set up by bb | 由 bb 設定 | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up machine access | 設定機器存取 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
-| Set up outside bb, so bb won't remove it | 在 bb 之外設定，因此 bb 不會移除它 | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | 在「設定 → Tailscale」中為 bb 設定 Tailscale Serve，或執行 bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | 為此 bb 設定 Tailscale Serve（連接埠 443；若 443 被佔用則使用 bb 自己的連接埠） | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Set up, but not answering yet | 已設定，但尚未回應 | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | 設定在機器的預熱工作樹中哪些專案資料夾會獲得工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 設定機器的圖示以及離線時是否警告。bb 會依硬體偵測類型。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| Setting up | 設定中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | 請在外掛設定中設定 tokenId 和 tokenSecret。 |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | 請在外掛設定中設定 tokenId。 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

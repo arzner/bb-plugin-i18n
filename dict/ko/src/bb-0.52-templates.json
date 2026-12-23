@@ -946,5 +946,57 @@
   {
     "en": "Filters: Type: Included in plugin, BB Official, User",
     "ko": "필터: 유형: 플러그인에 포함됨, BB Official, 사용자"
+  },
+  {
+    "en": "Claude Code install is no longer available on this host.",
+    "ko": "이 호스트에서는 더 이상 Claude Code 설치를 사용할 수 없습니다."
+  },
+  {
+    "en": "Claude Code update is no longer available on this host.",
+    "ko": "이 호스트에서는 더 이상 Claude Code 업데이트를 사용할 수 없습니다."
+  },
+  {
+    "en": "Codex install is no longer available on this host.",
+    "ko": "이 호스트에서는 더 이상 Codex 설치를 사용할 수 없습니다."
+  },
+  {
+    "en": "Codex update is no longer available on this host.",
+    "ko": "이 호스트에서는 더 이상 Codex 업데이트를 사용할 수 없습니다."
+  },
+  {
+    "en": "Pi install is no longer available on this host.",
+    "ko": "이 호스트에서는 더 이상 Pi 설치를 사용할 수 없습니다."
+  },
+  {
+    "en": "Pi update is no longer available on this host.",
+    "ko": "이 호스트에서는 더 이상 Pi 업데이트를 사용할 수 없습니다."
+  },
+  {
+    "en": "This ACP agent install is not available on this host.",
+    "ko": "이 호스트에서는 이 ACP 에이전트 설치를 사용할 수 없습니다."
+  },
+  {
+    "en": "This ACP agent update is not available on this host.",
+    "ko": "이 호스트에서는 이 ACP 에이전트 업데이트를 사용할 수 없습니다."
+  },
+  {
+    "en": "Set tokenId in the plugin's settings.",
+    "ko": "플러그인 설정에서 tokenId를 설정하세요."
+  },
+  {
+    "en": "Set tokenSecret in the plugin's settings.",
+    "ko": "플러그인 설정에서 tokenSecret을 설정하세요."
+  },
+  {
+    "en": "Set tokenId and tokenSecret in the plugin's settings.",
+    "ko": "플러그인 설정에서 tokenId와 tokenSecret을 설정하세요."
+  },
+  {
+    "en": "Codex token exchange returned an invalid ID token. Start again.",
+    "ko": "Codex 토큰 교환에서 잘못된 ID 토큰이 반환되었습니다. 다시 시작하세요."
+  },
+  {
+    "en": "Codex ID token does not include a ChatGPT account id. Start again.",
+    "ko": "Codex ID 토큰에 ChatGPT 계정 ID가 없습니다. 다시 시작하세요."
   }
 ]

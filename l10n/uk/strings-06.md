@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Variable name already exists. | Змінна з такою назвою вже існує. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
+| Vault | Сховище | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Vault host | Хост сховища | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Version | Версія | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
+| Video | Відео | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
+| Video editor | Відеоредактор | thread-detail (title) | `src/bb-0.51-07.json` |
+| View all | Переглянути все | ToolsView (text) | `src/bb-0.51-07.json` |
+| View details | Подробиці | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
+| View installed plugin | Переглянути встановлений плагін | ToolsView (label) | `src/bb-0.51-07.json` |
+| View listing | Переглянути запис у каталозі | ToolsView (label) | `src/bb-0.51-07.json` |
+| View log | Переглянути журнал | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
+| View on GitHub | Переглянути на GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| view on GitHub ↗ | переглянути на GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
 | View provider usage in plugin settings and an optional sidebar footer card. | Витрати провайдерів у налаштуваннях плагіна й, за бажанням, унизу бічної панелі. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
 | View the failed bb update | Переглянути невдале оновлення bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
 | Viewed | Переглянуто | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |

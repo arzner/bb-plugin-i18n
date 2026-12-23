@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permissions | Разрешения | plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
+| Persistent DevBrowser desktop and headless sessions | Постоянные сессии DevBrowser на ПК и в безголовом режиме | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | Личное | plugin automations, plugin docs (placeholder, text) | `src/bb-0.50-plugins.json` |
+| Personal actions | Действия с разделом «Личное» |  | `core.json` |
+| Personal folder | Личная папка | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | Личное рабочее пространство |  | `src/bb-0.50-plugins.json` |
 | Personal — contains a thread open in split | Личное — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | Настраивай внешний вид и ощущения от bb. | index, marketplace (description) | `src/bb-0.50.json` |
 | Perspectives | Перспективы |  | `src/wave6.json` |
@@ -18,11 +24,13 @@
 | Pi completes each assistant message on time, Claude Code threads fork when | Pi завершает каждое сообщение ассистента вовремя, треды Claude Code форкаются, когда |  | `src/wave5.json` |
 | Pi Gateways | Шлюзы Pi |  | `src/wave6.json` |
 | Pi Gateways settings | Настройки шлюзов Pi |  | `src/wave6.json` |
+| Pi install is no longer available on this host. | Установка Pi больше недоступна на этом хосте. |  | `src/bb-0.52-templates.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `core.json` |
 | pi reserves this name for itself. It cannot be edited here. | Это имя pi занял под себя. Здесь его редактировать нельзя. |  | `src/pi-gateways.json` |
 | Pi run failed | Запуск Pi не удался |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
 | Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
+| Pi update is no longer available on this host. | Обновление Pi больше недоступно на этом хосте. |  | `src/bb-0.52-templates.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сессии pi не является корректной сессией pi, поэтому разговор продолжается в новой сессии без прежнего контекста. |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | Файла сессии pi не было, поэтому разговор продолжается без прежнего контекста. |  | `src/bb-0.52-notices.json` |
@@ -999,13 +1007,5 @@
 | Search parent threads | Поиск родительских тредов | ThreadInfoEntries (aria-label, label) | `src/bb-0.50.json` |
 | Search plugins | Поиск плагинов | ToolsView (text) | `src/wave2-01.json` |
 | Search plugins... | Поиск плагинов... | ToolsView (searchPlaceholder) | `src/bb-0.50.json` |
-| Search previous prompts and manage starred prompts | Искать прошлые промпты и управлять избранными | plugin prompt-library (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Search previous prompts, star favorites, and insert them into the composer. | Ищи прошлые промпты, отмечай избранные звёздочкой и вставляй их в поле ввода. | marketplace, plugin prompt-library (description, manifest.description) | `src/bb-0.50-plugins.json` |
-| Search projects | Поиск проектов | root-compose (aria-label, label, placeholder) | `src/wave5.json` |
-| Search prompts | Поиск промптов | plugin prompt-library (aria-label, placeholder, title) | `src/bb-0.50-plugins.json` |
-| Search results | Результаты поиска | NewTabPage, SettingsView (aria-label, label) | `src/bb-0.50.json` |
-| Search scope | Область поиска | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
-| Search settings | Поиск по настройкам | SettingsSidebar, app-command-metadata (aria-label, text) | `src/wave5.json` |
-| Search shortcuts | Поиск горячих клавиш | SettingsView (placeholder) | `src/batch4.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

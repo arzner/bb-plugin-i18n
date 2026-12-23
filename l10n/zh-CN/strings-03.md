@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load projects. | 无法加载项目。 | root-compose (text) | `src/bb-0.51-12.json` |
+| Failed to load remote-access status: | 无法加载远程访问状态： | plugin connect (text) | `src/bb-0.51-02.json` |
+| Failed to load subagent activity. | 无法加载子智能体活动。 | thread-detail (label) | `src/bb-0.51-13.json` |
+| Failed to load suggestions | 无法加载建议 | plugin composer (text) | `src/bb-0.51-08.json` |
+| Failed to load Tailscale status: | 无法加载 Tailscale 状态： | plugin tailscale (text) | `src/bb-0.51-11.json` |
+| Failed to load terminals. | 无法加载终端。 | ThreadTerminalPanel (text) | `src/bb-0.51-14.json` |
 | Failed to load the board: | 无法加载看板： | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Failed to load this file's diff. | 无法加载此文件的差异。 | plugin git (text) | `src/bb-0.51-02.json` |
 | Failed to load thread storage | 无法加载对话存储 | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.51-06.json` |
@@ -1005,11 +1011,5 @@
 | Maximize pane | 最大化窗格 | workspace-route (text) | `src/bb-0.51-15.json` |
 | Maximize the focused chat pane or restore its split layout. | 最大化当前聊天窗格，或恢复其分屏布局。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Maximum active runs | 最大活跃运行数 | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Maximum agent calls | 最大智能体调用数 | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Maximum automatic wait | 最长自动等待时间 | plugin provider-retry (label) | `src/bb-0.51-10.json` |
-| Maximum notification bytes | 通知最大字节数 | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Maximum turns reached | 已达到最大轮次 |  | `src/bb-0.51-03.json` |
-| Maximum UTF-8 size of a completion notification (1024-262144). | 完成通知的最大 UTF-8 大小（1024–262144）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
-| MB | *same as English* | SettingsView (text) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
