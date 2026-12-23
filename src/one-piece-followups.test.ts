@@ -1067,7 +1067,9 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       ["Context compaction skipped", "The conversation changed before the summary could take its place, so it was left as it is", null],
       ["bb answered the agent without you", "bb answered the agent with an error because it could not read the answer it received.", null],
       ["bb answered the agent without you", "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.", null],
-      ["bb answered the agent without you", 'bb answered the agent with "cancel" because it could not show the question: the AskUserQuestion input is invalid.', ['"cancel"', "the AskUserQuestion input is invalid"]],
+      ["bb answered the agent without you", "bb answered the agent with an error because it could not show the question: the AskUserQuestion input is invalid.", ["the AskUserQuestion input is invalid"]],
+      ["bb answered the agent without you", 'bb answered the agent with "cancelled" because it could not show the question: a confirm dialog needs yes or no.', ['"cancelled"', "a confirm dialog needs yes or no"]],
+      ["bb answered the agent without you", 'bb answered the agent with "cancel" because it stopped waiting for your answer: the interaction was cancelled.', ['"cancel"', "the interaction was cancelled"]],
       ["bb answered the agent without you", "bb answered the agent with an error because it stopped waiting for your answer: Thread session not found.", ["Thread session not found"]],
       ["bb answered the agent without you", 'bb answered the agent with "cancelled" because it could not read the answer it received.', ['"cancelled"']],
       ["bb answered the agent without you", 'bb answered the agent with "cancelled" because your answer did not fit the question: a confirm dialog needs yes or no.', ['"cancelled"', "a confirm dialog needs yes or no"]],
@@ -1112,6 +1114,13 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       "Switched from a\nb to c.",
       'bb answered the agent with {"answers":{"q":"yes"}} because it stopped waiting for your answer: timeout.',
       "It is huge; the most a picture can be is 3.5 MB.",
+      "It is 123.5 bytes; the most a picture can be is 3.5 MB.",
+      "It is 9 MB; the most a picture can be is 3.5 MB.",
+      // An answer's value no plugin gives for that cause.
+      'bb answered the agent with "cancel" because it could not show the question: the AskUserQuestion input is invalid.',
+      'bb answered the agent with "cancel" because your answer did not fit the question: fake.',
+      // Two of bb's sentences, each putting the other's words in its value.
+      "bb could not read it: x cannot see pictures. It was told a picture was attached.",
       "A message shows the model at most eight pictures.",
       "Please retry the thread to continue.",
       "Permission denied",
@@ -1125,6 +1134,7 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
 
     it.each([
       "Updated environment directory to /work/a\nand more",
+      "Updated environment directory to /work/foo. The agent can't use this until it exists.",
       "No provider activity for 5m after item/started",
       "No provider activity for 30s after the agent stopped",
       "Stop reason: refusal",
@@ -1133,6 +1143,14 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
     ])("keeps the detail %j of an operation as written", (detail) => {
       start(operation("op", "Operation update", detail));
       expect(detailOf("op")).toBe(detail);
+    });
+
+    it("translates bb's sentence before a cause of several lines, the cause as written", () => {
+      // Codex's envelope error: Zod's issues as JSON (provider-codex `hA`).
+      const issues = JSON.stringify([{ code: "too_small", minimum: 1, path: ["message"], message: "String must contain at least 1 character(s)" }], null, 2);
+      const detail = `bb answered the agent with an error because it could not show the question: Invalid Codex MCP elicitation envelope: ${issues}.`;
+      start(warning("w", "bb answered the agent without you", detail));
+      expect(detailOf("w")).toBe(notice(detail, [`Invalid Codex MCP elicitation envelope: ${issues}`]));
     });
 
     it("keeps a cause that holds bb's words in its slot, one way", () => {

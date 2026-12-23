@@ -896,12 +896,17 @@ const MODEL_REF: SlotRule = { pattern: /^[^\s/]+\/\S+$/ };
 const ONE_LINE: SlotRule = { pattern: /^[^\n\r\u2028\u2029]+$/ };
 /**
  * The answer's value bb's provider plugins give an agent without the
- * person, as JSON (#394): Claude Code's and Codex's "cancel", Pi's
- * "cancelled".
+ * person, as JSON (#394): Claude Code's and Codex's "cancel" where the
+ * person's answer was a cancel (bb stopped waiting for it, or could not
+ * read it), Pi's "cancelled" for every cause (`PI_ANSWER`).
  */
 const ANSWER_VALUE: SlotRule = { pattern: /^"(?:cancel|cancelled)"$/ };
-/** A size as bb harness writes it (`sizeText`: "512 bytes", "1.5 KB", "3.5 MB"). */
-const PICTURE_SIZE: SlotRule = { pattern: /^\d+(?:\.\d)? (?:bytes|KB|MB)$/ };
+const PI_ANSWER: SlotRule = { pattern: /^"cancelled"$/ };
+/**
+ * A picture's size where bb harness tells it is too large (`sizeText` of
+ * more than its 3538944 bytes: "4.2 MB", "3.5 MB").
+ */
+const PICTURE_SIZE: SlotRule = { pattern: /^\d+\.\d MB$/ };
 /** An event's type as bb's server names it ("item/agentMessage/delta"). */
 const EVENT_TYPE: SlotRule = { pattern: /^[\w./-]+$/ };
 const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>([
@@ -926,7 +931,12 @@ const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>(
   ["Stop reason: {name}", [ONE_LINE]],
   ["Run codex mcp login {name} on the machine running this thread, then send a message.", [ONE_LINE]],
   ["Switched from {name} to {name2}.", [ONE_LINE, ONE_LINE]],
-  ...UNANSWERED_DETAILS.map((en): [string, SlotRules] => [en, en.includes("{name2}") ? [ANSWER_VALUE, ONE_LINE] : [en.includes("with {name}") ? ANSWER_VALUE : ONE_LINE]]),
+  // The cause's detail after its colon may hold lines (Codex's envelope
+  // error with Zod's issues as JSON): bb's words before it tell the row.
+  ["bb answered the agent with {name} because it could not show the question: {name2}.", [PI_ANSWER]],
+  ["bb answered the agent with {name} because it stopped waiting for your answer: {name2}.", [ANSWER_VALUE]],
+  ["bb answered the agent with {name} because it could not read the answer it received.", [ANSWER_VALUE]],
+  ["bb answered the agent with {name} because your answer did not fit the question: {name2}.", [PI_ANSWER]],
   ["A message shows the model at most {name} pictures.", [DIGITS]],
   ["{name} cannot see pictures. It was told a picture was attached.", [ONE_LINE]],
   ["It is {name}; the most a picture can be is {name2}.", [PICTURE_SIZE, PICTURE_SIZE]],
@@ -988,7 +998,8 @@ export interface NoticeReading {
  * Bash was denied automatically": the hook's reason is the provider's).
  * `row`, where the page tells it, leaves out the entries of the other rows
  * (`ERROR_NOTICES`, `WARNING_NOTICES`, `DIAGNOSTIC_NOTICES`). `null` where
- * none reads it, or two read it with as many words.
+ * none reads it, or two read it with as many words; in a warning's or an
+ * operation's body (#394), where two read it at all.
  */
 export function readNotice(entries: readonly NameHintEntry[], message: string, row?: NoticeRow | NoticeBody): NoticeReading | null {
   const progress = RECONNECT_PROGRESS.exec(message);
@@ -1001,11 +1012,20 @@ export function readNotice(entries: readonly NameHintEntry[], message: string, r
   let best: NoticeReading | null = null;
   let bestWords = -1;
   let tied = false;
+  // In a body, two entries that read the message tell no one way: each
+  // puts the other's words into a free value of its own ("Updated
+  // environment directory to /work/a. The agent can't use this until it
+  // exists." of a path that ends so, #394), and the message stays as
+  // written.
+  const one = row === "warning-body" || row === "operation-body";
+  let reading = 0;
   for (const entry of entries) {
     if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY || !readsIn(entry.en, row)) continue;
     // Two readings are enough to know there is no one way.
     const readings = readingsIn(entry.en, message, NOTICE_SLOTS.get(entry.en), 2);
     if (readings.length !== 1) continue;
+    reading += 1;
+    if (one && reading > 1) return null;
     const words = entry.en.replace(PLACEHOLDER, "").length;
     if (words < bestWords) continue;
     tied = words === bestWords;

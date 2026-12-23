@@ -169,7 +169,7 @@
  },
  {
   "en": "The agent reached its limit of model requests for a single turn.",
-  "ja": "エージェントが 1 ターンあたりのモデルへのリクエスト上限に達しました。"
+  "ja": "エージェントが1ターンあたりのモデルへのリクエスト上限に達しました。"
  },
  {
   "en": "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",

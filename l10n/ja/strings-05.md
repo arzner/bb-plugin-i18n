@@ -452,7 +452,7 @@
 | The agent declined to continue | エージェントが続行を拒否しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | 応答なしでターンが終了しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | エージェントはこのメッセージを受け取っていません。 | thread-detail (text) | `src/bb-0.52-01.json` |
-| The agent reached its limit of model requests for a single turn. | エージェントが 1 ターンあたりのモデルへのリクエスト上限に達しました。 |  | `src/bb-0.52-notices.json` |
+| The agent reached its limit of model requests for a single turn. | エージェントが1ターンあたりのモデルへのリクエスト上限に達しました。 |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | エージェントはエラーを報告せず、何も返しませんでした。繰り返し起きる場合は、スレッドをホストしているマシンでエージェントが動作し、サインインしていることを確認してください。 |  | `src/bb-0.52-notices.json` |
 | The agent reported that context compaction failed | エージェントからコンテキストの圧縮に失敗したと報告がありました |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | 出力上限に達し停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |

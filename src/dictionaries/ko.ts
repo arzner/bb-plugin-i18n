@@ -6083,7 +6083,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "bb answered the agent with {name} because it could not read the answer it received.", text: "받은 답변을 읽지 못해 bb가 {name} 값으로 에이전트에 답했습니다.", place: "notice-row" },
   { en: "bb answered the agent with {name} because your answer did not fit the question: {name2}.", text: "답변이 질문에 맞지 않아({name2}) bb가 {name} 값으로 에이전트에 답했습니다.", place: "notice-row" },
   { en: "bb answered the agent with an error because your answer did not fit the question: {name}.", text: "답변이 질문에 맞지 않아({name}) bb가 오류로 에이전트에 답했습니다.", place: "notice-row" },
-  { en: "A message shows the model at most {name} pictures.", text: "한 메시지에서 모델에 보여 줄 수 있는 이미지는 최대 {name}개입니다.", place: "notice-row" },
+  { en: "A message shows the model at most {name} pictures.", text: "한 메시지에서 모델에 보여 줄 수 있는 이미지는 최대 {name}장입니다.", place: "notice-row" },
   { en: "{name} cannot see pictures. It was told a picture was attached.", text: "{name} 모델은 이미지를 볼 수 없습니다. 이미지가 첨부되었다는 사실은 모델에 알렸습니다.", place: "notice-row" },
   { en: "It is {name}; the most a picture can be is {name2}.", text: "크기는 {name}입니다. 이미지는 최대 {name2}까지 가능합니다.", place: "notice-row" },
   { en: "It is {name}; the most a picture can be is {name2}. The model was told of it as a file.", text: "크기는 {name}입니다. 이미지는 최대 {name2}까지 가능합니다. 모델에는 파일로 알렸습니다.", place: "notice-row" },

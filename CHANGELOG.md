@@ -30,7 +30,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   missing on a machine, the watchdog's detail): 20 exact and 19 name hint
   entries per language. The provider's words there stay as written.
   bb's own reasons after the colon of "bb answered the agent …" stay
-  English for now (#410).
+  English for now (#410), but for ACP's withdrawn question, read whole.
+- Ukrainian: "Execution settings changed; …" reads «Налаштування
+  виконання змінилися; …» for Claude Code too, as the glossary's
+  "settings" (#394 review).
 
 ## 0.12.103 (bb 0.52.0)
 

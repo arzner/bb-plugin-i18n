@@ -217,7 +217,7 @@
  },
  {
   "en": "Execution settings changed; the ACP session was rebuilt to apply them.",
-  "uk": "Параметри виконання змінилися; сеанс ACP перебудовано, щоб застосувати їх."
+  "uk": "Налаштування виконання змінилися; сеанс ACP перебудовано, щоб застосувати їх."
  },
  {
   "en": "pi's session file was missing, so the conversation continues without its earlier context.",
