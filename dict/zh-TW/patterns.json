@@ -913,7 +913,6 @@
   { "en": "URL acceptance does not include form values", "zh-TW": "接受 URL 時不包含表單值", "place": "notice-row" },
   { "en": "Unsupported elicitations can only be declined or cancelled", "zh-TW": "不支援的輸入請求只能拒絕或取消", "place": "notice-row" },
   { "en": "The response contains fields that were not requested", "zh-TW": "回應中包含未請求的欄位", "place": "notice-row" },
-  { "en": "Form values must contain only the requested fields and supported values", "zh-TW": "表單值只能包含所請求的欄位和受支援的值", "place": "notice-row" },
   { "en": "Session approval resolution must include granted permissions", "zh-TW": "工作階段核准必須包含已授予的權限", "place": "notice-row" },
   { "en": "Permission grant approval must include granted permissions", "zh-TW": "權限授予的核准必須包含已授予的權限", "place": "notice-row" },
   { "en": "Missing answer for user question '{name}'", "zh-TW": "缺少問題「{name}」的回答", "place": "notice-row" },

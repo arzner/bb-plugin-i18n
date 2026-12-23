@@ -7445,7 +7445,6 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "URL acceptance does not include form values", text: "Das Annehmen einer URL enthält keine Formularwerte", place: "notice-row" },
   { en: "Unsupported elicitations can only be declined or cancelled", text: "Nicht unterstützte Abfragen können nur abgelehnt oder abgebrochen werden", place: "notice-row" },
   { en: "The response contains fields that were not requested", text: "Die Antwort enthält Felder, die nicht angefordert wurden", place: "notice-row" },
-  { en: "Form values must contain only the requested fields and supported values", text: "Formularwerte dürfen nur die angeforderten Felder und unterstützte Werte enthalten", place: "notice-row" },
   { en: "Session approval resolution must include granted permissions", text: "Eine Freigabe für die Sitzung muss die erteilten Berechtigungen enthalten", place: "notice-row" },
   { en: "Permission grant approval must include granted permissions", text: "Eine Berechtigungsfreigabe muss die erteilten Berechtigungen enthalten", place: "notice-row" },
   { en: "Missing answer for user question '{name}'", text: "Für die Frage „{name}“ fehlt eine Antwort", place: "notice-row" },

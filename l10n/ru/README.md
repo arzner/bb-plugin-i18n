@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 842 |
-| hints with the name their place shows | 217 |
+| hints with the name their place shows | 216 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
@@ -1143,7 +1143,6 @@ in its place, never for another label of the same shape.
 | URL acceptance does not include form values | bb's own cause at the end of a warning's detail "bb answered the agent with an error because your answer did not fit the question: {name}.", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause) | при принятии URL значения формы не передаются |
 | Unsupported elicitations can only be declined or cancelled | bb's own cause at the end of a warning's detail "bb answered the agent with an error because your answer did not fit the question: {name}.", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause) | неподдерживаемый запрос можно только отклонить или отменить |
 | The response contains fields that were not requested | bb's own cause at the end of a warning's detail "bb answered the agent with an error because your answer did not fit the question: {name}.", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause) | ответ содержит поля, которые не запрашивались |
-| Form values must contain only the requested fields and supported values | bb's own cause at the end of a warning's detail "bb answered the agent with an error because your answer did not fit the question: {name}.", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause) | значения формы должны содержать только запрошенные поля и поддерживаемые значения |
 | Session approval resolution must include granted permissions | bb's own cause at the end of a warning's detail "bb answered the agent with an error because your answer did not fit the question: {name}.", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause) | одобрение на сессию должно содержать выданный доступ |
 | Permission grant approval must include granted permissions | bb's own cause at the end of a warning's detail "bb answered the agent with an error because your answer did not fit the question: {name}.", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause) | одобрение выдачи доступа должно содержать выданный доступ |
 | Missing answer for user question '`{name}`' | bb's own cause at the end of a warning's detail "bb answered the agent with an error because your answer did not fit the question: {name}.", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause) | нет ответа на вопрос «`{name}`» |

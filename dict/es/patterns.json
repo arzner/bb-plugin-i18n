@@ -919,7 +919,6 @@
   { "en": "URL acceptance does not include form values", "es": "aceptar una URL no incluye valores de formulario", "place": "notice-row" },
   { "en": "Unsupported elicitations can only be declined or cancelled", "es": "las solicitudes no admitidas solo se pueden rechazar o cancelar", "place": "notice-row" },
   { "en": "The response contains fields that were not requested", "es": "la respuesta contiene campos que no se pidieron", "place": "notice-row" },
-  { "en": "Form values must contain only the requested fields and supported values", "es": "los valores del formulario deben contener solo los campos solicitados y valores admitidos", "place": "notice-row" },
   { "en": "Session approval resolution must include granted permissions", "es": "la aprobación para la sesión debe incluir los permisos concedidos", "place": "notice-row" },
   { "en": "Permission grant approval must include granted permissions", "es": "la aprobación de permisos debe incluir los permisos concedidos", "place": "notice-row" },
   { "en": "Missing answer for user question '{name}'", "es": "falta la respuesta a la pregunta «{name}»", "place": "notice-row" },

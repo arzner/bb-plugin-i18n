@@ -7489,7 +7489,6 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "URL acceptance does not include form values", text: "接受 URL 时不包含表单值", place: "notice-row" },
   { en: "Unsupported elicitations can only be declined or cancelled", text: "不支持的输入请求只能拒绝或取消", place: "notice-row" },
   { en: "The response contains fields that were not requested", text: "响应中包含未请求的字段", place: "notice-row" },
-  { en: "Form values must contain only the requested fields and supported values", text: "表单值只能包含所请求的字段和受支持的值", place: "notice-row" },
   { en: "Session approval resolution must include granted permissions", text: "会话批准必须包含已授予的权限", place: "notice-row" },
   { en: "Permission grant approval must include granted permissions", text: "权限授予的批准必须包含已授予的权限", place: "notice-row" },
   { en: "Missing answer for user question '{name}'", text: "缺少问题“{name}”的回答", place: "notice-row" },

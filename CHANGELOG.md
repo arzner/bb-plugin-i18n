@@ -6,7 +6,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 ## 0.12.109 (bb 0.52.0)
 
 - A warning "bb answered the agent without you" shows bb's own cause
-  after "because …:" in the language's words (#410): 37 causes of the four
+  after "because …:" in the language's words (#410): 36 causes of the four
   provider plugins (ACP's form and permission reasons, Claude Code's
   invalid tool input and its MCP form answers, Codex's requests it could
   not decode and answers it could not use, Pi's dialog checks), each only

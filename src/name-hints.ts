@@ -896,7 +896,9 @@ const UNANSWERED_DETAILS: readonly string[] = [
  *   (`respondPermission`: allow once, allow for session, deny); Claude
  *   Code's and Codex's answers their bridges could not turn into the
  *   provider's (`buildMcpElicitationResult`, its form check
- *   `validateMcpFormContent` where it finds only a field not asked for,
+ *   `validateMcpFormContent` where it finds only a field not asked for; its
+ *   "Form values must contain only …" comes after a check of the same
+ *   values, `d6`, and never reaches a warning,
  *   `resolveClaudeGrantedPermissions`, `requireGrantedPermissions`,
  *   `buildCodexUserQuestionResponse`). bb's server checks an answer of its
  *   own forms before (`validatePendingInteractionResolution`), so most of
@@ -948,7 +950,6 @@ const FIT_WITH_ERROR: readonly string[] = [
   "URL acceptance does not include form values",
   "Unsupported elicitations can only be declined or cancelled",
   "The response contains fields that were not requested",
-  "Form values must contain only the requested fields and supported values",
   "Session approval resolution must include granted permissions",
   "Permission grant approval must include granted permissions",
   "Missing answer for user question '{name}'",
