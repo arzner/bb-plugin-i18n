@@ -35,8 +35,10 @@ describe.each(["de", "ru"] as const)("what a walk knows of names in %s (#402)", 
   const label = "Settings";
   const other = "Archive";
 
-  function start(markup: string) {
+  /** Starts a translator on `markup`; `prepare` sees the page before it. */
+  function start(markup: string, prepare?: () => void) {
     document.body.innerHTML = markup;
+    prepare?.();
     translator = new Translator({
       dictionary: dictionaryFor(locale),
       templates: patternsFor(locale),
@@ -175,6 +177,46 @@ describe.each(["de", "ru"] as const)("what a walk knows of names in %s (#402)", 
     expect(byId("hinted").title).toBe(translated(label));
   });
 
+  it("forgets a hint of ours that bb removed off the page, when the element comes back with no hint", async () => {
+    start(sidebarRow(label, "t1") + `<p id="home"><span id="hinted" title="${label}">${other}</span></p>`);
+    const hinted = byId("hinted");
+    expect(hinted.title).toBe(translated(label));
+    hinted.remove();
+    await settle();
+    // Off the page the observer does not see it: only the walk of the
+    // element bb puts back tells that the hint of ours is gone.
+    hinted.removeAttribute("title");
+    byId("home").append(hinted);
+    await settle();
+    hinted.remove();
+    await settle();
+    // bb's own hint now, written off the page, that reads like ours: in a
+    // name it stays as bb wrote it.
+    hinted.title = translated(label);
+    byId("t1-text").append(hinted);
+    await settle();
+    expect(hinted.title).toBe(translated(label));
+  });
+
+  /**
+   * Hides `form`'s `property` behind its control of that name, as a browser
+   * does (HTMLFormElement's named properties; jsdom has none, and its
+   * selectors read `hasAttribute` from the element, so that one is checked
+   * in Chrome only).
+   */
+  function hide(form: Element, property: "localName") {
+    const control = form.querySelector(`[name="${property}"]`)!;
+    Object.defineProperty(form, property, { configurable: true, get: () => control });
+  }
+
+  it("reads a form whose control hides the form's localName, also after a hint of ours in it", () => {
+    start(`<main><form id="form"><input id="field" name="localName" placeholder="${label}"><p id="text">${label}</p></form></main>`, () =>
+      hide(byId("form"), "localName"),
+    );
+    expect(byId("field").getAttribute("placeholder")).toBe(translated(label));
+    expect(byId("text").textContent).toBe(translated(label));
+  });
+
   /** A custom element whose callback answers our translation of its `title` once with `answer`. */
   function probe(kind: string, answer: (element: HTMLElement) => void): string {
     const name = `x-walk-${kind}-${locale.toLowerCase()}`;
@@ -223,5 +265,24 @@ describe.each(["de", "ru"] as const)("what a walk knows of names in %s (#402)", 
     expect(byId("probe").title).toBe(translated(label));
     expect(byId("moved").textContent).toBe(other);
     expect(byId("moved").title).toBe(other);
+  });
+
+  it("asks again after a write of ours moves the walk's own place into a name", async () => {
+    // The walk has taken in the parent, the probe and its hint; the answer
+    // moves the parent into a name, and the walk goes on there with the
+    // label after the probe.
+    const name = probe("carry", () => byId("name-text").append(byId("carried")));
+    start(
+      `<div><div id="carried"><${name} id="probe" data-english="${label}" title="${label}"></${name}>` +
+        `<span id="after" title="${other}">${other}</span></div></div>` +
+        sidebarRow(label, "t1").replace(`id="t1-text"`, `id="name-text"`),
+    );
+    expect(byId("carried").parentElement!.id).toBe("name-text");
+    expect(byId("after").textContent).toBe(other);
+    expect(byId("after").title).toBe(other);
+    await settle();
+    expect(byId("probe").title).toBe(label);
+    expect(byId("after").textContent).toBe(other);
+    expect(byId("after").title).toBe(other);
   });
 });

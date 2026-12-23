@@ -1603,9 +1603,21 @@ const PICKER_SHA = 'span[class~="font-mono"][class~="text-muted-foreground"]';
 /** bb's row of an installed plugin (Plugins → Installed) carries its id. */
 const PLUGIN_ROW = "plugin-row-";
 
+/**
+ * Whether `element` is a form, whose controls named like its properties
+ * (`localName`, `parentElement`) hide them: what the walk knows of names
+ * does not pass through it (#402).
+ */
+function hidesProperties(element: Element): boolean {
+  const name: unknown = element.localName;
+  return typeof name !== "string" || name.toLowerCase() === "form";
+}
+
 /** Whether `element` has a hint the translator reads (`TRANSLATABLE_ATTRIBUTES`). */
 function hasTranslatableAttribute(element: Element): boolean {
-  for (const attribute of TRANSLATABLE_ATTRIBUTES) if (element.hasAttribute(attribute)) return true;
+  // Element's own method: a form's control named `hasAttribute` hides the form's.
+  const has = Element.prototype.hasAttribute;
+  for (const attribute of TRANSLATABLE_ATTRIBUTES) if (has.call(element, attribute)) return true;
   return false;
 }
 
@@ -2665,8 +2677,8 @@ export class Translator {
           // No name itself, in a parent known to be none and not inside
           // one: neither is it inside one (`inPersonsName`; an account's
           // title is looked for in the closest `h2`, itself or the
-          // parent's).
-          const parent = candidateElement.parentElement;
+          // parent's). A form's parent is not read: a control may hide it.
+          const parent = hidesProperties(candidateElement) ? null : candidateElement.parentElement;
           if (parent !== null && this.pageEpoch === epoch && this.clearOfNames.get(parent) === epoch) {
             this.clearOfNames.set(candidateElement, epoch);
           }
@@ -3017,9 +3029,17 @@ export class Translator {
   }
 
   private translateAttributes(element: Element): void {
-    // No hint to read and none of ours to give back: nothing to look up
-    // either (#402).
-    if (!this.originalAttributes.has(element) && !this.writtenAttributes.has(element) && !hasTranslatableAttribute(element)) {
+    // No hint to read and none of ours to give back, on an element the walk
+    // knows is no name a person gave: nothing to look up either (#402).
+    // Elsewhere the look stays: asking whether a place is a name also notes
+    // what a menu shows (`projectFilterByBb`).
+    if (
+      this.walkDepth > 0 &&
+      this.clearOfNames.get(element) === this.pageEpoch &&
+      !this.originalAttributes.has(element) &&
+      !this.writtenAttributes.has(element) &&
+      !hasTranslatableAttribute(element)
+    ) {
       return;
     }
     // Hints of ours in a protected area, under translate="no" or on a name
@@ -6015,14 +6035,16 @@ export class Translator {
    * Notes that `element` is no name a person gave nor inside one
    * (`inPersonsName` false at `epoch`), and so are its ancestors, up to the
    * closest `h2`: an account's title is looked for there only
-   * (`accountDetailsTitle`), so nothing is known of the ancestors above it.
+   * (`accountDetailsTitle`), so nothing is known of the ancestors above it;
+   * nor above a form (`hidesProperties`).
    */
   private knowClearOfNames(element: Element, epoch: number): void {
     for (let current: Element | null = element; current !== null; current = current.parentElement) {
       if (this.clearOfNames.get(current) === epoch) return;
       this.clearOfNames.set(current, epoch);
-      // Any element `closest("h2")` can stop at (an HTML one of any case).
-      if (current.localName.toLowerCase() === "h2") return;
+      // Any element `closest("h2")` can stop at (an HTML one of any case),
+      // and a form, whose parent a control may hide (`hidesProperties`).
+      if (hidesProperties(current) || current.localName.toLowerCase() === "h2") return;
     }
   }
 
