@@ -392,6 +392,7 @@ export function runFor(command, args, { env, cwd, timeoutMs, abort = null }) {
     let hard = null;
     let calledOff = false;
     const stop = () => {
+      if (hard !== null) return;
       kill("SIGTERM");
       hard = setTimeout(() => kill("SIGKILL"), 10000);
     };
@@ -476,7 +477,20 @@ function sweepStaging(root, name, now = Date.now()) {
   }
 }
 
-const sleep = (ms) => new Promise((wait) => setTimeout(wait, ms));
+/** Waits `ms`, less when `abort` fires (then it throws `aborted()`). */
+const sleep = (ms, abort = null) =>
+  new Promise((wait, fail) => {
+    if (abort?.aborted) return fail(aborted());
+    const onAbort = () => {
+      clearTimeout(timer);
+      fail(aborted());
+    };
+    const timer = setTimeout(() => {
+      abort?.removeEventListener("abort", onAbort);
+      wait();
+    }, ms);
+    abort?.addEventListener("abort", onAbort, { once: true });
+  });
 
 /** Whether the process `pid` is gone. */
 function gone(pid) {
@@ -540,9 +554,15 @@ export async function withLock(root, name, deadline, action, { abort = null } = 
     if (abort?.aborted) throw aborted();
     if (take()) break;
     const seen = holderOf(lock);
-    const stale = seen
-      ? ageOf(lock) > LOCK_STALE_MS || (Number.isInteger(seen.pid) && seen.pid > 0 && gone(seen.pid))
-      : ageOf(lock) > 60000;
+    // Gone in between (its holder let it go): take it the usual way.
+    if (!existsSync(lock)) continue;
+    // A holder that is gone, a lock older than any run holds one, or one
+    // whose holder never wrote itself in (killed in between).
+    const staleNow = (holder) =>
+      holder
+        ? ageOf(lock) > LOCK_STALE_MS || (Number.isInteger(holder.pid) && holder.pid > 0 && gone(holder.pid))
+        : existsSync(lock) && ageOf(lock) > 60000;
+    const stale = staleNow(seen);
     if (stale) {
       let mine = false;
       try {
@@ -555,8 +575,10 @@ export async function withLock(root, name, deadline, action, { abort = null } = 
       }
       if (mine) {
         try {
+          // Still the lock found stale: the same holder, stale still (a
+          // lock just taken anew has no holder yet and is not old).
           const now = holderOf(lock);
-          if ((now?.token ?? null) === (seen?.token ?? null)) {
+          if ((now?.token ?? null) === (seen?.token ?? null) && staleNow(now)) {
             rmSync(lock, { recursive: true, force: true });
             if (take()) break;
           }
@@ -564,11 +586,11 @@ export async function withLock(root, name, deadline, action, { abort = null } = 
           rmSync(takeover, { recursive: true, force: true });
         }
       }
-      await sleep(100);
+      await sleep(100, abort);
       continue;
     }
     if (Date.now() > deadline) throw new Error(`another run holds ${lock}`);
-    await sleep(500);
+    await sleep(500, abort);
   }
   try {
     return await action();
@@ -577,11 +599,18 @@ export async function withLock(root, name, deadline, action, { abort = null } = 
   }
 }
 
-/** A directory's identity (device and inode): whether it is still the one a copy was made of. */
+/**
+ * A file of the check's own in a toolchain it installed: a token of that
+ * install, whether a toolchain is still the one a copy was made of (an
+ * inode can come back for the next directory). bb reads only its marker
+ * and the packages.
+ */
+export const GENERATION = ".livecheck-generation";
+
+/** The token of the install of the toolchain in `dir` (`GENERATION`); null without one. */
 const identityOf = (dir) => {
   try {
-    const { dev, ino } = statSync(dir);
-    return `${dev}:${ino}`;
+    return readFileSync(join(dir, GENERATION), "utf8").trim() || null;
   } catch {
     return null;
   }
@@ -593,7 +622,7 @@ export const PREPARE_BUDGET_MS = 6 * 60000;
 /**
  * The toolchain of `spec` in `root` (`cacheRoot`), checked (`verify`);
  * installed first when there is none or it fails the check. `replace`:
- * the identity (`identityOf`) of a toolchain whose copy failed where bb
+ * the install's token (`GENERATION`) of a toolchain whose copy failed where bb
  * reads it, installed again if it is still that one (another run may have
  * replaced it already: then that one is checked). Resolves with its
  * directory; throws when it cannot be made ready within `budgetMs`, and
@@ -630,7 +659,7 @@ export async function prepare(spec, root, {
   if (replace === null && existsSync(dir) && (await check(dir)) === null) return dir;
   return withLock(root, spec.name, deadline, async () => {
     if (existsSync(dir)) {
-      const why = replace !== null && identityOf(dir) === replace ? "it fails where it is copied" : await check(dir);
+      const why = replace !== null && (identityOf(dir) ?? "") === replace ? "it fails where it is copied" : await check(dir);
       if (why === null) return dir;
       if (abort?.aborted) throw aborted();
       log(`toolchain ${dir} fails the check (${why}); installing it again`);
@@ -660,6 +689,7 @@ export async function prepare(spec, root, {
         else if (result.status !== 0) failure = `npm install failed (${result.signal ?? `exit code ${result.status}`}): ${said(result.stderr)}`;
         else {
           writeFileSync(join(staging, MARKER), spec.marker);
+          writeFileSync(join(staging, GENERATION), `${randomUUID()}\n`);
           failure = await check(staging);
           if (failure === null) {
             renameSync(staging, dir);
@@ -675,7 +705,7 @@ export async function prepare(spec, root, {
       }
       log(`toolchain: try ${attempt} of ${tries} failed: ${failure}`);
       const pause = pauseMs * attempt;
-      if (attempt < tries && Date.now() + pause < deadline) await sleep(pause);
+      if (attempt < tries && Date.now() + pause < deadline) await sleep(pause, abort);
     }
     throw new Error(`bb's plugin build toolchain not installed (${tries} tries): ${failure}`);
   }, { abort });
@@ -718,7 +748,7 @@ export async function seed({ app, dataDir, root = cacheRoot(), known = KNOWN_TOO
       if (error?.aborted) return calledOff();
       return { seeded: false, code: "not-ready", reason: String(error?.message ?? error).split("\n")[0] };
     }
-    replace = identityOf(from);
+    replace = identityOf(from) ?? "";
     try {
       mkdirSync(dirname(target), { recursive: true });
       // npm's links in node_modules/.bin are relative: kept as they are.

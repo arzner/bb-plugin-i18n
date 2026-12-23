@@ -20,7 +20,18 @@ import {
   USER_CONTENT_SELECTOR,
 } from "../src/translate.ts";
 import { domSource, queuedSource } from "./livecheck-engine.mjs";
-import { PLACEHOLDER_FIELDS, USAGE_PANEL, pageScript, scanPage, usageInputs, usagePanelState } from "./livecheck-screens.mjs";
+import {
+  PLACEHOLDER_FIELDS,
+  USAGE_PANEL,
+  countsAsEnglish,
+  pageScript,
+  recordTitles,
+  scanPage,
+  titleRules,
+  titleVerdict,
+  usageInputs,
+  usagePanelState,
+} from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -376,6 +387,46 @@ describe("usagePanelState: the usage panel once bb loaded it (#206)", () => {
         windows: { refreshing: false, loading: false, accounts: 1, windows: 2 },
       });
       expect(await page.evaluate(usagePanelState, ["#none", loading, USAGE_PANEL.account, USAGE_PANEL.window])).toBeNull();
+    } finally {
+      await page.close();
+    }
+  });
+});
+
+describe("recordTitles: an address that changes while the title stays (#110)", () => {
+  it("records bb's title at the new address before the plugin translates it there", async (context) => {
+    if (browser === null) context.skip();
+    const { DICTIONARIES, TITLES } = await import("../src/dictionaries/index.ts");
+    const { compilePatterns } = await import("../src/patterns.ts");
+    const { TITLE_PATTERN_OPTIONS, compileTitles } = await import("../src/titles.ts");
+    const rules = titleRules({ locale: "de", titles: TITLES.de, dictionary: DICTIONARIES.de, compileTitles, compilePatterns, options: TITLE_PATTERN_OPTIONS });
+    const page = await browser.newPage();
+    try {
+      await page.route("http://livecheck.test/**", (route) =>
+        route.fulfill({ contentType: "text/html", body: "<!doctype html><html><head><title>bb</title></head><body></body></html>" }),
+      );
+      await page.addInitScript({ content: `window.__titles = (${recordTitles})();` });
+      await page.goto("http://livecheck.test/settings/usage");
+      const { history, now } = await page.evaluate(async () => {
+        const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+        document.title = "Provider usage · Settings";
+        await tick();
+        // bb's router replaces the address; the title stays, then the plugin translates it there.
+        history.replaceState(null, "", "/settings/plugins/bb--provider-usage");
+        await tick();
+        document.title = "Anbieter-Nutzung · Einstellungen";
+        await tick();
+        return { history: window.__titles.slice(), now: { title: document.title, pathname: location.pathname, search: location.search } };
+      });
+      expect(history.slice(-2)).toEqual([
+        { title: "Provider usage · Settings", pathname: "/settings/plugins/bb--provider-usage", search: "" },
+        { title: "Anbieter-Nutzung · Einstellungen", pathname: "/settings/plugins/bb--provider-usage", search: "" },
+      ]);
+      expect(titleVerdict(history, rules, countsAsEnglish, null, now)).toEqual({
+        state: "translated",
+        title: "Anbieter-Nutzung · Einstellungen",
+        english: "Provider usage · Settings",
+      });
     } finally {
       await page.close();
     }

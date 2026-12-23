@@ -842,8 +842,9 @@ the same rules:
   sit in a child element of the element that cuts it (#72): a plugin
   card's description `<p class="line-clamp-2"><span>…</span></p>`, a
   `truncate` button around a `<span>`. The element that cuts it is
-  measured with bb's English back in every text inside, where it holds at
-  most three texts (a container that clips a list is no label). Listed
+  measured with bb's English back in the label's texts, where it holds at
+  most three (a container that clips a list is no label), and not where
+  all its translations lie in elements inside it measured already. Listed
   apart in report.md and `clippedNested` of report.json; CI does not fail
   on them yet, but fix them like clipped labels.
 - **Clipped placeholders**: the same for the translated placeholder of an

@@ -1559,24 +1559,31 @@ export function threadScreen(pathname) {
 /**
  * In the page: every window title the page had, oldest first, each with
  * the address it was seen at (`{ title, pathname, search }`, the last
- * `limit` of them). bb writes the title, then the plugin writes its
- * translation in the same turn (src/title-translator.ts); both changes
- * land here, as `document.title` reads them. Installed before the page's
- * own code, so it sees bb's first title too.
+ * `limit` of them): a new entry for a new title or a new address (the
+ * Navigation API's `currententrychange`, where the browser has it). bb
+ * writes the title, then the plugin writes its translation in the same
+ * turn (src/title-translator.ts); both changes land here, as
+ * `document.title` reads them. Installed before the page's own code, so
+ * it sees bb's first title too.
  */
 export function recordTitles(limit = 20) {
   const history = [];
   if (typeof MutationObserver === "undefined" || typeof document === "undefined") return history;
   let last = null;
   const note = () => {
-    const title = document.title;
-    if (title === last) return;
-    last = title;
     const where = document.location ?? null;
-    history.push({ title, pathname: where?.pathname ?? "", search: where?.search ?? "" });
+    const entry = { title: document.title, pathname: where?.pathname ?? "", search: where?.search ?? "" };
+    const key = JSON.stringify(entry);
+    if (key === last) return;
+    last = key;
+    history.push(entry);
     if (history.length > limit) history.shift();
   };
   new MutationObserver(note).observe(document, { subtree: true, childList: true, characterData: true });
+  // A new address with the title as it was, before the plugin decides it
+  // again there (src/title-translator.ts listens to the same event, later).
+  const navigation = globalThis.navigation;
+  if (navigation && typeof navigation.addEventListener === "function") navigation.addEventListener("currententrychange", note);
   note();
   return history;
 }
@@ -1963,10 +1970,11 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   // a layout container that clips a whole list is no label. Nor is one
   // that holds a person's name, a text under translate="no" or a label bb
   // cuts by design (`unclipped`). Deepest first; an element whose
-  // translations of ours all lie in elements measured already (a clipped
-  // label of its own, or one found here) is not measured again. The same
-  // rule: counted where bb's English fits (`englishFits` puts it back into
-  // every text inside). Reported apart from the clipped labels (`nested`).
+  // translations of ours all lie in elements inside it that were measured
+  // already (a clipped label of its own, or one found here) is not measured
+  // again. The same rule: counted where bb's English fits (`englishFits`
+  // puts it back into the label's own texts). Reported apart from the
+  // clipped labels (`nested`).
   const NESTED_TEXTS = 3;
   const NESTED_WALK = 40;
   const nested = [];

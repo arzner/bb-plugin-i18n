@@ -537,6 +537,8 @@ async function portsFree() {
 
 /** Calls off the preparation of the throwaway bb's toolchain when the run ends on a signal (#425). */
 const preparing = new AbortController();
+/** That preparation while it runs (`seed`): the end of the run waits for it to stop. */
+let preparation = null;
 
 async function startBb() {
   base = `http://127.0.0.1:${port}`;
@@ -551,13 +553,14 @@ async function startBb() {
   // its own, as before.
   // Its npm and checks carry this run's mark (RUN_ENV): the end of the run,
   // after a signal too, stops what is left of them.
-  toolchain = await seedToolchain({
+  preparation = seedToolchain({
     app,
     dataDir,
     env: { ...guardEnv(process.env, GUARDED), [RUN_ENV]: work },
     log,
     abort: preparing.signal,
   });
+  toolchain = await preparation;
   if (toolchain.code === "aborted") throw new Error("the run is ending: no bb started");
   log(
     toolchain.seeded
@@ -565,8 +568,9 @@ async function startBb() {
       : `toolchain not seeded (${toolchain.reason}); bb downloads its own at plugin install`,
   );
   // The toolchain may have taken minutes (an install, a lock of another
-  // run): the ports again, right before bb starts.
+  // run): the ports again, right before bb starts, unless the run ends.
   await portsFree();
+  if (preparing.signal.aborted) throw new Error("the run is ending: no bb started");
   const logPath = join(work, "bb.log");
   const logFile = openSync(logPath, "a");
   const child = spawn(
@@ -682,6 +686,11 @@ function finish() {
       // A signal that came during the synchronous end of the run (the
       // report) is handled first: it decides what --keep keeps.
       await signalsHandled();
+      // A toolchain still in the making stops first (`preparing`): its
+      // process group and its lock go with it. At most 15 s.
+      if (preparation) {
+        await Promise.race([preparation.catch(() => {}), sleep(15000)]);
+      }
       if (external) {
         if (!work) return;
         if (demoAsked) {
@@ -1449,6 +1458,20 @@ async function checkUsagePanel(page, within, name, { code, width, record, window
   const usageState = [`${within} ${USAGE_PANEL.panel}`, spellings(code, USAGE_PANEL.loading), USAGE_PANEL.account, USAGE_PANEL.window];
   const trigger = page.locator(`${within} ${USAGE_PANEL.trigger}`).filter({ visible: true }).first();
   const panel = page.locator(`${within} ${USAGE_PANEL.panel}`).first();
+  const loaded = async () => {
+    const done = await page
+      .waitForFunction(
+        `(() => { const state = (${usagePanelState})(${JSON.stringify(usageState)}); return Boolean(state) && !state.refreshing && !state.loading && (${!windows} || state.accounts > 0); })()`,
+        undefined,
+        { timeout: 30000, polling: 300 },
+      )
+      .then(() => true)
+      .catch(() => false);
+    if (!done) {
+      const state = await page.evaluate(usagePanelState, usageState);
+      throw new Error(`the usage panel did not finish loading${windows ? " this machine's providers" : ""} (${JSON.stringify(state)})`);
+    }
+  };
   try {
     await trigger.scrollIntoViewIfNeeded({ timeout: 10000 });
     if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click({ timeout: 5000 });
@@ -1464,23 +1487,14 @@ async function checkUsagePanel(page, within, name, { code, width, record, window
       });
       await machine.click({ timeout: 5000 });
       await page.locator(OPEN_MENU).first().waitFor({ state: "hidden", timeout: 5000 }).catch(() => {});
-      // Each provider's account as bb shows it once its usage came: its
-      // windows, or bb's word why there are none (a sign-in hint, a plan
-      // it cannot read); not while bb still loads it.
-      const ready = await page
-        .waitForFunction(
-          `(() => { const state = (${usagePanelState})(${JSON.stringify(usageState)}); return Boolean(state) && !state.refreshing && !state.loading && state.accounts > 0; })()`,
-          undefined,
-          { timeout: 30000, polling: 300 },
-        )
-        .then(() => true)
-        .catch(() => false);
-      if (!ready) {
-        const state = await page.evaluate(usagePanelState, usageState);
-        throw new Error(`the usage panel shows no provider of this machine once loaded (${JSON.stringify(state)})`);
-      }
     }
+    // As bb shows it once its usage came, not while bb still loads it: with
+    // `windows`, each provider's account (its windows, or bb's word why
+    // there are none: a sign-in hint, a plan it cannot read); without, the
+    // pool's empty state. Again after the translation settled.
+    await loaded();
     await settle(page);
+    await loaded();
     if (windows) {
       const { accounts, windows: shown } = await page.evaluate(usagePanelState, usageState);
       log(`${code} ${name}@${width}: this machine, ${accounts} provider account(s), ${shown} usage window(s)`);

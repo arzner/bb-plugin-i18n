@@ -22,6 +22,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import {
   DOWNLOAD_LOG,
+  GENERATION,
   KNOWN_TOOLCHAIN_CODE,
   MARKER,
   NO_SEED,
@@ -502,13 +503,21 @@ describe("prepare, verify and seed", () => {
     const cache = join(work, "cache");
     const dir = await prepare(spec, cache, options());
     expect(triesMade()).toBe(1);
-    // Another identity than the one now there: another run replaced it; it is checked and taken.
-    expect(await prepare(spec, cache, { ...options(), replace: "0:0" })).toBe(dir);
+    const token = readFileSync(join(dir, GENERATION), "utf8").trim();
+    expect(token).toMatch(/^[0-9a-f-]{36}$/);
+    // Another install than the one now there: another run replaced it; it is checked and taken.
+    expect(await prepare(spec, cache, { ...options(), replace: "an-earlier-install" })).toBe(dir);
     expect(triesMade()).toBe(1);
-    // Still the one whose copy failed: installed again.
-    const { dev, ino } = statSync(dir);
-    await prepare(spec, cache, { ...options(), replace: `${dev}:${ino}` });
+    // Still the one whose copy failed: installed again, with a token of its own, also where the
+    // directory gets the same inode back.
+    const { ino } = statSync(dir);
+    await prepare(spec, cache, { ...options(), replace: token });
     expect(triesMade()).toBe(2);
+    const again = readFileSync(join(dir, GENERATION), "utf8").trim();
+    expect(again).not.toBe(token);
+    expect(await prepare(spec, cache, { ...options(), replace: token })).toBe(dir);
+    expect(triesMade()).toBe(2);
+    expect(typeof ino).toBe("number");
   }, 20000);
 
   it("seed: a run that ends while the copy is checked leaves the cache as it is, and starts nothing", async () => {

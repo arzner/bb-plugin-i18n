@@ -40,15 +40,14 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   that holds the words does not overflow (a plugin card's description
   `<p class="line-clamp-2"><span>…</span></p>`, a `truncate` button
   around a `<span>`). Such an element is measured with bb's English back
-  in every text inside where it holds at most three texts (a container
-  that clips a list is no label), deepest first, and not where a clipped
-  label inside was measured already. They are listed apart
+  in its label's texts where it holds at most three (a container that
+  clips a list is no label), deepest first. They are listed apart
   (`clippedNested` in report.json, "clipped labels in child elements" in
   report.md, a note of the pull request comment); the CI gate does not
   count them yet (`--fail-on-nested` of tools/livecheck-gate.mjs will,
   once #442 shortened them). Only the texts the counts count make up such
-  a label (shown, not an agent's); an element is measured again only
-  where a translation inside lies in no element measured before.
+  a label (shown, not an agent's); an element is not measured where all
+  its translations lie in elements inside it measured before.
 - The live check reads the window title of each route's screen (#110):
   the page records every title it gets with its address, and a title is
   translated where it is the plugin's translation of bb's title right
