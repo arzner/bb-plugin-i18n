@@ -1253,7 +1253,23 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
     const shots = kind !== "clip";
     const context = await newContext(browser, options);
     await prepareContext(context, code);
-    const page = await context.newPage();
+    let page = await context.newPage();
+    /**
+     * Opens `route` in this layout's page. After a navigation that failed (a
+     * dropped connection), Chrome commits its error page only once goto has
+     * rejected, and that would interrupt the next route's navigation in the
+     * same page (#85): the next one gets a fresh page of this context.
+     */
+    const open = async (route) => {
+      try {
+        await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
+      } catch (error) {
+        const failed = page;
+        page = await context.newPage();
+        await failed.close().catch(() => {});
+        throw error;
+      }
+    };
     /**
      * Scores the screen, unless something covers it (`justOpened`: a route
      * was just opened, so an open dialog covers it too): such a screen is not
@@ -1300,7 +1316,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      */
     const visit = async (route, name, agent = [], prepare = null, screen = null) => {
       try {
-        await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
+        await open(route);
         if (!(await settle(page))) {
           problem(`${code} ${name}@${width}: no translated label appeared`);
           if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
@@ -1330,7 +1346,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
       const reopen = async () => {
-        await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
+        await open(route);
         if (!(await settle(page))) throw new Error("no translated label appeared");
       };
       for (const select of selects) await checkSelect(page, select, name, { ...steps, reopen });

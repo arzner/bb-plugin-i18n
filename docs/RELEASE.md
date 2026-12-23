@@ -749,8 +749,9 @@ job waits for it.
 
 Exit code 1 means some screen or scenario could not be checked: the report
 lists it under "Not checked" and its numbers are incomplete. Find the cause
-(a port in use, a provider not logged in, a page that did not load, the
-first-run guide or a dialog covering a screen) and run again. A covered screen
+(a port in use, a provider not logged in, a page that did not load (only
+that one: the next route opens in a fresh page, #85), the first-run guide or
+a dialog covering a screen) and run again. A covered screen
 is never scored: its labels are not the screen's. If a provider cannot be used at all, run with `--no-threads` and say so
 in the pull request. Exit code 1 with no new report means the report could
 not be written (a full disk): the log says so. The log also says why the

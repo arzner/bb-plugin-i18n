@@ -16,6 +16,7 @@ import {
   PHONE_SCREENS,
   PORT,
   REDIRECTS,
+  SCORED,
   SCREEN,
   SILENT_PORT,
   WIDTHS,
@@ -79,8 +80,13 @@ function noPageRun() {
     problems.push(`de dialog@${width}: a dialog (Smoke notice) covers the screen`);
   }
   problems.push(`de drawer@${PHONE_WIDTH}: TimeoutError: locator.click: Timeout 5000ms exceeded.`);
-  const files = ["blank", "guide", "dialog"].flatMap((name) => [`de/${name}.png`, `de/${name}@${PHONE_WIDTH}.png`]);
-  return asRun(report({ problems, routes: 4, results: { de: withPhone(newLocaleResult()) } }), 1, files);
+  // The page after the dropped connection is scored (#85).
+  const desktop = newLocaleResult();
+  noteScan(desktop, "after", { translated: 1, left: [], clipped: [] });
+  const phone = newLocaleResult();
+  noteScan(phone, `after@${PHONE_WIDTH}`, { translated: 1, left: [], clipped: [] });
+  const files = ["blank", "guide", "dialog", "after"].flatMap((name) => [`de/${name}.png`, `de/${name}@${PHONE_WIDTH}.png`]);
+  return asRun(report({ problems, routes: 5, results: { de: withPhone(desktop, phone) } }), 1, files);
 }
 
 describe("shapeErrors", () => {
@@ -252,9 +258,14 @@ describe("port-taken scenario", () => {
 });
 
 describe("no-page scenario", () => {
-  it("has a blank page, a dropped connection and two covered pages", () => {
-    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "guide", "dialog", "drop"]);
+  it("has a blank page, two covered pages, a dropped connection and a page right after it", () => {
+    expect(Object.keys(NO_PAGE_ROUTES).map(slug)).toEqual(["blank", "guide", "dialog", "drop", "after"]);
     expect(Object.keys(COVERED)).toEqual(["/guide", "/dialog"]);
+    // Right after the dropped connection (#85).
+    const routes = Object.keys(NO_PAGE_ROUTES);
+    expect(routes.indexOf(SCORED)).toBe(routes.indexOf("/drop") + 1);
+    expect(fakePage(SCORED, "Einstellungen")).toContain("<h1>Einstellungen</h1>");
+    expect(fakePage(SCORED, "Einstellungen")).not.toMatch(/role="dialog"|aria-current/);
   });
 
   it("serves the covered pages with a translated label, the page the check reports as covered", () => {
@@ -308,7 +319,7 @@ describe("no-page scenario", () => {
       "guide@1500 is not reported as covered",
       "guide@1100 is not reported as covered",
       "guide@390 is not reported as covered",
-      "a phone screen was counted although none loaded or was free",
+      expect.stringMatching(/^the phone screens counted are not just after@390: /),
     ]);
   });
 
@@ -334,6 +345,34 @@ function guardRun() {
   run.log = `[livecheck] kept the browser off http://127.0.0.1:${GUARDED_PORT}/ (net::ERR_NAME_NOT_RESOLVED)\n`;
   return run;
 }
+
+describe("no-page scenario: the page after a dropped connection (#85)", () => {
+  it("fails when its navigation was interrupted by the error page of the one before", () => {
+    const run = noPageRun();
+    run.report.problems.push(
+      'de after@1100: Error: page.goto: Navigation to "http://127.0.0.1:39890/after" is interrupted by another navigation to "chrome-error://chromewebdata/"',
+    );
+    run.markdown = renderMarkdown(run.report);
+    expect(noPageErrors(run, { locale: "de" })).toEqual([
+      expect.stringMatching(/^14 problems, expected 13/),
+      expect.stringMatching(/^after@1100, right after the dropped connection, was not checked: /),
+    ]);
+  });
+
+  it("fails when it was not scored, or other pages were", () => {
+    const run = noPageRun();
+    run.report.locales.de.screens = [];
+    run.report.locales.de.translatedNodes = 0;
+    run.files = run.files.filter((file) => file !== "de/after@390.png");
+    expect(noPageErrors(run, { locale: "de" })).toEqual([
+      "the screens counted are not just after: []",
+      "no phone screenshot of after",
+    ]);
+    const more = noPageRun();
+    more.report.compact.locales.de.screens.push({ screen: `blank@${PHONE_WIDTH}`, translated: 1, english: 0 });
+    expect(noPageErrors(more, { locale: "de" })).toEqual([expect.stringMatching(/^the phone screens counted are not just/)]);
+  });
+});
 
 describe("guard scenario (#346)", () => {
   it("redirects on the stand-in's own origin first, then to a stand-in port of the bb you work in", () => {

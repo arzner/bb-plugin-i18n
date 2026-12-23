@@ -14,11 +14,12 @@
  *                the check does not crash but writes a report whose only
  *                problem ("Not checked") is the port in use, exit code 1;
  *   no-page      against a server (--base) with a page that shows no
- *                translated label, one whose connection drops, and two
- *                translated pages covered by the first-run guide's stepper
- *                and by a dialog: one "Not checked" entry per page and
+ *                translated label, two translated pages covered by the
+ *                first-run guide's stepper and by a dialog, and one whose
+ *                connection drops: one "Not checked" entry per page and
  *                window size, and one for the phone's drawer, exit code 1;
- *                no covered page is scored;
+ *                no covered page is scored. The translated page right after
+ *                the dropped connection must be scored (#85);
  *   guard        against the stand-in server (--base), whose page redirects
  *                on its own origin and then to a stand-in port of the bb you
  *                work in, which the check's browser is kept off
@@ -89,10 +90,13 @@ export const NO_PAGE_ROUTES = {
   "/blank": "no translated label",
   "/guide": "translated, under the first-run guide",
   "/dialog": "translated, under a dialog",
-  // Last: Chrome commits its error page after page.goto has failed, which
-  // would interrupt the navigation to the next page.
   "/drop": "connection dropped",
+  // Chrome commits its error page after page.goto of /drop has failed; the
+  // next page must still be opened and scored (#85).
+  "/after": "translated, scored",
 };
+/** The one page of the stand-in server that is scored. */
+export const SCORED = "/after";
 /** What the check reports for a covered page of the stand-in server. */
 export const COVERED = {
   "/guide": "the first-run guide (Projects) covers the screen",
@@ -158,6 +162,7 @@ export function fakePage(route, label) {
       '<header><nav aria-label="Setup steps"><button type="button" aria-label="Agent">1</button>' +
       `<button type="button" aria-current="step" aria-label="Projects">2</button></nav></header><h1>${text}</h1>`,
     "/dialog": `<main><p>${text}</p></main><div role="dialog" aria-label="Smoke notice"><p>${text}</p></div>`,
+    [SCORED]: `<main><h1>${text}</h1></main>`,
   }[route];
   return body === undefined ? null : `<!doctype html><html><body>${body}</body></html>`;
 }
@@ -346,7 +351,11 @@ export function guardErrors(run, { locale, hits = [] }) {
   return errors;
 }
 
-/** The `no-page` scenario: one problem per page and window size, no abort. */
+/**
+ * The `no-page` scenario: one problem per page that fails and window size,
+ * none for SCORED, which is scored right after the dropped connection (#85);
+ * no abort.
+ */
 export function noPageErrors(run, { locale }) {
   const { errors, usable } = runErrors(run, 1);
   const { report, markdown = "" } = run;
@@ -356,7 +365,9 @@ export function noPageErrors(run, { locale }) {
   const problems = report.problems ?? [];
   const expected = [];
   for (const width of WIDTHS) {
-    for (const route of Object.keys(NO_PAGE_ROUTES)) expected.push(`${locale} ${slug(route)}@${width}: `);
+    for (const route of Object.keys(NO_PAGE_ROUTES)) {
+      if (route !== SCORED) expected.push(`${locale} ${slug(route)}@${width}: `);
+    }
   }
   // Without a bb there is no drawer to open on the phone.
   expected.push(`${locale} drawer@${PHONE_WIDTH}: `);
@@ -387,14 +398,28 @@ export function noPageErrors(run, { locale }) {
     );
   }
   check(!problems.some((item) => item.startsWith("aborted")), "the check aborted");
+  const scored = slug(SCORED);
+  for (const width of WIDTHS) {
+    const found = problems.filter((item) => item.startsWith(`${locale} ${scored}@${width}: `));
+    check(!found.length, `${scored}@${width}, right after the dropped connection, was not checked: ${JSON.stringify(found)}`);
+  }
+  // Only the page after the dropped connection, and with translated labels.
+  const only = (data, screen) =>
+    JSON.stringify(data?.screens?.map(({ screen: name }) => name)) === JSON.stringify([screen]) &&
+    data.screens[0].translated > 0 &&
+    data.translatedNodes === data.screens[0].translated;
   const data = report.locales?.[locale];
-  check(data?.screens?.length === 0 && data.translatedNodes === 0, "a screen was counted although none loaded or was free");
+  check(only(data, scored), `the screens counted are not just ${scored}: ${JSON.stringify(data?.screens)}`);
   const phone = report.compact?.locales?.[locale];
-  check(phone?.screens?.length === 0 && phone.translatedNodes === 0, "a phone screen was counted although none loaded or was free");
+  check(
+    only(phone, `${scored}@${PHONE_WIDTH}`),
+    `the phone screens counted are not just ${scored}@${PHONE_WIDTH}: ${JSON.stringify(phone?.screens)}`,
+  );
   check(markdown.includes("### Not checked"), "report.md lists nothing as not checked");
-  for (const name of ["blank", ...Object.keys(COVERED).map(slug)]) {
+  for (const name of ["blank", ...Object.keys(COVERED).map(slug), scored]) {
     check(run.files?.includes(`${locale}/${name}.png`), `no screenshot of ${name}`);
   }
+  check(run.files?.includes(`${locale}/${scored}@${PHONE_WIDTH}.png`), `no phone screenshot of ${scored}`);
   return errors;
 }
 

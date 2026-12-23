@@ -2673,8 +2673,11 @@ does not read as a broken translation. In the same image and isolation as
 `livecheck:docker` it runs the check four times: one screen in one language
 (it must pass, with a report of the documented shape and a screenshot), with
 something already answering on the throwaway bb's port, against a stand-in
-server with a page that shows no translation, one whose connection drops, and
-two translated pages covered by bb's first-run guide and by a dialog, and
+server with a page that shows no translation, two translated pages covered by
+bb's first-run guide and by a dialog, one whose connection drops, and a
+translated page right after it, which must be scored (#85: Chrome commits
+its error page of a failed navigation late, and the check opens the next
+route in a fresh page so that it is not interrupted), and
 against a stand-in server whose page redirects on its own origin and then to
 a stand-in port of the bb you work in, which the browser is kept off like
 38886 and 38887 (`LIVECHECK_BLOCK_PORTS`, #346): nothing may reach that port.
