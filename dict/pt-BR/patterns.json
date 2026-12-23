@@ -1102,5 +1102,19 @@
   { "en": "Now {name}. Its sign-in is forgotten.", "pt-BR": "Atualmente {name}. O login dela é esquecido." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "pt-BR": "Projeto {name}. Só as definições são copiadas: sem chaves, e nada é executado." },
   { "en": "{n} keys, which you enter next", "pt-BR": "{n} chave, que você informa a seguir|{n} chaves, que você informa a seguir" },
-  { "en": "{n} new keys, which you enter next", "pt-BR": "{n} chave nova, que você informa a seguir|{n} chaves novas, que você informa a seguir" }
+  { "en": "{n} new keys, which you enter next", "pt-BR": "{n} chave nova, que você informa a seguir|{n} chaves novas, que você informa a seguir" },
+  { "en": "Install {name}?", "pt-BR": "Instalar o plugin “{name}”?", "place": "plugin-install" },
+  { "en": "Install {name}?", "pt-BR": "Instalar o plugin “{name}”?", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "pt-BR": "Instalar “{name}”", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "pt-BR": "Instalar {name}", "place": "plugin-install" },
+  { "en": "Currently {name}", "pt-BR": "Versão atual: {name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "pt-BR": "Falhou em {name}.", "place": "plugin-update" },
+  { "en": "Update to {name}", "pt-BR": "Atualizar para {name}", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "pt-BR": "Usando {name} no momento.", "place": "ai-service" },
+  { "en": "{name} needs configuration", "pt-BR": "{name} precisa de configuração", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "pt-BR": "{name} precisa ser configurado.", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "pt-BR": "Configurar em {name}…", "place": "machine-setup" },
+  { "en": "{name} is paused", "pt-BR": "A máquina “{name}” está pausada", "place": "worktree-paused" },
+  { "en": "Behind {name}", "pt-BR": "Atrás de {name}", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "pt-BR": "Conflitos com {name}", "place": "pull-request-status" }
 ]

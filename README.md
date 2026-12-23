@@ -591,6 +591,43 @@ join the two with 「。」). The project menu "<project> actions" of bb's
 app header is not rendered by bb 0.52: only the archived views show it,
 and bb sends those to Settings → Archived.
 
+Some of bb's labels wrap one free value in a few common words: "Install
+<plugin>?", "Behind <branch>", "<machine> is paused". An ordinary template
+would also read a person's or an agent's words of the same frame where bb
+shows them unprotected ("Behind schedule", "Install the linter?"), so these
+are read only in their places, by one table of place and shape (#375,
+`LABEL_PLACES` in `src/name-hints.ts`, one reader for all,
+`Translator.labelPlace`). A row says which element bb writes the label in,
+which of bb's own words beside it tell the place (`told`, read as bb's
+English, `{name}` there the label's own value; several must all stand
+there), and what the value may be
+(a line, a version, a date). The value is read from the label by the
+entry's words, one way, and kept as written. In its place a label reads the
+user's own entry for the whole label first (#191), then the place's entry,
+else it stays English: no other entry reads it there, an exact one neither
+(a machine named "Machine" keeps its name in «Машина «Machine»
+приостановлена», not bb's own "Machine is paused"). The label is read again
+when the words that tell its place come, change or go, whichever bb wrote
+first, and so is one whose neighbours no longer make it the place's (a
+description whose title went, a button no longer the footer's last). The places (bb 0.52):
+
+| Place | Labels | Where, and what tells it |
+| --- | --- | --- |
+| `plugin-install` | "Install {name}?", "Install {name}" | the Plugins page, the dialog that installs a third-party plugin: its title (`[role="dialog"] h2`), told by bb's description right after it ("Install this <publisher> plugin from its listed npm package.", "… source repository."); its button, the last of the footer, told by the same description and by the title with the same plugin. The name as its author wrote it; the button's words are short, the footer does not wrap (the catalog's longest name, "Addy Osmani agent skills for bb", leaves English 44 px) |
+| `bundled-plugin-install` | "Install {name}?", "Install {name}" | the same dialog of a plugin bb bundles, told by "Install this plugin, bundled with BB.": the name as its row on the Plugins page shows it, the glossary's plugin name (its exact entry) in quotes |
+| `plugin-update` | "Currently {name}", "Failed on {name}.", "Update to {name}" | the dialog that updates a plugin: the version it runs (a version only), told by the title "Update <plugin> to <version>?"; the day an update failed (a date with the year's four digits, of any script), told by bb's title "Update failed"; each the description right after the title, not the plugin's technical details below it; a plugin's update badge (the round button with bb's `Download` icon: its `aria-label` and the tooltip that repeats it, a version only) |
+| `ai-service` | "Currently using {name}." | Settings → AI services, the description of bb's "Automatic", the menu's first item, told by its title |
+| `provider-setup` | "{name} needs configuration", "{name} needs setting up." | the composer's notice of a machine provider whose plugin needs configuration (root-compose `fo`, the markup of `provider-notice`): its title and the section's `aria-label`, told by the button "Configure <provider>" with the same provider; the description bb writes when the plugin gives none, told by the title |
+| `machine-setup` | "Set up on {name}…" | the composer's machine picker, the option `[role="option"][data-value^="setup:"]`, told by its group's heading, the machine ("Studio", "On Studio") |
+| `worktree-paused` | "{name} is paused" | the Git plugin's Diff tab of a worktree on a paused machine (`[data-bb-plugin="bb--git"] [role="status"]`), told by bb's sentence after it, "bb reads this worktree's changes once the machine is resumed." |
+| `pull-request-status` | "Behind {name}", "Conflicts with {name}" | GitHub PR Status (`[data-bb-plugin="bb--github-pr-status"]`): a pull request's status in the list (`[data-pull-request-status]`) and its next step in the composer's chip and the thread's card (`ct`), the base branch |
+
+The rest of #375's shapes wait for their places, ranked on the issue; three
+stay English on purpose (`dict/source/templates-excluded.json`): bb's build
+and its commits ahead (only a source checkout of bb shows them) and the
+Modal plugin's size preset in the composer (only ru and uk would write it
+otherwise).
+
 ### Words of an agent or its provider
 
 A thread that waits shows a card above its composer: the agent's question,
@@ -3121,10 +3158,11 @@ section.
   in common words: "Update <provider> to <version>", "Retry <provider> on
   <machine>", "Checking <browser>…", "Import from <browser>", "Set up on
   <machine>", "Sending data to <machine>", "Starting the server on
-  <machine>…", "View all <shelf>", "Value for <NAME>", "Currently
-  <version>", "<languages> code blocks", "<extensions> files",
+  <machine>…", "View all <shelf>", "Value for <NAME>", "Refreshed
+  <date>", "<languages> code blocks", "<extensions> files",
   "<machine> suspended" and the
-  like (#375). A plain template
+  like (#375; the install and update dialogs and "Currently using
+  <service>." are read in their places now, [Names you gave](#names-you-gave)). A plain template
   would read a person's or an agent's sentence of the same shape where bb
   shows one unprotected ("Update the README to mention pnpm"); they wait
   for a reading bound to their place. Where bb joins sentences of its own
@@ -3145,8 +3183,7 @@ section.
   "<item> disabled", "Failed to disable <item>", "<plugin> crashed",
   "<plugin> stopped working.", "Couldn't save <file>", "<provider>
   install failed" and its log's title, "Update to <version> failed",
-  "<provider> needs configuration", "<plugin> is not running", "Set up on
-  <machine>…", "<id> (not installed)", "<title> (<plugin>) stopped
+  "<plugin> is not running", "<id> (not installed)", "<title> (<plugin>) stopped
   working.", "<commit> (+3 commits)", "<version> (build 42)", "Search:
   <query>" and the settings
   button's shortcut ("Settings (<keys>)"; bb's own "Settings (⌘ ,)" and
@@ -3193,9 +3230,10 @@ section.
   words (#375): the Tasks plugin's row buttons ("Delete folder <folder>",
   "Edit label <label>", "Detach <thread>", "View <file>"), the Docs
   plugin's toasts ("Deleted <path>", "Moved <path> to <folder>", "Saved a
-  copy as <path>"), the Git plugin's "Viewed <file>" and "<machine> is
-  paused", the GitHub plugin's "Expand <path> diff" and GitHub PR
-  Status's "Behind <branch>" and "Conflicts with <branch>". GitHub PR
+  copy as <path>"), the Git plugin's "Viewed <file>" and the GitHub
+  plugin's "Expand <path> diff" (the Git plugin's "<machine> is paused"
+  and GitHub PR Status's "Behind <branch>" and "Conflicts with <branch>"
+  are read in their places now, [Names you gave](#names-you-gave)). GitHub PR
   Status's screen-reader labels and its row's tooltip, which join a pull
   request's number or title with bb's states by commas or line breaks
   ("Pull request #12, open, checks failing"), stay English too (#404).

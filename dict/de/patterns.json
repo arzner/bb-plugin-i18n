@@ -1101,5 +1101,19 @@
   { "en": "Now {name}. Its sign-in is forgotten.", "de": "Derzeit {name}. Ihre Anmeldung wird verworfen." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "de": "Projekt {name}. Nur die Definitionen werden kopiert: keine Schlüssel, und nichts wird ausgeführt." },
   { "en": "{n} keys, which you enter next", "de": "{n} Schlüssel, den du als Nächstes eingibst|{n} Schlüssel, die du als Nächstes eingibst" },
-  { "en": "{n} new keys, which you enter next", "de": "{n} neuer Schlüssel, den du als Nächstes eingibst|{n} neue Schlüssel, die du als Nächstes eingibst" }
+  { "en": "{n} new keys, which you enter next", "de": "{n} neuer Schlüssel, den du als Nächstes eingibst|{n} neue Schlüssel, die du als Nächstes eingibst" },
+  { "en": "Install {name}?", "de": "Plugin „{name}“ installieren?", "place": "plugin-install" },
+  { "en": "Install {name}?", "de": "Plugin „{name}“ installieren?", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "de": "„{name}“ installieren", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "de": "{name} installieren", "place": "plugin-install" },
+  { "en": "Currently {name}", "de": "Aktuelle Version: {name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "de": "Fehlgeschlagen am {name}.", "place": "plugin-update" },
+  { "en": "Update to {name}", "de": "Auf {name} aktualisieren", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "de": "Derzeit wird {name} verwendet.", "place": "ai-service" },
+  { "en": "{name} needs configuration", "de": "{name} muss konfiguriert werden", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "de": "{name} muss eingerichtet werden.", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "de": "Auf {name} einrichten…", "place": "machine-setup" },
+  { "en": "{name} is paused", "de": "Rechner „{name}“ ist pausiert", "place": "worktree-paused" },
+  { "en": "Behind {name}", "de": "Hinter {name}", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "de": "Konflikte mit {name}", "place": "pull-request-status" }
 ]

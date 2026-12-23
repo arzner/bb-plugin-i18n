@@ -1103,5 +1103,19 @@
   { "en": "Now {name}. Its sign-in is forgotten.", "uk": "Зараз {name}. Вхід буде забуто." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "uk": "Проєкт {name}. Копіюються лише визначення: без ключів, і нічого не запускається." },
   { "en": "{n} keys, which you enter next", "uk": "{n} ключ — введеш їх наступним кроком|{n} ключі — введеш їх наступним кроком|{n} ключів — введеш їх наступним кроком|{n} ключа — введеш їх наступним кроком" },
-  { "en": "{n} new keys, which you enter next", "uk": "{n} новий ключ — введеш їх наступним кроком|{n} нові ключі — введеш їх наступним кроком|{n} нових ключів — введеш їх наступним кроком|{n} нового ключа — введеш їх наступним кроком" }
+  { "en": "{n} new keys, which you enter next", "uk": "{n} новий ключ — введеш їх наступним кроком|{n} нові ключі — введеш їх наступним кроком|{n} нових ключів — введеш їх наступним кроком|{n} нового ключа — введеш їх наступним кроком" },
+  { "en": "Install {name}?", "uk": "Встановити плагін «{name}»?", "place": "plugin-install" },
+  { "en": "Install {name}?", "uk": "Встановити плагін «{name}»?", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "uk": "Встановити «{name}»", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "uk": "Встановити {name}", "place": "plugin-install" },
+  { "en": "Currently {name}", "uk": "Поточна версія: {name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "uk": "Дата збою: {name}", "place": "plugin-update" },
+  { "en": "Update to {name}", "uk": "Оновити до {name}", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "uk": "Зараз використовується {name}.", "place": "ai-service" },
+  { "en": "{name} needs configuration", "uk": "{name}: потрібне налаштування", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "uk": "{name} потрібно налаштувати.", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "uk": "Налаштувати на {name}…", "place": "machine-setup" },
+  { "en": "{name} is paused", "uk": "Машину «{name}» призупинено", "place": "worktree-paused" },
+  { "en": "Behind {name}", "uk": "Позаду {name}", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "uk": "Конфлікти з {name}", "place": "pull-request-status" }
 ]

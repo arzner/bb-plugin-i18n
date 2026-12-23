@@ -236,7 +236,13 @@ waiting child's prompt (`Fm`) in its list's row
 (`button[data-child-question-row]`, `mY`) and its folded toggle, and the
 child's panel (`_Y`) the title's link (`/threads/<id>`, `Oe`, the same
 function as ThreadTitle's `title`) right before the prompt; if bb ever
-marks the tool there, read it instead of the remembered card. The places of #184 are read by markup as
+marks the tool there, read it instead of the remembered card. The table of labels around one free value
+(#375, `LABEL_PLACES` in `src/name-hints.ts`) names for each place the
+element bb writes the label in and bb's own words beside it that tell the
+place (`told`): look each row up in the bundle (its comment names the
+function) and check that bb still writes the label there with those words,
+the fixtures of `src/label-places.test.ts` in step; a label bb moved or
+reworded stays English until its row follows. The places of #184 are read by markup as
 well: a machine's "Projects" row (`MachineSettingsView-*.js`), the dialog
 that installs bb's CLI skills (`SettingsView-*.js`, "Install bb CLI
 skills") and a child thread's title above its card (`thread-detail-*.js`,

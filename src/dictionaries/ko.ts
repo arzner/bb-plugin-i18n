@@ -6333,6 +6333,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name}: an account usage window is at least 95% used.", text: "{name}: 계정의 사용량 창 중 하나가 95% 이상 사용되었습니다.", place: "usage-tab" },
   { en: "Reading on {name}", text: "{name}에서 읽는 중", place: "tool-row" },
   { en: "Read on {name}", text: "{name}에서 읽음", place: "tool-row" },
+  { en: "Install {name}?", text: "“{name}” 플러그인을 설치할까요?", place: "plugin-install" },
+  { en: "Install {name}?", text: "“{name}” 플러그인을 설치할까요?", place: "bundled-plugin-install" },
+  { en: "Install {name}", text: "“{name}” 설치", place: "bundled-plugin-install" },
+  { en: "Install {name}", text: "{name} 설치", place: "plugin-install" },
+  { en: "Currently {name}", text: "현재 버전: {name}", place: "plugin-update" },
+  { en: "Failed on {name}.", text: "{name}에 실패했습니다.", place: "plugin-update" },
+  { en: "Update to {name}", text: "{name} 버전으로 업데이트", place: "plugin-update" },
+  { en: "Currently using {name}.", text: "현재 {name} 사용 중입니다.", place: "ai-service" },
+  { en: "{name} needs configuration", text: "{name} 구성 필요", place: "provider-setup" },
+  { en: "{name} needs setting up.", text: "{name} 설정이 필요합니다.", place: "provider-setup" },
+  { en: "Set up on {name}…", text: "{name}에서 설정…", place: "machine-setup" },
+  { en: "{name} is paused", text: "“{name}” 머신이 일시 중지됨", place: "worktree-paused" },
+  { en: "Behind {name}", text: "{name} 브랜치보다 뒤처짐", place: "pull-request-status" },
+  { en: "Conflicts with {name}", text: "{name} 브랜치와 충돌", place: "pull-request-status" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

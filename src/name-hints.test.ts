@@ -17,6 +17,7 @@ import { NAME_HINTS } from "./dictionaries/index.js";
 import {
   checkNameHintEntry,
   compileNameHints,
+  LABEL_PLACES,
   MAX_NAME_HINT_LENGTH,
   NAME_PLACES,
   namesIn,
@@ -100,6 +101,8 @@ const SHAPES: readonly (readonly [string, NameHintEntry["place"]])[] = [
   ["resuming at {name}", "queued-wait"],
   ["resuming at Tomorrow {name}", "queued-wait"],
   ["held by {name} · {name2}", "queued-wait"],
+  // The table of labels around one free value (#375).
+  ...LABEL_PLACES.flatMap((row) => row.shapes.map((shape) => [shape, row.place] as const)),
 ];
 
 const RU: readonly NameHintEntry[] = [
@@ -398,7 +401,8 @@ describe.each(REGISTRY)("name hint entries of %s", (locale) => {
       expect(entry, `${en} (${place})`).toBeDefined();
       expect(checkNameHintEntry(entry!, `${locale}: ${en}`)).toEqual(entry);
     }
-    for (const entry of NAME_HINTS[locale]) expect(NAME_PLACES).toContain(entry.place);
+    const places: readonly string[] = [...NAME_PLACES, ...LABEL_PLACES.map((row) => row.place)];
+    for (const entry of NAME_HINTS[locale]) expect(places).toContain(entry.place);
   });
 
   it.each([

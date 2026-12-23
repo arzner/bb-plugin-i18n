@@ -1096,5 +1096,19 @@
   { "en": "Now {name}. Its sign-in is forgotten.", "ja": "現在は {name} です。サインイン情報は消去されます。" },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "ja": "プロジェクト {name}。コピーされるのは定義だけです。キーはコピーされず、何も実行されません。" },
   { "en": "{n} keys, which you enter next", "ja": "{n} 個のキー（次に入力します）" },
-  { "en": "{n} new keys, which you enter next", "ja": "{n} 個の新しいキー（次に入力します）" }
+  { "en": "{n} new keys, which you enter next", "ja": "{n} 個の新しいキー（次に入力します）" },
+  { "en": "Install {name}?", "ja": "プラグイン「{name}」をインストールしますか？", "place": "plugin-install" },
+  { "en": "Install {name}?", "ja": "プラグイン「{name}」をインストールしますか？", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "ja": "「{name}」をインストール", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "ja": "{name} をインストール", "place": "plugin-install" },
+  { "en": "Currently {name}", "ja": "現在のバージョン：{name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "ja": "{name} に失敗しました。", "place": "plugin-update" },
+  { "en": "Update to {name}", "ja": "{name} に更新", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "ja": "現在は {name} を使用しています。", "place": "ai-service" },
+  { "en": "{name} needs configuration", "ja": "{name} の設定が必要です", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "ja": "{name} のセットアップが必要です。", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "ja": "{name} でセットアップ…", "place": "machine-setup" },
+  { "en": "{name} is paused", "ja": "マシン「{name}」は一時停止中です", "place": "worktree-paused" },
+  { "en": "Behind {name}", "ja": "{name} より遅れ", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "ja": "{name} とコンフリクト", "place": "pull-request-status" }
 ]

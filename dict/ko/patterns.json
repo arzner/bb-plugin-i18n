@@ -1101,5 +1101,19 @@
   { "en": "Now {name}. Its sign-in is forgotten.", "ko": "현재: {name}. 로그인 정보는 삭제됩니다." },
   { "en": "Project {name}. Only the definitions are copied: no keys, and nothing runs.", "ko": "프로젝트 {name}. 정의만 복사됩니다. 키는 복사되지 않고 아무것도 실행되지 않습니다." },
   { "en": "{n} keys, which you enter next", "ko": "키 {n}개(다음 단계에서 입력)" },
-  { "en": "{n} new keys, which you enter next", "ko": "새 키 {n}개(다음 단계에서 입력)" }
+  { "en": "{n} new keys, which you enter next", "ko": "새 키 {n}개(다음 단계에서 입력)" },
+  { "en": "Install {name}?", "ko": "“{name}” 플러그인을 설치할까요?", "place": "plugin-install" },
+  { "en": "Install {name}?", "ko": "“{name}” 플러그인을 설치할까요?", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "ko": "“{name}” 설치", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "ko": "{name} 설치", "place": "plugin-install" },
+  { "en": "Currently {name}", "ko": "현재 버전: {name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "ko": "{name}에 실패했습니다.", "place": "plugin-update" },
+  { "en": "Update to {name}", "ko": "{name} 버전으로 업데이트", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "ko": "현재 {name} 사용 중입니다.", "place": "ai-service" },
+  { "en": "{name} needs configuration", "ko": "{name} 구성 필요", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "ko": "{name} 설정이 필요합니다.", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "ko": "{name}에서 설정…", "place": "machine-setup" },
+  { "en": "{name} is paused", "ko": "“{name}” 머신이 일시 중지됨", "place": "worktree-paused" },
+  { "en": "Behind {name}", "ko": "{name} 브랜치보다 뒤처짐", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "ko": "{name} 브랜치와 충돌", "place": "pull-request-status" }
 ]
