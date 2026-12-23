@@ -3,6 +3,23 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.122 (bb 0.52.0)
+
+- Every description of the plugin catalog fits its card's two lines
+  where bb's English does (#448), also on cards the live check's screens
+  never show: 32 descriptions are shorter in Russian, German, Ukrainian,
+  Spanish, Brazilian Portuguese and Japanese, in the glossaries' words.
+  The live check now measures each of bb's catalog descriptions on the
+  Plugins page, in a hidden copy of a card's description at every card
+  width the page shows (297 and 334 px on desktop, 332 px on a phone),
+  and lists one cut there as a label clipped in child elements
+  (`<route>-descriptions`), which fails CI's gate; a new bb release shows
+  its long descriptions without a screen for each card.
+- Tests: every test file that starts Google Chrome starts it with one
+  helper, `vitest.chrome.ts` (#454): 30 s for a try, one more try with a
+  fresh Chrome, and a hook or case timeout with room for both. No global
+  timeout.
+
 ## 0.12.121 (bb 0.52.0)
 
 - The plugin catalog's descriptions fit their card's two lines (#442):

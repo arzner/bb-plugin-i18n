@@ -480,7 +480,7 @@
 | Switch | 切り替え | plugin account-pool, plugin automations, plugin keep-awake +6 (text) | `src/bb-0.51-05.json` |
 | Switch it on per project or thread. | プロジェクトまたはスレッドごとにオンにします。 | plugin mcp-gateway (detail) | `src/bb-0.52-02.json` |
 | Switch one tool of a connection on or off for every agent | 接続のツールを1つ、すべてのエージェントに対してオン/オフ | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | bb のデスクトップ版とモバイルアプリのサイドバーのフッターから、サーバーの切り替え・追加や bb Connect へのサインインができます。 | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-09.json` |
+| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | bb Desktop とモバイルアプリのサイドバーフッターでサーバーの切替・追加や bb Connect へのサインインができます。 | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-09.json` |
 | Switch to that window to keep browsing. | 閲覧を続けるには、そのウィンドウに切り替えてください。 | BrowserTabDeck (body) | `src/bb-0.51-05.json` |
 | Switched mode | モードを切り替えました | plugin provider-acp (completed) | `src/bb-0.51-10.json` |
 | Switching machines over | マシンを切り替えています | server-move (text) | `src/bb-0.51-05.json` |

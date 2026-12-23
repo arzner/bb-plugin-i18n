@@ -156,6 +156,10 @@ export const ROUTE_STEPS = Object.freeze({
     expand: FULL_DESCRIPTION,
     shows: Object.freeze(["Capabilities", "Connect MCP servers to bb once and use them from every agent"]),
   }),
+  // Every description of the catalog, measured in a card of each width
+  // the screen shows (#448, `catalogDescriptionClips`).
+  "/extensions/plugins": Object.freeze({ descriptions: true }),
+  "/extensions/plugins?view=installed": Object.freeze({ descriptions: true }),
 });
 
 /**
@@ -531,6 +535,103 @@ export function queuedStatusClips(statuses, root = document, originals = window.
   } finally {
     copy.remove();
   }
+}
+
+/**
+ * The descriptions of the plugin catalog (#448): bb's own marketplace
+ * entries in the snapshot's records (dict/source/bb-app.jsonl, `where`
+ * "marketplace", `as` "description"), each once. All of them, also those
+ * on cards that no screen of the check shows (`catalogDescriptionClips`).
+ */
+export function catalogDescriptions(records) {
+  const found = records
+    .filter(({ where = [], as = [] }) => where.includes("marketplace") && as.includes("description"))
+    .map(({ en }) => en);
+  return [...new Set(found)].sort();
+}
+
+/**
+ * In the page: each of the catalog's `descriptions` (`{ english, text }`:
+ * bb's English and what the plugin writes for it, `catalogDescriptions`)
+ * measured in a plugin card of the screen, as the clipped-label check
+ * measures a label in child elements (#448): cut by the card's line clamp
+ * with the translation and not with the English. One card of each width
+ * the screen shows (the catalog's shelves and lists, the phone's one
+ * column; a card hidden or transparent is none): the element that
+ * clamps a description bb shows there (the
+ * nearest one with a `-webkit-line-clamp`, holding that text only). Each
+ * is measured in a copy of that element beside it, as wide and hidden, so
+ * the card, the plugin's records and the check's own stay as they are.
+ * A description the plugin leaves as it is is not measured. Throws where
+ * the screen shows no such card: the check would measure nothing. What is
+ * clipped, `{ text, english, …clipSize }`, a description once (at the
+ * first width that cuts it), and the widths measured.
+ */
+export function catalogDescriptionClips(descriptions, root = document) {
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  const known = new Set(descriptions.flatMap(({ english, text }) => [squeeze(english), squeeze(text)]));
+  const textsIn = (element) => {
+    const texts = [];
+    const walker = root.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) if (node.data.trim()) texts.push(node);
+    return texts;
+  };
+  const clampOf = (element) => {
+    for (let node = element; node && node !== root.body; node = node.parentElement) {
+      const clamp = getComputedStyle(node).webkitLineClamp;
+      if (clamp && clamp !== "none") return node;
+    }
+    return null;
+  };
+  // One card's clamp per width, the first the page shows.
+  const holders = new Map();
+  for (const node of textsIn(root.body)) {
+    if (!known.has(squeeze(node.data)) || !node.parentElement) continue;
+    const holder = clampOf(node.parentElement);
+    if (!holder || holder.clientWidth < 4 || textsIn(holder).length !== 1) continue;
+    // Shown: not a card bb keeps hidden or transparent (a closed shelf).
+    if (!holder.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    if (!holders.has(holder.clientWidth)) holders.set(holder.clientWidth, holder);
+  }
+  if (!holders.size) throw new Error("no plugin card with a catalog description to measure");
+  const box = (element) => {
+    const style = getComputedStyle(element);
+    return {
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+      clientHeight: element.clientHeight,
+      scrollHeight: element.scrollHeight,
+      overflowX: style.overflowX,
+      textOverflow: style.textOverflow,
+      overflowY: style.overflowY,
+    };
+  };
+  const clipped = new Map();
+  for (const [width, holder] of holders) {
+    const copy = holder.cloneNode(true);
+    copy.style.width = getComputedStyle(holder).width;
+    copy.style.visibility = "hidden";
+    copy.setAttribute("aria-hidden", "true");
+    // Not the plugin's to read: a skipped subtree.
+    copy.setAttribute("data-bb-i18n-skip", "");
+    holder.after(copy);
+    try {
+      if (copy.clientWidth !== width) throw new Error(`the copy of a ${width}px card's description is ${copy.clientWidth}px wide`);
+      const [node] = textsIn(copy);
+      for (const { english, text } of descriptions) {
+        if (text === english || clipped.has(text)) continue;
+        node.data = text;
+        const translated = box(copy);
+        if (!window.__i18nClipped(translated)) continue;
+        node.data = english;
+        if (window.__i18nClipped(box(copy))) continue;
+        clipped.set(text, { text, english, ...window.__i18nClipSize(translated) });
+      }
+    } finally {
+      copy.remove();
+    }
+  }
+  return { widths: [...holders.keys()], clipped: [...clipped.values()] };
 }
 
 /** The screen name of a route: report entries and screenshot file names. */

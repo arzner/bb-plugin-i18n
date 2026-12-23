@@ -16,9 +16,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { build } from "esbuild";
-import { chromium, type Browser, type Page } from "playwright-core";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Page } from "playwright-core";
+import { beforeAll, describe, expect, it } from "vitest";
 
+import { chromeForFile } from "../vitest.chrome.js";
 import { REGISTRY } from "./engine.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -38,17 +39,12 @@ window.__translator = (locale, user) =>
   });
 `;
 
-let browser: Browser | null = null;
+const chrome = chromeForFile();
 /** One page for every case: the bundle is read once (all nine dictionaries). */
 let page: Page | null = null;
 
 beforeAll(async () => {
-  try {
-    browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
-  } catch (error) {
-    if (process.env.CI) throw error;
-    return;
-  }
+  if (chrome.browser === null) return;
   const result = await build({
     stdin: { contents: ENTRY, resolveDir: root, loader: "ts", sourcefile: "rows-walk-entry.ts" },
     bundle: true,
@@ -56,14 +52,10 @@ beforeAll(async () => {
     format: "iife",
     logLevel: "silent",
   });
-  page = await browser.newPage();
+  page = await chrome.browser.newPage();
   await page.setContent("<!doctype html><html><body></body></html>");
   await page.addScriptTag({ content: result.outputFiles[0]!.text });
 }, 60_000);
-
-afterAll(async () => {
-  await browser?.close();
-});
 
 const SPACE =
   `<span id="row"><span>Waiting for approval</span><span data-message-column="" id="changed"> </span>` +
@@ -185,7 +177,7 @@ async function run(
 
 describe.each(REGISTRY)("a row bb changes off the page and puts back behind an element that removes itself, in Chrome, in %s (#251)", (locale) => {
   it.for(CASES)("reads as a first render with %s", async ([, row, place, offPage, after], context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     for (const user of USERS) {
       const result = await run(locale, user, [row, place, offPage, after]);
       const label = user === null ? "without user entries" : "with the user's word for a piece";

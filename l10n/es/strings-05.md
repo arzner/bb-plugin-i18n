@@ -413,7 +413,7 @@
 | Switch | Cambiar | plugin account-pool, plugin automations, plugin keep-awake +6 (text) | `src/bb-0.51-06.json` |
 | Switch it on per project or thread. | Actívala por proyecto o por hilo. | plugin mcp-gateway (detail) | `src/bb-0.52-02.json` |
 | Switch one tool of a connection on or off for every agent | Activar o desactivar una herramienta de una conexión para todos los agentes | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Cambia de servidor, añade uno o inicia sesión en bb Connect desde el pie de la barra lateral en bb Desktop y en la app móvil. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-10.json` |
+| Switch servers, add one, or sign in to bb Connect from the sidebar footer in bb Desktop and the mobile app. | Cambia o añade servidores, o entra en bb Connect desde el pie de la barra lateral de bb Desktop y la app móvil. | marketplace, plugin server-switcher (description, manifest.description) | `src/bb-0.51-10.json` |
 | Switch to that window to keep browsing. | Cambia a esa ventana para seguir navegando. | BrowserTabDeck (body) | `src/bb-0.51-06.json` |
 | Switched mode | Modo cambiado | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Switching machines over | Cambiando las máquinas | server-move (text) | `src/bb-0.51-06.json` |
@@ -919,7 +919,7 @@
 | Uncommitted | Sin commit | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/bb-0.51-12.json` |
 | Uncommitted changes | Cambios sin commit | plugin git (label) | `src/bb-0.52-04.json` |
 | Uncommitted files | Archivos sin commit | plugin git (label) | `src/bb-0.51-10.json` |
-| Understand or control token, context-window, and provider-quota use. | Entiende o controla el uso de tokens, de la ventana de contexto y de la cuota de proveedores. | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Understand or control token, context-window, and provider-quota use. | Entiende o controla el uso de tokens, ventana de contexto y cuota de proveedores. | index, marketplace (description) | `src/bb-0.51-07.json` |
 | Understand, inspect, build, or debug bb and its plugin surfaces. | Entiende, inspecciona, crea o depura bb y las superficies de sus plugins. | index, marketplace (description) | `src/bb-0.51-07.json` |
 | Undo | Deshacer | index, plugin docs, plugin monaco-editor (text, label) | `src/bb-0.51-07.json` |
 | Unexpected cleanup result | Resultado de limpieza inesperado | plugin storage-retention (text) | `src/bb-0.51-10.json` |

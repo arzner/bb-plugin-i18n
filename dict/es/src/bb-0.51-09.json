@@ -1189,7 +1189,7 @@
  },
  {
   "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
-  "es": "Planifica y sigue el trabajo en BB, delega tareas a agentes y mantén el contexto de las tareas conectado con los hilos que las ejecutan."
+  "es": "Planifica y sigue el trabajo en BB, delega tareas a agentes y une su contexto a los hilos de trabajo."
  },
  {
   "en": "Plugin Development",

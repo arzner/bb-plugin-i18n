@@ -465,7 +465,7 @@
  },
  {
   "en": "Understand or control token, context-window, and provider-quota use.",
-  "es": "Entiende o controla el uso de tokens, de la ventana de contexto y de la cuota de proveedores."
+  "es": "Entiende o controla el uso de tokens, ventana de contexto y cuota de proveedores."
  },
  {
   "en": "Understand, inspect, build, or debug bb and its plugin surfaces.",

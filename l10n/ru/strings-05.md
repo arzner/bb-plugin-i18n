@@ -103,7 +103,7 @@
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закреплённые треды, свои разделы, проекты, машины и вложенные треды. | plugin thread-list (description) | `src/bb-0.50-plugins.json` |
 | Pinned — contains a thread open in split | Закреплённые — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `core.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Планирует и отслеживает работу в BB, раздаёт задачи агентам и держит контекст задачи связанным с рабочими тредами. | marketplace, plugin tasks (description, manifest.description) | `core.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Планирование и учёт работы в BB: задачи агентам, их контекст связан с рабочими тредами. | marketplace, plugin tasks (description, manifest.description) | `core.json` |
 | Plan Mode | Режим плана | thread-and-compose (label) | `src/bb-0.50.json` |
 | Plan mode active | Режим плана включён | plugin-frontend (plan-mode) | `src/bb-0.50.json` |
 | Plan mode controls | Управление режимом плана |  | `src/batch2.json` |
@@ -798,7 +798,7 @@
 | Retry the download | Повторить загрузку | SettingsView (actionLabel) | `src/wave2-10.json` |
 | Retry the release check | Повторить проверку релиза | SettingsView (actionLabel) | `src/bb-0.50.json` |
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Повтори загрузки ниже, убери файл, чтобы пропустить его, или пропусти все и открой задачу. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Retry turns after transient provider errors and when subscription limits reset. | Повторять ходы после временных ошибок провайдера и когда сбрасываются лимиты подписки. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Retry turns after transient provider errors and when subscription limits reset. | Повторять ходы после временных ошибок провайдера и при сбросе лимитов подписки. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Retry update | Повторить обновление | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/wave2-01.json` |
 | Retrying the update on the requested machine | Повторное обновление на выбранной машине |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Повтор обновления… | MachineRenameDialog (label) | `src/wave2-10.json` |
@@ -904,7 +904,7 @@
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машине, чтобы войти. |  | `src/runtime.json` |
 | Run \`codex\` on the machine to sign in. | Запусти \`codex\` на машине, чтобы войти. |  | `src/runtime.json` |
 | Run a thread in a fresh git worktree on an enrolled machine | Запускать тред в новом git-рабочем дереве на подключённой машине | marketplace, plugin environment-git-worktree (description, manifest.description) | `src/bb-0.50-plugins.json` |
-| Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Запускать тред в собственной рабочей копии проекта на подключённой машине, в выбранной ветке | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Тред в собственной рабочей копии проекта на подключённой машине, в выбранной ветке | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Run and inspect durable BB workflows | Запускать и просматривать устойчивые воркфлоу BB | plugin workflows (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead. | Выполнять Bash-команды в песочнице Claude Code в режимах Accept Edits и Approve for me. Выключи, чтобы использовать собственные подтверждения команд и настройки песочницы Claude Code. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
 | Run bb mcp-gateway import --help. | Выполни bb mcp-gateway import --help. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |

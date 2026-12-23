@@ -1189,7 +1189,7 @@
  },
  {
   "en": "Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads.",
-  "ja": "BB で作業を計画・追跡し、タスクをエージェントに任せ、タスクのコンテキストを作業スレッドと結び付けておきます。"
+  "ja": "BB で作業を計画・追跡し、タスクをエージェントに任せ、コンテキストを作業スレッドと結び付けます。"
  },
  {
   "en": "Plugin Development",
