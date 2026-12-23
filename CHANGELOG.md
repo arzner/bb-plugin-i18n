@@ -3,6 +3,39 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.120 (bb 0.52.0)
+
+- The plugin catalog's descriptions fit their card's two lines (#442):
+  the ones the live check found cut in child elements on the Plugins
+  page (bb's `line-clamp-2` at 297 and 334 px on desktop, 332 px on a
+  phone) are shorter in Russian, German, Ukrainian, Spanish, Brazilian
+  Portuguese and Japanese, in the glossaries' words; each fits wherever
+  bb's English fits. Account Pooler's reason for "Needs configuration"
+  ("Add and enable a Claude or Codex account with `bb pool account
+  add`.", its server's `status.needsConfiguration`, which the snapshot
+  of bb's strings does not read) gets an entry by hand in all nine
+  languages, short enough for the card. CI's live check now fails on a
+  label clipped in child elements (`--fail-on-nested`).
+- Window titles of bb 0.52's skills panel (#444):
+  `/plugins/bb--skills/library` (where `/skills` and `/extensions/skills`
+  lead), its registry, "My skills" and a skill's page get the titles
+  bb 0.51's `/skills` entries had, in every language. German, Spanish and
+  Brazilian Portuguese keep a plugin page's title as it is where
+  "Plugins" reads the same ("Workflows · Plugins"), German a skill's
+  page's too; such an entry says so in its note.
+- The live check does not score the name of a usage location (#443): a
+  machine's or a usage source's ("Account Pooler") in the usage panel's
+  picker, Settings → Usage's and their menus, where bb's label of the
+  picker ("Usage machine: <name>", "Usage source", in English or the
+  language's words) says it is one, as the plugin keeps it.
+- Tasks (#445): the buttons that remove a task's file or image and a
+  staged upload ("Remove <file>") read in their places, told by the name
+  the row, tile or chip shows; the hint "<file> · <size>" of a comment's
+  file and a task's image reads the name as written and the size in the
+  words of the language's "{n} KB" and "{n} MB" (a new place,
+  `attachment-size`). A file under a kilobyte keeps its hint English, as
+  bb's "12 B" stays.
+
 ## 0.12.119 (bb 0.52.0)
 
 - The live check's throwaway bb gets bb's plugin build toolchain before it
