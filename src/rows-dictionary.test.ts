@@ -2323,6 +2323,33 @@ describe.each(REGISTRY)("a row bb changes off the page and puts back behind an e
       expect(late).toEqual(firstRender(locale, user, () => (build(place === "beside").data = after ?? offPage)));
     });
   });
+
+  /**
+   * Only a walk is read again: an element that removes itself when the
+   * plugin writes bb's hint back as it reverts leaves the page as bb
+   * wrote it, in the next flush too (round 1 of #447).
+   */
+  it("leaves what it reverts as bb wrote it, where an element removes itself when its hint goes back", async () => {
+    if (customElements.get("x-vanish-back-r251") === undefined) {
+      customElements.define(
+        "x-vanish-back-r251",
+        class extends HTMLElement {
+          static observedAttributes = ["title"];
+          attributeChangedCallback(_name: string, old: string | null, value: string | null) {
+            if (old !== null && value === "Settings" && this.isConnected) this.remove();
+          }
+        },
+      );
+    }
+    document.body.innerHTML = `<main><x-vanish-back-r251 title="Settings"></x-vanish-back-r251><div id="label">Settings</div></main>`;
+    const tr = begin(locale, undefined);
+    const label = document.getElementById("label")!;
+    expect(label.textContent).toBe(dictionaryFor(locale).Settings);
+    tr.revert();
+    expect(document.querySelector("x-vanish-back-r251")).toBeNull();
+    for (let flush = 0; flush < 2; flush += 1) await settle(tr);
+    expect(label.textContent).toBe("Settings");
+  });
 });
 
 /**

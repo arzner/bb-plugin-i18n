@@ -2454,10 +2454,11 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   when bb puts it back, also where bb changes it again in the same update
   or before the next one (a custom element's callback when the plugin
   writes a hint). A callback that takes the element the plugin wrote to
-  off the page, or an element around it, ends the plugin's walk through
-  what bb put back there: the element it was taken out of is read whole
-  in the next update, as one bb moved in (#251), so a row behind it that
-  bb changed off the page reads as a first render too. Only the elements
+  off the page in a walk, or an element around it, ends the walk there:
+  the element it was taken out of is read whole in the next update, as
+  one bb moved in (#251), so a row in that element that bb changed off
+  the page reads as a first render too (one further out does not, see
+  [Known limitations](#known-limitations)). Only the elements
   above bb's change are looked at, once
   per update, each element read once, and only where a row stands or
   waits: a list of labels, an agent's streamed words or a count that
@@ -3074,13 +3075,18 @@ section.
     write of ours or a custom element's callback in the same pass (#252).
     In Chrome that is a few dozen microseconds per update: +23 µs below a
     stale wait as bb streams into a message of 131,072 characters, +21 µs
-    for the second search of 100,000 spaces, nothing measurable for a
-    command of up to 100,000 characters.
+    for two searches of 100,000 spaces where one would do (against a
+    text with a word at an end, which is not searched), nothing
+    measurable for a command of up to 100,000 characters.
 
   Other synthetic changes of these kinds (more entries that compete for
   one element's pieces, a row taken apart outside a reading of the rows
   around bb's changes, a long text beside a row word) may read otherwise
-  or cost more in the same ways; they are not tracked one by one.
+  or cost more in the same ways; they are not tracked one by one. So may
+  a walk that a custom element's callback cuts short further out than
+  the element it took a node out of (#251 reads that element again, not
+  the rest of the walk: an element that removes itself from a wrapper of
+  its own still leaves a row after the wrapper as it read).
 - A timeline row whose lead bb changes in place ("Ran" to "Status") keeps
   the pieces after it as the old lead made them, an agent's words or
   translated, as on main (#249).

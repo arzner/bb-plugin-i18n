@@ -2752,9 +2752,10 @@ describe("bb's changes outside rows", () => {
 
   /**
    * Costs beyond the envelope of #242 in synthetic pages (#252), closed as
-   * not planned: bb 0.52 renders no text longer than a row's piece can be
-   * in an element a row word reads (the evidence is on the issue). Each
-   * states what the envelope asks; they run only with
+   * not planned: where bb 0.52's markup reaches them (an agent's command
+   * longer than a piece in an approval's row, a wait left by a row word
+   * bb removed), they cost microseconds in Chrome (the evidence is on the
+   * issue). Each states what the envelope asks; they run only with
    * `ROWS_KNOWN_LIMITS=1` and fail there.
    */
   describe("known limitations: costs of long texts beside row words (#252), not planned", () => {

@@ -9034,11 +9034,12 @@ export class Translator {
    * on. Nothing else can be pending in a flush: it starts by taking what
    * the observer holds.
    *
-   * Code that took the written node off the page, or an element around it
-   * (a custom element that removes itself when the plugin writes its
-   * hint), ends the walk the write was in there: what the walk would have
-   * read after it is read in the next flush, as if bb had moved it in
-   * (`added`): the element the node was taken out of, whole (#251).
+   * Code that took the written node off the page in a walk, or an element
+   * around it (a custom element that removes itself when the plugin
+   * writes its hint), ends the walk there: the element the node was taken
+   * out of is read whole in the next flush, as if bb had moved it in
+   * (`added`), so what the walk would have read after it in that element
+   * is read (#251). Not outside a walk: what `revert` writes back stays.
    */
   private settleWrite(target: Node, type: MutationRecordType, attribute: string | null): void {
     const records = this.observer?.takeRecords();
@@ -9047,7 +9048,7 @@ export class Translator {
     const own = first!.target === target && first!.type === type && first!.attributeName === attribute;
     const others = own ? records.slice(1) : records;
     if (others.length === 0) return;
-    if (!dom.isConnected(target)) {
+    if (this.walkDepth > 0 && !dom.isConnected(target)) {
       for (const record of others) {
         if (record.type !== "childList" || !dom.isConnected(record.target)) continue;
         for (const removed of record.removedNodes) {
