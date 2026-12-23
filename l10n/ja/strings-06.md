@@ -6,6 +6,28 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Which connections agents can use in this project. A thread can still switch one off for itself. | このプロジェクトでエージェントが使える接続です。スレッドごとに個別にオフにすることもできます。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Which plugin draws your threads in the sidebar. | サイドバーにスレッドを描画するプラグイン。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Which profile's cookies should be copied into the BB browser? | どのプロファイルの Cookie を BB のブラウザーにコピーしますか？ | SettingsView (text) | `src/bb-0.51-06.json` |
+| While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | オンの間、古いモバイルアプリは bb connect 経由でのみ接続でき、bb の API を直接呼び出すプラグインは更新されるまで拒否されます。 | SettingsView (text) | `src/bb-0.52-01.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | このプラグインが有効な間、bb は Model Context Protocol のエンドポイントを提供します。リモートのアプリは bb アカウントでサインインし、bb connect のアドレスで接続します。このマシン上のアプリはローカルのアドレスを直接使えます。 |  | `src/bb-0.51-10.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | このプラグインが有効な間、bb は Model Context Protocol のエンドポイントを提供します。リモートのアプリは bb account でサインインし、bb connect のアドレスでアクセスします。このマシン上のアプリは、ローカルアドレスとこのマシンのローカルトークンを使えます。 | plugin mcp (description) | `src/bb-0.52-02.json` |
+| While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | スマートフォン、ブラウザー、デスクトップアプリのいずれかで bb を使っている間は、その種類のデバイスにすぐ通知し、ほかのデバイスにはスレッドがまだ未読の場合に限り90秒後に通知します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
+| Who can use it | 利用範囲 | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
+| Window and layout | ウィンドウとレイアウト | app-command-metadata (label) | `src/bb-0.51-06.json` |
+| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Windows のネットワークパスには対応していません。共有をドライブ文字に割り当て、C:\\Users\\me\\repo のようなパスを使ってください。 | index (text) | `src/bb-0.51-06.json` |
+| Work in a project | プロジェクトで作業 | root-compose (text) | `src/bb-0.51-06.json` |
+| Work in a project checkout on this machine. | このマシン上のプロジェクトの作業コピーで作業します。 | plugin environment-project-checkout (description) | `src/bb-0.51-10.json` |
+| Work in: | 作業場所： | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | リポジトリ、ビルド、変更、プルリクエスト、Issue、レビューを扱います。 | index, marketplace (description) | `src/bb-0.51-06.json` |
+| Work with shells and command-line programs inside bb. | bb 内でシェルやコマンドラインのプログラムを使います。 | index, marketplace (description) | `src/bb-0.51-06.json` |
+| Work, Personal… | 仕事、個人… | plugin bb-harness (placeholder) | `src/bb-0.52-03.json` |
+| Worked | 作業完了 | thread-detail (text, verb) | `src/bb-0.51-06.json` |
+| Worked for | 作業時間 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Workflow | ワークフロー | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-06.json` |
+| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 元フォルダー内のワークフローファイル。相対パスは CLI の作業ディレクトリから解決されます | plugin workflows (description) | `src/bb-0.52-02.json` |
+| Workflow finished | ワークフローが完了しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Workflow run | ワークフローの実行 | plugin workflows (title) | `src/bb-0.51-09.json` |
 | Workflow run not found. | ワークフローの実行が見つかりません。 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Workflow running | ワークフロー実行中 | plugin-frontend (workflow) | `src/bb-0.51-06.json` |
 | Workflows | ワークフロー | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-06.json` |
@@ -31,6 +53,7 @@
 | Worktree removal started. | ワークツリーの削除を開始しました。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Worktree removed | ワークツリーを削除しました | plugin storage-retention (completed, text) | `src/bb-0.51-09.json` |
 | Worktree settings | ワークツリーの設定 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Worktree · default · default | ワークツリー · デフォルト · デフォルト |  | `src/bb-0.52-templates.json` |
 | Worktrees | ワークツリー | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | プロジェクト別のワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Worktrees created outside BB | BB の外で作成されたワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |

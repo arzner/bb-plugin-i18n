@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not load vaults: | 無法載入保存庫： | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not load worktrees. Select Existing worktree to retry. | 無法載入工作樹。選擇「現有工作樹」以重試。 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Could not load. | 無法載入。 | index (text) | `src/bb-0.51-02.json` |
 | Could not make a pairing code. | 無法產生配對碼。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | 無法開啟外掛指南 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not open this file | 無法開啟此檔案 | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
@@ -872,6 +875,8 @@
 | Git status, changed files and the Diff tab for each environment | 每個環境的 Git 狀態、已變更檔案和「差異」分頁 | marketplace, plugin git (description, manifest.description) | `src/bb-0.51-09.json` |
 | Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches. | 專案中並非由 BB 建立的 Git 工作樹，例如代理程式用 git worktree add 新增的。移除它們會保留其分支。 | plugin storage-retention (description) | `src/bb-0.51-09.json` |
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-09.json` |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. () | GitHub CLI 無法連線到 GitHub。請檢查網路或鑰匙圈；外掛程式會自動重試。（） |  | `src/bb-0.52-templates.json` |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. () | GitHub CLI 無法使用或未認證。請從 cli.github.com 安裝，執行 \`gh auth login\`，然後重新載入外掛程式。（） |  | `src/bb-0.52-templates.json` |
 | GitHub CLI not authenticated | GitHub CLI 未認證 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI 無法使用 — 正在重試 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1007,11 +1012,5 @@
 | In another project | 在其他專案中 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | In context | 在上下文中 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
-| In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | 在存放庫中<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
-| In Review | 審閱中 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
-| Inbox | 收件匣 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incident debug | 事故偵錯 | plugin skills (label) | `src/bb-0.51-03.json` |
-| Include a project directory | 包含專案目錄 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

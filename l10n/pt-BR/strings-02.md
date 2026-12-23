@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not load vaults: | Não foi possível carregar os cofres: | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not load worktrees. Select Existing worktree to retry. | Não foi possível carregar os worktrees. Selecione Worktree existente para tentar de novo. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Could not load. | Não foi possível carregar. | index (text) | `src/bb-0.51-02.json` |
 | Could not make a pairing code. | Não foi possível criar um código de pareamento. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | Não foi possível abrir o Plugin Guide | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not open this file | Não foi possível abrir este arquivo | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
@@ -871,6 +874,8 @@
 | Git status, changed files and the Diff tab for each environment | Status do Git, arquivos alterados e a aba Diff de cada ambiente | marketplace, plugin git (description, manifest.description) | `src/bb-0.51-09.json` |
 | Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches. | Worktrees Git dos seus projetos que o BB não criou, como os que agentes adicionaram com git worktree add. Removê-los mantém as branches. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-09.json` |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. () | O GitHub CLI não conseguiu acessar o GitHub. Verifique a rede ou o chaveiro; o plugin tenta de novo sozinho. () |  | `src/bb-0.52-templates.json` |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. () | O GitHub CLI não está disponível ou não está autenticado. Instale-o em cli.github.com, execute \`gh auth login\` e recarregue o plugin. () |  | `src/bb-0.52-templates.json` |
 | GitHub CLI not authenticated | GitHub CLI sem autenticação | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI indisponível — tentando de novo | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1008,10 +1013,5 @@
 | In Progress | Em andamento | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | Em andamento | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
 | in repository | no repositório<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
-| In Review | Em revisão | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
-| Inbox | Entrada | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incident debug | Depuração de incidentes | plugin skills (label) | `src/bb-0.51-03.json` |
-| Include a project directory | Incluir um diretório de projeto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Include hosts added in the future. Only macOS and Windows hosts are supported. | Incluir hosts adicionados no futuro. Só hosts macOS e Windows são suportados. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

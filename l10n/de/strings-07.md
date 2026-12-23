@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updating task | Aktualisiert Aufgabe | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Updating todos | Aktualisiert To-dos | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Updating… | Wird aktualisiert… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.50-16.json` |
+| Upgrade command copied | Upgrade-Befehl kopiert | SettingsView (successMessage) | `src/bb-0.50-21.json` |
+| Uploading | Wird hochgeladen | plugin composer (text) | `src/bb-0.50-28.json` |
+| Uploading attachments... | Anhänge werden hochgeladen… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.50-17.json` |
+| Urgent | Dringend | plugin tasks (urgent) | `src/bb-0.50-34.json` |
+| Usability | Bedienbarkeit |  | `src/bb-0.50-14.json` |
+| Usage | Nutzung | plugin provider-usage (text) | `src/bb-0.50-32.json` |
+| Usage could not be collected for this account. Try refreshing usage. | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Die Nutzung dieses Kontos konnte nicht erfasst werden. Versuche, die Nutzung zu aktualisieren. Der letzte Stand wird angezeigt. |  | `core.json` |
+| Usage could not be collected. | Die Nutzung konnte nicht erfasst werden. | plugin provider-usage (message) | `src/bb-0.50-37.json` |
+| Usage could not be collected. Showing last update. | Die Nutzung konnte nicht erfasst werden. Der letzte Stand wird angezeigt. |  | `core.json` |
+| Usage could not be refreshed. | Die Nutzung konnte nicht aktualisiert werden. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Die Nutzung konnte nicht aktualisiert werden. Der letzte Stand wird angezeigt. |  | `core.json` |
+| Usage has not been observed for this account. | Für dieses Konto wurde noch keine Nutzung beobachtet. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | Für dieses Konto wurde noch keine Nutzung beobachtet. Der letzte Stand wird angezeigt. |  | `core.json` |
+| Usage limit | Nutzungslimit | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Usage limits | Nutzungslimits | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.50-32.json` |
+| Usage limits machine | Rechner für Nutzungslimits |  | `src/bb-0.50-14.json` |
+| Usage machine | Rechner für die Nutzung | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
 | Usage machine: | Rechner für die Nutzung: | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Usage not provided. | Nutzung nicht angegeben. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Usage not reported. | Nutzung nicht gemeldet. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
@@ -273,6 +294,7 @@
 | Worktree settings | Worktree-Einstellungen | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Worktree Setup | *same as English* |  | `src/bb-0.50-15.json` |
 | Worktree Setup settings | Einstellungen von Worktree Setup |  | `src/bb-0.50-15.json` |
+| Worktree · default · default | Worktree · Standard · Standard |  | `src/bb-0.52-templates.json` |
 | Worktrees | *same as English* | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | Worktrees nach Projekt | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Worktrees created outside BB | Außerhalb von BB erstellte Worktrees | plugin storage-retention (title) | `src/bb-0.50-33.json` |

@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pairing code | Código de vinculación | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
+| Palette | Paleta | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Las paletas cambian los colores de bb, incluidos los de sintaxis en los diffs y las vistas previas de archivos. Elige una paleta integrada o crea una a partir de un prompt. | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
+| Pane arrangement | Disposición de paneles | workspace-route (aria-label) | `src/bb-0.51-05.json` |
+| Pane IDs must be unique | Los ID de panel deben ser únicos | index (message) | `src/bb-0.51-05.json` |
+| Panel | *same as English* | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
+| Panel tab | Pestaña del panel | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
+| Parent | Padre | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | hilo padre<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | Account Pooler principal disponible | plugin account-pool (label) | `src/bb-0.52-04.json` |
+| Parent thread | Hilo padre | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
+| Parent thread unavailable | Hilo padre no disponible | index (text) | `src/bb-0.51-05.json` |
+| Pass --origin with the address you open bb at. | Pasa --origin con la dirección en la que abres bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Passing | Superadas | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Paste | Pegar | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
+| Paste code#state here | Pega aquí code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
+| Paste the address the browser ended on | Pega la dirección en la que terminó el navegador | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Paste the code | Pega el código | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code Anthropic shows after you sign in: | Pega el código que muestra Anthropic después de iniciar sesión: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code here | Pega el código aquí | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
 | Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Pega el contenido de un archivo .env. Las variables existentes con el mismo nombre se sustituyen; no se guarda nada hasta que guardes la sección. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
@@ -865,6 +883,11 @@
 | Set how many warm worktrees a project keeps | Fija cuántos worktrees listos mantiene un proyecto | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Set priority | Fijar prioridad | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | Fijar prioridad en… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | Establecer prioridad, actualmente: Alta |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | Establecer prioridad, actualmente: Baja |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | Establecer prioridad, actualmente: Media |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | Establecer prioridad, actualmente: Sin prioridad |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | Establecer prioridad, actualmente: Urgente |  | `src/bb-0.52-templates.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | Fija la cantidad solo para la copia de trabajo de una máquina, con el id que muestra \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Set up | Configurar | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
 | Set up by bb | Configurado por bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
@@ -986,28 +1009,5 @@
 | Sidebar pane IDs must be unique | Los ID de los paneles de la barra lateral deben ser únicos | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 | Sidebar split sizes must be normalized | Los tamaños de las divisiones de la barra lateral deben estar normalizados | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 | Sidebar tab group keys must match their IDs | Las claves de los grupos de pestañas de la barra lateral deben coincidir con sus ID | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab groups must map one-to-one to panes | Los grupos de pestañas de la barra lateral deben corresponder uno a uno con los paneles | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar thread list | Lista de hilos de la barra lateral | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Sign in | Iniciar sesión | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
-| Sign in again | Volver a iniciar sesión | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Sign in again | Entrar<br>*only next to "Refresh usage"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161); «Entrar», the glossary's short sign-in | `context.json` |
-| Sign in again from the app | Vuelve a iniciar sesión desde la app | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in another device | Iniciar sesión en otro dispositivo | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sign in at claude.ai, then paste the code from the final page. | Inicia sesión en claude.ai y luego pega el código de la última página. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in other browsers, phones and computers to this bb. | Inicia sesión en este bb desde otros navegadores, teléfonos y equipos. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | Iniciar sesión en | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect again… | Vuelve a iniciar sesión en bb Connect… | index (unauthorized) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect… | Inicia sesión en bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
-| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Inicia sesión para vincular este bb a tu cuenta de getbb.app. La usan el acceso remoto y los servicios alojados, como la generación de títulos y mensajes de commit. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale | Inicia sesión en Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale on the machine running this bb server. | Inicia sesión en Tailscale en la máquina que ejecuta este servidor de bb. | plugin tailscale (body) | `src/bb-0.51-10.json` |
-| Sign in to this bb | Iniciar sesión en este bb | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | Inicia sesión en tu cuenta de bb | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign in to your bb account to use bb connect | Inicia sesión en tu cuenta de bb para usar bb connect |  | `src/bb-0.51-12.json` |
-| Sign in with browser (recommended) | Iniciar sesión con el navegador (recomendado) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | Iniciar sesión con un código de dispositivo (al iniciar sesión desde otro dispositivo) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | Cerrar sesión | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
-| Sign out of | Cerrar sesión en | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | Cerrar sesión en el servidor de una conexión y eliminar el token guardado | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

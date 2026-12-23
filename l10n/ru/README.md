@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6301 |
+| translated | 6323 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 707 |
+| templates | 765 |
 | hints with the name their place shows | 154 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 32 |
-| sentences translated as one unit | 114 |
+| sentences translated as one unit | 118 |
 | window titles | 40 |
 
 ## Strings
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close pane |
-| [2](strings-02.md) | Close panel tab | Failed to change when the queued message… |
-| [3](strings-03.md) | Failed to check thread state | Machine is no longer paired. |
-| [4](strings-04.md) | Machine is paused | Plugin installation queued |
-| [5](strings-05.md) | Plugin installed | Sends |
-| [6](strings-06.md) | Sent | Turn failed |
-| [7](strings-07.md) | Turn finished — reply needed | 🧠 Extended |
+| [1](strings-01.md) | % left | Close image preview |
+| [2](strings-02.md) | Close issue | Failed to change parent notifications. |
+| [3](strings-03.md) | Failed to change the agent option. | Machine connected |
+| [4](strings-04.md) | Machine creation cancelled | Please try opening the link again. |
+| [5](strings-05.md) | Plugin | Send BB introduction |
+| [6](strings-06.md) | Send later | Transcribing |
+| [7](strings-07.md) | Transcribing and sending | 🧠 Extended |
 
 ## Templates
 
@@ -800,6 +800,64 @@ examples of the numbers it is used for.
 | `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | Файлов от 10 МБ в хранилище тредов из архива: `{n}` (тредов: `{n2}`). При удалении файлы меньше, например отчёты, сохранятся, а история переписки не затрагивается. |
 | `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | В некоторых из них есть незакоммиченные изменения (`{n}`), они будут потеряны при удалении. Их ветки сохранятся. Это нельзя отменить. |
 | · `{n}` with uncommitted changes | · с незакоммиченными изменениями: `{n}` |
+| "`{name}`" will be permanently removed. Any references in the task description will be removed too. This cannot be undone. | Вложение «`{name}`» будет удалено навсегда. Ссылки на него в описании задачи тоже будут удалены. Это нельзя отменить. |
+| "`{name}`" will no longer be listed on this task. The thread itself is not deleted; re-attach it with bb tasks attach. | Тред «`{name}`» больше не будет указан в этой задаче. Сам тред не удаляется; привязать его снова можно командой bb tasks attach. |
+| Delete folder “`{name}`”? | Удалить папку «`{name}`»? |
+| Delete label “`{name}`”? | Удалить метку «`{name}`»? |
+| Folder “`{name}`” was already deleted. | Папка «`{name}`» уже удалена. |
+| Could not load the folder's contents: {message} | Не удалось загрузить содержимое папки: {message} |
+| Sub-task of `{name}`-`{n}`… | Подзадача для `{name}`-`{n}`… |
+| `{n}` agents | **1, 21, 31:** `{n}` агент<br>**2, 3, 4:** `{n}` агента<br>**0, 5, 6, 0.5:** `{n}` агентов |
+| `{n}` agents working | **1, 21, 31:** `{n}` агент работает<br>**2, 3, 4:** `{n}` агента работают<br>**0, 5, 6, 0.5:** `{n}` агентов работают |
+| `{n}` labels | **1, 21, 31:** `{n}` метка<br>**2, 3, 4:** `{n}` метки<br>**0, 5, 6, 0.5:** `{n}` меток |
+| `{n}` open tasks | **1, 21, 31:** `{n}` открытая задача<br>**2, 3, 4:** `{n}` открытые задачи<br>**0, 5, 6, 0.5:** `{n}` открытых задач |
+| Worktree · `{name}` · `{name2}` | Рабочее дерево · `{name}` · `{name2}` |
+| Worktree · `{name}` · default | Рабочее дерево · `{name}` · по умолчанию |
+| Worktree · default · `{name}` | Рабочее дерево · по умолчанию · `{name}` |
+| Pull request #`{n}`: `{name}` (Open) | Пул-реквест #`{n}`: `{name}` (открыт) |
+| Pull request #`{n}`: `{name}` (Draft) | Пул-реквест #`{n}`: `{name}` (черновик) |
+| Pull request #`{n}`: `{name}` (Merged) | Пул-реквест #`{n}`: `{name}` (влит) |
+| Pull request #`{n}`: `{name}` (Closed) | Пул-реквест #`{n}`: `{name}` (закрыт) |
+| Over the 25 MB attachment limit (`{n}` MB) | Превышен лимит вложения в 25 МБ (`{n}` МБ) |
+| The comment posted, but `{n}` attachment failed to upload — retry below.<br>The comment posted, but `{n}` attachments failed to upload — retry below. | Комментарий опубликован, но не удалось загрузить вложения: `{n}`. Повтори ниже. |
+| Used by `{n}` task — removing it detaches them.<br>Used by `{n}` tasks — removing it detaches them. | Используется в задачах: `{n}`. При удалении метка будет с них снята. |
+| `{n}` project move to the top level. No tasks are deleted.<br>`{n}` projects move to the top level. No tasks are deleted. | **1, 21, 31:** `{n}` проект переместится на верхний уровень. Задачи не удаляются.<br>**2, 3, 4:** `{n}` проекта переместятся на верхний уровень. Задачи не удаляются.<br>**0, 5, 6, 0.5:** `{n}` проектов переместятся на верхний уровень. Задачи не удаляются. |
+| `{n}` subfolder move to the top level. No tasks are deleted.<br>`{n}` subfolders move to the top level. No tasks are deleted. | **1, 21, 31:** `{n}` подпапка переместится на верхний уровень. Задачи не удаляются.<br>**2, 3, 4:** `{n}` подпапки переместятся на верхний уровень. Задачи не удаляются.<br>**0, 5, 6, 0.5:** `{n}` подпапок переместятся на верхний уровень. Задачи не удаляются. |
+| `{n}` project and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` project and `{n2}` subfolders move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolders move to the top level. No tasks are deleted. | На верхний уровень переместятся проекты (`{n}`) и подпапки (`{n2}`). Задачи не удаляются. |
+| Could not create a note: {message} | Не удалось создать заметку: {message} |
+| Could not delete `{name}`: {message} | Не удалось удалить `{name}`: {message} |
+| Could not move `{name}`: {message} | Не удалось переместить `{name}`: {message} |
+| Could not reorder files: {message} | Не удалось изменить порядок файлов: {message} |
+| Could not save a copy: {message} | Не удалось сохранить копию: {message} |
+| Moved `{name}`, but could not preserve its drop position: {message} | Перемещено: `{name}`. Не удалось сохранить место, куда его перетащили: {message} |
+| Invalid vault path: `{name}` | Недопустимый путь в хранилище: `{name}` |
+| Changes · `{n}` worktrees | **1, 21, 31:** Изменения · `{n}` рабочее дерево<br>**2, 3, 4:** Изменения · `{n}` рабочих дерева<br>**0, 5, 6, 0.5:** Изменения · `{n}` рабочих деревьев |
+| All changes: `{n}` file<br>All changes: `{n}` files | **1, 21, 31:** Все изменения: `{n}` файл<br>**2, 3, 4:** Все изменения: `{n}` файла<br>**0, 5, 6, 0.5:** Все изменения: `{n}` файлов |
+| All changes: `{n}` file, +`{n2}` -`{n3}`<br>All changes: `{n}` files, +`{n2}` -`{n3}` | Все изменения — файлов: `{n}`, +`{n2}` -`{n3}` |
+| All changes in `{n}` worktrees: `{n2}` file<br>All changes in `{n}` worktrees: `{n2}` files | **1, 21, 31:** Все изменения в рабочих деревьях (`{n}`): `{n2}` файл<br>**2, 3, 4:** Все изменения в рабочих деревьях (`{n}`): `{n2}` файла<br>**0, 5, 6, 0.5:** Все изменения в рабочих деревьях (`{n}`): `{n2}` файлов |
+| All changes in `{n}` worktrees: `{n2}` file, +`{n3}` -`{n4}`<br>All changes in `{n}` worktrees: `{n2}` files, +`{n3}` -`{n4}` | Все изменения в рабочих деревьях (`{n}`) — файлов: `{n2}`, +`{n3}` -`{n4}` |
+| Changed files: {label}, `{n}` file<br>Changed files: {label}, `{n}` files | Изменённые файлы ({label}): `{n}` |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}` | Изменённые файлы ({label}): `{n}`, +`{n2}` -`{n3}` |
+| Changed files: {label}, `{n}` file, `{n2}` paused<br>Changed files: {label}, `{n}` files, `{n2}` paused | Изменённые файлы ({label}): `{n}`, приостановлено: `{n2}` |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`, `{n4}` paused<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}`, `{n4}` paused | Изменённые файлы ({label}): `{n}`, +`{n2}` -`{n3}`, приостановлено: `{n4}` |
+| Couldn't refresh: {message}. Showing the last known status. | Не удалось обновить: {message}. Показан последний известный статус. |
+| No local changes relative to `{name}`. | Нет локальных изменений относительно `{name}`. |
+| Show image preview for `{name}` | Показать превью изображения `{name}` |
+| Show raw SVG diff for `{name}` | Показать исходный SVG-дифф `{name}` |
+| `{n}` more file not shown<br>`{n}` more files not shown | **1, 21, 31:** Ещё `{n}` файл не показан<br>**2, 3, 4:** Ещё `{n}` файла не показаны<br>**0, 5, 6, 0.5:** Ещё `{n}` файлов не показаны |
+| Open BB thread `{name}` | Открыть тред BB `{name}` |
+| No open pull requests in `{name}`. | Нет открытых пул-реквестов в `{name}`. |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ({message}) | GitHub CLI не удалось связаться с GitHub. Проверь сеть или связку ключей; плагин повторит попытку сам. ({message}) |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. ({message}) | GitHub CLI недоступен или не авторизован. Установи его с cli.github.com, выполни \`gh auth login\` и перезагрузи плагин. ({message}) |
+| `{n}` pull request<br>`{n}` pull requests | **1, 21, 31:** `{n}` пул-реквест<br>**2, 3, 4:** `{n}` пул-реквеста<br>**0, 5, 6, 0.5:** `{n}` пул-реквестов |
+| `{n}` failing | **1, 21, 31:** `{n}` с ошибкой<br>**2, 3, 4:** `{n}` с ошибками<br>**0, 5, 6, 0.5:** `{n}` с ошибками |
+| `{n}` running | **1, 21, 31:** `{n}` выполняется<br>**2, 3, 4:** `{n}` выполняются<br>**0, 5, 6, 0.5:** `{n}` выполняются |
+| `{n}` uploading | **1, 21, 31:** `{n}` загружается<br>**2, 3, 4:** `{n}` загружаются<br>**0, 5, 6, 0.5:** `{n}` загружаются |
+| · `{n}` passed | · пройдено: `{n}` |
+| · `{n}` passed, `{n2}` failed | · пройдено: `{n}`, не пройдено: `{n2}` |
+| · `{n}` passed, `{n2}` pending | · пройдено: `{n}`, ожидают: `{n2}` |
+| · `{n}` passed, `{n2}` failed, `{n3}` pending | · пройдено: `{n}`, не пройдено: `{n2}`, ожидают: `{n3}` |
+| · `{n}` paused | · `{n}` приостановлено |
 
 ## Hints with the name their place shows
 
@@ -1178,6 +1236,10 @@ Lines of the English column are spellings of the same sentence.
 | After │ `{n}` year<br>After │ `{n}` years | **1, 21, 31:** Через │ `{n}` год<br>**2, 3, 4:** Через │ `{n}` года<br>**0, 5, 6, 0.5:** Через │ `{n}` лет | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
 | `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | Рабочие копии, ожидающие удаления: `{n}` │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
 | Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | Также связан с другими тредами: │ `{n}` | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| Create it │ inside `{name}` │ . | Папка будет создана │ в `{name}` │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| Create it │ at the vault root │ . | Папка будет создана │ в корне хранилища │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| `{n}` │ PRs | `{n}` │ PR | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| `{n}` │ PRs │ · │ `{n2}` │ failing | **1, 21, 31:** `{n}` │ PR │ · │ `{n2}` │ с ошибкой<br>**2, 3, 4, 0, 5, 6, 0.5:** `{n}` │ PR │ · │ `{n2}` │ с ошибками | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
 
 ## Window titles
 

@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6195 |
+| translated | 6217 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 706 |
+| templates | 764 |
 | hints with the name their place shows | 154 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 116 |
+| sentences translated as one unit | 120 |
 | window titles | 37 |
 
 ## Strings
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex memory |
-| [2](strings-02.md) | Codex Parent | Failed to load models |
-| [3](strings-03.md) | Failed to load PDF: | MCP HTTP request failed |
-| [4](strings-04.md) | MCP in | Project ids whose rows are collapsed. |
-| [5](strings-05.md) | Project information | Show pull request above the composer |
-| [6](strings-06.md) | Show QR for phone | Usage machine |
-| [7](strings-07.md) | Usage machine: | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex authorization was declined. Start… |
+| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to load git diff |
+| [3](strings-03.md) | Failed to load HTML preview. | Maximum turns reached |
+| [4](strings-04.md) | Maximum UTF-8 size of a completion notif… | Progressive Skill |
+| [5](strings-05.md) | Progressive Skill plugin details | Show in files |
+| [6](strings-06.md) | Show in sidebar | Updating results |
+| [7](strings-07.md) | Updating task | 🧠 Extended |
 
 ## Templates
 
@@ -799,6 +799,64 @@ examples of the numbers it is used for.
 | `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | Dateien ab 10 MB im Thread-Speicher archivierter Threads: `{n}` (Threads: `{n2}`). Beim Löschen bleiben kleinere Dateien wie Berichte erhalten, und der Gesprächsverlauf ist nicht betroffen. |
 | `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | **1:** `{n}` davon hat nicht committete Änderungen, die beim Entfernen verloren gehen. Ihre Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden.<br>**0, 2, 3:** `{n}` davon haben nicht committete Änderungen, die beim Entfernen verloren gehen. Ihre Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden. |
 | · `{n}` with uncommitted changes | · mit nicht committeten Änderungen: `{n}` |
+| "`{name}`" will be permanently removed. Any references in the task description will be removed too. This cannot be undone. | „`{name}`“ wird endgültig entfernt. Verweise darauf in der Aufgabenbeschreibung werden ebenfalls entfernt. Das kann nicht rückgängig gemacht werden. |
+| "`{name}`" will no longer be listed on this task. The thread itself is not deleted; re-attach it with bb tasks attach. | „`{name}`“ wird nicht mehr bei dieser Aufgabe aufgeführt. Der Thread selbst wird nicht gelöscht; mit bb tasks attach lässt er sich wieder anhängen. |
+| Delete folder “`{name}`”? | Ordner „`{name}`“ löschen? |
+| Delete label “`{name}`”? | Label „`{name}`“ löschen? |
+| Folder “`{name}`” was already deleted. | Der Ordner „`{name}`“ wurde bereits gelöscht. |
+| Could not load the folder's contents: {message} | Inhalt des Ordners konnte nicht geladen werden: {message} |
+| Sub-task of `{name}`-`{n}`… | Unteraufgabe von `{name}`-`{n}`… |
+| `{n}` agents | **1:** `{n}` Agent<br>**0, 2, 3:** `{n}` Agents |
+| `{n}` agents working | **1:** `{n}` Agent arbeitet<br>**0, 2, 3:** `{n}` Agents arbeiten |
+| `{n}` labels | **1:** `{n}` Label<br>**0, 2, 3:** `{n}` Labels |
+| `{n}` open tasks | **1:** `{n}` offene Aufgabe<br>**0, 2, 3:** `{n}` offene Aufgaben |
+| Worktree · `{name}` · `{name2}` | Worktree · `{name}` · `{name2}` |
+| Worktree · `{name}` · default | Worktree · `{name}` · Standard |
+| Worktree · default · `{name}` | Worktree · Standard · `{name}` |
+| Pull request #`{n}`: `{name}` (Open) | Pull Request #`{n}`: `{name}` (offen) |
+| Pull request #`{n}`: `{name}` (Draft) | Pull Request #`{n}`: `{name}` (Entwurf) |
+| Pull request #`{n}`: `{name}` (Merged) | Pull Request #`{n}`: `{name}` (gemergt) |
+| Pull request #`{n}`: `{name}` (Closed) | Pull Request #`{n}`: `{name}` (geschlossen) |
+| Over the 25 MB attachment limit (`{n}` MB) | Über dem Anhangslimit von 25 MB (`{n}` MB) |
+| The comment posted, but `{n}` attachment failed to upload — retry below.<br>The comment posted, but `{n}` attachments failed to upload — retry below. | **1:** Der Kommentar wurde veröffentlicht, aber `{n}` Anhang konnte nicht hochgeladen werden – versuche es unten erneut.<br>**0, 2, 3:** Der Kommentar wurde veröffentlicht, aber `{n}` Anhänge konnten nicht hochgeladen werden – versuche es unten erneut. |
+| Used by `{n}` task — removing it detaches them.<br>Used by `{n}` tasks — removing it detaches them. | **1:** Wird von `{n}` Aufgabe verwendet – beim Löschen wird es davon entfernt.<br>**0, 2, 3:** Wird von `{n}` Aufgaben verwendet – beim Löschen wird es davon entfernt. |
+| `{n}` project move to the top level. No tasks are deleted.<br>`{n}` projects move to the top level. No tasks are deleted. | **1:** `{n}` Projekt wird auf die oberste Ebene verschoben. Es werden keine Aufgaben gelöscht.<br>**0, 2, 3:** `{n}` Projekte werden auf die oberste Ebene verschoben. Es werden keine Aufgaben gelöscht. |
+| `{n}` subfolder move to the top level. No tasks are deleted.<br>`{n}` subfolders move to the top level. No tasks are deleted. | **1:** `{n}` Unterordner wird auf die oberste Ebene verschoben. Es werden keine Aufgaben gelöscht.<br>**0, 2, 3:** `{n}` Unterordner werden auf die oberste Ebene verschoben. Es werden keine Aufgaben gelöscht. |
+| `{n}` project and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` project and `{n2}` subfolders move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolders move to the top level. No tasks are deleted. | Projekte (`{n}`) und Unterordner (`{n2}`) werden auf die oberste Ebene verschoben. Es werden keine Aufgaben gelöscht. |
+| Could not create a note: {message} | Notiz konnte nicht erstellt werden: {message} |
+| Could not delete `{name}`: {message} | `{name}` konnte nicht gelöscht werden: {message} |
+| Could not move `{name}`: {message} | `{name}` konnte nicht verschoben werden: {message} |
+| Could not reorder files: {message} | Dateien konnten nicht neu angeordnet werden: {message} |
+| Could not save a copy: {message} | Kopie konnte nicht gespeichert werden: {message} |
+| Moved `{name}`, but could not preserve its drop position: {message} | `{name}` verschoben, aber die Ablageposition konnte nicht beibehalten werden: {message} |
+| Invalid vault path: `{name}` | Ungültiger Vault-Pfad: `{name}` |
+| Changes · `{n}` worktrees | Änderungen · `{n}` Worktrees |
+| All changes: `{n}` file<br>All changes: `{n}` files | **1:** Alle Änderungen: `{n}` Datei<br>**0, 2, 3:** Alle Änderungen: `{n}` Dateien |
+| All changes: `{n}` file, +`{n2}` -`{n3}`<br>All changes: `{n}` files, +`{n2}` -`{n3}` | Alle Änderungen – Dateien: `{n}`, +`{n2}` -`{n3}` |
+| All changes in `{n}` worktrees: `{n2}` file<br>All changes in `{n}` worktrees: `{n2}` files | **1:** Alle Änderungen in `{n}` Worktrees: `{n2}` Datei<br>**0, 2, 3:** Alle Änderungen in `{n}` Worktrees: `{n2}` Dateien |
+| All changes in `{n}` worktrees: `{n2}` file, +`{n3}` -`{n4}`<br>All changes in `{n}` worktrees: `{n2}` files, +`{n3}` -`{n4}` | Alle Änderungen in `{n}` Worktrees – Dateien: `{n2}`, +`{n3}` -`{n4}` |
+| Changed files: {label}, `{n}` file<br>Changed files: {label}, `{n}` files | Geänderte Dateien ({label}): `{n}` |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}` | Geänderte Dateien ({label}): `{n}`, +`{n2}` -`{n3}` |
+| Changed files: {label}, `{n}` file, `{n2}` paused<br>Changed files: {label}, `{n}` files, `{n2}` paused | Geänderte Dateien ({label}): `{n}`, pausiert: `{n2}` |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`, `{n4}` paused<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}`, `{n4}` paused | Geänderte Dateien ({label}): `{n}`, +`{n2}` -`{n3}`, pausiert: `{n4}` |
+| Couldn't refresh: {message}. Showing the last known status. | Aktualisierung fehlgeschlagen: {message}. Der zuletzt bekannte Status wird angezeigt. |
+| No local changes relative to `{name}`. | Keine lokalen Änderungen gegenüber `{name}`. |
+| Show image preview for `{name}` | Bildvorschau für `{name}` anzeigen |
+| Show raw SVG diff for `{name}` | Rohen SVG-Diff für `{name}` anzeigen |
+| `{n}` more file not shown<br>`{n}` more files not shown | **1:** `{n}` weitere Datei nicht angezeigt<br>**0, 2, 3:** `{n}` weitere Dateien nicht angezeigt |
+| Open BB thread `{name}` | BB-Thread `{name}` öffnen |
+| No open pull requests in `{name}`. | Keine offenen Pull Requests in `{name}`. |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ({message}) | GitHub CLI konnte GitHub nicht erreichen. Prüfe dein Netzwerk oder deinen Schlüsselbund; das Plugin versucht es selbst erneut. ({message}) |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. ({message}) | GitHub CLI ist nicht verfügbar oder nicht authentifiziert. Installiere es von cli.github.com, führe \`gh auth login\` aus und lade das Plugin dann neu. ({message}) |
+| `{n}` pull request<br>`{n}` pull requests | **1:** `{n}` Pull Request<br>**0, 2, 3:** `{n}` Pull Requests |
+| `{n}` failing | **1:** `{n}` schlägt fehl<br>**0, 2, 3:** `{n}` schlagen fehl |
+| `{n}` running | **1:** `{n}` läuft<br>**0, 2, 3:** `{n}` laufen |
+| `{n}` uploading | **1:** `{n}` wird hochgeladen<br>**0, 2, 3:** `{n}` werden hochgeladen |
+| · `{n}` passed | · bestanden: `{n}` |
+| · `{n}` passed, `{n2}` failed | · bestanden: `{n}`, fehlgeschlagen: `{n2}` |
+| · `{n}` passed, `{n2}` pending | · bestanden: `{n}`, ausstehend: `{n2}` |
+| · `{n}` passed, `{n2}` failed, `{n3}` pending | · bestanden: `{n}`, fehlgeschlagen: `{n2}`, ausstehend: `{n3}` |
+| · `{n}` paused | · pausiert: `{n}` |
 
 ## Hints with the name their place shows
 
@@ -1173,6 +1231,10 @@ Lines of the English column are spellings of the same sentence.
 | After │ `{n}` year<br>After │ `{n}` years | **1:** Nach │ `{n}` Jahr<br>**0, 2, 3:** Nach │ `{n}` Jahren | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
 | `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | Checkouts, die auf Entfernung warten: `{n}` │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
 | Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | Auch verknüpft mit weiteren Threads: │ `{n}` | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| Create it │ inside `{name}` │ . | Er wird │ in `{name}` erstellt │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| Create it │ at the vault root │ . | Er wird │ im Stammverzeichnis des Vaults erstellt │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| `{n}` │ PRs | **1:** `{n}` │ PR<br>**0, 2, 3:** `{n}` │ PRs | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| `{n}` │ PRs │ · │ `{n2}` │ failing | **1:** `{n}` │ PRs │ · │ `{n2}` │ schlägt fehl<br>**0, 2, 3:** `{n}` │ PRs │ · │ `{n2}` │ schlagen fehl | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
 
 ## Window titles
 

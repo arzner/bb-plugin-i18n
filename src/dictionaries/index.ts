@@ -217,13 +217,13 @@ export const ROWS: Readonly<Record<DictionaryLocale, readonly RowEntry[]>> = {
 };
 
 export const DICTIONARY_SIZES: Readonly<Record<DictionaryLocale, number>> = {
-  de: 6195,
-  es: 4924,
-  ja: 5037,
-  ko: 4976,
-  "pt-BR": 4924,
-  ru: 6301,
-  uk: 4968,
-  "zh-CN": 6236,
-  "zh-TW": 4976,
+  de: 6217,
+  es: 4947,
+  ja: 5060,
+  ko: 4999,
+  "pt-BR": 4947,
+  ru: 6323,
+  uk: 4991,
+  "zh-CN": 6258,
+  "zh-TW": 4999,
 };

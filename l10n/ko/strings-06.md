@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Writing plan | 계획 작성 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Writing visualization… | 시각화 작성 중… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
+| Written when you use the Commit action. | 커밋 작업을 사용할 때 작성됩니다. | SettingsView (hint) | `src/bb-0.51-07.json` |
+| Wrote file | 파일 씀 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Wrote files | 파일 씀 | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
+| Wrote plan | 계획 작성함 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI(Grok/X 구독) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| XHigh | 매우 높음 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Yellow | 노란색 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
+| Yes | 예 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
+| Yesterday | 어제 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| You | 나 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-10.json` |
+| You can close this window. | 이 창을 닫아도 됩니다. | index (message) | `src/bb-0.51-07.json` |
+| You do not have permission to rename this item. | 이 항목의 이름을 변경할 권한이 없습니다. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
+| Your bb will be reachable again at: | 다음 주소에서 다시 bb에 접속할 수 있습니다: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 브라우저가 이 기기의 bb에 대한 액세스를 차단했습니다. 브라우저 설정에서 이 사이트의 로컬 네트워크 액세스를 허용한 다음 bb를 다시 불러오세요. | SettingsView (text) | `src/bb-0.51-07.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | 브라우저가 복사를 차단했습니다. 코드가 선택되어 있으니 직접 복사하세요. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | 브라우저가 복사를 차단했습니다. URL이 선택되어 있으니 직접 복사하세요. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Codex 세션이 만료되었습니다. 로그인하려면 기본 머신에서 \`codex login\`을 실행하세요 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| Your devices must be able to reach this address; localhost won’t work. | 기기가 이 주소에 접속할 수 있어야 합니다. localhost는 작동하지 않습니다. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Your enabled plugins are running again. | 사용 설정한 플러그인이 다시 실행 중입니다. | index (description) | `src/bb-0.51-07.json` |
+| Your message edit is in the composer | 메시지 편집 내용이 입력창에 있습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Your messages | 내 메시지 | ThreadOutline (label) | `src/bb-0.51-07.json` |
 | Your phone reaches bb over the same routes as your machines. | 휴대폰은 머신과 같은 경로로 bb에 접속합니다. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
 | Your provider subscription usage. | 공급자 구독 사용량입니다. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Your queued message edit is in the composer | 대기 중인 메시지 편집 내용이 입력창에 있습니다 | thread-detail (text) | `src/bb-0.51-07.json` |

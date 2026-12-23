@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not load vaults: | 보관소를 불러올 수 없음: | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not load worktrees. Select Existing worktree to retry. | 워크트리를 불러올 수 없습니다. 다시 시도하려면 기존 워크트리를 선택하세요. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Could not load. | 불러올 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 | Could not make a pairing code. | 페어링 코드를 만들 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | Plugin Guide를 열 수 없습니다 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not open this file | 이 파일을 열 수 없습니다 | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
@@ -872,6 +875,8 @@
 | Git status, changed files and the Diff tab for each environment | 각 환경의 Git 상태, 변경된 파일, diff 탭 | marketplace, plugin git (description, manifest.description) | `src/bb-0.51-09.json` |
 | Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches. | 에이전트가 git worktree add로 추가한 것처럼 BB가 만들지 않은 프로젝트의 Git 워크트리입니다. 제거해도 브랜치는 유지됩니다. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-09.json` |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. () | GitHub CLI가 GitHub에 연결하지 못했습니다. 네트워크나 키체인을 확인하세요. 플러그인이 자동으로 다시 시도합니다. () |  | `src/bb-0.52-templates.json` |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. () | GitHub CLI를 사용할 수 없거나 인증되지 않았습니다. cli.github.com에서 설치하고 \`gh auth login\`을 실행한 다음 플러그인을 다시 불러오세요. () |  | `src/bb-0.52-templates.json` |
 | GitHub CLI not authenticated | GitHub CLI가 인증되지 않음 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI를 사용할 수 없음 — 다시 시도하는 중 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1007,11 +1012,5 @@
 | In another project | 다른 프로젝트에 있음 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | In context | 컨텍스트에 포함됨 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 진행 중 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
-| In progress | 진행 중 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | 리포지토리 내<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
-| In Review | 검토 중 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
-| Inbox | 받은 편지함 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incident debug | 장애 디버깅 | plugin skills (label) | `src/bb-0.51-03.json` |
-| Include a project directory | 프로젝트 디렉터리 포함 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

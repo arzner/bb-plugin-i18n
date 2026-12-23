@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Page unavailable | 페이지를 사용할 수 없음 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Pair | 페어링 | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
+| Pair your phone | 휴대폰 페어링 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pairing code | 페어링 코드 | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
+| Palette | 팔레트 | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | 팔레트는 diff와 파일 미리 보기의 구문 색상을 포함해 bb의 색상을 바꿉니다. 기본 제공 팔레트를 선택하거나 프롬프트로 새로 만드세요. | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
+| Pane arrangement | 창 배치 | workspace-route (aria-label) | `src/bb-0.51-05.json` |
+| Pane IDs must be unique | 창 ID는 고유해야 합니다 | index (message) | `src/bb-0.51-05.json` |
+| Panel | 패널 | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
+| Panel tab | 패널 탭 | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
+| Parent | 상위 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | 상위 스레드<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | 상위 Account Pooler 사용 가능 | plugin account-pool (label) | `src/bb-0.52-04.json` |
+| Parent thread | 상위 스레드 | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
+| Parent thread unavailable | 상위 스레드를 사용할 수 없음 | index (text) | `src/bb-0.51-05.json` |
+| Pass --origin with the address you open bb at. | bb를 여는 주소를 --origin으로 전달하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Passing | 통과 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Paste | 붙여넣기 | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
 | Paste code#state here | 여기에 code#state 붙여넣기 | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
 | Paste the address the browser ended on | 브라우저가 마지막으로 도착한 주소 붙여넣기 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | 코드 붙여넣기 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -866,6 +884,11 @@
 | Set how many warm worktrees a project keeps | 프로젝트가 유지할 준비된 워크트리 수 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Set priority | 우선순위 설정 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | 우선순위 설정… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | 우선순위 설정, 현재 높음 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | 우선순위 설정, 현재 낮음 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | 우선순위 설정, 현재 중간 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | 우선순위 설정, 현재 우선순위 없음 |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | 우선순위 설정, 현재 긴급 |  | `src/bb-0.52-templates.json` |
 | Set priority… | 우선순위 설정… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 한 머신의 작업 사본에만 개수 설정(\`bb host list\`가 출력하는 ID) | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Set up | 설정 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
@@ -984,27 +1007,5 @@
 | Sidebar header plugin crashed | 사이드바 헤더 플러그인이 충돌했습니다 | index (text) | `src/bb-0.51-06.json` |
 | Sidebar navigation | 사이드바 탐색 | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
 | Sidebar navigation plugin crashed | 사이드바 탐색 플러그인이 충돌했습니다 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar pagination | 사이드바 페이지 나누기 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | 사이드바 창 ID는 고유해야 합니다 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar split sizes must be normalized | 사이드바 분할 크기는 정규화되어야 합니다 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab group keys must match their IDs | 사이드바 탭 그룹 키는 ID와 일치해야 합니다 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab groups must map one-to-one to panes | 사이드바 탭 그룹은 창과 일대일로 대응해야 합니다 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar thread list | 사이드바 스레드 목록 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Sign in | 로그인 | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
-| Sign in again | 다시 로그인 | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Sign in again from the app | 앱에서 다시 로그인하세요 | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in again… | 다시 로그인… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in another device | 다른 기기 로그인 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sign in at claude.ai, then paste the code from the final page. | claude.ai에서 로그인한 다음 마지막 페이지의 코드를 붙여넣으세요. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in other browsers, phones and computers to this bb. | 다른 브라우저, 휴대폰, 컴퓨터를 이 bb에 로그인시킵니다. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | 로그인 대상: | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect again… | bb Connect에 다시 로그인… | index (unauthorized) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect… | bb Connect에 로그인… | index (no-credential) | `src/bb-0.51-06.json` |
-| Sign in to Claude | Claude에 로그인 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in to Codex | Codex에 로그인 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | 로그인하여 이 bb를 getbb.app 계정에 연결하세요. 원격 액세스와 제목 및 커밋 메시지 생성 같은 호스팅 서비스에 사용됩니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale | Tailscale에 로그인 | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale on the machine running this bb server. | 이 bb 서버를 실행하는 머신에서 Tailscale에 로그인하세요. | plugin tailscale (body) | `src/bb-0.51-10.json` |
-| Sign in to this bb | 이 bb에 로그인 | PairingScreen (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

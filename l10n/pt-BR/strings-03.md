@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In Review | Em revisão | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
+| Inbox | Entrada | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incident debug | Depuração de incidentes | plugin skills (label) | `src/bb-0.51-03.json` |
+| Include a project directory | Incluir um diretório de projeto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Include hosts added in the future. Only macOS and Windows hosts are supported. | Incluir hosts adicionados no futuro. Só hosts macOS e Windows são suportados. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 | Included | Incluído | plugin skills (label) | `src/bb-0.51-03.json` |
 | Included in plugin | Incluído no plugin | plugin skills (text) | `src/bb-0.51-03.json` |
 | Included plugins cannot be uninstalled. | Plugins incluídos não podem ser desinstalados. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -563,15 +568,20 @@
 | New annotation | Nova anotação | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | Nova automação | plugin automations (label) | `src/bb-0.51-12.json` |
 | New automation options | Opções de “Nova automação” |  | `src/bb-0.52-04.json` |
+| New Backlog task | Nova tarefa: Backlog |  | `src/bb-0.52-templates.json` |
 | New bb skill | Nova habilidade do bb | plugin skills (label) | `src/bb-0.51-04.json` |
 | New bb skill options | Opções de “Nova habilidade do bb” |  | `src/bb-0.52-04.json` |
 | New branch | Nova branch | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch from: | Nova branch a partir de: | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | Prefixo de novas branches | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| New Canceled task | Nova tarefa: Cancelada |  | `src/bb-0.52-templates.json` |
 | New display name | Novo nome de exibição | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| New Done task | Nova tarefa: Concluído |  | `src/bb-0.52-templates.json` |
 | New folder | Nova pasta | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | Nome da nova pasta | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
 | New folder… | Nova pasta… | plugin tasks (text) | `src/bb-0.51-09.json` |
+| New In Progress task | Nova tarefa: Em andamento |  | `src/bb-0.52-templates.json` |
+| New In Review task | Nova tarefa: Em revisão |  | `src/bb-0.52-templates.json` |
 | New issue | Nova issue | plugin github (text) | `src/bb-0.51-09.json` |
 | New label | Nova etiqueta | plugin tasks (text) | `src/bb-0.51-09.json` |
 | New manual address | Novo endereço manual | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
@@ -593,6 +603,7 @@
 | New thread in this environment | Nova conversa neste ambiente | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | Nova conversa na seção “Conversas” |  | `core.json` |
 | New thread options | Opções de “Nova conversa” |  | `src/bb-0.52-04.json` |
+| New Todo task | Nova tarefa: A fazer |  | `src/bb-0.52-templates.json` |
 | New window | Nova janela | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | Novo worktree | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest compatible | Mais recente compatível |  | `src/bb-0.52-04.json` |
@@ -662,6 +673,8 @@
 | No hosts available. | Nenhum host disponível. | plugin concurrency-limit, plugin keep-awake (text, description) | `src/bb-0.51-09.json` |
 | No installed plugin left unused versions behind. | Nenhum plugin instalado deixou versões sem uso. | index (description) | `src/bb-0.51-04.json` |
 | No installed plugins track updates. | Nenhum plugin instalado acompanha atualizações. | SettingsView (text) | `src/bb-0.51-04.json` |
+| No issues in the tracked repos. | Nenhuma issue nos repositórios acompanhados. |  | `src/bb-0.52-templates.json` |
+| No issues match this filter. | Nenhuma issue corresponde a este filtro. |  | `src/bb-0.52-templates.json` |
 | No labels in repo | Nenhuma etiqueta no repositório | plugin github (text) | `src/bb-0.51-09.json` |
 | No labels in this project. | Nenhuma etiqueta neste projeto. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No labels yet. | Nenhuma etiqueta ainda. | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -700,6 +713,8 @@
 | No notifications yet. | Nenhuma notificação ainda. | NotificationCenterPanel (text) | `src/bb-0.51-04.json` |
 | No one assigned | Ninguém atribuído | plugin github (text) | `src/bb-0.51-09.json` |
 | No online machines | Nenhuma máquina online | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| No open pull requests in the tracked repos. | Nenhum pull request aberto nos repositórios acompanhados. |  | `src/bb-0.52-templates.json` |
+| No open pull requests in this project's repos. | Nenhum pull request aberto nos repositórios deste projeto. |  | `src/bb-0.52-templates.json` |
 | No other devices are signed in. | Nenhum outro dispositivo conectado. | SettingsView (text) | `src/bb-0.52-01.json` |
 | no output — silent gate, nothing surfaced | sem saída — verificação silenciosa, nada a relatar | plugin automations (text) | `src/bb-0.52-04.json` |
 | No plugins match these category filters. | Nenhum plugin corresponde a estes filtros de categoria. | ToolsView (message) | `src/bb-0.51-04.json` |
@@ -721,6 +736,8 @@
 | No providers available. Install a provider plugin in Settings → Plugins. | Nenhum provedor disponível. Instale um plugin de provedor em Ajustes → Plugins. | SettingsView (text) | `src/bb-0.51-04.json` |
 | No providers report usage limits on this machine. | Nenhum provedor informa limites de uso nesta máquina. | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | No pull request is linked to this thread yet — pick one: | Nenhum pull request vinculado a esta conversa ainda — escolha um: | plugin github (text) | `src/bb-0.51-09.json` |
+| No pull requests in the tracked repos. | Nenhum pull request nos repositórios acompanhados. |  | `src/bb-0.52-templates.json` |
+| No pull requests match this filter. | Nenhum pull request corresponde a este filtro. |  | `src/bb-0.52-templates.json` |
 | No renderable diff for this file. | Nenhum diff exibível para este arquivo. | plugin git (text) | `src/bb-0.52-04.json` |
 | No results | Sem resultados | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | Nenhum resultado corresponde à sua busca. | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -998,23 +1015,5 @@
 | Ownership change failed | Falha na troca de proprietário |  | `src/bb-0.52-04.json` |
 | Page | Página | plugin automations (text) | `src/bb-0.52-04.json` |
 | Page blocked | Página bloqueada | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Page unavailable | Página indisponível | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Pair | Parear | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
-| Pair your phone | Parear celular | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pairing code | Código de pareamento | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
-| Palette | Paleta | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
-| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | As paletas mudam as cores do bb, incluindo as cores de sintaxe nos diffs e nas prévias de arquivos. Escolha uma paleta integrada ou crie uma a partir de um prompt. | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
-| Pane arrangement | Disposição dos painéis | workspace-route (aria-label) | `src/bb-0.51-05.json` |
-| Pane IDs must be unique | Os IDs dos painéis devem ser únicos | index (message) | `src/bb-0.51-05.json` |
-| Panel | Painel | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
-| Panel tab | Aba do painel | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
-| Parent | Mãe | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
-| parent | conversa mãe<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
-| Parent Account Pooler available | Account Pooler pai disponível | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Parent thread | Conversa mãe | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
-| Parent thread unavailable | Conversa mãe indisponível | index (text) | `src/bb-0.51-05.json` |
-| Pass --origin with the address you open bb at. | Passe --origin com o endereço em que você abre o bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | Aprovadas | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
-| Paste | Colar | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

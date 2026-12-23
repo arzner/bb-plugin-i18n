@@ -902,3 +902,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | a retention policy's option "After 1 week" | „Nach 1 Woche“, „Nach 30 Tagen“ (a row, the period in the dative) |
 | a count and a size in one short line ("5 threads · 1.2 GB") | „Threads: 5 · 1.2 GB“ |
 | not used in {period} | „{period} lang nicht verwendet“ (nominative: „30 Tage lang“) |
+
+## Docs, Tasks, Git, GitHub, GitHub PR Status (#273, tier 2, part 2)
+
+| English | de |
+|---|---|
+| a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: „Unteraufgabe von QA-4…“ |
+| bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | Standard: „Worktree · main · Standard“ |
+| the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: „bestanden: 3, fehlgeschlagen: 1, ausstehend: 2“; alone in a badge the count first: „2 schlagen fehl“, „1 läuft“ |
+| the Git plugin's tally ("3 files, +10 -2") after a label | „Geänderte Dateien (Nicht committet): 3, +10 -2“, „Alle Änderungen – Dateien: 3, +10 -2“ |
+| paused (worktrees on a paused machine) | pausiert: „· pausiert: 1“ |

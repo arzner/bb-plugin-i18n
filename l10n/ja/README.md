@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5037 |
+| translated | 5060 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 703 |
+| templates | 761 |
 | hints with the name their place shows | 154 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 111 |
+| sentences translated as one unit | 115 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy message |
-| [2](strings-02.md) | Copy notification | I have the app |
-| [3](strings-03.md) | I've quit it | Other machines and your phone connect to… |
-| [4](strings-04.md) | Other machines cannot reach localhost. U… | Show Mermaid source |
-| [5](strings-05.md) | Show messages from before a context clea… | Workflow run |
-| [6](strings-06.md) | Workflow run not found. | ⚡ agent |
+| [1](strings-01.md) | % left | Copy markdown |
+| [2](strings-02.md) | Copy marketplace link | How the agent calls tools |
+| [3](strings-03.md) | How the list groups threads: by project,… | Operation update |
+| [4](strings-04.md) | Optional | Show changed files and the merge base ab… |
+| [5](strings-05.md) | Show Claude Code's own approval prompts… | Which account new conversations start on… |
+| [6](strings-06.md) | Which connections agents can use in this… | ⚡ agent |
 
 ## Templates
 
@@ -792,6 +792,64 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | アーカイブ済みスレッド`{n2}`件のストレージに10 MB以上のファイルが`{n}`件あります。削除してもレポートなどの小さいファイルは残り、会話履歴にも影響しません。 |
 | `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | そのうち`{n}`件に未コミットの変更があり、削除すると失われます。ブランチは残ります。この操作は元に戻せません。 |
 | · `{n}` with uncommitted changes | · 未コミットの変更あり：`{n}`件 |
+| "`{name}`" will be permanently removed. Any references in the task description will be removed too. This cannot be undone. | 「`{name}`」は完全に削除されます。タスクの説明にある参照も削除されます。この操作は元に戻せません。 |
+| "`{name}`" will no longer be listed on this task. The thread itself is not deleted; re-attach it with bb tasks attach. | 「`{name}`」はこのタスクに表示されなくなります。スレッド自体は削除されません。bb tasks attach で再び関連付けられます。 |
+| Delete folder “`{name}`”? | フォルダー「`{name}`」を削除しますか？ |
+| Delete label “`{name}`”? | ラベル「`{name}`」を削除しますか？ |
+| Folder “`{name}`” was already deleted. | フォルダー「`{name}`」はすでに削除されています。 |
+| Could not load the folder's contents: {message} | フォルダーの内容を読み込めませんでした：{message} |
+| Sub-task of `{name}`-`{n}`… | `{name}`-`{n}` のサブタスク… |
+| `{n}` agents | `{n}`個のエージェント |
+| `{n}` agents working | `{n}`個のエージェントが作業中 |
+| `{n}` labels | `{n}`個のラベル |
+| `{n}` open tasks | `{n}`件の未完了タスク |
+| Worktree · `{name}` · `{name2}` | ワークツリー · `{name}` · `{name2}` |
+| Worktree · `{name}` · default | ワークツリー · `{name}` · デフォルト |
+| Worktree · default · `{name}` | ワークツリー · デフォルト · `{name}` |
+| Pull request #`{n}`: `{name}` (Open) | プルリクエスト #`{n}`：`{name}`（オープン） |
+| Pull request #`{n}`: `{name}` (Draft) | プルリクエスト #`{n}`：`{name}`（下書き） |
+| Pull request #`{n}`: `{name}` (Merged) | プルリクエスト #`{n}`：`{name}`（マージ済み） |
+| Pull request #`{n}`: `{name}` (Closed) | プルリクエスト #`{n}`：`{name}`（クローズ） |
+| Over the 25 MB attachment limit (`{n}` MB) | 添付ファイルの上限 25 MB を超えています（`{n}` MB） |
+| The comment posted, but `{n}` attachment failed to upload — retry below.<br>The comment posted, but `{n}` attachments failed to upload — retry below. | コメントは投稿されましたが、`{n}`件の添付ファイルをアップロードできませんでした。下で再試行してください。 |
+| Used by `{n}` task — removing it detaches them.<br>Used by `{n}` tasks — removing it detaches them. | `{n}`件のタスクで使われています。削除するとそれらのタスクから外れます。 |
+| `{n}` project move to the top level. No tasks are deleted.<br>`{n}` projects move to the top level. No tasks are deleted. | `{n}`件のプロジェクトが最上位に移動します。タスクは削除されません。 |
+| `{n}` subfolder move to the top level. No tasks are deleted.<br>`{n}` subfolders move to the top level. No tasks are deleted. | `{n}`件のサブフォルダーが最上位に移動します。タスクは削除されません。 |
+| `{n}` project and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` project and `{n2}` subfolders move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolders move to the top level. No tasks are deleted. | `{n}`件のプロジェクトと`{n2}`件のサブフォルダーが最上位に移動します。タスクは削除されません。 |
+| Could not create a note: {message} | メモを作成できませんでした：{message} |
+| Could not delete `{name}`: {message} | `{name}` を削除できませんでした：{message} |
+| Could not move `{name}`: {message} | `{name}` を移動できませんでした：{message} |
+| Could not reorder files: {message} | ファイルを並べ替えられませんでした：{message} |
+| Could not save a copy: {message} | コピーを保存できませんでした：{message} |
+| Moved `{name}`, but could not preserve its drop position: {message} | `{name}` を移動しましたが、ドロップした位置を保持できませんでした：{message} |
+| Invalid vault path: `{name}` | 無効な保管庫のパス：`{name}` |
+| Changes · `{n}` worktrees | 変更 · `{n}`個のワークツリー |
+| All changes: `{n}` file<br>All changes: `{n}` files | すべての変更：`{n}`個のファイル |
+| All changes: `{n}` file, +`{n2}` -`{n3}`<br>All changes: `{n}` files, +`{n2}` -`{n3}` | すべての変更：`{n}`個のファイル、+`{n2}` -`{n3}` |
+| All changes in `{n}` worktrees: `{n2}` file<br>All changes in `{n}` worktrees: `{n2}` files | `{n}`個のワークツリーのすべての変更：`{n2}`個のファイル |
+| All changes in `{n}` worktrees: `{n2}` file, +`{n3}` -`{n4}`<br>All changes in `{n}` worktrees: `{n2}` files, +`{n3}` -`{n4}` | `{n}`個のワークツリーのすべての変更：`{n2}`個のファイル、+`{n3}` -`{n4}` |
+| Changed files: {label}, `{n}` file<br>Changed files: {label}, `{n}` files | 変更されたファイル：{label}、`{n}`個のファイル |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}` | 変更されたファイル：{label}、`{n}`個のファイル、+`{n2}` -`{n3}` |
+| Changed files: {label}, `{n}` file, `{n2}` paused<br>Changed files: {label}, `{n}` files, `{n2}` paused | 変更されたファイル：{label}、`{n}`個のファイル、一時停止中 `{n2}`件 |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`, `{n4}` paused<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}`, `{n4}` paused | 変更されたファイル：{label}、`{n}`個のファイル、+`{n2}` -`{n3}`、一時停止中 `{n4}`件 |
+| Couldn't refresh: {message}. Showing the last known status. | 更新できませんでした：{message}。最後に確認できた状態を表示しています。 |
+| No local changes relative to `{name}`. | `{name}` と比べてローカルの変更はありません。 |
+| Show image preview for `{name}` | `{name}` の画像プレビューを表示 |
+| Show raw SVG diff for `{name}` | `{name}` の SVG の元の差分を表示 |
+| `{n}` more file not shown<br>`{n}` more files not shown | ほか`{n}`個のファイルは表示されていません |
+| Open BB thread `{name}` | BB スレッド `{name}` を開く |
+| No open pull requests in `{name}`. | `{name}` にオープンなプルリクエストはありません。 |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ({message}) | GitHub CLI が GitHub に接続できませんでした。ネットワークまたはキーチェーンを確認してください。プラグインは自動で再試行します。（{message}） |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. ({message}) | GitHub CLI を利用できないか、認証されていません。cli.github.com からインストールし、\`gh auth login\` を実行してから、プラグインを再読み込みしてください。（{message}） |
+| `{n}` pull request<br>`{n}` pull requests | `{n}`件のプルリクエスト |
+| `{n}` failing | `{n}`件失敗 |
+| `{n}` running | `{n}`件実行中 |
+| `{n}` uploading | `{n}`件アップロード中 |
+| · `{n}` passed | · 成功 `{n}`件 |
+| · `{n}` passed, `{n2}` failed | · 成功 `{n}`件、失敗 `{n2}`件 |
+| · `{n}` passed, `{n2}` pending | · 成功 `{n}`件、保留中 `{n2}`件 |
+| · `{n}` passed, `{n2}` failed, `{n3}` pending | · 成功 `{n}`件、失敗 `{n2}`件、保留中 `{n3}`件 |
+| · `{n}` paused | · 一時停止中 `{n}`件 |
 
 ## Hints with the name their place shows
 
@@ -1145,6 +1203,10 @@ Lines of the English column are spellings of the same sentence.
 | After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}`年後 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
 | `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | 削除待ちの作業コピー：`{n}`件 │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
 | Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | ほかに関連するスレッド： │ `{n}`件 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| Create it │ inside `{name}` │ . | フォルダーを │ `{name}` 内に作成します │ 。 | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| Create it │ at the vault root │ . | フォルダーを │ 保管庫のルートに作成します │ 。 | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| `{n}` │ PRs | `{n}`件の │ PR | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| `{n}` │ PRs │ · │ `{n2}` │ failing | `{n}`件の │ PR │ · 失敗 │ `{n2}`件 │ ∅ | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
 
 ## Window titles
 

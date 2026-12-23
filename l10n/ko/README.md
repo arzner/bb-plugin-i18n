@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4976 |
+| translated | 4999 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 708 |
+| templates | 766 |
 | hints with the name their place shows | 154 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 111 |
+| sentences translated as one unit | 115 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load. |
-| [2](strings-02.md) | Could not make a pairing code. | Include a project directory |
-| [3](strings-03.md) | Include hosts added in the future. Only… | Paste |
-| [4](strings-04.md) | Paste code#state here | Sign in to this bb |
-| [5](strings-05.md) | Sign in to your bb account | Your messages |
-| [6](strings-06.md) | Your phone reaches bb over the same rout… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not load the project's execution d… |
+| [2](strings-02.md) | Could not load vaults: | In Progress |
+| [3](strings-03.md) | In progress | Page blocked |
+| [4](strings-04.md) | Page unavailable | Sidebar navigation plugin crashed |
+| [5](strings-05.md) | Sidebar pagination | Writing files |
+| [6](strings-06.md) | Writing plan | ⚡ agent |
 
 ## Templates
 
@@ -797,6 +797,64 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | 보관된 스레드 `{n2}`개의 저장소에 10MB 이상인 파일이 `{n}`개 있습니다. 삭제해도 보고서 같은 작은 파일은 유지되며 대화 기록에는 영향이 없습니다. |
 | `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 그중 `{n}`개에 커밋하지 않은 변경이 있으며 제거하면 사라집니다. 브랜치는 유지됩니다. 이 작업은 되돌릴 수 없습니다. |
 | · `{n}` with uncommitted changes | · 커밋하지 않은 변경 있음: `{n}`개 |
+| "`{name}`" will be permanently removed. Any references in the task description will be removed too. This cannot be undone. | “`{name}`” 첨부 파일이 영구적으로 제거됩니다. 작업 설명에 있는 참조도 함께 제거됩니다. 이 작업은 되돌릴 수 없습니다. |
+| "`{name}`" will no longer be listed on this task. The thread itself is not deleted; re-attach it with bb tasks attach. | “`{name}`” 스레드가 이 작업에 더 이상 표시되지 않습니다. 스레드 자체는 삭제되지 않으며 bb tasks attach로 다시 연결할 수 있습니다. |
+| Delete folder “`{name}`”? | “`{name}`” 폴더를 삭제하시겠습니까? |
+| Delete label “`{name}`”? | “`{name}`” 레이블을 삭제하시겠습니까? |
+| Folder “`{name}`” was already deleted. | “`{name}`” 폴더는 이미 삭제되었습니다. |
+| Could not load the folder's contents: {message} | 폴더 내용을 불러오지 못했습니다: {message} |
+| Sub-task of `{name}`-`{n}`… | `{name}`-`{n}`의 하위 작업… |
+| `{n}` agents | 에이전트 `{n}`개 |
+| `{n}` agents working | 에이전트 `{n}`개 작업 중 |
+| `{n}` labels | 레이블 `{n}`개 |
+| `{n}` open tasks | 열린 작업 `{n}`개 |
+| Worktree · `{name}` · `{name2}` | 워크트리 · `{name}` · `{name2}` |
+| Worktree · `{name}` · default | 워크트리 · `{name}` · 기본값 |
+| Worktree · default · `{name}` | 워크트리 · 기본값 · `{name}` |
+| Pull request #`{n}`: `{name}` (Open) | 풀 리퀘스트 #`{n}`: `{name}` (열림) |
+| Pull request #`{n}`: `{name}` (Draft) | 풀 리퀘스트 #`{n}`: `{name}` (초안) |
+| Pull request #`{n}`: `{name}` (Merged) | 풀 리퀘스트 #`{n}`: `{name}` (병합됨) |
+| Pull request #`{n}`: `{name}` (Closed) | 풀 리퀘스트 #`{n}`: `{name}` (닫힘) |
+| Over the 25 MB attachment limit (`{n}` MB) | 첨부 파일 한도 25MB 초과(`{n}`MB) |
+| The comment posted, but `{n}` attachment failed to upload — retry below.<br>The comment posted, but `{n}` attachments failed to upload — retry below. | 댓글은 게시되었지만 첨부 파일 `{n}`개를 업로드하지 못했습니다. 아래에서 다시 시도하세요. |
+| Used by `{n}` task — removing it detaches them.<br>Used by `{n}` tasks — removing it detaches them. | 작업 `{n}`개에서 사용 중입니다. 삭제하면 해당 작업에서 제거됩니다. |
+| `{n}` project move to the top level. No tasks are deleted.<br>`{n}` projects move to the top level. No tasks are deleted. | 프로젝트 `{n}`개가 최상위로 이동합니다. 작업은 삭제되지 않습니다. |
+| `{n}` subfolder move to the top level. No tasks are deleted.<br>`{n}` subfolders move to the top level. No tasks are deleted. | 하위 폴더 `{n}`개가 최상위로 이동합니다. 작업은 삭제되지 않습니다. |
+| `{n}` project and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` project and `{n2}` subfolders move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolders move to the top level. No tasks are deleted. | 프로젝트 `{n}`개와 하위 폴더 `{n2}`개가 최상위로 이동합니다. 작업은 삭제되지 않습니다. |
+| Could not create a note: {message} | 메모를 만들지 못했습니다: {message} |
+| Could not delete `{name}`: {message} | 삭제하지 못함(`{name}`): {message} |
+| Could not move `{name}`: {message} | 이동하지 못함(`{name}`): {message} |
+| Could not reorder files: {message} | 파일 순서를 바꾸지 못했습니다: {message} |
+| Could not save a copy: {message} | 사본을 저장하지 못했습니다: {message} |
+| Moved `{name}`, but could not preserve its drop position: {message} | 이동했지만 놓은 위치를 유지하지 못함(`{name}`): {message} |
+| Invalid vault path: `{name}` | 잘못된 보관소 경로: `{name}` |
+| Changes · `{n}` worktrees | 변경 사항 · 워크트리 `{n}`개 |
+| All changes: `{n}` file<br>All changes: `{n}` files | 모든 변경 사항: 파일 `{n}`개 |
+| All changes: `{n}` file, +`{n2}` -`{n3}`<br>All changes: `{n}` files, +`{n2}` -`{n3}` | 모든 변경 사항: 파일 `{n}`개, +`{n2}` -`{n3}` |
+| All changes in `{n}` worktrees: `{n2}` file<br>All changes in `{n}` worktrees: `{n2}` files | 워크트리 `{n}`개의 모든 변경 사항: 파일 `{n2}`개 |
+| All changes in `{n}` worktrees: `{n2}` file, +`{n3}` -`{n4}`<br>All changes in `{n}` worktrees: `{n2}` files, +`{n3}` -`{n4}` | 워크트리 `{n}`개의 모든 변경 사항: 파일 `{n2}`개, +`{n3}` -`{n4}` |
+| Changed files: {label}, `{n}` file<br>Changed files: {label}, `{n}` files | 변경된 파일: {label}, 파일 `{n}`개 |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}` | 변경된 파일: {label}, 파일 `{n}`개, +`{n2}` -`{n3}` |
+| Changed files: {label}, `{n}` file, `{n2}` paused<br>Changed files: {label}, `{n}` files, `{n2}` paused | 변경된 파일: {label}, 파일 `{n}`개, 일시 중지됨 `{n2}`개 |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`, `{n4}` paused<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}`, `{n4}` paused | 변경된 파일: {label}, 파일 `{n}`개, +`{n2}` -`{n3}`, 일시 중지됨 `{n4}`개 |
+| Couldn't refresh: {message}. Showing the last known status. | 새로 고치지 못했습니다: {message}. 마지막으로 확인된 상태를 표시합니다. |
+| No local changes relative to `{name}`. | `{name}` 대비 로컬 변경 사항이 없습니다. |
+| Show image preview for `{name}` | `{name}` 이미지 미리 보기 표시 |
+| Show raw SVG diff for `{name}` | `{name}` 원본 SVG 차이 표시 |
+| `{n}` more file not shown<br>`{n}` more files not shown | 표시되지 않은 파일 `{n}`개 더 있음 |
+| Open BB thread `{name}` | BB 스레드 `{name}` 열기 |
+| No open pull requests in `{name}`. | `{name}`에 열린 풀 리퀘스트가 없습니다. |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ({message}) | GitHub CLI가 GitHub에 연결하지 못했습니다. 네트워크나 키체인을 확인하세요. 플러그인이 자동으로 다시 시도합니다. ({message}) |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. ({message}) | GitHub CLI를 사용할 수 없거나 인증되지 않았습니다. cli.github.com에서 설치하고 \`gh auth login\`을 실행한 다음 플러그인을 다시 불러오세요. ({message}) |
+| `{n}` pull request<br>`{n}` pull requests | 풀 리퀘스트 `{n}`개 |
+| `{n}` failing | `{n}`개 실패 |
+| `{n}` running | `{n}`개 실행 중 |
+| `{n}` uploading | `{n}`개 업로드 중 |
+| · `{n}` passed | · 통과 `{n}`개 |
+| · `{n}` passed, `{n2}` failed | · 통과 `{n}`개, 실패 `{n2}`개 |
+| · `{n}` passed, `{n2}` pending | · 통과 `{n}`개, 대기 중 `{n2}`개 |
+| · `{n}` passed, `{n2}` failed, `{n3}` pending | · 통과 `{n}`개, 실패 `{n2}`개, 대기 중 `{n3}`개 |
+| · `{n}` paused | · 일시 중지됨 `{n}`개 |
 
 ## Hints with the name their place shows
 
@@ -1151,6 +1209,10 @@ Lines of the English column are spellings of the same sentence.
 | After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}`년 후 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
 | `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | 제거 대기 중인 작업 사본: `{n}`개 │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
 | Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | 다른 연결된 스레드: │ `{n}`개 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| Create it │ inside `{name}` │ . | 폴더를 │ `{name}` 안에 만듭니다 │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| Create it │ at the vault root │ . | 폴더를 │ 보관소 루트에 만듭니다 │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| `{n}` │ PRs | PR │ `{n}`개 | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| `{n}` │ PRs │ · │ `{n2}` │ failing | PR │ `{n}`개 │ · 실패 │ `{n2}`개 │ ∅ | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
 
 ## Window titles
 

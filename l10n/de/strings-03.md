@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load HTML preview. | HTML-Vorschau konnte nicht geladen werden. | FilePreview (message) | `src/bb-0.50-01.json` |
+| Failed to load message | Nachricht konnte nicht geladen werden | thread-detail (text) | `src/bb-0.50-22.json` |
+| Failed to load models | Modelle konnten nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Failed to load PDF: | PDF konnte nicht geladen werden: | plugin pdf-preview (text) | `src/bb-0.50-31.json` |
 | Failed to load projects. | Projekte konnten nicht geladen werden. | root-compose (text) | `src/bb-0.50-19.json` |
 | Failed to load remote-access status: | Status des Fernzugriffs konnte nicht geladen werden: | plugin connect (text) | `src/bb-0.50-29.json` |
@@ -337,6 +340,8 @@
 | Git status, changed files and the Diff tab for each environment | Git-Status, geänderte Dateien und der Tab „Diff“ für jede Umgebung | marketplace, plugin git (description, manifest.description) | `src/bb-0.50-27.json` |
 | Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches. | Git-Worktrees deiner Projekte, die BB nicht erstellt hat, etwa solche, die Agents per git worktree add hinzugefügt haben. Beim Entfernen bleiben ihre Branches erhalten. | plugin storage-retention (description) | `src/bb-0.50-33.json` |
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51.json` |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. () | GitHub CLI konnte GitHub nicht erreichen. Prüfe dein Netzwerk oder deinen Schlüsselbund; das Plugin versucht es selbst erneut. () |  | `src/bb-0.52-templates.json` |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. () | GitHub CLI ist nicht verfügbar oder nicht authentifiziert. Installiere es von cli.github.com, führe \`gh auth login\` aus und lade das Plugin dann neu. () |  | `src/bb-0.52-templates.json` |
 | GitHub CLI not authenticated | GitHub CLI nicht authentifiziert | plugin github (text) | `src/bb-0.50-31.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI nicht verfügbar – neuer Versuch | plugin github (text) | `src/bb-0.50-31.json` |
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1005,10 +1010,5 @@
 | Maximum automatic wait | Maximale automatische Wartezeit | plugin provider-retry (label) | `src/bb-0.50-37.json` |
 | Maximum notification bytes | Maximale Bytes pro Benachrichtigung | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Maximum turns reached | Maximale Anzahl an Runden erreicht |  | `src/bb-0.50-09.json` |
-| Maximum UTF-8 size of a completion notification (1024-262144). | Maximale UTF-8-Größe einer Abschlussbenachrichtigung (1024–262144). | plugin workflows (description) | `src/bb-0.50-37.json` |
-| MB | *same as English* | SettingsView (text) | `src/bb-0.50-20.json` |
-| MCP connections | MCP-Verbindungen | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
-| MCP connections \[Early access\] | MCP-Verbindungen \[Vorabzugang\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
-| MCP HTTP request failed | MCP-HTTP-Anfrage fehlgeschlagen | plugin provider-acp (message) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

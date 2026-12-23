@@ -322,5 +322,93 @@
   {
     "en": "Not used in",
     "zh-CN": "未使用时长："
+  },
+  {
+    "en": "Choose project…",
+    "zh-CN": "选择项目…"
+  },
+  {
+    "en": "Choose status…",
+    "zh-CN": "选择状态…"
+  },
+  {
+    "en": "Choose priority…",
+    "zh-CN": "选择优先级…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "zh-CN": "跟踪的仓库中没有 Issue。"
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "zh-CN": "跟踪的仓库中没有 Pull Request。"
+  },
+  {
+    "en": "No issues match this filter.",
+    "zh-CN": "没有符合此筛选条件的 Issue。"
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "zh-CN": "没有符合此筛选条件的 Pull Request。"
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "zh-CN": "此项目的仓库中没有打开的 Pull Request。"
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "zh-CN": "GitHub CLI 无法连接 GitHub。请检查网络或钥匙串；插件会自动重试。（）"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "zh-CN": "GitHub CLI 不可用或未认证。请从 cli.github.com 安装，运行 `gh auth login`，然后重新加载插件。（）"
+  },
+  {
+    "en": "Worktree · default · default",
+    "zh-CN": "工作树 · 默认 · 默认"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "zh-CN": "设置优先级，当前为“紧急”"
+  },
+  {
+    "en": "Set priority, currently High",
+    "zh-CN": "设置优先级，当前为“高”"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "zh-CN": "设置优先级，当前为“中”"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "zh-CN": "设置优先级，当前为“低”"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "zh-CN": "设置优先级，当前为“无优先级”"
+  },
+  {
+    "en": "New Backlog task",
+    "zh-CN": "新建“待规划”任务"
+  },
+  {
+    "en": "New Todo task",
+    "zh-CN": "新建“待办”任务"
+  },
+  {
+    "en": "New In Progress task",
+    "zh-CN": "新建“进行中”任务"
+  },
+  {
+    "en": "New In Review task",
+    "zh-CN": "新建“审核中”任务"
+  },
+  {
+    "en": "New Done task",
+    "zh-CN": "新建“完成”任务"
+  },
+  {
+    "en": "New Canceled task",
+    "zh-CN": "新建“已取消”任务"
   }
 ]

@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar tab groups must map one-to-one to panes | Los grupos de pestañas de la barra lateral deben corresponder uno a uno con los paneles | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
+| Sidebar thread list | Lista de hilos de la barra lateral | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Sign in | Iniciar sesión | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
+| Sign in again | Volver a iniciar sesión | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Sign in again | Entrar<br>*only next to "Refresh usage"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161); «Entrar», the glossary's short sign-in | `context.json` |
+| Sign in again from the app | Vuelve a iniciar sesión desde la app | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in another device | Iniciar sesión en otro dispositivo | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sign in at claude.ai, then paste the code from the final page. | Inicia sesión en claude.ai y luego pega el código de la última página. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign in other browsers, phones and computers to this bb. | Inicia sesión en este bb desde otros navegadores, teléfonos y equipos. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
+| Sign in to | Iniciar sesión en | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-06.json` |
+| Sign in to bb Connect again… | Vuelve a iniciar sesión en bb Connect… | index (unauthorized) | `src/bb-0.51-06.json` |
+| Sign in to bb Connect… | Inicia sesión en bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
+| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Inicia sesión para vincular este bb a tu cuenta de getbb.app. La usan el acceso remoto y los servicios alojados, como la generación de títulos y mensajes de commit. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign in to Tailscale | Inicia sesión en Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Sign in to Tailscale on the machine running this bb server. | Inicia sesión en Tailscale en la máquina que ejecuta este servidor de bb. | plugin tailscale (body) | `src/bb-0.51-10.json` |
+| Sign in to this bb | Iniciar sesión en este bb | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in to your bb account | Inicia sesión en tu cuenta de bb | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign in to your bb account to use bb connect | Inicia sesión en tu cuenta de bb para usar bb connect |  | `src/bb-0.51-12.json` |
+| Sign in with browser (recommended) | Iniciar sesión con el navegador (recomendado) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign in with device code (when signing in from another device) | Iniciar sesión con un código de dispositivo (al iniciar sesión desde otro dispositivo) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign out | Cerrar sesión | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
+| Sign out of | Cerrar sesión en | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Sign out of a connection's server and delete the stored token | Cerrar sesión en el servidor de una conexión y eliminar el token guardado | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | ¿Cerrar sesión en tu cuenta de bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Sign this bb in to your getbb.app account | Iniciar sesión de este bb en tu cuenta de getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Sign-in | Inicio de sesión | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
@@ -964,6 +987,7 @@
 | Worktree removal started. | La eliminación del worktree empezó. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Worktree removed | Worktree quitado | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
 | Worktree settings | Ajustes de worktrees | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | Worktree · predeterminada · predeterminada |  | `src/bb-0.52-templates.json` |
 | Worktrees | *same as English* | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | Worktrees por proyecto | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Worktrees created outside BB | Worktrees creados fuera de BB | plugin storage-retention (title) | `src/bb-0.51-10.json` |
@@ -985,28 +1009,5 @@
 | Wrote plan | Plan escrito | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | xAI (Grok/X subscription) | xAI (suscripción a Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | Extra alto | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
-| Yellow | Amarillo | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
-| Yes | Sí | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
-| Yesterday | Ayer | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| You | Tú | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-10.json` |
-| You can close this window. | Puedes cerrar esta ventana. | index (message) | `src/bb-0.51-07.json` |
-| You do not have permission to rename this item. | No tienes permiso para renombrar este elemento. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
-| Your bb will be reachable again at: | Tu bb volverá a estar disponible en: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Tu navegador bloqueó el acceso a bb en este dispositivo. Permite el acceso a la red local para este sitio en los ajustes del navegador y recarga bb. | SettingsView (text) | `src/bb-0.51-07.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | Tu navegador bloqueó la copia. El código está seleccionado; cópialo a mano. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Your browser blocked copying. The URL is selected; copy it manually. | Tu navegador bloqueó la copia. La URL está seleccionada; cópiala a mano. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Tu sesión de Codex caducó. Ejecuta \`codex login\` en la máquina principal para iniciar sesión | plugin provider-codex (message) | `src/bb-0.52-02.json` |
-| Your devices must be able to reach this address; localhost won’t work. | Tus dispositivos deben poder llegar a esta dirección; localhost no sirve. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Your enabled plugins are running again. | Tus plugins activados vuelven a funcionar. | index (description) | `src/bb-0.51-07.json` |
-| Your message edit is in the composer | Tu edición del mensaje está en el cuadro de mensaje | thread-detail (text) | `src/bb-0.51-07.json` |
-| Your messages | Tus mensajes | ThreadOutline (label) | `src/bb-0.51-07.json` |
-| Your phone reaches bb over the same routes as your machines. | Tu teléfono llega a bb por las mismas rutas que tus máquinas. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Your provider subscription usage. | El uso de tu suscripción al proveedor. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Your queued message edit is in the composer | Tu edición del mensaje en cola está en el cuadro de mensaje | thread-detail (text) | `src/bb-0.51-07.json` |
-| Your threads, settings and plugin data move to | Tus hilos, ajustes y datos de plugins se trasladan a | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| You’re running a newer build than the latest published release | Usas una compilación más reciente que la última versión publicada |  | `src/bb-0.51-07.json` |
-| You’re up to date | Estás al día |  | `src/bb-0.51-07.json` |
-| Zoom | *same as English* | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
-| Zoom in | Acercar | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

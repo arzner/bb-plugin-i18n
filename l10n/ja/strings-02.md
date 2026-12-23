@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy marketplace link | マーケットプレイスのリンクをコピー | ToolsView (label) | `src/bb-0.51-02.json` |
+| Copy Mermaid source | Mermaid ソースをコピー | thread-detail (label) | `src/bb-0.51-02.json` |
+| Copy message | メッセージをコピー | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 通知をコピー | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 選択時にコピー | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | ペアリングコードをコピー | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
@@ -905,6 +908,8 @@
 | Git status, changed files and the Diff tab for each environment | 各環境の Git ステータス、変更されたファイル、「差分」タブ | marketplace, plugin git (description, manifest.description) | `src/bb-0.51-08.json` |
 | Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches. | BB が作成していない、プロジェクトの Git ワークツリーです（エージェントが git worktree add で追加したものなど）。削除してもブランチは残ります。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-08.json` |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. () | GitHub CLI が GitHub に接続できませんでした。ネットワークまたはキーチェーンを確認してください。プラグインは自動で再試行します。（） |  | `src/bb-0.52-templates.json` |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. () | GitHub CLI を利用できないか、認証されていません。cli.github.com からインストールし、\`gh auth login\` を実行してから、プラグインを再読み込みしてください。（） |  | `src/bb-0.52-templates.json` |
 | GitHub CLI not authenticated | GitHub CLI が認証されていません | plugin github (text) | `src/bb-0.51-08.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI を利用できません — 再試行しています | plugin github (text) | `src/bb-0.51-08.json` |
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1007,10 +1012,5 @@
 | How marketplaces work | マーケットプレイスの仕組み | SettingsView (title) | `src/bb-0.52-01.json` |
 | How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 新しい会話がほかのアカウントを優先し始めるまでに、アカウントが各使用量の上限をどこまで使えるかを指定します。これを超えても、プロバイダーに拒否されるまでは、そのアカウントは担当中の会話を処理し続けます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | How the agent calls tools | エージェントのツール呼び出し方法 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| How the list groups threads: by project, chronologically with custom sections, or by machine. | 一覧でスレッドをまとめる方法：プロジェクト別、カスタムセクション付きの時系列、マシン別。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
-| How variables apply | 変数の適用方法 | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
-| HTML view mode | HTML の表示モード | FilePreview (text) | `src/bb-0.51-03.json` |
-| HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | 上流キーの HTTP(S) URL、switchThreshold には0より大きく1以下の数（他のアカウントを優先し始めるクォータの割合）、accountSelection には stay、first、spread、expiring-first のいずれか、parentMode には proxy または isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
-| I have the app | アプリを持っています | plugin connect (text) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
