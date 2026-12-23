@@ -6,6 +6,84 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Where the connection exists: "global" for every project, or a project id for that project only | Dónde existe la conexión: "global" para todos los proyectos o un ID de proyecto solo para ese proyecto | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | Dónde está este proyecto en cada máquina, más carpetas extra que sus hilos allí también pueden leer y escribir. Una máquina necesita una carpeta principal para poder ejecutar hilos de este proyecto. Los cambios de carpeta se aplican desde el siguiente turno de cada hilo. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| Where you use bb | Dónde usas bb | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | Si las actualizaciones de CLI de agentes aparecen en el botón de actualización de la barra lateral. false las deja fuera de su recuento, de su tarjeta y del botón de actualizar de la tarjeta; Ajustes → Actualizaciones y bb updates siguen mostrándolas. | index (text) | `src/bb-0.51-07.json` |
+| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | Si los hilos hermanos que comparten un worktree se agrupan en una sola fila. auto los agrupa en todas las organizaciones excepto la cronológica. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | Si los hilos hermanos que comparten un entorno de worktree se agrupan en una sola fila. auto los agrupa en todos los modos de organización excepto Personalizado. | index (text) | `src/bb-0.51-07.json` |
+| Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it. | En qué cuenta empiezan las conversaciones nuevas. Las conversaciones en curso conservan su cuenta hasta que el proveedor la rechace. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Which connections agents can use in this project. A thread can still switch one off for itself. | Qué conexiones pueden usar los agentes en este proyecto. Un hilo aún puede desactivar cualquiera para sí mismo. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Which plugin draws your threads in the sidebar. | Qué plugin dibuja tus hilos en la barra lateral. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| Which profile's cookies should be copied into the BB browser? | ¿Las cookies de qué perfil se deben copiar al navegador de BB? | SettingsView (text) | `src/bb-0.51-07.json` |
+| While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | Mientras esté activado, las apps móviles antiguas solo se conectan a través de bb connect, y los plugins que llaman directamente a la API de bb se rechazan hasta que se actualicen. | SettingsView (text) | `src/bb-0.52-01.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | Mientras este plugin está activado, bb ofrece un endpoint de Model Context Protocol. Las apps remotas inician sesión con tu cuenta de bb y llegan a él en tu dirección de bb connect; las apps de esta máquina pueden usar directamente la dirección local. |  | `src/bb-0.51-11.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | Mientras este plugin esté activado, bb ofrece un endpoint de Model Context Protocol. Las apps remotas inician sesión con tu bb account y lo alcanzan en tu dirección de bb connect; las apps de esta máquina pueden usar la dirección local con el token local de esta máquina. | plugin mcp (description) | `src/bb-0.52-02.json` |
+| While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | Mientras usas bb en un teléfono, un navegador o la app de escritorio, ese tipo de dispositivo recibe el aviso al instante y los demás 90 segundos después, solo si el hilo sigue sin leer. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
+| Who can use it | Quién puede usarla | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
+| Window and layout | Ventana y diseño | app-command-metadata (label) | `src/bb-0.51-07.json` |
+| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Las rutas de red de Windows no son compatibles. Asigna el recurso compartido a una letra de unidad y usa una ruta como C:\\Users\\me\\repo. | index (text) | `src/bb-0.51-07.json` |
+| Work in a project | Trabajar en un proyecto | root-compose (text) | `src/bb-0.51-07.json` |
+| Work in a project checkout on this machine. | Trabaja en una copia de trabajo del proyecto en esta máquina. | plugin environment-project-checkout (description) | `src/bb-0.51-11.json` |
+| Work in: | Trabajar en: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | Trabaja con repositorios, compilaciones, cambios, pull requests, incidencias y revisiones. | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work with shells and command-line programs inside bb. | Trabaja con shells y programas de línea de comandos dentro de bb. | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work, Personal… | Trabajo, personal… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
+| Worked | Trabajó | thread-detail (text, verb) | `src/bb-0.51-07.json` |
+| Worked for | Trabajó durante | thread-detail (text) | `src/bb-0.51-07.json` |
+| Workflow | Flujo de trabajo | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-07.json` |
+| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | Archivo de flujo de trabajo dentro de la carpeta de origen; las rutas relativas se resuelven desde el directorio de trabajo de la CLI | plugin workflows (description) | `src/bb-0.52-02.json` |
+| Workflow finished | Flujo de trabajo terminado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Workflow run | Ejecución del flujo | plugin workflows (title) | `src/bb-0.51-10.json` |
+| Workflow run not found. | Ejecución del flujo no encontrada. | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Workflow running | Flujo de trabajo en curso | plugin-frontend (workflow) | `src/bb-0.51-07.json` |
+| Workflows | Flujos de trabajo | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
+| Working | Trabajando | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-07.json` |
+| Working directory unavailable | Directorio de trabajo no disponible | plugin automations (text) | `src/bb-0.52-04.json` |
+| Working directory: / | Directorio de trabajo: / |  | `src/bb-0.52-templates.json` |
+| Working directory: \~ | Directorio de trabajo: \~ |  | `src/bb-0.52-templates.json` |
+| Working for you | Trabajando para ti | ToolsView (text) | `src/bb-0.51-07.json` |
+| Working locally | Trabajando en local | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Working remotely | Trabajando en remoto | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Working... | Trabajando... | thread-detail (text) | `src/bb-0.51-07.json` |
+| Workspace | Espacio de trabajo |  | `src/bb-0.51-07.json` |
+| Workspace is not available yet. | El espacio de trabajo aún no está disponible. |  | `src/bb-0.51-07.json` |
+| Workspace is still starting. | El espacio de trabajo aún se está iniciando. |  | `src/bb-0.51-07.json` |
+| Workspace is unavailable. | El espacio de trabajo no está disponible. |  | `src/bb-0.51-07.json` |
+| Workspace no longer exists. | El espacio de trabajo ya no existe. |  | `src/bb-0.51-07.json` |
+| Workspace setup failed | Falló la preparación del espacio de trabajo |  | `src/bb-0.51-07.json` |
+| Workspace setup failed. | Falló la preparación del espacio de trabajo. |  | `src/bb-0.51-07.json` |
+| Workspace starting | Iniciando el espacio de trabajo |  | `src/bb-0.51-07.json` |
+| Workspace status unavailable | Estado del espacio de trabajo no disponible |  | `src/bb-0.51-07.json` |
+| Workspace status unavailable. | Estado del espacio de trabajo no disponible. |  | `src/bb-0.51-07.json` |
+| Workspace unavailable | Espacio de trabajo no disponible |  | `src/bb-0.51-07.json` |
+| Worktree | *kept in English on purpose* | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-10.json` |
+| Worktree group | Grupo de worktree | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Worktree removal started. | La eliminación del worktree empezó. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | Worktree quitado | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | Ajustes de worktrees | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | Worktree · predeterminada · predeterminada |  | `src/bb-0.52-templates.json` |
+| Worktrees | *same as English* | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | Worktrees por proyecto | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | Worktrees creados fuera de BB | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | Worktrees quitados | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Worktrees preparados de antemano para que los hilos nuevos en la rama predeterminada empiecen al instante. Cada máquina mantiene la cantidad del proyecto salvo que le fijes una propia. | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Wrap lines | Ajustar líneas | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Write 1 path | Escrita 1 ruta | thread-detail (text) | `src/bb-0.51-07.json` |
+| Write a follow-up | Escribe un seguimiento | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | Escribe un encabezado como "Name: value", por ejemplo --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | Escribe algo… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Escribe el alcance en un directorio local con un manifiesto .bb-docs-state.json. Edita los archivos con herramientas normales y luego ejecuta bb docs status y bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | Escribiendo archivo | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Writing files | Escribiendo archivos | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
+| Writing plan | Escribiendo plan | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Writing visualization… | Escribiendo visualización… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
+| Written when you use the Commit action. | Se escribe al usar la acción Commit. | SettingsView (hint) | `src/bb-0.51-07.json` |
+| Wrote file | Archivo escrito | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Wrote files | Archivos escritos | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
+| Wrote plan | Plan escrito | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI (suscripción a Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| XHigh | Extra alto | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | Amarillo | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
 | Yes | Sí | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
 | Yesterday | Ayer | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |

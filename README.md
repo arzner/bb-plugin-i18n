@@ -1776,9 +1776,11 @@ lists the places):
 ]
 ```
 
-- `"thread"`: the link over a thread's row (`a[data-sidebar-thread-id]`);
-  `{name}` is the thread's title, the `title` of the `.bb-thread-title` in
-  the same row.
+- `"thread"`: the link over a thread's row (`a[data-sidebar-thread-id]`)
+  and the split mini-map in the row's trailing indicator while the thread
+  is open in a split pane ("<title> — open in split", with the row's
+  status after "; ", translated as bb's label, #273); `{name}` is the
+  thread's title, the `title` of the `.bb-thread-title` in the same row.
 - `"group"`: a hint in the header of a group a person named (a project, a
   machine, a section; not bb's own "Threads", "Pinned", Personal or "No
   machine"), the tooltip of its new-thread button and a project's or a
@@ -3046,6 +3048,36 @@ section.
   Russian and Ukrainian (a column of tasks to do, also in the Plugins
   page's kanban picture), no longer «Задачи» and «Завдання», the
   plugin's name.
+- The automations, thread list, MCP gateway, Modal sandbox, bb harness and
+  Account Pooler apps (#273, tier 2, part 3) leave English the labels that
+  wrap a free name in a few common words (#375): the thread list's "In
+  project <project>" and the drag chip "<environment> (3 threads)", the
+  filter button with a project chosen ("Filters: Projects: QA; Status:
+  Active"; statuses alone are translated), the MCP gateway's "Clear
+  <field>", "<connection> in this thread", "<connection> in <project>",
+  "<connection> needs more access", "<tool> on for agents" and "All
+  projects but <projects>", bb harness's "Name of <account>", "New
+  <provider> account", "<provider> API key", "Add an API key for
+  <provider>" and "Use an API key for <provider>", and the Modal plugin's
+  fields of a preset or an image a person named ("Large CPU", "Python
+  Dockerfile"; the fallback names "Preset 1 CPU", "Image 2 Dockerfile" are
+  translated). Labels that start with a free name before bb's words stay
+  English too, so that "Project: {name}" keeps reading the composer's
+  project button ("Project: SDK · off until turned on"): the MCP gateway's
+  "<project> · off until turned on" and its server's probe line "<server>
+  <version> · protocol <version> · 3 tools", and the Modal size preset
+  "<preset> · 2 CPU · 4096 MiB" in Russian and Ukrainian (the other
+  languages write it as English does). The split mini-map in a thread's
+  row and in a section's header is read by the `thread` and `group`
+  places only, around the title or name the row shows. A row action's
+  slot on the thread list's customize screen is translated for bb's own
+  actions ("Row action 1: Archive"); a plugin's action keeps its English
+  whole. An automation script's working directory is translated where it
+  is a path bb wrote from the home folder ("~/…") or the root ("/…"); a
+  Windows folder outside the home folder ("D:\ci") stays English. The MCP
+  gateway's import notice is translated only as "Imported 3."; with a
+  server it skipped or values to re-enter it stays English whole. German
+  writes a Modal image's fallback name "Image 2" as English does.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by

@@ -406,5 +406,317 @@
   {
     "en": "New Canceled task",
     "ru": "Новая задача: Отменено"
+  },
+  {
+    "en": "Working directory: ~",
+    "ru": "Рабочая папка: ~"
+  },
+  {
+    "en": "Use template: CI failure triage",
+    "ru": "Использовать шаблон: Разбор падений CI"
+  },
+  {
+    "en": "Use template: Dependency drift",
+    "ru": "Использовать шаблон: Дрейф зависимостей"
+  },
+  {
+    "en": "Use template: Release readiness",
+    "ru": "Использовать шаблон: Готовность к релизу"
+  },
+  {
+    "en": "Use template: Stale worktrees",
+    "ru": "Использовать шаблон: Устаревшие рабочие деревья"
+  },
+  {
+    "en": "Running automation",
+    "ru": "Автоматизация выполняется"
+  },
+  {
+    "en": "Failed automation",
+    "ru": "Автоматизация с ошибкой"
+  },
+  {
+    "en": "Skipped automation",
+    "ru": "Автоматизация пропущена"
+  },
+  {
+    "en": "Completed automation",
+    "ru": "Автоматизация завершена"
+  },
+  {
+    "en": "More sections",
+    "ru": "Другие разделы"
+  },
+  {
+    "en": "Hidden sections",
+    "ru": "Скрытые разделы"
+  },
+  {
+    "en": "More projects",
+    "ru": "Другие проекты"
+  },
+  {
+    "en": "Hidden projects",
+    "ru": "Скрытые проекты"
+  },
+  {
+    "en": "More machines",
+    "ru": "Другие машины"
+  },
+  {
+    "en": "Hidden machines",
+    "ru": "Скрытые машины"
+  },
+  {
+    "en": "One project only · off until turned on",
+    "ru": "Только один проект · выключено, пока не включат"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use this account.",
+    "ru": "Срок входа истёк. Войди снова, чтобы пользоваться этим аккаунтом."
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use its models.",
+    "ru": "Срок входа истёк. Войди снова, чтобы пользоваться его моделями."
+  },
+  {
+    "en": "Claude authorization URL",
+    "ru": "URL авторизации Claude"
+  },
+  {
+    "en": "Copy Claude authorization URL",
+    "ru": "Скопировать URL авторизации Claude"
+  },
+  {
+    "en": "Route Claude threads",
+    "ru": "Направлять треды Claude через пул"
+  },
+  {
+    "en": "Codex authorization URL",
+    "ru": "URL авторизации Codex"
+  },
+  {
+    "en": "Copy Codex authorization URL",
+    "ru": "Скопировать URL авторизации Codex"
+  },
+  {
+    "en": "Route Codex threads",
+    "ru": "Направлять треды Codex через пул"
+  },
+  {
+    "en": "Default Dockerfile",
+    "ru": "Dockerfile стандартного образа"
+  },
+  {
+    "en": "Working directory: /",
+    "ru": "Рабочая папка: /"
+  },
+  {
+    "en": "Agents in this project, and nowhere else.",
+    "ru": "Агенты в этом проекте и больше нигде."
+  },
+  {
+    "en": "Agents in its project, and nowhere else.",
+    "ru": "Агенты в его проекте и больше нигде."
+  },
+  {
+    "en": "Row action 1: Empty",
+    "ru": "Действие со строкой 1: Пусто"
+  },
+  {
+    "en": "Row action 1: Open in split",
+    "ru": "Действие со строкой 1: Открыть рядом"
+  },
+  {
+    "en": "Row action 1: Copy link",
+    "ru": "Действие со строкой 1: Копировать ссылку"
+  },
+  {
+    "en": "Row action 1: New thread in environment",
+    "ru": "Действие со строкой 1: Новый тред в окружении"
+  },
+  {
+    "en": "Row action 1: Pin",
+    "ru": "Действие со строкой 1: Закрепить"
+  },
+  {
+    "en": "Row action 1: Mark read / unread",
+    "ru": "Действие со строкой 1: Отметить прочитанным / непрочитанным"
+  },
+  {
+    "en": "Row action 1: Notify parent",
+    "ru": "Действие со строкой 1: Уведомить родителя"
+  },
+  {
+    "en": "Row action 1: Rename",
+    "ru": "Действие со строкой 1: Переименовать"
+  },
+  {
+    "en": "Row action 1: Regenerate title",
+    "ru": "Действие со строкой 1: Сгенерировать заголовок заново"
+  },
+  {
+    "en": "Row action 1: Move to section",
+    "ru": "Действие со строкой 1: Перенести в раздел"
+  },
+  {
+    "en": "Row action 1: Archive",
+    "ru": "Действие со строкой 1: В архив"
+  },
+  {
+    "en": "Row action 1: Delete",
+    "ru": "Действие со строкой 1: Удалить"
+  },
+  {
+    "en": "Row action 1: Reply to threads",
+    "ru": "Действие со строкой 1: Ответить в треды"
+  },
+  {
+    "en": "Row action 2: Empty",
+    "ru": "Действие со строкой 2: Пусто"
+  },
+  {
+    "en": "Row action 2: Open in split",
+    "ru": "Действие со строкой 2: Открыть рядом"
+  },
+  {
+    "en": "Row action 2: Copy link",
+    "ru": "Действие со строкой 2: Копировать ссылку"
+  },
+  {
+    "en": "Row action 2: New thread in environment",
+    "ru": "Действие со строкой 2: Новый тред в окружении"
+  },
+  {
+    "en": "Row action 2: Pin",
+    "ru": "Действие со строкой 2: Закрепить"
+  },
+  {
+    "en": "Row action 2: Mark read / unread",
+    "ru": "Действие со строкой 2: Отметить прочитанным / непрочитанным"
+  },
+  {
+    "en": "Row action 2: Notify parent",
+    "ru": "Действие со строкой 2: Уведомить родителя"
+  },
+  {
+    "en": "Row action 2: Rename",
+    "ru": "Действие со строкой 2: Переименовать"
+  },
+  {
+    "en": "Row action 2: Regenerate title",
+    "ru": "Действие со строкой 2: Сгенерировать заголовок заново"
+  },
+  {
+    "en": "Row action 2: Move to section",
+    "ru": "Действие со строкой 2: Перенести в раздел"
+  },
+  {
+    "en": "Row action 2: Archive",
+    "ru": "Действие со строкой 2: В архив"
+  },
+  {
+    "en": "Row action 2: Delete",
+    "ru": "Действие со строкой 2: Удалить"
+  },
+  {
+    "en": "Row action 2: Reply to threads",
+    "ru": "Действие со строкой 2: Ответить в треды"
+  },
+  {
+    "en": "Row action 3: Empty",
+    "ru": "Действие со строкой 3: Пусто"
+  },
+  {
+    "en": "Row action 3: Open in split",
+    "ru": "Действие со строкой 3: Открыть рядом"
+  },
+  {
+    "en": "Row action 3: Copy link",
+    "ru": "Действие со строкой 3: Копировать ссылку"
+  },
+  {
+    "en": "Row action 3: New thread in environment",
+    "ru": "Действие со строкой 3: Новый тред в окружении"
+  },
+  {
+    "en": "Row action 3: Pin",
+    "ru": "Действие со строкой 3: Закрепить"
+  },
+  {
+    "en": "Row action 3: Mark read / unread",
+    "ru": "Действие со строкой 3: Отметить прочитанным / непрочитанным"
+  },
+  {
+    "en": "Row action 3: Notify parent",
+    "ru": "Действие со строкой 3: Уведомить родителя"
+  },
+  {
+    "en": "Row action 3: Rename",
+    "ru": "Действие со строкой 3: Переименовать"
+  },
+  {
+    "en": "Row action 3: Regenerate title",
+    "ru": "Действие со строкой 3: Сгенерировать заголовок заново"
+  },
+  {
+    "en": "Row action 3: Move to section",
+    "ru": "Действие со строкой 3: Перенести в раздел"
+  },
+  {
+    "en": "Row action 3: Archive",
+    "ru": "Действие со строкой 3: В архив"
+  },
+  {
+    "en": "Row action 3: Delete",
+    "ru": "Действие со строкой 3: Удалить"
+  },
+  {
+    "en": "Row action 3: Reply to threads",
+    "ru": "Действие со строкой 3: Ответить в треды"
+  },
+  {
+    "en": "Pinned — contains a thread open in split",
+    "ru": "Закреплённые — есть тред, открытый рядом"
+  },
+  {
+    "en": "Threads — contains a thread open in split",
+    "ru": "Треды — есть тред, открытый рядом"
+  },
+  {
+    "en": "Personal — contains a thread open in split",
+    "ru": "Личное — есть тред, открытый рядом"
+  },
+  {
+    "en": "Unknown machine — contains a thread open in split",
+    "ru": "Неизвестная машина — есть тред, открытый рядом"
+  },
+  {
+    "en": "No machine — contains a thread open in split",
+    "ru": "Без машины — есть тред, открытый рядом"
+  },
+  {
+    "en": "Status: Active",
+    "ru": "Статус: Активные"
+  },
+  {
+    "en": "Filters: Status: Active",
+    "ru": "Фильтры: Статус: Активные"
+  },
+  {
+    "en": "Status: Paused",
+    "ru": "Статус: Приостановлено"
+  },
+  {
+    "en": "Filters: Status: Paused",
+    "ru": "Фильтры: Статус: Приостановлено"
+  },
+  {
+    "en": "Status: Active, Paused",
+    "ru": "Статус: Активные, Приостановлено"
+  },
+  {
+    "en": "Filters: Status: Active, Paused",
+    "ru": "Фильтры: Статус: Активные, Приостановлено"
   }
 ]

@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5060 |
+| translated | 5138 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 761 |
-| hints with the name their place shows | 136 |
+| templates | 794 |
+| hints with the name their place shows | 139 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
 | sentences translated as one unit | 115 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy markdown |
-| [2](strings-02.md) | Copy marketplace link | How the agent calls tools |
-| [3](strings-03.md) | How the list groups threads: by project,… | Operation update |
-| [4](strings-04.md) | Optional | Show changed files and the merge base ab… |
-| [5](strings-05.md) | Show Claude Code's own approval prompts… | Which account new conversations start on… |
-| [6](strings-06.md) | Which connections agents can use in this… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy file path |
+| [2](strings-02.md) | Copy filename | Host is offline. |
+| [3](strings-03.md) | Host is paused. | Open with |
+| [4](strings-04.md) | Open with built-in preview | Session Mode: Plan |
+| [5](strings-05.md) | Set a subdirectory when the repository k… | Viewed files |
+| [6](strings-06.md) | Viewed image | ⚡ agent |
 
 ## Templates
 
@@ -850,6 +850,39 @@ of the same label. ja has no plural forms: a translation is a single line.
 | · `{n}` passed, `{n2}` pending | · 成功 `{n}`件、保留中 `{n2}`件 |
 | · `{n}` passed, `{n2}` failed, `{n3}` pending | · 成功 `{n}`件、失敗 `{n2}`件、保留中 `{n3}`件 |
 | · `{n}` paused | · 一時停止中 `{n}`件 |
+| Couldn't load automation: {message} | オートメーションを読み込めませんでした：{message} |
+| Failed to delete automation: {message} | オートメーションを削除できませんでした：{message} |
+| Failed to run automation: {message} | オートメーションを実行できませんでした：{message} |
+| Failed to update automation: {message} | オートメーションを更新できませんでした：{message} |
+| Failed to pause automation: {message} | オートメーションを一時停止できませんでした：{message} |
+| Failed to resume automation: {message} | オートメーションを再開できませんでした：{message} |
+| No automations match "`{name}`" | 「`{name}`」に一致するオートメーションはありません |
+| No automations match "`{name}`" with these filters. | これらのフィルターで「`{name}`」に一致するオートメーションはありません。 |
+| Working directory: \~`{name}` | 作業ディレクトリ：\~`{name}` |
+| Working directory: /`{name}` | 作業ディレクトリ：/`{name}` |
+| `{n}` env var<br>`{n}` env vars | `{n}`個の環境変数 |
+| `{n}` environment variable: `{name}`<br>`{n}` environment variables: `{name}` | `{n}`個の環境変数：`{name}` |
+| `{n}`–`{n2}` of `{n3}` | `{n}`–`{n2}` / `{n3}` |
+| Agents in `{name}`, and nowhere else. | `{name}` のエージェントのみ。 |
+| Imported `{n}`. | `{n}`件をインポートしました。 |
+| `{n}` of `{n2}` tools. | `{n2}`個中`{n}`個のツール。 |
+| Sign in to another `{name}` account | 別の `{name}` アカウントにサインイン |
+| Sign in to `{name}` again | `{name}` にもう一度サインイン |
+| The sign-ins could not be read: {message} | サインイン情報を読み取れませんでした：{message} |
+| Threads that use this account switch to `{name}`. | このアカウントを使うスレッドは `{name}` に切り替わります。 |
+| This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | このサーバーは `{name}` 上のスレッドから起動されました。オンにすると、下のアカウントを使う代わりに Claude と Codex のリクエストをそのプールに送ります。 |
+| `{name}` has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials. | `{name}` には現在使えるアカウントがないため、何も送信されていません。リクエストは各プロバイダー自身の認証情報にフォールバックします。 |
+| Claude and Codex requests are sent to the pool on `{name}`. Accounts on this server are not used while this is on. | Claude と Codex のリクエストは `{name}` のプールに送られます。オンの間、このサーバーのアカウントは使われません。 |
+| Claude requests are sent to the pool on `{name}`. Codex has no accounts there, so those requests fall back to their own credentials. | Claude のリクエストは `{name}` のプールに送られます。Codex にはそこにアカウントがないため、そのリクエストは自身の認証情報にフォールバックします。 |
+| Codex requests are sent to the pool on `{name}`. Claude has no accounts there, so those requests fall back to their own credentials. | Codex のリクエストは `{name}` のプールに送られます。Claude にはそこにアカウントがないため、そのリクエストは自身の認証情報にフォールバックします。 |
+| Image `{n}` | イメージ `{n}` |
+| Image `{n}` name | イメージ `{n}` の名前 |
+| Preset `{n}` name | プリセット `{n}` の名前 |
+| Preset `{n}` CPU | プリセット `{n}` の CPU |
+| Preset `{n}` memory MiB | プリセット `{n}` のメモリ（MiB） |
+| Image `{n}` Dockerfile | イメージ `{n}` の Dockerfile |
+| Image `{n}` Modal image ID | イメージ `{n}` の Modal イメージ ID |
+| Image `{n}` source | イメージ `{n}` のソース |
 
 ## Hints with the name their place shows
 
@@ -999,6 +1032,9 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデルの応答が停止理由 `{name}` で終了しました |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code の結果が失敗しました：`{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API の再試行 `{name}`/`{name2}`（`{name3}` ms 後）：`{name4}` |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — 分割で開いています |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — 分割で開いています；{label} |
+| `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 分割で開いているスレッドがあります |
 
 ## The sidebar's usage panel
 

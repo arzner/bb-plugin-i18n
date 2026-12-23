@@ -6,6 +6,84 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 턴이 끝나면 그 작업을 작업 시간 행 하나로 접고 최종 답변은 계속 표시합니다. 접기를 끄면 끝난 턴의 모든 단계가 계속 표시됩니다. | SettingsView (text) | `src/bb-0.51-07.json` |
+| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 유휴 스레드가 10만 토큰 이상을 보유하고 프롬프트 캐시가 만료되면, 다음에 보내기 전에 입력창에서 압축을 제안합니다. 지원되는 공급자(예: Claude Code, Pi)에서 작동합니다. | SettingsView (description) | `src/bb-0.51-07.json` |
+| When stuck | 막혔을 때 | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-07.json` |
+| When to send | 보낼 시점 | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-07.json` |
+| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | BB를 원격으로 사용할 때 Connect로 서버를 공유하라고 에이전트에게 알립니다. 새 에이전트 세션에 적용됩니다. | plugin connect (description) | `src/bb-0.51-11.json` |
+| Where agent threads spawn for repos that are not attached to a BB project. | BB 프로젝트에 연결되지 않은 리포지토리의 에이전트 스레드가 생성되는 위치입니다. | plugin github (description) | `src/bb-0.51-11.json` |
+| Where agents run | 에이전트 실행 위치 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 연결이 있는 위치: "global"은 모든 프로젝트(기본값), 프로젝트 ID는 해당 프로젝트만입니다. 스레드에서 실행하면 "project"는 해당 스레드의 프로젝트이며, 사용자는 카드에서 변경할 수 있습니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where the connection exists: "global" for every project, or a project id for that project only | 연결이 있는 위치: "global"은 모든 프로젝트, 프로젝트 ID는 해당 프로젝트만입니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 각 머신에서 이 프로젝트가 있는 위치와, 그 머신의 스레드가 추가로 읽고 쓸 수 있는 폴더입니다. 머신이 이 프로젝트의 스레드를 실행하려면 기본 폴더가 필요합니다. 폴더 변경은 각 스레드의 다음 턴부터 적용됩니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-07.json` |
+| Where you use bb | bb를 사용하는 곳 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | 에이전트 CLI 업데이트를 사이드바 업데이트 버튼에 표시할지 여부입니다. false이면 개수, 카드, 카드의 업데이트 버튼에서 제외되며, 설정 → 업데이트와 bb updates에는 계속 표시됩니다. | index (text) | `src/bb-0.51-07.json` |
+| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | 워크트리를 공유하는 형제 스레드를 한 행으로 접을지 여부입니다. auto는 시간순을 제외한 모든 구성에서 묶습니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | 워크트리 환경을 공유하는 형제 스레드를 한 행으로 접을지 여부입니다. auto는 사용자 지정을 제외한 모든 구성 방식에서 묶습니다. | index (text) | `src/bb-0.51-07.json` |
+| Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it. | 새 대화를 시작할 계정입니다. 진행 중인 대화는 공급자가 거부할 때까지 기존 계정을 유지합니다. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Which connections agents can use in this project. A thread can still switch one off for itself. | 이 프로젝트에서 에이전트가 사용할 수 있는 연결입니다. 스레드는 여전히 스스로 연결을 끌 수 있습니다. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Which plugin draws your threads in the sidebar. | 사이드바에 스레드를 그리는 플러그인입니다. | PluginChoiceSettings (description) | `src/bb-0.51-07.json` |
+| Which profile's cookies should be copied into the BB browser? | 어느 프로필의 쿠키를 BB 브라우저로 복사할까요? | SettingsView (text) | `src/bb-0.51-07.json` |
+| While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | 켜져 있는 동안 이전 모바일 앱은 bb connect를 통해서만 연결되며, bb의 API를 직접 호출하는 플러그인은 업데이트될 때까지 거부됩니다. | SettingsView (text) | `src/bb-0.52-01.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | 이 플러그인을 사용하는 동안 bb는 Model Context Protocol 엔드포인트를 제공합니다. 원격 앱은 bb 계정으로 로그인해 bb connect 주소로 접속하고, 이 머신의 앱은 로컬 주소를 직접 사용할 수 있습니다. |  | `src/bb-0.51-11.json` |
+| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | 이 플러그인을 사용하는 동안 bb는 Model Context Protocol 엔드포인트를 제공합니다. 원격 앱은 bb account로 로그인하고 bb connect 주소로 접근합니다. 이 머신의 앱은 로컬 주소와 이 머신의 로컬 토큰을 사용할 수 있습니다. | plugin mcp (description) | `src/bb-0.52-02.json` |
+| While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | 휴대폰, 브라우저 또는 데스크톱 앱에서 bb를 사용하는 동안에는 그 종류의 기기에 바로 알리고, 스레드를 아직 읽지 않은 경우에만 다른 기기에 90초 후 알립니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
+| Who can use it | 사용 가능한 대상 | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
+| Window and layout | 창 및 레이아웃 | app-command-metadata (label) | `src/bb-0.51-07.json` |
+| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Windows 네트워크 경로는 지원되지 않습니다. 공유를 드라이브 문자에 연결하고 C:\\Users\\me\\repo 같은 경로를 사용하세요. | index (text) | `src/bb-0.51-07.json` |
+| Work in a project | 프로젝트에서 작업 | root-compose (text) | `src/bb-0.51-07.json` |
+| Work in a project checkout on this machine. | 이 머신에 있는 프로젝트 작업 사본에서 작업합니다. | plugin environment-project-checkout (description) | `src/bb-0.51-11.json` |
+| Work in: | 작업 위치: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | 리포지토리, 빌드, 변경 사항, 풀 리퀘스트, 이슈, 검토를 다룹니다. | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work with shells and command-line programs inside bb. | bb 안에서 셸과 명령줄 프로그램을 사용합니다. | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work, Personal… | 업무, 개인… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
+| Worked | 작업함 | thread-detail (text, verb) | `src/bb-0.51-07.json` |
+| Worked for | 작업 시간 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Workflow | 워크플로 | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-07.json` |
+| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 원본 폴더 안의 워크플로 파일. 상대 경로는 CLI 작업 디렉터리를 기준으로 합니다 | plugin workflows (description) | `src/bb-0.52-02.json` |
+| Workflow finished | 워크플로 완료됨 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Workflow run | 워크플로 실행 | plugin workflows (title) | `src/bb-0.51-10.json` |
+| Workflow run not found. | 워크플로 실행을 찾을 수 없습니다. | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Workflow running | 워크플로 실행 중 | plugin-frontend (workflow) | `src/bb-0.51-07.json` |
+| Workflows | 워크플로 | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
+| Working | 작업 중 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-07.json` |
+| Working directory unavailable | 작업 디렉터리를 사용할 수 없음 | plugin automations (text) | `src/bb-0.52-04.json` |
+| Working directory: / | 작업 디렉터리: / |  | `src/bb-0.52-templates.json` |
+| Working directory: \~ | 작업 디렉터리: \~ |  | `src/bb-0.52-templates.json` |
+| Working for you | 대신 작업 중 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Working locally | 로컬에서 작업 중 | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Working remotely | 원격으로 작업 중 | plugin-frontend (text) | `src/bb-0.51-07.json` |
+| Working... | 작업 중… | thread-detail (text) | `src/bb-0.51-07.json` |
+| Workspace | 작업 영역 |  | `src/bb-0.51-07.json` |
+| Workspace is not available yet. | 작업 영역을 아직 사용할 수 없습니다. |  | `src/bb-0.51-07.json` |
+| Workspace is still starting. | 작업 영역이 아직 시작하는 중입니다. |  | `src/bb-0.51-07.json` |
+| Workspace is unavailable. | 작업 영역을 사용할 수 없습니다. |  | `src/bb-0.51-07.json` |
+| Workspace no longer exists. | 작업 영역이 더 이상 없습니다. |  | `src/bb-0.51-07.json` |
+| Workspace setup failed | 작업 영역 설정 실패 |  | `src/bb-0.51-07.json` |
+| Workspace setup failed. | 작업 영역 설정에 실패했습니다. |  | `src/bb-0.51-07.json` |
+| Workspace starting | 작업 영역 시작 중 |  | `src/bb-0.51-07.json` |
+| Workspace status unavailable | 작업 영역 상태를 사용할 수 없음 |  | `src/bb-0.51-07.json` |
+| Workspace status unavailable. | 작업 영역 상태를 사용할 수 없습니다. |  | `src/bb-0.51-07.json` |
+| Workspace unavailable | 작업 영역을 사용할 수 없음 |  | `src/bb-0.51-07.json` |
+| Worktree | 워크트리 | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-10.json` |
+| Worktree group | 워크트리 그룹 | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Worktree removal started. | 워크트리 제거를 시작했습니다. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | 워크트리 제거됨 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | 워크트리 설정 | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | 워크트리 · 기본값 · 기본값 |  | `src/bb-0.52-templates.json` |
+| Worktrees | 워크트리 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | 프로젝트별 워크트리 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | BB 밖에서 만든 워크트리 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | 워크트리 제거됨 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 미리 설정된 워크트리로, 기본 브랜치의 새 스레드가 바로 시작됩니다. 머신별로 개수를 정하지 않으면 각 머신은 프로젝트의 개수를 따릅니다. | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Wrap lines | 줄 바꿈 | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Write 1 path | 경로 1개 씀 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Write a follow-up | 후속 메시지 작성 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | 헤더는 "Name: value" 형식으로 쓰세요. 예: --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | 내용 입력… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | .bb-docs-state.json 매니페스트와 함께 범위를 로컬 디렉터리에 씁니다. 일반 도구로 파일을 편집한 다음 bb docs status와 bb docs push를 실행하세요. | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | 파일 쓰는 중 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Writing files | 파일 쓰는 중 | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
 | Writing plan | 계획 작성 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Writing visualization… | 시각화 작성 중… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
 | Written when you use the Commit action. | 커밋 작업을 사용할 때 작성됩니다. | SettingsView (hint) | `src/bb-0.51-07.json` |

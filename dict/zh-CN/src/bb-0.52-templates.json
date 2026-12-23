@@ -410,5 +410,317 @@
   {
     "en": "New Canceled task",
     "zh-CN": "新建“已取消”任务"
+  },
+  {
+    "en": "Working directory: ~",
+    "zh-CN": "工作目录：~"
+  },
+  {
+    "en": "Use template: CI failure triage",
+    "zh-CN": "使用模板：CI 失败分诊"
+  },
+  {
+    "en": "Use template: Dependency drift",
+    "zh-CN": "使用模板：依赖漂移"
+  },
+  {
+    "en": "Use template: Release readiness",
+    "zh-CN": "使用模板：发布就绪情况"
+  },
+  {
+    "en": "Use template: Stale worktrees",
+    "zh-CN": "使用模板：过时的工作树"
+  },
+  {
+    "en": "Running automation",
+    "zh-CN": "自动化运行中"
+  },
+  {
+    "en": "Failed automation",
+    "zh-CN": "自动化失败"
+  },
+  {
+    "en": "Skipped automation",
+    "zh-CN": "自动化已跳过"
+  },
+  {
+    "en": "Completed automation",
+    "zh-CN": "自动化已完成"
+  },
+  {
+    "en": "More sections",
+    "zh-CN": "更多分区"
+  },
+  {
+    "en": "Hidden sections",
+    "zh-CN": "隐藏的分区"
+  },
+  {
+    "en": "More projects",
+    "zh-CN": "更多项目"
+  },
+  {
+    "en": "Hidden projects",
+    "zh-CN": "隐藏的项目"
+  },
+  {
+    "en": "More machines",
+    "zh-CN": "更多机器"
+  },
+  {
+    "en": "Hidden machines",
+    "zh-CN": "隐藏的机器"
+  },
+  {
+    "en": "One project only · off until turned on",
+    "zh-CN": "仅一个项目 · 开启前保持关闭"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use this account.",
+    "zh-CN": "登录已过期。重新登录以使用此账号。"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use its models.",
+    "zh-CN": "登录已过期。重新登录以使用其模型。"
+  },
+  {
+    "en": "Claude authorization URL",
+    "zh-CN": "Claude 授权 URL"
+  },
+  {
+    "en": "Copy Claude authorization URL",
+    "zh-CN": "复制 Claude 授权 URL"
+  },
+  {
+    "en": "Route Claude threads",
+    "zh-CN": "通过池路由 Claude 对话"
+  },
+  {
+    "en": "Codex authorization URL",
+    "zh-CN": "Codex 授权 URL"
+  },
+  {
+    "en": "Copy Codex authorization URL",
+    "zh-CN": "复制 Codex 授权 URL"
+  },
+  {
+    "en": "Route Codex threads",
+    "zh-CN": "通过池路由 Codex 对话"
+  },
+  {
+    "en": "Default Dockerfile",
+    "zh-CN": "默认镜像的 Dockerfile"
+  },
+  {
+    "en": "Working directory: /",
+    "zh-CN": "工作目录：/"
+  },
+  {
+    "en": "Agents in this project, and nowhere else.",
+    "zh-CN": "仅限此项目中的智能体。"
+  },
+  {
+    "en": "Agents in its project, and nowhere else.",
+    "zh-CN": "仅限其所属项目中的智能体。"
+  },
+  {
+    "en": "Row action 1: Empty",
+    "zh-CN": "行操作 1：空"
+  },
+  {
+    "en": "Row action 1: Open in split",
+    "zh-CN": "行操作 1：在分屏中打开"
+  },
+  {
+    "en": "Row action 1: Copy link",
+    "zh-CN": "行操作 1：复制链接"
+  },
+  {
+    "en": "Row action 1: New thread in environment",
+    "zh-CN": "行操作 1：在环境中新建对话"
+  },
+  {
+    "en": "Row action 1: Pin",
+    "zh-CN": "行操作 1：置顶"
+  },
+  {
+    "en": "Row action 1: Mark read / unread",
+    "zh-CN": "行操作 1：标记为已读 / 未读"
+  },
+  {
+    "en": "Row action 1: Notify parent",
+    "zh-CN": "行操作 1：通知父对话"
+  },
+  {
+    "en": "Row action 1: Rename",
+    "zh-CN": "行操作 1：重命名"
+  },
+  {
+    "en": "Row action 1: Regenerate title",
+    "zh-CN": "行操作 1：重新生成标题"
+  },
+  {
+    "en": "Row action 1: Move to section",
+    "zh-CN": "行操作 1：移到分区"
+  },
+  {
+    "en": "Row action 1: Archive",
+    "zh-CN": "行操作 1：归档"
+  },
+  {
+    "en": "Row action 1: Delete",
+    "zh-CN": "行操作 1：删除"
+  },
+  {
+    "en": "Row action 1: Reply to threads",
+    "zh-CN": "行操作 1：回复对话"
+  },
+  {
+    "en": "Row action 2: Empty",
+    "zh-CN": "行操作 2：空"
+  },
+  {
+    "en": "Row action 2: Open in split",
+    "zh-CN": "行操作 2：在分屏中打开"
+  },
+  {
+    "en": "Row action 2: Copy link",
+    "zh-CN": "行操作 2：复制链接"
+  },
+  {
+    "en": "Row action 2: New thread in environment",
+    "zh-CN": "行操作 2：在环境中新建对话"
+  },
+  {
+    "en": "Row action 2: Pin",
+    "zh-CN": "行操作 2：置顶"
+  },
+  {
+    "en": "Row action 2: Mark read / unread",
+    "zh-CN": "行操作 2：标记为已读 / 未读"
+  },
+  {
+    "en": "Row action 2: Notify parent",
+    "zh-CN": "行操作 2：通知父对话"
+  },
+  {
+    "en": "Row action 2: Rename",
+    "zh-CN": "行操作 2：重命名"
+  },
+  {
+    "en": "Row action 2: Regenerate title",
+    "zh-CN": "行操作 2：重新生成标题"
+  },
+  {
+    "en": "Row action 2: Move to section",
+    "zh-CN": "行操作 2：移到分区"
+  },
+  {
+    "en": "Row action 2: Archive",
+    "zh-CN": "行操作 2：归档"
+  },
+  {
+    "en": "Row action 2: Delete",
+    "zh-CN": "行操作 2：删除"
+  },
+  {
+    "en": "Row action 2: Reply to threads",
+    "zh-CN": "行操作 2：回复对话"
+  },
+  {
+    "en": "Row action 3: Empty",
+    "zh-CN": "行操作 3：空"
+  },
+  {
+    "en": "Row action 3: Open in split",
+    "zh-CN": "行操作 3：在分屏中打开"
+  },
+  {
+    "en": "Row action 3: Copy link",
+    "zh-CN": "行操作 3：复制链接"
+  },
+  {
+    "en": "Row action 3: New thread in environment",
+    "zh-CN": "行操作 3：在环境中新建对话"
+  },
+  {
+    "en": "Row action 3: Pin",
+    "zh-CN": "行操作 3：置顶"
+  },
+  {
+    "en": "Row action 3: Mark read / unread",
+    "zh-CN": "行操作 3：标记为已读 / 未读"
+  },
+  {
+    "en": "Row action 3: Notify parent",
+    "zh-CN": "行操作 3：通知父对话"
+  },
+  {
+    "en": "Row action 3: Rename",
+    "zh-CN": "行操作 3：重命名"
+  },
+  {
+    "en": "Row action 3: Regenerate title",
+    "zh-CN": "行操作 3：重新生成标题"
+  },
+  {
+    "en": "Row action 3: Move to section",
+    "zh-CN": "行操作 3：移到分区"
+  },
+  {
+    "en": "Row action 3: Archive",
+    "zh-CN": "行操作 3：归档"
+  },
+  {
+    "en": "Row action 3: Delete",
+    "zh-CN": "行操作 3：删除"
+  },
+  {
+    "en": "Row action 3: Reply to threads",
+    "zh-CN": "行操作 3：回复对话"
+  },
+  {
+    "en": "Pinned — contains a thread open in split",
+    "zh-CN": "已置顶 — 包含已在分屏中打开的对话"
+  },
+  {
+    "en": "Threads — contains a thread open in split",
+    "zh-CN": "对话 — 包含已在分屏中打开的对话"
+  },
+  {
+    "en": "Personal — contains a thread open in split",
+    "zh-CN": "个人 — 包含已在分屏中打开的对话"
+  },
+  {
+    "en": "Unknown machine — contains a thread open in split",
+    "zh-CN": "未知机器 — 包含已在分屏中打开的对话"
+  },
+  {
+    "en": "No machine — contains a thread open in split",
+    "zh-CN": "无机器 — 包含已在分屏中打开的对话"
+  },
+  {
+    "en": "Status: Active",
+    "zh-CN": "状态：活跃"
+  },
+  {
+    "en": "Filters: Status: Active",
+    "zh-CN": "筛选：状态：活跃"
+  },
+  {
+    "en": "Status: Paused",
+    "zh-CN": "状态：已暂停"
+  },
+  {
+    "en": "Filters: Status: Paused",
+    "zh-CN": "筛选：状态：已暂停"
+  },
+  {
+    "en": "Status: Active, Paused",
+    "zh-CN": "状态：活跃、已暂停"
+  },
+  {
+    "en": "Filters: Status: Active, Paused",
+    "zh-CN": "筛选：状态：活跃、已暂停"
   }
 ]

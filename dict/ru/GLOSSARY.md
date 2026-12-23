@@ -939,3 +939,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | paused (worktrees on a paused machine) | the count first, «· 1 приостановлено» (the Git card's row is narrow; «Изменения · 2 рабочих дерева» keeps the count in front too) |
 | a task's status "Todo" | К выполнению (a column of the board; «Задачи» is the plugin's name) |
 | the folder deletion's projects and subfolders | «проекты (1) и подпапки (3)» when both stand in one sentence |
+
+## Automations, thread list, MCP gateway, Modal, bb harness, Account Pooler (#273, tier 2, part 3)
+
+| English | ru |
+|---|---|
+| image (a Modal sandbox's container image: "Image 2", "Image 2 Dockerfile") | образ: «Образ 2», «Dockerfile образа 2» (not «изображение», a picture) |
+| a script's environment variables ("3 env vars") | «3 переменные окружения», with all three plural forms; the aria-label «3 переменные окружения: A, B, C» |
+| a thread open in split (the sidebar's mini-map: "<title> — open in split") | «<title> — открыт рядом», as the action «Открыть рядом»; a section «<name> — есть тред, открытый рядом» |
+| a row action's slot ("Row action 1: Archive") | «Действие со строкой 1: В архив», as "Row actions" «Действия со строкой» |
+| the Account Pooler's parent pool ("requests are sent to the pool on <host>") | «отправляются в пул на <host>»; a provider's own credentials «собственные учётные данные» |

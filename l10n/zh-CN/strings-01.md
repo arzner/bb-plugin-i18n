@@ -265,7 +265,9 @@
 | Agents \& Providers | 智能体与提供商 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Agents can expose their dev servers too — same owner sign-in required to view. | 智能体也可以公开其开发服务器 — 查看时需要同一所有者登录。 | plugin connect (text) | `src/bb-0.51-01.json` |
 | Agents from the official ACP registry. Adding one makes it a provider in the thread composer; it runs through npx or uvx on the machine that hosts the thread. | 来自官方 ACP 注册表的智能体。添加后，它会成为对话输入框中的一个提供商；它在承载对话的机器上通过 npx 或 uvx 运行。 | plugin provider-acp (description) | `src/bb-0.51-09.json` |
+| Agents in its project, and nowhere else. | 仅限其所属项目中的智能体。 |  | `src/bb-0.52-templates.json` |
 | Agents in these projects: | 这些项目中的智能体： | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Agents in this project, and nowhere else. | 仅限此项目中的智能体。 |  | `src/bb-0.52-templates.json` |
 | Agents lose its tools at once. Its stored headers are deleted. | 智能体会立即失去它的工具。已保存的请求头会被删除。 | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Agents run on your machine. bb needs one installed and signed in. | 智能体在你的机器上运行。bb 需要至少安装并登录一个智能体。 | OnboardingFirstRun (description) | `src/bb-0.51-05.json` |
 | Agents: | 智能体： |  | `src/bb-0.51-01.json` |
@@ -850,6 +852,7 @@
 | Claude Artifacts | *same as English* | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Claude Artifacts setting changed | Claude Artifacts 设置已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude authorization code | Claude 授权码 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
+| Claude authorization URL | Claude 授权 URL |  | `src/bb-0.52-templates.json` |
 | Claude Code | *same as English* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-08.json` |
 | Claude Code 1M context setting changed | Claude Code 1M 上下文设置已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code and Codex updates available | Claude Code 和 Codex 有可用更新 |  | `src/bb-0.51-01.json` |
@@ -995,6 +998,7 @@
 | Codex account could not be saved. Start again. | 无法保存 Codex 账号，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex and Claude Code updates available | Codex 和 Claude Code 有可用更新 |  | `src/bb-0.51-01.json` |
 | Codex authorization returned an invalid response. Start again. | Codex 授权返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
+| Codex authorization URL | Codex 授权 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex 授权被拒绝，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额。 | plugin provider-codex (message) | `src/bb-0.51-10.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额，显示上次更新的数据。 |  | `core.json` |
@@ -1008,9 +1012,5 @@
 | Codex update available | Codex 有可用更新 |  | `src/bb-0.51-01.json` |
 | Codex upstream base URL | Codex 上游基础 URL |  | `src/bb-0.51-01.json` |
 | Codex user code | Codex 用户代码 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
-| Codex, Claude Code and Pi updates available | Codex、Claude Code 和 Pi 有可用更新 |  | `src/bb-0.51-01.json` |
-| Codex: Loading models... | Codex：正在加载模型… |  | `src/bb-0.51-01.json` |
-| Cold storage | 冷存储 | plugin storage-retention (text, title) | `src/bb-0.51-10.json` |
-| Cold storage moves archived threads out of bb’s database into compressed files. | 冷存储会将已归档的对话从 bb 的数据库移到压缩文件中。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

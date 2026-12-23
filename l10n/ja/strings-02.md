@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy filename | ファイル名をコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
+| Copy HTML source | HTML ソースをコピー | FilePreview (text) | `src/bb-0.51-02.json` |
+| Copy install link | インストールリンクをコピー | plugin connect (text) | `src/bb-0.52-03.json` |
+| Copy Link | リンクをコピー | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
+| Copy link | リンクをコピー | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
+| Copy Markdown | Markdown をコピー | plugin inline-vis (title) | `src/bb-0.51-07.json` |
+| Copy markdown | Markdown をコピー | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy marketplace link | マーケットプレイスのリンクをコピー | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Mermaid ソースをコピー | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | メッセージをコピー | thread-detail (label, title) | `src/bb-0.51-02.json` |
@@ -227,6 +234,7 @@
 | Default apps | 既定のアプリ | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Default BB project | デフォルトの BB プロジェクト | plugin github (label) | `src/bb-0.51-09.json` |
 | Default branch | デフォルトブランチ | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-07.json` |
+| Default Dockerfile | デフォルトイメージの Dockerfile |  | `src/bb-0.52-templates.json` |
 | Default is bundled and always first; several add a picker to the composer. | デフォルトは同梱で常に先頭です。複数あると入力欄に選択肢が追加されます。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-07.json` |
 | Default machine | デフォルトのマシン | plugin tasks (text) | `src/bb-0.51-07.json` |
 | Default mode | デフォルトモード |  | `src/bb-0.52-templates.json` |
@@ -569,6 +577,7 @@
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 合計実行時間がこのミリ秒数を超えたら、ワークフローを失敗にします（60000〜604800000）。 | plugin workflows (description) | `src/bb-0.51-10.json` |
 | Failed | 失敗 | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/bb-0.51-02.json` |
 | failed | 失敗 |  | `core.json` |
+| Failed automation | 失敗したオートメーション |  | `src/bb-0.52-templates.json` |
 | Failed subagent: | サブエージェントが失敗しました： | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | フォルダーを追加できませんでした。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | ローカルのソースを追加できませんでした。 | index (errorMessage) | `src/bb-0.51-02.json` |
@@ -780,6 +789,9 @@
 | Filter — is:open assignee:@me label:bug, or plain text | フィルター — is:open assignee:@me label:bug、またはテキスト | plugin github (placeholder) | `src/bb-0.51-08.json` |
 | Filters | フィルター | plugin automations, plugin skills (mobileTitle, text) | `src/bb-0.51-03.json` |
 | Filters: All | フィルター：すべて | plugin automations, plugin skills (tooltip) | `src/bb-0.51-03.json` |
+| Filters: Status: Active | フィルター：ステータス：アクティブ |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Active, Paused | フィルター：ステータス：アクティブ、一時停止中 |  | `src/bb-0.52-templates.json` |
+| Filters: Status: Paused | フィルター：ステータス：一時停止中 |  | `src/bb-0.52-templates.json` |
 | Find and restore archived threads from across your projects. | すべてのプロジェクトからアーカイブ済みスレッドを検索・復元できます。 |  | `src/bb-0.51-03.json` |
 | Find in page | ページ内を検索 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | ターミナル内を検索 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
@@ -965,6 +977,9 @@
 | Help | ヘルプ | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | ヘルプとコミュニティ | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | アイドル後に休止するまでの時間（分） | plugin environment-modal-sandbox (label) | `src/bb-0.51-10.json` |
+| Hidden machines | 非表示のマシン |  | `src/bb-0.52-templates.json` |
+| Hidden projects | 非表示のプロジェクト |  | `src/bb-0.52-templates.json` |
+| Hidden sections | 非表示のセクション |  | `src/bb-0.52-templates.json` |
 | Hide | 非表示 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
 | Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Claude Code 独自のサブエージェントのツールを隠し、エージェントが bb を使って委任するようにします。変更すると、次のターンの前に会話を保ったまま Claude を再起動します。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Hide Claude Code's native Workflow tool for bb threads. | bb のスレッドで Claude Code 独自の Workflow ツールを隠します。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
@@ -996,20 +1011,5 @@
 | Host holding the local directory; required for file operations from a thread without an environment | ローカルディレクトリがあるホスト。環境のないスレッドからファイル操作を行う場合は必須です | plugin docs (description) | `src/bb-0.52-02.json` |
 | Host is offline | ホストがオフラインです | root-compose (text) | `src/bb-0.51-03.json` |
 | Host is offline. | ホストがオフラインです。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host is paused. | ホストは一時停止中です。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Host limits | ホストごとの上限 | plugin concurrency-limit (title) | `src/bb-0.51-08.json` |
-| Host offline | ホストがオフライン | index (title) | `src/bb-0.51-03.json` |
-| Host paused | ホストが一時停止中 | index (title) | `src/bb-0.51-03.json` |
-| Host removed | ホストが削除されました | index (title) | `src/bb-0.51-03.json` |
-| Host unavailable | ホストを利用できません | plugin docs (text) | `src/bb-0.51-08.json` |
-| Host was removed. | ホストは削除されました。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Hosts | ホスト | plugin keep-awake (title) | `src/bb-0.51-08.json` |
-| How devices reach this server | デバイスがこのサーバーに到達する方法 | AddMachineDialog (title) | `src/bb-0.51-03.json` |
-| How long a question card stays open waiting for your answer. | 質問カードが回答を待って開いたままになる時間。 | plugin ask-user-question (description) | `src/bb-0.51-10.json` |
-| How long the token lasts, from 1s to 24h. Defaults to 1h | トークンの有効期間（1s〜24h）。デフォルトは 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| How machines connect | マシンの接続方法 | SettingsView (title) | `src/bb-0.51-03.json` |
-| How marketplaces work | マーケットプレイスの仕組み | SettingsView (title) | `src/bb-0.52-01.json` |
-| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 新しい会話がほかのアカウントを優先し始めるまでに、アカウントが各使用量の上限をどこまで使えるかを指定します。これを超えても、プロバイダーに拒否されるまでは、そのアカウントは担当中の会話を処理し続けます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| How the agent calls tools | エージェントのツール呼び出し方法 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

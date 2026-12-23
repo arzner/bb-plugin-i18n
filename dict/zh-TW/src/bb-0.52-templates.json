@@ -426,5 +426,317 @@
   {
     "en": "New Canceled task",
     "zh-TW": "新增「已取消」任務"
+  },
+  {
+    "en": "Working directory: ~",
+    "zh-TW": "工作目錄：~"
+  },
+  {
+    "en": "Use template: CI failure triage",
+    "zh-TW": "使用範本：CI 失敗分類處理"
+  },
+  {
+    "en": "Use template: Dependency drift",
+    "zh-TW": "使用範本：相依性偏移"
+  },
+  {
+    "en": "Use template: Release readiness",
+    "zh-TW": "使用範本：發行準備狀況"
+  },
+  {
+    "en": "Use template: Stale worktrees",
+    "zh-TW": "使用範本：過時的工作樹"
+  },
+  {
+    "en": "Running automation",
+    "zh-TW": "自動化執行中"
+  },
+  {
+    "en": "Failed automation",
+    "zh-TW": "自動化失敗"
+  },
+  {
+    "en": "Skipped automation",
+    "zh-TW": "自動化已略過"
+  },
+  {
+    "en": "Completed automation",
+    "zh-TW": "自動化已完成"
+  },
+  {
+    "en": "More sections",
+    "zh-TW": "更多區段"
+  },
+  {
+    "en": "Hidden sections",
+    "zh-TW": "隱藏的區段"
+  },
+  {
+    "en": "More projects",
+    "zh-TW": "更多專案"
+  },
+  {
+    "en": "Hidden projects",
+    "zh-TW": "隱藏的專案"
+  },
+  {
+    "en": "More machines",
+    "zh-TW": "更多機器"
+  },
+  {
+    "en": "Hidden machines",
+    "zh-TW": "隱藏的機器"
+  },
+  {
+    "en": "One project only · off until turned on",
+    "zh-TW": "僅一個專案 · 開啟前保持關閉"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use this account.",
+    "zh-TW": "登入已過期。重新登入以使用此帳號。"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use its models.",
+    "zh-TW": "登入已過期。重新登入以使用其模型。"
+  },
+  {
+    "en": "Claude authorization URL",
+    "zh-TW": "Claude 授權 URL"
+  },
+  {
+    "en": "Copy Claude authorization URL",
+    "zh-TW": "複製 Claude 授權 URL"
+  },
+  {
+    "en": "Route Claude threads",
+    "zh-TW": "透過池路由 Claude 對話"
+  },
+  {
+    "en": "Codex authorization URL",
+    "zh-TW": "Codex 授權 URL"
+  },
+  {
+    "en": "Copy Codex authorization URL",
+    "zh-TW": "複製 Codex 授權 URL"
+  },
+  {
+    "en": "Route Codex threads",
+    "zh-TW": "透過池路由 Codex 對話"
+  },
+  {
+    "en": "Default Dockerfile",
+    "zh-TW": "預設映像的 Dockerfile"
+  },
+  {
+    "en": "Working directory: /",
+    "zh-TW": "工作目錄：/"
+  },
+  {
+    "en": "Agents in this project, and nowhere else.",
+    "zh-TW": "僅限此專案中的代理程式。"
+  },
+  {
+    "en": "Agents in its project, and nowhere else.",
+    "zh-TW": "僅限其所屬專案中的代理程式。"
+  },
+  {
+    "en": "Row action 1: Empty",
+    "zh-TW": "列操作 1：空"
+  },
+  {
+    "en": "Row action 1: Open in split",
+    "zh-TW": "列操作 1：在分割畫面中開啟"
+  },
+  {
+    "en": "Row action 1: Copy link",
+    "zh-TW": "列操作 1：複製連結"
+  },
+  {
+    "en": "Row action 1: New thread in environment",
+    "zh-TW": "列操作 1：在環境中建立新對話"
+  },
+  {
+    "en": "Row action 1: Pin",
+    "zh-TW": "列操作 1：釘選"
+  },
+  {
+    "en": "Row action 1: Mark read / unread",
+    "zh-TW": "列操作 1：標記為已讀 / 未讀"
+  },
+  {
+    "en": "Row action 1: Notify parent",
+    "zh-TW": "列操作 1：通知父對話"
+  },
+  {
+    "en": "Row action 1: Rename",
+    "zh-TW": "列操作 1：重新命名"
+  },
+  {
+    "en": "Row action 1: Regenerate title",
+    "zh-TW": "列操作 1：重新產生標題"
+  },
+  {
+    "en": "Row action 1: Move to section",
+    "zh-TW": "列操作 1：移到區段"
+  },
+  {
+    "en": "Row action 1: Archive",
+    "zh-TW": "列操作 1：封存"
+  },
+  {
+    "en": "Row action 1: Delete",
+    "zh-TW": "列操作 1：刪除"
+  },
+  {
+    "en": "Row action 1: Reply to threads",
+    "zh-TW": "列操作 1：回覆對話"
+  },
+  {
+    "en": "Row action 2: Empty",
+    "zh-TW": "列操作 2：空"
+  },
+  {
+    "en": "Row action 2: Open in split",
+    "zh-TW": "列操作 2：在分割畫面中開啟"
+  },
+  {
+    "en": "Row action 2: Copy link",
+    "zh-TW": "列操作 2：複製連結"
+  },
+  {
+    "en": "Row action 2: New thread in environment",
+    "zh-TW": "列操作 2：在環境中建立新對話"
+  },
+  {
+    "en": "Row action 2: Pin",
+    "zh-TW": "列操作 2：釘選"
+  },
+  {
+    "en": "Row action 2: Mark read / unread",
+    "zh-TW": "列操作 2：標記為已讀 / 未讀"
+  },
+  {
+    "en": "Row action 2: Notify parent",
+    "zh-TW": "列操作 2：通知父對話"
+  },
+  {
+    "en": "Row action 2: Rename",
+    "zh-TW": "列操作 2：重新命名"
+  },
+  {
+    "en": "Row action 2: Regenerate title",
+    "zh-TW": "列操作 2：重新產生標題"
+  },
+  {
+    "en": "Row action 2: Move to section",
+    "zh-TW": "列操作 2：移到區段"
+  },
+  {
+    "en": "Row action 2: Archive",
+    "zh-TW": "列操作 2：封存"
+  },
+  {
+    "en": "Row action 2: Delete",
+    "zh-TW": "列操作 2：刪除"
+  },
+  {
+    "en": "Row action 2: Reply to threads",
+    "zh-TW": "列操作 2：回覆對話"
+  },
+  {
+    "en": "Row action 3: Empty",
+    "zh-TW": "列操作 3：空"
+  },
+  {
+    "en": "Row action 3: Open in split",
+    "zh-TW": "列操作 3：在分割畫面中開啟"
+  },
+  {
+    "en": "Row action 3: Copy link",
+    "zh-TW": "列操作 3：複製連結"
+  },
+  {
+    "en": "Row action 3: New thread in environment",
+    "zh-TW": "列操作 3：在環境中建立新對話"
+  },
+  {
+    "en": "Row action 3: Pin",
+    "zh-TW": "列操作 3：釘選"
+  },
+  {
+    "en": "Row action 3: Mark read / unread",
+    "zh-TW": "列操作 3：標記為已讀 / 未讀"
+  },
+  {
+    "en": "Row action 3: Notify parent",
+    "zh-TW": "列操作 3：通知父對話"
+  },
+  {
+    "en": "Row action 3: Rename",
+    "zh-TW": "列操作 3：重新命名"
+  },
+  {
+    "en": "Row action 3: Regenerate title",
+    "zh-TW": "列操作 3：重新產生標題"
+  },
+  {
+    "en": "Row action 3: Move to section",
+    "zh-TW": "列操作 3：移到區段"
+  },
+  {
+    "en": "Row action 3: Archive",
+    "zh-TW": "列操作 3：封存"
+  },
+  {
+    "en": "Row action 3: Delete",
+    "zh-TW": "列操作 3：刪除"
+  },
+  {
+    "en": "Row action 3: Reply to threads",
+    "zh-TW": "列操作 3：回覆對話"
+  },
+  {
+    "en": "Pinned — contains a thread open in split",
+    "zh-TW": "已釘選 — 包含已在分割畫面中開啟的對話"
+  },
+  {
+    "en": "Threads — contains a thread open in split",
+    "zh-TW": "對話 — 包含已在分割畫面中開啟的對話"
+  },
+  {
+    "en": "Personal — contains a thread open in split",
+    "zh-TW": "個人 — 包含已在分割畫面中開啟的對話"
+  },
+  {
+    "en": "Unknown machine — contains a thread open in split",
+    "zh-TW": "未知機器 — 包含已在分割畫面中開啟的對話"
+  },
+  {
+    "en": "No machine — contains a thread open in split",
+    "zh-TW": "無機器 — 包含已在分割畫面中開啟的對話"
+  },
+  {
+    "en": "Status: Active",
+    "zh-TW": "狀態：使用中"
+  },
+  {
+    "en": "Filters: Status: Active",
+    "zh-TW": "篩選：狀態：使用中"
+  },
+  {
+    "en": "Status: Paused",
+    "zh-TW": "狀態：已暫停"
+  },
+  {
+    "en": "Filters: Status: Paused",
+    "zh-TW": "篩選：狀態：已暫停"
+  },
+  {
+    "en": "Status: Active, Paused",
+    "zh-TW": "狀態：使用中、已暫停"
+  },
+  {
+    "en": "Filters: Status: Active, Paused",
+    "zh-TW": "篩選：狀態：使用中、已暫停"
   }
 ]

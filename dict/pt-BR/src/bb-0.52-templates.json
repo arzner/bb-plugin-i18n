@@ -426,5 +426,317 @@
   {
     "en": "New Canceled task",
     "pt-BR": "Nova tarefa: Cancelada"
+  },
+  {
+    "en": "Working directory: ~",
+    "pt-BR": "Diretório de trabalho: ~"
+  },
+  {
+    "en": "Use template: CI failure triage",
+    "pt-BR": "Usar template: Triagem de falhas de CI"
+  },
+  {
+    "en": "Use template: Dependency drift",
+    "pt-BR": "Usar template: Dependências defasadas"
+  },
+  {
+    "en": "Use template: Release readiness",
+    "pt-BR": "Usar template: Prontidão para lançamento"
+  },
+  {
+    "en": "Use template: Stale worktrees",
+    "pt-BR": "Usar template: Worktrees obsoletos"
+  },
+  {
+    "en": "Running automation",
+    "pt-BR": "Automação em execução"
+  },
+  {
+    "en": "Failed automation",
+    "pt-BR": "Automação com falha"
+  },
+  {
+    "en": "Skipped automation",
+    "pt-BR": "Automação pulada"
+  },
+  {
+    "en": "Completed automation",
+    "pt-BR": "Automação concluída"
+  },
+  {
+    "en": "More sections",
+    "pt-BR": "Mais seções"
+  },
+  {
+    "en": "Hidden sections",
+    "pt-BR": "Seções ocultas"
+  },
+  {
+    "en": "More projects",
+    "pt-BR": "Mais projetos"
+  },
+  {
+    "en": "Hidden projects",
+    "pt-BR": "Projetos ocultos"
+  },
+  {
+    "en": "More machines",
+    "pt-BR": "Mais máquinas"
+  },
+  {
+    "en": "Hidden machines",
+    "pt-BR": "Máquinas ocultas"
+  },
+  {
+    "en": "One project only · off until turned on",
+    "pt-BR": "Só um projeto · desativado até ser ativado"
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use this account.",
+    "pt-BR": "O login expirou. Entre de novo para usar esta conta."
+  },
+  {
+    "en": "The sign-in has run out. Sign in again to use its models.",
+    "pt-BR": "O login expirou. Entre de novo para usar os modelos dele."
+  },
+  {
+    "en": "Claude authorization URL",
+    "pt-BR": "URL de autorização do Claude"
+  },
+  {
+    "en": "Copy Claude authorization URL",
+    "pt-BR": "Copiar a URL de autorização do Claude"
+  },
+  {
+    "en": "Route Claude threads",
+    "pt-BR": "Rotear as conversas do Claude pelo pool"
+  },
+  {
+    "en": "Codex authorization URL",
+    "pt-BR": "URL de autorização do Codex"
+  },
+  {
+    "en": "Copy Codex authorization URL",
+    "pt-BR": "Copiar a URL de autorização do Codex"
+  },
+  {
+    "en": "Route Codex threads",
+    "pt-BR": "Rotear as conversas do Codex pelo pool"
+  },
+  {
+    "en": "Default Dockerfile",
+    "pt-BR": "Dockerfile da imagem padrão"
+  },
+  {
+    "en": "Working directory: /",
+    "pt-BR": "Diretório de trabalho: /"
+  },
+  {
+    "en": "Agents in this project, and nowhere else.",
+    "pt-BR": "Agentes neste projeto e em nenhum outro lugar."
+  },
+  {
+    "en": "Agents in its project, and nowhere else.",
+    "pt-BR": "Agentes no projeto dele e em nenhum outro lugar."
+  },
+  {
+    "en": "Row action 1: Empty",
+    "pt-BR": "Ação da linha 1: Vazio"
+  },
+  {
+    "en": "Row action 1: Open in split",
+    "pt-BR": "Ação da linha 1: Abrir em divisão"
+  },
+  {
+    "en": "Row action 1: Copy link",
+    "pt-BR": "Ação da linha 1: Copiar link"
+  },
+  {
+    "en": "Row action 1: New thread in environment",
+    "pt-BR": "Ação da linha 1: Nova conversa no ambiente"
+  },
+  {
+    "en": "Row action 1: Pin",
+    "pt-BR": "Ação da linha 1: Fixar"
+  },
+  {
+    "en": "Row action 1: Mark read / unread",
+    "pt-BR": "Ação da linha 1: Marcar como lida / não lida"
+  },
+  {
+    "en": "Row action 1: Notify parent",
+    "pt-BR": "Ação da linha 1: Notificar a mãe"
+  },
+  {
+    "en": "Row action 1: Rename",
+    "pt-BR": "Ação da linha 1: Renomear"
+  },
+  {
+    "en": "Row action 1: Regenerate title",
+    "pt-BR": "Ação da linha 1: Gerar título de novo"
+  },
+  {
+    "en": "Row action 1: Move to section",
+    "pt-BR": "Ação da linha 1: Mover para seção"
+  },
+  {
+    "en": "Row action 1: Archive",
+    "pt-BR": "Ação da linha 1: Arquivar"
+  },
+  {
+    "en": "Row action 1: Delete",
+    "pt-BR": "Ação da linha 1: Excluir"
+  },
+  {
+    "en": "Row action 1: Reply to threads",
+    "pt-BR": "Ação da linha 1: Responder a conversas"
+  },
+  {
+    "en": "Row action 2: Empty",
+    "pt-BR": "Ação da linha 2: Vazio"
+  },
+  {
+    "en": "Row action 2: Open in split",
+    "pt-BR": "Ação da linha 2: Abrir em divisão"
+  },
+  {
+    "en": "Row action 2: Copy link",
+    "pt-BR": "Ação da linha 2: Copiar link"
+  },
+  {
+    "en": "Row action 2: New thread in environment",
+    "pt-BR": "Ação da linha 2: Nova conversa no ambiente"
+  },
+  {
+    "en": "Row action 2: Pin",
+    "pt-BR": "Ação da linha 2: Fixar"
+  },
+  {
+    "en": "Row action 2: Mark read / unread",
+    "pt-BR": "Ação da linha 2: Marcar como lida / não lida"
+  },
+  {
+    "en": "Row action 2: Notify parent",
+    "pt-BR": "Ação da linha 2: Notificar a mãe"
+  },
+  {
+    "en": "Row action 2: Rename",
+    "pt-BR": "Ação da linha 2: Renomear"
+  },
+  {
+    "en": "Row action 2: Regenerate title",
+    "pt-BR": "Ação da linha 2: Gerar título de novo"
+  },
+  {
+    "en": "Row action 2: Move to section",
+    "pt-BR": "Ação da linha 2: Mover para seção"
+  },
+  {
+    "en": "Row action 2: Archive",
+    "pt-BR": "Ação da linha 2: Arquivar"
+  },
+  {
+    "en": "Row action 2: Delete",
+    "pt-BR": "Ação da linha 2: Excluir"
+  },
+  {
+    "en": "Row action 2: Reply to threads",
+    "pt-BR": "Ação da linha 2: Responder a conversas"
+  },
+  {
+    "en": "Row action 3: Empty",
+    "pt-BR": "Ação da linha 3: Vazio"
+  },
+  {
+    "en": "Row action 3: Open in split",
+    "pt-BR": "Ação da linha 3: Abrir em divisão"
+  },
+  {
+    "en": "Row action 3: Copy link",
+    "pt-BR": "Ação da linha 3: Copiar link"
+  },
+  {
+    "en": "Row action 3: New thread in environment",
+    "pt-BR": "Ação da linha 3: Nova conversa no ambiente"
+  },
+  {
+    "en": "Row action 3: Pin",
+    "pt-BR": "Ação da linha 3: Fixar"
+  },
+  {
+    "en": "Row action 3: Mark read / unread",
+    "pt-BR": "Ação da linha 3: Marcar como lida / não lida"
+  },
+  {
+    "en": "Row action 3: Notify parent",
+    "pt-BR": "Ação da linha 3: Notificar a mãe"
+  },
+  {
+    "en": "Row action 3: Rename",
+    "pt-BR": "Ação da linha 3: Renomear"
+  },
+  {
+    "en": "Row action 3: Regenerate title",
+    "pt-BR": "Ação da linha 3: Gerar título de novo"
+  },
+  {
+    "en": "Row action 3: Move to section",
+    "pt-BR": "Ação da linha 3: Mover para seção"
+  },
+  {
+    "en": "Row action 3: Archive",
+    "pt-BR": "Ação da linha 3: Arquivar"
+  },
+  {
+    "en": "Row action 3: Delete",
+    "pt-BR": "Ação da linha 3: Excluir"
+  },
+  {
+    "en": "Row action 3: Reply to threads",
+    "pt-BR": "Ação da linha 3: Responder a conversas"
+  },
+  {
+    "en": "Pinned — contains a thread open in split",
+    "pt-BR": "Fixada — contém uma conversa aberta em divisão"
+  },
+  {
+    "en": "Threads — contains a thread open in split",
+    "pt-BR": "Conversas — contém uma conversa aberta em divisão"
+  },
+  {
+    "en": "Personal — contains a thread open in split",
+    "pt-BR": "Pessoal — contém uma conversa aberta em divisão"
+  },
+  {
+    "en": "Unknown machine — contains a thread open in split",
+    "pt-BR": "Máquina desconhecida — contém uma conversa aberta em divisão"
+  },
+  {
+    "en": "No machine — contains a thread open in split",
+    "pt-BR": "Sem máquina — contém uma conversa aberta em divisão"
+  },
+  {
+    "en": "Status: Active",
+    "pt-BR": "Status: Ativo"
+  },
+  {
+    "en": "Filters: Status: Active",
+    "pt-BR": "Filtros: Status: Ativo"
+  },
+  {
+    "en": "Status: Paused",
+    "pt-BR": "Status: Pausado"
+  },
+  {
+    "en": "Filters: Status: Paused",
+    "pt-BR": "Filtros: Status: Pausado"
+  },
+  {
+    "en": "Status: Active, Paused",
+    "pt-BR": "Status: Ativo, Pausado"
+  },
+  {
+    "en": "Filters: Status: Active, Paused",
+    "pt-BR": "Filtros: Status: Ativo, Pausado"
   }
 ]

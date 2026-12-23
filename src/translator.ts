@@ -360,6 +360,14 @@ const THREAD_LINK = "a[data-sidebar-thread-id]";
 /** bb's ThreadTitle: its `title` is the thread's title as the row shows it. */
 const THREAD_TITLE = ".bb-thread-title";
 /**
+ * The split mini-map in a thread's row (bb 0.52 thread-list `$r` in the
+ * row's trailing indicator, while the thread is open in a split pane): its
+ * `aria-label` "<title> — open in split", with the row's status after "; "
+ * where the row has one ("…; Needs input", #273). Read by the `thread`
+ * place's name hints only, around the title the row shows.
+ */
+const THREAD_SPLIT_MAP = '[data-sidebar-thread-trailing-indicator] svg[role="img"]';
+/**
  * The button that folds a thread's child rows in the sidebar (bb 0.52
  * thread-list's `Ur` in a thread's row): its `aria-label` "Expand <title>
  * threads" or "Collapse <title> threads" holds the thread's title (#154).
@@ -2241,7 +2249,7 @@ export class Translator {
     const title = element.matches(THREAD_TITLE) ? element : element.querySelector(THREAD_TITLE);
     const row = title?.closest(SIDEBAR_ROW);
     if (row == null) return;
-    const hints = this.nameHints === null ? THREAD_TOGGLE : `${THREAD_LINK}, ${THREAD_TOGGLE}`;
+    const hints = this.nameHints === null ? THREAD_TOGGLE : `${THREAD_LINK}, ${THREAD_TOGGLE}, ${THREAD_SPLIT_MAP}`;
     for (const found of row.querySelectorAll(hints)) {
       if (found.closest(SIDEBAR_ROW) === row && !element.contains(found)) this.queue.add(found);
     }
@@ -3062,6 +3070,10 @@ export class Translator {
     if (element.matches(THREAD_LINK)) {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title) ?? null);
+    }
+    if (element.matches(THREAD_SPLIT_MAP)) {
+      const title = threadTitle(element);
+      return title === null ? null : (this.nameHints?.translate("thread", english, title, title, this.labelValue) ?? null);
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;

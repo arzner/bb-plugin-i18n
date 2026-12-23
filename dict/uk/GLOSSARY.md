@@ -1028,3 +1028,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | paused (worktrees on a paused machine) | the count first, «· 1 призупинено» (the Git card's row is narrow; «Зміни · 2 робочі дерева» keeps the count in front too) |
 | a task's status "Todo" | До виконання (a column of the board; «Завдання» is the plugin's name) |
 | upload (a task's attachment) | вивантажити, as «Вивантаження» |
+
+## Automations, thread list, MCP gateway, Modal, bb harness, Account Pooler (#273, tier 2, part 3)
+
+| English | uk |
+|---|---|
+| image (a Modal sandbox's container image: "Image 2", "Image 2 Dockerfile") | образ: «Образ 2», «Dockerfile образу 2» (not «зображення», a picture) |
+| a script's environment variables ("3 env vars") | «3 змінні середовища», with all four plural forms |
+| a thread open in split (the sidebar's mini-map: "<title> — open in split") | «<title> — відкритий поруч», as «Відкрити поруч»; a section «<name> — є тред, відкритий поруч» |
+| a row action's slot ("Row action 1: Archive") | «Дія з рядком 1: …», as «Дії з рядком» |
+| the Account Pooler's parent pool | «надсилаються до пулу на <host>»; a provider's own credentials «власні облікові дані» |

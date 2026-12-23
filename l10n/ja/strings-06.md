@@ -6,6 +6,82 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Viewed image | 画像を表示しました | thread-detail (completed) | `src/bb-0.51-06.json` |
+| Viewing | 表示中 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Viewing image | 画像を表示中 | thread-detail (pending) | `src/bb-0.51-06.json` |
+| Voice capture was aborted | 音声の取り込みが中止されました | thread-and-compose (text) | `src/bb-0.51-06.json` |
+| Voice Input | 音声入力 |  | `src/bb-0.51-06.json` |
+| Voice input | 音声入力 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Voice input failed | 音声入力に失敗しました | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-06.json` |
+| Voice input is not supported in this browser | このブラウザーは音声入力に対応していません | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Voice input needs an HTTPS connection to this server | 音声入力には、このサーバーへの HTTPS 接続が必要です | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Voice preferences | 音声設定 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-06.json` |
+| Voice recording failed | 音声の録音に失敗しました | thread-and-compose (text) | `src/bb-0.51-06.json` |
+| Voice transcription was cancelled | 音声の文字起こしがキャンセルされました |  | `src/bb-0.52-04.json` |
+| VSCodium | *kept in English on purpose* | thread-detail (vscodium) | `src/bb-0.51-06.json` |
+| Wait, then reload. | しばらく待ってから再読み込みしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Waited for agents | エージェントを待ちました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Waiting | 待機中 | ServerMoveOverlayController (label) | `src/bb-0.51-06.json` |
+| Waiting for | 待機対象 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for agents | エージェントを待っています | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Waiting for another install to finish. Click to cancel. | 別のインストールの完了を待っています。クリックでキャンセルします。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Waiting for answer | 回答を待っています | thread-detail (text) | `src/bb-0.51-06.json` |
+| Waiting for answers to | 回答待ち： | thread-detail (text) | `src/bb-0.51-06.json` |
+| Waiting for approval | 承認を待っています | thread-detail (text) | `src/bb-0.51-06.json` |
+| Waiting for approval to edit | 編集の承認を待っています | thread-detail (text) | `src/bb-0.51-06.json` |
+| Waiting for environment | 環境を待機中 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for it to connect… | 接続を待っています… | AddMachineDialog (text) | `src/bb-0.51-06.json` |
+| Waiting for machine connection | マシンの接続を待っています | server (report.step) | `src/bb-0.52-05.json` |
+| Waiting for permission | 権限を待っています | thread-detail (text) | `src/bb-0.51-06.json` |
+| Waiting for permissions | 権限を待っています | thread-detail (text) | `src/bb-0.51-06.json` |
+| Waiting for the machine to connect… | マシンの接続を待っています… | AddMachineDialog (text) | `src/bb-0.51-06.json` |
+| Waiting for the machine to reconnect… | マシンの再接続を待っています… | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| Waiting for the sign-in to finish… | サインインの完了を待っています… | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Waiting for this computer to connect… | このコンピューターの接続を待っています… | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Waiting for turn to start | ターンの開始を待っています | thread-detail (text) | `src/bb-0.51-06.json` |
+| Waiting for workspace | ワークスペースを待っています |  | `src/bb-0.51-06.json` |
+| Waiting for you to approve it. You can approve from any device. | 承認を待っています。承認はどのデバイスからでもできます。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Waiting for you to authorize… expires in | 承認を待っています… 有効期限まで | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Waiting for your reply | 返信を待っています | thread-detail (text) | `src/bb-0.51-06.json` |
+| Waiting… | 待機しています… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-06.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | エージェントの接続、プロジェクト・プラグイン・デバイスの追加をもう一度順に案内します。 | SettingsView (description) | `src/bb-0.51-06.json` |
+| warm | 準備済み | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
+| Warm retro earth tones | 温かみのあるレトロなアースカラー | index (description) | `src/bb-0.51-06.json` |
+| Warm worktrees | 準備済みワークツリー | plugin environment-git-worktree (label, title) | `src/bb-0.51-09.json` |
+| Warm worktrees, multi-folder projects, and new agents | 準備済みワークツリー、複数フォルダーのプロジェクト、新しいエージェント | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Warn when offline | オフライン時に警告 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | 警告 |  | `src/bb-0.52-notices.json` |
+| Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | 中断されました |  | `core.json` |
+| Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-06.json` |
+| Web notifications | Web 通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
+| web search | Web 検索 |  | `core.json` |
+| Weekly | 週間 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-10.json` |
+| Weekly limit | 週間上限 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Weekly usage | 週間使用量 |  | `core.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | サイドバーの新規スレッド、プラグイン、スキル、プラグインページを描画するもの。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| What Enter does in the prompt box while the thread runs. | スレッドの実行中に入力欄で Enter を押したときの動作。 | SettingsView (description) | `src/bb-0.51-06.json` |
+| What is thread storage? | スレッドのストレージとは？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | このプロジェクトで新しいスレッドを開始するときの設定です。ここで最後に使用したオプションは bb が記憶します。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
+| What should change? | 何を変更しますか？ | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
+| What you can build with bb plugins | bb プラグインでできること | ToolsView (ariaLabel) | `src/bb-0.51-06.json` |
+| What's new in bb | bb の新機能 | SettingsView (text) | `src/bb-0.51-06.json` |
+| When | 日時 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | ターンが終了したら、その作業を1行の「作業時間」にまとめ、最終的な回答を表示したままにします。折りたたみをオフにすると、終了したターンのすべてのステップが表示されたままになります。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | アイドル中のスレッドが10万トークン以上を保持し、プロンプトキャッシュの期限が切れている場合、次の送信前に入力欄で圧縮を提案します。対応しているプロバイダー（Claude Code、Pi など）で動作します。 | SettingsView (description) | `src/bb-0.51-06.json` |
+| When stuck | 行き詰まったとき | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-06.json` |
+| When to send | 送信タイミング | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-06.json` |
+| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | BB をリモートで使うとき、Connect を通じてサーバーを共有するようエージェントに伝えます。新しいエージェントのセッションに適用されます。 | plugin connect (description) | `src/bb-0.51-10.json` |
+| Where agent threads spawn for repos that are not attached to a BB project. | BB のプロジェクトに関連付けられていないリポジトリについて、エージェントのスレッドを起動する場所。 | plugin github (description) | `src/bb-0.51-10.json` |
+| Where agents run | エージェントが実行される場所 | OnboardingFirstRun (label) | `src/bb-0.51-06.json` |
+| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 接続の所属先："global" はすべてのプロジェクト（デフォルト）、プロジェクト ID はそのプロジェクトのみです。スレッドからの場合、"project" はそのスレッドのプロジェクトで、ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where the connection exists: "global" for every project, or a project id for that project only | 接続の所属先："global" はすべてのプロジェクト、プロジェクト ID はそのプロジェクトのみです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 各マシンでこのプロジェクトが存在する場所と、そのマシン上のスレッドが追加で読み書きできるフォルダーです。マシンがこのプロジェクトのスレッドを実行するにはメインフォルダーが必要です。フォルダーの変更は各スレッドの次回のターンから適用されます。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
+| Where you use bb | bb を使う場所 | OnboardingFirstRun (label) | `src/bb-0.51-06.json` |
+| Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | エージェントの CLI のアップデートをサイドバーのアップデートボタンに表示するかどうか。false にすると、件数、カード、カードのアップデートボタンから除外されます。「設定 → アップデート」と bb updates には引き続き表示されます。 | index (text) | `src/bb-0.51-06.json` |
+| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | ワークツリーを共有する兄弟スレッドを1行にまとめるかどうか。auto は時系列以外のすべての整理方法でまとめます。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | ワークツリー環境を共有する兄弟スレッドを1行にまとめるかどうか。auto は「カスタム」以外のすべての整理方法でまとめます。 | index (text) | `src/bb-0.51-06.json` |
+| Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it. | 新しい会話をどのアカウントで始めるかを指定します。進行中の会話は、プロバイダーに拒否されるまで同じアカウントを使い続けます。 | plugin account-pool (description) | `src/bb-0.52-03.json` |
 | Which connections agents can use in this project. A thread can still switch one off for itself. | このプロジェクトでエージェントが使える接続です。スレッドごとに個別にオフにすることもできます。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Which plugin draws your threads in the sidebar. | サイドバーにスレッドを描画するプラグイン。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Which profile's cookies should be copied into the BB browser? | どのプロファイルの Cookie を BB のブラウザーにコピーしますか？ | SettingsView (text) | `src/bb-0.51-06.json` |
@@ -33,6 +109,8 @@
 | Workflows | ワークフロー | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-06.json` |
 | Working | 作業中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-06.json` |
 | Working directory unavailable | 作業ディレクトリを利用できません | plugin automations (text) | `src/bb-0.52-03.json` |
+| Working directory: / | 作業ディレクトリ：/ |  | `src/bb-0.52-templates.json` |
+| Working directory: \~ | 作業ディレクトリ：\~ |  | `src/bb-0.52-templates.json` |
 | Working for you | 作業を代行 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Working locally | ローカルで作業中 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Working remotely | リモートで作業中 | plugin-frontend (text) | `src/bb-0.51-06.json` |

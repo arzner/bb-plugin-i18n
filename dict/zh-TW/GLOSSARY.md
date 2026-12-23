@@ -1126,3 +1126,13 @@ otherwise (#102).
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 3 個通過，1 個失敗，2 個待定 |
 | the Git plugin's tally ("3 files, +10 -2") | 3 個檔案，+10 -2 |
 | paused (worktrees on a paused machine) | 已暫停：· 1 個已暫停 |
+
+## Automations, thread list, MCP gateway, Modal, bb harness, Account Pooler (#273, tier 2, part 3)
+
+| English | zh-TW |
+|---|---|
+| image (a Modal sandbox's container image) | 映像：映像 2、映像 2 的 Dockerfile（not 圖片） |
+| a script's environment variables ("3 env vars") | 3 個環境變數 |
+| a thread open in split (the sidebar's mini-map) | <title> — 已在分割畫面中開啟; a section: <name> — 包含已在分割畫面中開啟的對話 |
+| a row action's slot ("Row action 1: Archive") | 列操作 1：… |
+| the Account Pooler's parent pool | 傳送到 <host> 上的池; a provider's own credentials: 自己的憑證 |

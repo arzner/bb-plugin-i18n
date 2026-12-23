@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6323 |
+| translated | 6401 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 765 |
-| hints with the name their place shows | 136 |
+| templates | 798 |
+| hints with the name their place shows | 139 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 31 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close image preview |
-| [2](strings-02.md) | Close issue | Failed to change parent notifications. |
-| [3](strings-03.md) | Failed to change the agent option. | Machine connected |
-| [4](strings-04.md) | Machine creation cancelled | Please try opening the link again. |
-| [5](strings-05.md) | Plugin | Send BB introduction |
-| [6](strings-06.md) | Send later | Transcribing |
-| [7](strings-07.md) | Transcribing and sending | 🧠 Extended |
+| [1](strings-01.md) | % left | Close find bar |
+| [2](strings-02.md) | Close focused chat pane | Failed to archive thread |
+| [3](strings-03.md) | Failed to archive thread and children | Local host daemon is unavailable. |
+| [4](strings-04.md) | Local UTF-8 file containing the complete… | Pink |
+| [5](strings-05.md) | Pinned | Section name already exists. |
+| [6](strings-06.md) | Section name cannot be empty. | Thread working |
+| [7](strings-07.md) | Thread working with unsubmitted draft | 🧠 Extended |
 
 ## Templates
 
@@ -858,6 +858,39 @@ examples of the numbers it is used for.
 | · `{n}` passed, `{n2}` pending | · пройдено: `{n}`, ожидают: `{n2}` |
 | · `{n}` passed, `{n2}` failed, `{n3}` pending | · пройдено: `{n}`, не пройдено: `{n2}`, ожидают: `{n3}` |
 | · `{n}` paused | · `{n}` приостановлено |
+| Couldn't load automation: {message} | Не удалось загрузить автоматизацию: {message} |
+| Failed to delete automation: {message} | Не удалось удалить автоматизацию: {message} |
+| Failed to run automation: {message} | Не удалось запустить автоматизацию: {message} |
+| Failed to update automation: {message} | Не удалось обновить автоматизацию: {message} |
+| Failed to pause automation: {message} | Не удалось приостановить автоматизацию: {message} |
+| Failed to resume automation: {message} | Не удалось возобновить автоматизацию: {message} |
+| No automations match "`{name}`" | Нет автоматизаций, подходящих под «`{name}`» |
+| No automations match "`{name}`" with these filters. | Нет автоматизаций, подходящих под «`{name}`» с этими фильтрами. |
+| Working directory: \~`{name}` | Рабочая папка: \~`{name}` |
+| Working directory: /`{name}` | Рабочая папка: /`{name}` |
+| `{n}` env var<br>`{n}` env vars | **1, 21, 31:** `{n}` переменная окружения<br>**2, 3, 4:** `{n}` переменные окружения<br>**0, 5, 6, 0.5:** `{n}` переменных окружения |
+| `{n}` environment variable: `{name}`<br>`{n}` environment variables: `{name}` | **1, 21, 31:** `{n}` переменная окружения: `{name}`<br>**2, 3, 4:** `{n}` переменные окружения: `{name}`<br>**0, 5, 6, 0.5:** `{n}` переменных окружения: `{name}` |
+| `{n}`–`{n2}` of `{n3}` | `{n}`–`{n2}` из `{n3}` |
+| Agents in `{name}`, and nowhere else. | Агенты в проекте «`{name}`» и больше нигде. |
+| Imported `{n}`. | Импортировано: `{n}`. |
+| `{n}` of `{n2}` tools. | **1, 21, 31:** `{n}` из `{n2}` инструмента.<br>**2, 3, 4:** `{n}` из `{n2}` инструментов.<br>**0, 5, 6, 0.5:** `{n}` из `{n2}` инструментов. |
+| Sign in to another `{name}` account | Войти в другой аккаунт `{name}` |
+| Sign in to `{name}` again | Снова войти в `{name}` |
+| The sign-ins could not be read: {message} | Не удалось прочитать список входов: {message} |
+| Threads that use this account switch to `{name}`. | Треды, которые используют этот аккаунт, переключатся на `{name}`. |
+| This server was started from a thread on `{name}`. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below. | Этот сервер запущен из треда на `{name}`. Включи, чтобы отправлять запросы Claude и Codex в его пул вместо аккаунтов ниже. |
+| `{name}` has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials. | На `{name}` сейчас нет доступных аккаунтов, поэтому туда ничего не отправляется. Запросы используют собственные учётные данные каждого провайдера. |
+| Claude and Codex requests are sent to the pool on `{name}`. Accounts on this server are not used while this is on. | Запросы Claude и Codex отправляются в пул на `{name}`. Пока это включено, аккаунты этого сервера не используются. |
+| Claude requests are sent to the pool on `{name}`. Codex has no accounts there, so those requests fall back to their own credentials. | Запросы Claude отправляются в пул на `{name}`. У Codex там нет аккаунтов, поэтому его запросы используют собственные учётные данные. |
+| Codex requests are sent to the pool on `{name}`. Claude has no accounts there, so those requests fall back to their own credentials. | Запросы Codex отправляются в пул на `{name}`. У Claude там нет аккаунтов, поэтому его запросы используют собственные учётные данные. |
+| Image `{n}` | Образ `{n}` |
+| Image `{n}` name | Имя образа `{n}` |
+| Preset `{n}` name | Имя пресета `{n}` |
+| Preset `{n}` CPU | CPU пресета `{n}` |
+| Preset `{n}` memory MiB | Память пресета `{n}`, МиБ |
+| Image `{n}` Dockerfile | Dockerfile образа `{n}` |
+| Image `{n}` Modal image ID | ID образа Modal для образа `{n}` |
+| Image `{n}` source | Источник образа `{n}` |
 
 ## Hints with the name their place shows
 
@@ -1007,6 +1040,9 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Ответ модели завершился с причиной остановки `{name}` |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Результат Claude Code с ошибкой: `{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Повтор запроса к API Claude Code `{name}`/`{name2}` через `{name3}` мс: `{name4}` |
+| `{name}` — open in split | the link over a thread's row in the sidebar | `{name}` — открыт рядом |
+| `{name}` — open in split; {label} | the link over a thread's row in the sidebar | `{name}` — открыт рядом; {label} |
+| `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — есть тред, открытый рядом |
 
 ## The sidebar's usage panel
 
