@@ -4179,7 +4179,7 @@ export class Translator {
     }
     // The states on the second line of GitHub PR Status's tooltip (#404),
     // piece by piece, or English whole.
-    const pullRequest = pullRequestLabelKind(parent, "text", english, parent.firstChild === node);
+    const pullRequest = pullRequestLabelKind(parent, "text", english, dom.firstChild(parent) === node);
     if (pullRequest !== null) {
       return this.userLabel(node, parent, english) ? undefined : translatePullRequestLabel(pullRequest, english, this.pullRequestWords(parent));
     }

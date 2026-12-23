@@ -43,9 +43,10 @@
  * of these, or one that the language does not translate, stays English
  * whole. The plugin is the nearest `data-bb-plugin` around the element:
  * another plugin's part inside it is that plugin's. No runtime imports but
- * patterns.ts's list join.
+ * patterns.ts's list join and dom.ts, through which it reads the page.
  */
 
+import * as dom from "./dom.js";
 import { joinListItems } from "./patterns.js";
 
 /** The plugin's id (`data-bb-plugin`) on the root of its slots and of its tooltips and menus. */
@@ -78,16 +79,19 @@ const TOOLTIP_STATES_ELEMENT = 'div[class~="text-primary-foreground/75"]';
  */
 export function pullRequestLabelKind(element: Element, holder: PullRequestLabelHolder, english: string, first = true): PullRequestLabelKind | null {
   if (!mayBePullRequestLabel(english)) return null;
-  if (element.closest("[data-bb-plugin]")?.getAttribute("data-bb-plugin") !== PULL_REQUEST_PLUGIN) return null;
+  // Any element of a walk or a text's parent: read through its prototypes
+  // (dom.ts, a form's controls may hide its members).
+  const plugin = dom.closest(element, "[data-bb-plugin]");
+  if (plugin === null || dom.attribute(plugin, "data-bb-plugin") !== PULL_REQUEST_PLUGIN) return null;
   switch (holder) {
     case "aria-label":
-      return element.matches(BADGE_ELEMENT) ? "badge" : element.matches(LINK_ELEMENT) ? "link" : null;
+      return dom.matches(element, BADGE_ELEMENT) ? "badge" : dom.matches(element, LINK_ELEMENT) ? "link" : null;
     case "title":
-      if (element.matches(LINK_ICON_ELEMENT)) return "states";
-      if (english.includes("\n")) return element.matches(ROW_ELEMENT) ? "row" : null;
-      return element.matches(CARD_ROW_ELEMENT) ? "card" : null;
+      if (dom.matches(element, LINK_ICON_ELEMENT)) return "states";
+      if (english.includes("\n")) return dom.matches(element, ROW_ELEMENT) ? "row" : null;
+      return dom.matches(element, CARD_ROW_ELEMENT) ? "card" : null;
     case "text":
-      return first && element.matches(TOOLTIP_STATES_ELEMENT) ? "states" : null;
+      return first && dom.matches(element, TOOLTIP_STATES_ELEMENT) ? "states" : null;
   }
 }
 
