@@ -11,10 +11,17 @@
  *   Settings → Keyboard's "Plugin commands" (SettingsView `Ec`, a row's
  *   `p.text-sm.text-foreground` and its buttons' hints) and in the command
  *   palette, by their exact entries, "Monaco: " kept.
+ * - #413: bb connect's labels written in pieces (`chunk-YYQHMQ4J.js`): the
+ *   button "Revoke all (" + count + ")", the line "since " + time (and the
+ *   template's " · 2 viewing remotely"), a share's "Unavailable —" + " " +
+ *   reason, read as rows (`dict/<lang>/rows.json`): the count, the time and
+ *   the server's reason as written, bb's fallback "unknown reason" with the
+ *   row.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
 import { approvalLabelsFor, contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { ROWS } from "./dictionaries/index.js";
 import { translateValue } from "./translate.js";
 import { explain } from "./explain.js";
 import { checkNameHintEntry, holdsNoName, readNotice } from "./name-hints.js";
@@ -31,6 +38,12 @@ const escape = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const byId = (id: string) => document.getElementById(id)!;
+
+/** Lets the observer see the changes, then processes them. */
+async function settle(): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  translator!.flush();
+}
 
 // ---------------------------------------------------------------------------
 // bb 0.52.0's markup: a warning's row of the timeline, unfolded (thread-detail
@@ -185,6 +198,46 @@ const keyboardGroup = (rows: string) =>
 /** An option of the command palette (`Dse`, cmdk) with the editor open. */
 const paletteOption = (id: string, label: string) =>
   `<div cmdk-list=""><div cmdk-group=""><div cmdk-item="" role="option" data-value="${escape(label)}"><span id="${id}" class="truncate">${escape(label)}</span></div></div></div>`;
+
+// ---------------------------------------------------------------------------
+// #413: bb connect's pieces (connect `chunk-YYQHMQ4J.js`)
+// ---------------------------------------------------------------------------
+
+/** bb's spinner (`j` with `Spinner`) that the Revoke all button shows while it revokes. */
+const SPINNER = `<svg data-icon="Spinner" data-motion="spin" class="size-4" aria-hidden="true"></svg>`;
+
+/**
+ * A machine's group of shared ports (`zn`): the toggle with the machine's
+ * name and count, the Revoke all button (its text three nodes), and each
+ * share: ":" + port, then the URL or "Unavailable —", " ", the reason.
+ */
+function sharedPorts(host: string, shares: readonly (string | null)[], revoking = false): string {
+  const count = String(shares.length);
+  const items = shares
+    .map(
+      (reason, index) =>
+        `<li class="flex items-center gap-2"><span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">:${5173 + index}</span>` +
+        `<span id="share-${index}" class="min-w-0 flex-1 truncate text-xs text-muted-foreground"${reason === null ? "" : ` title="${escape(reason)}"`}>Unavailable \u2014<!-- --> <!-- -->${escape(reason ?? "unknown reason")}</span>` +
+        `<button type="button" class="text-destructive-text" aria-label="Stop sharing port ${5173 + index}"><svg data-icon="X"></svg></button></li>`,
+    )
+    .join("");
+  return (
+    `<div data-bb-plugin="connect"><div class="space-y-2.5 border-t border-border-seam pt-4">` +
+    `<div class="flex flex-wrap items-center gap-1"><h3 class="text-xs font-semibold uppercase tracking-wide text-subtle-foreground">Shared ports</h3><span class="flex-1"></span></div>` +
+    `<div class="space-y-2.5"><div class="space-y-1"><div class="flex items-center gap-2">` +
+    `<button type="button" class="flex min-w-0 flex-1 items-center gap-1.5 rounded-sm py-1 text-left" aria-label="${escape(`${host}, ${count} shared ports`)}" aria-expanded="true">` +
+    `<svg data-icon="ChevronDown" class="size-3.5 shrink-0 text-muted-foreground"></svg><span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-success"></span>` +
+    `<span class="min-w-0 truncate text-xs font-medium text-foreground">${escape(host)}</span><span class="text-xs text-muted-foreground">${count}</span></button>` +
+    `<button id="revoke" type="button" class="text-destructive-text hover:text-destructive-text hover:bg-surface-destructive" aria-label="${escape(`Revoke all (${count}) shared ports on ${host}`)}">` +
+    `${revoking ? SPINNER : ""}Revoke all (<!-- -->${count}<!-- -->)</button></div>` +
+    `<ul class="space-y-1 pl-7">${items}</ul></div></div></div></div>`
+  );
+}
+
+/** The line under "Connected" (`tl`): "since ", the time, and " · N viewing remotely" when someone views remotely. */
+const connected = (time: string, viewers: number) =>
+  `<div data-bb-plugin="connect"><div class="space-y-4"><div class="flex items-center gap-2"><span aria-hidden="true" class="size-2 shrink-0 rounded-full bg-success"></span>` +
+  `<span class="text-sm font-semibold">Connected</span><span id="since" class="min-w-0 truncate text-xs text-muted-foreground">since <!-- -->${escape(time)}${viewers > 0 ? `<!-- --> \u00b7 ${viewers} viewing remotely` : ""}</span></div></div></div>`;
 
 describe("bb's causes as entries without a name (#410)", () => {
   it("lets only bb's causes of an answer without the person go without a {name}, and only in notice-row", () => {
@@ -363,6 +416,97 @@ describe.each(REGISTRY)("text bb shows that stayed English, in %s", (locale) => 
     it("keeps none of the commands in dict/source/not-ui.json", async () => {
       const notUi = (await import("../dict/source/not-ui.json")).default as readonly string[];
       expect(notUi.filter((text) => text.startsWith("Monaco: "))).toEqual([]);
+    });
+  });
+
+  describe("bb connect's pieces (#413)", () => {
+    const templates = patternsFor(locale);
+
+    /** The row entry whose English is `en` (whitespace aside), its translation with `values` in its fixed slots. */
+    function rowText(en: string, values: readonly string[]): string {
+      const flat = (value: string) => value.replace(/\s+/g, "");
+      const entry = ROWS[locale].find((found) => flat(found.en) === flat(en));
+      expect(entry, en).toBeDefined();
+      let next = 0;
+      return entry!.text.replace(/__BB_(NODE|FIXED)_[A-Z]__/g, (_, kind: string) => (kind === "FIXED" ? values[next++]! : ""));
+    }
+
+    const revokeAll = (count: string) => rowText("__BB_NODE_A__Revoke all (__BB_FIXED_B____BB_NODE_C__)", [count]);
+    const since = (time: string) => rowText("__BB_NODE_A__since __BB_FIXED_B__", [time]);
+    const unavailable = (reason: string) => rowText("__BB_NODE_A__Unavailable — __BB_FIXED_B__", [reason]);
+    const unknownReason = () => rowText("__BB_NODE_A__Unavailable — __BB_NODE_B__unknown reason", []);
+    const label = (english: string) => {
+      const output = translateValue(dictionary, english, templates);
+      expect(output, english).not.toBeNull();
+      return output!;
+    };
+
+    it("reads the Revoke all button as one row, the count as written, its hint by its template", () => {
+      start(sharedPorts("studio-mac", [null, "Share URL has not been resolved yet.", null]));
+      expect(byId("revoke").textContent).toBe(revokeAll("3"));
+      expect(byId("revoke").textContent).not.toContain("Revoke");
+      expect(byId("revoke").getAttribute("aria-label")).toBe(label("Revoke all (3) shared ports on studio-mac"));
+    });
+
+    it("follows bb's count, and keeps the row while bb shows its spinner", async () => {
+      start(sharedPorts("studio-mac", [null, null, null]));
+      const button = byId("revoke");
+      const count = [...button.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent === "3")!;
+      count.textContent = "2";
+      await settle();
+      expect(button.textContent).toBe(revokeAll("2"));
+      button.insertAdjacentHTML("afterbegin", SPINNER);
+      await settle();
+      expect(button.textContent).toBe(revokeAll("2"));
+      button.firstElementChild!.remove();
+      count.textContent = "1";
+      await settle();
+      expect(button.textContent).toBe(revokeAll("1"));
+    });
+
+    it.each([
+      ["10:42 AM", 0],
+      ["10:42 AM", 2],
+      ["Dec 21", 1],
+      ["21 дек.", 3],
+    ] as const)("reads the line since %j with %i viewing remotely, the time as written", (time, viewers) => {
+      start(connected(time, viewers));
+      const tail = viewers > 0 ? label(` \u00b7 ${viewers} viewing remotely`) : "";
+      expect(byId("since").textContent).toBe(since(time) + tail);
+      expect(byId("since").textContent).toContain(time);
+      expect(byId("since").textContent).not.toContain("since");
+    });
+
+    it("reads a share without a URL as one row: bb's fallback reason translated, the server's as written", () => {
+      const reason = 'Host host_2 was removed. Run `bb connect unexpose 5174 --host host_2` to prune this share.';
+      start(sharedPorts("studio-mac", [null, reason]));
+      expect(byId("share-0").textContent).toBe(unknownReason());
+      expect(byId("share-1").textContent).toBe(unavailable(reason));
+      expect(byId("share-1").getAttribute("title")).toBe(reason);
+    });
+
+    it("follows bb's reason on the same node: unknown, the server's, unknown again", async () => {
+      start(sharedPorts("studio-mac", [null]));
+      const share = byId("share-0");
+      const reasonNode = share.lastChild!;
+      expect(share.textContent).toBe(unknownReason());
+      reasonNode.textContent = "Share URL has not been resolved yet.";
+      share.setAttribute("title", "Share URL has not been resolved yet.");
+      await settle();
+      expect(share.textContent).toBe(unavailable("Share URL has not been resolved yet."));
+      reasonNode.textContent = "unknown reason";
+      share.removeAttribute("title");
+      await settle();
+      expect(share.textContent).toBe(unknownReason());
+    });
+
+    it("keeps the pieces in a person's words as written", () => {
+      start(
+        `<div data-markdown-preview=""><p id="message"><span>since </span><span>yesterday</span> <span>Unavailable \u2014</span> <span>for now</span> <span>Revoke all (</span><span>3</span><span>)</span></p></div>` +
+          `<a class="bb-thread-title" href="/threads/thr_9"><span id="title">since </span><span>10:42</span></a>`,
+      );
+      expect(byId("message").textContent).toBe("since yesterday Unavailable \u2014 for now Revoke all (3)");
+      expect(byId("title").textContent).toBe("since ");
     });
   });
 });

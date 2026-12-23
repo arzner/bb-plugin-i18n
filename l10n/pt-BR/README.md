@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 30 |
-| sentences translated as one unit | 126 |
+| sentences translated as one unit | 130 |
 | window titles | 39 |
 
 ## Strings
@@ -1355,6 +1355,10 @@ Lines of the English column are spellings of the same sentence.
 | Create it │ at the vault root │ . | Ela será criada │ na raiz do cofre │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
 | `{n}` │ PRs | **0, 1:** `{n}` │ PR<br>**1000000, 2, 3, 4:** `{n}` │ PRs | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
 | `{n}` │ PRs │ · │ `{n2}` │ failing | `{n}` │ PRs │ · │ `{n2}` │ falhando | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| Revoke all ( │ \[…\] │ ) | Revogar todas ( │ \[…\] │ ) | bb connect: the button that revokes every shared port of a machine (\`zn\`), "Revoke all (", the count and ")" as three text nodes after a spinner while it works; the count a fixed slot as bb writes it, its aria-label "Revoke all (3) shared ports on \<machine\>" a template (#413) |
+| since │ \[…\] | desde │ \[…\] | bb connect: the line under "Connected" (\`tl\`), "since " and the time or date in the browser's format (\`ja\`: toLocaleTimeString, toLocaleDateString) as two text nodes, the time a fixed slot; a third node " · 2 viewing remotely" after them is the template "· {n} viewing remotely" (#413) |
+| Unavailable — │ unknown reason | Indisponível — │ motivo desconhecido | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and bb's fallback "unknown reason" as three text nodes; the reason translated with the row (#413) |
+| Unavailable — │ \[…\] | Indisponível — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
 
 ## Window titles
 

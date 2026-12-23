@@ -2305,9 +2305,11 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   a [third-party plugin](#third-party-plugin-names) the user translates)
   lets that label be a translated piece of a row, as anywhere else.
 
-Times are not part of a row: bb writes them with the browser's locale
+Times are never translated: bb writes them with the browser's locale
 (`toLocaleTimeString`), which already matches the language when the switch
-is on "auto". Templates translate only the word around them ("Today,
+is on "auto". A row holds one only as a fixed slot, as written (bb
+connect's "since " + time, #413: «с 10:42»), and templates translate only
+the word around them ("Today,
 8:40 PM" → «Сегодня, 8:40 PM», «今天 20:40» in a Chinese browser), for the
 formats of every browser locale a language serves ("8:40 p. m." in Latin
 American Spanish, 下午8:40 in Singapore Chinese; a test runs them through
@@ -3202,9 +3204,11 @@ section.
   writes a date and the line stays English. An account's usage note
   after a failed refresh is translated only where the note is bb's own
   ("Usage could not be refreshed. Showing last update."). bb connect's
-  "since <time> · 2 viewing remotely" is translated only in its last piece,
-  and its visible "Revoke all (3)" stays English (two text nodes around
-  the count). The memory plugin's confirmation ("Delete memory “<name>”?")
+  pieces are read as rows (#413): "Revoke all (3)", "since <time>" (its
+  " · 2 viewing remotely" by its template) and a shared port's
+  "Unavailable — <reason>", whose reason stays as the server wrote it
+  ("Share URL has not been resolved yet."; bb's fallback "unknown reason"
+  is translated). The memory plugin's confirmation ("Delete memory “<name>”?")
   is the browser's own dialog and stays English.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
