@@ -134,11 +134,16 @@ lists in `src/usage-panel.ts`; also the Account Pooler's
 `usageWindowLabel` ("<n> day limit", "<n> hour limit") in
 `account-pool/dist/server.js`. A new window name, reset form or
 separator leaves a hint English (the panel keeps what it cannot read);
-follow it in the lists and the entries. The live check does not open the
-panel (a disclosure of the main sidebar's footer, its chart button), and it
-shows windows only with provider logins: open it by hand on the throwaway
-bb of a local run (`--keep`) in a few languages, then stop that bb and
-remove its directory as the run printed.
+follow it in the lists and the entries. The live check opens the panel
+(#206, a disclosure of the main sidebar's footer, its chart button) on the
+home screen (`home-usage`) and in the phone's drawer (`drawer-usage`):
+without agent threads (CI) on the source bb picks, the Account Pooler's
+empty state; with them on this machine, whose providers' accounts it must
+show, with their windows where a provider reports them (their short names
+and the time left are counted in their spans; the log says how many).
+A hint is an attribute, which the check does not read: for the hints, open
+the panel by hand on the throwaway bb of a local run (`--keep`) in a few
+languages, then stop that bb and remove its directory as the run printed.
 
 The settings page of a plugin names it in the window title ("Provider
 usage · Settings", `SettingsPageTitlePublisher` in `index-*.js`); bb 0.52
@@ -532,10 +537,14 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   among bb's strings: bb renamed it, and the entry needs the new English.
 - Window titles (`dict/<lang>/titles.json`, README "Window title"): a
   release may rename a screen's title or move a screen to a new address.
-  Open the screens of the README's table in the throwaway bb of step 3 and
+  The live check of step 3 reads the title of each screen it opens (#110):
+  report.md's "window titles left English" lists the ones that stayed as
+  bb wrote them, "no entry" where no entry covers the title at its address
+  (a renamed title, a moved screen), "an entry holds, not translated" where
+  one does and the plugin left it. For the screens of the README's table
+  the check does not open, open them in the throwaway bb of step 3 and
   compare `document.title` and the address with the table; update the
-  entries of every language and the table. The live check does not read the
-  title.
+  entries of every language and the table.
 - A sentence that bb renders as several pieces and that reads half English
   in the live check ("Waiting for approval" + "to run" + a command): add a
   row entry to `dict/<lang>/rows.json` of every language (README, "Sentences
@@ -759,15 +768,28 @@ container, so that a tool broken by the release does not read as a broken
 translation. CI runs it on every pull request and on `main`, and the release
 job waits for it.
 
-A run of the throwaway bb downloads bb's plugin build toolchain (esbuild and
-Tailwind) with npm when it installs the plugin. When the download of
-esbuild's binary for the platform fails (a slow or reset connection, more
-likely in a container on a busy host), npm drops it without an error and
+The throwaway bb gets bb's plugin build toolchain (esbuild and Tailwind)
+before it starts, from the check's cache (#425; installed there once per
+set of versions, checked before each use; CI's Actions cache, the Docker
+image's own). The log says `toolchain toolchain-<versions>: seeded from …`.
+For a new bb release, look for `toolchain not seeded (… its toolchain code
+(fingerprint …) is not the one the seed was checked against)` in the log
+(the smoke's `screen` run takes it, and the run goes on: bb downloads its
+toolchain itself, as before). Then read how the new bb-app names and checks
+its toolchain directory (`PLUGIN_TOOLCHAIN_PINS` and the code after it in
+`server/dist/start-server.js`, up to `errorPromoting`): if a toolchain that
+`tools/livecheck-toolchain.mjs` installs still passes there, add the new
+fingerprint to `KNOWN_TOOLCHAIN_CODE`; if not, change the script first.
+New versions alone need nothing: they are read from bb-app.
+
+Where bb downloads it itself (no seed), a failed download of
+esbuild's binary for the platform (a slow or reset connection, more likely
+in a container on a busy host) is dropped by npm without an error, and
 bb 0.52 takes the toolchain anyway, so the run ends in `aborted: Error: bb
 plugin install failed (exit code 1): … The package "@esbuild/linux-x64" could
-not be found, and is needed by esbuild …` (#347). Nothing of the plugin is
-wrong: run it again, at a quieter moment; every run downloads the toolchain
-anew.
+not be found, and is needed by esbuild …` (#347); a failed DNS lookup ends it
+in `… npm error code EAI_AGAIN …`. Nothing of the plugin is wrong: run it
+again.
 
 Exit code 1 means some screen or scenario could not be checked: the report
 lists it under "Not checked" and its numbers are incomplete. A run that
@@ -788,7 +810,9 @@ throwaway bb's directory stayed, if it did.
 Read `report.md`, then look at `report.json` and the screenshots. Each
 language has two rows: the desktop layout (`ru`) and the compact phone layout
 of the bb mobile apps (`ru@390`, screenshots `<screen>@390.png`, including the
-drawer and a thread's long-press menu). Both follow the same rules:
+drawer, its usage panel and a thread's long-press menu; the desktop rows
+have the usage panel on the home screen, `home-usage`, #206). Both follow
+the same rules:
 
 - **Clipped labels**: shorten the translation and run the check again. A
   label counts as clipped only where its English text would have fitted. The
@@ -814,6 +838,15 @@ drawer and a thread's long-press menu). Both follow the same rules:
   key up in `dict/source/bb-app.jsonl` and the templates first: drop the
   entry only where it is none of bb's strings (a description that
   equals one of bb's labels, or a template's text, keeps its entry).
+- **Clipped labels in child elements**: the same for a label whose words
+  sit in a child element of the element that cuts it (#72): a plugin
+  card's description `<p class="line-clamp-2"><span>…</span></p>`, a
+  `truncate` button around a `<span>`. The element that cuts it is
+  measured with bb's English back in the label's texts, where it holds at
+  most three (a container that clips a list is no label), and not where
+  all its translations lie in elements inside it measured already. Listed
+  apart in report.md and `clippedNested` of report.json; CI does not fail
+  on them yet, but fix them like clipped labels.
 - **Clipped placeholders**: the same for the translated placeholder of an
   empty input or textarea, measured with its font against the room Chrome
   gives it (an input's width, a textarea's lines), counted only where the

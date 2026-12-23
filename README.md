@@ -1219,7 +1219,8 @@ Screens and titles of bb 0.52.0:
 | `/plugins` without `?shelf=` (also `/extensions`, `/extensions/plugins`, `/tools`) | Browse · Plugins, Installed · Plugins, Create a plugin · Plugins | yes |
 | `/plugins?shelf=…` | `<category>` · Plugins (a catalog category or collection) | yes, where the category is one of bb's labels; a name keeps the whole title English: bb's collection "BB Official", a third-party marketplace's own category |
 | `/plugins/:pluginId` | `<plugin name>` · Plugins | yes for a built-in plugin's name (as the glossary has it); a third-party plugin's name stays as bb wrote it, the part after it is translated |
-| `/skills`, `/skills/registry` without `?shelf=` (also `/extensions/skills`) | Browse · Skills, My skills · Skills | yes |
+| `/skills`, `/skills/registry` without `?shelf=` (bb 0.51) | Browse · Skills, My skills · Skills | yes |
+| `/plugins/bb--skills/library` (bb 0.52: `/extensions/skills` leads there) | Browse · Skills | not yet: no entry for this address (#444) |
 | `/skills/library/:id`, `/skills/registry/:id` | `<skill name>` · Skills | the part after the name |
 | `/plugins/automations/automations` (also `/automations`) | Installed · Automations, Browse · Automations | yes |
 | `/plugins/automations/automations/:project/:automation`, its editor `…/edit` | `<automation name>` · Automations | the part after the name |
@@ -2759,7 +2760,10 @@ throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
 threads, and reports per language the coverage of visible labels, the English
 strings left and the translated labels that get clipped where the English
-text would have fitted, with screenshots. The translated placeholders of
+text would have fitted, with screenshots: a label by the element whose own
+text it is, and a label whose words sit in a child element (a clamped
+`<p>` around a `<span>`) by the element that cuts it, listed apart (#72).
+The translated placeholders of
 empty inputs and textareas are measured too, with the placeholder's font
 against the room Chrome gives it (an input's width, a textarea's lines),
 counted only where bb's English placeholder fits the field's twin in a copy
@@ -2768,7 +2772,21 @@ English layout; where the copy has no twin of the field, the field
 itself), and listed apart as clipped placeholders (#336). It looks at desktop widths and at
 the compact phone layout of the bb mobile apps (390×844, with the drawer and a
 thread's long-press menu open); the phone numbers are reported apart as
-`<language>@390`. On its throwaway bb it queues two messages on a thread
+`<language>@390`. It opens the sidebar's usage panel (#206, bb 0.52's
+`provider-usage` in the sidebar's footer) on the home screen at desktop
+widths (`home-usage`) and in the phone's drawer (`drawer-usage`), each
+scored inside the panel only: the throwaway bb signs in to no provider and
+stores no key, so without provider logins (CI) it shows its own labels and
+Account Pooler's empty state, and with the agent threads' logins this
+machine's provider accounts, picked in the panel's source menu: their
+windows where a provider reports them, else bb's word why not (an
+account's name and plan are not scored, and the screenshots mask the
+names). The window title of each route's screen is read too
+(#110): counted apart from the labels as translated (the plugin's
+translation of bb's title, by the language's title entries at that address)
+or left English (with "no entry" where none covers it there), and a thread's
+title, a name a person gave, is not counted; where the check knows the
+thread, its screen must show the thread's own title (#106). On its throwaway bb it queues two messages on a thread
 of its own, scheduled two hours on (#393), and checks that thread's queue
 folded (`queue`, the header's status and countdown) and open
 (`queue-open`, the rows), each scored and measured on its own, in both
@@ -2856,6 +2874,33 @@ tab's title (the plugin's name over the shelf, whole in its tooltip) and the
 category link beside the publisher, which bb lets give way first (at 390 px
 it cuts "BB Official" too).
 
+Before the throwaway bb starts, its data directory gets bb's plugin build
+toolchain (#425): esbuild and Tailwind at the versions that bb-app pins (read
+from its server bundle), as bb would download them with npm at
+`bb plugin install`, so the install builds the plugin without a download.
+The check keeps one per set of versions in its cache
+(`~/.cache/bb-plugin-i18n/toolchain-<versions>`, beside the bb-app it
+installs; `LIVECHECK_TOOLCHAINS` moves it), installs it there once (npm, a
+time limit per try, three tries) and checks it before each use as bb does
+(its marker, each package at its version) and more (each package loads with
+its native binary, esbuild's binary runs: npm that lost an optional platform
+package exits 0, #347). CI keeps it in the Actions cache
+([.github/actions/bb-toolchain](.github/actions/bb-toolchain/action.yml)),
+the Docker image has its own. The seed is put only beside the code it was
+checked against (`KNOWN_TOOLCHAIN_CODE` in `tools/livecheck-toolchain.mjs`:
+a fingerprint of how bb names the directory and decides that a toolchain
+there is installed, the pinned versions left out, every string and the
+packages' names kept): a bb whose code reads otherwise gets none and
+downloads its own, as before, and the log and `toolchain` in report.json
+say why. The check of a toolchain also reads bb's marker as bb does (this
+bb's pins) and wants each pinned package inside the toolchain itself; the
+copy in the data directory is checked again where bb reads it, and taken
+away when it fails, so the seed never leaves bb a directory it would
+refuse. Two runs never repair one cached toolchain at once (a lock of its
+own), the install has six minutes for all its tries (`--budget` of the
+script; CI's action gives it seven), and `LIVECHECK_TOOLCHAIN_SEED=off`
+turns the seed off (CI's action sets it when the install failed).
+
 The throwaway bb's directory (`bb-livecheck-XXXXXX` in the temp directory:
 its data, its log and the demo repository, some 60 MB) goes at the end of
 the run, also after a failure or a signal. First bb is stopped, together
@@ -2881,7 +2926,8 @@ once.
 Chrome, the CJK font CI installs (the same pinned `fonts-noto-cjk` of Ubuntu
 26.04, version and SHA-256 read from
 [fonts-noto-cjk.env](.github/actions/cjk-font/fonts-noto-cjk.env), #417),
-and bb-app of the snapshot's version, one image tag per version). Its other
+bb-app of the snapshot's version and its plugin build toolchain, one image
+tag per version; what npm downloads there has three tries). Its other
 fonts and its Chrome are still not the runner's (#69). It takes the same options except `--base`, `--bb-app`
 and `--keep`, and writes the report to `--out`, by default
 `livecheck-report-docker/`. The first run builds the image (a few minutes);
@@ -2918,7 +2964,9 @@ later runs reuse it, and a new bb version only adds its own layers.
 `npm run livecheck:smoke` tests the live check itself, so that a broken tool
 does not read as a broken translation. In the same image and isolation as
 `livecheck:docker` it runs the check four times: one screen in one language
-(it must pass, with a report of the documented shape and a screenshot), with
+(it must pass, with a report of the documented shape and a screenshot, and
+bb's plugin build toolchain taken from the image: no download by bb or by
+the check, unless the seed does not apply to that bb), with
 something already answering on the throwaway bb's port, against a stand-in
 server with a page that shows no translation, two translated pages covered by
 bb's first-run guide and by a dialog, one whose connection drops, and a
@@ -2967,7 +3015,10 @@ against the baseline of `main`; the label
 `coverage-drop-ok` allows a drop. Clipped placeholders do not fail it yet:
 the comment lists the rows that have some, and report.md the placeholders
 (`--fail-on-placeholders` of `tools/livecheck-gate.mjs` makes them fail
-like clipped labels; CI does not pass it yet, #336). The baseline is `baseline.json` on the
+like clipped labels; CI does not pass it yet, #336). Nor do clipped labels
+in child elements (#72; `--fail-on-nested`, not passed yet, #442) and
+window titles left English (#110, the count of distinct titles per row):
+the comment lists those rows too. The baseline is `baseline.json` on the
 branch `livecheck-baseline`: the coverage numbers of the latest green push to
 `main`, committed there by the job `livecheck-baseline` (a branch does not
 expire like a workflow artifact). Without it the coverage is not compared, and

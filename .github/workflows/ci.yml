@@ -107,10 +107,11 @@ jobs:
     permissions:
       contents: read
     # Each step that downloads has a time limit, above the worst case of its
-    # own tries (npm ci and bb-app: .github/scripts/retry.sh; the font: its
-    # action), so that a fetch that stalls fails or is tried again in minutes
-    # instead of holding the job until its timeout (#121). A cache restore
-    # whose download stalls counts as a miss after SEGMENT_DOWNLOAD_TIMEOUT_MINS.
+    # own tries (npm ci and bb-app: .github/scripts/retry.sh; the font and
+    # bb's plugin build toolchain: their actions), so that a fetch that
+    # stalls fails or is tried again in minutes instead of holding the job
+    # until its timeout (#121). A cache restore whose download stalls counts
+    # as a miss after SEGMENT_DOWNLOAD_TIMEOUT_MINS.
     steps:
       - uses: actions/checkout@v4
         timeout-minutes: 5
@@ -135,6 +136,13 @@ jobs:
         id: bb
         timeout-minutes: 12
         uses: ./.github/actions/bb-app
+      # bb's plugin build toolchain, from the cache (#425): the throwaway
+      # bb's `plugin install` downloads nothing during the check.
+      - name: bb's plugin build toolchain
+        timeout-minutes: 12
+        uses: ./.github/actions/bb-toolchain
+        with:
+          bb-app: ${{ steps.bb.outputs.dir }}
       - name: Live check
         env:
           LOCALE: ${{ matrix.locale }}

@@ -2,15 +2,20 @@
 # builds this image and runs it (tools/livecheck-docker.mjs).
 #
 # Build context: the repository root; Dockerfile.dockerignore next to this file
-# limits it to package.json, package-lock.json, the CJK font's pin and the
-# entrypoint.
+# limits it to package.json, package-lock.json, the CJK font's pin, CI's
+# retry script, tools/livecheck-toolchain.mjs and the entrypoint.
 #
 # Layers, from the one that changes least:
 #   1. Debian and Google Chrome (shared by every tag);
 #   2. CI's CJK font, the pinned package of .github/actions/cjk-font (#417);
 #   3. bb-app at BB_APP_VERSION (one per bb version, from dict/source/meta.json);
-#   4. the plugin's npm dependencies from package-lock.json;
-#   5. the entrypoint.
+#   4. bb's plugin build toolchain for that bb (#425);
+#   5. the plugin's npm dependencies from package-lock.json;
+#   6. the entrypoint.
+#
+# What npm downloads here has a time limit per try and three tries
+# (.github/scripts/retry.sh, as in CI): npm does not retry a failed DNS
+# lookup (EAI_AGAIN) itself.
 
 FROM node:24-bookworm-slim
 
@@ -70,11 +75,28 @@ RUN set -eux; \
     fc-cache -f; \
     for lang in zh-cn zh-tw ja ko; do test -n "$(fc-list ":lang=$lang" family)"; done
 
+COPY .github/scripts/retry.sh /opt/livecheck/retry.sh
+
 # Declared here, not at the top: a new bb version reuses the layers above.
 ARG BB_APP_VERSION
 RUN set -eux; \
     test -n "$BB_APP_VERSION"; \
-    npm install -g "bb-app@${BB_APP_VERSION}" --no-audit --no-fund --loglevel=error; \
+    bash /opt/livecheck/retry.sh 3 npm install -g "bb-app@${BB_APP_VERSION}" --no-audit --no-fund --loglevel=error; \
+    npm cache clean --force
+
+# bb's plugin build toolchain (#425): esbuild and Tailwind at the versions
+# this bb-app pins, installed as bb installs them and checked (each package
+# loads, esbuild's binary runs) by tools/livecheck-toolchain.mjs, three tries,
+# into LIVECHECK_TOOLCHAINS. The check copies it into the throwaway bb's data
+# directory before the bb starts, so `bb plugin install` downloads nothing
+# while the check runs. A bb whose toolchain code the script was not checked
+# against gets none (exit code 3); its runs download the toolchain as before.
+ENV LIVECHECK_TOOLCHAINS=/opt/livecheck/toolchains
+COPY tools/livecheck-toolchain.mjs /opt/livecheck/tools/livecheck-toolchain.mjs
+RUN set -eux; \
+    status=0; \
+    node /opt/livecheck/tools/livecheck-toolchain.mjs --bb-app "$(npm root -g)/bb-app" || status=$?; \
+    [ "$status" = 0 ] || [ "$status" = 3 ]; \
     npm cache clean --force
 
 # The plugin's dependencies (playwright-core for the check, the SDK and UI
@@ -82,7 +104,7 @@ RUN set -eux; \
 # only build better-sqlite3 for the unit tests.
 WORKDIR /opt/livecheck
 COPY package.json package-lock.json ./
-RUN npm ci --ignore-scripts --no-audit --no-fund --loglevel=error && npm cache clean --force
+RUN bash /opt/livecheck/retry.sh 5 npm ci --ignore-scripts --no-audit --no-fund --loglevel=error && npm cache clean --force
 
 COPY docker/livecheck/entrypoint.sh /usr/local/bin/livecheck-entrypoint
 
