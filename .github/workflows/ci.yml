@@ -12,9 +12,11 @@ env:
   # `livecheck-baseline` writes it on every green push to main, the job
   # `livecheck` of a pull request compares with it.
   BASELINE_BRANCH: livecheck-baseline
-  # A cache restore (actions/cache, setup-node's npm cache) that stalls counts
-  # as a miss after three minutes instead of ten: what was not restored is then
-  # downloaded, with a retry (#121). The caches are below 100 MB.
+  # A cache restore (actions/cache, setup-node's npm cache) whose download
+  # stalls counts as a miss after three minutes instead of ten: what was not
+  # restored is then downloaded, with a retry (#121). The caches are below
+  # 100 MB. The rest of a restore (looking the cache up, unpacking it) is
+  # bounded by the steps' own time limits.
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 3
 
 jobs:
@@ -108,7 +110,7 @@ jobs:
     # own tries (npm ci and bb-app: .github/scripts/retry.sh; the font: its
     # action), so that a fetch that stalls fails or is tried again in minutes
     # instead of holding the job until its timeout (#121). A cache restore
-    # that stalls counts as a miss after SEGMENT_DOWNLOAD_TIMEOUT_MINS.
+    # whose download stalls counts as a miss after SEGMENT_DOWNLOAD_TIMEOUT_MINS.
     steps:
       - uses: actions/checkout@v4
         timeout-minutes: 5

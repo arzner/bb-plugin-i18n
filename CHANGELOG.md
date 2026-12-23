@@ -17,7 +17,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   time limit per try and three tries (`.github/scripts/retry.sh`); the
   checkout, Node's setup and every step that downloads get a time limit
   of their own, above the worst case of their tries, and a cache restore
-  that stalls counts as a miss after three minutes. Same font and Chrome
+  whose download stalls counts as a miss after three minutes. Same font and Chrome
   as before: the coverage and the clipped labels of every language stay
   as on `main`.
 
