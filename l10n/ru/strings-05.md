@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste | Вставить | ThreadTerminalView (text, label) | `src/bb-0.50.json` |
 | Paste code#state here | Вставь сюда code#state | plugin account-pool (placeholder) | `src/bb-0.50-plugins.json` |
 | Paste the address the browser ended on | Вставь адрес, на котором остановился браузер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | Вставь код | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -1006,6 +1007,5 @@
 | Scan or enter a code. | Отсканируй или введи код. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Scan this machine to measure thread files and find storage you can clean up. Nothing is removed during a scan. | Просканируй эту машину, чтобы оценить файлы тредов и найти то, что можно очистить. При сканировании ничего не удаляется. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scan this on the other device, or enter the code on its sign-in screen. | Отсканируй это на другом устройстве или введи код на его экране входа. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Scan this with the bb mobile app, or enter the code by hand. | Отсканируй его мобильным приложением bb или введи код вручную. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

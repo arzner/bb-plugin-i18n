@@ -1033,10 +1033,18 @@ An account's title in bb harness's list of signed-in accounts is a name place
 it. "· refreshing…" after them is an exact entry. The hub line's machines follow
 使用的機器 after bb's space, without a colon (Typography rule 3).
 
-Kept English on purpose, so that a line does not mix languages: bb connect's
-line about the machine limit, whose link "Revoke a device you no longer use"
-has an empty value (a row cannot cross a link, #164), and the tail " and try
-again." after the link "Get a new code" of a rejected pairing.
+Kept English whole on purpose, so that a line does not mix languages: bb
+connect's line about the machine limit ("Your <host> account has reached its
+machine limit." + the link "Revoke a device you no longer use" + "in the
+dashboard, then try again."). A row cannot cross a link (#164), the sentence
+around the link has no entry, and the link has an empty value (#330).
+
+The line of a rejected pairing ("getbb.app rejected the new pairing." + the
+link "Get a new code" + " and try again.") stays English whole too: bb's space
+before the tail would stand inside the sentence after the link. The lead and
+the tail have empty values, and a context entry keeps the link English next
+to that lead (`siblingText`); the other lines with the link translate it
+(#330).
 
 bb's own spaces at the edges of its text nodes stay where a row reads them
 ("中樞 正在接受要求", "每個新代碼只能使用一次。 你可以…"): bb writes "Hub " and
@@ -1125,6 +1133,7 @@ otherwise (#102).
 
 | English | zh-TW |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in corner brackets: 在「文件」中開啟, 「文件」的保存庫, 無效的「文件」連結 (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4 的子任務… |
 | bb's fallback "default" (a preset's branch or machine) | 預設：工作樹 · main · 預設 |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 3 個通過，1 個失敗，2 個待定 |

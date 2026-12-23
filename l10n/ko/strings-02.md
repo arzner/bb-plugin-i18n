@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy message | 메시지 복사 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | 알림 복사 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | 선택 시 복사 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | 페어링 코드 복사 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
@@ -923,13 +924,14 @@
 | Generating image | 이미지 생성 중 | plugin provider-codex, thread-detail (pending, text) | `src/bb-0.51-03.json` |
 | Get a code | 코드 받기 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new code | 새 코드 받기 | SettingsView, plugin bb-account, plugin connect (text, linkLabel) | `src/bb-0.51-09.json` |
+| Get a new code | *kept in English next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) | `context.json` |
 | Get a new code, then scan it or enter it on the other device. | 새 코드를 받은 다음 다른 기기에서 스캔하거나 입력하세요. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new command | 새 명령 받기 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice. | 새 실험 기능을 더 일찍 기본으로 켜고, 모두에게 공개되기 전에 기능을 시험하는 데 도움을 주세요. 언제든지 끌 수 있으며, 직접 전환한 실험 기능은 선택이 유지됩니다. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Get the latest app | 최신 앱 받기 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app이 지금 그 요청을 처리할 수 없습니다. 1분 후 다시 시도하세요. | plugin bb-account (unavailable) | `src/bb-0.51-11.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app에서 이 bb를 등록 해제합니다. 다시 로그인할 때까지 원격 액세스와 호스팅 서비스가 중지됩니다. | plugin bb-account (text) | `src/bb-0.51-11.json` |
-| getbb.app rejected the new pairing. | getbb.app이 새 페어링을 거부했습니다. | plugin connect (lead) | `src/bb-0.52-04.json` |
+| getbb.app rejected the new pairing. | *kept in English on purpose* | plugin connect (lead) | `src/bb-0.52-04.json` |
 | getbb.app rejected the new pairing. Try again. | getbb.app이 새 페어링을 거부했습니다. 다시 시도하세요. | plugin bb-account (unauthorized) | `src/bb-0.51-11.json` |
 | Getting a pairing code… | 페어링 코드를 받는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Getting a sign-in code… | 로그인 코드를 받는 중… | plugin bb-account (text) | `src/bb-0.51-09.json` |
@@ -1012,6 +1014,5 @@
 | Hide details | 세부 정보 숨기기 | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
 | Hide files | 파일 숨기기 | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 | Hide footer | 바닥글 숨기기 | index (text) | `src/bb-0.51-03.json` |
-| Hide from | 숨길 위치: | plugin navigation (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

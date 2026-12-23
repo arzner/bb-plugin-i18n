@@ -431,24 +431,24 @@ describe("list slots (#122)", () => {
     const ja = [
       { en: "{n} file|{n} files", text: "{n}個のファイル" },
       { en: "{n} search|{n} searches", text: "{n}回の検索" },
-      { en: "Explored {list}", text: "探索しました：{list}" },
+      { en: "Explored {list}", text: "探索：{list}" },
     ];
     const translated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(ja) });
-    expect(translated("探索しました：2個のファイル、1回の検索")).toBe(true);
+    expect(translated("探索：2個のファイル、1回の検索")).toBe(true);
     // The plugin joins an item that ends in kana or Han with 、 only (#260 review).
-    expect(translated("探索しました：2個のファイル, 1回の検索")).toBe(false);
+    expect(translated("探索：2個のファイル, 1回の検索")).toBe(false);
     const isTranslation = translationMatcher({
       entries: [],
       punctuation: TRAILING_PUNCTUATION.source,
       templatePairs: templatePairSources(ja),
     });
-    expect(isTranslation("Explored 2 files, 1 search", "探索しました：2個のファイル、1回の検索")).toBe(true);
-    expect(isTranslation("Explored 2 files, 1 search", "探索しました：2個のファイル, 1回の検索")).toBe(false);
+    expect(isTranslation("Explored 2 files, 1 search", "探索：2個のファイル、1回の検索")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1 search", "探索：2個のファイル, 1回の検索")).toBe(false);
     // An item that ends in Latin text takes ", " in Japanese too.
     const mixed = [...ja, { en: "{n} pull request|{n} pull requests", text: "{n}件の PR" }];
     const both = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(mixed) });
-    expect(both("探索しました：2件の PR, 1回の検索")).toBe(true);
-    expect(both("探索しました：2件の PR、1回の検索")).toBe(false);
+    expect(both("探索：2件の PR, 1回の検索")).toBe(true);
+    expect(both("探索：2件の PR、1回の検索")).toBe(false);
   });
 
   it("let the clipping check put the English list back", () => {
@@ -782,8 +782,8 @@ describe("summarySources and summaryMatcher (#280)", () => {
         { en: "{n} file|{n} files", text: "{n}個のファイル" },
         { en: "{n} search|{n} searches", text: "{n}回の検索" },
         { en: "{list}", text: "{list}" },
-        { en: "Explored {list}", text: "探索しました：{list}" },
-        { en: "Edited {n} file|Edited {n} files", text: "編集しました：{n}個のファイル" },
+        { en: "Explored {list}", text: "探索：{list}" },
+        { en: "Edited {n} file|Edited {n} files", text: "編集：{n}個のファイル" },
       ],
     };
     const translated = translatedMatcher({
@@ -791,9 +791,9 @@ describe("summarySources and summaryMatcher (#280)", () => {
       punctuation: TRAILING_PUNCTUATION.source,
       sources: summarySources({ patterns: ja.templates, rules: workSummaryRules("ja") }),
     });
-    expect(translated("探索しました：3個のファイル、1回の検索、編集しました：2個のファイル")).toBe(true);
-    expect(translated("3個のファイル、1回の検索、編集しました：2個のファイル")).toBe(true);
-    expect(translated("探索しました：3個のファイル、1回の検索; 編集しました：2個のファイル")).toBe(false);
+    expect(translated("探索：3個のファイル、1回の検索、編集：2個のファイル")).toBe(true);
+    expect(translated("3個のファイル、1回の検索、編集：2個のファイル")).toBe(true);
+    expect(translated("探索：3個のファイル、1回の検索; 編集：2個のファイル")).toBe(false);
     const translation = translationMatcher({
       entries: [],
       punctuation: TRAILING_PUNCTUATION.source,
@@ -801,8 +801,8 @@ describe("summarySources and summaryMatcher (#280)", () => {
       summary: summaryMatcher(ENGINE, ja),
     });
     const english = "Explored 3 files, 1 search, edited 2 files";
-    expect(translation(english, "探索しました：3個のファイル、1回の検索、編集しました：2個のファイル")).toBe(true);
-    expect(translation(english, "探索しました：2個のファイル、1回の検索、編集しました：3個のファイル")).toBe(false);
+    expect(translation(english, "探索：3個のファイル、1回の検索、編集：2個のファイル")).toBe(true);
+    expect(translation(english, "探索：2個のファイル、1回の検索、編集：3個のファイル")).toBe(false);
   });
 
   it("gives nothing for a language without templates of counts", () => {

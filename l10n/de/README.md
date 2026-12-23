@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 6443 |
-| kept in English on purpose | 30 |
+| kept in English on purpose | 31 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 32 |
+| context-dependent translations | 33 |
 | sentences translated as one unit | 131 |
 | window titles | 37 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | closed |
-| [2](strings-02.md) | Closed agent | Failed to check thread state |
-| [3](strings-03.md) | Failed to clean up plugin cache | Machine name |
-| [4](strings-04.md) | Machine name or id (defaults to the serv… | Plugin examples |
-| [5](strings-05.md) | Plugin files are missing. | Select the next visible right-panel tab,… |
-| [6](strings-06.md) | Select the previous model of the compose… | Toggle panel full screen |
-| [7](strings-07.md) | Toggle queued messages | 🧠 Extended |
+| [1](strings-01.md) | % left | CLOSED |
+| [2](strings-02.md) | Closed | Failed to change when the queued message… |
+| [3](strings-03.md) | Failed to check thread state | Machine maintenance |
+| [4](strings-04.md) | Machine name | Plugin dispatch hook failed |
+| [5](strings-05.md) | Plugin examples | Select the next provider for the compose… |
+| [6](strings-06.md) | Select the next visible right-panel tab,… | Toggle panel |
+| [7](strings-07.md) | Toggle panel full screen | 🧠 Extended |
 
 ## Templates
 
@@ -1325,6 +1325,7 @@ else the string's own row applies.
 | draft | in the plugin "bb--github-pr-status" | Entwurf | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | merged | in the plugin "bb--github-pr-status" | gemergt | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | geschlossen | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| and try again. | next to "getbb.app rejected the new pairing." | und es erneut versuchen. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

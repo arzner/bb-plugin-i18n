@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from | 숨길 위치: | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 바닥글에서 숨기기 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 목록에서 숨기기 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | 사이드바에서 숨기기 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -156,7 +157,7 @@
 | Interrupted workflow: | 워크플로 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 ‘문서’ 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | 잘못된 Git 브랜치 이름 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 잘못된 상위 디렉터리입니다. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | 잘못된 루트 디렉터리입니다. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -998,7 +999,7 @@
 | Open GitHub details | GitHub 세부 정보 열기 |  | `src/bb-0.52-04.json` |
 | Open in | 다음에서 열기 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | 브라우저에서 열기 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | 문서에서 열기 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
+| Open in Docs | ‘문서’에서 열기 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | 편집기에서 열기 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | 외부 브라우저에서 열기 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | 기본 설정 앱에서 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1017,6 +1018,5 @@
 | Open new tab | 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open new tab in this pane | 이 창에서 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | GitHub에서 열기 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
-| Open on GitHub ↗ | GitHub에서 열기 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

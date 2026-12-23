@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open on GitHub ↗ | Abrir no GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | Abrir no skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | Abrir ou fechar o seletor de modelo da caixa de mensagem em foco. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | Abrir plugin | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
@@ -1007,6 +1008,5 @@
 | Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Enviar dados de uso anônimos, como inícios do app, progresso da configuração e uso de recursos, para ajudar a melhorar o bb. Desativar isto vale na hora para este servidor. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Send BB introduction | Enviar introdução ao BB | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Send later | Enviar depois | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
-| Send later… | Enviar depois… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

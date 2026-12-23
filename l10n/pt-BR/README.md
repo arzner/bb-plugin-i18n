@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 5173 |
-| kept in English on purpose | 55 |
+| kept in English on purpose | 56 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 35 |
+| context-dependent translations | 36 |
 | sentences translated as one unit | 136 |
 | window titles | 39 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy message |
-| [2](strings-02.md) | Copy notification | Hide from footer |
-| [3](strings-03.md) | Hide from list | Open on GitHub ↗ |
-| [4](strings-04.md) | Open on skills.sh | Send later… |
-| [5](strings-05.md) | Send now | Uploading attachments... |
-| [6](strings-06.md) | Urgent | ⚡ agent |
+| [1](strings-01.md) | % left | Copy Mermaid source |
+| [2](strings-02.md) | Copy message | Hide from |
+| [3](strings-03.md) | Hide from footer | Open on GitHub |
+| [4](strings-04.md) | Open on GitHub ↗ | Send later |
+| [5](strings-05.md) | Send later… | Uploading |
+| [6](strings-06.md) | Uploading attachments... | ⚡ agent |
 
 ## Templates
 
@@ -139,7 +139,7 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Diretivas ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | **0, 1:** Usar a branch padrão do repositório. `{n}` worktree pronto, então a conversa começa na hora.<br>**1000000, 2, 3, 4:** Usar a branch padrão do repositório. `{n}` worktrees prontos, então a conversa começa na hora. |
 | Open workspace in `{name}` | Abrir espaço de trabalho em `{name}` |
-| Ran `{n}` tool<br>Ran `{n}` tools | **0, 1:** `{n}` ferramenta executada<br>**1000000, 2, 3, 4:** `{n}` ferramentas executadas |
+| Ran `{n}` tool<br>Ran `{n}` tools | **0, 1:** `{n}` ferramenta usada<br>**1000000, 2, 3, 4:** `{n}` ferramentas usadas |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **0, 1:** Recolher `{n}` conversa filha<br>**1000000, 2, 3, 4:** Recolher `{n}` conversas filhas |
 | `{n}` active child thread<br>`{n}` active child threads | **0, 1:** `{n}` conversa filha ativa<br>**1000000, 2, 3, 4:** `{n}` conversas filhas ativas |
 | `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | **0, 1:** `{n}` conversa filha ativa, aguardando resposta: `{name}`<br>**1000000, 2, 3, 4:** `{n}` conversas filhas ativas, aguardando resposta: `{name}` |
@@ -329,7 +329,7 @@ examples of the numbers it is used for.
 | Generated `{n}` image<br>Generated `{n}` images | **0, 1:** `{n}` imagem gerada<br>**1000000, 2, 3, 4:** `{n}` imagens geradas |
 | Generating `{n}` image<br>Generating `{n}` images | **0, 1:** Gerando `{n}` imagem<br>**1000000, 2, 3, 4:** Gerando `{n}` imagens |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **0, 1:** Plano atualizado `{n}` vez<br>**1000000, 2, 3, 4:** Plano atualizado `{n}` vezes |
-| `{n}` search query<br>`{n}` search queries | **0, 1:** `{n}` consulta de busca<br>**1000000, 2, 3, 4:** `{n}` consultas de busca |
+| `{n}` search query<br>`{n}` search queries | **0, 1:** `{n}` consulta<br>**1000000, 2, 3, 4:** `{n}` consultas |
 | `{n}` plugin step<br>`{n}` plugin steps | **0, 1:** `{n}` etapa de plugin<br>**1000000, 2, 3, 4:** `{n}` etapas de plugin |
 | Researched {list} | Pesquisou {list} |
 | Researching {list} | Pesquisando {list} |
@@ -1328,6 +1328,7 @@ else the string's own row applies.
 | draft | in the plugin "bb--github-pr-status" | rascunho | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | merged | in the plugin "bb--github-pr-status" | mesclado | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | fechado | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| and try again. | next to "getbb.app rejected the new pairing." | e tentar novamente. | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) |
 
 ## Sentences translated as one unit
 

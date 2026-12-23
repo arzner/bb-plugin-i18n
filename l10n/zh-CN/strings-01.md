@@ -191,7 +191,7 @@
 | Add source | 添加来源 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
 | Add sub-task | 添加子任务 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Add the required configuration, then reload the plugin. | 添加所需配置，然后重新加载插件。 |  | `src/bb-0.51-01.json` |
-| Add this file to a Docs vault before uploading images | 上传图片前，请先将此文件添加到 Docs 保管库 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Add this file to a Docs vault before uploading images | 上传图片前，请先将此文件添加到“文档”的保管库 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Add title | 添加标题 | plugin prompt-library (text, placeholder) | `src/bb-0.51-09.json` |
 | Add to chat | 添加到聊天 | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-09.json` |
 | Add to chat inserts a quote here | “添加到聊天”会在此处插入引用 |  | `src/bb-0.51-01.json` |
@@ -328,6 +328,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | 一个在 bb 服务器内运行、通过自身工具访问你的机器的智能体，因此对话无需项目和机器即可开始。会把 bb harness 加入模型选择器；请在“设置 → 插件 → bb harness”中登录模型提供商。关闭时，bb harness 对话可以查看，但无法继续。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | 一个 API 密钥（接下来输入） | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 生成表达式描述时出错。请检查 cron 表达式语法。 | plugin automations (text) | `src/bb-0.51-01.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.51-02.json` |
 | Annotate elements | 批注元素 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotate elements is available in the desktop app | “批注元素”仅在桌面应用中可用 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotation comment | 批注评论 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1012,6 +1013,5 @@
 | Code mode only | 仅代码模式 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 仅代码模式：智能体编写调用工具的脚本。两者：它也可以直接调用每个工具。仅直接：不使用脚本。更改从对话的下一条消息开始生效。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | 代码主题 JSON 必须包含非空名称 | index (message) | `src/bb-0.51-06.json` |
-| Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 代码主题名称可使用字母、数字、“.”、“\_”、“:”和“-”，且不能以“.”开头 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

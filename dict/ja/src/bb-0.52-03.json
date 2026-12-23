@@ -1101,7 +1101,12 @@
  },
  {
   "en": "getbb.app rejected the new pairing.",
-  "ja": "getbb.app が新しいペアリングを拒否しました。"
+  "ja": ""
+ },
+ {
+  "en": "and try again.",
+  "ja": "",
+  "context": "plugin:connect/app · tail"
  },
  {
   "en": "never used",

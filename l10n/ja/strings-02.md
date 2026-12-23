@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copied image exceeds 35 MB | コピーした画像が 35 MB を超えています | index (text) | `src/bb-0.51-01.json` |
 | Copied image is empty | コピーした画像が空です | index (text) | `src/bb-0.51-01.json` |
 | Copied image unavailable | コピーした画像を利用できません | index (text) | `src/bb-0.51-01.json` |
 | Copied text; image could not be copied | テキストをコピーしました。画像はコピーできませんでした | index, thread-detail (text) | `src/bb-0.51-01.json` |
@@ -956,13 +957,14 @@
 | Generating image | 画像を生成中 | plugin provider-codex, thread-detail (pending, text) | `src/bb-0.51-03.json` |
 | Get a code | コードを取得 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new code | 新しいコードを取得 | SettingsView, plugin bb-account, plugin connect (text, linkLabel) | `src/bb-0.51-08.json` |
+| Get a new code | *kept in English next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) | `context.json` |
 | Get a new code, then scan it or enter it on the other device. | 新しいコードを取得し、他のデバイスでスキャンするか入力してください。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new command | 新しいコマンドを取得 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Get new experiments turned on by default sooner and help us try out features before they reach everyone. Turn this off anytime; experiments you switch yourself keep your choice. | 新しい試験運用機能をいち早くデフォルトで有効にし、全員に公開される前の機能を試すことに協力できます。いつでもオフにできます。自分で切り替えた試験運用機能は、その選択が維持されます。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Get the latest app | 最新のアプリを入手 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app は現在そのリクエストを処理できません。1分後にもう一度お試しください。 | plugin bb-account (unavailable) | `src/bb-0.51-09.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app はこの bb を登録解除します。再度サインインするまで、リモートアクセスとホスト型サービスは停止します。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
-| getbb.app rejected the new pairing. | getbb.app が新しいペアリングを拒否しました。 | plugin connect (lead) | `src/bb-0.52-03.json` |
+| getbb.app rejected the new pairing. | *kept in English on purpose* | plugin connect (lead) | `src/bb-0.52-03.json` |
 | getbb.app rejected the new pairing. Try again. | getbb.app が新しいペアリングを拒否しました。もう一度お試しください。 | plugin bb-account (unauthorized) | `src/bb-0.51-09.json` |
 | Getting a pairing code… | ペアリングコードを取得中… | plugin connect (text) | `src/bb-0.52-03.json` |
 | Getting a sign-in code… | サインインコードを取得しています… | plugin bb-account (text) | `src/bb-0.51-08.json` |
@@ -1011,6 +1013,5 @@
 | Goal controls | 「目標」のコントロール |  | `src/bb-0.52-04.json` |
 | Goal paused | 目標は一時停止中です | plugin provider-codex (paused) | `src/bb-0.51-08.json` |
 | Goal usage limited | 目標が使用量の上限に達しました | plugin provider-codex (usageLimited) | `src/bb-0.51-08.json` |
-| Good to know | 知っておくこと | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -155,7 +155,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Add server…": "서버 추가…",
   "Add source": "소스 추가",
   "Add sub-task": "하위 작업 추가",
-  "Add this file to a Docs vault before uploading images": "이미지를 업로드하기 전에 이 파일을 문서 보관소에 추가하세요",
+  "Add this file to a Docs vault before uploading images": "이미지를 업로드하기 전에 이 파일을 ‘문서’ 보관소에 추가하세요",
   "Add title": "제목 추가",
   "Add to chat": "채팅에 추가",
   "Add to draft": "임시 메시지에 추가",
@@ -2066,7 +2066,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Interrupted while editing": "편집 중 중단됨",
   "Interrupted while renaming": "이름 변경 중 중단됨",
   "Interrupted workflow:": "워크플로 중단됨:",
-  "Invalid Docs link. Expected a vault and a Markdown or HTML path.": "잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다.",
+  "Invalid Docs link. Expected a vault and a Markdown or HTML path.": "잘못된 ‘문서’ 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다.",
   "Invalid custom theme name": "잘못된 사용자 지정 테마 이름",
   "Invalid diff target": "잘못된 diff 비교 대상",
   "Invalid git branch name": "잘못된 Git 브랜치 이름",
@@ -2881,7 +2881,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Open folder in…": "폴더 열기 앱…",
   "Open getbb.app": "getbb.app 열기",
   "Open in": "다음에서 열기",
-  "Open in Docs": "문서에서 열기",
+  "Open in Docs": "‘문서’에서 열기",
   "Open in browser": "브라우저에서 열기",
   "Open in editor": "편집기에서 열기",
   "Open in external browser": "외부 브라우저에서 열기",
@@ -5167,7 +5167,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "first cut · 00:42": "첫 편집본 · 00:42",
   "getbb.app couldn't handle that request right now. Try again in a minute.": "getbb.app이 지금 그 요청을 처리할 수 없습니다. 1분 후 다시 시도하세요.",
   "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.": "getbb.app에서 이 bb를 등록 해제합니다. 다시 로그인할 때까지 원격 액세스와 호스팅 서비스가 중지됩니다.",
-  "getbb.app rejected the new pairing.": "getbb.app이 새 페어링을 거부했습니다.",
   "getbb.app rejected the new pairing. Try again.": "getbb.app이 새 페어링을 거부했습니다. 다시 시도하세요.",
   "grok usage printed an unexpected answer.": "grok usage가 예상하지 못한 결과를 출력했습니다.",
   "inline-vis code blocks": "inline-vis 코드 블록",
@@ -6434,6 +6433,7 @@ export const context: readonly ContextEntry[] = [
   { en: "draft", text: "초안", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
   { en: "merged", text: "병합됨", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
   { en: "closed", text: "닫힘", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "Get a new code", text: "Get a new code", condition: "siblingText", value: "getbb.app rejected the new pairing.", note: "bb connect, a rejected pairing: \"getbb.app rejected the new pairing.\", the link \"Get a new code\" and \" and try again.\" (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

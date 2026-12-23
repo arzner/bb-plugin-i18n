@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
 | Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
 | Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
@@ -692,7 +693,7 @@
 | Open Disk Usage details | Details zu Disk Usage öffnen |  | `src/bb-0.50-10.json` |
 | Open Dispatch details | Details zu Dispatch öffnen |  | `src/bb-0.50-10.json` |
 | Open DNS settings | DNS-Einstellungen öffnen | plugin tailscale (text) | `src/bb-0.51.json` |
-| Open Docs details | Details zu Docs öffnen |  | `src/bb-0.50-10.json` |
+| Open Docs details | Details zum Plugin „Dokumentation“ öffnen |  | `src/bb-0.50-10.json` |
 | Open Emoji React details | Details zu Emoji React öffnen |  | `src/bb-0.50-10.json` |
 | Open externally | Extern öffnen | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.50-01.json` |
 | Open file | Datei öffnen |  | `src/bb-0.50-10.json` |
@@ -714,7 +715,7 @@
 | Open in | Öffnen in | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.50-01.json` |
 | Open in Browser | Im Browser öffnen |  | `src/bb-0.50-10.json` |
 | Open in browser | Im Browser öffnen | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
-| Open in Docs | In Docs öffnen | plugin docs (aria-label, label) | `src/bb-0.50-29.json` |
+| Open in Docs | In „Dokumentation“ öffnen | plugin docs (aria-label, label) | `src/bb-0.50-29.json` |
 | Open in editor | Im Editor öffnen | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.50-01.json` |
 | Open in external browser | Im externen Browser öffnen | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.50-01.json` |
 | Open in preferred app | In bevorzugter App öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -1016,6 +1017,5 @@
 | Plugin details | Plugin-Details | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.50-26.json` |
 | Plugin Development | Plugin-Entwicklung | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Plugin dispatch hook failed | Dispatch-Hook des Plugins fehlgeschlagen | index (title) | `src/bb-0.50-03.json` |
-| Plugin examples | Plugin-Beispiele | ToolsView (tablistLabel) | `src/bb-0.50-25.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -147,7 +147,7 @@
 | Add server… | 서버 추가… | plugin server-switcher (text) | `src/bb-0.51-08.json` |
 | Add source | 소스 추가 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | 하위 작업 추가 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Add this file to a Docs vault before uploading images | 이미지를 업로드하기 전에 이 파일을 문서 보관소에 추가하세요 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Add this file to a Docs vault before uploading images | 이미지를 업로드하기 전에 이 파일을 ‘문서’ 보관소에 추가하세요 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Add title | 제목 추가 | plugin prompt-library (text, placeholder) | `src/bb-0.51-08.json` |
 | Add to chat | 채팅에 추가 | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.51-01.json` |
 | Add to draft | 임시 메시지에 추가 | plugin-frontend (text) | `src/bb-0.51-01.json` |
@@ -265,6 +265,7 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | bb 서버 안에서 실행되고 자체 도구로 머신에 접근하는 에이전트이므로, 스레드를 시작할 때 프로젝트나 머신이 필요 없습니다. 모델 선택기에 bb harness를 추가합니다. 모델 공급자 로그인은 설정 → 플러그인 → bb harness에서 하세요. 이 기능이 꺼져 있으면 bb harness 스레드를 읽을 수는 있지만 이어갈 수는 없습니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | API 키(다음 단계에서 입력) | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 표현식 설명을 생성하는 중 오류가 발생했습니다. cron 표현식 구문을 확인하세요. | plugin automations (text) | `src/bb-0.52-04.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.52-04.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51-01.json` |
 | Annotate elements | 요소에 주석 달기 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Annotate elements is available in the desktop app | 요소 주석 달기는 데스크톱 앱에서 사용할 수 있습니다 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1013,6 +1014,5 @@
 | Copy markdown | Markdown 복사 | FilePreview (text) | `src/bb-0.51-02.json` |
 | Copy marketplace link | 마켓플레이스 링크 복사 | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Mermaid 소스 복사 | thread-detail (label) | `src/bb-0.51-02.json` |
-| Copy message | 메시지 복사 | thread-detail (label, title) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -190,5 +190,11 @@
     "de": "geschlossen",
     "plugin": "bb--github-pr-status",
     "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "and try again.",
+    "de": "und es erneut versuchen.",
+    "siblingText": "getbb.app rejected the new pairing.",
+    "note": "bb connect, a rejected pairing: \"getbb.app rejected the new pairing.\", the link \"Get a new code\" and \" and try again.\" (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value)"
   }
 ]

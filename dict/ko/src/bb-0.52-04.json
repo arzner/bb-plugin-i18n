@@ -1089,7 +1089,12 @@
  },
  {
   "en": "getbb.app rejected the new pairing.",
-  "ko": "getbb.app이 새 페어링을 거부했습니다."
+  "ko": ""
+ },
+ {
+  "en": "and try again.",
+  "ko": "",
+  "context": "plugin:connect/app · tail"
  },
  {
   "en": "no output — silent gate, nothing surfaced",

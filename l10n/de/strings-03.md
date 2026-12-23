@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to check thread state | Thread-Status konnte nicht geprüft werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to clean up plugin cache | Plugin-Cache konnte nicht bereinigt werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to clear Goal. | Ziel konnte nicht gelöscht werden. | plugin provider-codex (failureMessage) | `src/bb-0.50-32.json` |
 | Failed to close terminal. | Terminal konnte nicht geschlossen werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
@@ -636,7 +637,7 @@
 | Install date unavailable | Installationsdatum nicht verfügbar | ToolsView (text) | `src/bb-0.50-25.json` |
 | Install Dependabot | Dependabot installieren |  | `src/bb-0.50-09.json` |
 | Install Disk Usage | Disk Usage installieren |  | `src/bb-0.50-09.json` |
-| Install Docs | Docs installieren |  | `src/bb-0.50-09.json` |
+| Install Docs | Plugin „Dokumentation“ installieren |  | `src/bb-0.50-09.json` |
 | Install Emoji React | Emoji React installieren |  | `src/bb-0.50-09.json` |
 | Install Floating Terminal | Floating Terminal installieren |  | `src/bb-0.50-09.json` |
 | Install Fonts | Fonts installieren |  | `src/bb-0.50-09.json` |
@@ -698,7 +699,7 @@
 | Interrupted workflow: | Workflow unterbrochen: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Invalid custom theme name | Ungültiger Name für eigenes Theme | index (text) | `src/bb-0.50-03.json` |
 | Invalid diff target | Ungültiges Diff-Ziel | index (text) | `src/bb-0.50-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Ungültiger Docs-Link. Erwartet werden ein Vault und ein Markdown- oder HTML-Pfad. | plugin docs (text) | `src/bb-0.50-29.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Ungültiger Link von „Dokumentation“. Erwartet werden ein Vault und ein Markdown- oder HTML-Pfad. | plugin docs (text) | `src/bb-0.50-29.json` |
 | Invalid git branch name | Ungültiger Git-Branch-Name | index, plugin git, thread-detail (message) | `src/bb-0.50-04.json` |
 | Invalid hook call | Ungültiger Hook-Aufruf |  | `src/bb-0.50-09.json` |
 | Invalid local path | Ungültiger lokaler Pfad |  | `src/bb-0.50-09.json` |
@@ -1010,6 +1011,5 @@
 | Machine is pausing… | Rechner wird pausiert… |  | `src/bb-0.52-templates.json` |
 | Machine is resuming… | Rechner wird fortgesetzt… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Wartung des Rechners | MachineSettingsView (aria-label) | `src/bb-0.50-15.json` |
-| Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

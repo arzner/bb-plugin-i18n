@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Manual compact buffer | 手动压缩缓冲区 |  | `src/claude-code-context.json` |
 | Manual install | 手动安装 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
 | Manually | 手动 |  | `src/bb-0.51-03.json` |
 | Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | bb 自身的许多功能都是用你手中同样的工具构建的。GitHub 集成、智能体记忆、计划任务，甚至远程访问都是插件。 |  | `src/bb-0.51-03.json` |
@@ -638,7 +639,7 @@
 | Open Disk Usage details | 打开 Disk Usage 详情 |  | `src/bb-0.51-03.json` |
 | Open Dispatch details | 打开 Dispatch 详情 |  | `src/bb-0.51-03.json` |
 | Open DNS settings | 打开 DNS 设置 | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| Open Docs details | 打开 Docs 详情 |  | `src/bb-0.51-03.json` |
+| Open Docs details | 打开插件“文档”的详情 |  | `src/bb-0.51-03.json` |
 | Open Emoji React details | 打开 Emoji React 详情 |  | `src/bb-0.51-03.json` |
 | Open externally | 在外部打开 | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.51-05.json` |
 | Open file | 打开文件 |  | `src/bb-0.51-03.json` |
@@ -659,7 +660,7 @@
 | Open in | 打开方式 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-05.json` |
 | Open in Browser | 在浏览器中打开 |  | `src/bb-0.51-03.json` |
 | Open in browser | 在浏览器中打开 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Open in Docs | 在 Docs 中打开 | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
+| Open in Docs | 在“文档”中打开 | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
 | Open in editor | 在编辑器中打开 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-05.json` |
 | Open in external browser | 在外部浏览器中打开 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Open in preferred app | 在首选应用中打开 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -1015,6 +1016,5 @@
 | Prepare and submit a BB plugin to the Community marketplace. | 准备 BB 插件并提交到 Community 市场。 |  | `src/bb-0.51-03.json` |
 | Preparing a command… | 正在准备命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | 正在准备重新连接命令… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Preparing an enrollment command… | 正在准备注册命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

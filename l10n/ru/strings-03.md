@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Experimental | Эксперимент | plugin-display-name (label) | `src/wave5.json` |
 | Experiments | Эксперименты | index (label) | `src/batch1.json` |
 | Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
@@ -14,9 +15,9 @@
 | Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
 | Explore plugin workshop | Исследовать мастерскую плагинов |  | `src/wave6.json` |
 | Explore project threads | Исследовать треды проекта |  | `src/wave6.json` |
-| Explored | Исследовано |  | `src/wave2-08.json` |
+| Explored | Изучено |  | `src/wave2-08.json` |
 | Explored 14 commits | Изучено 14 коммитов |  | `src/wave2-05.json` |
-| Exploring | Исследует |  | `src/wave2-08.json` |
+| Exploring | Изучает |  | `src/wave2-08.json` |
 | Expo push relay URL | URL ретранслятора push-уведомлений Expo | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
 | Exporting server data | Экспорт данных сервера | server-move (text) | `src/bb-0.50.json` |
 | Expose | Открыть доступ | plugin connect (text) | `src/bb-0.50-plugins.json` |
@@ -713,7 +714,7 @@
 | Install date unavailable | Дата установки недоступна | ToolsView (text) | `src/wave2-05.json` |
 | Install Dependabot | Установить Dependabot |  | `src/wave2-03.json` |
 | Install Disk Usage | Установить Disk Usage |  | `src/wave2-03.json` |
-| Install Docs | Установить Docs |  | `src/wave2-03.json` |
+| Install Docs | Установить плагин «Документация» |  | `src/wave2-03.json` |
 | Install Emoji React | Установить Emoji React |  | `src/wave2-03.json` |
 | Install Floating Terminal | Установить Floating Terminal |  | `src/wave2-03.json` |
 | Install Fonts | Установить Fonts |  | `src/wave2-03.json` |
@@ -776,7 +777,7 @@
 | Interrupted workflow: | Воркфлоу прерван: | thread-detail (text) | `src/wave2-05.json` |
 | Invalid custom theme name | Недопустимое имя своей темы | index (text) | `src/bb-0.50.json` |
 | Invalid diff target | Недопустимая цель диффа | index (text) | `src/bb-0.50.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Недопустимая ссылка Docs. Ожидаются хранилище и путь к Markdown- или HTML-файлу. | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Недопустимая ссылка плагина «Документация». Ожидаются хранилище и путь к Markdown- или HTML-файлу. | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Invalid git branch name | Недопустимое имя git-ветки | index, plugin git, thread-detail (message) | `src/bb-0.50.json` |
 | Invalid hook call | Недопустимый вызов хука |  | `src/wave2-09.json` |
 | Invalid local path | Недопустимый локальный путь |  | `src/batch3.json` |
@@ -1010,6 +1011,5 @@
 | Loading model picker | Загрузка выбора модели | thread-and-compose (label) | `src/bb-0.50.json` |
 | Loading models | Загрузка моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/batch1.json` |
 | Loading models from the selected machine... | Загрузка моделей с выбранной машины... | root-compose (text) | `src/wave2-03.json` |
-| Loading models... | Загрузка моделей... | root-compose, thread-and-compose, thread-detail (text) | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
