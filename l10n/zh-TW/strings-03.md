@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | 在存放庫中<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
+| In Review | 審閱中 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
+| Inbox | 收件匣 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incident debug | 事故偵錯 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Include a project directory | 包含專案目錄 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | 包括未來新增的主機。僅支援 macOS 和 Windows 主機。 | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 | Included | 已包含 | plugin skills (label) | `src/bb-0.51-03.json` |
 | Included in plugin | 包含在外掛中 | plugin skills (text) | `src/bb-0.51-03.json` |
@@ -563,15 +569,20 @@
 | New annotation | 新增註解 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | 新增自動化 | plugin automations (label) | `src/bb-0.51-12.json` |
 | New automation options | 「新增自動化」選項 |  | `src/bb-0.52-05.json` |
+| New Backlog task | 新增「待規劃」任務 |  | `src/bb-0.52-templates.json` |
 | New bb skill | 新增 bb 技能 | plugin skills (label) | `src/bb-0.51-04.json` |
 | New bb skill options | 「新增 bb 技能」選項 |  | `src/bb-0.52-05.json` |
 | New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch from: | 新分支來源： | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | 新分支前綴 | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| New Canceled task | 新增「已取消」任務 |  | `src/bb-0.52-templates.json` |
 | New display name | 新的顯示名稱 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| New Done task | 新增「完成」任務 |  | `src/bb-0.52-templates.json` |
 | New folder | 新增資料夾 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | 新資料夾名稱 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
 | New folder… | 新增資料夾… | plugin tasks (text) | `src/bb-0.51-09.json` |
+| New In Progress task | 新增「進行中」任務 |  | `src/bb-0.52-templates.json` |
+| New In Review task | 新增「審閱中」任務 |  | `src/bb-0.52-templates.json` |
 | New issue | 新增 Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | New label | 新增標籤 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | New manual address | 新的手動位址 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
@@ -593,6 +604,7 @@
 | New thread in this environment | 在此環境中建立新對話 | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | 在「對話」區段中建立新對話 |  | `core.json` |
 | New thread options | 「新對話」選項 |  | `src/bb-0.52-05.json` |
+| New Todo task | 新增「待辦」任務 |  | `src/bb-0.52-templates.json` |
 | New window | 新增視窗 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | 新增工作樹 | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest compatible | 最新相容版本 |  | `src/bb-0.52-05.json` |
@@ -662,6 +674,8 @@
 | No hosts available. | 沒有可用的主機。 | plugin concurrency-limit, plugin keep-awake (text, description) | `src/bb-0.51-09.json` |
 | No installed plugin left unused versions behind. | 沒有已安裝的外掛遺留未使用的版本。 | index (description) | `src/bb-0.51-04.json` |
 | No installed plugins track updates. | 沒有已安裝的外掛追蹤更新。 | SettingsView (text) | `src/bb-0.51-04.json` |
+| No issues in the tracked repos. | 追蹤的存放庫中沒有 Issue。 |  | `src/bb-0.52-templates.json` |
+| No issues match this filter. | 沒有符合此篩選條件的 Issue。 |  | `src/bb-0.52-templates.json` |
 | No labels in repo | 存放庫中沒有標籤 | plugin github (text) | `src/bb-0.51-09.json` |
 | No labels in this project. | 此專案中沒有標籤。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No labels yet. | 還沒有標籤。 | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -700,6 +714,8 @@
 | No notifications yet. | 還沒有通知。 | NotificationCenterPanel (text) | `src/bb-0.51-04.json` |
 | No one assigned | 未指派 | plugin github (text) | `src/bb-0.51-09.json` |
 | No online machines | 沒有線上的機器 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| No open pull requests in the tracked repos. | 追蹤的存放庫中沒有開啟的 Pull Request。 |  | `src/bb-0.52-templates.json` |
+| No open pull requests in this project's repos. | 此專案的存放庫中沒有開啟的 Pull Request。 |  | `src/bb-0.52-templates.json` |
 | No other devices are signed in. | 沒有其他已登入的裝置。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | no output — silent gate, nothing surfaced | 無輸出 — 靜默檢查，沒有回報任何內容 | plugin automations (text) | `src/bb-0.52-04.json` |
 | No plugins match these category filters. | 沒有符合這些類別篩選條件的外掛。 | ToolsView (message) | `src/bb-0.51-04.json` |
@@ -721,6 +737,8 @@
 | No providers available. Install a provider plugin in Settings → Plugins. | 沒有可用的提供者。請在「設定 → 外掛」中安裝提供者外掛。 | SettingsView (text) | `src/bb-0.51-04.json` |
 | No providers report usage limits on this machine. | 這台機器上沒有提供者回報用量限額。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | No pull request is linked to this thread yet — pick one: | 此對話尚未關聯 Pull Request — 請選擇一個： | plugin github (text) | `src/bb-0.51-09.json` |
+| No pull requests in the tracked repos. | 追蹤的存放庫中沒有 Pull Request。 |  | `src/bb-0.52-templates.json` |
+| No pull requests match this filter. | 沒有符合此篩選條件的 Pull Request。 |  | `src/bb-0.52-templates.json` |
 | No renderable diff for this file. | 此檔案沒有可呈現的差異。 | plugin git (text) | `src/bb-0.52-04.json` |
 | No results | 無結果 | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | 沒有符合搜尋條件的結果。 | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -998,23 +1016,5 @@
 | Ownership change failed | 擁有權變更失敗 |  | `src/bb-0.52-05.json` |
 | Page | 頁 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Page blocked | 頁面已被封鎖 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Page unavailable | 頁面無法使用 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Pair | 配對 | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
-| Pair your phone | 配對你的手機 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pairing code | 配對碼 | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
-| Palette | 調色盤 | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
-| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | 調色盤會改變 bb 的顏色，包括差異和檔案預覽中的語法顏色。選擇內建調色盤，或透過提示詞建立一個。 | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
-| Pane arrangement | 窗格排列 | workspace-route (aria-label) | `src/bb-0.51-05.json` |
-| Pane IDs must be unique | 窗格 ID 必須唯一 | index (message) | `src/bb-0.51-05.json` |
-| Panel | 面板 | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
-| Panel tab | 面板分頁 | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
-| Parent | 父項 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
-| parent | 父對話<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
-| Parent Account Pooler available | 有可用的上層 Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Parent thread | 父對話 | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
-| Parent thread unavailable | 父對話無法使用 | index (text) | `src/bb-0.51-05.json` |
-| Pass --origin with the address you open bb at. | 用 --origin 傳入你開啟 bb 的位址。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | 通過 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
-| Paste | 貼上 | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

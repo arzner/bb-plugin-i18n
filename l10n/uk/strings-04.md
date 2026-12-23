@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pair your phone | Сполучити телефон | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pairing code | Код сполучення | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
+| Palette | Палітра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Палітри змінюють кольори bb, зокрема кольори синтаксису в дифах і переглядах файлів. Вибери вбудовану палітру або створи свою з промпту. | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
+| Pane arrangement | Розташування областей | workspace-route (aria-label) | `src/bb-0.51-05.json` |
+| Pane IDs must be unique | ID областей мають бути унікальними | index (message) | `src/bb-0.51-05.json` |
+| Panel | Панель | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
+| Panel tab | Вкладка панелі | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
+| Parent | Батьківський | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | батьківський тред<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | Доступний батьківський Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
+| Parent thread | Батьківський тред | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
+| Parent thread unavailable | Батьківський тред недоступний | index (text) | `src/bb-0.51-05.json` |
+| Pass --origin with the address you open bb at. | Передай --origin з адресою, за якою ти відкриваєш bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Passing | Перевірки пройдено | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Paste | Вставити | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
+| Paste code#state here | Встав сюди code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
+| Paste the address the browser ended on | Встав адресу, на якій зупинився браузер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | Встав код | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code Anthropic shows after you sign in: | Встав код, який Anthropic покаже після входу: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Paste the code here | Встав код сюди | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
@@ -864,6 +882,11 @@
 | Set how many warm worktrees a project keeps | Задати, скільки готових робочих дерев тримає проєкт | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Set priority | Задати пріоритет | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | Задати пріоритет… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | Задати пріоритет, зараз: Високий |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | Задати пріоритет, зараз: Низький |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | Задати пріоритет, зараз: Середній |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | Задати пріоритет, зараз: Без пріоритету |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | Задати пріоритет, зараз: Терміновий |  | `src/bb-0.52-templates.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | Задати кількість лише для робочої копії однієї машини, з ID, як його виводить \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Set up | Налаштувати | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
 | Set up by bb | Налаштовано bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
@@ -984,28 +1007,5 @@
 | Sidebar pagination | Посторінкова бічна панель | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 | Sidebar pane IDs must be unique | ID областей бічної панелі мають бути унікальними | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 | Sidebar split sizes must be normalized | Розміри розділення бічної панелі мають бути нормалізовані | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab group keys must match their IDs | Ключі груп вкладок бічної панелі мають збігатися з їхніми ID | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab groups must map one-to-one to panes | Групи вкладок бічної панелі мають відповідати областям один до одного | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar thread list | Список тредів на бічній панелі | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Sign in | Увійти | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
-| Sign in again | Увійти знову | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Sign in again | Увійти<br>*only next to "Refresh usage"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) | `context.json` |
-| Sign in again from the app | Увійди знову із застосунку | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in another device | Вхід на іншому пристрої | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sign in at claude.ai, then paste the code from the final page. | Увійди на claude.ai, потім встав код з останньої сторінки. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in other browsers, phones and computers to this bb. | Вхід у цей bb з інших браузерів, телефонів і комп’ютерів. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | Увійти в | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect again… | Знову увійти в bb Connect… | index (unauthorized) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect… | Увійти в bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
-| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Увійди, щоб прив’язати цей bb до свого облікового запису getbb.app. Його використовують віддалений доступ і хмарні сервіси, як-от генерація назв і повідомлень комітів. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale | Увійти в Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale on the machine running this bb server. | Увійди в Tailscale на машині, де працює цей сервер bb. | plugin tailscale (body) | `src/bb-0.51-10.json` |
-| Sign in to this bb | Вхід у цей bb | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | Увійти в обліковий запис bb | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign in to your bb account to use bb connect | Увійди в обліковий запис bb, щоб користуватися bb connect |  | `src/bb-0.51-12.json` |
-| Sign in with browser (recommended) | Увійти через браузер (рекомендовано) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | Увійти за кодом пристрою (під час входу з іншого пристрою) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | Вийти | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
-| Sign out of | Вийти з | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

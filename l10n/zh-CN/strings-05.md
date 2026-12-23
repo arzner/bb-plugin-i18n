@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider icon | 提供商图标 |  | `src/bb-0.51-03.json` |
+| Provider icons | 提供商图标 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | 提供商 ID，例如 claude-code 或 codex；默认取自调用对话、项目或用户默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
+| Provider internal error | 提供商内部错误 |  | `src/bb-0.51-03.json` |
+| Provider logo | 提供商 Logo |  | `src/bb-0.51-03.json` |
+| Provider output token limit reached | 已达到提供商输出 token 上限 |  | `src/bb-0.51-03.json` |
+| Provider overloaded | 提供商过载 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
+| Provider plugin failed to load | 提供商插件加载失败 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Provider policy blocked request | 提供商策略阻止了请求 |  | `src/bb-0.51-03.json` |
+| Provider rate limit reached | 已达到提供商速率限制 |  | `src/bb-0.51-03.json` |
+| Provider rate limit reached (error) | 已达到提供商速率限制（error） |  | `src/bb-0.51-03.json` |
+| Provider rejected request | 提供商拒绝了请求 |  | `src/bb-0.51-03.json` |
+| Provider retry | 提供商重试 | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Provider sandbox error | 提供商沙箱错误 |  | `src/bb-0.51-03.json` |
+| Provider session was replaced; provider-side context was lost. | 提供商会话已被替换；提供商端的上下文已丢失。 |  | `src/bb-0.51-03.json` |
+| Provider stopped sending progress while the thread was running | 对话运行期间提供商停止发送进度 |  | `src/bb-0.52-notices.json` |
 | Provider stream disconnected | 提供商流已断开 |  | `src/bb-0.51-03.json` |
 | Provider turn stopped responding | 提供商轮次已停止响应 |  | `src/bb-0.51-03.json` |
 | Provider unavailable | 提供商不可用 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
@@ -826,6 +842,11 @@
 | Set how many warm worktrees a project keeps | 设置项目保留多少个预热工作树 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
 | Set priority | 设置优先级 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-11.json` |
 | Set priority to… | 将优先级设为… | plugin tasks (label) | `src/bb-0.51-11.json` |
+| Set priority, currently High | 设置优先级，当前为“高” |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | 设置优先级，当前为“低” |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | 设置优先级，当前为“中” |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | 设置优先级，当前为“无优先级” |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | 设置优先级，当前为“紧急” |  | `src/bb-0.52-templates.json` |
 | Set priority… | 设置优先级… | plugin account-pool (text) | `src/bb-0.51-04.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 仅为某台机器的工作副本设置数量，使用 \`bb host list\` 输出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
 | Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | 设置默认智能体及其在提供商选择器中的顺序。在“插件”中各提供商的插件页面上配置该提供商。 |  | `src/bb-0.51-04.json` |
@@ -985,26 +1006,5 @@
 | Sidebar navigation plugin crashed | 侧边栏导航插件崩溃 | index (text) | `src/bb-0.51-06.json` |
 | Sidebar pagination | 侧边栏分页 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 | Sidebar pane IDs must be unique | 侧边栏窗格 ID 必须唯一 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
-| Sidebar plugin crashed | 侧边栏插件崩溃 |  | `src/bb-0.51-04.json` |
-| Sidebar split sizes must be normalized | 侧边栏分屏尺寸必须已归一化 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
-| Sidebar tab group keys must match their IDs | 侧边栏标签页分组的键必须与其 ID 一致 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
-| Sidebar tab groups must map one-to-one to panes | 侧边栏标签页分组必须与窗格一一对应 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
-| Sidebar thread list | 侧边栏对话列表 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-11.json` |
-| Sign in | 登录 | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-07.json` |
-| Sign in again | 重新登录 | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
-| Sign in again from the app | 请在应用中重新登录 | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in again… | 重新登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Sign in another device | 登录另一台设备 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sign in at claude.ai, then paste the code from the final page. | 在 claude.ai 登录，然后粘贴最后一页上的代码。 | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Sign in other browsers, phones and computers to this bb. | 在此 bb 上登录其他浏览器、手机和电脑。 | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | 登录到 | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-07.json` |
-| Sign in to bb Connect again… | 重新登录 bb Connect… | index (unauthorized) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect… | 登录 bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
-| Sign in to Claude | 登录 Claude | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Sign in to Codex | 登录 Codex | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | 登录以将此 bb 关联到你的 getbb.app 账号。远程访问以及生成标题和提交信息等托管服务都会使用它。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
-| Sign in to Tailscale | 登录 Tailscale | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Sign in to Tailscale on the machine running this bb server. | 在运行此 bb 服务器的机器上登录 Tailscale。 | plugin tailscale (body) | `src/bb-0.51-11.json` |
-| Sign in to this bb | 登录此 bb | PairingScreen (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

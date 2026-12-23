@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar tab group keys must match their IDs | Ключі груп вкладок бічної панелі мають збігатися з їхніми ID | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
+| Sidebar tab groups must map one-to-one to panes | Групи вкладок бічної панелі мають відповідати областям один до одного | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
+| Sidebar thread list | Список тредів на бічній панелі | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Sign in | Увійти | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
+| Sign in again | Увійти знову | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Sign in again | Увійти<br>*only next to "Refresh usage"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) | `context.json` |
+| Sign in again from the app | Увійди знову із застосунку | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in another device | Вхід на іншому пристрої | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sign in at claude.ai, then paste the code from the final page. | Увійди на claude.ai, потім встав код з останньої сторінки. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign in other browsers, phones and computers to this bb. | Вхід у цей bb з інших браузерів, телефонів і комп’ютерів. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
+| Sign in to | Увійти в | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-06.json` |
+| Sign in to bb Connect again… | Знову увійти в bb Connect… | index (unauthorized) | `src/bb-0.51-06.json` |
+| Sign in to bb Connect… | Увійти в bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
+| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Увійди, щоб прив’язати цей bb до свого облікового запису getbb.app. Його використовують віддалений доступ і хмарні сервіси, як-от генерація назв і повідомлень комітів. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign in to Tailscale | Увійти в Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Sign in to Tailscale on the machine running this bb server. | Увійди в Tailscale на машині, де працює цей сервер bb. | plugin tailscale (body) | `src/bb-0.51-10.json` |
+| Sign in to this bb | Вхід у цей bb | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in to your bb account | Увійти в обліковий запис bb | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign in to your bb account to use bb connect | Увійди в обліковий запис bb, щоб користуватися bb connect |  | `src/bb-0.51-12.json` |
+| Sign in with browser (recommended) | Увійти через браузер (рекомендовано) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign in with device code (when signing in from another device) | Увійти за кодом пристрою (під час входу з іншого пристрою) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign out | Вийти | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
+| Sign out of | Вийти з | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Sign out of a connection's server and delete the stored token | Вийти із сервера підключення й видалити збережений токен | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | Вийти з облікового запису bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Sign this bb in to your getbb.app account | Виконати вхід цього bb у твій обліковий запис getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -582,7 +605,7 @@
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Щоб узяти елемент для перетягування, натисни пробіл. Під час перетягування переміщуй елемент клавішами зі стрілками. Натисни пробіл ще раз, щоб покласти елемент на нове місце, або Escape, щоб скасувати. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
 | To-do list | Список справ | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Today | Сьогодні | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Todo | Завдання | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
+| Todo | До виконання | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
 | Toggle diff | Показати/приховати диф | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | Перемкнути розмір області чату у фокусі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | Відкрити або закрити вибір моделі | app-command-metadata (text) | `src/bb-0.51-07.json` |
@@ -965,6 +988,7 @@
 | Worktree removal started. | Видалення робочого дерева почато. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Worktree removed | Робоче дерево видалено | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
 | Worktree settings | Налаштування робочих дерев | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | Робоче дерево · типово · типово |  | `src/bb-0.52-templates.json` |
 | Worktrees | Робочі дерева | plugin git (text, label, title) | `src/bb-0.52-02.json` |
 | Worktrees by project | Робочі дерева за проєктами | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Worktrees created outside BB | Робочі дерева, створені поза BB | plugin storage-retention (title) | `src/bb-0.51-10.json` |
@@ -985,28 +1009,5 @@
 | Wrote files | Файли записано | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Wrote plan | План записано | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | xAI (Grok/X subscription) | xAI (підписка Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| XHigh | Дуже високий | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
-| Yellow | Жовтий | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
-| Yes | Так | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
-| Yesterday | Учора | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| You | Ти | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-10.json` |
-| You can close this window. | Можна закрити це вікно. | index (message) | `src/bb-0.51-07.json` |
-| You do not have permission to rename this item. | Немає дозволу на перейменування цього елемента. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
-| Your bb will be reachable again at: | Твій bb знову буде доступний за адресою: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Браузер заблокував доступ до bb на цьому пристрої. Дозволь доступ до локальної мережі для цього сайту в налаштуваннях браузера, а потім перезавантаж bb. | SettingsView (text) | `src/bb-0.51-07.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | Браузер заблокував копіювання. Код виділено; скопіюй його вручну. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Your browser blocked copying. The URL is selected; copy it manually. | Браузер заблокував копіювання. URL виділено; скопіюй його вручну. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Сеанс Codex завершився. Виконай \`codex login\` на основній машині, щоб увійти | plugin provider-codex (message) | `src/bb-0.52-02.json` |
-| Your devices must be able to reach this address; localhost won’t work. | Твої пристрої мають бути здатні дістатися до цієї адреси; localhost не підійде. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Your enabled plugins are running again. | Увімкнені плагіни знову працюють. | index (description) | `src/bb-0.51-07.json` |
-| Your message edit is in the composer | Правка повідомлення — у полі введення | thread-detail (text) | `src/bb-0.51-07.json` |
-| Your messages | Твої повідомлення | ThreadOutline (label) | `src/bb-0.51-07.json` |
-| Your phone reaches bb over the same routes as your machines. | Твій телефон дістається до bb тими самими маршрутами, що й твої машини. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
-| Your provider subscription usage. | Використання підписки твого провайдера. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Your queued message edit is in the composer | Правка повідомлення з черги — у полі введення | thread-detail (text) | `src/bb-0.51-07.json` |
-| Your threads, settings and plugin data move to | Твої треди, налаштування й дані плагінів переносяться на | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| You’re running a newer build than the latest published release | У тебе новіша збірка, ніж останній опублікований випуск |  | `src/bb-0.51-07.json` |
-| You’re up to date | У тебе остання версія |  | `src/bb-0.51-07.json` |
-| Zoom | Масштаб | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

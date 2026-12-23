@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How the list groups threads: by project, chronologically with custom sections, or by machine. | 一覧でスレッドをまとめる方法：プロジェクト別、カスタムセクション付きの時系列、マシン別。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| How variables apply | 変数の適用方法 | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
+| HTML view mode | HTML の表示モード | FilePreview (text) | `src/bb-0.51-03.json` |
+| HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | 上流キーの HTTP(S) URL、switchThreshold には0より大きく1以下の数（他のアカウントを優先し始めるクォータの割合）、accountSelection には stay、first、spread、expiring-first のいずれか、parentMode には proxy または isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
+| I have the app | アプリを持っています | plugin connect (text) | `src/bb-0.52-03.json` |
 | I've quit it | 終了しました | SettingsView (text) | `src/bb-0.51-03.json` |
 | I've turned it on | オンにしました | SettingsView (text) | `src/bb-0.51-03.json` |
 | Icons on the left edge | 左端のアイコン | plugin navigation (description) | `src/bb-0.51-08.json` |
@@ -596,15 +601,20 @@
 | New annotation | 新しい注釈 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | New automation | 新しいオートメーション | plugin automations (label) | `src/bb-0.51-11.json` |
 | New automation options | 「新しいオートメーション」のオプション |  | `src/bb-0.52-04.json` |
+| New Backlog task | 新しいタスク（バックログ） |  | `src/bb-0.52-templates.json` |
 | New bb skill | 新しい bb スキル | plugin skills (label) | `src/bb-0.51-04.json` |
 | New bb skill options | 「新しい bb スキル」のオプション |  | `src/bb-0.52-04.json` |
 | New branch | 新しいブランチ | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | New branch from: | 新しいブランチの起点： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | New branch prefix | 新規ブランチのプレフィックス | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| New Canceled task | 新しいタスク（キャンセル済み） |  | `src/bb-0.52-templates.json` |
 | New display name | 新しい表示名 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| New Done task | 新しいタスク（完了） |  | `src/bb-0.52-templates.json` |
 | New folder | 新しいフォルダー | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | 新しいフォルダー名 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
 | New folder… | 新しいフォルダー… | plugin tasks (text) | `src/bb-0.51-08.json` |
+| New In Progress task | 新しいタスク（進行中） |  | `src/bb-0.52-templates.json` |
+| New In Review task | 新しいタスク（レビュー中） |  | `src/bb-0.52-templates.json` |
 | New issue | 新しい Issue | plugin github (text) | `src/bb-0.51-08.json` |
 | New label | 新しいラベル | plugin tasks (text) | `src/bb-0.51-08.json` |
 | New manual address | 新しい手動アドレス | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
@@ -626,6 +636,7 @@
 | New thread in this environment | この環境に新しいスレッド | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | 「スレッド」セクションに新しいスレッド |  | `core.json` |
 | New thread options | 「新しいスレッド」のオプション |  | `src/bb-0.52-04.json` |
+| New Todo task | 新しいタスク（ToDo） |  | `src/bb-0.52-templates.json` |
 | New window | 新しいウィンドウ | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | 新しいワークツリー | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-08.json` |
 | Newest compatible | 互換性のある最新版 |  | `src/bb-0.52-04.json` |
@@ -695,6 +706,8 @@
 | No hosts available. | 利用できるホストがありません。 | plugin concurrency-limit, plugin keep-awake (text, description) | `src/bb-0.51-08.json` |
 | No installed plugin left unused versions behind. | 未使用のバージョンが残っているインストール済みプラグインはありません。 | index (description) | `src/bb-0.51-04.json` |
 | No installed plugins track updates. | アップデートを追跡しているインストール済みプラグインはありません。 | SettingsView (text) | `src/bb-0.51-04.json` |
+| No issues in the tracked repos. | 追跡するリポジトリに Issue はありません。 |  | `src/bb-0.52-templates.json` |
+| No issues match this filter. | このフィルターに一致する Issue はありません。 |  | `src/bb-0.52-templates.json` |
 | No labels in repo | リポジトリにラベルがありません | plugin github (text) | `src/bb-0.51-08.json` |
 | No labels in this project. | このプロジェクトにはラベルがありません。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | No labels yet. | まだラベルはありません。 | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -733,6 +746,8 @@
 | No notifications yet. | まだ通知はありません。 | NotificationCenterPanel (text) | `src/bb-0.51-04.json` |
 | No one assigned | 担当者なし | plugin github (text) | `src/bb-0.51-08.json` |
 | No online machines | オンラインのマシンがありません | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| No open pull requests in the tracked repos. | 追跡するリポジトリにオープンなプルリクエストはありません。 |  | `src/bb-0.52-templates.json` |
+| No open pull requests in this project's repos. | このプロジェクトのリポジトリにオープンなプルリクエストはありません。 |  | `src/bb-0.52-templates.json` |
 | No other devices are signed in. | サインイン済みの他のデバイスはありません。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | no output — silent gate, nothing surfaced | 出力なし — サイレントゲートのため、何も表示されていません | plugin automations (text) | `src/bb-0.52-03.json` |
 | No plugins match these category filters. | これらのカテゴリフィルターに一致するプラグインはありません。 | ToolsView (message) | `src/bb-0.51-04.json` |
@@ -754,6 +769,8 @@
 | No providers available. Install a provider plugin in Settings → Plugins. | 利用できるプロバイダーがありません。「設定 → プラグイン」でプロバイダーのプラグインをインストールしてください。 | SettingsView (text) | `src/bb-0.51-04.json` |
 | No providers report usage limits on this machine. | このマシンで使用量の上限を報告しているプロバイダーはありません。 | plugin provider-usage (text) | `src/bb-0.51-08.json` |
 | No pull request is linked to this thread yet — pick one: | このスレッドにはまだプルリクエストが関連付けられていません。1つ選んでください： | plugin github (text) | `src/bb-0.51-08.json` |
+| No pull requests in the tracked repos. | 追跡するリポジトリにプルリクエストはありません。 |  | `src/bb-0.52-templates.json` |
+| No pull requests match this filter. | このフィルターに一致するプルリクエストはありません。 |  | `src/bb-0.52-templates.json` |
 | No renderable diff for this file. | このファイルには表示できる差分がありません。 | plugin git (text) | `src/bb-0.52-03.json` |
 | No results | 結果がありません | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | 検索に一致する結果はありません。 | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -998,22 +1015,5 @@
 | Operation | 操作 | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Operation interrupted | 操作が中断されました |  | `src/bb-0.52-04.json` |
 | Operation update | 操作の更新 |  | `src/bb-0.52-04.json` |
-| Optional | 任意 | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
-| Optional. Linking a bb project enables dispatching to agents. | 任意。bb のプロジェクトを関連付けると、エージェントに割り当てられるようになります。 | plugin tasks (hint) | `src/bb-0.51-08.json` |
-| Options | オプション | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
-| Opus 7 day | Opus 7日間 | plugin account-pool (opus) | `src/bb-0.52-03.json` |
-| Orange | オレンジ | SettingsView, plugin tasks (label, orange) | `src/bb-0.51-04.json` |
-| Order of built-in and plugin sidebar footer actions. | サイドバーのフッターにある組み込みとプラグインの操作の並び順。 | index (text) | `src/bb-0.51-04.json` |
-| Order of sidebar navigation destinations. | サイドバーのナビゲーション先の並び順。 | index (text) | `src/bb-0.51-04.json` |
-| Organize | 整理方法 | plugin thread-list (label, mobileTitle) | `src/bb-0.51-08.json` |
-| Orphan cleanup started in the background. | 孤立したファイルのクリーンアップをバックグラウンドで開始しました。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Orphaned | 孤立 | plugin storage-retention (label) | `src/bb-0.51-08.json` |
-| Orphaned files deleted | 孤立したファイルを削除しました | plugin storage-retention (orphans) | `src/bb-0.51-08.json` |
-| Orphaned storage | 孤立したストレージ | plugin storage-retention (title) | `src/bb-0.51-08.json` |
-| Other | その他 | plugin provider-acp (title) | `src/bb-0.51-10.json` |
-| Other 7 day | その他 7日間 | plugin account-pool (other) | `src/bb-0.52-03.json` |
-| Other devices sign in once with a pairing code. | 他のデバイスはペアリングコードで一度だけサインインします。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| Other instances | その他のインスタンス | plugin storage-retention (title) | `src/bb-0.51-08.json` |
-| Other machines and your phone connect to bb over these routes. | ほかのマシンやスマートフォンは、これらのルートで bb に接続します。 | AddMachineDialog (description) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

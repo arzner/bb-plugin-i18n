@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close issue | Закрыть задачу | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Close other tabs | Закрыть другие вкладки | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close pane | Закрыть область | thread-detail, workspace-route (aria-label) | `core.json` |
 | Close panel tab | Закрыть вкладку панели | app-command-metadata (text) | `src/wave2-02.json` |
 | Close popup | Закрыть всплывающее окно | plugin-frontend (text) | `src/bb-0.50.json` |
 | Close search | Закрыть поиск | ThreadInfoEntries, plugin docs (aria-label) | `src/batch1.json` |
@@ -1012,8 +1015,5 @@
 | Failed to change folder. | Не удалось изменить папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
 | Failed to change parent notifications for some threads. | Не удалось изменить уведомления родителя для некоторых тредов. | index (text) | `src/bb-0.50.json` |
 | Failed to change parent notifications. | Не удалось изменить уведомления родителя. | ThreadInfoEntries, index (fallbackMessage, text) | `src/bb-0.50.json` |
-| Failed to change the agent option. | Не удалось изменить параметр агента. | thread-detail (errorMessage) | `src/bb-0.50.json` |
-| Failed to change the bb CLI install. | Не удалось изменить установку bb CLI. | SettingsView (errorMessage) | `src/bb-0.50.json` |
-| Failed to change when the queued message sends | Не удалось изменить время отправки сообщения в очереди | QueuedMessagesList (fallbackMessage) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

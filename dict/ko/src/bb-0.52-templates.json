@@ -334,5 +334,97 @@
   {
     "en": "not scanned",
     "ko": "검사 안 함"
+  },
+  {
+    "en": "Choose project…",
+    "ko": "프로젝트 선택…"
+  },
+  {
+    "en": "Choose status…",
+    "ko": "상태 선택…"
+  },
+  {
+    "en": "Choose priority…",
+    "ko": "우선순위 선택…"
+  },
+  {
+    "en": "No issues in the tracked repos.",
+    "ko": "추적하는 리포지토리에 이슈가 없습니다."
+  },
+  {
+    "en": "No pull requests in the tracked repos.",
+    "ko": "추적하는 리포지토리에 풀 리퀘스트가 없습니다."
+  },
+  {
+    "en": "No issues match this filter.",
+    "ko": "이 필터와 일치하는 이슈가 없습니다."
+  },
+  {
+    "en": "No pull requests match this filter.",
+    "ko": "이 필터와 일치하는 풀 리퀘스트가 없습니다."
+  },
+  {
+    "en": "No open pull requests in the tracked repos.",
+    "ko": "추적하는 리포지토리에 열린 풀 리퀘스트가 없습니다."
+  },
+  {
+    "en": "No open pull requests in this project's repos.",
+    "ko": "이 프로젝트의 리포지토리에 열린 풀 리퀘스트가 없습니다."
+  },
+  {
+    "en": "GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ()",
+    "ko": "GitHub CLI가 GitHub에 연결하지 못했습니다. 네트워크나 키체인을 확인하세요. 플러그인이 자동으로 다시 시도합니다. ()"
+  },
+  {
+    "en": "GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ()",
+    "ko": "GitHub CLI를 사용할 수 없거나 인증되지 않았습니다. cli.github.com에서 설치하고 `gh auth login`을 실행한 다음 플러그인을 다시 불러오세요. ()"
+  },
+  {
+    "en": "Worktree · default · default",
+    "ko": "워크트리 · 기본값 · 기본값"
+  },
+  {
+    "en": "Set priority, currently Urgent",
+    "ko": "우선순위 설정, 현재 긴급"
+  },
+  {
+    "en": "Set priority, currently High",
+    "ko": "우선순위 설정, 현재 높음"
+  },
+  {
+    "en": "Set priority, currently Medium",
+    "ko": "우선순위 설정, 현재 중간"
+  },
+  {
+    "en": "Set priority, currently Low",
+    "ko": "우선순위 설정, 현재 낮음"
+  },
+  {
+    "en": "Set priority, currently No priority",
+    "ko": "우선순위 설정, 현재 우선순위 없음"
+  },
+  {
+    "en": "New Backlog task",
+    "ko": "새 작업: 백로그"
+  },
+  {
+    "en": "New Todo task",
+    "ko": "새 작업: 할 일"
+  },
+  {
+    "en": "New In Progress task",
+    "ko": "새 작업: 진행 중"
+  },
+  {
+    "en": "New In Review task",
+    "ko": "새 작업: 검토 중"
+  },
+  {
+    "en": "New Done task",
+    "ko": "새 작업: 완료"
+  },
+  {
+    "en": "New Canceled task",
+    "ko": "새 작업: 취소됨"
   }
 ]

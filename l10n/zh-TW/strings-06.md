@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Writing plan | 正在編寫計畫 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Writing visualization… | 正在編寫視覺化內容… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
+| Written when you use the Commit action. | 在你使用「提交」操作時產生。 | SettingsView (hint) | `src/bb-0.51-07.json` |
+| Wrote file | 已寫入檔案 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Wrote files | 已寫入檔案 | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
+| Wrote plan | 已編寫計畫 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI（Grok/X 訂閱） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| XHigh | 極高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Yellow | 黃色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
+| Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
+| Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-10.json` |
+| You can close this window. | 你可以關閉此視窗。 | index (message) | `src/bb-0.51-07.json` |
+| You do not have permission to rename this item. | 你沒有重新命名此項目的權限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
+| Your bb will be reachable again at: | 你的 bb 將可再次透過以下網址存取： | plugin connect (text) | `src/bb-0.52-04.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | 瀏覽器封鎖了對此裝置上 bb 的存取。請在瀏覽器設定中允許此網站存取本機網路，然後重新載入 bb。 | SettingsView (text) | `src/bb-0.51-07.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | 你的瀏覽器封鎖了複製。代碼已選取，請手動複製。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | 你的瀏覽器封鎖了複製。URL 已選取，請手動複製。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | 你的 Codex 工作階段已過期。請在主要機器上執行 \`codex login\` 登入 | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| Your devices must be able to reach this address; localhost won’t work. | 你的裝置必須能夠連線到此位址；localhost 無法使用。 | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Your enabled plugins are running again. | 你啟用的外掛已重新執行。 | index (description) | `src/bb-0.51-07.json` |
+| Your message edit is in the composer | 你對訊息的編輯已在輸入框中 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Your messages | 你的訊息 | ThreadOutline (label) | `src/bb-0.51-07.json` |
 | Your phone reaches bb over the same routes as your machines. | 你的手機透過與機器相同的路由連線到 bb。 | AddMachineDialog (text) | `src/bb-0.51-07.json` |
 | Your provider subscription usage. | 你的提供者訂閱用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Your queued message edit is in the composer | 你對已排入佇列的訊息的編輯已在輸入框中 | thread-detail (text) | `src/bb-0.51-07.json` |

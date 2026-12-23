@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| XHigh | Дуже високий | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Yellow | Жовтий | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
+| Yes | Так | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
+| Yesterday | Учора | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| You | Ти | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-10.json` |
+| You can close this window. | Можна закрити це вікно. | index (message) | `src/bb-0.51-07.json` |
+| You do not have permission to rename this item. | Немає дозволу на перейменування цього елемента. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
+| Your bb will be reachable again at: | Твій bb знову буде доступний за адресою: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Браузер заблокував доступ до bb на цьому пристрої. Дозволь доступ до локальної мережі для цього сайту в налаштуваннях браузера, а потім перезавантаж bb. | SettingsView (text) | `src/bb-0.51-07.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | Браузер заблокував копіювання. Код виділено; скопіюй його вручну. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | Браузер заблокував копіювання. URL виділено; скопіюй його вручну. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Сеанс Codex завершився. Виконай \`codex login\` на основній машині, щоб увійти | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| Your devices must be able to reach this address; localhost won’t work. | Твої пристрої мають бути здатні дістатися до цієї адреси; localhost не підійде. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Your enabled plugins are running again. | Увімкнені плагіни знову працюють. | index (description) | `src/bb-0.51-07.json` |
+| Your message edit is in the composer | Правка повідомлення — у полі введення | thread-detail (text) | `src/bb-0.51-07.json` |
+| Your messages | Твої повідомлення | ThreadOutline (label) | `src/bb-0.51-07.json` |
+| Your phone reaches bb over the same routes as your machines. | Твій телефон дістається до bb тими самими маршрутами, що й твої машини. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Your provider subscription usage. | Використання підписки твого провайдера. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Your queued message edit is in the composer | Правка повідомлення з черги — у полі введення | thread-detail (text) | `src/bb-0.51-07.json` |
+| Your threads, settings and plugin data move to | Твої треди, налаштування й дані плагінів переносяться на | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| You’re running a newer build than the latest published release | У тебе новіша збірка, ніж останній опублікований випуск |  | `src/bb-0.51-07.json` |
+| You’re up to date | У тебе остання версія |  | `src/bb-0.51-07.json` |
+| Zoom | Масштаб | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
 | Zoom in | Збільшити | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | Zoom out | Зменшити | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | · attached | · вкладено | plugin tasks (text) | `src/bb-0.51-11.json` |

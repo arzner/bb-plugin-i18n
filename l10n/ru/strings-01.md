@@ -873,8 +873,11 @@
 | Choose models | Выбрать модели |  | `src/pi-gateways.json` |
 | Choose one of the offered options. | Выбери один из предложенных вариантов. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | Choose plugin | Выбрать плагин | thread-detail (text) | `src/bb-0.51.json` |
+| Choose priority… | Выбери приоритет… |  | `src/bb-0.52-templates.json` |
+| Choose project… | Выбери проект… |  | `src/bb-0.52-templates.json` |
 | Choose pull request merge method | Выбери способ слияния пул-реквеста | plugin github-pr-status (aria-label) | `src/batch1.json` |
 | Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | Выбери сервисы для названий тредов, сообщений коммитов и голосового ввода. «Автоматически» сначала выбирает bb cloud, затем другие доступные сервисы. Выбранный сервис остаётся выбранным. | ProjectsSettingsSection (ai-services) | `src/bb-0.50.json` |
+| Choose status… | Выбери статус… |  | `src/bb-0.52-templates.json` |
 | Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | Выбери машины, на которые их установить. Каждая получит навыки в \~/.agents/skills и \~/.claude/skills, заменив уже имеющиеся копии. | SettingsView (text) | `src/bb-0.50.json` |
 | Choose visible answer 1 when bb asks a question. | Выбрать видимый вариант ответа 1, когда bb задает вопрос. |  | `src/wave3.json` |
 | Choose visible answer 2 when bb asks a question. | Выбрать видимый вариант ответа 2, когда bb задает вопрос. |  | `src/wave3.json` |
@@ -1010,8 +1013,5 @@
 | Close focused chat pane | Закрыть текущую область чата | app-command-metadata (text) | `src/wave2-01.json` |
 | Close Hand off | Закрыть передачу |  | `src/wave6.json` |
 | Close image preview | Закрыть превью изображения | plugin-sdk-thread-members (text) | `src/batch1.json` |
-| Close issue | Закрыть задачу | plugin github (text) | `src/bb-0.50-plugins.json` |
-| Close other tabs | Закрыть другие вкладки | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
-| Close pane | Закрыть область | thread-detail, workspace-route (aria-label) | `core.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

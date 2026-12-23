@@ -674,8 +674,11 @@
 | Choose local Git repos used in the last 30 days. | 過去30日間に使用したローカル Git リポジトリを選択します。 | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Choose one of the offered options. | 提示されたオプションのいずれかを選んでください。 | plugin-frontend (text) | `src/bb-0.51-01.json` |
 | Choose plugin | プラグインを選択 | thread-detail (text) | `src/bb-0.51-01.json` |
+| Choose priority… | 優先度を選択… |  | `src/bb-0.52-templates.json` |
+| Choose project… | プロジェクトを選択… |  | `src/bb-0.52-templates.json` |
 | Choose pull request merge method | プルリクエストのマージ方法を選択 | plugin github-pr-status (aria-label) | `src/bb-0.51-07.json` |
 | Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | スレッドのタイトル、コミットメッセージ、音声入力に使うサービスを選びます。「自動」は bb cloud を優先し、次にほかの利用可能なサービスを使います。選んだサービスは選択されたままになります。 | ProjectsSettingsSection (ai-services) | `src/bb-0.51-01.json` |
+| Choose status… | ステータスを選択… |  | `src/bb-0.52-templates.json` |
 | Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | インストール先のマシンを選んでください。各マシンの \~/.agents/skills と \~/.claude/skills にスキルが配置され、既存のコピーは置き換えられます。 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Choose visible answer 1 when bb asks a question. | bb が質問したときに、表示されている1番目の回答を選択します。 |  | `src/bb-0.51-11.json` |
 | Choose visible answer 2 when bb asks a question. | bb が質問したときに、表示されている2番目の回答を選択します。 |  | `src/bb-0.51-11.json` |
@@ -1010,8 +1013,5 @@
 | Copy link | リンクをコピー | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
 | Copy Markdown | Markdown をコピー | plugin inline-vis (title) | `src/bb-0.51-07.json` |
 | Copy markdown | Markdown をコピー | FilePreview (text) | `src/bb-0.51-02.json` |
-| Copy marketplace link | マーケットプレイスのリンクをコピー | ToolsView (label) | `src/bb-0.51-02.json` |
-| Copy Mermaid source | Mermaid ソースをコピー | thread-detail (label) | `src/bb-0.51-02.json` |
-| Copy message | メッセージをコピー | thread-detail (label, title) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

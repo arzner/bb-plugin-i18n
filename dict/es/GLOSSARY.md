@@ -1041,3 +1041,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | storage action | acción de almacenamiento |
 | a size freed after a count | «espacio liberado: 1.2 GB», no agreement with the count before it |
 | a retention policy's option "After 1 week" | Tras 1 semana (a row; «Después de 2 semanas» does not fit the closed select) |
+
+## Docs, Tasks, Git, GitHub, GitHub PR Status (#273, tier 2, part 2)
+
+| English | es |
+|---|---|
+| a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: «Subtarea de QA-4…» |
+| bb's fallback "default" (a preset's branch or machine, both feminine: rama, máquina) | predeterminada: «Worktree · main · predeterminada» |
+| the checks' counts ("3 passed, 1 failed, 2 pending"; comprobaciones, feminine) | after a colon each: «superadas: 3, fallidas: 1, pendientes: 2»; alone in a badge the count first: «2 con fallos», «1 en curso» |
+| the Git plugin's tally ("3 files, +10 -2") after a label | «Archivos cambiados (Sin commit): 3, +10 -2», «Todos los cambios — archivos: 3, +10 -2» |
+| paused (worktrees on a paused machine) | en pausa: «· en pausa: 1» |
+| pull request (feminine) | «No hay pull requests abiertas en …» |

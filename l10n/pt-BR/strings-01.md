@@ -678,8 +678,11 @@
 | Choose local Git repos used in the last 30 days. | Escolha repositórios Git locais usados nos últimos 30 dias. | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Choose one of the offered options. | Escolha uma das opções oferecidas. | plugin-frontend (text) | `src/bb-0.51-01.json` |
 | Choose plugin | Escolher plugin | thread-detail (text) | `src/bb-0.51-01.json` |
+| Choose priority… | Escolha uma prioridade… |  | `src/bb-0.52-templates.json` |
+| Choose project… | Escolha um projeto… |  | `src/bb-0.52-templates.json` |
 | Choose pull request merge method | Escolher o método de mesclagem do pull request | plugin github-pr-status (aria-label) | `src/bb-0.51-08.json` |
 | Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | Escolha os serviços para títulos de conversas, mensagens de commit e entrada de voz. Automático prefere o bb cloud, depois outros serviços disponíveis. Um serviço que você escolher continua selecionado. | ProjectsSettingsSection (ai-services) | `src/bb-0.51-01.json` |
+| Choose status… | Escolha um status… |  | `src/bb-0.52-templates.json` |
 | Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | Escolha as máquinas onde instalar. Cada uma recebe as habilidades em \~/.agents/skills e \~/.claude/skills, substituindo qualquer cópia já existente. | SettingsView (text) | `src/bb-0.51-01.json` |
 | Choose visible answer 1 when bb asks a question. | Escolher a resposta visível 1 quando o bb faz uma pergunta. |  | `src/bb-0.51-12.json` |
 | Choose visible answer 2 when bb asks a question. | Escolher a resposta visível 2 quando o bb faz uma pergunta. |  | `src/bb-0.51-12.json` |
@@ -1014,8 +1017,5 @@
 | Could not load phone pairing: | Não foi possível carregar o pareamento do celular: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Could not load plugin settings. | Não foi possível carregar os ajustes do plugin. | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not load the project's execution defaults. | Não foi possível carregar os padrões de execução do projeto. | root-compose (message) | `src/bb-0.51-02.json` |
-| Could not load vaults: | Não foi possível carregar os cofres: | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not load worktrees. Select Existing worktree to retry. | Não foi possível carregar os worktrees. Selecione Worktree existente para tentar de novo. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Could not load. | Não foi possível carregar. | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

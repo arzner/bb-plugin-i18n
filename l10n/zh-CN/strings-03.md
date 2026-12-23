@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to pin thread. | 无法置顶对话。 | index (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to pin threads. | 无法置顶对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to queue message | 无法将消息加入队列 | index, thread-detail (text) | `src/bb-0.51-06.json` |
 | Failed to queue message. | 无法将消息加入队列。 |  | `src/bb-0.51-02.json` |
 | Failed to regenerate title. | 无法重新生成标题。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to reload plugin | 无法重新加载插件 | ToolsView (text) | `src/bb-0.51-14.json` |
@@ -304,6 +307,8 @@
 | Git status, changed files and the Diff tab for each environment | 每个环境的 Git 状态、已更改文件和“差异”标签页 | marketplace, plugin git (description, manifest.description) | `src/bb-0.51-07.json` |
 | Git worktrees of your projects that BB didn’t create, such as ones agents added with git worktree add. Removing them keeps their branches. | 项目中并非由 BB 创建的 Git 工作树，例如智能体用 git worktree add 添加的。删除它们会保留其分支。 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | GitHub | *same as English* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-07.json` |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. () | GitHub CLI 无法连接 GitHub。请检查网络或钥匙串；插件会自动重试。（） |  | `src/bb-0.52-templates.json` |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. () | GitHub CLI 不可用或未认证。请从 cli.github.com 安装，运行 \`gh auth login\`，然后重新加载插件。（） |  | `src/bb-0.52-templates.json` |
 | GitHub CLI not authenticated | GitHub CLI 未认证 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI 不可用 — 正在重试 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1005,10 +1010,5 @@
 | Message not found | 未找到消息 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Message queue edge cases: | 消息队列边缘情况： |  | `src/bb-0.51-03.json` |
 | Message this thread | 给此对话发消息 |  | `src/bb-0.51-03.json` |
-| Messaged agent | 已向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Messages | 消息 |  | `src/claude-code-context.json` |
-| Messages above send together | 以上消息将一起发送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-12.json` |
-| Messaging agent | 正在向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Meta (Muse subscription) | Meta（Muse 订阅） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

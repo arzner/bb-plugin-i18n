@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 与智能体协作内联编辑 Markdown 文档。直接在对话中编辑，批准或拒绝智能体的提议，并撤销或重做更改。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-07.json` |
+| Collapse | 收起 | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-14.json` |
+| Collapse all files | 折叠所有文件 | plugin git (text) | `src/bb-0.51-01.json` |
 | Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
 | Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
 | Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
@@ -1008,8 +1011,5 @@
 | Failed to open file externally | 无法在外部打开文件 | AppFileExternalNavigationDispatcher (text) | `src/bb-0.51-05.json` |
 | Failed to open file locally | 无法在本地打开文件 | plugin-frontend, thread-detail (text) | `src/bb-0.51-07.json` |
 | Failed to open terminal | 无法打开终端 | index (text) | `src/bb-0.51-06.json` |
-| Failed to pin thread. | 无法置顶对话。 | index (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to pin threads. | 无法置顶对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to queue message | 无法将消息加入队列 | index, thread-detail (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
