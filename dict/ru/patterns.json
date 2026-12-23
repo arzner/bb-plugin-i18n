@@ -1117,5 +1117,22 @@
   { "en": "Set up on {name}…", "ru": "Настроить на {name}…", "place": "machine-setup" },
   { "en": "{name} is paused", "ru": "Машина «{name}» приостановлена", "place": "worktree-paused" },
   { "en": "Behind {name}", "ru": "Позади {name}", "place": "pull-request-status" },
-  { "en": "Conflicts with {name}", "ru": "Конфликты с {name}", "place": "pull-request-status" }
+  { "en": "Conflicts with {name}", "ru": "Конфликты с {name}", "place": "pull-request-status" },
+  { "en": "Next {name}", "ru": "Следующий запуск: {name}", "place": "plugin-schedule" },
+  { "en": "Checking {name}…", "ru": "Проверка {name}…", "place": "cookie-import" },
+  { "en": "Importing from {name}…", "ru": "Импорт из {name}…", "place": "cookie-import" },
+  { "en": "Import from {name}", "ru": "Импорт из {name}", "place": "cookie-import" },
+  { "en": "Sending data to {name}", "ru": "Отправка данных на {name}", "place": "server-move" },
+  { "en": "Starting the server on {name}…", "ru": "Запуск сервера на {name}…", "place": "server-move" },
+  { "en": "Reconnecting to {name}…", "ru": "Повторное подключение к {name}…", "place": "server-move" },
+  { "en": "Opening the server at {name}…", "ru": "Открывается сервер по адресу {name}…", "place": "server-move" },
+  { "en": "Already used by {name}.", "ru": "Уже используется проектом «{name}».", "place": "task-prefix" },
+  { "en": "{name} code blocks", "ru": "Блоки кода {name}", "place": "renderer-choice" },
+  { "en": "{name} plugin. {name2}", "ru": "Плагин {name}. {name2}", "place": "renderer-choice" },
+  { "en": "{name} crashed", "ru": "{name}: сбой", "place": "plugin-crash" },
+  { "en": "{name} stopped working.", "ru": "«{name}» больше не работает.", "place": "plugin-crash" },
+  { "en": "{name} install failed", "ru": "Не удалось установить {name}", "place": "provider-cli-job" },
+  { "en": "{name} update failed", "ru": "Не удалось обновить {name}", "place": "provider-cli-job" },
+  { "en": "{name} install log", "ru": "Лог установки {name}", "place": "provider-cli-job" },
+  { "en": "{name} update log", "ru": "Журнал обновления {name}", "place": "provider-cli-job" }
 ]

@@ -6298,6 +6298,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} is paused", text: "La máquina «{name}» está en pausa", place: "worktree-paused" },
   { en: "Behind {name}", text: "Por detrás de {name}", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "Conflictos con {name}", place: "pull-request-status" },
+  { en: "Next {name}", text: "Próxima ejecución: {name}", place: "plugin-schedule" },
+  { en: "Checking {name}…", text: "Comprobando {name}…", place: "cookie-import" },
+  { en: "Importing from {name}…", text: "Importando desde {name}…", place: "cookie-import" },
+  { en: "Import from {name}", text: "Importar desde {name}", place: "cookie-import" },
+  { en: "Sending data to {name}", text: "Enviando datos a {name}", place: "server-move" },
+  { en: "Starting the server on {name}…", text: "Iniciando el servidor en {name}…", place: "server-move" },
+  { en: "Reconnecting to {name}…", text: "Reconectando con {name}…", place: "server-move" },
+  { en: "Opening the server at {name}…", text: "Abriendo el servidor en {name}…", place: "server-move" },
+  { en: "Already used by {name}.", text: "Ya lo usa el proyecto «{name}».", place: "task-prefix" },
+  { en: "{name} code blocks", text: "Bloques de código {name}", place: "renderer-choice" },
+  { en: "{name} plugin. {name2}", text: "Plugin {name}. {name2}", place: "renderer-choice" },
+  { en: "{name} crashed", text: "Falló {name}", place: "plugin-crash" },
+  { en: "{name} stopped working.", text: "{name} dejó de funcionar.", place: "plugin-crash" },
+  { en: "{name} install failed", text: "No se pudo instalar {name}", place: "provider-cli-job" },
+  { en: "{name} update failed", text: "No se pudo actualizar {name}", place: "provider-cli-job" },
+  { en: "{name} install log", text: "Registro de instalación de {name}", place: "provider-cli-job" },
+  { en: "{name} update log", text: "Registro de actualización de {name}", place: "provider-cli-job" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -6537,4 +6554,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Unavailable —__BB_NODE_B__Cannot share port {n} from host \"{name}\" ({name2}): this host has no bb connect machine credential. Enroll it via Connect in Settings > Machines.", text: "__BB_NODE_A__No disponible — __BB_NODE_B__No se puede compartir el puerto {n} desde el host «{name}» ({name2}): este host no tiene credencial de máquina de bb connect. Regístralo con Connect en Ajustes > Máquinas.", note: "bb connect: … the connect server's reason for a machine without its credential (`urlFor`, #421)" },
   { en: "__BB_NODE_A__Unavailable —__BB_NODE_B__Cannot share port {n} from host \"{name}\" ({name2}): this host is not connected right now. Bring the host online and try again.", text: "__BB_NODE_A__No disponible — __BB_NODE_B__No se puede compartir el puerto {n} desde el host «{name}» ({name2}): este host no está conectado ahora. Conecta el host y vuelve a intentarlo.", note: "bb connect: … the connect server's reason for a machine that is offline (`urlFor`, #421)" },
   { en: "__BB_NODE_A__Unavailable —__BB_FIXED_B__", text: "__BB_NODE_A__No disponible — __BB_FIXED_B__", note: "bb connect: a shared port without a URL (`zn`), \"Unavailable —\", a space and the server's reason (its `title` too) as three text nodes; the reason stays as written (#413)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·", text: "__BB_NODE_A__{n}__BB_NODE_B__ plugin ·|__BB_NODE_A__{n}__BB_NODE_B__ plugins ·", note: "Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView `ql`), its plugin count and \" plugins ·\" as two text nodes before a space and its state (`Kl`: \"Never refreshed\", \"Last refresh failed: …\", \"Disabled. …\", each translated alone) (#375)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·__BB_NODE_C__Refreshed {name}", text: "__BB_NODE_A__{n}__BB_NODE_B__ plugin · __BB_NODE_C__Actualizado el {name}|__BB_NODE_A__{n}__BB_NODE_B__ plugins · __BB_NODE_C__Actualizado el {name}", note: "Settings → Plugin marketplaces: a marketplace's line with its last refresh, \"Refreshed\" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375)" },
 ];

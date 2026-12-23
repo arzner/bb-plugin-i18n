@@ -56,11 +56,11 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 854 |
-| hints with the name their place shows | 255 |
+| hints with the name their place shows | 272 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 33 |
-| sentences translated as one unit | 138 |
+| sentences translated as one unit | 140 |
 | window titles | 39 |
 
 ## Strings
@@ -1214,6 +1214,23 @@ in its place, never for another label of the same shape.
 | `{name}` is paused | the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name) | La máquina «`{name}`» está en pausa |
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Por detrás de `{name}` |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Conflictos con `{name}` |
+| Next `{name}` | a plugin's page, a schedule's next run (the date) | Próxima ejecución: `{name}` |
+| Checking `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | Comprobando `{name}`… |
+| Importing from `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | Importando desde `{name}`… |
+| Import from `{name}` | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | Importar desde `{name}` |
+| Sending data to `{name}` | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Enviando datos a `{name}` |
+| Starting the server on `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Iniciando el servidor en `{name}`… |
+| Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Reconectando con `{name}`… |
+| Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | Abriendo el servidor en `{name}`… |
+| Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | Ya lo usa el proyecto «`{name}`». |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Bloques de código `{name}` |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Plugin `{name}`. `{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | Falló `{name}` |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` dejó de funcionar. |
+| `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | No se pudo instalar `{name}` |
+| `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | No se pudo actualizar `{name}` |
+| `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Registro de instalación de `{name}` |
+| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Registro de actualización de `{name}` |
 
 ## The sidebar's usage panel
 
@@ -1450,6 +1467,8 @@ Lines of the English column are spellings of the same sentence.
 | Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | No disponible — │ No se puede compartir el puerto `{n}` desde el host «`{name}`» (`{name2}`): este host no tiene credencial de máquina de bb connect. Regístralo con Connect en Ajustes \> Máquinas. | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
 | Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | No disponible — │ No se puede compartir el puerto `{n}` desde el host «`{name}`» (`{name2}`): este host no está conectado ahora. Conecta el host y vuelve a intentarlo. | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | No disponible — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
+| `{n}` │ plugins · | **1:** `{n}` │ plugin ·<br>**1000000, 0, 2, 3:** `{n}` │ plugins · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
+| `{n}` │ plugins · │ Refreshed `{name}` | **1:** `{n}` │ plugin · │ Actualizado el `{name}`<br>**1000000, 0, 2, 3:** `{n}` │ plugins · │ Actualizado el `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 
 ## Window titles
 

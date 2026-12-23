@@ -214,7 +214,9 @@
  *   of bb's that tell it, and what its value may be; one reader for all
  *   (translator.ts `labelPlace`). `plugin-install`, `bundled-plugin-install`, `plugin-update`,
  *   `ai-service`, `provider-setup`, `machine-setup`, `worktree-paused`,
- *   `pull-request-status`.
+ *   `pull-request-status`; part 2: `plugin-schedule`, `cookie-import`,
+ *   `server-move`, `task-prefix`, `renderer-choice`, `plugin-crash`,
+ *   `provider-cli-job`.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -343,25 +345,28 @@ export type LabelHolder = "text" | "aria-label" | "title";
 
 /**
  * What a value read from a label may be (`LABEL_VALUES`): a line of text, a
- * version as bb writes a plugin's ("1.4.0", "2.0.0-beta.1"), or a date or a
+ * version as bb writes a plugin's ("1.4.0", "2.0.0-beta.1"), a date or a
  * time as the browser writes it with the year in full (`toLocaleString`,
  * `toLocaleDateString` with `year: "numeric"`: "12/23/2026, 7:15:00 AM",
  * "Dec 23, 2026", "23 дек. 2026 г.", "٢٣ ديسمبر ٢٠٢٦"; four digits of any
- * script in a row).
+ * script in a row), or an id, one word without a space (a plugin's id).
  */
-export type LabelValue = "line" | "version" | "date";
+export type LabelValue = "line" | "version" | "date" | "id";
 
 /**
  * bb's own words beside a label that tell its place (`LabelPlace.told`): an
  * element `at` in the label's closest `scope` (not the label's own element)
- * whose whole text, read as bb's English, is one of `english`. There
- * `{name}` (`{name2}`) stands for the name the label holds, exactly as it
- * holds it, and `{}` for any text of one line.
+ * whose whole text, read as bb's English, is one of `english`; with
+ * `absent`, no such element. There `{name}` (`{name2}`) stands for the name
+ * the label holds, exactly as it holds it, and `{}` for any text of one
+ * line.
  */
 export interface LabelTold {
   readonly scope: string;
   readonly at: string;
   readonly english: readonly string[];
+  /** These words must not stand there: no element `at` reads one of `english` (a claimant bb marks as its own). */
+  readonly absent?: true;
 }
 
 /**
@@ -402,8 +407,8 @@ export interface LabelPlace {
   readonly reread?: string;
   /** bb's words beside the label that tell the place and, with `{name}`, check its value; several must all stand there. */
   readonly told?: LabelTold | readonly LabelTold[];
-  /** What the value may be; a line by default. */
-  readonly value?: LabelValue;
+  /** What the value may be, one kind for every value or one per slot (`{name}`, `{name2}`); a line by default. */
+  readonly value?: LabelValue | readonly LabelValue[];
   /**
    * How the value shows in the translation: as written (by default), or a
    * plugin bb bundles in the language's words, its exact entry, as its row
@@ -411,12 +416,27 @@ export interface LabelPlace {
    * entry knows stays as written.
    */
   readonly shown?: "bb-plugin";
+  /**
+   * The values bb writes in the place itself (#375, part 2): the titles of
+   * its built-in registrations ("Composer", "Thread list"). A label around
+   * one of them is bb's own words and reads their exact entry, as anywhere
+   * else ("Composer crashed"); any other value reads the place's entry, kept
+   * as written. No template reads a label there either way (it would read a
+   * name: "Project: QA crashed").
+   */
+  readonly own?: readonly string[];
 }
 
 /** The told words of a row, each of which must stand beside its label (`LabelPlace.told`). */
 export function toldOf(row: LabelPlace): readonly LabelTold[] {
   return row.told === undefined ? [] : "scope" in row.told ? [row.told as LabelTold] : (row.told as readonly LabelTold[]);
 }
+
+/**
+ * A menu of bb's choices (PluginChoiceSettings `z`): Radix's `role="menu"`,
+ * or on a phone the drawer's list bb draws instead (index `vL`).
+ */
+const CHOICE_MENU = '[role="menu"], div.flex.flex-col.overflow-y-auto.p-2';
 
 /**
  * The places of the table (#375, bb 0.52). A label there reads, in this
@@ -610,6 +630,235 @@ export const LABEL_PLACES = [
     shapes: ["Behind {name}", "Conflicts with {name}"],
     holds: ["text"],
     element: '[data-bb-plugin="bb--github-pr-status"] span.flex.min-w-0.items-center.gap-1 > span.min-w-0.truncate',
+  },
+  // Part 2 (#375). A plugin's page, its schedules (ToolsView `Hc`, `Uc`,
+  // `Sc`): a schedule's detail is the error of its last run, else "Next
+  // <date>". The server keeps an error exactly while the last run failed
+  // (`claimPluginScheduledRun`, `recordPluginScheduleResult`), and the row's
+  // glyph then is bb's `CircleX` (`wc`, `Ec`): the detail is the date only in
+  // a row whose glyph is a clock or a check.
+  {
+    place: "plugin-schedule",
+    where: "a plugin's page, a schedule's next run (the date)",
+    shapes: ["Next {name}"],
+    holds: ["text"],
+    element:
+      'tr:has(> th[scope="row"] [data-icon="Clock"]) > td > div.space-y-2:first-child, ' +
+      'tr:has(> th[scope="row"] [data-icon="CircleCheck"]) > td > div.space-y-2:first-child',
+    value: "date",
+  },
+  // The desktop app's dialog that imports a browser's cookies (SettingsView,
+  // the import's steps): its title, after the browser's icon (`Dc`: its
+  // image or bb's Globe), told by bb's description of the step right after
+  // it. The browser's name as written.
+  {
+    place: "cookie-import",
+    where: "the dialog that imports a browser's cookies into the BB browser: its title (the browser's name)",
+    shapes: ["Checking {name}\u2026"],
+    holds: ["text"],
+    element: '[role="dialog"] h2',
+    piece: true,
+    told: { scope: '[role="dialog"]', at: "h2 + p", english: ["This only takes a moment."] },
+  },
+  {
+    place: "cookie-import",
+    where: "the dialog that imports a browser's cookies into the BB browser: its title (the browser's name)",
+    shapes: ["Importing from {name}\u2026"],
+    holds: ["text"],
+    element: '[role="dialog"] h2',
+    piece: true,
+    told: { scope: '[role="dialog"]', at: "h2 + p", english: ["Reading and decrypting cookies. macOS may ask for Keychain access."] },
+  },
+  {
+    place: "cookie-import",
+    where: "the dialog that imports a browser's cookies into the BB browser: its title (the browser's name)",
+    shapes: ["Import from {name}"],
+    holds: ["text"],
+    element: '[role="dialog"] h2',
+    piece: true,
+    told: { scope: '[role="dialog"]', at: "h2 + p", english: ["Which profile's cookies should be copied into the BB browser?"] },
+  },
+  // The server's move to another machine: the step that sends the data
+  // (ServerMoveOverlayController `I`, bb's step id), the overlay's title,
+  // told by bb's sentence under it with the same machine, and its sentence
+  // under "Server moved to <machine>", the new address (`ee`, `P`).
+  {
+    place: "server-move",
+    where: "the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address)",
+    shapes: ["Sending data to {name}"],
+    holds: ["text"],
+    element: 'li[data-step="transfer"] > div > p > span:first-child',
+  },
+  {
+    place: "server-move",
+    where: "the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address)",
+    shapes: ["Starting the server on {name}\u2026"],
+    holds: ["text"],
+    element: "[data-server-move-overlay] h2",
+    told: {
+      scope: "[data-server-move-overlay]",
+      at: "h2 + p",
+      english: [
+        "The server on {name} is starting. This page opens {} as soon as it answers.",
+        "{name} is switching over to the new server. This page opens it as soon as it's ready.",
+      ],
+    },
+  },
+  {
+    place: "server-move",
+    where: "the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address)",
+    shapes: ["Reconnecting to {name}\u2026"],
+    holds: ["text"],
+    element: "[data-server-move-overlay] h2",
+    told: {
+      scope: "[data-server-move-overlay]",
+      at: "h2 + p",
+      english: ["The server on {name} is starting. This page reconnects as soon as it answers."],
+    },
+  },
+  {
+    place: "server-move",
+    where: "the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address)",
+    shapes: ["Opening the server at {name}\u2026"],
+    holds: ["text"],
+    element: "[data-server-move-overlay] h2 + p",
+    reread: "[data-server-move-overlay] p",
+    told: { scope: "[data-server-move-overlay]", at: "h2", english: ["Server moved to {}"] },
+  },
+  // Tasks, the dialog that creates a project (`Kd`; the plugin's portals
+  // carry its id, `ut`): the hint under the prefix field while another
+  // project uses it (`Ft`: the field's label, its input, the hint), told by
+  // the dialog's title and that field's own label.
+  {
+    place: "task-prefix",
+    where: "Tasks, the dialog that creates a project: the prefix field's hint (the other project's name)",
+    shapes: ["Already used by {name}."],
+    holds: ["text"],
+    element: '[data-bb-plugin="tasks"] div.space-y-1\\.5 > input[aria-invalid="true"] + p',
+    reread: '[data-bb-plugin="tasks"] div.space-y-1\\.5 > p',
+    told: [
+      { scope: '[role="dialog"]', at: "h2", english: ["New project"] },
+      { scope: '[data-bb-plugin="tasks"] div.space-y-1\\.5', at: ":scope > label", english: ["Prefix"] },
+    ],
+  },
+  // Settings, the card of the plugins that draw code blocks and directives
+  // (PluginChoiceSettings `Y`, `Q`, `z`; settings-section `l`, `m`): the
+  // label of a choice for some languages, in the card bb titles "Markdown"
+  // and describes; and in a choice's menu, the description of a plugin that
+  // claims it, its id before its own description (`B`), in a menu whose
+  // first item is bb's "Automatic" or "Not chosen" of these choices (the
+  // menu of an AI service shows a service's own status there, `Da`), on a
+  // phone the drawer bb draws instead (`vL`, `bL`: no `role="menu"`, the
+  // items keep theirs), never under a plugin bb bundles.
+  {
+    place: "renderer-choice",
+    where: "Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description)",
+    shapes: ["{name} code blocks"],
+    holds: ["text"],
+    element: 'section[data-settings-anchor="Markdown"] div.flex-wrap > p.text-sm:first-child',
+    told: {
+      scope: 'section[data-settings-anchor="Markdown"]',
+      at: ":scope > div:first-child > div.min-w-0 > p",
+      english: ["Choose how code blocks and directives are rendered in Markdown."],
+    },
+  },
+  {
+    place: "renderer-choice",
+    where: "Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description)",
+    shapes: ["{name} plugin. {name2}"],
+    holds: ["text"],
+    element: '[role="menuitem"]:not(:first-child) > span.flex-col > span.text-xs:last-child',
+    reread: '[role="menuitem"] > span.flex-col > span.text-xs:last-child',
+    value: ["id", "line"],
+    told: [
+      { scope: CHOICE_MENU, at: ':scope > [role="menuitem"]:first-child > span.flex-col > span.font-medium', english: ["Automatic", "Not chosen"] },
+      {
+        scope: CHOICE_MENU,
+        at: ':scope > [role="menuitem"]:first-child > span.flex-col > span.text-xs:last-child',
+        english: ["Chooses {}.", "Shows a plugin picker in the message, with the directive text, until you pick a plugin."],
+      },
+      // A plugin bb bundles writes its own description there (`B`, "<title> (from bb)").
+      { scope: '[role="menuitem"]', at: ":scope > span.flex-col > span.font-medium", english: ["{} (from bb)"], absent: true },
+    ],
+  },
+  // A plugin's composer or thread list that crashed: the toast's title,
+  // told by bb's description in the same toast, which names the plugin's id
+  // (plugin-frontend `b4`, index `due`, the slot's `onCrash`), and the
+  // placeholder bb draws in its place (index, `ZJ` and the composer's: bb's
+  // attribute of a crashed one). The plugin's title as its registration
+  // names it; bb's own composer and thread list (`bb--composer`,
+  // `thread-list`, "Composer", "Thread list") keep the exact entries of
+  // their sentences.
+  {
+    place: "plugin-crash",
+    where: "a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title)",
+    shapes: ["{name} crashed"],
+    holds: ["text"],
+    element: '[data-sonner-toast] [data-testid="app-toast-title"]',
+    told: {
+      scope: "[data-sonner-toast]",
+      at: '[data-testid="app-toast-description"]',
+      english: [
+        "The bb--composer plugin's composer stopped working.",
+        "The bb--composer plugin's composer stopped working; showing {} until you reload it.",
+        "The thread-list plugin's thread list stopped working.",
+        "The thread-list plugin's thread list stopped working; showing {} until you reload it.",
+      ],
+    },
+    own: ["Composer", "Thread list"],
+  },
+  {
+    place: "plugin-crash",
+    where: "a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title)",
+    shapes: ["{name} crashed"],
+    holds: ["text"],
+    element: '[data-sonner-toast] [data-testid="app-toast-title"]',
+    told: {
+      scope: "[data-sonner-toast]",
+      at: '[data-testid="app-toast-description"]',
+      english: [
+        "The {} plugin's composer stopped working.",
+        "The {} plugin's composer stopped working; showing {} until you reload it.",
+        "The {} plugin's thread list stopped working.",
+        "The {} plugin's thread list stopped working; showing {} until you reload it.",
+      ],
+    },
+  },
+  {
+    place: "plugin-crash",
+    where: "a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title)",
+    shapes: ["{name} stopped working."],
+    holds: ["text"],
+    element: '[data-composer-placeholder="crashed"] > span:first-child',
+    own: ["Composer"],
+  },
+  {
+    place: "plugin-crash",
+    where: "a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title)",
+    shapes: ["{name} stopped working."],
+    holds: ["text"],
+    element: '[data-thread-list-placeholder="crashed"] > span:first-child',
+    own: ["Thread list"],
+  },
+  // A provider CLI's install or update that failed (root-compose `qa`): the
+  // toast's title, told by bb's "View log" in the same toast, and the
+  // title of the dialog that shows the log (ProviderCliInstallLogDialog; on
+  // a phone in a drawer, its content in bb's `div.grid`, thread-and-compose
+  // `ya`).
+  {
+    place: "provider-cli-job",
+    where: "a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name)",
+    shapes: ["{name} install failed", "{name} update failed"],
+    holds: ["text"],
+    element: '[data-sonner-toast] [data-testid="app-toast-title"]',
+    told: { scope: "[data-sonner-toast]", at: "div.flex-wrap > button", english: ["View log"] },
+  },
+  {
+    place: "provider-cli-job",
+    where: "a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name)",
+    shapes: ["{name} install log", "{name} update log"],
+    holds: ["text"],
+    element: '[role="dialog"]:has(> div.relative > pre) > div > h2, [role="dialog"] div.grid:has(> div.relative > pre) > div > h2',
   },
 ] as const satisfies readonly LabelPlace[];
 
@@ -1723,12 +1972,14 @@ export function namesIn(en: string, hint: string): readonly string[] | null {
  * What a value read from a label of `LABEL_PLACES` may be (`LabelValue`):
  * one line; a version ("1.4.0", "v2.0.0-beta.1", "2026.12.1+build.7"); a
  * date or a time as the browser writes it, one line with the year's four
- * digits (of any script) and no longer than any locale writes one.
+ * digits (of any script) and no longer than any locale writes one; an id,
+ * one word without a space.
  */
 const LABEL_VALUES: Readonly<Record<LabelValue, SlotRule>> = {
   line: ONE_LINE,
   version: { pattern: /^v?\d+(?:\.\d+)+(?:[-+][0-9A-Za-z.+-]+)?$/ },
   date: { pattern: /^(?=[^\n\r\u2028\u2029]*\p{Nd}{4})[^\n\r\u2028\u2029]{1,64}$/u },
+  id: { pattern: /^\S+$/u },
 };
 
 /** A label of a table place as its row reads it (`readLabel`). */
@@ -1747,12 +1998,13 @@ export interface LabelReading {
  * does). `null` where none reads it, or two read it with as many words.
  */
 export function readLabel(row: LabelPlace, label: string): LabelReading | null {
-  const rule = LABEL_VALUES[row.value ?? "line"];
+  const kinds: readonly LabelValue[] = row.value === undefined ? ["line"] : typeof row.value === "string" ? [row.value as LabelValue] : row.value;
+  const rules = [0, 1, 2].map((slot) => LABEL_VALUES[kinds[Math.min(slot, kinds.length - 1)]!]);
   let best: LabelReading | null = null;
   let bestWords = -1;
   let tied = false;
   for (const shape of row.shapes) {
-    const readings = readingsIn(shape, label, [rule, rule, rule], 2);
+    const readings = readingsIn(shape, label, rules, 2);
     if (readings.length !== 1) continue;
     const words = shape.replace(PLACEHOLDER, "").length;
     if (words < bestWords) continue;

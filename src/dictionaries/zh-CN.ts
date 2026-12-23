@@ -7606,6 +7606,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} is paused", text: "机器“{name}”已暂停", place: "worktree-paused" },
   { en: "Behind {name}", text: "落后于 {name}", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "与 {name} 冲突", place: "pull-request-status" },
+  { en: "Next {name}", text: "下次运行：{name}", place: "plugin-schedule" },
+  { en: "Checking {name}…", text: "正在检查 {name}…", place: "cookie-import" },
+  { en: "Importing from {name}…", text: "正在从 {name} 导入…", place: "cookie-import" },
+  { en: "Import from {name}", text: "从 {name} 导入", place: "cookie-import" },
+  { en: "Sending data to {name}", text: "正在将数据发送到 {name}", place: "server-move" },
+  { en: "Starting the server on {name}…", text: "正在启动 {name} 上的服务器…", place: "server-move" },
+  { en: "Reconnecting to {name}…", text: "正在重新连接 {name}…", place: "server-move" },
+  { en: "Opening the server at {name}…", text: "正在打开位于 {name} 的服务器…", place: "server-move" },
+  { en: "Already used by {name}.", text: "已被项目“{name}”使用。", place: "task-prefix" },
+  { en: "{name} code blocks", text: "{name} 代码块", place: "renderer-choice" },
+  { en: "{name} plugin. {name2}", text: "{name} 插件。{name2}", place: "renderer-choice" },
+  { en: "{name} crashed", text: "{name} 崩溃", place: "plugin-crash" },
+  { en: "{name} stopped working.", text: "{name} 已停止工作。", place: "plugin-crash" },
+  { en: "{name} install failed", text: "{name} 安装失败", place: "provider-cli-job" },
+  { en: "{name} update failed", text: "{name} 更新失败", place: "provider-cli-job" },
+  { en: "{name} install log", text: "{name} 安装日志", place: "provider-cli-job" },
+  { en: "{name} update log", text: "{name} 更新日志", place: "provider-cli-job" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -7819,4 +7836,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Unavailable —__BB_NODE_B__Cannot share port {n} from host \"{name}\" ({name2}): this host has no bb connect machine credential. Enroll it via Connect in Settings > Machines.", text: "__BB_NODE_A__不可用 — __BB_NODE_B__无法从主机“{name}”（{name2}）共享端口 {n}：此主机没有 bb connect 机器凭据。请在“设置 > 机器”中通过 Connect 注册它。", note: "bb connect: … the connect server's reason for a machine without its credential (`urlFor`, #421)" },
   { en: "__BB_NODE_A__Unavailable —__BB_NODE_B__Cannot share port {n} from host \"{name}\" ({name2}): this host is not connected right now. Bring the host online and try again.", text: "__BB_NODE_A__不可用 — __BB_NODE_B__无法从主机“{name}”（{name2}）共享端口 {n}：此主机当前未连接。请让主机上线后重试。", note: "bb connect: … the connect server's reason for a machine that is offline (`urlFor`, #421)" },
   { en: "__BB_NODE_A__Unavailable —__BB_FIXED_B__", text: "__BB_NODE_A__不可用 — __BB_FIXED_B__", note: "bb connect: a shared port without a URL (`zn`), \"Unavailable —\", a space and the server's reason (its `title` too) as three text nodes; the reason stays as written (#413)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·", text: "__BB_NODE_A__{n}__BB_NODE_B__ 个插件 ·", note: "Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView `ql`), its plugin count and \" plugins ·\" as two text nodes before a space and its state (`Kl`: \"Never refreshed\", \"Last refresh failed: …\", \"Disabled. …\", each translated alone) (#375)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__plugins ·__BB_NODE_C__Refreshed {name}", text: "__BB_NODE_A__{n}__BB_NODE_B__ 个插件 · __BB_NODE_C__刷新于 {name}", note: "Settings → Plugin marketplaces: a marketplace's line with its last refresh, \"Refreshed\" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375)" },
 ];
