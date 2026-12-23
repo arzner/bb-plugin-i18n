@@ -15,23 +15,25 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   automation), the media viewer (its title and its image or video, where
   they name an attachment, an image of the agent's Markdown, a file
   preview's or a diff's file) and a file preview's image (`alt`, the
-  path). bb's words beside them stay translated: the size, "Close", the
+  path) and video (`title`). bb's words beside them stay translated: the size, "Close", the
   viewer's titles and the names it gives media without one ("Attached
   image", "Image"), "Viewed image: <name>", a plugin's screenshots.
-- GitHub PR Status's chip in the composer's banner reads the pull
-  request's state after its number in every language, bb's " · " kept
-  ("PR #12 · Черновик", "PR #12 · Entwurf", "PR #12 · 下書き"; #434): a
-  text of its own, " · Draft", " · Merged" or " · Closed", read by the
-  state's word (pull-request-labels.ts, kind `chip`).
+- GitHub PR Status's chip in the composer's banner and in the pull
+  request's row of a thread's card reads the pull request's state after
+  its number in every language, bb's " · " kept ("PR #12 · Черновик", "PR
+  #12 · Entwurf", "PR #12 · 下書き"; #434): a text of its own, " · Draft",
+  " · Merged" or " · Closed", read by the state's word
+  (pull-request-labels.ts, kind `chip`).
 - Settings → Updates: the screen-reader label of an action's button, bb's
   state and the action ("Failed · Retry Codex on Studio", "Update
   available · Update Tasks to 1.2.0", "Failed · Retry the download"), is
   read piece by piece in every language (#437, update-hints.ts): the state
-  by its entry, the action by its exact entry, bb's template or an entry
-  of the new place `update-action` ("Retry {name} on {name2}", "Update
-  {name} to {name2}"), the names as written. `bb i18n translate` explains
-  such a label. `Retry {} on {}` and `Update {} to {}` leave their group in
-  `dict/source/templates-excluded.json`.
+  by its entry, the action by its exact entry or by an entry of the new
+  place `update-action` (six actions of a machine's row and a plugin's,
+  "Retry {name} on {name2}", "Update {name} to {name2}", …, the version a
+  release or a branch's commit), the names as written, each action only
+  in its row. `bb i18n translate` explains such a label. `Retry {} on {}`
+  leaves `dict/source/templates-excluded.json`.
 - A timeline row whose lead bb changes in place ("Ran" into "Status") has
   the pieces after it read again as on a first render (#249): a piece
   that stops being an agent's words is translated, alone or in its row

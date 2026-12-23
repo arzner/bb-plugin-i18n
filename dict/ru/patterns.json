@@ -1216,5 +1216,9 @@
   { "en": "{name}, {name2} shared ports", "ru": "{name}, общих портов: {name2}", "place": "shared-ports" },
   { "en": ".{name} files", "ru": "Файлы .{name}", "place": "renderer-choice" },
   { "en": "Retry {name} on {name2}", "ru": "Повторить обновление {name} на {name2}", "place": "update-action" },
-  { "en": "Update {name} to {name2}", "ru": "Обновить {name} до {name2}", "place": "update-action" }
+  { "en": "Update {name} to {name2}", "ru": "Обновить {name} до {name2}", "place": "update-action" },
+  { "en": "Retry on {name} now", "ru": "Повторить на {name} сейчас", "place": "update-action" },
+  { "en": "Check {name}'s CLIs again", "ru": "Снова проверить CLI на {name}", "place": "update-action" },
+  { "en": "Retry failed updates on {name}", "ru": "Повторить неудавшиеся обновления на {name}", "place": "update-action" },
+  { "en": "Retry {name} update to {name2}", "ru": "Повторить обновление {name} до {name2}", "place": "update-action" }
 ]

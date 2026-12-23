@@ -1214,5 +1214,9 @@
   { "en": "{name}, {name2} shared ports", "ko": "{name}, 공유된 포트 {name2}개", "place": "shared-ports" },
   { "en": ".{name} files", "ko": ".{name} 파일", "place": "renderer-choice" },
   { "en": "Retry {name} on {name2}", "ko": "{name2}에서 {name} 업데이트 다시 시도", "place": "update-action" },
-  { "en": "Update {name} to {name2}", "ko": "{name} 업데이트: {name2}", "place": "update-action" }
+  { "en": "Update {name} to {name2}", "ko": "{name} 업데이트: {name2}", "place": "update-action" },
+  { "en": "Retry on {name} now", "ko": "지금 {name}에서 다시 시도", "place": "update-action" },
+  { "en": "Check {name}'s CLIs again", "ko": "{name}의 CLI 다시 확인", "place": "update-action" },
+  { "en": "Retry failed updates on {name}", "ko": "{name}에서 실패한 업데이트 다시 시도", "place": "update-action" },
+  { "en": "Retry {name} update to {name2}", "ko": "{name} 업데이트를 {name2} 버전으로 다시 시도", "place": "update-action" }
 ]

@@ -7710,6 +7710,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: ".{name} files", text: ".{name} 文件", place: "renderer-choice" },
   { en: "Retry {name} on {name2}", text: "在 {name2} 上重试更新 {name}", place: "update-action" },
   { en: "Update {name} to {name2}", text: "将 {name} 更新到 {name2}", place: "update-action" },
+  { en: "Retry on {name} now", text: "立即在 {name} 上重试", place: "update-action" },
+  { en: "Check {name}'s CLIs again", text: "重新检查 {name} 上的 CLI", place: "update-action" },
+  { en: "Retry failed updates on {name}", text: "重试 {name} 上失败的更新", place: "update-action" },
+  { en: "Retry {name} update to {name2}", text: "重试将 {name} 更新到 {name2}", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

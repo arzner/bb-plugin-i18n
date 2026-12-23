@@ -15,7 +15,7 @@ import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor
 import { explain } from "./explain.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
-import { readUpdateAction, readUpdateHint, UPDATE_ACTION_PLACE, UPDATE_ACTION_SHAPES, UPDATE_STATES } from "./update-hints.js";
+import { ANY_ROW, readUpdateAction, readUpdateHint, UPDATE_ACTION_PLACE, UPDATE_ACTION_SHAPES, UPDATE_STATES, type UpdateScope } from "./update-hints.js";
 
 let translator: Translator | null = null;
 afterEach(() => {
@@ -97,14 +97,33 @@ describe("the pieces of an update's hint (#437)", () => {
   });
 
   it("reads a provider and a machine one way, or by the machine the row shows", () => {
-    expect(readUpdateAction("Retry Codex on Studio", null)).toEqual({ shape: "Retry {name} on {name2}", via: "place", names: ["Codex", "Studio"] });
+    const machine = (name: string | null): UpdateScope => ({ row: "machine", machine: name });
+    expect(readUpdateAction("Retry Codex on Studio", ANY_ROW)).toEqual({ shape: "Retry {name} on {name2}", names: ["Codex", "Studio"] });
     // bb's action with the most words of its own wins: no provider named "failed updates".
-    expect(readUpdateAction("Retry failed updates on Studio", null)).toEqual({ shape: "Retry failed updates on {name}", via: "template", names: ["Studio"] });
-    expect(readUpdateAction("Retry Codex on Studio on Mac", null)).toBeNull();
-    expect(readUpdateAction("Retry Codex on Studio on Mac", "Studio on Mac")?.names).toEqual(["Codex", "Studio on Mac"]);
-    expect(readUpdateAction("Update Tasks to 1.2.0", null)).toEqual({ shape: "Update {name} to {name2}", via: "place", names: ["Tasks", "1.2.0"] });
-    // A version is digits and dots: "Update Tasks to Settings" is no such action.
-    expect(readUpdateAction("Update Tasks to Settings", null)).toBeNull();
+    expect(readUpdateAction("Retry failed updates on Studio", ANY_ROW)).toEqual({ shape: "Retry failed updates on {name}", names: ["Studio"] });
+    expect(readUpdateAction("Retry Codex on Studio on Mac", ANY_ROW)).toBeNull();
+    expect(readUpdateAction("Retry Codex on Studio on Mac", machine("Studio on Mac"))?.names).toEqual(["Codex", "Studio on Mac"]);
+    // A machine's row reads its own actions only, with the name it shows.
+    expect(readUpdateAction("Retry Codex on Studio update to 1.2.3", machine("Studio update to 1.2.3"))).toEqual({
+      shape: "Retry {name} on {name2}",
+      names: ["Codex", "Studio update to 1.2.3"],
+    });
+    expect(readUpdateAction("Retry on Studio update to beta now", machine("Studio update to beta"))).toEqual({
+      shape: "Retry on {name} now",
+      names: ["Studio update to beta"],
+    });
+    expect(readUpdateAction("Update Tasks to 1.2.0", machine("Studio"))).toBeNull();
+    // A plugin's row reads a plugin's: a release, or a branch's commit.
+    const plugin: UpdateScope = { row: "plugin", machine: null };
+    expect(readUpdateAction("Update Tasks to 1.2.0", plugin)).toEqual({ shape: "Update {name} to {name2}", names: ["Tasks", "1.2.0"] });
+    expect(readUpdateAction("Update Interface Language to abc1234", plugin)?.names).toEqual(["Interface Language", "abc1234"]);
+    expect(readUpdateAction("Retry Interface Language update to abc1234", plugin)?.names).toEqual(["Interface Language", "abc1234"]);
+    expect(readUpdateAction("Retry on Studio now", plugin)).toBeNull();
+    // A version is a release or a short sha: "Update Tasks to Settings" is no such action.
+    expect(readUpdateAction("Update Tasks to Settings", ANY_ROW)).toBeNull();
+    expect(readUpdateAction("Update Tasks to abc12345", ANY_ROW)).toBeNull();
+    // Outside a row of names, none.
+    expect(readUpdateAction("Retry Codex on Studio", { row: null, machine: null })).toBeNull();
   });
 });
 
@@ -146,7 +165,7 @@ describe.each(REGISTRY)("Settings → Updates, an action's hint in %s (#437)", (
     for (const state of UPDATE_STATES.filter((state) => state !== "Offline")) expect(bbLabel(state), state).not.toBe(state);
     for (const [, action] of BB_ACTIONS) expect(bbLabel(action), action).not.toBe(action);
     const given = new Set(hints.entries().filter((entry) => entry.place === UPDATE_ACTION_PLACE).map((entry) => entry.en));
-    for (const { shape } of UPDATE_ACTION_SHAPES.filter((action) => action.via === "place")) expect(given.has(shape), shape).toBe(true);
+    for (const { shape } of UPDATE_ACTION_SHAPES) expect(given.has(shape), shape).toBe(true);
   });
 
   it("reads bb's own actions after their states", () => {
@@ -164,15 +183,12 @@ describe.each(REGISTRY)("Settings → Updates, an action's hint in %s (#437)", (
         iconAction("provider", `Failed · Retry Codex on ${machine}`),
       ),
     );
-    for (const [id, action] of [
-      ["now", `Retry on ${machine} now`],
-      ["clis", `Check ${machine}'s CLIs again`],
-      ["failed", `Retry failed updates on ${machine}`],
+    for (const [id, shape] of [
+      ["now", "Retry on {name} now"],
+      ["clis", "Check {name}'s CLIs again"],
+      ["failed", "Retry failed updates on {name}"],
     ] as const) {
-      const output = translateValue(dictionary, action, templates);
-      expect(output, action).not.toBeNull();
-      expect(output, action).toContain(machine);
-      expect(byId(id).getAttribute("aria-label"), action).toBe(joined("Failed", output!));
+      expect(byId(id).getAttribute("aria-label"), shape).toBe(joined("Failed", placed(shape, [machine])));
     }
     expect(byId("provider").getAttribute("aria-label")).toBe(joined("Failed", placed("Retry {name} on {name2}", ["Codex", machine])));
   });
@@ -192,9 +208,34 @@ describe.each(REGISTRY)("Settings → Updates, an action's hint in %s (#437)", (
     );
     expect(byId("update").getAttribute("aria-label")).toBe(joined("Update available", placed("Update {name} to {name2}", [plugin, "1.2.0"])));
     expect(byId("update-label").textContent).toBe(bbLabel("Update"));
-    const retry = translateValue(dictionary, `Retry ${plugin} update to 2.0.0-beta.1`, templates);
-    expect(retry).not.toBeNull();
-    expect(byId("retry").getAttribute("aria-label")).toBe(joined("Failed", retry!));
+    expect(byId("retry").getAttribute("aria-label")).toBe(joined("Failed", placed("Retry {name} update to {name2}", [plugin, "2.0.0-beta.1"])));
+  });
+
+  it("reads a plugin's update to a branch's commit, its short sha as written", () => {
+    start(
+      pluginRow(labelledAction("update", "Update available · Update Interface Language to abc1234", "Update")) +
+        pluginRow(iconAction("retry", "Failed · Retry Interface Language update to abc1234")),
+    );
+    expect(byId("update").getAttribute("aria-label")).toBe(joined("Update available", placed("Update {name} to {name2}", ["Interface Language", "abc1234"])));
+    expect(byId("retry").getAttribute("aria-label")).toBe(joined("Failed", placed("Retry {name} update to {name2}", ["Interface Language", "abc1234"])));
+  });
+
+  it("reads a machine's name that holds a plugin's words by the row, with the shape the row's action has", () => {
+    start(machineRow("Studio update to 1.2.3", "", iconAction("provider", "Failed · Retry Codex on Studio update to 1.2.3")));
+    expect(byId("provider").getAttribute("aria-label")).toBe(joined("Failed", placed("Retry {name} on {name2}", ["Codex", "Studio update to 1.2.3"])));
+    start(machineRow("Studio update to beta", iconAction("now", "Failed · Retry on Studio update to beta now")));
+    expect(byId("now").getAttribute("aria-label")).toBe(joined("Failed", placed("Retry on {name} now", ["Studio update to beta"])));
+  });
+
+  it("reads an action around names only in its row", () => {
+    start(
+      machineRow("Studio", iconAction("plugin-action", "Update available · Update Tasks to 1.2.0")) +
+        pluginRow(iconAction("machine-action", "Failed · Retry on Studio now")) +
+        bbDomain(iconAction("bb-action", "Failed · Retry Codex on Studio")),
+    );
+    expect(byId("plugin-action").getAttribute("aria-label")).toBe("Update available · Update Tasks to 1.2.0");
+    expect(byId("machine-action").getAttribute("aria-label")).toBe("Failed · Retry on Studio now");
+    expect(byId("bb-action").getAttribute("aria-label")).toBe("Failed · Retry Codex on Studio");
   });
 
   it("leaves a hint English whole where a piece is none of bb's", () => {
@@ -237,13 +278,18 @@ describe.each(REGISTRY)("Settings → Updates, an action's hint in %s (#437)", (
     expect(byId("provider").getAttribute("aria-label")).toBe("Failed · Retry Codex on Studio");
   });
 
-  it("explains a hint as the page reads it (bb i18n translate)", () => {
-    const reading = explain(locale, "Failed · Retry Codex on Studio").nameHints?.find((entry) => entry.place === UPDATE_ACTION_PLACE);
-    expect(reading?.translation).toBe(joined("Failed", placed("Retry {name} on {name2}", ["Codex", "Studio"])));
-    expect(reading?.names).toEqual(["Codex", "Studio"]);
-    expect(explain(locale, "Failed · Retry the download").nameHints?.find((entry) => entry.place === UPDATE_ACTION_PLACE)?.translation).toBe(
-      joined("Failed", bbLabel("Retry the download")),
-    );
-    expect(explain(locale, "Broken · Retry the download").nameHints?.find((entry) => entry.place === UPDATE_ACTION_PLACE)).toBeUndefined();
+  it("explains a hint as the page reads it (bb i18n translate), one reading of the place", () => {
+    const readings = (english: string) => (explain(locale, english).nameHints ?? []).filter((entry) => entry.place === UPDATE_ACTION_PLACE);
+    const retry = readings("Failed · Retry Codex on Studio");
+    expect(retry.map((entry) => entry.translation)).toEqual([joined("Failed", placed("Retry {name} on {name2}", ["Codex", "Studio"]))]);
+    expect(retry[0]?.names).toEqual(["Codex", "Studio"]);
+    expect(readings("Update available · Update Tasks to 1.2.0").map((entry) => entry.translation)).toEqual([
+      joined("Update available", placed("Update {name} to {name2}", ["Tasks", "1.2.0"])),
+    ]);
+    // A machine's name that holds bb's " · " (the page reads it too).
+    expect(readings("Failed · Retry on Dev · Mac now").map((entry) => entry.translation)).toEqual([joined("Failed", placed("Retry on {name} now", ["Dev · Mac"]))]);
+    expect(readings("Failed · Retry the download").map((entry) => entry.translation)).toEqual([joined("Failed", bbLabel("Retry the download"))]);
+    expect(readings("Broken · Retry the download")).toEqual([]);
+    expect(readings("Update available · Update Tasks to soon")).toEqual([]);
   });
 });

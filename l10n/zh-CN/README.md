@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 346 |
+| hints with the name their place shows | 350 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 31 |
 | sentences translated as one unit | 124 |
@@ -1306,8 +1306,12 @@ in its place, never for another label of the same shape.
 | Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | “`{name}`”的操作 |
 | `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`，`{name2}` 个共享的端口 |
 | .`{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description); Settings, the plugins that open files: a choice's label (the extensions) | .`{name}` 文件 |
-| Retry `{name}` on `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a provider's update on a machine, a plugin's update (the provider and the machine, the plugin and its version, read from the label) | 在 `{name2}` 上重试更新 `{name}` |
-| Update `{name}` to `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a provider's update on a machine, a plugin's update (the provider and the machine, the plugin and its version, read from the label) | 将 `{name}` 更新到 `{name2}` |
+| Retry `{name}` on `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | 在 `{name2}` 上重试更新 `{name}` |
+| Update `{name}` to `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | 将 `{name}` 更新到 `{name2}` |
+| Retry on `{name}` now | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | 立即在 `{name}` 上重试 |
+| Check `{name}`'s CLIs again | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | 重新检查 `{name}` 上的 CLI |
+| Retry failed updates on `{name}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | 重试 `{name}` 上失败的更新 |
+| Retry `{name}` update to `{name2}` | Settings → Updates, the screen-reader label of an action's button after bb's state and " · ": a machine's actions, a provider's update on it, a plugin's update (the machine, the provider, the plugin and its version, read from the label) | 重试将 `{name}` 更新到 `{name2}` |
 
 ## The sidebar's usage panel
 

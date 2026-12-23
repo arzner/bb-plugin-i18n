@@ -938,7 +938,8 @@ export const MONACO_FILE_ROW_SELECTOR = '[data-bb-plugin="monaco-editor"] button
  *   the file's path, in the button that opens it in full screen (its
  *   `aria-label` "Open <path> in full screen preview" is bb's template
  *   around the path). A viewed image's row in the timeline has a button of
- *   the same classes, its image's `alt` empty.
+ *   the same classes, its image's `alt` empty. And of a video (`Le`): the
+ *   video's `title`, the path.
  *
  * Elsewhere bb shows a path through its path component, between two
  * left-to-right marks (`‎`), which no key matches: the timeline's diffs
@@ -962,6 +963,7 @@ export const FILE_NAME_SELECTOR = [
   '[data-tab-pill] > button[class~="max-md:pointer-coarse:pl-3.5"]:not([class~="max-md:pointer-coarse:pl-9"]) > span.truncate',
   MONACO_FILE_ROW_SELECTOR,
   'button[class~="block"][class~="w-full"][class~="cursor-zoom-in"] > img',
+  'div[class~="pt-4"] > video[title][class~="w-full"][class~="bg-black"]',
 ].join(",");
 
 /**
@@ -2164,16 +2166,20 @@ export const MEDIA_VIEWER_SELECTOR = [
   'div[role="dialog"][class~="cursor-zoom-out"] > video',
 ].join(", ");
 
-/** The media viewer's own words (`MEDIA_VIEWER_SELECTOR`): its titles and the names it gives media without one. */
-export const MEDIA_VIEWER_WORDS: readonly string[] = [
-  "Attached media preview",
-  "Attached image",
-  "Timeline image preview",
-  "Image",
-  "Image preview",
-  "Expanded image preview",
-  "Expanded image",
-];
+/**
+ * The media viewer's own titles (`MEDIA_VIEWER_SELECTOR`), each with the
+ * name it gives a medium without one there: an attachment's viewer names
+ * one without a name "Attached image", the timeline's "Image"; a file
+ * preview's image tab without its path is titled and named "Image
+ * preview". Another value under such a title is a name ("Image" as an
+ * attachment's name).
+ */
+export const MEDIA_VIEWER_FALLBACKS: ReadonlyMap<string, string> = new Map([
+  ["Attached media preview", "Attached image"],
+  ["Timeline image preview", "Image"],
+  ["Expanded image preview", "Expanded image"],
+  ["Image preview", "Image preview"],
+]);
 
 /** How bb names a viewed or a generated image in the media viewer, its title and its image alike (`MEDIA_VIEWER_SELECTOR`). */
 export const MEDIA_VIEWER_LEADS: readonly string[] = ["Viewed image: ", "Generated image: "];

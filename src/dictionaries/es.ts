@@ -6403,6 +6403,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: ".{name} files", text: "Archivos .{name}", place: "renderer-choice" },
   { en: "Retry {name} on {name2}", text: "Reintentar la actualización de {name} en {name2}", place: "update-action" },
   { en: "Update {name} to {name2}", text: "Actualizar {name} a {name2}", place: "update-action" },
+  { en: "Retry on {name} now", text: "Reintentar ahora en {name}", place: "update-action" },
+  { en: "Check {name}'s CLIs again", text: "Volver a comprobar las CLI de {name}", place: "update-action" },
+  { en: "Retry failed updates on {name}", text: "Reintentar las actualizaciones fallidas en {name}", place: "update-action" },
+  { en: "Retry {name} update to {name2}", text: "Reintentar la actualización de {name} a {name2}", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

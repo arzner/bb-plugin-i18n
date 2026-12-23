@@ -276,6 +276,23 @@ describe.each(REGISTRY)("an attachment's and a file's name in %s (#440)", (local
       expect(byId("v-media").getAttribute("alt")).toBe("Settings");
     });
 
+    it("reads a viewer's own name for a medium without one under that viewer's title only", () => {
+      // An attachment named "Image", an agent's image whose alt reads bb's "Attached image".
+      start(mediaViewer("Attached media preview", "Image"));
+      expect(byId("v-media").getAttribute("alt")).toBe("Image");
+      start(mediaViewer("Timeline image preview", "Attached image"));
+      expect(byId("v-media").getAttribute("alt")).toBe("Attached image");
+      start(mediaViewer("Attached media preview", "Expanded image", true));
+      expect(byId("v-media").getAttribute("aria-label")).toBe("Expanded image");
+      // A file preview of a file at the root named "Image": its path, the title and the image's.
+      start(mediaViewer("Image", "Image"));
+      expect(byId("v-title").textContent).toBe("Image");
+      expect(byId("v-media").getAttribute("alt")).toBe("Image");
+      start(mediaViewer("Attached image", "Attached image"));
+      expect(byId("v-title").textContent).toBe("Attached image");
+      expect(byId("v-media").getAttribute("alt")).toBe("Attached image");
+    });
+
     it.each(["Settings", "docs/Settings.png"])("keeps a file preview's path %j, its title and its image's", (path) => {
       start(mediaViewer(path, path));
       expect(byId("v-title").textContent).toBe(path);
@@ -307,6 +324,11 @@ describe.each(REGISTRY)("an attachment's and a file's name in %s (#440)", (local
       await settle();
       expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Attached image"));
     });
+  });
+
+  it.each(["Settings", "Project: video.mp4"])("keeps a file preview's video named by its path %j", (path) => {
+    start(`<div class="pt-4"><video id="p-video" src="/api/file" title="${escape(path)}" class="block max-h-[34rem] w-full bg-black" controls="" preload="metadata"></video></div>`);
+    expect(byId("p-video").getAttribute("title")).toBe(path);
   });
 
   it.each(["Settings", "Machine"])("keeps a file preview's image named by its path %j, and reads its hint by bb's template", (path) => {

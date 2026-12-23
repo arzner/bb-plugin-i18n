@@ -220,12 +220,14 @@
  *   {name}", and the status icon's lowercased "conflicts with {name}" and
  *   "behind {name}" (the base branch as written); the names read from the
  *   label itself (`TEXT_NAMES`).
- * - `update-action`: the actions of Settings → Updates around names that
- *   only an action's button holds, after bb's state and " · " in its hint
- *   (#437, bb 0.52 SettingsView `Fo`, read piece by piece by
- *   update-hints.ts): "Retry {name} on {name2}" (a provider's CLI on a
- *   machine) and "Update {name} to {name2}" (a plugin, its version); the
- *   names read from the label itself (`TEXT_NAMES`).
+ * - `update-action`: the actions of Settings → Updates around names,
+ *   after bb's state and " · " in an action button's hint (#437, bb 0.52
+ *   SettingsView `Fo`, read piece by piece by update-hints.ts): a
+ *   machine's ("Retry {name} on {name2}", a provider's CLI on it; "Retry
+ *   on {name} now", "Check {name}'s CLIs again", "Retry failed updates on
+ *   {name}") and a plugin's ("Update {name} to {name2}", "Retry {name}
+ *   update to {name2}", its version); the names read from the label
+ *   itself (`TEXT_NAMES`), each action only in its row.
  *
  * - The table of labels around one free value (`LABEL_PLACES`, #375): a
  *   place is a row of data, the element bb writes the label in, the words
@@ -1777,8 +1779,8 @@ export function describePlace(place: NamePlace): string {
       );
     case "update-action":
       return (
-        "Settings → Updates, the screen-reader label of an action's button after bb's state and \" · \": a provider's update on a machine, " +
-        "a plugin's update (the provider and the machine, the plugin and its version, read from the label)"
+        "Settings → Updates, the screen-reader label of an action's button after bb's state and \" · \": a machine's actions, a provider's update on it, " +
+        "a plugin's update (the machine, the provider, the plugin and its version, read from the label)"
       );
   }
 }

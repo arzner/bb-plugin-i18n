@@ -169,7 +169,7 @@ Matches are exact and only outside protected subtrees:
 | what you type | `textarea`, `input`, `contenteditable` |
 | your prompts in the Prompt Library (bb 0.52, #273): a prompt's text and a starred prompt's title in its row of the list, and the title again at the top of the preview; the row's meta beside them ("Starred 3m ago", "Used 2d ago") and the hint "Edit title" are bb's and translated | `span.w-full.truncate` but the meta's `text-2xs` in the row's button, `[data-bb-plugin="bb--prompt-library"] [role="option"] > button`; the preview's title, the span in the button of the region's `div.border-b.px-3` (`PROMPT_SNIPPET_SELECTOR`) |
 | the names of your attachments in the composer's chips (bb 0.52, #343): an image's or a video's chip (its button's `aria-label` and the image's `alt`), a file's chip and a file's while it uploads; the chips' remove buttons are bb's, "Remove <name>" read in its place (`attachment`, below) with the name as written | the chip's `div.relative > button.block.cursor-zoom-in.rounded-md.bg-surface-recessed`, the first `.truncate` child of the file chip's `span.max-w-full.rounded-full.bg-surface-recessed.px-2` (`ATTACHMENT_NAME_SELECTOR`) |
-| the names of your files and attachments elsewhere (bb 0.52, #440), also a file named like a label of bb's ("Settings"): a message's attachments outside its column (a message from another thread or an automation: an image's button and `alt`, a file's chip with bb's size after the name); the Tasks app's attachments, a comment's image (its caption, the caption's and the button's `title`, the image's `alt`; its "View <name>" is bb's) and file, a task's files and images, the app's image viewer (its `aria-label`, the name beside bb's size, bb's "Close"), a staged upload's chip (its "Retry upload of <name>", "Remove <name>" and its error are bb's); the media viewer's image or video and its title where they name an attachment, an image of the agent's Markdown, a file preview's or a diff's file (bb's titles, "Attached image", "Image", "Viewed image: <name>", a plugin's screenshots stay bb's and translated); a file preview's image (`alt`, the path) | `ATTACHMENT_NAME_SELECTOR` (`zF`'s `div.flex-wrap.gap-2 > button.cursor-zoom-in.overflow-hidden.rounded-md.border`, `div.flex-wrap.gap-1.5 > .inline-flex.max-w-full.rounded-full.px-2.py-0.5 > span.truncate:only-child`); `TASK_ATTACHMENT_NAME_SELECTOR` (in `[data-bb-plugin="tasks"]`: every `img`, `figure > figcaption`, the first `span.block.truncate` of `a[download] > span.min-w-0`, `button[title] > span.absolute.truncate`, the viewer's `span.max-w-72.truncate`, the upload chip's `span.max-w-40.truncate`), the translator keeping the hints of `figure > button[title]` and of the viewer `div[role="dialog"]` whose first child is the image; `MEDIA_VIEWER_SELECTOR` (`div[role="dialog"].cursor-zoom-out > h2, > img, > video`, bb's words told apart by the viewer's title: translator.ts `mediaViewerByBb`); `button.block.w-full.cursor-zoom-in > img` in `FILE_NAME_SELECTOR` |
+| the names of your files and attachments elsewhere (bb 0.52, #440), also a file named like a label of bb's ("Settings"): a message's attachments outside its column (a message from another thread or an automation: an image's button and `alt`, a file's chip with bb's size after the name); the Tasks app's attachments, a comment's image (its caption, the caption's and the button's `title`, the image's `alt`; its "View <name>" is bb's) and file, a task's files and images, the app's image viewer (its `aria-label`, the name beside bb's size, bb's "Close"), a staged upload's chip (its "Retry upload of <name>", "Remove <name>" and its error are bb's); the media viewer's image or video and its title where they name an attachment, an image of the agent's Markdown, a file preview's or a diff's file (bb's titles, "Attached image", "Image", "Viewed image: <name>", a plugin's screenshots stay bb's and translated); a file preview's image (`alt`, the path) and video (`title`) | `ATTACHMENT_NAME_SELECTOR` (`zF`'s `div.flex-wrap.gap-2 > button.cursor-zoom-in.overflow-hidden.rounded-md.border`, `div.flex-wrap.gap-1.5 > .inline-flex.max-w-full.rounded-full.px-2.py-0.5 > span.truncate:only-child`); `TASK_ATTACHMENT_NAME_SELECTOR` (in `[data-bb-plugin="tasks"]`: every `img`, `figure > figcaption`, the first `span.block.truncate` of `a[download] > span.min-w-0`, `button[title] > span.absolute.truncate`, the viewer's `span.max-w-72.truncate`, the upload chip's `span.max-w-40.truncate`), the translator keeping the hints of `figure > button[title]` and of the viewer `div[role="dialog"]` whose first child is the image; `MEDIA_VIEWER_SELECTOR` (`div[role="dialog"].cursor-zoom-out > h2, > img, > video`, bb's words told apart by the viewer's title: translator.ts `mediaViewerByBb`); `button.block.w-full.cursor-zoom-in > img` and `div.pt-4 > video[title].w-full.bg-black` in `FILE_NAME_SELECTOR` |
 | the agent's reason that an MCP gateway's card quotes after who asks (bb 0.52, #427); the line around it ("The agent in this thread asks. It says:") is bb's | `q.text-foreground` in the card's `section > p.text-xs.text-muted-foreground` in `[data-bb-plugin="bb--mcp-gateway"]` (`MCP_CARD_REASON_SELECTOR`) |
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
@@ -2077,25 +2077,27 @@ lists the places):
   stays English whole. The chip of the badge's link in the composer's
   banner writes the state after the number as a text of its own ("PR #" +
   "12" + " · Draft", bb 0.52 `Qt`, #434): that last text reads the state
-  by the same word, bb's " · " kept ("PR #12 · Черновик"); bb writes no
+  by the same word, bb's " · " kept ("PR #12 · Черновик"), there and in
+  the one pull request's row of a thread's card (`Is`); bb writes no
   " · Open" there.
-- `"update-action"` (#437) holds two actions of Settings → Updates that
-  only an action's button holds: "Retry {name} on {name2}" (a provider's
-  CLI on a machine) and "Update {name} to {name2}" (a plugin and its
-  version). bb names each action's button there by its state and the
+- `"update-action"` (#437) holds the actions of Settings → Updates around
+  names: "Retry {name} on {name2}" (a provider's CLI on a machine), "Retry
+  on {name} now", "Check {name}'s CLIs again", "Retry failed updates on
+  {name}" (a machine), "Update {name} to {name2}" and "Retry {name} update
+  to {name2}" (a plugin and its version, a release or a branch's commit's
+  short sha). bb names each action's button there by its state and the
   action in one screen-reader label (bb 0.52 SettingsView `Fo`: "Failed ·
   Retry Codex on Studio", "Update available · Update Tasks to 1.2.0"),
   which `src/update-hints.ts` reads piece by piece on that button only
   (`Fo`'s span in a `[data-updates-domain]`): the state by its entry (one
   of bb's nine, "Failed", "Update available", …), the action by its exact
-  entry ("Retry the download"), by an entry of this place or by bb's
-  template of the same words ("Retry on {name} now", "Check {name}'s CLIs
-  again", "Retry failed updates on {name}", "Retry {name} update to
-  {name2}"), the one with the most words of bb's; the names as written,
-  bb's " · " kept. A machine's name that holds " on " is told by the row
-  the button is in; a hint with a piece none of these reads stays English
-  whole. The button's visible tooltip ("Retry") and label ("Update") are
-  bb's words alone.
+  entry ("Retry the download") or by an entry of this place with the
+  names read from the action, only the actions of the button's row (a
+  machine's, the name the row shows; a plugin's; bb's own rows hold none),
+  of those that read it one way the one with most of bb's words; the
+  names as written, bb's " · " kept. A hint with a piece none of these
+  reads stays English whole. The button's visible tooltip ("Retry") and
+  label ("Update") are bb's words alone.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
@@ -3097,6 +3099,9 @@ section.
 
   bb 0.52 renders no custom element like that and makes none of these
   changes.
+- A timeline row whose lead bb empties (its last text removed) keeps the
+  pieces after it as that lead made them; bb 0.52 never does it. A lead
+  bb changes to other words reads them again (#249).
 - A timeline search row ("Searched for useState in src") is one sentence
   only while its query and folder are 240 characters or shorter, the limit
   of `{name}`; a longer one leaves the row piece by piece. bb writes

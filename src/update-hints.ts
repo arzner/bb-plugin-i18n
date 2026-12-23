@@ -11,19 +11,21 @@
  * - the state, one of bb's labels of an update's state (`UPDATE_STATES`,
  *   bb 0.52 `update-state` `n`), by its exact or context entry;
  * - the action: one of bb's own (an exact entry: "Retry the download",
- *   "Copy the upgrade command"); one around a name that only this button
- *   holds, an entry of the place `update-action` with the names read from
- *   the action itself ("Retry {name} on {name2}": a provider's name and a
- *   machine's, "Update {name} to {name2}": a plugin's name and its version,
- *   `UPDATE_ACTION_SHAPES`); or one of bb's templates around a name ("Retry
- *   on {name} now", "Check {name}'s CLIs again", "Retry failed updates on
- *   {name}", "Retry {name} update to {name2}").
+ *   "Copy the upgrade command"), or one around names, an entry of the
+ *   place `update-action` with the names read from the action itself
+ *   (`UPDATE_ACTION_SHAPES`): "Retry {name} on {name2}" (a provider's name
+ *   and a machine's), "Retry on {name} now", "Check {name}'s CLIs again",
+ *   "Retry failed updates on {name}" (a machine's), "Update {name} to
+ *   {name2}", "Retry {name} update to {name2}" (a plugin's name and its
+ *   version).
  *
- * The names stay as written, bb's " · " between the pieces too. A hint
- * with a piece that is none of these, or one the language lacks, stays
- * English whole, and so does an action whose names split two ways
- * ("Retry Codex on Studio on Mac") where the page does not tell the
- * machine. The button's visible tooltip ("Retry") and label ("Update")
+ * An action around names is read only in its row: a machine's (the
+ * machine's name the row shows), a plugin's; bb's own rows hold none. A
+ * version is a release or a commit's short sha. The names stay as
+ * written, bb's " · " between the pieces too. A hint with a piece that is
+ * none of these, or one the language lacks, stays English whole, and so
+ * does an action whose names split two ways ("Retry Codex on Studio on
+ * Mac") where the page does not tell the machine. The button's visible tooltip ("Retry") and label ("Update")
  * are bb's words alone, read by their entries. No runtime imports but
  * name-hints.ts's reading of names and dom.ts, through which it reads the
  * page.
@@ -32,7 +34,7 @@
 import * as dom from "./dom.js";
 import { readingsIn, type SlotRule } from "./name-hints.js";
 
-/** The place of the entries for the actions around names that only this button holds. */
+/** The place of the entries for the actions around names on this button. */
 export const UPDATE_ACTION_PLACE = "update-action";
 
 /** bb's labels of an update's state (bb 0.52 `update-state` `n`, `Fr` in SettingsView), the first piece of a hint. */
@@ -64,33 +66,42 @@ export const UPDATE_MACHINE_NAME = ":scope > div:first-child > span:first-child 
 
 /** A value of one line, its edges no space. */
 const LINE: SlotRule = { pattern: /^\S(?:[^\n\r]*\S)?$/ };
-/** A plugin's version as bb writes it ("1.4.0", "2.0.0-beta.1"). */
-const VERSION: SlotRule = { pattern: /^v?\d+(?:\.\d+)+(?:[-+][0-9A-Za-z.+-]+)?$/ };
+/**
+ * A plugin's version as bb writes it in an update's label: a release
+ * ("1.4.0", "2.0.0-beta.1"), or for a plugin that follows a git branch the
+ * commit's short sha ("abc1234", the server's `gitResolvedVersion`), as
+ * name-hints.ts's `release` reads it.
+ */
+const RELEASE: SlotRule = { pattern: /^v?\d+(?:\.\d+)+(?:[-+][0-9A-Za-z.+-]+)?$|^[0-9a-f]{7}$/ };
+
+/** The kind of row an action's button stands in: a machine's (`is`, `rs` in its detail) or a plugin's (`ws`). */
+export type UpdateRow = "machine" | "plugin";
 
 /**
  * bb's actions around names on this button (bb 0.52 SettingsView `is`,
- * `rs`, `ws`), with what each name may be and how the language says it:
- * by an entry of `UPDATE_ACTION_PLACE` (`place`: the actions that only
- * this button holds, entries every language has, a test) or by bb's
- * template of the same words (`template`). `machine`: the slot of the
- * machine's name, which the page tells.
+ * `rs`, `ws`), the row each stands in, with what each name may be: each
+ * an entry of `UPDATE_ACTION_PLACE` every language has (a test), read with
+ * the names the shape found, so that no other template's words read them
+ * otherwise ("Retry on Studio update to beta now" of a machine "Studio
+ * update to beta"). `machine`: the slot of the machine's name, which the
+ * row tells.
  */
 export const UPDATE_ACTION_SHAPES: readonly {
   readonly shape: string;
+  readonly row: UpdateRow;
   readonly rules: readonly SlotRule[];
-  readonly via: "place" | "template";
   readonly machine?: number;
 }[] = [
   // A provider's CLI that failed to update on a machine (`rs`).
-  { shape: "Retry {name} on {name2}", rules: [LINE, LINE], via: "place", machine: 1 },
-  // A plugin's update (`ws`), and its retry.
-  { shape: "Update {name} to {name2}", rules: [LINE, VERSION], via: "place" },
-  { shape: "Retry {name} update to {name2}", rules: [LINE, VERSION], via: "template" },
+  { shape: "Retry {name} on {name2}", row: "machine", rules: [LINE, LINE], machine: 1 },
   // A machine whose update of bb stalled, whose CLIs' status failed, whose
   // CLIs failed to update (`is`).
-  { shape: "Retry on {name} now", rules: [LINE], via: "template", machine: 0 },
-  { shape: "Check {name}'s CLIs again", rules: [LINE], via: "template", machine: 0 },
-  { shape: "Retry failed updates on {name}", rules: [LINE], via: "template", machine: 0 },
+  { shape: "Retry on {name} now", row: "machine", rules: [LINE], machine: 0 },
+  { shape: "Check {name}'s CLIs again", row: "machine", rules: [LINE], machine: 0 },
+  { shape: "Retry failed updates on {name}", row: "machine", rules: [LINE], machine: 0 },
+  // A plugin's update (`ws`), and its retry.
+  { shape: "Update {name} to {name2}", row: "plugin", rules: [LINE, RELEASE] },
+  { shape: "Retry {name} update to {name2}", row: "plugin", rules: [LINE, RELEASE] },
 ];
 
 /** The hint's shape in words, for `bb i18n translate`. */
@@ -128,14 +139,32 @@ export function isUpdateHint(element: Element, english: string): boolean {
 }
 
 /**
- * The machine whose row on the updates page holds `element`, as the row
- * shows its name (bb's English), or `null` outside one.
+ * Where the button `element` stands: in a machine's row (`row`
+ * "machine", the machine's name as the row shows it, bb's English, by
+ * `english`), in a plugin's row ("plugin"), or in neither (bb's own rows,
+ * the phone's app: only bb's own actions there), `null`.
  */
-export function updateMachine(element: Element, english: (name: Element) => string): string | null {
-  const row = dom.closest(element, "[data-updates-machine]");
-  const name = row === null ? null : dom.querySelector(row, UPDATE_MACHINE_NAME);
-  return name === null ? null : english(name);
+export function updateRowOf(element: Element, english: (name: Element) => string): UpdateScope {
+  const machine = dom.closest(element, "[data-updates-machine]");
+  if (machine !== null) {
+    const name = dom.querySelector(machine, UPDATE_MACHINE_NAME);
+    return { row: "machine", machine: name === null ? null : english(name) };
+  }
+  return { row: dom.closest(element, "[data-plugin-update-row]") === null ? null : "plugin", machine: null };
 }
+
+/**
+ * Where an action is read (`updateRowOf`): its row's kind (`null`: no
+ * row of names) and the machine's name its row shows. Without the page
+ * (`bb i18n translate`) every row is possible (`ANY_ROW`).
+ */
+export interface UpdateScope {
+  readonly row: UpdateRow | null | "any";
+  readonly machine: string | null;
+}
+
+/** Every row, the machine unknown: the CLI's reading, without the page. */
+export const ANY_ROW: UpdateScope = { row: "any", machine: null };
 
 /** How the language says the pieces. */
 export interface UpdateHintWords {
@@ -143,37 +172,36 @@ export interface UpdateHintWords {
   readonly word: (english: string) => string | null;
   /** The entry of `UPDATE_ACTION_PLACE` for `english` around `names`, or `null`. */
   readonly hint: (english: string, names: readonly string[]) => string | null;
-  /** bb's template for an action around a name (`UPDATE_ACTION_SHAPES`, `template`), or `null`. */
-  readonly template: (english: string) => string | null;
 }
 
 /** An action read as one of `UPDATE_ACTION_SHAPES`. */
 export interface UpdateAction {
   readonly shape: string;
-  readonly via: "place" | "template";
   readonly names: readonly string[];
 }
 
 /**
- * `action` as one of `UPDATE_ACTION_SHAPES`, its names as it holds them,
- * or `null`: of the shapes that read it one way (or with the machine
- * `machine`, the row's, where the page tells it), the one with the most
- * words of bb's ("Retry failed updates on {name}" before "Retry {name} on
- * {name2}"); none, or two with as many words, is `null`.
+ * `action` as one of `UPDATE_ACTION_SHAPES` of its row (`scope`), its
+ * names as it holds them, or `null`: of the shapes that read it one way
+ * (with the machine the row shows, where it shows one), the one with the
+ * most words of bb's ("Retry failed updates on {name}" before "Retry
+ * {name} on {name2}"); none, or two with as many words, is `null`.
  */
-export function readUpdateAction(action: string, machine: string | null): UpdateAction | null {
+export function readUpdateAction(action: string, scope: UpdateScope): UpdateAction | null {
+  if (scope.row === null) return null;
   let best: UpdateAction | null = null;
   let bestWords = -1;
   let tied = false;
-  for (const { shape, rules, via, machine: slot } of UPDATE_ACTION_SHAPES) {
+  for (const { shape, row, rules, machine: slot } of UPDATE_ACTION_SHAPES) {
+    if (scope.row !== "any" && row !== scope.row) continue;
     let readings = readingsIn(shape, action, rules, 8);
-    if (slot !== undefined && machine !== null) readings = readings.filter((names) => names[slot] === machine);
+    if (slot !== undefined && scope.machine !== null) readings = readings.filter((names) => names[slot] === scope.machine);
     if (readings.length !== 1) continue;
     const words = shape.replace(/\{name\d*\}/g, "").length;
     if (words < bestWords) continue;
     tied = words === bestWords;
     if (!tied) {
-      best = { shape, via, names: readings[0]! };
+      best = { shape, names: readings[0]! };
       bestWords = words;
     }
   }
@@ -184,18 +212,18 @@ export function readUpdateAction(action: string, machine: string | null): Update
  * `english`, a hint of `Fo`'s button, in the language's words: the state
  * and the action translated, the names as written; `null` where a piece is
  * none of bb's or the language lacks one (the hint stays as written).
- * `machine`: the name of the machine whose row holds the button.
+ * `scope`: the row the button stands in (`updateRowOf`).
  */
-export function translateUpdateHint(english: string, words: UpdateHintWords, machine: string | null = null): string | null {
+export function translateUpdateHint(english: string, words: UpdateHintWords, scope: UpdateScope): string | null {
   const hint = readUpdateHint(english);
   if (hint === null) return null;
   const state = words.word(hint.state);
   if (state === null) return null;
   let action = words.word(hint.action);
   if (action === null) {
-    const read = readUpdateAction(hint.action, machine);
+    const read = readUpdateAction(hint.action, scope);
     if (read === null) return null;
-    action = read.via === "place" ? words.hint(hint.action, read.names) : words.template(hint.action);
+    action = words.hint(hint.action, read.names);
   }
   return action === null ? null : `${state}${SEPARATOR}${action}`;
 }

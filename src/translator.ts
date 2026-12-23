@@ -37,7 +37,7 @@ import {
 } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { mayBePullRequestLabel, pullRequestLabelKind, translatePullRequestLabel, type PullRequestWords } from "./pull-request-labels.js";
-import { isUpdateHint, mayBeUpdateHint, translateUpdateHint, UPDATE_ACTION_PLACE, updateMachine, type UpdateHintWords } from "./update-hints.js";
+import { isUpdateHint, mayBeUpdateHint, translateUpdateHint, UPDATE_ACTION_PLACE, updateRowOf, type UpdateHintWords } from "./update-hints.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import * as dom from "./dom.js";
@@ -126,9 +126,9 @@ import {
   MACHINE_NAME_LABEL_SELECTOR,
   MACHINE_NAME_SELECTOR,
   MEDIA_VIEWER_DIFF_TITLE,
+  MEDIA_VIEWER_FALLBACKS,
   MEDIA_VIEWER_LEADS,
   MEDIA_VIEWER_SELECTOR,
-  MEDIA_VIEWER_WORDS,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
   MACHINE_TOKEN_NAME_SELECTOR,
@@ -3854,8 +3854,8 @@ export class Translator {
     // Settings → Updates: an action's button named by bb's state and the
     // action (#437), read piece by piece, or English whole.
     if (attribute === "aria-label" && isUpdateHint(element, english)) {
-      const machine = updateMachine(element, (name) => this.englishTextOf(name, true, NAME_TEXT_LENGTH));
-      return translateUpdateHint(english, this.updateHintWords(element), machine);
+      const row = updateRowOf(element, (name) => this.englishTextOf(name, true, NAME_TEXT_LENGTH));
+      return translateUpdateHint(english, this.updateHintWords(element), row);
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
@@ -4319,15 +4319,13 @@ export class Translator {
   /**
    * How the language says the pieces of an update's hint on `element`
    * (update-hints.ts, #437): bb's words by their exact or context entry
-   * there, the actions around names by the place's entries, the others by
-   * bb's templates.
+   * there, the actions around names by the place's entries.
    */
   private updateHintWords(element: Element): UpdateHintWords {
     const context = this.contextAt(element, element);
     return {
       word: (english) => resolveValue(this.dictionary, english, null, context).output,
       hint: (english, names) => this.nameHints?.translate(UPDATE_ACTION_PLACE as NamePlace, english, names) ?? null,
-      template: (english) => resolveValue(this.dictionary, english, this.templates, context).output,
     };
   }
 
@@ -4397,7 +4395,7 @@ export class Translator {
     }
     // The states on the second line of GitHub PR Status's tooltip (#404),
     // piece by piece, or English whole.
-    const pullRequest = pullRequestLabelKind(parent, "text", english, dom.firstChild(parent) === node);
+    const pullRequest = pullRequestLabelKind(parent, "text", english, dom.firstChild(parent) === node, (text) => this.englishOf(text));
     if (pullRequest !== null) {
       return this.userLabel(node, parent, english) ? undefined : translatePullRequestLabel(pullRequest, english, this.pullRequestWords(parent));
     }
@@ -7006,16 +7004,19 @@ export class Translator {
 
   /**
    * Whether `element`, the media viewer's title or its image or video
-   * (`MEDIA_VIEWER_SELECTOR`, #440), shows bb's words, read in English:
-   * the viewer's own (`MEDIA_VIEWER_WORDS`), a viewed or generated image's
-   * name (`MEDIA_VIEWER_LEADS`), a title that names no medium (a plugin's
-   * screenshots, a diff's image: bb's words around the name, read by
-   * their templates), and the media of such a title (a plugin's
-   * screenshot). The rest is a name or an agent's words, kept as written:
-   * a title that repeats its medium's name (a file preview's path), and
-   * the medium of an attachment ("Attached media preview"), of the
-   * timeline's Markdown ("Timeline image preview"), of a file preview (the
-   * path, also its title) and of a diff (the path its title holds).
+   * (`MEDIA_VIEWER_SELECTOR`, #440), shows bb's words, read in English by
+   * the pair of the viewer's title and its medium's name: one of bb's
+   * titles with the name it gives a medium without one there
+   * (`MEDIA_VIEWER_FALLBACKS`: "Attached media preview" and "Attached
+   * image"), a viewed or generated image's name (`MEDIA_VIEWER_LEADS`,
+   * both alike), a title that names no medium (a plugin's screenshots, a
+   * diff's image: bb's words around the name, read by their templates)
+   * and its medium (a plugin's screenshot). The rest is a name or an
+   * agent's words, kept as written: a title that repeats its medium's name
+   * (a file preview's path), and the medium under one of bb's titles that
+   * is not that title's own (an attachment's name, the alt of the
+   * timeline's Markdown, also one that reads "Image") or under a diff's
+   * title (the path the title holds).
    */
   private mediaViewerByBb(element: Element): boolean {
     // A viewer's children may be forms (`dom`).
@@ -7025,12 +7026,13 @@ export class Translator {
     const medium = dom.querySelector(viewer, ":scope > img, :scope > video");
     const title = heading === null ? null : this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
     const name = medium === null ? null : this.originalAttribute(medium, dom.localName(medium) === "img" ? "alt" : "aria-label");
-    const value = element === heading ? title : name;
-    if (value === null || MEDIA_VIEWER_WORDS.includes(value)) return true;
-    if (title === name && MEDIA_VIEWER_LEADS.some((lead) => value.startsWith(lead))) return true;
-    if (element === heading) return value !== name;
-    if (title === null || title === name || title === "Attached media preview" || title === "Timeline image preview") return false;
-    return !(title.endsWith(MEDIA_VIEWER_DIFF_TITLE) && value.startsWith(title.slice(0, -MEDIA_VIEWER_DIFF_TITLE.length)));
+    if (title === null || name === null) return true;
+    // Its own name repeated in both (a file preview's tab without a path, a viewed image).
+    if (title === name) return MEDIA_VIEWER_FALLBACKS.get(title) === name || MEDIA_VIEWER_LEADS.some((lead) => title.startsWith(lead));
+    if (element === heading) return true;
+    const fallback = MEDIA_VIEWER_FALLBACKS.get(title);
+    if (fallback !== undefined) return name === fallback;
+    return !(title.endsWith(MEDIA_VIEWER_DIFF_TITLE) && name.startsWith(title.slice(0, -MEDIA_VIEWER_DIFF_TITLE.length)));
   }
 
   /**

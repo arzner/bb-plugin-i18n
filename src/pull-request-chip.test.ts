@@ -42,6 +42,17 @@ const link = (id: string, state: string | null, label = `Pull request 12: ${stat
   `<span title="${state ?? "Open"}" class="flex h-5 shrink-0 cursor-pointer items-center gap-1 min-w-9"><svg data-icon="GitPullRequestArrow" aria-hidden="true"></svg></span>` +
   `<span id="${id}-chip" class="min-w-0 truncate">PR #<!-- -->12${state === null ? "" : `<!-- --> · ${state}`}</span></a>`;
 
+/**
+ * The one pull request's row of a thread's card (`Is` in the SDK's
+ * `ThreadContextCardRow`): the status icon, then the label, `Qt` in a
+ * span of its own; the row's `title` "<title> (<states>)".
+ */
+const cardRow = (id: string, state: string) =>
+  `<div data-thread-context-card-row-frame="" class="flex h-6.5 w-full min-w-0 items-center rounded-md">` +
+  `<button type="button" data-thread-context-card-row="" title="Fix login (${state})" class="flex h-full min-w-0 flex-1 items-center gap-2 px-2 text-left text-xs cursor-pointer text-foreground">` +
+  `<span class="flex size-3.5 shrink-0 items-center justify-center text-muted-foreground"><svg></svg></span>` +
+  `<span class="min-w-0 flex-1 truncate"><span class="flex min-w-0 items-center gap-1.5"><span id="${id}-chip" class="min-w-0 truncate">PR #<!-- -->12<!-- --> · ${state}</span></span></span></button></div>`;
+
 /** The chip's texts, in order. */
 const texts = (id: string) => [...byId(`${id}-chip`).childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => (node as Text).data);
 
@@ -76,6 +87,16 @@ describe.each(REGISTRY)("GitHub PR Status's chip in the composer in %s (#434)", 
   it.each(["Draft", "Merged", "Closed"])("reads the state %j after the number by its word, bb's \" · \" and the number kept", (state) => {
     start(root(link("pr", state)));
     expect(texts("pr")).toEqual(["PR #", "12", ` · ${word(state)}`]);
+  });
+
+  it.each(["Draft", "Merged", "Closed"])("reads the state %j in the one pull request's row of a thread's card", (state) => {
+    start(root(cardRow("card", state)));
+    expect(texts("card")).toEqual(["PR #", "12", ` · ${word(state)}`]);
+  });
+
+  it("reads the state where the user's own entry translates bb's \"PR #\"", () => {
+    start(root(link("pr", "Draft")), { "PR #": "Запрос #" });
+    expect(texts("pr")).toEqual(["Запрос #", "12", ` · ${word("Draft")}`]);
   });
 
   it("leaves the chip of an open pull request as it is, and a \" · Open\" bb never writes", () => {

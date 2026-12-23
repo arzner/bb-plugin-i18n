@@ -1214,5 +1214,9 @@
   { "en": "{name}, {name2} shared ports", "de": "{name}, geteilte Ports: {name2}", "place": "shared-ports" },
   { "en": ".{name} files", "de": "Dateien .{name}", "place": "renderer-choice" },
   { "en": "Retry {name} on {name2}", "de": "Update von {name} auf {name2} wiederholen", "place": "update-action" },
-  { "en": "Update {name} to {name2}", "de": "{name} auf {name2} aktualisieren", "place": "update-action" }
+  { "en": "Update {name} to {name2}", "de": "{name} auf {name2} aktualisieren", "place": "update-action" },
+  { "en": "Retry on {name} now", "de": "Jetzt auf {name} wiederholen", "place": "update-action" },
+  { "en": "Check {name}'s CLIs again", "de": "CLIs auf {name} erneut prüfen", "place": "update-action" },
+  { "en": "Retry failed updates on {name}", "de": "Fehlgeschlagene Updates auf {name} wiederholen", "place": "update-action" },
+  { "en": "Retry {name} update to {name2}", "de": "Update von {name} auf {name2} wiederholen", "place": "update-action" }
 ]

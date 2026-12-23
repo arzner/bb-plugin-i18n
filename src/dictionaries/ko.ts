@@ -6451,6 +6451,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: ".{name} files", text: ".{name} 파일", place: "renderer-choice" },
   { en: "Retry {name} on {name2}", text: "{name2}에서 {name} 업데이트 다시 시도", place: "update-action" },
   { en: "Update {name} to {name2}", text: "{name} 업데이트: {name2}", place: "update-action" },
+  { en: "Retry on {name} now", text: "지금 {name}에서 다시 시도", place: "update-action" },
+  { en: "Check {name}'s CLIs again", text: "{name}의 CLI 다시 확인", place: "update-action" },
+  { en: "Retry failed updates on {name}", text: "{name}에서 실패한 업데이트 다시 시도", place: "update-action" },
+  { en: "Retry {name} update to {name2}", text: "{name} 업데이트를 {name2} 버전으로 다시 시도", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

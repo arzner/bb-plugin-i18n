@@ -6507,6 +6507,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: ".{name} files", text: ".{name} ファイル", place: "renderer-choice" },
   { en: "Retry {name} on {name2}", text: "{name2} で {name} の更新を再試行", place: "update-action" },
   { en: "Update {name} to {name2}", text: "{name} を {name2} に更新", place: "update-action" },
+  { en: "Retry on {name} now", text: "{name} で今すぐ再試行", place: "update-action" },
+  { en: "Check {name}'s CLIs again", text: "{name} の CLI を再確認", place: "update-action" },
+  { en: "Retry failed updates on {name}", text: "{name} の失敗した更新を再試行", place: "update-action" },
+  { en: "Retry {name} update to {name2}", text: "{name} の {name2} へのアップデートを再試行", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
