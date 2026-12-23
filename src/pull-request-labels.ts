@@ -25,6 +25,11 @@
  * - `states`: `O` alone, "Open, Checks failing": the first text of the
  *   second line of the icon's tooltip (`Gs`, before " · 3 passed", a text
  *   of its own) and the `title` of the icon inside the badge's link (`xo`).
+ * - `chip`: the state after the number in the badge's link in the
+ *   composer (`Qt` in `Ss`, #434), " · Draft", " · Merged" or " · Closed":
+ *   the last text of the link's `span.min-w-0.truncate`, after "PR #" and
+ *   the number (texts of their own); bb writes no " · Open" there. The
+ *   state by its word, bb's " · " before it kept.
  *
  * `O` joins the state ("Open", "Draft", "Merged", "Closed"), the attention
  * label (`z`) and "auto-merge on" with ", ". No piece of bb's holds ", "
@@ -53,7 +58,7 @@ import { joinListItems } from "./patterns.js";
 export const PULL_REQUEST_PLUGIN = "bb--github-pr-status";
 
 /** The kinds of the plugin's joined labels. */
-export type PullRequestLabelKind = "badge" | "link" | "row" | "card" | "states";
+export type PullRequestLabelKind = "badge" | "link" | "row" | "card" | "states" | "chip";
 
 /** What holds a joined label: a hint, or a text (the first child of its element). */
 export type PullRequestLabelHolder = "aria-label" | "title" | "text";
@@ -70,6 +75,12 @@ const CARD_ROW_ELEMENT = "[data-thread-context-card-row][title]";
 const ROW_ELEMENT = `[role="menuitem"][title], ${CARD_ROW_ELEMENT}, li > a[href][title]`;
 /** The second line of the status icon's tooltip (`Gs`), its first text. */
 const TOOLTIP_STATES_ELEMENT = 'div[class~="text-primary-foreground/75"]';
+/** The number and the state in the badge's link (`Qt` in `Ss`), its last text. */
+const CHIP_ELEMENT = 'a[href][aria-label] > span[class~="min-w-0"][class~="truncate"]';
+/** The chip's first text, before the number (`Qt`). */
+const CHIP_LEAD = "PR #";
+/** The chip's state after the number, bb's " · " before it (`Qt`: " · Draft"). */
+const CHIP_STATE = /^ ?\u00b7 (Draft|Merged|Closed)$/;
 
 /**
  * The kind of `english`, a hint or a text of `element` (a text: its first
@@ -91,8 +102,16 @@ export function pullRequestLabelKind(element: Element, holder: PullRequestLabelH
       if (english.includes("\n")) return dom.matches(element, ROW_ELEMENT) ? "row" : null;
       return dom.matches(element, CARD_ROW_ELEMENT) ? "card" : null;
     case "text":
-      return first && dom.matches(element, TOOLTIP_STATES_ELEMENT) ? "states" : null;
+      if (first) return dom.matches(element, TOOLTIP_STATES_ELEMENT) ? "states" : null;
+      return CHIP_STATE.test(english) && dom.matches(element, CHIP_ELEMENT) && chipLead(element) ? "chip" : null;
   }
+}
+
+/** Whether the chip `element` (`CHIP_ELEMENT`) starts with bb's "PR #", a text of its own. */
+function chipLead(element: Element): boolean {
+  // A text's parent: its first child may be anything (`dom`).
+  const lead = dom.firstChild(element);
+  return lead !== null && dom.isText(lead) && lead.data === CHIP_LEAD;
 }
 
 /** A pull request's state (`Y`), the first piece of `O`. */
@@ -256,6 +275,7 @@ const CARD_STATES = / \((?:Open|Draft|Merged|Closed)[,)]/;
  */
 export function mayBePullRequestLabel(english: string): boolean {
   if (english.startsWith("Pull request ")) return true;
+  if (english.includes("\u00b7 ") && CHIP_STATE.test(english)) return true;
   if (english.startsWith("#") && english.includes("\n")) return true;
   if (english.endsWith(")") && CARD_STATES.test(english)) return true;
   const comma = english.indexOf(", ");
@@ -318,6 +338,11 @@ export function translatePullRequestLabel(kind: PullRequestLabelKind, english: s
     }
     case "states":
       return translatePullRequestStates(english, false, words);
+    case "chip": {
+      const state = CHIP_STATE.exec(english)?.[1];
+      const word = state === undefined ? null : words.word(state);
+      return word === null ? null : english.slice(0, -state!.length) + word;
+    }
   }
 }
 
@@ -328,6 +353,7 @@ export const PULL_REQUEST_LABEL_SHAPES: Readonly<Record<PullRequestLabelKind, st
   row: "a row's tooltip, \"#<number> <title>⏎<head> → <base>⏎[Worktree <tag>⏎]<states>\"",
   card: "a card's row's tooltip, \"<title> (<states>)\"",
   states: "the states alone, \"<state>, <attention>, auto-merge on\" (the icon's tooltip)",
+  chip: "the state after the number in the composer's chip, \" · <state>\"",
 };
 
 /**
@@ -355,5 +381,6 @@ export function pullRequestReadingsOf(english: string): readonly { readonly kind
   if (card !== null) readings.push({ kind: "card", kept: [card.title, ...branches(card.states, false)] });
   // A lone state is none: its context or exact entry reads it.
   if (english.includes(", ") && readPullRequestStates(english, false) !== null) readings.push({ kind: "states", kept: branches(english, false) });
+  if (CHIP_STATE.test(english)) readings.push({ kind: "chip", kept: [] });
   return readings;
 }

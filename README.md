@@ -2027,7 +2027,11 @@ lists the places):
   writes a list ("、" after Chinese or Japanese). The title, the branches
   and the number stay as written; a title holding ", " stays whole. A
   label with a piece that is none of bb's, or one the language lacks,
-  stays English whole.
+  stays English whole. The chip of the badge's link in the composer's
+  banner writes the state after the number as a text of its own ("PR #" +
+  "12" + " · Draft", bb 0.52 `Qt`, #434): that last text reads the state
+  by the same word, bb's " · " kept ("PR #12 · Черновик"); bb writes no
+  " · Open" there.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
