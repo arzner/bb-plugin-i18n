@@ -968,10 +968,18 @@ An account's title in bb harness's list of signed-in accounts is a name place
 "not accepting" has an empty plain entry: only the hub line's rows translate
 it. "· refreshing…" after them is an exact entry.
 
-Kept English on purpose, so that a line does not mix languages: bb connect's
-line about the machine limit, whose link "Revoke a device you no longer use"
-has an empty value (a row cannot cross a link, #164), and the tail " and try
-again." after the link "Get a new code" of a rejected pairing.
+Kept English whole on purpose, so that a line does not mix languages: bb
+connect's line about the machine limit ("Your <host> account has reached its
+machine limit." + the link "Revoke a device you no longer use" + "in the
+dashboard, then try again."). A row cannot cross a link (#164), the sentence
+around the link has no entry, and the link has an empty value (#330).
+
+The line of a rejected pairing ("getbb.app rejected the new pairing." + the
+link "Get a new code" + " and try again.") stays English whole too: bb's space
+before the tail would stand inside the sentence after the link. The lead and
+the tail have empty values, and a context entry keeps the link English next
+to that lead (`siblingText`); the other lines with the link translate it
+(#330).
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
@@ -1055,6 +1063,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | ko |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in single quotes: ‘문서’에서 열기, ‘문서’ 보관소, 잘못된 ‘문서’ 링크 (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4의 하위 작업… |
 | bb's fallback "default" (a preset's branch or machine) | 기본값: 워크트리 · main · 기본값 |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 통과 3개, 실패 1개, 대기 중 2개; alone in a badge: 2개 실패, 1개 실행 중 |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy message | Copiar mensagem | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | Copiar notificação | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Copiar ao selecionar | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | Copiar código de pareamento | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
@@ -1012,6 +1013,5 @@
 | Hide files | Ocultar arquivos | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-09.json` |
 | Hide footer | Ocultar rodapé | index (text) | `src/bb-0.51-03.json` |
 | Hide from | Ocultar de | plugin navigation (text) | `src/bb-0.51-09.json` |
-| Hide from footer | Ocultar do rodapé | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

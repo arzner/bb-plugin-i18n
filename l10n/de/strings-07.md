@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle panel full screen | Bereich im Vollbild umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle queued messages | Nachrichten in der Warteschlange umschalten | QueuedMessagesList (aria-label) | `src/bb-0.50-19.json` |
 | Toggle Sidebar | Seitenleiste umschalten | index (text) | `src/bb-0.50-04.json` |
 | Toggle sidebar | Seitenleiste umschalten | app-command-metadata, index (text) | `src/bb-0.50-04.json` |

@@ -3,6 +3,51 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.116 (bb 0.52.0)
+
+- A work summary of two concepts fits a phone's timeline row (#396). bb
+  0.52's two- and three-concept summaries of common work (exploring,
+  editing, creating, commands, tools, web research), measured at 390 px
+  (15 px text, 326 px of room) in all nine languages: where the English
+  fits and the translation did not, shorter concept words.
+  - ja: done work as a bare noun before ：, without しました: 「探索：1個の
+    ファイル、実行：1個のツール」 (287 px; it was 406 px). 中 still marks work
+    in progress; a single step's row keeps its sentence. A group's header
+    that starts with other done work reads the same (rows: 実行： + 2件の
+    コマンド、…, not the bare 実行しました, 編集済み, 確認済み).
+  - ru: «Изучено» / «Изучает» for exploration (not «Исследовано» /
+    «Исследует»), web research «Изучено в интернете: 2 запроса».
+  - uk: «Вивчено» / «Вивчає», «Вивчено в інтернеті: 2 запити».
+  - es, pt-BR: «{n} herramienta(s) usada(s)», «{n} ferramenta(s)
+    usada(s)», web research «consulta» alone.
+  - de, ko, zh-CN and zh-TW: no change. ko, zh-CN and zh-TW fit every
+    two-concept summary of these kinds that fits in English; de all but an
+    exploration with a search beside another concept (up to 38 px over).
+  - Still cut where the English fits, of 84 two-concept summaries of the
+    common kinds (counts 1, 3, 12): ja 24 (it was 84), ru 32 (48), es 28
+    (38), uk 22 (30), pt-BR 18 (26), de 14. Most hold an exploration with
+    a search (“Explored 3 files, 1 search, ran 3 commands”); ru keeps 14
+    with tools («выполнено: 12 инструментов»), the glossary's word. Three
+    concepts nearly fill the row in English and are cut in every language
+    but Korean. The row's hint shows the whole summary.
+- The Docs plugin's name inside a sentence is the glossary's translated
+  name in the language's quotes, as #369's capability entry has it (#388):
+  "Open in Docs", "Add this file to a Docs vault before uploading images",
+  "Invalid Docs link…". ru, de, zh-CN, ja and zh-TW said the Latin Docs
+  (also the older "Install Docs", "Open Docs details"); es, pt-BR and ko
+  said the name without quotes, uk's "Invalid Docs link" no name.
+  "Invalid Docs link" is the error of the plugin's `::docs{…}` message
+  directive: the plugin's link, not a `docs:` address.
+- bb connect's line after a rejected pairing ("getbb.app rejected the new
+  pairing." + the link "Get a new code" + " and try again.") no longer
+  mixes languages (#330). In ru, uk, de, es and pt-BR a context entry next
+  to the lead translates the tail, going on from the link's infinitive
+  («… Получить новый код и попробовать снова.»); in ja, ko, zh-CN and
+  zh-TW, where bb's space before the tail would stand inside the
+  sentence, the line stays English whole. " and try again." leaves
+  `dict/exclude.json` for empty values. The machine-limit line stays
+  English whole, as documented in every glossary.
+
 ## 0.12.115 (bb 0.52.0)
 
 - The MCP gateway's cards translate the rest of bb's words (#427): the

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Scan this with the bb mobile app, or enter the code by hand. | Отсканируй его мобильным приложением bb или введи код вручную. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | scan to open on another device | отсканируй, чтобы открыть на другом устройстве |  | `src/wave2-07.json` |
 | Scan with your phone's camera. | Отсканируй камерой телефона. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Scanned | Просканировано | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -1006,6 +1007,5 @@
 | This environment has been archived. | Это окружение перемещено в архив. |  | `src/wave2-07.json` |
 | This environment is being archived. | Это окружение перемещается в архив. |  | `src/wave2-11.json` |
 | This evening | Сегодня вечером | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50.json` |
-| This field is required. | Это поле обязательно. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

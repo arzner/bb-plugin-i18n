@@ -390,9 +390,9 @@ describe("a row's {list} (#122)", () => {
   ]);
   const EXPLORED_FILES: RowEntry = {
     en: `${A}Explored ${B}{n} file|${A}Explored ${B}{n} files`,
-    text: `${A}Исследовано: ${B}{n} файл|${A}Исследовано: ${B}{n} файла|${A}Исследовано: ${B}{n} файлов`,
+    text: `${A}Изучено: ${B}{n} файл|${A}Изучено: ${B}{n} файла|${A}Изучено: ${B}{n} файлов`,
   };
-  const EXPLORED: RowEntry = { en: `${A}Explored ${B}{list}`, text: `${A}Исследовано: ${B}{list}` };
+  const EXPLORED: RowEntry = { en: `${A}Explored ${B}{list}`, text: `${A}Изучено: ${B}{list}` };
   const rules = compileRows("ru", [EXPLORED_FILES, EXPLORED], {
     list: (value) => ITEMS.translateList(value),
     onInvalid: (error) => {
@@ -408,8 +408,8 @@ describe("a row's {list} (#122)", () => {
   });
 
   it("translates every count of the piece with its own plural form", () => {
-    expect(rules.match(pieces("Explored", "2 files, 1 search"), 0)?.texts).toEqual(["Исследовано:", "2 файла, 1 поиск"]);
-    expect(rules.match(pieces("Explored", "1 search, 5 files"), 1)?.texts).toEqual(["Исследовано:", "1 поиск, 5 файлов"]);
+    expect(rules.match(pieces("Explored", "2 files, 1 search"), 0)?.texts).toEqual(["Изучено:", "2 файла, 1 поиск"]);
+    expect(rules.match(pieces("Explored", "1 search, 5 files"), 1)?.texts).toEqual(["Изучено:", "1 поиск, 5 файлов"]);
   });
 
   it("leaves one kind to the more specific entry", () => {
@@ -433,7 +433,7 @@ describe("a row's {list} (#122)", () => {
 
   it("reads the counts from the key, bb's text as written only checked", () => {
     const raw: RowPiece = { text: "2 files, 1 search", raw: " 2 files,\u00a01 search ", locked: false };
-    expect(rules.match([piece("Explored"), raw], 0)?.texts).toEqual(["Исследовано:", "2 файла, 1 поиск"]);
+    expect(rules.match([piece("Explored"), raw], 0)?.texts).toEqual(["Изучено:", "2 файла, 1 поиск"]);
     // No line break, as a template's {list} (#260 review).
     const broken: RowPiece = { text: "2 files, 1 search", raw: "2 files,\r1 search", locked: false };
     expect(rules.match([piece("Explored"), broken], 0)).toBeNull();
@@ -441,11 +441,11 @@ describe("a row's {list} (#122)", () => {
 
   it("reads a list as a template does, whatever count comes first (#260 review)", () => {
     expect(rules.match(pieces("Explored", "1,024 files, 1 search"), 0)?.texts).toEqual([
-      "Исследовано:",
+      "Изучено:",
       "1,024 файла, 1 поиск",
     ]);
     expect(rules.match(pieces("Explored", "1 search, 1,024 files"), 0)?.texts).toEqual([
-      "Исследовано:",
+      "Изучено:",
       "1 поиск, 1,024 файла",
     ]);
     expect(ITEMS.translate("1,024 files")).toBe("1,024 файла");
@@ -597,7 +597,7 @@ describe("a work summary's later concepts after a row's last piece (#263)", () =
     ],
     { workSummaries: true },
   );
-  const EXPLORED: RowEntry = { en: `${A}Explored ${B}{list}`, text: `${A}Исследовано: ${B}{list}` };
+  const EXPLORED: RowEntry = { en: `${A}Explored ${B}{list}`, text: `${A}Изучено: ${B}{list}` };
   const UPDATED: RowEntry = {
     en: `${A}Updated ${B}plan {n} time|${A}Updated ${B}plan {n} times`,
     text: `${A}План обновлён ${B}{n} раз|${A}План обновлён ${B}{n} раза|${A}План обновлён ${B}{n} раз`,
@@ -615,7 +615,7 @@ describe("a work summary's later concepts after a row's last piece (#263)", () =
 
   it("shows the row of the first concept with the later concepts after its last piece", () => {
     expect(rules.match(pieces("Explored", "3 files, 1 search, edited 2 files, ran 1 command"), 0)?.texts).toEqual([
-      "Исследовано:",
+      "Изучено:",
       "3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
     ]);
     expect(rules.match(pieces("Updated", "plan 2 times, ran 1 command"), 0)?.texts).toEqual([

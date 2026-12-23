@@ -1092,6 +1092,11 @@
   "pt-BR": "O getbb.app rejeitou o novo pareamento."
  },
  {
+  "en": "and try again.",
+  "pt-BR": "",
+  "context": "plugin:connect/app · tail"
+ },
+ {
   "en": "no output — silent gate, nothing surfaced",
   "pt-BR": "sem saída — verificação silenciosa, nada a relatar"
  },

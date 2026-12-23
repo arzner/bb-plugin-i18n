@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6484 |
-| kept in English on purpose | 5 |
+| translated | 6483 |
+| kept in English on purpose | 7 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
 | hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 30 |
+| context-dependent translations | 31 |
 | sentences translated as one unit | 124 |
 | window titles | 40 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code theme names may use letters, digits… |
-| [2](strings-02.md) | Codex | Failed to disable plugin |
-| [3](strings-03.md) | Failed to edit | Manual compact buffer |
-| [4](strings-04.md) | Manual install | Preparing an enrollment command… |
-| [5](strings-05.md) | Preparing environment | Set a goal — keep working until the cond… |
-| [6](strings-06.md) | Set a subdirectory when the repository k… | Type: Included in plugin, BB Official |
-| [7](strings-07.md) | Type: Included in plugin, BB Official, U… | 🧠 Extended |
+| [1](strings-01.md) | % left | Code theme JSON must include a non-empty… |
+| [2](strings-02.md) | Code theme names may use letters, digits… | Failed to delete threads. |
+| [3](strings-03.md) | Failed to disable plugin | Manual |
+| [4](strings-04.md) | Manual compact buffer | Preparing a reconnect command… |
+| [5](strings-05.md) | Preparing an enrollment command… | Session Mode: Plan |
+| [6](strings-06.md) | Set a goal — keep working until the cond… | Type: Included in plugin |
+| [7](strings-07.md) | Type: Included in plugin, BB Official | 🧠 Extended |
 
 ## Templates
 
@@ -1308,6 +1308,7 @@ else the string's own row applies.
 | draft | in the plugin "bb--github-pr-status" | 草稿 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | merged | in the plugin "bb--github-pr-status" | 已合并 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | 已关闭 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| Get a new code | next to "getbb.app rejected the new pairing." | *kept in English on purpose* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) |
 
 ## Sentences translated as one unit
 

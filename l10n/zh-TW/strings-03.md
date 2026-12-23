@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from | 隱藏自 | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 從清單中隱藏 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | 從側邊欄隱藏 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -157,7 +158,7 @@
 | Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保存庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的「文件」連結。應包含保存庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Git 分支名稱無效 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 上層目錄無效。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | 根目錄無效。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -998,7 +999,7 @@
 | Open GitHub details | 開啟 GitHub 詳細資訊 |  | `src/bb-0.52-05.json` |
 | Open in | 開啟方式 | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | 在瀏覽器中開啟 | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | 在 Docs 中開啟 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
+| Open in Docs | 在「文件」中開啟 | plugin docs (aria-label, label) | `src/bb-0.51-09.json` |
 | Open in editor | 在編輯器中開啟 | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | 在外部瀏覽器中開啟 | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | 在首選應用程式中開啟 | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1017,6 +1018,5 @@
 | Open new tab | 開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open new tab in this pane | 在此窗格中開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | 在 GitHub 上開啟 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
-| Open on GitHub ↗ | 在 GitHub 上開啟 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

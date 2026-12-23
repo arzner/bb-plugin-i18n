@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 代码主题名称可使用字母、数字、“.”、“\_”、“:”和“-”，且不能以“.”开头 | index (text) | `src/bb-0.51-06.json` |
 | Codex | *same as English* | plugin account-pool (text, label, title) | `src/bb-0.51-08.json` |
 | Codex account | Codex 账号 | plugin account-pool (label) | `src/bb-0.51-08.json` |
 | Codex account could not be saved. Start again. | 无法保存 Codex 账号，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Failed to delete skill. | 无法删除技能。 | plugin skills (text) | `src/bb-0.51-14.json` |
 | Failed to delete thread. | 无法删除对话。 | index (errorMessage, text) | `src/bb-0.51-06.json` |
 | Failed to delete threads. | 无法删除对话。 | index (text) | `src/bb-0.51-06.json` |
-| Failed to disable plugin | 停用插件失败 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -648,7 +648,7 @@ const DIGITS = String.raw`\d+`;
  * bb joins one summary per concept with ", ", each after the first
  * lowercased ("Explored 3 files, 1 search, edited 2 files, ran 1
  * command"); the plugin translates each concept by a template of counts
- * and joins the translations as the language does («Исследовано: 3 файла,
+ * and joins the translations as the language does («Изучено: 3 файла,
  * 1 поиск; изменено: 2 файла; выполнено: 1 команда»). No template has
  * that form: without this the check missed such a text, counted it as
  * English where the translation holds Latin words ("Erkundet: 3 Dateien;
@@ -815,7 +815,7 @@ export function summaryMatcher(engine, { locale, templates, rows = [], labels = 
  * values, `punctuation` the source of TRAILING_PUNCTUATION (src/translate.ts),
  * `sources` the template regexes, a work summary's (`summarySources`)
  * among them. Same matching as the plugin: "Settings:" is "Settings" plus a
- * mark, "12 Projekte" comes from a template, «Исследовано: 3 файла;
+ * mark, "12 Projekte" comes from a template, «Изучено: 3 файла;
  * выполнено: 1 команда» from two, joined.
  */
 export function translatedMatcher({ list, punctuation, sources }) {

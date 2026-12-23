@@ -822,10 +822,17 @@ An account's title in bb harness's list of signed-in accounts is a name place
 "not accepting" has an empty plain entry: only the hub line's rows translate
 it. "· refreshing…" after them is an exact entry.
 
-Kept English on purpose, so that a line does not mix languages: bb connect's
-line about the machine limit, whose link "Revoke a device you no longer use"
-has an empty value (a row cannot cross a link, #164), and the tail " and try
-again." after the link "Get a new code" of a rejected pairing.
+Kept English whole on purpose, so that a line does not mix languages: bb
+connect's line about the machine limit ("Your <host> account has reached its
+machine limit." + the link "Revoke a device you no longer use" + "in the
+dashboard, then try again."). A row cannot cross a link (#164), the sentence
+around the link has no entry, and the link has an empty value (#330).
+
+The line of a rejected pairing ("getbb.app rejected the new pairing." + the
+link "Get a new code" + " and try again.") reads whole: a context entry
+translates the tail next to that lead (`siblingText`), going on from the
+link's infinitive: „getbb.app hat die neue Kopplung abgelehnt. Neuen Code holen und es erneut versuchen.“ Alone the tail
+has an empty value (#330).
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
@@ -910,6 +917,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | de |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in quotes: In „Dokumentation“ öffnen, einem Vault von „Dokumentation“, Ungültiger Link von „Dokumentation“ (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: „Unteraufgabe von QA-4…“ |
 | bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | Standard: „Worktree · main · Standard“ |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: „bestanden: 3, fehlgeschlagen: 1, ausstehend: 2“; alone in a badge the count first: „2 schlagen fehl“, „1 läuft“ |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open browser | ブラウザーを開く | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-04.json` |
 | Open data directory | データディレクトリを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open diff | 差分を開く | plugin git (label) | `src/bb-0.51-08.json` |
 | Open DNS settings | DNS 設定を開く | plugin tailscale (text) | `src/bb-0.51-08.json` |
@@ -19,7 +20,7 @@
 | Open GitHub details | GitHub の詳細を開く |  | `src/bb-0.52-04.json` |
 | Open in | アプリで開く | ExperimentalFileLinkMenu, thread-detail (text, label) | `src/bb-0.51-04.json` |
 | Open in browser | ブラウザーで開く | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Open in Docs | Docs で開く | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
+| Open in Docs | 「ドキュメント」で開く | plugin docs (aria-label, label) | `src/bb-0.51-08.json` |
 | Open in editor | エディターで開く | FilePreview, open-in-editor-button, plugin git (text, label) | `src/bb-0.51-04.json` |
 | Open in external browser | 外部ブラウザーで開く | BrowserTabDeck, FilePreview (aria-label, text, label) | `src/bb-0.51-04.json` |
 | Open in preferred app | 優先アプリで開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1007,6 +1008,5 @@
 | Searched the web | Web を検索しました | plugin bb-harness, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Searched tools | ツールを検索しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Searching | 検索中 | plugin provider-acp, thread-detail (pending, text) | `src/bb-0.51-05.json` |
-| Searching bb tools | bb ツールを検索中 | plugin provider-acp (pending) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

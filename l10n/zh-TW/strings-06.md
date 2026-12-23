@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uploading attachments... | 正在上傳附件… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
 | Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected for this account. Try refreshing usage. | 無法收集此帳號的用量。請嘗試重新整理用量。 |  | `core.json` |

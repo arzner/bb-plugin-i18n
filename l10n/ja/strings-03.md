@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Good to know | 知っておくこと | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
 | Google AI Ultra plan | Google AI Ultra プラン | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play での公開は審査中です。当面は、アップデートをここから入手してください。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | アクセスを許可… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
@@ -191,7 +192,7 @@
 | Interrupted workflow: | ワークフローが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | カスタムテーマ名が無効です | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差分の比較対象が無効です | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無効な Docs のリンクです。保管庫と、Markdown または HTML のパスが必要です。 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無効な「ドキュメント」のリンクです。保管庫と、Markdown または HTML のパスが必要です。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Invalid git branch name | Git のブランチ名が無効です | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 親ディレクトリが無効です。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | ルートディレクトリが無効です。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -1018,6 +1019,5 @@
 | Open a terminal in the secondary panel. | サブパネルでターミナルを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open another bb desktop window. | bb のデスクトップウィンドウをもう1つ開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open bb settings. | bb の設定を開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open browser | ブラウザーを開く | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -103,7 +103,7 @@ describe("parseContextEntries", () => {
     ],
     [
       "a {list} in the translation (#122)",
-      [{ en: "Explored", ru: "Исследовано: {list}", timelineRow: "lead" }],
+      [{ en: "Explored", ru: "Изучено: {list}", timelineRow: "lead" }],
       /the translation has a placeholder/,
     ],
     [

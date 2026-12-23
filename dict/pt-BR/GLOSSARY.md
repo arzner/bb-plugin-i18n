@@ -586,8 +586,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     «{n} comandos executados»: «{n} arquivo(s) criado(s) / excluído(s) /
     editado(s) / renomeado(s)», «{n} imagem vista / imagens vistas», «{n}
     imagem gerada / imagens geradas», «{n} subagente(s) executado(s)»,
+    «{n} ferramenta(s) usada(s)» (not «executada(s)»: shorter, so the
+    commonest summaries of two concepts fit a phone's row, #396),
     «Plano atualizado {n} vez / vezes»; web research as exploration:
-    «Pesquisou 2 consultas de busca, 1 página web». In progress, the gerund
+    «Pesquisou 2 consultas, 1 página web» («consulta» alone, #396). In progress, the gerund
     first: «Criando / Excluindo / Editando / Renomeando {n} arquivo(s)»,
     «Vendo / Gerando {n} imagem(ns)», «Executando {n} comando(s) /
     subagente(s) / ferramenta(s) / etapa(s) de plugin», «Pesquisando …»,
@@ -1016,10 +1018,17 @@ An account's title in bb harness's list of signed-in accounts is a name place
 "not accepting" has an empty plain entry: only the hub line's rows translate
 it. "· refreshing…" after them is an exact entry.
 
-Kept English on purpose, so that a line does not mix languages: bb connect's
-line about the machine limit, whose link "Revoke a device you no longer use"
-has an empty value (a row cannot cross a link, #164), and the tail " and try
-again." after the link "Get a new code" of a rejected pairing.
+Kept English whole on purpose, so that a line does not mix languages: bb
+connect's line about the machine limit ("Your <host> account has reached its
+machine limit." + the link "Revoke a device you no longer use" + "in the
+dashboard, then try again."). A row cannot cross a link (#164), the sentence
+around the link has no entry, and the link has an empty value (#330).
+
+The line of a rejected pairing ("getbb.app rejected the new pairing." + the
+link "Get a new code" + " and try again.") reads whole: a context entry
+translates the tail next to that lead (`siblingText`), going on from the
+link's infinitive: «O getbb.app rejeitou o novo pareamento. Obter um novo código e tentar novamente.» Alone the tail
+has an empty value (#330).
 
 ## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
@@ -1103,6 +1112,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | pt-BR |
 |---|---|
+| Docs inside a sentence ("Open in Docs", "Add this file to a Docs vault…", "Invalid Docs link…", #388) | the plugin's name in quotes: Abrir em “Documentos”, um cofre de “Documentos”, Link de “Documentos” inválido (the link is the plugin's `::docs{…}` directive in a message, no `docs:` address to keep) |
 | a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: “Subtarefa de QA-4…” |
 | bb's fallback "default" (a preset's branch or machine) | padrão: “Worktree · main · padrão” |
 | the checks' counts ("3 passed, 1 failed, 2 pending"; checagens, feminine) | after a colon each: “aprovadas: 3, com falha: 1, pendentes: 2”; alone in a badge the count first: “2 falhando”, “1 em execução” |

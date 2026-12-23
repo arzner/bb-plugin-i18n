@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open plugin | Abrir plugin | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
 | Open preview | Abrir vista previa | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open PRs | PR abiertas | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | Abrir paleta rápida | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1009,6 +1010,5 @@
 | Send later… | Enviar más tarde… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Enviar ahora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Send one message to several threads | Enviar un mensaje a varios hilos | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | Opciones de envío | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5286 |
-| kept in English on purpose | 51 |
+| translated | 5285 |
+| kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 854 |
 | hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 31 |
-| sentences translated as one unit | 126 |
+| context-dependent translations | 32 |
+| sentences translated as one unit | 136 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copied image exceeds 35 MB |
-| [2](strings-02.md) | Copied image is empty | Good to know |
-| [3](strings-03.md) | Google AI Ultra plan | Open browser |
-| [4](strings-04.md) | Open data directory | Searching bb tools |
-| [5](strings-05.md) | Searching commands… | Unlink |
-| [6](strings-06.md) | Unpaid Services terms | ⚡ agent |
+| [1](strings-01.md) | % left | Copied |
+| [2](strings-02.md) | Copied image exceeds 35 MB | Goal usage limited |
+| [3](strings-03.md) | Good to know | Open bb settings. |
+| [4](strings-04.md) | Open browser | Searching |
+| [5](strings-05.md) | Searching bb tools | Unlimited |
+| [6](strings-06.md) | Unlink | ⚡ agent |
 
 ## Templates
 
@@ -147,9 +147,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Today, `{n}`:`{n2}` | 今日 `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | 今日 `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | 今日 `{n}`:`{n2}` PM |
-| Explored `{n}` file<br>Explored `{n}` files | 探索しました：`{n}`個のファイル |
-| Explored `{n}` search<br>Explored `{n}` searches | 探索しました：`{n}`回の検索 |
-| Explored `{n}` list<br>Explored `{n}` lists | 探索しました：`{n}`件の一覧 |
+| Explored `{n}` file<br>Explored `{n}` files | 探索：`{n}`個のファイル |
+| Explored `{n}` search<br>Explored `{n}` searches | 探索：`{n}`回の検索 |
+| Explored `{n}` list<br>Explored `{n}` lists | 探索：`{n}`件の一覧 |
 | Exploring `{n}` file<br>Exploring `{n}` files | 探索中：`{n}`個のファイル |
 | Exploring `{n}` search<br>Exploring `{n}` searches | 探索中：`{n}`回の検索 |
 | Exploring `{n}` list<br>Exploring `{n}` lists | 探索中：`{n}`件の一覧 |
@@ -210,12 +210,12 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{name}` thread limit | `{name}` のスレッド上限 |
 | Create a worktree from `{name}` | `{name}` からワークツリーを作成 |
 | Ran `{name}` | `{name}` を実行しました |
-| Ran `{n}` command<br>Ran `{n}` commands | 実行しました：`{n}`件のコマンド |
-| Ran `{n}` tool<br>Ran `{n}` tools | 実行しました：`{n}`個のツール |
+| Ran `{n}` command<br>Ran `{n}` commands | 実行：`{n}`件のコマンド |
+| Ran `{n}` tool<br>Ran `{n}` tools | 実行：`{n}`個のツール |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | `{n}`件の子スレッドを折りたたむ |
 | `{n}` active child thread<br>`{n}` active child threads | `{n}`件のアクティブな子スレッド |
 | `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | `{n}`件のアクティブな子スレッド、入力が必要：`{name}` |
-| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 実行しました：`{n}`件のプラグインステップ |
+| Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 実行：`{n}`件のプラグインステップ |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | オンラインのマシン（`{n}`）に更新はありません。オフライン：`{n2}`。 |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | `{name}` からワークツリーを作成し、`{name2}` はそれぞれのデフォルトブランチからワークツリーを作成 |
 | Steer current run (Enter), `{name}` to queue | 実行中のターンに割り込み（Enter）、`{name}` でキューに追加 |
@@ -303,29 +303,29 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Assigned to #`{n}` | Issue #`{n}` を自分に割り当てました |
 | Unassigned from #`{n}` | Issue #`{n}` の自分の割り当てを解除しました |
 | `{n}` list<br>`{n}` lists | `{n}`件の一覧 |
-| Explored {list} | 探索しました：{list} |
+| Explored {list} | 探索：{list} |
 | Exploring {list} | 探索中：{list} |
-| Created `{n}` file<br>Created `{n}` files | 作成しました：`{n}`個のファイル |
-| Deleted `{n}` file<br>Deleted `{n}` files | 削除しました：`{n}`個のファイル |
-| Edited `{n}` file<br>Edited `{n}` files | 編集しました：`{n}`個のファイル |
-| Renamed `{n}` file<br>Renamed `{n}` files | 名前を変更しました：`{n}`個のファイル |
+| Created `{n}` file<br>Created `{n}` files | 作成：`{n}`個のファイル |
+| Deleted `{n}` file<br>Deleted `{n}` files | 削除：`{n}`個のファイル |
+| Edited `{n}` file<br>Edited `{n}` files | 編集：`{n}`個のファイル |
+| Renamed `{n}` file<br>Renamed `{n}` files | 名前変更：`{n}`個のファイル |
 | Creating `{n}` file<br>Creating `{n}` files | 作成中：`{n}`個のファイル |
 | Deleting `{n}` file<br>Deleting `{n}` files | 削除中：`{n}`個のファイル |
 | Editing `{n}` file<br>Editing `{n}` files | 編集中：`{n}`個のファイル |
 | Renaming `{n}` file<br>Renaming `{n}` files | 名前を変更中：`{n}`個のファイル |
 | Running `{n}` command<br>Running `{n}` commands | 実行中：`{n}`件のコマンド |
-| Ran `{n}` subagent<br>Ran `{n}` subagents | 実行しました：`{n}`件のサブエージェント |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | 実行：`{n}`件のサブエージェント |
 | Running `{n}` subagent<br>Running `{n}` subagents | 実行中：`{n}`件のサブエージェント |
 | Running `{n}` tool<br>Running `{n}` tools | 実行中：`{n}`個のツール |
 | Running `{n}` plugin step<br>Running `{n}` plugin steps | 実行中：`{n}`件のプラグインステップ |
-| Viewed `{n}` image<br>Viewed `{n}` images | 表示しました：`{n}`枚の画像 |
+| Viewed `{n}` image<br>Viewed `{n}` images | 表示：`{n}`枚の画像 |
 | Viewing `{n}` image<br>Viewing `{n}` images | 表示中：`{n}`枚の画像 |
-| Generated `{n}` image<br>Generated `{n}` images | 生成しました：`{n}`枚の画像 |
+| Generated `{n}` image<br>Generated `{n}` images | 生成：`{n}`枚の画像 |
 | Generating `{n}` image<br>Generating `{n}` images | 生成中：`{n}`枚の画像 |
-| Updated plan `{n}` time<br>Updated plan `{n}` times | プランを更新しました：`{n}`回 |
+| Updated plan `{n}` time<br>Updated plan `{n}` times | プラン更新：`{n}`回 |
 | `{n}` search query<br>`{n}` search queries | `{n}`件の検索クエリ |
 | `{n}` plugin step<br>`{n}` plugin steps | `{n}`件のプラグインステップ |
-| Researched {list} | 調査しました：{list} |
+| Researched {list} | 調査：{list} |
 | Researching {list} | 調査中：{list} |
 | `{n}` file change<br>`{n}` file changes | `{n}`件のファイル変更 |
 | Waiting for approval on {list} | 承認を待っています：{list} |
@@ -1303,6 +1303,7 @@ else the string's own row applies.
 | draft | in the plugin "bb--github-pr-status" | 下書き | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | merged | in the plugin "bb--github-pr-status" | マージ済み | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 | closed | in the plugin "bb--github-pr-status" | クローズ | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| Get a new code | next to "getbb.app rejected the new pairing." | *kept in English on purpose* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) |
 
 ## Sentences translated as one unit
 
@@ -1337,18 +1338,28 @@ Lines of the English column are spellings of the same sentence.
 | Searching │ for `{name}` | 検索中： │ 「`{name}`」 | timeline: a search in progress; {name} is the query |
 | Searching │ in `{name}` | 検索中： │ `{name}` 内 | timeline: a search in progress; {name} is the folder or file |
 | Searching │ files | ファイルを │ 検索中 | timeline: a search in progress; no query and no folder |
-| Explored │ `{n}` file<br>Explored │ `{n}` files | 探索しました： │ `{n}`個のファイル | timeline: header of a finished group of files read |
-| Explored │ `{n}` search<br>Explored │ `{n}` searches | 探索しました： │ `{n}`回の検索 | timeline: header of a finished group of searches |
-| Explored │ `{n}` list<br>Explored │ `{n}` lists | 探索しました： │ `{n}`件の一覧 | timeline: header of a finished group of file listings |
-| Explored │ {list} | 探索しました： │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | 探索： │ `{n}`個のファイル | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | 探索： │ `{n}`回の検索 | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | 探索： │ `{n}`件の一覧 | timeline: header of a finished group of file listings |
+| Explored │ {list} | 探索： │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | 探索中： │ `{n}`個のファイル | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 探索中： │ `{n}`回の検索 | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 探索中： │ `{n}`件の一覧 | timeline: header of a running group of file listings |
 | Exploring │ {list} | 探索中： │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
-| Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | プランを更新しました： │ `{n}`回 | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
+| Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | プラン更新： │ `{n}`回 | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
 | Updating │ plan | プランを │ 更新中 | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
-| Researched │ {list} | 調査しました： │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researched │ {list} | 調査： │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Researching │ {list} | 調査中： │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Ran │ `{n}` command<br>Ran │ `{n}` commands | 実行： │ `{n}`件のコマンド | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Ran │ `{n}` subagent<br>Ran │ `{n}` subagents | 実行： │ `{n}`件のサブエージェント | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Ran │ `{n}` tool<br>Ran │ `{n}` tools | 実行： │ `{n}`個のツール | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Ran │ `{n}` plugin step<br>Ran │ `{n}` plugin steps | 実行： │ `{n}`件のプラグインステップ | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Created │ `{n}` file<br>Created │ `{n}` files | 作成： │ `{n}`個のファイル | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Deleted │ `{n}` file<br>Deleted │ `{n}` files | 削除： │ `{n}`個のファイル | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Edited │ `{n}` file<br>Edited │ `{n}` files | 編集： │ `{n}`個のファイル | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Renamed │ `{n}` file<br>Renamed │ `{n}` files | 名前変更： │ `{n}`個のファイル | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Viewed │ `{n}` image<br>Viewed │ `{n}` images | 表示： │ `{n}`枚の画像 | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
+| Generated │ `{n}` image<br>Generated │ `{n}` images | 生成： │ `{n}`枚の画像 | timeline: header of a finished group (bb splits the summary at its first space); more concepts of the summary may follow the count (#263). The verb as a bare noun before ：, as the one-node template, so the header reads as the closed step's summary (#396) |
 | Waiting │ for approval on {list} | 承認を待っています： │ {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | 拒否しました： │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Searched files │ for `{name}` in `{name2}` | 検索しました： │ `{name2}` 内の「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |

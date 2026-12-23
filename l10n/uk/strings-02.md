@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy on select | Копіювати під час виділення | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
 | Copy pairing code | Копіювати код сполучення | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | Копіювати шлях | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | Копіювати відносний шлях | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
@@ -564,8 +565,8 @@
 | Expires in | Спливає через | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Expiring quota first | За скиданням | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Можливості плагіна | ToolsView (text) | `src/bb-0.51-02.json` |
-| Explored | Досліджено |  | `core.json` |
-| Exploring | Досліджує |  | `core.json` |
+| Explored | Вивчено |  | `core.json` |
+| Exploring | Вивчає |  | `core.json` |
 | Expo push relay URL | URL ретранслятора push-сповіщень Expo | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Exporting server data | Експорт даних сервера | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | Відкрити доступ | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -1012,6 +1013,5 @@
 | Hide footer | Приховати нижню панель | index (text) | `src/bb-0.51-03.json` |
 | Hide from | Приховати з | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | Прибрати з нижньої панелі | index (text) | `src/bb-0.51-03.json` |
-| Hide from list | Приховати зі списку | plugin thread-list (label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

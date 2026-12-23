@@ -1045,7 +1045,12 @@
  },
  {
   "en": "getbb.app rejected the new pairing.",
-  "zh-CN": "getbb.app 拒绝了新的配对。"
+  "zh-CN": ""
+ },
+ {
+  "en": "and try again.",
+  "zh-CN": "",
+  "context": "plugin:connect/app · tail"
  },
  {
   "en": "Getting a pairing code…",
@@ -1273,7 +1278,7 @@
  },
  {
   "en": "Install Docs",
-  "zh-CN": "安装 Docs"
+  "zh-CN": "安装插件“文档”"
  },
  {
   "en": "Install Emoji React",

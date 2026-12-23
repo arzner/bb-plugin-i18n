@@ -192,7 +192,7 @@
 | Add source | Quelle hinzufügen | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Add sub-task | Unteraufgabe hinzufügen | plugin tasks (text) | `src/bb-0.50-33.json` |
 | Add the required configuration, then reload the plugin. | Füge die erforderliche Konfiguration hinzu und lade das Plugin dann neu. |  | `src/bb-0.50-05.json` |
-| Add this file to a Docs vault before uploading images | Füge diese Datei einem Docs-Vault hinzu, bevor du Bilder hochlädst | plugin docs (text) | `src/bb-0.50-29.json` |
+| Add this file to a Docs vault before uploading images | Füge diese Datei einem Vault von „Dokumentation“ hinzu, bevor du Bilder hochlädst | plugin docs (text) | `src/bb-0.50-29.json` |
 | Add title | Titel hinzufügen | plugin prompt-library (text, placeholder) | `src/bb-0.50-31.json` |
 | Add to chat | Zum Chat hinzufügen | plugin plugin-api-docs, thread-detail (text, label, title) | `src/bb-0.50-18.json` |
 | Add to chat inserts a quote here | „Zum Chat hinzufügen“ fügt hier ein Zitat ein |  | `src/bb-0.50-05.json` |
@@ -333,6 +333,8 @@
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Ein Agent, der im bb-Server läuft und deine Rechner über seine Tools erreicht, sodass ein Thread zum Start weder Projekt noch Rechner braucht. Fügt bb harness zur Modellauswahl hinzu; bei einem Modellanbieter meldest du dich unter Einstellungen → Plugins → bb harness an. Solange dies aus ist, lassen sich Threads von bb harness lesen, aber nicht fortsetzen. | SettingsView (description) | `src/bb-0.52-01.json` |
 | An API key, which you enter next | Ein API-Schlüssel, den du als Nächstes eingibst | plugin mcp-gateway (cardRow.value) | `src/bb-0.52-mcp-cards.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Beim Erzeugen der Beschreibung des Ausdrucks ist ein Fehler aufgetreten. Prüfe die Syntax des Cron-Ausdrucks. | plugin automations (text) | `src/bb-0.50-28.json` |
+| and try again. | *kept in English on purpose* | plugin connect (tail) | `src/bb-0.50-29.json` |
+| and try again. | und es erneut versuchen.<br>*only next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164); the tail goes on from the link's infinitive, so the line reads whole. Alone the fragment stays English (an empty exact value) | `context.json` |
 | Android Studio | *kept in English on purpose* | thread-detail (android-studio) | `src/bb-0.51.json` |
 | Annotate elements | Elemente annotieren | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
 | Annotate elements is available in the desktop app | Elemente annotieren ist in der Desktop-App verfügbar | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
@@ -1008,10 +1010,5 @@
 | Close video preview | Videovorschau schließen | plugin-sdk-thread-members (text) | `src/bb-0.50-16.json` |
 | Close voice preferences | Spracheinstellungen schließen | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
 | CLOSED | GESCHLOSSEN | plugin github (closed) | `src/bb-0.50-31.json` |
-| Closed | Geschlossen | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.50-31.json` |
-| Closed | Geschlossen<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
-| closed | geschlossen<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
-| closed | geschl.<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“ | `context.json` |
-| closed | geschlossen<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

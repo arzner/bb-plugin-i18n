@@ -572,16 +572,16 @@ describe("list templates ({list}, #122)", () => {
     { en: "{n} list|{n} lists", text: "{n} список|{n} списка|{n} списков" },
     { en: "Step {n}", text: "Шаг {n}" },
     { en: "#{n} closed", text: "Задача #{n} закрыта" },
-    { en: "Explored {n} file|Explored {n} files", text: "Исследовано: {n} файл|Исследовано: {n} файла|Исследовано: {n} файлов" },
-    { en: "Explored {list}", text: "Исследовано: {list}" },
-    { en: "Exploring {list}", text: "Исследует {list}" },
+    { en: "Explored {n} file|Explored {n} files", text: "Изучено: {n} файл|Изучено: {n} файла|Изучено: {n} файлов" },
+    { en: "Explored {list}", text: "Изучено: {list}" },
+    { en: "Exploring {list}", text: "Изучает {list}" },
   ]);
 
   it("declines every item of a mixed exploration header on its own", () => {
-    expect(LIST_RU.translate("Explored 2 files, 1 search")).toBe("Исследовано: 2 файла, 1 поиск");
-    expect(LIST_RU.translate("Explored 1 search, 2 files, 5 lists")).toBe("Исследовано: 1 поиск, 2 файла, 5 списков");
-    expect(LIST_RU.translate("Exploring 1 file, 2 searches")).toBe("Исследует 1 файл, 2 поиска");
-    expect(LIST_RU.translate("Explored 21 lists")).toBe("Исследовано: 21 список");
+    expect(LIST_RU.translate("Explored 2 files, 1 search")).toBe("Изучено: 2 файла, 1 поиск");
+    expect(LIST_RU.translate("Explored 1 search, 2 files, 5 lists")).toBe("Изучено: 1 поиск, 2 файла, 5 списков");
+    expect(LIST_RU.translate("Exploring 1 file, 2 searches")).toBe("Изучает 1 файл, 2 поиска");
+    expect(LIST_RU.translate("Explored 21 lists")).toBe("Изучено: 21 список");
   });
 
   it("keeps the specific single-kind template for one kind", () => {
@@ -619,9 +619,9 @@ describe("list templates ({list}, #122)", () => {
     const ja = compilePatterns("ja", [
       { en: "{n} file|{n} files", text: "{n}個のファイル" },
       { en: "{n} search|{n} searches", text: "{n}回の検索" },
-      { en: "Explored {list}", text: "探索しました：{list}" },
+      { en: "Explored {list}", text: "探索：{list}" },
     ]);
-    expect(ja.translate("Explored 2 files, 1 search")).toBe("探索しました：2個のファイル、1回の検索");
+    expect(ja.translate("Explored 2 files, 1 search")).toBe("探索：2個のファイル、1回の検索");
     const zh = compilePatterns("zh-CN", [
       { en: "{n} file|{n} files", text: "{n} 个文件" },
       { en: "{n} search|{n} searches", text: "{n} 次搜索" },
@@ -638,19 +638,19 @@ describe("list templates ({list}, #122)", () => {
 
   it("reads the list's counts from the key, and no list over a line break", () => {
     const key = "Explored 2 files, 1 search";
-    expect(LIST_RU.match(key, undefined, (start, end) => key.slice(start, end))?.text).toBe("Исследовано: 2 файла, 1 поиск");
+    expect(LIST_RU.match(key, undefined, (start, end) => key.slice(start, end))?.text).toBe("Изучено: 2 файла, 1 поиск");
     const broken = "Explored 2 files,\n1 search";
     expect(LIST_RU.match(key, undefined, (start, end) => broken.slice(start, end))).toBeNull();
   });
 
   it("rejects plural forms and several list slots in one template", () => {
-    expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}|Исследованы: {list}" }])).toThrow(
+    expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Изучено: {list}|Исследованы: {list}" }])).toThrow(
       /one form/,
     );
     expect(() => compilePatterns("ru", [{ en: "Explored {list} and {list2}", text: "{list} и {list2}" }])).toThrow(
       /at most one/,
     );
-    expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}" }])).not.toThrow();
+    expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Изучено: {list}" }])).not.toThrow();
   });
 
   describe("a lone {list} (#264)", () => {
@@ -659,7 +659,7 @@ describe("list templates ({list}, #122)", () => {
       { en: "{n} interrupted", text: "прервано: {n}" },
       { en: "{n} file|{n} files", text: "{n} файл|{n} файла|{n} файлов" },
       { en: "Step {n}", text: "Шаг {n}" },
-      { en: "Explored {list}", text: "Исследовано: {list}" },
+      { en: "Explored {list}", text: "Изучено: {list}" },
       { en: "{list}", text: "{list}" },
     ]);
 
@@ -698,9 +698,9 @@ describe("work summaries of several concepts (#263)", () => {
     "{n} file|{n} files": "{n} файл|{n} файла|{n} файлов",
     "{n} search|{n} searches": "{n} поиск|{n} поиска|{n} поисков",
     "{n} command|{n} commands": "{n} команда|{n} команды|{n} команд",
-    "Explored {n} file|Explored {n} files": "Исследовано: {n} файл|Исследовано: {n} файла|Исследовано: {n} файлов",
-    "Explored {list}": "Исследовано: {list}",
-    "Exploring {list}": "Исследует {list}",
+    "Explored {n} file|Explored {n} files": "Изучено: {n} файл|Изучено: {n} файла|Изучено: {n} файлов",
+    "Explored {list}": "Изучено: {list}",
+    "Exploring {list}": "Изучает {list}",
     "Edited {n} file|Edited {n} files": "Изменено: {n} файл|Изменено: {n} файла|Изменено: {n} файлов",
     "Ran {n} command|Ran {n} commands": "Выполнено: {n} команда|Выполнено: {n} команды|Выполнено: {n} команд",
     "Running {n} command|Running {n} commands": "Выполняется: {n} команда|Выполняется: {n} команды|Выполняется: {n} команд",
@@ -712,10 +712,10 @@ describe("work summaries of several concepts (#263)", () => {
 
   it("translates each concept by its template and joins them as the language does", () => {
     expect(RU.translate("Explored 3 files, 1 search, edited 2 files, ran 1 command")).toBe(
-      "Исследовано: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
+      "Изучено: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
     );
     expect(RU.translate("Ran 2 commands, explored 1 file, 5 searches")).toBe(
-      "Выполнено: 2 команды; исследовано: 1 файл, 5 поисков",
+      "Выполнено: 2 команды; изучено: 1 файл, 5 поисков",
     );
     expect(RU.translate("Updated plan 2 times, ran 1 command")).toBe("План обновлён 2 раза; выполнено: 1 команда");
     expect(RU.match("Explored 3 files, 1 search, edited 2 files")?.template).toBe(
@@ -727,7 +727,7 @@ describe("work summaries of several concepts (#263)", () => {
     // Without the summary's own reading, "Ran {name}" read the rest as a name.
     const plain = compilePatterns("ru", RU_ENTRIES);
     expect(plain.translate("Ran 2 commands, explored 1 file")).toBe("Выполнено: 2 commands, explored 1 file");
-    expect(RU.translate("Ran 2 commands, explored 1 file")).toBe("Выполнено: 2 команды; исследовано: 1 файл");
+    expect(RU.translate("Ran 2 commands, explored 1 file")).toBe("Выполнено: 2 команды; изучено: 1 файл");
     // A concept no template of counts reads leaves the whole summary English.
     expect(RU.translate("Ran 2 commands, viewed 1 image")).toBeNull();
     expect(RU.translate("Ran 2 commands, deleted 1 file")).toBeNull();
@@ -800,8 +800,8 @@ describe("work summaries of several concepts (#263)", () => {
     const ru = patternsFor("ru");
     expect(ru.isLongSummary(long)).toBe(true);
     expect(translateValue({}, long, ru)).toBe(
-      "Исследовано: 100 файлов, 100 поисков, 100 списков; выполнено: 100 команд; переименовано: 100 файлов; " +
-        "исследовано в интернете: 100 поисковых запросов, 100 веб-страниц; сгенерировано: 100 изображений; " +
+      "Изучено: 100 файлов, 100 поисков, 100 списков; выполнено: 100 команд; переименовано: 100 файлов; " +
+        "изучено в интернете: 100 запросов, 100 веб-страниц; сгенерировано: 100 изображений; " +
         "просмотрено: 100 изображений; запущено: 100 субагентов; выполнено: 100 инструментов; план обновлён 100 раз; " +
         "выполнено: 100 шагов плагина",
     );
@@ -812,7 +812,7 @@ describe("work summaries of several concepts (#263)", () => {
   });
 
   it("translates the rest of a group's header after its verb", () => {
-    expect(RU.translate("2 commands, explored 1 file")).toBe("2 команды; исследовано: 1 файл");
+    expect(RU.translate("2 commands, explored 1 file")).toBe("2 команды; изучено: 1 файл");
     expect(RU.translate("3 files, 1 search, ran 1 command")).toBe("3 файла, 1 поиск; выполнено: 1 команда");
     // "plan 2 times" has no template of its own: a row takes it (rows.json).
     expect(RU.translate("plan 2 times, ran 1 command")).toBeNull();
@@ -893,8 +893,8 @@ describe("work summaries of several concepts (#263)", () => {
       ).translate("Explored 2 files, 1 search, ran 1 command");
     expect(cjk("zh-CN", "已探索 {list}", "已运行 {n} 条命令")).toBe("已探索 2F, 1S，已运行 1 条命令");
     expect(cjk("zh-TW", "已探索 {list}", "已執行 {n} 個命令")).toBe("已探索 2F, 1S，已執行 1 個命令");
-    expect(cjk("ja", "探索しました：{list}", "実行しました：{n}件のコマンド")).toBe(
-      "探索しました：2F, 1S、実行しました：1件のコマンド",
+    expect(cjk("ja", "探索：{list}", "実行：{n}件のコマンド")).toBe(
+      "探索：2F, 1S、実行：1件のコマンド",
     );
     expect(cjk("ko", "탐색함: {list}", "명령 {n}개 실행함")).toBe("탐색함: 2F, 1S, 명령 1개 실행함");
     // bb's own way where a language has no rule of its own.

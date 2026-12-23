@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to disable plugin | 停用插件失败 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 编辑失败 |  | `core.json` |
 | Failed to edit message | 无法编辑消息 | index (text) | `src/bb-0.51-06.json` |
 | Failed to edit queued message | 无法编辑排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
@@ -349,6 +350,7 @@
 | Generating image | 正在生成图片 | plugin provider-codex, thread-detail (pending, text) | `src/bb-0.51-10.json` |
 | Get a code | 获取配对码 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new code | 获取新代码 | SettingsView, plugin bb-account, plugin connect (text, linkLabel) | `src/bb-0.51-08.json` |
+| Get a new code | *kept in English next to "getbb.app rejected the new pairing."* | bb connect, a rejected pairing: "getbb.app rejected the new pairing.", the link "Get a new code" and " and try again." (#330). A row cannot cross the link (#164), and the tail after the link would keep bb's space before it, so the line stays English whole: the lead has an empty value, the link stays English here only (the other lines with this link translate it) | `context.json` |
 | Get a new code, then scan it or enter it on the other device. | 获取新代码，然后在另一台设备上扫描或输入。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Get a new command | 获取新命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Get a tour of its capabilities | 了解它的功能 |  | `src/bb-0.51-02.json` |
@@ -360,7 +362,7 @@
 | Get the latest app | 获取最新应用 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app 当前无法处理该请求，请一分钟后重试。 | plugin bb-account (unavailable) | `src/bb-0.51-08.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app 将忘记此 bb。在你重新登录之前，远程访问和托管服务将停止。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
-| getbb.app rejected the new pairing. | getbb.app 拒绝了新的配对。 | plugin connect (lead) | `src/bb-0.51-02.json` |
+| getbb.app rejected the new pairing. | *kept in English on purpose* | plugin connect (lead) | `src/bb-0.51-02.json` |
 | getbb.app rejected the new pairing. Try again. | getbb.app 拒绝了新的配对，请重试。 | plugin bb-account (unauthorized) | `src/bb-0.51-08.json` |
 | Getting a pairing code… | 正在获取配对码… | plugin connect (text) | `src/bb-0.51-02.json` |
 | Getting a sign-in code… | 正在获取登录代码… | plugin bb-account (text) | `src/bb-0.51-08.json` |
@@ -600,7 +602,7 @@
 | Install date unavailable | 安装日期不可用 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Install Dependabot | 安装 Dependabot |  | `src/bb-0.51-02.json` |
 | Install Disk Usage | 安装 Disk Usage |  | `src/bb-0.51-02.json` |
-| Install Docs | 安装 Docs |  | `src/bb-0.51-02.json` |
+| Install Docs | 安装插件“文档” |  | `src/bb-0.51-02.json` |
 | Install Emoji React | 安装 Emoji React |  | `src/bb-0.51-02.json` |
 | Install Floating Terminal | 安装 Floating Terminal |  | `src/bb-0.51-02.json` |
 | Install Fonts | 安装 Fonts |  | `src/bb-0.51-02.json` |
@@ -661,7 +663,7 @@
 | Interrupted workflow: | 工作流被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Invalid custom theme name | 自定义主题名称无效 | index (text) | `src/bb-0.51-06.json` |
 | Invalid diff target | 差异目标无效 | index (text) | `src/bb-0.51-06.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 无效的 Docs 链接。应包含保管库以及 Markdown 或 HTML 路径。 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 无效的“文档”链接。应包含保管库以及 Markdown 或 HTML 路径。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Invalid git branch name | Git 分支名称无效 | index, plugin git, thread-detail (message) | `src/bb-0.51-06.json` |
 | Invalid hook call | 无效的 Hook 调用 |  | `src/bb-0.51-02.json` |
 | Invalid local path | 本地路径无效 |  | `src/bb-0.51-02.json` |
@@ -1010,6 +1012,5 @@
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 跨项目和文件夹管理计划的 bb 工作。自动化无需手动输入提示词即可运行周期性或一次性任务。 | plugin automations (description) | `src/bb-0.51-03.json` |
 | Managed in | 管理于 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Manual | 手动 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-05.json` |
-| Manual compact buffer | 手动压缩缓冲区 |  | `src/claude-code-context.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
