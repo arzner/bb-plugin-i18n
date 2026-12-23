@@ -2751,6 +2751,15 @@ plus one), a wait for one of the translator's timers runs on fake timers,
 and only a test whose size is the point (bb's cap of 100 CSV columns) gets a
 timeout of its own, with the reason beside it.
 
+A test file that needs Google Chrome starts it with `vitest.chrome.ts`
+(#454): `chromeForFile()` for a whole file (a `beforeAll` of its own),
+`startChrome()` inside a case. A try gets 30 s (a start takes 0.2 s on an
+idle host and once took over 10 s, vitest's hook timeout, on a loaded CI
+runner), and a failed or stuck try is followed by one more with a fresh
+Chrome; the hook or case gets room for both (`CHROME_START_BUDGET`). There
+is no global timeout. Without Chrome the file's cases are skipped, except in
+CI.
+
 A form's controls named like one of its members hide that member on the
 form (`<form><input name="matches"></form>`: `form.matches` is the input;
 `name="parentElement"` turns a climb up the page into a cycle). So the

@@ -7,8 +7,9 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { chromium } from "playwright-core";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
+
+import { chromeForFile } from "../vitest.chrome.ts";
 
 import {
   ATTRIBUTE_PROTECTED_SELECTOR,
@@ -60,19 +61,7 @@ const PAGE = `<!doctype html><html><body><main>
   <form data-queued-message-wait><span class="truncate">Archivieren</span></form>
 </main></body></html>`;
 
-let browser = null;
-
-beforeAll(async () => {
-  try {
-    browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
-  } catch (error) {
-    if (process.env.CI) throw error;
-  }
-});
-
-afterAll(async () => {
-  await browser?.close();
-});
+const chrome = chromeForFile();
 
 /**
  * `scanPage` on `PAGE` with `scope`, the form's fields named after every
@@ -80,7 +69,7 @@ afterAll(async () => {
  * prefix): the same fields either way.
  */
 async function scanned(scope, hide) {
-  const page = await browser.newPage();
+  const page = await chrome.browser.newPage();
   try {
     await page.setContent(PAGE);
     // As the check's init script would have it, before the page's own code.
@@ -121,14 +110,14 @@ async function scanned(scope, hide) {
 
 describe("scanPage over a form whose named fields cover its members (#361)", () => {
   it("scans a scope that is such a form as one whose fields cover nothing", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     const covered = await scanned("[data-scope]", true);
     expect(covered).toEqual(await scanned("[data-scope]", false));
     expect(covered).toMatchObject({ translated: 2, left: ["Settings"], clipped: [], placeholders: [] });
   });
 
   it("scans a page that holds one", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     const covered = await scanned(null, true);
     expect(covered).toEqual(await scanned(null, false));
     // A queued message's wait above the queue that is such a form too (src/queued-status.ts).
@@ -196,7 +185,7 @@ const NESTED_PAGE = `<!doctype html><html><body><main>
 </main></body></html>`;
 
 async function scanNested(scope = null, unclipped = null) {
-  const page = await browser.newPage();
+  const page = await chrome.browser.newPage();
   try {
     await page.setContent(NESTED_PAGE);
     await page.addScriptTag({ content: nestedScript });
@@ -237,7 +226,7 @@ async function scanNested(scope = null, unclipped = null) {
 
 describe("scanPage: labels whose words sit in child elements (#72)", () => {
   it("measures the element that cuts them, where bb's English fits", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     const { clipped, nested, shown } = await scanNested();
     const texts = nested.map(({ text }) => text);
     // A clamped description and a truncated button with their words in a span.
@@ -272,7 +261,7 @@ describe("scanPage: labels whose words sit in child elements (#72)", () => {
   });
 
   it("measures no label bb cuts by design through what holds it", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     // The span of the clamped description stands for a label of UNCLIPPED_SELECTOR.
     const { nested } = await scanNested(null, "#clamped > span");
     const texts = nested.map(({ text }) => text);
@@ -282,7 +271,7 @@ describe("scanPage: labels whose words sit in child elements (#72)", () => {
   });
 
   it("measures them inside a scope too", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     const { nested } = await scanNested("#button");
     expect(nested.map(({ text }) => text)).toEqual([t("Archive")]);
   });
@@ -294,7 +283,7 @@ describe("scanPage: labels whose words sit in child elements (#72)", () => {
 
 describe("scanPage: the usage panel's window buttons, in their spans only (#206)", () => {
   it("counts their translations and measures their clipping, and nowhere else", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     const { usageWindow } = await import("../src/dictionaries/de.ts");
     const { USAGE_LEFT_TEXTS, USAGE_NAME_TEXTS } = await import("../src/usage-panel.ts");
     const { USAGE_WINDOW_LEFT_SELECTOR, USAGE_WINDOW_NAME_SELECTOR } = await import("../src/translate.ts");
@@ -319,7 +308,7 @@ describe("scanPage: the usage panel's window buttons, in their spans only (#206)
       <div role="tabpanel"><section aria-label="Claude Code"><div><h3>Claude Code</h3></div>${button("5h", "2h 33m")}${button("7d", "now")}</section></div>
       <p id="age" style="width: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 12px sans-serif">5h</p><p id="elsewhere">5 Std.</p>
     </body></html>`;
-    const page = await browser.newPage();
+    const page = await chrome.browser.newPage();
     try {
       await page.setContent(html);
       await page.addScriptTag({ content: script });
@@ -362,7 +351,7 @@ describe("scanPage: the usage panel's window buttons, in their spans only (#206)
 
 describe("scanPage: a usage location's name in its pickers is not scored (#443)", () => {
   it("leaves out the name where bb's label of the picker says it is one, in English or the language's words", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     const { default: dictionary, nameHints } = await import("../src/dictionaries/ru.ts");
     const selectors = await import("../src/translate.ts");
     const usageNames = usageNameInputs({
@@ -405,7 +394,7 @@ describe("scanPage: a usage location's name in its pickers is not scored (#443)"
       <div role="menu" aria-labelledby="s2"><div role="menuitem">${icon("Laptop")}<span class="min-w-0 flex-1 truncate">Team Pool</span></div></div>
       <div role="menu" aria-labelledby="s3"><div role="menuitem">${icon("Laptop")}<span class="min-w-0 flex-1 truncate">Archive</span></div></div>
     </body></html>`;
-    const page = await browser.newPage();
+    const page = await chrome.browser.newPage();
     try {
       await page.setContent(html);
       await page.addScriptTag({ content: script });
@@ -430,7 +419,7 @@ describe("scanPage: a usage location's name in its pickers is not scored (#443)"
 
 describe("usagePanelState: the usage panel once bb loaded it (#206)", () => {
   it("tells bb's loading and refreshing from the panel it loaded, with and without windows", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     const panel = (header, body) =>
       `<section id="usage-panel"><div data-provider-usage-header=""><span>Usage</span><div><button aria-haspopup="menu">bb</button></div>` +
       `<button type="button" aria-label="Reload provider usage"${header}>↻</button><button aria-label="Collapse provider usage">x</button></div>` +
@@ -445,7 +434,7 @@ describe("usagePanelState: the usage panel once bb loaded it (#206)", () => {
       signedOut: panel("", account("<p>Run `codex` on the machine to sign in.</p>")),
       windows: panel("", account(windowButton + windowButton)),
     };
-    const page = await browser.newPage();
+    const page = await chrome.browser.newPage();
     try {
       const read = {};
       for (const [name, html] of Object.entries(states)) {
@@ -468,12 +457,12 @@ describe("usagePanelState: the usage panel once bb loaded it (#206)", () => {
 
 describe("recordTitles: an address that changes while the title stays (#110)", () => {
   it("records bb's title at the new address before the plugin translates it there", async (context) => {
-    if (browser === null) context.skip();
+    if (chrome.browser === null) context.skip();
     const { DICTIONARIES, TITLES } = await import("../src/dictionaries/index.ts");
     const { compilePatterns } = await import("../src/patterns.ts");
     const { TITLE_PATTERN_OPTIONS, compileTitles } = await import("../src/titles.ts");
     const rules = titleRules({ locale: "de", titles: TITLES.de, dictionary: DICTIONARIES.de, compileTitles, compilePatterns, options: TITLE_PATTERN_OPTIONS });
-    const page = await browser.newPage();
+    const page = await chrome.browser.newPage();
     try {
       await page.route("http://livecheck.test/**", (route) =>
         route.fulfill({ contentType: "text/html", body: "<!doctype html><html><head><title>bb</title></head><body></body></html>" }),

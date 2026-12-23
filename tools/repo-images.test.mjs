@@ -11,8 +11,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { chromium } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { CHROME_START_BUDGET, startChrome } from "../vitest.chrome.ts";
 
 import { LIVE_PORTS, guardEnv } from "./livecheck-report.mjs";
 
@@ -126,14 +127,9 @@ describe("repo-images: the live check's checks of --base and --route (#424)", ()
 
 /** Whether Chrome can be started here as the tool starts it; outside CI a test without it is skipped. */
 async function chromeHere() {
-  try {
-    const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
-    await browser.close();
-    return true;
-  } catch (error) {
-    if (process.env.CI) throw error;
-    return false;
-  }
+  const browser = await startChrome();
+  await browser?.close();
+  return browser !== null;
 }
 
 describe("repo-images: Chrome kept off the guarded ports (#424)", () => {
@@ -152,5 +148,5 @@ describe("repo-images: Chrome kept off the guarded ports (#424)", () => {
     expect(existsSync(join(out, "social-preview.png"))).toBe(true);
     expect(result.stderr).toMatch(new RegExp(`kept the browser off http://127\\.0\\.0\\.1:${blocked}/fetch`));
     expect(hits).toEqual([]);
-  }, 120_000);
+  }, CHROME_START_BUDGET + 120_000);
 });

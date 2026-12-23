@@ -4,8 +4,9 @@
 // 38887. Without Chrome they are skipped, except in CI.
 import { createServer } from "node:http";
 
-import { chromium } from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { CHROME_START_BUDGET, startChrome } from "../vitest.chrome.ts";
 
 import { browserArgs, portOf } from "./livecheck-report.mjs";
 
@@ -69,17 +70,7 @@ afterAll(async () => {
 });
 
 /** Chrome as the live check launches it (CHROME_PATH or the "chrome" channel), with `args`; null without one outside CI. */
-async function launch(args) {
-  try {
-    return await chromium.launch({
-      ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
-      args,
-    });
-  } catch (error) {
-    if (process.env.CI) throw error;
-    return null;
-  }
-}
+const launch = (args) => startChrome({ args });
 
 /**
  * Opens each path in a page of its own (a failed navigation would interrupt
@@ -121,7 +112,7 @@ describe("the browser's guard (#346)", () => {
     } finally {
       await browser.close();
     }
-  }, 60000);
+  }, CHROME_START_BUDGET + 60_000);
 
   it("with it, nothing reaches the port: not a redirect's next hop, an image, a fetch at any address or a WebSocket", async (context) => {
     const browser = await launch(browserArgs([blocked]));
@@ -145,5 +136,5 @@ describe("the browser's guard (#346)", () => {
     } finally {
       await browser.close();
     }
-  }, 60000);
+  }, CHROME_START_BUDGET + 60_000);
 });

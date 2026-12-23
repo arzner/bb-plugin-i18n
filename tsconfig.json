@@ -31,6 +31,8 @@
     "hooks",
     "server.test.ts",
     "vitest.config.ts",
-    "vitest.setup.ts"
+    "vitest.setup.ts",
+    "vitest.chrome.ts",
+    "vitest.chrome.test.ts"
   ]
 }
