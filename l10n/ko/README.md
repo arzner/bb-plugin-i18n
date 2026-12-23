@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 843 |
-| hints with the name their place shows | 216 |
+| hints with the name their place shows | 230 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
 | sentences translated as one unit | 120 |
@@ -1161,6 +1161,20 @@ in its place, never for another label of the same shape.
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: 계정의 사용량 창 중 하나가 95% 이상 사용되었습니다. |
 | Reading on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}`에서 읽는 중 |
 | Read on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | `{name}`에서 읽음 |
+| Install `{name}`? | the Plugins page, the title of the dialog that installs a plugin (the plugin's name); the Plugins page, the button of the dialog that installs a plugin (the plugin's name) | “`{name}`” 플러그인을 설치할까요? |
+| Install `{name}`? | the Plugins page, the title of the dialog that installs a plugin bb bundles (the plugin's name); the Plugins page, the button of the dialog that installs a plugin bb bundles (the plugin's name) | “`{name}`” 플러그인을 설치할까요? |
+| Install `{name}` | the Plugins page, the title of the dialog that installs a plugin bb bundles (the plugin's name); the Plugins page, the button of the dialog that installs a plugin bb bundles (the plugin's name) | “`{name}`” 설치 |
+| Install `{name}` | the Plugins page, the title of the dialog that installs a plugin (the plugin's name); the Plugins page, the button of the dialog that installs a plugin (the plugin's name) | `{name}` 설치 |
+| Currently `{name}` | the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed; the Plugins page, a plugin's update badge (the version) | 현재 버전: `{name}` |
+| Failed on `{name}`. | the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed; the Plugins page, a plugin's update badge (the version) | `{name}`에 실패했습니다. |
+| Update to `{name}` | the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed; the Plugins page, a plugin's update badge (the version) | `{name}` 버전으로 업데이트 |
+| Currently using `{name}`. | Settings → AI services, the description of the choice "Automatic" (the service bb picks) | 현재 `{name}` 사용 중입니다. |
+| `{name}` needs configuration | the composer's notice of a machine provider that needs configuration (the provider's name) | `{name}` 구성 필요 |
+| `{name}` needs setting up. | the composer's notice of a machine provider that needs configuration (the provider's name) | `{name}` 설정이 필요합니다. |
+| Set up on `{name}`… | the composer's machine picker, the option that sets the project up on a machine (the machine's name) | `{name}`에서 설정… |
+| `{name}` is paused | the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name) | “`{name}`” 머신이 일시 중지됨 |
+| Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | `{name}` 브랜치보다 뒤처짐 |
+| Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | `{name}` 브랜치와 충돌 |
 
 ## The sidebar's usage panel
 

@@ -1074,5 +1074,19 @@
   { "en": "Kimi Code device token request failed with status {n}", "es": "La solicitud del token de dispositivo de Kimi Code falló con el estado {n}" },
   { "en": "Kimi Code device token request failed (status {n})", "es": "La solicitud del token de dispositivo de Kimi Code falló (estado {n})" },
   { "en": "Meta device token request failed with status {n}", "es": "La solicitud del token de dispositivo de Meta falló con el estado {n}" },
-  { "en": "OpenAI Codex device auth failed with status {n}", "es": "La autorización del dispositivo de OpenAI Codex falló con el estado {n}" }
+  { "en": "OpenAI Codex device auth failed with status {n}", "es": "La autorización del dispositivo de OpenAI Codex falló con el estado {n}" },
+  { "en": "Install {name}?", "es": "¿Instalar el plugin «{name}»?", "place": "plugin-install" },
+  { "en": "Install {name}?", "es": "¿Instalar el plugin «{name}»?", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "es": "Instalar «{name}»", "place": "bundled-plugin-install" },
+  { "en": "Install {name}", "es": "Instalar {name}", "place": "plugin-install" },
+  { "en": "Currently {name}", "es": "Versión actual: {name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "es": "Falló el {name}.", "place": "plugin-update" },
+  { "en": "Update to {name}", "es": "Actualizar a {name}", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "es": "Ahora se usa {name}.", "place": "ai-service" },
+  { "en": "{name} needs configuration", "es": "{name} necesita configuración", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "es": "{name} necesita configurarse.", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "es": "Configurar en {name}…", "place": "machine-setup" },
+  { "en": "{name} is paused", "es": "La máquina «{name}» está en pausa", "place": "worktree-paused" },
+  { "en": "Behind {name}", "es": "Por detrás de {name}", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "es": "Conflictos con {name}", "place": "pull-request-status" }
 ]

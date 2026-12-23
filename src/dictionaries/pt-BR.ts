@@ -6197,6 +6197,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name}: an account usage window is at least 95% used.", text: "{name}: uma janela de uso de uma conta já está pelo menos 95% usada.", place: "usage-tab" },
   { en: "Reading on {name}", text: "Lendo em {name}", place: "tool-row" },
   { en: "Read on {name}", text: "Lido em {name}", place: "tool-row" },
+  { en: "Install {name}?", text: "Instalar o plugin “{name}”?", place: "plugin-install" },
+  { en: "Install {name}?", text: "Instalar o plugin “{name}”?", place: "bundled-plugin-install" },
+  { en: "Install {name}", text: "Instalar “{name}”", place: "bundled-plugin-install" },
+  { en: "Install {name}", text: "Instalar {name}", place: "plugin-install" },
+  { en: "Currently {name}", text: "Versão atual: {name}", place: "plugin-update" },
+  { en: "Failed on {name}.", text: "Falhou em {name}.", place: "plugin-update" },
+  { en: "Update to {name}", text: "Atualizar para {name}", place: "plugin-update" },
+  { en: "Currently using {name}.", text: "Usando {name} no momento.", place: "ai-service" },
+  { en: "{name} needs configuration", text: "{name} precisa de configuração", place: "provider-setup" },
+  { en: "{name} needs setting up.", text: "{name} precisa ser configurado.", place: "provider-setup" },
+  { en: "Set up on {name}…", text: "Configurar em {name}…", place: "machine-setup" },
+  { en: "{name} is paused", text: "A máquina “{name}” está pausada", place: "worktree-paused" },
+  { en: "Behind {name}", text: "Atrás de {name}", place: "pull-request-status" },
+  { en: "Conflicts with {name}", text: "Conflitos com {name}", place: "pull-request-status" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

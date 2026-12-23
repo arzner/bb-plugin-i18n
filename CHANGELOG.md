@@ -3,6 +3,28 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.111 (bb 0.52.0)
+
+- Labels around one free value, read in their places only (#375, part 1):
+  one table of place and shape (`LABEL_PLACES` in src/name-hints.ts) and
+  one reader for all, the value read from the label by the entry's words
+  and kept as written, the place told by bb's own words beside it and read
+  again when they come, change or go. In all nine languages: the Plugins
+  page's install dialog ("Install <plugin>?" and its button; a plugin bb
+  bundles in the glossary's words), the update
+  dialog ("Currently <version>", "Failed on <date>.") and a plugin's
+  update badge ("Update to <version>", with its tooltip); Settings → AI
+  services' "Currently using <service>."; the composer's notice of a
+  machine provider that needs configuration ("<provider> needs
+  configuration", "<provider> needs setting up.") and the machine picker's
+  "Set up on <machine>…"; the Git plugin's "<machine> is paused"; GitHub
+  PR Status's "Behind <branch>" and "Conflicts with <branch>". The same
+  words anywhere else stay as written, and a name that reads like bb's
+  words stays the name ("Machine is paused" of a machine named "Machine").
+- bb's build and its commits ahead (a source checkout of bb) and the Modal
+  plugin's size preset in the composer stay English on purpose, in a group
+  of their own in templates-excluded.json.
+
 ## 0.12.110 (bb 0.52.0)
 
 Live check robustness; nothing the plugin ships changed.

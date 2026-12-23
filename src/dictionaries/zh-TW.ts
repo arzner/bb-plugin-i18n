@@ -6251,6 +6251,20 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name}: an account usage window is at least 95% used.", text: "{name}：某個帳號的用量視窗已用至少 95%。", place: "usage-tab" },
   { en: "Reading on {name}", text: "正在 {name} 上讀取", place: "tool-row" },
   { en: "Read on {name}", text: "已在 {name} 上讀取", place: "tool-row" },
+  { en: "Install {name}?", text: "安裝外掛「{name}」？", place: "plugin-install" },
+  { en: "Install {name}?", text: "安裝外掛「{name}」？", place: "bundled-plugin-install" },
+  { en: "Install {name}", text: "安裝「{name}」", place: "bundled-plugin-install" },
+  { en: "Install {name}", text: "安裝 {name}", place: "plugin-install" },
+  { en: "Currently {name}", text: "目前版本：{name}", place: "plugin-update" },
+  { en: "Failed on {name}.", text: "失敗於 {name}。", place: "plugin-update" },
+  { en: "Update to {name}", text: "更新到 {name}", place: "plugin-update" },
+  { en: "Currently using {name}.", text: "目前使用 {name}。", place: "ai-service" },
+  { en: "{name} needs configuration", text: "{name} 需要設定", place: "provider-setup" },
+  { en: "{name} needs setting up.", text: "{name} 需要設定。", place: "provider-setup" },
+  { en: "Set up on {name}…", text: "在 {name} 上設定…", place: "machine-setup" },
+  { en: "{name} is paused", text: "機器「{name}」已暫停", place: "worktree-paused" },
+  { en: "Behind {name}", text: "落後於 {name}", place: "pull-request-status" },
+  { en: "Conflicts with {name}", text: "與 {name} 衝突", place: "pull-request-status" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

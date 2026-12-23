@@ -15,7 +15,23 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
-import { readNotice, translateNotice, type NameHintEntry, type NoticeBody, type NoticeRow, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
+import {
+  LABEL_PLACES,
+  readLabel,
+  readNotice,
+  toldHolds,
+  toldOf,
+  translateNotice,
+  type LabelHolder,
+  type LabelPlace,
+  type LabelTold,
+  type NameHintEntry,
+  type NoticeBody,
+  type NoticeRow,
+  type NamePlace,
+  type NameHintRules,
+  type PlaceNames,
+} from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
@@ -678,6 +694,17 @@ const ACCOUNT_LABEL = ":scope > div:first-child > div:first-child > span:first-c
 const CONNECTION_NAME = ":scope > span:nth-child(2) > span:first-child";
 /** An automation's name in its row: the text of the row's button. */
 const AUTOMATION_ROW_NAME = ":scope > span:nth-child(2) > button:first-child > span > span:first-child";
+/**
+ * The longest text of bb's that tells a place of the table (#375,
+ * `labelTold`): a sentence beside a label. Longer is no such text.
+ */
+const TOLD_TEXT_LENGTH = 400;
+/** The rows of the table whose label is a text that bb's words beside it tell (`queueToldLabels`). */
+const TOLD_TEXT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPlace[]).filter(
+  (row) => row.told !== undefined && row.holds.includes("text"),
+);
+/** Their scopes, one selector. */
+const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
 const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
 /** The developer plugins (#160): their pages and panels, by the plugin bb names on their root. */
@@ -2063,6 +2090,7 @@ export class Translator {
         this.queueUsagePanel(record.target);
         if (places !== null) this.queueProviderNotice(record.target);
         if (places !== null) this.queueToldTitle(record.target);
+        if (places !== null) this.queueToldLabels(record.target);
         if (places !== null) this.queueToolCard(record.target);
         this.queueChildToggle(record.target);
       } else if (record.type === "attributes") {
@@ -2156,6 +2184,7 @@ export class Translator {
           this.queueLabelledMenus(added);
           this.queueUsagePanel(added, true);
           if (places !== null) this.queueProviderNotice(added, true);
+          if (places !== null) this.queueToldLabels(added);
           // A timeline row's leading icon bb added beside its title (#358).
           if (added.nodeType === Node.ELEMENT_NODE) this.queueIconRow(added as Element);
           // A tool card's ask bb put in place of another (#379).
@@ -2166,6 +2195,7 @@ export class Translator {
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
           if (places !== null) this.queueProviderNotice(record.target);
+          if (places !== null) this.queueToldLabels(record.target);
           for (const removed of record.removedNodes) {
             places?.removed(removed, record.target);
             // A provider's notice lost its alert: the section's hint is
@@ -2340,6 +2370,32 @@ export class Translator {
     }
     const dialog = element.closest(DIALOG);
     if (dialog !== null) this.queueDialogTitle(dialog, element);
+  }
+
+  /**
+   * bb changed something (`node`: a changed text, an added node, the parent
+   * of a removed one) where the words stand that tell a place of the table
+   * (#375, `LABEL_PLACES`' `told`): the labels that read them in that scope
+   * are read again, also those of ours that look done, whichever bb wrote
+   * first; told words that came, changed or went make the label the
+   * place's, or no longer: where a row's label may stand (`reread`, its
+   * element by default: a description that is no longer the title's
+   * neighbour is read again too). A change inside the label itself is
+   * queued anyway. Only the rows whose label is a text: a hint's place there (a
+   * provider's notice's section) is read again by its own place's code
+   * (`queueProviderNotice`).
+   */
+  private queueToldLabels(node: Node): void {
+    const changed = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    if (changed == null) return;
+    for (let scope = changed.closest(TOLD_SCOPES); scope !== null; scope = scope.parentElement?.closest(TOLD_SCOPES) ?? null) {
+      for (const row of TOLD_TEXT_ROWS) {
+        if (!toldOf(row).some((told) => scope.matches(told.scope))) continue;
+        for (const label of scope.querySelectorAll(row.reread ?? row.element)) {
+          if (!label.contains(changed)) this.requeueTexts(label);
+        }
+      }
+    }
   }
 
   /**
@@ -3322,6 +3378,11 @@ export class Translator {
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
+    // A label around one free value in a place of the table (#375).
+    if (attribute === "aria-label" || attribute === "title") {
+      const label = this.labelPlace(element, element, attribute, english);
+      if (label !== undefined) return label;
+    }
     const place = this.namePlace(element, attribute, english);
     if (place === null) return undefined;
     for (const names of place.names) {
@@ -3702,6 +3763,64 @@ export class Translator {
   }
 
   /**
+   * The translation of `english`, a label bb builds around one free value
+   * in a place of the table (name-hints.ts `LABEL_PLACES`, #375): `self` is
+   * its text (`holder` "text") or the element whose hint it is, `element`
+   * the label's element. The place is the first row whose element `element`
+   * is (a text its only child, unless the row's text is a `piece`) and whose
+   * `told` words stand beside it, read as bb's English, with the value the
+   * label holds (`labelTold`). There the user's own entry for the whole
+   * label is theirs (`undefined`, the usual way, #191); else the place's
+   * entry with the value read from the label by its words (`readLabel`) and
+   * kept as written, or `null` (English): no other entry reads a label
+   * there, an exact one neither (a machine named "Machine" keeps its name
+   * in "Machine is paused", an entry of bb's own words elsewhere).
+   * `undefined` where the label is in no such place.
+   */
+  private labelPlace(self: Node, element: Element, holder: LabelHolder, english: string): string | null | undefined {
+    if (this.nameHints === null) return undefined;
+    for (const row of this.nameHints.labelRows(english, holder)) {
+      if (holder === "text" && row.piece !== true && element.childNodes.length !== 1) continue;
+      if (!element.matches(row.element)) continue;
+      const reading = readLabel(row, english);
+      if (!toldOf(row).every((told) => this.labelTold(element, told, reading?.names ?? []))) continue;
+      if (this.userLabel(self, element, english)) return undefined;
+      if (reading === null) return null;
+      const shown = row.shown === "bb-plugin" ? reading.names.map((name) => this.bundledPluginName(name)) : reading.names;
+      return this.nameHints.translate(row.place as NamePlace, english, reading.names, shown) ?? null;
+    }
+    return undefined;
+  }
+
+  /**
+   * `name`, a plugin bb bundles, as its row on the Plugins page shows it:
+   * its exact entry (the glossary's plugin names, "Theme Preview" →
+   * «Предпросмотр темы»), or as written where none knows it.
+   */
+  private bundledPluginName(name: string): string {
+    const resolution = resolveValue(this.dictionary, name);
+    return resolution.output ?? name;
+  }
+
+  /**
+   * Whether bb's words of `told` stand beside `element`, a label's element
+   * in a place of the table (#375): an element `told.at` in its closest
+   * `told.scope`, not the label's own nor one around it, whose whole text read
+   * as bb's English (our translations under it read as their originals) is
+   * one of `told.english` with `names`, the values the label holds.
+   */
+  private labelTold(element: Element, told: LabelTold, names: readonly string[]): boolean {
+    const scope = element.closest(told.scope);
+    if (scope === null) return false;
+    for (const candidate of scope.querySelectorAll(told.at)) {
+      if (candidate.contains(element)) continue;
+      const text = this.englishTextOf(candidate, true, TOLD_TEXT_LENGTH).trim();
+      if (text.length > 0 && told.english.some((english) => toldHolds(english, names, text))) return true;
+    }
+    return false;
+  }
+
+  /**
    * The translation of `english`, a text bb writes around a name in one
    * place (#353), by the place's name hints only, the name read from the
    * text itself (`namedTextPlace`): the notice at the end of a thread's
@@ -3726,6 +3845,9 @@ export class Translator {
       return this.noticeText(english, notice) ?? undefined;
     }
     if (!this.nameHints.fits(english)) return undefined;
+    // A label around one free value in a place of the table (#375).
+    const label = this.labelPlace(node, parent, "text", english);
+    if (label !== undefined) return label;
     const found = this.namedTextPlace(node, parent, english);
     if (found === null || this.userLabel(node, parent, english)) return undefined;
     return this.nameHints.translate(found.place, english, found.name);
@@ -3734,6 +3856,7 @@ export class Translator {
   /** Whether `english` has the words of a text place's label (`namedTextPlace`), whatever the place. */
   private mayBeNamedText(english: string): boolean {
     if (this.nameHints === null) return false;
+    if (this.nameHints.labelRows(english, "text").length > 0) return true;
     if (
       !english.endsWith(HOST_DISCONNECTED) &&
       !MENU_ITEM_LEADS.some(([word]) => english.startsWith(word)) &&
