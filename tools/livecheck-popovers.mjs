@@ -679,7 +679,10 @@ export function popupKind(mark) {
  */
 export function popupOpen(mark) {
   const popup = document.querySelector(`[${mark}]`);
-  if (!popup || popup.getClientRects().length === 0) return false;
+  if (!popup || popup.closest("[inert]")) return false;
+  // As `findPopup` and `markPopups` have it shown: a box with a size.
+  const box = popup.getBoundingClientRect();
+  if (box.width <= 0 || box.height <= 0) return false;
   // Only Radix's wrapper says it by its content; any other popup by itself.
   const wrapper = popup.hasAttribute("data-radix-popper-content-wrapper");
   const closing = wrapper && popup.firstElementChild?.getAttribute("data-state") === "closed";

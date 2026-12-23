@@ -592,6 +592,10 @@ describe("the pass in the page", () => {
       // The hover's timer takes inert away: now it is shown, and new.
       await page.evaluate(() => document.getElementById("mounted").removeAttribute("inert"));
       expect(await page.evaluate(findPopup, ["#late", POPUPS, SEEN_MARK, POPUP_MARK])).toBe("menu");
+      expect(await page.evaluate(popupOpen, POPUP_MARK)).toBe(true);
+      // Escape puts it back under inert: closed, no second Escape.
+      await page.evaluate(() => document.getElementById("mounted").setAttribute("inert", ""));
+      expect(await page.evaluate(popupOpen, POPUP_MARK)).toBe(false);
     });
   });
 
