@@ -11,9 +11,9 @@
 | Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
 | Explore plugin workshop | Исследовать мастерскую плагинов |  | `src/wave6.json` |
 | Explore project threads | Исследовать треды проекта |  | `src/wave6.json` |
-| Explored | Исследовано |  | `src/wave2-08.json` |
+| Explored | Изучено |  | `src/wave2-08.json` |
 | Explored 14 commits | Изучено 14 коммитов |  | `src/wave2-05.json` |
-| Exploring | Исследует |  | `src/wave2-08.json` |
+| Exploring | Изучает |  | `src/wave2-08.json` |
 | Expo push relay URL | URL ретранслятора push-уведомлений Expo | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
 | Exporting server data | Экспорт данных сервера | server-move (text) | `src/bb-0.50.json` |
 | Expose | Открыть доступ | plugin connect (text) | `src/bb-0.50-plugins.json` |

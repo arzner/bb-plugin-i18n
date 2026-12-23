@@ -585,8 +585,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     «{n} comandos executados»: «{n} arquivo(s) criado(s) / excluído(s) /
     editado(s) / renomeado(s)», «{n} imagem vista / imagens vistas», «{n}
     imagem gerada / imagens geradas», «{n} subagente(s) executado(s)»,
+    «{n} ferramenta(s) usada(s)» (not «executada(s)»: shorter, so the
+    commonest summaries of two concepts fit a phone's row, #396),
     «Plano atualizado {n} vez / vezes»; web research as exploration:
-    «Pesquisou 2 consultas de busca, 1 página web». In progress, the gerund
+    «Pesquisou 2 consultas, 1 página web» («consulta» alone, #396). In progress, the gerund
     first: «Criando / Excluindo / Editando / Renomeando {n} arquivo(s)»,
     «Vendo / Gerando {n} imagem(ns)», «Executando {n} comando(s) /
     subagente(s) / ferramenta(s) / etapa(s) de plugin», «Pesquisando …»,

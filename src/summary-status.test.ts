@@ -93,7 +93,7 @@ describe("the status in a work summary's hint (summary-status.ts)", () => {
   it("joins with full-width parentheses after Chinese and Japanese text only", () => {
     expect(joinSummaryStatus("Выполнено: 2 команды", "1 ошибка")).toBe("Выполнено: 2 команды (1 ошибка)");
     expect(joinSummaryStatus("已执行 2 条命令", "1 个错误")).toBe("已执行 2 条命令（1 个错误）");
-    expect(joinSummaryStatus("探索しました：2個のファイル", "1件のエラー")).toBe("探索しました：2個のファイル（1件のエラー）");
+    expect(joinSummaryStatus("探索：2個のファイル", "1件のエラー")).toBe("探索：2個のファイル（1件のエラー）");
     expect(joinSummaryStatus("명령 2개 실행함", "오류 1개")).toBe("명령 2개 실행함 (오류 1개)");
   });
 });

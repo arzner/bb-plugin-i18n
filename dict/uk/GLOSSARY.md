@@ -477,11 +477,13 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    {name2}» (in progress); without a folder «Виконано пошук «{name}»», without
    a query «Виконано пошук у {name}», with neither «Виконано пошук у файлах».
    The query is the user's text: it goes in «».
-6. **Exploration headers:** «Досліджено: {n} файл / пошук / список» (done),
-   «Досліджує {n} файл» (in progress), one|few|many|other. The same text
+6. **Exploration headers:** «Вивчено: {n} файл / пошук / список» (done),
+   «Вивчає {n} файл» (in progress), one|few|many|other (not «Досліджено»,
+   «Досліджує»: shorter, so the commonest summaries of two concepts fit a
+   phone's row, #396). The same text
    serves the header as one text node (`patterns.json`). A header that counts
    several kinds ("Explored 2 files, 1 search") declines every count on its
-   own: «Досліджено: 2 файли, 1 пошук» (`{list}`, #122).
+   own: «Вивчено: 2 файли, 1 пошук» (`{list}`, #122).
    A summary that also names other work ("…, edited 2 files, ran 1
    command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
@@ -502,15 +504,15 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     the participle as in items 4 and 6: «Створено / Видалено / Змінено /
     Перейменовано: {n} файл», «Переглянуто / Згенеровано: {n} зображення»,
     «Запущено: {n} субагент», «Виконано: {n} інструмент / крок плагіна»,
-    «План оновлено {n} раз / рази / разів»; web research «Досліджено в
-    інтернеті: 2 пошукові запити, 1 вебсторінка» («в інтернеті» keeps it
-    apart from exploration). In progress, a verb with the count as its
+    «План оновлено {n} раз / рази / разів»; web research «Вивчено в
+    інтернеті: 2 запити, 1 вебсторінка» («в інтернеті» keeps it apart from
+    exploration, so «запит» needs no «пошуковий», #396). In progress, a verb with the count as its
     object where the noun reads the same («Створює / Видаляє / Редагує /
     Перейменовує {n} файл», «Переглядає / Генерує {n} зображення»,
-    «Досліджує в інтернеті: …»), a colon after «Виконується» («Виконується:
+    «Вивчає в інтернеті: …»), a colon after «Виконується» («Виконується:
     {n} команда / субагент / інструмент / крок плагіна»), «Оновлення
     плану». A summary of several concepts joins them with «; » and
-    lowercases every one after the first: «Досліджено: 3 файли, 1 пошук;
+    lowercases every one after the first: «Вивчено: 3 файли, 1 пошук;
     змінено: 2 файли; виконано: 1 команда». A group's header keeps the
     pieces of its first concept and adds the rest after the second piece;
     images being generated read «Генерує» + «2 зображення» (the bare noun

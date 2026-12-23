@@ -137,7 +137,7 @@ examples of the numbers it is used for.
 | ::`{name}` directives | Directivas ::`{name}` |
 | Use the repository's default branch. `{n}` warm worktree ready, so the thread starts right away.<br>Use the repository's default branch. `{n}` warm worktrees ready, so the thread starts right away. | **1:** Usar la rama predeterminada del repositorio. `{n}` worktree listo, así que el hilo empieza al instante.<br>**1000000, 0, 2, 3:** Usar la rama predeterminada del repositorio. `{n}` worktrees listos, así que el hilo empieza al instante. |
 | Open workspace in `{name}` | Abrir espacio de trabajo en `{name}` |
-| Ran `{n}` tool<br>Ran `{n}` tools | **1:** `{n}` herramienta ejecutada<br>**1000000, 0, 2, 3:** `{n}` herramientas ejecutadas |
+| Ran `{n}` tool<br>Ran `{n}` tools | **1:** `{n}` herramienta usada<br>**1000000, 0, 2, 3:** `{n}` herramientas usadas |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **1:** Contraer `{n}` hilo hijo<br>**1000000, 0, 2, 3:** Contraer `{n}` hilos hijo |
 | `{n}` active child thread<br>`{n}` active child threads | **1:** `{n}` hilo hijo activo<br>**1000000, 0, 2, 3:** `{n}` hilos hijo activos |
 | `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | **1:** `{n}` hilo hijo activo, requiere respuesta: `{name}`<br>**1000000, 0, 2, 3:** `{n}` hilos hijo activos, requiere respuesta: `{name}` |
@@ -334,7 +334,7 @@ examples of the numbers it is used for.
 | Generated `{n}` image<br>Generated `{n}` images | **1:** `{n}` imagen generada<br>**1000000, 0, 2, 3:** `{n}` imágenes generadas |
 | Generating `{n}` image<br>Generating `{n}` images | **1:** Generando `{n}` imagen<br>**1000000, 0, 2, 3:** Generando `{n}` imágenes |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1:** Plan actualizado `{n}` vez<br>**1000000, 0, 2, 3:** Plan actualizado `{n}` veces |
-| `{n}` search query<br>`{n}` search queries | **1:** `{n}` consulta de búsqueda<br>**1000000, 0, 2, 3:** `{n}` consultas de búsqueda |
+| `{n}` search query<br>`{n}` search queries | **1:** `{n}` consulta<br>**1000000, 0, 2, 3:** `{n}` consultas |
 | `{n}` plugin step<br>`{n}` plugin steps | **1:** `{n}` paso de plugin<br>**1000000, 0, 2, 3:** `{n}` pasos de plugin |
 | Researched {list} | Investigado: {list} |
 | Researching {list} | Investigando {list} |

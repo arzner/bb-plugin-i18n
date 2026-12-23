@@ -423,12 +423,13 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    {name2}» (in progress); without a folder «Выполнен поиск «{name}»», without
    a query «Выполнен поиск в {name}», with neither «Выполнен поиск по файлам».
    The query is the user's text: it goes in «» and is never declined.
-6. **Exploration headers:** «Исследовано: {n} файл / поиск / список» (done),
-   «Исследует {n} файл» (in progress); the colon spares the agreement of the
+6. **Exploration headers:** «Изучено: {n} файл / поиск / список» (done),
+   «Изучает {n} файл» (in progress; not «Исследовано», «Исследует»: shorter,
+   so the commonest summaries of two concepts fit a phone's row, #396); the colon spares the agreement of the
    participle with the count, as in item 4. The same text serves the header as
    one text node (`patterns.json`). A header that counts several kinds
    ("Explored 2 files, 1 search") declines every count on its own:
-   «Исследовано: 2 файла, 1 поиск» (`{list}`, #122).
+   «Изучено: 2 файла, 1 поиск» (`{list}`, #122).
    A summary that also names other work ("…, edited 2 files, ran 1
    command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
@@ -450,18 +451,18 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     the participle as in items 4 and 6: «Создано / Удалено / Изменено /
     Переименовано: {n} файл», «Просмотрено / Сгенерировано: {n}
     изображение», «Запущено: {n} субагент», «Выполнено: {n} инструмент / шаг
-    плагина», «План обновлён {n} раз / раза»; web research «Исследовано в
-    интернете: 2 поисковых запроса, 1 веб-страница» («в интернете» keeps it
-    apart from exploration). In progress, a verb with the count as its
+    плагина», «План обновлён {n} раз / раза»; web research «Изучено в
+    интернете: 2 запроса, 1 веб-страница» («в интернете» keeps it apart from
+    exploration, so «запрос» needs no «поисковый», #396). In progress, a verb with the count as its
     object where the noun reads the same («Создаёт / Удаляет / Редактирует /
     Переименовывает {n} файл», «Просматривает / Генерирует {n}
-    изображение», «Исследует в интернете: …»), a colon after «Выполняется»
+    изображение», «Изучает в интернете: …»), a colon after «Выполняется»
     («Выполняется: {n} команда / субагент / инструмент / шаг плагина»),
     «Обновление плана». A summary of several concepts joins them with «; »
     (a concept may hold its own list with commas) and lowercases every one
-    after the first: «Исследовано: 3 файла, 1 поиск; изменено: 2 файла;
+    after the first: «Изучено: 3 файла, 1 поиск; изменено: 2 файла;
     выполнено: 1 команда». A group's header keeps the pieces of its first
-    concept and adds the rest after the second piece: «Исследовано:» + «3
+    concept and adds the rest after the second piece: «Изучено:» + «3
     файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». Where the bare
     verb of a single file's row agrees with no count («Удалён»,
     «Переименован», «Удаляется», «Переименовывается», the noun

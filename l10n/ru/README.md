@@ -151,12 +151,12 @@ examples of the numbers it is used for.
 | Today, `{n}`:`{n2}` | Сегодня, `{n}`:`{n2}` |
 | Today, `{n}`:`{n2}` AM | Сегодня, `{n}`:`{n2}` AM |
 | Today, `{n}`:`{n2}` PM | Сегодня, `{n}`:`{n2}` PM |
-| Explored `{n}` file<br>Explored `{n}` files | **1, 21, 31:** Исследовано: `{n}` файл<br>**2, 3, 4:** Исследовано: `{n}` файла<br>**0, 5, 6, 0.5:** Исследовано: `{n}` файлов |
-| Explored `{n}` search<br>Explored `{n}` searches | **1, 21, 31:** Исследовано: `{n}` поиск<br>**2, 3, 4:** Исследовано: `{n}` поиска<br>**0, 5, 6, 0.5:** Исследовано: `{n}` поисков |
-| Explored `{n}` list<br>Explored `{n}` lists | **1, 21, 31:** Исследовано: `{n}` список<br>**2, 3, 4:** Исследовано: `{n}` списка<br>**0, 5, 6, 0.5:** Исследовано: `{n}` списков |
-| Exploring `{n}` file<br>Exploring `{n}` files | **1, 21, 31:** Исследует `{n}` файл<br>**2, 3, 4:** Исследует `{n}` файла<br>**0, 5, 6, 0.5:** Исследует `{n}` файлов |
-| Exploring `{n}` search<br>Exploring `{n}` searches | **1, 21, 31:** Исследует `{n}` поиск<br>**2, 3, 4:** Исследует `{n}` поиска<br>**0, 5, 6, 0.5:** Исследует `{n}` поисков |
-| Exploring `{n}` list<br>Exploring `{n}` lists | **1, 21, 31:** Исследует `{n}` список<br>**2, 3, 4:** Исследует `{n}` списка<br>**0, 5, 6, 0.5:** Исследует `{n}` списков |
+| Explored `{n}` file<br>Explored `{n}` files | **1, 21, 31:** Изучено: `{n}` файл<br>**2, 3, 4:** Изучено: `{n}` файла<br>**0, 5, 6, 0.5:** Изучено: `{n}` файлов |
+| Explored `{n}` search<br>Explored `{n}` searches | **1, 21, 31:** Изучено: `{n}` поиск<br>**2, 3, 4:** Изучено: `{n}` поиска<br>**0, 5, 6, 0.5:** Изучено: `{n}` поисков |
+| Explored `{n}` list<br>Explored `{n}` lists | **1, 21, 31:** Изучено: `{n}` список<br>**2, 3, 4:** Изучено: `{n}` списка<br>**0, 5, 6, 0.5:** Изучено: `{n}` списков |
+| Exploring `{n}` file<br>Exploring `{n}` files | **1, 21, 31:** Изучает `{n}` файл<br>**2, 3, 4:** Изучает `{n}` файла<br>**0, 5, 6, 0.5:** Изучает `{n}` файлов |
+| Exploring `{n}` search<br>Exploring `{n}` searches | **1, 21, 31:** Изучает `{n}` поиск<br>**2, 3, 4:** Изучает `{n}` поиска<br>**0, 5, 6, 0.5:** Изучает `{n}` поисков |
+| Exploring `{n}` list<br>Exploring `{n}` lists | **1, 21, 31:** Изучает `{n}` список<br>**2, 3, 4:** Изучает `{n}` списка<br>**0, 5, 6, 0.5:** Изучает `{n}` списков |
 | Reply to `{n}` thread<br>Reply to `{n}` threads | Ответить в треды (`{n}`) |
 | Sent to `{n}` thread<br>Sent to `{n}` threads | Отправлено в треды: `{n}` |
 | Couldn't send to `{n}` thread<br>Couldn't send to `{n}` threads | Не удалось отправить в треды: `{n}` |
@@ -313,8 +313,8 @@ examples of the numbers it is used for.
 | Open folder in `{name}` | Открыть папку в `{name}` |
 | Open folder in `{name}` (`{name2}`) | Открыть папку в `{name}` (`{name2}`) |
 | `{n}` list<br>`{n}` lists | **1, 21, 31:** `{n}` список<br>**2, 3, 4:** `{n}` списка<br>**0, 5, 6, 0.5:** `{n}` списков |
-| Explored {list} | Исследовано: {list} |
-| Exploring {list} | Исследует {list} |
+| Explored {list} | Изучено: {list} |
+| Exploring {list} | Изучает {list} |
 | Created `{n}` file<br>Created `{n}` files | **1, 21, 31:** Создано: `{n}` файл<br>**2, 3, 4:** Создано: `{n}` файла<br>**0, 5, 6, 0.5:** Создано: `{n}` файлов |
 | Deleted `{n}` file<br>Deleted `{n}` files | **1, 21, 31:** Удалено: `{n}` файл<br>**2, 3, 4:** Удалено: `{n}` файла<br>**0, 5, 6, 0.5:** Удалено: `{n}` файлов |
 | Edited `{n}` file<br>Edited `{n}` files | **1, 21, 31:** Изменено: `{n}` файл<br>**2, 3, 4:** Изменено: `{n}` файла<br>**0, 5, 6, 0.5:** Изменено: `{n}` файлов |
@@ -333,10 +333,10 @@ examples of the numbers it is used for.
 | Generated `{n}` image<br>Generated `{n}` images | **1, 21, 31:** Сгенерировано: `{n}` изображение<br>**2, 3, 4:** Сгенерировано: `{n}` изображения<br>**0, 5, 6, 0.5:** Сгенерировано: `{n}` изображений |
 | Generating `{n}` image<br>Generating `{n}` images | **1, 21, 31:** Генерирует `{n}` изображение<br>**2, 3, 4:** Генерирует `{n}` изображения<br>**0, 5, 6, 0.5:** Генерирует `{n}` изображений |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1, 21, 31:** План обновлён `{n}` раз<br>**2, 3, 4:** План обновлён `{n}` раза<br>**0, 5, 6, 0.5:** План обновлён `{n}` раз |
-| `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` поисковый запрос<br>**2, 3, 4:** `{n}` поисковых запроса<br>**0, 5, 6, 0.5:** `{n}` поисковых запросов |
+| `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` запрос<br>**2, 3, 4:** `{n}` запроса<br>**0, 5, 6, 0.5:** `{n}` запросов |
 | `{n}` plugin step<br>`{n}` plugin steps | **1, 21, 31:** `{n}` шаг плагина<br>**2, 3, 4:** `{n}` шага плагина<br>**0, 5, 6, 0.5:** `{n}` шагов плагина |
-| Researched {list} | Исследовано в интернете: {list} |
-| Researching {list} | Исследует в интернете: {list} |
+| Researched {list} | Изучено в интернете: {list} |
+| Researching {list} | Изучает в интернете: {list} |
 | `{n}` file change<br>`{n}` file changes | **1, 21, 31:** `{n}` изменение в файлах<br>**2, 3, 4:** `{n}` изменения в файлах<br>**0, 5, 6, 0.5:** `{n}` изменений в файлах |
 | Waiting for approval on {list} | Ожидание одобрения: {list} |
 | Denied {list} | Отклонено: {list} |
@@ -1348,18 +1348,18 @@ Lines of the English column are spellings of the same sentence.
 | Searching │ for `{name}` | Ищет │ «`{name}`» | timeline: a search in progress; {name} is the query |
 | Searching │ in `{name}` | Ищет │ в `{name}` | timeline: a search in progress; {name} is the folder or file |
 | Searching │ files | Ищет │ по файлам | timeline: a search in progress; no query and no folder |
-| Explored │ `{n}` file<br>Explored │ `{n}` files | **1, 21, 31:** Исследовано: │ `{n}` файл<br>**2, 3, 4:** Исследовано: │ `{n}` файла<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` файлов | timeline: header of a finished group of files read |
-| Explored │ `{n}` search<br>Explored │ `{n}` searches | **1, 21, 31:** Исследовано: │ `{n}` поиск<br>**2, 3, 4:** Исследовано: │ `{n}` поиска<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` поисков | timeline: header of a finished group of searches |
-| Explored │ `{n}` list<br>Explored │ `{n}` lists | **1, 21, 31:** Исследовано: │ `{n}` список<br>**2, 3, 4:** Исследовано: │ `{n}` списка<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` списков | timeline: header of a finished group of file listings |
-| Explored │ {list} | Исследовано: │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
-| Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Исследует │ `{n}` файл<br>**2, 3, 4:** Исследует │ `{n}` файла<br>**0, 5, 6, 0.5:** Исследует │ `{n}` файлов | timeline: header of a running group of files read |
-| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Исследует │ `{n}` поиск<br>**2, 3, 4:** Исследует │ `{n}` поиска<br>**0, 5, 6, 0.5:** Исследует │ `{n}` поисков | timeline: header of a running group of searches |
-| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Исследует │ `{n}` список<br>**2, 3, 4:** Исследует │ `{n}` списка<br>**0, 5, 6, 0.5:** Исследует │ `{n}` списков | timeline: header of a running group of file listings |
-| Exploring │ {list} | Исследует │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Explored │ `{n}` file<br>Explored │ `{n}` files | **1, 21, 31:** Изучено: │ `{n}` файл<br>**2, 3, 4:** Изучено: │ `{n}` файла<br>**0, 5, 6, 0.5:** Изучено: │ `{n}` файлов | timeline: header of a finished group of files read |
+| Explored │ `{n}` search<br>Explored │ `{n}` searches | **1, 21, 31:** Изучено: │ `{n}` поиск<br>**2, 3, 4:** Изучено: │ `{n}` поиска<br>**0, 5, 6, 0.5:** Изучено: │ `{n}` поисков | timeline: header of a finished group of searches |
+| Explored │ `{n}` list<br>Explored │ `{n}` lists | **1, 21, 31:** Изучено: │ `{n}` список<br>**2, 3, 4:** Изучено: │ `{n}` списка<br>**0, 5, 6, 0.5:** Изучено: │ `{n}` списков | timeline: header of a finished group of file listings |
+| Explored │ {list} | Изучено: │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
+| Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Изучает │ `{n}` файл<br>**2, 3, 4:** Изучает │ `{n}` файла<br>**0, 5, 6, 0.5:** Изучает │ `{n}` файлов | timeline: header of a running group of files read |
+| Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Изучает │ `{n}` поиск<br>**2, 3, 4:** Изучает │ `{n}` поиска<br>**0, 5, 6, 0.5:** Изучает │ `{n}` поисков | timeline: header of a running group of searches |
+| Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Изучает │ `{n}` список<br>**2, 3, 4:** Изучает │ `{n}` списка<br>**0, 5, 6, 0.5:** Изучает │ `{n}` списков | timeline: header of a running group of file listings |
+| Exploring │ {list} | Изучает │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
 | Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | **1, 21, 31:** План обновлён │ `{n}` раз<br>**2, 3, 4:** План обновлён │ `{n}` раза<br>**0, 5, 6, 0.5:** План обновлён │ `{n}` раз | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
 | Updating │ plan | Обновление │ плана | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
-| Researched │ {list} | Исследовано в интернете: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
-| Researching │ {list} | Исследует в интернете: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researched │ {list} | Изучено в интернете: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | Изучает в интернете: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Ожидание │ одобрения: {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Отклонено: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Deleted │ `{n}` file<br>Deleted │ `{n}` files | **1, 21, 31:** Удалено: │ `{n}` файл<br>**2, 3, 4:** Удалено: │ `{n}` файла<br>**0, 5, 6, 0.5:** Удалено: │ `{n}` файлов | timeline: header of a group of deleted files (bb splits "Deleted 2 files" at its first space); more concepts of the summary may follow the count (#263). The bare «Удалён» is a single file's row and agrees with no count. |

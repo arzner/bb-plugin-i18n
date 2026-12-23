@@ -99,6 +99,9 @@ const CLOSED = [
   "Ran 1 subagent, ran 2 tools, ran 1 plugin step",
   // A plugin step first: the rest after "Ran" starts with its count (#276 review 2).
   "Ran 1 plugin step, edited 2 files",
+  // Done work other than exploring first (ja: the bare noun before ：, #396).
+  "Edited 2 files, ran 1 tool",
+  "Viewed 1 image, ran 1 subagent",
 ];
 /** Running ones (`kd`): a group's header while the agent works. */
 const RUNNING = [
@@ -145,24 +148,24 @@ const EXPECTED: Readonly<
   >
 > = {
   ru: {
-    step: "Исследовано: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
+    step: "Изучено: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
     steps: {
       "Renamed 2 files, ran 1 command": "Переименовано: 2 файла; выполнено: 1 команда",
-      "Deleted 1 file, explored 2 files": "Удалено: 1 файл; исследовано: 2 файла",
+      "Deleted 1 file, explored 2 files": "Удалено: 1 файл; изучено: 2 файла",
       "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
-        "Исследовано в интернете: 2 поисковых запроса, 1 веб-страница; просмотрено: 1 изображение; сгенерировано: 2 изображения",
+        "Изучено в интернете: 2 запроса, 1 веб-страница; просмотрено: 1 изображение; сгенерировано: 2 изображения",
       "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Запущено: 1 субагент; выполнено: 2 инструмента; выполнено: 1 шаг плагина",
     },
     headers: [
       ["Renamed 2 files, ran 1 command", "Переименовано:", "2 файла; выполнено: 1 команда"],
-      ["Deleting 2 files, exploring 1 file", "Удаляет", "2 файла; исследует 1 файл"],
+      ["Deleting 2 files, exploring 1 file", "Удаляет", "2 файла; изучает 1 файл"],
       ["Generating 1 image, running 1 command", "Генерирует", "1 изображение; выполняется: 1 команда"],
-      ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Исследовано:", "3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда"],
-      ["Ran 2 commands, explored 1 file", "Выполнено", "2 команды; исследовано: 1 файл"],
+      ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Изучено:", "3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда"],
+      ["Ran 2 commands, explored 1 file", "Выполнено", "2 команды; изучено: 1 файл"],
       ["Updated plan 2 times, ran 1 command", "План обновлён", "2 раза; выполнено: 1 команда"],
       ["Running 1 command, updating plan", "Выполняется", "1 команда; обновление плана"],
-      ["Exploring 2 files, running 1 command", "Исследует", "2 файла; выполняется: 1 команда"],
-      ["Updating plan, exploring 1 file", "Обновление", "плана; исследует 1 файл"],
+      ["Exploring 2 files, running 1 command", "Изучает", "2 файла; выполняется: 1 команда"],
+      ["Updating plan, exploring 1 file", "Обновление", "плана; изучает 1 файл"],
     ],
   },
   de: {
@@ -187,16 +190,18 @@ const EXPECTED: Readonly<
     ],
   },
   ja: {
-    step: "探索しました：3個のファイル、1回の検索、編集しました：2個のファイル、実行しました：1件のコマンド",
+    step: "探索：3個のファイル、1回の検索、編集：2個のファイル、実行：1件のコマンド",
     steps: {
-      "Renamed 2 files, ran 1 command": "名前を変更しました：2個のファイル、実行しました：1件のコマンド",
+      "Renamed 2 files, ran 1 command": "名前変更：2個のファイル、実行：1件のコマンド",
       "Ran 1 subagent, ran 2 tools, ran 1 plugin step":
-        "実行しました：1件のサブエージェント、実行しました：2個のツール、実行しました：1件のプラグインステップ",
+        "実行：1件のサブエージェント、実行：2個のツール、実行：1件のプラグインステップ",
     },
     headers: [
-      ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "探索しました：", "3個のファイル、1回の検索、編集しました：2個のファイル、実行しました：1件のコマンド"],
-      ["Ran 2 commands, explored 1 file", "実行しました", "2件のコマンド、探索しました：1個のファイル"],
-      ["Updated plan 2 times, ran 1 command", "プランを更新しました：", "2回、実行しました：1件のコマンド"],
+      ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "探索：", "3個のファイル、1回の検索、編集：2個のファイル、実行：1件のコマンド"],
+      ["Ran 2 commands, explored 1 file", "実行：", "2件のコマンド、探索：1個のファイル"],
+      ["Edited 2 files, ran 1 tool", "編集：", "2個のファイル、実行：1個のツール"],
+      ["Viewed 1 image, ran 1 subagent", "表示：", "1枚の画像、実行：1件のサブエージェント"],
+      ["Updated plan 2 times, ran 1 command", "プラン更新：", "2回、実行：1件のコマンド"],
       ["Running 1 command, updating plan", "実行中", "1件のコマンド、プランを更新中"],
       ["Exploring 2 files, running 1 command", "探索中：", "2個のファイル、実行中：1件のコマンド"],
       ["Updating plan, exploring 1 file", "プランを", "更新中、探索中：1個のファイル"],

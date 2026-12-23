@@ -560,8 +560,8 @@
 | Expires in | Спливає через | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Expiring quota first | За скиданням | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Можливості плагіна | ToolsView (text) | `src/bb-0.51-02.json` |
-| Explored | Досліджено |  | `core.json` |
-| Exploring | Досліджує |  | `core.json` |
+| Explored | Вивчено |  | `core.json` |
+| Exploring | Вивчає |  | `core.json` |
 | Expo push relay URL | URL ретранслятора push-сповіщень Expo | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Exporting server data | Експорт даних сервера | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | Відкрити доступ | plugin connect (text) | `src/bb-0.52-04.json` |
