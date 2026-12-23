@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 842 |
+| templates | 843 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -926,7 +926,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Environment not found: `{name}` | 找不到环境：`{name}` |
 | Folder path no longer exists: `{name}` | 文件夹路径已不存在：`{name}` |
 | GitHub rate limit: retry after `{name}` | GitHub 速率限制：请在 `{name}` 之后重试 |
-| gh `{name}` timed out after `{n}`ms | gh `{name}` 在 `{n}` 毫秒后超时 |
+| gh pr view timed out after `{n}`ms | gh pr view 在 `{n}` 毫秒后超时 |
+| gh api graphql timed out after `{n}`ms | gh api graphql 在 `{n}` 毫秒后超时 |
 | idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes 必须是 0 到 `{n}` 之间的整数，而不是 `{name}`。 |
 | Kimi Code device token request failed with status `{n}` | Kimi Code 设备令牌请求失败，状态 `{n}` |
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 设备令牌请求失败（状态 `{n}`） |

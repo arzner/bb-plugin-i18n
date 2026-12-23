@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 842 |
+| templates | 843 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -925,7 +925,8 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Environment not found: `{name}` | 환경을 찾을 수 없습니다: `{name}` |
 | Folder path no longer exists: `{name}` | 폴더 경로가 더 이상 없습니다: `{name}` |
 | GitHub rate limit: retry after `{name}` | GitHub 요청 한도: `{name}` 이후에 다시 시도하세요 |
-| gh `{name}` timed out after `{n}`ms | gh `{name}` 시간 초과(`{n}`ms) |
+| gh pr view timed out after `{n}`ms | gh pr view 시간 초과(`{n}`ms) |
+| gh api graphql timed out after `{n}`ms | gh api graphql 시간 초과(`{n}`ms) |
 | idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes는 0에서 `{n}` 사이의 정수여야 합니다. 현재 값: `{name}` |
 | Kimi Code device token request failed with status `{n}` | Kimi Code 기기 토큰 요청 실패(상태 `{n}`) |
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 기기 토큰 요청 실패(상태 `{n}`) |

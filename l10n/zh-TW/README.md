@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 842 |
+| templates | 843 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 27 |
@@ -925,7 +925,8 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Environment not found: `{name}` | 找不到環境：`{name}` |
 | Folder path no longer exists: `{name}` | 資料夾路徑已不存在：`{name}` |
 | GitHub rate limit: retry after `{name}` | GitHub 速率限制：請在 `{name}` 之後重試 |
-| gh `{name}` timed out after `{n}`ms | gh `{name}` 在 `{n}` 毫秒後逾時 |
+| gh pr view timed out after `{n}`ms | gh pr view 在 `{n}` 毫秒後逾時 |
+| gh api graphql timed out after `{n}`ms | gh api graphql 在 `{n}` 毫秒後逾時 |
 | idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes 必須是 0 到 `{n}` 之間的整數，而不是 `{name}`。 |
 | Kimi Code device token request failed with status `{n}` | Kimi Code 裝置權杖請求失敗，狀態 `{n}` |
 | Kimi Code device token request failed (status `{n}`) | Kimi Code 裝置權杖請求失敗（狀態 `{n}`） |

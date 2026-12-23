@@ -55,7 +55,8 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   // GitHub PR Status's action toast after its check of the pull request (`requireActionTarget`).
   ["Folder path no longer exists: {name}", "Folder path no longer exists: /work/api-2", ["/work/api-2"]],
   ["GitHub rate limit: retry after {name}", "GitHub rate limit: retry after 2026-12-23T07:15:00.000Z", ["2026-12-23T07:15:00.000Z"]],
-  ["gh {name} timed out after {n}ms", "gh pr view timed out after 10000ms", ["pr view", "10000"]],
+  ["gh pr view timed out after {n}ms", "gh pr view timed out after 10000ms", ["gh pr view", "10000"]],
+  ["gh api graphql timed out after {n}ms", "gh api graphql timed out after 10000ms", ["gh api graphql", "10000"]],
   // The Modal plugin's settings check, in the machine picker.
   ["idleMinutes must be a whole number between 0 and {n}, not {name}.", "idleMinutes must be a whole number between 0 and 1440, not 1500.", ["1440", "1500", "idleMinutes"]],
   // Tailscale's warning in Settings.
@@ -167,6 +168,9 @@ const LEFT_OUT: readonly string[] = [
   "Listening for OAuth callback on http://localhost:1455/auth/callback",
   "Studio isn't available. Start the machine and try again.",
   "npx acme-agent install is not available on this host.",
+  // Review round 2: only the two commands GitHub PR Status times out (`_k`).
+  "gh pr checks timed out after 2000ms",
+  "gh pr view failed: request timed out after 30000ms",
   "Found 3 MCP servers on studio. Import some by calling again with names; the person approves first.",
   "The person declined to add Linear. Nothing changed.",
   // The same words on the screen without bb's frame.

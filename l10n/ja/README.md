@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 837 |
+| templates | 838 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -920,7 +920,8 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Environment not found: `{name}` | 環境が見つかりません：`{name}` |
 | Folder path no longer exists: `{name}` | フォルダーのパスはもう存在しません：`{name}` |
 | GitHub rate limit: retry after `{name}` | GitHub のレート制限：`{name}` 以降に再試行してください |
-| gh `{name}` timed out after `{n}`ms | gh `{name}` が `{n}` ミリ秒でタイムアウトしました |
+| gh pr view timed out after `{n}`ms | gh pr view が `{n}` ミリ秒でタイムアウトしました |
+| gh api graphql timed out after `{n}`ms | gh api graphql が `{n}` ミリ秒でタイムアウトしました |
 | idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes は 0 から `{n}` までの整数にしてください。現在の値：`{name}` |
 | Kimi Code device token request failed with status `{n}` | Kimi Code のデバイストークンの要求がステータス `{n}` で失敗しました |
 | Kimi Code device token request failed (status `{n}`) | Kimi Code のデバイストークンの要求に失敗しました（ステータス `{n}`） |

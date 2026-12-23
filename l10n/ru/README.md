@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 841 |
+| templates | 842 |
 | hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -928,7 +928,8 @@ examples of the numbers it is used for.
 | Environment not found: `{name}` | Окружение не найдено: `{name}` |
 | Folder path no longer exists: `{name}` | Путь к папке больше не существует: `{name}` |
 | GitHub rate limit: retry after `{name}` | Лимит запросов GitHub: повтори после `{name}` |
-| gh `{name}` timed out after `{n}`ms | gh `{name}`: время ожидания истекло через `{n}` мс |
+| gh pr view timed out after `{n}`ms | gh pr view: время ожидания истекло через `{n}` мс |
+| gh api graphql timed out after `{n}`ms | gh api graphql: время ожидания истекло через `{n}` мс |
 | idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes должно быть целым числом от 0 до `{n}`, а не `{name}`. |
 | Kimi Code device token request failed with status `{n}` | Запрос токена устройства Kimi Code не удался, статус `{n}` |
 | Kimi Code device token request failed (status `{n}`) | Запрос токена устройства Kimi Code не удался (статус `{n}`) |
