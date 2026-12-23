@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Clock | Часы | SidebarUpdatesBadge, plugin-frontend (queued-waiting, text) | `src/wave2-02.json` |
+| Clone \& continue | Клонировать и продолжить | root-compose (text) | `src/wave2-01.json` |
 | Clone destination | Папка назначения для клонирования | root-compose (aria-label) | `src/batch1.json` |
 | Clone from the project remote | Клонировать из удалённого репозитория проекта | root-compose (title) | `src/batch2.json` |
 | Cloning onto | Клонирование на | root-compose (text) | `src/bb-0.50.json` |
@@ -61,6 +63,8 @@
 | Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex authorization URL | URL авторизации Codex |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex ID token does not include a ChatGPT account id. Start again. | ID-токен Codex не содержит ID аккаунта ChatGPT. Начни заново. |  | `src/bb-0.52-templates.json` |
+| Codex install is no longer available on this host. | Установка Codex больше недоступна на этом хосте. |  | `src/bb-0.52-templates.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. Показано последнее обновление. |  | `core.json` |
 | Codex memory | Память Codex | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
@@ -69,8 +73,10 @@
 | Codex provider routing changed; conversation history was preserved. | Маршрутизация провайдера Codex изменилась; история разговора сохранена. | plugin provider-codex (reason) | `src/bb-0.51.json` |
 | Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex получает выбранные тобой навыки как навыки, ACP-агенты получают дополнительные записываемые папки, модели omp и opencode показывают, какой сервис их запускает, а уровень Ultrafast у Codex получил собственную иконку. |  | `src/wave5.json` |
 | Codex threads route through these ChatGPT accounts. | Треды Codex идут через эти аккаунты ChatGPT. | plugin account-pool (description) | `src/bb-0.50-plugins.json` |
+| Codex token exchange returned an invalid ID token. Start again. | Обмен токеном Codex вернул недопустимый ID-токен. Начни заново. |  | `src/bb-0.52-templates.json` |
 | Codex token exchange returned an invalid response. Start again. | Обмен токеном Codex вернул недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex update available | Доступно обновление Codex |  | `src/wave6.json` |
+| Codex update is no longer available on this host. | Обновление Codex больше недоступно на этом хосте. |  | `src/bb-0.52-templates.json` |
 | Codex upstream base URL | Базовый URL Codex upstream |  | `src/bb-0.50-plugins.json` |
 | Codex user code | Пользовательский код Codex | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Codex, Claude Code and Pi updates available | Доступны обновления Codex, Claude Code и Pi |  | `src/wave6.json` |
@@ -1009,11 +1015,5 @@
 | Extra High | Очень высокий | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/wave2-01.json` |
 | Extra high | Очень высокий | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Extra instructions prepended to dispatched threads | Дополнительные инструкции в начале отправляемых тредов | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
-| Extra repositories | Дополнительные репозитории | plugin github (label) | `src/bb-0.50-plugins.json` |
-| Extra usage available | Доступен дополнительный расход | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Extra-high effort plus standing workflow orchestration. | Очень высокий уровень усилий плюс постоянная оркестрация воркфлоу. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
-| Fable 7 day | Fable за 7 дней | plugin account-pool (fable) | `src/bb-0.50-plugins.json` |
-| Fade inactive splits | Приглушать неактивные области | SettingsView, plugin theme-preview, thread-detail (aria-label, text, title) | `src/wave2-08.json` |
-| Fade out splits that do not have focus. | Затенять неактивные области. | SettingsView, plugin theme-preview (description, text) | `src/wave2-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

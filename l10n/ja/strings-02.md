@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy Claude authorization URL | Claude の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
+| Copy code | コードをコピー | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
+| Copy code login (headless) | コードをコピーしてログイン（ヘッドレス） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Copy Codex authorization URL | Codex の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
+| Copy Codex sign-in code | Codex のサインインコードをコピー | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
+| Copy command | コマンドをコピー | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 | Copy commit SHA | コミット SHA をコピー | plugin git, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
 | Copy CSV | CSV をコピー | FilePreview (text) | `src/bb-0.51-01.json` |
 | Copy dev data path | 開発データのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1006,11 +1012,5 @@
 | Hidden machines | 非表示のマシン |  | `src/bb-0.52-templates.json` |
 | Hidden projects | 非表示のプロジェクト |  | `src/bb-0.52-templates.json` |
 | Hidden sections | 非表示のセクション |  | `src/bb-0.52-templates.json` |
-| Hide | 非表示 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
-| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Claude Code 独自のサブエージェントのツールを隠し、エージェントが bb を使って委任するようにします。変更すると、次のターンの前に会話を保ったまま Claude を再起動します。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Hide Claude Code's native Workflow tool for bb threads. | bb のスレッドで Claude Code 独自の Workflow ツールを隠します。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Hide details | 詳細を隠す | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
-| Hide files | ファイルを隠す | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-08.json` |
-| Hide footer | フッターを隠す | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

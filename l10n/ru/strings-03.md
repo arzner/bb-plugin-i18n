@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Extra repositories | Дополнительные репозитории | plugin github (label) | `src/bb-0.50-plugins.json` |
+| Extra usage available | Доступен дополнительный расход | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Extra-high effort plus standing workflow orchestration. | Очень высокий уровень усилий плюс постоянная оркестрация воркфлоу. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
+| Fable 7 day | Fable за 7 дней | plugin account-pool (fable) | `src/bb-0.50-plugins.json` |
+| Fade inactive splits | Приглушать неактивные области | SettingsView, plugin theme-preview, thread-detail (aria-label, text, title) | `src/wave2-08.json` |
+| Fade out splits that do not have focus. | Затенять неактивные области. | SettingsView, plugin theme-preview (description, text) | `src/wave2-03.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | Завершать воркфлоу с ошибкой после такой общей длительности в миллисекундах (60000–604800000). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
 | Failed | Ошибка | ServerMoveOverlayController, ToolsView, plugin-frontend +5 (aria-label, text, label) | `src/batch1.json` |
 | failed | завершено с ошибкой |  | `core.json` |
@@ -1005,11 +1011,5 @@
 | Loading sidebar navigation | Загрузка навигации боковой панели | index, plugin thread-list (aria-label) | `src/batch1.json` |
 | Loading skill | Загрузка навыка | plugin provider-claude-code, plugin skills (message, pending) | `src/wave2-03.json` |
 | Loading skills | Загрузка навыков | plugin skills (message) | `src/wave2-06.json` |
-| Loading skills.sh skills | Загрузка навыков skills.sh | plugin skills (text) | `src/wave2-03.json` |
-| Loading storage | Загрузка хранилища | plugin storage-retention (aria-label) | `src/bb-0.50-plugins.json` |
-| Loading subagent activity... | Загрузка активности субагента... | thread-detail (text) | `src/bb-0.50.json` |
-| Loading tdd | Загрузка tdd |  | `src/wave2-03.json` |
-| Loading teach | Загрузка teach |  | `src/wave2-06.json` |
-| Loading terminal | Загрузка терминала | workspace-route (aria-label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

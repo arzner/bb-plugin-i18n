@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Progressive Skill plugin details | Progressive Skill 插件详情 |  | `src/bb-0.51-03.json` |
+| Progressive Skill settings | Progressive Skill 设置 |  | `src/bb-0.51-03.json` |
+| Project | 项目 | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-14.json` |
+| Project (Off) | 项目（关） |  | `core.json` |
+| Project checkout | 项目工作副本 | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | 项目工作副本会保留在其磁盘上，但其环境将变为只读历史记录，在重新配对之前它无法运行新的工作。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Project commands | 项目命令 | plugin-frontend (project-command) | `src/bb-0.51-08.json` |
+| Project default | 项目默认 | plugin automations, plugin tasks (project-default, text) | `src/bb-0.51-11.json` |
 | project default base — leave empty | 项目默认基准——留空即可 | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
 | Project deleted | 项目已删除 | index (title) | `src/bb-0.51-06.json` |
 | Project deletion in progress | 项目正在删除 | index (title) | `src/bb-0.51-06.json` |
@@ -956,6 +964,9 @@
 | Set priority… | 设置优先级… | plugin account-pool (text) | `src/bb-0.51-04.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 仅为某台机器的工作副本设置数量，使用 \`bb host list\` 输出的 ID | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
 | Set the default agent and its order in provider pickers. Configure each provider on its plugin page under Plugins. | 设置默认智能体及其在提供商选择器中的顺序。在“插件”中各提供商的插件页面上配置该提供商。 |  | `src/bb-0.51-04.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | 请在插件设置中设置 tokenId 和 tokenSecret。 |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | 请在插件设置中设置 tokenId。 |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | 请在插件设置中设置 tokenSecret。 |  | `src/bb-0.52-templates.json` |
 | Set up | 设置 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-05.json` |
 | Set up a project on it → | 在其上设置项目 → |  | `src/bb-0.51-04.json` |
 | Set up by bb | 由 bb 设置 | plugin tailscale (text) | `src/bb-0.51-11.json` |
@@ -995,16 +1006,5 @@
 | Shared · project | 共享 · 项目 | plugin skills (shared-project) | `src/bb-0.51-14.json` |
 | Shared · user | 共享 · 用户 | plugin skills (shared-user) | `src/bb-0.51-14.json` |
 | Shelf not found. | 未找到书架。 | ToolsView (message) | `src/bb-0.51-14.json` |
-| Ship a board your agents move cards across while they work. | 打造一个看板，让智能体在工作时移动卡片。 | thread-detail (hook) | `src/bb-0.51-14.json` |
-| Ship task delegation | 发布任务委派功能 |  | `src/bb-0.51-04.json` |
-| Ship the release | 发布版本 |  | `src/bb-0.51-04.json` |
-| Ships only as a downloadable binary. Install it yourself, then add it under Custom agents with its command. | 仅以可下载的二进制文件形式提供。请自行安装，然后在“自定义智能体”中连同其命令一起添加。 | plugin provider-acp (text) | `src/bb-0.51-09.json` |
-| Ships with bb | 随 bb 提供 | plugin skills (tooltip) | `src/bb-0.51-14.json` |
-| Short name | 短名称 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| Short name that prefixes the server's tools, as in linear\_\_create\_issue: lowercase letters, digits and single underscores, at most 32 characters. Defaults to one made from the name | 作为服务器工具名前缀的短名称，如 linear\_\_create\_issue：小写字母、数字和单个下划线，最多 32 个字符。默认根据名称生成 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Short TTL cache | 短 TTL 缓存 |  | `src/bb-0.51-04.json` |
-| Short-lived pairing codes, and an audit log of account actions such as enrolling or revoking a machine. | 短时有效的配对码，以及账号操作（如注册或撤销机器）的审计日志。 |  | `src/bb-0.51-04.json` |
-| Should fix | 建议修复 |  | `src/bb-0.51-04.json` |
-| Show | 显示 | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

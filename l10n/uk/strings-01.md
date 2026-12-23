@@ -722,6 +722,7 @@
 | Claude Code exceeded the configured budget. | Claude Code перевищив заданий бюджет. |  | `src/bb-0.52-notices.json` |
 | Claude Code exhausted structured output retries. | Claude Code вичерпав спроби отримати структурований вивід. |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code завершився з помилкою під час виконання. |  | `src/bb-0.52-notices.json` |
+| Claude Code install is no longer available on this host. | Встановлення Claude Code більше недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном \`claude setup-token\`, а так використання за планом прочитати не можна. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном \`claude setup-token\`, а так використання за планом прочитати не можна. Показано останнє оновлення. |  | `core.json` |
 | Claude Code memory | Пам’ять Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
@@ -732,6 +733,7 @@
 | Claude Code sandbox turned off | Пісочницю Claude Code вимкнено | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Налаштування субагентів Claude Code змінилося | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code threads on every machine route through these accounts. | Треди Claude Code на всіх машинах ідуть через ці облікові записи. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Claude Code update is no longer available on this host. | Оновлення Claude Code більше недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
 | Claude Code writable folders changed | Теки, доступні Claude Code для запису, змінилися | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Не вдалося ініціалізувати сеанс Claude | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
@@ -820,13 +822,17 @@
 | Codex authorization returned an invalid response. Start again. | Авторизація Codex повернула некоректну відповідь. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization URL | URL авторизації Codex |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Авторизацію Codex відхилено. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex ID token does not include a ChatGPT account id. Start again. | ID-токен Codex не містить ID облікового запису ChatGPT. Почни знову. |  | `src/bb-0.52-templates.json` |
+| Codex install is no longer available on this host. | Встановлення Codex більше недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex автентифіковано ключем API, який не має лімітів використання підписки. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex автентифіковано ключем API, який не має лімітів використання підписки. Показано останнє оновлення. |  | `core.json` |
 | Codex memory | Пам’ять Codex | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Codex provider | Провайдер Codex | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Codex provider routing changed; conversation history was preserved. | Маршрутизація провайдера Codex змінилася; історію розмови збережено. | plugin provider-codex (reason) | `src/bb-0.51-11.json` |
 | Codex threads route through these ChatGPT accounts. | Треди Codex ідуть через ці облікові записи ChatGPT. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Codex token exchange returned an invalid ID token. Start again. | Обмін токенами Codex повернув некоректний ID-токен. Почни знову. |  | `src/bb-0.52-templates.json` |
 | Codex token exchange returned an invalid response. Start again. | Обмін токенами Codex повернув некоректну відповідь. Почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex update is no longer available on this host. | Оновлення Codex більше недоступне на цьому хості. |  | `src/bb-0.52-templates.json` |
 | Codex user code | Код користувача Codex | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Cold storage | Холодне сховище | plugin storage-retention (text, title) | `src/bb-0.51-08.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | Холодне сховище переносить архівовані треди з бази даних bb у стиснені файли. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1011,11 +1017,5 @@
 | Copy the whole address from the browser's address bar, starting with http. | Скопіюй усю адресу з адресного рядка браузера, починаючи з http. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Copy this key from the scan (repeat or give additional keys) | Скопіювати цей ключ із результатів сканування (повтори або вкажи додаткові ключі) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Copy to clipboard | Копіювати в буфер обміну | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
-| Copy update log | Копіювати журнал оновлення | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
-| Copy URL | Копіювати URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
-| Could not change provider availability. | Не вдалося змінити доступність провайдера. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Could not change whether bb requires sign-in. | Не вдалося змінити, чи вимагає bb вхід. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not check installed browsers. | Не вдалося перевірити встановлені браузери. | SettingsView (message) | `src/bb-0.51-02.json` |
-| Could not check whether the checkout exists | Не вдалося перевірити, чи існує робоча копія | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

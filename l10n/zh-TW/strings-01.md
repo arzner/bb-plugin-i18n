@@ -720,6 +720,7 @@
 | Claude Code exceeded the configured budget. | Claude Code 超出了設定的預算。 |  | `src/bb-0.52-notices.json` |
 | Claude Code exhausted structured output retries. | Claude Code 已用盡結構化輸出的重試次數。 |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code 在執行期間失敗。 |  | `src/bb-0.52-notices.json` |
+| Claude Code install is no longer available on this host. | 此主機上已不再提供 Claude Code 的安裝。 |  | `src/bb-0.52-templates.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code 使用 API 金鑰、雲端提供者或 \`claude setup-token\` 權杖登入，無法讀取方案用量。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code 使用 API 金鑰、雲端提供者或 \`claude setup-token\` 權杖登入，無法讀取方案用量，顯示上次更新的資料。 |  | `core.json` |
 | Claude Code memory | Claude Code 記憶 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
@@ -730,6 +731,7 @@
 | Claude Code sandbox turned off | Claude Code 沙箱已關閉 | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Claude Code 子代理程式設定已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code threads on every machine route through these accounts. | 每台機器上的 Claude Code 對話都透過這些帳號執行。 | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Claude Code update is no longer available on this host. | 此主機上已不再提供 Claude Code 的更新。 |  | `src/bb-0.52-templates.json` |
 | Claude Code writable folders changed | Claude Code 可寫資料夾已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Claude 工作階段初始化失敗 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
@@ -818,13 +820,17 @@
 | Codex authorization returned an invalid response. Start again. | Codex 授權傳回了無效回應，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization URL | Codex 授權 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex 授權被拒絕，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex ID token does not include a ChatGPT account id. Start again. | Codex ID 權杖中沒有 ChatGPT 帳號 ID，請重新開始。 |  | `src/bb-0.52-templates.json` |
+| Codex install is no longer available on this host. | 此主機上已不再提供 Codex 的安裝。 |  | `src/bb-0.52-templates.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額。 | plugin provider-codex (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額，顯示上次更新的資料。 |  | `core.json` |
 | Codex memory | Codex 記憶 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Codex provider | Codex 提供者 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Codex provider routing changed; conversation history was preserved. | Codex 提供者路由已變更；對話歷史已保留。 | plugin provider-codex (reason) | `src/bb-0.51-11.json` |
 | Codex threads route through these ChatGPT accounts. | Codex 對話透過這些 ChatGPT 帳號執行。 | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Codex token exchange returned an invalid ID token. Start again. | Codex 權杖交換傳回了無效的 ID 權杖，請重新開始。 |  | `src/bb-0.52-templates.json` |
 | Codex token exchange returned an invalid response. Start again. | Codex 權杖交換傳回了無效回應，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
+| Codex update is no longer available on this host. | 此主機上已不再提供 Codex 的更新。 |  | `src/bb-0.52-templates.json` |
 | Codex user code | Codex 使用者代碼 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Cold storage | 冷儲存 | plugin storage-retention (text, title) | `src/bb-0.51-08.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | 冷儲存會將已封存的對話從 bb 的資料庫移到壓縮檔案中。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1007,11 +1013,5 @@
 | Copy source checkout path | 複製來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | 複製升級命令 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
 | Copy the whole address from the browser's address bar, starting with http. | 從瀏覽器網址列複製完整位址，以 http 開頭。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Copy this key from the scan (repeat or give additional keys) | 從掃描結果中複製此金鑰（可重複或提供其他金鑰） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Copy to clipboard | 複製到剪貼簿 | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
-| Copy update log | 複製更新記錄 | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
-| Copy URL | 複製 URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
-| Could not change provider availability. | 無法變更提供者的可用狀態。 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Could not change whether bb requires sign-in. | 無法變更 bb 是否要求登入。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

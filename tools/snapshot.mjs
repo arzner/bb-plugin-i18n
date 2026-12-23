@@ -284,7 +284,8 @@ const pick = (count, one, many) => (count === 1 ? one : many);
 /**
  * What `npm run strings` and `npm run dict` print about bb's templates: a
  * line of counts, then a warning for each kind of problem with its list.
- * Warnings only: neither command fails on them (#198).
+ * Warnings only: neither command fails on them (#198); the test of the
+ * committed snapshot (snapshot.test.mjs) fails on each of them (#273).
  */
 export function templateReport(check, version) {
   const total = check.covered.length + check.excluded.length + check.uncovered.length;

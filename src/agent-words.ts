@@ -164,10 +164,13 @@ const PIECE_LEADS: ReadonlySet<string> = new Set(AGENT_PIECE_LEADS);
  * The words of the labels bb's providers build from a tool's name (#358,
  * bb 0.52 `toolPresentation` of Claude Code, Codex, ACP and the app's own,
  * Codex's collab tools, ACP's tools of a kind): "Running <tool>" while it
- * runs, "Ran <tool>" once it has run. Their place-bound templates
+ * runs, "Ran <tool>" once it has run; and of bb harness's label of a file
+ * read on a machine, built from the machine's name (#273, tier 3, its
+ * server's `presentation` of the read tool): "Reading on <machine>",
+ * "Read on <machine>", the path after it. Their place-bound templates
  * (`tool-row`, name-hints.ts) read them in a tool's row only.
  */
-export const TOOL_NAME_LEADS: readonly string[] = ["Running ", "Ran "];
+export const TOOL_NAME_LEADS: readonly string[] = ["Running ", "Ran ", "Reading on ", "Read on "];
 
 /**
  * A lead of a tool's row with the provider's label built from a value

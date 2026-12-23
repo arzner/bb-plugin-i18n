@@ -3,6 +3,46 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.108 (bb 0.52.0)
+
+- Every one of bb 0.52.0's label templates is now looked at (#273, tier
+  3, the plugin servers and host daemons): the group "Not looked at yet"
+  of templates-excluded.json is gone, and `npm test` fails on a template
+  that has neither a template in a language nor an exclusion with its
+  reason, on an exclusion a template covers and on one bb no longer has
+  (`tools/snapshot.test.mjs`; `npm run strings` and `npm run dict` still
+  only warn). docs/RELEASE.md says to triage a release's new templates
+  before its pull request.
+- Templates in all nine languages for what bb shows of them: the Modal
+  plugin's steps in a machine's status line ("Preparing the <image> Modal
+  image…") and its check of the idle minutes, the Account Pooler's Codex
+  sign-in ("Codex authorization failed (HTTP 400). Start again."), bb
+  harness's sign-in dialog ("Listening for OpenRouter OAuth callback on
+  <url>", a device sign-in that failed without the server's reply), the
+  MCP gateway's sign-in and key cards, GitHub PR Status's action toasts
+  ("GitHub rate limit: retry after <time>", "gh pr view timed out after
+  10000ms"), a thread start the project checkout refuses, Tailscale Funnel's warning, Storage & retention's failed
+  cleanup of leftover checkouts, the GitHub plugin's check of its extra
+  repositories, bb cloud's HTTP error and the Docs and Git plugins' path
+  errors.
+- bb harness's row of a file read on a machine ("Reading on Studio",
+  "Read on Studio") is read by the `tool-row` name hints around the
+  machine's name; the path after it stays as written.
+- Exact entries for the values bb puts in the slots: a provider CLI's
+  install or update that is no longer offered ("Codex update is no longer
+  available on this host.", Claude Code, Codex, Pi, and an ACP agent
+  without a command; with its command, a free name first, it stays
+  English), the Modal plugin's missing credentials ("Set
+  tokenId in the plugin's settings.") and the Account Pooler's Codex
+  ID token errors.
+- The other 247 tier 3 shapes go to groups with their reason: Claude
+  Code's own settings checks in the Claude Agent SDK, the libraries the
+  servers bundle, text for an agent, CLI help and hints, logs, the setup
+  row's body (#418), text joined with someone else's, and the existing
+  groups (#375, outside bb's page, no screen). Filed: #418 (a thread's
+  setup steps stay English in the setup row's body), #419 (the MCP
+  gateway's card rows are not in the snapshot).
+
 ## 0.12.107 (bb 0.52.0)
 
 - CI only: the live check job of each language installs its CJK font

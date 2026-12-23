@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy this key from the scan (repeat or give additional keys) | 從掃描結果中複製此金鑰（可重複或提供其他金鑰） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy to clipboard | 複製到剪貼簿 | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
+| Copy update log | 複製更新記錄 | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
+| Copy URL | 複製 URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
+| Could not change provider availability. | 無法變更提供者的可用狀態。 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
+| Could not change whether bb requires sign-in. | 無法變更 bb 是否要求登入。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | 無法檢查已安裝的瀏覽器。 | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | 無法檢查工作副本是否存在 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | 無法檢查需要重新輸入哪些金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1006,11 +1012,5 @@
 | Host is offline. | 主機已離線。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Host is paused. | 主機已暫停。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
 | Host limits | 主機上限 | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
-| Host offline | 主機離線 | index (title) | `src/bb-0.51-03.json` |
-| Host paused | 主機已暫停 | index (title) | `src/bb-0.51-03.json` |
-| Host removed | 主機已移除 | index (title) | `src/bb-0.51-03.json` |
-| Host unavailable | 主機無法使用 | plugin docs (text) | `src/bb-0.51-09.json` |
-| Host was removed. | 主機已被移除。 | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Hosts | 主機 | plugin keep-awake (title) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Maximum agent calls | 最大智能体调用数 | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Maximum automatic wait | 最长自动等待时间 | plugin provider-retry (label) | `src/bb-0.51-10.json` |
+| Maximum notification bytes | 通知最大字节数 | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Maximum turns reached | 已达到最大轮次 |  | `src/bb-0.51-03.json` |
+| Maximum UTF-8 size of a completion notification (1024-262144). | 完成通知的最大 UTF-8 大小（1024–262144）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
+| MB | *same as English* | SettingsView (text) | `src/bb-0.51-12.json` |
 | MCP connections | MCP 连接 | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
 | MCP connections \[Early access\] | MCP 连接 \[抢先体验\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
 | MCP HTTP request failed | MCP HTTP 请求失败 | plugin provider-acp (message) | `src/bb-0.52-02.json` |
@@ -841,11 +847,13 @@
 | Phone paired | 手机已配对 | plugin connect (text) | `src/bb-0.51-03.json` |
 | Pi Gateways | *same as English* |  | `src/bb-0.51-03.json` |
 | Pi Gateways settings | Pi Gateways 设置 |  | `src/bb-0.51-03.json` |
+| Pi install is no longer available on this host. | 此主机上已不再提供 Pi 的安装。 |  | `src/bb-0.52-templates.json` |
 | Pi provider | Pi 提供商 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | pi reserves this name for itself. It cannot be edited here. | pi 为自身保留了此名称，无法在此编辑。 |  | `src/bb-0.51-03.json` |
 | Pi run failed | Pi 运行失败 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 运行意外中断；未尝试自动恢复 |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi 有可用更新 |  | `src/bb-0.51-03.json` |
+| Pi update is no longer available on this host. | 此主机上已不再提供 Pi 的更新。 |  | `src/bb-0.52-templates.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | 未找到 pi 自身的目录 — 在可以检查之前无法保存。 |  | `src/bb-0.51-03.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的会话文件不是有效的 pi 会话，因此对话将在新会话中继续，没有先前的上下文。 |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | pi 的会话文件缺失，因此对话将在没有先前上下文的情况下继续。 |  | `src/bb-0.52-notices.json` |
@@ -1006,13 +1014,5 @@
 | Product updates and what we’re building next. No spam. | 产品动态以及我们接下来要构建的内容，无垃圾邮件。 |  | `src/bb-0.51-03.json` |
 | Progress update | 进度更新 |  | `src/bb-0.51-03.json` |
 | Progressive Skill | *same as English* |  | `src/bb-0.51-03.json` |
-| Progressive Skill plugin details | Progressive Skill 插件详情 |  | `src/bb-0.51-03.json` |
-| Progressive Skill settings | Progressive Skill 设置 |  | `src/bb-0.51-03.json` |
-| Project | 项目 | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-14.json` |
-| Project (Off) | 项目（关） |  | `core.json` |
-| Project checkout | 项目工作副本 | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | 项目工作副本会保留在其磁盘上，但其环境将变为只读历史记录，在重新配对之前它无法运行新的工作。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Project commands | 项目命令 | plugin-frontend (project-command) | `src/bb-0.51-08.json` |
-| Project default | 项目默认 | plugin automations, plugin tasks (project-default, text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
