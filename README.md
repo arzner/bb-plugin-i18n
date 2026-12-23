@@ -3073,9 +3073,9 @@ section.
     whitespace only is searched twice in one update, or again after a
     write of ours or a custom element's callback in the same pass (#252).
     In Chrome that is a few dozen microseconds per update: +23 µs below a
-    stale wait as bb streams into a 128 KiB message, +21 µs for the
-    second search of 100,000 spaces, nothing measurable for a command of
-    up to 100,000 characters.
+    stale wait as bb streams into a message of 131,072 characters, +21 µs
+    for the second search of 100,000 spaces, nothing measurable for a
+    command of up to 100,000 characters.
 
   Other synthetic changes of these kinds (more entries that compete for
   one element's pieces, a row taken apart outside a reading of the rows
