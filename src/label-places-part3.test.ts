@@ -297,6 +297,15 @@ const recentThread = (title: string, status: string | null) =>
   `<span class="min-w-0 flex-1 space-y-0.5"><span class="flex min-w-0 items-center gap-1.5"><span class="bb-thread-title font-medium">${escape(title)}</span></span>` +
   `<span class="flex min-w-0 items-center gap-1.5 leading-4 text-muted-foreground" title="bb"><span class="min-w-0 truncate">bb</span></span></span></a></div></section>`;
 
+/** Settings → File openers (PluginChoiceSettings `be`; settings-section `l`, `m`): a choice's label for some extensions. */
+const fileOpeners = (label: string, description = "Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice.") =>
+  `<section data-settings-anchor="File openers" class="@container/settings scroll-mt-4 space-y-3">` +
+  `<div class="flex flex-col gap-3"><div class="min-w-0"><h2 class="min-w-0 text-sm font-semibold text-foreground">File openers</h2>` +
+  `<p id="openers-desc" class="text-xs leading-snug text-subtle-foreground/75 mt-0.5">${escape(description)}</p></div></div>` +
+  `<div class="rounded-lg border"><div class="space-y-5"><div class="flex flex-col gap-2.5"><div class="min-w-0 flex-1">` +
+  `<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"><p id="opener" class="min-w-0 text-sm font-normal text-foreground">${escape(label)}</p></div></div>` +
+  `<div class="w-full min-w-0"><button type="button" aria-label="${escape(label)}"><span class="min-w-0 truncate">Automatic</span></button></div></div></div></div></section>`;
+
 // Rank D (MCP gateway, bb harness, the checkout picker, PDF, ACP, storage retention, bb connect).
 
 /** A plugin form's field header (mcp-gateway `Zr`, also the Claude Code and Codex settings). */
@@ -551,6 +560,31 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       expectPlaced(hint("value"), "project-variable", "Value for variable 2", "2");
       start(globalVariable("MY KEY"));
       expect(hint("override")).toBe("Override MY KEY");
+    });
+
+    it("reads a file opener's choice around the extensions, bb's own by their exact entries", () => {
+      for (const extensions of [".env, .ini", ".csv", ".settings"]) {
+        start(fileOpeners(`${extensions} files`));
+        expectPlaced(byId("opener").textContent, "renderer-choice", `${extensions} files`, extensions);
+      }
+      for (const own of [".markdown, .md, .mdx files", ".pdf files"]) {
+        start(fileOpeners(own));
+        expect(byId("opener").textContent, own).toBe(translate(own) ?? own);
+      }
+      start(fileOpeners(".env files", "Choose how code blocks and directives are rendered in Markdown."));
+      expect(byId("opener").textContent).toBe(".env files");
+    });
+
+    it("reads a project's set-up button again as the machine's link goes or comes", async () => {
+      start(projectMachine("Studio"));
+      expectPlaced(hint("set-up"), "project-machine", "Set up on Studio", "Studio");
+      const link = document.querySelector("a")!;
+      link.textContent = "Atlas";
+      await settle();
+      expect(hint("set-up")).toBe(translate("Set up on Studio") ?? "Set up on Studio");
+      link.textContent = "Studio";
+      await settle();
+      expectPlaced(hint("set-up"), "project-machine", "Set up on Studio", "Studio");
     });
 
     it("reads the settings button and its tooltip around bb's shortcut or a person's own", () => {

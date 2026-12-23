@@ -1199,5 +1199,6 @@
   { "en": "Runs {name}", "ru": "Запускает {name}", "place": "acp-registry" },
   { "en": "Select {name}", "ru": "Выбрать «{name}»", "place": "storage" },
   { "en": "Actions for {name}", "ru": "Действия с «{name}»", "place": "storage" },
-  { "en": "{name}, {name2} shared ports", "ru": "{name}, общих портов: {name2}", "place": "shared-ports" }
+  { "en": "{name}, {name2} shared ports", "ru": "{name}, общих портов: {name2}", "place": "shared-ports" },
+  { "en": "{name} files", "ru": "Файлы {name}", "place": "renderer-choice" }
 ]

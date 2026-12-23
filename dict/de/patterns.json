@@ -1197,5 +1197,6 @@
   { "en": "Runs {name}", "de": "Führt {name} aus", "place": "acp-registry" },
   { "en": "Select {name}", "de": "„{name}“ auswählen", "place": "storage" },
   { "en": "Actions for {name}", "de": "Aktionen für „{name}“", "place": "storage" },
-  { "en": "{name}, {name2} shared ports", "de": "{name}, {name2} geteilte Ports", "place": "shared-ports" }
+  { "en": "{name}, {name2} shared ports", "de": "{name}, {name2} geteilte Ports", "place": "shared-ports" },
+  { "en": "{name} files", "de": "Dateien {name}", "place": "renderer-choice" }
 ]

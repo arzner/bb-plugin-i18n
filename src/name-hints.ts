@@ -795,6 +795,22 @@ export const LABEL_PLACES = [
       english: ["Choose how code blocks and directives are rendered in Markdown."],
     },
   },
+  // Part 3: the card of the plugins that open files (PluginChoiceSettings
+  // `be`, `ge`), a choice's label for some extensions; bb's own choices
+  // keep their exact entries (".markdown, .md, .mdx files", ".pdf files").
+  {
+    place: "renderer-choice",
+    where: "Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description)",
+    shapes: ["{name} files"],
+    holds: ["text"],
+    element: 'section[data-settings-anchor="File openers"] div.flex-wrap > p.text-sm:first-child',
+    told: {
+      scope: 'section[data-settings-anchor="File openers"]',
+      at: ":scope > div:first-child > div.min-w-0 > p",
+      english: ["Automatically use matching plugins, or choose a viewer for each file type. Right-click a file link for a one-off choice."],
+    },
+    own: [".markdown, .md, .mdx", ".pdf"],
+  },
   {
     place: "renderer-choice",
     where: "Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description)",

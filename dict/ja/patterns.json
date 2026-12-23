@@ -1192,5 +1192,6 @@
   { "en": "Runs {name}", "ja": "{name} を実行します", "place": "acp-registry" },
   { "en": "Select {name}", "ja": "「{name}」を選択", "place": "storage" },
   { "en": "Actions for {name}", "ja": "「{name}」の操作", "place": "storage" },
-  { "en": "{name}, {name2} shared ports", "ja": "{name}、共有中のポート {name2} 件", "place": "shared-ports" }
+  { "en": "{name}, {name2} shared ports", "ja": "{name}、共有中のポート {name2} 件", "place": "shared-ports" },
+  { "en": "{name} files", "ja": "{name} ファイル", "place": "renderer-choice" }
 ]

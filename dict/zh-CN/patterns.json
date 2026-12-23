@@ -1197,5 +1197,6 @@
   { "en": "Runs {name}", "zh-CN": "运行 {name}", "place": "acp-registry" },
   { "en": "Select {name}", "zh-CN": "选择“{name}”", "place": "storage" },
   { "en": "Actions for {name}", "zh-CN": "“{name}”的操作", "place": "storage" },
-  { "en": "{name}, {name2} shared ports", "zh-CN": "{name}，{name2} 个共享的端口", "place": "shared-ports" }
+  { "en": "{name}, {name2} shared ports", "zh-CN": "{name}，{name2} 个共享的端口", "place": "shared-ports" },
+  { "en": "{name} files", "zh-CN": "{name} 文件", "place": "renderer-choice" }
 ]

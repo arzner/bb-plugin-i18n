@@ -601,9 +601,15 @@ are read only in their places, by one table of place and shape (#375,
 which of bb's own words beside it tell the place (`told`, read as bb's
 English, `{name}` there the label's own value; several must all stand
 there), and what the value may be
-(a line, a version, a date, an id of one word; one kind for each value
-where a label holds two). The value is read from the label by the
-entry's words, one way, and kept as written. In its place a label reads the
+(a line, a version, a date, an id of one word, a count, a release of bb
+(a version or a commit), a time without the year; one kind for each value
+where a label holds two). What holds the label is a text, a hint, or the
+text of a tooltip read in the place of its trigger (the composer's send
+button, wrapped while disabled; a list's folded search button); a tooltip
+that repeats its trigger's hint reads as the hint does. The value is read
+from the label by one shape's words, one way, and kept as written (or, for
+a catalog shelf's own label, as its heading shows it); a label two shapes
+of a row read ("A is not running: B is incompatible") stays English. In its place a label reads the
 user's own entry for the whole label first (#191), then the place's entry,
 else it stays English: no other entry reads it there, an exact one neither
 (a machine named "Machine" keeps its name in «Машина «Machine»
@@ -612,7 +618,8 @@ value of its own there (the titles of its built-in composer and thread
 list, `own`) does the label read its exact entry ("Composer crashed"). The label is read again
 when the words that tell its place come, change or go, whichever bb wrote
 first, and so is one whose neighbours no longer make it the place's (a
-description whose title went, a button no longer the footer's last). The places (bb 0.52):
+description whose title went, a button no longer the footer's last); a
+hint and an open tooltip too. The places (bb 0.52):
 
 | Place | Labels | Where, and what tells it |
 | --- | --- | --- |
@@ -631,6 +638,29 @@ description whose title went, a button no longer the footer's last). The places 
 | `renderer-choice` | "{name} code blocks", "{name} plugin. {name2}" | Settings → Markdown, the plugins that draw code blocks: a choice's label (the languages), told by the card's description; a plugin's description in the choice's menu (its id, one word, then its own description), in a menu whose first item is bb's "Automatic" ("Chooses …") or "Not chosen" |
 | `plugin-crash` | "{name} crashed", "{name} stopped working." | a plugin's composer or thread list that crashed: the toast's title, told by bb's description in it ("The <plugin> plugin's composer stopped working."), and the placeholder bb draws instead (`[data-composer-placeholder="crashed"]`, `[data-thread-list-placeholder="crashed"]`). The registration's title as written; bb's own composer and thread list keep their exact entries |
 | `provider-cli-job` | "{name} install failed", "{name} update failed", "{name} install log", "{name} update log" | a provider CLI's install or update that failed: the toast's title, told by its action "View log"; the title of the dialog with the log (`pre`) |
+| `tasks` | "Parent of {name}", "Rename folder {name}", "Delete folder {name}", "Edit label {name}", "Delete label {name}", "Edit preset {name}", "Delete preset {name}", "Detach {name}", "Notify {name}", "View {name}", "Retry upload of {name}", "Open {name}: {name2}", "Open {name} in Tasks" | Tasks (`[data-bb-plugin="tasks"]`): a folder's, a label's and a preset's buttons, the preset's button in the panel's list, a thread's Detach button and an upload's Retry, each told by the name its row shows; the comment box's notify switch, an image's button; a task's row, told by its key and title; the task tab's button around the key (one word) |
+| `provider-row` | "Actions for {name}" | Settings → Providers, a provider's menu, told by the name its row shows |
+| `project-variable` | "Override {name}", "Value for {name}", "Value for variable {name}" | Settings → Projects: a global variable's override button (its saved key, one word); a variable's value field around what its name field holds, bb's "variable 2" while that field is empty |
+| `project-machine` | "Set up on {name}" | a project's settings page, a machine's "Set up" button, told by the machine's link in its row |
+| `machine-route` | "Add {name}", "Copy {name}" | the dialog that adds a machine: the local network's "Add" button, told by the route's name; an address's copy button, told by the address before it |
+| `settings-button` | "Settings ({name})" | the sidebar's settings button with its shortcut, bb's or one a person recorded, kept as written |
+| `plugin-page` | "View all {name}", "{name} screenshots", "Update {name} to {name2}" | the Plugins page: a catalog shelf's link, told by its heading (bb's own label, in the language's words); a plugin's screenshots (the carousel, and the lightbox's title before the screenshot, which only a plugin's loads without a referrer); its update button in the page's Details (a version or a commit) |
+| `updates-failed` | "{name} failed" | Settings → Updates, a machine's status: the provider CLI that failed to update, or the count of several, in one wording ("Не удалось обновить: Codex", "… : 3") |
+| `automation-next` | "Next {name}" | a thread's info panel, the automations section: an automation's next run, a time without the year, where only bb's words of its state stand |
+| `plugin-crash` | "{name} ({name2}) stopped working." | a sidebar slot's plugin that crashed: the toast's description, told by bb's title ("Sidebar header plugin crashed", "Sidebar navigation plugin crashed"); the slot's title and the plugin's id |
+| `bb-update` | "Update to {name} failed" | the toast of bb's update that failed, told by its action "Details" (a version, or a source checkout's commit) |
+| `compose-blocked` | "Configure {name}", "Configure {name}." | the new thread's composer, the send button while a send is blocked: its hint and its tooltip, told by the environment picker showing that provider (`[data-promptbox-compact-label]` of the picker, not the project's); a provider's own reason stays as written |
+| `diff-file` | "Viewed {name}", "Expand {name} diff", "Collapse {name} diff" | a file's header in a diff: the Git plugin's checkbox, told by bb's "Viewed" beside it; the GitHub plugin's toggle, told by the path after it |
+| `plugin-warning` | "{name} is not running", "{name} is incompatible", the same with ": {name2}" | the sidebar's warning of a plugin that is not running: its link's hint, its text for screen readers and its tooltip; the plugin's name and its own detail as written |
+| `thread-project` | "In project {name}" | the thread list's icon of a thread from another project, its hint and tooltip |
+| `resource-search` | "Search: {name}" | a list's folded search button (`form[role="search"]`): its tooltip, the query as typed |
+| `plugin-form`, `mcp`, `harness`, `branch-picker`, `pdf-preview`, `acp-registry`, `storage`, `shared-ports` | "Clear {name}"; "{name} in this thread", "{name} on for agents", "{name} needs more access", "Add {name}?", "Change {name}?", "This project ({name})", "Project {name}", "Sent as the {name} header(s).", "Keys for {name}"; "Sign in to another {name} account", "Sign in to {name} again", "Add an API key for {name}", "Use an API key for {name}", "Actions for {name}", "New {name} account", "{name} API key", "Name of {name}"; "Use {name}"; "Rendering {name}"; "Runs {name}"; "Select {name}", "Actions for {name}"; "{name}, {name2} shared ports" | rarer plugins, each in its own markup: a plugin form's clear button (MCP gateway, Claude Code and Codex settings), told by the field's label; the MCP gateway's switches, its sign-in heading and its approval card (the title told by bb's button "Add" or "Apply", a project's row told by bb's detail, the headers told by bb's value of the row; a form of several keys); bb harness's sign-in buttons, a new account's heading (no meta after it) and its fields; the checkout picker's row for the branch typed; the PDF viewer's status; the ACP registry's command of an agent; a BB development instance's checkbox and menu, told by its thread or folder; bb connect's group of a machine's shared ports, told by its name and count |
+
+A recent thread on a phone's home screen ("Open <title> — <status>") is
+read by the `thread` place, its title from the link, the status in the
+language's words where it is one of bb's own, a plugin's as written.
+`renderer-choice` reads Settings → File openers' choices too ("{name}
+files", bb's own ".pdf files" by its exact entry).
 
 The button of the composer's notice of a machine provider that needs
 configuration is "Configure " and the provider's name, two texts (#428):
@@ -640,15 +670,28 @@ translated like any label. A marketplace's line in Settings → Plugin
 marketplaces, its count, " plugins ·" and its last refresh in texts of
 their own, is a row (`rows.json`): «12 плагинов · Обновлено <date>».
 
-The rest of #375's shapes wait for their places, ranked on the issue; some
-stay English on purpose (`dict/source/templates-excluded.json`): bb's build
-and its commits ahead (only a source checkout of bb shows them), the
-Modal plugin's size preset in the composer (only ru and uk would write it
-otherwise), an environment whose provider is not installed (one label of
-many places, the provider's id), the phone app's version with its build
-number, the thread list's drag chip of a group (a thread row's title), the
-MCP gateway's probe line of a server and the Monaco editor's error of a
-stylesheet that did not load (technical).
+Some of #375's shapes stay English on purpose
+(`dict/source/templates-excluded.json`): bb's build and its commits ahead
+(only a source checkout of bb shows them), the Modal plugin's size preset
+in the composer (only ru and uk would write it otherwise), an environment
+whose provider is not installed (one label of many places, the provider's
+id), the phone app's version with its build number, the thread list's drag
+chip of a group (a thread row's title), the MCP gateway's probe line of a
+server and the Monaco editor's error of a stylesheet that did not load
+(technical). Part 3: bb's toasts with no words of bb's beside them (a
+machine suspended or resumed, the Docs plugin's note deleted, moved or
+copied, a sidebar item's plugin switched off, a download that failed): bb's
+one toaster holds every plugin's toasts, and a name on the page does not
+tell whose a toast is. The MCP gateway's import card, a connection's
+projects and the source of an import, its sign-in row in a thread; the
+automations and skills filter with projects; GitHub PR Status's toast led
+by a machine's name; bb harness's server labels; the Modal plugin's fields
+of a named preset or image; storage retention's toast of space freed, led
+by a path; the browser lightbox's screenshot of a page (an image's `alt`).
+The inline-vis block's copy button ("Copy <file>") stands in a message's
+protected Markdown, where no label is read; the dialog that adds a machine
+reads the same shape. Settings → Updates' hints of a state and its action
+("Failed · Retry <provider> on <machine>") wait for #437.
 
 ### Words of an agent or its provider
 

@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 851 |
-| hints with the name their place shows | 337 |
+| hints with the name their place shows | 338 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 27 |
 | sentences translated as one unit | 126 |
@@ -1290,6 +1290,7 @@ in its place, never for another label of the same shape.
 | Select `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | 選取「`{name}`」 |
 | Actions for `{name}` | storage retention, a BB development instance's checkbox and menu (the thread's title or the folder) | 「`{name}`」的操作 |
 | `{name}`, `{name2}` shared ports | bb connect, a machine's group of shared ports (the machine's name, the count) | `{name}`，`{name2}` 個共用的連接埠 |
+| `{name}` files | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 檔案 |
 
 ## The sidebar's usage panel
 

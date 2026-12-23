@@ -6429,6 +6429,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Select {name}", text: "“{name}” 선택", place: "storage" },
   { en: "Actions for {name}", text: "“{name}” 작업", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}, 공유된 포트 {name2}개", place: "shared-ports" },
+  { en: "{name} files", text: "{name} 파일", place: "renderer-choice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

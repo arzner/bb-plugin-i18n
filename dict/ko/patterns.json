@@ -1197,5 +1197,6 @@
   { "en": "Runs {name}", "ko": "{name} 실행", "place": "acp-registry" },
   { "en": "Select {name}", "ko": "“{name}” 선택", "place": "storage" },
   { "en": "Actions for {name}", "ko": "“{name}” 작업", "place": "storage" },
-  { "en": "{name}, {name2} shared ports", "ko": "{name}, 공유된 포트 {name2}개", "place": "shared-ports" }
+  { "en": "{name}, {name2} shared ports", "ko": "{name}, 공유된 포트 {name2}개", "place": "shared-ports" },
+  { "en": "{name} files", "ko": "{name} 파일", "place": "renderer-choice" }
 ]

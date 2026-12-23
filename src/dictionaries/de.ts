@@ -7644,6 +7644,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Select {name}", text: "„{name}“ auswählen", place: "storage" },
   { en: "Actions for {name}", text: "Aktionen für „{name}“", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}, {name2} geteilte Ports", place: "shared-ports" },
+  { en: "{name} files", text: "Dateien {name}", place: "renderer-choice" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
