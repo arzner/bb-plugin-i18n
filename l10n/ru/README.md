@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 856 |
+| templates | 858 |
 | hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -947,6 +947,8 @@ examples of the numbers it is used for.
 | its stored headers (`{name}`), its switches | его сохранённые заголовки (`{name}`) и переключатели |
 | The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | В пути адреса есть «`{name}`» — это похоже на учётные данные. Это значение сохранится и будет видно как часть адреса; ключу место в заголовке, который ты введёшь. |
 | The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | В адресе есть «`{name}`» — это похоже на учётные данные. Это значение сохранится и будет видно как часть адреса; ключу место в заголовке, который ты введёшь. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: В пути адреса есть «`{name2}`» — это похоже на учётные данные. Это значение сохранится и будет видно как часть адреса; ключу место в заголовке, который ты введёшь. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: В адресе есть «`{name2}`» — это похоже на учётные данные. Это значение сохранится и будет видно как часть адреса; ключу место в заголовке, который ты введёшь. |
 | `{n}` keys, which you enter next | **1, 21, 31:** `{n}` ключ — введёшь их следующим шагом<br>**2, 3, 4:** `{n}` ключа — введёшь их следующим шагом<br>**0, 5, 6, 0.5:** `{n}` ключей — введёшь их следующим шагом |
 | `{n}` new keys, which you enter next | **1, 21, 31:** `{n}` новый ключ — введёшь их следующим шагом<br>**2, 3, 4:** `{n}` новых ключа — введёшь их следующим шагом<br>**0, 5, 6, 0.5:** `{n}` новых ключей — введёшь их следующим шагом |
 

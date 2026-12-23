@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 852 |
+| templates | 854 |
 | hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -939,6 +939,8 @@ of the same label. ja has no plural forms: a translation is a single line.
 | its stored headers (`{name}`), its switches | 保存済みのヘッダー（`{name}`）とスイッチ |
 | The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | アドレスのパスに「`{name}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
 | The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | アドレスに「`{name}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：アドレスのパスに「`{name2}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：アドレスに「`{name2}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
 | `{n}` keys, which you enter next | `{n}` 個のキー（次に入力します） |
 | `{n}` new keys, which you enter next | `{n}` 個の新しいキー（次に入力します） |
 

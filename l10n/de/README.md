@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 854 |
+| templates | 856 |
 | hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -945,6 +945,8 @@ examples of the numbers it is used for.
 | its stored headers (`{name}`), its switches | ihre gespeicherten Header (`{name}`) und ihre Schalter |
 | The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | Die Adresse enthält „`{name}`“ im Pfad, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
 | The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | Die Adresse enthält „`{name}`“, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: Die Adresse enthält „`{name2}`“ im Pfad, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: Die Adresse enthält „`{name2}`“, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
 | `{n}` keys, which you enter next | **1:** `{n}` Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` Schlüssel, die du als Nächstes eingibst |
 | `{n}` new keys, which you enter next | **1:** `{n}` neuer Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` neue Schlüssel, die du als Nächstes eingibst |
 

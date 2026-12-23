@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 857 |
+| templates | 859 |
 | hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 27 |
@@ -944,6 +944,8 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | its stored headers (`{name}`), its switches | 其已儲存的標頭（`{name}`）和開關 |
 | The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 位址的路徑中包含「`{name}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
 | The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 位址中包含「`{name}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：位址的路徑中包含「`{name2}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：位址中包含「`{name2}`」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。 |
 | `{n}` keys, which you enter next | `{n}` 個金鑰（接下來輸入） |
 | `{n}` new keys, which you enter next | `{n}` 個新金鑰（接下來輸入） |
 

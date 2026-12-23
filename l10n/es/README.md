@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 860 |
+| templates | 862 |
 | hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -950,6 +950,8 @@ examples of the numbers it is used for.
 | its stored headers (`{name}`), its switches | sus encabezados guardados (`{name}`) y sus interruptores |
 | The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | La dirección tiene «`{name}`» en su ruta, que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
 | The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | La dirección tiene «`{name}`», que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: La dirección tiene «`{name2}`» en su ruta, que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: La dirección tiene «`{name2}`», que parece una credencial. Se guardaría y se mostraría como parte de la dirección; una clave va en un encabezado que introduces tú. |
 | `{n}` keys, which you enter next | **1:** `{n}` clave, que introduces a continuación<br>**1000000, 0, 2, 3:** `{n}` claves, que introduces a continuación |
 | `{n}` new keys, which you enter next | **1:** `{n}` clave nueva, que introduces a continuación<br>**1000000, 0, 2, 3:** `{n}` claves nuevas, que introduces a continuación |
 

@@ -7356,6 +7356,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "its stored headers ({name}), its switches", text: "其已保存的请求头（{name}）和开关" },
   { en: "The address has \"{name}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "地址的路径中包含“{name}”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。" },
   { en: "The address has \"{name}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "地址中包含“{name}”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。" },
+  { en: "{name}: The address has \"{name2}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "{name}：地址的路径中包含“{name2}”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。" },
+  { en: "{name}: The address has \"{name2}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "{name}：地址中包含“{name2}”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。" },
   { en: "{n} keys, which you enter next", text: "{n} 个密钥（接下来输入）" },
   { en: "{n} new keys, which you enter next", text: "{n} 个新密钥（接下来输入）" },
 ];

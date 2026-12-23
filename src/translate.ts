@@ -2051,6 +2051,15 @@ export const PROMPT_SNIPPET_SELECTOR = [
 ].join(", ");
 
 /**
+ * The agent's own reason that an MCP gateway's card quotes after who asks
+ * (bb 0.52 mcp-gateway app `oi`: "The agent in this thread asks. It says:
+ * <q>…</q>", #427). The quote is the agent's words, also where they read
+ * like one of bb's ("Settings", a value of the card, a whole warning); the
+ * line around it is bb's.
+ */
+export const MCP_CARD_REASON_SELECTOR = '[data-bb-plugin="bb--mcp-gateway"] section > p[class~="text-xs"][class~="text-muted-foreground"] > q[class~="text-foreground"]';
+
+/**
  * An attachment's name in the composer's chips (bb 0.52 composer `hd`,
  * #343), which reads like a label of bb's where a file is named so
  * ("Settings", "README"):
@@ -2205,6 +2214,8 @@ export const USER_CONTENT_SELECTOR = [
   PROMPT_SNIPPET_SELECTOR,
   // An attachment's name in the composer's chips (#343).
   ATTACHMENT_NAME_SELECTOR,
+  // The agent's reason that an MCP gateway's card quotes (#427).
+  MCP_CARD_REASON_SELECTOR,
 ].join(",");
 
 /**

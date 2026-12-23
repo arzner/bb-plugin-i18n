@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 857 |
+| templates | 859 |
 | hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
@@ -945,6 +945,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | its stored headers (`{name}`), its switches | 其已保存的请求头（`{name}`）和开关 |
 | The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 地址的路径中包含“`{name}`”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。 |
 | The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | 地址中包含“`{name}`”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。 |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：地址的路径中包含“`{name2}`”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。 |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：地址中包含“`{name2}`”，看起来像凭据。它会被保存并作为地址的一部分显示；密钥应放在你输入的请求头中。 |
 | `{n}` keys, which you enter next | `{n}` 个密钥（接下来输入） |
 | `{n}` new keys, which you enter next | `{n}` 个新密钥（接下来输入） |
 

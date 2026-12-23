@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 855 |
+| templates | 857 |
 | hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -945,6 +945,8 @@ examples of the numbers it is used for.
 | its stored headers (`{name}`), its switches | seus cabeçalhos salvos (`{name}`) e suas chaves de ativação |
 | The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | O endereço tem “`{name}`” no caminho, o que parece uma credencial. Esse valor seria salvo e mostrado como parte do endereço; uma chave deve ir em um cabeçalho que você informa. |
 | The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | O endereço tem “`{name}`”, o que parece uma credencial. Esse valor seria salvo e mostrado como parte do endereço; uma chave deve ir em um cabeçalho que você informa. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: O endereço tem “`{name2}`” no caminho, o que parece uma credencial. Esse valor seria salvo e mostrado como parte do endereço; uma chave deve ir em um cabeçalho que você informa. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: O endereço tem “`{name2}`”, o que parece uma credencial. Esse valor seria salvo e mostrado como parte do endereço; uma chave deve ir em um cabeçalho que você informa. |
 | `{n}` keys, which you enter next | **0, 1:** `{n}` chave, que você informa a seguir<br>**1000000, 2, 3, 4:** `{n}` chaves, que você informa a seguir |
 | `{n}` new keys, which you enter next | **0, 1:** `{n}` chave nova, que você informa a seguir<br>**1000000, 2, 3, 4:** `{n}` chaves novas, que você informa a seguir |
 

@@ -714,6 +714,27 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       expect(text("tool-reason")).toBe("Drop the old Linear server");
     });
 
+    it("keeps the agent's quoted reason as written where it reads like bb's words, the line around it bb's (review of #427)", () => {
+      const warning =
+        'The address has "sk-1\u2026" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.';
+      const reasons = ["its switches", "Settings", "The agent in this thread asks.", warning];
+      start(
+        reasons
+          .map((reason, index) =>
+            mcpCard("Remove Linear?", [{ id: `quoted-${index}-address`, label: "Address", value: "https://mcp.linear.app/mcp", mono: true }], [], reason, {
+              id: `quoted-${index}`,
+            }),
+          )
+          .join(""),
+      );
+      reasons.forEach((reason, index) => {
+        expect(text(`quoted-${index}-reason`), reason).toBe(reason);
+        expect(byId(`quoted-${index}-asked`).firstChild!.textContent, reason).toBe(label("The agent in this thread asks."));
+      });
+      // The same words outside the quote are bb's.
+      expect(label("Settings")).not.toBe("Settings");
+    });
+
     it("reads the add card's warnings about the address, bb's masked part of it as written (#427)", () => {
       const path = (part: string) =>
         `The address has "${part}" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.`;
@@ -735,6 +756,50 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       });
       // The two forms differ where bb's differ: the path, or the address.
       expect(label(path("sk-1\u2026"))).not.toBe(label(query("sk-1\u2026")));
+    });
+
+    it("reads the import card's warnings after the server's name, and the change card's, the name and the part as written (review of #427)", () => {
+      const path = (part: string) =>
+        `The address has "${part}" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.`;
+      const query = (part: string) =>
+        `The address has "${part}" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.`;
+      // `importConnections` writes the server's name first, also for one server; `update` does not.
+      const imported = [`Settings: ${path("sk-1\u2026")}`, `api: v2: ${query("token=\u2026")}`, `linear: ${path("\u2026")}`];
+      start(
+        mcpCard("Import 3 connections?", [{ id: "import-server", label: "linear", value: "https://mcp.linear.app/\u2026/mcp", mono: true }], [], null, {
+          id: "import",
+          warnings: imported,
+        }) +
+          mcpCard("Change Linear?", [{ id: "change-address", label: "Address", value: "https://mcp.linear.app/\u2026", mono: true }], [], null, {
+            id: "change",
+            warnings: [path("sk-1\u2026")],
+          }),
+      );
+      imported.forEach((english, index) => {
+        const shown = text(`import-warning-${index}`)!;
+        expect(shown, english).toBe(label(english));
+        const name = english.slice(0, english.indexOf(": The address"));
+        expect(shown.startsWith(name), english).toBe(true);
+        expect(shown, english).toContain(/"([^"]+)"/.exec(english)![1]!);
+        // The server's name, and the warning after it as the add card's reads.
+        const warning = english.slice(name.length + 2);
+        expect(shown.endsWith(label(warning)), english).toBe(true);
+      });
+      // "Settings" is the server's name there, not bb's label.
+      expect(text("import-warning-0")!.startsWith(`Settings`)).toBe(true);
+      expect(text("change-warning-0")).toBe(label(path("sk-1\u2026")));
+    });
+
+    it("leaves a value past a label's 240 characters as written: two header names of 100 characters (review of #427)", () => {
+      const first = `X-${"a".repeat(98)}`;
+      const second = `X-${"b".repeat(98)}`;
+      const english = `its stored headers (${first}, ${second}), its sign-in, its switches`;
+      expect(english.length).toBeGreaterThan(240);
+      start(mcpCard("Remove Linear?", [{ id: "long", label: "Also deleted", value: english }]));
+      expect(text("long-value")).toBe(english);
+      // One of them fits.
+      const one = `its stored header (${first}), its sign-in, its switches`;
+      expect(translateValue(dictionary, one, templates)).toContain(first);
     });
 
     it("keeps a connection's names and values that read like bb's words as written (review of #419)", () => {

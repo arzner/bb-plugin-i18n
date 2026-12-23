@@ -32,27 +32,41 @@ const settle = async () => {
 };
 
 /** Attachments named like bb's labels, a key with bb's words, a template's start. */
-const NAMES: readonly string[] = ["Settings", "README", "Remove me.png", "Install", "3 files", "screenshot 2026-12-23.png"];
+const NAMES: readonly string[] = ["Settings", "README", "Remove me.png", "Install", "3 files", "screenshot 2026-12-23.png", "the title", "Settings approval"];
 
 /** The file chip's class set (composer `mb`). */
 const CHIP = "inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-surface-recessed px-2 py-0.5 text-xs text-muted-foreground";
 
-/** An image's chip (`hd`): its button with the image, then the button that removes it. */
-const imageChip = (id: string, name: string) =>
+/**
+ * An image's or a video's chip (`hd`): its button with the image (or `pd`,
+ * a video's first frame and bb's play icon), then the button that removes
+ * it, where the composer offers one.
+ */
+const imageChip = (id: string, name: string, { video = false, removable = true } = {}) =>
   `<div class="relative">` +
   `<button type="button" id="${id}" class="block cursor-zoom-in overflow-hidden rounded-md border border-border bg-surface-recessed" aria-label="${escape(name)}">` +
-  `<img id="${id}-img" src="blob:image" alt="${escape(name)}" class="h-16 w-24 object-cover" loading="lazy" decoding="async"></button>` +
-  `<button type="button" id="${id}-remove" class="group/attachment-remove-image absolute right-1 top-1 z-10 inline-flex size-4 items-center justify-center rounded-full text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" aria-label="Remove ${escape(name)}">` +
-  `<span class="inline-flex size-4 items-center justify-center rounded-full bg-black/55 transition-colors group-hover/attachment-remove-image:bg-black/70"><svg data-icon="X" class="size-3"></svg></span></button></div>`;
+  (video
+    ? `<span class="relative block h-16 w-24 bg-surface-recessed"><video src="blob:video#t=0.001" muted="" playsinline="" preload="metadata" aria-hidden="true" class="size-full object-cover"></video>` +
+      `<span class="absolute inset-0 flex items-center justify-center"><span class="flex size-8 items-center justify-center rounded-full bg-black/55 text-white"><svg data-icon="Play" class="size-4"></svg></span></span></span>`
+    : `<img id="${id}-img" src="blob:image" alt="${escape(name)}" class="h-16 w-24 object-cover" loading="lazy" decoding="async">`) +
+  `</button>` +
+  (removable
+    ? `<button type="button" id="${id}-remove" class="group/attachment-remove-image absolute right-1 top-1 z-10 inline-flex size-4 items-center justify-center rounded-full text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" aria-label="Remove ${escape(name)}">` +
+      `<span class="inline-flex size-4 items-center justify-center rounded-full bg-black/55 transition-colors group-hover/attachment-remove-image:bg-black/70"><svg data-icon="X" class="size-3"></svg></span></button>`
+    : "") +
+  `</div>`;
 
-/** A file's chip (`yR`, a link when the file opens, a span when not), then the button that removes it. */
-const fileChip = (id: string, name: string, link = true) =>
+/** A file's chip (`yR`, a link when the file opens, a span when not), then the button that removes it, where the composer offers one. */
+const fileChip = (id: string, name: string, link = true, removable = true) =>
   `<span class="${CHIP}">` +
   (link
     ? `<button type="button" id="${id}" class="truncate hover:underline focus-visible:outline-none focus-visible:underline">${escape(name)}</button>`
     : `<span id="${id}" class="truncate">${escape(name)}</span>`) +
-  `<span class="relative size-4 shrink-0"><button type="button" id="${id}-remove" class="group/attachment-remove-file absolute left-1/2 top-1/2 inline-flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md focus-visible:outline-none" aria-label="Remove ${escape(name)}">` +
-  `<span class="inline-flex size-4 items-center justify-center rounded transition-colors group-hover/attachment-remove-file:bg-state-hover"><svg data-icon="X" class="size-3"></svg></span></button></span></span>`;
+  (removable
+    ? `<span class="relative size-4 shrink-0"><button type="button" id="${id}-remove" class="group/attachment-remove-file absolute left-1/2 top-1/2 inline-flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md focus-visible:outline-none" aria-label="Remove ${escape(name)}">` +
+      `<span class="inline-flex size-4 items-center justify-center rounded transition-colors group-hover/attachment-remove-file:bg-state-hover"><svg data-icon="X" class="size-3"></svg></span></button></span>`
+    : "") +
+  `</span>`;
 
 /** A file's chip while it uploads (`bR`). */
 const uploadingChip = (id: string, name: string) =>
@@ -94,9 +108,30 @@ describe.each(REGISTRY)("the composer's attachment chips in %s (#343)", (locale)
   }
 
   it.each(NAMES)("labels the buttons that remove an attachment %j, the name whole", (name) => {
-    start(attachments([imageChip("image", name)], [fileChip("file", name), fileChip("plain", name, false)]));
+    start(attachments([imageChip("image", name), imageChip("video", name, { video: true })], [fileChip("file", name), fileChip("plain", name, false)]));
     const expected = removeLabel(name);
-    for (const id of ["image-remove", "file-remove", "plain-remove"]) expect(byId(id).getAttribute("aria-label"), id).toBe(expected);
+    for (const id of ["image-remove", "video-remove", "file-remove", "plain-remove"]) expect(byId(id).getAttribute("aria-label"), id).toBe(expected);
+  });
+
+  it("reads bb's other labels of the same words by none of their entries on these buttons: the file's name whole", () => {
+    // "Remove the title" and "Remove <name> approval" are bb's labels elsewhere.
+    start(attachments([imageChip("title", "the title")], [fileChip("approval", "Settings approval")]));
+    expect(byId("title-remove").getAttribute("aria-label")).toBe(removeLabel("the title"));
+    expect(byId("approval-remove").getAttribute("aria-label")).toBe(removeLabel("Settings approval"));
+  });
+
+  it.each(["Settings", "README"])("keeps the name %j of chips without a remove button, a video's too", (name) => {
+    start(
+      attachments(
+        [imageChip("image", name, { removable: false }), imageChip("video", name, { video: true, removable: false })],
+        [fileChip("file", name, true, false), fileChip("plain", name, false, false)],
+      ),
+    );
+    expect(byId("image").getAttribute("aria-label")).toBe(name);
+    expect(byId("image-img").getAttribute("alt")).toBe(name);
+    expect(byId("video").getAttribute("aria-label")).toBe(name);
+    expect(byId("file").textContent).toBe(name);
+    expect(byId("plain").textContent).toBe(name);
   });
 
   it.each(NAMES)("keeps the attachment's own name %j as written in its chips", (name) => {

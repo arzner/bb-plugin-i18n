@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 856 |
+| templates | 858 |
 | hints with the name their place shows | 256 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -946,6 +946,8 @@ examples of the numbers it is used for.
 | its stored headers (`{name}`), its switches | його збережені заголовки (`{name}`) і перемикачі |
 | The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | У шляху адреси є «`{name}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
 | The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | В адресі є «`{name}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: У шляху адреси є «`{name2}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: В адресі є «`{name2}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
 | `{n}` keys, which you enter next | **1, 21, 31:** `{n}` ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` ключів — введеш їх наступним кроком<br>**0.5:** `{n}` ключа — введеш їх наступним кроком |
 | `{n}` new keys, which you enter next | **1, 21, 31:** `{n}` новий ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` нові ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` нових ключів — введеш їх наступним кроком<br>**0.5:** `{n}` нового ключа — введеш їх наступним кроком |
 

@@ -1106,6 +1106,8 @@
   { "en": "its stored headers ({name}), its switches", "zh-TW": "其已儲存的標頭（{name}）和開關" },
   { "en": "The address has \"{name}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "zh-TW": "位址的路徑中包含「{name}」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。" },
   { "en": "The address has \"{name}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "zh-TW": "位址中包含「{name}」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。" },
+  { "en": "{name}: The address has \"{name2}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "zh-TW": "{name}：位址的路徑中包含「{name2}」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。" },
+  { "en": "{name}: The address has \"{name2}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", "zh-TW": "{name}：位址中包含「{name2}」，看起來像認證資料。它會被儲存並顯示為位址的一部分；金鑰應放在你輸入的標頭中。" },
   { "en": "{n} keys, which you enter next", "zh-TW": "{n} 個金鑰（接下來輸入）" },
   { "en": "{n} new keys, which you enter next", "zh-TW": "{n} 個新金鑰（接下來輸入）" },
   { "en": "Install {name}?", "zh-TW": "安裝外掛「{name}」？", "place": "plugin-install" },

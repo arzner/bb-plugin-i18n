@@ -6153,6 +6153,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "its stored headers ({name}), its switches", text: "保存済みのヘッダー（{name}）とスイッチ" },
   { en: "The address has \"{name}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "アドレスのパスに「{name}」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。" },
   { en: "The address has \"{name}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "アドレスに「{name}」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。" },
+  { en: "{name}: The address has \"{name2}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "{name}：アドレスのパスに「{name2}」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。" },
+  { en: "{name}: The address has \"{name2}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "{name}：アドレスに「{name2}」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。" },
   { en: "{n} keys, which you enter next", text: "{n} 個のキー（次に入力します）" },
   { en: "{n} new keys, which you enter next", text: "{n} 個の新しいキー（次に入力します）" },
 ];

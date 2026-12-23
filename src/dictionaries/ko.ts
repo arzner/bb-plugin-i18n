@@ -6097,6 +6097,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "its stored headers ({name}), its switches", text: "저장된 헤더({name})와 스위치" },
   { en: "The address has \"{name}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "주소 경로에 “{name}”이(가) 있어 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다." },
   { en: "The address has \"{name}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "주소에 “{name}”이(가) 있어 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다." },
+  { en: "{name}: The address has \"{name2}\" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "{name}: 주소 경로에 “{name2}”이(가) 있어 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다." },
+  { en: "{name}: The address has \"{name2}\" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter.", text: "{name}: 주소에 “{name2}”이(가) 있어 자격 증명처럼 보입니다. 주소의 일부로 저장되고 표시됩니다. 키는 직접 입력하는 헤더에 넣어야 합니다." },
   { en: "{n} keys, which you enter next", text: "키 {n}개(다음 단계에서 입력)" },
   { en: "{n} new keys, which you enter next", text: "새 키 {n}개(다음 단계에서 입력)" },
 ];

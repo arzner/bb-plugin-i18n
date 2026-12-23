@@ -169,6 +169,7 @@ Matches are exact and only outside protected subtrees:
 | what you type | `textarea`, `input`, `contenteditable` |
 | your prompts in the Prompt Library (bb 0.52, #273): a prompt's text and a starred prompt's title in its row of the list, and the title again at the top of the preview; the row's meta beside them ("Starred 3m ago", "Used 2d ago") and the hint "Edit title" are bb's and translated | `span.w-full.truncate` but the meta's `text-2xs` in the row's button, `[data-bb-plugin="bb--prompt-library"] [role="option"] > button`; the preview's title, the span in the button of the region's `div.border-b.px-3` (`PROMPT_SNIPPET_SELECTOR`) |
 | the names of your attachments in the composer's chips (bb 0.52, #343): an image's or a video's chip (its button's `aria-label` and the image's `alt`), a file's chip and a file's while it uploads; the chips' remove buttons are bb's, "Remove <name>" read in its place (`attachment`, below) with the name as written | the chip's `div.relative > button.block.cursor-zoom-in.rounded-md.bg-surface-recessed`, the first `.truncate` child of the file chip's `span.max-w-full.rounded-full.bg-surface-recessed.px-2` (`ATTACHMENT_NAME_SELECTOR`) |
+| the agent's reason that an MCP gateway's card quotes after who asks (bb 0.52, #427); the line around it ("The agent in this thread asks. It says:") is bb's | `q.text-foreground` in the card's `section > p.text-xs.text-muted-foreground` in `[data-bb-plugin="bb--mcp-gateway"]` (`MCP_CARD_REASON_SELECTOR`) |
 | `@` mentions | `[data-prompt-mention]` |
 | anything you choose | `[data-bb-i18n-skip]` (the older `[data-bb-ru-skip]` still works) |
 | anything a page marks untranslatable | `[translate="no"]`, the HTML attribute; a `translate="yes"` inside turns translation back on |
@@ -1346,9 +1347,11 @@ header (<names>)" or "its stored headers (<names>)", "its sign-in" and
 combination bb writes, the header names as written); the line under the
 rows of who asks ("The agent in this thread asks.", "A bb mcp-gateway
 command run in this thread asks.", `askedBy`), before the agent's own
-reason; and the add and import cards' warnings about a part of the address
-that looks like a credential (`credentialWarnings`, two templates, the
-part as bb masks it, "sk-1…").
+reason, which is the agent's own words and stays as written
+(`MCP_CARD_REASON_SELECTOR`); and the warnings about a part of the address
+that looks like a credential (`credentialWarnings`) in the add and change
+cards (two templates, the part as bb masks it, "sk-1…") and in the import
+card, after the server's name (two templates more, the name as written).
 
 ### Strings seen at runtime
 
@@ -3270,6 +3273,9 @@ section.
   Russian and Ukrainian (a column of tasks to do, also in the Plugins
   page's kanban picture), no longer «Задачи» and «Завдання», the
   plugin's name.
+- The MCP gateway's remove card (#427) reads its "Also deleted" value as one
+  label: with header names long enough to take it past 240 characters (two
+  of 100 characters) it stays English.
 - The automations, thread list, MCP gateway, Modal sandbox, bb harness and
   Account Pooler apps (#273, tier 2, part 3) leave English the labels that
   wrap a free name in a few common words (#375): the thread list's "In
