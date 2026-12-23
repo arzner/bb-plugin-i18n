@@ -4,7 +4,7 @@
  * tool does not read as a broken translation.
  *
  * Builds and runs the image of `npm run livecheck:docker` (same isolation:
- * the bb you work in cannot be reached) and, inside it, runs the check four
+ * the bb you work in cannot be reached) and, inside it, runs the check five
  * times:
  *
  *   screen       one screen in one language on a throwaway bb: exit code 0,
@@ -27,7 +27,18 @@
  *                work in, which the check's browser is kept off
  *                (LIVECHECK_BLOCK_PORTS, #346): the navigation fails at
  *                every window size, the log names the port it was kept
- *                off, and nothing reaches the stand-in, exit code 1.
+ *                off, and nothing reaches the stand-in, exit code 1;
+ *   popovers     against the stand-in server (--base) with the popover
+ *                pass's sample (#132): a page with menus (one in the
+ *                sidebar, the same one in two rows of a list, more than the
+ *                pass may open on a screen), a tooltip, a title, and
+ *                triggers it must leave closed (one on the skip list, a link,
+ *                a form's submit button); a second page whose menu does not
+ *                close. Each menu opened once and scored inside the menu,
+ *                the limit kept, the tooltip and the title scored, the
+ *                stubborn menu a problem of the pass (not of the run), and
+ *                nothing of the page acted: no request for /acted, which
+ *                every control and item that acts would send.
  *
  * No scenario may leave a temp directory of the check behind
  * (tools/livecheck-cleanup.mjs). Before `screen` the smoke plants the
@@ -41,7 +52,7 @@
  *   --locale <l>       the language to check (default de)
  *   --bb-version <v>   bb-app version (default: dict/source/meta.json)
  *   --out <dir>        where each smoke run writes the reports and logs of
- *                      its four checks, in a new smoke-XXXXXX directory
+ *                      its five checks, in a new smoke-XXXXXX directory
  *                      (default livecheck-report-smoke)
  *   --rebuild          build the image from scratch
  *
@@ -167,6 +178,83 @@ export function fakePage(route, label) {
     [SCORED]: `<main><h1>${text}</h1></main>`,
   }[route];
   return body === undefined ? null : `<!doctype html><html><body>${body}</body></html>`;
+}
+
+/**
+ * The `popovers` scenario's pages (#132): what the pass meets, and the one
+ * whose menu does not close. Every control and menu item that acts sends
+ * a request for ACTED (a fetch, a link, a form), which must never come.
+ */
+export const POPOVER_ROUTES = { page: "/popovers", stubborn: "/stubborn" };
+export const ACTED = "/acted";
+/** The menus of POPOVER_ROUTES.page the sample opens, in the page's order, and the one past its limit. */
+export const POPOVER_MENUS = ["sidebar More", "More", "Alpha", "Beta"];
+export const POPOVER_PAST_LIMIT = "Gamma";
+
+/**
+ * The HTML of a page of the `popovers` scenario, null for any other route.
+ * `words`: the checked language's translations of More, Settings, Dark
+ * (`{ more, settings, dark }`), so that the pages pass the wait for a
+ * translated label and their menus hold one translated label and one left
+ * English ("Nord").
+ */
+export function popoverPage(route, words) {
+  const more = escapeHtml(words.more);
+  const settings = escapeHtml(words.settings);
+  const dark = escapeHtml(words.dark);
+  const menuButton = (label, extra = "") => `<button type="button" aria-haspopup="menu" ${extra}>${label}</button>`;
+  // A menu like Radix's: in a positioned wrapper, gone on Escape (unless stubborn).
+  const script = `<script>
+    const acted = (what) => fetch(${JSON.stringify(ACTED)} + "?" + what);
+    const menu = (button, stubborn) => {
+      const wrapper = document.createElement("div");
+      wrapper.setAttribute("data-radix-popper-content-wrapper", "");
+      wrapper.style.cssText = "position: fixed; left: 40px; top: 40px; background: white; border: 1px solid";
+      wrapper.innerHTML = '<div role="menu" data-state="open"><div role="menuitem" data-acts>${dark}</div><div role="menuitem" data-acts>Nord</div></div>';
+      for (const item of wrapper.querySelectorAll("[data-acts]")) item.addEventListener("click", () => acted("item"));
+      if (!stubborn) {
+        const close = (event) => {
+          if (event.key !== "Escape") return;
+          wrapper.remove();
+          document.removeEventListener("keydown", close);
+        };
+        document.addEventListener("keydown", close);
+      }
+      document.body.appendChild(wrapper);
+    };
+    for (const button of document.querySelectorAll("[data-menu]")) button.addEventListener("click", () => menu(button, button.hasAttribute("data-stubborn")));
+    document.querySelector("[data-acts-on-click]")?.addEventListener("click", () => acted("delete"));
+    const tip = document.querySelector("[data-tip]");
+    if (tip) {
+      tip.addEventListener("mouseenter", () => {
+        tip.setAttribute("data-state", "delayed-open");
+        const wrapper = document.createElement("div");
+        wrapper.setAttribute("data-radix-popper-content-wrapper", "");
+        wrapper.id = "tooltip";
+        wrapper.style.cssText = "position: fixed; left: 300px; top: 300px";
+        wrapper.innerHTML = '<div data-state="delayed-open" role="tooltip">${dark}</div>';
+        document.body.appendChild(wrapper);
+      });
+      tip.addEventListener("mouseleave", () => {
+        tip.setAttribute("data-state", "closed");
+        document.getElementById("tooltip")?.remove();
+      });
+    }
+  </script>`;
+  const body = {
+    [POPOVER_ROUTES.page]:
+      `<div data-sidebar="sidebar">${menuButton("⋯", `aria-label="${more}" data-menu`)}</div>` +
+      `<main><h1>${settings}</h1>` +
+      `<ul><li>${menuButton("⋯", `aria-label="${more}" data-menu`)}</li><li>${menuButton("⋯", `aria-label="${more}" data-menu`)}</li></ul>` +
+      menuButton("Delete everything", "data-acts-on-click") +
+      `<a href="${ACTED}?link" aria-haspopup="menu">Elsewhere</a>` +
+      `<form action="${ACTED}" method="get"><input type="hidden" name="submit" value="1"><button aria-haspopup="dialog">Options</button></form>` +
+      ["Alpha", "Beta", POPOVER_PAST_LIMIT].map((label) => menuButton(label, "data-menu")).join("") +
+      `<button type="button" data-state="closed" data-tip>${dark}</button>` +
+      `<span title="Open the settings">i</span></main>`,
+    [POPOVER_ROUTES.stubborn]: `<main><h1>${settings}</h1>${menuButton("Stubborn", "data-menu data-stubborn")}</main>`,
+  }[route];
+  return body === undefined ? null : `<!doctype html><html><body>${body}${script}</body></html>`;
 }
 
 const isCount = (value) => Number.isInteger(value) && value >= 0;
@@ -480,6 +568,72 @@ export function noPageErrors(run, { locale, visits }) {
   return errors;
 }
 
+/**
+ * The `popovers` scenario (#132): on the page, the sample opens each menu
+ * once at desktop width and on the phone (POPOVER_MENUS; the second row's
+ * is the first row's), leaves POPOVER_PAST_LIMIT for its limit, leaves the
+ * skip list's trigger, the link and the submit button closed, and scores
+ * the tooltip and the title at desktop width; the stubborn menu is a
+ * problem of the pass at both widths, and the route is opened again; no
+ * problem of the run is the pass's; nothing acted (`acted`: the requests
+ * for ACTED the stand-in got).
+ */
+export function popoverErrors(run, { locale, acted = [] }) {
+  const { errors, usable } = runErrors(run, 1);
+  const check = (ok, text) => ok || errors.push(text);
+  check(!acted.length, `the pass acted on the page: ${acted.join(", ")}`);
+  if (!usable) return errors;
+  const { report, markdown = "" } = run;
+  const popovers = report.popovers;
+  if (!popovers || popovers.mode !== "sample") {
+    errors.push(`report.json has no popover section of the sample: ${JSON.stringify(popovers)?.slice(0, 200)}`);
+    return errors;
+  }
+  const page = slug(POPOVER_ROUTES.page);
+  const stubborn = slug(POPOVER_ROUTES.stubborn);
+  for (const [layout, data, suffix] of [
+    ["desktop", popovers.locales?.[locale], ""],
+    ["phone", popovers.compact?.locales?.[locale], `@${PHONE_WIDTH}`],
+  ]) {
+    if (!data) {
+      errors.push(`no popover row of ${locale} on the ${layout}`);
+      continue;
+    }
+    const menus = (data.screens ?? []).filter(({ screen }) => screen.startsWith(`${page}~menu-`)).map(({ screen }) => screen);
+    // The page's four, and the stubborn page's one, scored before it stayed.
+    check(data.opened?.menu === POPOVER_MENUS.length + 1, `${layout}: ${data.opened?.menu} menus scored, expected ${POPOVER_MENUS.length + 1}: ${JSON.stringify(data.screens)}`);
+    check(menus.length === POPOVER_MENUS.length && menus.every((screen) => screen.endsWith(suffix)), `${layout}: the page's menus are ${JSON.stringify(menus)}`);
+    check(!menus.some((screen) => screen.includes(POPOVER_PAST_LIMIT.toLowerCase())), `${layout}: ${POPOVER_PAST_LIMIT} was opened past the limit`);
+    check(
+      JSON.stringify(data.skipped) === JSON.stringify({ "skip list": 1, link: 1, submit: 1, limit: 1 }),
+      `${layout}: left closed ${JSON.stringify(data.skipped)}, expected the skip list's, the link, the submit button and one past the limit`,
+    );
+    check(data.english?.some(({ text }) => text === "Nord"), `${layout}: the menus' English "Nord" is not listed`);
+    check(data.translatedNodes > 0, `${layout}: no translated label counted in the popovers`);
+    const tooltips = data.opened?.tooltip ?? 0;
+    const titles = data.opened?.title ?? 0;
+    if (layout === "desktop") {
+      check(tooltips === 1 && titles === 1, `desktop: ${tooltips} tooltips and ${titles} titles scored, expected one each`);
+      check(data.english?.some(({ text }) => text === "Open the settings"), `desktop: the English title is not listed`);
+    } else {
+      check(!tooltips && !titles, `phone: ${tooltips} tooltips and ${titles} titles scored; the phone has no hover`);
+    }
+  }
+  const problems = popovers.problems ?? [];
+  for (const width of [WIDTHS[0], PHONE_WIDTH]) {
+    check(
+      problems.filter((item) => item.startsWith(`${locale} ${stubborn}~menu-`) && item.includes(`@${width}`) && item.includes("did not close")).length === 1,
+      `the stubborn menu at ${width}px is not one problem of the pass: ${JSON.stringify(problems)}`,
+    );
+  }
+  check(problems.length === 2, `the pass has ${problems.length} problems, expected the stubborn menu's two: ${JSON.stringify(problems)}`);
+  // The run's own problems are the stand-in's: no drawer to open, not the pass's.
+  check(!report.problems.some((item) => item.includes("~")), `a problem of the pass is a problem of the run: ${JSON.stringify(report.problems)}`);
+  check(markdown.includes("## Popovers (not in the CI gate yet)"), "report.md has no popover section");
+  check(!report.problems.some((item) => item.startsWith("aborted")), "the check aborted");
+  return errors;
+}
+
 // ---------------------------------------------------------------------------
 // Inside the container
 // ---------------------------------------------------------------------------
@@ -687,6 +841,33 @@ async function inContainer(values) {
         } finally {
           trap.closeAllConnections();
           await close(trap);
+        }
+      },
+    },
+    {
+      name: "popovers",
+      async run() {
+        const { default: dictionary } = await import(
+          pathToFileURL(join(root, "src", "dictionaries", `${locale}.ts`)).href
+        );
+        const words = { more: dictionary.More, settings: dictionary.Settings, dark: dictionary.Dark };
+        // What would have acted: a click on the skip list's trigger or an item, the link, the form.
+        const acted = [];
+        const fake = createServer((request, response) => {
+          if (request.url.startsWith(ACTED)) acted.push(request.url);
+          const html = popoverPage(request.url, words);
+          response.setHeader("content-type", "text/html; charset=utf-8");
+          response.end(html ?? "");
+        });
+        await listen(fake, FAKE_PORT);
+        try {
+          const base = `http://127.0.0.1:${FAKE_PORT}`;
+          const routes = [POPOVER_ROUTES.page, POPOVER_ROUTES.stubborn];
+          const run = await runCheck(out, "popovers", [...common, "--base", base, "--popovers", "sample", ...routes], 300000);
+          return { run, errors: popoverErrors(run, { locale, acted }) };
+        } finally {
+          fake.closeAllConnections();
+          await close(fake);
         }
       },
     },

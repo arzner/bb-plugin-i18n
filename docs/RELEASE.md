@@ -921,6 +921,31 @@ waiting, the editor still on), is listed under "Dialog problems"
 (`dialogs.problems` in `report.json`) and fails the run with exit code 1,
 like a screen.
 
+The popover pass (#132) opens, on every screen of every language at
+desktop width and on the phone, the menus, selects, popovers and pickers
+there, at desktop width also the context menus, their submenus, the
+tooltips and the title tooltips, scores each inside itself and closes it
+(README, "Development"). `report.md` lists it in its own section,
+"Popovers": its coverage, the English strings left and the clipped
+labels are not part of the coverage above, and CI's gate does not fail on
+them yet; the pull request comment compares the pass with main. Fix a
+clipped label there like any other, and translate what is a whole string
+of bb's, as on the screens (the names of models, themes and providers
+stay English). Look at "left closed" and "nothing to score": a new bb
+that names a trigger otherwise (a label on the skip list, a trigger
+without `aria-haspopup`) shows there. "Popover problems" (a popup that did
+not close, a trigger that left the page) fail nothing, but say where the
+pass could not go on: the route was opened again and the rest of that
+screen's pass skipped. CI runs the same full pass; `--popovers sample`
+runs a smaller one, `--popovers off` none.
+
+The plugin's own collection of untranslated strings runs on the throwaway
+bb during the whole check (#133), and `report.md` lists what it collected
+per language ("Untranslated strings the plugin collected"). In a release
+pull request, the comment of CI's live check lists the strings that main's
+baseline does not have: the new release's gaps by name. Translate them as
+in step 2, or say why they stay English.
+
 `--shots screenshots` refreshes the screenshots of every language in
 `screenshots/`: the six of the marketplace gallery
 (`bbMarketplace.screenshots` in `package.json`) and the others of the

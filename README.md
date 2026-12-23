@@ -2874,6 +2874,50 @@ tab's title (the plugin's name over the shelf, whole in its tooltip) and the
 category link beside the publisher, which bb lets give way first (at 390 px
 it cuts "BB Official" too).
 
+On every screen, at desktop width (1500 px) and on the phone, the popover
+pass then opens what opens a popup there (#132,
+`tools/livecheck-popovers.mjs`): menus, selects, popovers and pickers (bb's
+drawers on a phone), by their triggers' role and `aria-haspopup` only;
+at desktop width also the context menus (a right click on what has one:
+a thread's row, the sidebar footer's items), their submenus one level
+deep (a hover on the item), the tooltips (a hover) and the title
+tooltips (read: the browser shows a `title` as it is). Each popup is
+scored inside itself alone and closed again with Escape. It is generic,
+not a script per screen, and opens, never acts: no item of what opens is
+ever clicked, and a trigger stays closed when it is disabled, a link (it
+would leave the page), a form's submit button, a text field, or its label
+says it acts (`SKIP_LABEL`: it deletes, sends, signs in, installs, changes
+a state or leaves bb, in bb's English and as the language writes it). Each
+trigger is opened once per layout, on the first screen that has it, by the
+part of bb it is in, what it opens and its English label (bb's frame and
+the "More" of every row of a list once), in the page's order, at most 12
+per screen and 150 per layout (`POPOVER_LIMITS`; `--popovers sample`: 4
+and 40, `--popovers off`: none). CI runs the full pass: it adds about a
+minute and a half to a language's job. A popup that does not close, or
+a trigger that leaves the page, is a problem of the pass, and the route is
+opened again. report.md and report.json list the pass apart (`popovers`:
+per layout its coverage, the English strings left, the clipped labels,
+what it left closed and why, its time; screenshots
+`<language>/popovers/<screen>~<kind>-<label>.png` only of a popover with
+something to report; a label bb builds around a name is numbered
+instead), so the coverage of the screens stays comparable with main's
+baseline. The gate counts none of it yet: the pull request comment shows
+its table against main and notes its clipped labels; `--fail-on-popovers`
+of `tools/livecheck-gate.mjs` makes them fail like a screen's. A toast is
+not opened: no control shows one without acting.
+
+On its throwaway bb the check also turns the plugin's own collection of
+untranslated strings on before the first screen (#133, `bb plugin config
+i18n set collectMissing true`): every window of the run hands the plugin
+what it does not translate, as a person's would, popovers and dialogs
+included, through the same filter (bb's strings and templates only, no
+names). Once everything was seen, it reads the collection of each
+language (`bb i18n missing`, at most 500 strings, `collected` of
+report.json and its own section of report.md). The baseline of main keeps
+it, and the pull request comment lists the strings that main's baseline
+does not have: a new bb release or a new screen shows its new gaps by
+name, not only as a coverage percentage. Informational, never a failure.
+
 Before the throwaway bb starts, its data directory gets bb's plugin build
 toolchain (#425): esbuild and Tailwind at the versions that bb-app pins (read
 from its server bundle), as bb would download them with npm at

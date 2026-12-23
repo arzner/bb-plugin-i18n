@@ -262,6 +262,24 @@ export function newLocaleResult() {
   };
 }
 
+/**
+ * What the popover pass (#132) collects for one language in one layout:
+ * the popovers it scored, each a screen of its own (`newLocaleResult`), and
+ * how the pass went: `opened` counts the popovers scored by kind (`menu`,
+ * `listbox`, `dialog`, `tooltip`, `context`; `titles`: the screens' title
+ * tooltips, read without a hover), `skipped` the triggers left closed by
+ * why (the skip list, a link, a limit), `unopened` the triggers clicked
+ * that brought nothing to score by why (no popup, no label in it, not
+ * clickable), `notOpened` the first POPOVER_NOT_OPENED of those (`{ label,
+ * screen, why }`), `seconds` the time the pass took.
+ */
+export function newPopoverResult() {
+  return { ...newLocaleResult(), opened: {}, skipped: {}, unopened: {}, notOpened: [], seconds: 0 };
+}
+
+/** How many triggers that opened nothing a layout lists by name (`newPopoverResult` `notOpened`). */
+export const POPOVER_NOT_OPENED = 20;
+
 /** Adds clipped labels; the first screen a label was clipped on is the one reported. */
 export function noteClipped(result, screen, clipped) {
   for (const item of clipped) {
@@ -358,6 +376,22 @@ function localeEntry(result) {
   };
 }
 
+/** report.json entry of the popover pass of one language in one layout (`newPopoverResult`): no window titles. */
+function popoverEntry(result) {
+  const { titles, ...entry } = localeEntry(result);
+  return {
+    ...entry,
+    opened: { ...result.opened },
+    skipped: { ...result.skipped },
+    unopened: { ...result.unopened },
+    notOpened: [...result.notOpened],
+    seconds: Math.round(result.seconds),
+  };
+}
+
+/** How many popovers a popover entry scored, of every kind (`opened`). */
+export const popoversOpened = (data) => Object.values(data?.opened ?? {}).reduce((sum, count) => sum + count, 0);
+
 const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, state });
 
 /**
@@ -396,8 +430,35 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * `complete`, so the coverage stays comparable with the baseline of main and
  * the gate never reads it; tools/livecheck.mjs still exits with 1 on a
  * dialog problem.
+ *
+ * `popovers` (`{ mode, limits, problems }`, given when the run had the
+ * popover pass, #132, tools/livecheck-popovers.mjs) adds the section
+ * `popovers: { mode, limits, problems, locales, compact }`, with the
+ * `popovers` result of each language (`newPopoverResult`, its phone layout
+ * as `compact`): the popovers each layout opened and scored, apart from the
+ * screens, so the coverage of `locales` stays comparable with the baseline
+ * of main. Its problems are not `problems`: a popover that does not open or
+ * close leaves the run complete, and the gate counts nothing of it unless
+ * asked to (`--fail-on-popovers`).
+ *
+ * `collected` (`{ problems, locales }`, the plugin's own collection of
+ * untranslated strings on the throwaway bb, #133: per language `{ total,
+ * strings }`, `strings` as `{ text, count }`) is written as given; the gate
+ * lists the strings that main's baseline does not have.
  */
-export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, results, phoneWidth, dialogs, toolchain }) {
+export function buildReport({
+  bbApp,
+  problems,
+  routes,
+  threadsPlanned,
+  threads,
+  results,
+  phoneWidth,
+  dialogs,
+  toolchain,
+  popovers,
+  collected,
+}) {
   const json = {
     bbApp,
     complete: problems.length === 0,
@@ -426,6 +487,15 @@ export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, 
       locales: {},
     };
   }
+  if (popovers) {
+    json.popovers = {
+      mode: popovers.mode ?? null,
+      limits: popovers.limits ?? null,
+      problems: [...(popovers.problems ?? [])],
+      locales: {},
+      compact: { width: phoneWidth, locales: {} },
+    };
+  }
   for (const [code, result] of Object.entries(results)) {
     json.locales[code] = localeEntry(result);
     if (result.compact) {
@@ -433,6 +503,21 @@ export function buildReport({ bbApp, problems, routes, threadsPlanned, threads, 
       json.compact.locales[code] = localeEntry(result.compact);
     }
     if (result.dialogs && json.dialogs) json.dialogs.locales[code] = localeEntry(result.dialogs);
+    if (result.popovers && json.popovers) {
+      json.popovers.locales[code] = popoverEntry(result.popovers);
+      if (result.popovers.compact) json.popovers.compact.locales[code] = popoverEntry(result.popovers.compact);
+    }
+  }
+  if (collected) {
+    json.collected = {
+      problems: [...(collected.problems ?? [])],
+      locales: Object.fromEntries(
+        Object.entries(collected.locales ?? {}).map(([code, { total, strings }]) => [
+          code,
+          { total, strings: strings.map(({ text, count }) => ({ text, count })) },
+        ]),
+      ),
+    };
   }
   return json;
 }
@@ -558,7 +643,112 @@ export function renderMarkdown(report) {
     }
     for (const [code, data] of dialogs) details(`${code} dialogs`, data);
   }
+  if (report.popovers) renderPopovers(report.popovers, lines);
+  if (report.collected) renderCollected(report.collected, lines);
   return lines.join("\n") + "\n";
+}
+
+/** Every layout of the popover section as [label, entry]: `ru`, then `ru@390`. */
+export function popoverLayouts(popovers) {
+  return sections({ locales: popovers?.locales, compact: popovers?.compact?.locales ? popovers.compact : undefined });
+}
+
+/** How many English strings left a list in report.md shows per layout (popovers, collected strings). */
+const LISTED = 100;
+
+/** A text for a Markdown list item: one line, no table or HTML markup. */
+const listText = (text) => text.slice(0, 100).replace(/\s+/g, " ").replace(/[|<>]/g, " ");
+
+/** The "Popovers" section of report.md (#132), apart from the screens: the gate counts none of it. */
+function renderPopovers(popovers, lines) {
+  const { mode, limits, problems = [] } = popovers;
+  const layouts = popoverLayouts(popovers);
+  const bounds = limits
+    ? ` At most ${limits.perScreen} per screen and ${limits.perLayout} per layout, ${limits.hover} tooltips and ` +
+      `${limits.context} context menus per screen; each trigger once per layout (the sidebar's on its first screen).`
+    : "";
+  lines.push(
+    "",
+    "## Popovers (not in the CI gate yet)",
+    "",
+    `Menus, selects, popovers, context menus and tooltips the popover pass opened on each screen (#132)` +
+      `${mode ? `, ${mode} pass` : ""}: opened by their triggers only (role and \`aria-haspopup\`), never an ` +
+      `item clicked, each scored inside the popover alone and closed again.${bounds} Counted apart from the ` +
+      "screens above, so the coverage there stays comparable with main.",
+    "",
+    "| Language | Popovers and tooltips scored | Coverage of their labels | English strings left | Clipped labels | Clipped in child elements | Clipped placeholders | Triggers left closed | Nothing to score | Time |",
+    "|---|---|---|---|---|---|---|---|---|---|",
+  );
+  const sum = (counts) => Object.values(counts ?? {}).reduce((total, count) => total + count, 0);
+  for (const [code, data] of layouts) {
+    lines.push(
+      `| ${code} | ${popoversOpened(data)} | ${share(data).toFixed(1)} % | ${data.english?.length ?? 0} | ` +
+        `${data.clipped?.length ?? 0} | ${data.clippedNested?.length ?? 0} | ${data.clippedPlaceholders?.length ?? 0} | ` +
+        `${sum(data.skipped)} | ${sum(data.unopened)} | ${data.seconds ?? 0} s |`,
+    );
+  }
+  if (problems.length) {
+    lines.push("", "### Popover problems", "", "Popovers that did not close, or a trigger that left the page:", "");
+    for (const item of problems) lines.push(`- ${item}`);
+  }
+  for (const [code, data] of layouts) {
+    if (data.clipped?.length) {
+      lines.push("", `### ${code} popovers: clipped labels`, "");
+      for (const item of data.clipped) lines.push(`- "${item.text}" on ${item.screen} (${clipRoom(item)})`);
+    }
+    if (data.clippedNested?.length) {
+      lines.push("", `### ${code} popovers: clipped labels in child elements`, "");
+      for (const item of data.clippedNested) lines.push(`- "${item.text}" on ${item.screen} (${clipRoom(item)})`);
+    }
+    if (data.clippedPlaceholders?.length) {
+      lines.push("", `### ${code} popovers: clipped placeholders`, "");
+      for (const item of data.clippedPlaceholders) lines.push(`- "${item.text}" (English "${item.english}") on ${item.screen}`);
+    }
+    const english = data.english ?? [];
+    if (english.length) {
+      lines.push("", `<details><summary>${code} popovers: English strings left (${english.length})</summary>`, "");
+      for (const item of english.slice(0, LISTED)) {
+        lines.push(`- ${item.count}× ${listText(item.text)} (${item.screens.join(", ")})`);
+      }
+      if (english.length > LISTED) lines.push(`- … and ${english.length - LISTED} more in report.json`);
+      lines.push("", "</details>");
+    }
+    const counts = (table) => Object.entries(table ?? {}).filter(([, count]) => count).map(([key, count]) => `${count} ${key}`);
+    const parts = [];
+    if (counts(data.opened).length) parts.push(`scored ${counts(data.opened).join(", ")}`);
+    if (counts(data.skipped).length) parts.push(`left closed ${counts(data.skipped).join(", ")}`);
+    if (counts(data.unopened).length) parts.push(`nothing to score ${counts(data.unopened).join(", ")}`);
+    if (data.notOpened?.length) {
+      parts.push(`of those ${data.notOpened.map(({ label, screen, why }) => `"${listText(label)}" on ${screen} (${why})`).join(", ")}`);
+    }
+    if (parts.length) lines.push("", `${code} popovers: ${parts.join("; ")}.`);
+  }
+}
+
+/** The section of report.md with the plugin's collection of untranslated strings (#133). */
+function renderCollected(collected, lines) {
+  const locales = Object.entries(collected.locales ?? {});
+  lines.push(
+    "",
+    "## Untranslated strings the plugin collected (not in the CI gate)",
+    "",
+    "The plugin's own collector (`bb i18n missing`) ran on the throwaway bb during the walk, the popover pass " +
+      "included (#133): bb's strings and templates the language does not translate yet, names and other " +
+      "people's text left out as the plugin leaves them out. The pull request comment lists the ones main's " +
+      "baseline does not have.",
+    "",
+    "| Language | Strings collected |",
+    "|---|---|",
+  );
+  for (const [code, data] of locales) lines.push(`| ${code} | ${data.total} |`);
+  for (const item of collected.problems ?? []) lines.push("", `- ${item}`);
+  for (const [code, data] of locales) {
+    if (!data.strings?.length) continue;
+    lines.push("", `<details><summary>${code}: strings collected (${data.total})</summary>`, "");
+    for (const item of data.strings.slice(0, LISTED)) lines.push(`- ${item.count}× ${listText(item.text)}`);
+    if (data.strings.length > LISTED) lines.push(`- … and ${data.strings.length - LISTED} more in report.json`);
+    lines.push("", "</details>");
+  }
 }
 
 /**
@@ -568,7 +758,9 @@ export function renderMarkdown(report) {
  * lists `{ locale, error }` of reports that could not be read: a problem of
  * that language, while the others are still reported. The dialogs of a
  * local run (`dialogs`) are not merged: CI opens none, and the gate must not
- * count them.
+ * count them. The popover pass (`popovers`, #132) and the plugin's
+ * collection (`collected`, #133) are: CI has both. Each job's rows of its
+ * own languages only; their problems keep apart from `problems`.
  */
 export function mergeReports(reports, expected = [], broken = []) {
   const merged = {
@@ -621,6 +813,36 @@ export function mergeReports(reports, expected = [], broken = []) {
         merged.compact.locales[code] = result;
       }
     }
+    // The popover pass (#132) and the plugin's collection (#133) of each
+    // language, apart from the screens as in a single run: the rows of the
+    // job's own languages only, as for the phone.
+    if (report.popovers) {
+      merged.popovers ??= {
+        mode: report.popovers.mode ?? null,
+        limits: report.popovers.limits ?? null,
+        problems: [],
+        locales: {},
+        compact: { width: report.popovers.compact?.width ?? merged.compact?.width ?? null, locales: {} },
+      };
+      for (const item of report.popovers.problems ?? []) {
+        merged.popovers.problems.push(codes.some((code) => item.startsWith(`${code} `)) ? item : `${tag}: ${item}`);
+      }
+      for (const [table, into] of [
+        [report.popovers.locales, merged.popovers.locales],
+        [report.popovers.compact?.locales, merged.popovers.compact.locales],
+      ]) {
+        for (const [code, result] of Object.entries(table ?? {})) {
+          if (codes.includes(code) && !into[code]) into[code] = result;
+        }
+      }
+    }
+    if (report.collected) {
+      merged.collected ??= { problems: [], locales: {} };
+      for (const item of report.collected.problems ?? []) merged.collected.problems.push(`${tag}: ${item}`);
+      for (const [code, result] of Object.entries(report.collected.locales ?? {})) {
+        if (codes.includes(code) && !merged.collected.locales[code]) merged.collected.locales[code] = result;
+      }
+    }
   }
   for (const code of expected) {
     if (merged.locales[code] || broken.some(({ locale }) => locale === code)) continue;
@@ -632,6 +854,11 @@ export function mergeReports(reports, expected = [], broken = []) {
     Object.fromEntries([...new Set(order)].filter((code) => table[code]).map((code) => [code, table[code]]));
   merged.locales = ordered(merged.locales);
   if (merged.compact) merged.compact.locales = ordered(merged.compact.locales);
+  if (merged.popovers) {
+    merged.popovers.locales = ordered(merged.popovers.locales);
+    merged.popovers.compact.locales = ordered(merged.popovers.compact.locales);
+  }
+  if (merged.collected) merged.collected.locales = ordered(merged.collected.locales);
   return merged;
 }
 

@@ -5,7 +5,7 @@
  * Usage:
  *   node tools/livecheck-gate.mjs --report <dir> [--baseline <file>] [--allow-drop]
  *                                 [--max-drop 2] [--fail-on-placeholders] [--fail-on-nested]
- *                                 [--comment <file>] [--summary <file>]
+ *                                 [--fail-on-popovers] [--comment <file>] [--summary <file>]
  *   node tools/livecheck-gate.mjs --reports <dir> --expect <l,l> --merged <dir> …
  *
  *   --report <dir>     output directory of tools/livecheck.mjs (report.json, report.md)
@@ -32,6 +32,9 @@
  *                      (not set in CI yet, #336)
  *   --fail-on-nested   a clipped label whose words sit in child elements
  *                      fails like any clipped label (not set in CI yet, #72)
+ *   --fail-on-popovers a clipped label in a popover of the popover pass
+ *                      fails like a clipped label on a screen (not set in CI
+ *                      yet, #132)
  *   --comment <file>   write the pull request comment (Markdown) here
  *
  * Fails (exit code 1) when the report is missing, some screen could not be
@@ -42,13 +45,21 @@
  * comment, not a failure, unless --fail-on-placeholders; so are clipped
  * labels in child elements (`clippedNested`, #72), unless --fail-on-nested.
  * Window titles left English (`titles`, #110) are a note too.
+ *
+ * The popover pass (`report.popovers`, #132) gets a table of its own in the
+ * comment, compared with main where its baseline has the pass: it fails
+ * nothing unless --fail-on-popovers (its clipped labels). The strings the
+ * plugin's collector found during the walk (`report.collected`, #133) are
+ * compared with main's baseline (`collected` of baseline.json) and the new
+ * ones listed; they never fail the check. --summary writes both with the
+ * coverage, so the next pull request compares with them.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { mergeReports, renderMarkdown } from "./livecheck-report.mjs";
+import { mergeReports, popoverLayouts, popoversOpened, renderMarkdown } from "./livecheck-report.mjs";
 
 /** Marks the pull request comment so the workflow can update it instead of adding one. */
 export const COMMENT_MARKER = "<!-- bb-plugin-i18n:livecheck -->";
@@ -85,17 +96,30 @@ export function layouts(report) {
  *   the check; otherwise the layouts with one are listed in a note (#336)
  * @param {boolean} [options.failOnNested] a clipped label in child elements
  *   fails the check; otherwise the layouts with one are listed in a note (#72)
- * @returns {{ failures: string[], warnings: string[], notes: string[], rows: object[] }}
+ * @param {boolean} [options.failOnPopovers] a clipped label in a popover of
+ *   the popover pass fails the check; otherwise the popovers are a note and a
+ *   table of their own (#132)
+ * @returns {{ failures: string[], warnings: string[], notes: string[], rows: object[],
+ *   popovers: object[], collected: object | null }}
  */
 export function evaluate(
   report,
   baseline,
-  { maxDrop = 2, allowDrop = false, baselineProblem, failOnPlaceholders = false, failOnNested = false } = {},
+  {
+    maxDrop = 2,
+    allowDrop = false,
+    baselineProblem,
+    failOnPlaceholders = false,
+    failOnNested = false,
+    failOnPopovers = false,
+  } = {},
 ) {
   const failures = [];
   const warnings = [];
   const notes = [];
   const rows = [];
+  const popovers = [];
+  const collected = null;
   if (!baseline && baselineProblem) {
     warnings.push(
       `**Coverage not compared:** ${baselineProblem} A coverage drop cannot fail this check. ` +
@@ -104,7 +128,7 @@ export function evaluate(
     );
   }
   if (!report) {
-    return { failures: ["the live check wrote no report.json"], warnings, notes, rows };
+    return { failures: ["the live check wrote no report.json"], warnings, notes, rows, popovers, collected };
   }
   if (!report.complete) {
     failures.push(
@@ -171,7 +195,55 @@ export function evaluate(
   if (placeholders.length) {
     notes.push(`Clipped placeholders, not counted by this check yet (#336): ${placeholders.join(", ")}; see report.md.`);
   }
-  return { failures, warnings, notes, rows };
+  // The popover pass (#132): a table of its own, compared with main where
+  // main's baseline has it; its clipped labels fail only when asked to.
+  const basePopovers = new Map(popoverLayouts(baseline?.popovers));
+  for (const [code, data] of popoverLayouts(report.popovers)) {
+    const before = basePopovers.get(code)?.coverage;
+    const delta = typeof before === "number" ? Number((data.coverage - before).toFixed(1)) : null;
+    const clipped = data.clipped?.length ?? 0;
+    popovers.push({ code, opened: popoversOpened(data), coverage: data.coverage, before, delta, english: data.english?.length ?? 0, clipped });
+    if (clipped && failOnPopovers) failures.push(`${code}: ${clipped} clipped label(s) in popovers`);
+  }
+  const cutInPopovers = popovers.filter(({ clipped }) => clipped).map(({ code, clipped }) => `${code} ${clipped}`);
+  if (cutInPopovers.length && !failOnPopovers) {
+    notes.push(`Clipped labels in popovers, not counted by this check yet (#132): ${cutInPopovers.join(", ")}; see report.md.`);
+  }
+  if (report.popovers?.problems?.length) {
+    notes.push(`The popover pass had ${report.popovers.problems.length} problem(s), not counted by this check (#132); see report.md.`);
+  }
+  return { failures, warnings, notes, rows, popovers, collected: newlyCollected(report, baseline) };
+}
+
+/**
+ * The strings the plugin's collector found in this run (#133) that main's
+ * baseline does not list, per language: `{ locales: { <code>: { total,
+ * fresh } } }`, `fresh` the texts in the run's order (the most frequent
+ * first). `compared` is false when the baseline has no collection (or there
+ * is no baseline): then every string is listed as `fresh`, and the comment
+ * says that nothing was compared. Null when the run collected nothing.
+ */
+export function newlyCollected(report, baseline) {
+  if (!report?.collected) return null;
+  const known = baseline?.collected;
+  const compared = isObject(known);
+  // A baseline's texts per language (`summarize`), or a report.json's strings (a `livecheck` artifact).
+  const textsOf = (code) => {
+    if (!compared) return null;
+    if (isObject(known.locales)) {
+      const strings = known.locales[code]?.strings;
+      return Array.isArray(strings) ? strings.map(({ text }) => text) : null;
+    }
+    return Array.isArray(known[code]) ? known[code] : null;
+  };
+  const locales = {};
+  for (const [code, data] of Object.entries(report.collected.locales ?? {})) {
+    const texts = textsOf(code);
+    const before = new Set(texts ?? []);
+    const fresh = (data.strings ?? []).map(({ text }) => text).filter((text) => !before.has(text));
+    locales[code] = { total: data.total ?? data.strings?.length ?? 0, fresh, onMain: texts !== null };
+  }
+  return { compared, locales };
 }
 
 /** The numbers of one layout table of a report (`locales` or `compact.locales`). */
@@ -206,6 +278,24 @@ export function summarize(report, { commit = null, run = null, date = null } = {
   };
   if (report.compact) {
     summary.compact = { width: report.compact.width, locales: layoutNumbers(report.compact.locales) };
+  }
+  // The popover pass (#132) and the plugin's collection (#133), for the
+  // comparison of a pull request: optional parts of the same format, which
+  // a gate without them never reads.
+  if (report.popovers) {
+    const numbers = (table) =>
+      Object.fromEntries(
+        Object.entries(layoutNumbers(table)).map(([code, data]) => [code, { ...data, opened: popoversOpened(table[code]) }]),
+      );
+    summary.popovers = {
+      locales: numbers(report.popovers.locales),
+      compact: { width: report.popovers.compact?.width ?? report.compact?.width ?? null, locales: numbers(report.popovers.compact?.locales) },
+    };
+  }
+  if (report.collected) {
+    summary.collected = Object.fromEntries(
+      Object.entries(report.collected.locales ?? {}).map(([code, data]) => [code, (data.strings ?? []).map(({ text }) => text)]),
+    );
   }
   return summary;
 }
@@ -292,22 +382,63 @@ function unreadable(error) {
 
 const signed = (value) => (value > 0 ? `+${value}` : String(value));
 
+/** How many new collected strings the comment lists per language (#133); report.json has them all. */
+export const NEW_STRINGS_LISTED = 40;
+
 /** The pull request comment: verdict, comparison with main, then the full report.md. */
-export function comment({ failures, warnings = [], notes, rows }, reportMarkdown, runUrl) {
+export function comment({ failures, warnings = [], notes, rows, popovers = [], collected = null }, reportMarkdown, runUrl) {
   const lines = [COMMENT_MARKER, ""];
   lines.push(failures.length ? "### ❌ Live check failed" : "### ✅ Live check passed", "");
   for (const item of warnings) lines.push("> [!WARNING]", `> ${item}`, "");
   for (const item of failures) lines.push(`- ${item}`);
   if (failures.length) lines.push("");
+  const before = (value) => (typeof value === "number" ? `${value} %` : "–");
+  const change = (value) => (value === null || value === undefined ? "–" : signed(value));
   if (rows.length) {
     lines.push("| Language | Coverage | On main | Change | Clipped |", "|---|---|---|---|---|");
     for (const row of rows) {
+      lines.push(`| ${row.code} | ${row.coverage} % | ${before(row.before)} | ${change(row.delta)} | ${row.clipped} |`);
+    }
+    lines.push("");
+  }
+  if (popovers.length) {
+    lines.push(
+      "Popover pass (#132), not counted by this check yet: menus, selects, popovers and tooltips, each scored inside the popover alone.",
+      "",
+      "| Language | Popovers | Coverage | On main | Change | English left | Clipped |",
+      "|---|---|---|---|---|---|---|",
+    );
+    for (const row of popovers) {
       lines.push(
-        `| ${row.code} | ${row.coverage} % | ${typeof row.before === "number" ? `${row.before} %` : "–"} | ` +
-          `${row.delta === null ? "–" : signed(row.delta)} | ${row.clipped} |`,
+        `| ${row.code} | ${row.opened} | ${row.coverage} % | ${before(row.before)} | ${change(row.delta)} | ${row.english} | ${row.clipped} |`,
       );
     }
     lines.push("");
+  }
+  if (collected) {
+    const languages = Object.entries(collected.locales);
+    if (!collected.compared) {
+      lines.push(
+        `Untranslated strings the plugin collected (#133): ${languages.map(([code, data]) => `${code} ${data.total}`).join(", ") || "none"}; ` +
+          "main's baseline has no collection yet, so nothing is compared (see report.md).",
+        "",
+      );
+    } else {
+      const fresh = languages.filter(([, data]) => data.fresh.length);
+      lines.push(
+        fresh.length
+          ? `New untranslated strings against main, collected by the plugin during the walk (#133): ${fresh.map(([code, data]) => `${code} ${data.fresh.length}`).join(", ")}.`
+          : "No untranslated string the plugin collected is new against main (#133).",
+        "",
+      );
+      for (const [code, data] of fresh) {
+        const note = data.onMain ? "" : " (main collected nothing in this language)";
+        lines.push(`<details><summary>${code}: ${data.fresh.length} new${note}</summary>`, "");
+        for (const text of data.fresh.slice(0, NEW_STRINGS_LISTED)) lines.push(`- ${text.slice(0, 100).replace(/\s+/g, " ").replace(/[|<>]/g, " ")}`);
+        if (data.fresh.length > NEW_STRINGS_LISTED) lines.push(`- … and ${data.fresh.length - NEW_STRINGS_LISTED} more in report.json`);
+        lines.push("", "</details>", "");
+      }
+    }
   }
   for (const item of notes) lines.push(`${item}`, "");
   if (runUrl) lines.push(`Screenshots and report.json: [workflow run](${runUrl}).`, "");
@@ -390,6 +521,7 @@ function main() {
       "max-drop": { type: "string", default: "2" },
       "fail-on-placeholders": { type: "boolean", default: false },
       "fail-on-nested": { type: "boolean", default: false },
+      "fail-on-popovers": { type: "boolean", default: false },
       comment: { type: "string" },
     },
   });
@@ -403,6 +535,7 @@ function main() {
     baselineProblem: problem,
     failOnPlaceholders: values["fail-on-placeholders"],
     failOnNested: values["fail-on-nested"],
+    failOnPopovers: values["fail-on-popovers"],
   });
   if (values.summary && report && !result.failures.length) {
     const summary = summarize(report, {

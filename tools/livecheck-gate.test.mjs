@@ -524,3 +524,85 @@ describe("gate with --baseline and --summary", () => {
     expect(existsSync(join(dir, "summary.json"))).toBe(false);
   });
 });
+
+// ---------------------------------------------------------------------------
+// The popover pass (#132) and the plugin's collection (#133)
+// ---------------------------------------------------------------------------
+
+describe("the popover pass and the plugin's collection", () => {
+  const popoverRow = (coverage, clipped = []) => ({
+    coverage,
+    translatedNodes: coverage,
+    englishNodes: 100 - coverage,
+    screens: [{ screen: "home~menu-theme" }],
+    english: [{ text: "Nord", count: 1, screens: ["home~menu-theme"] }],
+    clipped,
+    opened: { menu: 3, tooltip: 2 },
+  });
+  const cut = [{ text: "Тёмная", screen: "home~menu-theme", width: 40, needed: 60 }];
+  const withPopovers = (extra = {}) =>
+    report(
+      { ru: 90 },
+      {
+        popovers: {
+          mode: "sample",
+          problems: [],
+          locales: { ru: popoverRow(80, cut) },
+          compact: { width: 390, locales: { ru: popoverRow(70) } },
+        },
+        collected: { problems: [], locales: { ru: { total: 3, strings: [{ text: "Codex", count: 2 }, { text: "Merge base", count: 1 }, { text: "Rebase", count: 1 }] } } },
+        ...extra,
+      },
+    );
+
+  it("lists the popovers in a table of their own and fails on none of them unless asked to", () => {
+    const result = evaluate(withPopovers(), null);
+    expect(result.failures).toEqual([]);
+    expect(result.popovers).toEqual([
+      { code: "ru", opened: 5, coverage: 80, before: undefined, delta: null, english: 1, clipped: 1 },
+      { code: "ru@390", opened: 5, coverage: 70, before: undefined, delta: null, english: 1, clipped: 0 },
+    ]);
+    expect(result.notes.join(" ")).toMatch(/Clipped labels in popovers, not counted by this check yet \(#132\): ru 1/);
+    expect(evaluate(withPopovers(), null, { failOnPopovers: true }).failures).toEqual(["ru: 1 clipped label(s) in popovers"]);
+    // The screens' verdict and rows are the same without the pass.
+    const plain = evaluate(report({ ru: 90 }), null);
+    expect(result.rows).toEqual(plain.rows);
+  });
+
+  it("keeps them in the baseline, compares the next run with it, and lists only new strings", () => {
+    const summary = summarize(withPopovers(), { commit: "abc", run: 1, date: "2026-12-23" });
+    expect(() => checkBaseline(summary)).not.toThrow();
+    expect(parseBaseline(JSON.stringify(summary))).toEqual(summary);
+    expect(summary.popovers.locales.ru).toMatchObject({ coverage: 80, clipped: 1, opened: 5 });
+    expect(summary.popovers.compact).toMatchObject({ width: 390, locales: { ru: { coverage: 70 } } });
+    expect(summary.collected).toEqual({ ru: ["Codex", "Merge base", "Rebase"] });
+    const next = withPopovers({
+      collected: { problems: [], locales: { ru: { total: 3, strings: [{ text: "Codex", count: 2 }, { text: "Archive all", count: 1 }, { text: "Rebase", count: 1 }] } } },
+    });
+    next.popovers.locales.ru.coverage = 85;
+    const result = evaluate(next, summary);
+    expect(result.failures).toEqual([]);
+    expect(result.popovers[0]).toMatchObject({ before: 80, delta: 5 });
+    expect(result.collected).toEqual({ compared: true, locales: { ru: { total: 3, fresh: ["Archive all"], onMain: true } } });
+    const text = comment(result, "", null);
+    expect(text).toContain("| ru | 5 | 85 % | 80 % | +5 | 1 | 1 |");
+    expect(text).toContain("New untranslated strings against main, collected by the plugin during the walk (#133): ru 1.");
+    expect(text).toContain("<details><summary>ru: 1 new</summary>\n\n- Archive all\n");
+  });
+
+  it("says that nothing is compared while main's baseline has no collection", () => {
+    const result = evaluate(withPopovers(), summarize(report({ ru: 90 })));
+    expect(result.collected.compared).toBe(false);
+    expect(comment(result, "", null)).toContain("Untranslated strings the plugin collected (#133): ru 3; main's baseline has no collection yet");
+    // A run without the collection (a --base run) has no such part.
+    expect(evaluate(report({ ru: 90 }), null).collected).toBeNull();
+    expect(comment(evaluate(report({ ru: 90 }), null), "", null)).not.toContain("#133");
+  });
+
+  it("reads main's collection from a report directory's report.json too", () => {
+    const old = withPopovers();
+    const result = evaluate(withPopovers(), old);
+    expect(result.collected).toEqual({ compared: true, locales: { ru: { total: 3, fresh: [], onMain: true } } });
+    expect(comment(result, "", null)).toContain("No untranslated string the plugin collected is new against main (#133).");
+  });
+});

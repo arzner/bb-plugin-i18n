@@ -1,0 +1,434 @@
+// The popover pass of the live check (#132): what it opens and what it
+// leaves closed, in Node, and its in-page functions in Google Chrome (skipped
+// without Chrome, except in CI).
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { chromium } from "playwright-core";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import {
+  ATTRIBUTE_PROTECTED_SELECTOR,
+  PROTECTED_BESIDES_QUEUED_ROW,
+  PROTECTED_SELECTOR,
+  TRAILING_PUNCTUATION,
+  TRANSLATE_NO,
+  TRANSLATE_YES,
+  USER_CONTENT_SELECTOR,
+} from "../src/translate.ts";
+import { domSource, queuedSource } from "./livecheck-engine.mjs";
+import {
+  POPOVER_LIMITS,
+  POPOVER_TRIGGERS,
+  POPUPS,
+  ITEM_MARK,
+  POPUP_MARK,
+  SEEN_MARK,
+  SKIP_LABEL,
+  TRIGGER_MARK,
+  clearMarks,
+  englishByText,
+  englishOf,
+  findPopup,
+  listTriggers,
+  markPopups,
+  planTriggers,
+  popoverScreen,
+  popupOpen,
+  quietTooltipCopy,
+  skipReason,
+  skipTexts,
+  submenuItems,
+  titleTexts,
+  triggerKey,
+} from "./livecheck-popovers.mjs";
+import { PLACEHOLDER_FIELDS, pageScript, scanPage } from "./livecheck-screens.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+/** A trigger as `listTriggers` lists it. */
+const trigger = (fields = {}) => ({
+  index: 0,
+  tag: "button",
+  role: null,
+  haspopup: "menu",
+  label: "More",
+  aria: "More",
+  text: null,
+  title: null,
+  textEnglish: null,
+  href: null,
+  submit: false,
+  disabled: false,
+  region: "main",
+  signature: null,
+  ...fields,
+});
+
+describe("the skip list", () => {
+  it.each([
+    "Delete thread",
+    "Sign in to Claude",
+    "Remove project",
+    "Archive",
+    "Install plugin",
+    "Send now",
+    "Open in VS Code",
+    "Turn off notifications",
+    "Revoke token",
+    "Merge pull request",
+    "Copy link",
+    "Settings and uninstall",
+  ])("leaves %j closed", (label) => {
+    expect(SKIP_LABEL.test(label)).toBe(true);
+  });
+
+  it.each(["More", "Account selection", "How the agent calls tools", "Model", "Reasoning", "Thread actions", "Add account", "Theme", "Filter"])(
+    "opens %j",
+    (label) => {
+      expect(SKIP_LABEL.test(label)).toBe(false);
+    },
+  );
+
+  it("takes a language's translations of the labels on the list", () => {
+    const texts = skipTexts({ "Delete thread": "Удалить тред", More: "Ещё", "Sign in": "Войти", Model: "" });
+    expect([...texts].sort()).toEqual(["Войти", "Удалить тред"]);
+  });
+});
+
+describe("a trigger's English", () => {
+  const byText = englishByText({ More: "Ещё", "More actions": "Ещё", Model: "Модель" }, [["Model", "Модель ИИ"]]);
+
+  it("reads the language's texts back to bb's English", () => {
+    expect(byText.get("Ещё")).toEqual(["More", "More actions"]);
+    expect(byText.get("Модель ИИ")).toEqual(["Model"]);
+    // An entry that keeps its English is no translation to read back.
+    expect(englishByText({ Codex: "Codex" }).size).toBe(0);
+  });
+
+  it("prefers its aria-label's English, then the English the plugin wrote over, then the entries, then what it shows", () => {
+    // A picker's text is its value; its aria-label names it.
+    expect(englishOf(trigger({ aria: "Модель", label: "Модель", textEnglish: "Opus 5.6 Medium" }), byText)).toEqual([
+      "Model",
+      "Модель",
+      "Opus 5.6 Medium",
+    ]);
+    expect(englishOf(trigger({ aria: null, text: "Тема", label: "Тема", textEnglish: "Theme" }), byText)).toEqual(["Theme", "Тема"]);
+    expect(englishOf(trigger({ aria: null, text: "Ещё", label: "Ещё" }), byText)).toEqual(["More", "More actions", "Ещё"]);
+    expect(englishOf(trigger({ aria: "Acme", label: "Acme" }), byText)).toEqual(["Acme"]);
+  });
+
+  it("names its popover by the route's screen, the kind and that English, else by its number", () => {
+    expect(popoverScreen("settings_appearance", "menu", "Theme: System")).toBe("settings_appearance~menu-theme_system");
+    expect(popoverScreen("home", "titles")).toBe("home~titles");
+    expect(popoverScreen("home", "menu", null, 3)).toBe("home~menu-3");
+    expect(popoverScreen("home", "menu", "Модель", 2)).toBe("home~menu-2");
+  });
+});
+
+describe("skipReason", () => {
+  it("leaves closed what is disabled, leaves the page, submits a form or acts", () => {
+    expect(skipReason(trigger({ disabled: true }), ["More"])).toBe("disabled");
+    // A search field that is a combobox: a click only focuses it.
+    expect(skipReason(trigger({ tag: "input", role: "combobox", haspopup: null }), ["Search settings"])).toBe("text field");
+    expect(skipReason(trigger({ href: "/settings" }), ["More"])).toBe("link");
+    expect(skipReason(trigger({ href: "" }), ["More"])).toBe("link");
+    expect(skipReason(trigger({ submit: true }), ["More"])).toBe("submit");
+    expect(skipReason(trigger(), ["Delete thread", "Удалить"])).toBe("skip list");
+    expect(skipReason(trigger({ aria: "Удалить" }), ["Удалить"], new Set(["Удалить"]))).toBe("skip list");
+    expect(skipReason(trigger(), ["More"])).toBeNull();
+  });
+});
+
+describe("planTriggers", () => {
+  const byText = new Map();
+
+  it("opens each trigger once per layout, on the first screen that has it", () => {
+    const seen = new Set();
+    const list = [
+      trigger({ index: 0, region: "sidebar", aria: "New thread options", label: "New thread options" }),
+      trigger({ index: 1, aria: "More", label: "More" }),
+      // The same "More" of the next row of a list.
+      trigger({ index: 2, aria: "More", label: "More" }),
+      trigger({ index: 3, haspopup: "listbox", aria: "More", label: "More" }),
+      trigger({ index: 4, region: "rail", aria: "More", label: "More" }),
+    ];
+    const first = planTriggers(list, { byText, seen, limit: 10 });
+    expect(first.open.map(({ index }) => index)).toEqual([0, 1, 3, 4]);
+    // bb's frame and a list's rows on the next screen: opened already.
+    const next = planTriggers([...list, trigger({ index: 5, aria: "Theme", label: "Theme" })], { byText, seen, limit: 10 });
+    expect(next.open.map(({ index }) => index)).toEqual([5]);
+    expect(triggerKey(list[0], ["New thread options"])).toBe("sidebar|menu|New thread options");
+  });
+
+  it("tells context menus apart by the kind of element, not by its label (a name)", () => {
+    const seen = new Set();
+    const rows = ["Release", "Fix login"].map((title, index) =>
+      trigger({ index, haspopup: null, aria: null, text: title, label: title, region: "sidebar", signature: "div class data-sidebar-thread-id" }),
+    );
+    const footer = trigger({ index: 2, haspopup: null, aria: null, text: "Report a bug", label: "Report a bug", region: "sidebar", signature: "li class data-sidebar" });
+    expect(planTriggers([...rows, footer], { byText, seen, limit: 10 }).open.map(({ index }) => index)).toEqual([0, 2]);
+    expect(triggerKey(rows[1], ["Fix login"])).toBe("sidebar|context div class data-sidebar-thread-id|");
+    // A control's own label still says when it acts.
+    const voice = trigger({ index: 3, haspopup: null, aria: "Start voice input", label: "Start voice input", region: "main", signature: "button aria-label class" });
+    expect(skipReason(voice, ["Start voice input"])).toBe("skip list");
+  });
+
+  it("hovers any trigger with a label, and none without", () => {
+    const list = [trigger({ index: 0, aria: "Delete", label: "Delete" }), trigger({ index: 1, aria: null, label: "" })];
+    const { open, skipped } = planTriggers(list, { byText, seen: new Set(), limit: 10, hover: true });
+    expect(open.map(({ index }) => index)).toEqual([0]);
+    expect(skipped).toEqual({ "no label": 1 });
+  });
+
+  it("counts what it leaves closed, and leaves a trigger past the limit for a later screen", () => {
+    const seen = new Set();
+    const list = [
+      trigger({ index: 0, aria: "Delete", label: "Delete" }),
+      trigger({ index: 1, href: "/x", aria: "Go", label: "Go" }),
+      trigger({ index: 2, region: "sidebar", aria: "A", label: "A" }),
+      trigger({ index: 3, region: "sidebar", aria: "B", label: "B" }),
+    ];
+    const first = planTriggers(list, { byText, seen, limit: 1 });
+    expect(first.open.map(({ index }) => index)).toEqual([2]);
+    expect(first.skipped).toEqual({ "skip list": 1, link: 1, limit: 1 });
+    const next = planTriggers(list, { byText, seen, limit: 1 });
+    expect(next.open.map(({ index }) => index)).toEqual([3]);
+    // What was left closed for what it is stays closed, uncounted.
+    expect(next.skipped).toEqual({});
+  });
+
+  it("keeps the limits of a sample below the full pass's", () => {
+    for (const key of Object.keys(POPOVER_LIMITS.full)) {
+      expect(POPOVER_LIMITS.sample[key]).toBeLessThanOrEqual(POPOVER_LIMITS.full[key]);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// In the page, in Chrome
+// ---------------------------------------------------------------------------
+
+const script = pageScript({
+  list: ["Einstellungen", "Mehr", "Thema", "Hell", "Dunkel"],
+  punctuation: TRAILING_PUNCTUATION.source,
+  sources: [],
+  entries: [
+    ["Settings", "Einstellungen"],
+    ["More", "Mehr"],
+    ["Theme", "Thema"],
+    ["Light", "Hell"],
+    ["Dark", "Dunkel"],
+  ],
+  protection: { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } },
+  dom: domSource(root),
+});
+
+/**
+ * A screen with triggers of every kind the pass meets: a menu that opens on
+ * a click (and records it), a link and a submit button with `aria-haspopup`,
+ * a disabled one, one hidden, one in the sidebar, and the title tooltips.
+ */
+const PAGE = `<!doctype html><html><body>
+  <div data-sidebar="sidebar"><button id="side" aria-haspopup="menu" aria-label="Mehr">⋯</button></div>
+  <main>
+    <button id="theme" aria-haspopup="menu" aria-controls="theme-menu" title="Thema">Thema</button>
+    <a href="/elsewhere" aria-haspopup="menu">Elsewhere</a>
+    <form><button aria-haspopup="dialog">Submit it</button></form>
+    <button aria-haspopup="menu" disabled>Off</button>
+    <button aria-haspopup="menu" style="display: none">Hidden</button>
+    <button aria-haspopup="false">Nothing</button>
+    <span title="Settings">i</span><span title="Settings">i</span>
+    <span class="bb-thread-title" title="Release notes">Release notes</span>
+  </main>
+  <div data-radix-popper-content-wrapper id="old"><div role="menu"><div role="menuitem">Old</div></div></div>
+  <script>
+    document.getElementById("theme").addEventListener("click", () => {
+      const wrapper = document.createElement("div");
+      wrapper.setAttribute("data-radix-popper-content-wrapper", "");
+      wrapper.innerHTML = '<div role="menu" id="theme-menu" data-state="open"><div role="menuitem">Hell</div><div role="menuitem">Dark</div></div>';
+      document.body.appendChild(wrapper);
+    });
+  </script>
+</body></html>`;
+
+let browser = null;
+
+beforeAll(async () => {
+  try {
+    browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
+  } catch (error) {
+    if (process.env.CI) throw error;
+  }
+});
+
+afterAll(async () => {
+  await browser?.close();
+});
+
+async function withPage(run) {
+  const page = await browser.newPage();
+  try {
+    await page.setContent(PAGE);
+    await page.addScriptTag({ content: script });
+    // The plugin wrote "Thema" over bb's "Theme" (as its records say).
+    await page.evaluate(() => {
+      const text = document.getElementById("theme").firstChild;
+      window.__i18nOriginals.set(text, { original: "Theme", written: text.data });
+    });
+    return await run(page);
+  } finally {
+    await page.close();
+  }
+}
+
+describe("the pass in the page", () => {
+  it("lists the shown triggers with what tells them apart and what leaves them closed", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      const list = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK]);
+      expect(list.map(({ label }) => label)).toEqual(["Mehr", "Thema", "Elsewhere", "Submit it", "Off"]);
+      expect(list[0]).toMatchObject({ region: "sidebar", aria: "Mehr", haspopup: "menu", signature: null });
+      expect(list[1]).toMatchObject({ region: "main", text: "Thema", textEnglish: "Theme", title: "Thema" });
+      expect(list[2].href).toBe("/elsewhere");
+      expect(list[3].submit).toBe(true);
+      expect(list[4].disabled).toBe(true);
+      // Each is marked by its index; a later call marks anew.
+      expect(await page.locator(`[${TRIGGER_MARK}="1"]`).getAttribute("id")).toBe("theme");
+      const scoped = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, "form"]);
+      expect(scoped.map(({ label }) => label)).toEqual(["Mehr", "Submit it"]);
+      expect(await page.locator(`[${TRIGGER_MARK}]`).count()).toBe(2);
+      const { open, skipped } = planTriggers(list, { byText: new Map(), seen: new Set(), limit: 10 });
+      expect(open.map(({ english }) => english)).toEqual(["Mehr", "Theme"]);
+      expect(skipped).toEqual({ link: 1, submit: 1, disabled: 1 });
+    });
+  });
+
+  it("finds the popup the click opened, not one that was there, scores it alone and sees it go", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK]);
+      const selector = `[${TRIGGER_MARK}="1"]`;
+      await page.evaluate(markPopups, [POPUPS, SEEN_MARK]);
+      expect(await page.evaluate(findPopup, [selector, POPUPS, SEEN_MARK, POPUP_MARK])).toBeNull();
+      await page.locator(selector).click();
+      expect(await page.evaluate(findPopup, [selector, POPUPS, SEEN_MARK, POPUP_MARK])).toBe("menu");
+      expect(await page.locator(`[${POPUP_MARK}]`).count()).toBe(1);
+      expect(await page.locator(`[${POPUP_MARK}] #theme-menu`).count()).toBe(1);
+      expect(await page.evaluate(popupOpen, POPUP_MARK)).toBe(true);
+      const scanned = await page.evaluate(scanPage, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        null,
+        `[${POPUP_MARK}]`,
+        PLACEHOLDER_FIELDS,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      expect(scanned).toMatchObject({ translated: 1, left: ["Dark"] });
+      // On its way out (Radix's fade), then gone.
+      await page.evaluate(() => document.getElementById("theme-menu").setAttribute("data-state", "closed"));
+      expect(await page.evaluate(popupOpen, POPUP_MARK)).toBe(false);
+      await page.evaluate(() => document.getElementById("theme-menu").parentElement.remove());
+      expect(await page.evaluate(popupOpen, POPUP_MARK)).toBe(false);
+      await page.evaluate(clearMarks, [TRIGGER_MARK, SEEN_MARK, POPUP_MARK]);
+      expect(await page.locator(`[${TRIGGER_MARK}], [${SEEN_MARK}], [${POPUP_MARK}]`).count()).toBe(0);
+    });
+  });
+
+  it("tells a phone's drawer of menu items or options for the menu or the select it is", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      for (const [inner, kind] of [
+        ['<div role="menuitem">Hell</div>', "menu"],
+        ['<div role="option">Hell</div>', "listbox"],
+        ["<p>Hell</p>", "dialog"],
+      ]) {
+        await page.evaluate(markPopups, [POPUPS, SEEN_MARK]);
+        await page.evaluate((html) => {
+          const drawer = document.createElement("div");
+          drawer.setAttribute("role", "dialog");
+          drawer.setAttribute("data-persistent-drawer-content", "");
+          drawer.setAttribute("data-state", "open");
+          drawer.innerHTML = html;
+          document.body.appendChild(drawer);
+        }, inner);
+        expect(await page.evaluate(findPopup, ["#theme", POPUPS, SEEN_MARK, POPUP_MARK])).toBe(kind);
+        await page.evaluate(clearMarks, [POPUP_MARK]);
+      }
+    });
+  });
+
+  it("leaves Radix's copy of a tooltip for screen readers out, not a tooltip that is itself the text", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div data-radix-popper-content-wrapper data-livecheck-popup><div data-state="delayed-open">Thema' +
+            '<span role="tooltip" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0)">Thema</span></div></div>' +
+            '<div data-radix-popper-content-wrapper data-other><div role="tooltip">Thema</div></div>',
+        );
+      });
+      expect(await page.evaluate(quietTooltipCopy, POPUP_MARK)).toBe(1);
+      expect(await page.locator(`[${POPUP_MARK}] [role="tooltip"]`).getAttribute("translate")).toBe("no");
+      expect(await page.evaluate(quietTooltipCopy, "data-other")).toBe(0);
+      const scanned = await page.evaluate(scanPage, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        null,
+        `[${POPUP_MARK}]`,
+        PLACEHOLDER_FIELDS,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      expect(scanned.translated).toBe(1);
+    });
+  });
+
+  it("lists the items of a menu that open a submenu, and what opens a context menu", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<div data-livecheck-popup><div role="menu"><div role="menuitem">Pin</div>' +
+            '<div role="menuitem" aria-haspopup="menu">Benachrichtigungen</div>' +
+            '<div role="menuitem" aria-haspopup="menu" data-disabled>Move</div></div></div>',
+        );
+      });
+      expect(await page.evaluate(submenuItems, [POPUP_MARK, ITEM_MARK])).toEqual([
+        { index: 0, label: "Benachrichtigungen", textEnglish: null },
+      ]);
+      // No React on this page: nothing opens a context menu.
+      expect(await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, true])).toEqual([]);
+      // A component's props as React keeps them on its element.
+      await page.evaluate(() => {
+        const row = document.createElement("div");
+        row.setAttribute("data-sidebar-thread-id", "thr_1");
+        row.textContent = "Release";
+        row["__reactProps$test"] = { onContextMenu: () => {} };
+        document.querySelector('[data-sidebar="sidebar"]').appendChild(row);
+      });
+      expect(await page.evaluate(listTriggers, [null, TRIGGER_MARK, null, true])).toMatchObject([
+        { region: "sidebar", text: "Release", signature: "div data-sidebar-thread-id" },
+      ]);
+    });
+  });
+
+  it("reads each title tooltip once, not a name a person gave", async (context) => {
+    if (browser === null) context.skip();
+    await withPage(async (page) => {
+      const titles = await page.evaluate(titleTexts, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      expect(titles).toEqual([
+        { text: "Thema", translated: true, english: true },
+        { text: "Settings", translated: false, english: true },
+      ]);
+    });
+  });
+});

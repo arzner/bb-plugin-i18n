@@ -172,6 +172,8 @@ import {
   coverage,
   guardedPorts,
   newLocaleResult,
+  newPopoverResult,
+  POPOVER_NOT_OPENED,
   noteClipped,
   noteNested,
   notePlaceholders,
@@ -229,6 +231,32 @@ import {
   usageInputs,
   usagePanelState,
 } from "./livecheck-screens.mjs";
+import {
+  ITEM_MARK,
+  POPOVER_LIMITS,
+  POPOVER_MODES,
+  POPOVER_TRIGGERS,
+  POPUPS,
+  POPUP_MARK,
+  SEEN_MARK as POPUP_SEEN_MARK,
+  SUBMENU_MARK,
+  TOOLTIPS,
+  TOOLTIP_TRIGGERS,
+  TRIGGER_MARK,
+  clearMarks,
+  englishByText,
+  findPopup,
+  labelSlug,
+  listTriggers,
+  markPopups,
+  planTriggers,
+  popoverScreen,
+  popupOpen,
+  quietTooltipCopy,
+  skipTexts,
+  submenuItems,
+  titleTexts,
+} from "./livecheck-popovers.mjs";
 import { domSource, engineSource, queuedSource } from "./livecheck-engine.mjs";
 import { downloadedItself, seed as seedToolchain } from "./livecheck-toolchain.mjs";
 
@@ -248,8 +276,16 @@ const { values, positionals } = parseArgs({
     "no-threads": { type: "boolean", default: false },
     shots: { type: "string" },
     keep: { type: "boolean", default: false },
+    popovers: { type: "string", default: "full" },
   },
 });
+
+if (!POPOVER_MODES.includes(values.popovers)) {
+  console.error(`[livecheck] invalid --popovers: ${values.popovers} (${POPOVER_MODES.join(", ")})`);
+  process.exit(2);
+}
+/** The popover pass (#132): its limits, or null without one (`--popovers off`). */
+const POPOVERS = values.popovers === "off" ? null : { mode: values.popovers, limits: POPOVER_LIMITS[values.popovers] };
 
 const target = resolveTarget(values);
 const { port } = target;
@@ -290,6 +326,8 @@ const { compileTitles, TITLE_PATTERN_OPTIONS } = await import(pathToFileURL(join
 // bb's strings, which tell a template's leading label (src/engine.ts `patternsFor`).
 const { BB_STRINGS } = await import(pathToFileURL(join(root, "src", "dictionaries", "bb-strings.ts")).href);
 const engine = engineSource(root);
+/** bb's English strings: a popover is named by its trigger's label only when it is one (`publicLabel`). */
+const BB_LABELS = new Set(BB_STRINGS);
 /**
  * The places of the name hints whose texts the plugin translates on a
  * checked screen, read by the page like templates (`pageInputs`
@@ -312,6 +350,11 @@ const inputs = {};
 const queueStatuses = {};
 /** A language's window title entries, compiled as the plugin compiles them (`titleRules`, #110). */
 const titleRulesOf = {};
+/**
+ * Per language, for the popover pass (#132): its texts back to bb's English
+ * (`englishByText`) and its labels of the skip list (`skipTexts`).
+ */
+const popoverWords = {};
 for (const code of locales) {
   const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [], titles = [], usageWindow = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
@@ -319,6 +362,7 @@ for (const code of locales) {
   titleRulesOf[code] = titleRules({ locale: code, titles, dictionary, compileTitles, compilePatterns, options: TITLE_PATTERN_OPTIONS });
   dictionaries[code] = dictionary;
   contextEntries[code] = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
+  popoverWords[code] = { byText: englishByText(dictionary, contextEntries[code]), skipped: skipTexts(dictionary) };
   inputs[code] = pageInputs({
     dictionary,
     context,
@@ -978,6 +1022,52 @@ function turnOnExperiments() {
   }
 }
 
+/**
+ * The plugin's own collection of untranslated strings (#133), on the
+ * check's throwaway bb only: turned on before the first screen (`bb plugin
+ * config i18n set collectMissing true`), so that every window of the run
+ * hands the plugin what it does not translate, as a person's would; read
+ * per language once every screen, popover and dialog was seen
+ * (`readCollection`). What fails is a note of its section, not a problem:
+ * the screens are checked all the same.
+ */
+const collectProblems = [];
+function turnOnCollector() {
+  try {
+    bbCli(["plugin", "config", "i18n", "set", "collectMissing", "true"]);
+    log("the plugin's collection of untranslated strings: on");
+    return true;
+  } catch (error) {
+    collectProblems.push(`the collection was not turned on: ${failureOf(error)}`);
+    log(`the plugin's collection of untranslated strings not turned on: ${failureOf(error)}`);
+    return false;
+  }
+}
+
+/** The most strings `bb i18n missing` lists at once (server.ts). */
+const COLLECTION_LIMIT = 500;
+
+/**
+ * What the plugin collected per language (`bb i18n stats`, `bb i18n
+ * missing`): `{ problems, locales: { <code>: { total, strings } } }`, the
+ * most frequent first, at most COLLECTION_LIMIT of them (`total` says how
+ * many there are).
+ */
+function readCollection() {
+  const collected = { problems: collectProblems, locales: {} };
+  for (const code of locales) {
+    try {
+      const { missingCount } = bbJson(["i18n", "stats", "--locale", code]);
+      const { rows } = bbJson(["i18n", "missing", "--locale", code, "--limit", String(COLLECTION_LIMIT)]);
+      collected.locales[code] = { total: missingCount, strings: rows.map(({ text, count }) => ({ text, count })) };
+      log(`${code}: the plugin collected ${missingCount} untranslated string(s)`);
+    } catch (error) {
+      collectProblems.push(`${code}: the collection could not be read: ${failureOf(error)}`);
+    }
+  }
+  return collected;
+}
+
 let demo = null;
 /** Whether the demo project was asked for (--base: from then on its directory stays). */
 let demoAsked = false;
@@ -1211,6 +1301,8 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
     notePlaceholders(target, screen, scanned.placeholders);
   };
 
+  if (POPOVERS) result.popovers = { ...newPopoverResult(), compact: newPopoverResult() };
+
   for (const { kind, ...options } of LAYOUTS) {
     const { width } = options.viewport;
     const phone = kind === "phone";
@@ -1319,6 +1411,37 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         return false;
       }
     };
+    /**
+     * The popover pass of this layout (#132): at desktop width and on the
+     * phone, not in the layout that only measures clipped labels (the same
+     * popovers as at desktop width). Each trigger once per layout (`seen`),
+     * each title tooltip once (`titles`), at most `perLayout` in all.
+     */
+    const popovers =
+      POPOVERS && kind !== "clip"
+        ? {
+            code,
+            width,
+            phone,
+            suffix,
+            shots,
+            dir,
+            limits: POPOVERS.limits,
+            target: phone ? result.popovers.compact : result.popovers,
+            seen: new Set(),
+            titles: new Set(),
+            names: new Set(),
+            budget: { left: POPOVERS.limits.perLayout },
+            page: () => page,
+            // The route anew, after a popover that did not close or left it.
+            reopen: async (route) => {
+              try {
+                await open(route);
+                await settle(page);
+              } catch {}
+            },
+          }
+        : null;
     for (const route of ROUTES) {
       const name = slug(route);
       const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [] } = routeSteps(route) ?? {};
@@ -1362,6 +1485,8 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         if (lost) notChecked(panel);
         else await checkPanel(page, panel, name, steps);
       }
+      // Last on the route: what it opens is gone with the next route.
+      if (popovers && !lost) await checkPopovers(popovers, name, route, screen);
     }
     if (shots) {
       for (const { id, title } of threads) {
@@ -1401,6 +1526,8 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         if (stuck) log(`${code} thread-${id}-expanded${suffix}: ${stuck} toggle(s) stayed collapsed`);
         await page.waitForTimeout(1500);
         await record(`thread-${id}-expanded`, false, agent);
+        // The thread's own menus and pickers: its header, the composer's.
+        if (popovers) await checkPopovers(popovers, `thread-${id}`, `/threads/${id}`);
       }
     }
     // A thread's queue (#393): folded, then open, and every status of bb's
@@ -1431,11 +1558,17 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
         }
       }
     }
-    if (phone) await checkPhoneMenus(page, code, menuThread, record);
+    if (phone) await checkPhoneMenus(page, code, menuThread, record, popovers);
+    // The plugin hands what it collected on in batches, the next one at most
+    // its delay after a new string (#133): the last one before the window goes.
+    if (collecting && kind !== "clip") await page.waitForTimeout(COLLECT_FLUSH_MS);
     await context.close();
   }
   return result;
 }
+
+/** A little longer than the plugin's delay before it hands a batch of untranslated strings on (src/translator.ts `flushDelayMs`, 2 s). */
+const COLLECT_FLUSH_MS = 2500;
 
 /**
  * The sidebar's usage panel (#206, USAGE_PANEL): opened with its trigger in
@@ -1530,7 +1663,7 @@ async function longPress(page, locator) {
  * Phone-only screens: the sidebar drawer and the long-press menu of a thread
  * row in it (the given thread's row, else the first one in the drawer).
  */
-async function checkPhoneMenus(page, code, menuThread, record) {
+async function checkPhoneMenus(page, code, menuThread, record, popovers = null) {
   const width = page.viewportSize().width;
   const sidebar = page.locator('[role="dialog"] [data-sidebar="sidebar"]');
   try {
@@ -1580,6 +1713,20 @@ async function checkPhoneMenus(page, code, menuThread, record) {
     await record("thread-menu");
   } catch (error) {
     problem(`${code} thread-menu@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+  }
+  // The popover pass in the drawer (#132), last: the sidebar's menus open
+  // in drawers of their own there, and only a problem of the pass can come
+  // of it.
+  if (!popovers) return;
+  try {
+    await page.goto(pageUrl(base, "/"), { waitUntil: "domcontentloaded", timeout: 25000 });
+    if (!(await settle(page))) throw new Error("no translated label appeared");
+    await page.locator('[data-sidebar="trigger"]').first().click({ timeout: 5000 });
+    await sidebar.first().waitFor({ state: "visible", timeout: 5000 });
+    await page.waitForTimeout(1000);
+    await checkPopovers(popovers, "drawer", "/", '[role="dialog"] [data-sidebar="sidebar"]');
+  } catch (error) {
+    popoverProblem(`${code} drawer@${width}: the drawer did not open for the popover pass: ${stepFailure(error)}`);
   }
 }
 
@@ -1806,6 +1953,322 @@ async function checkPanel(page, { open, within, panel, close, name }, screen, { 
 }
 
 // ---------------------------------------------------------------------------
+// The popover pass (#132, tools/livecheck-popovers.mjs)
+// ---------------------------------------------------------------------------
+
+/**
+ * What the popover pass could not do: a popup that did not close, a trigger
+ * that left the page. Reported in the pass's own section (report.json
+ * `popovers.problems`); they leave the run complete and its exit code as
+ * it is, as the pass is outside the gate.
+ */
+const popoverProblems = [];
+const popoverProblem = (text) => {
+  popoverProblems.push(text);
+  log(`popover problem: ${text}`);
+};
+
+/**
+ * A trigger's English label as the report may name it (#132): one of bb's
+ * strings or a dictionary's entry, else null: a label bb builds around a
+ * name ("<machine> actions", a thread's title), which the report and its
+ * screenshots' names must not carry; `popoverScreen` numbers it instead.
+ */
+const publicLabel = (code, english) =>
+  english && (BB_LABELS.has(english) || Object.hasOwn(dictionaries[code], english)) ? english : null;
+
+/**
+ * A popover's screen name once in a layout (`ctx.names`): the same label
+ * in another part of bb (the sidebar's "More" and a row's) gets its
+ * trigger's number too. `base` without the layout's suffix.
+ */
+function uniqueName(ctx, base, number) {
+  let name = `${base}${ctx.suffix}`;
+  if (ctx.names.has(name)) name = `${base}-${number}${ctx.suffix}`;
+  ctx.names.add(name);
+  return name;
+}
+
+/** How long a popup gets to come in and be translated before it is scored. */
+const POPUP_SETTLE_MS = 400;
+/** How long a click on a trigger may take, and a popup to show or to go. */
+const POPUP_WAIT_MS = 1500;
+/** After a popup went: Radix gives the page back its pointer events once its fade is over. */
+const POPUP_GONE_MS = 200;
+
+/** Until the popup the pass scored is gone; false when it is still there after POPUP_WAIT_MS. */
+const popupGone = (page) =>
+  page
+    .waitForFunction(`!(${popupOpen})(${JSON.stringify(POPUP_MARK)})`, undefined, { timeout: POPUP_WAIT_MS, polling: 100 })
+    .then(() => true)
+    .catch(() => false);
+
+/**
+ * Closes the popup the pass scored: Escape, once more, then a click on its
+ * trigger (which toggles it). Never a click elsewhere: that could hit a
+ * control. Resolves with whether it is gone.
+ */
+async function closePopup(page, trigger) {
+  for (const step of ["Escape", "Escape", "trigger"]) {
+    if (step === "Escape") await page.keyboard.press("Escape");
+    else await page.locator(trigger).click({ timeout: POPUP_WAIT_MS }).catch(() => {});
+    if (await popupGone(page)) {
+      await page.waitForTimeout(POPUP_GONE_MS);
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * A screen's popovers (#132): its title tooltips, then each trigger
+ * `planTriggers` picks (tools/livecheck-popovers.mjs), opened, scored inside
+ * its popup alone (`popoverScreen` names it) and closed again. `ctx` is the
+ * layout's (`checkLocale`): what it counts into (`target`, a
+ * `newPopoverResult`), what it opened already (`seen`, `titles`) and may
+ * still open (`budget`). `within`: the route's screen (ROUTE_STEPS
+ * `screen`), where only its triggers and the sidebar's count. A popup that
+ * does not close, or a trigger that leaves the page, is a problem of the
+ * pass, and the route is opened again: the rest of the screen's pass is
+ * skipped.
+ */
+async function checkPopovers(ctx, screen, route, within = null) {
+  const { code, width, phone, suffix, target, seen, titles, budget, limits } = ctx;
+  const page = ctx.page();
+  const started = Date.now();
+  try {
+    // The title tooltips, each text once in the layout: there is no hover
+    // on a phone.
+    if (!phone) {
+      const read = await page.evaluate(titleTexts, [
+        USER_CONTENT_SELECTOR,
+        TRANSLATE_NO.source,
+        TRANSLATE_YES.source,
+        ATTRIBUTE_PROTECTED_SELECTOR,
+      ]);
+      const fresh = read.filter(({ text }) => !titles.has(text));
+      for (const { text } of fresh) titles.add(text);
+      const translated = fresh.filter((item) => item.translated).length;
+      const left = fresh.filter((item) => !item.translated && item.english).map(({ text }) => text);
+      if (translated || left.length) {
+        noteScan(target, `${popoverScreen(screen, "titles")}${suffix}`, { translated, left, clipped: [], nested: [], placeholders: [] });
+        target.opened.title = (target.opened.title ?? 0) + translated + left.length;
+      }
+    }
+    if (budget.left <= 0) return;
+    const url = page.url();
+    const triggers = await page.evaluate(listTriggers, [POPOVER_TRIGGERS, TRIGGER_MARK, within]);
+    const { open, skipped } = planTriggers(triggers, {
+      ...popoverWords[code],
+      seen,
+      limit: Math.min(limits.perScreen, budget.left),
+    });
+    for (const [why, count] of Object.entries(skipped)) target.skipped[why] = (target.skipped[why] ?? 0) + count;
+    for (const trigger of open) {
+      budget.left -= 1;
+      if (!(await openPopover(page, trigger, { ...ctx, screen, url, route }))) return;
+    }
+    if (phone) return;
+    // The context menus of the screen, by a right click: at desktop widths
+    // (a phone's long press is the thread menu's screen, `checkPhoneMenus`).
+    if (limits.context > 0 && budget.left > 0) {
+      const targets = await page.evaluate(listTriggers, [null, TRIGGER_MARK, within, true]);
+      const planned = planTriggers(targets, { ...popoverWords[code], seen, limit: Math.min(limits.context, budget.left) });
+      for (const [why, count] of Object.entries(planned.skipped)) target.skipped[why] = (target.skipped[why] ?? 0) + count;
+      for (const trigger of planned.open) {
+        budget.left -= 1;
+        if (!(await openPopover(page, trigger, { ...ctx, screen, url, route, context: true }))) return;
+      }
+    }
+    // The tooltips of the screen, by a hover.
+    if (limits.hover > 0 && budget.left > 0) await hoverTooltips(page, ctx, screen, within);
+  } catch (error) {
+    popoverProblem(`${code} ${screen}${suffix || `@${width}`}: ${stepFailure(error)}`);
+  } finally {
+    await page.evaluate(clearMarks, [TRIGGER_MARK, POPUP_MARK, POPUP_SEEN_MARK]).catch(() => {});
+    target.seconds += (Date.now() - started) / 1000;
+  }
+}
+
+/** How long a hovered trigger gets to show its tooltip (bb's tooltips wait 250–300 ms). */
+const TOOLTIP_WAIT_MS = 900;
+
+/**
+ * The tooltips of a screen (#132): up to `hover` triggers of a tooltip
+ * (TOOLTIP_TRIGGERS) not hovered before in the layout, each hovered until
+ * its tooltip shows (`findPopup` of TOOLTIPS), scored inside the tooltip
+ * alone (without the copy Radix keeps for screen readers,
+ * `quietTooltipCopy`) and left again. A hover acts on nothing, so no
+ * trigger is left out for what it is; one that shows no tooltip counts as
+ * `no tooltip`.
+ */
+async function hoverTooltips(page, ctx, screen, within) {
+  const { code, phone, suffix, target, seen, budget, limits, shots, dir } = ctx;
+  const triggers = await page.evaluate(listTriggers, [TOOLTIP_TRIGGERS, TRIGGER_MARK, within]);
+  const { open } = planTriggers(triggers, { ...popoverWords[code], seen, limit: Math.min(limits.hover, budget.left), hover: true });
+  for (const trigger of open) {
+    budget.left -= 1;
+    const selector = `[${TRIGGER_MARK}="${trigger.index}"]`;
+    await page.evaluate(markPopups, [TOOLTIPS, POPUP_SEEN_MARK]);
+    try {
+      await page.locator(selector).hover({ timeout: POPUP_WAIT_MS });
+      const kind = await page
+        .waitForFunction(findPopup, [selector, TOOLTIPS, POPUP_SEEN_MARK, POPUP_MARK], { timeout: TOOLTIP_WAIT_MS, polling: 100 })
+        .then((handle) => handle.jsonValue())
+        .catch(() => null);
+      if (!kind) {
+        target.unopened["no tooltip"] = (target.unopened["no tooltip"] ?? 0) + 1;
+        continue;
+      }
+      await page.evaluate(quietTooltipCopy, POPUP_MARK);
+      await page.waitForTimeout(POPUP_SETTLE_MS);
+      const scanned = await scan(page, unclippedIn(phone), `[${POPUP_MARK}]`);
+      if (!scanned.translated && !scanned.left.length) {
+        target.unopened["no label"] = (target.unopened["no label"] ?? 0) + 1;
+        continue;
+      }
+      const name = uniqueName(ctx, popoverScreen(screen, "tooltip", publicLabel(code, trigger.english), trigger.index + 1), trigger.index + 1);
+      noteScan(target, name, scanned);
+      target.opened.tooltip = (target.opened.tooltip ?? 0) + 1;
+      if (shots && scanned.left.length + scanned.clipped.length + scanned.nested.length) {
+        mkdirSync(join(dir, "popovers"), { recursive: true });
+        await screenshot(page, join(dir, "popovers", `${name}.png`));
+      }
+      const share = coverage(scanned.translated, scanned.left.length);
+      log(`${code} ${name.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}${cutPlaceholders(scanned)}`);
+    } catch {
+      target.unopened["not hoverable"] = (target.unopened["not hoverable"] ?? 0) + 1;
+    } finally {
+      // The pointer stays: the next hover goes straight on, and bb's tooltips
+      // open at once after another one (Radix's skip delay).
+      await page.evaluate(clearMarks, [POPUP_MARK]).catch(() => {});
+    }
+  }
+  // Away from the last one: the window's top left corner.
+  await page.mouse.move(0, 0).catch(() => {});
+  await page.evaluate(clearMarks, [POPUP_SEEN_MARK]).catch(() => {});
+}
+
+/**
+ * One trigger of the popover pass: clicked, its popup found (`findPopup`),
+ * scored inside the popup alone (a screenshot where it has something to
+ * report) and closed. False when the route had to be opened again (the
+ * trigger left it, or its popup stayed): the screen's pass ends there.
+ */
+async function openPopover(page, trigger, ctx) {
+  const { code, width, phone, suffix, target, shots, dir, screen, url, route, reopen, context = false } = ctx;
+  const selector = `[${TRIGGER_MARK}="${trigger.index}"]`;
+  const label = publicLabel(code, trigger.english);
+  const notOpened = (why) => {
+    target.unopened[why] = (target.unopened[why] ?? 0) + 1;
+    if (target.notOpened.length < POPOVER_NOT_OPENED) {
+      target.notOpened.push({ label: label ?? `#${trigger.index + 1}`, screen: `${screen}${suffix}`, why });
+    }
+  };
+  await page.evaluate(markPopups, [POPUPS, POPUP_SEEN_MARK]);
+  try {
+    await page.locator(selector).click({ timeout: POPUP_WAIT_MS, ...(context ? { button: "right" } : {}) });
+  } catch {
+    notOpened("not clickable");
+    return true;
+  }
+  const kind = await page
+    .waitForFunction(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, POPUP_MARK], { timeout: POPUP_WAIT_MS, polling: 100 })
+    .then((handle) => handle.jsonValue())
+    .catch(() => null);
+  if (page.url() !== url) {
+    popoverProblem(`${code} ${screen}${suffix || `@${width}`}: "${trigger.english}" left the page (${page.url()}); the route is opened again`);
+    await reopen(route);
+    return false;
+  }
+  if (!kind) {
+    notOpened("opened nothing");
+    return true;
+  }
+  const as = context ? "context" : kind;
+  const name = uniqueName(ctx, popoverScreen(screen, as, label, trigger.index + 1), trigger.index + 1);
+  try {
+    await page.waitForTimeout(POPUP_SETTLE_MS);
+    if (!(await scorePopup(page, POPUP_MARK, name, as, ctx))) notOpened("no label");
+    // One level of submenus of a menu: hovered open, scored, and gone with it.
+    else if (kind === "menu" && ctx.limits.submenus > 0) await openSubmenus(page, name, ctx);
+  } finally {
+    const closed = await closePopup(page, selector);
+    if (!closed) {
+      popoverProblem(`${code} ${name}${suffix ? "" : `@${width}`}: the popup did not close; the route is opened again`);
+      await reopen(route);
+    }
+    await page.evaluate(clearMarks, [POPUP_MARK, POPUP_SEEN_MARK, SUBMENU_MARK, ITEM_MARK]).catch(() => {});
+    if (!closed) return false;
+  }
+  return true;
+}
+
+/**
+ * Scores the popup marked `mark` as the popover screen `name` of `kind`
+ * (`ctx.target`), with a screenshot where it has something to report.
+ * False when it holds no label: nothing was scored.
+ */
+async function scorePopup(page, mark, name, kind, { code, phone, target, shots, dir }) {
+  const scanned = await scan(page, unclippedIn(phone), `[${mark}]`);
+  if (!scanned.translated && !scanned.left.length) return false;
+  noteScan(target, name, scanned);
+  target.opened[kind] = (target.opened[kind] ?? 0) + 1;
+  const findings = scanned.left.length + scanned.clipped.length + scanned.nested.length + scanned.placeholders.length;
+  if (shots && findings) {
+    mkdirSync(join(dir, "popovers"), { recursive: true });
+    await screenshot(page, join(dir, "popovers", `${name}.png`));
+  }
+  const share = coverage(scanned.translated, scanned.left.length);
+  log(`${code} ${name.padEnd(52)} ${share.toFixed(0).padStart(3)}%  clipped ${scanned.clipped.length}${cutPlaceholders(scanned)}`);
+  return true;
+}
+
+/**
+ * The submenus of the menu the pass scored as `name` (#132): up to
+ * `submenus` of its items that open one (`submenuItems`), each opened once
+ * per layout by a hover (an item that opens a submenu acts on nothing),
+ * scored inside the submenu alone and left as it is: closing the menu
+ * closes them all.
+ */
+async function openSubmenus(page, name, ctx) {
+  const { code, suffix, seen, limits, target } = ctx;
+  const items = await page.evaluate(submenuItems, [POPUP_MARK, ITEM_MARK]);
+  let opened = 0;
+  for (const item of items) {
+    if (opened >= limits.submenus) break;
+    const english = item.textEnglish ?? popoverWords[code].byText.get(item.label)?.[0] ?? item.label;
+    const key = `submenu|${english}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    opened += 1;
+    // What is open now (the menu, an earlier submenu) is not the submenu.
+    await page.evaluate(markPopups, [POPUPS, POPUP_SEEN_MARK]);
+    await page.evaluate(clearMarks, [SUBMENU_MARK]);
+    const selector = `[${ITEM_MARK}="${item.index}"]`;
+    try {
+      await page.locator(selector).hover({ timeout: POPUP_WAIT_MS });
+      const kind = await page
+        .waitForFunction(findPopup, [selector, POPUPS, POPUP_SEEN_MARK, SUBMENU_MARK], { timeout: POPUP_WAIT_MS, polling: 100 })
+        .then((handle) => handle.jsonValue())
+        .catch(() => null);
+      if (!kind) {
+        target.unopened["no submenu"] = (target.unopened["no submenu"] ?? 0) + 1;
+        continue;
+      }
+      await page.waitForTimeout(POPUP_SETTLE_MS);
+      const menu = name.slice(0, name.length - suffix.length);
+      const screen = uniqueName(ctx, `${menu}~submenu-${labelSlug(publicLabel(code, english)) || item.index + 1}`, item.index + 1);
+      if (!(await scorePopup(page, SUBMENU_MARK, screen, "submenu", ctx))) {
+        target.unopened["no label"] = (target.unopened["no label"] ?? 0) + 1;
+      }
+    } catch {
+      target.unopened["not hoverable"] = (target.unopened["not hoverable"] ?? 0) + 1;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Dialogs (agent-thread mode only, after every screen; tools/livecheck-dialogs.mjs)
 // ---------------------------------------------------------------------------
 
@@ -2019,7 +2482,7 @@ async function marketplaceShots(browser, threads) {
 // Report
 // ---------------------------------------------------------------------------
 
-function writeReport(results, threads, dialogs) {
+function writeReport(results, threads, dialogs, collected) {
   const json = buildReport({
     bbApp: bbVersion,
     problems,
@@ -2030,6 +2493,8 @@ function writeReport(results, threads, dialogs) {
     phoneWidth: PHONE_WIDTH,
     dialogs: dialogs ?? undefined,
     toolchain: toolchain ?? undefined,
+    popovers: POPOVERS ? { ...POPOVERS, problems: popoverProblems } : undefined,
+    collected: collected ?? undefined,
   });
   const markdown = renderMarkdown(json);
   mkdirSync(values.out, { recursive: true });
@@ -2061,6 +2526,9 @@ const results = {};
 let threads = [];
 let fixtures = null;
 let dialogsMeta = null;
+/** Whether the plugin collects untranslated strings in this run (#133), and what it collected. */
+let collecting = false;
+let collected = null;
 try {
   if (!base) {
     await startBb();
@@ -2075,6 +2543,7 @@ try {
       log(`bb downloaded its plugin build toolchain itself${toolchain.seeded ? ": it did not take the seed" : ""}`);
     }
     turnOnExperiments();
+    collecting = turnOnCollector();
   }
   // Playwright's own signal handlers would exit before finish() is done
   // (its SIGINT handler exits once the browser is closed); it still kills
@@ -2119,6 +2588,8 @@ try {
       }
     }
   }
+  // On the check's own bb: what it collected, or why it collected nothing.
+  if (bb) collected = collecting ? readCollection() : { problems: collectProblems, locales: {} };
 } catch (error) {
   failed = true;
   problem(`aborted: ${String(error?.stack ?? error).split("\n").slice(0, 3).join(" ")}`);
@@ -2127,7 +2598,7 @@ try {
   if (dialogsMeta && fixtures) dialogsMeta.threads = fixtures.helpers;
   // A report that cannot be written (a full disk) must not keep the bb running.
   try {
-    writeReport(results, threads, dialogsMeta);
+    writeReport(results, threads, dialogsMeta, collected);
   } catch (error) {
     failed = true;
     log(`report not written: ${String(error?.message ?? error).split("\n")[0]}`);
