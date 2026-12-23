@@ -582,9 +582,14 @@ export function submenuItems([mark, itemMark]) {
  * hidden one stays unmarked: shown later, it is new.
  */
 export function markPopups([popups, seen, trigger = null]) {
-  const shown = (element) =>
-    element.getClientRects().length > 0 &&
-    (!element.checkVisibility || element.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+  // Shown as `findPopup` has it (the two must agree): a menu kept mounted
+  // under `inert`, or with no size, is not shown yet, and is new once it is.
+  const shown = (element) => {
+    if (element.closest('[inert], [data-state="closed"]')) return false;
+    if (element.checkVisibility && !element.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+    const box = element.getBoundingClientRect();
+    return box.width > 0 && box.height > 0;
+  };
   for (const element of document.querySelectorAll(popups)) if (shown(element)) element.setAttribute(seen, "");
   const controls = trigger ? document.querySelector(trigger)?.getAttribute("aria-controls") : null;
   const named = controls ? document.getElementById(controls) : null;
@@ -603,10 +608,13 @@ export function markPopups([popups, seen, trigger = null]) {
  * outside its arguments.
  */
 export function findPopup([trigger, popups, seen, mark]) {
-  const shown = (element) =>
-    element.getClientRects().length > 0 &&
-    !element.closest('[inert], [data-state="closed"]') &&
-    (!element.checkVisibility || element.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+  // Shown as `markPopups` has it (the two must agree).
+  const shown = (element) => {
+    if (element.closest('[inert], [data-state="closed"]')) return false;
+    if (element.checkVisibility && !element.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+    const box = element.getBoundingClientRect();
+    return box.width > 0 && box.height > 0;
+  };
   const button = document.querySelector(trigger);
   let popup = null;
   const controls = button?.getAttribute("aria-controls");

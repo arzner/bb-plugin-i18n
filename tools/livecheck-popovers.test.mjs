@@ -575,6 +575,26 @@ describe("the pass in the page", () => {
     });
   });
 
+  it("takes a menu kept mounted under inert for new once it shows (final review of #450)", async (context) => {
+    if (chrome.browser === null) context.skip();
+    await withPage(async (page) => {
+      await page.evaluate(() => {
+        document.head.insertAdjacentHTML("beforeend", "<style>[inert] { height: 0; overflow: hidden; }</style>");
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          '<button type="button" aria-haspopup="menu" id="late">Late</button>' +
+            '<div data-radix-popper-content-wrapper id="mounted" inert><div role="menu"><div role="menuitem">Hell</div></div></div>',
+        );
+      });
+      await page.evaluate(markPopups, [POPUPS, SEEN_MARK, "#late"]);
+      expect(await page.locator(`#mounted[${SEEN_MARK}], #mounted [${SEEN_MARK}]`).count()).toBe(0);
+      expect(await page.evaluate(findPopup, ["#late", POPUPS, SEEN_MARK, POPUP_MARK])).toBeNull();
+      // The hover's timer takes inert away: now it is shown, and new.
+      await page.evaluate(() => document.getElementById("mounted").removeAttribute("inert"));
+      expect(await page.evaluate(findPopup, ["#late", POPUPS, SEEN_MARK, POPUP_MARK])).toBe("menu");
+    });
+  });
+
   it("finds a menu that opens inside a section shown before, and leaves a tooltip to the hover", async (context) => {
     if (chrome.browser === null) context.skip();
     await withPage(async (page) => {
