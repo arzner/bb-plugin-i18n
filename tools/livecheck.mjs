@@ -107,7 +107,7 @@
  * temp directory. Chrome and the bb server need a real network stack, so run it
  * outside a command sandbox.
  */
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -126,6 +126,7 @@ import { chromium } from "playwright-core";
 import {
   RUN_ENV,
   WORK_PREFIX,
+  answers,
   dirId,
   environOf,
   familyOf,
@@ -143,6 +144,7 @@ import {
   browserArgs,
   buildReport,
   cliEnv,
+  commandFailure,
   coverage,
   guardedPorts,
   newLocaleResult,
@@ -416,29 +418,51 @@ function bbCommand(args) {
     : ["bb", args];
 }
 
+/**
+ * Runs a command of the run's setup and returns its stdout. Its stderr is
+ * kept (#347): one that fails throws an Error whose message ends with what
+ * it said (`commandFailure`), so a problem of the report, and its
+ * `aborted:` line, say why.
+ */
+function run(label, command, argv, options = {}) {
+  const result = spawnSync(command, argv, {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: 64 * 1024 * 1024,
+    ...options,
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw Object.assign(new Error(commandFailure(label, result)), { stderr: result.stderr });
+  return result.stdout;
+}
+
+/** The first line of an error, for a problem: a command's says what it wrote to stderr (`run`). */
+const failureOf = (error) => String(error?.message ?? error).split("\n")[0];
+
 function bbCli(args, options = {}) {
   const [command, argv] = bbCommand(args);
-  return execFileSync(command, argv, { encoding: "utf8", env: testEnv(), ...options });
+  return run(`bb ${args.slice(0, 2).join(" ")}`, command, argv, { env: testEnv(), ...options });
 }
 const bbJson = (args) => JSON.parse(bbCli([...args, "--json"]));
 
-async function answers(url) {
-  try {
-    // Any answer will do; a redirect is never followed (it could lead to the bb you work in).
-    await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(2000) });
-    return true;
-  } catch {
-    return false;
-  }
-}
+/** How long the check before the start waits for an answer on the throwaway bb's ports. */
+const PORT_PROBE_MS = 10000;
 
 async function startBb() {
   base = `http://127.0.0.1:${port}`;
-  if ((await answers(`${base}/`)) || (await answers(`http://127.0.0.1:${port + 1}/`))) {
-    throw new Error(
-      `port ${port} or ${port + 1} is in use (a bb left over from an earlier run?); ` +
-        "stop it or pass another --port",
-    );
+  // Free only where the connection is refused (`answers`: false). A probe
+  // that runs out of time on a busy machine tells nothing; taken for free,
+  // it started bb beside what held the port, and the run went on with that
+  // (#347).
+  const probed = [
+    await answers(base, { timeout: PORT_PROBE_MS }),
+    await answers(`http://127.0.0.1:${port + 1}`, { timeout: PORT_PROBE_MS }),
+  ];
+  if (probed.some((state) => state !== false)) {
+    const why = probed.includes(true)
+      ? "a bb left over from an earlier run?"
+      : `nothing refused or answered within ${PORT_PROBE_MS / 1000}s`;
+    throw new Error(`port ${port} or ${port + 1} is in use (${why}); stop it or pass another --port`);
   }
   const app = findBbApp(bbVersion);
   // Which run made it: a later run's sweep leaves it while this one lives.
@@ -482,7 +506,7 @@ async function startBb() {
       const tail = readFileSync(logPath, "utf8").split("\n").slice(-15).join("\n");
       throw new Error(`bb exited during start (${bb.exited}):\n${tail}`);
     }
-    if (await answers(`${base}/`)) return;
+    if ((await answers(base)) === true) return;
     await sleep(1000);
   }
   throw new Error(`bb did not answer on ${base} within 120s`);
@@ -797,7 +821,7 @@ function threadState(id) {
     const shown = bbJson(["thread", "show", id]);
     return shown.thread?.runtime?.displayStatus ?? shown.thread?.status ?? "unknown";
   } catch (error) {
-    return `unreadable: ${String(error.stderr ?? error).slice(0, 120)}`;
+    return `unreadable: ${failureOf(error)}`;
   }
 }
 
@@ -807,21 +831,20 @@ function threadState(id) {
  * is a problem: those screens would show something else.
  */
 function turnOnExperiments() {
-  const failure = (error) => String(error?.stderr ?? error).split("\n")[0].slice(0, 160);
   for (const key of EXPERIMENTS.experiments) {
     try {
-      bbCli(["settings", "experiment", key, "true"], { stdio: "ignore" });
+      bbCli(["settings", "experiment", key, "true"]);
       log(`experiment ${key}: on`);
     } catch (error) {
-      problem(`experiment ${key} not turned on: ${failure(error)}`);
+      problem(`experiment ${key} not turned on: ${failureOf(error)}`);
     }
   }
   for (const id of EXPERIMENTS.plugins) {
     try {
-      bbCli(["plugin", "enable", id], { stdio: "ignore" });
+      bbCli(["plugin", "enable", id]);
       log(`plugin ${id}: enabled`);
     } catch (error) {
-      problem(`plugin ${id} not enabled: ${failure(error)}`);
+      problem(`plugin ${id} not enabled: ${failureOf(error)}`);
     }
   }
   // The pool's "Machine tokens" list gets a row: a token of this bb's own
@@ -830,10 +853,10 @@ function turnOnExperiments() {
   try {
     const machines = bbJson(["machine", "list"]);
     const machine = (machines.machines ?? machines.hosts ?? machines)[0].id;
-    bbCli(["pool", "token", "rotate", "--machine", machine], { stdio: "ignore" });
+    bbCli(["pool", "token", "rotate", "--machine", machine]);
     log(`Account Pooler: a token for machine ${machine}`);
   } catch (error) {
-    problem(`Account Pooler: no machine token: ${failure(error)}`);
+    problem(`Account Pooler: no machine token: ${failureOf(error)}`);
   }
 }
 
@@ -856,7 +879,7 @@ function demoProject() {
   }
   const root = join(work, "demo");
   mkdirSync(root, { recursive: true });
-  const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "ignore" });
+  const git = (...args) => run("git", "git", args, { cwd: root });
   git("init", "-q");
   writeFileSync(join(root, "README.md"), "# Demo\n\nA tiny test project.\n");
   git("add", ".");
@@ -888,7 +911,7 @@ function placeholderThread() {
     log(`thread ${created.id}: placeholder for the long-press menu`);
     return { id: created.id, title: "Menu thread" };
   } catch (error) {
-    problem(`placeholder thread for the long-press menu not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+    problem(`placeholder thread for the long-press menu not created: ${failureOf(error)}`);
     return null;
   }
 }
@@ -917,7 +940,7 @@ function queueThread() {
     log(`thread ${created.id}: ${QUEUED_TEXTS.length} messages queued for the queue's screens`);
     return { id: created.id, title: "Queued messages" };
   } catch (error) {
-    problem(`thread of the queue's screens not set up: ${String(error.stderr ?? error).slice(0, 200)}`);
+    problem(`thread of the queue's screens not set up: ${failureOf(error)}`);
     return null;
   }
 }
@@ -940,7 +963,7 @@ function waitThreads(ids, timeout) {
 async function createThreads() {
   const { project, machine } = demoProject();
   try {
-    bbCli(["plugin", "enable", "ask-user-question"], { stdio: "ignore" });
+    bbCli(["plugin", "enable", "ask-user-question"]);
   } catch {}
 
   const threads = [];
@@ -954,7 +977,7 @@ async function createThreads() {
       threads.push({ id: created.id, ...thread });
       log(`thread ${created.id}: ${thread.provider} "${thread.title}"`);
     } catch (error) {
-      problem(`thread "${thread.title}" (${thread.provider}) not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+      problem(`thread "${thread.title}" (${thread.provider}) not created: ${failureOf(error)}`);
     }
   }
   // A thread that asks a question stays active until the timeout: that is fine,
@@ -1758,7 +1781,7 @@ async function prepareDialogs(threads) {
   writeFileSync(join(folder, EDITOR_FILES.other), "Another file of the live check.\n");
   // bb ships the Monaco editor disabled; finishDialogs switches it off again.
   const enableEditor = !monaco.enabled;
-  if (enableEditor) bbCli(["plugin", "enable", "monaco-editor"], { stdio: "ignore" });
+  if (enableEditor) bbCli(["plugin", "enable", "monaco-editor"]);
 
   // The agent that waits for an approval; its screen is not one of the screens.
   // The file is outside the demo repository, in this run's own temp directory.
@@ -1783,7 +1806,7 @@ async function prepareDialogs(threads) {
     thread.state = threadState(thread.id);
     if (!approval) dialogProblem(`dialogs: thread "${spec.title}" did not wait for an approval (${thread.state})`);
   } catch (error) {
-    dialogProblem(`dialogs: thread "${spec.title}" (${spec.provider}) not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+    dialogProblem(`dialogs: thread "${spec.title}" (${spec.provider}) not created: ${failureOf(error)}`);
   }
 
   const approvalTexts = approval ? agentTexts(pendingOf(approval)) : [];
@@ -1865,7 +1888,6 @@ async function checkLocaleDialogs(browser, code, fixtures) {
  */
 async function finishDialogs(fixtures) {
   const ids = [fixtures.approval, fixtures.question].filter(Boolean);
-  const failure = (error) => String(error?.stderr ?? error).split("\n")[0].slice(0, 160);
   for (const id of ids) {
     for (const interaction of pendingOf(id)) {
       const command = resolveCommand(interaction, id);
@@ -1874,18 +1896,18 @@ async function finishDialogs(fixtures) {
         continue;
       }
       try {
-        bbCli(command, { stdio: "ignore" });
+        bbCli(command);
         log(`dialogs: ${id}: ${command[2]} ${interaction.id}`);
       } catch (error) {
-        dialogProblem(`dialogs: ${id}: ${command[2]} ${interaction.id} failed: ${failure(error)}`);
+        dialogProblem(`dialogs: ${id}: ${command[2]} ${interaction.id} failed: ${failureOf(error)}`);
       }
     }
   }
   if (fixtures.enableEditor) {
     try {
-      bbCli(["plugin", "disable", "monaco-editor"], { stdio: "ignore" });
+      bbCli(["plugin", "disable", "monaco-editor"]);
     } catch (error) {
-      dialogProblem(`dialogs: monaco-editor not switched off again: ${failure(error)}`);
+      dialogProblem(`dialogs: monaco-editor not switched off again: ${failureOf(error)}`);
     }
   }
   await waitThreads(ids, "120s");
@@ -1972,7 +1994,7 @@ let dialogsMeta = null;
 try {
   if (!base) {
     await startBb();
-    bbCli(["plugin", "install", root, "--yes"], { stdio: "ignore" });
+    bbCli(["plugin", "install", root, "--yes"]);
     const installed = bbJson(["plugin", "list"]);
     const list = installed.plugins ?? installed;
     if (!JSON.stringify(list).includes('"i18n"')) throw new Error("the plugin is not installed in the test bb");
@@ -2011,7 +2033,7 @@ try {
   if (!values["no-threads"]) {
     dialogsMeta = { width: DIALOG_VIEWPORT.width, planned: DIALOG_SCREENS, threads: [], problems: dialogProblems };
     fixtures = await prepareDialogs(threads).catch((error) => {
-      dialogProblem(`dialogs: not prepared: ${String(error?.stderr ?? error?.message ?? error).split("\n")[0].slice(0, 200)}`);
+      dialogProblem(`dialogs: not prepared: ${failureOf(error)}`);
       return null;
     });
     if (fixtures) {

@@ -12,6 +12,7 @@ import {
   browserArgs,
   buildReport,
   cliEnv,
+  commandFailure,
   coverage,
   guardedPorts,
   mergeReports,
@@ -248,6 +249,41 @@ describe("the browser's guard (#346)", () => {
     expect(portOf("https://test.example/")).toBe(443);
     expect(portOf("wss://test.example/socket")).toBe(443);
     expect(portOf("ws://[::1]:38887/socket")).toBe(38887);
+  });
+});
+
+describe("commandFailure (#347)", () => {
+  // What bb 0.52's CLI wrote when the plugin's frontend did not build.
+  const esbuild = [
+    'Error: install failed: frontend bundle build for "i18n" failed: The package "@esbuild/linux-x64" could not be found, and is needed by esbuild.',
+    "",
+    "If you are installing esbuild with npm, make sure that you don't specify the",
+    '"--no-optional" or "--omit=optional" flags. The "optionalDependencies" feature',
+    'of "package.json" is used by esbuild to install the correct binary executable',
+    "for your current platform.",
+    "",
+  ].join("\n");
+
+  it("says how the command ended and the last lines of its stderr, in one line", () => {
+    const text = commandFailure("bb plugin install", { status: 1, signal: null, stderr: esbuild });
+    expect(text).toMatch(/^bb plugin install failed \(exit code 1\): Error: install failed: frontend bundle build/);
+    expect(text).toContain('is needed by esbuild. | If you are installing esbuild');
+    expect(text).toMatch(/for your current platform\.$/);
+    expect(text).not.toContain("\n");
+  });
+
+  it("keeps the end of a long stderr, and says so", () => {
+    const stderr = Array.from({ length: 40 }, (_, i) => `line ${i} ${"x".repeat(150)}`).join("\n");
+    const text = commandFailure("bb thread create", { status: 2, stderr });
+    expect(text).toMatch(/^bb thread create failed \(exit code 2\): …/);
+    expect(text).toMatch(/line 39 x+$/);
+    expect(text).not.toContain("line 33");
+    expect(text.length).toBeLessThan(560);
+  });
+
+  it("says how it ended when it wrote nothing", () => {
+    expect(commandFailure("git", { status: null, signal: "SIGKILL", stderr: "" })).toBe("git failed (killed by SIGKILL)");
+    expect(commandFailure("bb machine list", { status: 3 })).toBe("bb machine list failed (exit code 3)");
   });
 });
 

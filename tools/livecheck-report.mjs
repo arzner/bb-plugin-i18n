@@ -182,6 +182,24 @@ export function browserArgs(ports = LIVE_PORTS) {
   return ["--no-proxy-server", `--host-resolver-rules=${ports.map((port) => `MAP *:${port} ~NOTFOUND`).join(", ")}`];
 }
 
+/**
+ * What a command of a run's setup that failed said, in one line for the
+ * report (#347): `label` (`bb plugin install`), how it ended, and the last
+ * `lines` lines of its stderr that are not blank, joined by " | ", at most
+ * `chars` characters of them (their end, where a command says why).
+ */
+export function commandFailure(label, { status, signal, stderr }, { lines = 6, chars = 500 } = {}) {
+  const said = String(stderr ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(-lines)
+    .join(" | ");
+  const why = said.length > chars ? `…${said.slice(-(chars - 1))}` : said;
+  const end = signal ? `killed by ${signal}` : `exit code ${status}`;
+  return `${label} failed (${end})${why ? `: ${why}` : ""}`;
+}
+
 /** Share of translated text nodes in percent; 0 when there is no text at all. */
 export const coverage = (translated, english) => (100 * translated) / (translated + english || 1);
 

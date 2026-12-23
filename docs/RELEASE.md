@@ -748,9 +748,24 @@ container, so that a tool broken by the release does not read as a broken
 translation. CI runs it on every pull request and on `main`, and the release
 job waits for it.
 
+A run of the throwaway bb downloads bb's plugin build toolchain (esbuild and
+Tailwind) with npm when it installs the plugin. When the download of
+esbuild's binary for the platform fails (a slow or reset connection, more
+likely in a container on a busy host), npm drops it without an error and
+bb 0.52 takes the toolchain anyway, so the run ends in `aborted: Error: bb
+plugin install failed (exit code 1): … The package "@esbuild/linux-x64" could
+not be found, and is needed by esbuild …` (#347). Nothing of the plugin is
+wrong: run it again, at a quieter moment; every run downloads the toolchain
+anew.
+
 Exit code 1 means some screen or scenario could not be checked: the report
-lists it under "Not checked" and its numbers are incomplete. Find the cause
-(a port in use, a provider not logged in, a page that did not load (only
+lists it under "Not checked" and its numbers are incomplete. A run that
+stopped early says so in its `aborted:` line; where a command of the setup
+failed (`bb plugin install`, a project or a thread not created), that line
+and every other problem end with the last lines the command wrote to stderr
+(#347). Find the cause
+(a port in use, or one that did not refuse or answer within 10 s on a busy
+machine, a provider not logged in, a page that did not load (only
 that one: the next route opens in a fresh page, #85), the first-run guide or
 a dialog covering a screen) and run again. A covered screen
 is never scored: its labels are not the screen's. If a provider cannot be used at all, run with `--no-threads` and say so
