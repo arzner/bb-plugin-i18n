@@ -13,7 +13,10 @@
  * run's temp directory, and the port after --base's as its host daemon's);
  * Chrome cannot reach either port at any address, by a redirect neither
  * (`browserArgs` of tools/livecheck-report.mjs; LIVECHECK_BLOCK_PORTS adds
- * ports, for the smoke); and a route that leaves the bb's origin is refused.
+ * ports, for the smoke); no more can the bb CLI, the throwaway bb or this
+ * process, which are Node programs (tools/livecheck-netguard.mjs, loaded
+ * into each by `cliEnv`); and a route that leaves the bb's origin is
+ * refused.
  *
  * Every language is checked at desktop widths and in the compact phone layout
  * of the bb mobile apps (390×844, touch), where it also opens the sidebar
@@ -197,6 +200,7 @@ import {
   pageInputs,
 } from "./livecheck-screens.mjs";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
+import { guardNet } from "./livecheck-netguard.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -221,10 +225,12 @@ const { port } = target;
 const external = Boolean(target.base);
 let { base } = target;
 /**
- * The ports the browser can never reach (`browserArgs`, #346): the bb you
- * work in, and the smoke's stand-in for it (LIVECHECK_BLOCK_PORTS).
+ * The ports no part of a run can reach (#346): the bb you work in, and the
+ * smoke's stand-in for it (LIVECHECK_BLOCK_PORTS). Kept off the browser
+ * (`browserArgs`), every bb process of the run (`cliEnv`), and this one.
  */
 const GUARDED = guardedPorts(process.env.LIVECHECK_BLOCK_PORTS);
+guardNet(GUARDED);
 
 const {
   ATTRIBUTE_PROTECTED_SELECTOR,
@@ -409,7 +415,7 @@ function baseCliDir() {
  */
 function testEnv() {
   const dataDir = bb ? bb.dataDir : external ? baseCliDir() : null;
-  return cliEnv(process.env, { base, dataDir, daemonPort: target.daemonPort });
+  return cliEnv(process.env, { base, dataDir, daemonPort: target.daemonPort, guarded: GUARDED });
 }
 
 function bbCommand(args) {
@@ -453,15 +459,16 @@ async function startBb() {
   // Free only where the connection is refused (`answers`: false). A probe
   // that runs out of time on a busy machine tells nothing; taken for free,
   // it started bb beside what held the port, and the run went on with that
-  // (#347).
-  const probed = [
-    await answers(base, { timeout: PORT_PROBE_MS }),
-    await answers(`http://127.0.0.1:${port + 1}`, { timeout: PORT_PROBE_MS }),
-  ];
+  // (#347). Both at once: at most PORT_PROBE_MS in all. (`resolveTarget`
+  // refused the ports fetch never tries.)
+  const probed = await Promise.all([
+    answers(base, { timeout: PORT_PROBE_MS }),
+    answers(`http://127.0.0.1:${port + 1}`, { timeout: PORT_PROBE_MS }),
+  ]);
   if (probed.some((state) => state !== false)) {
     const why = probed.includes(true)
       ? "a bb left over from an earlier run?"
-      : `nothing refused or answered within ${PORT_PROBE_MS / 1000}s`;
+      : `something there neither refused the connection nor answered within ${PORT_PROBE_MS / 1000}s`;
     throw new Error(`port ${port} or ${port + 1} is in use (${why}); stop it or pass another --port`);
   }
   const app = findBbApp(bbVersion);
@@ -486,7 +493,7 @@ async function startBb() {
     {
       stdio: ["ignore", logFile, logFile],
       detached: true,
-      env: { ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1 }), [RUN_ENV]: work },
+      env: { ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1, guarded: GUARDED }), [RUN_ENV]: work },
     },
   );
   // Its start time tells the launcher from a later process with its pid.
@@ -640,20 +647,24 @@ function finish() {
 
 /**
  * A browser context of the check. The browser never reaches the ports of
- * GUARDED (`browserArgs`); a request of its pages that went there failed,
- * and the log says which (#346).
+ * GUARDED (`browserArgs`); a request or a WebSocket of its pages that went
+ * there failed, and the log says which (#346).
  */
 async function newContext(browser, options) {
   const context = await browser.newContext(options);
-  context.on("requestfailed", (request) => {
+  const keptOff = (url, why) => {
     let port;
     try {
-      port = portOf(request.url());
+      port = portOf(url);
     } catch {
       return;
     }
-    if (GUARDED.includes(port)) log(`kept the browser off ${request.url()} (${request.failure()?.errorText ?? "failed"})`);
-  });
+    if (GUARDED.includes(port)) log(`kept the browser off ${url} (${why})`);
+  };
+  context.on("requestfailed", (request) => keptOff(request.url(), request.failure()?.errorText ?? "failed"));
+  context.on("page", (page) =>
+    page.on("websocket", (socket) => socket.on("socketerror", (error) => keptOff(socket.url(), error))),
+  );
   return context;
 }
 
@@ -1368,12 +1379,29 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
             }
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
+      // A select's reopen that failed (a dropped connection) leaves a fresh,
+      // empty page (`open`, #85): the route's steps after it are not
+      // checked, each a problem that says why, rather than fail on it.
+      let lost = null;
       const reopen = async () => {
-        await open(route);
+        try {
+          await open(route);
+        } catch (error) {
+          lost = stepFailure(error);
+          throw error;
+        }
         if (!(await settle(page))) throw new Error("no translated label appeared");
       };
-      for (const select of selects) await checkSelect(page, select, name, { ...steps, reopen });
-      for (const panel of panels) await checkPanel(page, panel, name, steps);
+      const notChecked = (step) =>
+        problem(`${code} ${name}-${step.name}@${width}: not checked, the route did not load again (${lost})`);
+      for (const select of selects) {
+        if (lost) notChecked(select);
+        else await checkSelect(page, select, name, { ...steps, reopen });
+      }
+      for (const panel of panels) {
+        if (lost) notChecked(panel);
+        else await checkPanel(page, panel, name, steps);
+      }
     }
     if (shots) {
       for (const { id } of threads) {

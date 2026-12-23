@@ -717,8 +717,9 @@ It starts a throwaway bb X.Y.Z on port 39886 with its own data directory,
 installs the plugin from the worktree, creates three demo agent threads
 (Claude Code and Codex must be logged in) and checks every language. It needs
 the network and Chrome, so run it outside the command sandbox. Never point it
-at the bb you work in (ports 38886 and 38887); the tool refuses to, and its
-browser cannot reach them, not even through a redirect. The report goes to
+at the bb you work in (ports 38886 and 38887); the tool refuses to, and
+neither its browser nor the bb CLI and the throwaway bb can reach them,
+not even through a redirect. The report goes to
 `livecheck-report/` in the worktree (ignored by git), and the throwaway bb's
 directory goes at the end of the run; with `--keep` it stays, and the run
 prints how to stop the bb and remove the directory: do both when you are done
@@ -771,7 +772,8 @@ and every other problem end with the last lines the command wrote to stderr
 (a port in use, or one that did not refuse or answer within 10 s on a busy
 machine, a provider not logged in, a page that did not load (only
 that one: the next route opens in a fresh page, #85), the first-run guide or
-a dialog covering a screen) and run again. A covered screen
+a dialog covering a screen; a select's route that did not load again
+leaves the steps after it on that route not checked) and run again. A covered screen
 is never scored: its labels are not the screen's. If a provider cannot be used at all, run with `--no-threads` and say so
 in the pull request. Exit code 1 with no new report means the report could
 not be written (a full disk): the log says so. The log also says why the

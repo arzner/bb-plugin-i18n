@@ -39,7 +39,7 @@
  *   --locale <l>       the language to check (default de)
  *   --bb-version <v>   bb-app version (default: dict/source/meta.json)
  *   --out <dir>        where each smoke run writes the reports and logs of
- *                      its three checks, in a new smoke-XXXXXX directory
+ *                      its four checks, in a new smoke-XXXXXX directory
  *                      (default livecheck-report-smoke)
  *   --rebuild          build the image from scratch
  *
@@ -353,15 +353,21 @@ export function guardErrors(run, { locale, hits = [] }) {
 
 /**
  * The `no-page` scenario: one problem per page that fails and window size,
- * none for SCORED, which is scored right after the dropped connection (#85);
- * no abort.
+ * none for SCORED, which is scored right after the dropped connection (#85)
+ * and opened once at every window size (`visits`: how often the stand-in
+ * served it; the window size between desktop and phone keeps no screen of
+ * its own); no abort.
  */
-export function noPageErrors(run, { locale }) {
+export function noPageErrors(run, { locale, visits }) {
   const { errors, usable } = runErrors(run, 1);
   const { report, markdown = "" } = run;
-  if (!usable) return errors;
   const check = (ok, text) => ok || errors.push(text);
-  check(report.complete === false, "complete although no page loaded");
+  check(
+    visits === WIDTHS.length,
+    `${SCORED} was opened ${visits} times, expected once per window size (${WIDTHS.length})`,
+  );
+  if (!usable) return errors;
+  check(report.complete === false, "complete although most pages did not load");
   const problems = report.problems ?? [];
   const expected = [];
   for (const width of WIDTHS) {
@@ -574,7 +580,9 @@ async function inContainer(values) {
         const { default: dictionary } = await import(
           pathToFileURL(join(root, "src", "dictionaries", `${locale}.ts`)).href
         );
+        let visits = 0;
         const fake = createServer((request, response) => {
+          if (request.url === SCORED) visits += 1;
           const html = fakePage(request.url, dictionary.Settings);
           if (html === null) {
             request.socket.destroy();
@@ -587,7 +595,7 @@ async function inContainer(values) {
         try {
           const base = `http://127.0.0.1:${FAKE_PORT}`;
           const run = await runCheck(out, "no-page", [...common, "--base", base, ...Object.keys(NO_PAGE_ROUTES)], 240000);
-          return { run, errors: noPageErrors(run, { locale }) };
+          return { run, errors: noPageErrors(run, { locale, visits }) };
         } finally {
           fake.closeAllConnections();
           await close(fake);

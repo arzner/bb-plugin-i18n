@@ -6,7 +6,9 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { evaluate, readReports } from "./livecheck-gate.mjs";
+import { GUARD_ENV } from "./livecheck-netguard.mjs";
 import {
+  BAD_PORTS,
   LIVE_PORT,
   LIVE_PORTS,
   browserArgs,
@@ -117,6 +119,34 @@ describe("resolveTarget", () => {
     expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:65535" })).toThrow(/no port for its host daemon/);
   });
 
+  it("refuses an empty --base rather than start a bb of its own, and a --base at port 0", () => {
+    expect(() => resolveTarget({ port: "39886", base: "" })).toThrow("invalid --base: no address given");
+    expect(() => resolveTarget({ port: "39886", base: "http://localhost:0" })).toThrow(
+      "invalid --base: http://localhost:0 has no port a server can listen on",
+    );
+  });
+
+  it("refuses a port that fetch and browsers refuse to use, for --port, its next port and --base", () => {
+    expect(() => resolveTarget({ port: "6000" })).toThrow("--port is port 6000, one that fetch and browsers refuse to use; take another");
+    expect(() => resolveTarget({ port: "5999" })).toThrow(/^the host daemon of --port is port 6000, one that fetch and browsers refuse/);
+    expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:10080/" })).toThrow(/^--base is port 10080, one that fetch/);
+    expect(() => resolveTarget({ port: "39886", base: "http://127.0.0.1:10079/" })).toThrow(
+      /^the host daemon of --base is port 10080, one that fetch/,
+    );
+    // An address without a port: http's and https's are no bad ports.
+    expect(resolveTarget({ port: "39886", base: "http://test.example" }).daemonPort).toBe(81);
+  });
+
+  it("knows the ports Node's fetch refuses to use", async () => {
+    for (const port of BAD_PORTS) {
+      const error = await fetch(`http://127.0.0.1:${port}/`).then(
+        () => null,
+        (failure) => failure,
+      );
+      expect(error?.cause?.message, String(port)).toBe("bad port");
+    }
+  });
+
   it("refuses the server and the host daemon of the bb you work in, for --port, its next port and --base (#346)", () => {
     expect(LIVE_PORTS).toEqual([38886, 38887]);
     expect(LIVE_PORT).toBe(38886);
@@ -165,13 +195,29 @@ describe("cliEnv (#346)", () => {
       BB_SERVER_URL: "http://127.0.0.1:40000",
       BB_DATA_DIR: dataDir,
       BB_HOST_DAEMON_PORT: "40001",
+      [GUARD_ENV]: "38886,38887",
+      NODE_OPTIONS: `--import=${new URL("./livecheck-netguard.mjs", import.meta.url).href}`,
     });
+  });
+
+  it("loads the guard into every Node process it starts, after NODE_OPTIONS of its own, keeping it off LIVE_PORTS and `guarded`", () => {
+    const { base, daemonPort } = resolveTarget({ port: "39886", base: "http://127.0.0.1:40000/" });
+    const env = cliEnv(
+      { ...user, NODE_OPTIONS: "--max-old-space-size=4096", [GUARD_ENV]: "1234" },
+      { base, dataDir: "/tmp/bb-livecheck-Abc123/cli", daemonPort, guarded: [38887, 39894] },
+    );
+    expect(env[GUARD_ENV]).toBe("38886,38887,39894");
+    expect(env.NODE_OPTIONS).toMatch(/^--max-old-space-size=4096 --import=file:\/\/\S+\/tools\/livecheck-netguard\.mjs$/);
   });
 
   it("names no data directory of the user's, and neither port of the bb you work in", () => {
     const { base, daemonPort } = resolveTarget({ port: "39886", base: "http://localhost:40000" });
     const env = cliEnv({ ...user, BB_DATA_DIR: undefined }, { base, dataDir: "/tmp/bb-livecheck-Abc123/cli", daemonPort });
-    const values = Object.values(env).join("\n");
+    // Only the guard names them: as the ports to keep off.
+    const values = Object.entries(env)
+      .filter(([key]) => key !== GUARD_ENV)
+      .map(([, value]) => value)
+      .join("\n");
     expect(values).not.toMatch(/\/home\/someone\/\.bb/);
     expect(values).not.toMatch(/3888[67]/);
     expect(Object.keys(env).filter((key) => key.startsWith("BB_")).sort()).toEqual([

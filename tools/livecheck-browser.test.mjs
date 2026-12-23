@@ -83,13 +83,17 @@ async function launch(args) {
 
 /**
  * Opens each path in a page of its own (a failed navigation would interrupt
- * the next one in the same page, #85); what failed, and every request that
- * failed.
+ * the next one in the same page, #85); what failed, and every request and
+ * WebSocket that failed (`url (error)` for a WebSocket), as the check's
+ * contexts listen for them (newContext in tools/livecheck.mjs).
  */
 async function visit(browser, paths) {
   const context = await browser.newContext();
   const failed = [];
   context.on("requestfailed", (request) => failed.push(request.url()));
+  context.on("page", (page) =>
+    page.on("websocket", (socket) => socket.on("socketerror", (error) => failed.push(`${socket.url()} (${error})`))),
+  );
   const errors = {};
   for (const path of paths) {
     const page = await context.newPage();
@@ -129,12 +133,13 @@ describe("the browser's guard (#346)", () => {
       // The redirects fail as a navigation, before any connection is made.
       expect(Object.keys(errors).sort()).toEqual(["/hop", "/redirect"]);
       for (const error of Object.values(errors)) expect(error).toMatch(/page\.goto: net::ERR_NAME_NOT_RESOLVED/);
-      // The failed requests name the port they were kept off (the check's log).
-      expect(failed.filter((url) => portOf(url) === blocked)).toEqual(
+      // The failed requests and WebSockets name the port they were kept off (the check's log).
+      expect(failed.filter((url) => portOf(url.split(" ")[0]) === blocked)).toEqual(
         expect.arrayContaining([
           `http://127.0.0.1:${blocked}/from-redirect`,
           `http://localhost:${blocked}/from-image`,
           `http://127.0.0.1:${blocked}/fetch`,
+          expect.stringMatching(new RegExp(`^ws://127\\.0\\.0\\.1:${blocked}/socket \\(.*net::ERR_NAME_NOT_RESOLVED`)),
         ]),
       );
     } finally {

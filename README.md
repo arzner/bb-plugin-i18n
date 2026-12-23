@@ -2557,7 +2557,8 @@ own that CI never sees. `--base <url>` uses a running test bb instead,
 
 It never touches the bb you work in, at ports 38886 (its server) and 38887
 (its host daemon) (#346). It refuses either one as `--port`, as the
-throwaway bb's host daemon on the next port, and as the port of `--base`.
+throwaway bb's host daemon on the next port, and as the port of `--base`
+(and an empty `--base`, and the ports fetch and browsers refuse to use).
 Every bb command it runs gets a data directory of the run's own: the
 throwaway bb's, or with `--base` an empty `cli/` in the run's temp
 directory, so the bb CLI never reads your bb's config (whose `serverUrl`
@@ -2567,8 +2568,13 @@ lays them out; its default would be 38887. Chrome is kept off both ports
 at any address (`--host-resolver-rules`, without a proxy): a page, the next
 hop of a redirect, a fetch, an image or a WebSocket that goes there fails as
 `net::ERR_NAME_NOT_RESOLVED` before a connection is made, and the log names
-it ("kept the browser off …"). A route of the command line that leaves the
-origin of the bb it is opened on is refused.
+it ("kept the browser off …"). The bb CLI follows a redirect of the test bb
+by itself, so the start address is not enough there either: every bb
+process of a run (the CLI, the throwaway bb and the Node processes it
+starts) gets `tools/livecheck-netguard.mjs` loaded through `NODE_OPTIONS`,
+and that makes each connection to either port fail before it is made,
+whatever leads there; the check's own process has it too. A route of the
+command line that leaves the origin of the bb it is opened on is refused.
 
 Two of its screens are the settings of experiments, Settings → Plugins →
 Account Pooler and → bb harness (#328): the throwaway bb turns on the bb
@@ -2684,9 +2690,10 @@ does not read as a broken translation. In the same image and isolation as
 something already answering on the throwaway bb's port, against a stand-in
 server with a page that shows no translation, two translated pages covered by
 bb's first-run guide and by a dialog, one whose connection drops, and a
-translated page right after it, which must be scored (#85: Chrome commits
-its error page of a failed navigation late, and the check opens the next
-route in a fresh page so that it is not interrupted), and
+translated page right after it, which must be scored, and opened once at
+every window size (#85: Chrome commits its error page of a failed
+navigation late, and the check opens the next route in a fresh page so
+that it is not interrupted), and
 against a stand-in server whose page redirects on its own origin and then to
 a stand-in port of the bb you work in, which the browser is kept off like
 38886 and 38887 (`LIVECHECK_BLOCK_PORTS`, #346): nothing may reach that port.

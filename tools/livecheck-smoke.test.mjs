@@ -278,12 +278,12 @@ describe("no-page scenario", () => {
   });
 
   it("passes one Not checked entry per page and window size", () => {
-    expect(noPageErrors(noPageRun(), { locale: "de" })).toEqual([]);
+    expect(noPageErrors(noPageRun(), { locale: "de", visits: WIDTHS.length })).toEqual([]);
   });
 
   it("fails an abort instead of entries per page", () => {
     const run = asRun(report({ problems: ["aborted: TypeError: x is not a function"] }), 1);
-    const errors = noPageErrors(run, { locale: "de" });
+    const errors = noPageErrors(run, { locale: "de", visits: WIDTHS.length });
     expect(errors).toContain("0 problems for de blank@1500:, expected 1");
     expect(errors).toContain("the check aborted");
   });
@@ -291,7 +291,7 @@ describe("no-page scenario", () => {
   it("fails a dropped connection reported as a page without translation", () => {
     const run = noPageRun();
     const json = { ...run.report, problems: run.report.problems.map((item) => item.replace(/drop@(\d+): .*/, "drop@$1: no translated label appeared")) };
-    expect(noPageErrors(asRun(json, 1, run.files), { locale: "de" })).toEqual([
+    expect(noPageErrors(asRun(json, 1, run.files), { locale: "de", visits: WIDTHS.length })).toEqual([
       "drop@1500 is not reported as a failed navigation",
       "drop@1100 is not reported as a failed navigation",
       "drop@390 is not reported as a failed navigation",
@@ -301,7 +301,7 @@ describe("no-page scenario", () => {
   it("fails a report.md that does not list every problem under Not checked", () => {
     const run = noPageRun();
     run.markdown = run.markdown.replace(/\n- de drop@1100: [^\n]*/, "");
-    expect(noPageErrors(run, { locale: "de" })).toEqual([
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
       expect.stringMatching(/^report\.md does not list under Not checked: de drop@1100: /),
     ]);
   });
@@ -311,7 +311,7 @@ describe("no-page scenario", () => {
     run.report.problems = run.report.problems.filter((item) => !item.startsWith("de guide@"));
     run.report.compact.locales.de.screens = [{ screen: `guide@${PHONE_WIDTH}`, translated: 3, english: 0 }];
     run.report.compact.locales.de.translatedNodes = 3;
-    expect(noPageErrors(run, { locale: "de" })).toEqual([
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
       "0 problems for de guide@1500:, expected 1",
       "0 problems for de guide@1100:, expected 1",
       "0 problems for de guide@390:, expected 1",
@@ -327,7 +327,7 @@ describe("no-page scenario", () => {
     const run = noPageRun();
     run.report.problems = run.report.problems.filter((item) => !item.startsWith("de drop@1100"));
     run.code = 1;
-    expect(noPageErrors(run, { locale: "de" })).toEqual([
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
       "0 problems for de drop@1100:, expected 1",
       expect.stringMatching(/^12 problems, expected 13/),
       "drop@1100 is not reported as a failed navigation",
@@ -353,7 +353,7 @@ describe("no-page scenario: the page after a dropped connection (#85)", () => {
       'de after@1100: Error: page.goto: Navigation to "http://127.0.0.1:39890/after" is interrupted by another navigation to "chrome-error://chromewebdata/"',
     );
     run.markdown = renderMarkdown(run.report);
-    expect(noPageErrors(run, { locale: "de" })).toEqual([
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
       expect.stringMatching(/^14 problems, expected 13/),
       expect.stringMatching(/^after@1100, right after the dropped connection, was not checked: /),
     ]);
@@ -364,13 +364,23 @@ describe("no-page scenario: the page after a dropped connection (#85)", () => {
     run.report.locales.de.screens = [];
     run.report.locales.de.translatedNodes = 0;
     run.files = run.files.filter((file) => file !== "de/after@390.png");
-    expect(noPageErrors(run, { locale: "de" })).toEqual([
+    expect(noPageErrors(run, { locale: "de", visits: WIDTHS.length })).toEqual([
       "the screens counted are not just after: []",
       "no phone screenshot of after",
     ]);
     const more = noPageRun();
     more.report.compact.locales.de.screens.push({ screen: `blank@${PHONE_WIDTH}`, translated: 1, english: 0 });
-    expect(noPageErrors(more, { locale: "de" })).toEqual([expect.stringMatching(/^the phone screens counted are not just/)]);
+    expect(noPageErrors(more, { locale: "de", visits: WIDTHS.length })).toEqual([expect.stringMatching(/^the phone screens counted are not just/)]);
+  });
+
+  it("fails when it was not opened at every window size: the one between desktop and phone keeps no screen of its own", () => {
+    expect(WIDTHS).toHaveLength(3);
+    expect(noPageErrors(noPageRun(), { locale: "de", visits: 2 })).toEqual([
+      "/after was opened 2 times, expected once per window size (3)",
+    ]);
+    expect(noPageErrors(noPageRun(), { locale: "de", visits: 4 })).toEqual([
+      "/after was opened 4 times, expected once per window size (3)",
+    ]);
   });
 });
 

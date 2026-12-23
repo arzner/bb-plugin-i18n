@@ -17,6 +17,8 @@ import { readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { GUARD_ENV } from "./livecheck-netguard.mjs";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** A language is a BCP 47 tag: `ru`, `zh-CN` (same rule as scripts/build-dictionary.mjs). */
@@ -66,13 +68,26 @@ export function portOf(address) {
 const isPort = (value) => Number.isInteger(value) && value >= 1 && value <= 65535;
 
 /**
+ * The "bad ports" of the Fetch standard: fetch (Node's too) and Chrome
+ * refuse to use them, so a bb there is out of reach of the check's port
+ * probe, its CLI and its browser.
+ */
+export const BAD_PORTS = Object.freeze([
+  1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95, 101, 102, 103, 104, 109, 110,
+  111, 113, 115, 117, 119, 123, 135, 137, 139, 143, 161, 179, 389, 427, 465, 512, 513, 514, 515, 526, 530, 531, 532,
+  540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995, 1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061,
+  6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080,
+]);
+
+/**
  * The server port of the throwaway bb (`--port`; its host daemon gets the
  * next one), the origin of `--base`, and the port the bb CLI is told the
  * host daemon of this machine listens on (`daemonPort`): the throwaway bb's,
  * or with --base the one after its port, as bb lays them out. Without it the
  * CLI would ask the working bb's daemon (38887, its default). Refuses an
- * invalid port or address, and every one of these ports that is the bb you
- * work in (LIVE_PORTS).
+ * invalid port or address (an empty --base too: it is no run without one),
+ * every one of these ports that is the bb you work in (LIVE_PORTS), and one
+ * that fetch and browsers refuse to use (BAD_PORTS).
  */
 export function resolveTarget({ port: portValue, base: baseValue }) {
   const port = Number(portValue);
@@ -80,7 +95,8 @@ export function resolveTarget({ port: portValue, base: baseValue }) {
     throw new Error(`invalid --port: ${portValue}`);
   }
   let base;
-  if (baseValue) {
+  if (baseValue !== undefined) {
+    if (!baseValue) throw new Error("invalid --base: no address given");
     let url;
     try {
       url = new URL(baseValue);
@@ -90,6 +106,7 @@ export function resolveTarget({ port: portValue, base: baseValue }) {
     if (url.protocol !== "http:" && url.protocol !== "https:") {
       throw new Error(`invalid --base: ${baseValue} is no http or https address`);
     }
+    if (!isPort(portOf(url.href))) throw new Error(`invalid --base: ${baseValue} has no port a server can listen on`);
     base = url.origin;
   }
   const daemonPort = base ? portOf(base) + 1 : port + 1;
@@ -103,22 +120,35 @@ export function resolveTarget({ port: portValue, base: baseValue }) {
     if (LIVE_PORTS.includes(value)) {
       throw new Error(`${what} is port ${value}, the bb you work in; use a test instance`);
     }
+    if (BAD_PORTS.includes(value)) {
+      throw new Error(`${what} is port ${value}, one that fetch and browsers refuse to use; take another`);
+    }
   }
   return { port, base, daemonPort };
 }
 
+/** tools/livecheck-netguard.mjs, as NODE_OPTIONS' --import takes it. */
+const NET_GUARD = new URL("./livecheck-netguard.mjs", import.meta.url).href;
+
 /**
- * The environment of every bb CLI command of a run (#346): none of the BB_*
- * variables of the thread this may run in (BB_CLI would re-exec into the
- * working bb's CLI, BB_THREAD_ID and friends point at it), the test bb's
- * address, the host daemon port of `resolveTarget`, and `dataDir`, a data
- * directory of the run's own: the throwaway bb's, or with --base an empty
- * one in the run's temp directory. bb's launcher reads config.json there,
- * whose `serverUrl` wins over BB_SERVER_URL, and the CLI the token it sends
- * a bb on this machine: without BB_DATA_DIR both would be the user's own
- * bb's (~/.bb). Throws without any of the three.
+ * The environment of every bb process of a run (#346), its bb CLI commands
+ * and the throwaway bb: none of the BB_* variables of the thread this may
+ * run in (BB_CLI would re-exec into the working bb's CLI, BB_THREAD_ID and
+ * friends point at it), the test bb's address, the host daemon port of
+ * `resolveTarget`, and `dataDir`, a data directory of the run's own: the
+ * throwaway bb's, or with --base an empty one in the run's temp directory.
+ * bb's launcher reads config.json there, whose `serverUrl` wins over
+ * BB_SERVER_URL, and the CLI the token it sends a bb on this machine:
+ * without BB_DATA_DIR both would be the user's own bb's (~/.bb). Throws
+ * without any of the three.
+ *
+ * A start address is not all: bb's CLI follows a redirect by itself. So
+ * NODE_OPTIONS loads tools/livecheck-netguard.mjs into every Node process
+ * started with it, and that keeps each off LIVE_PORTS and `guarded` (the
+ * smoke's stand-in for them, GUARD_ENV) at any address, whatever leads
+ * there.
  */
-export function cliEnv(env, { base, dataDir, daemonPort }) {
+export function cliEnv(env, { base, dataDir, daemonPort, guarded = LIVE_PORTS }) {
   if (!base || !dataDir || !isPort(daemonPort)) {
     throw new Error("a bb CLI command needs the test bb's address, a data directory of the run's own and a host daemon port");
   }
@@ -132,6 +162,8 @@ export function cliEnv(env, { base, dataDir, daemonPort }) {
   result.BB_SERVER_URL = base;
   result.BB_DATA_DIR = dataDir;
   result.BB_HOST_DAEMON_PORT = String(daemonPort);
+  result[GUARD_ENV] = [...new Set([...LIVE_PORTS, ...guarded])].join(",");
+  result.NODE_OPTIONS = [env.NODE_OPTIONS, `--import=${NET_GUARD}`].filter(Boolean).join(" ");
   return result;
 }
 
