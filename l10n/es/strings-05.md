@@ -972,7 +972,7 @@
 | Waiting for the machine to reconnect… | Esperando a que la máquina se reconecte… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Waiting for the sign-in to finish… | Esperando a que termine el inicio de sesión… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Waiting for this computer to connect… | Esperando a que este equipo se conecte… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
-| Waiting for turn to start | Esperando a que empiece el turno | thread-detail (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | Esperando el inicio del turno | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for workspace | Esperando al espacio de trabajo |  | `src/bb-0.51-07.json` |
 | Waiting for you to approve it. You can approve from any device. | Esperando a que lo apruebes. Puedes aprobarlo desde cualquier dispositivo. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
 | Waiting for you to authorize… expires in | Esperando tu autorización… caduca en | plugin account-pool (text) | `src/bb-0.52-04.json` |

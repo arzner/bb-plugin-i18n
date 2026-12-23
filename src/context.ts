@@ -118,6 +118,13 @@ export type TimelineRowPart = (typeof TIMELINE_ROW_PARTS)[number];
  *   time and the word alone would read any value before such a word, a
  *   GitHub login "@elapsed" too.
  *
+ * - `queued-sender`: bb's "From" before the sender of a queued message in
+ *   its row (#389, bb 0.52 QueuedMessagesList `Ut`, the first span of
+ *   `[data-queued-message-sender]`), in the words of the line's hint "From
+ *   {name}" (the name hints' `queued-sender`). bb's general "From" is a
+ *   word of other places, and several languages keep it English there; the
+ *   row reads only this entry (translator.ts `queuedText`).
+ *
  * The same words elsewhere (the GitHub plugin's search suggestions `is:open`
  * and `state:closed`, which are inserted into the query) hold no condition.
  */
@@ -133,6 +140,7 @@ export const CONTEXT_MARKUPS = [
   "mention-relation",
   "account-active",
   "workflow-run-time",
+  "queued-sender",
 ] as const;
 
 export type ContextMarkup = (typeof CONTEXT_MARKUPS)[number];

@@ -271,6 +271,7 @@
 | Free, open source, and local-first. Install in under a minute. | 免费、开源、本地优先。不到一分钟即可安装。 |  | `src/bb-0.51-02.json` |
 | Fresher models, cross-provider questions | 更新的模型，跨提供商提问 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | From | 来自 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
+| From | 来自<br>*only as the word of bb's markup "queued-sender"* | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word | `context.json` |
 | From a terminal: | 在终端中： | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Frontend Parent | 前端父级 |  | `src/bb-0.51-02.json` |
 | Full | 完整 | thread-and-compose (text) | `src/bb-0.51-08.json` |

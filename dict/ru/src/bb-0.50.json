@@ -3676,7 +3676,7 @@
  },
  {
   "en": "Sending when the thread stops",
-  "ru": "Отправится после остановки треда",
+  "ru": "После остановки треда",
   "context": "thread-detail · text"
  },
  {

@@ -164,7 +164,7 @@ Matches are exact and only outside protected subtrees:
 | message bodies, yours and the agent's | `[data-markdown-preview]`, `[data-message-column]` |
 | a plugin's overview on its page: the listing's Markdown under bb's heading "Overview" (bb 0.52, #368) | `[data-plugin-overview]`; see [A plugin's overview](#a-plugins-overview) |
 | diffs in the timeline | `[data-timeline-file-diff]` |
-| queued messages | `[data-queued-message-row]`, but for bb's status of the message in it (#352, below); the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
+| queued messages | `[data-queued-message-row]`, but for bb's words in it (#352, #389, #390, below): the message's status, a system notice, the sender's "From" and bb's "Agent", the countdown and bb's words of a retry's status; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
 | code and command output | `pre`, `code`, `kbd`, `samp`; but an error's body in a thread's timeline, its detail whole (#385, the `pre` of thread-detail `QU` in a row `…:error:<seq>`, outside any other protected area and without another mark of one on itself), where only bb's own details and its sentences around a provider's values are read, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
 | what you type | `textarea`, `input`, `contenteditable` |
 | `@` mentions | `[data-prompt-mention]` |
@@ -609,7 +609,7 @@ language:
 | a diagnostic event's or a generic operation's row (bb 0.52, #385) | words of no entry there, read by no template (an operation's "<Operation> <status>" built from a raw name bb has no entry for) | a diagnostic row's "Unhandled <provider> event" (the `notice-row` name hints, the provider's name as written) and "Provider environment resolved"; an operation's titles ("Folders missing on this machine", "Environment directory update completed", "Context cleared", "Ownership change completed", "Operation interrupted", "Provider turn stopped responding") by exact entries only; the row's `title` as its piece, bb's status after it | the row's id (`DIAGNOSTIC_ROW_ID`: `…:op:provider-unhandled:<seq>`, `…:op:provider-environment:<seq>`; `OPERATION_ROW_ID`: `…:op:operation:<seq>`, `…:op:provider-turn-watchdog:<seq>`), no icon; a parent change's row (an icon, three pieces) as before |
 | a child thread's card in its parent | the prompt after the child's title: the question (also one that reads like bb's prompt, where the card's `legend` asks it), the reason, the command, the tool | bb's prompt for a card without one: "User answer requested" beside a question card, "Plan ready for review" beside a plan, "File changes pending approval" or "Permission request" beside detail lines, a running tool's label beside a tool call, also one built from the name of the tool the card asks for (#379); a plugin's card keeps its title translated as before, but a plugin's request for an agent's question (#359, the title its shell keeps); a plugin's request sits in bb's wrapper `div[data-testid="plugin-request-banner"]` inside the box; with several children waiting, the counter "1 of 3" between "Previous question" and "Next question" and the screen readers' "Question 2 of 3" | `div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child`, told by the card next to it |
 | the answer field's hint ("<short label> answer") | the question's short label: the hint is translated by the answer field's name hint (`answer-field`, #353) around the label kept whole, even where "<label> answer" is a label of bb's ("Submit answer") | bb's own "Question 2" on the second question ("Question {n} answer") | the question card's `textarea` |
-| a queued message (bb 0.52, #353) | the message in its row, with its cell's `title` (a system notice's too, which the row shows English, #389); the queue's rows while its list loads; in the row, a failed turn's reason and a retry's status, which starts with it (#352) | the hints of the row's buttons, the sender's "From <sender>" (a name hint, `queued-sender`), the queue's header; in the row, bb's status of the message as the header reads it (#352): the wait ("Scheduled for Tomorrow 17:30", "Waiting for <machine> to be ready", "Held by <plugin> · <reason>"), a retry's cell ("Resume after bb restarted") and "Sending…", "Editing…", "Deleting…" | `[data-queued-message-row] div[title].overflow-hidden.text-foreground`; `section > header + div[aria-busy="true"] > div > span.truncate` (`QUEUED_MESSAGE_SELECTOR`); bb's status in the row: the `truncate` span of `[data-queued-message-wait]` without `data-queued-message-failed` and not a retry's (in a row with a retry's cell, unless the wait shows `AlertCircle`, a superseded message), a retry's `span[title]` in a cell without one, the `truncate` span of `[data-queued-message-processing]` (`QUEUED_STATUS_SELECTOR` and `queuedStatus` in `src/queued-status.ts`) |
+| a queued message (bb 0.52, #353) | the message in its row, with its cell's `title`; the queue's rows while its list loads; in the row, a failed turn's reason; in a retry's status (in the row and above the queue) the failed turn's reason, the plugin's name and its reason (#390); in a system notice the thread's title, the tool's name or the path (#389); the sending thread's mention | the hints of the row's buttons, the sender's "From <sender>" (a name hint, `queued-sender`), the queue's header; in the row, bb's status of the message as the header reads it (#352): the wait ("Scheduled for Tomorrow 17:30", "Waiting for <machine> to be ready", "Held by <plugin> · <reason>"), a retry's cell ("Resume after bb restarted") and "Sending…", "Editing…", "Deleting…"; by their place only (#389, #390): a system notice's text and its `title` (`queued-notice`, its kind told by its icon), the sender's "From" (a context entry of the markup `queued-sender`, the hint's words) and bb's "Agent", the countdown after a scheduled send and bb's words of a retry's status (`queued-wait`, in the row and above the queue) | `[data-queued-message-row] div[title].overflow-hidden.text-foreground` but a system notice's; `section > header + div[aria-busy="true"] > div > span.truncate` (`QUEUED_MESSAGE_SELECTOR`); bb's words in the row (`queuedPlace` in `src/queued-status.ts`): the `truncate` span of `[data-queued-message-wait]` without `data-queued-message-failed` (a retry's, in a row with a retry's cell, read by `readRetryStatus`, unless the wait shows `AlertCircle`, a superseded message), its `tabular-nums` countdown, a retry's `span[title]` in a cell without one, the `truncate` span of `[data-queued-message-processing]`, of `[data-queued-message-system-notice]` and the spans of `[data-queued-message-sender]` but a mention; above the queue a wait's countdown, and its status where bb's retry icon `RotateCcw` and a retry's shape tell one |
 | the background work's card (bb 0.52, #353) | a task's description in the card's single row, beside the toggle's count and in its list, with its `title`; a script's call after "Waiting for" and its last notice after "Said"; the description where the card's hints hold it ("Stop background command: <description>"), read whole | "Running background command:", the count, "Stop", "Said", "Waiting for", "Nothing printed yet", "Model: <id>" | `div.min-h-8.cursor-default > span.flex-1 > span.truncate[title]`, `#thread-background-commands-card-toggle span[title]`, `#thread-background-commands-card-body` (`BACKGROUND_TASK_SELECTOR`); the output is a `pre` |
 | the thread's outline, the to-do list, the plan, a question's history (bb 0.52, #353) | each message's preview in the outline and the title of the thread that sent one (read whole in its `title` "Thread: <title>"); a to-do item and a plan's step with its `title`, the plan's explanation; Plan mode's prompt with its `title`; an answered question as the agent asked it and the answer | "Agent messages", "Your messages", the to-do card's count, "No prompt text.", "No answer" | `[data-thread-toc] li span.line-clamp-2`, `#thread-todo-card-body li > span[title]`, `li[data-plan-step-status] > span[title]`, the `p` before `ul[data-testid="plan-steps-body"]`, the plan card's `p.whitespace-pre-wrap[title]`, `div.space-y-3.leading-snug` (`THREAD_WORDS_SELECTOR`) |
 | a child's question in the child threads card (bb 0.52, #353) | the prompt after the child's title in the card's toggle and in the child's row, text and `title` | bb's own prompts there ("User answer requested", "Plan ready for review", a running tool's label); a tool's "Running <tool>" once a card of the same child in its parent's panel showed that prompt to be the tool's label (#384, the `tool-row` name hints): the child's row by its id (`button[data-child-question-row]`), the folded toggle by the one row of the list bb keeps in the card's body once unfolded with the same title and prompt | `span.items-baseline > span.whitespace-pre + span[title].flex-1` |
@@ -1861,6 +1861,23 @@ lists the places):
   ("{name} disconnected") and the whole label of a menu's item or a
   palette's option ("Open in {name}", "Open with {name}", "Switch to
   {name}"). The same words anywhere else are read by no entry.
+- `"queued-notice"` (#389) is a text and a hint: a system notice in a
+  queued message's row ("{name} finished", "{name} assigned to you",
+  "Delivered {name} result", "Continued in {name}") and its cell's
+  `title`, the name (a thread's title, a tool's name, a path) read from
+  the text by the kind the notice's icon tells, so a thread titled "Build
+  failed" that finished reads "Build failed". bb's notices without a name
+  ("3 threads updated", "System Message") keep their templates and exact
+  entries there.
+- `"queued-wait"` (#390) holds bb's words in a queued message's wait, in
+  its row and above the queue: the countdown after a scheduled send ("in
+  {name}m", `{name}` the number) and the parts of a retry's status
+  ("attempt {name}", "retrying at {name}", "resuming at Tomorrow {name}",
+  "held by {name} · {name2}"), read from the status by bb's shape
+  (`readRetryStatus` in `src/queued-status.ts`, the hold only after bb
+  restarted): the failed turn's reason before them, the plugin's name,
+  its reason and the time stay as written. A hold whose plugin and reason
+  split two ways is read where every split gives one translation.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
@@ -2000,6 +2017,12 @@ holds such entries, each with exactly one condition:
     («Активен», «Активний», «Activa», Portuguese «Ativa» like «usada» of
     the same row). German, Chinese, Japanese and Korean read the general
     word and have no entry.
+  - `queued-sender`: bb's "From" before the sender of a queued message in
+    its row (#389, QueuedMessagesList `Ut`, the first span of
+    `[data-queued-message-sender]`), in the words of the line's hint "From
+    {name}" (`queued-sender` of the name hints; a test keeps the two
+    alike). The general "From" is a word of other places (several
+    languages keep it English, Russian «С»); the row reads this entry only.
   - `workflow-run-time`: bb's word after a run's time on the line under
     the run's name in the workflows plugin's panel of a run ("elapsed",
     "total", #366, bb 0.52 workflows `Or`): the line's first span,
@@ -2444,6 +2467,17 @@ out after 60 s, only when its loop turns, and a file's synchronous tests run
 back to back without one. Under host load such a file would end the run with
 `Timeout calling "onTaskUpdate"` though every test passed.
 
+A DOM test costs about as much as its page holds: jsdom's selector engine
+takes milliseconds for each element, text and hint the translator reads
+(it matches bb's long selector lists against every ancestor), so a page of a
+hundred cards takes seconds, and a busy host makes that several times
+longer. Keep each case under vitest's 5 s with room to spare (#372): a test
+over many independent cases gets a case each (a plain `it` per case, or
+`it.each`), a page holds what its check needs (bb's rows in view, a limit
+plus one), a wait for one of the translator's timers runs on fake timers,
+and only a test whose size is the point (bb's cap of 100 CSV columns) gets a
+timeout of its own, with the reason beside it.
+
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
@@ -2458,7 +2492,16 @@ English layout; where the copy has no twin of the field, the field
 itself), and listed apart as clipped placeholders (#336). It looks at desktop widths and at
 the compact phone layout of the bb mobile apps (390×844, with the drawer and a
 thread's long-press menu open); the phone numbers are reported apart as
-`<language>@390`. With agent threads it then opens bb's dialogs and menus
+`<language>@390`. On its throwaway bb it queues two messages on a thread
+of its own, scheduled two hours on (#393), and checks that thread's queue
+folded (`queue`, the header's status and countdown) and open
+(`queue-open`, the rows), each scored and measured on its own, in both
+layouts; then it writes the translation of each of bb's statuses of a
+waiting message into a hidden copy of the first row's line and counts the
+ones cut where bb's English fits (`queue-statuses`, `queuedStatusClips`
+and `QUEUE_STATUSES` in `tools/livecheck-screens.mjs`), the scheduled ones
+beside the countdown. A run with routes on its command line checks the
+queue only when asked for with the word `queue` among them. With agent threads it then opens bb's dialogs and menus
 in every language (a thread's delete and archive dialogs, the same for two
 threads, the Monaco editor's prompts, an agent's approval and question
 cards; `tools/livecheck-dialogs.mjs`) and reports them in a table of their
@@ -2919,18 +2962,33 @@ section.
   run's last phase with agents and the run has no such calls: the markup
   tells the two apart in no other way. A queued message's send
   time on a later day keeps the date as the browser writes it
-  («Отправится Dec 5 в 17:30»). A tab's label is no template's `{label}`
+  («Отправка: Dec 5 17:30»). A tab's label is no template's `{label}`
   in its hints, bb's own ("Terminal") included, since the panel's strip
   does not tell a file named "Settings" from a tab of bb's; the close
   button's hint "Close <tab>" says the tab's label as the tab shows it
   (#353). In a queued message's row, whose text is protected, bb's status
   is translated as above the queue (#352), but a failed turn's reason stays
-  as written there (above the queue it is read like a label), and so does
-  a retry's status, which starts with the failed turn's reason; bb's words
-  of a retry's status ("attempt 2", "retrying at 17:30") and the countdown
-  after a scheduled send ("· in 5m") have no entry and stay English in
-  both places (#390). A system notice in the queue ("<thread> finished")
-  and the sender's "From" stay English in the row (#389). The skills
+  as written there (above the queue it is read like a label). bb's words
+  of a retry's status are read from its end, by bb's shape (#390): "attempt
+  2", and the time before it where it holds a clock's digits and the verb
+  of the retry's kind. A plugin's hold ("held by <plugin> · <reason>") is
+  read only after bb restarted, where no failed turn's reason comes first
+  (the row's retry cell says so, or bb's "resuming at"); after a failed
+  turn the reason, a provider's error that may hold "· held by …" itself,
+  does not split from a hold one way, and all before the time stays as
+  written, bb's "held by" too. Above the queue only bb's retry icon tells
+  a retry, which a plugin's hold may show as its own: a status there that
+  starts with "Held by " reads as the plugin's hold, and one of that start
+  that ends in "· attempt 2" stays as written (a retry whose reason starts
+  so, or a plugin's reason "attempt 2"). bb's time there is a clock's
+  digits at the end, a mark of the day after them or not: a reason that
+  ends in "· retrying at 17:30" while bb shows no time reads as bb's
+  time (the status does not tell), and a browser's clock of other marks
+  ("17 h 30" in Canadian French) is none, so the time of a retry's status
+  with one stays as written (and so does all of a resume after bb
+  restarted without a plugin's hold, which then reads as no status of
+  bb's). A retry's status counts as English
+  left in the live check where its reason is English (the provider's). The skills
   registry's descriptions are skills.sh's: each skill's author wrote it,
   bb fetches it at run time and its strings do not carry it, so no
   dictionary has an entry for one (#382); one that equals a label of bb's

@@ -849,6 +849,7 @@
 | Free space | 여유 공간 |  | `src/claude-code-context.json` |
 | Fresher models, cross-provider questions | 더 새로운 모델, 공급자를 넘나드는 질문 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | From | *kept in English on purpose* | QueuedMessagesList (text) | `src/bb-0.51-03.json` |
+| From | 보낸 사람:<br>*only as the word of bb's markup "queued-sender"* | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word | `context.json` |
 | From a terminal: | 터미널에서: | plugin bb-account (text) | `src/bb-0.51-09.json` |
 | Full | 전체 | thread-and-compose (text) | `src/bb-0.51-03.json` |
 | Full Access | 전체 액세스 | plugin plugin-api-docs, plugin tasks, thread-and-compose (text, full, label) | `src/bb-0.51-03.json` |

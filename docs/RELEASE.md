@@ -765,8 +765,14 @@ drawer and a thread's long-press menu). Both follow the same rules:
   height and the height its text needs ("40px high, needs 60px"), since
   its widths are the same, and both where its width cuts it too (#382).
   bb's status in a queued message's row is measured like any label
-  (#352), though no screen of the check queues a message yet (#393): check a
-  longer translation of one by hand at 390px. A skills.sh description in the skills
+  (#352): the check queues two scheduled messages on a thread of its own
+  (#393, the screens `queue` and `queue-open`) and measures each of bb's
+  statuses of a waiting message in the first row (`queue-statuses`, one
+  cut there names the status's translation; the scheduled ones beside the
+  countdown). A status beside a sender (another agent's message, which
+  the check cannot queue) has less room: up to 40% of the line goes to the
+  sender, so a status there is no longer than its English where it can be
+  (#399, measured by hand at 390px). A skills.sh description in the skills
   registry is no label of bb's and has no entry (README, Known
   limitations): one clipped there means an entry crept in. Look the
   key up in `dict/source/bb-app.jsonl` and the templates first: drop the

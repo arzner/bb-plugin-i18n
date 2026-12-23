@@ -283,36 +283,34 @@ describe("user dictionary", () => {
     }
   });
 
-  it("applies the shipped context entries per language, and a user entry over them", async () => {
-    // Every language of the registry with an ancestorAriaLabel entry: a
-    // language with none keeps the label to its general translation.
-    const cases = LOCALES.flatMap((code) =>
-      CONTEXT[code]
-        .filter((entry) => entry.condition === "ancestorAriaLabel")
-        .slice(0, 1)
-        .map((entry) => ({ code, entry })),
-    );
-    for (const { code, entry } of cases) {
-      document.body.innerHTML = `<div aria-label="${entry.value}"><span>${entry.en}</span></div>`;
-      const span = () => document.querySelector("span")?.textContent;
-      const server = fakeServer("");
-      window.localStorage.setItem(PREFERENCE_KEY, code);
-      const runtime = await loadRuntime();
-      unmount = runtime.mount();
-      await settle();
-      expect(span()).toBe(entry.text);
+  // Every language of the registry with an ancestorAriaLabel entry: a
+  // language with none keeps the label to its general translation. A case
+  // each, as each loads the runtime anew (#372: all in one case took up to
+  // 2.2 s on a busy host).
+  const contextCases = LOCALES.flatMap((code) =>
+    CONTEXT[code]
+      .filter((entry) => entry.condition === "ancestorAriaLabel")
+      .slice(0, 1)
+      .map((entry) => [code, entry] as const),
+  );
+  it.each(contextCases)("applies the shipped context entries per language, and a user entry over them: %s", async (code, entry) => {
+    document.body.innerHTML = `<div aria-label="${entry.value}"><span>${entry.en}</span></div>`;
+    const span = () => document.querySelector("span")?.textContent;
+    const server = fakeServer("");
+    window.localStorage.setItem(PREFERENCE_KEY, code);
+    const runtime = await loadRuntime();
+    unmount = runtime.mount();
+    await settle();
+    expect(span()).toBe(entry.text);
 
-      const mine = JSON.stringify({ [code]: { [entry.en]: "Mine" } });
-      expect(await runtime.saveUserDictionary(mine, "")).toEqual({ ok: true });
-      expect(span()).toBe("Mine");
-      expect(server.stored).toBe(mine);
+    const mine = JSON.stringify({ [code]: { [entry.en]: "Mine" } });
+    expect(await runtime.saveUserDictionary(mine, "")).toEqual({ ok: true });
+    expect(span()).toBe("Mine");
+    expect(server.stored).toBe(mine);
 
-      runtime.setPreference("off");
-      expect(span()).toBe(entry.en);
-      expect(document.querySelector("div")?.getAttribute("aria-label")).toBe(entry.value);
-      unmount();
-      unmount = null;
-    }
+    runtime.setPreference("off");
+    expect(span()).toBe(entry.en);
+    expect(document.querySelector("div")?.getAttribute("aria-label")).toBe(entry.value);
   });
 
   it("applies a saved change in place, without a reload", async () => {
@@ -549,11 +547,20 @@ describe("collecting switched from the settings section", () => {
     unmount = runtime.mount();
     await vi.waitFor(() => expect(runtime.isCollecting()).toBe(true));
 
-    // A label the dictionary does not know goes out in the next batch.
-    const extra = document.createElement("span");
-    extra.textContent = UNTRANSLATED_BB_STRING;
-    document.body.appendChild(extra);
-    await vi.waitFor(() => expect(server.reports).toBe(1), { timeout: 5000 });
+    // A label the dictionary does not know goes out in the next batch,
+    // after the translator's `flushDelayMs` (2 s): on fake timers, so the
+    // case does not wait for it (#372: 2.5 s on a busy host, with a wait
+    // of 5 s inside vitest's 5 s for the case).
+    vi.useFakeTimers();
+    try {
+      const extra = document.createElement("span");
+      extra.textContent = UNTRANSLATED_BB_STRING;
+      document.body.appendChild(extra);
+      await vi.advanceTimersByTimeAsync(5000);
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(server.reports).toBe(1);
 
     expect(await runtime.setCollecting(false)).toBeNull();
     expect(runtime.isCollecting()).toBe(false);

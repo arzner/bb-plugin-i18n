@@ -317,7 +317,10 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       start(csvPreview("wide.csv", Array.from({ length: 100 }, () => ""), []));
       expect(byId("h0-text").textContent).toBe(shown.column("1"));
       expect(byId("h99-text").textContent).toBe(shown.column("100"));
-    });
+      // bb's 100 header cells in one row, as wide as bb makes it: up to
+      // 2.8 s on a busy host, as each element costs jsdom's selector engine
+      // milliseconds (#372).
+    }, 15_000);
 
     it("translates the table's label and keeps the file's name as written, also a name that reads like a key", () => {
       // A name that starts like another template ("Open workspace in {name}",
@@ -357,8 +360,10 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       expect(byId("other").getAttribute("aria-label")).toBe("notes.csv CSV preview");
     });
 
-    it("translates the three notes with bb's caps, written as every browser with the digits 0–9 writes them", () => {
-      for (const tag of BROWSERS.filter((browser) => browser !== "ar-EG")) {
+    // A case per browser (#372: all in one took up to 1.7 s on a busy host).
+    it.each(BROWSERS.filter((browser) => browser !== "ar-EG"))(
+      "translates the three notes with bb's caps, written as every browser with the digits 0–9 writes them: %s",
+      (tag) => {
         const rows = local(500, tag);
         const columns = local(100, tag);
         expect([rows, columns], tag).toEqual(["500", "100"]);
@@ -373,8 +378,8 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
           translator = null;
           expect(byId("csv-note").textContent, `${tag}: ${note}`).toBe(note);
         }
-      }
-    });
+      },
+    );
 
     it("keeps a count as written where `{n}` reads it, and leaves a note English where it does not", () => {
       // bb 0.52's caps never reach 1,000; a later bb might. `{n}` reads the

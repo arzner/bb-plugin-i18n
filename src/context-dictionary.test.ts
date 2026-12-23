@@ -53,8 +53,27 @@ function placeOf(entry: ContextEntry): string {
             ? accountActive(escape(entry.en))
             : entry.value === "workflow-run-time"
               ? workflowRunTime(escape(entry.en))
-              : githubMarkup(entry.value, escape(entry.en));
+              : entry.value === "queued-sender"
+                ? queuedSender(escape(entry.en))
+                : githubMarkup(entry.value, escape(entry.en));
   }
+}
+
+/**
+ * A queued message's row (bb 0.52 QueuedMessagesList `Ut`, #389): its
+ * cell, then the sender's line, bb's word with id "label" before the
+ * sending thread's mention.
+ */
+function queuedSender(word: string): string {
+  return (
+    `<ul><li data-queued-message-row="" data-queued-message-id="qm_1" class="group/dispatch-row relative border-b px-2.5 py-0.5">` +
+    `<div class="flex items-center gap-1.5"><div class="min-w-0 flex-1 py-1 py-1.5">` +
+    `<div class="flex min-w-0 items-center gap-1"><div class="min-w-0 flex-1 overflow-hidden text-foreground" title="Deploy"><span class="block min-w-0 truncate">Deploy</span></div></div>` +
+    `<div data-queued-message-metadata="" class="mt-0.5 flex min-w-0 items-center gap-1 text-2xs text-subtle-foreground">` +
+    `<span data-queued-message-sender="" class="inline-flex min-w-0 items-center gap-1 max-w-[40%] shrink-0" title="From Review">` +
+    `<span id="label" class="shrink-0">${word}</span><span class="flex min-w-0"><span data-prompt-mention="" class="prompt-mention-pill">Review</span></span></span>` +
+    `</div></div></div></li></ul>`
+  );
 }
 
 /**

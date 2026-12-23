@@ -944,6 +944,7 @@ full-width colon above
 | Split left, right, top, bottom (drop zones, next to "Move left": 左へ移動) | 左に分割、右に分割、上に分割、下に分割 |
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | タブ「README.md」を閉じる、「プラン」を折りたたむ |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 送信元：Fix the login、質問「Database」への回答 |
+| a queued message's row (#389, #390, #399): bb's "From" before the sender (the words of the hint "From {name}"), a system notice ("&lt;thread&gt; finished"), the countdown after a scheduled send ("in 5m") and bb's words of a retry's status ("held by &lt;plugin&gt; · &lt;reason&gt;", "retrying at &lt;time&gt;", "attempt 2"); the thread, the tool, the path, the plugin and the reasons as written | 送信元：Fix the login、Fix the login 完了 (as in the timeline)、Bash の結果を配信済み、続行先：/work、5分後、Tasks が保留中 · …、17:30 に再試行、17:30 に再開、2回目 |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac が切断されました |
 
 ## A workflow's card and panel: progress, count of agents (#364, #366)

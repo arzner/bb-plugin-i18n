@@ -232,20 +232,25 @@ describe.each(REGISTRY)("the hints around a runtime name in %s (#208, #162)", (l
       `Cancelling ${name} install`,
     ];
 
-    it.each(NAMES)("translates every state of it around %j, bb's count or state in the language's words", (name) => {
-      window.history.replaceState(null, "", "/plugins");
-      for (const english of STATES(name)) {
-        restart(catalogCard(name, english), { pluginNames: thirdParty(name) });
+    // A case per state (#372: every state in one case took up to 2.4 s on a busy host).
+    for (const name of NAMES) {
+      it.each(STATES(name))(`translates every state of it around ${JSON.stringify(name)}: %s`, (english) => {
+        window.history.replaceState(null, "", "/plugins");
+        start(catalogCard(name, english), { pluginNames: thirdParty(name) });
         expectPlaced("card-install", "plugin", english, name);
         expect(document.getElementById("card-name")!.textContent).toBe(name);
-      }
-      restart(catalogCard(name, `Install ${name} — 41 installs`), { pluginNames: thirdParty(name) });
-      const installs = general("41 installs");
-      expect(installs, "41 installs").not.toBeNull();
-      expect(hint("card-install")).toContain(installs);
-      restart(catalogCard(name, `${name} installed — Built in`), { pluginNames: thirdParty(name) });
-      expect(hint("card-install")).toContain(exact("Built in") ?? "Built in");
-    });
+      });
+
+      it(`writes bb's count or state in it around ${JSON.stringify(name)} in the language's words`, () => {
+        window.history.replaceState(null, "", "/plugins");
+        start(catalogCard(name, `Install ${name} — 41 installs`), { pluginNames: thirdParty(name) });
+        const installs = general("41 installs");
+        expect(installs, "41 installs").not.toBeNull();
+        expect(hint("card-install")).toContain(installs);
+        restart(catalogCard(name, `${name} installed — Built in`), { pluginNames: thirdParty(name) });
+        expect(hint("card-install")).toContain(exact("Built in") ?? "Built in");
+      });
+    }
 
     it("keeps a third-party plugin's name that a built-in plugin shares, and writes the built-in one's as its card shows it", () => {
       window.history.replaceState(null, "", "/plugins");
