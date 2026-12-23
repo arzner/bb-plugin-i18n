@@ -7578,7 +7578,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} install failed", text: "Installation von {name} fehlgeschlagen", place: "provider-cli-job" },
   { en: "{name} update failed", text: "Update von {name} fehlgeschlagen", place: "provider-cli-job" },
   { en: "{name} install log", text: "Installationsprotokoll von {name}", place: "provider-cli-job" },
-  { en: "{name} update log", text: "Updateprotokoll von {name}", place: "provider-cli-job" },
+  { en: "{name} update log", text: "Update-Protokoll von {name}", place: "provider-cli-job" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

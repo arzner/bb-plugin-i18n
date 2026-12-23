@@ -7682,11 +7682,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} code blocks", text: "Блоки кода {name}", place: "renderer-choice" },
   { en: "{name} plugin. {name2}", text: "Плагин {name}. {name2}", place: "renderer-choice" },
   { en: "{name} crashed", text: "{name}: сбой", place: "plugin-crash" },
-  { en: "{name} stopped working.", text: "{name} больше не работает.", place: "plugin-crash" },
+  { en: "{name} stopped working.", text: "«{name}» больше не работает.", place: "plugin-crash" },
   { en: "{name} install failed", text: "Не удалось установить {name}", place: "provider-cli-job" },
   { en: "{name} update failed", text: "Не удалось обновить {name}", place: "provider-cli-job" },
   { en: "{name} install log", text: "Лог установки {name}", place: "provider-cli-job" },
-  { en: "{name} update log", text: "Лог обновления {name}", place: "provider-cli-job" },
+  { en: "{name} update log", text: "Журнал обновления {name}", place: "provider-cli-job" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

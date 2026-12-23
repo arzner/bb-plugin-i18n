@@ -2,8 +2,8 @@
 /**
  * #375, part 2, and #428, on bb 0.52.0's markup in every language: more
  * labels bb builds around one free value, read only in their places of the
- * table (name-hints.ts `LABEL_PLACES`), and two lines of several texts read
- * as rows (`rows.json`):
+ * table (name-hints.ts `LABEL_PLACES`), a marketplace's line read as a row
+ * (`rows.json`) and the provider's name in a notice's button kept by code:
  *
  * - the composer's notice of a machine provider that needs configuration:
  *   its button "Configure " + the provider, the name kept as written (#428);
@@ -18,9 +18,11 @@
  *   placeholder), a provider CLI's job that failed (the toast and the log).
  *
  * The same words anywhere else stay as written; a name that reads like bb's
- * words stays the name; bb's own words of the same shape keep their exact
- * entries where the place is weak; a place is the place's only where bb's
- * words beside it tell it, also when they come, change or go later.
+ * words stays the name; bb's own values of a place (its composer's and its
+ * thread list's titles) keep their exact entries; a place is the place's
+ * only where bb's words beside it tell it, also when they come, change or
+ * go later; a phone's drawer is the same place as the desktop's menu or
+ * dialog.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -107,8 +109,11 @@ const moveOverlay = (title: string, sentence: string, step = "Sending data to St
   `<div class="min-w-0 flex-1"><p class="text-sm text-foreground"><span id="step">${escape(step)}</span><span class="sr-only">, In progress</span></p></div></li>` +
   `</ol></div></div>`;
 
-/** Tasks, the dialog that creates a project (`Kd`, `Ft`): the prefix field with its hint. */
-const newProject = (hint: string, invalid = true, title = "New project", label = "Prefix") =>
+/**
+ * Tasks, the dialog that creates a project (`Kd`, `Ft`; the plugin's portal
+ * carries its id, `ut`): the prefix field with its hint, and another field.
+ */
+const newProject = (hint: string, invalid = true, title = "New project", label = "Prefix", other = "") =>
   dialog(
     title,
     "Projects group tasks under a shared key prefix.",
@@ -116,8 +121,8 @@ const newProject = (hint: string, invalid = true, title = "New project", label =
       `<input value="QA Board" placeholder="e.g. Tasks Plugin" class="h-8"></div>` +
       `<div class="space-y-1.5"><label class="block text-xs font-medium text-muted-foreground">${escape(label)}</label>` +
       `<input value="QA" placeholder="TSK" aria-invalid="${invalid}" class="h-8 w-32">` +
-      `<p id="hint" class="text-xs text-muted-foreground">${escape(hint)}</p></div></div>`,
-  );
+      `<p id="hint" class="text-xs text-muted-foreground">${escape(hint)}</p></div>${other}</div>`,
+  ).replace('<div role="dialog" id="dialog"', '<div role="dialog" data-bb-portaled-overlay="" data-bb-plugin-root="" data-bb-plugin="tasks" id="dialog"');
 
 /** Settings, the card of the plugins that draw code blocks (PluginChoiceSettings `Y`; settings-section `l`, `m`). */
 const rendererCard = (label: string, description = "Choose how code blocks and directives are rendered in Markdown.") =>
@@ -130,19 +135,28 @@ const rendererCard = (label: string, description = "Choose how code blocks and d
   `<div class="w-full min-w-0"><button type="button" aria-label="${escape(`Plugin for ${label}`)}"><span class="min-w-0 truncate">Automatic</span></button></div>` +
   `</div></div></div></section>`;
 
-/** A choice's menu (PluginChoiceSettings `z`): bb's first item, then the plugins that claim it. */
-const choiceMenu = (items: readonly (readonly [string, string])[]) =>
-  `<div role="menu" data-state="open" class="w-72">` +
+/**
+ * A choice's menu (PluginChoiceSettings `z`): bb's first item, then the
+ * plugins that claim it; on a phone the drawer's list (index `vL`, `bL`):
+ * no `role="menu"`, the items buttons.
+ */
+const choiceMenu = (items: readonly (readonly [string, string])[], drawer = false) =>
+  (drawer
+    ? `<div data-persistent-drawer-content="" role="dialog"><div><div class="flex flex-col gap-0.5 overflow-y-auto p-2 w-72">`
+    : `<div role="menu" data-state="open" class="w-72">`) +
   items
     .map(
       ([title, description], index) =>
-        `<div role="menuitem" class="flex items-start gap-2"><span class="flex min-w-0 flex-col">` +
+        (drawer
+          ? `<button type="button" role="menuitem" class="relative flex w-full cursor-default items-start gap-2">`
+          : `<div role="menuitem" class="flex items-start gap-2">`) +
+        `<span class="flex min-w-0 flex-col">` +
         `<span class="truncate font-medium text-foreground">${escape(title)}</span>` +
         `<span id="item-${index}" class="whitespace-normal break-words text-xs text-muted-foreground">${escape(description)}</span></span>` +
-        `<svg data-icon="Check" class="ml-auto mt-0.5 opacity-0"></svg></div>`,
+        `<svg data-icon="Check" class="ml-auto mt-0.5 opacity-0"></svg>${drawer ? "</button>" : "</div>"}`,
     )
     .join("") +
-  `</div>`;
+  (drawer ? `</div></div></div>` : `</div>`);
 
 /** A toast of bb's toaster (index `tae`): its title, its description, its action. */
 const toast = (title: string, description: string | null, action: string | null) =>
@@ -164,13 +178,19 @@ const crashed = (kind: "composer" | "thread-list", message: string, state = "cra
   `<div role="alert" data-${kind}-placeholder="${state}" class="flex items-center justify-between gap-2 px-3 py-2 text-sm">` +
   `<span id="placeholder">${escape(message)}</span><button type="button">Reload</button></div>`;
 
-/** The dialog of a provider CLI's log (ProviderCliInstallLogDialog `m`). */
-const logDialog = (title: string, log = "npm ERR! code E404") =>
-  `<div role="dialog" data-state="open" class="fixed grid w-full max-w-lg"><div class="flex flex-col space-y-1.5 text-left">` +
+/**
+ * The dialog of a provider CLI's log (ProviderCliInstallLogDialog `m`); on a
+ * phone in a drawer, its content in bb's `div.grid` (thread-and-compose `ya`).
+ */
+const logDialog = (title: string, log = "npm ERR! code E404", drawer = false) =>
+  (drawer
+    ? `<div data-persistent-drawer-content="" role="dialog"><div class="grid grid-cols-[minmax(0,1fr)] gap-4 overflow-y-auto px-4 pt-2 pb-4">`
+    : `<div role="dialog" data-state="open" class="fixed grid w-full max-w-lg">`) +
+  `<div class="flex flex-col space-y-1.5 text-left">` +
   `<h2 id="log-title" class="text-base font-semibold">${escape(title)}</h2><p class="text-sm text-muted-foreground">Command exited with code 1</p></div>` +
   `<div class="relative overflow-hidden rounded-md border bg-background"><button type="button" aria-label="Copy setup log"><svg data-icon="Copy"></svg></button>` +
   `<pre class="max-h-80 min-h-32 overflow-auto p-3 pr-12 text-xs whitespace-pre-wrap break-words text-foreground">${escape(log)}</pre></div>` +
-  `<button type="button" class="absolute right-4 top-4"><span class="sr-only">Close</span></button></div>`;
+  (drawer ? `</div></div>` : `<button type="button" class="absolute right-4 top-4"><span class="sr-only">Close</span></button></div>`);
 
 describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (locale) => {
   const dictionary = dictionaryFor(locale);
@@ -266,7 +286,9 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
       if (locale !== "es" && locale !== "pt-BR") expect(text).not.toContain("plugins ·");
       expect(text).not.toContain("Refreshed");
       expect(text).toContain("12/23/2026, 9:54:05 AM");
-      expect(text.startsWith("12")).toBe(true);
+      expect(text).toContain("12");
+      if (locale === "ja") expect(text).toBe("12個のプラグイン · 更新日時：12/23/2026, 9:54:05 AM");
+      if (locale === "ko") expect(text).toBe("플러그인 12개 · 마지막 새로 고침: 12/23/2026, 9:54:05 AM");
       if (locale === "ru") expect(text).toBe("12 плагинов · Обновлено 12/23/2026, 9:54:05 AM");
       if (locale === "de") expect(text).toBe("12 Plugins · Aktualisiert am 12/23/2026, 9:54:05 AM");
     });
@@ -279,7 +301,7 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
       ] as const) {
         start(marketplaceRow(count, state));
         const nodes = [...byId("line").childNodes].map((node) => node.textContent);
-        expect(nodes[0], state).toBe(count);
+        expect(nodes[0], state).toContain(count);
         if (locale !== "es" && locale !== "pt-BR") expect(nodes[1], state).not.toBe(" plugins ·");
         if (count === "1") expect(nodes[1], state).not.toBe(" plugins ·");
         expect(nodes[3], state).toBe(translate(state) ?? state);
@@ -309,6 +331,25 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
       byId("detail").textContent = "Next Dec 24, 2026";
       await settle();
       expectPlaced(byId("detail").textContent, "plugin-schedule", "Next Dec 24, 2026", "Dec 24, 2026");
+    });
+
+    it("reads the detail again when only the glyph turns, an error that reads like the date", async () => {
+      start(schedules(schedule("Clock", "Scheduled", "Next Dec 23, 2026")));
+      expectPlaced(byId("detail").textContent, "plugin-schedule", "Next Dec 23, 2026", "Dec 23, 2026");
+      document.querySelector("svg[data-icon]")!.setAttribute("data-icon", "CircleX");
+      await settle();
+      expect(byId("detail").textContent).toBe("Next Dec 23, 2026");
+      document.querySelector("svg[data-icon]")!.setAttribute("data-icon", "CircleCheck");
+      await settle();
+      expectPlaced(byId("detail").textContent, "plugin-schedule", "Next Dec 23, 2026", "Dec 23, 2026");
+      // bb draws the glyph anew.
+      const root = document.querySelector("[data-icon-root]")!;
+      const glyph = document.createElement("span");
+      glyph.dataset.iconRoot = "";
+      glyph.innerHTML = '<svg data-icon="CircleX"></svg>';
+      root.replaceWith(glyph);
+      await settle();
+      expect(byId("detail").textContent).toBe("Next Dec 23, 2026");
     });
 
     it("leaves a failed run's error, a detail without a date, and the same words elsewhere", () => {
@@ -410,15 +451,36 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
       expect(byId("hint").textContent).toBe("Already used by QA.");
       start(newProject("Already used by QA.", true, "New project", "Port"));
       expect(byId("hint").textContent).toBe("Already used by QA.");
+      // Another invalid field beside the prefix's.
+      start(
+        newProject(
+          "Already used by QA.",
+          true,
+          "New project",
+          "Prefix",
+          `<div class="space-y-1.5"><label>Port</label><input aria-invalid="true"><p id="hint-2">Already used by another process.</p></div>`,
+        ),
+      );
+      expectPlaced(byId("hint").textContent, "task-prefix", "Already used by QA.", "QA");
+      expect(byId("hint-2").textContent).toBe("Already used by another process.");
+      // Another plugin's dialog of the same markup.
+      start(newProject("Already used by QA.").replace('data-bb-plugin="tasks"', 'data-bb-plugin="acme"'));
+      expect(byId("hint").textContent).toBe("Already used by QA.");
     });
 
-    it("gives the hint its English back once the field is valid again", async () => {
+    it("reads the hint as bb turns it into its own hint and back", async () => {
       start(newProject("Already used by QA."));
       expectPlaced(byId("hint").textContent, "task-prefix", "Already used by QA.", "QA");
+      // The prefix is free again: bb writes its own hint, the field valid.
+      const ownHint = "Task keys use this prefix, e.g. TSK-12. Uppercase, unique.";
       byId("hint").previousElementSibling!.setAttribute("aria-invalid", "false");
-      byId("dlg-title").textContent = "New project";
+      byId("hint").textContent = ownHint;
       await settle();
-      expect(byId("hint").textContent).toBe("Already used by QA.");
+      expect(byId("hint").textContent).toBe(translate(ownHint) ?? ownHint);
+      byId("hint").previousElementSibling!.setAttribute("aria-invalid", "true");
+      byId("hint").textContent = "Already used by QA Board.";
+      await settle();
+      expectPlaced(byId("hint").textContent, "task-prefix", "Already used by QA Board.", "QA Board");
     });
   });
 
@@ -438,7 +500,7 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
       expect(byId("choice").textContent).toBe("Fenced code blocks");
     });
 
-    it("reads a plugin's description in a choice's menu, its id and its own description as written", () => {
+    it.each([false, true])("reads a plugin's description in a choice's menu (a phone's drawer: %s), its id and its own description as written", (drawer) => {
       for (const first of [
         ["Automatic", "Chooses Mermaid (acme-mermaid)."],
         ["Not chosen", "Shows a plugin picker in the message, with the directive text, until you pick a plugin."],
@@ -449,7 +511,8 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
             ["Mermaid", "acme-mermaid plugin. Renders Mermaid diagrams."],
             ["Charts", "acme-charts plugin. Draws charts; see the docs plugin. It needs a key."],
             ["Inline vis (from bb)", "Renders the inline-vis plugin. Live HTML."],
-          ]),
+            ["Charts (from bb)", "Charting plugin. Live HTML."],
+          ], drawer),
         );
         expect(byId("item-0").textContent, first[0]).toBe(translate(first[1]) ?? first[1]);
         expectPlaced(byId("item-1").textContent, "renderer-choice", "acme-mermaid plugin. Renders Mermaid diagrams.", [
@@ -461,9 +524,21 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
           "acme-charts",
           "Draws charts; see the docs plugin. It needs a key.",
         ]);
-        // A bundled plugin's own words (no id before " plugin.") stay as written.
+        // A bundled plugin's own words stay as written, also where they read like the shape.
         expect(byId("item-3").textContent).toBe("Renders the inline-vis plugin. Live HTML.");
+        expect(byId("item-4").textContent).toBe("Charting plugin. Live HTML.");
       }
+    });
+
+    it("gives a description its English back once bb's first item goes", async () => {
+      start(choiceMenu([["Automatic", "Chooses Mermaid (acme-mermaid)."], ["Mermaid", "acme-mermaid plugin. Renders Mermaid diagrams."]]));
+      expectPlaced(byId("item-1").textContent, "renderer-choice", "acme-mermaid plugin. Renders Mermaid diagrams.", [
+        "acme-mermaid",
+        "Renders Mermaid diagrams.",
+      ]);
+      byId("item-0").closest('[role="menuitem"]')!.remove();
+      await settle();
+      expect(byId("item-1").textContent).toBe("acme-mermaid plugin. Renders Mermaid diagrams.");
     });
 
     it("leaves the same words in the menu of an AI service, whose items show a service's own status", () => {
@@ -523,6 +598,11 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
         expect(dictionary[english], english).toBeDefined();
         expect(byId("placeholder").textContent, english).toBe(dictionary[english]);
       }
+      // A third-party plugin whose registration has the other slot's built-in title.
+      start(crashed("thread-list", "Composer stopped working."));
+      expectPlaced(byId("placeholder").textContent, "plugin-crash", "Composer stopped working.", "Composer");
+      start(crashed("composer", "Thread list stopped working."));
+      expectPlaced(byId("placeholder").textContent, "plugin-crash", "Thread list stopped working.", "Thread list");
       start(crashed("composer", "Project: QA stopped working."));
       expectPlaced(byId("placeholder").textContent, "plugin-crash", "Project: QA stopped working.", "Project: QA");
       start(crashed("composer", "Tests stopped working.", "failed") + `<p id="free">Tests stopped working.</p>`);
@@ -542,8 +622,10 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
     it("titles the log's dialog", () => {
       for (const english of ["Codex install log", "Settings update log"]) {
         const name = english.replace(/ (install|update) log$/, "");
-        start(logDialog(english));
-        expectPlaced(byId("log-title").textContent, "provider-cli-job", english, name);
+        for (const drawer of [false, true]) {
+          start(logDialog(english, undefined, drawer));
+          expectPlaced(byId("log-title").textContent, "provider-cli-job", english, name);
+        }
       }
     });
 

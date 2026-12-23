@@ -1225,7 +1225,7 @@ in its place, never for another label of the same shape.
 | `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Installation von `{name}` fehlgeschlagen |
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Update von `{name}` fehlgeschlagen |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Installationsprotokoll von `{name}` |
-| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Updateprotokoll von `{name}` |
+| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Update-Protokoll von `{name}` |
 
 ## The sidebar's usage panel
 

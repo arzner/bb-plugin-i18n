@@ -6350,7 +6350,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} code blocks", text: "Блоки коду {name}", place: "renderer-choice" },
   { en: "{name} plugin. {name2}", text: "Плагін {name}. {name2}", place: "renderer-choice" },
   { en: "{name} crashed", text: "{name}: збій", place: "plugin-crash" },
-  { en: "{name} stopped working.", text: "{name} більше не працює.", place: "plugin-crash" },
+  { en: "{name} stopped working.", text: "«{name}» більше не працює.", place: "plugin-crash" },
   { en: "{name} install failed", text: "Не вдалося встановити {name}", place: "provider-cli-job" },
   { en: "{name} update failed", text: "Не вдалося оновити {name}", place: "provider-cli-job" },
   { en: "{name} install log", text: "Журнал встановлення {name}", place: "provider-cli-job" },

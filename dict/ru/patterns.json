@@ -1130,9 +1130,9 @@
   { "en": "{name} code blocks", "ru": "Блоки кода {name}", "place": "renderer-choice" },
   { "en": "{name} plugin. {name2}", "ru": "Плагин {name}. {name2}", "place": "renderer-choice" },
   { "en": "{name} crashed", "ru": "{name}: сбой", "place": "plugin-crash" },
-  { "en": "{name} stopped working.", "ru": "{name} больше не работает.", "place": "plugin-crash" },
+  { "en": "{name} stopped working.", "ru": "«{name}» больше не работает.", "place": "plugin-crash" },
   { "en": "{name} install failed", "ru": "Не удалось установить {name}", "place": "provider-cli-job" },
   { "en": "{name} update failed", "ru": "Не удалось обновить {name}", "place": "provider-cli-job" },
   { "en": "{name} install log", "ru": "Лог установки {name}", "place": "provider-cli-job" },
-  { "en": "{name} update log", "ru": "Лог обновления {name}", "place": "provider-cli-job" }
+  { "en": "{name} update log", "ru": "Журнал обновления {name}", "place": "provider-cli-job" }
 ]

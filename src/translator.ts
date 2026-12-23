@@ -708,6 +708,8 @@ const TOLD_TEXT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPla
 );
 /** Their scopes, one selector. */
 const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
+/** bb's icon, or the root of one (a glyph). */
+const GLYPH = "[data-icon], [data-icon-root]";
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
 const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
 /** The developer plugins (#160): their pages and panels, by the plugin bb names on their root. */
@@ -2289,6 +2291,7 @@ export class Translator {
           // Above the queue a retry's wait is told by its icon (#390), and a
           // system notice's kind anywhere (#389).
           if (target.parentElement?.matches(QUEUED_CHANGES) === true) this.queue.add(target.parentElement);
+          if (places !== null) this.queueGlyphRow(target);
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -2350,6 +2353,8 @@ export class Translator {
           if (places !== null) this.queueToldLabels(added);
           // A timeline row's leading icon bb added beside its title (#358).
           if (added.nodeType === Node.ELEMENT_NODE) this.queueIconRow(added as Element);
+          // A schedule's glyph bb drew anew (#375).
+          if (places !== null && added.nodeType === Node.ELEMENT_NODE && (added as Element).matches(GLYPH)) this.queueGlyphRow(added as Element);
           // A tool card's ask bb put in place of another (#379).
           if (places !== null && added.nodeType === Node.ELEMENT_NODE && (added as Element).matches(APPROVAL_TOOL_SELECTOR)) {
             this.queueToolCard(added);
@@ -2559,6 +2564,18 @@ export class Translator {
         }
       }
     }
+  }
+
+  /**
+   * bb's glyph in a row's header changed (`element`, an icon or its root):
+   * a plugin's schedule tells its next run from the last run's error by it
+   * (#375, `plugin-schedule`), also where the error reads like the date, so
+   * the row's cells are read again.
+   */
+  private queueGlyphRow(element: Element): void {
+    const row = element.closest('th[scope="row"]')?.parentElement;
+    if (row?.localName !== "tr") return;
+    for (const cell of row.children) if (cell.localName === "td") this.requeueTexts(cell);
   }
 
   /**
@@ -3980,17 +3997,18 @@ export class Translator {
    * in a place of the table (#375): an element `told.at` in its closest
    * `told.scope`, not the label's own nor one around it, whose whole text read
    * as bb's English (our translations under it read as their originals) is
-   * one of `told.english` with `names`, the values the label holds.
+   * one of `told.english` with `names`, the values the label holds; with
+   * `told.absent`, whether none is.
    */
   private labelTold(element: Element, told: LabelTold, names: readonly string[]): boolean {
     const scope = element.closest(told.scope);
-    if (scope === null) return false;
+    if (scope === null) return told.absent === true;
     for (const candidate of scope.querySelectorAll(told.at)) {
       if (candidate.contains(element)) continue;
       const text = this.englishTextOf(candidate, true, TOLD_TEXT_LENGTH).trim();
-      if (text.length > 0 && told.english.some((english) => toldHolds(english, names, text))) return true;
+      if (text.length > 0 && told.english.some((english) => toldHolds(english, names, text))) return told.absent !== true;
     }
-    return false;
+    return told.absent === true;
   }
 
   /**

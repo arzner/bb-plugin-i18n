@@ -1130,7 +1130,7 @@
   { "en": "{name} code blocks", "uk": "Блоки коду {name}", "place": "renderer-choice" },
   { "en": "{name} plugin. {name2}", "uk": "Плагін {name}. {name2}", "place": "renderer-choice" },
   { "en": "{name} crashed", "uk": "{name}: збій", "place": "plugin-crash" },
-  { "en": "{name} stopped working.", "uk": "{name} більше не працює.", "place": "plugin-crash" },
+  { "en": "{name} stopped working.", "uk": "«{name}» більше не працює.", "place": "plugin-crash" },
   { "en": "{name} install failed", "uk": "Не вдалося встановити {name}", "place": "provider-cli-job" },
   { "en": "{name} update failed", "uk": "Не вдалося оновити {name}", "place": "provider-cli-job" },
   { "en": "{name} install log", "uk": "Журнал встановлення {name}", "place": "provider-cli-job" },

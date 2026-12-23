@@ -1223,11 +1223,11 @@ in its place, never for another label of the same shape.
 | `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Блоки кода `{name}` |
 | `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | Плагин `{name}`. `{name2}` |
 | `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`: сбой |
-| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` больше не работает. |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | «`{name}`» больше не работает. |
 | `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Не удалось установить `{name}` |
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Не удалось обновить `{name}` |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Лог установки `{name}` |
-| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Лог обновления `{name}` |
+| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Журнал обновления `{name}` |
 
 ## The sidebar's usage panel
 

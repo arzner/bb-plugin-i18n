@@ -1132,5 +1132,5 @@
   { "en": "{name} install failed", "de": "Installation von {name} fehlgeschlagen", "place": "provider-cli-job" },
   { "en": "{name} update failed", "de": "Update von {name} fehlgeschlagen", "place": "provider-cli-job" },
   { "en": "{name} install log", "de": "Installationsprotokoll von {name}", "place": "provider-cli-job" },
-  { "en": "{name} update log", "de": "Updateprotokoll von {name}", "place": "provider-cli-job" }
+  { "en": "{name} update log", "de": "Update-Protokoll von {name}", "place": "provider-cli-job" }
 ]

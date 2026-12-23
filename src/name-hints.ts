@@ -356,14 +356,17 @@ export type LabelValue = "line" | "version" | "date" | "id";
 /**
  * bb's own words beside a label that tell its place (`LabelPlace.told`): an
  * element `at` in the label's closest `scope` (not the label's own element)
- * whose whole text, read as bb's English, is one of `english`. There
- * `{name}` (`{name2}`) stands for the name the label holds, exactly as it
- * holds it, and `{}` for any text of one line.
+ * whose whole text, read as bb's English, is one of `english`; with
+ * `absent`, no such element. There `{name}` (`{name2}`) stands for the name
+ * the label holds, exactly as it holds it, and `{}` for any text of one
+ * line.
  */
 export interface LabelTold {
   readonly scope: string;
   readonly at: string;
   readonly english: readonly string[];
+  /** These words must not stand there: no element `at` reads one of `english` (a claimant bb marks as its own). */
+  readonly absent?: true;
 }
 
 /**
@@ -428,6 +431,12 @@ export interface LabelPlace {
 export function toldOf(row: LabelPlace): readonly LabelTold[] {
   return row.told === undefined ? [] : "scope" in row.told ? [row.told as LabelTold] : (row.told as readonly LabelTold[]);
 }
+
+/**
+ * A menu of bb's choices (PluginChoiceSettings `z`): Radix's `role="menu"`,
+ * or on a phone the drawer's list bb draws instead (index `vL`).
+ */
+const CHOICE_MENU = '[role="menu"], div.flex.flex-col.overflow-y-auto.p-2';
 
 /**
  * The places of the table (#375, bb 0.52). A label there reads, in this
@@ -716,19 +725,20 @@ export const LABEL_PLACES = [
     reread: "[data-server-move-overlay] p",
     told: { scope: "[data-server-move-overlay]", at: "h2", english: ["Server moved to {}"] },
   },
-  // Tasks, the dialog that creates a project (`Kd`): the hint under the
-  // prefix field while another project uses it (`Ft`: the field's label,
-  // its input, the hint).
+  // Tasks, the dialog that creates a project (`Kd`; the plugin's portals
+  // carry its id, `ut`): the hint under the prefix field while another
+  // project uses it (`Ft`: the field's label, its input, the hint), told by
+  // the dialog's title and that field's own label.
   {
     place: "task-prefix",
     where: "Tasks, the dialog that creates a project: the prefix field's hint (the other project's name)",
     shapes: ["Already used by {name}."],
     holds: ["text"],
-    element: '[role="dialog"] div.space-y-1\\.5 > input[aria-invalid="true"] + p',
-    reread: '[role="dialog"] div.space-y-1\\.5 > p',
+    element: '[data-bb-plugin="tasks"] div.space-y-1\\.5 > input[aria-invalid="true"] + p',
+    reread: '[data-bb-plugin="tasks"] div.space-y-1\\.5 > p',
     told: [
       { scope: '[role="dialog"]', at: "h2", english: ["New project"] },
-      { scope: '[role="dialog"]', at: 'div.space-y-1\\.5:has(> input[aria-invalid="true"]) > label', english: ["Prefix"] },
+      { scope: '[data-bb-plugin="tasks"] div.space-y-1\\.5', at: ":scope > label", english: ["Prefix"] },
     ],
   },
   // Settings, the card of the plugins that draw code blocks and directives
@@ -737,7 +747,9 @@ export const LABEL_PLACES = [
   // and describes; and in a choice's menu, the description of a plugin that
   // claims it, its id before its own description (`B`), in a menu whose
   // first item is bb's "Automatic" or "Not chosen" of these choices (the
-  // menu of an AI service shows a service's own status there, `Da`).
+  // menu of an AI service shows a service's own status there, `Da`), on a
+  // phone the drawer bb draws instead (`vL`, `bL`: no `role="menu"`, the
+  // items keep theirs), never under a plugin bb bundles.
   {
     place: "renderer-choice",
     where: "Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description)",
@@ -755,15 +767,18 @@ export const LABEL_PLACES = [
     where: "Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description)",
     shapes: ["{name} plugin. {name2}"],
     holds: ["text"],
-    element: '[role="menu"] > [role="menuitem"]:not(:first-child) > span.flex-col > span.text-xs:last-child',
+    element: '[role="menuitem"]:not(:first-child) > span.flex-col > span.text-xs:last-child',
+    reread: '[role="menuitem"] > span.flex-col > span.text-xs:last-child',
     value: ["id", "line"],
     told: [
-      { scope: '[role="menu"]', at: ':scope > [role="menuitem"]:first-child > span.flex-col > span.font-medium', english: ["Automatic", "Not chosen"] },
+      { scope: CHOICE_MENU, at: ':scope > [role="menuitem"]:first-child > span.flex-col > span.font-medium', english: ["Automatic", "Not chosen"] },
       {
-        scope: '[role="menu"]',
+        scope: CHOICE_MENU,
         at: ':scope > [role="menuitem"]:first-child > span.flex-col > span.text-xs:last-child',
         english: ["Chooses {}.", "Shows a plugin picker in the message, with the directive text, until you pick a plugin."],
       },
+      // A plugin bb bundles writes its own description there (`B`, "<title> (from bb)").
+      { scope: '[role="menuitem"]', at: ":scope > span.flex-col > span.font-medium", english: ["{} (from bb)"], absent: true },
     ],
   },
   // A plugin's composer or thread list that crashed: the toast's title,
@@ -814,12 +829,22 @@ export const LABEL_PLACES = [
     where: "a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title)",
     shapes: ["{name} stopped working."],
     holds: ["text"],
-    element: '[data-composer-placeholder="crashed"] > span:first-child, [data-thread-list-placeholder="crashed"] > span:first-child',
-    own: ["Composer", "Thread list"],
+    element: '[data-composer-placeholder="crashed"] > span:first-child',
+    own: ["Composer"],
+  },
+  {
+    place: "plugin-crash",
+    where: "a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title)",
+    shapes: ["{name} stopped working."],
+    holds: ["text"],
+    element: '[data-thread-list-placeholder="crashed"] > span:first-child',
+    own: ["Thread list"],
   },
   // A provider CLI's install or update that failed (root-compose `qa`): the
   // toast's title, told by bb's "View log" in the same toast, and the
-  // title of the dialog that shows the log (ProviderCliInstallLogDialog).
+  // title of the dialog that shows the log (ProviderCliInstallLogDialog; on
+  // a phone in a drawer, its content in bb's `div.grid`, thread-and-compose
+  // `ya`).
   {
     place: "provider-cli-job",
     where: "a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name)",
@@ -833,7 +858,7 @@ export const LABEL_PLACES = [
     where: "a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name)",
     shapes: ["{name} install log", "{name} update log"],
     holds: ["text"],
-    element: '[role="dialog"]:has(> div.relative > pre) > div > h2',
+    element: '[role="dialog"]:has(> div.relative > pre) > div > h2, [role="dialog"] div.grid:has(> div.relative > pre) > div > h2',
   },
 ] as const satisfies readonly LabelPlace[];
 
