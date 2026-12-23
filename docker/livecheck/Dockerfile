@@ -5,7 +5,7 @@
 # limits it to package.json, package-lock.json and the entrypoint.
 #
 # Layers, from the one that changes least:
-#   1. Debian, Google Chrome and the CJK font CI installs (shared by every tag);
+#   1. Debian, Google Chrome and Debian's CJK font (shared by every tag);
 #   2. bb-app at BB_APP_VERSION (one per bb version, from dict/source/meta.json);
 #   3. the plugin's npm dependencies from package-lock.json;
 #   4. the entrypoint.
@@ -13,7 +13,8 @@
 FROM node:24-bookworm-slim
 
 # Google Chrome stable, the browser CI's runner has and `channel: "chrome"`
-# finds; fonts-noto-cjk as in the CI job, so zh-CN renders Han characters;
+# finds; Debian's fonts-noto-cjk (CI pins Ubuntu 26.04's, a newer version:
+# #417), so zh-CN renders Han characters;
 # iproute2 and iptables for the entrypoint's isolation; git because bb expects it.
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \

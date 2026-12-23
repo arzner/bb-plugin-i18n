@@ -30,13 +30,16 @@ runs:
       with:
         path: ~/.bb-app
         key: ${{ steps.meta.outputs.key }}
+    # A time limit per try and three tries (.github/scripts/retry.sh).
     - name: Install bb-app (cache miss)
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       env:
         VERSION: ${{ steps.meta.outputs.version }}
         PREFIX: ${{ steps.meta.outputs.prefix }}
-      run: npm install -g --prefix "$PREFIX" "bb-app@$VERSION" --no-audit --no-fund
+      run: |
+        bash "$GITHUB_ACTION_PATH/../../scripts/retry.sh" 2 \
+          npm install -g --prefix "$PREFIX" "bb-app@$VERSION" --no-audit --no-fund
     # Saved right after the install, not at the end of the job: a later failing
     # step must not throw the install away.
     - if: steps.cache.outputs.cache-hit != 'true'
