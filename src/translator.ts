@@ -1750,10 +1750,8 @@ export class Translator {
    * matches or what bb's words around a name read (#402): a hint written
    * (ours, given back, or a custom element's answer to it), a text of ours
    * that turns empty or stops being empty (`:empty`), a stylesheet of ours,
-   * bb's changes taken in (`receive`), and the start of each walk of
-   * `translateSubtree` from outside, as bb may have changed the page since
-   * in ways the observer does not report (a class). What `clearOfNames`
-   * knows holds while it stays the same.
+   * and bb's changes taken in (`receive`). What `clearOfNames` knows holds
+   * while it stays the same.
    */
   private pageEpoch = 0;
   /** How deep `translateSubtree` runs: only there is `clearOfNames` read and written. */
@@ -1764,9 +1762,11 @@ export class Translator {
    * `pageEpoch` that was known at (#402). The walk knows it for each
    * element it takes in whose parent it knew it for, and a full look knows
    * it for the element and its ancestors, so a text or a hint the walk
-   * reaches asks no selector of its ancestors again.
+   * reaches asks no selector of its ancestors again. Forgotten when the
+   * walk ends: bb may change the page before the next one in ways the
+   * observer does not report (a class).
    */
-  private readonly clearOfNames = new WeakMap<Element, number>();
+  private readonly clearOfNames = new Map<Element, number>();
 
   private readonly writtenAttributes = new WeakMap<
     Element,
@@ -2558,13 +2558,13 @@ export class Translator {
    * `moved`: bb added `node` (`RowLook`), so a text of ours in it moved.
    */
   private translateSubtree(node: Node, protectedAreas: boolean, moved = false): void {
-    // What a walk knows of names (`clearOfNames`) holds for that walk only.
-    if (this.walkDepth === 0) this.pageEpoch += 1;
     this.walkDepth += 1;
     try {
       this.walkSubtree(node, protectedAreas, moved);
     } finally {
       this.walkDepth -= 1;
+      // What the walk knew of names holds for that walk only.
+      if (this.walkDepth === 0 && this.clearOfNames.size > 0) this.clearOfNames.clear();
     }
   }
 
