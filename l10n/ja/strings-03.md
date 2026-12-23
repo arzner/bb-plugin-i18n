@@ -568,11 +568,19 @@
 | Model sign-ins | モデルのサインイン | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | モデル | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | Modified | 変更済み | plugin git (label) | `src/bb-0.51-08.json` |
+| Monaco: copy path of current file | Monaco: 現在のファイルのパスをコピー | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: 現在のファイルの相対パスをコピー | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: レベル 1 まで折りたたむ |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: レベル 2 まで折りたたむ |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: レベル 3 まで折りたたむ |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: レベル 4 まで折りたたむ |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: レベル 5 まで折りたたむ |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: 再帰的に折りたたむ | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: 選択した行を昇順に並べ替え | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: 選択した行を降順に並べ替え | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: すべて展開 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: カーソル位置で展開 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: 再帰的に展開する | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | 監視しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Monitoring | 監視中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Monthly | 月間 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
@@ -1007,13 +1015,5 @@
 | Open PRs | オープンな PR | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | クイックパレットを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open server settings | サーバー設定を開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open settings | 設定を開く | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
-| Open settings to add or manage bb servers. | 設定を開いて bb サーバーを追加・管理します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open source | ソースを開く | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
-| Open System Settings | システム設定を開く | SettingsView (text) | `src/bb-0.51-04.json` |
-| Open Tasks | タスクを開く | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Open terminal | ターミナルを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open terminal link? | ターミナルのリンクを開きますか？ | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
-| Open TestFlight | TestFlight を開く | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

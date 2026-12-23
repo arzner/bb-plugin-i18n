@@ -534,11 +534,19 @@
 | Model sign-ins | Вхід до провайдерів моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Моделі | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Змінено | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: copy path of current file | Monaco: копіювати шлях до поточного файлу | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: копіювати відносний шлях до поточного файлу | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: згорнути до рівня 1 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: згорнути до рівня 2 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: згорнути до рівня 3 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: згорнути до рівня 4 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: згорнути до рівня 5 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: згорнути рекурсивно | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: сортувати виділені рядки за зростанням | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: сортувати виділені рядки за спаданням | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: розгорнути все | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: розгорнути в позиції курсора | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: розгорнути рекурсивно | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | Відстежено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | Відстежує | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | Щомісяця | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1008,13 +1016,5 @@
 | Open visible sidebar thread 2. | Відкрити 2-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 3. | Відкрити 3-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 4. | Відкрити 4-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 5. | Відкрити 5-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 6. | Відкрити 6-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 7. | Відкрити 7-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 8. | Відкрити 8-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 9. | Відкрити 9-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open web links inside bb. | Відкривати вебпосилання всередині bb. | SettingsView (description) | `src/bb-0.51-04.json` |
-| Open with | Відкрити за допомогою | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open with built-in preview | Відкрити у вбудованому перегляді | thread-detail (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

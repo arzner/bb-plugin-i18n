@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set up, but not answering yet | Configurado, pero aún no responde | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | Fija qué carpetas del proyecto reciben worktrees en los worktrees listos de una máquina | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Define el icono de la máquina y si avisa cuando está sin conexión. bb lo detecta a partir del hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| Setting up | Configurando | plugin-frontend (text) | `src/bb-0.52-01.json` |
+| Setting up environment... | Configurando entorno... | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up Tailscale Serve… | Configurando Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Setting up workspace... | Preparando el espacio de trabajo... |  | `src/bb-0.51-06.json` |
+| Setting up... | Preparando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
 | Settings (Ctrl + ,) | Ajustes (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
 | Settings (⌘ ,) | Ajustes (⌘ ,) |  | `src/bb-0.52-templates.json` |
@@ -1001,13 +1009,5 @@
 | Version | Versión | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
 | Video | Vídeo | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
 | Video editor | Editor de vídeo | thread-detail (title) | `src/bb-0.51-07.json` |
-| View all | Ver todo | ToolsView (text) | `src/bb-0.51-07.json` |
-| View details | Ver detalles | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
-| View installed plugin | Ver plugin instalado | ToolsView (label) | `src/bb-0.51-07.json` |
-| View listing | Ver ficha | ToolsView (label) | `src/bb-0.51-07.json` |
-| View log | Ver registro | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
-| View on GitHub | Ver en GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
-| view on GitHub ↗ | ver en GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
-| View provider usage in plugin settings and an optional sidebar footer card. | Consulta el uso de proveedores en los ajustes del plugin y en una tarjeta opcional del pie de la barra lateral. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

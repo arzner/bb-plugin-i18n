@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Value | 값 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
+| Value copied | 값 복사됨 | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
+| Variable name already exists. | 이미 있는 변수 이름입니다. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
+| Vault | 보관소 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Vault host | 보관소 호스트 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Version | 버전 | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
+| Video | 동영상 | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
+| Video editor | 동영상 편집기 | thread-detail (title) | `src/bb-0.51-07.json` |
 | View all | 모두 보기 | ToolsView (text) | `src/bb-0.51-07.json` |
 | View details | 세부 정보 보기 | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
 | View installed plugin | 설치된 플러그인 보기 | ToolsView (label) | `src/bb-0.51-07.json` |

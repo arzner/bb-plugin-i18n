@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open visible sidebar thread 6. | Abre el hilo visible 6 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 7. | Abre el hilo visible 7 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 8. | Abre el hilo visible 8 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 9. | Abre el hilo visible 9 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open web links inside bb. | Abre los enlaces web dentro de bb. | SettingsView (description) | `src/bb-0.51-04.json` |
+| Open with | Abrir con | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open with built-in preview | Abrir con la vista previa integrada | thread-detail (label) | `src/bb-0.51-04.json` |
+| Open Workspace | Abrir espacio de trabajo |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Abrir ajustes de worktrees, como los worktrees listos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI (ChatGPT subscription) | OpenAI (suscripción a ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1002,13 +1010,5 @@
 | Set up outside bb, so bb won't remove it | Configurado fuera de bb, así que bb no lo quitará | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Configura Tailscale Serve para bb en Ajustes → Tailscale o ejecuta bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
 | Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Configura Tailscale Serve para este bb (puerto 443, o el puerto propio de bb si el 443 está ocupado) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Set up, but not answering yet | Configurado, pero aún no responde | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | Fija qué carpetas del proyecto reciben worktrees en los worktrees listos de una máquina | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Define el icono de la máquina y si avisa cuando está sin conexión. bb lo detecta a partir del hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| Setting up | Configurando | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | Configurando entorno... | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Configurando Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Setting up workspace... | Preparando el espacio de trabajo... |  | `src/bb-0.51-06.json` |
-| Setting up... | Preparando... | thread-detail (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

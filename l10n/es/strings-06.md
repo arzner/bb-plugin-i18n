@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View all | Ver todo | ToolsView (text) | `src/bb-0.51-07.json` |
+| View details | Ver detalles | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
+| View installed plugin | Ver plugin instalado | ToolsView (label) | `src/bb-0.51-07.json` |
+| View listing | Ver ficha | ToolsView (label) | `src/bb-0.51-07.json` |
+| View log | Ver registro | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
+| View on GitHub | Ver en GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| view on GitHub ↗ | ver en GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | Consulta el uso de proveedores en los ajustes del plugin y en una tarjeta opcional del pie de la barra lateral. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
 | View the failed bb update | Ver la actualización fallida de bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
 | Viewed | Visto | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
 | Viewed files | Archivos vistos | plugin git (text) | `src/bb-0.52-04.json` |

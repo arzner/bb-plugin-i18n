@@ -99,11 +99,19 @@
 | Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: copy path of current file | Monaco: 复制当前文件的路径 | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: 复制当前文件的相对路径 | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: 折叠到第 1 级 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: 折叠到第 2 级 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: 折叠到第 3 级 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: 折叠到第 4 级 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: 折叠到第 5 级 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: 以递归方式折叠 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: 按升序排列所选行 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: 按降序排列所选行 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: 全部展开 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: 在光标处展开 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: 以递归方式展开 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | 已监控 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Monitoring | 正在监控 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Monthly | 每月 | plugin provider-acp (label) | `src/bb-0.51-09.json` |
@@ -1006,13 +1014,5 @@
 | Product updates and what we’re building next. No spam. | 产品动态以及我们接下来要构建的内容，无垃圾邮件。 |  | `src/bb-0.51-03.json` |
 | Progress update | 进度更新 |  | `src/bb-0.51-03.json` |
 | Progressive Skill | *same as English* |  | `src/bb-0.51-03.json` |
-| Progressive Skill plugin details | Progressive Skill 插件详情 |  | `src/bb-0.51-03.json` |
-| Progressive Skill settings | Progressive Skill 设置 |  | `src/bb-0.51-03.json` |
-| Project | 项目 | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.51-14.json` |
-| Project (Off) | 项目（关） |  | `core.json` |
-| Project checkout | 项目工作副本 | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | 项目工作副本会保留在其磁盘上，但其环境将变为只读历史记录，在重新配对之前它无法运行新的工作。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Project commands | 项目命令 | plugin-frontend (project-command) | `src/bb-0.51-08.json` |
-| Project default | 项目默认 | plugin automations, plugin tasks (project-default, text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

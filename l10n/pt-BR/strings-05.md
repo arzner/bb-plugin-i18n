@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set up machine access | Configurar acesso das máquinas | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
+| Set up outside bb, so bb won't remove it | Configurado fora do bb, então o bb não vai removê-lo | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Configure o Tailscale Serve para o bb em Ajustes → Tailscale, ou execute bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Configurar o Tailscale Serve para este bb (porta 443, ou a porta do próprio bb quando a 443 estiver ocupada) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
+| Set up, but not answering yet | Configurado, mas ainda sem responder | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | Definir quais pastas de projeto recebem worktrees nos worktrees prontos de uma máquina | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Define o ícone da máquina e se ela avisa quando fica offline. O bb detecta pelo hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| Setting up | Configurando | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | Configurando ambiente... | thread-detail (text) | `src/bb-0.52-01.json` |
 | Setting up Tailscale Serve… | Configurando o Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | Configurando espaço de trabalho... |  | `src/bb-0.51-06.json` |
@@ -1000,13 +1008,5 @@
 | User messages | Mensagens do usuário |  | `src/claude-code-context.json` |
 | Using the parent Account Pooler | Usando o Account Pooler pai | plugin account-pool (label) | `src/bb-0.52-04.json` |
 | Utilities | Utilitários | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Value | Valor | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
-| Value copied | Valor copiado | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
-| Variable name already exists. | O nome da variável já existe. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Vault | Cofre | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Vault host | Host do cofre | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Version | Versão | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
-| Video | Vídeo | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
-| Video editor | Editor de vídeo | thread-detail (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

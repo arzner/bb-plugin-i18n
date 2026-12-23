@@ -535,11 +535,19 @@
 | Model sign-ins | 模型登入 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: copy path of current file | Monaco: 複製目前檔案的路徑 | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: 複製目前檔案的相對路徑 | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: 摺疊到第 1 層 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: 摺疊到第 2 層 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: 摺疊到第 3 層 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: 摺疊到第 4 層 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: 摺疊到第 5 層 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: 以遞迴方式摺疊 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: 遞增排序選取的行 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: 遞減排序選取的行 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: 全部展開 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: 在游標處展開 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: 以遞迴方式展開 | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | 已監控 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | 正在監控 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | 每月 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1008,13 +1016,5 @@
 | Open thread 9 | 開啟對話 9 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 1. | 開啟側邊欄中第 1 個可見對話。 |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 2. | 開啟側邊欄中第 2 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 3. | 開啟側邊欄中第 3 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 4. | 開啟側邊欄中第 4 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 5. | 開啟側邊欄中第 5 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 6. | 開啟側邊欄中第 6 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 7. | 開啟側邊欄中第 7 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 8. | 開啟側邊欄中第 8 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 9. | 開啟側邊欄中第 9 個可見對話。 |  | `src/bb-0.51-12.json` |
-| Open web links inside bb. | 在 bb 內開啟網頁連結。 | SettingsView (description) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

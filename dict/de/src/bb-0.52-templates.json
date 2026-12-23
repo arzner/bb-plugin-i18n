@@ -872,6 +872,38 @@
     "de": "Monaco: bis Ebene 5 falten"
   },
   {
+    "en": "Monaco: fold recursively",
+    "de": "Monaco: rekursiv falten"
+  },
+  {
+    "en": "Monaco: unfold all",
+    "de": "Monaco: alle auffalten"
+  },
+  {
+    "en": "Monaco: unfold recursively",
+    "de": "Monaco: rekursiv auffalten"
+  },
+  {
+    "en": "Monaco: unfold at cursor",
+    "de": "Monaco: an der Cursorposition auffalten"
+  },
+  {
+    "en": "Monaco: sort selected lines ascending",
+    "de": "Monaco: ausgewählte Zeilen aufsteigend sortieren"
+  },
+  {
+    "en": "Monaco: sort selected lines descending",
+    "de": "Monaco: ausgewählte Zeilen absteigend sortieren"
+  },
+  {
+    "en": "Monaco: copy path of current file",
+    "de": "Monaco: Pfad der aktuellen Datei kopieren"
+  },
+  {
+    "en": "Monaco: copy relative path of current file",
+    "de": "Monaco: relativen Pfad der aktuellen Datei kopieren"
+  },
+  {
     "en": "Type: Included in plugin",
     "de": "Typ: Im Plugin enthalten"
   },

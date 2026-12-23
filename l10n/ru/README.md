@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6473 |
+| translated | 6481 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Clone \& continue |
 | [2](strings-02.md) | Clone destination | Fade out splits that do not have focus. |
 | [3](strings-03.md) | Fail a workflow after this total duratio… | Loading terminal |
-| [4](strings-04.md) | Loading the changelog… | Personal workspace |
-| [5](strings-05.md) | Personal — contains a thread open in spl… | Search shortcuts |
-| [6](strings-06.md) | Search skills | Thought |
-| [7](strings-07.md) | Thread | 🧠 Extended |
+| [4](strings-04.md) | Loading the changelog… | Permission request |
+| [5](strings-05.md) | Permission: Network access | Search plugins... |
+| [6](strings-06.md) | Search previous prompts and manage starr… | This thread's model options are still lo… |
+| [7](strings-07.md) | This thread’s machine was removed. You c… | 🧠 Extended |
 
 ## Templates
 

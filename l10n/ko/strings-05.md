@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set up machine access | 머신 액세스 설정 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
+| Set up outside bb, so bb won't remove it | bb 밖에서 설정되어 bb가 제거하지 않음 | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | 설정 → Tailscale에서 bb용 Tailscale Serve를 설정하거나 bb tailscale setup을 실행하세요 | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | 이 bb용 Tailscale Serve 설정(포트 443, 443이 사용 중이면 bb 자체 포트) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
+| Set up, but not answering yet | 설정되었지만 아직 응답하지 않음 | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | 머신의 준비된 워크트리에서 어떤 프로젝트 폴더에 워크트리를 만들지 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 머신 아이콘과 오프라인일 때 경고할지 여부를 설정합니다. bb가 하드웨어로 유형을 감지합니다. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| Setting up | 설정 중 | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | 환경 설정 중… | thread-detail (text) | `src/bb-0.52-01.json` |
 | Setting up Tailscale Serve… | Tailscale Serve 설정하는 중… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
@@ -1000,13 +1008,5 @@
 | User messages | 사용자 메시지 |  | `src/claude-code-context.json` |
 | Using the parent Account Pooler | 상위 Account Pooler 사용 중 | plugin account-pool (label) | `src/bb-0.52-04.json` |
 | Utilities | 유틸리티 | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Value | 값 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
-| Value copied | 값 복사됨 | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
-| Variable name already exists. | 이미 있는 변수 이름입니다. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Vault | 보관소 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Vault host | 보관소 호스트 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Version | 버전 | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
-| Video | 동영상 | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
-| Video editor | 동영상 편집기 | thread-detail (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

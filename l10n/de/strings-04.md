@@ -144,11 +144,19 @@
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
+| Monaco: copy path of current file | Monaco: Pfad der aktuellen Datei kopieren | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: relativen Pfad der aktuellen Datei kopieren | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: bis Ebene 1 falten |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: bis Ebene 2 falten |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: bis Ebene 3 falten |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: bis Ebene 4 falten |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: bis Ebene 5 falten |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: rekursiv falten | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: ausgewählte Zeilen aufsteigend sortieren | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: ausgewählte Zeilen absteigend sortieren | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: alle auffalten | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: an der Cursorposition auffalten | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: rekursiv auffalten | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | Überwacht | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Monitoring | Überwacht gerade | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Monthly | Monatlich | plugin provider-acp (label) | `src/bb-0.50-36.json` |
@@ -1006,13 +1014,5 @@
 | Plugins that ship with bb. | Plugins, die mit bb ausgeliefert werden. | marketplace (description) | `src/bb-0.50-26.json` |
 | Plugins → connect | *same as English* |  | `src/bb-0.50-11.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51.json` |
-| Point localhost links at this host. | localhost-Links auf diesen Host leiten. |  | `src/bb-0.50-11.json` |
-| Port | *same as English* | plugin connect (placeholder) | `src/bb-0.50-29.json` |
-| Port module to TS | Modul auf TS portieren |  | `src/bb-0.50-11.json` |
-| Port must be an integer between 1 and 65535 | Der Port muss eine ganze Zahl zwischen 1 und 65535 sein | plugin connect (text) | `src/bb-0.50-29.json` |
-| Port the settings panel | Einstellungsbereich portieren |  | `src/bb-0.50-11.json` |
-| Port to share | Freizugebender Port | plugin connect (aria-label) | `src/bb-0.50-29.json` |
-| Post front matter is not closed | Das Front Matter des Beitrags ist nicht geschlossen |  | `src/bb-0.50-11.json` |
-| Post must start with --- front matter | Der Beitrag muss mit Front Matter (---) beginnen |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

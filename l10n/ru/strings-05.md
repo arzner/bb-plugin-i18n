@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission: Network access | Разрешение: доступ к сети |  | `core.json` |
+| permissionModeRank(mode) | *same as English* |  | `src/wave2-12.json` |
+| Permissions | Разрешения | plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
+| Persistent DevBrowser desktop and headless sessions | Постоянные сессии DevBrowser на ПК и в безголовом режиме | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | Личное | plugin automations, plugin docs (placeholder, text) | `src/bb-0.50-plugins.json` |
+| Personal actions | Действия с разделом «Личное» |  | `core.json` |
+| Personal folder | Личная папка | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | Личное рабочее пространство |  | `src/bb-0.50-plugins.json` |
 | Personal — contains a thread open in split | Личное — есть тред, открытый рядом |  | `src/bb-0.52-templates.json` |
 | Personalize how bb looks and feels. | Настраивай внешний вид и ощущения от bb. | index, marketplace (description) | `src/bb-0.50.json` |
 | Perspectives | Перспективы |  | `src/wave6.json` |
@@ -999,13 +1007,5 @@
 | Search parent threads | Поиск родительских тредов | ThreadInfoEntries (aria-label, label) | `src/bb-0.50.json` |
 | Search plugins | Поиск плагинов | ToolsView (text) | `src/wave2-01.json` |
 | Search plugins... | Поиск плагинов... | ToolsView (searchPlaceholder) | `src/bb-0.50.json` |
-| Search previous prompts and manage starred prompts | Искать прошлые промпты и управлять избранными | plugin prompt-library (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Search previous prompts, star favorites, and insert them into the composer. | Ищи прошлые промпты, отмечай избранные звёздочкой и вставляй их в поле ввода. | marketplace, plugin prompt-library (description, manifest.description) | `src/bb-0.50-plugins.json` |
-| Search projects | Поиск проектов | root-compose (aria-label, label, placeholder) | `src/wave5.json` |
-| Search prompts | Поиск промптов | plugin prompt-library (aria-label, placeholder, title) | `src/bb-0.50-plugins.json` |
-| Search results | Результаты поиска | NewTabPage, SettingsView (aria-label, label) | `src/bb-0.50.json` |
-| Search scope | Область поиска | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
-| Search settings | Поиск по настройкам | SettingsSidebar, app-command-metadata (aria-label, text) | `src/wave5.json` |
-| Search shortcuts | Поиск горячих клавиш | SettingsView (placeholder) | `src/batch4.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

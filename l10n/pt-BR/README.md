@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5097 |
+| translated | 5105 |
 | kept in English on purpose | 55 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Could not change whether bb requires sig… |
 | [2](strings-02.md) | Could not check installed browsers. | How devices reach this server |
-| [3](strings-03.md) | How long a question card stays open wait… | Open web links inside bb. |
-| [4](strings-04.md) | Open with | Setting up |
-| [5](strings-05.md) | Setting up environment... | Video editor |
-| [6](strings-06.md) | View all | ⚡ agent |
+| [3](strings-03.md) | How long a question card stays open wait… | Open visible sidebar thread 2. |
+| [4](strings-04.md) | Open visible sidebar thread 3. | Set up by bb |
+| [5](strings-05.md) | Set up machine access | Utilities |
+| [6](strings-06.md) | Value | ⚡ agent |
 
 ## Templates
 

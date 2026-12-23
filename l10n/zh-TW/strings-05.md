@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set up machine access | 設定機器存取 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
+| Set up outside bb, so bb won't remove it | 在 bb 之外設定，因此 bb 不會移除它 | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | 在「設定 → Tailscale」中為 bb 設定 Tailscale Serve，或執行 bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | 為此 bb 設定 Tailscale Serve（連接埠 443；若 443 被佔用則使用 bb 自己的連接埠） | plugin tailscale (summary) | `src/bb-0.51-11.json` |
+| Set up, but not answering yet | 已設定，但尚未回應 | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | 設定在機器的預熱工作樹中哪些專案資料夾會獲得工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 設定機器的圖示以及離線時是否警告。bb 會依硬體偵測類型。 | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| Setting up | 設定中 | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | 正在設定環境… | thread-detail (text) | `src/bb-0.52-01.json` |
 | Setting up Tailscale Serve… | 正在設定 Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
@@ -1000,13 +1008,5 @@
 | User messages | 使用者訊息 |  | `src/claude-code-context.json` |
 | Using the parent Account Pooler | 正在使用上層 Account Pooler | plugin account-pool (label) | `src/bb-0.52-04.json` |
 | Utilities | 實用工具 | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Value | 值 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
-| Value copied | 值已複製 | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
-| Variable name already exists. | 變數名稱已存在。 | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Vault | 保存庫 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Vault host | 保存庫主機 | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Version | 版本 | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
-| Video | 影片 | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
-| Video editor | 影片編輯器 | thread-detail (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

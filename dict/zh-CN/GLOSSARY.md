@@ -49,6 +49,7 @@ English rather than get the wrong script.
 | memory (RAM) | 内存 | |
 | terminal | 终端 | |
 | filesystem | 文件系统 | |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | 折叠 / 展开 | |
 | snapshot (of a sandbox or a filesystem) | 快照 | |
 | compute (a cloud machine's running resource) | 计算资源 | |
 | panel | 面板 | |

@@ -892,6 +892,38 @@
     "ja": "Monaco: レベル 5 まで折りたたむ"
   },
   {
+    "en": "Monaco: fold recursively",
+    "ja": "Monaco: 再帰的に折りたたむ"
+  },
+  {
+    "en": "Monaco: unfold all",
+    "ja": "Monaco: すべて展開"
+  },
+  {
+    "en": "Monaco: unfold recursively",
+    "ja": "Monaco: 再帰的に展開する"
+  },
+  {
+    "en": "Monaco: unfold at cursor",
+    "ja": "Monaco: カーソル位置で展開"
+  },
+  {
+    "en": "Monaco: sort selected lines ascending",
+    "ja": "Monaco: 選択した行を昇順に並べ替え"
+  },
+  {
+    "en": "Monaco: sort selected lines descending",
+    "ja": "Monaco: 選択した行を降順に並べ替え"
+  },
+  {
+    "en": "Monaco: copy path of current file",
+    "ja": "Monaco: 現在のファイルのパスをコピー"
+  },
+  {
+    "en": "Monaco: copy relative path of current file",
+    "ja": "Monaco: 現在のファイルの相対パスをコピー"
+  },
+  {
     "en": "Type: Included in plugin",
     "ja": "種類：プラグインに同梱"
   },

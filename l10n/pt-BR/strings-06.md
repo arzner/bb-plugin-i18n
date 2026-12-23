@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Value | Valor | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
+| Value copied | Valor copiado | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
+| Variable name already exists. | O nome da variável já existe. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
+| Vault | Cofre | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Vault host | Host do cofre | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Version | Versão | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
+| Video | Vídeo | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
+| Video editor | Editor de vídeo | thread-detail (title) | `src/bb-0.51-07.json` |
 | View all | Ver tudo | ToolsView (text) | `src/bb-0.51-07.json` |
 | View details | Ver detalhes | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
 | View installed plugin | Ver plugin instalado | ToolsView (label) | `src/bb-0.51-07.json` |

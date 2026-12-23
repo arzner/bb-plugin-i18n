@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server switcher | Serverwechsler | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
+| Servers | Server | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/bb-0.50-01.json` |
+| Service | Dienst | ToolsView (text) | `src/bb-0.50-26.json` |
+| Service URL | Dienst-URL |  | `src/bb-0.50-13.json` |
+| Session cost | Sitzungskosten | thread-detail (text) | `src/bb-0.50-23.json` |
+| Session grant | Freigabe für die Sitzung | thread-detail (text) | `src/bb-0.50-23.json` |
+| Session grant: Network access | Freigabe für die Sitzung: Netzwerkzugriff |  | `core.json` |
+| Session Mode: Build | Sitzungsmodus: Build |  | `core.json` |
 | Session Mode: build | Sitzungsmodus: build |  | `src/bb-0.50-13.json` |
 | Session Mode: Bypass Permissions | Sitzungsmodus: Berechtigungen umgehen |  | `src/bb-0.50-13.json` |
 | Session Mode: Code | Sitzungsmodus: Code |  | `src/bb-0.50-13.json` |
@@ -1000,13 +1008,5 @@
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Schalte das aus, wenn deine Agent-CLIs außerhalb von bb aktualisiert werden. Diese Seite listet ihre Updates weiterhin. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Schalte das aus, um für alle neuen Runden die Standard-Service-Stufe zu verwenden, auch für Runden aus Nachrichten in der Warteschlange und Automatisierungen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | Turning off keeps this bb signed in to your bb account. | Nach dem Ausschalten bleibt dieses bb bei deinem bb-Konto angemeldet. | plugin connect (note) | `src/bb-0.50-29.json` |
-| Turning off… | Wird ausgeschaltet… | plugin connect (text) | `src/bb-0.50-29.json` |
-| turns merged PRs into concise customer-facing release notes with links and risk notes | macht aus gemergten PRs knappe Release Notes für Kunden, mit Links und Hinweisen zu Risiken | plugin skills (description) | `src/bb-0.50-26.json` |
-| Two more inputs could reuse this. Noted it on LIN-482. | Zwei weitere Eingaben könnten das wiederverwenden. In LIN-482 notiert. |  | `src/bb-0.50-14.json` |
-| Type | Typ | MachineSettingsView, plugin skills (aria-label, label) | `src/bb-0.50-26.json` |
-| Type a message before submitting it. | Gib eine Nachricht ein, bevor du sie sendest. | thread-detail (text) | `src/bb-0.50-23.json` |
-| Type a message first, then choose Send later. | Gib zuerst eine Nachricht ein und wähle dann „Später senden“. | plugin scheduled-send (description) | `src/bb-0.50-32.json` |
-| Type a message first, then save it as a draft. | Gib zuerst eine Nachricht ein und speichere sie dann als Entwurf. | plugin drafts (description) | `src/bb-0.50-29.json` |
-| Type a message first. | Gib zuerst eine Nachricht ein. | plugin-frontend, root-compose (text) | `src/bb-0.50-17.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

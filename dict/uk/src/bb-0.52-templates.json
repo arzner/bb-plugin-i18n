@@ -892,6 +892,38 @@
     "uk": "Monaco: згорнути до рівня 5"
   },
   {
+    "en": "Monaco: fold recursively",
+    "uk": "Monaco: згорнути рекурсивно"
+  },
+  {
+    "en": "Monaco: unfold all",
+    "uk": "Monaco: розгорнути все"
+  },
+  {
+    "en": "Monaco: unfold recursively",
+    "uk": "Monaco: розгорнути рекурсивно"
+  },
+  {
+    "en": "Monaco: unfold at cursor",
+    "uk": "Monaco: розгорнути в позиції курсора"
+  },
+  {
+    "en": "Monaco: sort selected lines ascending",
+    "uk": "Monaco: сортувати виділені рядки за зростанням"
+  },
+  {
+    "en": "Monaco: sort selected lines descending",
+    "uk": "Monaco: сортувати виділені рядки за спаданням"
+  },
+  {
+    "en": "Monaco: copy path of current file",
+    "uk": "Monaco: копіювати шлях до поточного файлу"
+  },
+  {
+    "en": "Monaco: copy relative path of current file",
+    "uk": "Monaco: копіювати відносний шлях до поточного файлу"
+  },
+  {
     "en": "Type: Included in plugin",
     "uk": "Тип: Входить до плагіна"
   },

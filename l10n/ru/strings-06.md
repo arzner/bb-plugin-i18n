@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Search previous prompts and manage starred prompts | Искать прошлые промпты и управлять избранными | plugin prompt-library (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Search previous prompts, star favorites, and insert them into the composer. | Ищи прошлые промпты, отмечай избранные звёздочкой и вставляй их в поле ввода. | marketplace, plugin prompt-library (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Search projects | Поиск проектов | root-compose (aria-label, label, placeholder) | `src/wave5.json` |
+| Search prompts | Поиск промптов | plugin prompt-library (aria-label, placeholder, title) | `src/bb-0.50-plugins.json` |
+| Search results | Результаты поиска | NewTabPage, SettingsView (aria-label, label) | `src/bb-0.50.json` |
+| Search scope | Область поиска | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
+| Search settings | Поиск по настройкам | SettingsSidebar, app-command-metadata (aria-label, text) | `src/wave5.json` |
+| Search shortcuts | Поиск горячих клавиш | SettingsView (placeholder) | `src/batch4.json` |
 | Search skills | Поиск навыков | plugin skills (searchPlaceholder) | `src/wave2-01.json` |
 | Search tasks | Поиск задач | plugin tasks (aria-label) | `src/bb-0.51.json` |
 | Search the focused terminal scrollback. | Поиск по скроллбэку выбранного терминала. | app-command-metadata (text) | `src/wave5.json` |
@@ -999,13 +1007,5 @@
 | This thread was deleted. | Этот тред был удалён. | index (body) | `src/wave2-02.json` |
 | This thread was forked from | Этот тред форкнут от | thread-detail (bodyLead) | `src/wave2-11.json` |
 | This thread's model options are still loading. | Параметры модели этого треда ещё загружаются. | thread-detail (text) | `src/bb-0.50.json` |
-| This thread’s machine was removed. You can still view its history. | Машина этого треда удалена. Его историю по-прежнему можно посмотреть. | plugin-frontend (removed) | `src/bb-0.50.json` |
-| This version is incompatible with bb. | Эта версия несовместима с bb. | ToolsView (text) | `src/bb-0.50.json` |
-| This version of the bb app can't sign in to bb on its own. | Эта версия приложения bb не может сама войти в bb. | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This website | Этот сайт |  | `src/wave2-11.json` |
-| This will open an application on this device. | Будет открыто приложение на этом устройстве. | ApplicationUrlDialogView (text) | `src/bb-0.50.json` |
-| This will stop current work. | Это остановит текущую работу. | ThreadArchiveDialog (text) | `src/bb-0.50.json` |
-| This workflow panel has invalid run parameters. | У этой панели воркфлоу недопустимые параметры запуска. | plugin workflows (text) | `src/bb-0.50-plugins.json` |
-| Thought | Подумал | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

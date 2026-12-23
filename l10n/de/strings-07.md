@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Turning off… | Wird ausgeschaltet… | plugin connect (text) | `src/bb-0.50-29.json` |
+| turns merged PRs into concise customer-facing release notes with links and risk notes | macht aus gemergten PRs knappe Release Notes für Kunden, mit Links und Hinweisen zu Risiken | plugin skills (description) | `src/bb-0.50-26.json` |
+| Two more inputs could reuse this. Noted it on LIN-482. | Zwei weitere Eingaben könnten das wiederverwenden. In LIN-482 notiert. |  | `src/bb-0.50-14.json` |
+| Type | Typ | MachineSettingsView, plugin skills (aria-label, label) | `src/bb-0.50-26.json` |
+| Type a message before submitting it. | Gib eine Nachricht ein, bevor du sie sendest. | thread-detail (text) | `src/bb-0.50-23.json` |
+| Type a message first, then choose Send later. | Gib zuerst eine Nachricht ein und wähle dann „Später senden“. | plugin scheduled-send (description) | `src/bb-0.50-32.json` |
+| Type a message first, then save it as a draft. | Gib zuerst eine Nachricht ein und speichere sie dann als Entwurf. | plugin drafts (description) | `src/bb-0.50-29.json` |
+| Type a message first. | Gib zuerst eine Nachricht ein. | plugin-frontend, root-compose (text) | `src/bb-0.50-17.json` |
 | Type at least 2 characters | Gib mindestens 2 Zeichen ein | ThreadSearchPaletteMode (text) | `src/bb-0.50-24.json` |
 | Type to search files. | Tippe, um Dateien zu suchen. | NewTabPage (text) | `src/bb-0.50-16.json` |
 | Type to search mentions | Tippe, um Erwähnungen zu suchen | plugin composer (text) | `src/bb-0.50-28.json` |

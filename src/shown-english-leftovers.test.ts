@@ -5,12 +5,17 @@
  *
  * - #410: bb's own causes after "bb answered the agent with … because …:"
  *   in a warning's body (the provider plugins' `causeText`), each read by
- *   the causes of its sentence's kind only, in the language's words; the
- *   provider's or a free cause as written.
+ *   the causes of its sentence only (the answer and the kind of cause), in
+ *   the language's words; the provider's or a free cause as written.
+ * - #412: the Monaco editor's thirteen commands (`monaco-editor` `wt`) in
+ *   Settings → Keyboard's "Plugin commands" (SettingsView `Ec`, a row's
+ *   `p.text-sm.text-foreground` and its buttons' hints) and in the command
+ *   palette, by their exact entries, "Monaco: " kept.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
 import { approvalLabelsFor, contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { translateValue } from "./translate.js";
 import { explain } from "./explain.js";
 import { checkNameHintEntry, holdsNoName, readNotice } from "./name-hints.js";
 import { Translator } from "./translator.js";
@@ -139,6 +144,47 @@ const EXPECTED: Readonly<Record<string, Readonly<Record<string, string>>>> = {
       "回答が質問に合わなかったため（回答がダイアログの選択肢にありません）、bb が \"cancelled\" でエージェントに回答しました。",
   },
 };
+
+// ---------------------------------------------------------------------------
+// #412: the Monaco editor's commands where bb lists them
+// ---------------------------------------------------------------------------
+
+/** The commands the Monaco editor registers (`wt`), in its order. */
+const MONACO_COMMANDS: readonly string[] = [
+  ...[1, 2, 3, 4, 5].map((level) => `Monaco: fold level ${level}`),
+  "Monaco: fold recursively",
+  "Monaco: unfold all",
+  "Monaco: unfold recursively",
+  "Monaco: unfold at cursor",
+  "Monaco: sort selected lines ascending",
+  "Monaco: sort selected lines descending",
+  "Monaco: copy path of current file",
+  "Monaco: copy relative path of current file",
+];
+
+/**
+ * A row of Settings → Keyboard's "Plugin commands" (SettingsView `vc`'s
+ * row: the label in its `p`, "Plugin: <id>" below it, the recorder `pc`
+ * without a shortcut, the clear and reset buttons; Monaco's commands have
+ * no default shortcut). `recording`: the recorder waits for keys.
+ */
+const keyboardRow = (id: string, label: string, recording = false) =>
+  `<div class="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 @min-[36rem]/settings:flex-row @min-[36rem]/settings:items-center @min-[36rem]/settings:gap-5">` +
+  `<div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5"><p id="${id}" class="text-sm text-foreground">${escape(label)}</p></div>` +
+  `<p class="mt-0.5 text-xs leading-snug text-subtle-foreground/75">Plugin: monaco-editor</p></div>` +
+  `<div class="flex shrink-0 items-center gap-1">` +
+  `<button id="${id}-record" type="button" class="h-7 min-w-24 px-2 text-xs" aria-label="${escape(recording ? `Recording shortcut for ${label}. Press keys or Escape to cancel.` : `Record shortcut for ${label}, current shortcut unassigned`)}">${recording ? "Press keys…" : "Unassigned"}</button>` +
+  `<button id="${id}-clear" type="button" class="size-7" disabled aria-label="${escape(`Clear shortcut for ${label}`)}"><svg data-icon="X"></svg></button>` +
+  `<button id="${id}-reset" type="button" class="size-7" disabled aria-label="${escape(`Reset shortcut for ${label}`)}"><svg data-icon="RotateCcw"></svg></button>` +
+  `</div></div>`;
+
+/** The group of Settings → Keyboard bb lists the plugins' commands in. */
+const keyboardGroup = (rows: string) =>
+  `<section data-settings-anchor="Keyboard"><div><h3 class="text-sm font-medium">Plugin commands</h3><div class="divide-y">${rows}</div></div></section>`;
+
+/** An option of the command palette (`Dse`, cmdk) with the editor open. */
+const paletteOption = (id: string, label: string) =>
+  `<div cmdk-list=""><div cmdk-group=""><div cmdk-item="" role="option" data-value="${escape(label)}"><span id="${id}" class="truncate">${escape(label)}</span></div></div></div>`;
 
 describe("bb's causes as entries without a name (#410)", () => {
   it("lets only bb's causes of an answer without the person go without a {name}, and only in notice-row", () => {
@@ -287,6 +333,36 @@ describe.each(REGISTRY)("text bb shows that stayed English, in %s", (locale) => 
       expect(found.map(({ translation }) => translation)).toEqual([body(null, SHOW, 'bb cannot show the field "deploy target"', causeWords('bb cannot show the field "deploy target"', ["deploy target"]))]);
       expect(explain(locale, "the request was malformed").nameHints?.filter(({ place }) => place === "notice-row") ?? []).toEqual([]);
       expect(dictionary["the request was malformed"]).toBeUndefined();
+    });
+  });
+
+  describe("the Monaco editor's commands (#412)", () => {
+    const templates = patternsFor(locale);
+
+    it.each(MONACO_COMMANDS)("translates %j in Settings → Keyboard, its hints and the command palette", (command) => {
+      const words = dictionary[command];
+      expect(words, command).toBeDefined();
+      expect(words!.startsWith("Monaco: "), words).toBe(true);
+      expect(words).not.toBe(command);
+      start(keyboardGroup(keyboardRow("k", command) + keyboardRow("r", command, true)) + paletteOption("p", command));
+      expect(byId("k").textContent).toBe(words);
+      expect(byId("p").textContent).toBe(words);
+      for (const [id, hint] of [
+        ["k-record", `Record shortcut for ${command}, current shortcut unassigned`],
+        ["r-record", `Recording shortcut for ${command}. Press keys or Escape to cancel.`],
+        ["k-clear", `Clear shortcut for ${command}`],
+        ["k-reset", `Reset shortcut for ${command}`],
+      ] as const) {
+        const expected = translateValue(dictionary, hint, templates);
+        expect(expected, hint).not.toBeNull();
+        expect(expected!, hint).toContain(words!);
+        expect(byId(id).getAttribute("aria-label"), hint).toBe(expected);
+      }
+    });
+
+    it("keeps none of the commands in dict/source/not-ui.json", async () => {
+      const notUi = (await import("../dict/source/not-ui.json")).default as readonly string[];
+      expect(notUi.filter((text) => text.startsWith("Monaco: "))).toEqual([]);
     });
   });
 });

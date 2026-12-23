@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5141 |
+| translated | 5149 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Could not check whether the checkout exi… |
 | [2](strings-02.md) | Could not check which keys to re-enter. | How long a question card stays open wait… |
-| [3](strings-03.md) | How long the token lasts, from 1s to 24h… | Open with built-in preview |
-| [4](strings-04.md) | Open Workspace | Setting up workspace... |
-| [5](strings-05.md) | Setting up... | view on GitHub ↗ |
-| [6](strings-06.md) | View provider usage in plugin settings a… | ⚡ agent |
+| [3](strings-03.md) | How long the token lasts, from 1s to 24h… | Open visible sidebar thread 4. |
+| [4](strings-04.md) | Open visible sidebar thread 5. | Set up Tailscale Serve for bb in Setting… |
+| [5](strings-05.md) | Set up Tailscale Serve for this bb (port… | Video |
+| [6](strings-06.md) | Video editor | ⚡ agent |
 
 ## Templates
 

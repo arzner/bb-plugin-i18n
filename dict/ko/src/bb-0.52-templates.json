@@ -892,6 +892,38 @@
     "ko": "Monaco: 수준 5까지 접기"
   },
   {
+    "en": "Monaco: fold recursively",
+    "ko": "Monaco: 재귀적으로 접기"
+  },
+  {
+    "en": "Monaco: unfold all",
+    "ko": "Monaco: 모두 펼치기"
+  },
+  {
+    "en": "Monaco: unfold recursively",
+    "ko": "Monaco: 재귀적으로 펼치기"
+  },
+  {
+    "en": "Monaco: unfold at cursor",
+    "ko": "Monaco: 커서 위치에서 펼치기"
+  },
+  {
+    "en": "Monaco: sort selected lines ascending",
+    "ko": "Monaco: 선택한 줄을 오름차순으로 정렬"
+  },
+  {
+    "en": "Monaco: sort selected lines descending",
+    "ko": "Monaco: 선택한 줄을 내림차순으로 정렬"
+  },
+  {
+    "en": "Monaco: copy path of current file",
+    "ko": "Monaco: 현재 파일의 경로 복사"
+  },
+  {
+    "en": "Monaco: copy relative path of current file",
+    "ko": "Monaco: 현재 파일의 상대 경로 복사"
+  },
+  {
     "en": "Type: Included in plugin",
     "ko": "유형: 플러그인에 포함됨"
   },

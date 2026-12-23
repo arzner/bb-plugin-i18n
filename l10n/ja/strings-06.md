@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage could not be collected. Showing last update. | 使用量を収集できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
+| Usage could not be refreshed. | 使用量を更新できませんでした。 |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | 使用量を更新できませんでした。前回の更新内容を表示しています。 |  | `core.json` |
+| Usage has not been observed for this account. | このアカウントの使用量はまだ確認されていません。 |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | このアカウントの使用量はまだ確認されていません。前回の更新内容を表示しています。 |  | `core.json` |
+| Usage limit | 使用量の上限 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Usage limits | 使用量の上限 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
+| Usage machine | 使用量を取得するマシン | plugin provider-usage (aria-label) | `src/bb-0.51-09.json` |
 | Usage machine: | 使用量を取得するマシン： | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | Usage not provided. | 使用量は提供されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | Usage not reported. | 使用量は報告されていません。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |

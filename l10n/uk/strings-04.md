@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open visible sidebar thread 5. | Відкрити 5-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 6. | Відкрити 6-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 7. | Відкрити 7-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 8. | Відкрити 8-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 9. | Відкрити 9-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
+| Open web links inside bb. | Відкривати вебпосилання всередині bb. | SettingsView (description) | `src/bb-0.51-04.json` |
+| Open with | Відкрити за допомогою | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open with built-in preview | Відкрити у вбудованому перегляді | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | Відкрити робочий простір |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1000,13 +1008,5 @@
 | Set up machine access | Налаштувати доступ машини | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
 | Set up outside bb, so bb won't remove it | Налаштовано поза bb, тому bb не прибиратиме це | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Налаштуй Tailscale Serve для bb в Налаштування → Tailscale або виконай bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Налаштувати Tailscale Serve для цього bb (порт 443 або власний порт bb, якщо 443 зайнятий) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Set up, but not answering yet | Налаштовано, але ще не відповідає | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | Задати, для яких тек проєкту створюються робочі дерева серед готових робочих дерев машини | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задає значок машини й чи попереджати, коли вона не в мережі. bb визначає тип за обладнанням. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| Setting up | Налаштовується | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | Налаштування середовища... | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Налаштування Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Setting up workspace... | Налаштування робочого простору... |  | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

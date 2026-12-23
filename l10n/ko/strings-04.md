@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open visible sidebar thread 3. | 사이드바에 보이는 3번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 4. | 사이드바에 보이는 4번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 5. | 사이드바에 보이는 5번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 6. | 사이드바에 보이는 6번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 7. | 사이드바에 보이는 7번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 8. | 사이드바에 보이는 8번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 9. | 사이드바에 보이는 9번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open web links inside bb. | bb 안에서 웹 링크를 엽니다. | SettingsView (description) | `src/bb-0.51-04.json` |
 | Open with | 다음으로 열기 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
 | Open with built-in preview | 기본 제공 미리 보기로 열기 | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | 작업 영역 열기 |  | `src/bb-0.51-04.json` |
@@ -1000,13 +1008,5 @@
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | 한 머신의 작업 사본에만 개수 설정(\`bb host list\`가 출력하는 ID) | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Set up | 설정 | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
 | Set up by bb | bb가 설정함 | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up machine access | 머신 액세스 설정 | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
-| Set up outside bb, so bb won't remove it | bb 밖에서 설정되어 bb가 제거하지 않음 | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | 설정 → Tailscale에서 bb용 Tailscale Serve를 설정하거나 bb tailscale setup을 실행하세요 | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | 이 bb용 Tailscale Serve 설정(포트 443, 443이 사용 중이면 bb 자체 포트) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Set up, but not answering yet | 설정되었지만 아직 응답하지 않음 | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | 머신의 준비된 워크트리에서 어떤 프로젝트 폴더에 워크트리를 만들지 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | 머신 아이콘과 오프라인일 때 경고할지 여부를 설정합니다. bb가 하드웨어로 유형을 감지합니다. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| Setting up | 설정 중 | plugin-frontend (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6367 |
+| translated | 6375 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Code expires in |
 | [2](strings-02.md) | Code mode and direct tools | Failed to disable plugin |
 | [3](strings-03.md) | Failed to edit | Manage bb cloud AI for titles, commit me… |
-| [4](strings-04.md) | Manage Claude and Codex accounts and ins… | Post must start with --- front matter |
-| [5](strings-05.md) | Posting… | Session Mode: Build |
-| [6](strings-06.md) | Session Mode: build | Type a message first. |
-| [7](strings-07.md) | Type at least 2 characters | 🧠 Extended |
+| [4](strings-04.md) | Manage Claude and Codex accounts and ins… | Plus |
+| [5](strings-05.md) | Point localhost links at this host. | Server Switcher |
+| [6](strings-06.md) | Server switcher | Turning off keeps this bb signed in to y… |
+| [7](strings-07.md) | Turning off… | 🧠 Extended |
 
 ## Templates
 

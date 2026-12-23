@@ -892,6 +892,38 @@
     "es": "Monaco: plegar hasta el nivel 5"
   },
   {
+    "en": "Monaco: fold recursively",
+    "es": "Monaco: plegar de forma recursiva"
+  },
+  {
+    "en": "Monaco: unfold all",
+    "es": "Monaco: desplegar todo"
+  },
+  {
+    "en": "Monaco: unfold recursively",
+    "es": "Monaco: desplegar de forma recursiva"
+  },
+  {
+    "en": "Monaco: unfold at cursor",
+    "es": "Monaco: desplegar en el cursor"
+  },
+  {
+    "en": "Monaco: sort selected lines ascending",
+    "es": "Monaco: ordenar las líneas seleccionadas en orden ascendente"
+  },
+  {
+    "en": "Monaco: sort selected lines descending",
+    "es": "Monaco: ordenar las líneas seleccionadas en orden descendente"
+  },
+  {
+    "en": "Monaco: copy path of current file",
+    "es": "Monaco: copiar ruta del archivo actual"
+  },
+  {
+    "en": "Monaco: copy relative path of current file",
+    "es": "Monaco: copiar ruta relativa del archivo actual"
+  },
+  {
     "en": "Type: Included in plugin",
     "es": "Tipo: Incluido en el plugin"
   },

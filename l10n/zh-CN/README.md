@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6408 |
+| translated | 6416 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Codex Parent |
 | [2](strings-02.md) | Codex provider | Failed to load terminals. |
 | [3](strings-03.md) | Failed to load the board: | MB |
-| [4](strings-04.md) | MCP connections | Project default |
-| [5](strings-05.md) | project default base — leave empty | Show |
-| [6](strings-06.md) | Show 1 more line | Unpin |
-| [7](strings-07.md) | Unpin thread context | 🧠 Extended |
+| [4](strings-04.md) | MCP connections | Progressive Skill |
+| [5](strings-05.md) | Progressive Skill plugin details | Ship the release |
+| [6](strings-06.md) | Ships only as a downloadable binary. Ins… | Unknown folder resolution failure |
+| [7](strings-07.md) | Unknown machine | 🧠 Extended |
 
 ## Templates
 
