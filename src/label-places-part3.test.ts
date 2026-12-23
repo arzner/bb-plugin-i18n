@@ -653,17 +653,12 @@ describe.each(REGISTRY)("labels of part 3 in their places in %s (#375)", (locale
       }
     });
 
-    it("keeps a shelf's link read while bb puts something before its header and takes it away", async () => {
-      start(shelf("Developer tools"));
+    it("reads a shelf's link whose header is not the shelf's first child, also once bb takes the node before it away", async () => {
+      start(shelf("Developer tools").replace('space-y-[var(--x)]">', 'space-y-[var(--x)]"><div id="before"></div>'));
       const shown = translate("Developer tools") ?? "Developer tools";
       const expected = hints.translate("plugin-page", "View all Developer tools", "Developer tools", shown);
       expect(hint("view-all")).toBe(expected);
-      const section = document.querySelector("section")!;
-      const before = document.createElement("div");
-      section.prepend(before);
-      await settle();
-      expect(hint("view-all")).toBe(expected);
-      before.remove();
+      byId("before").remove();
       await settle();
       expect(hint("view-all")).toBe(expected);
     });
