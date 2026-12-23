@@ -56,10 +56,10 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 261 |
+| hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 31 |
-| sentences translated as one unit | 124 |
+| sentences translated as one unit | 126 |
 | window titles | 40 |
 
 ## Strings
@@ -1216,6 +1216,23 @@ in its place, never for another label of the same shape.
 | `{name}` is paused | the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name) | 機器「`{name}`」已暫停 |
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | 落後於 `{name}` |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | 與 `{name}` 衝突 |
+| Next `{name}` | a plugin's page, a schedule's next run (the date) | 下次執行：`{name}` |
+| Checking `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | 正在檢查 `{name}`… |
+| Importing from `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | 正在從 `{name}` 匯入… |
+| Import from `{name}` | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | 從 `{name}` 匯入 |
+| Sending data to `{name}` | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | 正在將資料傳送到 `{name}` |
+| Starting the server on `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | 正在啟動 `{name}` 上的伺服器… |
+| Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | 正在重新連線到 `{name}`… |
+| Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | 正在開啟位於 `{name}` 的伺服器… |
+| Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | 已被專案「`{name}`」使用。 |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 程式碼區塊 |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 外掛。`{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` 當掉 |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}` 已停止運作。 |
+| `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 安裝失敗 |
+| `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 更新失敗 |
+| `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 安裝記錄 |
+| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 更新記錄 |
 | Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | 移除附件「`{name}`」 |
 | Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request #`{name}`，{label} |
 | Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request `{name}`：{label} |
@@ -1427,6 +1444,8 @@ Lines of the English column are spellings of the same sentence.
 | Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 無法使用 — │ 無法從主機「`{name}`」（`{name2}`）共用連接埠 `{n}`：此主機沒有 bb connect 機器憑證。請在「設定 \> 機器」中透過 Connect 註冊它。 | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
 | Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 無法使用 — │ 無法從主機「`{name}`」（`{name2}`）共用連接埠 `{n}`：此主機目前未連線。請讓主機上線後再試一次。 | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | 無法使用 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
+| `{n}` │ plugins · | `{n}` │ 個外掛 · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
+| `{n}` │ plugins · │ Refreshed `{name}` | `{n}` │ 個外掛 · │ 重新整理於 `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 
 ## Window titles
 

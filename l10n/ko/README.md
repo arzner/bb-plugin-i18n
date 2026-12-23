@@ -56,10 +56,10 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 261 |
+| hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 31 |
-| sentences translated as one unit | 124 |
+| sentences translated as one unit | 126 |
 | window titles | 40 |
 
 ## Strings
@@ -1216,6 +1216,23 @@ in its place, never for another label of the same shape.
 | `{name}` is paused | the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name) | “`{name}`” 머신이 일시 중지됨 |
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | `{name}` 브랜치보다 뒤처짐 |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | `{name}` 브랜치와 충돌 |
+| Next `{name}` | a plugin's page, a schedule's next run (the date) | 다음 실행: `{name}` |
+| Checking `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | `{name}` 확인하는 중… |
+| Importing from `{name}`… | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | `{name}`에서 가져오는 중… |
+| Import from `{name}` | the dialog that imports a browser's cookies into the BB browser: its title (the browser's name) | `{name}`에서 가져오기 |
+| Sending data to `{name}` | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에 데이터 보내는 중 |
+| Starting the server on `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에서 서버를 시작하는 중… |
+| Reconnecting to `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에 다시 연결하는 중… |
+| Opening the server at `{name}`… | the server's move to another machine: its steps, the overlay's title and its sentence (the machine's name, the new address) | `{name}`에서 서버를 여는 중… |
+| Already used by `{name}`. | Tasks, the dialog that creates a project: the prefix field's hint (the other project's name) | 이미 “`{name}`” 프로젝트에서 사용 중입니다. |
+| `{name}` code blocks | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 코드 블록 |
+| `{name}` plugin. `{name2}` | Settings, the plugins that draw code blocks: a choice's label (the languages) and a plugin's description in its menu (the plugin's id, its own description) | `{name}` 플러그인. `{name2}` |
+| `{name}` crashed | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`에서 충돌이 발생했습니다 |
+| `{name}` stopped working. | a plugin's composer or thread list that crashed: the toast's title and the placeholder (the plugin's title) | `{name}`의 작동이 멈췄습니다. |
+| `{name}` install failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 설치 실패 |
+| `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 업데이트 실패 |
+| `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 설치 로그 |
+| `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` 업데이트 로그 |
 | Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | “`{name}`” 첨부 파일 제거 |
 | Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 풀 리퀘스트 #`{name}`, {label} |
 | Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 풀 리퀘스트 `{name}`: {label} |
@@ -1427,6 +1444,8 @@ Lines of the English column are spellings of the same sentence.
 | Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host has no bb connect machine credential. Enroll it via Connect in Settings \> Machines. | 사용할 수 없음 — │ 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트에는 bb connect 머신 자격 증명이 없습니다. 설정 \> 머신의 Connect에서 등록하세요. | bb connect: … the connect server's reason for a machine without its credential (\`urlFor\`, #421) |
 | Unavailable — │ Cannot share port `{n}` from host "`{name}`" (`{name2}`): this host is not connected right now. Bring the host online and try again. | 사용할 수 없음 — │ 포트를 공유할 수 없습니다(포트 `{n}`, 호스트 “`{name}`”, `{name2}`): 이 호스트는 지금 연결되어 있지 않습니다. 호스트를 온라인으로 전환한 뒤 다시 시도하세요. | bb connect: … the connect server's reason for a machine that is offline (\`urlFor\`, #421) |
 | Unavailable — │ \[…\] | 사용할 수 없음 — │ \[…\] | bb connect: a shared port without a URL (\`zn\`), "Unavailable —", a space and the server's reason (its \`title\` too) as three text nodes; the reason stays as written (#413) |
+| `{n}` │ plugins · | 플러그인 `{n}`개 │ · | Settings → Plugin marketplaces: a marketplace's line under its name (SettingsView \`ql\`), its plugin count and " plugins ·" as two text nodes before a space and its state (\`Kl\`: "Never refreshed", "Last refresh failed: …", "Disabled. …", each translated alone) (#375) |
+| `{n}` │ plugins · │ Refreshed `{name}` | 플러그인 `{n}`개 │ · │ 마지막 새로 고침: `{name}` | Settings → Plugin marketplaces: a marketplace's line with its last refresh, "Refreshed" and the browser's date and time in one text node after the count; {name} is the date as the browser writes it (#375) |
 
 ## Window titles
 

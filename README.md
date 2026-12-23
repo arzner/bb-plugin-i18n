@@ -606,12 +606,15 @@ are read only in their places, by one table of place and shape (#375,
 which of bb's own words beside it tell the place (`told`, read as bb's
 English, `{name}` there the label's own value; several must all stand
 there), and what the value may be
-(a line, a version, a date). The value is read from the label by the
+(a line, a version, a date, an id of one word; one kind for each value
+where a label holds two). The value is read from the label by the
 entry's words, one way, and kept as written. In its place a label reads the
 user's own entry for the whole label first (#191), then the place's entry,
 else it stays English: no other entry reads it there, an exact one neither
 (a machine named "Machine" keeps its name in «Машина «Machine»
-приостановлена», not bb's own "Machine is paused"). The label is read again
+приостановлена», not bb's own "Machine is paused"). Only where bb writes a
+value of its own there (the titles of its built-in composer and thread
+list, `own`) does the label read its exact entry ("Composer crashed"). The label is read again
 when the words that tell its place come, change or go, whichever bb wrote
 first, and so is one whose neighbours no longer make it the place's (a
 description whose title went, a button no longer the footer's last). The places (bb 0.52):
@@ -626,13 +629,32 @@ description whose title went, a button no longer the footer's last). The places 
 | `machine-setup` | "Set up on {name}…" | the composer's machine picker, the option `[role="option"][data-value^="setup:"]`, told by its group's heading, the machine ("Studio", "On Studio") |
 | `worktree-paused` | "{name} is paused" | the Git plugin's Diff tab of a worktree on a paused machine (`[data-bb-plugin="bb--git"] [role="status"]`), told by bb's sentence after it, "bb reads this worktree's changes once the machine is resumed." |
 | `pull-request-status` | "Behind {name}", "Conflicts with {name}" | GitHub PR Status (`[data-bb-plugin="bb--github-pr-status"]`): a pull request's status in the list (`[data-pull-request-status]`) and its next step in the composer's chip and the thread's card (`ct`), the base branch |
+| `plugin-schedule` | "Next {name}" | a plugin's page, a schedule's detail (the date) in a row whose glyph is bb's clock or check: bb shows the last run's error there instead, with its `CircleX`, exactly while that run failed |
+| `cookie-import` | "Checking {name}…", "Importing from {name}…", "Import from {name}" | the desktop app's dialog that imports a browser's cookies: its title after the browser's icon, each told by bb's description of its step right after it |
+| `server-move` | "Sending data to {name}", "Starting the server on {name}…", "Reconnecting to {name}…", "Opening the server at {name}…" | the server's move to another machine: the step that sends the data (`li[data-step="transfer"]`); the overlay's title (`[data-server-move-overlay] h2`), told by bb's sentence under it with the same machine; the sentence under bb's "Server moved to <machine>", the new address |
+| `task-prefix` | "Already used by {name}." | Tasks, the dialog that creates a project: the hint under the invalid prefix field, told by the dialog's title "New project" and the field's label "Prefix" |
+| `renderer-choice` | "{name} code blocks", "{name} plugin. {name2}" | Settings → Markdown, the plugins that draw code blocks: a choice's label (the languages), told by the card's description; a plugin's description in the choice's menu (its id, one word, then its own description), in a menu whose first item is bb's "Automatic" ("Chooses …") or "Not chosen" |
+| `plugin-crash` | "{name} crashed", "{name} stopped working." | a plugin's composer or thread list that crashed: the toast's title, told by bb's description in it ("The <plugin> plugin's composer stopped working."), and the placeholder bb draws instead (`[data-composer-placeholder="crashed"]`, `[data-thread-list-placeholder="crashed"]`). The registration's title as written; bb's own composer and thread list keep their exact entries |
+| `provider-cli-job` | "{name} install failed", "{name} update failed", "{name} install log", "{name} update log" | a provider CLI's install or update that failed: the toast's title, told by its action "View log"; the title of the dialog with the log (`pre`) |
 | `attachment` | "Remove {name}" | the composer's attachment chips (composer `hd`): the `aria-label` of the button that removes an image (`button.group/attachment-remove-image`, beside the image's own button) or a file (`button.group/attachment-remove-file`, in the file's chip), the attachment's name; the button's own class tells the place, which no other element of bb has. bb's other "Remove <name>" labels ("Remove the title", …) are no attachment's |
 
-The rest of #375's shapes wait for their places, ranked on the issue; three
+The button of the composer's notice of a machine provider that needs
+configuration is "Configure " and the provider's name, two texts (#428):
+the name is kept as written there, under the notice's title "<name> needs
+configuration" ("Settings" is no «Настроить Настройки»); "Configure " is
+translated like any label. A marketplace's line in Settings → Plugin
+marketplaces, its count, " plugins ·" and its last refresh in texts of
+their own, is a row (`rows.json`): «12 плагинов · Обновлено <date>».
+
+The rest of #375's shapes wait for their places, ranked on the issue; some
 stay English on purpose (`dict/source/templates-excluded.json`): bb's build
-and its commits ahead (only a source checkout of bb shows them) and the
+and its commits ahead (only a source checkout of bb shows them), the
 Modal plugin's size preset in the composer (only ru and uk would write it
-otherwise).
+otherwise), an environment whose provider is not installed (one label of
+many places, the provider's id), the phone app's version with its build
+number, the thread list's drag chip of a group (a thread row's title), the
+MCP gateway's probe line of a server and the Monaco editor's error of a
+stylesheet that did not load (technical).
 
 ### Words of an agent or its provider
 
@@ -3204,13 +3226,12 @@ section.
 - Settings, the Plugins page, machines, the server's move and the
   first-run guide (#273) keep a few labels English that wrap a free value
   in common words: "Update <provider> to <version>", "Retry <provider> on
-  <machine>", "Checking <browser>…", "Import from <browser>", "Set up on
-  <machine>", "Sending data to <machine>", "Starting the server on
-  <machine>…", "View all <shelf>", "Value for <NAME>", "Refreshed
-  <date>", "<languages> code blocks", "<extensions> files",
-  "<machine> suspended" and the
-  like (#375; the install and update dialogs and "Currently using
-  <service>." are read in their places now, [Names you gave](#names-you-gave)). A plain template
+  <machine>", "Set up on <machine>", "View all <shelf>", "Value for
+  <NAME>", "<extensions> files", "<machine> suspended" and the
+  like (#375; the install and update dialogs, "Currently using
+  <service>.", the cookie import's titles, the server move's steps and
+  titles, a marketplace's last refresh and the code block choices are read
+  in their places now, [Names you gave](#names-you-gave)). A plain template
   would read a person's or an agent's sentence of the same shape where bb
   shows one unprotected ("Update the README to mention pnpm"); they wait
   for a reading bound to their place. Where bb joins sentences of its own
@@ -3218,8 +3239,7 @@ section.
   where no template holds the whole, the string stays English: the AI
   services' description with a service's own status message, a plugin's
   failed update or range offer with the server's reason ("Requires bb
-  0.53. 1.2.0 remains installed."), a renderer's description that follows
-  the plugin's id with the plugin's own words. With an automatic service
+  0.53. 1.2.0 remains installed."). With an automatic service
   selected, a successful test output in the AI services' description that
   holds ". Test failed: " is read by the failure's template: the phrase in
   it is translated and part of bb's text around it stays English.
@@ -3227,17 +3247,18 @@ section.
   joined with ", " and stay as written in its hint ("Category: Design,
   Productivity").
 - The composer, bb's toasts, the sidebar and the plugin forms (#273, part
-  3) keep the same kind of labels English (#375): "Configure <provider>",
-  "<item> disabled", "Failed to disable <item>", "<plugin> crashed",
-  "<plugin> stopped working.", "Couldn't save <file>", "<provider>
-  install failed" and its log's title, "Update to <version> failed",
-  "<plugin> is not running", "<id> (not installed)", "<title> (<plugin>) stopped
-  working.", "<commit> (+3 commits)", "<version> (build 42)", "Search:
-  <query>" and the settings
-  button's shortcut ("Settings (<keys>)"; bb's own "Settings (⌘ ,)" and
-  "Settings (Ctrl + ,)" are translated, and so are bb's own "Composer
-  crashed", "Thread list crashed", "Composer stopped working." and "Thread
-  list stopped working."). A phone's list of recent threads on the home
+  3) keep the same kind of labels English (#375): the composer's reason a
+  send is blocked, "Configure <provider>" (bb's composer shows it on its
+  send button, where a provider's own reason stands too), "<item>
+  disabled", "Failed to disable <item>", "Couldn't save <file>", "Update to
+  <version> failed", "<plugin> is not running", "<title> (<plugin>) stopped
+  working.", "Search: <query>" and the settings button's shortcut
+  ("Settings (<keys>)"; bb's own "Settings (⌘ ,)" and "Settings (Ctrl +
+  ,)" are translated); "<id> (not installed)", "<commit> (+3 commits)" and
+  "<version> (build 42)" stay English on purpose. A crashed plugin's
+  composer or thread list and a provider CLI's failed install are read in
+  their places ("<plugin> crashed", "<plugin> stopped working.",
+  "<provider> install failed" and its log's title). A phone's list of recent threads on the home
   screen keeps its links' hint English ("Open <title> — <status>"): it
   holds a thread's title and wants the `thread` place, not a template. A
   file a plugin attaches that is too large shows bb's size error after

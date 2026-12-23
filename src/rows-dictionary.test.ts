@@ -80,8 +80,8 @@ const COUNTS = [1, 2, 5, 21];
  * reasons, #421).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs", "host"],
-  es: ["plan", "plugin", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "host"],
+  "pt-BR": ["branch", "plugin", "plugins", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs", "host"],
+  es: ["plan", "plugin", "plugins", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "host"],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
   uk: ["URL"],
   // bb connect's "private URL like …" (#330), German's adjective spelled
