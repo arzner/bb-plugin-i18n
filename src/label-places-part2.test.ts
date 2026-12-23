@@ -356,6 +356,9 @@ describe.each(REGISTRY)("labels of part 2 in their places in %s (#375, #428)", (
         await settle();
         expect(byId("detail").textContent, replace).toBe("Next Dec 23, 2026");
       }
+      document.querySelector("svg[data-icon]")!.setAttribute("data-icon", "Clock");
+      await settle();
+      expectPlaced(byId("detail").textContent, "plugin-schedule", "Next Dec 23, 2026", "Dec 23, 2026");
       document.querySelector('[role="img"]')!.remove();
       await settle();
       expect(byId("detail").textContent).toBe("Next Dec 23, 2026");
