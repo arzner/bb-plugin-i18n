@@ -6142,6 +6142,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Form acceptance requires the requested form values", text: "aceptar un formulario requiere los valores solicitados", place: "notice-row" },
   { en: "URL acceptance does not include form values", text: "aceptar una URL no incluye valores de formulario", place: "notice-row" },
   { en: "Unsupported elicitations can only be declined or cancelled", text: "las solicitudes no admitidas solo se pueden rechazar o cancelar", place: "notice-row" },
+  { en: "The response contains fields that were not requested", text: "la respuesta contiene campos que no se pidieron", place: "notice-row" },
+  { en: "Form values must contain only the requested fields and supported values", text: "los valores del formulario deben contener solo los campos solicitados y valores admitidos", place: "notice-row" },
   { en: "Session approval resolution must include granted permissions", text: "la aprobación para la sesión debe incluir los permisos concedidos", place: "notice-row" },
   { en: "Permission grant approval must include granted permissions", text: "la aprobación de permisos debe incluir los permisos concedidos", place: "notice-row" },
   { en: "Missing answer for user question '{name}'", text: "falta la respuesta a la pregunta «{name}»", place: "notice-row" },

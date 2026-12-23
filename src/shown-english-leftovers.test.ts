@@ -112,6 +112,9 @@ const CAUSES: readonly (readonly [answer: string | null, because: string, cause:
   [null, FIT, "Form acceptance requires the requested form values", []],
   [null, FIT, "URL acceptance does not include form values", []],
   [null, FIT, "Unsupported elicitations can only be declined or cancelled", []],
+  // `validateMcpFormContent` with a field not asked for and nothing else wrong
+  [null, FIT, "The response contains fields that were not requested", []],
+  [null, FIT, "Form values must contain only the requested fields and supported values", []],
   [null, FIT, "Session approval resolution must include granted permissions", []],
   // Codex (no answer of its own: an error)
   [null, SHOW, "Codex secret user input is not supported by the BB question form", []],
@@ -316,9 +319,23 @@ describe.each(REGISTRY)("text bb shows that stayed English, in %s", (locale) => 
 
     it("has an entry for each of bb's causes, and no other cause entry", () => {
       const causes = new Set(CAUSES.map(([, , cause, values]) => enOf(cause, values)));
-      expect(causes.size).toBe(35);
-      const shapes = notices.filter((entry) => causes.has(entry.en)).map((entry) => entry.en);
+      expect(causes.size).toBe(37);
+      const shapes = notices.filter((entry) => holdsNoName(entry.place, entry.en)).map((entry) => entry.en);
+      expect(shapes).toHaveLength(causes.size);
       expect(new Set(shapes)).toEqual(causes);
+    });
+
+    it.each([
+      ['bb cannot show the field ""', 'bb cannot show the field "{name}"', ""],
+      ['bb cannot show the field "   "', 'bb cannot show the field "{name}"', "   "],
+      ['bb does not offer the "" elicitation mode', 'bb does not offer the "{name}" elicitation mode', ""],
+      ['bb does not offer the " " elicitation mode', 'bb does not offer the "{name}" elicitation mode', " "],
+    ])("translates ACP's cause %j around a blank name, the name as written", (cause, en, blank) => {
+      const detail = sentence(null, SHOW, cause);
+      start(unanswered("w", detail));
+      const words = hints.translate("notice-row", en.replace("{name}", "\uE001"), ["\uE001"])!.replace("\uE001", blank);
+      expect(words).not.toContain("bb cannot show");
+      expect(detailOf("w")).toBe(body(null, SHOW, cause, words));
     });
 
     it.each([
@@ -347,8 +364,14 @@ describe.each(REGISTRY)("text bb shows that stayed English, in %s", (locale) => 
       sentence('"cancelled"', SHOW, "Extension UI title cannot be blank"),
       sentence(null, FIT, "name: This field is required"),
       sentence(null, FIT, "tool_use approval subjects are not produced by the Codex bridge"),
-      // A question's id over two lines.
+      // A question's id over two lines, a blank name over two, a cause
+      // that two readings split ("'option' for user question 'x'" or
+      // "'option'" and "'x' for user question 'z'"), a field's errors
+      // beside the form's.
       sentence(null, FIT, "Missing answer for user question 'a\nb'"),
+      sentence(null, SHOW, 'bb cannot show the field "\n"'),
+      sentence(null, FIT, "Unknown selected option 'option' for user question 'x' for user question 'z'"),
+      sentence(null, FIT, "The response contains fields that were not requested name: This field is required."),
     ])("keeps the cause of %j as written, bb's sentence around it translated", (detail) => {
       start(unanswered("w", detail));
       const reading = readNotice(notices, detail, "warning-body");

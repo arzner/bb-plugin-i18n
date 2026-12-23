@@ -1893,7 +1893,9 @@ lists the places):
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
-builds it. Such an entry has `{name}`, and only in a place with several
+builds it. Such an entry has `{name}` (only bb's own causes of an answer
+without the person in `notice-row`, #410, may have none: they read the
+cause in a warning's sentence, never a place), and only in a place with several
 names `{name2}` and `{name3}` in turn, each once, with English words between
 them (in `usage-machine` anything but nothing, one space too); one English spelling and one form, and its
 translation holds each of them exactly once, in any order: a name is never
@@ -3248,13 +3250,16 @@ section.
   the kind, not who wrote it. After the colon of "bb answered the agent
   with … because …" (#410), bb's own causes are translated ("the
   AskUserQuestion input is invalid", "a confirm dialog needs yes or no",
-  `bb cannot show the field "<field>"`), each only in the sentence its
-  plugin writes it in (an error or Pi's "cancelled", the question not
-  shown or the answer that did not fit); a runtime error's message (bb
-  stopped waiting for the answer), a message bb wraps around another
-  error's, Zod's issues and a form validator's list of fields stay as
-  written, and so do the bridges' assertions no request reaches ("tool_use
-  approval subjects are not produced by the Codex bridge"). ACP's one
+  `bb cannot show the field "<field>"`, also around a blank field), each
+  only in the sentence its plugin writes it in (an error or Pi's
+  "cancelled", the question not shown or the answer that did not fit),
+  and so are the bridges' checks of an answer that bb's server already
+  makes for its own forms (an answer of a plugin's can still reach them);
+  a runtime error's message (bb stopped waiting for the answer), a
+  message bb wraps around another error's, Zod's issues and a form
+  validator's errors of a field stay as written, and so do the bridges'
+  assertions no request reaches ("tool_use approval subjects are not
+  produced by the Codex bridge"). ACP's one
   reason of a question it withdrew ("a new prompt started before you
   answered") is read with its sentence whole. The agent's own error ("The
   user did not answer: bb could not show the question (…).") goes to the

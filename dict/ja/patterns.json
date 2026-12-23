@@ -907,6 +907,8 @@
   { "en": "Form acceptance requires the requested form values", "ja": "フォームの承諾には要求された値が必要です", "place": "notice-row" },
   { "en": "URL acceptance does not include form values", "ja": "URL の承諾にフォームの値は含まれません", "place": "notice-row" },
   { "en": "Unsupported elicitations can only be declined or cancelled", "ja": "未対応の入力要求は拒否かキャンセルしかできません", "place": "notice-row" },
+  { "en": "The response contains fields that were not requested", "ja": "応答に要求していないフィールドが含まれています", "place": "notice-row" },
+  { "en": "Form values must contain only the requested fields and supported values", "ja": "フォームの値に含められるのは、要求されたフィールドと対応している値だけです", "place": "notice-row" },
   { "en": "Session approval resolution must include granted permissions", "ja": "セッションの承認には付与された権限が必要です", "place": "notice-row" },
   { "en": "Permission grant approval must include granted permissions", "ja": "権限付与の承認には付与された権限が必要です", "place": "notice-row" },
   { "en": "Missing answer for user question '{name}'", "ja": "質問「{name}」への回答がありません", "place": "notice-row" },

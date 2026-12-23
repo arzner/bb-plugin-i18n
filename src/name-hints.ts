@@ -499,7 +499,7 @@ export function describePlace(place: NamePlace): string {
 export function describeNameHint(place: NamePlace, en: string): string {
   if (!holdsNoName(place, en)) return describePlace(place);
   const sentence = [...SENTENCE_CAUSES].find(([, causes]) => causes.includes(en))![0];
-  return `bb's own cause at the end of a warning's detail "${sentence}", in the place of its last {name} (after the colon, or in the brackets where the language's sentence puts the cause)`;
+  return `bb's own cause at the end of a warning's detail "${sentence}", in the place of its last slot (after the colon, or in the brackets where the language's sentence puts the cause)`;
 }
 
 /**
@@ -893,9 +893,12 @@ const UNANSWERED_DETAILS: readonly string[] = [
  *   confirmation or a form field, the permission it offered no option for
  *   (`respondPermission`: allow once, allow for session, deny); Claude
  *   Code's and Codex's answers their bridges could not turn into the
- *   provider's (`buildMcpElicitationResult`,
+ *   provider's (`buildMcpElicitationResult`, its form check
+ *   `validateMcpFormContent` where it finds only a field not asked for,
  *   `resolveClaudeGrantedPermissions`, `requireGrantedPermissions`,
- *   `buildCodexUserQuestionResponse`).
+ *   `buildCodexUserQuestionResponse`). bb's server checks an answer of its
+ *   own forms before (`validatePendingInteractionResolution`), so most of
+ *   these reach a warning only through a plugin's answer.
  * - With Pi's "cancelled", "your answer did not fit the question": its
  *   answer to a dialog (`resolveExtensionUiResponseFields`: a confirm needs
  *   yes or no, `a ${method} dialog needs text` for its three other
@@ -904,7 +907,8 @@ const UNANSWERED_DETAILS: readonly string[] = [
  * Every other cause is the provider's or free and stays as written: a
  * runtime error's message (bb stopped waiting for the answer), a message
  * bb wraps around another error's ("Invalid Codex MCP elicitation
- * envelope: …"), Zod's issues and a form validator's list of fields, and
+ * envelope: …"), Zod's issues and a form validator's errors of a field
+ * ("name: This field is required"), and
  * the bridges' assertions no request of theirs reaches ("tool_use approval
  * subjects are not produced by the Codex bridge"). A cause of one sentence
  * in another (with another answer, or of another kind) stays as written
@@ -941,6 +945,8 @@ const FIT_WITH_ERROR: readonly string[] = [
   "Form acceptance requires the requested form values",
   "URL acceptance does not include form values",
   "Unsupported elicitations can only be declined or cancelled",
+  "The response contains fields that were not requested",
+  "Form values must contain only the requested fields and supported values",
   "Session approval resolution must include granted permissions",
   "Permission grant approval must include granted permissions",
   "Missing answer for user question '{name}'",
@@ -1196,6 +1202,24 @@ export function translateNotice(rules: NameHintRules, entries: readonly NameHint
   return rules.translate("notice-row", reading.hint, reading.names, shown);
 }
 
+/**
+ * bb's causes around a name ACP takes from the agent's request as it is,
+ * also empty or blank (`planAcpElicitation`: a field it cannot show, a
+ * mode it does not offer): `bb cannot show the field ""`. Such a name is
+ * read here (`blankName`), as no other entry reads one.
+ */
+const BLANK_NAMES: ReadonlySet<string> = new Set(['bb does not offer the "{name}" elicitation mode', 'bb cannot show the field "{name}"']);
+/** What stands for a blank name while the entry is looked up (a character of the private use area, never in an entry). */
+const BLANK_STAND_IN = "\uE000";
+
+/** The blank name `cause` holds in the slot of `en` (`BLANK_NAMES`), or `null`. */
+function blankName(en: string, cause: string): string | null {
+  const [before, after] = en.split("{name}") as [string, string];
+  if (cause.length < before.length + after.length || !cause.startsWith(before) || !cause.endsWith(after)) return null;
+  const name = cause.slice(before.length, cause.length - after.length);
+  return /^[^\S\n\r\u2028\u2029]*$/.test(name) ? name : null;
+}
+
 /** bb's causes that `entries` (a language's) have an entry for, once per list of entries. */
 const knownCauses = new WeakMap<readonly NameHintEntry[], ReadonlySet<string>>();
 function causesOf(entries: readonly NameHintEntry[]): ReadonlySet<string> {
@@ -1210,15 +1234,23 @@ function causesOf(entries: readonly NameHintEntry[]): ReadonlySet<string> {
 /** `cause`, the value in a sentence's last slot, in the language's words by one of `causes` (`translateNotice`); `null` to keep it as written. */
 function causeText(rules: NameHintRules, entries: readonly NameHintEntry[], causes: readonly string[], cause: string): string | null {
   const known = causesOf(entries);
-  let found: { readonly en: string; readonly names: readonly string[] } | null = null;
+  let found: { readonly en: string; readonly names: readonly string[]; readonly blank: string | null } | null = null;
   for (const en of causes) {
     if (!known.has(en)) continue;
-    const readings = en.includes("{") ? readingsIn(en, cause, NOTICE_SLOTS.get(en), 2) : en === cause ? [[]] : [];
+    const blank = BLANK_NAMES.has(en) ? blankName(en, cause) : null;
+    const readings =
+      blank !== null ? [[blank]] : en.includes("{") ? readingsIn(en, cause, NOTICE_SLOTS.get(en), 2) : en === cause ? [[]] : [];
     if (readings.length === 0) continue;
     if (readings.length > 1 || found !== null) return null;
-    found = { en, names: readings[0]! };
+    found = { en, names: readings[0]!, blank };
   }
-  return found === null ? null : rules.translate("notice-row", cause, found.names);
+  if (found === null) return null;
+  if (found.blank === null) return rules.translate("notice-row", cause, found.names);
+  // A blank name holds in no entry's slot: the entry is looked up with a
+  // stand-in, which the translation then gives back as the name.
+  const blank = found.blank;
+  const output = rules.translate("notice-row", found.en.replace("{name}", BLANK_STAND_IN), [BLANK_STAND_IN]);
+  return output === null ? null : output.replace(BLANK_STAND_IN, () => blank);
 }
 
 /**
