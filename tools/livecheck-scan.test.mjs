@@ -32,9 +32,14 @@ const script = pageScript({
   dom: domSource(root),
 });
 
-/** A form of the page and its fields, a label of ours, one left English, a name and a protected text. */
+/**
+ * A form of the page and its fields, a label of ours, one left English, a
+ * name and a protected text; an SVG and a MathML element, which have no
+ * `offsetParent`.
+ */
 const PAGE = `<!doctype html><html><body><main>
   <p>Archivieren</p><p>Archive</p>
+  <svg width="20" height="20"><text x="0" y="15">Archive</text></svg><math><mi>x</mi></math>
   <form id="form" data-scope style="width: 400px">
     <p>Einstellungen</p><p>Settings</p><span translate="no">Files</span>
     <div data-bb-i18n-skip><p>Search</p></div>

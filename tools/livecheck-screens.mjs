@@ -1627,7 +1627,10 @@ export function scanPage([userContentSelector, translateNo, translateYes, unclip
   const roots = scope ? [...member(Document.prototype, "querySelectorAll")(document, scope)] : [body];
   const rectsOf = member(Element.prototype, "getClientRects");
   const visible = member(Element.prototype, "checkVisibility");
-  const offsetParentOf = member(HTMLElement.prototype, "offsetParent");
+  // An HTML element's only: an SVG's or MathML's has none (`undefined`, as
+  // the element itself says), and the getter refuses it.
+  const offsetParent = member(HTMLElement.prototype, "offsetParent");
+  const offsetParentOf = (element) => (element instanceof HTMLElement ? offsetParent(element) : undefined);
   const shown = scope
     ? (element) => rectsOf(element).length > 0 && visible(element, { visibilityProperty: true })
     : (element) => Boolean(offsetParentOf(element)) || dom.tagName(element) === "BODY";
