@@ -21,6 +21,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   page that holds one, as any other (#361): its page side (`scanPage`,
   tools/livecheck-screens.mjs) reads through src/dom.ts too, which the page
   gets inlined (`domSource`), as src/queued-status.ts does.
+- `tools/repo-images.mjs` keeps off the bb you work in as the live check
+  does (#424): `--base` at 38886 or 38887 is refused (`resolveTarget`, which
+  takes `--base` alone now), Chrome is kept off both ports by any request
+  (`browserArgs`, `LIVECHECK_BLOCK_PORTS` for a test's stand-in), and so is
+  the tool's own process; a route stays on the base (`pageUrl`).
 
 ## 0.12.112 (bb 0.52.0)
 

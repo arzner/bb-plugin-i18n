@@ -10,7 +10,8 @@
  *   npm run livecheck -- --keep          # leaves a throwaway bb on port 39886
  *   node tools/repo-images.mjs --base http://127.0.0.1:39886
  *
- *   --base <url>         a running TEST bb (never the bb you work in, 38886)
+ *   --base <url>         a running TEST bb (never the bb you work in: ports
+ *                        38886 and 38887 are refused)
  *   --route <path>       screen to show (default: /settings/plugins/i18n, the
  *                        language switch); e.g. /threads/<id> for a demo thread
  *   --hero <locale>      language of the hero screenshot (default: de)
@@ -20,13 +21,26 @@
  * The livecheck demo project has no personal data, but agent replies can
  * quote the instructions of the logged-in user, and some settings screens show
  * an account or the machine name: look at every image before committing it.
+ *
+ * Nothing of it reaches the bb you work in (#424), as in the live check
+ * (tools/livecheck-report.mjs, #346): --base is refused at ports 38886 and
+ * 38887 (`resolveTarget`), and so is a route that leaves its origin
+ * (`pageUrl`); Chrome cannot reach either port at any address, by a
+ * redirect, an image, a fetch or a WebSocket neither (`browserArgs`;
+ * LIVECHECK_BLOCK_PORTS adds ports, for a test's stand-in), and neither can
+ * this process (tools/livecheck-netguard.cjs).
  */
 import { mkdirSync, readFileSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 import { chromium } from "playwright-core";
+
+import { browserArgs, guardedPorts, pageUrl, portOf, resolveTarget } from "./livecheck-report.mjs";
+
+const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -40,15 +54,16 @@ const { values } = parseArgs({
   },
 });
 
-/** The bb you work in. Nothing here may talk to it. */
-const LIVE_PORT = 38886;
 if (!values.base) throw new Error("--base <url> of a running test bb is required");
-const base = new URL(values.base).origin;
-if (Number(new URL(base).port) === LIVE_PORT) {
-  throw new Error(`port ${LIVE_PORT} is the bb you work in; use a test instance`);
-}
+// The bb you work in, its server and its host daemon, are refused.
+const { base } = resolveTarget({ base: values.base });
+/** The ports nothing here reaches: the bb you work in, and a test's stand-in for it (LIVECHECK_BLOCK_PORTS). */
+const GUARDED = guardedPorts(process.env.LIVECHECK_BLOCK_PORTS);
+guardNet(GUARDED);
 
 const route = values.route.startsWith("/") ? values.route : `/${values.route}`;
+// A route that leaves the bb's origin is refused (`@127.0.0.1:38886/`).
+const address = pageUrl(base, route);
 const pair = values.pair.split(",").map((code) => code.trim());
 const locales = [...new Set([values.hero, ...pair])];
 
@@ -69,16 +84,35 @@ for (const code of locales) {
 }
 
 mkdirSync(values.out, { recursive: true });
-const browser = await chromium.launch(
-  process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" },
-);
+const browser = await chromium.launch({
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
+  args: browserArgs(GUARDED),
+});
+
+/** A request or a WebSocket of `context`'s pages that went to a port of GUARDED failed; the log says which. */
+function logKeptOff(context) {
+  const keptOff = (url, why) => {
+    let port;
+    try {
+      port = portOf(url);
+    } catch {
+      return;
+    }
+    if (GUARDED.includes(port)) console.error(`kept the browser off ${url} (${why})`);
+  };
+  context.on("requestfailed", (request) => keptOff(request.url(), request.failure()?.errorText ?? "failed"));
+  context.on("page", (page) =>
+    page.on("websocket", (socket) => socket.on("socketerror", (error) => keptOff(socket.url(), error))),
+  );
+}
 
 /** A PNG of `route` in `code`, once the translated label count stops changing. */
 async function shoot(code, { width, height, scale = 1, path }) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale });
+  logKeptOff(context);
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
   const page = await context.newPage();
-  await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.goto(address, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForFunction(
     (list) => {
       const set = new Set(list);

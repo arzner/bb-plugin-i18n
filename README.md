@@ -2804,6 +2804,9 @@ node tools/repo-images.mjs --base http://127.0.0.1:39886
 ```
 
 Look at every image before committing it: no account e-mail, no names.
+The tool keeps off the bb you work in as the live check does (#424): ports
+38886 and 38887 are refused for `--base`, a `--route` that leaves its origin
+too, and Chrome cannot reach either port, by a redirect neither.
 
 CI runs the same check without agent threads on every pull request and on
 `main`, one job per language of `src/dictionaries/` (`livecheck (<language>)`
