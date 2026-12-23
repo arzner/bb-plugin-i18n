@@ -873,23 +873,55 @@
   },
   {
     "en": "Monaco: fold level 1",
-    "pt-BR": "Monaco: recolher até o nível 1"
+    "pt-BR": "Monaco: dobrar até o nível 1"
   },
   {
     "en": "Monaco: fold level 2",
-    "pt-BR": "Monaco: recolher até o nível 2"
+    "pt-BR": "Monaco: dobrar até o nível 2"
   },
   {
     "en": "Monaco: fold level 3",
-    "pt-BR": "Monaco: recolher até o nível 3"
+    "pt-BR": "Monaco: dobrar até o nível 3"
   },
   {
     "en": "Monaco: fold level 4",
-    "pt-BR": "Monaco: recolher até o nível 4"
+    "pt-BR": "Monaco: dobrar até o nível 4"
   },
   {
     "en": "Monaco: fold level 5",
-    "pt-BR": "Monaco: recolher até o nível 5"
+    "pt-BR": "Monaco: dobrar até o nível 5"
+  },
+  {
+    "en": "Monaco: fold recursively",
+    "pt-BR": "Monaco: dobrar recursivamente"
+  },
+  {
+    "en": "Monaco: unfold all",
+    "pt-BR": "Monaco: desdobrar tudo"
+  },
+  {
+    "en": "Monaco: unfold recursively",
+    "pt-BR": "Monaco: desdobrar recursivamente"
+  },
+  {
+    "en": "Monaco: unfold at cursor",
+    "pt-BR": "Monaco: desdobrar no cursor"
+  },
+  {
+    "en": "Monaco: sort selected lines ascending",
+    "pt-BR": "Monaco: classificar as linhas selecionadas em ordem ascendente"
+  },
+  {
+    "en": "Monaco: sort selected lines descending",
+    "pt-BR": "Monaco: classificar as linhas selecionadas em ordem descendente"
+  },
+  {
+    "en": "Monaco: copy path of current file",
+    "pt-BR": "Monaco: copiar caminho do arquivo atual"
+  },
+  {
+    "en": "Monaco: copy relative path of current file",
+    "pt-BR": "Monaco: copiar caminho relativo do arquivo atual"
   },
   {
     "en": "Type: Included in plugin",

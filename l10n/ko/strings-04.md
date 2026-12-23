@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 6 | 스레드 6 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 7 | 스레드 7 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 8 | 스레드 8 열기 |  | `src/bb-0.51-12.json` |
+| Open thread 9 | 스레드 9 열기 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | 사이드바에 보이는 1번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | 사이드바에 보이는 2번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 3. | 사이드바에 보이는 3번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 4. | 사이드바에 보이는 4번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 5. | 사이드바에 보이는 5번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 6. | 사이드바에 보이는 6번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 7. | 사이드바에 보이는 7번째 스레드를 엽니다. |  | `src/bb-0.51-12.json` |
@@ -1000,13 +1008,5 @@
 | Set priority | 우선순위 설정 | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | 우선순위 설정… | plugin tasks (label) | `src/bb-0.51-10.json` |
 | Set priority, currently High | 우선순위 설정, 현재 높음 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Low | 우선순위 설정, 현재 낮음 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Medium | 우선순위 설정, 현재 중간 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently No priority | 우선순위 설정, 현재 우선순위 없음 |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | 우선순위 설정, 현재 긴급 |  | `src/bb-0.52-templates.json` |
-| Set priority… | 우선순위 설정… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | 한 머신의 작업 사본에만 개수 설정(\`bb host list\`가 출력하는 ID) | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set tokenId and tokenSecret in the plugin's settings. | 플러그인 설정에서 tokenId와 tokenSecret을 설정하세요. |  | `src/bb-0.52-templates.json` |
-| Set tokenId in the plugin's settings. | 플러그인 설정에서 tokenId를 설정하세요. |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

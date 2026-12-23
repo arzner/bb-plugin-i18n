@@ -131,8 +131,14 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
   for (const entry of entries) {
     it(`${titleOf(entry.en)} fills its slots on bb's DOM and nothing else, and is restored`, () => {
       for (const english of entry.en.split("|")) {
+        // A row with one translated piece is bb's text nodes of one element
+        // ("Sign out of " and a name, bb connect's "since " and a time): in
+        // a span of its own the piece would hold the row's every translated
+        // piece, and a value from outside that span never completes a row.
+        const slots = splitMarkers(english)!;
+        const bare = slots.filter((slot) => slot.kind !== "FIXED").length === 1 && entry.trailingSibling !== true;
         for (const count of COUNTS) {
-          const row = rowOf(english, count, entry.trailingSibling === true);
+          const row = rowOf(english, count, entry.trailingSibling === true, bare);
           document.body.replaceChildren(row);
           const before = [...row.childNodes].map((node) => node.textContent);
           const tr = start(locale);
@@ -140,9 +146,12 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
           const label = `${english} (${count})`;
           expect(row.childNodes.length, label).toBe(before.length);
           expect(row.textContent, label).not.toMatch(/__BB_|_BB_/);
-          row.querySelectorAll("span").forEach((span, index) => {
-            const text = span.textContent!;
-            if (span.dataset.kind === "FIXED") {
+          const parts = bare
+            ? slots.map((slot, index) => ({ kind: slot.kind, text: row.childNodes[index * 2]!.textContent! }))
+            : [...row.querySelectorAll("span")].map((span) => ({ kind: span.dataset.kind, text: span.textContent! }));
+          expect(parts, label).toHaveLength(slots.length);
+          parts.forEach(({ kind, text }, index) => {
+            if (kind === "FIXED") {
               expect(text, label).toBe("ls -la");
             } else {
               // A translated slot reads no English word of its piece.

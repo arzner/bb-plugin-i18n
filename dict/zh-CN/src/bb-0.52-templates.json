@@ -876,6 +876,38 @@
     "zh-CN": "Monaco: 折叠到第 5 级"
   },
   {
+    "en": "Monaco: fold recursively",
+    "zh-CN": "Monaco: 以递归方式折叠"
+  },
+  {
+    "en": "Monaco: unfold all",
+    "zh-CN": "Monaco: 全部展开"
+  },
+  {
+    "en": "Monaco: unfold recursively",
+    "zh-CN": "Monaco: 以递归方式展开"
+  },
+  {
+    "en": "Monaco: unfold at cursor",
+    "zh-CN": "Monaco: 在光标处展开"
+  },
+  {
+    "en": "Monaco: sort selected lines ascending",
+    "zh-CN": "Monaco: 按升序排列所选行"
+  },
+  {
+    "en": "Monaco: sort selected lines descending",
+    "zh-CN": "Monaco: 按降序排列所选行"
+  },
+  {
+    "en": "Monaco: copy path of current file",
+    "zh-CN": "Monaco: 复制当前文件的路径"
+  },
+  {
+    "en": "Monaco: copy relative path of current file",
+    "zh-CN": "Monaco: 复制当前文件的相对路径"
+  },
+  {
     "en": "Type: Included in plugin",
     "zh-CN": "类型：包含在插件中"
   },

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open thread 9 | Abrir hilo 9 |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 1. | Abre el hilo visible 1 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 2. | Abre el hilo visible 2 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 3. | Abre el hilo visible 3 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 4. | Abre el hilo visible 4 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 5. | Abre el hilo visible 5 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 6. | Abre el hilo visible 6 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 7. | Abre el hilo visible 7 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 8. | Abre el hilo visible 8 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 9. | Abre el hilo visible 9 de la barra lateral. |  | `src/bb-0.51-12.json` |
 | Open web links inside bb. | Abre los enlaces web dentro de bb. | SettingsView (description) | `src/bb-0.51-04.json` |
@@ -1002,13 +1010,5 @@
 | Set priority, currently Low | Establecer prioridad, actualmente: Baja |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Medium | Establecer prioridad, actualmente: Media |  | `src/bb-0.52-templates.json` |
 | Set priority, currently No priority | Establecer prioridad, actualmente: Sin prioridad |  | `src/bb-0.52-templates.json` |
-| Set priority, currently Urgent | Establecer prioridad, actualmente: Urgente |  | `src/bb-0.52-templates.json` |
-| Set the count for one machine's checkout only, as \`bb host list\` prints its id | Fija la cantidad solo para la copia de trabajo de una máquina, con el id que muestra \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
-| Set tokenId and tokenSecret in the plugin's settings. | Configura tokenId y tokenSecret en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
-| Set tokenId in the plugin's settings. | Configura tokenId en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
-| Set tokenSecret in the plugin's settings. | Configura tokenSecret en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
-| Set up | Configurar | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
-| Set up by bb | Configurado por bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up machine access | Configurar acceso de máquinas | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

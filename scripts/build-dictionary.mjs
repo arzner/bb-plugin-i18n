@@ -98,7 +98,7 @@ import { fileURLToPath } from "node:url";
 import { parseContextEntries } from "../src/context.ts";
 import { compilePatterns } from "../src/patterns.ts";
 import { literalsOf, parseRowEntries } from "../src/rows.ts";
-import { checkNameHintEntry, compileNameHints } from "../src/name-hints.ts";
+import { checkNameHintEntry, compileNameHints, holdsNoName } from "../src/name-hints.ts";
 import { checkUsageWindowEntry, USAGE_TEXT_PATTERN_OPTIONS, USAGE_WINDOW_PLACE } from "../src/usage-panel.ts";
 import { checkListTimeEntry, GITHUB_LIST_TIME_PLACE } from "../src/github-list-time.ts";
 import { parseTitleEntries, TITLE_PATTERN_OPTIONS } from "../src/titles.ts";
@@ -220,7 +220,9 @@ function readPatterns(path, lang) {
       return;
     }
     const names = placeholders(en);
-    if (names.length === 0) {
+    // bb's own causes of an answer without the person hold in a warning's
+    // sentence only (#410), never as a key.
+    if (names.length === 0 && !holdsNoName(raw[index].place, en)) {
       throw new Error(`${path}: "${en}" has no placeholder; put it in core.json`);
     }
     for (const name of names) {

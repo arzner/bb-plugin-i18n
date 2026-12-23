@@ -538,11 +538,19 @@
 | Model sign-ins | Inicios de sesión de modelos | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Modificado | plugin git (label) | `src/bb-0.51-09.json` |
+| Monaco: copy path of current file | Monaco: copiar ruta del archivo actual | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
+| Monaco: copy relative path of current file | Monaco: copiar ruta relativa del archivo actual | plugin monaco-editor (title) | `src/bb-0.52-templates.json` |
 | Monaco: fold level 1 | Monaco: plegar hasta el nivel 1 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 2 | Monaco: plegar hasta el nivel 2 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 3 | Monaco: plegar hasta el nivel 3 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 4 | Monaco: plegar hasta el nivel 4 |  | `src/bb-0.52-templates.json` |
 | Monaco: fold level 5 | Monaco: plegar hasta el nivel 5 |  | `src/bb-0.52-templates.json` |
+| Monaco: fold recursively | Monaco: plegar de forma recursiva | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines ascending | Monaco: ordenar las líneas seleccionadas en orden ascendente | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: sort selected lines descending | Monaco: ordenar las líneas seleccionadas en orden descendente | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold all | Monaco: desplegar todo | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold at cursor | Monaco: desplegar en el cursor | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
+| Monaco: unfold recursively | Monaco: desplegar de forma recursiva | plugin monaco-editor (text) | `src/bb-0.52-templates.json` |
 | Monitored | Supervisado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Monitoring | Supervisando | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Monthly | Mensual | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1007,13 +1015,5 @@
 | Open thread 6 | Abrir hilo 6 |  | `src/bb-0.51-12.json` |
 | Open thread 7 | Abrir hilo 7 |  | `src/bb-0.51-12.json` |
 | Open thread 8 | Abrir hilo 8 |  | `src/bb-0.51-12.json` |
-| Open thread 9 | Abrir hilo 9 |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 1. | Abre el hilo visible 1 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 2. | Abre el hilo visible 2 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 3. | Abre el hilo visible 3 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 4. | Abre el hilo visible 4 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 5. | Abre el hilo visible 5 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 6. | Abre el hilo visible 6 de la barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 7. | Abre el hilo visible 7 de la barra lateral. |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

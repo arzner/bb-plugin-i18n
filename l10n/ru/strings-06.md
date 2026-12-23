@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Search keyboard shortcuts | Поиск горячих клавиш | SettingsView (aria-label) | `src/batch2.json` |
+| Search machines | Поиск машин | root-compose (aria-label, label, placeholder) | `src/bb-0.50.json` |
+| Search models | Поиск моделей | thread-and-compose (aria-label, placeholder) | `src/batch1.json` |
+| Search my home directory (max depth 3) for git repositories touched in the last 30 days and import only those projects into bb using the cli | Найди в моей домашней папке (глубина до 3) git-репозитории, которые менялись за последние 30 дней, и импортируй в bb только эти проекты через cli |  | `src/wave2-10.json` |
+| Search notes | Поиск заметок | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |
+| Search parent threads | Поиск родительских тредов | ThreadInfoEntries (aria-label, label) | `src/bb-0.50.json` |
+| Search plugins | Поиск плагинов | ToolsView (text) | `src/wave2-01.json` |
+| Search plugins... | Поиск плагинов... | ToolsView (searchPlaceholder) | `src/bb-0.50.json` |
 | Search previous prompts and manage starred prompts | Искать прошлые промпты и управлять избранными | plugin prompt-library (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Search previous prompts, star favorites, and insert them into the composer. | Ищи прошлые промпты, отмечай избранные звёздочкой и вставляй их в поле ввода. | marketplace, plugin prompt-library (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Search projects | Поиск проектов | root-compose (aria-label, label, placeholder) | `src/wave5.json` |
@@ -999,13 +1007,5 @@
 | This side of the file is not available | Эта сторона файла недоступна | plugin git (message) | `src/bb-0.51.json` |
 | This sign-in request is invalid. | Этот запрос на вход недействителен. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | This sign-in was made over HTTPS. Open the HTTPS address, or sign in again here. | Этот вход выполнен по HTTPS. Открой адрес HTTPS или войди здесь заново. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| This tab is open in another bb window | Эта вкладка открыта в другом окне bb | BrowserTabDeck (title) | `src/bb-0.50.json` |
-| This tab is open in the bb desktop app. | Эта вкладка открыта в приложении bb для ПК. | BrowserTabDeck (body) | `src/bb-0.50.json` |
-| This tab is open on another computer | Эта вкладка открыта на другом компьютере | BrowserTabDeck (title) | `src/bb-0.50.json` |
-| This thread failed and cannot continue. | Тред завершился с ошибкой и не может продолжить. | index (body) | `src/wave2-02.json` |
-| This thread is a child of | Этот тред — дочерний для | thread-detail (bodyLead) | `src/wave2-11.json` |
-| This thread is a side chat of | Этот тред — сайд-чат для |  | `src/wave2-11.json` |
-| This thread is no longer available. | Этот тред больше недоступен. | PluginThreadChat (text) | `src/batch2.json` |
-| This thread is unavailable while its machine is being removed. Its history will be preserved. | Этот тред недоступен, пока его машина удаляется. Его история сохранится. | plugin-frontend (removing) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

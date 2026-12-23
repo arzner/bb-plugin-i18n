@@ -3,6 +3,25 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.109 (bb 0.52.0)
+
+- A warning "bb answered the agent without you" shows bb's own cause
+  after "because …:" in the language's words (#410): 36 causes of the four
+  provider plugins (ACP's form and permission reasons, Claude Code's
+  invalid tool input and its MCP form answers, Codex's requests it could
+  not decode and answers it could not use, Pi's dialog checks), each only
+  in the sentence its plugin writes it in. A runtime error's message, a
+  wrapped error, Zod's issues and a form validator's errors of a field
+  stay as written.
+- The Monaco editor's commands in Settings → Keyboard and the quick
+  palette are translated (#412): fold recursively, unfold all, recursively
+  and at the cursor, sort the selected lines, copy the (relative) path of
+  the current file, in the words of a localized VS Code; Brazilian
+  Portuguese folds with «dobrar», its fold levels too.
+- bb connect's "Revoke all (3)", "since <time>" and a shared port's
+  "Unavailable — <reason>" are translated (#413), the count, the time and
+  the server's reason as written; bb's "unknown reason" is translated.
+
 ## 0.12.108 (bb 0.52.0)
 
 - Every one of bb 0.52.0's label templates is now looked at (#273, tier

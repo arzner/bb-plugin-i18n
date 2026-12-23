@@ -59,6 +59,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | memory (RAM) | 記憶體 | |
 | terminal | 終端機 | |
 | filesystem | 檔案系統 | |
+| fold / unfold (the Monaco editor's commands, as in VS Code; "Monaco: " stays) | 摺疊 / 展開 | |
 | snapshot (of a sandbox or a filesystem) | 快照 | |
 | compute (a cloud machine's running resource) | 計算資源 | |
 | panel | 面板 | |
