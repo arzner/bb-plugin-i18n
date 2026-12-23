@@ -347,6 +347,24 @@ describe("prepare, verify and seed", () => {
     }
   }, 20000);
 
+  it("seed: a copy that fails leaves no half toolchain where bb looks", async () => {
+    const app = join(work, "bb-app");
+    mkdirSync(dirname(join(app, SERVER_BUNDLE)), { recursive: true });
+    writeFileSync(join(app, SERVER_BUNDLE), bundle());
+    const known = knownOf(bundle());
+    const dataDir = join(work, "data");
+    mkdirSync(dataDir);
+    // A copy that stops halfway (a full disk): the marker is there, the packages are not.
+    const halfway = (from, to) => {
+      mkdirSync(to);
+      writeFileSync(join(to, MARKER), readFileSync(join(from, MARKER)));
+      throw Object.assign(new Error("ENOSPC: no space left on device, write"), { code: "ENOSPC" });
+    };
+    const result = await seed({ app, dataDir, root: join(work, "cache"), known, copy: halfway, ...options() });
+    expect(result).toEqual({ seeded: false, reason: expect.stringMatching(/^not copied into .*\(ENOSPC: no space left on device, write\)$/) });
+    expect(existsSync(join(dataDir, "plugins", spec.name))).toBe(false);
+  }, 20000);
+
   it("seed: an install that fails every try leaves the data directory as it was", async () => {
     const app = join(work, "bb-app");
     mkdirSync(dirname(join(app, SERVER_BUNDLE)), { recursive: true });

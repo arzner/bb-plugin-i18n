@@ -396,9 +396,11 @@ export async function prepare(spec, root, {
  * cache at `root` (`prepare`). Resolves with `{ seeded: true, name, from }`,
  * or `{ seeded: false, reason }` when the seed does not apply to this bb or
  * the toolchain could not be made ready: the bb then downloads its own.
- * `known`: the fingerprints of checked code (KNOWN_TOOLCHAIN_CODE).
+ * `known`: the fingerprints of checked code (KNOWN_TOOLCHAIN_CODE); `copy`:
+ * how the toolchain is copied (`cpSync`). A copy that fails leaves nothing
+ * where bb looks.
  */
-export async function seed({ app, dataDir, root = cacheRoot(), known = KNOWN_TOOLCHAIN_CODE, ...options }) {
+export async function seed({ app, dataDir, root = cacheRoot(), known = KNOWN_TOOLCHAIN_CODE, copy = cpSync, ...options }) {
   const spec = specOf(app, known);
   if (spec.error) return { seeded: false, reason: `bb-app ${app}: ${spec.error}` };
   let from;
@@ -409,9 +411,15 @@ export async function seed({ app, dataDir, root = cacheRoot(), known = KNOWN_TOO
   }
   const target = join(dataDir, "plugins", spec.name);
   if (existsSync(target)) return { seeded: false, reason: `${target} is there already` };
-  mkdirSync(dirname(target), { recursive: true });
-  // npm's links in node_modules/.bin are relative: kept as they are.
-  cpSync(from, target, { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false });
+  try {
+    mkdirSync(dirname(target), { recursive: true });
+    // npm's links in node_modules/.bin are relative: kept as they are.
+    copy(from, target, { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false });
+  } catch (error) {
+    // Half a toolchain where bb looks would keep it from putting its own there.
+    rmSync(target, { recursive: true, force: true });
+    return { seeded: false, reason: `not copied into ${target} (${String(error?.message ?? error).split("\n")[0]})` };
+  }
   return { seeded: true, name: spec.name, from, target };
 }
 
