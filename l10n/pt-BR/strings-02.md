@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy notification | Copiar notificação | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
+| Copy on select | Copiar ao selecionar | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
+| Copy pairing code | Copiar código de pareamento | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 | Copy path | Copiar caminho | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | Copiar caminho relativo | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | Copiar log da configuração | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
@@ -392,6 +395,7 @@
 | Downloaded | Baixado | update-state (label) | `src/bb-0.51-02.json` |
 | Draft | Rascunho | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-08.json` |
 | draft | rascunho<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
+| draft | rascunho<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Draft saved | Rascunho salvo | plugin drafts (text) | `src/bb-0.51-08.json` |
 | Drafts | Rascunhos | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Drag to reorder. | Arraste para reordenar. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1009,8 +1013,5 @@
 | Hide footer | Ocultar rodapé | index (text) | `src/bb-0.51-03.json` |
 | Hide from | Ocultar de | plugin navigation (text) | `src/bb-0.51-09.json` |
 | Hide from footer | Ocultar do rodapé | index (text) | `src/bb-0.51-03.json` |
-| Hide from list | Ocultar da lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
-| Hide from sidebar | Ocultar da barra lateral | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
+| Hide from list | 從清單中隱藏 | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Hide from sidebar | 從側邊欄隱藏 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | 隱藏機器 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | 隱藏通知 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | 隱藏右側面板 | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
@@ -170,7 +173,7 @@
 | It is no longer a worktree of this repository | 它已不再是此存放庫的工作樹 | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | 它可能已被編輯移除，或因清空上下文而被隱藏。 | thread-detail (description) | `src/bb-0.51-03.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | 它可能包含不相容的變更，因此在你審閱之前 bb 不會安裝它。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| It says: | 伺服器訊息： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | 理由： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 它是在另一台電腦上的 bb 中開啟的。 | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | 它已儲存在其輸入框中，你可以重試。 | thread-and-compose (description) | `src/bb-0.51-03.json` |
 | Italic | 斜體 | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -178,6 +181,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | 它上面不屬於任何分支或標籤的提交將無法再存取，git 會在之後的清理中刪除它們。 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | 其開發伺服器正在執行。BB 會先停止它，然後刪除其資料庫、記錄和對話檔案。來源工作副本會保留。此操作無法復原。 | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | 其優先順序、啟用狀態和固定的對話保持不變。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| its sign-in, its switches | 其登入資訊和開關 |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | 其開關 |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | 其未提交和未追蹤的變更將被刪除。 | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
 | Join Discord | 加入 Discord | SettingsView (openLabel) | `src/bb-0.51-03.json` |
 | Join iOS TestFlight | 加入 iOS TestFlight | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -515,6 +520,7 @@
 | MERGED | 已合併 | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | 已合併 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | merged | 已合併<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | 已合併<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merging pull request | 正在合併 Pull Request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Mermaid 圖表 | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | Message | 訊息 | ThreadOutline (text) | `src/bb-0.51-04.json` |
@@ -970,6 +976,7 @@
 | open | 開啟<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | 開啟<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | 開啟<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | 開啟<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | 在 GitHub 上提交 issue 來回報錯誤或要求功能。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | 開啟此機器或已連線主機上的筆記資料夾。 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | 在次要面板中開啟一個分頁。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1011,10 +1018,5 @@
 | Open new tab in this pane | 在此窗格中開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | 在 GitHub 上開啟 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | 在 GitHub 上開啟 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
-| Open on skills.sh | 在 skills.sh 上開啟 | plugin skills (text) | `src/bb-0.51-04.json` |
-| Open or close the focused composer's model picker. | 開啟或關閉目前輸入框的模型選擇器。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open plugin | 開啟外掛 | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
-| Open preview | 開啟預覽 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | 未合併的 PR | ToolsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

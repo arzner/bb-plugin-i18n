@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
+| Machine removal in progress | Rechner wird entfernt | plugin-frontend (removing, text) | `src/bb-0.50-16.json` |
+| Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
 | Machine setup cancelled | Einrichtung des Rechners abgebrochen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Machine setup closed | Einrichtung des Rechners geschlossen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Machine status | Rechnerstatus | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
@@ -112,6 +117,7 @@
 | MERGED | GEMERGT | plugin github (merged) | `src/bb-0.50-31.json` |
 | Merged | Gemergt | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.50-31.json` |
 | merged | gemergt<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | gemergt<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merged Pull Request | Gemergter Pull Request |  | `src/bb-0.50-09.json` |
 | Merging pull request | Pull Request wird gemergt | plugin github-pr-status (merge) | `src/bb-0.50-30.json` |
 | Mermaid diagram | Mermaid-Diagramm | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |
@@ -648,9 +654,11 @@
 | OPEN | OFFEN | plugin github (open) | `src/bb-0.50-31.json` |
 | Open | Öffnen | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.50-01.json` |
 | Open | Offen<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
+| Open | Offen<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action | `context.json` |
 | open | öffnen<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | offen<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | offen<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | offen<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Öffne ein GitHub-Issue, um einen Fehler zu melden oder eine Funktion vorzuschlagen. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Öffne einen Notizordner von diesem Rechner oder einem verbundenen Host. | plugin docs (text) | `src/bb-0.50-29.json` |
 | Open a tab in the secondary panel. | Einen Tab im Seitenbereich öffnen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -1009,10 +1017,5 @@
 | Plugin Development | Plugin-Entwicklung | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Plugin dispatch hook failed | Dispatch-Hook des Plugins fehlgeschlagen | index (title) | `src/bb-0.50-03.json` |
 | Plugin examples | Plugin-Beispiele | ToolsView (tablistLabel) | `src/bb-0.50-25.json` |
-| Plugin files are missing. | Plugin-Dateien fehlen. | ToolsView (text) | `src/bb-0.50-03.json` |
-| Plugin Guide is unavailable in the catalog. | Plugin Guide ist im Katalog nicht verfügbar. | ToolsView (text) | `src/bb-0.50-25.json` |
-| Plugin install cancelled | Plugin-Installation abgebrochen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin installation failed | Plugin-Installation fehlgeschlagen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
-| Plugin installation queued | Plugin-Installation in der Warteschlange | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open on skills.sh | skills.sh에서 열기 | plugin skills (text) | `src/bb-0.51-04.json` |
+| Open or close the focused composer's model picker. | 포커스된 입력창의 모델 선택기를 열거나 닫습니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open plugin | 플러그인 열기 | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
+| Open preview | 미리 보기 열기 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open PRs | 열린 PR | ToolsView (label) | `src/bb-0.51-04.json` |
 | Open quick palette | 빠른 팔레트 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open server settings | 서버 설정 열기 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open settings | 설정 열기 | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
@@ -1003,10 +1008,5 @@
 | Send BB introduction | BB 소개 보내기 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Send later | 나중에 보내기 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | 나중에 보내기… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
-| Send now | 지금 보내기 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send one message to several threads | 여러 스레드에 메시지 하나 보내기 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | 보내기 옵션 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
-| Send push messages to your registered phones and tablets. | 등록된 휴대폰과 태블릿으로 푸시 메시지를 보냅니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
-| Send test notification | 테스트 알림 보내기 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

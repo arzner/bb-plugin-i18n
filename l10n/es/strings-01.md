@@ -44,6 +44,7 @@
 | 5 hour | 5 horas | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.51-11.json` |
 | 9 open | 9 abiertos | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | Un entorno de BB usa ahora este worktree | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | Lo pide un comando bb mcp-gateway ejecutado en este hilo. |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Nombre corto o ID de una conexión, de \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Un entorno de agente ajustado para bb, basado en pi-durable: un agente que se ejecuta dentro del servidor de bb, sin máquina propia. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Un encabezado que se envía con cada solicitud, como "Name: value". Repítelo para añadir más. Para un token, mejor --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -377,6 +378,7 @@
 | Auto allows one thread per available processor. | Auto permite un hilo por procesador disponible. | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | Fusión automática | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | Fusión automática activada | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| auto-merge on | fusión automática activada |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | Búfer de compactación automática |  | `src/claude-code-context.json` |
 | Automatic | Automático | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic context compaction was interrupted | Se interrumpió la compactación automática del contexto |  | `src/bb-0.52-notices.json` |
@@ -487,7 +489,8 @@
 | Binary file. | Archivo binario. | plugin git (text) | `src/bb-0.52-04.json` |
 | Blocked | Bloqueado | SettingsView, plugin github-pr-status (text) | `src/bb-0.51-01.json` |
 | Blocked by a plugin | Bloqueado por un plugin | index (title) | `src/bb-0.51-01.json` |
-| Blocked by rules | Bloqueado por reglas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| Blocked by rules | Bloqueada por reglas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| blocked by rules | bloqueada por reglas |  | `src/bb-0.52-pr-status.json` |
 | Blue | Azul | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | Tablero | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | Negrita | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -653,8 +656,8 @@
 | Checks hourly | Se comprueba cada hora | plugin storage-retention (badge) | `src/bb-0.51-08.json` |
 | Checks passing | Comprobaciones superadas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | checks passing | comprobaciones superadas | plugin github-pr-status (success) | `src/bb-0.51-11.json` |
-| Checks running | Comprobaciones en curso | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
-| checks running | comprobaciones en curso | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
+| Checks running | Comprobando | plugin github-pr-status (label) | `src/bb-0.51-08.json` |
+| checks running | comprobando | plugin github-pr-status (pending) | `src/bb-0.51-11.json` |
 | Checks unknown | Comprobaciones desconocidas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Chief of staff | Jefe de gabinete | thread-detail (title) | `src/bb-0.51-01.json` |
 | child thread | hilo hijo | plugin composer (child) | `src/bb-0.51-11.json` |
@@ -807,6 +810,7 @@
 | Closed | Cerrada<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | cerrada<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | cerrada<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | cerrada<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | Agente cerrado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | Cerrando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | Nube | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -1014,8 +1018,5 @@
 | Copy message | Copiar mensaje | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | Copiar notificación | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Copiar al seleccionar | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | Copiar código de vinculación | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
-| Copy path | Copiar ruta | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
-| Copy relative path | Copiar ruta relativa | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

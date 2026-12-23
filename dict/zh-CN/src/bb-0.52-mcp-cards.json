@@ -106,5 +106,21 @@
  {
   "en": "Someone switched these off. They come back for every agent.",
   "zh-CN": "有人关闭了这些工具。它们将对所有智能体恢复可用。"
+ },
+ {
+  "en": "its switches",
+  "zh-CN": "其开关"
+ },
+ {
+  "en": "its sign-in, its switches",
+  "zh-CN": "其登录信息和开关"
+ },
+ {
+  "en": "The agent in this thread asks.",
+  "zh-CN": "此对话中的智能体发起了请求。"
+ },
+ {
+  "en": "A bb mcp-gateway command run in this thread asks.",
+  "zh-CN": "此对话中运行的 bb mcp-gateway 命令发起了请求。"
  }
 ]

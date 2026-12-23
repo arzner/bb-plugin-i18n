@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5211 |
+| translated | 5217 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 850 |
-| hints with the name their place shows | 338 |
+| templates | 858 |
+| hints with the name their place shows | 344 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 32 |
+| context-dependent translations | 37 |
 | sentences translated as one unit | 127 |
 | window titles | 40 |
 
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy relative path |
-| [2](strings-02.md) | Copy setup log | Hide notifications |
-| [3](strings-03.md) | Hide right panel | Open server settings |
-| [4](strings-04.md) | Open settings | Send to main thread |
-| [5](strings-05.md) | Send voice input | Usage machine |
-| [6](strings-06.md) | Usage machine: | ⚡ agent |
+| [1](strings-01.md) | % left | Copy on select |
+| [2](strings-02.md) | Copy pairing code | Hide from list |
+| [3](strings-03.md) | Hide from sidebar | Open or close the focused composer's mod… |
+| [4](strings-04.md) | Open plugin | Send one message to several threads |
+| [5](strings-05.md) | Send options | Usage could not be refreshed. |
+| [6](strings-06.md) | Usage could not be refreshed. Showing la… | ⚡ agent |
 
 ## Templates
 
@@ -940,6 +940,14 @@ examples of the numbers it is used for.
 | Its tools are named `{name}`\_\_\<tool\>. | Його інструменти називаються `{name}`\_\_\<tool\>. |
 | Now `{name}`. Its sign-in is forgotten. | Зараз `{name}`. Вхід буде забуто. |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Проєкт `{name}`. Копіюються лише визначення: без ключів, і нічого не запускається. |
+| its stored header (`{name}`), its sign-in, its switches | його збережений заголовок (`{name}`), вхід і перемикачі |
+| its stored headers (`{name}`), its sign-in, its switches | його збережені заголовки (`{name}`), вхід і перемикачі |
+| its stored header (`{name}`), its switches | його збережений заголовок (`{name}`) і перемикачі |
+| its stored headers (`{name}`), its switches | його збережені заголовки (`{name}`) і перемикачі |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | У шляху адреси є «`{name}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | В адресі є «`{name}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: У шляху адреси є «`{name2}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: В адресі є «`{name2}`» — це схоже на облікові дані. Це значення збережеться й буде видне як частина адреси; ключу місце в заголовку, який ти введеш. |
 | `{n}` keys, which you enter next | **1, 21, 31:** `{n}` ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` ключів — введеш їх наступним кроком<br>**0.5:** `{n}` ключа — введеш їх наступним кроком |
 | `{n}` new keys, which you enter next | **1, 21, 31:** `{n}` новий ключ — введеш їх наступним кроком<br>**2, 3, 4:** `{n}` нові ключі — введеш їх наступним кроком<br>**0, 5, 6:** `{n}` нових ключів — введеш їх наступним кроком<br>**0.5:** `{n}` нового ключа — введеш їх наступним кроком |
 
@@ -1227,6 +1235,12 @@ in its place, never for another label of the same shape.
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Не вдалося оновити `{name}` |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Журнал встановлення `{name}` |
 | `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Журнал оновлення `{name}` |
+| Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | Прибрати вкладення «`{name}`» |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Пул-реквест #`{name}`, {label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Пул-реквест `{name}`: {label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Робоче дерево `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | конфлікти з `{name}` |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | позаду `{name}` |
 | Parent of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Батьківська тека для «`{name}`» |
 | Rename folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Перейменувати теку «`{name}`» |
 | Delete folder `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | Видалити теку «`{name}`» |
@@ -1378,6 +1392,11 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | Від: | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | Образ | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| Open | in the plugin "bb--github-pr-status" | Відкрито | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action |
+| open | in the plugin "bb--github-pr-status" | відкрито | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | чернетка | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | злито | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | закрито | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 
 ## Sentences translated as one unit
 

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Type: Included in plugin, BB Official, User | 类型：包含在插件中、BB Official、用户 |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, User | 类型：包含在插件中、用户 |  | `src/bb-0.52-templates.json` |
+| Type: User | 类型：用户 |  | `src/bb-0.52-templates.json` |
+| Ultra | *same as English* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-08.json` |
+| Ultrafast mode | Ultrafast 模式 |  | `src/bb-0.52-templates.json` |
+| Unable to check for updates. You can still download the latest APK. | 无法检查更新。你仍然可以下载最新的 APK。 |  | `src/bb-0.51-13.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | 无法读取剪贴板。请使用键盘的粘贴操作。 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 | Unarchive | 取消归档 | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-07.json` |
 | Unarchive the parent thread first or choose another parent. | 请先取消归档父对话，或选择其他父对话。 | index (body) | `src/bb-0.51-07.json` |

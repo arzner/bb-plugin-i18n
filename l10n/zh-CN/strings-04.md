@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Manual install | 手动安装 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
+| Manually | 手动 |  | `src/bb-0.51-03.json` |
+| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | bb 自身的许多功能都是用你手中同样的工具构建的。GitHub 集成、智能体记忆、计划任务，甚至远程访问都是插件。 |  | `src/bb-0.51-03.json` |
+| Mark a file Viewed at a revision returned by files. | 按 files 返回的修订版本将文件标记为“已查看”。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
+| Mark as unread | 标记为未读 |  | `src/bb-0.51-03.json` |
 | Mark read | 标记为已读 | index (label) | `src/bb-0.51-06.json` |
 | Mark read / unread | 标记为已读 / 未读 | index (title) | `src/bb-0.51-06.json` |
 | Mark read and Pin can be bound to keyboard shortcuts. | “标记为已读”和“置顶”可以绑定键盘快捷键。 |  | `src/bb-0.51-03.json` |
@@ -68,6 +73,7 @@
 | MERGED | 已合并 | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | 已合并 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | merged | 已合并<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | 已合并<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merged Pull Request | 已合并的 Pull Request |  | `src/bb-0.51-03.json` |
 | Merging pull request | 正在合并 Pull Request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Mermaid 图表 | thread-detail (aria-label, text) | `src/bb-0.51-13.json` |
@@ -601,6 +607,7 @@
 | open | 打开<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | 打开<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | 打开<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | 打开<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | 在 GitHub 上提交 issue 来报告问题或请求功能。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | 打开此机器或已连接主机上的笔记文件夹。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Open a tab in the secondary panel. | 在副面板中打开一个标签页。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -1009,10 +1016,5 @@
 | Preparing a command… | 正在准备命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | 正在准备重新连接命令… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Preparing an enrollment command… | 正在准备注册命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Preparing environment | 正在准备环境 |  | `src/bb-0.52-setup.json` |
-| Preparing machine enrollment | 正在准备机器注册 | server (report.step) | `src/bb-0.52-03.json` |
-| Preparing Personal folder… | 正在准备个人文件夹… |  | `src/bb-0.52-setup.json` |
-| Preparing Project checkout… | 正在准备项目工作副本… |  | `src/bb-0.52-setup.json` |
-| Preparing Worktree… | 正在准备工作树… |  | `src/bb-0.52-setup.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

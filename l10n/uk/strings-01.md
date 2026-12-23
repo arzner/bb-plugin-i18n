@@ -44,6 +44,7 @@
 | 5 hour | 5 годин | plugin account-pool, plugin provider-acp (label, long) | `src/bb-0.51-11.json` |
 | 9 open | 9 відкрито | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | Це робоче дерево тепер використовує середовище BB | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | Просить команда bb mcp-gateway, запущена в цьому треді. |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Коротка назва або ID підключення з \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | Середовище агента, налаштоване для bb, на основі pi-durable: агент, що працює всередині сервера bb, без власної машини. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | Заголовок, що надсилається з кожним запитом, у вигляді "Name: value". Повтори для кількох. Для токена краще --bearer-stdin | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -377,6 +378,7 @@
 | Auto allows one thread per available processor. | «Авто» дозволяє один тред на кожен доступний процесор. | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | Автозлиття | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | Автозлиття ввімкнено | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| auto-merge on | автозлиття ввімкнено |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | Буфер автостиснення |  | `src/claude-code-context.json` |
 | Automatic | Автоматично | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic context compaction was interrupted | Автоматичне стиснення контексту перервано |  | `src/bb-0.52-notices.json` |
@@ -488,6 +490,7 @@
 | Blocked | Заблоковано | SettingsView, plugin github-pr-status (text) | `src/bb-0.51-01.json` |
 | Blocked by a plugin | Заблоковано плагіном | index (title) | `src/bb-0.51-01.json` |
 | Blocked by rules | Заблоковано правилами | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| blocked by rules | заблоковано правилами |  | `src/bb-0.52-pr-status.json` |
 | Blue | Синій | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | Дошка | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | Жирний | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -807,6 +810,7 @@
 | Closed | Закрито<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | закрито<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | закрито<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | закрито<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | Агента закрито | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | Закриває агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | Хмара | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -1014,8 +1018,5 @@
 | Copy message | Копіювати повідомлення | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | Копіювати сповіщення | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Копіювати під час виділення | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | Копіювати код сполучення | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
-| Copy path | Копіювати шлях | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
-| Copy relative path | Копіювати відносний шлях | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

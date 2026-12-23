@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
+| Hide notifications | Ocultar notificaciones | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
+| Hide right panel | Ocultar panel derecho | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 | Hide source | Ocultar código | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Hide terminal | Ocultar terminal | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Hide the custom models from config.json in every model picker, so a screen share does not show them. | Oculta los modelos personalizados de config.json en todos los selectores de modelo, para que no aparezcan al compartir pantalla. | SettingsView (description) | `src/bb-0.51-03.json` |
@@ -166,7 +169,7 @@
 | It is no longer a worktree of this repository | Ya no es un worktree de este repositorio | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Puede que se eliminara con una edición o se ocultara al limpiar el contexto. | thread-detail (description) | `src/bb-0.51-03.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | Puede incluir cambios incompatibles, así que bb no lo instalará hasta que lo revises. | ToolsView (text) | `src/bb-0.51-03.json` |
-| It says: | Respuesta: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | Motivo: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Se abrió en bb en otro equipo. | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | Se guardó en su cuadro de mensaje para que puedas reintentar. | thread-and-compose (description) | `src/bb-0.51-03.json` |
 | Italic | Cursiva | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -174,6 +177,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Sus commits que no están en ninguna rama ni etiqueta quedan inaccesibles, y git los elimina en una limpieza posterior. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | Su servidor de desarrollo está en ejecución. BB lo detendrá y luego eliminará su base de datos, registros y archivos de hilos. La copia del código fuente se conserva. No se puede deshacer. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | Su prioridad, su estado de activación y sus conversaciones fijadas no cambian. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| its sign-in, its switches | su inicio de sesión y sus interruptores |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | sus interruptores |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | Se eliminan sus cambios sin commit y sin seguimiento. | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
 | Join Discord | Unirse a Discord | SettingsView (openLabel) | `src/bb-0.51-03.json` |
 | Join iOS TestFlight | Unirse a TestFlight de iOS | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -512,6 +517,7 @@
 | MERGED | FUSIONADA | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | Fusionada | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | merged | fusionada<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | fusionada<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merging pull request | Fusionando la pull request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Diagrama Mermaid | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | Message | Mensaje | ThreadOutline (text) | `src/bb-0.51-04.json` |
@@ -964,9 +970,11 @@
 | OPEN | ABIERTA | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | Abrir | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
 | Open | Abierta<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
+| Open | Abierta<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action | `context.json` |
 | open | abrir<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | abierta<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | abierta<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | abierta<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Abre una issue en GitHub para informar de un error o pedir una función. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Abre una carpeta de notas de esta máquina o de un host conectado. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | Abre una pestaña en el panel secundario. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1010,10 +1018,5 @@
 | Open on skills.sh | Abrir en skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | Abre o cierra el selector de modelo del cuadro de mensaje enfocado. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open plugin | Abrir plugin | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
-| Open preview | Abrir vista previa | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | PR abiertas | ToolsView (label) | `src/bb-0.51-04.json` |
-| Open quick palette | Abrir paleta rápida | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open server settings | Abrir ajustes del servidor | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open settings | Abrir ajustes | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the previous model of the composer's provider, wrapping at the beginning. | Das vorherige Modell des Anbieters im Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Select the previous provider for the composer, wrapping at the beginning. | Den vorherigen Anbieter für das Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Select the previous visible right-panel tab, wrapping across panel splits. | Den vorherigen sichtbaren Tab im rechten Bereich wählen, über geteilte Bereiche hinweg. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Wähle Threads in der Seitenleiste und dann „N Threads antworten“, um allen aus einem Eingabefeld dieselbe Nachfrage zu senden. Arbeitende Threads reihen sie ein oder nehmen sie sofort an, je nach deiner Nachfrage-Einstellung. | SettingsView (description) | `src/bb-0.52-01.json` |
+| Selected microphone is unavailable. | Das ausgewählte Mikrofon ist nicht verfügbar. |  | `src/bb-0.50-13.json` |
 | Selected microphone was not found | Das ausgewählte Mikrofon wurde nicht gefunden | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | Selection actions | Aktionen für Auswahl | thread-detail (aria-label) | `src/bb-0.51.json` |
 | Selection copied | Auswahl kopiert | ThreadTerminalView (successMessage, text) | `src/bb-0.50-24.json` |
@@ -631,6 +636,7 @@
 | The agent cancelled context compaction | Der Agent hat die Komprimierung des Kontexts abgebrochen |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | Der Agent hat das Weitermachen abgelehnt | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | Agent beendete die Runde ohne Antwort | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | Der Agent in diesem Thread fragt. |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | Der Agent hat diese Nachricht nie erhalten. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | Der Agent hat sein Limit an Modellanfragen für eine Runde erreicht. |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | Der Agent hat keinen Fehler gemeldet und nichts zurückgeschickt. Wenn das wieder passiert, prüfe, ob der Agent läuft und angemeldet ist, auf dem Rechner, auf dem der Thread läuft. |  | `src/bb-0.52-notices.json` |
@@ -1001,11 +1007,5 @@
 | Toggle model picker | Modellauswahl umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle panel | Bereich umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle panel full screen | Bereich im Vollbild umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Toggle queued messages | Nachrichten in der Warteschlange umschalten | QueuedMessagesList (aria-label) | `src/bb-0.50-19.json` |
-| Toggle Sidebar | Seitenleiste umschalten | index (text) | `src/bb-0.50-04.json` |
-| Toggle sidebar | Seitenleiste umschalten | app-command-metadata, index (text) | `src/bb-0.50-04.json` |
-| Token Usage \& Limits | Token-Nutzung \& Limits | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Tomorrow | Morgen | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Tomorrow morning | Morgen früh | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50-19.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -222,8 +222,10 @@ const EXACT_PER_VALUE: readonly string[] = [
 
 /**
  * Labels that wrap a free value in a few common words (#375), the labels bb
- * joins by commas (#404), the ones never shown or never read, and a person's
- * or an agent's words of the same frames: no template reads them.
+ * joins by commas (#404: read piece by piece on the plugin's own elements
+ * only, pull-request-labels.test.ts), the ones never shown or never read,
+ * and a person's or an agent's words of the same frames: no template reads
+ * them.
  */
 const LEFT_OUT: readonly string[] = [
   "Delete folder Roadmap",
@@ -397,7 +399,7 @@ describe("labels of the Docs, Tasks, Git, GitHub, GitHub PR Status and composer 
       expect(text("rowActive")).toBe(dictionary.Active ?? "Active");
       expect(text("cardAgents")).toBe(translate("3 agents"));
       expect(text("twoLabels")).toBe(translate("2 labels"));
-      // The states before the checks are #404's ("Open" alone reads as the verb there).
+      // The states before the checks are read in the plugin's tooltip only (#404, pull-request-labels.test.ts).
       expect(text("tipChecks").endsWith(translate("· 3 passed, 1 failed")!)).toBe(true);
       expect(text("badge")).toBe(translate("2 failing"));
     });

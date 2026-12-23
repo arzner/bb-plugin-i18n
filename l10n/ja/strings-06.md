@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unpaid Services terms | Unpaid Services の規約 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Unpin | ピン留めを解除 | index (label) | `src/bb-0.51-06.json` |
+| Unpin thread context | スレッドのコンテキストのピン留めを解除 | thread-detail (text) | `src/bb-0.51-06.json` |
+| Unread thread failed | 失敗した未読のスレッド | plugin-frontend (unread-error) | `src/bb-0.51-06.json` |
+| Unread thread succeeded | 成功した未読のスレッド | plugin-frontend (unread-success) | `src/bb-0.51-06.json` |
+| Unsaved changes | 未保存の変更 | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Unstar | スターを外す | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 | Unsupported | 非対応 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Untitled thread | 無題のスレッド | plugin composer, plugin storage-retention, plugin tasks (text, title) | `src/bb-0.51-09.json` |

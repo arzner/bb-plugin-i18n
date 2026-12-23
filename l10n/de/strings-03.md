@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to clean up plugin cache | Plugin-Cache konnte nicht bereinigt werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to clear Goal. | Ziel konnte nicht gelöscht werden. | plugin provider-codex (failureMessage) | `src/bb-0.50-32.json` |
+| Failed to close terminal. | Terminal konnte nicht geschlossen werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to connect to bb on this device | Verbindung zu bb auf diesem Gerät fehlgeschlagen | SettingsView (fallbackMessage) | `src/bb-0.50-20.json` |
 | Failed to copy | Kopieren fehlgeschlagen | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/bb-0.50-24.json` |
 | Failed to copy branch name | Branch-Name konnte nicht kopiert werden | plugin git, thread-detail (copyErrorMessage) | `src/bb-0.50-18.json` |
@@ -716,7 +719,7 @@
 | It may have been removed by an edit or hidden by a context clear. | Die Nachricht wurde möglicherweise durch eine Bearbeitung entfernt oder durch das Leeren des Kontexts ausgeblendet. | thread-detail (description) | `src/bb-0.50-23.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | Das Update kann inkompatible Änderungen enthalten, daher installiert bb es erst, wenn du es geprüft hast. | ToolsView (text) | `src/bb-0.50-25.json` |
 | It runs on your machine, and is waiting for you when you’re back. | Es läuft auf deinem Rechner und wartet auf dich, wenn du zurück bist. |  | `src/bb-0.50-09.json` |
-| It says: | Antwort: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | Begründung: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Er wurde in bb auf einem anderen Computer geöffnet. | BrowserTabDeck (body) | `src/bb-0.50-01.json` |
 | It's saved in its composer so you can retry. | Die Nachricht ist in ihrem Eingabefeld gespeichert, du kannst es also erneut versuchen. | thread-and-compose (description) | `src/bb-0.50-16.json` |
 | Italic | Kursiv | plugin tasks (label) | `src/bb-0.50-34.json` |
@@ -724,6 +727,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Seine Commits, die auf keinem Branch oder Tag liegen, werden unerreichbar, und git löscht sie bei einer späteren Bereinigung. | plugin storage-retention (unsavedCommits) | `src/bb-0.50-33.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | Sein Entwicklungsserver läuft. BB stoppt ihn und löscht dann seine Datenbank, Protokolle und Thread-Dateien. Der Quell-Checkout bleibt erhalten. Das lässt sich nicht rückgängig machen. | plugin storage-retention (detail) | `src/bb-0.50-33.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | Seine Priorität, sein Aktivierungsstatus und seine angehefteten Unterhaltungen bleiben unverändert. | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| its sign-in, its switches | ihre Anmeldung und ihre Schalter |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | ihre Schalter |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | Seine nicht committeten und nicht verfolgten Änderungen werden gelöscht. | plugin storage-retention (uncommittedChanges) | `src/bb-0.50-33.json` |
 | Join Discord | Discord beitreten | SettingsView (openLabel) | `src/bb-0.50-20.json` |
 | Join iOS TestFlight | iOS-TestFlight beitreten | SettingsView (text) | `src/bb-0.50-20.json` |
@@ -1006,10 +1011,5 @@
 | Machine is resuming… | Rechner wird fortgesetzt… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Wartung des Rechners | MachineSettingsView (aria-label) | `src/bb-0.50-15.json` |
 | Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
-| Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
-| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
-| Machine removal in progress | Rechner wird entfernt | plugin-frontend (removing, text) | `src/bb-0.50-16.json` |
-| Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

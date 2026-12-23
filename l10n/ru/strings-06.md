@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| scan to open on another device | отсканируй, чтобы открыть на другом устройстве |  | `src/wave2-07.json` |
+| Scan with your phone's camera. | Отсканируй камерой телефона. | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Scanned | Просканировано | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| scanned just now | просканировано только что |  | `src/bb-0.52-templates.json` |
+| Scanning in the background. Large directories may take a few minutes. | Сканирование в фоне. Большие папки могут занять несколько минут. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scanning this machine | Сканирование этой машины | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scanning… | Сканирование… | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | scanning… | сканирование… |  | `src/bb-0.52-templates.json` |
@@ -803,6 +808,7 @@
 | The agent cancelled context compaction | Агент отменил сжатие контекста |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | Агент отказался продолжать | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | Агент завершил ход без ответа | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent in this thread asks. | Просит агент в этом треде. |  | `src/bb-0.52-mcp-cards.json` |
 | The agent never received this message. | Агент не получил это сообщение. | thread-detail (text) | `src/bb-0.52-01.json` |
 | The agent reached its limit of model requests for a single turn. | Агент исчерпал лимит запросов к модели за один ход. |  | `src/bb-0.52-notices.json` |
 | The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | Агент не сообщил об ошибке и ничего не вернул. Если это повторяется, проверь, что агент запущен и в нём выполнен вход на машине, где работает тред. |  | `src/bb-0.52-notices.json` |
@@ -1001,11 +1007,5 @@
 | This environment is being archived. | Это окружение перемещается в архив. |  | `src/wave2-11.json` |
 | This evening | Сегодня вечером | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50.json` |
 | This field is required. | Это поле обязательно. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
-| This file is not text | Этот файл не текстовый | plugin monaco-editor (reason) | `src/bb-0.50-plugins.json` |
-| This file is too large to preview. | Файл слишком большой для превью. | FilePreview (text) | `src/bb-0.50.json` |
-| This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview. | Этот обработчик открытия файлов недоступен. Возможно, плагин все ещё загружается либо был отключён или удалён — открой файл заново, чтобы использовать встроенный предпросмотр. | thread-and-compose (text) | `src/wave3.json` |
-| This file type can't be previewed. | Превью для этого типа файлов недоступно. | FilePreview (text) | `src/bb-0.50.json` |
-| This file was deleted. | Этот файл был удалён. | TimelineFileDiffBlock, plugin git (text) | `core.json` |
-| This finding is no longer open. | Замечание уже закрыто. |  | `core.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

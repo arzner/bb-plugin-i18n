@@ -24,6 +24,7 @@ import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import {
   ADJACENT_NAMES,
   describeNameHint,
+  describePlace,
   isLabelPlace,
   labelRows,
   namesIn,
@@ -35,6 +36,14 @@ import {
   type NamePlace,
 } from "./name-hints.js";
 import { LABEL_SEPARATOR } from "./patterns.js";
+import {
+  PULL_REQUEST_HEADS,
+  PULL_REQUEST_LABEL_SHAPES,
+  PULL_REQUEST_PLACE,
+  PULL_REQUEST_PLUGIN,
+  pullRequestReadingsOf,
+  translatePullRequestLabel,
+} from "./pull-request-labels.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
 
@@ -81,6 +90,12 @@ export interface NameHintExplanation {
   readonly template: string;
   /** The file of the entry, relative to the repository. */
   readonly file: string;
+  /**
+   * A joined label of GitHub PR Status read piece by piece (#404,
+   * pull-request-labels.ts): its shape in words. `name` and `names` are
+   * then what it keeps as written, `template` its head entry, if any.
+   */
+  readonly pieces?: string;
   /**
    * How many more readings of the same entry the text has that translate
    * and the list leaves out (`READINGS_LISTED`), on the last one listed:
@@ -261,7 +276,15 @@ export function explain(
   // as its row on the Plugins page shows it (the translator's
   // `bundledPluginName`), also where a third-party plugin shares its name.
   const bundled = (name: string): string => resolveValue(dictionary, name).output ?? name;
-  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label, known, exact, bundled);
+  // GitHub PR Status's joined labels (#404): bb's words as the plugin reads
+  // them, by their context entry of the plugin ("Open" is the state there)
+  // or their exact entry.
+  const contextRules = contextFor(locale, overrides);
+  const pullRequestWord = (english: string): string | null =>
+    resolveValue(dictionary, english, null, (key) =>
+      contextRules?.entriesFor(key).find((entry) => entry.condition === "plugin" && entry.value === PULL_REQUEST_PLUGIN)?.text,
+    ).output;
+  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label, known, exact, bundled, pullRequestWord);
   const usagePanel = usagePanelOf(locale, text, overrides);
   const listTime = githubListTimeFor(locale, overrides)?.(text) ?? null;
   const githubListTime = listTime === null ? {} : { githubListTime: { translation: listTime, file: `dict/${locale}/patterns.json` } };
@@ -384,10 +407,29 @@ function nameHintsOf(
   known: (value: string) => string | null,
   exact: boolean,
   bundled: (name: string) => string = (name) => name,
+  pullRequestWord: (english: string) => string | null = () => null,
 ): NameHintExplanation[] {
   const rules = nameHintsFor(locale);
   if (rules === null) return [];
   const found: NameHintExplanation[] = [];
+  // GitHub PR Status's joined labels (#404), by the page's reader; the CLI
+  // has no element, so every kind whose words the text has is listed.
+  for (const { kind, kept } of pullRequestReadingsOf(text)) {
+    const translation = translatePullRequestLabel(kind, text, {
+      word: pullRequestWord,
+      hint: (place, english, name, value) => rules.translate(place as NamePlace, english, name, name, value),
+    });
+    if (translation === null) continue;
+    found.push({
+      translation,
+      place: PULL_REQUEST_PLACE,
+      name: kept[0] ?? "",
+      ...(kept.length > 1 ? { names: kept } : {}),
+      template: kind === "badge" || kind === "link" ? PULL_REQUEST_HEADS[kind] : "",
+      file: `dict/${locale}/patterns.json`,
+      pieces: PULL_REQUEST_LABEL_SHAPES[kind],
+    });
+  }
   const notice = exact ? null : readNotice(rules.entries(), text);
   const noticeTranslation = notice === null ? null : translateNotice(rules, rules.entries(), notice);
   if (notice !== null && noticeTranslation !== null) {
@@ -401,7 +443,7 @@ function nameHintsOf(
     });
   }
   for (const entry of rules.entries()) {
-    if (entry.place === "notice-row") continue;
+    if (entry.place === "notice-row" || entry.place === PULL_REQUEST_PLACE) continue;
     // A label of a table place (#375) is read as the translator reads it:
     // the value by the entry's words, one way and of the row's kind
     // (`readLabel`), so "Currently investigating" is no version.
@@ -613,6 +655,16 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
   });
   explanation.nameHints?.forEach((entry, index) => {
     const label = index === 0 ? "name hint:   " : "             ";
+    if (entry.pieces !== undefined) {
+      const kept = (entry.names ?? (entry.name === "" ? [] : [entry.name])).map((name) => JSON.stringify(name)).join(" and ");
+      lines.push(
+        `${label}${entry.translation}, in ${describePlace(entry.place)}: ${entry.pieces}, read piece by piece` +
+          (kept.length > 0 ? `, ${kept} as written` : "") +
+          (entry.template.length > 0 ? `, head ${JSON.stringify(entry.template)}` : "") +
+          ` (${entry.file}, context.json)`,
+      );
+      return;
+    }
     lines.push(
       `${label}${entry.translation}, in ${describeNameHint(entry.place, entry.template)} when it shows ` +
         `${(entry.names ?? [entry.name]).map((name) => JSON.stringify(name)).join(" and ")}, ` +

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Experiments | Эксперименты | index (label) | `src/batch1.json` |
+| Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
+| Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Expires in | Истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Expiring quota first | По сроку сброса | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
@@ -795,7 +798,7 @@
 | It may have been removed by an edit or hidden by a context clear. | Возможно, оно было удалено правкой или скрыто очисткой контекста. | thread-detail (description) | `src/bb-0.50.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | Она может содержать несовместимые изменения, поэтому bb не установит её, пока ты её не проверишь. | ToolsView (text) | `src/bb-0.50.json` |
 | It runs on your machine, and is waiting for you when you’re back. | Он работает на твоей машине и ждёт твоего возвращения. |  | `src/wave2-09.json` |
-| It says: | Ответ: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | Причина: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Она была открыта в bb на другом компьютере. | BrowserTabDeck (body) | `src/bb-0.50.json` |
 | It's saved in its composer so you can retry. | Оно сохранено в поле ввода, так что можно повторить. | thread-and-compose (description) | `src/bb-0.50.json` |
 | Italic | Курсив | plugin tasks (label) | `src/bb-0.50-plugins.json` |
@@ -808,6 +811,8 @@
 | its plugin page | его страницу плагина<br>*not used: sentence fragment* |  | `src/batch4.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | Его приоритет, включённость и закреплённые разговоры не меняются. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | its Settings page | его страницу настроек<br>*not used: sentence fragment* |  | `src/batch4.json` |
+| its sign-in, its switches | его вход и переключатели |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | его переключатели |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | Его незакоммиченные и неотслеживаемые изменения удаляются. | plugin storage-retention (uncommittedChanges) | `src/bb-0.50-plugins.json` |
 | JetBrainsMono Nerd Font Mono | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Join Discord | Вступить в Discord | SettingsView (openLabel) | `src/wave2-09.json` |
@@ -1006,10 +1011,5 @@
 | Loading models | Загрузка моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/batch1.json` |
 | Loading models from the selected machine... | Загрузка моделей с выбранной машины... | root-compose (text) | `src/wave2-03.json` |
 | Loading models... | Загрузка моделей... | root-compose, thread-and-compose, thread-detail (text) | `core.json` |
-| Loading more… | Загрузка ещё… | ToolsView, plugin skills (text) | `core.json` |
-| Loading new tab | Загрузка новой вкладки | workspace-route (aria-label) | `src/bb-0.50.json` |
-| Loading older messages... | Загрузка более ранних сообщений... | thread-detail (text) | `src/wave2-09.json` |
-| Loading older messages… | Загрузка более ранних сообщений… | thread-detail (text) | `src/wave2-09.json` |
-| Loading page | Загрузка страницы | index (aria-label) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

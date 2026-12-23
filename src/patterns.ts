@@ -271,6 +271,21 @@ const COUNT_ITEM = /^\{n\d*\} [^{}]*$/;
 const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
 
 /**
+ * Translated items of a list bb joined with ", " (`LIST_SEPARATOR`), joined
+ * as the language writes such a list: ", ", or "、" after an item that ends
+ * in Han or kana (`ENDS_IN_CJK`). A `{list}`'s counts; GitHub PR Status's
+ * states (pull-request-labels.ts, #404).
+ */
+export function joinListItems(items: readonly string[]): string {
+  let text = "";
+  for (const item of items) {
+    if (text.length > 0) text += ENDS_IN_CJK.test(text) ? "、" : LIST_SEPARATOR;
+    text += item;
+  }
+  return text;
+}
+
+/**
  * A count as bb writes it in a work summary (thread-detail `Qu`): digits,
  * a space and a noun of one or two lowercase words ("1 file", "2 search
  * queries", "3 plugin steps").
@@ -901,14 +916,13 @@ export function compilePatterns(
 
   /** A `{list}` value, items translated one by one (`PatternMatcher.translateList`). */
   const translateList = (value: string): string | null => {
-    let text = "";
+    const items: string[] = [];
     for (const item of value.split(LIST_SEPARATOR)) {
       const translated = translateCountItem(item);
       if (translated === null) return null;
-      if (text.length > 0) text += ENDS_IN_CJK.test(text) ? "、" : LIST_SEPARATOR;
-      text += translated;
+      items.push(translated);
     }
-    return text;
+    return joinListItems(items);
   };
 
   const join = workSummaryRules(locale);

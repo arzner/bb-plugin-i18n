@@ -70,6 +70,7 @@
 | 7 day | 7 дней | plugin account-pool (long) | `src/bb-0.50-plugins.json` |
 | 9 open | 9 открыто | ToolsView (text) | `src/bb-0.50.json` |
 | A BB environment now uses this worktree | Это рабочее дерево теперь использует окружение BB | plugin storage-retention (inUseByBb) | `src/bb-0.50-plugins.json` |
+| A bb mcp-gateway command run in this thread asks. | Просит команда bb mcp-gateway, запущенная в этом треде. |  | `src/bb-0.52-mcp-cards.json` |
 | A changed service URL must be tested before it can be saved. | Изменённый адрес сервиса нужно проверить, прежде чем сохранять. |  | `src/pi-gateways.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | Короткое имя или ID подключения из \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | Тёмная палитра семейства Monokai для bb: один смысл на оттенок, единая шкала текста и подходящий терминал. |  | `core.json` |
@@ -488,6 +489,7 @@
 | Auto Free | Авто (бесплатно) |  | `src/wave6.json` |
 | Auto-merge | Автослияние | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
 | Auto-merge on | Автослияние включено | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| auto-merge on | автослияние включено |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | Буфер автосжатия |  | `src/wave6.json` |
 | Automatic | Автоматически | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/batch1.json` |
 | Automatic (Markdown PRO) | Авто (Markdown PRO) |  | `src/wave5.json` |
@@ -628,7 +630,8 @@
 | Blocked | Заблокирован | SettingsView, plugin github-pr-status (text) | `src/wave2-04.json` |
 | Blocked by a plugin | Заблокировано плагином | index (title) | `src/bb-0.50.json` |
 | Blocked by hooks | Заблокировано хуками |  | `src/wave6.json` |
-| Blocked by rules | Заблокировано правилами | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| Blocked by rules | Заблокирован правилами | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| blocked by rules | заблокирован правилами |  | `src/bb-0.52-pr-status.json` |
 | Blog | Блог |  | `src/wave2-01.json` |
 | Blog — bb | Блог — bb |  | `src/wave2-02.json` |
 | Blue | Синий | SettingsView, plugin tasks (blue, label) | `core.json` |
@@ -1010,8 +1013,5 @@
 | Clear shortcut for Toggle panel | Очистить горячую клавишу для «Показать/скрыть панель» |  | `src/wave2-05.json` |
 | Clear shortcut for Toggle sidebar | Очистить горячую клавишу для «Показать/скрыть боковую панель» |  | `src/wave2-05.json` |
 | Clear sort | Сбросить сортировку | plugin automations, plugin skills, resource-list (text) | `src/bb-0.50.json` |
-| clearThreadBannerActivity(thread, threadId, kind)), ); queryClient.setQueriesData | *same as English* |  | `src/wave2-12.json` |
-| CLI command | Команда CLI | thread-detail (label) | `src/wave2-07.json` |
-| CLI not found | CLI не найден | thread-and-compose (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
