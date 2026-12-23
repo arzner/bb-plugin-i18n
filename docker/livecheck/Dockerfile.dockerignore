@@ -3,4 +3,5 @@
 *
 !package.json
 !package-lock.json
+!.github/actions/cjk-font/fonts-noto-cjk.env
 !docker/livecheck/entrypoint.sh

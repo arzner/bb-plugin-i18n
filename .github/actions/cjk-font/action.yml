@@ -1,9 +1,11 @@
 name: cjk-font
 description: >
   Installs the CJK font of the live check, fonts-noto-cjk of Ubuntu 26.04,
-  pinned by version and SHA-256. The package comes from the Actions cache;
-  only a cache miss downloads it, straight from the Ubuntu archive with a
-  time limit per try, three mirrors and a second round. dpkg installs that
+  pinned by version and SHA-256 in fonts-noto-cjk.env next to this file (the
+  image of `npm run livecheck:docker` installs the same pin, #417). The
+  package comes from the Actions cache; only a cache miss downloads it,
+  straight from the Ubuntu archive with a time limit per try, three mirrors
+  and a second round. dpkg installs that
   file; apt is not used at all: the package lists of every source on the
   runner (a third-party one that answered 403, a fetch that hung for 30
   minutes) made the old install fail now and then (#121), and with the
@@ -16,13 +18,13 @@ runs:
     - id: meta
       shell: bash
       run: |
-        # The package `apt-get install fonts-noto-cjk` installed on the
-        # ubuntu-26.04 runner before this action (Ubuntu 26.04 "resolute",
-        # main; it has no dependencies): the font the coverage baseline was
-        # measured with. A new version goes here with its SHA-256 (the
-        # Packages index of the release) and may move clipped labels.
-        version="1:20240730+repack1-1build1"
-        sha256="be378a571b8f49b4b9146f7d13b31990950d35ee3e0bf1999f554c3ed5670dc0"
+        # The pin, shared with docker/livecheck/Dockerfile (#417): read, not
+        # sourced, and refused unless it is a version and a SHA-256.
+        PIN="$GITHUB_ACTION_PATH/fonts-noto-cjk.env"
+        version=$(sed -n 's/^VERSION=//p' "$PIN")
+        sha256=$(sed -n 's/^SHA256=//p' "$PIN")
+        [[ "$version" =~ ^[0-9]+:[0-9A-Za-z.+~-]+$ && "$sha256" =~ ^[0-9a-f]{64}$ ]] ||
+          { echo "::error::$PIN does not pin a version and a SHA-256"; exit 1; }
         file="fonts-noto-cjk_${version#*:}_all.deb"
         {
           echo "version=$version"

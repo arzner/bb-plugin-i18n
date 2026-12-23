@@ -6,7 +6,17 @@
  * data directory, installs the plugin from this checkout, clicks through the
  * first-run guide (without importing any project), creates a demo project with
  * a few agent threads, and then, for every language, opens bb's routes and the
- * thread screens in a headless Chrome. It never touches the bb you work in.
+ * thread screens in a headless Chrome. It never touches the bb you work in
+ * (#346): ports 38886 and 38887 are refused for --port, its next port and
+ * --base; every bb command gets a data directory of the run's own, so the
+ * CLI never reads the user's bb config (with --base an empty `cli/` in the
+ * run's temp directory, and the port after --base's as its host daemon's);
+ * Chrome cannot reach either port at any address, by a redirect neither
+ * (`browserArgs` of tools/livecheck-report.mjs; LIVECHECK_BLOCK_PORTS adds
+ * ports, for the smoke); no more can the bb CLI, the throwaway bb, npm or
+ * this process, which are Node programs (tools/livecheck-netguard.cjs,
+ * preloaded into each by `guardEnv`, which `cliEnv` applies); and a route
+ * that leaves the bb's origin is refused.
  *
  * Every language is checked at desktop widths and in the compact phone layout
  * of the bb mobile apps (390×844, touch), where it also opens the sidebar
@@ -100,7 +110,7 @@
  * temp directory. Chrome and the bb server need a real network stack, so run it
  * outside a command sandbox.
  */
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -111,6 +121,7 @@ import {
 } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -119,6 +130,7 @@ import { chromium } from "playwright-core";
 import {
   RUN_ENV,
   WORK_PREFIX,
+  answers,
   dirId,
   environOf,
   familyOf,
@@ -133,12 +145,19 @@ import {
   writeMarker,
 } from "./livecheck-cleanup.mjs";
 import {
+  browserArgs,
   buildReport,
+  cliEnv,
+  guardEnv,
+  commandFailure,
   coverage,
+  guardedPorts,
   newLocaleResult,
   noteClipped,
   notePlaceholders,
   noteScan,
+  pageUrl,
+  portOf,
   registryLocales,
   renderMarkdown,
   resolveTarget,
@@ -184,6 +203,8 @@ import {
 } from "./livecheck-screens.mjs";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
 
+const { guardNet } = createRequire(import.meta.url)("./livecheck-netguard.cjs");
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const { values, positionals } = parseArgs({
@@ -206,6 +227,13 @@ const { port } = target;
 /** --base: the bb is not this run's, and the demo repository it gets stays its. */
 const external = Boolean(target.base);
 let { base } = target;
+/**
+ * The ports no part of a run can reach (#346): the bb you work in, and the
+ * smoke's stand-in for it (LIVECHECK_BLOCK_PORTS). Kept off the browser
+ * (`browserArgs`), every bb process of the run (`cliEnv`), and this one.
+ */
+const GUARDED = guardedPorts(process.env.LIVECHECK_BLOCK_PORTS);
+guardNet(GUARDED);
 
 const {
   ATTRIBUTE_PROTECTED_SELECTOR,
@@ -279,6 +307,8 @@ const bbVersion =
   JSON.parse(readFileSync(join(root, "dict", "source", "meta.json"), "utf8")).bbApp;
 
 const ROUTES = screenRoutes(positionals);
+// A route of the command line must stay on the bb it is opened on (#346).
+for (const route of ROUTES) pageUrl(base ?? `http://127.0.0.1:${port}`, route);
 
 const THREADS = [
   {
@@ -334,7 +364,10 @@ const dialogProblem = (text) => {
 function findBbApp(version) {
   if (values["bb-app"]) return values["bb-app"];
   try {
-    const global = join(execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim(), "bb-app");
+    const global = join(
+      execFileSync("npm", ["root", "-g"], { encoding: "utf8", env: guardEnv(process.env, GUARDED) }).trim(),
+      "bb-app",
+    );
     if (JSON.parse(readFileSync(join(global, "package.json"), "utf8")).version === version) {
       return global;
     }
@@ -348,7 +381,8 @@ function findBbApp(version) {
     execFileSync(
       "npm",
       ["install", "--prefix", dir, `bb-app@${version}`, "--no-audit", "--no-fund", "--loglevel=error"],
-      { stdio: "inherit" },
+      // npm is a Node program of the run too (#346).
+      { stdio: "inherit", env: guardEnv(process.env, GUARDED) },
     );
   }
   return pkg;
@@ -370,21 +404,25 @@ function makeWork(extra) {
 }
 
 /**
- * Environment for every bb command: none of the BB_* variables of the thread
- * this may run in (BB_CLI would re-exec into the working bb's CLI, BB_THREAD_ID
- * and friends point at it), only the test instance.
+ * The bb CLI's data directory with --base: `cli` in this run's directory,
+ * made with it (`demoProject`), so that the CLI never reads the user's bb
+ * config (`cliEnv`). There is no CLI command before it.
+ */
+function baseCliDir() {
+  if (!work) throw new Error("no directory of this run's own for the bb CLI yet");
+  const dir = join(work, "cli");
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+/**
+ * Environment for every bb command (`cliEnv`, #346): only the test
+ * instance, with a data directory of this run's: the throwaway bb's, or
+ * with --base `baseCliDir`.
  */
 function testEnv() {
-  const env = {};
-  for (const [key, value] of Object.entries(process.env)) {
-    if (!key.startsWith("BB_")) env[key] = value;
-  }
-  env.BB_SERVER_URL = base;
-  if (bb) {
-    env.BB_DATA_DIR = bb.dataDir;
-    env.BB_HOST_DAEMON_PORT = String(port + 1);
-  }
-  return env;
+  const dataDir = bb ? bb.dataDir : external ? baseCliDir() : null;
+  return cliEnv(process.env, { base, dataDir, daemonPort: target.daemonPort, guarded: GUARDED });
 }
 
 function bbCommand(args) {
@@ -393,29 +431,52 @@ function bbCommand(args) {
     : ["bb", args];
 }
 
+/**
+ * Runs a command of the run's setup and returns its stdout. Its stderr is
+ * kept (#347): one that fails throws an Error whose message ends with what
+ * it said (`commandFailure`), so a problem of the report, and its
+ * `aborted:` line, say why.
+ */
+function run(label, command, argv, options = {}) {
+  const result = spawnSync(command, argv, {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: 64 * 1024 * 1024,
+    ...options,
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw Object.assign(new Error(commandFailure(label, result)), { stderr: result.stderr });
+  return result.stdout;
+}
+
+/** The first line of an error, for a problem: a command's says what it wrote to stderr (`run`). */
+const failureOf = (error) => String(error?.message ?? error).split("\n")[0];
+
 function bbCli(args, options = {}) {
   const [command, argv] = bbCommand(args);
-  return execFileSync(command, argv, { encoding: "utf8", env: testEnv(), ...options });
+  return run(`bb ${args.slice(0, 2).join(" ")}`, command, argv, { env: testEnv(), ...options });
 }
 const bbJson = (args) => JSON.parse(bbCli([...args, "--json"]));
 
-async function answers(url) {
-  try {
-    // Any answer will do; a redirect is never followed (it could lead to the bb you work in).
-    await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(2000) });
-    return true;
-  } catch {
-    return false;
-  }
-}
+/** How long the check before the start waits for an answer on the throwaway bb's ports. */
+const PORT_PROBE_MS = 10000;
 
 async function startBb() {
   base = `http://127.0.0.1:${port}`;
-  if ((await answers(`${base}/`)) || (await answers(`http://127.0.0.1:${port + 1}/`))) {
-    throw new Error(
-      `port ${port} or ${port + 1} is in use (a bb left over from an earlier run?); ` +
-        "stop it or pass another --port",
-    );
+  // Free only where the connection is refused (`answers`: false). A probe
+  // that runs out of time on a busy machine tells nothing; taken for free,
+  // it started bb beside what held the port, and the run went on with that
+  // (#347). Both at once: at most PORT_PROBE_MS in all. (`resolveTarget`
+  // refused the ports fetch never tries.)
+  const probed = await Promise.all([
+    answers(base, { timeout: PORT_PROBE_MS }),
+    answers(`http://127.0.0.1:${port + 1}`, { timeout: PORT_PROBE_MS }),
+  ]);
+  if (probed.some((state) => state !== false)) {
+    const why = probed.includes(true)
+      ? "a bb left over from an earlier run?"
+      : `something there neither refused the connection nor answered within ${PORT_PROBE_MS / 1000}s`;
+    throw new Error(`port ${port} or ${port + 1} is in use (${why}); stop it or pass another --port`);
   }
   const app = findBbApp(bbVersion);
   // Which run made it: a later run's sweep leaves it while this one lives.
@@ -436,7 +497,11 @@ async function startBb() {
     ],
     // RUN_ENV: every process of this bb inherits it, so the end of the run
     // knows its own processes (tools/livecheck-cleanup.mjs stopRun).
-    { stdio: ["ignore", logFile, logFile], detached: true, env: { ...testEnv(), [RUN_ENV]: work } },
+    {
+      stdio: ["ignore", logFile, logFile],
+      detached: true,
+      env: { ...cliEnv(process.env, { base, dataDir, daemonPort: port + 1, guarded: GUARDED }), [RUN_ENV]: work },
+    },
   );
   // Its start time tells the launcher from a later process with its pid.
   bb = { app, dataDir, pid: child.pid, start: startOf(child.pid), exited: null };
@@ -455,7 +520,7 @@ async function startBb() {
       const tail = readFileSync(logPath, "utf8").split("\n").slice(-15).join("\n");
       throw new Error(`bb exited during start (${bb.exited}):\n${tail}`);
     }
-    if (await answers(`${base}/`)) return;
+    if ((await answers(base)) === true) return;
     await sleep(1000);
   }
   throw new Error(`bb did not answer on ${base} within 120s`);
@@ -584,6 +649,33 @@ function finish() {
 }
 
 // ---------------------------------------------------------------------------
+// The browser
+// ---------------------------------------------------------------------------
+
+/**
+ * A browser context of the check. The browser never reaches the ports of
+ * GUARDED (`browserArgs`); a request or a WebSocket of its pages that went
+ * there failed, and the log says which (#346).
+ */
+async function newContext(browser, options) {
+  const context = await browser.newContext(options);
+  const keptOff = (url, why) => {
+    let port;
+    try {
+      port = portOf(url);
+    } catch {
+      return;
+    }
+    if (GUARDED.includes(port)) log(`kept the browser off ${url} (${why})`);
+  };
+  context.on("requestfailed", (request) => keptOff(request.url(), request.failure()?.errorText ?? "failed"));
+  context.on("page", (page) =>
+    page.on("websocket", (socket) => socket.on("socketerror", (error) => keptOff(socket.url(), error))),
+  );
+  return context;
+}
+
+// ---------------------------------------------------------------------------
 // First-run guide, demo project and threads
 // ---------------------------------------------------------------------------
 
@@ -605,7 +697,7 @@ const SCANNING = /Looking for git repos/;
 
 /** Opens bb and waits until it shows the first-run guide or its sidebar (`want`). */
 async function openApp(page, want = `${GUIDE.map(({ selector }) => selector).join(", ")}, ${SIDEBAR}`) {
-  await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
+  await page.goto(pageUrl(base, "/"), { waitUntil: "domcontentloaded", timeout: 25000 });
   await page.locator(want).first().waitFor({ state: "visible", timeout: 30000 });
 }
 
@@ -701,7 +793,7 @@ async function walkGuide(page) {
  * sure it is gone: a guide left open covers every screen, so the run stops.
  */
 async function finishOnboarding(browser) {
-  const context = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
+  const context = await newContext(browser, { viewport: { width: 1500, height: 1000 } });
   await context.addInitScript(() => localStorage.setItem("bb-plugin-i18n:language", "en"));
   const page = await context.newPage();
   try {
@@ -747,7 +839,7 @@ function threadState(id) {
     const shown = bbJson(["thread", "show", id]);
     return shown.thread?.runtime?.displayStatus ?? shown.thread?.status ?? "unknown";
   } catch (error) {
-    return `unreadable: ${String(error.stderr ?? error).slice(0, 120)}`;
+    return `unreadable: ${failureOf(error)}`;
   }
 }
 
@@ -757,21 +849,20 @@ function threadState(id) {
  * is a problem: those screens would show something else.
  */
 function turnOnExperiments() {
-  const failure = (error) => String(error?.stderr ?? error).split("\n")[0].slice(0, 160);
   for (const key of EXPERIMENTS.experiments) {
     try {
-      bbCli(["settings", "experiment", key, "true"], { stdio: "ignore" });
+      bbCli(["settings", "experiment", key, "true"]);
       log(`experiment ${key}: on`);
     } catch (error) {
-      problem(`experiment ${key} not turned on: ${failure(error)}`);
+      problem(`experiment ${key} not turned on: ${failureOf(error)}`);
     }
   }
   for (const id of EXPERIMENTS.plugins) {
     try {
-      bbCli(["plugin", "enable", id], { stdio: "ignore" });
+      bbCli(["plugin", "enable", id]);
       log(`plugin ${id}: enabled`);
     } catch (error) {
-      problem(`plugin ${id} not enabled: ${failure(error)}`);
+      problem(`plugin ${id} not enabled: ${failureOf(error)}`);
     }
   }
   // The pool's "Machine tokens" list gets a row: a token of this bb's own
@@ -780,10 +871,10 @@ function turnOnExperiments() {
   try {
     const machines = bbJson(["machine", "list"]);
     const machine = (machines.machines ?? machines.hosts ?? machines)[0].id;
-    bbCli(["pool", "token", "rotate", "--machine", machine], { stdio: "ignore" });
+    bbCli(["pool", "token", "rotate", "--machine", machine]);
     log(`Account Pooler: a token for machine ${machine}`);
   } catch (error) {
-    problem(`Account Pooler: no machine token: ${failure(error)}`);
+    problem(`Account Pooler: no machine token: ${failureOf(error)}`);
   }
 }
 
@@ -806,7 +897,7 @@ function demoProject() {
   }
   const root = join(work, "demo");
   mkdirSync(root, { recursive: true });
-  const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "ignore" });
+  const git = (...args) => run("git", "git", args, { cwd: root });
   git("init", "-q");
   writeFileSync(join(root, "README.md"), "# Demo\n\nA tiny test project.\n");
   git("add", ".");
@@ -838,7 +929,7 @@ function placeholderThread() {
     log(`thread ${created.id}: placeholder for the long-press menu`);
     return { id: created.id, title: "Menu thread" };
   } catch (error) {
-    problem(`placeholder thread for the long-press menu not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+    problem(`placeholder thread for the long-press menu not created: ${failureOf(error)}`);
     return null;
   }
 }
@@ -867,7 +958,7 @@ function queueThread() {
     log(`thread ${created.id}: ${QUEUED_TEXTS.length} messages queued for the queue's screens`);
     return { id: created.id, title: "Queued messages" };
   } catch (error) {
-    problem(`thread of the queue's screens not set up: ${String(error.stderr ?? error).slice(0, 200)}`);
+    problem(`thread of the queue's screens not set up: ${failureOf(error)}`);
     return null;
   }
 }
@@ -890,7 +981,7 @@ function waitThreads(ids, timeout) {
 async function createThreads() {
   const { project, machine } = demoProject();
   try {
-    bbCli(["plugin", "enable", "ask-user-question"], { stdio: "ignore" });
+    bbCli(["plugin", "enable", "ask-user-question"]);
   } catch {}
 
   const threads = [];
@@ -904,7 +995,7 @@ async function createThreads() {
       threads.push({ id: created.id, ...thread });
       log(`thread ${created.id}: ${thread.provider} "${thread.title}"`);
     } catch (error) {
-      problem(`thread "${thread.title}" (${thread.provider}) not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+      problem(`thread "${thread.title}" (${thread.provider}) not created: ${failureOf(error)}`);
     }
   }
   // A thread that asks a question stays active until the timeout: that is fine,
@@ -1201,9 +1292,25 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
     const target = phone ? result.compact : result;
     const suffix = phone ? `@${width}` : "";
     const shots = kind !== "clip";
-    const context = await browser.newContext(options);
+    const context = await newContext(browser, options);
     await prepareContext(context, code);
-    const page = await context.newPage();
+    let page = await context.newPage();
+    /**
+     * Opens `route` in this layout's page. After a navigation that failed (a
+     * dropped connection), Chrome commits its error page only once goto has
+     * rejected, and that would interrupt the next route's navigation in the
+     * same page (#85): the next one gets a fresh page of this context.
+     */
+    const open = async (route) => {
+      try {
+        await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
+      } catch (error) {
+        const failed = page;
+        page = await context.newPage();
+        await failed.close().catch(() => {});
+        throw error;
+      }
+    };
     /**
      * Scores the screen, unless something covers it (`justOpened`: a route
      * was just opened, so an open dialog covers it too): such a screen is not
@@ -1250,7 +1357,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
      */
     const visit = async (route, name, agent = [], prepare = null, screen = null) => {
       try {
-        await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+        await open(route);
         if (!(await settle(page))) {
           problem(`${code} ${name}@${width}: no translated label appeared`);
           if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
@@ -1279,12 +1386,30 @@ async function checkLocale(browser, code, threads, menuThread, agentWords, queue
             }
           : null;
       if (!(await visit(route, name, [], prepare, screen))) continue;
+      // A select's reopen that failed leaves a fresh, empty page (a dropped
+      // connection, `open`, #85) or one without the app (no translated
+      // label): the route's steps after it are not checked, each a problem
+      // that says why, rather than fail on it.
+      let lost = null;
       const reopen = async () => {
-        await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
-        if (!(await settle(page))) throw new Error("no translated label appeared");
+        try {
+          await open(route);
+          if (!(await settle(page))) throw new Error("no translated label appeared");
+        } catch (error) {
+          lost = stepFailure(error);
+          throw error;
+        }
       };
-      for (const select of selects) await checkSelect(page, select, name, { ...steps, reopen });
-      for (const panel of panels) await checkPanel(page, panel, name, steps);
+      const notChecked = (step) =>
+        problem(`${code} ${name}-${step.name}@${width}: not checked, the route did not load again (${lost})`);
+      for (const select of selects) {
+        if (lost) notChecked(select);
+        else await checkSelect(page, select, name, { ...steps, reopen });
+      }
+      for (const panel of panels) {
+        if (lost) notChecked(panel);
+        else await checkPanel(page, panel, name, steps);
+      }
     }
     if (shots) {
       for (const { id } of threads) {
@@ -1381,7 +1506,7 @@ async function checkPhoneMenus(page, code, menuThread, record) {
   const sidebar = page.locator('[role="dialog"] [data-sidebar="sidebar"]');
   try {
     // Home was recorded already; only open it again.
-    await page.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await page.goto(pageUrl(base, "/"), { waitUntil: "domcontentloaded", timeout: 25000 });
     if (!(await settle(page))) {
       problem(`${code} drawer@${width}: no translated label appeared`);
       return;
@@ -1692,7 +1817,7 @@ async function prepareDialogs(threads) {
   writeFileSync(join(folder, EDITOR_FILES.other), "Another file of the live check.\n");
   // bb ships the Monaco editor disabled; finishDialogs switches it off again.
   const enableEditor = !monaco.enabled;
-  if (enableEditor) bbCli(["plugin", "enable", "monaco-editor"], { stdio: "ignore" });
+  if (enableEditor) bbCli(["plugin", "enable", "monaco-editor"]);
 
   // The agent that waits for an approval; its screen is not one of the screens.
   // The file is outside the demo repository, in this run's own temp directory.
@@ -1717,7 +1842,7 @@ async function prepareDialogs(threads) {
     thread.state = threadState(thread.id);
     if (!approval) dialogProblem(`dialogs: thread "${spec.title}" did not wait for an approval (${thread.state})`);
   } catch (error) {
-    dialogProblem(`dialogs: thread "${spec.title}" (${spec.provider}) not created: ${String(error.stderr ?? error).slice(0, 200)}`);
+    dialogProblem(`dialogs: thread "${spec.title}" (${spec.provider}) not created: ${failureOf(error)}`);
   }
 
   const approvalTexts = approval ? agentTexts(pendingOf(approval)) : [];
@@ -1752,7 +1877,7 @@ async function checkLocaleDialogs(browser, code, fixtures) {
   const dir = join(values.out, code);
   mkdirSync(dir, { recursive: true });
   const result = newLocaleResult();
-  const context = await browser.newContext({ viewport: { ...DIALOG_VIEWPORT } });
+  const context = await newContext(browser, { viewport: { ...DIALOG_VIEWPORT } });
   await prepareContext(context, code);
   const page = await context.newPage();
   const record = async (name) => {
@@ -1778,7 +1903,7 @@ async function checkLocaleDialogs(browser, code, fixtures) {
     return true;
   };
   const goto = async (route) => {
-    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await page.goto(pageUrl(base, route), { waitUntil: "domcontentloaded", timeout: 25000 });
     if (!(await settle(page))) throw new Error(`no translated label appeared on ${route}`);
   };
   try {
@@ -1799,7 +1924,6 @@ async function checkLocaleDialogs(browser, code, fixtures) {
  */
 async function finishDialogs(fixtures) {
   const ids = [fixtures.approval, fixtures.question].filter(Boolean);
-  const failure = (error) => String(error?.stderr ?? error).split("\n")[0].slice(0, 160);
   for (const id of ids) {
     for (const interaction of pendingOf(id)) {
       const command = resolveCommand(interaction, id);
@@ -1808,18 +1932,18 @@ async function finishDialogs(fixtures) {
         continue;
       }
       try {
-        bbCli(command, { stdio: "ignore" });
+        bbCli(command);
         log(`dialogs: ${id}: ${command[2]} ${interaction.id}`);
       } catch (error) {
-        dialogProblem(`dialogs: ${id}: ${command[2]} ${interaction.id} failed: ${failure(error)}`);
+        dialogProblem(`dialogs: ${id}: ${command[2]} ${interaction.id} failed: ${failureOf(error)}`);
       }
     }
   }
   if (fixtures.enableEditor) {
     try {
-      bbCli(["plugin", "disable", "monaco-editor"], { stdio: "ignore" });
+      bbCli(["plugin", "disable", "monaco-editor"]);
     } catch (error) {
-      dialogProblem(`dialogs: monaco-editor not switched off again: ${failure(error)}`);
+      dialogProblem(`dialogs: monaco-editor not switched off again: ${failureOf(error)}`);
     }
   }
   await waitThreads(ids, "120s");
@@ -1849,10 +1973,10 @@ async function marketplaceShots(browser, threads) {
     ...threads.slice(0, 1).map(({ id }) => ({ code: "de", route: `/threads/${id}`, file: "thread-de.png" })),
   ].filter((shot) => dictionaries[shot.code]);
   for (const shot of shots) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const context = await newContext(browser, { viewport: { width: 1440, height: 900 } });
     await prepareContext(context, shot.code);
     const page = await context.newPage();
-    await page.goto(`${base}${shot.route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+    await page.goto(pageUrl(base, shot.route), { waitUntil: "domcontentloaded", timeout: 25000 });
     if (!(await settle(page))) problem(`marketplace screenshot ${shot.file}: no translated label appeared`);
     await page.screenshot({ path: join(values.shots, shot.file) });
     log(`marketplace screenshot ${shot.file}`);
@@ -1906,7 +2030,7 @@ let dialogsMeta = null;
 try {
   if (!base) {
     await startBb();
-    bbCli(["plugin", "install", root, "--yes"], { stdio: "ignore" });
+    bbCli(["plugin", "install", root, "--yes"]);
     const installed = bbJson(["plugin", "list"]);
     const list = installed.plugins ?? installed;
     if (!JSON.stringify(list).includes('"i18n"')) throw new Error("the plugin is not installed in the test bb");
@@ -1915,9 +2039,11 @@ try {
   }
   // Playwright's own signal handlers would exit before finish() is done
   // (its SIGINT handler exits once the browser is closed); it still kills
-  // Chrome when this process exits.
+  // Chrome when this process exits. The browser can never reach the bb you
+  // work in, not even by a redirect (`browserArgs`, #346).
   browser = await chromium.launch({
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" }),
+    args: browserArgs(GUARDED),
     handleSIGINT: false,
     handleSIGTERM: false,
     handleSIGHUP: false,
@@ -1943,7 +2069,7 @@ try {
   if (!values["no-threads"]) {
     dialogsMeta = { width: DIALOG_VIEWPORT.width, planned: DIALOG_SCREENS, threads: [], problems: dialogProblems };
     fixtures = await prepareDialogs(threads).catch((error) => {
-      dialogProblem(`dialogs: not prepared: ${String(error?.stderr ?? error?.message ?? error).split("\n")[0].slice(0, 200)}`);
+      dialogProblem(`dialogs: not prepared: ${failureOf(error)}`);
       return null;
     });
     if (fixtures) {

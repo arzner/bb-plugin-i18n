@@ -2426,9 +2426,11 @@ item is done in that pull request unless it says otherwise.
    - A font: locally `fc-list :lang=<code>` must list one; in CI each job
      `livecheck (<language>)` installs a pinned `fonts-noto-cjk`
      ([.github/actions/cjk-font](.github/actions/cjk-font/action.yml): from
-     the Actions cache, with `dpkg -i`, no apt) and checks `fc-list :lang=<code>`
-     for zh-cn, zh-tw, ja and ko. Add the new language to that check; a
-     script Noto CJK does not cover needs its own pinned package there.
+     the Actions cache, with `dpkg -i`, no apt; the pin in its
+     `fonts-noto-cjk.env`, which the Docker image installs too) and checks
+     `fc-list :lang=<code>` for zh-cn, zh-tw, ja and ko. Add the new language
+     to that check and to the image's (`docker/livecheck/Dockerfile`); a
+     script Noto CJK does not cover needs its own pinned package in both.
 5. **Live check and the CI coverage gate.** Both pick up every `dict/<code>`
    on their own; there is no list to edit. Run `npm run livecheck` locally
    (it alone sees the agent-thread screens), fix every clipped label, and put
@@ -2571,9 +2573,32 @@ queue only when asked for with the word `queue` among them. With agent threads i
 in every language (a thread's delete and archive dialogs, the same for two
 threads, the Monaco editor's prompts, an agent's approval and question
 cards; `tools/livecheck-dialogs.mjs`) and reports them in a table of their
-own that CI never sees. It never touches the bb you work in. `--base <url>` uses a
-running test bb instead, `--no-threads` skips the agent threads and the
-dialogs. See the header of `tools/livecheck.mjs` for all options.
+own that CI never sees. `--base <url>` uses a running test bb instead,
+`--no-threads` skips the agent threads and the dialogs. See the header of
+`tools/livecheck.mjs` for all options.
+
+It never touches the bb you work in, at ports 38886 (its server) and 38887
+(its host daemon) (#346). It refuses either one as `--port`, as the
+throwaway bb's host daemon on the next port, and as the port of `--base`
+(and an empty `--base`, and the ports fetch and browsers refuse to use).
+Every bb command it runs gets a data directory of the run's own: the
+throwaway bb's, or with `--base` an empty `cli/` in the run's temp
+directory, so the bb CLI never reads your bb's config (whose `serverUrl`
+would win over the test bb's address) or its token. With `--base` the CLI
+is told that the host daemon listens on the port after `--base`'s, as bb
+lays them out; its default would be 38887. Chrome is kept off both ports
+at any address (`--host-resolver-rules`, without a proxy): a page, the next
+hop of a redirect, a fetch, an image or a WebSocket that goes there fails as
+`net::ERR_NAME_NOT_RESOLVED` before a connection is made, and the log names
+it ("kept the browser off …"). The bb CLI follows a redirect of the test bb
+by itself, so the start address is not enough there either: every Node
+process a run starts (the CLI, the throwaway bb and the Node processes and
+worker threads it starts, npm) gets `tools/livecheck-netguard.cjs`
+preloaded through `NODE_OPTIONS` (`--require`), and that makes each
+connection to either port fail before it is made, whatever leads there;
+the check's own process has it too. A child whose parent sets
+`NODE_OPTIONS` of its own goes without it. A route of the
+command line that leaves the origin of the bb it is opened on is refused.
 
 Two of its screens are the settings of experiments, Settings → Plugins →
 Account Pooler and → bb harness (#328): the throwaway bb turns on the bb
@@ -2645,8 +2670,11 @@ once.
 
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
-Chrome, Debian's `fonts-noto-cjk` (an older version than the one CI pins,
-#417), and bb-app of the snapshot's version, one image tag per version). It takes the same options except `--base`, `--bb-app`
+Chrome, the CJK font CI installs (the same pinned `fonts-noto-cjk` of Ubuntu
+26.04, version and SHA-256 read from
+[fonts-noto-cjk.env](.github/actions/cjk-font/fonts-noto-cjk.env), #417),
+and bb-app of the snapshot's version, one image tag per version). Its other
+fonts and its Chrome are still not the runner's (#69). It takes the same options except `--base`, `--bb-app`
 and `--keep`, and writes the report to `--out`, by default
 `livecheck-report-docker/`. The first run builds the image (a few minutes);
 later runs reuse it, and a new bb version only adds its own layers.
@@ -2681,13 +2709,20 @@ later runs reuse it, and a new bb version only adds its own layers.
 
 `npm run livecheck:smoke` tests the live check itself, so that a broken tool
 does not read as a broken translation. In the same image and isolation as
-`livecheck:docker` it runs the check three times: one screen in one language
+`livecheck:docker` it runs the check four times: one screen in one language
 (it must pass, with a report of the documented shape and a screenshot), with
-something already answering on the throwaway bb's port, and against a stand-in
-server with a page that shows no translation, one whose connection drops, and
-two translated pages covered by bb's first-run guide and by a dialog. The last
-two runs must end in "Not checked" entries of the report, not in a crash, and
-no covered page may be scored. No run may leave a temp directory of the check
+something already answering on the throwaway bb's port, against a stand-in
+server with a page that shows no translation, two translated pages covered by
+bb's first-run guide and by a dialog, one whose connection drops, and a
+translated page right after it, which must be scored, and opened once at
+every window size (#85: Chrome commits its error page of a failed
+navigation late, and the check opens the next route in a fresh page so
+that it is not interrupted), and
+against a stand-in server whose page redirects on its own origin and then to
+a stand-in port of the bb you work in, which the browser is kept off like
+38886 and 38887 (`LIVECHECK_BLOCK_PORTS`, #346): nothing may reach that port.
+Those three runs must end in "Not checked" entries of the report, not in a
+crash, and no covered page may be scored. No run may leave a temp directory of the check
 behind, and before the first-screen run the smoke plants six leftovers next
 to it: that run must remove the two that may go (two days old, nothing uses
 them) and keep the four that may not (changed an hour ago, in a process's
