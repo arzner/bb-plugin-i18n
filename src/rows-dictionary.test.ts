@@ -2350,6 +2350,30 @@ describe.each(REGISTRY)("a row bb changes off the page and puts back behind an e
     for (let flush = 0; flush < 2; flush += 1) await settle(tr);
     expect(label.textContent).toBe("Settings");
   });
+
+  /**
+   * What a walk left to read again does not outlive a revert: an element
+   * that removed itself when the plugin wrote its hint, in the first pass
+   * or in an update, and a revert before the next flush leave the page as
+   * bb wrote it (round 2 of #447).
+   */
+  it.each(["the first pass", "an update"])("leaves what it reverts as bb wrote it, where an element removed itself in %s", async (when) => {
+    defineVanish();
+    const page = `<div id="label">Settings</div><x-vanish-r9 title="Settings"></x-vanish-r9>`;
+    document.body.innerHTML = `<main>${when === "the first pass" ? page : ""}</main>`;
+    const tr = begin(locale, undefined);
+    if (when === "an update") {
+      document.querySelector("main")!.innerHTML = page;
+      await settle(tr);
+    }
+    const label = document.getElementById("label")!;
+    expect(label.textContent).toBe(dictionaryFor(locale).Settings);
+    expect(document.querySelector("x-vanish-r9")).toBeNull();
+    tr.revert();
+    expect(label.textContent).toBe("Settings");
+    for (let flush = 0; flush < 2; flush += 1) await settle(tr);
+    expect(label.textContent).toBe("Settings");
+  });
 });
 
 /**

@@ -8948,7 +8948,11 @@ export class Translator {
     this.restoreText(node);
   }
 
-  /** Restores the original labels of every node we changed. */
+  /**
+   * Restores the original labels of every node we changed, and forgets the
+   * work waiting for the next flush, which would translate them again (an
+   * element a walk cut short queued to be read again, #251).
+   */
   revert(): void {
     this.removePlaceholderStyle?.();
     this.removePlaceholderStyle = null;
@@ -8964,6 +8968,7 @@ export class Translator {
     this.rowWaits = new WeakSet();
     this.touched = new Touched();
     this.spareTouched = new Touched();
+    this.queue = new Set();
     this.added = new Set();
     this.rowSlotMemo = new Map();
     this.endPass();

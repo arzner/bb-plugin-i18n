@@ -3070,14 +3070,15 @@ section.
   - A row word that bb removes off the page leaves its element waiting,
     so later changes there read their old value. A text longer than any
     piece beside a row word (a command of more than 960 characters in an
-    approval's row) is read more than once in one pass, and one of
-    whitespace only is searched twice in one update, or again after a
-    write of ours or a custom element's callback in the same pass (#252).
-    In Chrome that is a few dozen microseconds per update: +23 µs below a
-    stale wait as bb streams into a message of 131,072 characters, +21 µs
-    for two searches of 100,000 spaces where one would do (against a
-    text with a word at an end, which is not searched), nothing
-    measurable for a command of up to 100,000 characters.
+    approval's row) is read more than once in one pass, and one with
+    whitespace at both ends is searched for a word twice in one update,
+    or again after a write of ours or a custom element's callback in the
+    same pass (#252). In Chrome that is a few dozen microseconds per
+    update: +23 µs below a stale wait as bb streams into a message of
+    131,072 characters, +21 µs for 100,000 spaces (searched twice, where
+    one search would do) against 100,000 characters with a word at each
+    end (not searched), nothing measurable for a command of up to
+    100,000 characters.
 
   Other synthetic changes of these kinds (more entries that compete for
   one element's pieces, a row taken apart outside a reading of the rows
