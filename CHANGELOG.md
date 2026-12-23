@@ -14,7 +14,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   template of words and then a name, the rows without "Open" by entry,
   the catalog's install button by state, a skill's badge by form, the notices by caption, the
   Account Pooler's resets, times and token ages, the CSV notes by
-  browser, the context entries by language. A page holds what its check
+  browser, the context entries by language, the work summaries' headers
+  by summary, an error's body by row. A page holds what its check
   needs: the plugin names' 600 texts past the name sit under
   `translate="no"` (the translator leaves them out of its translation,
   the names still count them), the composer's virtualized groups show
