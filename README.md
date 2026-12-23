@@ -2368,6 +2368,14 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   and a folder), else the row stays piece by piece. Whitespace at an edge
   where the piece starts or ends with an English word is bb's spacing and
   does not count (" at me.getbb.app" for "at {name}").
+- A timeline row's lead tells whether the pieces after it are an agent's
+  words ("Ran" + a command) or bb's ("Status" + "Waiting for approval" +
+  "to run" + a command). When bb changes the lead in place ("Ran" into
+  "Status", as when React reuses a row's nodes for another row), the
+  pieces after it are read again as on a first render (#249): a
+  translation of ours that turns out to be an agent's words gets its
+  English back, a piece that stops being one is translated, alone or in
+  its row, and so is the row's `title`.
 - When bb changes a piece of a translated row (the row turns into "Running
   ls"), adds, removes or replaces a node anywhere in the row's element, or
   changes a text between the row's first piece and its last (a word
@@ -3040,9 +3048,6 @@ section.
 
   bb 0.52 renders no custom element like that and makes none of these
   changes.
-- A timeline row whose lead bb changes in place ("Ran" to "Status") keeps
-  the pieces after it as the old lead made them, an agent's words or
-  translated, as on main (#249).
 - A timeline search row ("Searched for useState in src") is one sentence
   only while its query and folder are 240 characters or shorter, the limit
   of `{name}`; a longer one leaves the row piece by piece. bb writes

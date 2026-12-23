@@ -1973,6 +1973,12 @@ export class Translator {
    * there look again (`rereadRows`). Replaced on revert.
    */
   private rowWaits = new WeakSet<Element>();
+  /**
+   * The lead of each timeline row as it was read (`pieceEnglish`), which
+   * tells the row's other pieces an agent's words or bb's: one bb changes
+   * has them read again (`releaseAgentPieces`, #249). Replaced on revert.
+   */
+  private rowLeads = new WeakMap<Element, string>();
   /** The elements `waitsAbove` walked through for the records `receive` reads, and whether one waits there or above. */
   private waitsSeen = new Map<Element, boolean>();
   /**
@@ -7285,21 +7291,48 @@ export class Translator {
   /**
    * Gives back the translations of ours in the pieces of the timeline row
    * around `node` that turn out to be an agent's words, now that `node`
-   * (its lead, its answer) tells the row's kind.
+   * (its lead, its answer) tells the row's kind. Where bb changed the
+   * row's lead since it was read (#249: "Ran" turned into "Status", as
+   * when React reuses a row's nodes for another row), the pieces that stop
+   * being an agent's words are read as on a first render too, each looking
+   * for its row ("Waiting for approval" + "to run" + a command), so is
+   * the row's `title`, and the row's element is touched, so that a row word
+   * waiting there looks again.
    */
   private releaseAgentPieces(node: Text): void {
     // Asked of every text: its parent and theirs may be forms (`dom`).
     const parent = dom.parent(node);
     const row = parent === null ? null : dom.parent(parent);
     if (row === null || !dom.matches(row, TIMELINE_TITLE_SELECTOR)) return;
-    for (const piece of rowPieces(row).slice(1)) {
+    const pieces = rowPieces(row);
+    let changed = false;
+    if (pieces[0] === parent) {
+      const lead = this.pieceEnglish(parent);
+      const before = this.rowLeads.get(row);
+      if (before !== lead) this.rowLeads.set(row, lead);
+      changed = before !== undefined && before !== lead;
+    }
+    let again: Text[] | null = null;
+    for (const piece of pieces.slice(1)) {
       const walker = bbTextWalker(piece);
       for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
         const text = current as Text;
-        if (text === node || this.writtenText.get(text) !== text.data) continue;
+        if (text === node) continue;
+        if (this.writtenText.get(text) !== text.data) {
+          if (changed) (again ??= []).push(text);
+          continue;
+        }
         if (this.agentWords(piece, this.englishOf(text))) this.giveBack(text);
       }
     }
+    if (!changed) return;
+    // In document order, as a first render reads them; a piece an earlier
+    // one's row took is that row's by then. The row's `title` holds the
+    // pieces whole: kept as written while they hold an agent's words
+    // (`keptHint`), it is read again too.
+    if (again !== null) for (const text of again) this.translateTextNode(text);
+    this.translateAttributes(row);
+    this.touch(row, false);
   }
 
   /**
@@ -8874,6 +8907,7 @@ export class Translator {
     this.staleRows = new Set();
     this.rowReads = new WeakMap();
     this.rowWaits = new WeakSet();
+    this.rowLeads = new WeakMap();
     this.touched = new Touched();
     this.spareTouched = new Touched();
     this.added = new Set();
