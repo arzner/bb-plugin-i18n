@@ -15,9 +15,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   automation), the media viewer (its title and its image or video, where
   they name an attachment, an image of the agent's Markdown, a file
   preview's or a diff's file) and a file preview's image (`alt`, the
-  path) and video (`title`). bb's words beside them stay translated: the size, "Close", the
-  viewer's titles and the names it gives media without one ("Attached
-  image", "Image"), "Viewed image: <name>", a plugin's screenshots.
+  path) and video (`title`). bb's words beside them stay translated: the
+  size, "Close", the viewer's titles, "Expanded image", "Viewed image:
+  <file>", a plugin's screenshots.
 - GitHub PR Status's chip in the composer's banner and in the pull
   request's row of a thread's card reads the pull request's state after
   its number in every language, bb's " · " kept ("PR #12 · Черновик", "PR

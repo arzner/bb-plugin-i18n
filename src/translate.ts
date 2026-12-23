@@ -2145,12 +2145,12 @@ export const TASK_VIEWER_SELECTOR = '[data-bb-plugin="tasks"] div[role="dialog"]
  * reader (`h2`, `sr-only`), its image (the `alt`) or its video (the
  * `aria-label`). bb opens it on
  * - a composer's or a message's attachment: titled "Attached media
- *   preview", the media named by the attachment's name (bb's "Attached
- *   image" without one);
+ *   preview", the image or the video named by the attachment's name (the
+ *   only video the viewer shows);
  * - an image in the timeline's Markdown: "Timeline image preview", the
- *   image's alt as the agent wrote it (bb's "Image" without one);
+ *   image's alt as the agent wrote it;
  * - an image of a file preview: titled and named by the file's path (bb's
- *   "Image preview" without one);
+ *   "Image preview" while it loads);
  * - an image of a diff: "<path> image preview", the image named by the
  *   path (and bb's caption in brackets);
  * - bb's: "Expanded image preview" and "Expanded image", a viewed or
@@ -2167,19 +2167,22 @@ export const MEDIA_VIEWER_SELECTOR = [
 ].join(", ");
 
 /**
- * The media viewer's own titles (`MEDIA_VIEWER_SELECTOR`), each with the
- * name it gives a medium without one there: an attachment's viewer names
- * one without a name "Attached image", the timeline's "Image"; a file
- * preview's image tab without its path is titled and named "Image
- * preview". Another value under such a title is a name ("Image" as an
- * attachment's name).
+ * The media viewer's own titles (`MEDIA_VIEWER_SELECTOR`) whose medium bb
+ * names itself: an expanded image ("Expanded image"), and a file preview's
+ * image tab while its image loads ("Image preview" both). Another value
+ * under such a title is a name. bb's fallbacks for an attachment ("Attached
+ * image") and an image of the timeline ("Image") never show: the viewer
+ * opens on an item, which has its name or alt then, so under "Attached
+ * media preview" and "Timeline image preview" the medium's name is always
+ * a person's or an agent's, also where it reads "Attached image".
  */
 export const MEDIA_VIEWER_FALLBACKS: ReadonlyMap<string, string> = new Map([
-  ["Attached media preview", "Attached image"],
-  ["Timeline image preview", "Image"],
   ["Expanded image preview", "Expanded image"],
   ["Image preview", "Image preview"],
 ]);
+
+/** The media viewer's titles over a person's or an agent's media (`MEDIA_VIEWER_SELECTOR`): an attachment's, an image of the timeline's. */
+export const MEDIA_VIEWER_NAMED_TITLES: readonly string[] = ["Attached media preview", "Timeline image preview"];
 
 /** How bb names a viewed or a generated image in the media viewer, its title and its image alike (`MEDIA_VIEWER_SELECTOR`). */
 export const MEDIA_VIEWER_LEADS: readonly string[] = ["Viewed image: ", "Generated image: "];

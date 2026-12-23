@@ -128,6 +128,7 @@ import {
   MEDIA_VIEWER_DIFF_TITLE,
   MEDIA_VIEWER_FALLBACKS,
   MEDIA_VIEWER_LEADS,
+  MEDIA_VIEWER_NAMED_TITLES,
   MEDIA_VIEWER_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
@@ -1918,6 +1919,17 @@ function developerPlugin(element: Element | null): boolean {
 function closestOf(element: Element, selector: string): Element | null {
   // Each ancestor as the prototypes have it: one may be a form (`dom`).
   return dom.closestByMatches(element, selector);
+}
+
+/**
+ * Whether `text`, the media viewer's title and medium alike, is bb's name
+ * of a viewed or generated image (thread-detail `eH`: "Viewed image:
+ * <file>", the file's base name): a path after the lead is a file
+ * preview's ("Viewed image: album/photo.png").
+ */
+function viewedImage(text: string): boolean {
+  const lead = MEDIA_VIEWER_LEADS.find((word) => text.startsWith(word));
+  return lead !== undefined && !/[\\/]/.test(text.slice(lead.length));
 }
 
 /**
@@ -7005,18 +7017,19 @@ export class Translator {
   /**
    * Whether `element`, the media viewer's title or its image or video
    * (`MEDIA_VIEWER_SELECTOR`, #440), shows bb's words, read in English by
-   * the pair of the viewer's title and its medium's name: one of bb's
-   * titles with the name it gives a medium without one there
-   * (`MEDIA_VIEWER_FALLBACKS`: "Attached media preview" and "Attached
-   * image"), a viewed or generated image's name (`MEDIA_VIEWER_LEADS`,
-   * both alike), a title that names no medium (a plugin's screenshots, a
-   * diff's image: bb's words around the name, read by their templates)
-   * and its medium (a plugin's screenshot). The rest is a name or an
-   * agent's words, kept as written: a title that repeats its medium's name
-   * (a file preview's path), and the medium under one of bb's titles that
-   * is not that title's own (an attachment's name, the alt of the
-   * timeline's Markdown, also one that reads "Image") or under a diff's
-   * title (the path the title holds).
+   * the pair of the viewer's title and its medium's name: a video is an
+   * attachment, its title bb's; one of bb's titles with the name bb gives
+   * its medium there (`MEDIA_VIEWER_FALLBACKS`: "Expanded image preview"
+   * and "Expanded image"); a viewed or generated image's name, both alike
+   * (`MEDIA_VIEWER_LEADS` before a file's name, no folder); a title that
+   * names no medium (a plugin's screenshots, a diff's image: bb's words
+   * around the name, read by their templates) and its medium (a plugin's
+   * screenshot). The rest is a name or an agent's words, kept as written:
+   * a title that repeats its medium's name (a file preview's path), the
+   * medium under an attachment's or the timeline's title
+   * (`MEDIA_VIEWER_NAMED_TITLES`, whatever it reads) or under another of
+   * bb's titles that is not its own, and under a diff's title (the path
+   * the title holds).
    */
   private mediaViewerByBb(element: Element): boolean {
     // A viewer's children may be forms (`dom`).
@@ -7024,12 +7037,14 @@ export class Translator {
     if (viewer === null) return true;
     const heading = dom.querySelector(viewer, ":scope > h2");
     const medium = dom.querySelector(viewer, ":scope > img, :scope > video");
+    if (medium !== null && dom.localName(medium) === "video") return element === heading;
     const title = heading === null ? null : this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
-    const name = medium === null ? null : this.originalAttribute(medium, dom.localName(medium) === "img" ? "alt" : "aria-label");
+    const name = medium === null ? null : this.originalAttribute(medium, "alt");
     if (title === null || name === null) return true;
-    // Its own name repeated in both (a file preview's tab without a path, a viewed image).
-    if (title === name) return MEDIA_VIEWER_FALLBACKS.get(title) === name || MEDIA_VIEWER_LEADS.some((lead) => title.startsWith(lead));
+    // One text in both: a file preview's path, bb's while its image loads, a viewed image.
+    if (title === name) return MEDIA_VIEWER_FALLBACKS.get(title) === name || viewedImage(title);
     if (element === heading) return true;
+    if (MEDIA_VIEWER_NAMED_TITLES.includes(title)) return false;
     const fallback = MEDIA_VIEWER_FALLBACKS.get(title);
     if (fallback !== undefined) return name === fallback;
     return !(title.endsWith(MEDIA_VIEWER_DIFF_TITLE) && name.startsWith(title.slice(0, -MEDIA_VIEWER_DIFF_TITLE.length)));

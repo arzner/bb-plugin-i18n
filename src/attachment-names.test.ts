@@ -257,18 +257,26 @@ describe.each(REGISTRY)("an attachment's and a file's name in %s (#440)", (local
       }
     });
 
-    it("translates the names bb gives media without one, and its own viewers' words", () => {
+    it("translates the viewers' own words, and keeps a name that reads like bb's fallback where bb never shows it", () => {
+      // The viewer opens on an item: an attachment's name, the timeline image's alt.
       start(mediaViewer("Attached media preview", "Attached image"));
-      expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Attached image"));
+      expect(byId("v-title").textContent).toBe(bbLabel("Attached media preview"));
+      expect(byId("v-media").getAttribute("alt")).toBe("Attached image");
       start(mediaViewer("Timeline image preview", "Image"));
       expect(byId("v-title").textContent).toBe(bbLabel("Timeline image preview"));
-      expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Image"));
+      expect(byId("v-media").getAttribute("alt")).toBe("Image");
       start(mediaViewer("Expanded image preview", "Expanded image"));
       expect(byId("v-title").textContent).toBe(bbLabel("Expanded image preview"));
       expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Expanded image"));
       start(mediaViewer("Image preview", "Image preview"));
       expect(byId("v-title").textContent).toBe(bbLabel("Image preview"));
       expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Image preview"));
+    });
+
+    it("keeps a video's name, also one that reads like the viewer's title, and translates the title", () => {
+      start(mediaViewer("Attached media preview", "Attached media preview", true));
+      expect(byId("v-title").textContent).toBe(bbLabel("Attached media preview"));
+      expect(byId("v-media").getAttribute("aria-label")).toBe("Attached media preview");
     });
 
     it("keeps an image's alt in the timeline's Markdown as the agent wrote it", () => {
@@ -307,6 +315,12 @@ describe.each(REGISTRY)("an attachment's and a file's name in %s (#440)", (local
       expect(byId("v-media").getAttribute("alt")).toBe("Settings (before)");
     });
 
+    it("keeps a file preview's path that starts like a viewed image's name", () => {
+      start(mediaViewer("Viewed image: album/photo.png", "Viewed image: album/photo.png"));
+      expect(byId("v-title").textContent).toBe("Viewed image: album/photo.png");
+      expect(byId("v-media").getAttribute("alt")).toBe("Viewed image: album/photo.png");
+    });
+
     it("reads a viewed image's name by bb's template, its title and its image's alike", () => {
       start(mediaViewer("Viewed image: Settings", "Viewed image: Settings"));
       const expected = bbLabel("Viewed image: Settings");
@@ -315,14 +329,15 @@ describe.each(REGISTRY)("an attachment's and a file's name in %s (#440)", (local
       if (expected !== "Viewed image: Settings") expect(expected).toContain("Settings");
     });
 
-    it("follows bb's next attachment in the viewer: a name kept, bb's fallback translated", async () => {
+    it("follows bb's next item in the viewer: a name kept, bb's own name translated", async () => {
       start(mediaViewer("Attached media preview", "first.png"));
       byId("v-media").setAttribute("alt", "Machine");
       await settle();
       expect(byId("v-media").getAttribute("alt")).toBe("Machine");
-      byId("v-media").setAttribute("alt", "Attached image");
+      byId("v-title").textContent = "Expanded image preview";
+      byId("v-media").setAttribute("alt", "Expanded image");
       await settle();
-      expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Attached image"));
+      expect(byId("v-media").getAttribute("alt")).toBe(bbLabel("Expanded image"));
     });
   });
 

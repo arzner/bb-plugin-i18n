@@ -61,7 +61,7 @@ const SEPARATOR = " \u00b7 ";
 export const UPDATE_HINT_ELEMENT =
   '[data-updates-domain] span[class~="flex"][class~="min-w-0"][class~="items-center"][class~="gap-1.5"] > button[aria-label]';
 
-/** The machine's name in its row on the updates page (`os`: a button where the row opens, else a span). */
+/** The machine's name in its row on the updates page (`ss`: a button where the row opens, else a span). */
 export const UPDATE_MACHINE_NAME = ":scope > div:first-child > span:first-child > span:last-child > :first-child";
 
 /** A value of one line, its edges no space. */
@@ -74,7 +74,7 @@ const LINE: SlotRule = { pattern: /^\S(?:[^\n\r]*\S)?$/ };
  */
 const RELEASE: SlotRule = { pattern: /^v?\d+(?:\.\d+)+(?:[-+][0-9A-Za-z.+-]+)?$|^[0-9a-f]{7}$/ };
 
-/** The kind of row an action's button stands in: a machine's (`is`, `rs` in its detail) or a plugin's (`ws`). */
+/** The kind of row an action's button stands in: a machine's (`ss`, its status `is`, `rs` in its detail) or a plugin's (`ws`). */
 export type UpdateRow = "machine" | "plugin";
 
 /**
@@ -194,8 +194,12 @@ export function readUpdateAction(action: string, scope: UpdateScope): UpdateActi
   let tied = false;
   for (const { shape, row, rules, machine: slot } of UPDATE_ACTION_SHAPES) {
     if (scope.row !== "any" && row !== scope.row) continue;
-    let readings = readingsIn(shape, action, rules, 8);
-    if (slot !== undefined && scope.machine !== null) readings = readings.filter((names) => names[slot] === scope.machine);
+    // With the machine the row shows, every split is weighed against it (a
+    // name holds bb's words as often as it likes); without, two splits are
+    // one too many.
+    const told = slot !== undefined && scope.machine !== null;
+    let readings = readingsIn(shape, action, rules, told ? Infinity : 2);
+    if (told) readings = readings.filter((names) => names[slot] === scope.machine);
     if (readings.length !== 1) continue;
     const words = shape.replace(/\{name\d*\}/g, "").length;
     if (words < bestWords) continue;

@@ -5,9 +5,10 @@
  * `Fo`: `[Fr[state].label, actionLabel].join(" · ")`), the `aria-label` of
  * the button `Fo` draws (a visible label, "Update") or of `Oo`'s icon
  * button (its tooltip bb's "Retry"). The hint reads piece by piece: the
- * state by its entry, the action by its exact entry, by an entry of the
- * place `update-action` ("Retry {name} on {name2}", "Update {name} to
- * {name2}") or by bb's template, the names as written and bb's " · " kept.
+ * state by its entry, the action by its exact entry or by an entry of the
+ * place `update-action` ("Retry {name} on {name2}", "Retry on {name} now",
+ * "Update {name} to {name2}", …), only in its row, the names as written
+ * and bb's " · " kept.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -45,7 +46,7 @@ const labelledAction = (id: string, hint: string, label: string) =>
   `<svg data-icon="Download" aria-hidden="true" class="size-3"></svg><span id="${id}-label">${escape(label)}</span></button></span>`;
 
 /**
- * A machine's row (`os`) in the machines' domain: its icon, its name (a
+ * A machine's row (`ss`) in the machines' domain: its icon, its name (a
  * button where the row opens), its tags, its status and actions (`is`),
  * then its detail with a provider's row (`rs`).
  */
@@ -190,6 +191,12 @@ describe.each(REGISTRY)("Settings → Updates, an action's hint in %s (#437)", (
     ] as const) {
       expect(byId(id).getAttribute("aria-label"), shape).toBe(joined("Failed", placed(shape, [machine])));
     }
+    expect(byId("provider").getAttribute("aria-label")).toBe(joined("Failed", placed("Retry {name} on {name2}", ["Codex", machine])));
+  });
+
+  it("reads a provider's retry on a machine whose name holds \" on \" many times, by the machine its row shows", () => {
+    const machine = "A on B on C on D on E on F on G on H on I";
+    start(machineRow(machine, "", iconAction("provider", `Failed · Retry Codex on ${machine}`)));
     expect(byId("provider").getAttribute("aria-label")).toBe(joined("Failed", placed("Retry {name} on {name2}", ["Codex", machine])));
   });
 
