@@ -1033,5 +1033,17 @@
   { "en": "Kimi Code device token request failed with status {n}", "pt-BR": "A solicitação do token de dispositivo do Kimi Code falhou com o status {n}" },
   { "en": "Kimi Code device token request failed (status {n})", "pt-BR": "A solicitação do token de dispositivo do Kimi Code falhou (status {n})" },
   { "en": "Meta device token request failed with status {n}", "pt-BR": "A solicitação do token de dispositivo da Meta falhou com o status {n}" },
-  { "en": "OpenAI Codex device auth failed with status {n}", "pt-BR": "A autorização do dispositivo do OpenAI Codex falhou com o status {n}" }
+  { "en": "OpenAI Codex device auth failed with status {n}", "pt-BR": "A autorização do dispositivo do OpenAI Codex falhou com o status {n}" },
+  { "en": "Install {name}?", "pt-BR": "Instalar o plugin “{name}”?", "place": "plugin-install" },
+  { "en": "Install {name}", "pt-BR": "Instalar o plugin “{name}”", "place": "plugin-install" },
+  { "en": "Currently {name}", "pt-BR": "Versão atual: {name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "pt-BR": "Falhou em {name}.", "place": "plugin-update" },
+  { "en": "Update to {name}", "pt-BR": "Atualizar para {name}", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "pt-BR": "Usando {name} no momento.", "place": "ai-service" },
+  { "en": "{name} needs configuration", "pt-BR": "{name} precisa de configuração", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "pt-BR": "{name} precisa ser configurado.", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "pt-BR": "Configurar em {name}…", "place": "machine-setup" },
+  { "en": "{name} is paused", "pt-BR": "A máquina “{name}” está pausada", "place": "worktree-paused" },
+  { "en": "Behind {name}", "pt-BR": "Atrás de {name}", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "pt-BR": "Conflitos com {name}", "place": "pull-request-status" }
 ]

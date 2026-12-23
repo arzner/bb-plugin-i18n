@@ -1032,5 +1032,17 @@
   { "en": "Kimi Code device token request failed with status {n}", "zh-CN": "Kimi Code 设备令牌请求失败，状态 {n}" },
   { "en": "Kimi Code device token request failed (status {n})", "zh-CN": "Kimi Code 设备令牌请求失败（状态 {n}）" },
   { "en": "Meta device token request failed with status {n}", "zh-CN": "Meta 设备令牌请求失败，状态 {n}" },
-  { "en": "OpenAI Codex device auth failed with status {n}", "zh-CN": "OpenAI Codex 设备授权失败，状态 {n}" }
+  { "en": "OpenAI Codex device auth failed with status {n}", "zh-CN": "OpenAI Codex 设备授权失败，状态 {n}" },
+  { "en": "Install {name}?", "zh-CN": "安装插件“{name}”？", "place": "plugin-install" },
+  { "en": "Install {name}", "zh-CN": "安装插件“{name}”", "place": "plugin-install" },
+  { "en": "Currently {name}", "zh-CN": "当前版本：{name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "zh-CN": "失败于 {name}。", "place": "plugin-update" },
+  { "en": "Update to {name}", "zh-CN": "更新到 {name}", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "zh-CN": "当前使用 {name}。", "place": "ai-service" },
+  { "en": "{name} needs configuration", "zh-CN": "{name} 需要配置", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "zh-CN": "{name} 需要设置。", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "zh-CN": "在 {name} 上设置…", "place": "machine-setup" },
+  { "en": "{name} is paused", "zh-CN": "机器“{name}”已暂停", "place": "worktree-paused" },
+  { "en": "Behind {name}", "zh-CN": "落后于 {name}", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "zh-CN": "与 {name} 冲突", "place": "pull-request-status" }
 ]

@@ -209,6 +209,13 @@
  *   and so do the plugin's name and its reason (`{name}`, `{name2}`) and
  *   the time.
  *
+ * - The table of labels around one free value (`LABEL_PLACES`, #375): a
+ *   place is a row of data, the element bb writes the label in, the words
+ *   of bb's that tell it, and what its value may be; one reader for all
+ *   (translator.ts `labelPlace`). `plugin-install`, `plugin-update`,
+ *   `ai-service`, `provider-setup`, `machine-setup`, `worktree-paused`,
+ *   `pull-request-status`.
+ *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
  * tab, a queued message's sender, a terminal,
@@ -263,10 +270,15 @@ export const NAME_PLACES = [
   "usage-tab",
 ] as const;
 
-export type NamePlace = (typeof NAME_PLACES)[number];
+/**
+ * A place of the name hints: one whose reader is code of its own
+ * (`NAME_PLACES`), or one of the table of labels around one free value
+ * (`LABEL_PLACES`, #375).
+ */
+export type NamePlace = (typeof NAME_PLACES)[number] | LabelPlaceId;
 
 /** How many names a hint of each place holds at most: `{name}` … `{nameN}`. */
-const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
+const PLACE_NAMES: Readonly<Record<CodePlace, number>> = {
   thread: 1,
   group: 1,
   machine: 1,
@@ -324,6 +336,248 @@ export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage
 export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row", "queued-notice", "queued-wait"]);
 
 /**
+ * What holds a label of a table place (`LABEL_PLACES`): a text node, or one
+ * of the element's hints.
+ */
+export type LabelHolder = "text" | "aria-label" | "title";
+
+/**
+ * What a value read from a label may be (`LABEL_VALUES`): a line of text, a
+ * version as bb writes a plugin's ("1.4.0", "2.0.0-beta.1"), or a date or a
+ * time as the browser writes it (`toLocaleString`, `toLocaleDateString`:
+ * "12/23/2026, 7:15:00 AM", "Dec 23, 2026", "23 дек. 2026 г.", always with
+ * digits).
+ */
+export type LabelValue = "line" | "version" | "date";
+
+/**
+ * bb's own words beside a label that tell its place (`LabelPlace.told`): an
+ * element `at` in the label's closest `scope` (not the label's own element)
+ * whose whole text, read as bb's English, is one of `english`. There
+ * `{name}` (`{name2}`) stands for the name the label holds, exactly as it
+ * holds it, and `{}` for any text of one line.
+ */
+export interface LabelTold {
+  readonly scope: string;
+  readonly at: string;
+  readonly english: readonly string[];
+}
+
+/**
+ * A place of bb's markup where bb writes a label around one free value in
+ * a few common words (#375): "Install <plugin>?", "Refreshed <date>",
+ * "Behind <branch>". A plain template of the same words would also read a
+ * person's or an agent's words where bb shows them unprotected ("Behind
+ * schedule", "Next steps"), so these labels are read only here, by entries
+ * of `patterns.json` with the place's `place`, the value read from the
+ * label itself by the entry's words and kept as written. One table, one
+ * reader (translator.ts `labelPlace`): a place is data, not code.
+ */
+export interface LabelPlace {
+  /** The `place` of its entries in patterns.json. */
+  readonly place: string;
+  /** The place in words: README, the review sheets, `bb i18n translate`. */
+  readonly where: string;
+  /** The entries' English the place reads, each with `{name}` (then `{name2}`), as bb builds them. */
+  readonly shapes: readonly string[];
+  /** What holds the label there: a text, or a hint. */
+  readonly holds: readonly LabelHolder[];
+  /**
+   * The element bb writes the label in, as a CSS selector it matches: a
+   * text's parent, a hint's element. A text is its only child, unless
+   * `piece`.
+   */
+  readonly element: string;
+  /** A text that stands among other nodes of its element (a spinner before it, a count before it). */
+  readonly piece?: true;
+  /** bb's words beside the label that tell the place and, with `{name}`, check its value. */
+  readonly told?: LabelTold;
+  /** What the value may be; a line by default. */
+  readonly value?: LabelValue;
+}
+
+/**
+ * The places of the table (#375, bb 0.52). A label there reads, in this
+ * order: the user's own entry for the whole label (#191), the place's
+ * entries with the value read from the label, else English. No other entry
+ * reads a label there, an exact one neither (a machine named "Machine"
+ * keeps its name in "Machine is paused", bb's own sentence elsewhere), and
+ * no entry of these places reads anything anywhere else. A place is the
+ * place only where its element is bb's and the words that tell it
+ * (`told`) stand beside it: the translator reads a label again when they
+ * come, change or go (translator.ts `queueToldLabels`).
+ */
+export const LABEL_PLACES = [
+  // The Plugins page (ToolsView `Yr`, `Ur`): the dialog that installs a
+  // plugin from the catalog, its title and its button, told by its
+  // description; the button by the title, with the same plugin.
+  {
+    place: "plugin-install",
+    where: "the Plugins page, the title of the dialog that installs a plugin (the plugin's name)",
+    shapes: ["Install {name}?"],
+    holds: ["text"],
+    element: '[role="dialog"] h2',
+    told: {
+      scope: '[role="dialog"]',
+      at: "p",
+      english: [
+        "Install this plugin, bundled with BB.",
+        "Install this {} plugin from its listed npm package.",
+        "Install this {} plugin from its listed source repository.",
+      ],
+    },
+  },
+  {
+    place: "plugin-install",
+    where: "the Plugins page, the button of the dialog that installs a plugin (the plugin's name)",
+    shapes: ["Install {name}"],
+    holds: ["text"],
+    element: '[role="dialog"] button',
+    piece: true,
+    told: { scope: '[role="dialog"]', at: "h2", english: ["Install {name}?"] },
+  },
+  // The dialog that updates a plugin (ToolsView `ps`): the version it runs
+  // under the title "Update <plugin> to <version>?", the day an update
+  // failed under bb's "Update failed".
+  {
+    place: "plugin-update",
+    where: "the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed",
+    shapes: ["Currently {name}"],
+    holds: ["text"],
+    element: '[role="dialog"] p',
+    value: "version",
+    told: { scope: '[role="dialog"]', at: "h2", english: ["Update {} to {}?"] },
+  },
+  {
+    place: "plugin-update",
+    where: "the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed",
+    shapes: ["Failed on {name}."],
+    holds: ["text"],
+    element: '[role="dialog"] p',
+    value: "date",
+    told: { scope: '[role="dialog"]', at: "h2", english: ["Update failed"] },
+  },
+  // A plugin's update badge (ToolsView `ds`): the round button with bb's
+  // update icon, its hint and the tooltip that repeats it.
+  {
+    place: "plugin-update",
+    where: "the Plugins page, a plugin's update badge (the version)",
+    shapes: ["Update to {name}"],
+    holds: ["aria-label"],
+    element: 'button.rounded-full[aria-label]:has(> svg[data-icon="Download"])',
+    value: "version",
+  },
+  // Settings → AI services (SettingsView `Oa`, PluginChoiceSettings `z`):
+  // the description of bb's "Automatic", always the menu's first item.
+  {
+    place: "ai-service",
+    where: "Settings → AI services, the description of the choice \"Automatic\" (the service bb picks)",
+    shapes: ["Currently using {name}."],
+    holds: ["text"],
+    element: '[role="menuitem"]:first-child > span.flex-col > span.text-xs:last-child',
+    told: { scope: '[role="menuitem"]', at: "span.font-medium", english: ["Automatic"] },
+  },
+  // The composer's notice of a machine provider whose plugin needs
+  // configuration (root-compose `fo`, the markup of the place
+  // `provider-notice`): its title, the hint of the section around it and
+  // the description bb writes when the plugin gives none, told by the
+  // button "Configure <provider>" (two texts) with the same name.
+  {
+    place: "provider-setup",
+    where: "the composer's notice of a machine provider that needs configuration (the provider's name)",
+    shapes: ["{name} needs configuration"],
+    holds: ["text"],
+    element: 'section[aria-label] > [role="alert"] > div:first-child > div > p:first-child',
+    told: { scope: '[role="alert"]', at: ":scope > div:nth-child(2):last-child > button", english: ["Configure {name}"] },
+  },
+  {
+    place: "provider-setup",
+    where: "the composer's notice of a machine provider that needs configuration (the provider's name)",
+    shapes: ["{name} needs configuration"],
+    holds: ["aria-label"],
+    element: "section[aria-label]",
+    told: {
+      scope: "section[aria-label]",
+      at: ':scope > [role="alert"] > div:nth-child(2):last-child > button',
+      english: ["Configure {name}"],
+    },
+  },
+  {
+    place: "provider-setup",
+    where: "the composer's notice of a machine provider that needs configuration (the provider's name)",
+    shapes: ["{name} needs setting up."],
+    holds: ["text"],
+    element: 'section[aria-label] > [role="alert"] > div:first-child > div > p:nth-child(2)',
+    told: { scope: '[role="alert"]', at: ":scope > div:first-child > div > p:first-child", english: ["{name} needs configuration"] },
+  },
+  // The composer's machine picker (root-compose `$s`, `ec`): the option
+  // that sets a project up on a machine, under the machine's heading.
+  {
+    place: "machine-setup",
+    where: "the composer's machine picker, the option that sets the project up on a machine (the machine's name)",
+    shapes: ["Set up on {name}\u2026"],
+    holds: ["text"],
+    element: '[role="option"][data-value^="setup:"] span.whitespace-normal.break-words.text-xs:first-child',
+    told: { scope: "[cmdk-group]", at: "[cmdk-group-heading] span.min-w-0.truncate", english: ["{name}", "On {name}"] },
+  },
+  // The Git plugin's Diff tab of a worktree on a paused machine (bb--git
+  // `gu`), told by bb's sentence after it.
+  {
+    place: "worktree-paused",
+    where: "the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name)",
+    shapes: ["{name} is paused"],
+    holds: ["text"],
+    element: '[data-bb-plugin="bb--git"] [role="status"] > div > span:first-child',
+    told: {
+      scope: '[role="status"]',
+      at: ":scope > div > span:nth-child(2)",
+      english: ["bb reads this worktree's changes once the machine is resumed."],
+    },
+  },
+  // GitHub PR Status (bb--github-pr-status): a pull request's status in
+  // the list (`_e`, `[data-pull-request-status]`) and its next step (`ct`:
+  // the composer's chip `Qt`, the thread's card `Ds`), around the base
+  // branch.
+  {
+    place: "pull-request-status",
+    where: "GitHub PR Status, a pull request's status and its next step (the base branch)",
+    shapes: ["Behind {name}"],
+    holds: ["text"],
+    element: '[data-bb-plugin="bb--github-pr-status"] span[data-pull-request-status]',
+  },
+  {
+    place: "pull-request-status",
+    where: "GitHub PR Status, a pull request's status and its next step (the base branch)",
+    shapes: ["Behind {name}", "Conflicts with {name}"],
+    holds: ["text"],
+    element: '[data-bb-plugin="bb--github-pr-status"] span.flex.min-w-0.items-center.gap-1 > span.min-w-0.truncate',
+  },
+] as const satisfies readonly LabelPlace[];
+
+/** The places of `LABEL_PLACES`. */
+export type LabelPlaceId = (typeof LABEL_PLACES)[number]["place"];
+
+/** The places whose readers are code of their own (`NAME_PLACES`). */
+type CodePlace = (typeof NAME_PLACES)[number];
+
+/** The rows of `LABEL_PLACES` by place. */
+const LABEL_ROWS: ReadonlyMap<string, readonly LabelPlace[]> = (() => {
+  const rows = new Map<string, LabelPlace[]>();
+  for (const row of LABEL_PLACES as readonly LabelPlace[]) rows.set(row.place, [...(rows.get(row.place) ?? []), row]);
+  return rows;
+})();
+
+/** Whether `place` is a place of `LABEL_PLACES`. */
+export function isLabelPlace(place: string): place is LabelPlaceId {
+  return LABEL_ROWS.has(place);
+}
+
+/** The rows of a place of `LABEL_PLACES`; none for any other place. */
+export function labelRows(place: string): readonly LabelPlace[] {
+  return LABEL_ROWS.get(place) ?? [];
+}
+
+/**
  * The names a place shows, in the order of its hints' `{name}`, `{name2}`,
  * …: one name, or several.
  */
@@ -371,6 +625,13 @@ export interface NameHintRules {
    * moved out of its place, it gets its English back.
    */
   fits(hint: string): boolean;
+  /**
+   * The rows of `LABEL_PLACES` that may hold `label` in `holder`: those of a
+   * place with an entry in this language whose words stand around a value
+   * in it, in the table's order. The reader (translator.ts `labelPlace`)
+   * then looks for the row's element.
+   */
+  labelRows(label: string, holder: LabelHolder): readonly LabelPlace[];
   /** The entries, for tools that explain a translation. */
   entries(): readonly NameHintEntry[];
 }
@@ -410,12 +671,19 @@ const slotsOf = (en: string): number[] =>
   );
 
 function isNamePlace(value: unknown): value is NamePlace {
-  return typeof value === "string" && (NAME_PLACES as readonly string[]).includes(value);
+  return typeof value === "string" && ((NAME_PLACES as readonly string[]).includes(value) || isLabelPlace(value));
+}
+
+/** How many names a hint of `place` holds at most: a table place's shapes tell it. */
+function mostNames(place: NamePlace): number {
+  if (!isLabelPlace(place)) return PLACE_NAMES[place];
+  return Math.max(...labelRows(place).flatMap((row) => row.shapes.map((shape) => slotsOf(shape).filter((slot) => slot !== LABEL).length)));
 }
 
 /** The place in words, for the review sheets and `bb i18n translate`. */
 export function describePlace(place: NamePlace): string {
-  switch (place) {
+  if (isLabelPlace(place)) return [...new Set(labelRows(place).map((row) => row.where))].join("; ");
+  switch (place as CodePlace) {
     case "thread":
       return "the link over a thread's row in the sidebar";
     case "group":
@@ -511,7 +779,13 @@ export function checkNameHintEntry(
   const labels = all.filter((slot) => slot === LABEL_SLOT).length;
   if (labels > 1) throw new Error(`${where}: "${en}": a name hint has at most one ${LABEL_SLOT}`);
   const slots = all.filter((slot) => slot !== LABEL_SLOT);
-  const most = PLACE_NAMES[place];
+  const most = mostNames(place);
+  // A table place reads its own shapes only (`LABEL_PLACES`): an entry of
+  // another shape would never hold there.
+  if (isLabelPlace(place) && !labelRows(place).some((row) => row.shapes.includes(en))) {
+    throw new Error(`${where}: "${en}": place ${place} reads only ${labelRows(place).flatMap((row) => row.shapes).map((shape) => `"${shape}"`).join(", ")}`);
+  }
+  if (isLabelPlace(place) && labels > 0) throw new Error(`${where}: "${en}": a label of place ${place} has no ${LABEL_SLOT}`);
   const expected = slots.map((_, index) => slotOf(index));
   // In the English the names come in bb's order: `{name}`, then `{name2}`, …
   if (slots.length === 0 || slots.length > most || slots.join() !== expected.join()) {
@@ -604,6 +878,15 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
   // notice and wait by bb's shapes (translator.ts `queuedText`), never
   // through `fits`.
   const all = [...byPlace.entries()].flatMap(([place, shapes]) => (TEXT_NAMES.has(place) ? [] : shapes));
+  // The table's rows by what holds their label, each with the words of its
+  // shapes this language has an entry of.
+  const labelCandidates = new Map<LabelHolder, { readonly row: LabelPlace; readonly pieces: readonly (readonly string[])[] }[]>();
+  for (const row of LABEL_PLACES as readonly LabelPlace[]) {
+    const given = new Set(entries.filter((entry) => entry.place === row.place).map((entry) => entry.en));
+    const pieces = row.shapes.filter((shape) => given.has(shape)).map((shape) => shape.split(PLACEHOLDER).filter((_, index) => index % 2 === 0));
+    if (pieces.length === 0) continue;
+    for (const holder of row.holds) labelCandidates.set(holder, [...(labelCandidates.get(holder) ?? []), { row, pieces }]);
+  }
   return {
     size: entries.length,
     entries: () => entries,
@@ -659,6 +942,10 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
       return found;
     },
     fits: (hint) => all.some((shape) => holdsPieces(shape.pieces, hint)),
+    labelRows: (label, holder) =>
+      (labelCandidates.get(holder) ?? []).filter((candidate) => candidate.pieces.some((pieces) => holdsPieces(pieces, label))).map(
+        (candidate) => candidate.row,
+      ),
   };
 }
 
@@ -1061,4 +1348,69 @@ export function namesIn(en: string, hint: string): readonly string[] | null {
     if (slot !== LABEL) names[slot] = found[index + 1]!;
   });
   return names;
+}
+
+/**
+ * What a value read from a label of `LABEL_PLACES` may be (`LabelValue`):
+ * one line; a version ("1.4.0", "v2.0.0-beta.1", "2026.12.1+build.7"); a
+ * date or a time as the browser writes it, one line with a digit and no
+ * longer than any locale writes one.
+ */
+const LABEL_VALUES: Readonly<Record<LabelValue, SlotRule>> = {
+  line: ONE_LINE,
+  version: { pattern: /^v?\d+(?:\.\d+)+(?:[-+][0-9A-Za-z.+-]+)?$/ },
+  date: { pattern: /^(?=[^\n\r\u2028\u2029]*\d)[^\n\r\u2028\u2029]{1,64}$/u },
+};
+
+/** A label of a table place as its row reads it (`readLabel`). */
+export interface LabelReading {
+  /** The shape that reads it, an entry's English. */
+  readonly shape: string;
+  /** The values in the shape's slots, as the label holds them. */
+  readonly names: readonly string[];
+}
+
+/**
+ * How `row` reads `label`, a label of its place: the shape whose words
+ * split the label one way, each value of the row's kind (`LABEL_VALUES`),
+ * and of several the one with the most words of its own ("Configure
+ * {name}." before "Configure {name}" in "Configure Pi.", as `readNotice`
+ * does). `null` where none reads it, or two read it with as many words.
+ */
+export function readLabel(row: LabelPlace, label: string): LabelReading | null {
+  const rule = LABEL_VALUES[row.value ?? "line"];
+  let best: LabelReading | null = null;
+  let bestWords = -1;
+  let tied = false;
+  for (const shape of row.shapes) {
+    const readings = readingsIn(shape, label, [rule, rule, rule], 2);
+    if (readings.length !== 1) continue;
+    const words = shape.replace(PLACEHOLDER, "").length;
+    if (words < bestWords) continue;
+    tied = words === bestWords;
+    if (!tied) {
+      best = { shape, names: readings[0]! };
+      bestWords = words;
+    }
+  }
+  return tied ? null : best;
+}
+
+/**
+ * Whether `text`, bb's English beside a label of a table place, is
+ * `english`, one of a row's `told` (`LabelTold`): `{name}`, `{name2}` the
+ * label's own values, exactly as it holds them, `{}` any text of one line.
+ */
+export function toldHolds(english: string, names: readonly string[], text: string): boolean {
+  let pattern = "";
+  for (const part of english.split(/(\{name\d*\}|\{\})/)) {
+    if (part === "{}") pattern += "[^\\n\\r\\u2028\\u2029]+";
+    else if (/^\{name\d*\}$/.test(part)) {
+      const index = part === "{name}" ? 0 : Number(part.slice("{name".length, -1)) - 1;
+      const name = names[index];
+      if (name === undefined) return false;
+      pattern += escapeRegExp(name);
+    } else pattern += escapeRegExp(part);
+  }
+  return new RegExp(`^${pattern}$`, "u").test(text);
 }

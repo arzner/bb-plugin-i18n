@@ -7530,6 +7530,18 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name}: an account usage window is at least 95% used.", text: "{name}: в одном из окон лимита аккаунта использовано не меньше 95%.", place: "usage-tab" },
   { en: "Reading on {name}", text: "Читает на {name}", place: "tool-row" },
   { en: "Read on {name}", text: "Прочитано на {name}", place: "tool-row" },
+  { en: "Install {name}?", text: "Установить плагин «{name}»?", place: "plugin-install" },
+  { en: "Install {name}", text: "Установить плагин «{name}»", place: "plugin-install" },
+  { en: "Currently {name}", text: "Текущая версия: {name}", place: "plugin-update" },
+  { en: "Failed on {name}.", text: "Дата сбоя: {name}.", place: "plugin-update" },
+  { en: "Update to {name}", text: "Обновить до {name}", place: "plugin-update" },
+  { en: "Currently using {name}.", text: "Сейчас используется {name}.", place: "ai-service" },
+  { en: "{name} needs configuration", text: "{name}: нужна настройка", place: "provider-setup" },
+  { en: "{name} needs setting up.", text: "{name} нужно настроить.", place: "provider-setup" },
+  { en: "Set up on {name}…", text: "Настроить на {name}…", place: "machine-setup" },
+  { en: "{name} is paused", text: "Машина «{name}» приостановлена", place: "worktree-paused" },
+  { en: "Behind {name}", text: "Отстаёт от {name}", place: "pull-request-status" },
+  { en: "Conflicts with {name}", text: "Конфликты с {name}", place: "pull-request-status" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

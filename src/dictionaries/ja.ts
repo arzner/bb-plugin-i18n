@@ -6263,6 +6263,18 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name}: an account usage window is at least 95% used.", text: "{name}：アカウントの使用量ウィンドウのいずれかが 95% 以上使用されています。", place: "usage-tab" },
   { en: "Reading on {name}", text: "{name} で読み取り中", place: "tool-row" },
   { en: "Read on {name}", text: "{name} で読み取りました", place: "tool-row" },
+  { en: "Install {name}?", text: "プラグイン「{name}」をインストールしますか？", place: "plugin-install" },
+  { en: "Install {name}", text: "プラグイン「{name}」をインストール", place: "plugin-install" },
+  { en: "Currently {name}", text: "現在のバージョン：{name}", place: "plugin-update" },
+  { en: "Failed on {name}.", text: "{name} に失敗しました。", place: "plugin-update" },
+  { en: "Update to {name}", text: "{name} に更新", place: "plugin-update" },
+  { en: "Currently using {name}.", text: "現在は {name} を使用しています。", place: "ai-service" },
+  { en: "{name} needs configuration", text: "{name} の設定が必要です", place: "provider-setup" },
+  { en: "{name} needs setting up.", text: "{name} のセットアップが必要です。", place: "provider-setup" },
+  { en: "Set up on {name}…", text: "{name} でセットアップ…", place: "machine-setup" },
+  { en: "{name} is paused", text: "マシン「{name}」は一時停止中です", place: "worktree-paused" },
+  { en: "Behind {name}", text: "{name} より遅れ", place: "pull-request-status" },
+  { en: "Conflicts with {name}", text: "{name} とコンフリクト", place: "pull-request-status" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

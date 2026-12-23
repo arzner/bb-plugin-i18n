@@ -1027,5 +1027,17 @@
   { "en": "Kimi Code device token request failed with status {n}", "ja": "Kimi Code のデバイストークンの要求がステータス {n} で失敗しました" },
   { "en": "Kimi Code device token request failed (status {n})", "ja": "Kimi Code のデバイストークンの要求に失敗しました（ステータス {n}）" },
   { "en": "Meta device token request failed with status {n}", "ja": "Meta のデバイストークンの要求がステータス {n} で失敗しました" },
-  { "en": "OpenAI Codex device auth failed with status {n}", "ja": "OpenAI Codex のデバイス認可がステータス {n} で失敗しました" }
+  { "en": "OpenAI Codex device auth failed with status {n}", "ja": "OpenAI Codex のデバイス認可がステータス {n} で失敗しました" },
+  { "en": "Install {name}?", "ja": "プラグイン「{name}」をインストールしますか？", "place": "plugin-install" },
+  { "en": "Install {name}", "ja": "プラグイン「{name}」をインストール", "place": "plugin-install" },
+  { "en": "Currently {name}", "ja": "現在のバージョン：{name}", "place": "plugin-update" },
+  { "en": "Failed on {name}.", "ja": "{name} に失敗しました。", "place": "plugin-update" },
+  { "en": "Update to {name}", "ja": "{name} に更新", "place": "plugin-update" },
+  { "en": "Currently using {name}.", "ja": "現在は {name} を使用しています。", "place": "ai-service" },
+  { "en": "{name} needs configuration", "ja": "{name} の設定が必要です", "place": "provider-setup" },
+  { "en": "{name} needs setting up.", "ja": "{name} のセットアップが必要です。", "place": "provider-setup" },
+  { "en": "Set up on {name}…", "ja": "{name} でセットアップ…", "place": "machine-setup" },
+  { "en": "{name} is paused", "ja": "マシン「{name}」は一時停止中です", "place": "worktree-paused" },
+  { "en": "Behind {name}", "ja": "{name} より遅れ", "place": "pull-request-status" },
+  { "en": "Conflicts with {name}", "ja": "{name} とコンフリクト", "place": "pull-request-status" }
 ]

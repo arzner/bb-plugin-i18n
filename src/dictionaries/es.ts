@@ -6158,6 +6158,18 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name}: an account usage window is at least 95% used.", text: "{name}: una ventana de uso de una cuenta está al 95% o más.", place: "usage-tab" },
   { en: "Reading on {name}", text: "Leyendo en {name}", place: "tool-row" },
   { en: "Read on {name}", text: "Leído en {name}", place: "tool-row" },
+  { en: "Install {name}?", text: "¿Instalar el plugin «{name}»?", place: "plugin-install" },
+  { en: "Install {name}", text: "Instalar el plugin «{name}»", place: "plugin-install" },
+  { en: "Currently {name}", text: "Versión actual: {name}", place: "plugin-update" },
+  { en: "Failed on {name}.", text: "Falló el {name}.", place: "plugin-update" },
+  { en: "Update to {name}", text: "Actualizar a {name}", place: "plugin-update" },
+  { en: "Currently using {name}.", text: "Ahora se usa {name}.", place: "ai-service" },
+  { en: "{name} needs configuration", text: "{name} necesita configuración", place: "provider-setup" },
+  { en: "{name} needs setting up.", text: "{name} necesita configurarse.", place: "provider-setup" },
+  { en: "Set up on {name}…", text: "Configurar en {name}…", place: "machine-setup" },
+  { en: "{name} is paused", text: "La máquina «{name}» está en pausa", place: "worktree-paused" },
+  { en: "Behind {name}", text: "Por detrás de {name}", place: "pull-request-status" },
+  { en: "Conflicts with {name}", text: "Conflictos con {name}", place: "pull-request-status" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

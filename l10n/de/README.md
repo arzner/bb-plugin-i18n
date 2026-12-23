@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 840 |
-| hints with the name their place shows | 180 |
+| hints with the name their place shows | 192 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
@@ -1126,6 +1126,18 @@ in its place, never for another label of the same shape.
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: Ein Nutzungsfenster eines Kontos ist zu mindestens 95 % ausgeschöpft. |
 | Reading on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Liest auf `{name}` |
 | Read on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Gelesen auf `{name}` |
+| Install `{name}`? | the Plugins page, the title of the dialog that installs a plugin (the plugin's name); the Plugins page, the button of the dialog that installs a plugin (the plugin's name) | Plugin „`{name}`“ installieren? |
+| Install `{name}` | the Plugins page, the title of the dialog that installs a plugin (the plugin's name); the Plugins page, the button of the dialog that installs a plugin (the plugin's name) | Plugin „`{name}`“ installieren |
+| Currently `{name}` | the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed; the Plugins page, a plugin's update badge (the version) | Aktuelle Version: `{name}` |
+| Failed on `{name}`. | the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed; the Plugins page, a plugin's update badge (the version) | Fehlgeschlagen am `{name}`. |
+| Update to `{name}` | the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed; the Plugins page, a plugin's update badge (the version) | Auf `{name}` aktualisieren |
+| Currently using `{name}`. | Settings → AI services, the description of the choice "Automatic" (the service bb picks) | Derzeit wird `{name}` verwendet. |
+| `{name}` needs configuration | the composer's notice of a machine provider that needs configuration (the provider's name) | `{name}` muss konfiguriert werden |
+| `{name}` needs setting up. | the composer's notice of a machine provider that needs configuration (the provider's name) | `{name}` muss eingerichtet werden. |
+| Set up on `{name}`… | the composer's machine picker, the option that sets the project up on a machine (the machine's name) | Auf `{name}` einrichten… |
+| `{name}` is paused | the Git plugin's Diff tab of a worktree whose machine is paused (the machine's name) | Rechner „`{name}`“ ist pausiert |
+| Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Hinter `{name}` |
+| Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Konflikte mit `{name}` |
 
 ## The sidebar's usage panel
 
