@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not load plugin settings. | 無法載入外掛設定。 | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not load the project's execution defaults. | 無法載入專案的執行預設值。 | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | 無法載入保存庫： | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | 無法載入工作樹。選擇「現有工作樹」以重試。 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | 無法載入。 | index (text) | `src/bb-0.51-02.json` |
@@ -486,6 +488,7 @@
 | Exchanging authorization code for tokens... | 正在用授權碼換取權杖… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``執行一個以確定性方式協調多個子代理程式的工作流程指令碼。工作流程在背景執行——此工具會立即傳回執行 ID 和 `previewDirective`。呼叫成功後，代理程式會將該指令區塊單獨成行輸出恰好一次（不放在程式碼區塊中），讓 BB 在聊天中即時顯示進度。完成通知會傳送到發起工作流程的對話。`bb workflows status <run-id>` 提供簡要摘要。如需詳細歷程記錄，將 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` 的一頁有上限的 JSONL 重新導向到所選機器上的檔案（沒有主機的對話沒有 `$BB_THREAD_STORAGE`），然後用一般的檔案系統工具檢視該檔案。`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | 執行環境 | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | 執行設定已變更；已重建 ACP 工作階段以套用這些設定。 |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 執行設定已變更；已重建 Claude 工作階段以套用這些設定。 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 在開發期間試用和檢查 bb 外掛 API 介面。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | 限額已用盡 |  | `core.json` |
@@ -1009,8 +1012,5 @@
 | In 2 hours | 2 小時後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 30 minutes | 30 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 5 minutes | 5 分鐘後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In another project | 在其他專案中 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| In context | 在上下文中 | thread-detail (text) | `src/bb-0.51-03.json` |
-| In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

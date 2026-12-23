@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not load plugin settings. | 플러그인 설정을 불러올 수 없습니다. | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not load the project's execution defaults. | 프로젝트의 기본 실행 설정을 불러올 수 없습니다. | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | 보관소를 불러올 수 없음: | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | 워크트리를 불러올 수 없습니다. 다시 시도하려면 기존 워크트리를 선택하세요. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | 불러올 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
@@ -486,6 +488,7 @@
 | Exchanging authorization code for tokens... | 인증 코드를 토큰으로 교환하는 중… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``여러 하위 에이전트를 결정론적으로 조율하는 워크플로 스크립트를 실행합니다. 워크플로는 백그라운드에서 실행되며, 이 도구는 실행 ID와 `previewDirective`를 즉시 반환합니다. 호출이 성공하면 에이전트는 그 디렉티브를 별도의 줄에 정확히 한 번 출력하며(코드 블록 안이 아님), 그러면 BB가 채팅에 진행 상황을 실시간으로 표시합니다. 완료 알림은 워크플로를 시작한 스레드로 전송됩니다. `bb workflows status <run-id>`는 간단한 요약을 제공합니다. 자세한 기록은 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>`의 크기가 제한된 JSONL 페이지를 선택한 머신의 파일로 리디렉션한 다음(호스트가 없는 스레드에는 `$BB_THREAD_STORAGE`가 없음), 일반 파일 시스템 도구로 그 파일을 살펴봅니다.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | 실행 환경 | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | 실행 설정이 변경되어 이를 적용하도록 ACP 세션을 다시 만들었습니다. |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 실행 설정이 변경되어 이를 적용하도록 Claude 세션을 다시 만들었습니다. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 개발 중에 bb 플러그인 API 화면 요소를 실행하고 살펴봅니다. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | 한도 소진 |  | `core.json` |
@@ -1009,8 +1012,5 @@
 | In 2 hours | 2시간 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 30 minutes | 30분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 5 minutes | 5분 후 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In another project | 다른 프로젝트에 있음 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| In context | 컨텍스트에 포함됨 | thread-detail (text) | `src/bb-0.51-03.json` |
-| In Progress | 진행 중 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

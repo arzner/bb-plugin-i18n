@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| How marketplaces work | マーケットプレイスの仕組み | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 新しい会話がほかのアカウントを優先し始めるまでに、アカウントが各使用量の上限をどこまで使えるかを指定します。これを超えても、プロバイダーに拒否されるまでは、そのアカウントは担当中の会話を処理し続けます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| How the agent calls tools | エージェントのツール呼び出し方法 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | 一覧でスレッドをまとめる方法：プロジェクト別、カスタムセクション付きの時系列、マシン別。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | How variables apply | 変数の適用方法 | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
 | HTML view mode | HTML の表示モード | FilePreview (text) | `src/bb-0.51-03.json` |
@@ -625,6 +628,7 @@
 | New plugin options | 「新しいプラグイン」のオプション |  | `src/bb-0.52-04.json` |
 | New preset | 新しいプリセット | plugin tasks (text, title) | `src/bb-0.51-08.json` |
 | New project | 新しいプロジェクト | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新しいプロンプトには上のメッセージが含まれません。スレッドの履歴とファイルは変わりません。 |  | `src/bb-0.52-notices.json` |
 | New section | 新しいセクション | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | New server address | 新しいサーバーアドレス | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 新しいタブ | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1011,9 +1015,5 @@
 | Opens plugin content beside the composer, sharing the mention menu's placement. | プラグインのコンテンツを入力欄の横、メンションメニューと同じ位置に開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Opens supported files in a plugin-provided viewer. | 対応しているファイルを、プラグインが提供するビューアーで開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Opens these files in a plugin-provided viewer: | 次のファイルを、プラグインが提供するビューアーで開きます： | ToolsView (text) | `src/bb-0.51-04.json` |
-| Opens this plugin's configuration. | このプラグインの設定を開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
-| Operation | 操作 | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Operation interrupted | 操作が中断されました |  | `src/bb-0.52-04.json` |
-| Operation update | 操作の更新 |  | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

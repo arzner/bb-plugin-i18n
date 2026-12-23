@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Workspace unavailable | 工作區無法使用 |  | `src/bb-0.51-07.json` |
+| Worktree | 工作樹 | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-10.json` |
+| Worktree group | 工作樹群組 | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Worktree removal started. | 已開始移除工作樹。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | 已移除工作樹 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | 工作樹設定 | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | 工作樹 · 預設 · 預設 |  | `src/bb-0.52-templates.json` |
+| Worktrees | 工作樹 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | 依專案劃分的工作樹 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | 在 BB 之外建立的工作樹 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | 已移除工作樹 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 預先設定好的工作樹，讓預設分支上的新對話立即開始。除非你為某台機器單獨設定，否則每台機器都沿用專案的數量。 | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Wrap lines | 自動換行 | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Write 1 path | 寫入 1 個路徑 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Write a follow-up | 寫一則追問 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | 請將標頭寫成 "Name: value"，例如 --header "X-Api-Key: abc"。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | 寫點什麼… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 將範圍寫入帶有 .bb-docs-state.json 資訊清單的本機目錄。用一般工具編輯檔案，然後執行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | 正在寫入檔案 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Writing files | 正在寫入檔案 | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
 | Writing plan | 正在編寫計畫 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Writing visualization… | 正在編寫視覺化內容… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
 | Written when you use the Commit action. | 在你使用「提交」操作時產生。 | SettingsView (hint) | `src/bb-0.51-07.json` |

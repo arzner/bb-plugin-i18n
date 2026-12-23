@@ -424,6 +424,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (вбудований) |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb відповів агенту помилкою, бо не зміг прочитати отриману відповідь. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb відповів агенту помилкою, бо відкликав запитання: новий промпт почався до твоєї відповіді. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb відповів агенту за тебе |  | `src/bb-0.52-notices.json` |
 | bb app update | Оновлення застосунку bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB питає, перш ніж відкривати посилання на кшталт linear:// в іншому застосунку. Дозволи зберігаються на цьому пристрої й не синхронізуються. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1015,7 +1017,5 @@
 | Could not load phone pairing: | Не вдалося завантажити сполучення з телефоном: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Could not load plugin settings. | Не вдалося завантажити налаштування плагіна. | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not load the project's execution defaults. | Не вдалося завантажити параметри виконання проєкту. | root-compose (message) | `src/bb-0.51-02.json` |
-| Could not load vaults: | Не вдалося завантажити сховища: | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not load worktrees. Select Existing worktree to retry. | Не вдалося завантажити робочі дерева. Вибери «Наявне робоче дерево», щоб повторити. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

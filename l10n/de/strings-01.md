@@ -525,6 +525,8 @@
 | bb account login | Anmeldung beim bb-Konto | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | BB actions | BB-Aktionen |  | `src/bb-0.50-06.json` |
 | bb advisor | *same as English* |  | `src/bb-0.50-06.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb antwortete dem Agenten mit einem Fehler, weil es die erhaltene Antwort nicht lesen konnte. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb antwortete dem Agenten mit einem Fehler, weil es die Frage zurückgezogen hat: Ein neuer Prompt begann, bevor du geantwortet hast. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb antwortete dem Agenten ohne dich |  | `src/bb-0.52-notices.json` |
 | bb app update | bb-App-Update | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB fragt nach, bevor Links wie linear:// in einer anderen App geöffnet werden. Freigaben bleiben auf diesem Gerät und werden nicht synchronisiert. | SettingsView (description) | `src/bb-0.50-19.json` |
@@ -1010,7 +1012,5 @@
 | Codex account | Codex-Konto | plugin account-pool (label) | `src/bb-0.50-35.json` |
 | Codex account could not be saved. Start again. | Das Codex-Konto konnte nicht gespeichert werden. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex and Claude Code updates available | Updates für Codex und Claude Code verfügbar |  | `src/bb-0.50-07.json` |
-| Codex authorization returned an invalid response. Start again. | Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Codex authorization was declined. Start again. | Die Codex-Autorisierung wurde abgelehnt. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

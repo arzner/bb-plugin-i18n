@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ownership change completed | 擁有權變更已完成 |  | `src/bb-0.52-05.json` |
+| Ownership change failed | 擁有權變更失敗 |  | `src/bb-0.52-05.json` |
+| Page | 頁 | plugin automations (text) | `src/bb-0.52-04.json` |
+| Page blocked | 頁面已被封鎖 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Page unavailable | 頁面無法使用 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Pair | 配對 | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
 | Pair your phone | 配對你的手機 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -65,6 +69,8 @@
 | Pi provider | Pi 提供者 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 執行失敗 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 執行意外中斷；未嘗試自動繼續 |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的工作階段檔案不是有效的 pi 工作階段，因此對話將在新的工作階段中繼續，沒有先前的上下文。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 的工作階段檔案遺失，因此對話將在沒有先前上下文的情況下繼續。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。 | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 請選擇未來的時間。 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 請選擇一年以內的時間。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -608,6 +614,7 @@
 | Routes to add | 要新增的路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | 列操作 | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | 列 | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 在執行此對話的機器上於 Claude Code 中執行 /mcp 並登入，然後傳送一則訊息。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 執行 \`bb mcp-gateway add --help\` 查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 執行 \`bb mcp-gateway list\` 查看連線。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 在機器上執行 \`claude\` 登入。 |  | `src/bb-0.51-12.json` |
@@ -1000,12 +1007,5 @@
 | Shows a plugin picker in the message, with the directive text, until you pick a plugin. | 在訊息中顯示外掛選擇器和指令區塊文字，直到你選擇外掛。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Shows information above the thread composer. | 在對話輸入框上方顯示資訊。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Shows the directive's source text. | 顯示指令區塊的原始文字。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Side chat | 側邊對話 | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-10.json` |
-| Sidebar | 側邊欄 | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-06.json` |
-| Sidebar footer | 側邊欄頁尾 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Sidebar footer actions moved into the More menu. | 側邊欄頁尾操作已移至「更多」選單。 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar header plugin crashed | 側邊欄標題外掛當掉 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar navigation | 側邊欄導覽 | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
-| Sidebar navigation plugin crashed | 側邊欄導覽外掛當掉 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

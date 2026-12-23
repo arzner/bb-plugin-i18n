@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update the BB mobile app to open application links. | Aktualisiere die BB-App auf dem Mobilgerät, um App-Links zu öffnen. | index (text) | `src/bb-0.50-04.json` |
+| Update this app to reconnect | Aktualisiere diese App, um dich wieder zu verbinden | SettingsView (text) | `src/bb-0.50-21.json` |
+| Update to | Aktualisieren auf | ToolsView (text) | `src/bb-0.50-26.json` |
+| Update x.y.z | Auf x.y.z aktualisieren |  | `src/bb-0.50-14.json` |
+| Updated | Aktualisiert | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.50-21.json` |
+| Updated at | Aktualisiert am | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.50-24.json` |
+| Updated plan | Plan aktualisiert | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.50-18.json` |
+| Updated task | Aufgabe aktualisiert | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Updated todos | To-dos aktualisiert | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Updates | *same as English* | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.50-15.json` |
+| Updates settings | Update-Einstellungen |  | `src/bb-0.50-14.json` |
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | In der Karte des Update-Buttons der Seitenleiste übersprungene Updates. Der Button bleibt verborgen, solange jedes Update, das er zeigen würde, in dieser Liste steht, und erscheint wieder, wenn ein neues kommt; \[\] zeigt ihn wieder. Einstellungen → Updates und bb updates listen übersprungene Updates weiterhin. | index (text) | `src/bb-0.51.json` |
+| Updates with bb | Wird mit bb aktualisiert | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.50-26.json` |
+| Updating | Wird aktualisiert | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.50-21.json` |
+| Updating bb | bb wird aktualisiert | SettingsView (text) | `src/bb-0.50-21.json` |
+| Updating bb to | bb wird aktualisiert auf | AppUpdateHostViews (text) | `src/bb-0.50-04.json` |
+| Updating document… | Dokument wird aktualisiert… | plugin docs (text) | `src/bb-0.50-29.json` |
+| Updating plan | Plan wird aktualisiert | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.50-18.json` |
+| Updating plugin… | Plugin wird aktualisiert… | PluginUpdateJobsHost (text) | `src/bb-0.50-04.json` |
+| Updating results | Ergebnisse werden aktualisiert | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Updating task | Aktualisiert Aufgabe | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Updating todos | Aktualisiert To-dos | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Updating… | Wird aktualisiert… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/bb-0.50-16.json` |

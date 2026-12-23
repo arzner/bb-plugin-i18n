@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4999 |
+| translated | 5019 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 766 |
-| hints with the name their place shows | 154 |
+| hints with the name their place shows | 173 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 115 |
+| sentences translated as one unit | 116 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load the project's execution d… |
-| [2](strings-02.md) | Could not load vaults: | In Progress |
-| [3](strings-03.md) | In progress | Page blocked |
-| [4](strings-04.md) | Page unavailable | Sidebar navigation plugin crashed |
-| [5](strings-05.md) | Sidebar pagination | Writing files |
-| [6](strings-06.md) | Writing plan | ⚡ agent |
+| [1](strings-01.md) | % left | Could not load phone pairing: |
+| [2](strings-02.md) | Could not load plugin settings. | In 5 minutes |
+| [3](strings-03.md) | In another project | Overview |
+| [4](strings-04.md) | Ownership change completed | Shows the directive's source text. |
+| [5](strings-05.md) | Side chat | Workspace status unavailable. |
+| [6](strings-06.md) | Workspace unavailable | ⚡ agent |
 
 ## Templates
 
@@ -1022,6 +1022,25 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 모델 응답 종료, 중지 이유: `{name}` |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code 결과 실패: `{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API 재시도 `{name}`/`{name2}`, `{name3}`ms 후: `{name4}` |
+| Stop reason: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 중지 이유: `{name}` |
+| Run codex mcp login `{name}` on the machine running this thread, then send a message. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 이 스레드를 실행하는 머신에서 codex mcp login `{name}` 명령을 실행한 다음 메시지를 보내세요. |
+| Switched from `{name}` to `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`에서 `{name2}` 모델로 전환했습니다. |
+| bb answered the agent with `{name}` because it could not show the question: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 질문을 표시하지 못해(`{name2}`) bb가 `{name}` 값으로 에이전트에 답했습니다. |
+| bb answered the agent with an error because it could not show the question: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 질문을 표시하지 못해(`{name}`) bb가 오류로 에이전트에 답했습니다. |
+| bb answered the agent with `{name}` because it stopped waiting for your answer: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 답변 대기를 멈춰(`{name2}`) bb가 `{name}` 값으로 에이전트에 답했습니다. |
+| bb answered the agent with an error because it stopped waiting for your answer: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 답변 대기를 멈춰(`{name}`) bb가 오류로 에이전트에 답했습니다. |
+| bb answered the agent with `{name}` because it could not read the answer it received. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 받은 답변을 읽지 못해 bb가 `{name}` 값으로 에이전트에 답했습니다. |
+| bb answered the agent with `{name}` because your answer did not fit the question: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 답변이 질문에 맞지 않아(`{name2}`) bb가 `{name}` 값으로 에이전트에 답했습니다. |
+| bb answered the agent with an error because your answer did not fit the question: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 답변이 질문에 맞지 않아(`{name}`) bb가 오류로 에이전트에 답했습니다. |
+| A message shows the model at most `{name}` pictures. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 한 메시지에서 모델에 보여 줄 수 있는 이미지는 최대 `{name}`개입니다. |
+| `{name}` cannot see pictures. It was told a picture was attached. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` 모델은 이미지를 볼 수 없습니다. 이미지가 첨부되었다는 사실은 모델에 알렸습니다. |
+| It is `{name}`; the most a picture can be is `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 크기는 `{name}`입니다. 이미지는 최대 `{name2}`까지 가능합니다. |
+| It is `{name}`; the most a picture can be is `{name2}`. The model was told of it as a file. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 크기는 `{name}`입니다. 이미지는 최대 `{name2}`까지 가능합니다. 모델에는 파일로 알렸습니다. |
+| bb could not read it: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | bb가 읽지 못함: `{name}` |
+| Updated environment directory to `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 환경 디렉터리를 다음으로 업데이트함: `{name}` |
+| `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`. 이 폴더가 생길 때까지 에이전트가 사용할 수 없습니다. |
+| `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`. 이 폴더들이 생길 때까지 에이전트가 사용할 수 없습니다. |
+| No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` 이후 `{name}`초 동안 공급자 활동이 없음 |
 
 ## The sidebar's usage panel
 
@@ -1150,6 +1169,7 @@ Lines of the English column are spellings of the same sentence.
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | 이 작업은 데이터베이스, 설정, 플러그인 데이터를 영구적으로 삭제합니다. 이 데이터는 │ \[…\] │ 머신에 남아 있던 것이며, 서버 이전 대상은 │ \[…\] │ 입니다. │ \[…\] │ 머신의 서버는 영향을 받지 않습니다. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | 받는 사람: │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
+| Delivered │ \[…\] │ result | 전달됨: │ \[…\] │ 결과 | thread timeline: the title of bb's system message after it delivered a tool's result to the agent (thread-detail \`zL\`, \`tool-result-delivered\`, rendered by \`bL\`): "Delivered", the tool's name and "result" as three spans of one row, the words as the queue's notice "Delivered {name} result" reads them (\`queued-notice\`); the tool's name stays as written (#403) |
 | Waiting for approval │ to edit │ \[…\] | 편집 승인 │ 기다리는 중: │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
 | \[…\] │ assigned to │ parent | \[…\] │ 상위 스레드에 │ 할당됨 | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ released from │ parent | \[…\] │ 상위 스레드에서 │ 해제됨 | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
@@ -1169,7 +1189,6 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ 통과 │ · `{n3}` 실패 | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 | Activity · │ `{n}` | 활동 · │ `{n}` | GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes "Activity · " and the count as two text nodes (#290) |
 | Files changed · │ `{n}` | 변경된 파일 · │ `{n}` | GitHub plugin: the heading over a pull request's changed files: bb writes "Files changed · " and the count as two text nodes, then the additions and deletions (#290) |
-| Delivered │ \[…\] │ result | 전달됨: │ \[…\] │ 결과 | thread timeline: the title of bb's system message after it delivered a tool's result to the agent (thread-detail \`zL\`, \`tool-result-delivered\`, rendered by \`bL\`): "Delivered", the tool's name and "result" as three spans of one row, the words as the queue's notice "Delivered {name} result" reads them (\`queued-notice\`); the tool's name stays as written (#403) |
 | · │ `{n}` │ file | · 파일 │ `{n}`개 │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 1 file" after the additions and deletions: bb writes "· ", the count and " file" as three text nodes (#290) |
 | · │ `{n}` │ file │ s | · 파일 │ `{n}`개 │ ∅ │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 5 files" after the additions and deletions: bb writes "· ", the count, " file" and "s" as four text nodes (#290) |
 | \[…\] │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · │ `{n}` │ %부터 다른 계정 우선 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241); a window without a reset time |

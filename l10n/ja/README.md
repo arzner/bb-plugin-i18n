@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5060 |
+| translated | 5080 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 761 |
-| hints with the name their place shows | 154 |
+| hints with the name their place shows | 173 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 115 |
+| sentences translated as one unit | 116 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy markdown |
-| [2](strings-02.md) | Copy marketplace link | How the agent calls tools |
-| [3](strings-03.md) | How the list groups threads: by project,… | Operation update |
-| [4](strings-04.md) | Optional | Show changed files and the merge base ab… |
-| [5](strings-05.md) | Show Claude Code's own approval prompts… | Which account new conversations start on… |
-| [6](strings-06.md) | Which connections agents can use in this… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy link |
+| [2](strings-02.md) | Copy Markdown | How machines connect |
+| [3](strings-03.md) | How marketplaces work | Opens these files in a plugin-provided v… |
+| [4](strings-04.md) | Opens this plugin's configuration. | Show a warning in the sidebar while this… |
+| [5](strings-05.md) | Show a warning in the sidebar while this… | What is thread storage? |
+| [6](strings-06.md) | What new threads in this project start w… | ⚡ agent |
 
 ## Templates
 
@@ -1017,6 +1017,25 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデルの応答が停止理由 `{name}` で終了しました |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code の結果が失敗しました：`{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API の再試行 `{name}`/`{name2}`（`{name3}` ms 後）：`{name4}` |
+| Stop reason: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 停止理由：`{name}` |
+| Run codex mcp login `{name}` on the machine running this thread, then send a message. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | このスレッドを実行しているマシンで codex mcp login `{name}` を実行し、メッセージを送信してください。 |
+| Switched from `{name}` to `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` から `{name2}` に切り替えました。 |
+| bb answered the agent with `{name}` because it could not show the question: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 質問を表示できなかったため（`{name2}`）、bb が `{name}` でエージェントに回答しました。 |
+| bb answered the agent with an error because it could not show the question: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 質問を表示できなかったため（`{name}`）、bb がエラーでエージェントに回答しました。 |
+| bb answered the agent with `{name}` because it stopped waiting for your answer: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 回答の待機をやめたため（`{name2}`）、bb が `{name}` でエージェントに回答しました。 |
+| bb answered the agent with an error because it stopped waiting for your answer: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 回答の待機をやめたため（`{name}`）、bb がエラーでエージェントに回答しました。 |
+| bb answered the agent with `{name}` because it could not read the answer it received. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 受け取った回答を読み取れなかったため、bb が `{name}` でエージェントに回答しました。 |
+| bb answered the agent with `{name}` because your answer did not fit the question: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 回答が質問に合わなかったため（`{name2}`）、bb が `{name}` でエージェントに回答しました。 |
+| bb answered the agent with an error because your answer did not fit the question: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 回答が質問に合わなかったため（`{name}`）、bb がエラーでエージェントに回答しました。 |
+| A message shows the model at most `{name}` pictures. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 1 つのメッセージでモデルに表示できる画像は最大 `{name}` 枚です。 |
+| `{name}` cannot see pictures. It was told a picture was attached. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` は画像を認識できません。画像が添付されたことはモデルに伝えました。 |
+| It is `{name}`; the most a picture can be is `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | サイズは `{name}` です。画像の上限は `{name2}` です。 |
+| It is `{name}`; the most a picture can be is `{name2}`. The model was told of it as a file. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | サイズは `{name}` です。画像の上限は `{name2}` です。モデルにはファイルとして伝えました。 |
+| bb could not read it: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | bb が読み取れませんでした：`{name}` |
+| Updated environment directory to `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 環境のディレクトリを `{name}` に更新しました |
+| `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`。このフォルダーが存在するまで、エージェントは使用できません。 |
+| `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`。これらのフォルダーが存在するまで、エージェントは使用できません。 |
+| No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の後 `{name}` 秒間、プロバイダーの動きがありません |
 
 ## The sidebar's usage panel
 
@@ -1146,6 +1165,7 @@ Lines of the English column are spellings of the same sentence.
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | これにより、データベース、設定、プラグインのデータが完全に削除されます。これらは │ \[…\] │ が │ \[…\] │ へのサーバー移行時に残したものです。 │ \[…\] │ 上のサーバーには影響しません。 | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | 送信先： │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
+| Delivered │ \[…\] │ result | 配信済み： │ \[…\] │ の結果 | thread timeline: the title of bb's system message after it delivered a tool's result to the agent (thread-detail \`zL\`, \`tool-result-delivered\`, rendered by \`bL\`): "Delivered", the tool's name and "result" as three spans of one row, the words as the queue's notice "Delivered {name} result" reads them (\`queued-notice\`); the tool's name stays as written (#403) |
 | Waiting for approval │ to edit │ \[…\] | 編集の承認を │ 待っています： │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
 | \[…\] │ assigned to │ parent | \[…\] │ を親スレッドに割り当て │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
 | \[…\] │ released from │ parent | \[…\] │ を親スレッドから解除 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
@@ -1165,7 +1185,6 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ 成功 │ · `{n3}` 失敗 | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 | Activity · │ `{n}` | アクティビティ · │ `{n}` | GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes "Activity · " and the count as two text nodes (#290) |
 | Files changed · │ `{n}` | 変更されたファイル · │ `{n}` | GitHub plugin: the heading over a pull request's changed files: bb writes "Files changed · " and the count as two text nodes, then the additions and deletions (#290) |
-| Delivered │ \[…\] │ result | 配信済み： │ \[…\] │ の結果 | thread timeline: the title of bb's system message after it delivered a tool's result to the agent (thread-detail \`zL\`, \`tool-result-delivered\`, rendered by \`bL\`): "Delivered", the tool's name and "result" as three spans of one row, the words as the queue's notice "Delivered {name} result" reads them (\`queued-notice\`); the tool's name stays as written (#403) |
 | · │ `{n}` │ file | · │ `{n}`個のファイル │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 1 file" after the additions and deletions: bb writes "· ", the count and " file" as three text nodes (#290) |
 | · │ `{n}` │ file │ s | · │ `{n}`個のファイル │ ∅ │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 5 files" after the additions and deletions: bb writes "· ", the count, " file" and "s" as four text nodes (#290) |
 | \[…\] │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · │ `{n}` │ %以上でほかのアカウントを優先 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241); a window without a reset time |

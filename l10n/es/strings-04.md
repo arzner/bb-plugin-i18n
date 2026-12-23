@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Page blocked | Página bloqueada | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Page unavailable | Página no disponible | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Pair | Vincular | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
+| Pair your phone | Vincular tu teléfono | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pairing code | Código de vinculación | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
 | Palette | Paleta | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
 | Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | Las paletas cambian los colores de bb, incluidos los de sintaxis en los diffs y las vistas previas de archivos. Elige una paleta integrada o crea una a partir de un prompt. | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
@@ -62,6 +66,8 @@
 | Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | El archivo de sesión de pi no es una sesión de pi válida, así que la conversación continúa en una sesión nueva sin su contexto anterior. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Faltaba el archivo de sesión de pi, así que la conversación continúa sin su contexto anterior. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Elige una hora futura. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Elige una hora dentro del próximo año. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -607,6 +613,7 @@
 | Routes to add | Rutas que añadir | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | Acciones de la fila | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Filas | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Ejecuta /mcp en Claude Code en la máquina donde se ejecuta este hilo, inicia sesión y luego envía un mensaje. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Ejecuta \`bb mcp-gateway add --help\` para ver los valores aceptados. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Ejecuta \`bb mcp-gateway list\` para ver las conexiones. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Ejecuta \`claude\` en la máquina para iniciar sesión. |  | `src/bb-0.51-12.json` |
@@ -1002,12 +1009,5 @@
 | Sidebar | Barra lateral | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-06.json` |
 | Sidebar footer | Pie de la barra lateral | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
 | Sidebar footer actions moved into the More menu. | Las acciones del pie de la barra lateral se movieron al menú Más. | index (text) | `src/bb-0.51-06.json` |
-| Sidebar header plugin crashed | Falló el plugin de la cabecera de la barra lateral | index (text) | `src/bb-0.51-06.json` |
-| Sidebar navigation | Navegación de la barra lateral | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
-| Sidebar navigation plugin crashed | Falló el plugin de navegación de la barra lateral | index (text) | `src/bb-0.51-06.json` |
-| Sidebar pagination | Paginación de la barra lateral | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | Los ID de los paneles de la barra lateral deben ser únicos | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar split sizes must be normalized | Los tamaños de las divisiones de la barra lateral deben estar normalizados | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab group keys must match their IDs | Las claves de los grupos de pestañas de la barra lateral deben coincidir con sus ID | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

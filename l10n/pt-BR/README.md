@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4947 |
+| translated | 4967 |
 | kept in English on purpose | 55 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 764 |
-| hints with the name their place shows | 154 |
+| hints with the name their place shows | 173 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 30 |
-| sentences translated as one unit | 125 |
+| sentences translated as one unit | 126 |
 | window titles | 39 |
 
 ## Strings
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load the project's execution d… |
-| [2](strings-02.md) | Could not load vaults: | in repository |
-| [3](strings-03.md) | In Review | Page blocked |
-| [4](strings-04.md) | Page unavailable | Sidebar navigation plugin crashed |
-| [5](strings-05.md) | Sidebar pagination | Writing files |
-| [6](strings-06.md) | Writing plan | ⚡ agent |
+| [1](strings-01.md) | % left | Could not load phone pairing: |
+| [2](strings-02.md) | Could not load plugin settings. | In another project |
+| [3](strings-03.md) | In context | Overview |
+| [4](strings-04.md) | Ownership change completed | Shows the directive's source text. |
+| [5](strings-05.md) | Side chat | Workspace status unavailable. |
+| [6](strings-06.md) | Workspace unavailable | ⚡ agent |
 
 ## Templates
 
@@ -1023,6 +1023,25 @@ in its place, never for another label of the same shape.
 | Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | A resposta do modelo terminou com o motivo de parada `{name}` |
 | Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O resultado do Claude Code falhou: `{name}` |
 | Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Nova tentativa da API do Claude Code `{name}`/`{name2}` após `{name3}` ms: `{name4}` |
+| Stop reason: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Motivo da parada: `{name}` |
+| Run codex mcp login `{name}` on the machine running this thread, then send a message. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Execute codex mcp login `{name}` na máquina em que esta conversa roda e depois envie uma mensagem. |
+| Switched from `{name}` to `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Trocado de `{name}` para `{name2}`. |
+| bb answered the agent with `{name}` because it could not show the question: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O bb respondeu ao agente com `{name}` porque não conseguiu mostrar a pergunta: `{name2}`. |
+| bb answered the agent with an error because it could not show the question: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O bb respondeu ao agente com um erro porque não conseguiu mostrar a pergunta: `{name}`. |
+| bb answered the agent with `{name}` because it stopped waiting for your answer: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O bb respondeu ao agente com `{name}` porque parou de esperar sua resposta: `{name2}`. |
+| bb answered the agent with an error because it stopped waiting for your answer: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O bb respondeu ao agente com um erro porque parou de esperar sua resposta: `{name}`. |
+| bb answered the agent with `{name}` because it could not read the answer it received. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O bb respondeu ao agente com `{name}` porque não conseguiu ler a resposta que recebeu. |
+| bb answered the agent with `{name}` because your answer did not fit the question: `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O bb respondeu ao agente com `{name}` porque sua resposta não combinava com a pergunta: `{name2}`. |
+| bb answered the agent with an error because your answer did not fit the question: `{name}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O bb respondeu ao agente com um erro porque sua resposta não combinava com a pergunta: `{name}`. |
+| A message shows the model at most `{name}` pictures. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Uma mensagem mostra ao modelo no máximo `{name}` imagens. |
+| `{name}` cannot see pictures. It was told a picture was attached. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` não consegue ver imagens. O modelo foi informado de que havia uma imagem anexada. |
+| It is `{name}`; the most a picture can be is `{name2}`. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Tem `{name}`; uma imagem pode ter no máximo `{name2}`. |
+| It is `{name}`; the most a picture can be is `{name2}`. The model was told of it as a file. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Tem `{name}`; uma imagem pode ter no máximo `{name2}`. O modelo foi informado dela como arquivo. |
+| bb could not read it: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | O bb não conseguiu lê-lo: `{name}` |
+| Updated environment directory to `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Diretório do ambiente atualizado para `{name}` |
+| `{name}`. The agent can't use this until it exists. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`. O agente não poderá usar esta pasta até que ela exista. |
+| `{name}`. The agent can't use this until they exist. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`. O agente não poderá usar estas pastas até que elas existam. |
+| No provider activity for `{name}`s after `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Nenhuma atividade do provedor por `{name}` s após `{name2}` |
 
 ## The sidebar's usage panel
 
@@ -1180,6 +1199,7 @@ Lines of the English column are spellings of the same sentence.
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Isso exclui permanentemente o banco de dados, os ajustes e os dados de plugins que │ \[…\] │ manteve quando o servidor mudou para │ \[…\] │ . O servidor em │ \[…\] │ não é afetado. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ de │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | Enviado para │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
+| Delivered │ \[…\] │ result | Resultado de │ \[…\] │ entregue | thread timeline: the title of bb's system message after it delivered a tool's result to the agent (thread-detail \`zL\`, \`tool-result-delivered\`, rendered by \`bL\`): "Delivered", the tool's name and "result" as three spans of one row, the words as the queue's notice "Delivered {name} result" reads them (\`queued-notice\`); the tool's name stays as written (#403) |
 | Waiting for approval │ to edit │ \[…\] | Aguardando aprovação │ para editar │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
 | \[…\] │ assigned to │ parent | \[…\] │ atribuída │ à conversa mãe | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ released from │ parent | \[…\] │ liberada │ da conversa mãe | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
@@ -1199,7 +1219,6 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ passando │ · `{n3}` falhando | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 | Activity · │ `{n}` | Atividade · │ `{n}` | GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes "Activity · " and the count as two text nodes (#290) |
 | Files changed · │ `{n}` | Arquivos alterados · │ `{n}` | GitHub plugin: the heading over a pull request's changed files: bb writes "Files changed · " and the count as two text nodes, then the additions and deletions (#290) |
-| Delivered │ \[…\] │ result | Resultado de │ \[…\] │ entregue | thread timeline: the title of bb's system message after it delivered a tool's result to the agent (thread-detail \`zL\`, \`tool-result-delivered\`, rendered by \`bL\`): "Delivered", the tool's name and "result" as three spans of one row, the words as the queue's notice "Delivered {name} result" reads them (\`queued-notice\`); the tool's name stays as written (#403) |
 | · │ `{n}` │ file | · │ `{n}` │ arquivo | GitHub plugin: a pull request's header, the change summary "+12 −3 · 1 file" after the additions and deletions: bb writes "· ", the count and " file" as three text nodes (#290) |
 | · │ `{n}` │ file │ s | **0, 1:** · │ `{n}` │ arquivo │ ∅<br>**1000000, 2, 3, 4:** · │ `{n}` │ arquivos │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 5 files" after the additions and deletions: bb writes "· ", the count, " file" and "s" as four text nodes (#290) |
 | \[…\] │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · a partir de │ `{n}` │ % outras contas têm preferência | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241); a window without a reset time |

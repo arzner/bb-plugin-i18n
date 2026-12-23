@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Privacy \& diagnostics | Datenschutz \& Diagnose | SettingsView (title) | `src/bb-0.50-20.json` |
+| Privacy Blur | *same as English* |  | `src/bb-0.50-11.json` |
+| Privacy — bb | Datenschutz — bb |  | `src/bb-0.50-11.json` |
+| Product updates and what we’re building next. No spam. | Produktneuigkeiten und woran wir als Nächstes bauen. Kein Spam. |  | `src/bb-0.50-11.json` |
+| Progress update | Fortschritts-Update |  | `src/bb-0.50-11.json` |
+| Progressive Skill | *same as English* |  | `src/bb-0.50-11.json` |
 | Progressive Skill plugin details | Details zum Plugin Progressive Skill |  | `src/bb-0.50-11.json` |
 | Progressive Skill settings | Einstellungen von Progressive Skill |  | `src/bb-0.50-11.json` |
 | Project | Projekt | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.50-04.json` |
@@ -593,6 +599,7 @@
 | Row actions | Zeilenaktionen | plugin thread-list (aria-label) | `src/bb-0.50-35.json` |
 | Rows | Zeilen | plugin thread-list (aria-label, text) | `src/bb-0.50-35.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | Regeln, Hooks, die mit „ask“ antworten, und die eigenen Sicherheitsprüfungen von Claude Code. |  | `src/bb-0.50-12.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Führe /mcp in Claude Code auf dem Rechner aus, auf dem dieser Thread läuft, melde dich an und sende dann eine Nachricht. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Führe \`bb mcp-gateway add --help\` aus, um die zulässigen Werte zu sehen. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Führe \`bb mcp-gateway list\` aus, um die Verbindungen zu sehen. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Führe \`claude\` auf dem Rechner aus, um dich anzumelden. |  | `src/runtime.json` |
@@ -1000,12 +1007,5 @@
 | Show fewer | Weniger anzeigen | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Show fewer machines | Weniger Rechner anzeigen | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50-18.json` |
 | Show footer | Fußzeile anzeigen | index (text) | `src/bb-0.50-04.json` |
-| Show full description | Vollständige Beschreibung anzeigen | ToolsView (text) | `src/bb-0.50-26.json` |
-| Show full diff | Vollständigen Diff anzeigen |  | `src/bb-0.50-13.json` |
-| Show full message | Ganze Nachricht anzeigen | plugin side-chat (title) | `src/bb-0.50-32.json` |
-| Show Git changes above the composer | Git-Änderungen über dem Eingabefeld anzeigen | plugin git (label) | `src/bb-0.50-35.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Zeigt HTML-Visualisierungen direkt in Nachrichten des Assistenten – als umzäunter Block in der Antwort oder aus einer Datei im Arbeitsbereich oder Thread-Speicher – sowie Markdown-Dokumente aus einer Datei. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.50-27.json` |
-| Show images in remote inline visualizations | Bilder in entfernten eingebetteten Visualisierungen anzeigen | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | In Dateien anzeigen | plugin monaco-editor (label) | `src/bb-0.50-31.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

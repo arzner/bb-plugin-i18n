@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Page | Сторінка | plugin automations (text) | `src/bb-0.52-04.json` |
+| Page blocked | Сторінку заблоковано | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Page unavailable | Сторінка недоступна | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Pair | Сполучити | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
 | Pair your phone | Сполучити телефон | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pairing code | Код сполучення | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
 | Palette | Палітра | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
@@ -63,6 +67,8 @@
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Запуск Pi не вдався |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi несподівано перервано; автоматичне відновлення не виконувалося |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сеансу pi не є коректним сеансом pi, тому розмова продовжується в новому сеансі без попереднього контексту. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Файлу сеансу pi не було, тому розмова продовжується без попереднього контексту. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Вибери час у майбутньому. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -606,6 +612,7 @@
 | Routes to add | Маршрути для додавання | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | Дії з рядком | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Рядки | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Виконай /mcp у Claude Code на машині, де працює цей тред, увійди й потім надішли повідомлення. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Виконай \`bb mcp-gateway add --help\`, щоб побачити допустимі значення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Виконай \`bb mcp-gateway list\`, щоб побачити підключення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машині, щоб увійти. |  | `src/bb-0.51-12.json` |
@@ -1000,12 +1007,5 @@
 | Side chat | Бічний чат | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-10.json` |
 | Sidebar | Бічна панель | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-06.json` |
 | Sidebar footer | Нижня частина бічної панелі | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Sidebar footer actions moved into the More menu. | Дії нижньої частини бічної панелі перенесено в меню «Ще». | index (text) | `src/bb-0.51-06.json` |
-| Sidebar header plugin crashed | Збій плагіна заголовка бічної панелі | index (text) | `src/bb-0.51-06.json` |
-| Sidebar navigation | Навігація бічної панелі | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
-| Sidebar navigation plugin crashed | Збій плагіна навігації бічної панелі | index (text) | `src/bb-0.51-06.json` |
-| Sidebar pagination | Посторінкова бічна панель | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | ID областей бічної панелі мають бути унікальними | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar split sizes must be normalized | Розміри розділення бічної панелі мають бути нормалізовані | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

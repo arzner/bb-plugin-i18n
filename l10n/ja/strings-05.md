@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | このマシンがオフラインの間、サイドバーに警告を表示します。サーバーのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
+| Show all | すべて表示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
+| Show all machines | すべてのマシンを表示 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-05.json` |
+| Show all notifications | すべての通知を表示 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Show an environment's git status | 環境の Git ステータスを表示 | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | テキストとして表示 | PluginChoiceSettings (title) | `src/bb-0.51-05.json` |
+| Show changed files and the merge base above the composer. | 入力欄の上に、変更されたファイルとマージベースを表示します。 | plugin git (description) | `src/bb-0.51-10.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | フルアクセスでも Claude Code 独自の承認プロンプト（permissions.ask のルール、ask と応答する PreToolUse フック、Claude Code 組み込みの安全チェック）を表示します。オフにするとすべてのリクエストを承認するため、無人のスレッドが待たされることはありません。次のターンから適用されます。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Show Commit button | 「コミット」ボタンを表示 | plugin git (label) | `src/bb-0.51-10.json` |
 | Show Commit in the thread header and actions menu. | スレッドヘッダーとアクションメニューに「コミット」を表示します。 | plugin git (description) | `src/bb-0.51-10.json` |
@@ -363,13 +370,19 @@
 | That prefix is already used by another project. | そのプレフィックスは別のプロジェクトですでに使われています。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | That time has just passed. Pick another. | その時刻はちょうど過ぎました。別の時刻を選んでください。 | plugin scheduled-send (text) | `src/bb-0.51-09.json` |
 | The account new threads use | 新しいスレッドが使うアカウント | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| The ACP agent exited unexpectedly; its session was rebuilt before continuing. | ACP エージェントが予期せず終了しました。続行する前にセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
+| The ACP agent exited while idle; its session was rebuilt before continuing. | アイドル中に ACP エージェントが終了しました。続行する前にセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | セッションの復元中に ACP エージェントが終了しました。続行する前にセッションを復元しました。 | plugin provider-acp (reason) | `src/bb-0.51-10.json` |
+| The ACP agent failed during cancellation; its session was rebuilt before continuing. | キャンセル中に ACP エージェントが失敗しました。続行する前にセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
+| The ACP agent lost its session; the session was rebuilt before continuing. | ACP エージェントがセッションを失いました。続行する前にセッションを作り直しました。 |  | `src/bb-0.52-notices.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | bb を開くアドレスで、サインイン後にここへ戻ります（例：https://you.getbb.app）。デフォルトは bb の公開アドレス、またはこのマシンです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The agent cancelled context compaction | エージェントがコンテキストの圧縮をキャンセルしました |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | エージェントが続行を拒否しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | 応答なしでターンが終了しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | エージェントはこのメッセージを受け取っていません。 | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reached its limit of model requests for a single turn. | エージェントが 1 ターンあたりのモデルへのリクエスト上限に達しました。 |  | `src/bb-0.52-notices.json` |
+| The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | エージェントはエラーを報告せず、何も返しませんでした。繰り返し起きる場合は、スレッドをホストしているマシンでエージェントが動作し、サインインしていることを確認してください。 |  | `src/bb-0.52-notices.json` |
 | The agent reported that context compaction failed | エージェントからコンテキストの圧縮に失敗したと報告がありました |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | 出力上限に達し停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped at its request limit | リクエスト上限に達し停止しました | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
@@ -391,6 +404,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | サーバーのサインインサービスに登録した OAuth アプリのクライアント ID。bb が自分で登録できないサービス向けです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | 入力欄を読み込めませんでした。 | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | コンピューティングリソースと保存されたスナップショットは削除されます。環境は読み取り専用の履歴として残ります。 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation changed before the summary could take its place, so it was left as it is | 要約に置き換わる前に会話が変わったため、そのままにしました |  | `src/bb-0.52-notices.json` |
 | The conversation has nothing to answer | 会話に応答するものがありません |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | コピーした画像を添付できませんでした | plugin composer (text) | `src/bb-0.51-09.json` |
 | The current Account Pooler account is temporarily rate limited. | 現在の Account Pooler のアカウントは、一時的にレート制限されています。 | plugin account-pool (message) | `src/bb-0.51-10.json` |
@@ -415,6 +429,7 @@
 | The message left the queue before the edit was saved. | 編集を保存する前に、メッセージがキューから出ました。 | thread-detail (description) | `src/bb-0.51-06.json` |
 | The message to send | 送信するメッセージ | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | The Modal app the sandboxes are created in. | サンドボックスを作成する Modal のアプリ。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
+| The model reached its maximum output length before finishing this turn. | このターンを終える前に、モデルが出力の最大長に達しました。 |  | `src/bb-0.52-notices.json` |
 | The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | このエージェントが使えるモデルです。bb サーバー全体で1セットで、誰が開始したかに関係なく、bb harness のすべてのスレッドがこれを使います。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | この bb サーバーが全スレッドで同時に実行するスクリプトの最大数です（バックグラウンドスクリプトを含む）。各スクリプトは専用の JavaScript エンジンを持つワーカースレッドです。上限を超えて開始されたスクリプトは拒否されます。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The move stopped before it finished. | 移行は完了前に停止しました。 | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
@@ -444,6 +459,7 @@
 | The restored version can keep running. Try again when a compatible update becomes available. | 復元したバージョンは引き続き動作します。互換性のあるアップデートが出たら、もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | The scan ran out of time, so some repos may be missing. | スキャンが時間切れになったため、一部のリポジトリが漏れている可能性があります。 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
 | The selected model is still loading. | 選択したモデルはまだ読み込み中です。 | thread-detail (text) | `src/bb-0.51-06.json` |
+| The selected model refused the request and no fallback model was available. | 選択したモデルがリクエストを拒否し、フォールバックモデルもありませんでした。 |  | `src/bb-0.52-notices.json` |
 | The selection is not valid. | 選択が無効です。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The sender thread is archived. | 送信元のスレッドはアーカイブされています。 | index (body) | `src/bb-0.51-06.json` |
 | The sender thread no longer exists. | 送信元のスレッドはもう存在しません。 | index (body) | `src/bb-0.51-06.json` |
@@ -491,6 +507,7 @@
 | Themes \& Appearance | テーマと外観 | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Then reload. | その後、再読み込みしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | スケジュールやデータの添付ができる新しいメッセージがありません。 | thread-detail (text) | `src/bb-0.51-06.json` |
+| There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is | まだ圧縮するものがありません：会話は、圧縮でそのまま残る分より長くありません |  | `src/bb-0.52-notices.json` |
 | There is nothing to send right now. | 現在送信できるものはありません。 | thread-detail (text) | `src/bb-0.51-06.json` |
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | すべてに未コミットの変更があり、削除すると失われます。ブランチは残ります。この操作は元に戻せません。 |  | `src/bb-0.52-templates.json` |
 | Thinking | 思考中 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -598,6 +615,7 @@
 | Thread already running | スレッドはすでに実行中です | index (title) | `src/bb-0.51-06.json` |
 | Thread archive confirmation | スレッドアーカイブ時の確認 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
 | Thread archived | スレッドをアーカイブしました | index (text, title) | `src/bb-0.51-06.json` |
+| Thread assigned to parent | スレッドを親スレッドに割り当てました |  | `src/bb-0.52-notices.json` |
 | Thread Content | スレッドのコンテンツ | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Thread context | スレッドのコンテキスト | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-06.json` |
 | Thread context before sending | 送信前のスレッドのコンテキスト | thread-detail (ariaLabel) | `src/bb-0.51-06.json` |
@@ -634,6 +652,7 @@
 | Thread nesting is limited to 4 levels. | スレッドの入れ子は4階層までです。 | index (body) | `src/bb-0.51-06.json` |
 | Thread not running | スレッドは実行されていません | index (title) | `src/bb-0.51-06.json` |
 | Thread outline | スレッドのアウトライン | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Thread released from parent | スレッドを親スレッドから解除しました |  | `src/bb-0.52-notices.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-06.json` |
 | Thread restored | スレッドを復元しました | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Thread rollback failed | スレッドのロールバックに失敗しました |  | `src/bb-0.52-04.json` |
@@ -646,6 +665,7 @@
 | Thread timeline turn-state context is missing | スレッドのタイムラインのターン状態のコンテキストがありません | thread-detail (text) | `src/bb-0.51-06.json` |
 | Thread titles | スレッドタイトル | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | bb cloud によるスレッドのタイトル、コミットメッセージ、音声入力。bb アカウントに含まれています。 | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-09.json` |
+| Thread transferred to new parent | スレッドを新しい親スレッドに移動しました |  | `src/bb-0.52-notices.json` |
 | Thread working | スレッド実行中 | plugin-frontend (runtime) | `src/bb-0.51-06.json` |
 | Thread working with unsubmitted draft | 未送信の下書きがあるスレッドが実行中 | plugin-frontend (working-draft) | `src/bb-0.51-06.json` |
 | ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -988,25 +1008,5 @@
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | サイドバーの新規スレッド、プラグイン、スキル、プラグインページを描画するもの。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | What Enter does in the prompt box while the thread runs. | スレッドの実行中に入力欄で Enter を押したときの動作。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | What is thread storage? | スレッドのストレージとは？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
-| What new threads in this project start with. bb remembers the last options you used here. | このプロジェクトで新しいスレッドを開始するときの設定です。ここで最後に使用したオプションは bb が記憶します。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
-| What should change? | 何を変更しますか？ | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
-| What you can build with bb plugins | bb プラグインでできること | ToolsView (ariaLabel) | `src/bb-0.51-06.json` |
-| What's new in bb | bb の新機能 | SettingsView (text) | `src/bb-0.51-06.json` |
-| When | 日時 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | ターンが終了したら、その作業を1行の「作業時間」にまとめ、最終的な回答を表示したままにします。折りたたみをオフにすると、終了したターンのすべてのステップが表示されたままになります。 | SettingsView (text) | `src/bb-0.51-06.json` |
-| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | アイドル中のスレッドが10万トークン以上を保持し、プロンプトキャッシュの期限が切れている場合、次の送信前に入力欄で圧縮を提案します。対応しているプロバイダー（Claude Code、Pi など）で動作します。 | SettingsView (description) | `src/bb-0.51-06.json` |
-| When stuck | 行き詰まったとき | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-06.json` |
-| When to send | 送信タイミング | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-06.json` |
-| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | BB をリモートで使うとき、Connect を通じてサーバーを共有するようエージェントに伝えます。新しいエージェントのセッションに適用されます。 | plugin connect (description) | `src/bb-0.51-10.json` |
-| Where agent threads spawn for repos that are not attached to a BB project. | BB のプロジェクトに関連付けられていないリポジトリについて、エージェントのスレッドを起動する場所。 | plugin github (description) | `src/bb-0.51-10.json` |
-| Where agents run | エージェントが実行される場所 | OnboardingFirstRun (label) | `src/bb-0.51-06.json` |
-| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 接続の所属先："global" はすべてのプロジェクト（デフォルト）、プロジェクト ID はそのプロジェクトのみです。スレッドからの場合、"project" はそのスレッドのプロジェクトで、ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Where the connection exists: "global" for every project, or a project id for that project only | 接続の所属先："global" はすべてのプロジェクト、プロジェクト ID はそのプロジェクトのみです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 各マシンでこのプロジェクトが存在する場所と、そのマシン上のスレッドが追加で読み書きできるフォルダーです。マシンがこのプロジェクトのスレッドを実行するにはメインフォルダーが必要です。フォルダーの変更は各スレッドの次回のターンから適用されます。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
-| Where you use bb | bb を使う場所 | OnboardingFirstRun (label) | `src/bb-0.51-06.json` |
-| Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | エージェントの CLI のアップデートをサイドバーのアップデートボタンに表示するかどうか。false にすると、件数、カード、カードのアップデートボタンから除外されます。「設定 → アップデート」と bb updates には引き続き表示されます。 | index (text) | `src/bb-0.51-06.json` |
-| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | ワークツリーを共有する兄弟スレッドを1行にまとめるかどうか。auto は時系列以外のすべての整理方法でまとめます。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | ワークツリー環境を共有する兄弟スレッドを1行にまとめるかどうか。auto は「カスタム」以外のすべての整理方法でまとめます。 | index (text) | `src/bb-0.51-06.json` |
-| Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it. | 新しい会話をどのアカウントで始めるかを指定します。進行中の会話は、プロバイダーに拒否されるまで同じアカウントを使い続けます。 | plugin account-pool (description) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

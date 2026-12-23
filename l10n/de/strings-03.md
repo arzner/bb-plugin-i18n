@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load file | Datei konnte nicht geladen werden | FilePreview (text) | `src/bb-0.50-01.json` |
+| Failed to load file diff | Datei-Diff konnte nicht geladen werden | plugin git (text) | `src/bb-0.50-30.json` |
+| Failed to load git diff | Git-Diff konnte nicht geladen werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to load HTML preview. | HTML-Vorschau konnte nicht geladen werden. | FilePreview (message) | `src/bb-0.50-01.json` |
 | Failed to load message | Nachricht konnte nicht geladen werden | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to load models | Modelle konnten nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
@@ -1007,8 +1010,5 @@
 | Maximize the focused chat pane or restore its split layout. | Den fokussierten Chatbereich maximieren oder die geteilte Ansicht wiederherstellen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Maximum active runs | Maximal aktive Läufe | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Maximum agent calls | Maximale Agent-Aufrufe | plugin workflows (label) | `src/bb-0.50-37.json` |
-| Maximum automatic wait | Maximale automatische Wartezeit | plugin provider-retry (label) | `src/bb-0.50-37.json` |
-| Maximum notification bytes | Maximale Bytes pro Benachrichtigung | plugin workflows (label) | `src/bb-0.50-37.json` |
-| Maximum turns reached | Maximale Anzahl an Runden erreicht |  | `src/bb-0.50-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

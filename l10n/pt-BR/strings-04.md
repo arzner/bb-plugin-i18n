@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ownership change completed | Troca de proprietário concluída |  | `src/bb-0.52-04.json` |
+| Ownership change failed | Falha na troca de proprietário |  | `src/bb-0.52-04.json` |
+| Page | Página | plugin automations (text) | `src/bb-0.52-04.json` |
+| Page blocked | Página bloqueada | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Page unavailable | Página indisponível | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Pair | Parear | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
 | Pair your phone | Parear celular | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -65,6 +69,8 @@
 | Pi provider | Provedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | A execução do Pi falhou |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | A execução do Pi foi interrompida inesperadamente; nenhuma retomada automática foi tentada |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | O arquivo de sessão do pi não é uma sessão do pi válida, então a conversa continua em uma nova sessão sem o contexto anterior. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | O arquivo de sessão do pi estava faltando, então a conversa continua sem o contexto anterior. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Escolha outro destino, ou use a opção de pasta existente para apontar para o que já está lá. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Escolha um horário no futuro. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Escolha um horário dentro do próximo ano. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -608,6 +614,7 @@
 | Routes to add | Rotas a adicionar | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | Ações da linha | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Linhas | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Execute /mcp no Claude Code na máquina em que esta conversa roda, entre e depois envie uma mensagem. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Execute \`bb mcp-gateway add --help\` para ver os valores aceitos. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Execute \`bb mcp-gateway list\` para ver as conexões. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Execute \`claude\` na máquina para entrar. |  | `src/bb-0.51-12.json` |
@@ -1000,12 +1007,5 @@
 | Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Mostra um seletor de plugin na mensagem, com o texto da diretiva, até você escolher um plugin. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Shows information above the thread composer. | Mostra informações acima da caixa de mensagem. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Shows the directive's source text. | Mostra o texto-fonte da diretiva. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Side chat | Chat lateral | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-10.json` |
-| Sidebar | Barra lateral | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-06.json` |
-| Sidebar footer | Rodapé da barra lateral | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Sidebar footer actions moved into the More menu. | As ações do rodapé da barra lateral foram para o menu Mais. | index (text) | `src/bb-0.51-06.json` |
-| Sidebar header plugin crashed | O plugin do cabeçalho da barra lateral travou | index (text) | `src/bb-0.51-06.json` |
-| Sidebar navigation | Navegação da barra lateral | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
-| Sidebar navigation plugin crashed | O plugin de navegação da barra lateral travou | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In another project | 다른 프로젝트에 있음 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| In context | 컨텍스트에 포함됨 | thread-detail (text) | `src/bb-0.51-03.json` |
+| In Progress | 진행 중 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | 진행 중 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
 | in repository | 리포지토리 내<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | 검토 중 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
@@ -593,6 +596,7 @@
 | New plugin options | ‘새 플러그인’ 옵션 |  | `src/bb-0.52-04.json` |
 | New preset | 새 프리셋 | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | 새 프로젝트 | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 새 프롬프트에는 위의 메시지가 포함되지 않습니다. 스레드 기록과 파일은 바뀌지 않습니다. |  | `src/bb-0.52-notices.json` |
 | New section | 새 섹션 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | 새 서버 주소 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 새 탭 | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Override | 재정의 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Override GH\_TOKEN | GH\_TOKEN 재정의 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
 | Overview | 개요 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Ownership change completed | 소유권 변경 완료 |  | `src/bb-0.52-04.json` |
-| Ownership change failed | 소유권 변경 실패 |  | `src/bb-0.52-04.json` |
-| Page | 페이지 | plugin automations (text) | `src/bb-0.52-04.json` |
-| Page blocked | 페이지 차단됨 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

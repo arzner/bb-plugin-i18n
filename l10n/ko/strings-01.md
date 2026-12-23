@@ -422,6 +422,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (기본 제공) |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | 받은 답변을 읽지 못해 bb가 오류로 에이전트에 답했습니다. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | 질문을 철회해(답변 전에 새 프롬프트가 시작됨) bb가 오류로 에이전트에 답했습니다. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb가 사용자 대신 에이전트에 답함 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 앱 업데이트 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | bb는 linear:// 같은 링크를 다른 앱에서 열기 전에 묻습니다. 승인은 이 기기에만 저장되며 동기화되지 않습니다. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1011,7 +1013,5 @@
 | Could not load machine variables. Try refreshing this page. | 머신 변수를 불러올 수 없습니다. 이 페이지를 새로 고쳐 보세요. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Could not load models. | 모델을 불러올 수 없습니다. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
 | Could not load phone pairing: | 휴대폰 페어링을 불러오지 못함: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Could not load plugin settings. | 플러그인 설정을 불러올 수 없습니다. | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not load the project's execution defaults. | 프로젝트의 기본 실행 설정을 불러올 수 없습니다. | root-compose (message) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

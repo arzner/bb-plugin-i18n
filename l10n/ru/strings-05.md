@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plans, mockups, and files you open will show up here. | Здесь появятся планы, макеты и открытые файлы. | NewTabPage (text) | `src/batch3.json` |
+| Please continue. | Пожалуйста, продолжай. |  | `src/wave6.json` |
+| Please retry the thread to continue. | Повтори тред, чтобы продолжить. |  | `src/bb-0.52-notices.json` |
+| Please try again | Пожалуйста, попробуй снова | index (description) | `src/wave2-01.json` |
+| Please try again. | Попробуй ещё раз. | thread-and-compose (description) | `src/wave2-06.json` |
+| Please try opening the link again. | Попробуй открыть ссылку ещё раз. | thread-detail (description) | `src/bb-0.50.json` |
 | Plugin | Плагин | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `core.json` |
 | Plugin action failed | Не удалось выполнить действие плагина | plugin-frontend (text) | `src/bb-0.50.json` |
 | Plugin API Tester | Тестер API плагинов | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `core.json` |
@@ -730,6 +736,7 @@
 | Row actions | Действия со строкой | plugin thread-list (aria-label) | `src/bb-0.50-plugins.json` |
 | Rows | Строки | plugin thread-list (aria-label, text) | `src/bb-0.50-plugins.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | правилах, хуках, отвечающих «ask», и собственных проверках безопасности Claude Code. |  | `src/wave5.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | Выполни /mcp в Claude Code на машине, где работает этот тред, войди и затем отправь сообщение. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | Выполни \`bb mcp-gateway add --help\`, чтобы увидеть допустимые значения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | Выполни \`bb mcp-gateway list\`, чтобы увидеть подключения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | Запусти \`claude\` на машине, чтобы войти. |  | `src/runtime.json` |
@@ -1000,12 +1007,5 @@
 | Select… | Выбрать… | ToolsView (text) | `src/bb-0.50.json` |
 | semver range | диапазон semver | ToolsView (label) | `src/batch4.json` |
 | Send | Отправить | plugin-frontend, plugin composer (text, send) | `core.json` |
-| Send a follow-up | Отправить уточнение | thread-detail (text) | `src/wave3.json` |
-| Send a follow-up message | Отправить уточнение | thread-detail (text) | `src/bb-0.52-01.json` |
-| Send a follow-up to every --thread, in order | Отправить уточнение в каждый --thread по порядку | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
-| Send agent | Отправить агента | plugin github (text) | `src/bb-0.50-plugins.json` |
-| Send an open thread's timeline changes over the live connection instead of reloading the latest window after each update. | Отправлять изменения ленты открытого треда по живому соединению вместо перезагрузки последнего окна после каждого обновления. |  | `src/wave5.json` |
-| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Отправлять анонимные данные об использовании — запуски приложения, прогресс настройки и использование функций — чтобы помочь улучшить bb. Отключение действует сразу для этого сервера. | SettingsView (description) | `src/wave5.json` |
-| Send BB introduction | Отправлять введение в BB | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

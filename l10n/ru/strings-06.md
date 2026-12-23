@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send a follow-up | Отправить уточнение | thread-detail (text) | `src/wave3.json` |
+| Send a follow-up message | Отправить уточнение | thread-detail (text) | `src/bb-0.52-01.json` |
+| Send a follow-up to every --thread, in order | Отправить уточнение в каждый --thread по порядку | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send agent | Отправить агента | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Send an open thread's timeline changes over the live connection instead of reloading the latest window after each update. | Отправлять изменения ленты открытого треда по живому соединению вместо перезагрузки последнего окна после каждого обновления. |  | `src/wave5.json` |
+| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Отправлять анонимные данные об использовании — запуски приложения, прогресс настройки и использование функций — чтобы помочь улучшить bb. Отключение действует сразу для этого сервера. | SettingsView (description) | `src/wave5.json` |
+| Send BB introduction | Отправлять введение в BB | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
 | Send later | Отправить позже | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/wave5.json` |
 | Send later… | Отправить позже… | plugin scheduled-send (label) | `src/wave5.json` |
 | Send now | Отправить сейчас | QueuedMessagesList (text) | `src/batch2.json` |
@@ -608,7 +615,11 @@
 | That time has just passed. Pick another. | Это время только что прошло. Выбери другое. | plugin scheduled-send (text) | `src/bb-0.50-plugins.json` |
 | The access tokens that keep you signed in to GitHub, and your bb sign-in sessions. A session record includes the IP address and the browser user agent that created it. | Токены доступа, поддерживающие вход в GitHub, и сессии входа в bb. Запись о сессии включает IP-адрес и user agent браузера, создавшего её. |  | `src/wave3.json` |
 | The account new threads use | Аккаунт для новых тредов | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| The ACP agent exited unexpectedly; its session was rebuilt before continuing. | ACP-агент неожиданно завершился; его сессия пересоздана перед продолжением. |  | `src/bb-0.52-notices.json` |
+| The ACP agent exited while idle; its session was rebuilt before continuing. | ACP-агент завершился во время простоя; его сессия пересоздана перед продолжением. |  | `src/bb-0.52-notices.json` |
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | ACP-агент завершился во время восстановления сессии; сессия восстановлена перед продолжением. | plugin provider-acp (reason) | `src/bb-0.50-plugins.json` |
+| The ACP agent failed during cancellation; its session was rebuilt before continuing. | ACP-агент дал сбой при отмене; его сессия пересоздана перед продолжением. |  | `src/bb-0.52-notices.json` |
+| The ACP agent lost its session; the session was rebuilt before continuing. | ACP-агент потерял сессию; сессия пересоздана перед продолжением. |  | `src/bb-0.52-notices.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | Адрес, по которому ты открываешь bb и куда возвращается вход, например https://you.getbb.app. По умолчанию публичный адрес bb или эта машина | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The advisor found a real problem worth fixing, but not a blocking one. | Advisor нашёл настоящую проблему: стоит исправить, но не блокирует. |  | `core.json` |
 | The advisor found something it thinks must be fixed before this work is finished. | Advisor нашёл то, что нужно исправить до завершения работы. |  | `core.json` |
@@ -618,6 +629,8 @@
 | The agent declined to continue | Агент отказался продолжать | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | Агент завершил ход без ответа | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Агент не получил это сообщение. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reached its limit of model requests for a single turn. | Агент исчерпал лимит запросов к модели за один ход. |  | `src/bb-0.52-notices.json` |
+| The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | Агент не сообщил об ошибке и ничего не вернул. Если это повторяется, проверь, что агент запущен и в нём выполнен вход на машине, где работает тред. |  | `src/bb-0.52-notices.json` |
 | The agent reported that context compaction failed | Агент сообщил, что сжатие контекста не удалось |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | Агент остановился на лимите вывода | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped at its request limit | Агент остановился на лимите запросов | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
@@ -645,6 +658,7 @@
 | The composer is ready sooner: | Поле ввода готово раньше: |  | `src/wave5.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Вычислительный ресурс и его сохранённые снимки удаляются. Его окружения остаются историей только для чтения. | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere. | Плагин Connect отключён, поэтому удалённый доступ не работает. Включи его, затем вернись сюда, чтобы получить команду сопряжения, которая работает откуда угодно. |  | `src/wave2-11.json` |
+| The conversation changed before the summary could take its place, so it was left as it is | Разговор изменился раньше, чем сводка заняла его место, поэтому он оставлен без изменений |  | `src/bb-0.52-notices.json` |
 | The conversation has nothing to answer | В разговоре не на что ответить |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Не удалось прикрепить скопированное изображение | plugin composer (text) | `src/bb-0.50-plugins.json` |
 | The current Account Pooler account is temporarily rate limited. | Текущий аккаунт Account Pooler временно упёрся в лимит запросов. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
@@ -673,6 +687,7 @@
 | The message left the queue before the edit was saved. | Сообщение покинуло очередь до сохранения правки. | thread-detail (description) | `src/bb-0.51.json` |
 | The message to send | Сообщение для отправки | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | The Modal app the sandboxes are created in. | Приложение Modal, в котором создаются песочницы. | plugin environment-modal-sandbox (description) | `src/bb-0.50-plugins.json` |
+| The model reached its maximum output length before finishing this turn. | Модель достигла максимальной длины ответа, не закончив этот ход. |  | `src/bb-0.52-notices.json` |
 | The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | Модели, которыми может пользоваться этот агент. Один набор на весь сервер bb: им пользуется каждый тред bb harness, кто бы его ни запустил. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | Наибольшее число скриптов, которые этот сервер bb выполняет одновременно во всех тредах, включая фоновые. Каждый — рабочий поток со своим движком JavaScript. Скрипт сверх лимита отклоняется. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The move stopped before it finished. | Перенос остановился, не завершившись. | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
@@ -708,6 +723,7 @@
 | The reviewer thread for this review is no longer available. | Тред ревьюера для этой проверки больше недоступен. |  | `core.json` |
 | The scan ran out of time, so some repos may be missing. | Время сканирования истекло, поэтому некоторых репозиториев может не быть. | OnboardingFirstRun (text) | `src/bb-0.50.json` |
 | The selected model is still loading. | Выбранная модель ещё загружается. | thread-detail (text) | `src/bb-0.50.json` |
+| The selected model refused the request and no fallback model was available. | Выбранная модель отказалась выполнить запрос, а резервной модели не нашлось. |  | `src/bb-0.52-notices.json` |
 | The selection is not valid. | Выбор недопустим. | plugin-frontend (text) | `src/bb-0.50.json` |
 | The sender thread is archived. | Тред-отправитель архивирован. | index (body) | `src/wave2-11.json` |
 | The sender thread no longer exists. | Треда отправителя больше нет. | index (body) | `src/wave2-04.json` |
@@ -757,6 +773,7 @@
 | Themes \& Appearance | Темы и внешний вид | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Then reload. | Затем перезагрузи. | ToolsView (text) | `src/bb-0.50.json` |
 | There is no new message to schedule or attach data to. | Нет нового сообщения, для которого можно запланировать отправку или прикрепить данные. | thread-detail (text) | `src/bb-0.50.json` |
+| There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is | Сжимать пока нечего: разговор не длиннее того, что сжатие оставляет без изменений |  | `src/bb-0.52-notices.json` |
 | There is nothing to send right now. | Сейчас нечего отправлять. | thread-detail (text) | `src/bb-0.50.json` |
 | These are on for early adopters. Turn on | Включены для ранних последователей. Включи |  | `src/wave5.json` |
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Во всех есть незакоммиченные изменения, они будут потеряны при удалении. Их ветки сохранятся. Это нельзя отменить. |  | `src/bb-0.52-templates.json` |
@@ -883,6 +900,7 @@
 | Thread archive confirmation | Подтверждение архивирования треда | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
 | Thread Archived | Тред заархивирован |  | `src/wave6.json` |
 | Thread archived | Тред в архиве | index (text, title) | `src/wave2-02.json` |
+| Thread assigned to parent | Тред назначен родительскому треду |  | `src/bb-0.52-notices.json` |
 | Thread Content | Содержимое треда | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Thread context | Контекст треда | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50.json` |
 | Thread context before sending | Контекст треда перед отправкой | thread-detail (ariaLabel) | `core.json` |
@@ -921,6 +939,7 @@
 | Thread nesting is limited to 4 levels. | Вложенность тредов ограничена 4 уровнями. | index (body) | `src/wave2-02.json` |
 | Thread not running | Тред не выполняется | index (title) | `src/wave2-02.json` |
 | Thread outline | Оглавление треда | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
+| Thread released from parent | Тред освобождён от родительского треда |  | `src/bb-0.52-notices.json` |
 | Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
 | Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
@@ -936,6 +955,7 @@
 | Thread timeline turn-state context is missing | Отсутствует контекст состояния хода в ленте треда | thread-detail (text) | `src/wave3.json` |
 | Thread titles | Названия тредов | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Названия тредов, сообщения коммитов и голосовой ввод от bb cloud, включённые в твой аккаунт bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/wave5.json` |
+| Thread transferred to new parent | Тред передан новому родительскому треду |  | `src/bb-0.52-notices.json` |
 | Thread working | Тред работает | plugin-frontend (runtime) | `core.json` |
 | Thread working with unsubmitted draft | Тред работает, есть неотправленный черновик | plugin-frontend (working-draft) | `src/bb-0.50.json` |
 | thread.id)); const threadIdsWithChildren = new Set | *same as English* |  | `src/wave2-12.json` |
@@ -987,26 +1007,5 @@
 | Tool calls | Вызовы инструментов |  | `src/claude-code-context.json` |
 | Tool execution interrupted | Выполнение инструмента прервано |  | `src/wave2-11.json` |
 | Tool name, such as linear\_\_create\_issue | Имя инструмента, например linear\_\_create\_issue | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Tool results | Результаты инструментов |  | `src/claude-code-context.json` |
-| Tool: | Инструмент: | thread-detail (text) | `src/bb-0.50.json` |
-| Tools | Инструменты | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
-| tools installed with mise, asdf, Volta or Homebrew are found when bb runs as a service or from the Dock, plugins can run | инструменты, установленные через mise, asdf, Volta или Homebrew, находятся, когда bb работает как сервис или из Dock, плагины могут запускать |  | `src/wave5.json` |
-| Top level | Верхний уровень | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Top list | Верхний список | plugin navigation (title) | `src/bb-0.50-plugins.json` |
-| Top list (built-in) | Верхний список (встроенный) |  | `src/wave5.json` |
-| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Показывает на главной треды, которым нужен ты: ошибки, ожидание ввода, непрочитанные завершённые ходы. |  | `core.json` |
-| Top-level order when organized by machine. | Порядок верхнего уровня при организации по машинам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Top-level order when organized by project. | Порядок верхнего уровня при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Top-level order when organized chronologically. | Порядок верхнего уровня при хронологической организации. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Top-level section order when the sidebar is organized by machine. | Порядок разделов верхнего уровня, когда боковая панель упорядочена по машинам. | index (text) | `src/bb-0.50.json` |
-| Top-level section order when the sidebar is organized by project. | Порядок разделов верхнего уровня, когда боковая панель упорядочена по проектам. | index (text) | `src/bb-0.50.json` |
-| Top-level section order when the sidebar is organized chronologically. | Порядок разделов верхнего уровня, когда боковая панель упорядочена хронологически. | index (text) | `src/bb-0.50.json` |
-| Total | Всего | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| total | всего<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
-| Total run timeout | Общий тайм-аут запуска | plugin workflows (label) | `src/bb-0.50-plugins.json` |
-| Total run timeout (milliseconds) | Общий тайм-аут запуска (миллисекунды) | plugin workflows (label) | `src/bb-0.50-plugins.json` |
-| Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Отслеживаемые репозитории берутся из GitHub-ремоутов привязанных проектов и настройки extraRepos. | plugin github (description) | `src/bb-0.50-plugins.json` |
-| Transcribes the microphone in the composer. | Расшифровывает речь с микрофона в поле ввода. | SettingsView (hint) | `src/bb-0.50.json` |
-| Transcribing | Расшифровка | plugin-frontend, plugin-sdk-thread-members (text) | `src/wave2-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

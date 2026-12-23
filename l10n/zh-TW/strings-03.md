@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In another project | 在其他專案中 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| In context | 在上下文中 | thread-detail (text) | `src/bb-0.51-03.json` |
+| In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
 | in repository | 在存放庫中<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | 審閱中 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
@@ -593,6 +596,7 @@
 | New plugin options | 「新增外掛」選項 |  | `src/bb-0.52-05.json` |
 | New preset | 新增預設組合 | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | 新增專案 | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新的提示詞不會包含上方的訊息。對話歷史和檔案保持不變。 |  | `src/bb-0.52-notices.json` |
 | New section | 新增區段 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | 新伺服器位址 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | 新分頁 | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,9 +1016,5 @@
 | Override | 覆寫 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Override GH\_TOKEN | 覆寫 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
 | Overview | 概觀 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Ownership change completed | 擁有權變更已完成 |  | `src/bb-0.52-05.json` |
-| Ownership change failed | 擁有權變更失敗 |  | `src/bb-0.52-05.json` |
-| Page | 頁 | plugin automations (text) | `src/bb-0.52-04.json` |
-| Page blocked | 頁面已被封鎖 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

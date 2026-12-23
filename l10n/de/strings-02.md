@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex authorization returned an invalid response. Start again. | Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
+| Codex authorization was declined. Start again. | Die Codex-Autorisierung wurde abgelehnt. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. | plugin provider-codex (message) | `src/bb-0.50-36.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Codex memory | Erinnerungen von Codex | plugin provider-codex (label) | `src/bb-0.50-37.json` |
@@ -879,6 +881,7 @@
 | Exchanging authorization code for tokens... | Autorisierungscode wird gegen Tokens getauscht… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Führt ein Workflow-Skript aus, das mehrere Subagents deterministisch steuert. Workflows laufen im Hintergrund — dieses Tool kehrt sofort mit einer Lauf-ID und einer `previewDirective` zurück. Nach einem erfolgreichen Aufruf gibt der Agent diese Direktive genau einmal in einer eigenen Zeile aus (nicht in einem Codeblock), damit BB den Fortschritt live im Chat zeigt. Eine Benachrichtigung über den Abschluss geht an den Thread, aus dem der Workflow gestartet wurde. `bb workflows status <run-id>` liefert eine kompakte Zusammenfassung. Für den ausführlichen Verlauf wird eine begrenzte JSONL-Seite von `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` in eine Datei auf einem ausgewählten Rechner umgeleitet (Threads ohne Host haben kein `$BB_THREAD_STORAGE`); danach wird die Datei mit den üblichen Dateisystem-Tools untersucht.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Ausführungsumgebung | plugin tasks (aria-label, label) | `src/bb-0.50-34.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Ausführungseinstellungen geändert; die ACP-Sitzung wurde neu aufgebaut, um sie anzuwenden. |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Ausführungseinstellungen geändert; die Claude-Sitzung wurde neu aufgebaut, um sie anzuwenden. | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Probiere die API-Oberflächen für bb-Plugins während der Entwicklung aus und untersuche sie. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.50-27.json` |
 | Exhausted | Limit erreicht |  | `core.json` |
@@ -1008,8 +1011,5 @@
 | Failed to load connect next status: | Status von connect next konnte nicht geladen werden: |  | `src/bb-0.50-29.json` |
 | Failed to load details. | Details konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
 | Failed to load diff | Diff konnte nicht geladen werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to load file | Datei konnte nicht geladen werden | FilePreview (text) | `src/bb-0.50-01.json` |
-| Failed to load file diff | Datei-Diff konnte nicht geladen werden | plugin git (text) | `src/bb-0.50-30.json` |
-| Failed to load git diff | Git-Diff konnte nicht geladen werden | plugin git (text) | `src/bb-0.50-30.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

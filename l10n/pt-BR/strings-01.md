@@ -426,6 +426,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (integrado) |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | O bb respondeu ao agente com um erro porque não conseguiu ler a resposta que recebeu. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | O bb respondeu ao agente com um erro porque retirou a pergunta: um novo prompt começou antes da sua resposta. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | O bb respondeu ao agente sem você |  | `src/bb-0.52-notices.json` |
 | bb app update | Atualização do app do bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | O BB pergunta antes de abrir links como linear:// em outro app. As aprovações ficam neste dispositivo e não são sincronizadas. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1015,7 +1017,5 @@
 | Could not load machine variables. Try refreshing this page. | Não foi possível carregar as variáveis da máquina. Tente atualizar esta página. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Could not load models. | Não foi possível carregar os modelos. | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
 | Could not load phone pairing: | Não foi possível carregar o pareamento do celular: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Could not load plugin settings. | Não foi possível carregar os ajustes do plugin. | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not load the project's execution defaults. | Não foi possível carregar os padrões de execução do projeto. | root-compose (message) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

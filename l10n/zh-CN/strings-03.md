@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to open file externally | 无法在外部打开文件 | AppFileExternalNavigationDispatcher (text) | `src/bb-0.51-05.json` |
+| Failed to open file locally | 无法在本地打开文件 | plugin-frontend, thread-detail (text) | `src/bb-0.51-07.json` |
+| Failed to open terminal | 无法打开终端 | index (text) | `src/bb-0.51-06.json` |
 | Failed to pin thread. | 无法置顶对话。 | index (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to pin threads. | 无法置顶对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to queue message | 无法将消息加入队列 | index, thread-detail (text) | `src/bb-0.51-06.json` |
@@ -1008,8 +1011,5 @@
 | Message from Agent | 来自智能体的消息 |  | `src/bb-0.51-03.json` |
 | Message link copied | 已复制消息链接 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Message metadata | 消息元数据 | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.51-09.json` |
-| Message not found | 未找到消息 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Message queue edge cases: | 消息队列边缘情况： |  | `src/bb-0.51-03.json` |
-| Message this thread | 给此对话发消息 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

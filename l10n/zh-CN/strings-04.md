@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Message not found | 未找到消息 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Message queue edge cases: | 消息队列边缘情况： |  | `src/bb-0.51-03.json` |
+| Message this thread | 给此对话发消息 |  | `src/bb-0.51-03.json` |
 | Messaged agent | 已向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Messages | 消息 |  | `src/claude-code-context.json` |
 | Messages above send together | 以上消息将一起发送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-12.json` |
@@ -175,6 +178,7 @@
 | New plugin options | 新建插件选项 |  | `src/bb-0.51-03.json` |
 | New preset | 新建预设 | plugin tasks (text, title) | `src/bb-0.51-11.json` |
 | New project | 新建项目 | plugin tasks, root-compose (text, title) | `src/bb-0.51-08.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | 新的提示词不会包含上方的消息。对话历史和文件保持不变。 |  | `src/bb-0.52-notices.json` |
 | New section | 新建分区 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | New server address | 新服务器地址 | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-07.json` |
 | New surfaces: | 新界面： |  | `src/bb-0.51-03.json` |
@@ -791,6 +795,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 运行意外中断；未尝试自动恢复 |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi 有可用更新 |  | `src/bb-0.51-03.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | 未找到 pi 自身的目录 — 在可以检查之前无法保存。 |  | `src/bb-0.51-03.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 的会话文件不是有效的 pi 会话，因此对话将在新会话中继续，没有先前的上下文。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 的会话文件缺失，因此对话将在没有先前上下文的情况下继续。 |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi：正在加载模型… |  | `src/bb-0.51-03.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 请选择其他目标，或使用“已有文件夹”选项指向已存在的内容。 | root-compose (text) | `src/bb-0.51-12.json` |
 | Pick a time in the future. | 请选择未来的时间。 | plugin-frontend (text) | `src/bb-0.51-08.json` |
@@ -1007,11 +1013,5 @@
 | Provider billing issue | 提供商计费问题 |  | `src/bb-0.51-03.json` |
 | Provider budget exceeded | 超出提供商预算 |  | `src/bb-0.51-03.json` |
 | Provider CLI install did not finish | 提供商 CLI 安装未完成 | index, root-compose (text) | `src/bb-0.51-06.json` |
-| Provider CLIs | 提供商 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-07.json` |
-| Provider connection failed | 提供商连接失败 |  | `src/bb-0.51-03.json` |
-| Provider environment resolved | 已解析提供商环境 |  | `src/bb-0.52-notices.json` |
-| Provider error | 提供商错误 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-09.json` |
-| Provider error (error) | 提供商错误（error） |  | `src/bb-0.51-03.json` |
-| Provider failed after too many attempts | 提供商多次尝试后失败 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

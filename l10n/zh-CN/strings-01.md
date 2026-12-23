@@ -514,6 +514,8 @@
 | bb (built-in) | bb（内置） |  | `src/bb-0.51-01.json` |
 | BB actions | BB 操作 |  | `src/bb-0.51-01.json` |
 | bb advisor | *same as English* |  | `src/bb-0.51-01.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb 无法读取收到的回答，因此以错误回复了智能体。 |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb 撤回了问题（在你回答之前开始了新的提示词），因此以错误回复了智能体。 |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb 已代你回复智能体 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 应用更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | 在其他应用中打开 linear:// 之类的链接前，BB 会先询问。批准记录保存在此设备上，不会同步。 | SettingsView (description) | `src/bb-0.51-12.json` |
@@ -1010,7 +1012,5 @@
 | Codex user code | Codex 用户代码 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
 | Codex, Claude Code and Pi updates available | Codex、Claude Code 和 Pi 有可用更新 |  | `src/bb-0.51-01.json` |
 | Codex: Loading models... | Codex：正在加载模型… |  | `src/bb-0.51-01.json` |
-| Cold storage | 冷存储 | plugin storage-retention (text, title) | `src/bb-0.51-10.json` |
-| Cold storage moves archived threads out of bb’s database into compressed files. | 冷存储会将已归档的对话从 bb 的数据库移到压缩文件中。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

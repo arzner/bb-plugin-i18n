@@ -422,6 +422,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb（組み込み） |  | `src/bb-0.52-04.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| bb answered the agent with an error because it could not read the answer it received. | 受け取った回答を読み取れなかったため、bb がエラーでエージェントに回答しました。 |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | 質問を取り下げたため（回答の前に新しいプロンプトが始まりました）、bb がエラーでエージェントに回答しました。 |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb が代わりに回答しました |  | `src/bb-0.52-notices.json` |
 | bb app update | bb アプリの更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | bb は linear:// のようなリンクを別のアプリで開く前に確認します。許可はこのデバイスに保存され、同期されません。 | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1011,7 +1013,5 @@
 | Copy install link | インストールリンクをコピー | plugin connect (text) | `src/bb-0.52-03.json` |
 | Copy Link | リンクをコピー | ThreadTerminalView (text) | `src/bb-0.51-02.json` |
 | Copy link | リンクをコピー | BrowserTabDeck, index, plugin github-pr-status +4 (text, label, textValue +1) | `src/bb-0.51-02.json` |
-| Copy Markdown | Markdown をコピー | plugin inline-vis (title) | `src/bb-0.51-07.json` |
-| Copy markdown | Markdown をコピー | FilePreview (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

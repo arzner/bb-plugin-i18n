@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to change folder. | Не удалось изменить папку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
+| Failed to change parent notifications for some threads. | Не удалось изменить уведомления родителя для некоторых тредов. | index (text) | `src/bb-0.50.json` |
+| Failed to change parent notifications. | Не удалось изменить уведомления родителя. | ThreadInfoEntries, index (fallbackMessage, text) | `src/bb-0.50.json` |
 | Failed to change the agent option. | Не удалось изменить параметр агента. | thread-detail (errorMessage) | `src/bb-0.50.json` |
 | Failed to change the bb CLI install. | Не удалось изменить установку bb CLI. | SettingsView (errorMessage) | `src/bb-0.50.json` |
 | Failed to change when the queued message sends | Не удалось изменить время отправки сообщения в очереди | QueuedMessagesList (fallbackMessage) | `src/bb-0.50.json` |
@@ -1007,8 +1010,5 @@
 | Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | Меньшие числа идут первыми в порядке переключения при сбое. При равенстве — в порядке добавления аккаунтов. Существующие разговоры остаются закреплёнными. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Lowercase letters, numbers, and dashes only. | Только строчные буквы, цифры и дефисы. |  | `src/wave2-09.json` |
 | Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `core.json` |
-| Machine access | Доступ к машинам |  | `src/wave5.json` |
-| Machine cleanup failed | Не удалось очистить машину | plugin-frontend (cleanup-failed, text) | `src/bb-0.50.json` |
-| Machine connected | Машина подключена | server (report.step) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

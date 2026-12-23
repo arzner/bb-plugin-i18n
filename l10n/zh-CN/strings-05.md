@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider CLIs | 提供商 CLI | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-07.json` |
+| Provider connection failed | 提供商连接失败 |  | `src/bb-0.51-03.json` |
+| Provider environment resolved | 已解析提供商环境 |  | `src/bb-0.52-notices.json` |
+| Provider error | 提供商错误 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-09.json` |
+| Provider error (error) | 提供商错误（error） |  | `src/bb-0.51-03.json` |
+| Provider failed after too many attempts | 提供商多次尝试后失败 |  | `src/bb-0.51-03.json` |
 | Provider icon | 提供商图标 |  | `src/bb-0.51-03.json` |
 | Provider icons | 提供商图标 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | 提供商 ID，例如 claude-code 或 codex；默认取自调用对话、项目或用户默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
@@ -525,6 +531,7 @@
 | Row actions | 行操作 | plugin thread-list (aria-label) | `src/bb-0.51-11.json` |
 | Rows | 行 | plugin thread-list (aria-label, text) | `src/bb-0.51-11.json` |
 | rules, hooks that answer "ask", and Claude Code's own safety checks. | 规则、回答“ask”的钩子，以及 Claude Code 自身的安全检查。 |  | `src/bb-0.51-04.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 在运行此对话的机器上于 Claude Code 中运行 /mcp 并登录，然后发送一条消息。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 运行 \`bb mcp-gateway add --help\` 查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 运行 \`bb mcp-gateway list\` 查看连接。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 在机器上运行 \`claude\` 登录。 |  | `src/bb-0.51-04.json` |
@@ -999,12 +1006,5 @@
 | Sidebar Collapse | *same as English* |  | `src/bb-0.51-04.json` |
 | Sidebar Collapse settings | Sidebar Collapse 设置 |  | `src/bb-0.51-04.json` |
 | Sidebar display options | 侧边栏显示选项 |  | `src/bb-0.51-04.json` |
-| Sidebar footer | 侧边栏底部 | SettingsView, thread-detail (label, title) | `src/bb-0.51-13.json` |
-| Sidebar footer actions moved into the More menu. | 侧边栏页脚操作已移至“更多”菜单。 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar header plugin crashed | 侧边栏标题插件崩溃 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar navigation | 侧边栏导航 | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
-| Sidebar navigation plugin crashed | 侧边栏导航插件崩溃 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar pagination | 侧边栏分页 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | 侧边栏窗格 ID 必须唯一 | ThreadSecondaryPanel (message) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

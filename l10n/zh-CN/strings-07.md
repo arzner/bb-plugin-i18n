@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大写字母、数字和下划线，并以字母或下划线开头。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | 使用你自己的域名或共享网络中的地址。你的设备必须能够访问此地址；localhost 无法使用。 |  | `src/bb-0.51-05.json` |
+| Use your own OAuth app in Settings | 在设置中使用你自己的 OAuth 应用 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by builders at | 使用者来自 |  | `src/bb-0.51-05.json` |
+| Used for prompt voice input. | 用于提示词的语音输入。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| used just now | 上次使用 刚刚 |  | `core.json` |
+| User | 用户 | plugin skills, thread-detail (text) | `src/bb-0.51-14.json` |
+| User answer requested | 已请求用户回答 | thread-detail (text) | `src/bb-0.51-13.json` |
+| User commands | 用户命令 | plugin-frontend (user-command) | `src/bb-0.51-08.json` |
+| User decided | 用户已决定 |  | `src/bb-0.51-05.json` |
+| User messages | 用户消息 |  | `src/bb-0.51-05.json` |
+| using a terminal? | 想用终端？ |  | `src/bb-0.51-05.json` |
+| Using the parent Account Pooler | 正在使用父级 Account Pooler | plugin account-pool (label) | `src/bb-0.51-05.json` |
+| Utilities | 实用工具 | marketplace (displayName) | `src/bb-0.51-07.json` |
+| Value | 值 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-10.json` |
+| Value copied | 值已复制 | plugin git, thread-detail (successMessage) | `src/bb-0.51-09.json` |
+| Variable | 变量 |  | `src/bb-0.51-05.json` |
+| Variable name already exists. | 变量名已存在。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Vault | 保管库 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
+| Vault host | 保管库主机 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Verifying the debounce once more. | 再次验证防抖。 |  | `src/bb-0.51-05.json` |
 | Version | 版本 | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-13.json` |
 | Video | 视频 | ToolsView, thread-detail (label, text) | `src/bb-0.51-14.json` |

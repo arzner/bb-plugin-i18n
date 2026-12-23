@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Workspace unavailable | Espaço de trabalho indisponível |  | `src/bb-0.51-07.json` |
+| Worktree | *kept in English on purpose* | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-10.json` |
+| Worktree group | Grupo de worktree | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Worktree removal started. | Remoção do worktree iniciada. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | Worktree removido | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | Ajustes de worktree | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | Worktree · padrão · padrão |  | `src/bb-0.52-templates.json` |
+| Worktrees | *same as English* | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | Worktrees por projeto | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | Worktrees criados fora do BB | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | Worktrees removidos | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Worktrees preparados com antecedência, para que novas conversas na branch padrão comecem na hora. Cada máquina mantém a quantidade do projeto, a menos que você defina uma própria. | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Wrap lines | Quebrar linhas | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Write 1 path | Gravou 1 caminho | thread-detail (text) | `src/bb-0.51-07.json` |
+| Write a follow-up | Escreva uma continuação | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | Escreva um cabeçalho como "Name: value", por exemplo --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | Escreva algo … | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Grava o escopo em um diretório local com um manifesto .bb-docs-state.json. Edite os arquivos com ferramentas comuns e depois execute bb docs status e bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | Gravando arquivo | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Writing files | Gravando arquivos | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
 | Writing plan | Escrevendo plano | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Writing visualization… | Escrevendo visualização… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
 | Written when you use the Commit action. | Gravado quando você usa a ação Commit. | SettingsView (hint) | `src/bb-0.51-07.json` |

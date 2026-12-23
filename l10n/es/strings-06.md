@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Worktrees by project | Worktrees por proyecto | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | Worktrees creados fuera de BB | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | Worktrees quitados | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Worktrees preparados de antemano para que los hilos nuevos en la rama predeterminada empiecen al instante. Cada máquina mantiene la cantidad del proyecto salvo que le fijes una propia. | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Wrap lines | Ajustar líneas | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Write 1 path | Escrita 1 ruta | thread-detail (text) | `src/bb-0.51-07.json` |
+| Write a follow-up | Escribe un seguimiento | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | Escribe un encabezado como "Name: value", por ejemplo --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | Escribe algo… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Escribe el alcance en un directorio local con un manifiesto .bb-docs-state.json. Edita los archivos con herramientas normales y luego ejecuta bb docs status y bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | Escribiendo archivo | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Writing files | Escribiendo archivos | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
+| Writing plan | Escribiendo plan | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Writing visualization… | Escribiendo visualización… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
+| Written when you use the Commit action. | Se escribe al usar la acción Commit. | SettingsView (hint) | `src/bb-0.51-07.json` |
+| Wrote file | Archivo escrito | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Wrote files | Archivos escritos | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
+| Wrote plan | Plan escrito | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI (suscripción a Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| XHigh | Extra alto | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | Amarillo | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
 | Yes | Sí | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
 | Yesterday | Ayer | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |

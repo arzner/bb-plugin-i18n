@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Maximum automatic wait | Maximale automatische Wartezeit | plugin provider-retry (label) | `src/bb-0.50-37.json` |
+| Maximum notification bytes | Maximale Bytes pro Benachrichtigung | plugin workflows (label) | `src/bb-0.50-37.json` |
+| Maximum turns reached | Maximale Anzahl an Runden erreicht |  | `src/bb-0.50-09.json` |
 | Maximum UTF-8 size of a completion notification (1024-262144). | Maximale UTF-8-Größe einer Abschlussbenachrichtigung (1024–262144). | plugin workflows (description) | `src/bb-0.50-37.json` |
 | MB | *same as English* | SettingsView (text) | `src/bb-0.50-20.json` |
 | MCP connections | MCP-Verbindungen | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
@@ -221,6 +224,7 @@
 | New plugin options | Optionen für neues Plugin |  | `src/bb-0.50-10.json` |
 | New preset | Neue Voreinstellung | plugin tasks (text, title) | `src/bb-0.50-34.json` |
 | New project | Neues Projekt | plugin tasks, root-compose (text, title) | `src/bb-0.50-17.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Neue Prompts enthalten die Nachrichten darüber nicht. Thread-Verlauf und Dateien bleiben unverändert. |  | `src/bb-0.52-notices.json` |
 | New section | Neuer Abschnitt | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | New server address | Neue Serveradresse | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.50-15.json` |
 | New surfaces: | Neue Oberflächen: |  | `src/bb-0.50-10.json` |
@@ -857,6 +861,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi-Lauf unerwartet unterbrochen; keine automatische Fortsetzung versucht |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi-Update verfügbar |  | `src/bb-0.50-11.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Der eigene Katalog von pi wurde nicht gefunden – Speichern ist blockiert, bis er geprüft werden kann. |  | `src/bb-0.50-11.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Die Sitzungsdatei von pi ist keine gültige pi-Sitzung, daher geht die Unterhaltung in einer neuen Sitzung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Die Sitzungsdatei von pi fehlte, daher geht die Unterhaltung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi: Modelle werden geladen… |  | `src/bb-0.50-11.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Wähle ein anderes Ziel oder nutze die Option für einen vorhandenen Ordner, um auf das zu verweisen, was schon da ist. | root-compose (text) | `src/bb-0.50-19.json` |
 | Pick a time in the future. | Wähle einen Zeitpunkt in der Zukunft. | plugin-frontend (text) | `src/bb-0.50-17.json` |
@@ -1008,11 +1014,5 @@
 | Print the address to open in a browser to sign in to a connection's server | Adresse ausgeben, die man im Browser öffnet, um sich beim Server einer Verbindung anzumelden | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | Priorität | plugin account-pool, plugin tasks (text, label, priority) | `src/bb-0.50-27.json` |
 | Privacy | Datenschutz |  | `src/bb-0.50-11.json` |
-| Privacy \& diagnostics | Datenschutz \& Diagnose | SettingsView (title) | `src/bb-0.50-20.json` |
-| Privacy Blur | *same as English* |  | `src/bb-0.50-11.json` |
-| Privacy — bb | Datenschutz — bb |  | `src/bb-0.50-11.json` |
-| Product updates and what we’re building next. No spam. | Produktneuigkeiten und woran wir als Nächstes bauen. Kein Spam. |  | `src/bb-0.50-11.json` |
-| Progress update | Fortschritts-Update |  | `src/bb-0.50-11.json` |
-| Progressive Skill | *same as English* |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

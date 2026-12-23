@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Side chat | 사이드 채팅 | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-10.json` |
+| Sidebar | 사이드바 | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-06.json` |
+| Sidebar footer | 사이드바 바닥글 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
+| Sidebar footer actions moved into the More menu. | 사이드바 바닥글 작업이 더 보기 메뉴로 이동했습니다. | index (text) | `src/bb-0.51-06.json` |
+| Sidebar header plugin crashed | 사이드바 헤더 플러그인이 충돌했습니다 | index (text) | `src/bb-0.51-06.json` |
+| Sidebar navigation | 사이드바 탐색 | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
+| Sidebar navigation plugin crashed | 사이드바 탐색 플러그인이 충돌했습니다 | index (text) | `src/bb-0.51-06.json` |
 | Sidebar pagination | 사이드바 페이지 나누기 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 | Sidebar pane IDs must be unique | 사이드바 창 ID는 고유해야 합니다 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
 | Sidebar split sizes must be normalized | 사이드바 분할 크기는 정규화되어야 합니다 | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
@@ -302,13 +309,19 @@
 | That prefix is already used by another project. | 다른 프로젝트에서 이미 사용 중인 접두사입니다. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | That time has just passed. Pick another. | 방금 지난 시간입니다. 다른 시간을 선택하세요. | plugin scheduled-send (text) | `src/bb-0.51-10.json` |
 | The account new threads use | 새 스레드가 사용하는 계정 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| The ACP agent exited unexpectedly; its session was rebuilt before continuing. | ACP 에이전트가 예기치 않게 종료되었습니다. 계속하기 전에 세션을 다시 만들었습니다. |  | `src/bb-0.52-notices.json` |
+| The ACP agent exited while idle; its session was rebuilt before continuing. | 유휴 상태에서 ACP 에이전트가 종료되었습니다. 계속하기 전에 세션을 다시 만들었습니다. |  | `src/bb-0.52-notices.json` |
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | 세션을 복원하는 동안 ACP 에이전트가 종료되었습니다. 계속하기 전에 세션을 복원했습니다. | plugin provider-acp (reason) | `src/bb-0.51-11.json` |
+| The ACP agent failed during cancellation; its session was rebuilt before continuing. | 취소 중에 ACP 에이전트가 실패했습니다. 계속하기 전에 세션을 다시 만들었습니다. |  | `src/bb-0.52-notices.json` |
+| The ACP agent lost its session; the session was rebuilt before continuing. | ACP 에이전트가 세션을 잃었습니다. 계속하기 전에 세션을 다시 만들었습니다. |  | `src/bb-0.52-notices.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | bb를 여는 주소이며 로그인 후 이곳으로 돌아옵니다(예: https://you.getbb.app). 기본값은 bb의 공개 주소 또는 이 머신입니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The agent cancelled context compaction | 에이전트가 컨텍스트 압축을 취소함 |  | `src/bb-0.52-notices.json` |
 | The agent declined to continue | 에이전트가 계속하기를 거부함 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | 에이전트가 응답 없이 턴을 종료함 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | 에이전트가 이 메시지를 받지 못했습니다. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reached its limit of model requests for a single turn. | 에이전트가 한 턴의 모델 요청 한도에 도달했습니다. |  | `src/bb-0.52-notices.json` |
+| The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | 에이전트가 오류를 보고하지 않았고 아무것도 보내지 않았습니다. 계속 이러면 스레드를 호스팅하는 머신에서 에이전트가 실행 중이고 로그인되어 있는지 확인하세요. |  | `src/bb-0.52-notices.json` |
 | The agent reported that context compaction failed | 에이전트가 컨텍스트 압축 실패를 보고함 |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | 에이전트가 출력 한도에서 멈춤 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped at its request limit | 에이전트가 요청 한도에서 멈춤 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
@@ -330,6 +343,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | 서버의 로그인 서비스에 등록한 OAuth 앱의 클라이언트 ID. bb가 직접 등록할 수 없는 서비스용입니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | 입력창을 불러올 수 없습니다. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | 컴퓨팅 리소스와 저장된 스냅샷이 삭제됩니다. 환경은 읽기 전용 기록으로 남습니다. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation changed before the summary could take its place, so it was left as it is | 요약이 대화를 대신하기 전에 대화가 바뀌어 그대로 두었습니다 |  | `src/bb-0.52-notices.json` |
 | The conversation has nothing to answer | 대화에 응답할 내용이 없음 |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | 복사한 이미지를 첨부할 수 없습니다 | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | 현재 Account Pooler 계정이 일시적으로 속도 제한되었습니다. | plugin account-pool (message) | `src/bb-0.51-11.json` |
@@ -354,6 +368,7 @@
 | The message left the queue before the edit was saved. | 편집 내용을 저장하기 전에 메시지가 대기열에서 빠졌습니다. | thread-detail (description) | `src/bb-0.51-06.json` |
 | The message to send | 보낼 메시지 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | The Modal app the sandboxes are created in. | 샌드박스를 만드는 Modal 앱입니다. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| The model reached its maximum output length before finishing this turn. | 이번 턴을 마치기 전에 모델이 최대 출력 길이에 도달했습니다. |  | `src/bb-0.52-notices.json` |
 | The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | 이 에이전트가 사용할 수 있는 모델입니다. bb 서버 전체에 하나의 세트이며, 누가 시작했든 모든 bb harness 스레드가 이 모델을 사용합니다. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | 이 bb 서버가 모든 스레드에서 동시에 실행하는 최대 스크립트 수입니다(백그라운드 스크립트 포함). 각 스크립트는 자체 JavaScript 엔진이 있는 워커 스레드입니다. 한도를 넘어 시작된 스크립트는 거부됩니다. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The move stopped before it finished. | 이전이 끝나기 전에 중지되었습니다. | ServerMoveOverlayController (text) | `src/bb-0.51-06.json` |
@@ -383,6 +398,7 @@
 | The restored version can keep running. Try again when a compatible update becomes available. | 복원된 버전은 계속 실행할 수 있습니다. 호환되는 업데이트가 나오면 다시 시도하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
 | The scan ran out of time, so some repos may be missing. | 검색 시간이 초과되어 일부 리포지토리가 빠졌을 수 있습니다. | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
 | The selected model is still loading. | 선택한 모델을 아직 불러오는 중입니다. | thread-detail (text) | `src/bb-0.51-06.json` |
+| The selected model refused the request and no fallback model was available. | 선택한 모델이 요청을 거부했고 사용할 수 있는 대체 모델이 없었습니다. |  | `src/bb-0.52-notices.json` |
 | The selection is not valid. | 선택이 올바르지 않습니다. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The sender thread is archived. | 보낸 스레드가 보관되었습니다. | index (body) | `src/bb-0.51-06.json` |
 | The sender thread no longer exists. | 보낸 스레드가 더 이상 없습니다. | index (body) | `src/bb-0.51-06.json` |
@@ -430,6 +446,7 @@
 | Themes \& Appearance | 테마 및 모양 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Then reload. | 그런 다음 다시 불러오세요. | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | 예약하거나 데이터를 첨부할 새 메시지가 없습니다. | thread-detail (text) | `src/bb-0.51-06.json` |
+| There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is | 아직 압축할 것이 없습니다: 대화가 압축 후에도 그대로 남는 분량보다 길지 않습니다 |  | `src/bb-0.52-notices.json` |
 | There is nothing to send right now. | 지금 보낼 내용이 없습니다. | thread-detail (text) | `src/bb-0.51-06.json` |
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 모두 커밋하지 않은 변경이 있으며 제거하면 사라집니다. 브랜치는 유지됩니다. 이 작업은 되돌릴 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Thinking | 생각 중 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -537,6 +554,7 @@
 | Thread already running | 스레드가 이미 실행 중임 | index (title) | `src/bb-0.51-07.json` |
 | Thread archive confirmation | 스레드 보관 확인 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
 | Thread archived | 스레드 보관됨 | index (text, title) | `src/bb-0.51-07.json` |
+| Thread assigned to parent | 스레드가 상위 스레드에 할당됨 |  | `src/bb-0.52-notices.json` |
 | Thread Content | 스레드 콘텐츠 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread context | 스레드 컨텍스트 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | 보내기 전 스레드 컨텍스트 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
@@ -573,6 +591,7 @@
 | Thread nesting is limited to 4 levels. | 스레드는 최대 4단계까지 중첩할 수 있습니다. | index (body) | `src/bb-0.51-07.json` |
 | Thread not running | 스레드가 실행 중이 아님 | index (title) | `src/bb-0.51-07.json` |
 | Thread outline | 스레드 개요 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
+| Thread released from parent | 스레드가 상위 스레드에서 해제됨 |  | `src/bb-0.52-notices.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | 스레드 복원됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | 스레드 롤백 실패 |  | `src/bb-0.52-04.json` |
@@ -585,6 +604,7 @@
 | Thread timeline turn-state context is missing | 스레드 타임라인 턴 상태 컨텍스트가 없습니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | 스레드 제목 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | bb 계정에 포함된 bb cloud의 스레드 제목, 커밋 메시지, 음성 입력입니다. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
+| Thread transferred to new parent | 스레드가 새 상위 스레드로 이동됨 |  | `src/bb-0.52-notices.json` |
 | Thread working | 스레드 작업 중 | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
 | Thread working with unsubmitted draft | 제출하지 않은 임시 메시지가 있는 스레드가 작업 중 | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |
 | ThreadChat.messageActions | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -988,25 +1008,5 @@
 | Workspace starting | 작업 영역 시작 중 |  | `src/bb-0.51-07.json` |
 | Workspace status unavailable | 작업 영역 상태를 사용할 수 없음 |  | `src/bb-0.51-07.json` |
 | Workspace status unavailable. | 작업 영역 상태를 사용할 수 없습니다. |  | `src/bb-0.51-07.json` |
-| Workspace unavailable | 작업 영역을 사용할 수 없음 |  | `src/bb-0.51-07.json` |
-| Worktree | 워크트리 | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-10.json` |
-| Worktree group | 워크트리 그룹 | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Worktree removal started. | 워크트리 제거를 시작했습니다. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Worktree removed | 워크트리 제거됨 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
-| Worktree settings | 워크트리 설정 | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
-| Worktree · default · default | 워크트리 · 기본값 · 기본값 |  | `src/bb-0.52-templates.json` |
-| Worktrees | 워크트리 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
-| Worktrees by project | 프로젝트별 워크트리 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Worktrees created outside BB | BB 밖에서 만든 워크트리 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Worktrees removed | 워크트리 제거됨 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
-| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 미리 설정된 워크트리로, 기본 브랜치의 새 스레드가 바로 시작됩니다. 머신별로 개수를 정하지 않으면 각 머신은 프로젝트의 개수를 따릅니다. | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
-| Wrap lines | 줄 바꿈 | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
-| Write 1 path | 경로 1개 씀 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Write a follow-up | 후속 메시지 작성 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
-| Write a header as "Name: value", for example --header "X-Api-Key: abc". | 헤더는 "Name: value" 형식으로 쓰세요. 예: --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Write something … | 내용 입력… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
-| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | .bb-docs-state.json 매니페스트와 함께 범위를 로컬 디렉터리에 씁니다. 일반 도구로 파일을 편집한 다음 bb docs status와 bb docs push를 실행하세요. | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing file | 파일 쓰는 중 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Writing files | 파일 쓰는 중 | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In Progress | У роботі | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
+| In progress | Виконується | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | у репозиторії<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
+| In Review | На рев’ю | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | Вхідні | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Налагодження інциденту | plugin skills (label) | `src/bb-0.51-03.json` |
 | Include a project directory | Указати каталог проєкту | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -591,6 +595,7 @@
 | New plugin options | Параметри нового плагіна |  | `src/bb-0.52-05.json` |
 | New preset | Новий пресет | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Новий проєкт | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Нові промпти не включатимуть повідомлення вище. Історія треду й файли не змінилися. |  | `src/bb-0.52-notices.json` |
 | New section | Новий розділ | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Нова адреса сервера | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Нова вкладка | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1011,9 +1016,5 @@
 | Overview | Огляд | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
 | Ownership change completed | Зміну власника завершено |  | `src/bb-0.52-05.json` |
 | Ownership change failed | Не вдалося змінити власника |  | `src/bb-0.52-05.json` |
-| Page | Сторінка | plugin automations (text) | `src/bb-0.52-04.json` |
-| Page blocked | Сторінку заблоковано | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Page unavailable | Сторінка недоступна | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Pair | Сполучити | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

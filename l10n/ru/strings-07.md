@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Tool results | Результаты инструментов |  | `src/claude-code-context.json` |
+| Tool: | Инструмент: | thread-detail (text) | `src/bb-0.50.json` |
+| Tools | Инструменты | plugin mcp-gateway (text, label) | `src/bb-0.52-02.json` |
+| tools installed with mise, asdf, Volta or Homebrew are found when bb runs as a service or from the Dock, plugins can run | инструменты, установленные через mise, asdf, Volta или Homebrew, находятся, когда bb работает как сервис или из Dock, плагины могут запускать |  | `src/wave5.json` |
+| Top level | Верхний уровень | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Top list | Верхний список | plugin navigation (title) | `src/bb-0.50-plugins.json` |
+| Top list (built-in) | Верхний список (встроенный) |  | `src/wave5.json` |
+| Top threads needing you on the homepage: errors, pending input, unread finished turns. | Показывает на главной треды, которым нужен ты: ошибки, ожидание ввода, непрочитанные завершённые ходы. |  | `core.json` |
+| Top-level order when organized by machine. | Порядок верхнего уровня при организации по машинам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Top-level order when organized by project. | Порядок верхнего уровня при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Top-level order when organized chronologically. | Порядок верхнего уровня при хронологической организации. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Top-level section order when the sidebar is organized by machine. | Порядок разделов верхнего уровня, когда боковая панель упорядочена по машинам. | index (text) | `src/bb-0.50.json` |
+| Top-level section order when the sidebar is organized by project. | Порядок разделов верхнего уровня, когда боковая панель упорядочена по проектам. | index (text) | `src/bb-0.50.json` |
+| Top-level section order when the sidebar is organized chronologically. | Порядок разделов верхнего уровня, когда боковая панель упорядочена хронологически. | index (text) | `src/bb-0.50.json` |
+| Total | Всего | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| total | всего<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
+| Total run timeout | Общий тайм-аут запуска | plugin workflows (label) | `src/bb-0.50-plugins.json` |
+| Total run timeout (milliseconds) | Общий тайм-аут запуска (миллисекунды) | plugin workflows (label) | `src/bb-0.50-plugins.json` |
+| Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Отслеживаемые репозитории берутся из GitHub-ремоутов привязанных проектов и настройки extraRepos. | plugin github (description) | `src/bb-0.50-plugins.json` |
+| Transcribes the microphone in the composer. | Расшифровывает речь с микрофона в поле ввода. | SettingsView (hint) | `src/bb-0.50.json` |
+| Transcribing | Расшифровка | plugin-frontend, plugin-sdk-thread-members (text) | `src/wave2-11.json` |
 | Transcribing and sending | Транскрибация и отправка | plugin-frontend (text) | `src/wave5.json` |
 | Transcribing voice input | Расшифровка голосового ввода | plugin-frontend, plugin-sdk-thread-members (aria-label, text) | `src/wave2-02.json` |
 | Transcription did not finish | Расшифровка не завершилась | plugin-frontend (text) | `src/bb-0.50.json` |

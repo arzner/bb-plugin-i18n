@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In context | No contexto | thread-detail (text) | `src/bb-0.51-03.json` |
+| In Progress | Em andamento | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
+| In progress | Em andamento | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | no repositório<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | Em revisão | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | Entrada | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Depuração de incidentes | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -592,6 +596,7 @@
 | New plugin options | Opções de “Novo plugin” |  | `src/bb-0.52-04.json` |
 | New preset | Nova predefinição | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Novo projeto | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Novos prompts não incluirão as mensagens acima. O histórico da conversa e os arquivos não mudam. |  | `src/bb-0.52-notices.json` |
 | New section | Nova seção | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Novo endereço do servidor | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Nova aba | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1011,9 +1016,5 @@
 | Override | Substituir | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Override GH\_TOKEN | Substituir GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-05.json` |
 | Overview | Visão geral | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Ownership change completed | Troca de proprietário concluída |  | `src/bb-0.52-04.json` |
-| Ownership change failed | Falha na troca de proprietário |  | `src/bb-0.52-04.json` |
-| Page | Página | plugin automations (text) | `src/bb-0.52-04.json` |
-| Page blocked | Página bloqueada | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

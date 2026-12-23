@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show full description | Vollständige Beschreibung anzeigen | ToolsView (text) | `src/bb-0.50-26.json` |
+| Show full diff | Vollständigen Diff anzeigen |  | `src/bb-0.50-13.json` |
+| Show full message | Ganze Nachricht anzeigen | plugin side-chat (title) | `src/bb-0.50-32.json` |
+| Show Git changes above the composer | Git-Änderungen über dem Eingabefeld anzeigen | plugin git (label) | `src/bb-0.50-35.json` |
+| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Zeigt HTML-Visualisierungen direkt in Nachrichten des Assistenten – als umzäunter Block in der Antwort oder aus einer Datei im Arbeitsbereich oder Thread-Speicher – sowie Markdown-Dokumente aus einer Datei. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.50-27.json` |
+| Show images in remote inline visualizations | Bilder in entfernten eingebetteten Visualisierungen anzeigen | SettingsView (label) | `src/bb-0.52-01.json` |
+| Show in files | In Dateien anzeigen | plugin monaco-editor (label) | `src/bb-0.50-31.json` |
 | Show in sidebar | In der Seitenleiste anzeigen |  | `src/bb-0.50-13.json` |
 | Show keyboard hints when holding CMD / Control | Tastaturhinweise beim Halten von CMD / Control anzeigen | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
 | Show less | Weniger anzeigen | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/bb-0.50-16.json` |
@@ -436,7 +443,11 @@
 | That time has just passed. Pick another. | Diese Zeit ist gerade verstrichen. Wähle eine andere. | plugin scheduled-send (text) | `src/bb-0.50-32.json` |
 | The access tokens that keep you signed in to GitHub, and your bb sign-in sessions. A session record includes the IP address and the browser user agent that created it. | Die Zugriffstokens, die dich bei GitHub angemeldet halten, und deine bb-Anmeldesitzungen. Ein Sitzungseintrag enthält die IP-Adresse und den User-Agent des Browsers, der ihn erstellt hat. |  | `src/bb-0.50-14.json` |
 | The account new threads use | Das Konto, das neue Threads nutzen | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| The ACP agent exited unexpectedly; its session was rebuilt before continuing. | Der ACP-Agent wurde unerwartet beendet; seine Sitzung wurde vor dem Fortfahren neu aufgebaut. |  | `src/bb-0.52-notices.json` |
+| The ACP agent exited while idle; its session was rebuilt before continuing. | Der ACP-Agent wurde im Leerlauf beendet; seine Sitzung wurde vor dem Fortfahren neu aufgebaut. |  | `src/bb-0.52-notices.json` |
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | Der ACP-Agent wurde beendet, während seine Sitzung wiederhergestellt wurde; die Sitzung wurde vor dem Fortfahren wiederhergestellt. | plugin provider-acp (reason) | `src/bb-0.50-36.json` |
+| The ACP agent failed during cancellation; its session was rebuilt before continuing. | Der ACP-Agent ist beim Abbrechen fehlgeschlagen; seine Sitzung wurde vor dem Fortfahren neu aufgebaut. |  | `src/bb-0.52-notices.json` |
+| The ACP agent lost its session; the session was rebuilt before continuing. | Der ACP-Agent hat seine Sitzung verloren; die Sitzung wurde vor dem Fortfahren neu aufgebaut. |  | `src/bb-0.52-notices.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | Die Adresse, unter der du bb öffnest und zu der die Anmeldung zurückkehrt, etwa https://you.getbb.app. Standard: die öffentliche Adresse von bb oder dieser Rechner | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The advisor found a real problem worth fixing, but not a blocking one. | Advisor hat ein echtes Problem gefunden, das behoben werden sollte, aber nicht blockiert. |  | `src/bb-0.50-14.json` |
 | The advisor found something it thinks must be fixed before this work is finished. | Advisor hat etwas gefunden, das seiner Meinung nach behoben werden muss, bevor diese Arbeit fertig ist. |  | `src/bb-0.50-14.json` |
@@ -446,6 +457,8 @@
 | The agent declined to continue | Der Agent hat das Weitermachen abgelehnt | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent ended the turn without replying | Agent beendete die Runde ohne Antwort | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Der Agent hat diese Nachricht nie erhalten. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reached its limit of model requests for a single turn. | Der Agent hat sein Limit an Modellanfragen für eine Runde erreicht. |  | `src/bb-0.52-notices.json` |
+| The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread. | Der Agent hat keinen Fehler gemeldet und nichts zurückgeschickt. Wenn das wieder passiert, prüfe, ob der Agent läuft und angemeldet ist, auf dem Rechner, auf dem der Thread läuft. |  | `src/bb-0.52-notices.json` |
 | The agent reported that context compaction failed | Der Agent meldet, dass die Komprimierung des Kontexts fehlgeschlagen ist |  | `src/bb-0.52-notices.json` |
 | The agent stopped at its output limit | Der Agent hat am Ausgabelimit angehalten | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped at its request limit | Der Agent hat am Anfragelimit angehalten | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
@@ -473,6 +486,7 @@
 | The composer is ready sooner: | Das Eingabefeld ist früher bereit: |  | `src/bb-0.50-14.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Die Rechenressource und ihre gespeicherten Snapshots werden gelöscht. Deren Umgebungen bleiben als schreibgeschützter Verlauf erhalten. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | The Connect plugin is disabled, so remote access is off. Enable it, then come back here to get a pairing command that works from anywhere. | Das Plugin Connect ist deaktiviert, daher ist der Fernzugriff aus. Aktiviere es und komm dann hierher zurück, um einen Kopplungsbefehl zu erhalten, der von überall funktioniert. |  | `src/bb-0.50-14.json` |
+| The conversation changed before the summary could take its place, so it was left as it is | Die Unterhaltung hat sich geändert, bevor die Zusammenfassung ihren Platz einnehmen konnte, daher bleibt sie unverändert |  | `src/bb-0.52-notices.json` |
 | The conversation has nothing to answer | In der Unterhaltung gibt es nichts zu beantworten |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | Das kopierte Bild konnte nicht angehängt werden | plugin composer (text) | `src/bb-0.50-28.json` |
 | The current Account Pooler account is temporarily rate limited. | Das aktuelle Account-Pooler-Konto ist vorübergehend durch ein Ratenlimit eingeschränkt. | plugin account-pool (message) | `src/bb-0.50-35.json` |
@@ -501,6 +515,7 @@
 | The message left the queue before the edit was saved. | Die Nachricht hat die Warteschlange verlassen, bevor die Änderung gespeichert wurde. | thread-detail (description) | `src/bb-0.51.json` |
 | The message to send | Die zu sendende Nachricht | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | The Modal app the sandboxes are created in. | Die Modal-App, in der die Sandboxes erstellt werden. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
+| The model reached its maximum output length before finishing this turn. | Das Modell hat seine maximale Ausgabelänge erreicht, bevor diese Runde fertig war. |  | `src/bb-0.52-notices.json` |
 | The models this agent can use. One set for the whole bb server: every thread of bb harness uses them, whoever starts it. | Die Modelle, die dieser Agent nutzen kann. Ein Satz für den ganzen bb-Server: Jeder Thread von bb harness nutzt sie, egal wer ihn startet. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The most scripts this bb server runs at the same time, over all threads, background scripts included. Each is a worker thread with its own JavaScript engine. A script started past the limit is refused. | Die meisten Skripte, die dieser bb-Server gleichzeitig ausführt, über alle Threads, Hintergrundskripte eingeschlossen. Jedes ist ein Worker-Thread mit eigener JavaScript-Engine. Ein Skript über dem Limit wird abgelehnt. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | The move stopped before it finished. | Der Umzug wurde gestoppt, bevor er abgeschlossen war. | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
@@ -536,6 +551,7 @@
 | The reviewer thread for this review is no longer available. | Der Reviewer-Thread für dieses Review ist nicht mehr verfügbar. |  | `src/bb-0.50-14.json` |
 | The scan ran out of time, so some repos may be missing. | Die Suche hat zu lange gedauert, daher fehlen möglicherweise einige Repos. | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | The selected model is still loading. | Das ausgewählte Modell wird noch geladen. | thread-detail (text) | `src/bb-0.50-23.json` |
+| The selected model refused the request and no fallback model was available. | Das gewählte Modell hat die Anfrage abgelehnt, und es gab kein Ersatzmodell. |  | `src/bb-0.52-notices.json` |
 | The selection is not valid. | Die Auswahl ist ungültig. | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | The sender thread is archived. | Der Absender-Thread ist archiviert. | index (body) | `src/bb-0.50-04.json` |
 | The sender thread no longer exists. | Der Absender-Thread existiert nicht mehr. | index (body) | `src/bb-0.50-04.json` |
@@ -585,6 +601,7 @@
 | Themes \& Appearance | Themes \& Darstellung | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Then reload. | Lade dann neu. | ToolsView (text) | `src/bb-0.50-04.json` |
 | There is no new message to schedule or attach data to. | Es gibt keine neue Nachricht, für die etwas geplant oder an die Daten angehängt werden könnten. | thread-detail (text) | `src/bb-0.50-23.json` |
+| There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is | Noch nichts zu komprimieren: Die Unterhaltung ist nicht länger als das, was eine Komprimierung unverändert lässt |  | `src/bb-0.52-notices.json` |
 | There is nothing to send right now. | Gerade gibt es nichts zu senden. | thread-detail (text) | `src/bb-0.50-23.json` |
 | These are on for early adopters. Turn on | Diese sind für Early Adopters aktiv. Aktiviere |  | `src/bb-0.50-14.json` |
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Alle haben nicht committete Änderungen, die beim Entfernen verloren gehen. Ihre Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden. |  | `src/bb-0.52-templates.json` |
@@ -710,6 +727,7 @@
 | Thread archive confirmation | Bestätigung beim Archivieren von Threads | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
 | Thread Archived | Thread archiviert |  | `src/bb-0.50-14.json` |
 | Thread archived | Thread archiviert | index (text, title) | `src/bb-0.50-04.json` |
+| Thread assigned to parent | Thread einem übergeordneten Thread zugewiesen |  | `src/bb-0.52-notices.json` |
 | Thread Content | Thread-Inhalte | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Thread context | Thread-Kontext | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50-17.json` |
 | Thread context before sending | Thread-Kontext vor dem Senden | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
@@ -748,6 +766,7 @@
 | Thread nesting is limited to 4 levels. | Threads lassen sich höchstens 4 Ebenen tief verschachteln. | index (body) | `src/bb-0.50-04.json` |
 | Thread not running | Thread läuft nicht | index (title) | `src/bb-0.50-04.json` |
 | Thread outline | Thread-Gliederung | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
+| Thread released from parent | Thread vom übergeordneten Thread freigegeben |  | `src/bb-0.52-notices.json` |
 | Thread restored | Thread wiederhergestellt | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Zurücksetzen des Threads fehlgeschlagen |  | `src/bb-0.50-14.json` |
 | Thread search results | Ergebnisse der Thread-Suche |  | `src/bb-0.50-14.json` |
@@ -763,6 +782,7 @@
 | Thread timeline turn-state context is missing | Kontext des Rundenstatus im Verlauf fehlt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Thread titles | Thread-Titel | SettingsView, thread-detail (label, title) | `src/bb-0.50-21.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Thread-Titel, Commit-Nachrichten und Spracheingabe von bb cloud, in deinem bb-Konto enthalten. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.50-26.json` |
+| Thread transferred to new parent | Thread an einen neuen übergeordneten Thread übertragen |  | `src/bb-0.52-notices.json` |
 | Thread working | Thread arbeitet | plugin-frontend (runtime) | `src/bb-0.50-17.json` |
 | Thread working with unsubmitted draft | Thread arbeitet, nicht gesendeter Entwurf vorhanden | plugin-frontend (working-draft) | `src/bb-0.50-17.json` |
 | Threads | *same as English* | CommandPaletteBody, CommandPaletteDialog, SettingsView +8 (aria-label, bucket, text +4) | `src/bb-0.50-01.json` |
@@ -988,25 +1008,5 @@
 | Update retry failed | Wiederholung des Updates fehlgeschlagen | SettingsView (text) | `src/bb-0.50-21.json` |
 | Update the bb app | bb-App aktualisieren | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | Aktualisiere die BB-Desktop-App, um App-Links zu öffnen. | index (text) | `src/bb-0.50-04.json` |
-| Update the BB mobile app to open application links. | Aktualisiere die BB-App auf dem Mobilgerät, um App-Links zu öffnen. | index (text) | `src/bb-0.50-04.json` |
-| Update this app to reconnect | Aktualisiere diese App, um dich wieder zu verbinden | SettingsView (text) | `src/bb-0.50-21.json` |
-| Update to | Aktualisieren auf | ToolsView (text) | `src/bb-0.50-26.json` |
-| Update x.y.z | Auf x.y.z aktualisieren |  | `src/bb-0.50-14.json` |
-| Updated | Aktualisiert | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.50-21.json` |
-| Updated at | Aktualisiert am | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.50-24.json` |
-| Updated plan | Plan aktualisiert | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/bb-0.50-18.json` |
-| Updated task | Aufgabe aktualisiert | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Updated todos | To-dos aktualisiert | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Updates | *same as English* | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/bb-0.50-15.json` |
-| Updates settings | Update-Einstellungen |  | `src/bb-0.50-14.json` |
-| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | In der Karte des Update-Buttons der Seitenleiste übersprungene Updates. Der Button bleibt verborgen, solange jedes Update, das er zeigen würde, in dieser Liste steht, und erscheint wieder, wenn ein neues kommt; \[\] zeigt ihn wieder. Einstellungen → Updates und bb updates listen übersprungene Updates weiterhin. | index (text) | `src/bb-0.51.json` |
-| Updates with bb | Wird mit bb aktualisiert | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.50-26.json` |
-| Updating | Wird aktualisiert | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.50-21.json` |
-| Updating bb | bb wird aktualisiert | SettingsView (text) | `src/bb-0.50-21.json` |
-| Updating bb to | bb wird aktualisiert auf | AppUpdateHostViews (text) | `src/bb-0.50-04.json` |
-| Updating document… | Dokument wird aktualisiert… | plugin docs (text) | `src/bb-0.50-29.json` |
-| Updating plan | Plan wird aktualisiert | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/bb-0.50-18.json` |
-| Updating plugin… | Plugin wird aktualisiert… | PluginUpdateJobsHost (text) | `src/bb-0.50-04.json` |
-| Updating results | Ergebnisse werden aktualisiert | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

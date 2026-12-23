@@ -424,6 +424,8 @@
 | BB | *kept in English on purpose* | marketplace, thread-detail (name, sourceName) | `src/bb-0.51-01.json` |
 | bb (built-in) | bb (integrado) |  | `src/bb-0.52-05.json` |
 | bb account login | *kept in English on purpose* | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb respondió al agente con un error porque no pudo leer la respuesta que recibió. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb respondió al agente con un error porque retiró la pregunta: empezó un prompt nuevo antes de que respondieras. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb respondió al agente sin ti |  | `src/bb-0.52-notices.json` |
 | bb app update | Actualización de la app de bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB pregunta antes de abrir enlaces como linear:// en otra app. Las aprobaciones se quedan en este dispositivo y no se sincronizan. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1015,7 +1017,5 @@
 | Could not load phone pairing: | No se pudo cargar la vinculación del teléfono: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Could not load plugin settings. | No se pudieron cargar los ajustes del plugin. | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not load the project's execution defaults. | No se pudieron cargar los valores de ejecución por defecto del proyecto. | root-compose (message) | `src/bb-0.51-02.json` |
-| Could not load vaults: | No se pudieron cargar las bóvedas: | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not load worktrees. Select Existing worktree to retry. | No se pudieron cargar los worktrees. Elige Worktree existente para reintentar. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

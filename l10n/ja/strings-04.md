@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Opens this plugin's configuration. | このプラグインの設定を開きます。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Operation | 操作 | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Operation interrupted | 操作が中断されました |  | `src/bb-0.52-04.json` |
+| Operation update | 操作の更新 |  | `src/bb-0.52-04.json` |
 | Optional | 任意 | plugin ask-user-question, plugin mcp-gateway, plugin provider-claude-code +3 (text) | `src/bb-0.51-04.json` |
 | Optional. Linking a bb project enables dispatching to agents. | 任意。bb のプロジェクトを関連付けると、エージェントに割り当てられるようになります。 | plugin tasks (hint) | `src/bb-0.51-08.json` |
 | Options | オプション | index, plugin docs, plugin environment-git-worktree +10 (srLabel, text) | `src/bb-0.51-04.json` |
@@ -98,6 +102,8 @@
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Pi run failed | Pi の実行に失敗しました |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi の実行が予期せず中断されました。自動再開は試行されていません |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi のセッションファイルが有効な pi セッションではないため、以前のコンテキストなしで新しいセッションで会話を続けます。 |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi のセッションファイルがなかったため、以前のコンテキストなしで会話を続けます。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
 | Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
 | Pick a time within the next year. | 1年以内の時刻を選んでください。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-04.json` |
@@ -672,6 +678,7 @@
 | Routes to add | 追加するルート | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | 行の操作 | plugin thread-list (aria-label) | `src/bb-0.51-09.json` |
 | Rows | 行 | plugin thread-list (aria-label, text) | `src/bb-0.51-09.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | このスレッドを実行しているマシンの Claude Code で /mcp を実行してサインインし、メッセージを送信してください。 |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 使用できる値は \`bb mcp-gateway add --help\` で確認してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 接続を確認するには \`bb mcp-gateway list\` を実行してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | サインインするには、マシンで \`claude\` を実行してください。 |  | `src/bb-0.51-11.json` |
@@ -1000,12 +1007,5 @@
 | Show a warning in the sidebar while this machine is offline. Default for desktops: on. | このマシンがオフラインの間、サイドバーに警告を表示します。デスクトップのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for laptops: off. | このマシンがオフラインの間、サイドバーに警告を表示します。ノートPCのデフォルト：オフ。 |  | `src/bb-0.52-02.json` |
 | Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | このマシンがオフラインの間、サイドバーに警告を表示します。種類が不明なマシンのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
-| Show a warning in the sidebar while this machine is offline. Default for servers: on. | このマシンがオフラインの間、サイドバーに警告を表示します。サーバーのデフォルト：オン。 |  | `src/bb-0.52-02.json` |
-| Show all | すべて表示 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
-| Show all machines | すべてのマシンを表示 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-05.json` |
-| Show all notifications | すべての通知を表示 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show an environment's git status | 環境の Git ステータスを表示 | plugin git (summary) | `src/bb-0.52-02.json` |
-| Show as text | テキストとして表示 | PluginChoiceSettings (title) | `src/bb-0.51-05.json` |
-| Show changed files and the merge base above the composer. | 入力欄の上に、変更されたファイルとマージベースを表示します。 | plugin git (description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

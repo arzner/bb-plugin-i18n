@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not load plugin settings. | Não foi possível carregar os ajustes do plugin. | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not load the project's execution defaults. | Não foi possível carregar os padrões de execução do projeto. | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | Não foi possível carregar os cofres: | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | Não foi possível carregar os worktrees. Selecione Worktree existente para tentar de novo. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | Não foi possível carregar. | index (text) | `src/bb-0.51-02.json` |
@@ -485,6 +487,7 @@
 | Exchanging authorization code for tokens... | Trocando o código de autorização por tokens... | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Executa um script de fluxo de trabalho que orquestra vários subagentes de forma determinística. Os fluxos de trabalho rodam em segundo plano: esta ferramenta retorna na hora um ID da execução e um `previewDirective`. Depois de uma chamada bem-sucedida, o agente emite essa diretiva exatamente uma vez em uma linha própria (fora de um bloco de código) para que o BB mostre o progresso ao vivo no chat. Uma notificação de conclusão é enviada à conversa de origem. `bb workflows status <run-id>` dá um resumo compacto. Para o histórico detalhado, uma página JSONL limitada de `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` é redirecionada para um arquivo em uma máquina escolhida (conversas sem host não têm `$BB_THREAD_STORAGE`), e depois o arquivo é examinado com as ferramentas comuns do sistema de arquivos.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Ambiente de execução | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
+| Execution settings changed; the ACP session was rebuilt to apply them. | Os ajustes de execução mudaram; a sessão do ACP foi refeita para aplicá-los. |  | `src/bb-0.52-notices.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Os ajustes de execução mudaram; a sessão do Claude foi refeita para aplicá-los. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Exercitar e inspecionar as superfícies da API de plugins do bb durante o desenvolvimento. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | Limite esgotado |  | `core.json` |
@@ -1009,9 +1012,5 @@
 | In 30 minutes | Em 30 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 5 minutes | Em 5 minutos | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In another project | Em outro projeto | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| In context | No contexto | thread-detail (text) | `src/bb-0.51-03.json` |
-| In Progress | Em andamento | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
-| In progress | Em andamento | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | no repositório<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine access | Доступ к машинам |  | `src/wave5.json` |
+| Machine cleanup failed | Не удалось очистить машину | plugin-frontend (cleanup-failed, text) | `src/bb-0.50.json` |
+| Machine connected | Машина подключена | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | Создание машины отменено | index (text) | `src/bb-0.50.json` |
 | Machine environment variable names must be unique | Имена переменных окружения машины должны быть уникальными | index (message) | `src/bb-0.50.json` |
 | Machine ids whose rows are collapsed. | Свёрнутые строки машин (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
@@ -320,6 +323,7 @@
 | New plugin options | Новые опции плагинов |  | `src/wave2-06.json` |
 | New preset | Новый пресет | plugin tasks (text, title) | `src/wave5.json` |
 | New project | Новый проект | plugin tasks, root-compose (text, title) | `src/batch2.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Новые промпты не будут включать сообщения выше. История треда и файлы не изменились. |  | `src/bb-0.52-notices.json` |
 | New section | Новый раздел | plugin thread-list (text) | `src/batch2.json` |
 | New server address | Новый адрес сервера | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.50.json` |
 | new Set | *kept in English on purpose* |  | `src/wave2-02.json` |
@@ -978,6 +982,8 @@
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
 | Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Файл сессии pi не является корректной сессией pi, поэтому разговор продолжается в новой сессии без прежнего контекста. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | Файла сессии pi не было, поэтому разговор продолжается без прежнего контекста. |  | `src/bb-0.52-notices.json` |
 | Pi: Loading models... | Pi: Загрузка моделей... |  | `src/wave6.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Выбери другое место назначения или используй вариант существующей папки, чтобы указать на то, что там уже есть. | root-compose (text) | `src/wave3.json` |
 | Pick a time in the future. | Выбери время в будущем. | plugin-frontend (text) | `src/bb-0.50.json` |
@@ -1009,11 +1015,5 @@
 | Plan review | Ревью плана | thread-detail (label) | `src/bb-0.50.json` |
 | Plan usage | Расход по тарифу | plugin provider-acp (label) | `src/bb-0.50-plugins.json` |
 | Plan, track, route, schedule, or automate work. | Планируй, отслеживай, распределяй, расписывай или автоматизируй работу. | index, marketplace (description) | `src/bb-0.50.json` |
-| Plans, mockups, and files you open will show up here. | Здесь появятся планы, макеты и открытые файлы. | NewTabPage (text) | `src/batch3.json` |
-| Please continue. | Пожалуйста, продолжай. |  | `src/wave6.json` |
-| Please retry the thread to continue. | Повтори тред, чтобы продолжить. |  | `src/bb-0.52-notices.json` |
-| Please try again | Пожалуйста, попробуй снова | index (description) | `src/wave2-01.json` |
-| Please try again. | Попробуй ещё раз. | thread-and-compose (description) | `src/wave2-06.json` |
-| Please try opening the link again. | Попробуй открыть ссылку ещё раз. | thread-detail (description) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

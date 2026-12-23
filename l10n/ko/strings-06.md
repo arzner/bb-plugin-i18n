@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Workspace unavailable | 작업 영역을 사용할 수 없음 |  | `src/bb-0.51-07.json` |
+| Worktree | 워크트리 | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-10.json` |
+| Worktree group | 워크트리 그룹 | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Worktree removal started. | 워크트리 제거를 시작했습니다. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | 워크트리 제거됨 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | 워크트리 설정 | plugin environment-git-worktree (text) | `src/bb-0.51-10.json` |
+| Worktree · default · default | 워크트리 · 기본값 · 기본값 |  | `src/bb-0.52-templates.json` |
+| Worktrees | 워크트리 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | 프로젝트별 워크트리 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | BB 밖에서 만든 워크트리 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | 워크트리 제거됨 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 미리 설정된 워크트리로, 기본 브랜치의 새 스레드가 바로 시작됩니다. 머신별로 개수를 정하지 않으면 각 머신은 프로젝트의 개수를 따릅니다. | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Wrap lines | 줄 바꿈 | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Write 1 path | 경로 1개 씀 | thread-detail (text) | `src/bb-0.51-07.json` |
+| Write a follow-up | 후속 메시지 작성 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | 헤더는 "Name: value" 형식으로 쓰세요. 예: --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | 내용 입력… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | .bb-docs-state.json 매니페스트와 함께 범위를 로컬 디렉터리에 씁니다. 일반 도구로 파일을 편집한 다음 bb docs status와 bb docs push를 실행하세요. | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | 파일 쓰는 중 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Writing files | 파일 쓰는 중 | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
 | Writing plan | 계획 작성 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Writing visualization… | 시각화 작성 중… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
 | Written when you use the Commit action. | 커밋 작업을 사용할 때 작성됩니다. | SettingsView (hint) | `src/bb-0.51-07.json` |

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ownership change completed | 소유권 변경 완료 |  | `src/bb-0.52-04.json` |
+| Ownership change failed | 소유권 변경 실패 |  | `src/bb-0.52-04.json` |
+| Page | 페이지 | plugin automations (text) | `src/bb-0.52-04.json` |
+| Page blocked | 페이지 차단됨 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Page unavailable | 페이지를 사용할 수 없음 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | Pair | 페어링 | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
 | Pair your phone | 휴대폰 페어링 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -65,6 +69,8 @@
 | Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Pi 실행 실패 |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음 |  | `src/bb-0.52-notices.json` |
+| pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi 세션 파일이 유효한 pi 세션이 아니어서 이전 컨텍스트 없이 새 세션에서 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
+| pi's session file was missing, so the conversation continues without its earlier context. | pi 세션 파일이 없어 이전 컨텍스트 없이 대화를 계속합니다. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
@@ -608,6 +614,7 @@
 | Routes to add | 추가할 경로 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | 행 작업 | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | 행 | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
+| Run /mcp in Claude Code on the machine running this thread and sign in, then send a message. | 이 스레드를 실행하는 머신의 Claude Code에서 /mcp를 실행해 로그인한 다음 메시지를 보내세요. |  | `src/bb-0.52-notices.json` |
 | Run \`bb mcp-gateway add --help\` for the accepted values. | 허용되는 값은 \`bb mcp-gateway add --help\`를 실행해 확인하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`bb mcp-gateway list\` to see the connections. | 연결을 보려면 \`bb mcp-gateway list\`를 실행하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run \`claude\` on the machine to sign in. | 로그인하려면 머신에서 \`claude\`를 실행하세요. |  | `src/bb-0.51-12.json` |
@@ -1000,12 +1007,5 @@
 | Shows a plugin picker in the message, with the directive text, until you pick a plugin. | 플러그인을 선택할 때까지 메시지에 디렉티브 텍스트와 함께 플러그인 선택기를 표시합니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Shows information above the thread composer. | 스레드 입력창 위에 정보를 표시합니다. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Shows the directive's source text. | 디렉티브의 소스 텍스트를 표시합니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Side chat | 사이드 채팅 | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-10.json` |
-| Sidebar | 사이드바 | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-06.json` |
-| Sidebar footer | 사이드바 바닥글 | SettingsView, thread-detail (label, title) | `src/bb-0.51-06.json` |
-| Sidebar footer actions moved into the More menu. | 사이드바 바닥글 작업이 더 보기 메뉴로 이동했습니다. | index (text) | `src/bb-0.51-06.json` |
-| Sidebar header plugin crashed | 사이드바 헤더 플러그인이 충돌했습니다 | index (text) | `src/bb-0.51-06.json` |
-| Sidebar navigation | 사이드바 탐색 | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
-| Sidebar navigation plugin crashed | 사이드바 탐색 플러그인이 충돌했습니다 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

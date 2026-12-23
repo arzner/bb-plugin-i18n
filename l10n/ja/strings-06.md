@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| What new threads in this project start with. bb remembers the last options you used here. | このプロジェクトで新しいスレッドを開始するときの設定です。ここで最後に使用したオプションは bb が記憶します。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
+| What should change? | 何を変更しますか？ | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
+| What you can build with bb plugins | bb プラグインでできること | ToolsView (ariaLabel) | `src/bb-0.51-06.json` |
+| What's new in bb | bb の新機能 | SettingsView (text) | `src/bb-0.51-06.json` |
+| When | 日時 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | ターンが終了したら、その作業を1行の「作業時間」にまとめ、最終的な回答を表示したままにします。折りたたみをオフにすると、終了したターンのすべてのステップが表示されたままになります。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | アイドル中のスレッドが10万トークン以上を保持し、プロンプトキャッシュの期限が切れている場合、次の送信前に入力欄で圧縮を提案します。対応しているプロバイダー（Claude Code、Pi など）で動作します。 | SettingsView (description) | `src/bb-0.51-06.json` |
+| When stuck | 行き詰まったとき | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-06.json` |
+| When to send | 送信タイミング | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-06.json` |
+| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | BB をリモートで使うとき、Connect を通じてサーバーを共有するようエージェントに伝えます。新しいエージェントのセッションに適用されます。 | plugin connect (description) | `src/bb-0.51-10.json` |
+| Where agent threads spawn for repos that are not attached to a BB project. | BB のプロジェクトに関連付けられていないリポジトリについて、エージェントのスレッドを起動する場所。 | plugin github (description) | `src/bb-0.51-10.json` |
+| Where agents run | エージェントが実行される場所 | OnboardingFirstRun (label) | `src/bb-0.51-06.json` |
+| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 接続の所属先："global" はすべてのプロジェクト（デフォルト）、プロジェクト ID はそのプロジェクトのみです。スレッドからの場合、"project" はそのスレッドのプロジェクトで、ユーザーはカード上で変更できます | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where the connection exists: "global" for every project, or a project id for that project only | 接続の所属先："global" はすべてのプロジェクト、プロジェクト ID はそのプロジェクトのみです | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 各マシンでこのプロジェクトが存在する場所と、そのマシン上のスレッドが追加で読み書きできるフォルダーです。マシンがこのプロジェクトのスレッドを実行するにはメインフォルダーが必要です。フォルダーの変更は各スレッドの次回のターンから適用されます。 | ProjectDetailSettingsView (text) | `src/bb-0.51-06.json` |
+| Where you use bb | bb を使う場所 | OnboardingFirstRun (label) | `src/bb-0.51-06.json` |
+| Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | エージェントの CLI のアップデートをサイドバーのアップデートボタンに表示するかどうか。false にすると、件数、カード、カードのアップデートボタンから除外されます。「設定 → アップデート」と bb updates には引き続き表示されます。 | index (text) | `src/bb-0.51-06.json` |
+| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | ワークツリーを共有する兄弟スレッドを1行にまとめるかどうか。auto は時系列以外のすべての整理方法でまとめます。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | ワークツリー環境を共有する兄弟スレッドを1行にまとめるかどうか。auto は「カスタム」以外のすべての整理方法でまとめます。 | index (text) | `src/bb-0.51-06.json` |
+| Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it. | 新しい会話をどのアカウントで始めるかを指定します。進行中の会話は、プロバイダーに拒否されるまで同じアカウントを使い続けます。 | plugin account-pool (description) | `src/bb-0.52-03.json` |
 | Which connections agents can use in this project. A thread can still switch one off for itself. | このプロジェクトでエージェントが使える接続です。スレッドごとに個別にオフにすることもできます。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Which plugin draws your threads in the sidebar. | サイドバーにスレッドを描画するプラグイン。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Which profile's cookies should be copied into the BB browser? | どのプロファイルの Cookie を BB のブラウザーにコピーしますか？ | SettingsView (text) | `src/bb-0.51-06.json` |

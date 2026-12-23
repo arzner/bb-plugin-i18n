@@ -544,6 +544,8 @@
 | bb account login | Вход в аккаунт bb | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | BB actions | Действия BB |  | `core.json` |
 | bb advisor | советник bb |  | `src/wave2-11.json` |
+| bb answered the agent with an error because it could not read the answer it received. | bb ответил агенту ошибкой, потому что не смог прочитать полученный ответ. |  | `src/bb-0.52-notices.json` |
+| bb answered the agent with an error because it withdrew the question: a new prompt started before you answered. | bb ответил агенту ошибкой, потому что отозвал вопрос: новый промпт начался до твоего ответа. |  | `src/bb-0.52-notices.json` |
 | bb answered the agent without you | bb ответил агенту за тебя |  | `src/bb-0.52-notices.json` |
 | bb app update | Обновление приложения bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB спрашивает перед открытием ссылок вроде linear:// в другом приложении. Разрешения хранятся на этом устройстве и не синхронизируются. | SettingsView (description) | `src/bb-0.50.json` |
@@ -1011,7 +1013,5 @@
 | Close filename search | Закрыть поиск по имени файла | plugin git (aria-label) | `src/bb-0.50-plugins.json` |
 | Close find bar | Закрыть строку поиска | BrowserTabDeck (label) | `src/batch2.json` |
 | Close focused chat pane | Закрыть текущую область чата | app-command-metadata (text) | `src/wave2-01.json` |
-| Close Hand off | Закрыть передачу |  | `src/wave6.json` |
-| Close image preview | Закрыть превью изображения | plugin-sdk-thread-members (text) | `src/batch1.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

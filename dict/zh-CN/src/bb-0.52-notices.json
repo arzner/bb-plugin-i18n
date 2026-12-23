@@ -162,5 +162,85 @@
  {
   "en": "The conversation has nothing to answer",
   "zh-CN": "对话没有需要回答的内容"
+ },
+ {
+  "en": "The model reached its maximum output length before finishing this turn.",
+  "zh-CN": "模型在完成本轮前达到了最大输出长度。"
+ },
+ {
+  "en": "The agent reached its limit of model requests for a single turn.",
+  "zh-CN": "智能体达到了单个轮次的模型请求上限。"
+ },
+ {
+  "en": "The agent reported no error and sent nothing back. If this keeps happening, check that the agent runs and is signed in on the machine that hosts the thread.",
+  "zh-CN": "智能体未报告错误，也没有返回任何内容。如果反复出现，请检查托管该对话的机器上智能体是否在运行并已登录。"
+ },
+ {
+  "en": "Run /mcp in Claude Code on the machine running this thread and sign in, then send a message.",
+  "zh-CN": "在运行此对话的机器上于 Claude Code 中运行 /mcp 并登录，然后发送一条消息。"
+ },
+ {
+  "en": "The selected model refused the request and no fallback model was available.",
+  "zh-CN": "所选模型拒绝了请求，且没有可用的备用模型。"
+ },
+ {
+  "en": "There is nothing to compact yet: the conversation is no longer than what a compaction keeps as it is",
+  "zh-CN": "暂无可压缩的内容：对话的长度未超过压缩会原样保留的部分"
+ },
+ {
+  "en": "The conversation changed before the summary could take its place, so it was left as it is",
+  "zh-CN": "在摘要替换之前对话已发生变化，因此保持原样"
+ },
+ {
+  "en": "bb answered the agent with an error because it could not read the answer it received.",
+  "zh-CN": "bb 无法读取收到的回答，因此以错误回复了智能体。"
+ },
+ {
+  "en": "bb answered the agent with an error because it withdrew the question: a new prompt started before you answered.",
+  "zh-CN": "bb 撤回了问题（在你回答之前开始了新的提示词），因此以错误回复了智能体。"
+ },
+ {
+  "en": "The ACP agent exited while idle; its session was rebuilt before continuing.",
+  "zh-CN": "ACP 智能体在空闲时退出；会话已在继续之前重建。"
+ },
+ {
+  "en": "The ACP agent exited unexpectedly; its session was rebuilt before continuing.",
+  "zh-CN": "ACP 智能体意外退出；会话已在继续之前重建。"
+ },
+ {
+  "en": "The ACP agent failed during cancellation; its session was rebuilt before continuing.",
+  "zh-CN": "ACP 智能体在取消时失败；会话已在继续之前重建。"
+ },
+ {
+  "en": "The ACP agent lost its session; the session was rebuilt before continuing.",
+  "zh-CN": "ACP 智能体丢失了会话；会话已在继续之前重建。"
+ },
+ {
+  "en": "Execution settings changed; the ACP session was rebuilt to apply them.",
+  "zh-CN": "执行设置已更改；已重建 ACP 会话以应用这些设置。"
+ },
+ {
+  "en": "pi's session file was missing, so the conversation continues without its earlier context.",
+  "zh-CN": "pi 的会话文件缺失，因此对话将在没有先前上下文的情况下继续。"
+ },
+ {
+  "en": "pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context.",
+  "zh-CN": "pi 的会话文件不是有效的 pi 会话，因此对话将在新会话中继续，没有先前的上下文。"
+ },
+ {
+  "en": "New prompts won’t include messages above. Thread history and files are unchanged.",
+  "zh-CN": "新的提示词不会包含上方的消息。对话历史和文件保持不变。"
+ },
+ {
+  "en": "Thread assigned to parent",
+  "zh-CN": "对话已分配给父对话"
+ },
+ {
+  "en": "Thread released from parent",
+  "zh-CN": "对话已脱离父对话"
+ },
+ {
+  "en": "Thread transferred to new parent",
+  "zh-CN": "对话已转移给新的父对话"
  }
 ]

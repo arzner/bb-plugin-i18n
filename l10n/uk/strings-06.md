@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Worktrees | Робочі дерева | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | Робочі дерева за проєктами | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | Робочі дерева, створені поза BB | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | Робочі дерева видалено | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | Робочі дерева, підготовлені заздалегідь, щоб нові треди на типовій гілці запускалися одразу. Кожна машина зберігає кількість проєкту, якщо ти не задаси власну. | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
+| Wrap lines | Переносити рядки | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
+| Write 1 path | Записати 1 шлях | thread-detail (text) | `src/bb-0.51-07.json` |
+| Write a follow-up | Напиши уточнення | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | Запиши заголовок у вигляді "Name: value", наприклад --header "X-Api-Key: abc". | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | Напиши щось … | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-10.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Записує область у локальний каталог із маніфестом .bb-docs-state.json. Зміни файли звичайними інструментами, а тоді виконай bb docs status і bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | Записує файл | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Writing files | Записує файли | plugin provider-acp (pending) | `src/bb-0.51-11.json` |
+| Writing plan | Пише план | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Writing visualization… | Створення візуалізації… | plugin inline-vis (text) | `src/bb-0.51-10.json` |
+| Written when you use the Commit action. | Записується, коли ти використовуєш дію «Коміт». | SettingsView (hint) | `src/bb-0.51-07.json` |
+| Wrote file | Файл записано | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Wrote files | Файли записано | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
+| Wrote plan | План записано | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI (підписка Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | Дуже високий | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | Жовтий | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
 | Yes | Так | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |

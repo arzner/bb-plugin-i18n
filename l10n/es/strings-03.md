@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In progress | En curso | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | en el repositorio<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
+| In Review | En revisión | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
+| Inbox | Bandeja | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Depuración de incidentes | plugin skills (label) | `src/bb-0.51-03.json` |
 | Include a project directory | Incluir un directorio de proyecto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | Incluye los hosts que se añadan en el futuro. Solo se admiten hosts de macOS y Windows. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
@@ -590,6 +594,7 @@
 | New plugin options | Opciones de nuevo plugin |  | `src/bb-0.52-05.json` |
 | New preset | Nuevo preajuste | plugin tasks (text, title) | `src/bb-0.51-09.json` |
 | New project | Nuevo proyecto | plugin tasks, root-compose (text, title) | `src/bb-0.51-04.json` |
+| New prompts won’t include messages above. Thread history and files are unchanged. | Los prompts nuevos no incluirán los mensajes de arriba. El historial del hilo y los archivos no cambian. |  | `src/bb-0.52-notices.json` |
 | New section | Nueva sección | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | New server address | Nueva dirección del servidor | MachineRenameDialog, plugin mcp-gateway (text, description) | `src/bb-0.51-04.json` |
 | New tab | Nueva pestaña | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1011,9 +1016,5 @@
 | Ownership change completed | Cambio de propietario completado |  | `src/bb-0.52-05.json` |
 | Ownership change failed | No se pudo cambiar el propietario |  | `src/bb-0.52-05.json` |
 | Page | Página | plugin automations (text) | `src/bb-0.52-04.json` |
-| Page blocked | Página bloqueada | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Page unavailable | Página no disponible | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Pair | Vincular | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
-| Pair your phone | Vincular tu teléfono | plugin connect (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
