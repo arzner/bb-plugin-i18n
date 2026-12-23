@@ -10,7 +10,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   one reader for all, the value read from the label by the entry's words
   and kept as written, the place told by bb's own words beside it and read
   again when they come, change or go. In all nine languages: the Plugins
-  page's install dialog ("Install <plugin>?" and its button), the update
+  page's install dialog ("Install <plugin>?" and its button; a plugin bb
+  bundles in the glossary's words), the update
   dialog ("Currently <version>", "Failed on <date>.") and a plugin's
   update badge ("Update to <version>", with its tooltip); Settings → AI
   services' "Currently using <service>."; the composer's notice of a

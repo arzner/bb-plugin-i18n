@@ -20,6 +20,7 @@ import {
   readLabel,
   readNotice,
   toldHolds,
+  toldOf,
   translateNotice,
   type LabelHolder,
   type LabelPlace,
@@ -703,7 +704,7 @@ const TOLD_TEXT_ROWS: readonly LabelPlace[] = (LABEL_PLACES as readonly LabelPla
   (row) => row.told !== undefined && row.holds.includes("text"),
 );
 /** Their scopes, one selector. */
-const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.map((row) => row.told!.scope))].join(",");
+const TOLD_SCOPES = [...new Set(TOLD_TEXT_ROWS.flatMap((row) => toldOf(row).map((told) => told.scope)))].join(",");
 /** A menu's button while its menu (or, on a touch screen, its sheet) is open. */
 const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
 /** The developer plugins (#160): their pages and panels, by the plugin bb names on their root. */
@@ -2387,7 +2388,7 @@ export class Translator {
     if (changed == null) return;
     for (let scope = changed.closest(TOLD_SCOPES); scope !== null; scope = scope.parentElement?.closest(TOLD_SCOPES) ?? null) {
       for (const row of TOLD_TEXT_ROWS) {
-        if (!scope.matches(row.told!.scope)) continue;
+        if (!toldOf(row).some((told) => scope.matches(told.scope))) continue;
         for (const label of scope.querySelectorAll(row.element)) {
           if (!label.contains(changed)) this.requeueTexts(label);
         }
@@ -3780,11 +3781,23 @@ export class Translator {
       if (holder === "text" && row.piece !== true && element.childNodes.length !== 1) continue;
       if (!element.matches(row.element)) continue;
       const reading = readLabel(row, english);
-      if (row.told !== undefined && !this.labelTold(element, row.told, reading?.names ?? [])) continue;
+      if (!toldOf(row).every((told) => this.labelTold(element, told, reading?.names ?? []))) continue;
       if (this.userLabel(self, element, english)) return undefined;
-      return reading === null ? null : (this.nameHints.translate(row.place as NamePlace, english, reading.names) ?? null);
+      if (reading === null) return null;
+      const shown = row.shown === "bb-plugin" ? reading.names.map((name) => this.bundledPluginName(name)) : reading.names;
+      return this.nameHints.translate(row.place as NamePlace, english, reading.names, shown) ?? null;
     }
     return undefined;
+  }
+
+  /**
+   * `name`, a plugin bb bundles, as its row on the Plugins page shows it:
+   * its exact entry (the glossary's plugin names, "Theme Preview" →
+   * «Предпросмотр темы»), or as written where none knows it.
+   */
+  private bundledPluginName(name: string): string {
+    const resolution = resolveValue(this.dictionary, name);
+    return resolution.output ?? name;
   }
 
   /**

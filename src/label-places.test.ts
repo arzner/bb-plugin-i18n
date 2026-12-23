@@ -22,7 +22,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
-import { LABEL_PLACES, readLabel, toldHolds, type LabelPlace, type NamePlace } from "./name-hints.js";
+import { explain } from "./explain.js";
+import { LABEL_PLACES, readLabel, toldHolds, toldOf, type LabelPlace, type NamePlace } from "./name-hints.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
 
@@ -154,9 +155,9 @@ describe("the table of places (#375)", () => {
     for (const row of LABEL_PLACES as readonly LabelPlace[]) {
       expect(row.shapes.length, row.place).toBeGreaterThan(0);
       expect(() => document.querySelector(row.element), row.element).not.toThrow();
-      if (row.told !== undefined) {
-        expect(() => document.querySelector(row.told!.scope)).not.toThrow();
-        expect(() => document.body.querySelector(row.told!.at)).not.toThrow();
+      for (const told of toldOf(row)) {
+        expect(() => document.querySelector(told.scope)).not.toThrow();
+        expect(() => document.body.querySelector(told.at)).not.toThrow();
       }
     }
   });
@@ -199,6 +200,9 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
     translator?.stop();
     translator = null;
     document.body.innerHTML = markup;
+    // React writes "Configure " and the provider in two texts (root-compose `Jc`).
+    const configure = document.getElementById("notice-button")?.firstChild;
+    if (configure?.nodeType === Node.TEXT_NODE) (configure as Text).splitText("Configure ".length);
     translator = new Translator({
       dictionary: dictionaryFor(locale, user),
       templates,
@@ -227,19 +231,31 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
     expect(byId("dlg-desc").textContent).toBe(translate("Install this Acme plugin from its listed npm package."));
   });
 
-  it("titles the dialog of a plugin bundled with bb and from a repository", () => {
-    start(installDialog("Install Tasks?", "Install this plugin, bundled with BB.", "Install Tasks"));
-    expectPlaced(byId("dlg-title").textContent, "plugin-install", "Install Tasks?", "Tasks");
-    start(installDialog("Install Acme?", "Install this Acme Labs plugin from its listed source repository.", "Install Acme"));
-    expectPlaced(byId("dlg-title").textContent, "plugin-install", "Install Acme?", "Acme");
+  it("titles the dialog of a plugin bb bundles by its name in the language's words, and one from a repository as written", () => {
+    start(installDialog("Install Theme Preview?", "Install this plugin, bundled with BB.", "Install Theme Preview"));
+    const shown = translate("Theme Preview") ?? "Theme Preview";
+    for (const [id, english] of [["dlg-title", "Install Theme Preview?"], ["dlg-install", "Install Theme Preview"]] as const) {
+      const expected = hints.translate("bundled-plugin-install", english, "Theme Preview", shown);
+      expect(expected, english).not.toBeNull();
+      expect(byId(id).textContent, english).toBe(expected);
+      expect(byId(id).textContent, english).toContain(shown);
+    }
+    // A third-party plugin of the same name keeps its name as its author wrote it.
+    start(installDialog("Install Theme Preview?", "Install this Acme Labs plugin from its listed source repository.", "Install Theme Preview"));
+    expectPlaced(byId("dlg-title").textContent, "plugin-install", "Install Theme Preview?", "Theme Preview");
+    expectPlaced(byId("dlg-install").textContent, "plugin-install", "Install Theme Preview", "Theme Preview");
   });
 
   it("leaves a dialog's title and button that bb's words do not tell", () => {
     // Another dialog with the same words: no description of bb's, or another one.
     start(installDialog("Install the linter?", null, "Install the linter"));
     expect(byId("dlg-title").textContent).toBe(translate("Install the linter?") ?? "Install the linter?");
+    expect(byId("dlg-install").textContent).toBe("Install the linter");
+    // A button that is not the footer's last is none either.
+    start(installDialog("Install Acme?", "Install this Acme Labs plugin from its listed npm package.", "Install Acme").replace('<button type="button" id="dlg-cancel">Cancel</button>', "").replace('aria-busy="false">Install Acme</button>', 'aria-busy="false">Install Acme</button><button type="button">Cancel</button>'));
+    expect(byId("dlg-install").textContent).toBe("Install Acme");
     // The button names another plugin than the title: not the place's.
-    start(installDialog("Install Acme?", "Install this plugin, bundled with BB.", "Install Other"));
+    start(installDialog("Install Acme?", "Install this Acme Labs plugin from its listed npm package.", "Install Other"));
     expectPlaced(byId("dlg-title").textContent, "plugin-install", "Install Acme?", "Acme");
     expect(byId("dlg-install").textContent).toBe("Install Other");
     // bb's own "Add plugin" dialog keeps its exact entries.
@@ -252,8 +268,13 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
     expectPlaced(byId("up-desc").textContent, "plugin-update", "Currently 1.2.0", "1.2.0");
     start(failedDialog("Update failed", "Failed on Dec 23, 2026."));
     expectPlaced(byId("fail-desc").textContent, "plugin-update", "Failed on Dec 23, 2026.", "Dec 23, 2026");
-    start(failedDialog("Update failed", "Failed on 23 дек. 2026 г."));
-    expectPlaced(byId("fail-desc").textContent, "plugin-update", "Failed on 23 дек. 2026 г.", "23 дек. 2026 г");
+    // A Russian browser's date ends in its own mark: bb's English then ends in two.
+    start(failedDialog("Update failed", "Failed on 23 дек. 2026 г.."));
+    expectPlaced(byId("fail-desc").textContent, "plugin-update", "Failed on 23 дек. 2026 г..", "23 дек. 2026 г.");
+    if (locale === "ru" || locale === "uk") expect(byId("fail-desc").textContent).not.toContain("..");
+    // Digits of another script.
+    start(failedDialog("Update failed", "Failed on \u0662\u0663 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666."));
+    expectPlaced(byId("fail-desc").textContent, "plugin-update", "Failed on \u0662\u0663 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666.", "\u0662\u0663 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666");
   });
 
   it("leaves a dialog's sentence that is no version, no date or under another title", () => {
@@ -264,6 +285,18 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
     expect(byId("fail-desc").textContent).toBe("Failed on Monday.");
     start(failedDialog("Couldn't deploy", "Failed on Dec 23, 2026."));
     expect(byId("fail-desc").textContent).toBe("Failed on Dec 23, 2026.");
+    start(failedDialog("Update failed", "Failed on 2 machines."));
+    expect(byId("fail-desc").textContent).toBe("Failed on 2 machines.");
+    // The plugin's technical details below the header are its own words.
+    start(
+      failedDialog("Update failed", "Failed on Dec 23, 2026.").replace(
+        "</p></div>",
+        '</p></div><div class="text-xs"><p id="details">Failed on Dec 24, 2026.</p><p id="details-2">Currently 1.2.0</p></div>',
+      ),
+    );
+    expectPlaced(byId("fail-desc").textContent, "plugin-update", "Failed on Dec 23, 2026.", "Dec 23, 2026");
+    expect(byId("details").textContent).toBe("Failed on Dec 24, 2026.");
+    expect(byId("details-2").textContent).toBe("Currently 1.2.0");
   });
 
   it("reads a plugin's update badge and its tooltip by the version", () => {
@@ -387,7 +420,7 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
     expect(byId("dlg-title").textContent).toBe("Install Acme?");
     const description = document.createElement("p");
     description.id = "dlg-desc";
-    description.textContent = "Install this plugin, bundled with BB.";
+    description.textContent = "Install this Acme Labs plugin from its listed npm package.";
     byId("dlg-header").append(description);
     await settle();
     const title = hints.translate("plugin-install", "Install Acme?", "Acme");
@@ -397,7 +430,7 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
     await settle();
     expect(byId("dlg-title").textContent).toBe("Install Acme?");
     // Back, then gone.
-    (byId("dlg-desc").firstChild as Text).data = "Install this plugin, bundled with BB.";
+    (byId("dlg-desc").firstChild as Text).data = "Install this Acme Labs plugin from its listed npm package.";
     await settle();
     expect(byId("dlg-title").textContent).toBe(title);
     byId("dlg-desc").remove();
@@ -407,7 +440,7 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
 
   it("reads a label again when the title that tells it comes or goes, whichever bb wrote first", async () => {
     // The title after the button: the button is read again.
-    start(installDialog("Add plugin", "Install this plugin, bundled with BB.", "Install Acme"));
+    start(installDialog("Add plugin", "Install this Acme Labs plugin from its listed npm package.", "Install Acme"));
     expect(byId("dlg-install").textContent).toBe("Install Acme");
     (byId("dlg-title").firstChild as Text).data = "Install Acme?";
     await settle();
@@ -432,6 +465,14 @@ describe.each(REGISTRY)("labels around one free value in their places in %s (#37
     byId("paused-why").remove();
     await settle();
     expect(byId("paused").textContent).toBe("Studio is paused");
+  });
+
+  it("explains a label of a table place as the translator reads it (bb i18n translate)", () => {
+    const places = (text: string) => (explain(locale, text).nameHints ?? []).map(({ place, template, name }) => [place, template, name]);
+    expect(places("Currently using AI Gateway.")).toEqual([["ai-service", "Currently using {name}.", "AI Gateway"]]);
+    expect(places("Currently 1.2.0")).toEqual([["plugin-update", "Currently {name}", "1.2.0"]]);
+    expect(places("Currently investigating")).toEqual([]);
+    expect(places("Failed on Monday.")).toEqual([]);
   });
 
   it("lets the user's own entry for the whole label win", () => {

@@ -21,7 +21,18 @@ import {
   githubListTimeFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
-import { ADJACENT_NAMES, describePlace, namesIn, readingsIn, readNotice, translateNotice, type NamePlace } from "./name-hints.js";
+import {
+  ADJACENT_NAMES,
+  describePlace,
+  isLabelPlace,
+  labelRows,
+  namesIn,
+  readingsIn,
+  readLabel,
+  readNotice,
+  translateNotice,
+  type NamePlace,
+} from "./name-hints.js";
 import { LABEL_SEPARATOR } from "./patterns.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
@@ -382,6 +393,26 @@ function nameHintsOf(
   }
   for (const entry of rules.entries()) {
     if (entry.place === "notice-row") continue;
+    // A label of a table place (#375) is read as the translator reads it:
+    // the value by the entry's words, one way and of the row's kind
+    // (`readLabel`), so "Currently investigating" is no version.
+    if (isLabelPlace(entry.place)) {
+      const row = labelRows(entry.place).find((candidate) => readLabel(candidate, text)?.shape === entry.en);
+      const names = row === undefined ? null : readLabel(row, text)!.names;
+      const shown = names === null ? null : row!.shown === "bb-plugin" ? names.map(shownPlugin) : names;
+      const translation = names === null ? null : rules.translate(entry.place, text, names, shown!);
+      if (names !== null && translation !== null) {
+        found.push({
+          translation,
+          place: entry.place,
+          name: names[0]!,
+          ...(names.length > 1 ? { names } : {}),
+          template: entry.en,
+          file: `dict/${locale}/patterns.json`,
+        });
+      }
+      continue;
+    }
     const shownOf = (names: readonly string[]) =>
       entry.place === "plugin" ? names.map(shownPlugin) : entry.place === "sortable" ? names.map(label) : names;
     // Where bb's label follows a name, the label's words tell where the

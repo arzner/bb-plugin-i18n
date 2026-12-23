@@ -212,7 +212,7 @@
  * - The table of labels around one free value (`LABEL_PLACES`, #375): a
  *   place is a row of data, the element bb writes the label in, the words
  *   of bb's that tell it, and what its value may be; one reader for all
- *   (translator.ts `labelPlace`). `plugin-install`, `plugin-update`,
+ *   (translator.ts `labelPlace`). `plugin-install`, `bundled-plugin-install`, `plugin-update`,
  *   `ai-service`, `provider-setup`, `machine-setup`, `worktree-paused`,
  *   `pull-request-status`.
  *
@@ -344,9 +344,10 @@ export type LabelHolder = "text" | "aria-label" | "title";
 /**
  * What a value read from a label may be (`LABEL_VALUES`): a line of text, a
  * version as bb writes a plugin's ("1.4.0", "2.0.0-beta.1"), or a date or a
- * time as the browser writes it (`toLocaleString`, `toLocaleDateString`:
- * "12/23/2026, 7:15:00 AM", "Dec 23, 2026", "23 дек. 2026 г.", always with
- * digits).
+ * time as the browser writes it with the year in full (`toLocaleString`,
+ * `toLocaleDateString` with `year: "numeric"`: "12/23/2026, 7:15:00 AM",
+ * "Dec 23, 2026", "23 дек. 2026 г.", "٢٣ ديسمبر ٢٠٢٦"; four digits of any
+ * script in a row).
  */
 export type LabelValue = "line" | "version" | "date";
 
@@ -390,10 +391,22 @@ export interface LabelPlace {
   readonly element: string;
   /** A text that stands among other nodes of its element (a spinner before it, a count before it). */
   readonly piece?: true;
-  /** bb's words beside the label that tell the place and, with `{name}`, check its value. */
-  readonly told?: LabelTold;
+  /** bb's words beside the label that tell the place and, with `{name}`, check its value; several must all stand there. */
+  readonly told?: LabelTold | readonly LabelTold[];
   /** What the value may be; a line by default. */
   readonly value?: LabelValue;
+  /**
+   * How the value shows in the translation: as written (by default), or a
+   * plugin bb bundles in the language's words, its exact entry, as its row
+   * on the Plugins page shows it (the glossary's plugin names); a name no
+   * entry knows stays as written.
+   */
+  readonly shown?: "bb-plugin";
+}
+
+/** The told words of a row, each of which must stand beside its label (`LabelPlace.told`). */
+export function toldOf(row: LabelPlace): readonly LabelTold[] {
+  return row.told === undefined ? [] : "scope" in row.told ? [row.told as LabelTold] : (row.told as readonly LabelTold[]);
 }
 
 /**
@@ -409,8 +422,23 @@ export interface LabelPlace {
  */
 export const LABEL_PLACES = [
   // The Plugins page (ToolsView `Yr`, `Ur`): the dialog that installs a
-  // plugin from the catalog, its title and its button, told by its
-  // description; the button by the title, with the same plugin.
+  // plugin from the catalog, its title (`h2`) and its button (the last of
+  // its footer, `Jt`), told by its description (the header's `p`, `Ur`); the
+  // button also by the title, with the same plugin. A plugin bb bundles
+  // shows in the language's words, as its row on the Plugins page does
+  // (the glossary's plugin names, in quotes), a place of its own; a
+  // third-party plugin's name as written, its button short: the footer
+  // does not wrap, and the catalog's longest name ("Addy Osmani agent
+  // skills for bb") leaves English 44 px.
+  {
+    place: "bundled-plugin-install",
+    where: "the Plugins page, the title of the dialog that installs a plugin bb bundles (the plugin's name)",
+    shapes: ["Install {name}?"],
+    holds: ["text"],
+    element: '[role="dialog"] h2',
+    told: { scope: '[role="dialog"]', at: "h2 + p", english: ["Install this plugin, bundled with BB."] },
+    shown: "bb-plugin",
+  },
   {
     place: "plugin-install",
     where: "the Plugins page, the title of the dialog that installs a plugin (the plugin's name)",
@@ -419,32 +447,50 @@ export const LABEL_PLACES = [
     element: '[role="dialog"] h2',
     told: {
       scope: '[role="dialog"]',
-      at: "p",
-      english: [
-        "Install this plugin, bundled with BB.",
-        "Install this {} plugin from its listed npm package.",
-        "Install this {} plugin from its listed source repository.",
-      ],
+      at: "h2 + p",
+      english: ["Install this {} plugin from its listed npm package.", "Install this {} plugin from its listed source repository."],
     },
+  },
+  {
+    place: "bundled-plugin-install",
+    where: "the Plugins page, the button of the dialog that installs a plugin bb bundles (the plugin's name)",
+    shapes: ["Install {name}"],
+    holds: ["text"],
+    element: '[role="dialog"] div.flex-col-reverse.gap-2 > button:last-child',
+    piece: true,
+    told: [
+      { scope: '[role="dialog"]', at: "h2", english: ["Install {name}?"] },
+      { scope: '[role="dialog"]', at: "h2 + p", english: ["Install this plugin, bundled with BB."] },
+    ],
+    shown: "bb-plugin",
   },
   {
     place: "plugin-install",
     where: "the Plugins page, the button of the dialog that installs a plugin (the plugin's name)",
     shapes: ["Install {name}"],
     holds: ["text"],
-    element: '[role="dialog"] button',
+    element: '[role="dialog"] div.flex-col-reverse.gap-2 > button:last-child',
     piece: true,
-    told: { scope: '[role="dialog"]', at: "h2", english: ["Install {name}?"] },
+    told: [
+      { scope: '[role="dialog"]', at: "h2", english: ["Install {name}?"] },
+      {
+        scope: '[role="dialog"]',
+        at: "h2 + p",
+        english: ["Install this {} plugin from its listed npm package.", "Install this {} plugin from its listed source repository."],
+      },
+    ],
   },
   // The dialog that updates a plugin (ToolsView `ps`): the version it runs
   // under the title "Update <plugin> to <version>?", the day an update
-  // failed under bb's "Update failed".
+  // failed under bb's "Update failed"; each the description in the
+  // dialog's header (`qt`: the `p` right after the title), not the
+  // plugin's own technical details below it.
   {
     place: "plugin-update",
     where: "the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed",
     shapes: ["Currently {name}"],
     holds: ["text"],
-    element: '[role="dialog"] p',
+    element: '[role="dialog"] h2 + p',
     value: "version",
     told: { scope: '[role="dialog"]', at: "h2", english: ["Update {} to {}?"] },
   },
@@ -453,7 +499,7 @@ export const LABEL_PLACES = [
     where: "the Plugins page, the dialog that updates a plugin: the version it runs, the day an update failed",
     shapes: ["Failed on {name}."],
     holds: ["text"],
-    element: '[role="dialog"] p',
+    element: '[role="dialog"] h2 + p',
     value: "date",
     told: { scope: '[role="dialog"]', at: "h2", english: ["Update failed"] },
   },
@@ -1565,13 +1611,13 @@ export function namesIn(en: string, hint: string): readonly string[] | null {
 /**
  * What a value read from a label of `LABEL_PLACES` may be (`LabelValue`):
  * one line; a version ("1.4.0", "v2.0.0-beta.1", "2026.12.1+build.7"); a
- * date or a time as the browser writes it, one line with a digit and no
- * longer than any locale writes one.
+ * date or a time as the browser writes it, one line with the year's four
+ * digits (of any script) and no longer than any locale writes one.
  */
 const LABEL_VALUES: Readonly<Record<LabelValue, SlotRule>> = {
   line: ONE_LINE,
   version: { pattern: /^v?\d+(?:\.\d+)+(?:[-+][0-9A-Za-z.+-]+)?$/ },
-  date: { pattern: /^(?=[^\n\r\u2028\u2029]*\d)[^\n\r\u2028\u2029]{1,64}$/u },
+  date: { pattern: /^(?=[^\n\r\u2028\u2029]*\p{Nd}{4})[^\n\r\u2028\u2029]{1,64}$/u },
 };
 
 /** A label of a table place as its row reads it (`readLabel`). */
