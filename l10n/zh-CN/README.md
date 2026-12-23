@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 350 |
+| hints with the name their place shows | 353 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 31 |
 | sentences translated as one unit | 124 |
@@ -1251,6 +1251,9 @@ in its place, never for another label of the same shape.
 | Notify `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 通知对话“`{name}`” |
 | View `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 查看“`{name}`” |
 | Retry upload of `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 重试上传“`{name}`” |
+| Remove `{name}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 移除附件“`{name}`” |
+| `{name}` · `{name2}` KB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}` KB |
+| `{name}` · `{name2}` MB | Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size) | `{name}` · `{name2}` MB |
 | Open `{name}`: `{name2}` | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 打开任务 `{name}`：`{name2}` |
 | Open `{name}` in Tasks | Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it | 在“任务”中打开 `{name}` |
 | Actions for `{name}` | Settings → Providers, a provider's menu (the provider's name) | 提供商“`{name}`”的操作 |

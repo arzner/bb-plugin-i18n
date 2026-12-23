@@ -242,7 +242,7 @@
  *   `bb-update`, `compose-blocked`, `diff-file`, `plugin-warning`,
  *   `thread-project`, `resource-search`, and of rarer plugins
  *   `plugin-form`, `mcp`, `harness`, `branch-picker`, `pdf-preview`,
- *   `acp-registry`, `storage`, `shared-ports`.
+ *   `acp-registry`, `storage`, `shared-ports`; `attachment-size` (#445).
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -412,9 +412,11 @@ export type LabelHolder = "text" | "aria-label" | "title" | "tooltip";
  * version or the 7 characters of a commit bb shows for a source checkout
  * ("0.53.0", "a1b2c3d"), and a time as the browser writes one without the
  * year (`Intl.DateTimeFormat` with the month, the day, the hour and the
- * minute: "Dec 24, 7:15 PM", "24 дек., 19:15"; a digit of any script).
+ * minute: "Dec 24, 7:15 PM", "24 дек., 19:15"; a digit of any script);
+ * the number of a file's size before its unit as Tasks writes it (#445:
+ * "12", "1.5").
  */
-export type LabelValue = "line" | "version" | "date" | "id" | "count" | "release" | "time";
+export type LabelValue = "line" | "version" | "date" | "id" | "count" | "release" | "time" | "size";
 
 /**
  * bb's own words beside a label that tell its place (`LabelPlace.told`): an
@@ -1037,10 +1039,73 @@ export const LABEL_PLACES = [
   {
     place: "tasks",
     where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
-    shapes: ["Retry upload of {name}"],
+    shapes: ["Retry upload of {name}", "Remove {name}"],
     holds: ["aria-label"],
     element: '[data-bb-plugin="tasks"] span.inline-flex.rounded-md.border > button[aria-label]',
     told: { scope: '[data-bb-plugin="tasks"] span.inline-flex.rounded-md.border', at: ":scope > span.max-w-40.truncate", english: ["{name}"] },
+  },
+  // A task's attachments (`Ty`, #445): a file's row, told by the name in its
+  // link, and an image's tile, told by the name its button shows on hover;
+  // each with the button that removes it.
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Remove {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] div.flex.items-center.gap-2.rounded-md.border > button[aria-label]',
+    told: {
+      scope: '[data-bb-plugin="tasks"] div.flex.items-center.gap-2.rounded-md.border',
+      at: ":scope > a > span.min-w-0 > span.block.truncate",
+      english: ["{name}"],
+    },
+  },
+  {
+    place: "tasks",
+    where: "Tasks: a folder's, a label's, a preset's, a task's, a thread's or an attachment's buttons that name it",
+    shapes: ["Remove {name}"],
+    holds: ["aria-label"],
+    element: '[data-bb-plugin="tasks"] div.group.relative.overflow-hidden.rounded-md.border > button[aria-label]',
+    told: {
+      scope: '[data-bb-plugin="tasks"] div.group.relative.overflow-hidden.rounded-md.border',
+      at: ":scope > button[title] > span.absolute.truncate",
+      english: ["{name}"],
+    },
+  },
+  // The hint "<file> · <size>" (#445) of a comment's file (`QB`, told by the
+  // name and the size it shows) and of a task's image (`Ty`, told by the
+  // name its tile shows on hover): the name as written, the size in the
+  // words of the language's "{n} KB" and "{n} MB" (bb's `In`: whole
+  // kilobytes, megabytes with one decimal). A file under a kilobyte ("<file>
+  // · 12 B") stays English: one letter of bb's is no hint's English words,
+  // and bb's "12 B" has no template either.
+  {
+    place: "attachment-size",
+    where: "Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size)",
+    shapes: ["{name} · {name2} KB", "{name} · {name2} MB"],
+    holds: ["title"],
+    element: '[data-bb-plugin="tasks"] a.inline-flex.max-w-60.rounded-md.border[title]',
+    value: ["line", "size"],
+    told: [
+      { scope: '[data-bb-plugin="tasks"] a.inline-flex.max-w-60.rounded-md.border[title]', at: ":scope > span.min-w-0 > span.block.truncate", english: ["{name}"] },
+      {
+        scope: '[data-bb-plugin="tasks"] a.inline-flex.max-w-60.rounded-md.border[title]',
+        at: ":scope > span.min-w-0 > small",
+        english: ["{name2} KB", "{name2} MB"],
+      },
+    ],
+  },
+  {
+    place: "attachment-size",
+    where: "Tasks: the hint of a comment's file and of a task's image (the file's name and bb's size)",
+    shapes: ["{name} · {name2} KB", "{name} · {name2} MB"],
+    holds: ["title"],
+    element: '[data-bb-plugin="tasks"] div.group.relative.overflow-hidden.rounded-md.border > button[title]',
+    value: ["line", "size"],
+    told: {
+      scope: '[data-bb-plugin="tasks"] div.group.relative.overflow-hidden.rounded-md.border > button[title]',
+      at: ":scope > span.absolute.truncate",
+      english: ["{name}"],
+    },
   },
   // A task's row in the list (`[data-task-key]`): the button over it, told
   // by the key and the title it shows; the button that opens a task in the
@@ -1674,7 +1739,7 @@ function isNamePlace(value: unknown): value is NamePlace {
 /**
  * Whether every row of the table place `place` that reads `shape` takes its
  * value in the `slot`-th slot (0 for `{name}`) as one word without a space,
- * an id or a count (`LabelPlace.value`).
+ * an id, a count or a size (`LabelPlace.value`).
  */
 function idValue(place: NamePlace, shape: string, slot: number): boolean {
   if (!isLabelPlace(place)) return false;
@@ -1684,7 +1749,7 @@ function idValue(place: NamePlace, shape: string, slot: number): boolean {
     rows.every((row) => {
       const kinds: readonly LabelValue[] = row.value === undefined ? ["line"] : typeof row.value === "string" ? [row.value as LabelValue] : row.value;
       const kind = kinds[Math.min(slot, kinds.length - 1)];
-      return kind === "id" || kind === "count";
+      return kind === "id" || kind === "count" || kind === "size";
     })
   );
 }
@@ -2721,6 +2786,7 @@ const LABEL_VALUES: Readonly<Record<LabelValue, SlotRule>> = {
   count: { pattern: /^\d+$/ },
   release: { pattern: new RegExp(`${VERSION.source}|^[0-9a-f]{7}$`) },
   time: { pattern: /^(?=[^\n\r\u2028\u2029]*\p{Nd})[^\n\r\u2028\u2029]{1,64}$/u },
+  size: { pattern: /^\d+(?:\.\d)?$/ },
 };
 
 /** A label of a table place as its row reads it (`readLabel`). */
