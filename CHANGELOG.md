@@ -3,6 +3,22 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.105 (bb 0.52.0)
+
+- CI only: the live check job of each language installs its CJK font
+  without `apt-get update` (#121), which failed a job now and then on the
+  runner's package lists (a third-party source that answered 403, a fetch
+  that hung until the job's 30 minutes ran out). The package is the one
+  apt installed there, fonts-noto-cjk 1:20240730+repack1-1build1 of
+  Ubuntu 26.04, pinned by its SHA-256 and kept in the Actions cache
+  (`.github/actions/cjk-font`); only a cache miss downloads it, from three
+  mirrors of the Ubuntu archive with a time limit per try. `npm ci` and
+  the install of bb-app on a cache miss get a time limit per try and three
+  tries (`.github/scripts/retry.sh`), each step that downloads a time
+  limit of its own, and a cache restore that stalls counts as a miss after
+  three minutes. Same font and Chrome as before: the coverage and the
+  clipped labels of every language stay as on `main`.
+
 ## 0.12.104 (bb 0.52.0)
 
 - A thread's timeline: bb's system message "Delivered <tool> result" is

@@ -2374,10 +2374,12 @@ item is done in that pull request unless it says otherwise.
      strings skips text in that script.
    - Full-width marks after a value (`ENDS_IN_CJK` in `src/translate.ts`) and
      the same matching in `tools/livecheck.mjs`, if the language writes them.
-   - A font: locally `fc-list :lang=<code>` must list one; in CI the job
-     `livecheck` installs `fonts-noto-cjk` and checks `fc-list :lang=zh-cn`,
-     `fc-list :lang=ja` and `fc-list :lang=ko`.
-     Add the new language to that check.
+   - A font: locally `fc-list :lang=<code>` must list one; in CI each job
+     `livecheck (<language>)` installs a pinned `fonts-noto-cjk`
+     ([.github/actions/cjk-font](.github/actions/cjk-font/action.yml), from
+     the Actions cache, no `apt-get update`) and checks `fc-list :lang=<code>`
+     for zh-cn, zh-tw, ja and ko. Add the new language to that check; a
+     script Noto CJK does not cover needs its own pinned package there.
 5. **Live check and the CI coverage gate.** Both pick up every `dict/<code>`
    on their own; there is no list to edit. Run `npm run livecheck` locally
    (it alone sees the agent-thread screens), fix every clipped label, and put

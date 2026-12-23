@@ -726,7 +726,11 @@ Check with `fc-list :lang=zh-cn` and `fc-list :lang=ja`; if they list
 nothing, install `fonts-noto-cjk` or point `FONTCONFIG_FILE` at a fontconfig
 file that adds a directory with Noto Sans SC and Noto Sans JP.
 CI installs `fonts-noto-cjk` in the live check job of every language: the
-language menu names each language in its own script.
+language menu names each language in its own script. It is the package of
+the runner's Ubuntu 26.04, pinned by version and SHA-256 and kept in the
+Actions cache (`.github/actions/cjk-font`), so a run needs no `apt-get
+update` and, on a cache hit, no network for it (#121). A new font version is
+a change of that pin, and its pull request says how the clipped labels moved.
 
 Where Docker is available, `npm run livecheck:docker -- --bb-version X.Y.Z`
 (report in `livecheck-report-docker/`) runs the same check without agent
