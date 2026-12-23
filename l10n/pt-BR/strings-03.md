@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host paused | Host pausado | index (title) | `src/bb-0.51-03.json` |
+| Host removed | Host removido | index (title) | `src/bb-0.51-03.json` |
+| Host unavailable | Host indisponível | plugin docs (text) | `src/bb-0.51-09.json` |
+| Host was removed. | O host foi removido. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Hosts | *same as English* | plugin keep-awake (title) | `src/bb-0.51-09.json` |
+| How devices reach this server | Como os dispositivos alcançam este servidor | AddMachineDialog (title) | `src/bb-0.51-03.json` |
 | How long a question card stays open waiting for your answer. | Quanto tempo um cartão de pergunta fica aberto aguardando sua resposta. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
 | How long the token lasts, from 1s to 24h. Defaults to 1h | Por quanto tempo o token vale, de 1s a 24h. Padrão: 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | Como as máquinas se conectam | SettingsView (title) | `src/bb-0.51-03.json` |
@@ -1009,11 +1015,5 @@
 | Open visible sidebar thread 2. | Abrir a conversa visível 2 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 3. | Abrir a conversa visível 3 da barra lateral. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 4. | Abrir a conversa visível 4 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 5. | Abrir a conversa visível 5 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 6. | Abrir a conversa visível 6 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 7. | Abrir a conversa visível 7 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 8. | Abrir a conversa visível 8 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 9. | Abrir a conversa visível 9 da barra lateral. |  | `src/bb-0.51-12.json` |
-| Open web links inside bb. | Abrir links da web dentro do bb. | SettingsView (description) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open visible sidebar thread 8. | Abre el hilo visible 8 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open visible sidebar thread 9. | Abre el hilo visible 9 de la barra lateral. |  | `src/bb-0.51-12.json` |
+| Open web links inside bb. | Abre los enlaces web dentro de bb. | SettingsView (description) | `src/bb-0.51-04.json` |
+| Open with | Abrir con | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open with built-in preview | Abrir con la vista previa integrada | thread-detail (label) | `src/bb-0.51-04.json` |
+| Open Workspace | Abrir espacio de trabajo |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Abrir ajustes de worktrees, como los worktrees listos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI (ChatGPT subscription) | OpenAI (suscripción a ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -115,9 +121,11 @@
 | Personalize how bb looks and feels. | Personaliza el aspecto y la sensación de bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Teléfono vinculado | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi install is no longer available on this host. | La instalación de Pi ya no está disponible en este host. |  | `src/bb-0.52-templates.json` |
 | Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | La actualización de Pi ya no está disponible en este host. |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | El archivo de sesión de pi no es una sesión de pi válida, así que la conversación continúa en una sesión nueva sin su contexto anterior. |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | Faltaba el archivo de sesión de pi, así que la conversación continúa sin su contexto anterior. |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
@@ -996,19 +1004,11 @@
 | Set priority, currently No priority | Establecer prioridad, actualmente: Sin prioridad |  | `src/bb-0.52-templates.json` |
 | Set priority, currently Urgent | Establecer prioridad, actualmente: Urgente |  | `src/bb-0.52-templates.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | Fija la cantidad solo para la copia de trabajo de una máquina, con el id que muestra \`bb host list\` | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Set tokenId and tokenSecret in the plugin's settings. | Configura tokenId y tokenSecret en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
+| Set tokenId in the plugin's settings. | Configura tokenId en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
+| Set tokenSecret in the plugin's settings. | Configura tokenSecret en los ajustes del plugin. |  | `src/bb-0.52-templates.json` |
 | Set up | Configurar | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
 | Set up by bb | Configurado por bb | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Set up machine access | Configurar acceso de máquinas | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.51-06.json` |
-| Set up outside bb, so bb won't remove it | Configurado fuera de bb, así que bb no lo quitará | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Configura Tailscale Serve para bb en Ajustes → Tailscale o ejecuta bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Configura Tailscale Serve para este bb (puerto 443, o el puerto propio de bb si el 443 está ocupado) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
-| Set up, but not answering yet | Configurado, pero aún no responde | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Set which project folders get worktrees in a machine's warm worktrees | Fija qué carpetas del proyecto reciben worktrees en los worktrees listos de una máquina | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Define el icono de la máquina y si avisa cuando está sin conexión. bb lo detecta a partir del hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| Setting up | Configurando | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | Configurando entorno... | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Configurando Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Setting up workspace... | Preparando el espacio de trabajo... |  | `src/bb-0.51-06.json` |
-| Setting up... | Preparando... | thread-detail (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

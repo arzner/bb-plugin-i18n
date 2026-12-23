@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5149 |
+| translated | 5162 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 818 |
-| hints with the name their place shows | 178 |
+| templates | 843 |
+| hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 27 |
 | sentences translated as one unit | 116 |
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not change whether bb requires sig… |
-| [2](strings-02.md) | Could not check installed browsers. | Hosts |
-| [3](strings-03.md) | How devices reach this server | Open web links inside bb. |
-| [4](strings-04.md) | Open with | Setting up |
-| [5](strings-05.md) | Setting up environment... | Video editor |
-| [6](strings-06.md) | View all | ⚡ agent |
+| [1](strings-01.md) | % left | Copy the whole address from the browser'… |
+| [2](strings-02.md) | Copy this key from the scan (repeat or g… | Host limits |
+| [3](strings-03.md) | Host offline | Open visible sidebar thread 4. |
+| [4](strings-04.md) | Open visible sidebar thread 5. | Set tokenId in the plugin's settings. |
+| [5](strings-05.md) | Set tokenSecret in the plugin's settings… | User |
+| [6](strings-06.md) | User answer requested | ⚡ agent |
 
 ## Templates
 
@@ -907,6 +907,31 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` tokens | `{n}` 個 token |
 | `{n}` / `{n2}` tokens | `{n}` / `{n2}` 個 token |
 | More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | 更多，任務：`{n}` 個未完成任務 |
+| Building the `{name}` Modal image (first launch)… | 正在建置 Modal 映像 `{name}`（首次啟動）… |
+| Preparing the `{name}` Modal image… | 正在準備 Modal 映像 `{name}`… |
+| Using the `{name}` Modal image… | 正在使用 Modal 映像 `{name}`… |
+| Codex authorization failed (HTTP `{n}`). Start again. | Codex 授權失敗（HTTP `{n}`），請重新開始。 |
+| Codex token exchange failed (HTTP `{n}`). Start again. | Codex 權杖交換失敗（HTTP `{n}`），請重新開始。 |
+| Listening for OpenRouter OAuth callback on `{name}` | 正在 `{name}` 上等待 OpenRouter OAuth 回呼 |
+| An agent in this thread wants to use `{name}`. | 此對話中的代理程式想要使用 `{name}`。 |
+| It goes to `{name}` only; the agent never sees it. | 它只會傳送到 `{name}`，代理程式永遠看不到。 |
+| This directory belongs to environment `{name}`; reuse that environment instead. | 此資料夾屬於環境 `{name}`，請改為重複使用該環境。 |
+| Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | 此位址已開啟 Tailscale Funnel，網際網路上的任何人都能存取 bb。使用 \`tailscale funnel --https=`{n}` off\` 關閉它。 |
+| `{n}` checkouts couldn’t be removed. First error: {message} | 無法移除 `{n}` 個工作副本。第一個錯誤：{message} |
+| Use "owner/repo" for every entry. Invalid: `{name}` | 每個項目都請使用「owner/repo」格式。無效：`{name}` |
+| bb cloud answered HTTP `{n}` | bb cloud 傳回了 HTTP `{n}` |
+| Path does not exist: `{name}` | 路徑不存在：`{name}` |
+| Path is not a git repository: `{name}` | 路徑不是 Git 存放庫：`{name}` |
+| Environment not found: `{name}` | 找不到環境：`{name}` |
+| Folder path no longer exists: `{name}` | 資料夾路徑已不存在：`{name}` |
+| GitHub rate limit: retry after `{name}` | GitHub 速率限制：請在 `{name}` 之後重試 |
+| gh pr view timed out after `{n}`ms | gh pr view 在 `{n}` 毫秒後逾時 |
+| gh api graphql timed out after `{n}`ms | gh api graphql 在 `{n}` 毫秒後逾時 |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes 必須是 0 到 `{n}` 之間的整數，而不是 `{name}`。 |
+| Kimi Code device token request failed with status `{n}` | Kimi Code 裝置權杖請求失敗，狀態 `{n}` |
+| Kimi Code device token request failed (status `{n}`) | Kimi Code 裝置權杖請求失敗（狀態 `{n}`） |
+| Meta device token request failed with status `{n}` | Meta 裝置權杖請求失敗，狀態 `{n}` |
+| OpenAI Codex device auth failed with status `{n}` | OpenAI Codex 裝置授權失敗，狀態 `{n}` |
 
 ## Hints with the name their place shows
 
@@ -1032,8 +1057,8 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 用 `{name}` 開啟 |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 切換到 `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 已中斷連線 |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | 正在執行 `{name}` |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | 已執行 `{name}` |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | 正在執行 `{name}` |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | 已執行 `{name}` |
 | Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 備用模型：`{name}` → `{name2}` |
 | Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | 正在重新連線… `{name}`/`{name2}` |
 | `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` 已被自動拒絕 |
@@ -1098,6 +1123,8 @@ in its place, never for another label of the same shape.
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — 包含已在分割畫面中開啟的對話 |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：某個帳號的用量視窗已用至少 80%。 |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`：某個帳號的用量視窗已用至少 95%。 |
+| Reading on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | 正在 `{name}` 上讀取 |
+| Read on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | 已在 `{name}` 上讀取 |
 
 ## The sidebar's usage panel
 

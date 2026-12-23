@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set up outside bb, so bb won't remove it | Configurado fuera de bb, así que bb no lo quitará | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Configura Tailscale Serve para bb en Ajustes → Tailscale o ejecuta bb tailscale setup | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Configura Tailscale Serve para este bb (puerto 443, o el puerto propio de bb si el 443 está ocupado) | plugin tailscale (summary) | `src/bb-0.51-11.json` |
+| Set up, but not answering yet | Configurado, pero aún no responde | plugin tailscale (title) | `src/bb-0.51-10.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | Fija qué carpetas del proyecto reciben worktrees en los worktrees listos de una máquina | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Define el icono de la máquina y si avisa cuando está sin conexión. bb lo detecta a partir del hardware. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| Setting up | Configurando | plugin-frontend (text) | `src/bb-0.52-01.json` |
+| Setting up environment... | Configurando entorno... | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up Tailscale Serve… | Configurando Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Setting up workspace... | Preparando el espacio de trabajo... |  | `src/bb-0.51-06.json` |
+| Setting up... | Preparando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
 | Settings (Ctrl + ,) | Ajustes (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
 | Settings (⌘ ,) | Ajustes (⌘ ,) |  | `src/bb-0.52-templates.json` |
@@ -557,6 +568,8 @@
 | They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Todas tienen cambios sin commit, que se pierden al quitarlas. Sus ramas se conservan. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | Thinking | Pensando | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | Pensando… | thread-detail (text) | `src/bb-0.51-06.json` |
+| This ACP agent install is not available on this host. | La instalación de este agente ACP no está disponible en este host. |  | `src/bb-0.52-templates.json` |
+| This ACP agent update is not available on this host. | La actualización de este agente ACP no está disponible en este host. |  | `src/bb-0.52-templates.json` |
 | This action cannot be undone. | Esta acción no se puede deshacer. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
 | This app does not report its build number. Download the latest APK to check for updates. | Esta app no informa de su número de compilación. Descarga el último APK para buscar actualizaciones. |  | `src/bb-0.51-06.json` |
 | This application link is blocked or invalid. | Este enlace de app está bloqueado o no es válido. | index (text) | `src/bb-0.51-06.json` |
@@ -996,18 +1009,5 @@
 | Value | Valor | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.51-07.json` |
 | Value copied | Valor copiado | plugin git, thread-detail (successMessage) | `src/bb-0.51-07.json` |
 | Variable name already exists. | El nombre de variable ya existe. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
-| Vault | Bóveda | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Vault host | Host de la bóveda | plugin docs (aria-label) | `src/bb-0.51-10.json` |
-| Version | Versión | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
-| Video | Vídeo | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
-| Video editor | Editor de vídeo | thread-detail (title) | `src/bb-0.51-07.json` |
-| View all | Ver todo | ToolsView (text) | `src/bb-0.51-07.json` |
-| View details | Ver detalles | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
-| View installed plugin | Ver plugin instalado | ToolsView (label) | `src/bb-0.51-07.json` |
-| View listing | Ver ficha | ToolsView (label) | `src/bb-0.51-07.json` |
-| View log | Ver registro | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
-| View on GitHub | Ver en GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
-| view on GitHub ↗ | ver en GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
-| View provider usage in plugin settings and an optional sidebar footer card. | Consulta el uso de proveedores en los ajustes del plugin y en una tarjeta opcional del pie de la barra lateral. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

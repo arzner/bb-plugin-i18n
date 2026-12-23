@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Make sure no agent is still working in them. This can’t be undone. | Stell sicher, dass kein Agent mehr darin arbeitet. Das lässt sich nicht rückgängig machen. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Make the selected BB guide skills available to agents. | Die ausgewählten Skills von BB guide für Agents verfügbar machen. | plugin bb-guide (description) | `src/bb-0.50-35.json` |
+| Making a code… | Code wird erstellt… | SettingsView (text) | `src/bb-0.52-01.json` |
+| Manage | Verwalten | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.50-01.json` |
+| Manage bb and provider CLI updates across all machines. | Updates von bb und Anbieter-CLIs auf allen Rechnern verwalten. |  | `src/bb-0.50-09.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | bb cloud AI für Titel, Commit-Nachrichten und Spracheingabe verwalten | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage Claude and Codex accounts and inspect the Account Pooler hub | Claude- und Codex-Konten verwalten und den Hub des Account Pooler ansehen | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage machines in bb | Rechner in bb verwalten |  | `src/bb-0.50-09.json` |
 | Manage mobile, web, and desktop notifications | Benachrichtigungen auf Mobilgerät, im Web und auf dem Desktop verwalten | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -905,12 +911,14 @@
 | Pi completes each assistant message on time, Claude Code threads fork when | Pi schließt jede Nachricht des Assistenten rechtzeitig ab, Threads von Claude Code forken, wenn |  | `src/bb-0.50-11.json` |
 | Pi Gateways | *same as English* |  | `src/bb-0.50-11.json` |
 | Pi Gateways settings | Einstellungen von Pi Gateways |  | `src/bb-0.50-11.json` |
+| Pi install is no longer available on this host. | Die Installation von Pi ist auf diesem Host nicht mehr verfügbar. |  | `src/bb-0.52-templates.json` |
 | Pi provider | Pi-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Pi provider plugin details | Details zum Plugin Pi provider |  | `src/bb-0.50-11.json` |
 | pi reserves this name for itself. It cannot be edited here. | pi reserviert diesen Namen für sich. Er kann hier nicht bearbeitet werden. |  | `src/bb-0.50-11.json` |
 | Pi run failed | Pi-Lauf fehlgeschlagen |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi-Lauf unerwartet unterbrochen; keine automatische Fortsetzung versucht |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi-Update verfügbar |  | `src/bb-0.50-11.json` |
+| Pi update is no longer available on this host. | Das Update von Pi ist auf diesem Host nicht mehr verfügbar. |  | `src/bb-0.52-templates.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Der eigene Katalog von pi wurde nicht gefunden – Speichern ist blockiert, bis er geprüft werden kann. |  | `src/bb-0.50-11.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | Die Sitzungsdatei von pi ist keine gültige pi-Sitzung, daher geht die Unterhaltung in einer neuen Sitzung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | Die Sitzungsdatei von pi fehlte, daher geht die Unterhaltung ohne ihren bisherigen Kontext weiter. |  | `src/bb-0.52-notices.json` |
@@ -1006,13 +1014,5 @@
 | Plugins that ship with bb. | Plugins, die mit bb ausgeliefert werden. | marketplace (description) | `src/bb-0.50-26.json` |
 | Plugins → connect | *same as English* |  | `src/bb-0.50-11.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51.json` |
-| Point localhost links at this host. | localhost-Links auf diesen Host leiten. |  | `src/bb-0.50-11.json` |
-| Port | *same as English* | plugin connect (placeholder) | `src/bb-0.50-29.json` |
-| Port module to TS | Modul auf TS portieren |  | `src/bb-0.50-11.json` |
-| Port must be an integer between 1 and 65535 | Der Port muss eine ganze Zahl zwischen 1 und 65535 sein | plugin connect (text) | `src/bb-0.50-29.json` |
-| Port the settings panel | Einstellungsbereich portieren |  | `src/bb-0.50-11.json` |
-| Port to share | Freizugebender Port | plugin connect (aria-label) | `src/bb-0.50-29.json` |
-| Post front matter is not closed | Das Front Matter des Beitrags ist nicht geschlossen |  | `src/bb-0.50-11.json` |
-| Post must start with --- front matter | Der Beitrag muss mit Front Matter (---) beginnen |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

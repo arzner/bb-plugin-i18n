@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Host removed | Хост видалено | index (title) | `src/bb-0.51-03.json` |
+| Host unavailable | Хост недоступний | plugin docs (text) | `src/bb-0.51-09.json` |
+| Host was removed. | Хост видалено. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
+| Hosts | Хости | plugin keep-awake (title) | `src/bb-0.51-09.json` |
+| How devices reach this server | Як пристрої дістаються до цього сервера | AddMachineDialog (title) | `src/bb-0.51-03.json` |
+| How long a question card stays open waiting for your answer. | Як довго картка запитання лишається відкритою в очікуванні твоєї відповіді. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
 | How long the token lasts, from 1s to 24h. Defaults to 1h | Термін дії токена, від 1s до 24h. Типово 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | Як під’єднуються машини | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | Як працюють маркетплейси | SettingsView (title) | `src/bb-0.52-01.json` |
@@ -1010,11 +1016,5 @@
 | Open visible sidebar thread 4. | Відкрити 4-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 5. | Відкрити 5-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
 | Open visible sidebar thread 6. | Відкрити 6-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 7. | Відкрити 7-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 8. | Відкрити 8-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open visible sidebar thread 9. | Відкрити 9-й видимий тред на бічній панелі. |  | `src/bb-0.51-12.json` |
-| Open web links inside bb. | Відкривати вебпосилання всередині bb. | SettingsView (description) | `src/bb-0.51-04.json` |
-| Open with | Відкрити за допомогою | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open with built-in preview | Відкрити у вбудованому перегляді | thread-detail (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

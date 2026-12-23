@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5141 |
+| translated | 5154 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 817 |
-| hints with the name their place shows | 178 |
+| templates | 842 |
+| hints with the name their place shows | 180 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 32 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not check whether the checkout exi… |
-| [2](strings-02.md) | Could not check which keys to re-enter. | How long a question card stays open wait… |
-| [3](strings-03.md) | How long the token lasts, from 1s to 24h… | Open with built-in preview |
-| [4](strings-04.md) | Open Workspace | Setting up workspace... |
-| [5](strings-05.md) | Setting up... | view on GitHub ↗ |
-| [6](strings-06.md) | View provider usage in plugin settings a… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy to clipboard |
+| [2](strings-02.md) | Copy update log | Host paused |
+| [3](strings-03.md) | Host removed | Open visible sidebar thread 6. |
+| [4](strings-04.md) | Open visible sidebar thread 7. | Set up by bb |
+| [5](strings-05.md) | Set up machine access | Value copied |
+| [6](strings-06.md) | Variable name already exists. | ⚡ agent |
 
 ## Templates
 
@@ -909,6 +909,31 @@ examples of the numbers it is used for.
 | `{n}` tokens | **1, 21, 31:** `{n}` токен<br>**2, 3, 4:** `{n}` токени<br>**0, 5, 6, 0.5:** `{n}` токенів |
 | `{n}` / `{n2}` tokens | **1, 21, 31:** `{n}` / `{n2}` токен<br>**2, 3, 4:** `{n}` / `{n2}` токени<br>**0, 5, 6, 0.5:** `{n}` / `{n2}` токенів |
 | More, Tasks: `{n}` open task<br>More, Tasks: `{n}` open tasks | **1, 21, 31:** Ще, Завдання: `{n}` відкрите завдання<br>**2, 3, 4:** Ще, Завдання: `{n}` відкриті завдання<br>**0, 5, 6, 0.5:** Ще, Завдання: `{n}` відкритих завдань |
+| Building the `{name}` Modal image (first launch)… | Збирання образу Modal «`{name}`» (перший запуск)… |
+| Preparing the `{name}` Modal image… | Підготовка образу Modal «`{name}`»… |
+| Using the `{name}` Modal image… | Використовується образ Modal «`{name}`»… |
+| Codex authorization failed (HTTP `{n}`). Start again. | Авторизація Codex не вдалася (HTTP `{n}`). Почни знову. |
+| Codex token exchange failed (HTTP `{n}`). Start again. | Обмін токенами Codex не вдався (HTTP `{n}`). Почни знову. |
+| Listening for OpenRouter OAuth callback on `{name}` | Очікування зворотного виклику OAuth від OpenRouter на `{name}` |
+| An agent in this thread wants to use `{name}`. | Агент у цьому треді хоче використати `{name}`. |
+| It goes to `{name}` only; the agent never sees it. | Значення надсилається лише на `{name}`; агент його не бачить. |
+| This directory belongs to environment `{name}`; reuse that environment instead. | Ця тека належить середовищу `{name}`; використай це середовище. |
+| Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with \`tailscale funnel --https=`{n}` off\`. | Для цієї адреси увімкнено Tailscale Funnel, тож bb доступний будь-кому в інтернеті. Вимкни його командою \`tailscale funnel --https=`{n}` off\`. |
+| `{n}` checkouts couldn’t be removed. First error: {message} | Не вдалося видалити робочі копії (`{n}`). Перша помилка: {message} |
+| Use "owner/repo" for every entry. Invalid: `{name}` | Використовуй формат «owner/repo» для кожного запису. Некоректні: `{name}` |
+| bb cloud answered HTTP `{n}` | bb cloud відповів HTTP `{n}` |
+| Path does not exist: `{name}` | Шлях не існує: `{name}` |
+| Path is not a git repository: `{name}` | Шлях не є git-репозиторієм: `{name}` |
+| Environment not found: `{name}` | Середовище не знайдено: `{name}` |
+| Folder path no longer exists: `{name}` | Шлях до теки більше не існує: `{name}` |
+| GitHub rate limit: retry after `{name}` | Ліміт запитів GitHub: повтори після `{name}` |
+| gh pr view timed out after `{n}`ms | gh pr view: час очікування вичерпано через `{n}` мс |
+| gh api graphql timed out after `{n}`ms | gh api graphql: час очікування вичерпано через `{n}` мс |
+| idleMinutes must be a whole number between 0 and `{n}`, not `{name}`. | idleMinutes має бути цілим числом від 0 до `{n}`, а не `{name}`. |
+| Kimi Code device token request failed with status `{n}` | Запит токена пристрою Kimi Code не вдався, статус `{n}` |
+| Kimi Code device token request failed (status `{n}`) | Запит токена пристрою Kimi Code не вдався (статус `{n}`) |
+| Meta device token request failed with status `{n}` | Запит токена пристрою Meta не вдався, статус `{n}` |
+| OpenAI Codex device auth failed with status `{n}` | Авторизація пристрою OpenAI Codex не вдалася, статус `{n}` |
 
 ## Hints with the name their place shows
 
@@ -1034,8 +1059,8 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Відкрити за допомогою `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Перемкнутися на `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | Машину «`{name}`» від’єднано |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Запуск: `{name}` |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Виконано: `{name}` |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Запуск: `{name}` |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Виконано: `{name}` |
 | Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Резервна модель: `{name}` → `{name2}` |
 | Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | Повторне під’єднання... `{name}`/`{name2}` |
 | `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and the detail of an error's, a warning's or an operation's row, a sentence around a provider's values (the values, read from the message) | `{name}` автоматично відхилено |
@@ -1100,6 +1125,8 @@ in its place, never for another label of the same shape.
 | `{name}` — contains a thread open in split | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | `{name}` — є тред, відкритий поруч |
 | `{name}`: an account usage window is at least 80% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: в одному з вікон ліміту облікового запису використано щонайменше 80%. |
 | `{name}`: an account usage window is at least 95% used. | the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label) | `{name}`: в одному з вікон ліміту облікового запису використано щонайменше 95%. |
+| Reading on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Читає на `{name}` |
+| Read on `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name; the machine's in bb harness's "Read on \<machine\>") | Прочитано на `{name}` |
 
 ## The sidebar's usage panel
 

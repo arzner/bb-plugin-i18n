@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to delete queued message | Nachricht aus der Warteschlange konnte nicht gelöscht werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to delete queued message. | Nachricht aus der Warteschlange konnte nicht gelöscht werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to delete skill. | Skill konnte nicht gelöscht werden. | plugin skills (text) | `src/bb-0.50-25.json` |
+| Failed to delete thread. | Thread konnte nicht gelöscht werden. | index (errorMessage, text) | `src/bb-0.50-02.json` |
+| Failed to delete threads. | Threads konnten nicht gelöscht werden. | index (text) | `src/bb-0.50-02.json` |
+| Failed to disable plugin | Plugin konnte nicht deaktiviert werden |  | `src/bb-0.52-templates.json` |
 | Failed to edit | Bearbeiten fehlgeschlagen |  | `core.json` |
 | Failed to edit message | Nachricht konnte nicht bearbeitet werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
@@ -1005,11 +1011,5 @@
 | Make default | Als Standard festlegen | plugin bb-harness (text) | `src/bb-0.50-09.json` |
 | Make prompt box larger | Eingabefeld vergrößern |  | `src/bb-0.50-09.json` |
 | Make prompt box smaller | Eingabefeld verkleinern |  | `src/bb-0.50-09.json` |
-| Make sure no agent is still working in them. This can’t be undone. | Stell sicher, dass kein Agent mehr darin arbeitet. Das lässt sich nicht rückgängig machen. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Make the selected BB guide skills available to agents. | Die ausgewählten Skills von BB guide für Agents verfügbar machen. | plugin bb-guide (description) | `src/bb-0.50-35.json` |
-| Making a code… | Code wird erstellt… | SettingsView (text) | `src/bb-0.52-01.json` |
-| Manage | Verwalten | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.50-01.json` |
-| Manage bb and provider CLI updates across all machines. | Updates von bb und Anbieter-CLIs auf allen Rechnern verwalten. |  | `src/bb-0.50-09.json` |
-| Manage bb cloud AI for titles, commit messages, and voice input | bb cloud AI für Titel, Commit-Nachrichten und Spracheingabe verwalten | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

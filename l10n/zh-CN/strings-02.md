@@ -6,12 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex is authenticated with an API key, which has no subscription usage limits. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额。 | plugin provider-codex (message) | `src/bb-0.51-10.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex 使用 API 密钥进行身份验证，没有订阅用量限额，显示上次更新的数据。 |  | `core.json` |
+| Codex memory | Codex 记忆 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Codex Parent | Codex 父级 |  | `src/bb-0.51-01.json` |
 | Codex provider | Codex 提供商 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Codex provider routing changed; conversation history was preserved. | Codex 提供商路由已更改；对话历史已保留。 | plugin provider-codex (reason) | `src/bb-0.51-10.json` |
 | Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex 会以技能形式接收你选择的技能，ACP 智能体会获得额外的可写文件夹，omp 和 opencode 模型会显示由哪个服务运行，Codex 的 Ultrafast 档位有了专属图标。 |  | `src/bb-0.51-01.json` |
 | Codex threads route through these ChatGPT accounts. | Codex 对话通过这些 ChatGPT 账号运行。 | plugin account-pool (description) | `src/bb-0.51-01.json` |
+| Codex token exchange returned an invalid ID token. Start again. | Codex 令牌交换返回了无效的 ID 令牌，请重新开始。 |  | `src/bb-0.52-templates.json` |
 | Codex token exchange returned an invalid response. Start again. | Codex 令牌交换返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex update available | Codex 有可用更新 |  | `src/bb-0.51-01.json` |
+| Codex update is no longer available on this host. | 此主机上已不再提供 Codex 的更新。 |  | `src/bb-0.52-templates.json` |
 | Codex upstream base URL | Codex 上游基础 URL |  | `src/bb-0.51-01.json` |
 | Codex user code | Codex 用户代码 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
 | Codex, Claude Code and Pi updates available | Codex、Claude Code 和 Pi 有可用更新 |  | `src/bb-0.51-01.json` |
@@ -1005,11 +1011,5 @@
 | Failed to load message | 无法加载消息 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed to load models | 无法加载模型 | thread-and-compose (text) | `src/bb-0.51-07.json` |
 | Failed to load PDF: | 无法加载 PDF： | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
-| Failed to load projects. | 无法加载项目。 | root-compose (text) | `src/bb-0.51-12.json` |
-| Failed to load remote-access status: | 无法加载远程访问状态： | plugin connect (text) | `src/bb-0.51-02.json` |
-| Failed to load subagent activity. | 无法加载子智能体活动。 | thread-detail (label) | `src/bb-0.51-13.json` |
-| Failed to load suggestions | 无法加载建议 | plugin composer (text) | `src/bb-0.51-08.json` |
-| Failed to load Tailscale status: | 无法加载 Tailscale 状态： | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| Failed to load terminals. | 无法加载终端。 | ThreadTerminalPanel (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

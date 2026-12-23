@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Open source | ソースを開く | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
+| Open System Settings | システム設定を開く | SettingsView (text) | `src/bb-0.51-04.json` |
+| Open Tasks | タスクを開く | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Open terminal | ターミナルを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Open terminal link? | ターミナルのリンクを開きますか？ | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
+| Open TestFlight | TestFlight を開く | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
 | Open the bb app and scan this code: | bb アプリを開いて、このコードをスキャンしてください： | plugin connect (text) | `src/bb-0.52-03.json` |
 | Open the bb app download | bb アプリのダウンロードを開く | SettingsView (actionLabel) | `src/bb-0.52-01.json` |
 | Open the bb app in TestFlight | TestFlight で bb アプリを開く | SettingsView (label) | `src/bb-0.52-01.json` |
@@ -151,9 +157,11 @@
 | Personalize how bb looks and feels. | bb の見た目と使い心地をカスタマイズします。 | index, marketplace (description) | `src/bb-0.51-04.json` |
 | Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
+| Pi install is no longer available on this host. | このホストでは Pi のインストールを利用できなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Pi run failed | Pi の実行に失敗しました |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | Pi の実行が予期せず中断されました。自動再開は試行されていません |  | `src/bb-0.52-notices.json` |
+| Pi update is no longer available on this host. | このホストでは Pi のアップデートを利用できなくなりました。 |  | `src/bb-0.52-templates.json` |
 | pi's session file is not a valid pi session, so the conversation continues in a new session without its earlier context. | pi のセッションファイルが有効な pi セッションではないため、以前のコンテキストなしで新しいセッションで会話を続けます。 |  | `src/bb-0.52-notices.json` |
 | pi's session file was missing, so the conversation continues without its earlier context. | pi のセッションファイルがなかったため、以前のコンテキストなしで会話を続けます。 |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
@@ -1000,13 +1008,5 @@
 | Selection copied | 選択範囲をコピーしました | ThreadTerminalView (successMessage, text) | `src/bb-0.51-05.json` |
 | Select… | 選択… | ToolsView (text) | `src/bb-0.51-05.json` |
 | semver range | semver 範囲 | ToolsView (label) | `src/bb-0.51-07.json` |
-| Send | 送信 | plugin-frontend, plugin composer (text, send) | `src/bb-0.51-05.json` |
-| Send a follow-up | フォローアップを送信 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Send a follow-up message | フォローアップを送信 | thread-detail (text) | `src/bb-0.52-01.json` |
-| Send a follow-up to every --thread, in order | すべての --thread に順番にフォローアップを送信 | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
-| Send agent | エージェントに送る | plugin github (text) | `src/bb-0.51-09.json` |
-| Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | bb の改善のため、アプリの起動、セットアップの進み具合、機能の利用状況などの匿名の利用データを送信します。オフにすると、このサーバーではすぐに反映されます。 | SettingsView (description) | `src/bb-0.51-05.json` |
-| Send BB introduction | BB の紹介を送る | plugin bb-guide (label) | `src/bb-0.51-10.json` |
-| Send later | 後で送信 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

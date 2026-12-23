@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide | 非表示 | ProjectsSettingsSection, SettingsView, plugin mcp-gateway +2 (text, label) | `src/bb-0.51-03.json` |
+| Hide Claude Code's native subagent tools so agents use bb for delegation. Changes restart Claude before the next turn, preserving the conversation. | Claude Code 独自のサブエージェントのツールを隠し、エージェントが bb を使って委任するようにします。変更すると、次のターンの前に会話を保ったまま Claude を再起動します。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
+| Hide Claude Code's native Workflow tool for bb threads. | bb のスレッドで Claude Code 独自の Workflow ツールを隠します。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
+| Hide details | 詳細を隠す | OnboardingFirstRun, thread-detail (text) | `src/bb-0.51-03.json` |
+| Hide files | ファイルを隠す | plugin monaco-editor (aria-label, label, title) | `src/bb-0.51-08.json` |
+| Hide footer | フッターを隠す | index (text) | `src/bb-0.51-03.json` |
 | Hide from | 非表示にする場所： | plugin navigation (text) | `src/bb-0.51-08.json` |
 | Hide from footer | フッターから隠す | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | 一覧から隠す | plugin thread-list (label) | `src/bb-0.51-08.json` |
@@ -1009,11 +1015,5 @@
 | Open server settings | サーバー設定を開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open settings | 設定を開く | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/bb-0.51-04.json` |
 | Open settings to add or manage bb servers. | 設定を開いて bb サーバーを追加・管理します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open source | ソースを開く | ToolsView, plugin skills (label) | `src/bb-0.51-04.json` |
-| Open System Settings | システム設定を開く | SettingsView (text) | `src/bb-0.51-04.json` |
-| Open Tasks | タスクを開く | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Open terminal | ターミナルを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open terminal link? | ターミナルのリンクを開きますか？ | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
-| Open TestFlight | TestFlight を開く | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

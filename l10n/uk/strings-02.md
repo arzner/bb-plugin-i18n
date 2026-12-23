@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy update log | Копіювати журнал оновлення | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
+| Copy URL | Копіювати URL | plugin connect (aria-label) | `src/bb-0.52-04.json` |
+| Could not change provider availability. | Не вдалося змінити доступність провайдера. | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
+| Could not change whether bb requires sign-in. | Не вдалося змінити, чи вимагає bb вхід. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not check installed browsers. | Не вдалося перевірити встановлені браузери. | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check whether the checkout exists | Не вдалося перевірити, чи існує робоча копія | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Не вдалося перевірити, які ключі треба ввести знову. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy dev data path | Не вдалося скопіювати шлях до даних розробки |  | `src/bb-0.52-templates.json` |
 | Could not copy source checkout path | Не вдалося скопіювати шлях до робочої копії вихідного коду |  | `src/bb-0.52-templates.json` |
@@ -1006,11 +1012,5 @@
 | Host limits | Ліміти хостів | plugin concurrency-limit (title) | `src/bb-0.51-09.json` |
 | Host offline | Хост не в мережі | index (title) | `src/bb-0.51-03.json` |
 | Host paused | Хост призупинено | index (title) | `src/bb-0.51-03.json` |
-| Host removed | Хост видалено | index (title) | `src/bb-0.51-03.json` |
-| Host unavailable | Хост недоступний | plugin docs (text) | `src/bb-0.51-09.json` |
-| Host was removed. | Хост видалено. | index, plugin git (body, text) | `src/bb-0.51-03.json` |
-| Hosts | Хости | plugin keep-awake (title) | `src/bb-0.51-09.json` |
-| How devices reach this server | Як пристрої дістаються до цього сервера | AddMachineDialog (title) | `src/bb-0.51-03.json` |
-| How long a question card stays open waiting for your answer. | Як довго картка запитання лишається відкритою в очікуванні твоєї відповіді. | plugin ask-user-question (description) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

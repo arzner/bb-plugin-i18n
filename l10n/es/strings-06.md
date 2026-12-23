@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Vault | Bóveda | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Vault host | Host de la bóveda | plugin docs (aria-label) | `src/bb-0.51-10.json` |
+| Version | Versión | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
+| Video | Vídeo | ToolsView, thread-detail (label, text) | `src/bb-0.51-07.json` |
+| Video editor | Editor de vídeo | thread-detail (title) | `src/bb-0.51-07.json` |
+| View all | Ver todo | ToolsView (text) | `src/bb-0.51-07.json` |
+| View details | Ver detalles | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.51-07.json` |
+| View installed plugin | Ver plugin instalado | ToolsView (label) | `src/bb-0.51-07.json` |
+| View listing | Ver ficha | ToolsView (label) | `src/bb-0.51-07.json` |
+| View log | Ver registro | SettingsView, root-compose (label, openTooltip) | `src/bb-0.51-07.json` |
+| View on GitHub | Ver en GitHub | SettingsView (openLabel) | `src/bb-0.51-07.json` |
+| view on GitHub ↗ | ver en GitHub ↗ | plugin github (text) | `src/bb-0.51-11.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | Consulta el uso de proveedores en los ajustes del plugin y en una tarjeta opcional del pie de la barra lateral. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.51-10.json` |
 | View the failed bb update | Ver la actualización fallida de bb | SettingsView (openLabel) | `src/bb-0.51-07.json` |
 | Viewed | Visto | plugin git, thread-detail (text) | `src/bb-0.51-07.json` |
 | Viewed files | Archivos vistos | plugin git (text) | `src/bb-0.52-04.json` |

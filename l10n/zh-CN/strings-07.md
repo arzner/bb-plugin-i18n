@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-09.json` |
+| Unknown error | 未知错误 | SettingsView (text) | `src/bb-0.51-13.json` |
+| unknown error | 未知错误 |  | `src/bb-0.52-notices.json` |
+| Unknown folder resolution failure | 未知的文件夹解析错误 | plugin git (message) | `src/bb-0.52-02.json` |
+| Unknown machine | 未知机器 | plugin thread-list (label) | `src/bb-0.51-11.json` |
+| Unknown machine — contains a thread open in split | 未知机器 — 包含已在分屏中打开的对话 |  | `src/bb-0.52-templates.json` |
+| Unknown project | 未知项目 | SettingsView, plugin storage-retention (text) | `src/bb-0.51-13.json` |
+| unknown reason | 未知原因 | plugin connect (text) | `src/bb-0.51-05.json` |
+| Unlimited | 不限 | plugin concurrency-limit (placeholder) | `src/bb-0.51-08.json` |
+| Unlink | 取消关联 | plugin tasks (text, noneLabel) | `src/bb-0.51-11.json` |
+| Unpaid Services terms | Unpaid Services 条款 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Unpin | 取消置顶 | index (label) | `src/bb-0.51-07.json` |
 | Unpin thread context | 取消固定对话上下文 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Unread | 未读 |  | `src/bb-0.51-05.json` |
 | Unread thread failed | 未读对话：失败 | plugin-frontend (unread-error) | `src/bb-0.51-08.json` |

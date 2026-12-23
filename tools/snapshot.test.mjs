@@ -256,4 +256,25 @@ describe("the committed snapshot of bb's templates", () => {
   it("has a well-formed exclusion list", () => {
     expect(() => readExclusions(join(root, EXCLUSIONS_FILE))).not.toThrow();
   });
+
+  // What `npm run strings` and `npm run dict` warn about fails here (#273):
+  // each of bb's templates has a template in a language or sits in a group
+  // with its reason, and the list holds nothing a template covers or this
+  // bb no longer has. A new release's templates are triaged before its pull
+  // request (docs/RELEASE.md, step 1).
+  it("gives each of bb's templates a template in a language or an exclusion with its reason", () => {
+    const check = checkTemplates(templates, languageShapes(join(root, "dict")), readExclusions(join(root, EXCLUSIONS_FILE)));
+    expect(check.uncovered.map(listed), "no template in any language and no exclusion").toEqual([]);
+    expect(check.coveredExcluded.map(listed), "excluded, but a language's template covers it").toEqual([]);
+    expect(check.stale, `excluded, but not among the templates of bb ${meta.bbApp}`).toEqual([]);
+    expect(templateReport(check, meta.bbApp)).toHaveLength(1);
+  });
+
+  it("parks no template without a reason", () => {
+    const groups = JSON.parse(readFileSync(join(root, EXCLUSIONS_FILE), "utf8"));
+    expect(groups.filter((group) => /^Not looked at yet/u.test(group.why)).map((group) => group.why)).toEqual([]);
+  });
 });
+
+/** One of bb's templates as a failure lists it: its shape, where bb has it and as what. */
+const listed = (entry) => `${JSON.stringify(entry.shape)} (${entry.where.join(", ")}; ${entry.as.join(", ")})`;

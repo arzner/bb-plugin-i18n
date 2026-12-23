@@ -946,5 +946,57 @@
   {
     "en": "Filters: Type: Included in plugin, BB Official, User",
     "uk": "Фільтри: Тип: Входить до плагіна, BB Official, користувач"
+  },
+  {
+    "en": "Claude Code install is no longer available on this host.",
+    "uk": "Встановлення Claude Code більше недоступне на цьому хості."
+  },
+  {
+    "en": "Claude Code update is no longer available on this host.",
+    "uk": "Оновлення Claude Code більше недоступне на цьому хості."
+  },
+  {
+    "en": "Codex install is no longer available on this host.",
+    "uk": "Встановлення Codex більше недоступне на цьому хості."
+  },
+  {
+    "en": "Codex update is no longer available on this host.",
+    "uk": "Оновлення Codex більше недоступне на цьому хості."
+  },
+  {
+    "en": "Pi install is no longer available on this host.",
+    "uk": "Встановлення Pi більше недоступне на цьому хості."
+  },
+  {
+    "en": "Pi update is no longer available on this host.",
+    "uk": "Оновлення Pi більше недоступне на цьому хості."
+  },
+  {
+    "en": "This ACP agent install is not available on this host.",
+    "uk": "Встановлення цього агента ACP недоступне на цьому хості."
+  },
+  {
+    "en": "This ACP agent update is not available on this host.",
+    "uk": "Оновлення цього агента ACP недоступне на цьому хості."
+  },
+  {
+    "en": "Set tokenId in the plugin's settings.",
+    "uk": "Вкажи tokenId у налаштуваннях плагіна."
+  },
+  {
+    "en": "Set tokenSecret in the plugin's settings.",
+    "uk": "Вкажи tokenSecret у налаштуваннях плагіна."
+  },
+  {
+    "en": "Set tokenId and tokenSecret in the plugin's settings.",
+    "uk": "Вкажи tokenId і tokenSecret у налаштуваннях плагіна."
+  },
+  {
+    "en": "Codex token exchange returned an invalid ID token. Start again.",
+    "uk": "Обмін токенами Codex повернув некоректний ID-токен. Почни знову."
+  },
+  {
+    "en": "Codex ID token does not include a ChatGPT account id. Start again.",
+    "uk": "ID-токен Codex не містить ID облікового запису ChatGPT. Почни знову."
   }
 ]

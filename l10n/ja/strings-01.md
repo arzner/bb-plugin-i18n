@@ -720,6 +720,7 @@
 | Claude Code exceeded the configured budget. | Claude Code が設定された予算を超えました。 |  | `src/bb-0.52-notices.json` |
 | Claude Code exhausted structured output retries. | Claude Code が構造化出力の再試行を使い切りました。 |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code の実行中に失敗しました。 |  | `src/bb-0.52-notices.json` |
+| Claude Code install is no longer available on this host. | このホストでは Claude Code のインストールを利用できなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code は API キー、クラウドプロバイダー、または \`claude setup-token\` のトークンでサインインしているため、プランの使用量を読み取れません。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code は API キー、クラウドプロバイダー、または \`claude setup-token\` のトークンでサインインしているため、プランの使用量を読み取れません。前回の更新内容を表示しています。 |  | `core.json` |
 | Claude Code memory | Claude Code のメモリ | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
@@ -731,6 +732,7 @@
 | Claude Code subagent setting changed | Claude Code のサブエージェントの設定が変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code threads on every machine route through these accounts. | すべてのマシンの Claude Code スレッドは、これらのアカウント経由で振り分けられます。 | plugin account-pool (description) | `src/bb-0.52-03.json` |
 | Claude Code update available | Claude Code のアップデートがあります |  | `src/bb-0.52-04.json` |
+| Claude Code update is no longer available on this host. | このホストでは Claude Code のアップデートを利用できなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Claude Code writable folders changed | Claude Code の書き込み可能なフォルダーが変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
 | Claude session failed to initialize | Claude のセッションを初期化できませんでした | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
@@ -850,14 +852,18 @@
 | Codex authorization returned an invalid response. Start again. | Codex の認可から無効な応答が返されました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
 | Codex authorization URL | Codex の認可 URL |  | `src/bb-0.52-templates.json` |
 | Codex authorization was declined. Start again. | Codex の認可が拒否されました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
+| Codex ID token does not include a ChatGPT account id. Start again. | Codex の ID トークンに ChatGPT のアカウント ID が含まれていません。最初からやり直してください。 |  | `src/bb-0.52-templates.json` |
+| Codex install is no longer available on this host. | このホストでは Codex のインストールを利用できなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。 | plugin provider-codex (message) | `src/bb-0.51-09.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。前回の更新内容を表示しています。 |  | `core.json` |
 | Codex memory | Codex のメモリ | plugin provider-codex (label) | `src/bb-0.51-09.json` |
 | Codex provider | Codex プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Codex provider routing changed; conversation history was preserved. | Codex プロバイダーのルーティングが変更されました。会話の履歴は保持されています。 | plugin provider-codex (reason) | `src/bb-0.51-09.json` |
 | Codex threads route through these ChatGPT accounts. | Codex スレッドは、これらの ChatGPT アカウント経由で振り分けられます。 | plugin account-pool (description) | `src/bb-0.52-03.json` |
+| Codex token exchange returned an invalid ID token. Start again. | Codex のトークン交換から無効な ID トークンが返されました。最初からやり直してください。 |  | `src/bb-0.52-templates.json` |
 | Codex token exchange returned an invalid response. Start again. | Codex のトークン交換から無効な応答が返されました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
 | Codex update available | Codex のアップデートがあります |  | `src/bb-0.52-04.json` |
+| Codex update is no longer available on this host. | このホストでは Codex のアップデートを利用できなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Codex user code | Codex のユーザーコード | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
 | Cold storage | コールドストレージ | plugin storage-retention (text, title) | `src/bb-0.51-07.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | コールドストレージは、アーカイブ済みのスレッドを bb のデータベースから圧縮ファイルに移します。 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1007,11 +1013,5 @@
 | Copy address | アドレスをコピー | plugin tailscale (label) | `src/bb-0.51-07.json` |
 | Copy branch name | ブランチ名をコピー | plugin git, plugin theme-preview, thread-detail (text, copyLabel) | `src/bb-0.51-02.json` |
 | Copy checkout value | 作業コピーの値をコピー | plugin git (label) | `src/bb-0.51-07.json` |
-| Copy Claude authorization URL | Claude の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
-| Copy code | コードをコピー | AddMachineDialog, plugin connect, thread-detail (copyLabel, label) | `src/bb-0.51-02.json` |
-| Copy code login (headless) | コードをコピーしてログイン（ヘッドレス） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Copy Codex authorization URL | Codex の認可 URL をコピー |  | `src/bb-0.52-templates.json` |
-| Copy Codex sign-in code | Codex のサインインコードをコピー | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
-| Copy command | コマンドをコピー | AddMachineDialog, SettingsView (actionTooltip, text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
