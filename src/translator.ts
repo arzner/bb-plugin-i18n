@@ -823,6 +823,8 @@ const MCP_CARD_LABELS: ReadonlySet<string> = new Set([
 ]);
 /** The import card's title starts so; its one row of bb's is the machine's (the others are servers'). */
 const MCP_IMPORT_TITLE = "Import ";
+/** The audience picker in a row of a card (`ei`: Radix's radio group in the value's place). */
+const MCP_CARD_PICKER = ':scope > dd > [role="radiogroup"]';
 const MCP_IMPORT_LABEL = "Machine";
 /** bb's labels of a row around a free name: a project's and another thread's switch (the change card). */
 const MCP_CARD_LABEL_SHAPES = /^(?:This project \(.+\)|Project .+|Thread .+)$/s;
@@ -4784,7 +4786,8 @@ export class Translator {
    * by the row's label read in English as bb wrote it: a row whose label
    * is none of bb's (`MCP_CARD_LABELS`, `MCP_CARD_LABEL_SHAPES`; in the
    * import card, whose title starts with "Import ", every row but the
-   * machine's) is a server's, its label, value and line all its own; a
+   * machine's, the last before the picker's) is a server's, its label,
+   * value and line all its own; the audience picker's rows are bb's; a
    * value in code's font (an address, a short name, tools); the value of a
    * machine's and a name's row, the line under the headers' (their names).
    * A header named "Key" or a tool named "Default" stays so.
@@ -4794,15 +4797,27 @@ export class Translator {
     const label = row?.firstElementChild ?? null;
     if (label === null || label.localName !== "dt") return false;
     const english = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    // The audience picker's rows (`ei`: a radio group in the value's place)
+    // are bb's in every card.
+    if (row!.querySelector(MCP_CARD_PICKER) !== null) return false;
     // The import card (titled "Import <server>?" or "Import 3 connections?")
-    // has a row per server, labelled by its name, and bb's "Machine".
+    // has a row per server, labelled by its name, then bb's "Machine", the
+    // last row before the picker's.
     const card = label.closest("section");
     const importing = card !== null && (this.originalAttribute(card, "aria-label") ?? "").startsWith(MCP_IMPORT_TITLE);
-    const bbs = importing ? english === MCP_IMPORT_LABEL : MCP_CARD_LABELS.has(english) || MCP_CARD_LABEL_SHAPES.test(english);
+    const bbs = importing
+      ? english === MCP_IMPORT_LABEL && this.lastMcpRow(row!)
+      : MCP_CARD_LABELS.has(english) || MCP_CARD_LABEL_SHAPES.test(english);
     if (element === label) return !bbs;
     if (!bbs) return true;
     if (element.previousElementSibling === null) return element.classList.contains("font-mono") || MCP_CARD_NAMED_VALUES.has(english);
     return MCP_CARD_NAMED_DETAILS.has(english);
+  }
+
+  /** Whether `row`, a row of an MCP gateway card (`MCP_CARD_ROW`), is the last before the audience picker's rows, or the last of all. */
+  private lastMcpRow(row: Element): boolean {
+    const next = row.nextElementSibling;
+    return next === null || next.querySelector(MCP_CARD_PICKER) !== null;
   }
 
   /**

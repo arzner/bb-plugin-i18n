@@ -584,6 +584,9 @@ describe("extract", () => {
         // A name declared again in a block or a function inside, and a local value named like the builder (review of #419).
         "  {let S=`Fixture outer only`;{let S=`Fixture inner label`;rows.push(Ot(S,`x`))}const f=S=>Ot(S,`x`);f(1)}",
         "  const local=Ot=>Ot(`Fixture shadowed label`,`Fixture shadowed value`);local(Px);",
+        "  {let L=`Fixture loop outer`;for(let L of C.list)rows.push(Ot(L,`x`));try{f()}catch(L){rows.push(Ot(L,`x`))}}",
+        // A caught error named like the builder holds in its `catch` only: the call after it is the builder's.
+        "  try{f()}catch(Ot){g(Ot)}rows.push(Ot(`Fixture after catch`,`x`));",
         "  return{rows,warnings:[{value:`x`,note:`Fixture value without detail`}],message:`Fixture message`}}",
       ].join("\n"),
     );
@@ -846,6 +849,7 @@ describe("extract", () => {
     // card's row holds: another builder's, a value without a detail, a local
     // name passed to no builder.
     expect(byText.get("Fixture inner label"), "Fixture inner label").toEqual({ en: "Fixture inner label", ...as(CARD_ROW_LABEL) });
+    expect(byText.get("Fixture after catch"), "Fixture after catch").toEqual({ en: "Fixture after catch", ...as(CARD_ROW_LABEL) });
     for (const absent of [
       "all",
       "every",
@@ -854,6 +858,7 @@ describe("extract", () => {
       "Fixture value without detail",
       "Fixture unused label",
       "Fixture outer only",
+      "Fixture loop outer",
       "Fixture shadowed label",
       "Fixture shadowed value",
     ]) {

@@ -921,6 +921,12 @@ function shadows(node, name) {
     if (node.body !== undefined) ts.forEachChild(node.body, visit);
     return found;
   }
+  // A loop's own declaration (`for (let N of …)`) and a caught error's (`catch (N)`).
+  if (ts.isForStatement(node) || ts.isForInStatement(node) || ts.isForOfStatement(node)) {
+    const list = node.initializer;
+    return list !== undefined && ts.isVariableDeclarationList(list) && list.declarations.some((declaration) => bindingNames(declaration.name).includes(name));
+  }
+  if (ts.isCatchClause(node)) return node.variableDeclaration !== undefined && bindingNames(node.variableDeclaration.name).includes(name);
   if (!ts.isBlock(node) && !ts.isCaseClause(node) && !ts.isDefaultClause(node)) return false;
   return node.statements.some(
     (statement) =>
@@ -1161,8 +1167,9 @@ function boundLocally(identifier) {
       ts.isFunctionLike(node) ||
       (blockScoped &&
         (ts.isBlock(node) || ts.isCaseBlock(node) || ts.isForStatement(node) || ts.isForInStatement(node) || ts.isForOfStatement(node)));
+    // A caught error's name holds in its `catch` only.
     let scope = declaration.parent;
-    while (scope && !isScope(scope)) scope = scope.parent;
+    if (!ts.isCatchClause(scope)) while (scope && !isScope(scope)) scope = scope.parent;
     return scope !== undefined && identifier.pos >= scope.pos && identifier.end <= scope.end;
   };
   for (let scope = identifier.parent; scope && !ts.isSourceFile(scope); scope = scope.parent) {

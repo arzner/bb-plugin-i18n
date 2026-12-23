@@ -605,8 +605,11 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
         mcpCard("Import 2 connections?", [
           { id: "server", label: "linear", value: "https://mcp.linear.app/mcp", mono: true, detail: "From Claude Code, ~/.claude.json. You enter next: LINEAR_KEY" },
           { id: "machine", label: "Machine", value: "studio-mac", detail: "Project /work/api. Only the definitions are copied: no keys, and nothing runs." },
-          { id: "bare", label: "Machine", value: "studio-mac", detail: "Only the definitions are copied: no keys, and nothing runs." },
         ]) +
+          mcpCard("Import linear?", [
+            { id: "single", label: "linear", value: "https://mcp.linear.app/mcp", mono: true, detail: "From Codex, ~/.codex/config.toml" },
+            { id: "bare", label: "Machine", value: "studio-mac", detail: "Only the definitions are copied: no keys, and nothing runs." },
+          ]) +
           mcpCard("Remove Linear?", [
             { id: "used", label: "Used by", value: "Every project", detail: "Every thread in every project can use it." },
             { id: "deleted", label: "Also deleted", value: "its switches" },
@@ -630,12 +633,21 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
           { id: "tools", label: "Turn on tools", value: "Default", mono: true, detail: "Someone switched these off. They come back for every agent." },
           { id: "short", label: "Short name", value: "Key", mono: true },
         ]) +
-          mcpCard("Import 2 connections?", [
-            // A server named like one of bb's labels; its transport is no address.
-            { id: "server", label: "Protocol", value: "stdio", detail: "From Codex, ~/.codex/config.toml" },
-            { id: "other", label: "Key", value: "https://mcp.example.com/mcp", mono: true, detail: "From Claude Code, ~/.claude.json" },
-            { id: "machine", label: "Machine", value: "Protocol", detail: "Only the definitions are copied: no keys, and nothing runs." },
-          ]),
+          mcpCard(
+            "Import 3 connections?",
+            [
+              // Servers named like bb's labels, "Machine" too; a transport is no address.
+              { id: "server", label: "Protocol", value: "stdio", detail: "From Codex, ~/.codex/config.toml" },
+              { id: "other", label: "Key", value: "https://mcp.example.com/mcp", mono: true, detail: "From Claude Code, ~/.claude.json" },
+              { id: "named", label: "Machine", value: "https://machine.example.com/mcp", mono: true, detail: "From Gemini, ~/.gemini/settings.json" },
+              // bb's own row of the machine, the last before the audience picker's.
+              { id: "machine", label: "Machine", value: "Protocol", detail: "Only the definitions are copied: no keys, and nothing runs." },
+            ],
+            [
+              { id: "projects", label: "Projects", options: ["All projects", "This project (QA)"], detail: "Every project, now and later." },
+              { id: "threads", label: "Threads", options: ["Every thread", "This thread only"], detail: "Every thread there can use it." },
+            ],
+          ),
       );
       expect(text("name-value")).toBe("Key \u2192 Default");
       expect(text("headers-value")).toBe(label("Delete every stored header"));
@@ -649,6 +661,14 @@ describe.each(REGISTRY)("text bb's servers write that stayed English, in %s", (l
       expect(text("server-value")).toBe("stdio");
       expect(text("server-detail")).toBe("From Codex, ~/.codex/config.toml");
       expect(text("other-label")).toBe("Key");
+      expect(text("named-label")).toBe("Machine");
+      // The import card's audience picker is bb's (review of #419).
+      expect(text("projects-label")).toBe(label("Projects"));
+      expect(text("projects-detail")).toBe(label("Every project, now and later."));
+      expect(text("projects-option-0")).toBe(label("All projects"));
+      // German writes "Threads" as English does.
+      expect(text("threads-label")).toBe(translateValue(dictionary, "Threads", templates) ?? "Threads");
+      expect(text("threads-detail")).toBe(label("Every thread there can use it."));
       expect(text("short-label")).toBe(label("Short name"));
       expect(text("short-value")).toBe("Key");
     });

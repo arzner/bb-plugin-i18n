@@ -1332,8 +1332,10 @@ On the page the connection's own names and values in those rows stay as
 written, also where they read like one of bb's words ("Key", "Default"):
 a value in code's font (an address, a short name, tools), the value of
 the machine's and the name's row, the line under the headers' row, and in
-the import card ("Import …?") every row but the machine's, each a server's
-(translator.ts `mcpCardShowsName`, told by the row's label in English).
+the import card ("Import …?") every row but bb's machine row (the last
+before the audience picker's) and the picker's, each a server's
+(translator.ts `mcpCardShowsName`, told by the row's label in English and
+its place).
 
 ### Strings seen at runtime
 
