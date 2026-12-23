@@ -46,6 +46,7 @@
 | 7 day | 7일 | plugin account-pool (long) | `src/bb-0.52-04.json` |
 | 9 open | 9개 열림 | ToolsView (text) | `src/bb-0.51-01.json` |
 | A BB environment now uses this worktree | 이제 BB 환경이 이 워크트리를 사용합니다 | plugin storage-retention (inUseByBb) | `src/bb-0.51-07.json` |
+| A bb mcp-gateway command run in this thread asks. | 이 스레드에서 실행된 bb mcp-gateway 명령이 요청합니다. |  | `src/bb-0.52-mcp-cards.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | \`bb mcp-gateway list\`에 표시되는 연결의 짧은 이름 또는 ID | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A harness tuned for bb, based on pi-durable: an agent that runs inside the bb server, with no machine of its own. | pi-durable 기반으로 bb에 맞춘 하네스입니다. bb 서버 안에서 실행되며 자체 머신이 없는 에이전트입니다. | marketplace, plugin bb-harness (description, manifest.description) | `src/bb-0.52-01.json` |
 | A header sent with every request, as "Name: value". Repeat for more. Prefer --bearer-stdin for a token | 모든 요청과 함께 보내는 헤더("Name: value" 형식). 여러 개면 반복합니다. 토큰에는 --bearer-stdin을 권장합니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -375,6 +376,7 @@
 | Auto allows one thread per available processor. | 자동은 사용 가능한 프로세서마다 스레드 하나를 허용합니다. | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | 자동 병합 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | 자동 병합 켜짐 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| auto-merge on | 자동 병합 켜짐 |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | 자동 압축 버퍼 |  | `src/claude-code-context.json` |
 | Automatic | 자동 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic context compaction was interrupted | 자동 컨텍스트 압축이 중단됨 |  | `src/bb-0.52-notices.json` |
@@ -486,6 +488,7 @@
 | Blocked | 차단됨 | SettingsView, plugin github-pr-status (text) | `src/bb-0.51-01.json` |
 | Blocked by a plugin | 플러그인이 차단함 | index (title) | `src/bb-0.51-01.json` |
 | Blocked by rules | 규칙에 의해 차단됨 | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| blocked by rules | 규칙에 의해 차단됨 |  | `src/bb-0.52-pr-status.json` |
 | Blue | 파란색 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | 보드 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | 굵게 | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -805,6 +808,7 @@
 | Closed | 닫힘<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | 닫힘<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | 닫힘<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | 닫힘<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | 에이전트 닫음 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | 에이전트 닫는 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | 클라우드 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -1010,8 +1014,5 @@
 | Copy marketplace link | 마켓플레이스 링크 복사 | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Mermaid 소스 복사 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | 메시지 복사 | thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Copy notification | 알림 복사 | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
-| Copy on select | 선택 시 복사 | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | 페어링 코드 복사 | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -200,6 +200,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | revoke (a signed-in device) | 撤銷 | |
 | MCP connection (an MCP server connected to bb) | MCP 連線 | |
 | header (HTTP request header) | 標頭 | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | 開關（其開關） | |
 | script (bb harness, background script) | 指令碼；「背景指令碼」 | |
 | gateway (MCP gateway) | 閘道 | |
 | Early access (tag after a plugin name) | 搶先體驗 | |
@@ -915,6 +916,7 @@ it.
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | 開啟 |
 | draft (a pull request's state; `markup: github-pr-state`) | 草稿 |
 | merged (a pull request's state; `markup: github-pr-state`) | 已合併 |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | 開啟 |
 | closed (a pull request's state; `markup: github-pr-state`) | 已關閉 |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | 開啟 |
 | closed (an issue's state; `markup: github-issue-state`) | 已關閉 |

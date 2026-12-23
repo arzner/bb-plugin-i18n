@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6437 |
+| translated | 6443 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 848 |
-| hints with the name their place shows | 272 |
+| templates | 856 |
+| hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 27 |
+| context-dependent translations | 32 |
 | sentences translated as one unit | 131 |
 | window titles | 37 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Closing agent |
-| [2](strings-02.md) | Cloud | Failed to close terminal. |
-| [3](strings-03.md) | Failed to connect to bb on this device | Machine removed |
-| [4](strings-04.md) | Machine setup cancelled | Plugin installation queued |
-| [5](strings-05.md) | Plugin installed | Selected microphone is unavailable. |
-| [6](strings-06.md) | Selected microphone was not found | Tomorrow morning |
-| [7](strings-07.md) | Too many sign-in attempts from this netw… | 🧠 Extended |
+| [1](strings-01.md) | % left | closed |
+| [2](strings-02.md) | Closed agent | Failed to check thread state |
+| [3](strings-03.md) | Failed to clean up plugin cache | Machine name |
+| [4](strings-04.md) | Machine name or id (defaults to the serv… | Plugin examples |
+| [5](strings-05.md) | Plugin files are missing. | Select the next visible right-panel tab,… |
+| [6](strings-06.md) | Select the previous model of the compose… | Toggle panel full screen |
+| [7](strings-07.md) | Toggle queued messages | 🧠 Extended |
 
 ## Templates
 
@@ -939,6 +939,14 @@ examples of the numbers it is used for.
 | Its tools are named `{name}`\_\_\<tool\>. | Ihre Tools heißen `{name}`\_\_\<tool\>. |
 | Now `{name}`. Its sign-in is forgotten. | Derzeit `{name}`. Ihre Anmeldung wird verworfen. |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | Projekt `{name}`. Nur die Definitionen werden kopiert: keine Schlüssel, und nichts wird ausgeführt. |
+| its stored header (`{name}`), its sign-in, its switches | ihr gespeicherter Header (`{name}`), ihre Anmeldung und ihre Schalter |
+| its stored headers (`{name}`), its sign-in, its switches | ihre gespeicherten Header (`{name}`), ihre Anmeldung und ihre Schalter |
+| its stored header (`{name}`), its switches | ihr gespeicherter Header (`{name}`) und ihre Schalter |
+| its stored headers (`{name}`), its switches | ihre gespeicherten Header (`{name}`) und ihre Schalter |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | Die Adresse enthält „`{name}`“ im Pfad, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | Die Adresse enthält „`{name}`“, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: Die Adresse enthält „`{name2}`“ im Pfad, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`: Die Adresse enthält „`{name2}`“, was nach Zugangsdaten aussieht. Dieser Wert würde gespeichert und als Teil der Adresse angezeigt; ein Schlüssel gehört in einen Header, den du eingibst. |
 | `{n}` keys, which you enter next | **1:** `{n}` Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` Schlüssel, die du als Nächstes eingibst |
 | `{n}` new keys, which you enter next | **1:** `{n}` neuer Schlüssel, den du als Nächstes eingibst<br>**0, 2, 3:** `{n}` neue Schlüssel, die du als Nächstes eingibst |
 
@@ -1226,6 +1234,12 @@ in its place, never for another label of the same shape.
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Update von `{name}` fehlgeschlagen |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Installationsprotokoll von `{name}` |
 | `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | Update-Protokoll von `{name}` |
+| Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | Anhang „`{name}`“ entfernen |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request #`{name}`, {label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request `{name}`: {label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Worktree `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Konflikte mit `{name}` |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | hinter `{name}` |
 
 ## The sidebar's usage panel
 
@@ -1306,6 +1320,11 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | Von | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | *kept in English on purpose* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| Open | in the plugin "bb--github-pr-status" | Offen | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action |
+| open | in the plugin "bb--github-pr-status" | offen | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | Entwurf | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | gemergt | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | geschlossen | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 
 ## Sentences translated as one unit
 

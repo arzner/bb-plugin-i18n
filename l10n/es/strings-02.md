@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy pairing code | Copiar código de vinculación | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
+| Copy path | Copiar ruta | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
+| Copy relative path | Copiar ruta relativa | plugin monaco-editor (label) | `src/bb-0.51-08.json` |
 | Copy setup log | Copiar registro de instalación | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
 | Copy source checkout path | Copiar ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Copy the upgrade command | Copiar el comando de actualización | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
@@ -390,6 +393,7 @@
 | Downloaded | Descargado | update-state (label) | `src/bb-0.51-02.json` |
 | Draft | Borrador | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-08.json` |
 | draft | borrador<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
+| draft | borrador<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Draft saved | Borrador guardado | plugin drafts (text) | `src/bb-0.51-08.json` |
 | Drafts | Borradores | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Drag to reorder. | Arrastra para reordenar. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1009,8 +1013,5 @@
 | Hide from footer | Ocultar del pie | index (text) | `src/bb-0.51-03.json` |
 | Hide from list | Ocultar de la lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | Ocultar de la barra lateral | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
-| Hide notifications | Ocultar notificaciones | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
-| Hide right panel | Ocultar panel derecho | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from sidebar | Приховати з бічної панелі | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| Hide machines | Приховати машини | SettingsView (text) | `src/bb-0.51-03.json` |
+| Hide notifications | Приховати сповіщення | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | Приховати праву панель | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
 | Hide source | Приховати вихідний код | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Hide terminal | Приховати термінал | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
@@ -168,7 +171,7 @@
 | It is no longer a worktree of this repository | Воно більше не є робочим деревом цього репозиторію | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Можливо, його прибрало редагування або приховало очищення контексту. | thread-detail (description) | `src/bb-0.51-03.json` |
 | It may include breaking changes, so bb won’t install it until you review it. | Він може містити несумісні зміни, тому bb не встановить його, доки ти його не переглянеш. | ToolsView (text) | `src/bb-0.51-03.json` |
-| It says: | Відповідь: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It says: | Причина: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Її відкрили в bb на іншому комп’ютері. | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | Його збережено в полі введення, тож можна повторити. | thread-and-compose (description) | `src/bb-0.51-03.json` |
 | Italic | Курсив | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -176,6 +179,8 @@
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Його коміти, що не належать жодній гілці чи тегу, стають недосяжними, і git видалить їх під час пізнішого очищення. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | Його сервер розробки працює. BB зупинить його, а потім видалить його базу даних, журнали й файли тредів. Робоча копія вихідного коду лишається. Цю дію не можна скасувати. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
 | Its priority, enabled state, and pinned conversations are unchanged. | Його пріоритет, стан увімкнення й закріплені розмови не зміняться. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| its sign-in, its switches | його вхід і перемикачі |  | `src/bb-0.52-mcp-cards.json` |
+| its switches | його перемикачі |  | `src/bb-0.52-mcp-cards.json` |
 | Its uncommitted and untracked changes are deleted. | Його незакомічені й невідстежувані зміни буде видалено. | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
 | Join Discord | Приєднатися до Discord | SettingsView (openLabel) | `src/bb-0.51-03.json` |
 | Join iOS TestFlight | Приєднатися до iOS TestFlight | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -514,6 +519,7 @@
 | MERGED | ЗЛИТО | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | Злито | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | merged | злито<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | злито<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merging pull request | Злиття пул-реквесту | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Діаграма Mermaid | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | Message | Повідомлення | ThreadOutline (text) | `src/bb-0.51-04.json` |
@@ -966,9 +972,11 @@
 | OPEN | ВІДКРИТО | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | Відкрити | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
 | Open | Відкрито<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
+| Open | Відкрито<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action | `context.json` |
 | open | відкрити<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | відкрито<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | відкрито<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | відкрито<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Створи issue на GitHub, щоб повідомити про помилку або запропонувати функцію. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Відкрий теку нотаток із цієї машини або під’єднаного хоста. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | Відкрити вкладку в додатковій панелі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1011,10 +1019,5 @@
 | Open on GitHub ↗ | Відкрити на GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
 | Open on skills.sh | Відкрити на skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
 | Open or close the focused composer's model picker. | Відкрити або закрити вибір моделі в полі введення у фокусі. | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open plugin | Відкрити плагін | PluginNotificationDescription (text) | `src/bb-0.51-04.json` |
-| Open preview | Відкрити перегляд | ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
-| Open PRs | Відкриті PR | ToolsView (label) | `src/bb-0.51-04.json` |
-| Open quick palette | Відкрити швидку палітру | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open server settings | Відкрити налаштування серверів | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

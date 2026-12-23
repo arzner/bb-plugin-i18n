@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
+| Closing agent | Schließt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 | Cloud | *same as English* | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
 | Cloud (detected) | Cloud (erkannt) |  | `src/bb-0.52-02.json` |
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/bb-0.51.json` |
@@ -753,6 +756,7 @@
 | Downloaded | Heruntergeladen | update-state (label) | `src/bb-0.50-26.json` |
 | Draft | Entwurf | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.50-29.json` |
 | draft | Entwurf<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
+| draft | Entwurf<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Draft Pull Request | Pull-Request-Entwurf |  | `src/bb-0.50-08.json` |
 | Draft saved | Entwurf gespeichert | plugin drafts (text) | `src/bb-0.50-29.json` |
 | Drafts | Entwürfe | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
@@ -1008,8 +1012,5 @@
 | Failed to change the bb CLI install. | Die Installation der bb CLI konnte nicht geändert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to change when the queued message sends | Sendezeit der Nachricht in der Warteschlange konnte nicht geändert werden | QueuedMessagesList (fallbackMessage) | `src/bb-0.50-19.json` |
 | Failed to check thread state | Thread-Status konnte nicht geprüft werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to clean up plugin cache | Plugin-Cache konnte nicht bereinigt werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to clear Goal. | Ziel konnte nicht gelöscht werden. | plugin provider-codex (failureMessage) | `src/bb-0.50-32.json` |
-| Failed to close terminal. | Terminal konnte nicht geschlossen werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

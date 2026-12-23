@@ -154,5 +154,35 @@
     "ja": "イメージ",
     "plugin": "environment-modal-sandbox",
     "note": "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)"
+  },
+  {
+    "en": "Open",
+    "ja": "オープン",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, the only \"Open\" the plugin writes (`Y.open.label`): the state pill of a thread's info row (`Ds`), the icon's title and tooltip line alone (`xo`, `Gs`), and the first piece of its joined labels (#404); the general \"Open\" is the action"
+  },
+  {
+    "en": "open",
+    "ja": "オープン",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, \"Pull request #12, open, checks failing\", #404)"
+  },
+  {
+    "en": "draft",
+    "ja": "下書き",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "merged",
+    "ja": "マージ済み",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
+  },
+  {
+    "en": "closed",
+    "ja": "クローズ",
+    "plugin": "bb--github-pr-status",
+    "note": "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)"
   }
 ]

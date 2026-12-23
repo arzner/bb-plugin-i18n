@@ -67,6 +67,7 @@
 | 7 day | 7 天 | plugin account-pool (long) | `src/bb-0.51-01.json` |
 | 9 open | 9 个未完成 | ToolsView (text) | `src/bb-0.51-14.json` |
 | A BB environment now uses this worktree | 现在有一个 BB 环境正在使用此工作树 | plugin storage-retention (inUseByBb) | `src/bb-0.51-10.json` |
+| A bb mcp-gateway command run in this thread asks. | 此对话中运行的 bb mcp-gateway 命令发起了请求。 |  | `src/bb-0.52-mcp-cards.json` |
 | A changed service URL must be tested before it can be saved. | 更改后的服务 URL 必须先测试才能保存。 |  | `src/bb-0.51-01.json` |
 | A connection's short name or id, from \`bb mcp-gateway list\` | 连接的短名称或 ID，来自 \`bb mcp-gateway list\` | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | A dark Monokai-family palette for bb: one meaning per hue, a single text ladder, and a matching terminal. | 一套适用于 bb 的深色 Monokai 系配色：每种色相一种含义、单一文本层级，并配有相应的终端配色。 |  | `src/bb-0.51-01.json` |
@@ -460,6 +461,7 @@
 | Auto Free | Auto（免费） |  | `src/bb-0.51-01.json` |
 | Auto-merge | 自动合并 | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
 | Auto-merge on | 自动合并已开启 | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
+| auto-merge on | 自动合并已开启 |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | 自动压缩缓冲区 |  | `src/bb-0.51-01.json` |
 | Automatic | 自动 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-11.json` |
 | Automatic (Markdown PRO) | 自动（Markdown PRO） |  | `src/bb-0.51-01.json` |
@@ -591,6 +593,7 @@
 | Blocked by a plugin | 被插件阻止 | index (title) | `src/bb-0.51-05.json` |
 | Blocked by hooks | 被钩子阻止 |  | `src/bb-0.51-01.json` |
 | Blocked by rules | 被规则阻止 | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
+| blocked by rules | 被规则阻止 |  | `src/bb-0.52-pr-status.json` |
 | Blog | 博客 |  | `src/bb-0.51-01.json` |
 | Blog — bb | 博客 — bb |  | `src/bb-0.51-01.json` |
 | Blue | 蓝色 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-12.json` |
@@ -994,6 +997,7 @@
 | Closed | 已关闭<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | 已关闭<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | 已关闭<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | 已关闭<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
 | Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -1009,8 +1013,5 @@
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 仅代码模式：智能体编写调用工具的脚本。两者：它也可以直接调用每个工具。仅直接：不使用脚本。更改从对话的下一条消息开始生效。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | 代码主题 JSON 必须包含非空名称 | index (message) | `src/bb-0.51-06.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 代码主题名称可使用字母、数字、“.”、“\_”、“:”和“-”，且不能以“.”开头 | index (text) | `src/bb-0.51-06.json` |
-| Codex | *same as English* | plugin account-pool (text, label, title) | `src/bb-0.51-08.json` |
-| Codex account | Codex 账号 | plugin account-pool (label) | `src/bb-0.51-08.json` |
-| Codex account could not be saved. Start again. | 无法保存 Codex 账号，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

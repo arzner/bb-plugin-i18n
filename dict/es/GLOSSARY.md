@@ -127,6 +127,7 @@ end. The dictionary awaits a review by a native speaker.
 | revoke (a signed-in device) | revocar | |
 | MCP connection (an MCP server connected to bb) | conexión MCP | |
 | header (HTTP request header) | encabezado | |
+| switches (an MCP connection's on/off switches for projects and threads; the remove card's "Also deleted", #427) | sus interruptores | |
 | script (bb harness, background script) | script; «Script en segundo plano» | |
 | gateway (MCP gateway) | pasarela | |
 | Early access (tag after a plugin name) | Acceso previo | short: the tag shares the settings sidebar row with the plugin name; the full «Acceso anticipado» stays in the plugin name |
@@ -805,6 +806,7 @@ primeras líneas: 5000 de 12.000 en total.»
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | abierta |
 | draft (a pull request's state; `markup: github-pr-state`) | borrador |
 | merged (a pull request's state; `markup: github-pr-state`) | fusionada |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | Abierta |
 | closed (a pull request's state; `markup: github-pr-state`) | cerrada |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | abierta |
 | closed (an issue's state; `markup: github-issue-state`) | cerrada |

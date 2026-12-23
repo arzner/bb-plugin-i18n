@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5280 |
+| translated | 5286 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 846 |
-| hints with the name their place shows | 272 |
+| templates | 854 |
+| hints with the name their place shows | 278 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 26 |
+| context-dependent translations | 31 |
 | sentences translated as one unit | 126 |
 | window titles | 40 |
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copied text; image could not be copied |
-| [2](strings-02.md) | Copied to clipboard | Grant access… |
-| [3](strings-03.md) | Gray | Open file |
-| [4](strings-04.md) | Open file externally | Searching mentions… |
-| [5](strings-05.md) | Searching prompts | Unsaved changes |
-| [6](strings-06.md) | Unstar | ⚡ agent |
+| [1](strings-01.md) | % left | Copied image exceeds 35 MB |
+| [2](strings-02.md) | Copied image is empty | Good to know |
+| [3](strings-03.md) | Google AI Ultra plan | Open browser |
+| [4](strings-04.md) | Open data directory | Searching bb tools |
+| [5](strings-05.md) | Searching commands… | Unlink |
+| [6](strings-06.md) | Unpaid Services terms | ⚡ agent |
 
 ## Templates
 
@@ -933,6 +933,14 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Its tools are named `{name}`\_\_\<tool\>. | ツール名は `{name}`\_\_\<tool\> になります。 |
 | Now `{name}`. Its sign-in is forgotten. | 現在は `{name}` です。サインイン情報は消去されます。 |
 | Project `{name}`. Only the definitions are copied: no keys, and nothing runs. | プロジェクト `{name}`。コピーされるのは定義だけです。キーはコピーされず、何も実行されません。 |
+| its stored header (`{name}`), its sign-in, its switches | 保存済みのヘッダー（`{name}`）、サインイン情報、スイッチ |
+| its stored headers (`{name}`), its sign-in, its switches | 保存済みのヘッダー（`{name}`）、サインイン情報、スイッチ |
+| its stored header (`{name}`), its switches | 保存済みのヘッダー（`{name}`）とスイッチ |
+| its stored headers (`{name}`), its switches | 保存済みのヘッダー（`{name}`）とスイッチ |
+| The address has "`{name}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | アドレスのパスに「`{name}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
+| The address has "`{name}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | アドレスに「`{name}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
+| `{name}`: The address has "`{name2}`" in its path, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：アドレスのパスに「`{name2}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
+| `{name}`: The address has "`{name2}`" in it, which looks like a credential. It would be stored and shown as part of the address; a key belongs in a header that you enter. | `{name}`：アドレスに「`{name2}`」が含まれており、認証情報のように見えます。アドレスの一部として保存・表示されることになります。キーは入力するヘッダーに設定してください。 |
 | `{n}` keys, which you enter next | `{n}` 個のキー（次に入力します） |
 | `{n}` new keys, which you enter next | `{n}` 個の新しいキー（次に入力します） |
 
@@ -1220,6 +1228,12 @@ in its place, never for another label of the same shape.
 | `{name}` update failed | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` を更新できませんでした |
 | `{name}` install log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` のインストールログ |
 | `{name}` update log | a provider CLI's install or update that failed: the toast's title and the log's dialog (the provider's name) | `{name}` の更新ログ |
+| Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | 添付ファイル「`{name}`」を外す |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | プルリクエスト #`{name}`、{label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | プルリクエスト `{name}`：{label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | ワークツリー `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | `{name}` とコンフリクト |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | `{name}` より遅れ |
 
 ## The sidebar's usage panel
 
@@ -1284,6 +1298,11 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | （合計） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | 送信元： | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | イメージ | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| Open | in the plugin "bb--github-pr-status" | オープン | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action |
+| open | in the plugin "bb--github-pr-status" | オープン | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | 下書き | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | マージ済み | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | クローズ | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 
 ## Sentences translated as one unit
 
