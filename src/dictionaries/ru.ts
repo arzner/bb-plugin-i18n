@@ -6364,6 +6364,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "as they happen, and editing a note's heading no longer renames its file.": "по мере появления, а правка заголовка заметки больше не переименовывает её файл.",
   "assigned to": "назначено",
   "assigned to you": "назначено тебе",
+  "auto-merge on": "автослияние включено",
   "bb (built-in)": "bb (встроенный)",
   "bb CLI skills": "Навыки bb CLI",
   "bb MCP connections": "MCP-подключения bb",
@@ -6414,6 +6415,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "bb's file preview.": "Предпросмотр файлов bb.",
   "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.": "Навигация в боковой панели bb: раскладки «Полоса» и «Верхний список» для нового треда, плагинов, навыков, автоматизаций и панелей плагинов.",
   "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.": "Список тредов в боковой панели bb: закреплённые треды, свои разделы, проекты, машины и вложенные треды.",
+  "blocked by rules": "заблокировано правилами",
   "built-in": "встроенный",
   "can't be null at the call site.": "не может быть null в точке вызова.",
   "captions and music added": "субтитры и музыка добавлены",
@@ -7683,6 +7685,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Behind {name}", text: "Позади {name}", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "Конфликты с {name}", place: "pull-request-status" },
   { en: "Remove {name}", text: "Убрать вложение «{name}»", place: "attachment" },
+  { en: "Pull request #{name}, {label}", text: "Пул-реквест #{name}, {label}", place: "pull-request-label" },
+  { en: "Pull request {name}: {label}", text: "Пул-реквест {name}: {label}", place: "pull-request-label" },
+  { en: "Worktree {name}", text: "Рабочее дерево {name}", place: "pull-request-label" },
+  { en: "conflicts with {name}", text: "конфликты с {name}", place: "pull-request-label" },
+  { en: "behind {name}", text: "позади {name}", place: "pull-request-label" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -7739,6 +7746,11 @@ export const context: readonly ContextEntry[] = [
   { en: "total", text: "всего", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
   { en: "From", text: "От:", condition: "markup", value: "queued-sender", note: "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word" },
   { en: "Image", text: "Образ", condition: "plugin", value: "environment-modal-sandbox", note: "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)" },
+  { en: "Open", text: "Открыт", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, the only \"Open\" the plugin writes (`Y.open.label`): the state pill of a thread's info row (`Ds`), the icon's title and tooltip line alone (`xo`, `Gs`), and the first piece of its joined labels (#404); the general \"Open\" is the action" },
+  { en: "open", text: "открыт", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, \"Pull request #12, open, checks failing\", #404)" },
+  { en: "draft", text: "черновик", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "merged", text: "влит", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "closed", text: "закрыт", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

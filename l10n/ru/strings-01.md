@@ -489,6 +489,7 @@
 | Auto Free | Авто (бесплатно) |  | `src/wave6.json` |
 | Auto-merge | Автослияние | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
 | Auto-merge on | Автослияние включено | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| auto-merge on | автослияние включено |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | Буфер автосжатия |  | `src/wave6.json` |
 | Automatic | Автоматически | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/batch1.json` |
 | Automatic (Markdown PRO) | Авто (Markdown PRO) |  | `src/wave5.json` |
@@ -630,6 +631,7 @@
 | Blocked by a plugin | Заблокировано плагином | index (title) | `src/bb-0.50.json` |
 | Blocked by hooks | Заблокировано хуками |  | `src/wave6.json` |
 | Blocked by rules | Заблокировано правилами | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| blocked by rules | заблокировано правилами |  | `src/bb-0.52-pr-status.json` |
 | Blog | Блог |  | `src/wave2-01.json` |
 | Blog — bb | Блог — bb |  | `src/wave2-02.json` |
 | Blue | Синий | SettingsView, plugin tasks (blue, label) | `core.json` |
@@ -1011,7 +1013,5 @@
 | Clear shortcut for Toggle panel | Очистить горячую клавишу для «Показать/скрыть панель» |  | `src/wave2-05.json` |
 | Clear shortcut for Toggle sidebar | Очистить горячую клавишу для «Показать/скрыть боковую панель» |  | `src/wave2-05.json` |
 | Clear sort | Сбросить сортировку | plugin automations, plugin skills, resource-list (text) | `src/bb-0.50.json` |
-| clearThreadBannerActivity(thread, threadId, kind)), ); queryClient.setQueriesData | *same as English* |  | `src/wave2-12.json` |
-| CLI command | Команда CLI | thread-detail (label) | `src/wave2-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

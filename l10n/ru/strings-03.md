@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Experiments | Эксперименты | index (label) | `src/batch1.json` |
+| Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Expires in | Истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Expiring quota first | По сроку сброса | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
@@ -1009,7 +1011,5 @@
 | Loading models | Загрузка моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/batch1.json` |
 | Loading models from the selected machine... | Загрузка моделей с выбранной машины... | root-compose (text) | `src/wave2-03.json` |
 | Loading models... | Загрузка моделей... | root-compose, thread-and-compose, thread-detail (text) | `core.json` |
-| Loading more… | Загрузка ещё… | ToolsView, plugin skills (text) | `core.json` |
-| Loading new tab | Загрузка новой вкладки | workspace-route (aria-label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

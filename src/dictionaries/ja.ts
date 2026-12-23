@@ -5168,6 +5168,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Zoom out": "ズームアウト",
   "assigned to": "を親スレッドに割り当て：",
   "assigned to you": "あなたに割り当て",
+  "auto-merge on": "自動マージ有効",
   "bb (built-in)": "bb（組み込み）",
   "bb CLI skills": "bb CLI スキル",
   "bb MCP connections": "bb の MCP 接続",
@@ -5205,6 +5206,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "bb's file preview.": "bb のファイルプレビュー。",
   "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.": "bb のサイドバーのナビゲーション：新規スレッド、プラグイン、スキル、オートメーション、プラグインのパネルのための「レール」と「トップリスト」のレイアウト。",
   "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.": "bb のサイドバーのスレッド一覧：ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。",
+  "blocked by rules": "ルールによりブロック",
   "built-in": "組み込み",
   "captions and music added": "字幕と音楽を追加済み",
   "changes requested": "変更依頼あり",
@@ -6416,6 +6418,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Behind {name}", text: "{name} より遅れ", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "{name} とコンフリクト", place: "pull-request-status" },
   { en: "Remove {name}", text: "添付ファイル「{name}」を外す", place: "attachment" },
+  { en: "Pull request #{name}, {label}", text: "プルリクエスト #{name}、{label}", place: "pull-request-label" },
+  { en: "Pull request {name}: {label}", text: "プルリクエスト {name}：{label}", place: "pull-request-label" },
+  { en: "Worktree {name}", text: "ワークツリー {name}", place: "pull-request-label" },
+  { en: "conflicts with {name}", text: "{name} とコンフリクト", place: "pull-request-label" },
+  { en: "behind {name}", text: "{name} より遅れ", place: "pull-request-label" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -6461,6 +6468,11 @@ export const context: readonly ContextEntry[] = [
   { en: "total", text: "（合計）", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
   { en: "From", text: "送信元：", condition: "markup", value: "queued-sender", note: "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word" },
   { en: "Image", text: "イメージ", condition: "plugin", value: "environment-modal-sandbox", note: "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)" },
+  { en: "Open", text: "オープン", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, the only \"Open\" the plugin writes (`Y.open.label`): the state pill of a thread's info row (`Ds`), the icon's title and tooltip line alone (`xo`, `Gs`), and the first piece of its joined labels (#404); the general \"Open\" is the action" },
+  { en: "open", text: "オープン", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, \"Pull request #12, open, checks failing\", #404)" },
+  { en: "draft", text: "下書き", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "merged", text: "マージ済み", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "closed", text: "クローズ", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

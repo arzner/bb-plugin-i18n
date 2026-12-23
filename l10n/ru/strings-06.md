@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| scan to open on another device | отсканируй, чтобы открыть на другом устройстве |  | `src/wave2-07.json` |
+| Scan with your phone's camera. | Отсканируй камерой телефона. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Scanned | Просканировано | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | scanned just now | просканировано только что |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | Сканирование в фоне. Большие папки могут занять несколько минут. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -1005,7 +1007,5 @@
 | This environment is being archived. | Это окружение перемещается в архив. |  | `src/wave2-11.json` |
 | This evening | Сегодня вечером | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.50.json` |
 | This field is required. | Это поле обязательно. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
-| This file is not text | Этот файл не текстовый | plugin monaco-editor (reason) | `src/bb-0.50-plugins.json` |
-| This file is too large to preview. | Файл слишком большой для превью. | FilePreview (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

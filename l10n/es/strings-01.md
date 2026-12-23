@@ -378,6 +378,7 @@
 | Auto allows one thread per available processor. | Auto permite un hilo por procesador disponible. | plugin concurrency-limit (description) | `src/bb-0.51-08.json` |
 | Auto-merge | Fusión automática | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
 | Auto-merge on | Fusión automática activada | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| auto-merge on | fusión automática activada |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | Búfer de compactación automática |  | `src/claude-code-context.json` |
 | Automatic | Automático | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic context compaction was interrupted | Se interrumpió la compactación automática del contexto |  | `src/bb-0.52-notices.json` |
@@ -489,6 +490,7 @@
 | Blocked | Bloqueado | SettingsView, plugin github-pr-status (text) | `src/bb-0.51-01.json` |
 | Blocked by a plugin | Bloqueado por un plugin | index (title) | `src/bb-0.51-01.json` |
 | Blocked by rules | Bloqueado por reglas | plugin github-pr-status (text) | `src/bb-0.51-08.json` |
+| blocked by rules | bloqueado por reglas |  | `src/bb-0.52-pr-status.json` |
 | Blue | Azul | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | Tablero | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | Negrita | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -808,6 +810,7 @@
 | Closed | Cerrada<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | cerrada<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | cerrada<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | cerrada<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | Agente cerrado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | Cerrando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | Nube | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -1015,7 +1018,5 @@
 | Copy message | Copiar mensaje | thread-detail (label, title) | `src/bb-0.51-02.json` |
 | Copy notification | Copiar notificación | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 | Copy on select | Copiar al seleccionar | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
-| Copy pairing code | Copiar código de vinculación | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
-| Copy path | Copiar ruta | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

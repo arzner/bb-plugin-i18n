@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from list | Ocultar da lista | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Hide from sidebar | Ocultar da barra lateral | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | Ocultar máquinas | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | Ocultar notificações | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
 | Hide right panel | Ocultar painel direito | PluginPanelRightPanelHost, ThreadSecondaryPanel, root-compose +2 (text) | `src/bb-0.51-03.json` |
@@ -517,6 +519,7 @@
 | MERGED | MESCLADO | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | Mesclado | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | merged | mesclado<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | mesclado<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merging pull request | Mesclando o pull request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Diagrama Mermaid | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | Message | Mensagem | ThreadOutline (text) | `src/bb-0.51-04.json` |
@@ -969,9 +972,11 @@
 | OPEN | ABERTO | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | Abrir | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
 | Open | Aberta<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
+| Open | Aberto<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action | `context.json` |
 | open | abrir<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | aberto<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | aberta<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | aberto<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Abra uma issue no GitHub para relatar um bug ou pedir um recurso. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Abra uma pasta de notas desta máquina ou de um host conectado. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | Abrir uma aba no painel secundário. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1013,7 +1018,5 @@
 | Open new tab in this pane | Abrir nova aba neste painel | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | Abrir no GitHub | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | Abrir no GitHub ↗ | plugin github (text) | `src/bb-0.51-09.json` |
-| Open on skills.sh | Abrir no skills.sh | plugin skills (text) | `src/bb-0.51-04.json` |
-| Open or close the focused composer's model picker. | Abrir ou fechar o seletor de modelo da caixa de mensagem em foco. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

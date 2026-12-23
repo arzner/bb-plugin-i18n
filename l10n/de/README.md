@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6441 |
+| translated | 6443 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 856 |
-| hints with the name their place shows | 256 |
+| hints with the name their place shows | 261 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 27 |
+| context-dependent translations | 32 |
 | sentences translated as one unit | 129 |
 | window titles | 37 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Closed Pull Request |
-| [2](strings-02.md) | Closing agent | Failed to clear Goal. |
-| [3](strings-03.md) | Failed to close terminal. | Machine operating system |
-| [4](strings-04.md) | Machine preservation is interrupting thi… | Plugin Guide is unavailable in the catal… |
-| [5](strings-05.md) | Plugin install cancelled | Select the previous provider for the com… |
-| [6](strings-06.md) | Select the previous visible right-panel… | Toggle Sidebar |
-| [7](strings-07.md) | Toggle sidebar | 🧠 Extended |
+| [1](strings-01.md) | % left | closed |
+| [2](strings-02.md) | Closed agent | Failed to check thread state |
+| [3](strings-03.md) | Failed to clean up plugin cache | Machine name |
+| [4](strings-04.md) | Machine name or id (defaults to the serv… | Plugin examples |
+| [5](strings-05.md) | Plugin files are missing. | Select the next visible right-panel tab,… |
+| [6](strings-06.md) | Select the previous model of the compose… | Toggle panel full screen |
+| [7](strings-07.md) | Toggle queued messages | 🧠 Extended |
 
 ## Templates
 
@@ -1218,6 +1218,11 @@ in its place, never for another label of the same shape.
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Hinter `{name}` |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Konflikte mit `{name}` |
 | Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | Anhang „`{name}`“ entfernen |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request #`{name}`, {label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Pull Request `{name}`: {label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Worktree `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Konflikte mit `{name}` |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | hinter `{name}` |
 
 ## The sidebar's usage panel
 
@@ -1298,6 +1303,11 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | Von | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | *kept in English on purpose* | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| Open | in the plugin "bb--github-pr-status" | Offen | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action |
+| open | in the plugin "bb--github-pr-status" | offen | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | Entwurf | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | gemergt | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | geschlossen | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 
 ## Sentences translated as one unit
 

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send now | 立即傳送 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send one message to several threads | 向多個對話傳送同一則訊息 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | 傳送選項 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | 向你已註冊的手機和平板電腦傳送推播訊息。 | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | 傳送測試通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -1006,7 +1008,5 @@
 | Upgrade command copied | 已複製升級命令 | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 | Uploading | 正在上傳 | plugin composer (text) | `src/bb-0.51-10.json` |
 | Uploading attachments... | 正在上傳附件… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
-| Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
-| Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

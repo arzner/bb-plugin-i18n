@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to edit | 编辑失败 |  | `core.json` |
+| Failed to edit message | 无法编辑消息 | index (text) | `src/bb-0.51-06.json` |
 | Failed to edit queued message | 无法编辑排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message | 无法编辑消息 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message. | 无法编辑消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
@@ -1009,7 +1011,5 @@
 | Managed in | 管理于 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Manual | 手动 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-05.json` |
 | Manual compact buffer | 手动压缩缓冲区 |  | `src/claude-code-context.json` |
-| Manual install | 手动安装 | plugin provider-acp (manual-install) | `src/bb-0.51-09.json` |
-| Manually | 手动 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

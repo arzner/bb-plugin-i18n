@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6547 |
+| translated | 6549 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 858 |
-| hints with the name their place shows | 256 |
+| hints with the name their place shows | 261 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 33 |
+| context-dependent translations | 38 |
 | sentences translated as one unit | 127 |
 | window titles | 40 |
 
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | CLI command |
-| [2](strings-02.md) | CLI not found | Expired automation; edit to reschedule |
-| [3](strings-03.md) | Expired — edit to reschedule | Loading new tab |
-| [4](strings-04.md) | Loading older messages... | Paste the address the browser ended on |
-| [5](strings-05.md) | Paste the code | Scan with your phone's camera. |
-| [6](strings-06.md) | Scanned | This file is too large to preview. |
-| [7](strings-07.md) | This file opener is not available. The p… | 🧠 Extended |
+| [1](strings-01.md) | % left | Clear sort |
+| [2](strings-02.md) | clearThreadBannerActivity(thread, thread… | Experimental |
+| [3](strings-03.md) | Experiments | Loading models... |
+| [4](strings-04.md) | Loading more… | Paste |
+| [5](strings-05.md) | Paste code#state here | Scan this with the bb mobile app, or ent… |
+| [6](strings-06.md) | scan to open on another device | This field is required. |
+| [7](strings-07.md) | This file is not text | 🧠 Extended |
 
 ## Templates
 
@@ -1220,6 +1220,11 @@ in its place, never for another label of the same shape.
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Позади `{name}` |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | Конфликты с `{name}` |
 | Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | Убрать вложение «`{name}`» |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Пул-реквест #`{name}`, {label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Пул-реквест `{name}`: {label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | Рабочее дерево `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | конфликты с `{name}` |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | позади `{name}` |
 
 ## The sidebar's usage panel
 
@@ -1306,6 +1311,11 @@ else the string's own row applies.
 | total | as the word of bb's markup "workflow-run-time" | всего | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | От: | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 | Image | in the plugin "environment-modal-sandbox" | Образ | the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general "Image" is a picture (an image's fallback alt in a message) |
+| Open | in the plugin "bb--github-pr-status" | Открыт | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action |
+| open | in the plugin "bb--github-pr-status" | открыт | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | черновик | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | влит | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | закрыт | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 
 ## Sentences translated as one unit
 

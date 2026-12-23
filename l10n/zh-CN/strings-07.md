@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Type: Included in plugin, BB Official, User | 类型：包含在插件中、BB Official、用户 |  | `src/bb-0.52-templates.json` |
+| Type: Included in plugin, User | 类型：包含在插件中、用户 |  | `src/bb-0.52-templates.json` |
 | Type: User | 类型：用户 |  | `src/bb-0.52-templates.json` |
 | Ultra | *same as English* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-08.json` |
 | Ultrafast mode | Ultrafast 模式 |  | `src/bb-0.52-templates.json` |

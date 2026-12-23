@@ -1975,6 +1975,33 @@ lists the places):
   same with 95%, bb's two thresholds, `{name}` the provider's name as the
   tab's `aria-label` holds it. A tab's `title` without the warning is the
   name and stays as written, as does its `aria-label`.
+- `"pull-request-label"` (#404) holds the words around GitHub PR Status's
+  labels that join a pull request's number, title or branches with bb's
+  words of its state by ", " or line breaks (bb 0.52
+  `plugin:github-pr-status/app`), read piece by piece only on the
+  plugin's own elements (`src/pull-request-labels.ts`; the plugin is the
+  nearest `data-bb-plugin`): the status icon's `aria-label` in a thread's
+  row ("Pull request #{name}, {label}": "Pull request #12, open, checks
+  failing"), the `aria-label` of the badge's link in the composer and of
+  the thread's info row ("Pull request {name}: {label}": "Pull request 12:
+  Open, Conflicts with main, auto-merge on"), the `title` of a pull
+  request's row in a thread's menu, card and info section (one line each:
+  "#12 <title>", "<head> → <base>", "Worktree {name}", the states), the
+  `title` of the one pull request's card row ("<title> (Open, Checks
+  failing)", read where a bracket splits the title from bb's states), the
+  `title` of the icon inside the badge's link and the states on the second
+  line of the icon's tooltip. `{name}` is the number or the worktree's
+  tag, `{label}` the states: each piece one of bb's words by its exact or
+  context entry ("Open" there is the state, a context entry of the plugin,
+  also where the plugin shows it alone: the info row's pill, the icon's
+  title), or an attention label around the base branch, the branch as
+  written ("Conflicts with {name}", "Behind {name}" of the table place
+  `pull-request-status`; the status icon's lowercased "conflicts with
+  {name}" and "behind {name}" of this place), joined as the language
+  writes a list ("、" after Chinese or Japanese). The title, the branches
+  and the number stay as written; a title holding ", " stays whole. A
+  label with a piece that is none of bb's, or one the language lacks,
+  stays English whole.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
@@ -3251,10 +3278,9 @@ section.
   copy as <path>"), the Git plugin's "Viewed <file>" and the GitHub
   plugin's "Expand <path> diff" (the Git plugin's "<machine> is paused"
   and GitHub PR Status's "Behind <branch>" and "Conflicts with <branch>"
-  are read in their places now, [Names you gave](#names-you-gave)). GitHub PR
-  Status's screen-reader labels and its row's tooltip, which join a pull
-  request's number or title with bb's states by commas or line breaks
-  ("Pull request #12, open, checks failing"), stay English too (#404).
+  are read in their places now, [Names you gave](#names-you-gave); so are
+  GitHub PR Status's labels that join a pull request's states by commas or
+  line breaks, piece by piece, #404).
   The task tab's "Open <key> in Tasks" stays English with them: a
   template would read the list's "Open QA-2: Follow up on GH-1 in Tasks"
   of a task so titled. The cards that a message shows for a task or a

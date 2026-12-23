@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from footer | 從頁尾隱藏 | index (text) | `src/bb-0.51-03.json` |
+| Hide from list | 從清單中隱藏 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | 從側邊欄隱藏 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | 隱藏機器 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | 隱藏通知 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
@@ -518,6 +520,7 @@
 | MERGED | 已合併 | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | 已合併 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | merged | 已合併<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | 已合併<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merging pull request | 正在合併 Pull Request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Mermaid 圖表 | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | Message | 訊息 | ThreadOutline (text) | `src/bb-0.51-04.json` |
@@ -973,6 +976,7 @@
 | open | 開啟<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | 開啟<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | 開啟<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | 開啟<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | 在 GitHub 上提交 issue 來回報錯誤或要求功能。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | 開啟此機器或已連線主機上的筆記資料夾。 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | 在次要面板中開啟一個分頁。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1014,7 +1018,5 @@
 | Open new tab in this pane | 在此窗格中開啟新分頁 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | 在 GitHub 上開啟 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | 在 GitHub 上開啟 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
-| Open on skills.sh | 在 skills.sh 上開啟 | plugin skills (text) | `src/bb-0.51-04.json` |
-| Open or close the focused composer's model picker. | 開啟或關閉目前輸入框的模型選擇器。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

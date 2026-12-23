@@ -806,6 +806,7 @@ primeras líneas: 5000 de 12.000 en total.»
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | abierta |
 | draft (a pull request's state; `markup: github-pr-state`) | borrador |
 | merged (a pull request's state; `markup: github-pr-state`) | fusionada |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | Abierta |
 | closed (a pull request's state; `markup: github-pr-state`) | cerrada |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | abierta |
 | closed (an issue's state; `markup: github-issue-state`) | cerrada |

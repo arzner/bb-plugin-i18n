@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Toggle queued messages | Nachrichten in der Warteschlange umschalten | QueuedMessagesList (aria-label) | `src/bb-0.50-19.json` |
+| Toggle Sidebar | Seitenleiste umschalten | index (text) | `src/bb-0.50-04.json` |
 | Toggle sidebar | Seitenleiste umschalten | app-command-metadata, index (text) | `src/bb-0.50-04.json` |
 | Token Usage \& Limits | Token-Nutzung \& Limits | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Tomorrow | Morgen | plugin tasks (text) | `src/bb-0.50-34.json` |

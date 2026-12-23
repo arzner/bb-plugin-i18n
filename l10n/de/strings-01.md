@@ -469,6 +469,7 @@
 | Auto Free | Auto (kostenlos) |  | `src/bb-0.50-06.json` |
 | Auto-merge | Auto-Merge | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
 | Auto-merge on | Auto-Merge an | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
+| auto-merge on | Auto-Merge an |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | Puffer für automatisches Komprimieren |  | `src/bb-0.50-06.json` |
 | Automatic | Automatisch | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.50-19.json` |
 | Automatic (Markdown PRO) | Auto (Markdown PRO) |  | `src/bb-0.50-06.json` |
@@ -605,6 +606,7 @@
 | Blocked by a plugin | Von einem Plugin blockiert | index (title) | `src/bb-0.50-02.json` |
 | Blocked by hooks | Von Hooks blockiert |  | `src/bb-0.50-06.json` |
 | Blocked by rules | Durch Regeln blockiert | plugin github-pr-status (text) | `src/bb-0.50-30.json` |
+| blocked by rules | durch Regeln blockiert |  | `src/bb-0.52-pr-status.json` |
 | Blog | *same as English* |  | `src/bb-0.50-06.json` |
 | Blog — bb | *same as English* |  | `src/bb-0.50-06.json` |
 | Blue | Blau | SettingsView, plugin tasks (blue, label) | `src/bb-0.50-21.json` |
@@ -1010,7 +1012,6 @@
 | Closed | Geschlossen<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | geschlossen<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | geschl.<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“ | `context.json` |
-| Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Closed Pull Request | Geschlossener Pull Request |  | `src/bb-0.50-07.json` |
+| closed | geschlossen<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

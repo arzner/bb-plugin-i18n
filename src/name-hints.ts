@@ -208,6 +208,15 @@
  *   restarted); the failed turn's reason before them stays as written,
  *   and so do the plugin's name and its reason (`{name}`, `{name2}`) and
  *   the time.
+ * - `pull-request-label`: GitHub PR Status's labels that join a pull
+ *   request's number, title or branches with bb's words of its state by
+ *   ", " or line breaks (#404, bb 0.52 `Gs`, `Ss`, `Ds`, `Ce`), read piece by
+ *   piece by pull-request-labels.ts: the heads "Pull request #{name},
+ *   {label}" and "Pull request {name}: {label}" (`{name}` the number,
+ *   `{label}` the states in the language's words), a row's "Worktree
+ *   {name}", and the status icon's lowercased "conflicts with {name}" and
+ *   "behind {name}" (the base branch as written); the names read from the
+ *   label itself (`TEXT_NAMES`).
  *
  * - The table of labels around one free value (`LABEL_PLACES`, #375): a
  *   place is a row of data, the element bb writes the label in, the words
@@ -268,6 +277,7 @@ export const NAME_PLACES = [
   "queued-notice",
   "queued-wait",
   "usage-tab",
+  "pull-request-label",
 ] as const;
 
 /**
@@ -309,6 +319,7 @@ const PLACE_NAMES: Readonly<Record<CodePlace, number>> = {
   "queued-notice": 1,
   "queued-wait": 2,
   "usage-tab": 1,
+  "pull-request-label": 1,
 };
 
 /**
@@ -327,13 +338,15 @@ export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage
  * from the page: a warning's or an error's message (`notice-row`), a
  * queued message's system notice and the parts of its wait
  * (`queued-notice`, `queued-wait`, read by bb's shapes in
- * queued-status.ts). Two names there may stand with a mark of bb's
+ * queued-status.ts), GitHub PR Status's joined labels
+ * (`pull-request-label`, read piece by piece by pull-request-labels.ts,
+ * #404). Two names there may stand with a mark of bb's
  * between them and no word ("<model> → <model>", "2/5", "held by <plugin>
  * · <reason>"): the translator takes an entry only where its words split
  * the message one way (`readingsIn`; a retry's hold where every split
  * reads the same).
  */
-export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row", "queued-notice", "queued-wait"]);
+export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row", "queued-notice", "queued-wait", "pull-request-label"]);
 
 /**
  * What holds a label of a table place (`LABEL_PLACES`): a text node, or one
@@ -827,6 +840,11 @@ export function describePlace(place: NamePlace): string {
       return "a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written";
     case "usage-tab":
       return "the title of a provider's tab in the sidebar's usage panel while an account's usage window is nearly used up (the provider's name, its tab's aria-label)";
+    case "pull-request-label":
+      return (
+        "GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state " +
+        "(its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label"
+      );
   }
 }
 

@@ -1119,5 +1119,10 @@
   { "en": "{name} is paused", "ja": "マシン「{name}」は一時停止中です", "place": "worktree-paused" },
   { "en": "Behind {name}", "ja": "{name} より遅れ", "place": "pull-request-status" },
   { "en": "Conflicts with {name}", "ja": "{name} とコンフリクト", "place": "pull-request-status" },
-  { "en": "Remove {name}", "ja": "添付ファイル「{name}」を外す", "place": "attachment" }
+  { "en": "Remove {name}", "ja": "添付ファイル「{name}」を外す", "place": "attachment" },
+  { "en": "Pull request #{name}, {label}", "ja": "プルリクエスト #{name}、{label}", "place": "pull-request-label" },
+  { "en": "Pull request {name}: {label}", "ja": "プルリクエスト {name}：{label}", "place": "pull-request-label" },
+  { "en": "Worktree {name}", "ja": "ワークツリー {name}", "place": "pull-request-label" },
+  { "en": "conflicts with {name}", "ja": "{name} とコンフリクト", "place": "pull-request-label" },
+  { "en": "behind {name}", "ja": "{name} より遅れ", "place": "pull-request-label" }
 ]

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Select the previous model of the composer's provider, wrapping at the beginning. | Das vorherige Modell des Anbieters im Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Select the previous provider for the composer, wrapping at the beginning. | Den vorherigen Anbieter für das Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Select the previous visible right-panel tab, wrapping across panel splits. | Den vorherigen sichtbaren Tab im rechten Bereich wählen, über geteilte Bereiche hinweg. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Select threads in the sidebar and choose Reply to N threads to send one follow-up to all of them from a single composer. Threads that are working queue it or take it now, following your follow-up setting. | Wähle Threads in der Seitenleiste und dann „N Threads antworten“, um allen aus einem Eingabefeld dieselbe Nachfrage zu senden. Arbeitende Threads reihen sie ein oder nehmen sie sofort an, je nach deiner Nachfrage-Einstellung. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Selected microphone is unavailable. | Das ausgewählte Mikrofon ist nicht verfügbar. |  | `src/bb-0.50-13.json` |
@@ -1005,7 +1007,5 @@
 | Toggle model picker | Modellauswahl umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle panel | Bereich umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Toggle panel full screen | Bereich im Vollbild umschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Toggle queued messages | Nachrichten in der Warteschlange umschalten | QueuedMessagesList (aria-label) | `src/bb-0.50-19.json` |
-| Toggle Sidebar | Seitenleiste umschalten | index (text) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

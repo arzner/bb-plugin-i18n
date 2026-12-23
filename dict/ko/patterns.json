@@ -1124,5 +1124,10 @@
   { "en": "{name} is paused", "ko": "“{name}” 머신이 일시 중지됨", "place": "worktree-paused" },
   { "en": "Behind {name}", "ko": "{name} 브랜치보다 뒤처짐", "place": "pull-request-status" },
   { "en": "Conflicts with {name}", "ko": "{name} 브랜치와 충돌", "place": "pull-request-status" },
-  { "en": "Remove {name}", "ko": "“{name}” 첨부 파일 제거", "place": "attachment" }
+  { "en": "Remove {name}", "ko": "“{name}” 첨부 파일 제거", "place": "attachment" },
+  { "en": "Pull request #{name}, {label}", "ko": "풀 리퀘스트 #{name}, {label}", "place": "pull-request-label" },
+  { "en": "Pull request {name}: {label}", "ko": "풀 리퀘스트 {name}: {label}", "place": "pull-request-label" },
+  { "en": "Worktree {name}", "ko": "워크트리 {name}", "place": "pull-request-label" },
+  { "en": "conflicts with {name}", "ko": "{name} 브랜치와 충돌", "place": "pull-request-label" },
+  { "en": "behind {name}", "ko": "{name} 브랜치보다 뒤처짐", "place": "pull-request-label" }
 ]

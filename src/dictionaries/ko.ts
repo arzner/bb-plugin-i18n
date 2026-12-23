@@ -5108,6 +5108,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Zoom out": "축소",
   "assigned to": "상위 스레드에 할당됨:",
   "assigned to you": "나에게 할당됨",
+  "auto-merge on": "자동 병합 켜짐",
   "bb (built-in)": "bb (기본 제공)",
   "bb CLI skills": "bb CLI 스킬",
   "bb MCP connections": "bb MCP 연결",
@@ -5144,6 +5145,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "bb's file preview.": "bb의 파일 미리 보기입니다.",
   "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.": "bb의 사이드바 탐색: 새 스레드, 플러그인, 스킬, 자동화, 플러그인 패널을 위한 레일 및 상단 목록 레이아웃.",
   "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.": "bb의 사이드바 스레드 목록: 고정된 스레드, 사용자 지정 섹션, 프로젝트, 머신, 중첩된 스레드.",
+  "blocked by rules": "규칙에 의해 차단됨",
   "built-in": "기본 제공",
   "captions and music added": "자막과 음악 추가됨",
   "changes requested": "변경 요청됨",
@@ -6360,6 +6362,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Behind {name}", text: "{name} 브랜치보다 뒤처짐", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "{name} 브랜치와 충돌", place: "pull-request-status" },
   { en: "Remove {name}", text: "“{name}” 첨부 파일 제거", place: "attachment" },
+  { en: "Pull request #{name}, {label}", text: "풀 리퀘스트 #{name}, {label}", place: "pull-request-label" },
+  { en: "Pull request {name}: {label}", text: "풀 리퀘스트 {name}: {label}", place: "pull-request-label" },
+  { en: "Worktree {name}", text: "워크트리 {name}", place: "pull-request-label" },
+  { en: "conflicts with {name}", text: "{name} 브랜치와 충돌", place: "pull-request-label" },
+  { en: "behind {name}", text: "{name} 브랜치보다 뒤처짐", place: "pull-request-label" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -6405,6 +6412,11 @@ export const context: readonly ContextEntry[] = [
   { en: "elapsed", text: "경과", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents: bb's time (\"12s\"), a space and \"elapsed\" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login \"@elapsed\"" },
   { en: "total", text: "소요", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
   { en: "From", text: "보낸 사람:", condition: "markup", value: "queued-sender", note: "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word" },
+  { en: "Open", text: "열림", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, the only \"Open\" the plugin writes (`Y.open.label`): the state pill of a thread's info row (`Ds`), the icon's title and tooltip line alone (`xo`, `Gs`), and the first piece of its joined labels (#404); the general \"Open\" is the action" },
+  { en: "open", text: "열림", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, \"Pull request #12, open, checks failing\", #404)" },
+  { en: "draft", text: "초안", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "merged", text: "병합됨", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "closed", text: "닫힘", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

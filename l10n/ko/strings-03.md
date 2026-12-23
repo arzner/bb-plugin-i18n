@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Hide from footer | 바닥글에서 숨기기 | index (text) | `src/bb-0.51-03.json` |
+| Hide from list | 목록에서 숨기기 | plugin thread-list (label) | `src/bb-0.51-09.json` |
 | Hide from sidebar | 사이드바에서 숨기기 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Hide machines | 머신 숨기기 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Hide notifications | 알림 숨기기 | NotificationCenterPanel (label) | `src/bb-0.51-03.json` |
@@ -517,6 +519,7 @@
 | MERGED | 병합됨 | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | 병합됨 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
 | merged | 병합됨<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | 병합됨<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merging pull request | 풀 리퀘스트 병합하는 중 | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Mermaid 다이어그램 | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | Message | 메시지 | ThreadOutline (text) | `src/bb-0.51-04.json` |
@@ -969,9 +972,11 @@
 | OPEN | 열림 | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | 열기 | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
 | Open | 열림<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
+| Open | 열림<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action | `context.json` |
 | open | 열기<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | 열림<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | 열림<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | 열림<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | GitHub에서 이슈를 열어 버그를 신고하거나 기능을 요청하세요. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | 이 머신이나 연결된 호스트의 메모 폴더를 엽니다. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | 보조 패널에서 탭을 엽니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1013,7 +1018,5 @@
 | Open new tab in this pane | 이 창에서 새 탭 열기 | ThreadSecondaryPanel (newTabAriaLabel) | `src/bb-0.51-04.json` |
 | Open on GitHub | GitHub에서 열기 | plugin github-pr-status (text, textValue) | `src/bb-0.51-09.json` |
 | Open on GitHub ↗ | GitHub에서 열기 ↗ | plugin github (text) | `src/bb-0.51-09.json` |
-| Open on skills.sh | skills.sh에서 열기 | plugin skills (text) | `src/bb-0.51-04.json` |
-| Open or close the focused composer's model picker. | 포커스된 입력창의 모델 선택기를 열거나 닫습니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

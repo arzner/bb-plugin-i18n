@@ -376,6 +376,7 @@
 | Auto allows one thread per available processor. | 「自動」では、利用可能なプロセッサー1つにつき1スレッドを許可します。 | plugin concurrency-limit (description) | `src/bb-0.51-07.json` |
 | Auto-merge | 自動マージ | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
 | Auto-merge on | 自動マージ有効 | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
+| auto-merge on | 自動マージ有効 |  | `src/bb-0.52-pr-status.json` |
 | Autocompact buffer | 自動圧縮バッファ |  | `src/claude-code-context.json` |
 | Automatic | 自動 | PluginChoiceSettings, ProjectsSettingsSection, SettingsView (text, title) | `src/bb-0.51-01.json` |
 | Automatic context compaction was interrupted | 自動のコンテキスト圧縮が中断されました |  | `src/bb-0.52-notices.json` |
@@ -487,6 +488,7 @@
 | Blocked | ブロック済み | SettingsView, plugin github-pr-status (text) | `src/bb-0.51-01.json` |
 | Blocked by a plugin | プラグインによってブロック | index (title) | `src/bb-0.51-01.json` |
 | Blocked by rules | ルールによりブロック | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
+| blocked by rules | ルールによりブロック |  | `src/bb-0.52-pr-status.json` |
 | Blue | 青 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | ボード | plugin tasks (text) | `src/bb-0.51-07.json` |
 | Bold | 太字 | plugin tasks (label) | `src/bb-0.51-07.json` |
@@ -838,6 +840,7 @@
 | Closed | クローズ<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | クローズ<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | クローズ<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| closed | クローズ<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Closed agent | エージェントを閉じました | plugin provider-codex (completed) | `src/bb-0.51-09.json` |
 | Closing agent | エージェントを閉じています | plugin provider-codex (pending) | `src/bb-0.51-09.json` |
 | Cloud | クラウド | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -1011,7 +1014,5 @@
 | Cool, muted arctic blues | 落ち着いた寒色系のアークティックブルー | index (description) | `src/bb-0.51-01.json` |
 | Copied | コピーしました | AddMachineDialog, ToolsView, index +8 (text, label, title) | `src/bb-0.51-01.json` |
 | Copied image exceeds 35 MB | コピーした画像が 35 MB を超えています | index (text) | `src/bb-0.51-01.json` |
-| Copied image is empty | コピーした画像が空です | index (text) | `src/bb-0.51-01.json` |
-| Copied image unavailable | コピーした画像を利用できません | index (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

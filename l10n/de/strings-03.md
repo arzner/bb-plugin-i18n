@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to clean up plugin cache | Plugin-Cache konnte nicht bereinigt werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to clear Goal. | Ziel konnte nicht gelöscht werden. | plugin provider-codex (failureMessage) | `src/bb-0.50-32.json` |
 | Failed to close terminal. | Terminal konnte nicht geschlossen werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to connect to bb on this device | Verbindung zu bb auf diesem Gerät fehlgeschlagen | SettingsView (fallbackMessage) | `src/bb-0.50-20.json` |
 | Failed to copy | Kopieren fehlgeschlagen | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/bb-0.50-24.json` |
@@ -1009,7 +1011,5 @@
 | Machine is resuming… | Rechner wird fortgesetzt… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Wartung des Rechners | MachineSettingsView (aria-label) | `src/bb-0.50-15.json` |
 | Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
-| Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

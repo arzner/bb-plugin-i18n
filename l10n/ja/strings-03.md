@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Google AI Ultra plan | Google AI Ultra プラン | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
+| Google Play access is under review. For now, return here for updates. | Google Play での公開は審査中です。当面は、アップデートをここから入手してください。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | アクセスを許可… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | グレー | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Green | 緑 | SettingsView, plugin tasks (green, label) | `src/bb-0.51-03.json` |
@@ -552,6 +554,7 @@
 | MERGED | マージ済み | plugin github (merged) | `src/bb-0.51-08.json` |
 | Merged | マージ済み | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-08.json` |
 | merged | マージ済み<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| merged | マージ済み<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Merging pull request | プルリクエストをマージしています | plugin github-pr-status (merge) | `src/bb-0.51-08.json` |
 | Mermaid diagram | Mermaid 図 | thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
 | Message | メッセージ | ThreadOutline (text) | `src/bb-0.51-03.json` |
@@ -1003,9 +1006,11 @@
 | OPEN | オープン | plugin github (open) | `src/bb-0.51-08.json` |
 | Open | 開く | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
 | Open | オープン<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
+| Open | オープン<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action | `context.json` |
 | open | 開く<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | オープン<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | オープン<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| open | オープン<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | GitHub で issue を作成して、バグの報告や機能のリクエストを行えます。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | このマシンまたは接続されたホストのメモフォルダーを開きます。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Open a tab in the secondary panel. | サブパネルでタブを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -1014,7 +1019,5 @@
 | Open another bb desktop window. | bb のデスクトップウィンドウをもう1つ開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open bb settings. | bb の設定を開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Open browser | ブラウザーを開く | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-04.json` |
-| Open data directory | データディレクトリを開く | app-command-metadata (text) | `src/bb-0.51-04.json` |
-| Open diff | 差分を開く | plugin git (label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

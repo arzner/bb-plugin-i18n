@@ -35,6 +35,7 @@ import {
   type PlaceNames,
 } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
+import { mayBePullRequestLabel, pullRequestLabelKind, translatePullRequestLabel, type PullRequestWords } from "./pull-request-labels.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import { installLayoutStyle } from "./layout-style.js";
@@ -3345,6 +3346,9 @@ export class Translator {
         !named &&
         !this.dependsOnPlace(english) &&
         this.nameHints?.fits(english) !== true &&
+        // So is a joined label of GitHub PR Status (#404): moved out of the
+        // plugin's element, it is bb's again.
+        !mayBePullRequestLabel(english) &&
         this.hintName(element, attribute, english) === null &&
         // The project button's hint is read again too: it may have held a
         // person's project's name before, which now is bb's choice with
@@ -3531,6 +3535,13 @@ export class Translator {
     if (element.matches(THREAD_SPLIT_MAP)) {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title, title, this.labelValue) ?? null);
+    }
+    // GitHub PR Status's labels that join a pull request's number, title or
+    // branches with bb's words of its state (#404): read piece by piece on
+    // the plugin's elements that bb writes them on, or English whole.
+    if (attribute === "aria-label" || attribute === "title") {
+      const kind = pullRequestLabelKind(element, attribute, english);
+      if (kind !== null) return translatePullRequestLabel(kind, english, this.pullRequestWords(element));
     }
     // Only a hint with an entry's words needs its place looked up.
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
@@ -3949,6 +3960,20 @@ export class Translator {
   }
 
   /**
+   * How a joined label of GitHub PR Status at `element` reads its pieces
+   * (#404, pull-request-labels.ts): bb's words by their exact or context
+   * entry where they stand ("Open" there is the state), the heads and the
+   * attention labels around a branch by their name hints.
+   */
+  private pullRequestWords(element: Element): PullRequestWords {
+    const context = this.contextAt(element, element);
+    return {
+      word: (english) => resolveValue(this.dictionary, english, null, context).output,
+      hint: (place, english, name, label) => this.nameHints?.translate(place as NamePlace, english, name, name, label) ?? null,
+    };
+  }
+
+  /**
    * `name`, a plugin bb bundles, as its row on the Plugins page shows it:
    * its exact entry (the glossary's plugin names, "Theme Preview" →
    * «Предпросмотр темы»), or as written where none knows it.
@@ -4000,6 +4025,12 @@ export class Translator {
       if (resolveValue(this.dictionary, english, null, this.contextAt(node, parent)).via !== undefined) return undefined;
       return this.noticeText(english, notice) ?? undefined;
     }
+    // The states on the second line of GitHub PR Status's tooltip (#404),
+    // piece by piece, or English whole.
+    const pullRequest = pullRequestLabelKind(parent, "text", english, parent.firstChild === node);
+    if (pullRequest !== null) {
+      return this.userLabel(node, parent, english) ? undefined : translatePullRequestLabel(pullRequest, english, this.pullRequestWords(parent));
+    }
     if (!this.nameHints.fits(english)) return undefined;
     // A label around one free value in a place of the table (#375).
     const label = this.labelPlace(node, parent, "text", english);
@@ -4012,6 +4043,7 @@ export class Translator {
   /** Whether `english` has the words of a text place's label (`namedTextPlace`), whatever the place. */
   private mayBeNamedText(english: string): boolean {
     if (this.nameHints === null) return false;
+    if (mayBePullRequestLabel(english)) return true;
     if (this.nameHints.labelRows(english, "text").length > 0) return true;
     if (
       !english.endsWith(HOST_DISCONNECTED) &&

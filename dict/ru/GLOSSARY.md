@@ -712,6 +712,7 @@ note ends with words, not with the count («… из 12 000 в файле.»).
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | открыт |
 | draft (a pull request's state; `markup: github-pr-state`) | черновик |
 | merged (a pull request's state; `markup: github-pr-state`) | влит |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | Открыт (lowercase «открыт» in the icon's screen-reader label) |
 | closed (a pull request's state; `markup: github-pr-state`) | закрыт |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | открыта |
 | closed (an issue's state; `markup: github-issue-state`) | закрыта |

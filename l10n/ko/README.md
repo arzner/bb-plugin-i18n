@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5223 |
+| translated | 5225 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 859 |
-| hints with the name their place shows | 256 |
+| hints with the name their place shows | 261 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 26 |
+| context-dependent translations | 31 |
 | sentences translated as one unit | 124 |
 | window titles | 40 |
 
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy on select |
-| [2](strings-02.md) | Copy pairing code | Hide from list |
-| [3](strings-03.md) | Hide from sidebar | Open or close the focused composer's mod… |
-| [4](strings-04.md) | Open plugin | Send one message to several threads |
-| [5](strings-05.md) | Send options | Usage |
-| [6](strings-06.md) | Usage could not be collected for this ac… | ⚡ agent |
+| [1](strings-01.md) | % left | Copy message |
+| [2](strings-02.md) | Copy notification | Hide from |
+| [3](strings-03.md) | Hide from footer | Open on GitHub ↗ |
+| [4](strings-04.md) | Open on skills.sh | Send later… |
+| [5](strings-05.md) | Send now | Uploading attachments... |
+| [6](strings-06.md) | Urgent | ⚡ agent |
 
 ## Templates
 
@@ -1217,6 +1217,11 @@ in its place, never for another label of the same shape.
 | Behind `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | `{name}` 브랜치보다 뒤처짐 |
 | Conflicts with `{name}` | GitHub PR Status, a pull request's status and its next step (the base branch) | `{name}` 브랜치와 충돌 |
 | Remove `{name}` | the composer's attachment chips, the button that removes an image or a file (the attachment's name) | “`{name}`” 첨부 파일 제거 |
+| Pull request #`{name}`, {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 풀 리퀘스트 #`{name}`, {label} |
+| Pull request `{name}`: {label} | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 풀 리퀘스트 `{name}`: {label} |
+| Worktree `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | 워크트리 `{name}` |
+| conflicts with `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | `{name}` 브랜치와 충돌 |
+| behind `{name}` | GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state (its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label | `{name}` 브랜치보다 뒤처짐 |
 
 ## The sidebar's usage panel
 
@@ -1281,6 +1286,11 @@ else the string's own row applies.
 | elapsed | as the word of bb's markup "workflow-run-time" | 경과 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
 | total | as the word of bb's markup "workflow-run-time" | 소요 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 | From | as the word of bb's markup "queued-sender" | 보낸 사람: | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
+| Open | in the plugin "bb--github-pr-status" | 열림 | GitHub PR Status: a pull request's state, the only "Open" the plugin writes (\`Y.open.label\`): the state pill of a thread's info row (\`Ds\`), the icon's title and tooltip line alone (\`xo\`, \`Gs\`), and the first piece of its joined labels (#404); the general "Open" is the action |
+| open | in the plugin "bb--github-pr-status" | 열림 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, "Pull request #12, open, checks failing", #404) |
+| draft | in the plugin "bb--github-pr-status" | 초안 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| merged | in the plugin "bb--github-pr-status" | 병합됨 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
+| closed | in the plugin "bb--github-pr-status" | 닫힘 | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) |
 
 ## Sentences translated as one unit
 

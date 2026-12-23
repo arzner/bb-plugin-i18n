@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage has not been observed for this account. | Aún no se ha observado el uso de esta cuenta. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | Aún no se ha observado el uso de esta cuenta. Se muestra la última actualización. |  | `core.json` |
 | Usage limit | Límite de uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Usage limits | Límites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Máquina del uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |

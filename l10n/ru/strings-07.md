@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This file is not text | Этот файл не текстовый | plugin monaco-editor (reason) | `src/bb-0.50-plugins.json` |
+| This file is too large to preview. | Файл слишком большой для превью. | FilePreview (text) | `src/bb-0.50.json` |
 | This file opener is not available. The plugin may still be loading, or it has been disabled or removed — reopen the file to use the built-in preview. | Этот обработчик открытия файлов недоступен. Возможно, плагин все ещё загружается либо был отключён или удалён — открой файл заново, чтобы использовать встроенный предпросмотр. | thread-and-compose (text) | `src/wave3.json` |
 | This file type can't be previewed. | Превью для этого типа файлов недоступно. | FilePreview (text) | `src/bb-0.50.json` |
 | This file was deleted. | Этот файл был удалён. | TimelineFileDiffBlock, plugin git (text) | `core.json` |

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex | *same as English* | plugin account-pool (text, label, title) | `src/bb-0.51-08.json` |
+| Codex account | Codex 账号 | plugin account-pool (label) | `src/bb-0.51-08.json` |
 | Codex account could not be saved. Start again. | 无法保存 Codex 账号，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Codex and Claude Code updates available | Codex 和 Claude Code 有可用更新 |  | `src/bb-0.51-01.json` |
 | Codex authorization returned an invalid response. Start again. | Codex 授权返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
@@ -725,6 +727,7 @@
 | Downloaded | 已下载 | update-state (label) | `src/bb-0.51-14.json` |
 | Draft | 草稿 | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-08.json` |
 | draft | 草稿<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
+| draft | 草稿<br>*only in the plugin "bb--github-pr-status"* | GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (\`Gs\`, #404) | `context.json` |
 | Draft Pull Request | 草稿 Pull Request |  | `src/bb-0.51-02.json` |
 | Draft saved | 草稿已保存 | plugin drafts (text) | `src/bb-0.51-08.json` |
 | Drafts | 草稿 | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
@@ -1009,7 +1012,5 @@
 | Failed to delete thread. | 无法删除对话。 | index (errorMessage, text) | `src/bb-0.51-06.json` |
 | Failed to delete threads. | 无法删除对话。 | index (text) | `src/bb-0.51-06.json` |
 | Failed to disable plugin | 停用插件失败 |  | `src/bb-0.52-templates.json` |
-| Failed to edit | 编辑失败 |  | `core.json` |
-| Failed to edit message | 无法编辑消息 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

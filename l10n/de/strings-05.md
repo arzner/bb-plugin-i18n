@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin files are missing. | Plugin-Dateien fehlen. | ToolsView (text) | `src/bb-0.50-03.json` |
+| Plugin Guide is unavailable in the catalog. | Plugin Guide ist im Katalog nicht verfügbar. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Plugin install cancelled | Plugin-Installation abgebrochen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin installation failed | Plugin-Installation fehlgeschlagen | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin installation queued | Plugin-Installation in der Warteschlange | PluginInstallJobsHost (text) | `src/bb-0.50-03.json` |
@@ -1005,7 +1007,5 @@
 | Select the next model of the composer's provider, wrapping at the end. | Das nächste Modell des Anbieters im Eingabefeld wählen, am Ende wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Select the next provider for the composer, wrapping at the end. | Den nächsten Anbieter für das Eingabefeld wählen, am Ende wieder von vorn. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Select the next visible right-panel tab, wrapping across panel splits. | Den nächsten sichtbaren Tab im rechten Bereich wählen, über geteilte Bereiche hinweg. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Select the previous model of the composer's provider, wrapping at the beginning. | Das vorherige Modell des Anbieters im Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Select the previous provider for the composer, wrapping at the beginning. | Den vorherigen Anbieter für das Eingabefeld wählen, am Anfang wieder von hinten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

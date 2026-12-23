@@ -6326,6 +6326,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Zoom out": "缩小",
   "assigned to": "已分配给",
   "assigned to you": "分配给你",
+  "auto-merge on": "自动合并已开启",
   "bb (built-in)": "bb（内置）",
   "bb CLI skills": "bb CLI 技能",
   "bb MCP connections": "bb MCP 连接",
@@ -6374,6 +6375,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "bb's file preview.": "bb 的文件预览。",
   "bb's sidebar navigation: the Rail and Top list layouts for New thread, Plugins, Skills, Automations, and plugin panels.": "bb 的侧边栏导航：用于新对话、插件、技能、自动化和插件面板的“侧轨”和“顶部列表”布局。",
   "bb's sidebar thread list: pinned threads, custom sections, projects, machines, and nested threads.": "bb 的侧边栏对话列表：置顶对话、自定义分区、项目、机器和嵌套对话。",
+  "blocked by rules": "被规则阻止",
   "built-in": "内置",
   "can't be null at the call site.": "在调用处不能为 null。",
   "captions and music added": "已添加字幕和音乐",
@@ -7619,6 +7621,11 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Behind {name}", text: "落后于 {name}", place: "pull-request-status" },
   { en: "Conflicts with {name}", text: "与 {name} 冲突", place: "pull-request-status" },
   { en: "Remove {name}", text: "移除附件“{name}”", place: "attachment" },
+  { en: "Pull request #{name}, {label}", text: "Pull Request #{name}，{label}", place: "pull-request-label" },
+  { en: "Pull request {name}: {label}", text: "Pull Request {name}：{label}", place: "pull-request-label" },
+  { en: "Worktree {name}", text: "工作树 {name}", place: "pull-request-label" },
+  { en: "conflicts with {name}", text: "与 {name} 冲突", place: "pull-request-label" },
+  { en: "behind {name}", text: "落后于 {name}", place: "pull-request-label" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -7664,6 +7671,10 @@ export const context: readonly ContextEntry[] = [
   { en: "total", text: "（共用时）", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
   { en: "From", text: "来自", condition: "markup", value: "queued-sender", note: "bb's \"From\" before the sender of a queued message in its row (QueuedMessagesList `Ut`, #389), in the words of the line's hint \"From {name}\" (patterns.json, place queued-sender); the general \"From\" is another place's word" },
   { en: "Image", text: "镜像", condition: "plugin", value: "environment-modal-sandbox", note: "the Modal sandbox plugin's container image: the heading of its menu in the composer's picker and the image picker's button in its settings (#407); bb's general \"Image\" is a picture (an image's fallback alt in a message)" },
+  { en: "open", text: "打开", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, \"Pull request #12, open, checks failing\", #404)" },
+  { en: "draft", text: "草稿", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "merged", text: "已合并", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
+  { en: "closed", text: "已关闭", condition: "plugin", value: "bb--github-pr-status", note: "GitHub PR Status: a pull request's state, lowercased, in the status icon's screen-reader label (`Gs`, #404)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

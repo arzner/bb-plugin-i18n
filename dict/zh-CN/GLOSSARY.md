@@ -706,6 +706,7 @@ to it.
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | 打开 |
 | draft (a pull request's state; `markup: github-pr-state`) | 草稿 |
 | merged (a pull request's state; `markup: github-pr-state`) | 已合并 |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | 打开 |
 | closed (a pull request's state; `markup: github-pr-state`) | 已关闭 |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | 打开 |
 | closed (an issue's state; `markup: github-issue-state`) | 已关闭 |

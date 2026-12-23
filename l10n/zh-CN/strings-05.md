@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Preparing environment | 正在准备环境 |  | `src/bb-0.52-setup.json` |
+| Preparing machine enrollment | 正在准备机器注册 | server (report.step) | `src/bb-0.52-03.json` |
 | Preparing Personal folder… | 正在准备个人文件夹… |  | `src/bb-0.52-setup.json` |
 | Preparing Project checkout… | 正在准备项目工作副本… |  | `src/bb-0.52-setup.json` |
 | Preparing Worktree… | 正在准备工作树… |  | `src/bb-0.52-setup.json` |
@@ -1004,7 +1006,5 @@
 | Session Mode: Code | 会话模式：Code |  | `src/bb-0.51-04.json` |
 | Session Mode: Plan | 会话模式：计划 |  | `core.json` |
 | Set a goal — keep working until the condition is met | 设定目标 — 持续工作直到满足条件 |  | `src/bb-0.51-04.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果仓库的 marketplace.json 不在根目录，请设置子目录。 | SettingsView (text) | `src/bb-0.51-12.json` |
-| Set due date | 设置截止日期 | plugin tasks (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

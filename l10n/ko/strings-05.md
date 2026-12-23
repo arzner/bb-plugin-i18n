@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send now | 지금 보내기 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send one message to several threads | 여러 스레드에 메시지 하나 보내기 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | 보내기 옵션 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | 등록된 휴대폰과 태블릿으로 푸시 메시지를 보냅니다. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | 테스트 알림 보내기 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -1006,7 +1008,5 @@
 | Upgrade command copied | 업그레이드 명령 복사됨 | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 | Uploading | 업로드 중 | plugin composer (text) | `src/bb-0.51-10.json` |
 | Uploading attachments... | 첨부 파일 업로드하는 중… | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
-| Urgent | 긴급 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
-| Usage | 사용량 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -781,6 +781,7 @@ space, and the long file's note ends with words («… з 12 000 у файлі.�
 | open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | відкрито |
 | draft (a pull request's state; `markup: github-pr-state`) | чернетка |
 | merged (a pull request's state; `markup: github-pr-state`) | злито |
+| Open (GitHub PR Status: a pull request's state, `plugin: bb--github-pr-status`; the general "Open" is the action, #404) | Відкрито |
 | closed (a pull request's state; `markup: github-pr-state`) | закрито |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | відкрито |
 | closed (an issue's state; `markup: github-issue-state`) | закрито |

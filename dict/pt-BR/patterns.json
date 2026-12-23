@@ -1125,5 +1125,10 @@
   { "en": "{name} is paused", "pt-BR": "A máquina “{name}” está pausada", "place": "worktree-paused" },
   { "en": "Behind {name}", "pt-BR": "Atrás de {name}", "place": "pull-request-status" },
   { "en": "Conflicts with {name}", "pt-BR": "Conflitos com {name}", "place": "pull-request-status" },
-  { "en": "Remove {name}", "pt-BR": "Remover o anexo “{name}”", "place": "attachment" }
+  { "en": "Remove {name}", "pt-BR": "Remover o anexo “{name}”", "place": "attachment" },
+  { "en": "Pull request #{name}, {label}", "pt-BR": "Pull request #{name}, {label}", "place": "pull-request-label" },
+  { "en": "Pull request {name}: {label}", "pt-BR": "Pull request {name}: {label}", "place": "pull-request-label" },
+  { "en": "Worktree {name}", "pt-BR": "Worktree {name}", "place": "pull-request-label" },
+  { "en": "conflicts with {name}", "pt-BR": "conflitos com {name}", "place": "pull-request-label" },
+  { "en": "behind {name}", "pt-BR": "atrás de {name}", "place": "pull-request-label" }
 ]

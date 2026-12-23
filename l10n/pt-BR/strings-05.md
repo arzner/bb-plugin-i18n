@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Send now | Enviar agora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Send one message to several threads | Enviar uma mensagem a várias conversas | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | Opções de envio | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | Enviar mensagens push para seus celulares e tablets registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | Enviar notificação de teste | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -1006,7 +1008,5 @@
 | Upgrade command copied | Comando de atualização copiado | SettingsView (successMessage) | `src/bb-0.51-07.json` |
 | Uploading | Enviando | plugin composer (text) | `src/bb-0.51-10.json` |
 | Uploading attachments... | Enviando anexos... | plugin-frontend, plugin composer, root-compose (text) | `src/bb-0.51-07.json` |
-| Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
-| Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
