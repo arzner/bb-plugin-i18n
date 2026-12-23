@@ -906,37 +906,26 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
     const errorRow = (id: string, title: string, detail: string, rowId = ERROR) =>
       withDetail(row(id, title, { rowId, decorations: [[errorStatus(id), "(error)"]] }), id, detail);
 
-    it("translates bb's own detail whole, and a long title bb moved there", () => {
-      const stalled = "The provider accepted a turn but did not start it within 30s. The request may be stalled; stopping the thread interrupts it.";
-      start(
-        errorRow("lost", "Thread interrupted because the connection to the host was lost", "Please retry the thread to continue.") +
-          errorRow("resume", "Thread interrupted because bb restarted", "bb will resume the thread shortly.", `${ERROR}1`) +
-          errorRow("idle", "Live runtime work failed because the provider stopped sending progress", "Provider stopped sending progress while the thread was running", `${ERROR}2`) +
-          errorRow("server", "Thread interrupted because the bb server restarted", "The work in progress could not be carried on. Send a message to continue.", `${ERROR}3`) +
-          errorRow("stalled", "System error", stalled, NESTED_ERROR) +
-          errorRow("lost-start", "Thread start was interrupted", "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.", `${ERROR}4`) +
-          errorRow("server-start", "Thread start was interrupted", "The bb server restarted before the thread started. Send a message to try again.", `${ERROR}5`) +
-          errorRow("preserve", "System error", "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.", `${ERROR}6`) +
-          errorRow("deadline", "System error", "The provider did not start the turn within 10 minutes, so bb stopped it. Send a message to try again.", `${ERROR}7`) +
-          errorRow("move", "System error", "The server is moving to Atlas, so this turn was stopped. Continue with a new turn after the move.", `${ERROR}8`) +
-          errorRow("claude", "Provider budget exceeded", "Claude Code exceeded the configured budget.", `${ERROR}9`),
-      );
-      expect(detailOf("lost")).toBe(bbWord("Please retry the thread to continue."));
-      expect(detailOf("resume")).toBe(bbWord("bb will resume the thread shortly."));
-      expect(detailOf("idle")).toBe(bbWord("Provider stopped sending progress while the thread was running"));
-      expect(detailOf("server")).toBe(bbWord("The work in progress could not be carried on. Send a message to continue."));
-      expect(detailOf("stalled")).toBe(notice(stalled, ["30"]));
-      for (const [id, english] of [
-        ["lost-start", "bb lost the answer to the thread start and the machine is not running it. Send a message to try again."],
-        ["server-start", "The bb server restarted before the thread started. Send a message to try again."],
-        ["preserve", "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes."],
-        ["claude", "Claude Code exceeded the configured budget."],
-      ] as const) {
-        expect(detailOf(id), id).toBe(bbWord(english));
-      }
-      expect(detailOf("deadline")).toBe(notice("The provider did not start the turn within 10 minutes, so bb stopped it. Send a message to try again.", ["10"]));
-      expect(detailOf("move")).toBe(notice("The server is moving to Atlas, so this turn was stopped. Continue with a new turn after the move.", ["Atlas"]));
-      expect(byId("stalled").textContent).toBe(bbWord("System error"));
+    // A page per row (#372: all eleven on one page took up to 2 s on a busy
+    // host). Each row: its id, title, bb's detail, the row's id, and the
+    // values a template of the detail keeps (null: an exact entry).
+    const STALLED = "The provider accepted a turn but did not start it within 30s. The request may be stalled; stopping the thread interrupts it.";
+    it.each([
+      ["lost", "Thread interrupted because the connection to the host was lost", "Please retry the thread to continue.", ERROR, null],
+      ["resume", "Thread interrupted because bb restarted", "bb will resume the thread shortly.", `${ERROR}1`, null],
+      ["idle", "Live runtime work failed because the provider stopped sending progress", "Provider stopped sending progress while the thread was running", `${ERROR}2`, null],
+      ["server", "Thread interrupted because the bb server restarted", "The work in progress could not be carried on. Send a message to continue.", `${ERROR}3`, null],
+      ["stalled", "System error", STALLED, NESTED_ERROR, ["30"]],
+      ["lost-start", "Thread start was interrupted", "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.", `${ERROR}4`, null],
+      ["server-start", "Thread start was interrupted", "The bb server restarted before the thread started. Send a message to try again.", `${ERROR}5`, null],
+      ["preserve", "System error", "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.", `${ERROR}6`, null],
+      ["deadline", "System error", "The provider did not start the turn within 10 minutes, so bb stopped it. Send a message to try again.", `${ERROR}7`, ["10"]],
+      ["move", "System error", "The server is moving to Atlas, so this turn was stopped. Continue with a new turn after the move.", `${ERROR}8`, ["Atlas"]],
+      ["claude", "Provider budget exceeded", "Claude Code exceeded the configured budget.", `${ERROR}9`, null],
+    ] as const)("translates bb's own detail whole, and a long title bb moved there: %s", (id, title, detail, rowId, values) => {
+      start(errorRow(id, title, detail, rowId));
+      expect(detailOf(id), id).toBe(values === null ? bbWord(detail) : notice(detail, values));
+      if (id === "stalled") expect(byId("stalled").textContent).toBe(bbWord("System error"));
     });
 
     it.each([...AGENT_WORDS, "stderr:\nError: boom", "Reconnecting... 2/5\nstream closed"])(

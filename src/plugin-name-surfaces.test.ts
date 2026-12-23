@@ -274,15 +274,17 @@ describe.each(REGISTRY)("a third-party plugin's name in %s", (locale) => {
     }
   });
 
-  it("stays English under every caption of bb's notices, in the toast and the notification center", () => {
-    for (const caption of PLUGIN_CAPTIONS.filter((value) => !value.includes("{n}"))) {
+  // A case per caption (#372: every caption in one case took up to 1.7 s on a busy host).
+  it.each(PLUGIN_CAPTIONS.filter((value) => !value.includes("{n}")))(
+    "stays English under every caption of bb's notices, in the toast and the notification center: %s",
+    (caption) => {
       for (const surface of [toast(plugin, caption), notificationRow(plugin, caption)]) {
         start(locale, surface, discovered);
         expect(subject(), caption).toBe(name);
         translator!.stop();
       }
-    }
-  });
+    },
+  );
 
   it("is translated in a notice of another kind", () => {
     for (const surface of [toast(plugin, "Request failed"), notificationRow(plugin, "Request failed")]) {

@@ -172,31 +172,39 @@ describe.each(REGISTRY)("the sidebar's usage panel in %s (#193)", (locale) => {
     expect(entry(USAGE_HINT_FRAMES["aria-label"])).toContain("{label3}");
   });
 
-  it("translates the short names, a model's name kept as written", () => {
-    const windows = [
-      ["n1", "Five-hour limit", "5h"],
-      ["n2", "Weekly limit", "7d"],
-      ["n3", "Daily limit", "1d"],
-      ["n4", "Weekly usage", "7d usage"],
-      ...MODELS.flatMap((model, index) => [
-        [`m${index}a`, `Weekly · ${model}`, `7d · ${model}`],
-        [`m${index}b`, `Five-hour limit · ${model}`, `5h · ${model}`],
-        [`m${index}c`, `Daily limit · ${model}`, `1d · ${model}`],
-      ]),
-    ] as const;
+  /** A panel of `windows` (id, name, bb's short name): each short name translated. */
+  function expectShortNames(windows: readonly (readonly [string, string, string])[]) {
     start(usagePanel(account("a", null, windows.map(([id, name]) => panelWindow({ id, label: name, usage: "42% used", reset: null, left: "—" })).join(""))));
     for (const [id, , short] of windows) {
       const shown = byId(`${id}-name`).textContent!;
       expect(shown, short).not.toBe(short);
       expect(shown, short).not.toMatch(/^\d+[hd](?: |$)/);
     }
-    for (const [index, model] of MODELS.entries()) {
+  }
+
+  it("translates the short names", () => {
+    expectShortNames([
+      ["n1", "Five-hour limit", "5h"],
+      ["n2", "Weekly limit", "7d"],
+      ["n3", "Daily limit", "1d"],
+      ["n4", "Weekly usage", "7d usage"],
+    ]);
+    expect(byId("n4-name").textContent).not.toMatch(/usage/);
+  });
+
+  // A page per model (#372: all on one page took up to 1.9 s on a busy host).
+  for (const [index, model] of MODELS.entries()) {
+    it(`translates the short names, a model's name kept as written: ${model}`, () => {
+      expectShortNames([
+        [`m${index}a`, `Weekly · ${model}`, `7d · ${model}`],
+        [`m${index}b`, `Five-hour limit · ${model}`, `5h · ${model}`],
+        [`m${index}c`, `Daily limit · ${model}`, `1d · ${model}`],
+      ]);
       expect(byId(`m${index}a-name`).textContent).toBe(entry("{n}d · {name}").replace("{n}", "7").replace("{name}", () => model));
       expect(byId(`m${index}b-name`).textContent).toBe(entry("{n}h · {name}").replace("{n}", "5").replace("{name}", () => model));
       expect(byId(`m${index}c-name`).textContent).toBe(entry("{n}d · {name}").replace("{n}", "1").replace("{name}", () => model));
-    }
-    expect(byId("n4-name").textContent).not.toMatch(/usage/);
-  });
+    });
+  }
 
   it("leaves a short name bb does not shorten to the dictionary, as on Settings → Usage", () => {
     const names = ["Current session", "Monthly usage", "Plan usage", "Pay as you go", "2 day limit", "1.5 hour limit"];
@@ -226,33 +234,42 @@ describe.each(REGISTRY)("the sidebar's usage panel in %s (#193)", (locale) => {
     expect(byId("l1-percent").textContent).toBe("42%");
   });
 
-  it("translates a window's hints as a whole, every part bb's, a model's name, a date and a cost as written", () => {
-    const cases: PanelWindow[] = [];
-    const windows = ["Five-hour limit", "Weekly limit", "Daily limit", "Current session", "Monthly usage", "Pay as you go", "2 day limit", "1.5 hour limit"];
-    for (const [index, reset] of RESETS.entries()) {
-      for (const [at, name] of [...windows, ...MODELS.map((model) => `Weekly · ${model}`), "Daily limit · Opus"].entries()) {
-        const usage = at % 3 === 0 ? "$1.50 / $5" : `${(index * 7 + at) % 120}% used`;
-        cases.push({ id: `h${index}-${at}`, label: name, usage, reset, left: "2h" });
-      }
+  // A page per reset and kind of window (#372): one page of all 112 windows
+  // took up to 20 s on a busy host, as each element, text and hint of a
+  // page costs jsdom's selector engine milliseconds (a browser matches
+  // natively); one page of a reset's 16 up to 3.2 s at load 30.
+  const bbWindows = ["Five-hour limit", "Weekly limit", "Daily limit", "Current session", "Monthly usage", "Pay as you go", "2 day limit", "1.5 hour limit"];
+  const modelWindows = [...MODELS.map((model) => `Weekly · ${model}`), "Daily limit · Opus"];
+  for (const [index, reset] of RESETS.entries()) {
+    for (const [kind, first, windows] of [
+      ["bb's windows", 0, bbWindows],
+      ["a model's windows", bbWindows.length, modelWindows],
+    ] as const) {
+      it(`translates a window's hints as a whole, every part bb's, a model's name, a date and a cost as written: ${reset ?? "no reset"}, ${kind}`, () => {
+        // `at` counts on through both kinds, as on one page.
+        const cases: PanelWindow[] = windows.map((name, offset) => {
+          const at = first + offset;
+          const usage = at % 3 === 0 ? "$1.50 / $5" : `${(index * 7 + at) % 120}% used`;
+          return { id: `h${index}-${at}`, label: name, usage, reset, left: "2h" };
+        });
+        start(usagePanel(account("a", null, cases.map(panelWindow).join(""))));
+        for (const { id, label: name, usage } of cases) {
+          const shown = reset ?? "Reset time not reported";
+          const title = byId(id).getAttribute("title")!;
+          const hint = byId(id).getAttribute("aria-label")!;
+          expect(title, `${id} ${name} · ${shown}`).toBe(framed("title", [part(name), part(shown)]));
+          expect(hint, `${id} ${name}: ${usage}`).toBe(framed("aria-label", [part(name), part(usage), part(shown)]));
+          // No English left but the model's name and the browser's date.
+          const model = name.startsWith("Weekly · ") ? name.slice("Weekly · ".length) : name === "Daily limit · Opus" ? "Opus" : "";
+          const date = shown.startsWith("Resets ") && !shown.startsWith("Resets in ") ? shown.slice("Resets ".length) : "";
+          for (const text of [title, hint]) {
+            expect(text.replace(model, "").replace(date, ""), `${id}: ${text}`).not.toMatch(ENGLISH);
+          }
+          if (model !== "") expect(title).toContain(` · ${model}`);
+        }
+      });
     }
-    start(usagePanel(account("a", null, cases.map(panelWindow).join(""))));
-    for (const { id, label: name, usage, reset } of cases) {
-      const shown = reset ?? "Reset time not reported";
-      const title = byId(id).getAttribute("title")!;
-      const hint = byId(id).getAttribute("aria-label")!;
-      expect(title, `${id} ${name} · ${shown}`).toBe(framed("title", [part(name), part(shown)]));
-      expect(hint, `${id} ${name}: ${usage}`).toBe(framed("aria-label", [part(name), part(usage), part(shown)]));
-      // No English left but the model's name and the browser's date.
-      const model = name.startsWith("Weekly · ") ? name.slice("Weekly · ".length) : name === "Daily limit · Opus" ? "Opus" : "";
-      const date = shown.startsWith("Resets ") && !shown.startsWith("Resets in ") ? shown.slice("Resets ".length) : "";
-      for (const text of [title, hint]) {
-        expect(text.replace(model, "").replace(date, ""), `${id}: ${text}`).not.toMatch(ENGLISH);
-      }
-      if (model !== "") expect(title).toContain(` · ${model}`);
-    }
-    // About a hundred buttons: jsdom's selector engine makes this the
-    // slowest test of the panel (a browser matches natively).
-  }, 30_000);
+  }
 
   it("keeps a hint whole where its window is not bb's, also one that holds a part of bb's", () => {
     const kept: PanelWindow[] = [

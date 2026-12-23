@@ -2465,6 +2465,17 @@ out after 60 s, only when its loop turns, and a file's synchronous tests run
 back to back without one. Under host load such a file would end the run with
 `Timeout calling "onTaskUpdate"` though every test passed.
 
+A DOM test costs about as much as its page holds: jsdom's selector engine
+takes milliseconds for each element, text and hint the translator reads
+(it matches bb's long selector lists against every ancestor), so a page of a
+hundred cards takes seconds, and a busy host makes that several times
+longer. Keep each case under vitest's 5 s with room to spare (#372): a test
+over many independent cases gets a case each (a plain `it` per case, or
+`it.each`), a page holds what its check needs (bb's rows in view, a limit
+plus one), a wait for one of the translator's timers runs on fake timers,
+and only a test whose size is the point (bb's cap of 100 CSV columns) gets a
+timeout of its own, with the reason beside it.
+
 `npm run livecheck` checks the translation on a real bb: it starts a
 throwaway bb of the snapshot's version on port 39886 with its own data
 directory, installs the plugin from the checkout, creates a few demo agent
