@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Yellow | Amarillo | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
+| Yes | Sí | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |
+| Yesterday | Ayer | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| You | Tú | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-10.json` |
+| You can close this window. | Puedes cerrar esta ventana. | index (message) | `src/bb-0.51-07.json` |
+| You do not have permission to rename this item. | No tienes permiso para renombrar este elemento. | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
+| Your bb will be reachable again at: | Tu bb volverá a estar disponible en: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | Tu navegador bloqueó el acceso a bb en este dispositivo. Permite el acceso a la red local para este sitio en los ajustes del navegador y recarga bb. | SettingsView (text) | `src/bb-0.51-07.json` |
+| Your browser blocked copying. The code is selected; copy it manually. | Tu navegador bloqueó la copia. El código está seleccionado; cópialo a mano. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Your browser blocked copying. The URL is selected; copy it manually. | Tu navegador bloqueó la copia. La URL está seleccionada; cópiala a mano. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Tu sesión de Codex caducó. Ejecuta \`codex login\` en la máquina principal para iniciar sesión | plugin provider-codex (message) | `src/bb-0.52-02.json` |
+| Your devices must be able to reach this address; localhost won’t work. | Tus dispositivos deben poder llegar a esta dirección; localhost no sirve. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Your enabled plugins are running again. | Tus plugins activados vuelven a funcionar. | index (description) | `src/bb-0.51-07.json` |
+| Your message edit is in the composer | Tu edición del mensaje está en el cuadro de mensaje | thread-detail (text) | `src/bb-0.51-07.json` |
+| Your messages | Tus mensajes | ThreadOutline (label) | `src/bb-0.51-07.json` |
+| Your phone reaches bb over the same routes as your machines. | Tu teléfono llega a bb por las mismas rutas que tus máquinas. | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Your provider subscription usage. | El uso de tu suscripción al proveedor. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
+| Your queued message edit is in the composer | Tu edición del mensaje en cola está en el cuadro de mensaje | thread-detail (text) | `src/bb-0.51-07.json` |
+| Your threads, settings and plugin data move to | Tus hilos, ajustes y datos de plugins se trasladan a | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| You’re running a newer build than the latest published release | Usas una compilación más reciente que la última versión publicada |  | `src/bb-0.51-07.json` |
+| You’re up to date | Estás al día |  | `src/bb-0.51-07.json` |
+| Zoom | *same as English* | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
+| Zoom in | Acercar | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | Zoom out | Alejar | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
 | · attached | · vinculado | plugin tasks (text) | `src/bb-0.51-11.json` |
 | · forwards to | · reenvía a | plugin tailscale (text) | `src/bb-0.51-11.json` |

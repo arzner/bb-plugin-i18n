@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin | Плагин | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `core.json` |
+| Plugin action failed | Не удалось выполнить действие плагина | plugin-frontend (text) | `src/bb-0.50.json` |
+| Plugin API Tester | Тестер API плагинов | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `core.json` |
+| Plugin authoring skill | Навык создания плагинов | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
+| Plugin cache is already clean | Кеш плагинов уже чист | index (text) | `src/bb-0.50.json` |
+| Plugin categories | Категории плагинов | ToolsView (aria-label) | `src/bb-0.50.json` |
+| Plugin commands | Команды плагинов | SettingsView (label) | `src/wave5.json` |
+| Plugin details | Сведения о плагине | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/batch3.json` |
+| Plugin Development | Разработка плагинов | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Plugin dispatch hook failed | Сбой хука dispatch плагина | index (title) | `src/bb-0.50.json` |
+| Plugin examples | Примеры плагинов | ToolsView (tablistLabel) | `src/wave2-02.json` |
+| Plugin files are missing. | Файлы плагина отсутствуют. | ToolsView (text) | `src/bb-0.50.json` |
+| Plugin Guide is unavailable in the catalog. | Plugin Guide недоступен в каталоге. | ToolsView (text) | `src/bb-0.50.json` |
+| Plugin install cancelled | Установка плагина отменена | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
+| Plugin installation failed | Не удалось установить плагин | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
+| Plugin installation queued | Установка плагина в очереди | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
 | Plugin installed | Плагин установлен | PluginInstallJobsHost (text) | `src/wave5.json` |
 | Plugin interaction pending | Ожидается взаимодействие с плагином |  | `src/wave2-10.json` |
 | Plugin is up to date | Плагин обновлён до последней версии | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
@@ -991,21 +1007,5 @@
 | Send an open thread's timeline changes over the live connection instead of reloading the latest window after each update. | Отправлять изменения ленты открытого треда по живому соединению вместо перезагрузки последнего окна после каждого обновления. |  | `src/wave5.json` |
 | Send anonymous usage data, such as app starts, setup progress and feature use, to help improve bb. Turning this off takes effect immediately for this server. | Отправлять анонимные данные об использовании — запуски приложения, прогресс настройки и использование функций — чтобы помочь улучшить bb. Отключение действует сразу для этого сервера. | SettingsView (description) | `src/wave5.json` |
 | Send BB introduction | Отправлять введение в BB | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
-| Send later | Отправить позже | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/wave5.json` |
-| Send later… | Отправить позже… | plugin scheduled-send (label) | `src/wave5.json` |
-| Send now | Отправить сейчас | QueuedMessagesList (text) | `src/batch2.json` |
-| Send one message to several threads | Отправить одно сообщение в несколько тредов | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
-| Send options | Опции отправки | plugin composer (aria-label, label, mobileTitle) | `src/wave5.json` |
-| Send push messages to your registered phones and tablets. | Отправляй push-уведомления на зарегистрированные телефоны и планшеты. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Send test notification | Отправить тестовое уведомление | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
-| Send time removed | Время отправки убрано | QueuedMessagesList (text) | `src/bb-0.50.json` |
-| Send to main thread | Отправить в главный тред | plugin side-chat (label, title) | `src/batch4.json` |
-| Send voice input | Отправить голосовой ввод | plugin-frontend (text) | `src/wave5.json` |
-| Sender thread unavailable | Тред отправителя недоступен | index (text) | `src/wave2-04.json` |
-| Sending after bb restarts to update | Отправится после обновления bb | thread-detail (text) | `src/bb-0.50.json` |
-| Sending response… | Отправка ответа… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
-| Sending when the thread stops | Отправится после остановки треда | thread-detail (text) | `src/bb-0.50.json` |
-| Sending… | Отправка… | QueuedMessagesList (text) | `src/bb-0.50.json` |
-| Sends | Отправки | QueuedMessagesList, plugin scheduled-send (text) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

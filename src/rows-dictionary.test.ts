@@ -73,10 +73,12 @@ const COUNTS = [1, 2, 5, 21];
  * the minutes («hace 5 min», «há 5 min»; the Account Pooler's "used 5 min
  * ago", #306), and "total", a word of their own (a run's «1m 34s en total»,
  * «1m 34s no total», #366), and "worktree", the Git word both glossaries keep
- * (Storage & retention's «3 worktrees encontrados», #273).
+ * (Storage & retention's «3 worktrees encontrados», #273). German and
+ * Brazilian Portuguese write GitHub PR Status's "3 PRs" as English does
+ * ("PR" stays in every glossary, #273 tier 2 part 2).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees"],
+  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees", "PRs"],
   es: ["plan", "plugin", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees"],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
   uk: ["URL"],
@@ -84,7 +86,7 @@ const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   // as the English one («eine private URL»); German, Spanish and Brazilian
   // Portuguese say "Hub" for the Account Pooler's hub, as in its settings.
   ru: ["URL"],
-  de: ["URL", "private", "Hub"],
+  de: ["URL", "private", "Hub", "PRs"],
   "zh-CN": ["URL"],
   ja: ["URL"],
   // Latin abbreviations stay in zh-TW (glossary: API, CLI, SSH, URL).

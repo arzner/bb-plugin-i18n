@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex is authenticated with an API key, which has no subscription usage limits. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. | plugin provider-codex (message) | `src/bb-0.50-36.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. Der letzte Stand wird angezeigt. |  | `core.json` |
+| Codex memory | Erinnerungen von Codex | plugin provider-codex (label) | `src/bb-0.50-37.json` |
 | Codex Parent | Übergeordneter Codex |  | `src/bb-0.50-07.json` |
 | Codex provider | Codex-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Codex provider plugin details | Details zum Plugin Codex provider |  | `src/bb-0.50-07.json` |
@@ -1008,8 +1011,5 @@
 | Failed to load file | Datei konnte nicht geladen werden | FilePreview (text) | `src/bb-0.50-01.json` |
 | Failed to load file diff | Datei-Diff konnte nicht geladen werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to load git diff | Git-Diff konnte nicht geladen werden | plugin git (text) | `src/bb-0.50-30.json` |
-| Failed to load HTML preview. | HTML-Vorschau konnte nicht geladen werden. | FilePreview (message) | `src/bb-0.50-01.json` |
-| Failed to load message | Nachricht konnte nicht geladen werden | thread-detail (text) | `src/bb-0.50-22.json` |
-| Failed to load models | Modelle konnten nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

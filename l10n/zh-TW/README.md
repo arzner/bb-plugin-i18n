@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4976 |
+| translated | 4999 |
 | kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 708 |
+| templates | 766 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 111 |
+| sentences translated as one unit | 115 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load. |
-| [2](strings-02.md) | Could not make a pairing code. | Include a project directory |
-| [3](strings-03.md) | Include hosts added in the future. Only… | Paste |
-| [4](strings-04.md) | Paste code#state here | Sign in to this bb |
-| [5](strings-05.md) | Sign in to your bb account | Your messages |
-| [6](strings-06.md) | Your phone reaches bb over the same rout… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not load the project's execution d… |
+| [2](strings-02.md) | Could not load vaults: | In Progress |
+| [3](strings-03.md) | In progress | Page blocked |
+| [4](strings-04.md) | Page unavailable | Sidebar navigation plugin crashed |
+| [5](strings-05.md) | Sidebar pagination | Writing files |
+| [6](strings-06.md) | Writing plan | ⚡ agent |
 
 ## Templates
 
@@ -797,6 +797,64 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | `{n2}` 個已封存對話的儲存中有 `{n}` 個 10 MB 以上的檔案。刪除它們會保留報告等較小的檔案，對話記錄不受影響。 |
 | `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 其中 `{n}` 個有未提交的變更，移除後會遺失。它們的分支會保留。此操作無法復原。 |
 | · `{n}` with uncommitted changes | · 有未提交變更：`{n}` 個 |
+| "`{name}`" will be permanently removed. Any references in the task description will be removed too. This cannot be undone. | 「`{name}`」將被永久移除，任務描述中對它的參照也會一併移除。此操作無法復原。 |
+| "`{name}`" will no longer be listed on this task. The thread itself is not deleted; re-attach it with bb tasks attach. | 「`{name}`」將不再列在此任務中。對話本身不會被刪除；可用 bb tasks attach 重新關聯。 |
+| Delete folder “`{name}`”? | 刪除資料夾「`{name}`」？ |
+| Delete label “`{name}`”? | 刪除標籤「`{name}`」？ |
+| Folder “`{name}`” was already deleted. | 資料夾「`{name}`」已被刪除。 |
+| Could not load the folder's contents: {message} | 無法載入資料夾的內容：{message} |
+| Sub-task of `{name}`-`{n}`… | `{name}`-`{n}` 的子任務… |
+| `{n}` agents | `{n}` 個代理程式 |
+| `{n}` agents working | `{n}` 個代理程式工作中 |
+| `{n}` labels | `{n}` 個標籤 |
+| `{n}` open tasks | `{n}` 個未完成任務 |
+| Worktree · `{name}` · `{name2}` | 工作樹 · `{name}` · `{name2}` |
+| Worktree · `{name}` · default | 工作樹 · `{name}` · 預設 |
+| Worktree · default · `{name}` | 工作樹 · 預設 · `{name}` |
+| Pull request #`{n}`: `{name}` (Open) | Pull Request #`{n}`：`{name}`（開啟） |
+| Pull request #`{n}`: `{name}` (Draft) | Pull Request #`{n}`：`{name}`（草稿） |
+| Pull request #`{n}`: `{name}` (Merged) | Pull Request #`{n}`：`{name}`（已合併） |
+| Pull request #`{n}`: `{name}` (Closed) | Pull Request #`{n}`：`{name}`（已關閉） |
+| Over the 25 MB attachment limit (`{n}` MB) | 超過 25 MB 的附件上限（`{n}` MB） |
+| The comment posted, but `{n}` attachment failed to upload — retry below.<br>The comment posted, but `{n}` attachments failed to upload — retry below. | 留言已發布，但有 `{n}` 個附件上傳失敗——請在下方重試。 |
+| Used by `{n}` task — removing it detaches them.<br>Used by `{n}` tasks — removing it detaches them. | 有 `{n}` 個任務使用此標籤——刪除後會從這些任務中移除。 |
+| `{n}` project move to the top level. No tasks are deleted.<br>`{n}` projects move to the top level. No tasks are deleted. | `{n}` 個專案將移到頂層。不會刪除任何任務。 |
+| `{n}` subfolder move to the top level. No tasks are deleted.<br>`{n}` subfolders move to the top level. No tasks are deleted. | `{n}` 個子資料夾將移到頂層。不會刪除任何任務。 |
+| `{n}` project and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` project and `{n2}` subfolders move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolder move to the top level. No tasks are deleted.<br>`{n}` projects and `{n2}` subfolders move to the top level. No tasks are deleted. | `{n}` 個專案和 `{n2}` 個子資料夾將移到頂層。不會刪除任何任務。 |
+| Could not create a note: {message} | 無法建立筆記：{message} |
+| Could not delete `{name}`: {message} | 無法刪除 `{name}`：{message} |
+| Could not move `{name}`: {message} | 無法移動 `{name}`：{message} |
+| Could not reorder files: {message} | 無法重新排列檔案：{message} |
+| Could not save a copy: {message} | 無法儲存副本：{message} |
+| Moved `{name}`, but could not preserve its drop position: {message} | 已移動 `{name}`，但無法保留其放置位置：{message} |
+| Invalid vault path: `{name}` | 無效的保存庫路徑：`{name}` |
+| Changes · `{n}` worktrees | 變更 · `{n}` 個工作樹 |
+| All changes: `{n}` file<br>All changes: `{n}` files | 所有變更：`{n}` 個檔案 |
+| All changes: `{n}` file, +`{n2}` -`{n3}`<br>All changes: `{n}` files, +`{n2}` -`{n3}` | 所有變更：`{n}` 個檔案，+`{n2}` -`{n3}` |
+| All changes in `{n}` worktrees: `{n2}` file<br>All changes in `{n}` worktrees: `{n2}` files | `{n}` 個工作樹中的所有變更：`{n2}` 個檔案 |
+| All changes in `{n}` worktrees: `{n2}` file, +`{n3}` -`{n4}`<br>All changes in `{n}` worktrees: `{n2}` files, +`{n3}` -`{n4}` | `{n}` 個工作樹中的所有變更：`{n2}` 個檔案，+`{n3}` -`{n4}` |
+| Changed files: {label}, `{n}` file<br>Changed files: {label}, `{n}` files | 已變更的檔案：{label}，`{n}` 個檔案 |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}` | 已變更的檔案：{label}，`{n}` 個檔案，+`{n2}` -`{n3}` |
+| Changed files: {label}, `{n}` file, `{n2}` paused<br>Changed files: {label}, `{n}` files, `{n2}` paused | 已變更的檔案：{label}，`{n}` 個檔案，`{n2}` 個已暫停 |
+| Changed files: {label}, `{n}` file, +`{n2}` -`{n3}`, `{n4}` paused<br>Changed files: {label}, `{n}` files, +`{n2}` -`{n3}`, `{n4}` paused | 已變更的檔案：{label}，`{n}` 個檔案，+`{n2}` -`{n3}`，`{n4}` 個已暫停 |
+| Couldn't refresh: {message}. Showing the last known status. | 無法重新整理：{message}。顯示的是最後已知的狀態。 |
+| No local changes relative to `{name}`. | 相對於 `{name}` 沒有本機變更。 |
+| Show image preview for `{name}` | 顯示 `{name}` 的影像預覽 |
+| Show raw SVG diff for `{name}` | 顯示 `{name}` 的原始 SVG 差異 |
+| `{n}` more file not shown<br>`{n}` more files not shown | 還有 `{n}` 個檔案未顯示 |
+| Open BB thread `{name}` | 開啟 BB 對話 `{name}` |
+| No open pull requests in `{name}`. | `{name}` 中沒有開啟的 Pull Request。 |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ({message}) | GitHub CLI 無法連線到 GitHub。請檢查網路或鑰匙圈；外掛程式會自動重試。（{message}） |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. ({message}) | GitHub CLI 無法使用或未認證。請從 cli.github.com 安裝，執行 \`gh auth login\`，然後重新載入外掛程式。（{message}） |
+| `{n}` pull request<br>`{n}` pull requests | `{n}` 個 Pull Request |
+| `{n}` failing | `{n}` 個失敗 |
+| `{n}` running | `{n}` 個執行中 |
+| `{n}` uploading | `{n}` 個正在上傳 |
+| · `{n}` passed | · `{n}` 個通過 |
+| · `{n}` passed, `{n2}` failed | · `{n}` 個通過，`{n2}` 個失敗 |
+| · `{n}` passed, `{n2}` pending | · `{n}` 個通過，`{n2}` 個待定 |
+| · `{n}` passed, `{n2}` failed, `{n3}` pending | · `{n}` 個通過，`{n2}` 個失敗，`{n3}` 個待定 |
+| · `{n}` paused | · `{n}` 個已暫停 |
 
 ## Hints with the name their place shows
 
@@ -1132,6 +1190,10 @@ Lines of the English column are spellings of the same sentence.
 | After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}` 年後 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
 | `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | 等待移除的工作副本：`{n}` 個 │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
 | Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | 還關聯了其他對話： │ `{n}` 個 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
+| Create it │ inside `{name}` │ . | 將在 │ `{name}` 中建立 │ 。 | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| Create it │ at the vault root │ . | 將在 │ 保存庫根目錄中建立 │ 。 | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
+| `{n}` │ PRs | `{n}` │ 個 PR | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| `{n}` │ PRs │ · │ `{n2}` │ failing | `{n}` │ 個 PR │ · │ `{n2}` │ 個失敗 | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
 
 ## Window titles
 

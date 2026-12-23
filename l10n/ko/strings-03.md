@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In progress | 진행 중 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | 리포지토리 내<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
+| In Review | 검토 중 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
+| Inbox | 받은 편지함 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incident debug | 장애 디버깅 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Include a project directory | 프로젝트 디렉터리 포함 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | 나중에 추가되는 호스트도 포함합니다. macOS와 Windows 호스트만 지원됩니다. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 | Included | 포함됨 | plugin skills (label) | `src/bb-0.51-03.json` |
 | Included in plugin | 플러그인에 포함됨 | plugin skills (text) | `src/bb-0.51-03.json` |
@@ -563,15 +569,20 @@
 | New annotation | 새 주석 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
 | New automation | 새 자동화 | plugin automations (label) | `src/bb-0.51-12.json` |
 | New automation options | ‘새 자동화’ 옵션 |  | `src/bb-0.52-04.json` |
+| New Backlog task | 새 작업: 백로그 |  | `src/bb-0.52-templates.json` |
 | New bb skill | 새 bb 스킬 | plugin skills (label) | `src/bb-0.51-04.json` |
 | New bb skill options | ‘새 bb 스킬’ 옵션 |  | `src/bb-0.52-04.json` |
 | New branch | 새 브랜치 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch from: | 새 브랜치 기준: | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | New branch prefix | 새 브랜치 접두사 | SettingsView, thread-detail (text, title) | `src/bb-0.51-04.json` |
+| New Canceled task | 새 작업: 취소됨 |  | `src/bb-0.52-templates.json` |
 | New display name | 새 표시 이름 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| New Done task | 새 작업: 완료 |  | `src/bb-0.52-templates.json` |
 | New folder | 새 폴더 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-04.json` |
 | New folder name | 새 폴더 이름 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-04.json` |
 | New folder… | 새 폴더… | plugin tasks (text) | `src/bb-0.51-09.json` |
+| New In Progress task | 새 작업: 진행 중 |  | `src/bb-0.52-templates.json` |
+| New In Review task | 새 작업: 검토 중 |  | `src/bb-0.52-templates.json` |
 | New issue | 새 이슈 | plugin github (text) | `src/bb-0.51-09.json` |
 | New label | 새 레이블 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | New manual address | 새 수동 주소 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
@@ -593,6 +604,7 @@
 | New thread in this environment | 이 환경에 새 스레드 | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | ‘스레드’ 섹션에 새 스레드 |  | `core.json` |
 | New thread options | ‘새 스레드’ 옵션 |  | `src/bb-0.52-04.json` |
+| New Todo task | 새 작업: 할 일 |  | `src/bb-0.52-templates.json` |
 | New window | 새 창 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | 새 워크트리 | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest compatible | 최신 호환 버전 |  | `src/bb-0.52-04.json` |
@@ -662,6 +674,8 @@
 | No hosts available. | 사용할 수 있는 호스트가 없습니다. | plugin concurrency-limit, plugin keep-awake (text, description) | `src/bb-0.51-09.json` |
 | No installed plugin left unused versions behind. | 사용하지 않는 버전을 남긴 설치된 플러그인이 없습니다. | index (description) | `src/bb-0.51-04.json` |
 | No installed plugins track updates. | 업데이트를 추적하는 설치된 플러그인이 없습니다. | SettingsView (text) | `src/bb-0.51-04.json` |
+| No issues in the tracked repos. | 추적하는 리포지토리에 이슈가 없습니다. |  | `src/bb-0.52-templates.json` |
+| No issues match this filter. | 이 필터와 일치하는 이슈가 없습니다. |  | `src/bb-0.52-templates.json` |
 | No labels in repo | 리포지토리에 레이블 없음 | plugin github (text) | `src/bb-0.51-09.json` |
 | No labels in this project. | 이 프로젝트에 레이블이 없습니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No labels yet. | 아직 레이블이 없습니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -700,6 +714,8 @@
 | No notifications yet. | 아직 알림이 없습니다. | NotificationCenterPanel (text) | `src/bb-0.51-04.json` |
 | No one assigned | 담당자 없음 | plugin github (text) | `src/bb-0.51-09.json` |
 | No online machines | 온라인 머신 없음 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| No open pull requests in the tracked repos. | 추적하는 리포지토리에 열린 풀 리퀘스트가 없습니다. |  | `src/bb-0.52-templates.json` |
+| No open pull requests in this project's repos. | 이 프로젝트의 리포지토리에 열린 풀 리퀘스트가 없습니다. |  | `src/bb-0.52-templates.json` |
 | No other devices are signed in. | 로그인된 다른 기기가 없습니다. | SettingsView (text) | `src/bb-0.52-01.json` |
 | no output — silent gate, nothing surfaced | 출력 없음 — 조용한 게이트, 표시할 내용 없음 | plugin automations (text) | `src/bb-0.52-04.json` |
 | No plugins match these category filters. | 이 카테고리 필터와 일치하는 플러그인이 없습니다. | ToolsView (message) | `src/bb-0.51-04.json` |
@@ -721,6 +737,8 @@
 | No providers available. Install a provider plugin in Settings → Plugins. | 사용할 수 있는 공급자가 없습니다. 설정 → 플러그인에서 공급자 플러그인을 설치하세요. | SettingsView (text) | `src/bb-0.51-04.json` |
 | No providers report usage limits on this machine. | 이 머신에서 사용 한도를 보고하는 공급자가 없습니다. | plugin provider-usage (text) | `src/bb-0.51-09.json` |
 | No pull request is linked to this thread yet — pick one: | 이 스레드에 아직 연결된 풀 리퀘스트가 없습니다. 하나를 선택하세요: | plugin github (text) | `src/bb-0.51-09.json` |
+| No pull requests in the tracked repos. | 추적하는 리포지토리에 풀 리퀘스트가 없습니다. |  | `src/bb-0.52-templates.json` |
+| No pull requests match this filter. | 이 필터와 일치하는 풀 리퀘스트가 없습니다. |  | `src/bb-0.52-templates.json` |
 | No renderable diff for this file. | 이 파일에는 표시할 수 있는 diff가 없습니다. | plugin git (text) | `src/bb-0.52-04.json` |
 | No results | 결과 없음 | ThreadTerminalView (text) | `src/bb-0.51-04.json` |
 | No results match your search. | 검색과 일치하는 결과가 없습니다. | NewTabPage (text) | `src/bb-0.51-04.json` |
@@ -998,23 +1016,5 @@
 | Ownership change failed | 소유권 변경 실패 |  | `src/bb-0.52-04.json` |
 | Page | 페이지 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Page blocked | 페이지 차단됨 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Page unavailable | 페이지를 사용할 수 없음 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Pair | 페어링 | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
-| Pair your phone | 휴대폰 페어링 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pairing code | 페어링 코드 | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
-| Palette | 팔레트 | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
-| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | 팔레트는 diff와 파일 미리 보기의 구문 색상을 포함해 bb의 색상을 바꿉니다. 기본 제공 팔레트를 선택하거나 프롬프트로 새로 만드세요. | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
-| Pane arrangement | 창 배치 | workspace-route (aria-label) | `src/bb-0.51-05.json` |
-| Pane IDs must be unique | 창 ID는 고유해야 합니다 | index (message) | `src/bb-0.51-05.json` |
-| Panel | 패널 | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
-| Panel tab | 패널 탭 | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
-| Parent | 상위 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
-| parent | 상위 스레드<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
-| Parent Account Pooler available | 상위 Account Pooler 사용 가능 | plugin account-pool (label) | `src/bb-0.52-04.json` |
-| Parent thread | 상위 스레드 | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
-| Parent thread unavailable | 상위 스레드를 사용할 수 없음 | index (text) | `src/bb-0.51-05.json` |
-| Pass --origin with the address you open bb at. | bb를 여는 주소를 --origin으로 전달하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Passing | 통과 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
-| Paste | 붙여넣기 | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Maximum UTF-8 size of a completion notification (1024-262144). | Maximale UTF-8-Größe einer Abschlussbenachrichtigung (1024–262144). | plugin workflows (description) | `src/bb-0.50-37.json` |
+| MB | *same as English* | SettingsView (text) | `src/bb-0.50-20.json` |
+| MCP connections | MCP-Verbindungen | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
+| MCP connections \[Early access\] | MCP-Verbindungen \[Vorabzugang\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
+| MCP HTTP request failed | MCP-HTTP-Anfrage fehlgeschlagen | plugin provider-acp (message) | `src/bb-0.52-02.json` |
 | MCP in | *same as English* | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | MCP server | MCP-Server | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-27.json` |
 | MCP server · tool call approval | MCP-Server · Freigabe eines Tool-Aufrufs | plugin provider-codex (detail) | `src/bb-0.50-32.json` |
@@ -186,20 +191,25 @@
 | New annotation | Neue Annotation | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
 | New automation | Neue Automatisierung | plugin automations (label) | `src/bb-0.50-28.json` |
 | New automation options | Optionen für neue Automatisierung |  | `src/bb-0.50-10.json` |
+| New Backlog task | Neue Aufgabe: Backlog |  | `src/bb-0.52-templates.json` |
 | New bb skill | Neuer bb-Skill | plugin skills (label) | `src/bb-0.50-25.json` |
 | New bb skill options | Optionen für neuen bb-Skill |  | `src/bb-0.50-10.json` |
 | New branch | Neuer Branch | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | New branch from: | Neuer Branch von: | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | New branch prefix | Präfix für neue Branches | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
 | New branches are unavailable right now. | Neue Branches sind gerade nicht verfügbar. |  | `src/bb-0.50-10.json` |
+| New Canceled task | Neue Aufgabe: Abgebrochen |  | `src/bb-0.52-templates.json` |
 | New display name | Neuer Anzeigename | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | NEW divider before final assistant message | NEU-Trenner vor der letzten Antwort des Assistenten |  | `src/bb-0.50-10.json` |
 | NEW divider before final assistant message: | NEU-Trenner vor der letzten Antwort des Assistenten: |  | `src/bb-0.50-10.json` |
+| New Done task | Neue Aufgabe: Fertig |  | `src/bb-0.52-templates.json` |
 | New experiments | Neue Experimente |  | `src/bb-0.50-10.json` |
 | New features, improvements, and fixes in every bb release. | Neue Funktionen, Verbesserungen und Fehlerbehebungen in jedem bb-Release. |  | `src/bb-0.50-10.json` |
 | New folder | Neuer Ordner | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.50-19.json` |
 | New folder name | Name des neuen Ordners | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.50-19.json` |
 | New folder… | Neuer Ordner… | plugin tasks (text) | `src/bb-0.50-34.json` |
+| New In Progress task | Neue Aufgabe: In Arbeit |  | `src/bb-0.52-templates.json` |
+| New In Review task | Neue Aufgabe: Im Review |  | `src/bb-0.52-templates.json` |
 | New issue | Neues Issue | plugin github (text) | `src/bb-0.50-31.json` |
 | New label | Neues Label | plugin tasks (text) | `src/bb-0.50-34.json` |
 | New manual address | Neue manuelle Adresse | AddMachineDialog (aria-label) | `src/bb-0.51.json` |
@@ -228,6 +238,7 @@
 | New thread options | Optionen für neuen Thread |  | `src/bb-0.50-10.json` |
 | New thread — open in split | Neuer Thread – in geteilter Ansicht öffnen |  | `src/bb-0.50-10.json` |
 | New to this local Cloud? | Neu in dieser lokalen Cloud? |  | `src/bb-0.50-10.json` |
+| New Todo task | Neue Aufgabe: Zu erledigen |  | `src/bb-0.52-templates.json` |
 | New window | Neues Fenster | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | New worktree | Neuer Worktree | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.50-28.json` |
 | New worktrees require a Git repository with at least one commit | Neue Worktrees brauchen ein Git-Repository mit mindestens einem Commit |  | `src/bb-0.50-10.json` |
@@ -307,6 +318,8 @@
 | No installed plugin left unused versions behind. | Kein installiertes Plugin hat ungenutzte Versionen hinterlassen. | index (description) | `src/bb-0.50-03.json` |
 | No installed plugins track updates. | Kein installiertes Plugin verfolgt Updates. | SettingsView (text) | `src/bb-0.50-20.json` |
 | No issues | Keine Probleme |  | `src/bb-0.50-10.json` |
+| No issues in the tracked repos. | Keine Issues in den verfolgten Repositorys. |  | `src/bb-0.52-templates.json` |
+| No issues match this filter. | Keine Issues passen zu diesem Filter. |  | `src/bb-0.52-templates.json` |
 | No key | Kein Schlüssel |  | `src/bb-0.50-10.json` |
 | no key | kein Schlüssel |  | `src/bb-0.50-10.json` |
 | No labels in repo | Keine Labels im Repository | plugin github (text) | `src/bb-0.50-31.json` |
@@ -352,6 +365,7 @@
 | No one assigned | Niemand zugewiesen | plugin github (text) | `src/bb-0.50-31.json` |
 | No online machines | Keine Rechner online | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | No open pull requests in the tracked repos. | Keine offenen Pull Requests in den verfolgten Repositorys. |  | `src/bb-0.50-31.json` |
+| No open pull requests in this project's repos. | Keine offenen Pull Requests in den Repositorys dieses Projekts. |  | `src/bb-0.52-templates.json` |
 | No other devices are signed in. | Keine anderen Geräte angemeldet. | SettingsView (text) | `src/bb-0.52-01.json` |
 | no output — silent gate, nothing surfaced | keine Ausgabe – stille Prüfung, nichts gemeldet | plugin automations (text) | `src/bb-0.50-28.json` |
 | No plugins match these category filters. | Keine Plugins passen zu diesen Kategoriefiltern. | ToolsView (message) | `src/bb-0.50-25.json` |
@@ -376,6 +390,8 @@
 | No providers report usage limits on this machine. | Auf diesem Rechner meldet kein Anbieter Nutzungslimits. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | No providers yet. Add one to give pi more models. | Noch keine Anbieter. Füge einen hinzu, um pi mehr Modelle zu geben. |  | `src/bb-0.50-10.json` |
 | No pull request is linked to this thread yet — pick one: | Mit diesem Thread ist noch kein Pull Request verknüpft – wähle einen: | plugin github (text) | `src/bb-0.50-31.json` |
+| No pull requests in the tracked repos. | Keine Pull Requests in den verfolgten Repositorys. |  | `src/bb-0.52-templates.json` |
+| No pull requests match this filter. | Keine Pull Requests passen zu diesem Filter. |  | `src/bb-0.52-templates.json` |
 | No renderable diff | Kein darstellbarer Diff |  | `src/bb-0.50-10.json` |
 | No renderable diff for this file. | Für diese Datei gibt es keinen darstellbaren Diff. | plugin git (text) | `src/bb-0.50-30.json` |
 | No results | Keine Ergebnisse | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
@@ -998,21 +1014,5 @@
 | Product updates and what we’re building next. No spam. | Produktneuigkeiten und woran wir als Nächstes bauen. Kein Spam. |  | `src/bb-0.50-11.json` |
 | Progress update | Fortschritts-Update |  | `src/bb-0.50-11.json` |
 | Progressive Skill | *same as English* |  | `src/bb-0.50-11.json` |
-| Progressive Skill plugin details | Details zum Plugin Progressive Skill |  | `src/bb-0.50-11.json` |
-| Progressive Skill settings | Einstellungen von Progressive Skill |  | `src/bb-0.50-11.json` |
-| Project | Projekt | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `src/bb-0.50-04.json` |
-| Project (Off) | Projekt (Aus) |  | `core.json` |
-| Project checkout | Projekt-Checkout | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Projekt-Checkouts bleiben auf seiner Festplatte, aber seine Umgebungen werden zu schreibgeschütztem Verlauf, und er kann keine neue Arbeit ausführen, bis er erneut gekoppelt wird. | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
-| Project commands | Projektbefehle | plugin-frontend (project-command) | `src/bb-0.50-17.json` |
-| Project default | Projekt-Standard | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-28.json` |
-| project default base — leave empty | Projekt-Standardbasis – leer lassen | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
-| Project deleted | Projekt gelöscht | index (title) | `src/bb-0.50-03.json` |
-| Project deletion in progress | Projekt wird gelöscht | index (title) | `src/bb-0.50-03.json` |
-| Project directory | Projektordner | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Project folder not found | Projektordner nicht gefunden |  | `src/bb-0.50-11.json` |
-| Project ID | Projekt-ID | ProjectDetailSettingsView (label) | `src/bb-0.50-18.json` |
-| Project id, as \`bb project list\` prints it | Projekt-ID, wie \`bb project list\` sie ausgibt | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Project ids whose rows are collapsed. | IDs der Projekte, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

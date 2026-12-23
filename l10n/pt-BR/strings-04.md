@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Page unavailable | Página indisponível | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Pair | Parear | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-09.json` |
+| Pair your phone | Parear celular | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pairing code | Código de pareamento | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-09.json` |
+| Palette | Paleta | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-05.json` |
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | As paletas mudam as cores do bb, incluindo as cores de sintaxe nos diffs e nas prévias de arquivos. Escolha uma paleta integrada ou crie uma a partir de um prompt. | SettingsView, plugin theme-preview (text) | `src/bb-0.51-05.json` |
+| Pane arrangement | Disposição dos painéis | workspace-route (aria-label) | `src/bb-0.51-05.json` |
+| Pane IDs must be unique | Os IDs dos painéis devem ser únicos | index (message) | `src/bb-0.51-05.json` |
+| Panel | Painel | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
+| Panel tab | Aba do painel | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
+| Parent | Mãe | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | conversa mãe<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
+| Parent Account Pooler available | Account Pooler pai disponível | plugin account-pool (label) | `src/bb-0.52-04.json` |
+| Parent thread | Conversa mãe | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
+| Parent thread unavailable | Conversa mãe indisponível | index (text) | `src/bb-0.51-05.json` |
+| Pass --origin with the address you open bb at. | Passe --origin com o endereço em que você abre o bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Passing | Aprovadas | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
+| Paste | Colar | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
 | Paste code#state here | Cole code#state aqui | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
 | Paste the address the browser ended on | Cole o endereço em que o navegador parou | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | Cole o código | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -866,6 +884,11 @@
 | Set how many warm worktrees a project keeps | Definir quantos worktrees prontos um projeto mantém | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
 | Set priority | Definir prioridade | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.51-10.json` |
 | Set priority to… | Definir prioridade como… | plugin tasks (label) | `src/bb-0.51-10.json` |
+| Set priority, currently High | Definir prioridade, atual: Alta |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Low | Definir prioridade, atual: Baixa |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Medium | Definir prioridade, atual: Média |  | `src/bb-0.52-templates.json` |
+| Set priority, currently No priority | Definir prioridade, atual: Sem prioridade |  | `src/bb-0.52-templates.json` |
+| Set priority, currently Urgent | Definir prioridade, atual: Urgente |  | `src/bb-0.52-templates.json` |
 | Set priority… | Definir prioridade… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Set the count for one machine's checkout only, as \`bb host list\` prints its id | Definir a quantidade só para a cópia local de uma máquina, com o id que \`bb host list\` mostra | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Set up | Configurar | AddMachineDialog, ProjectDetailSettingsView, plugin connect +2 (text) | `src/bb-0.51-06.json` |
@@ -984,27 +1007,5 @@
 | Sidebar header plugin crashed | O plugin do cabeçalho da barra lateral travou | index (text) | `src/bb-0.51-06.json` |
 | Sidebar navigation | Navegação da barra lateral | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-06.json` |
 | Sidebar navigation plugin crashed | O plugin de navegação da barra lateral travou | index (text) | `src/bb-0.51-06.json` |
-| Sidebar pagination | Paginação da barra lateral | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sidebar pane IDs must be unique | Os IDs dos painéis da barra lateral devem ser únicos | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar split sizes must be normalized | Os tamanhos das divisões da barra lateral devem ser normalizados | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab group keys must match their IDs | As chaves dos grupos de abas da barra lateral devem corresponder aos IDs | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar tab groups must map one-to-one to panes | Os grupos de abas da barra lateral devem corresponder um a um aos painéis | ThreadSecondaryPanel (message) | `src/bb-0.51-06.json` |
-| Sidebar thread list | Lista de conversas da barra lateral | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Sign in | Entrar | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
-| Sign in again | Entrar de novo | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Sign in again from the app | Entre de novo pelo app | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in again… | Entrar de novo… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in another device | Conectar outro dispositivo | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sign in at claude.ai, then paste the code from the final page. | Entre no claude.ai e depois cole o código da página final. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in other browsers, phones and computers to this bb. | Conecte outros navegadores, celulares e computadores a este bb. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | Entrar em | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect again… | Entrar no bb Connect de novo… | index (unauthorized) | `src/bb-0.51-06.json` |
-| Sign in to bb Connect… | Entrar no bb Connect… | index (no-credential) | `src/bb-0.51-06.json` |
-| Sign in to Claude | Entrar no Claude | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in to Codex | Entrar no Codex | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Entre para vincular este bb à sua conta getbb.app. O acesso remoto e os serviços hospedados, como a geração de títulos e mensagens de commit, a usam. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale | Entrar no Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
-| Sign in to Tailscale on the machine running this bb server. | Entre no Tailscale na máquina que roda este servidor bb. | plugin tailscale (body) | `src/bb-0.51-10.json` |
-| Sign in to this bb | Entrar neste bb | PairingScreen (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

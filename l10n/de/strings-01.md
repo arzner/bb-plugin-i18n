@@ -705,7 +705,7 @@
 | Change status | Status ändern | plugin tasks (mobileTitle) | `src/bb-0.50-34.json` |
 | Change status, currently Backlog | Status ändern, aktuell Backlog |  | `src/bb-0.50-06.json` |
 | Change status, currently Canceled | Status ändern, aktuell Abgebrochen |  | `src/bb-0.50-06.json` |
-| Change status, currently Done | Status ändern, aktuell Erledigt |  | `src/bb-0.50-06.json` |
+| Change status, currently Done | Status ändern, aktuell Fertig |  | `src/bb-0.50-06.json` |
 | Change status, currently In Progress | Status ändern, aktuell In Arbeit |  | `src/bb-0.50-06.json` |
 | Change status, currently In Review | Status ändern, aktuell Im Review |  | `src/bb-0.50-06.json` |
 | Change status, currently Todo | Status ändern, aktuell Zu erledigen |  | `src/bb-0.50-06.json` |
@@ -833,8 +833,11 @@
 | Choose models | Modelle wählen |  | `src/bb-0.50-06.json` |
 | Choose one of the offered options. | Wähle eine der angebotenen Optionen. | plugin-frontend (text) | `src/bb-0.50-32.json` |
 | Choose plugin | Plugin wählen | thread-detail (text) | `src/bb-0.51.json` |
+| Choose priority… | Priorität auswählen… |  | `src/bb-0.52-templates.json` |
+| Choose project… | Projekt auswählen… |  | `src/bb-0.52-templates.json` |
 | Choose pull request merge method | Merge-Methode für den Pull Request wählen | plugin github-pr-status (aria-label) | `src/bb-0.50-30.json` |
 | Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | Wähle Dienste für Thread-Titel, Commit-Nachrichten und Spracheingabe. „Automatisch“ bevorzugt bb cloud, danach andere verfügbare Dienste. Ein von dir gewählter Dienst bleibt ausgewählt. | ProjectsSettingsSection (ai-services) | `src/bb-0.50-20.json` |
+| Choose status… | Status auswählen… |  | `src/bb-0.52-templates.json` |
 | Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | Wähle die Rechner, auf denen sie installiert werden sollen. Jeder erhält die Skills in \~/.agents/skills und \~/.claude/skills; vorhandene Kopien werden ersetzt. | SettingsView (text) | `src/bb-0.50-20.json` |
 | Choose visible answer 1 when bb asks a question. | Die sichtbare Antwort 1 wählen, wenn bb eine Frage stellt. |  | `src/bb-0.50-06.json` |
 | Choose visible answer 2 when bb asks a question. | Die sichtbare Antwort 2 wählen, wenn bb eine Frage stellt. |  | `src/bb-0.50-06.json` |
@@ -1009,8 +1012,5 @@
 | Codex and Claude Code updates available | Updates für Codex und Claude Code verfügbar |  | `src/bb-0.50-07.json` |
 | Codex authorization returned an invalid response. Start again. | Die Codex-Autorisierung hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex authorization was declined. Start again. | Die Codex-Autorisierung wurde abgelehnt. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
-| Codex is authenticated with an API key, which has no subscription usage limits. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. | plugin provider-codex (message) | `src/bb-0.50-36.json` |
-| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex ist mit einem API-Schlüssel authentifiziert, für den keine Abo-Nutzungslimits gelten. Der letzte Stand wird angezeigt. |  | `core.json` |
-| Codex memory | Erinnerungen von Codex | plugin provider-codex (label) | `src/bb-0.50-37.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

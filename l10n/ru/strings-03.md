@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to change the agent option. | Не удалось изменить параметр агента. | thread-detail (errorMessage) | `src/bb-0.50.json` |
+| Failed to change the bb CLI install. | Не удалось изменить установку bb CLI. | SettingsView (errorMessage) | `src/bb-0.50.json` |
+| Failed to change when the queued message sends | Не удалось изменить время отправки сообщения в очереди | QueuedMessagesList (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to check thread state | Не удалось проверить состояние треда | index (fallbackMessage) | `src/wave2-08.json` |
 | Failed to clean up plugin cache | Не удалось очистить кеш плагинов | index (text) | `src/bb-0.50.json` |
 | Failed to clear Goal. | Не удалось очистить цель. | plugin provider-codex (failureMessage) | `src/wave2-08.json` |
@@ -400,6 +403,8 @@
 | Git: | *same as English* |  | `src/wave5.json` |
 | git:\<url\>\[@\<ref\>\] | *kept in English on purpose* |  | `src/batch4.json` |
 | GitHub | *same as English* | marketplace, plugin github (displayName, manifest.name) | `src/wave2-01.json` |
+| GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. () | GitHub CLI не удалось связаться с GitHub. Проверь сеть или связку ключей; плагин повторит попытку сам. () |  | `src/bb-0.52-templates.json` |
+| GitHub CLI is not available or not authenticated. Install it from cli.github.com, run \`gh auth login\`, then reload the plugin. () | GitHub CLI недоступен или не авторизован. Установи его с cli.github.com, выполни \`gh auth login\` и перезагрузи плагин. () |  | `src/bb-0.52-templates.json` |
 | GitHub CLI not authenticated | GitHub CLI не авторизован | plugin github (text) | `src/bb-0.50-plugins.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI недоступен — повтор | plugin github (text) | `src/bb-0.50-plugins.json` |
 | GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
@@ -1004,10 +1009,5 @@
 | Machine access | Доступ к машинам |  | `src/wave5.json` |
 | Machine cleanup failed | Не удалось очистить машину | plugin-frontend (cleanup-failed, text) | `src/bb-0.50.json` |
 | Machine connected | Машина подключена | server (report.step) | `src/bb-0.52-03.json` |
-| Machine creation cancelled | Создание машины отменено | index (text) | `src/bb-0.50.json` |
-| Machine environment variable names must be unique | Имена переменных окружения машины должны быть уникальными | index (message) | `src/bb-0.50.json` |
-| Machine ids whose rows are collapsed. | Свёрнутые строки машин (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Machine information | Информация о машине | MachineSettingsView (title) | `src/batch3.json` |
-| Machine is no longer paired. | Машина больше не сопряжена. | MachineSettingsView (text) | `src/batch3.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -674,8 +674,11 @@
 | Choose local Git repos used in the last 30 days. | 최근 30일 동안 사용한 로컬 Git 리포지토리를 선택합니다. | OnboardingFirstRun (description) | `src/bb-0.51-01.json` |
 | Choose one of the offered options. | 제시된 옵션 중 하나를 선택하세요. | plugin-frontend (text) | `src/bb-0.51-01.json` |
 | Choose plugin | 플러그인 선택 | thread-detail (text) | `src/bb-0.51-01.json` |
+| Choose priority… | 우선순위 선택… |  | `src/bb-0.52-templates.json` |
+| Choose project… | 프로젝트 선택… |  | `src/bb-0.52-templates.json` |
 | Choose pull request merge method | 풀 리퀘스트 병합 방법 선택 | plugin github-pr-status (aria-label) | `src/bb-0.51-08.json` |
 | Choose services for thread titles, commit messages, and voice input. Automatic prefers bb cloud, then other available services. A service you choose stays selected. | 스레드 제목, 커밋 메시지, 음성 입력에 사용할 서비스를 선택합니다. 자동은 bb cloud를 우선하고 그다음 사용 가능한 다른 서비스를 씁니다. 직접 선택한 서비스는 계속 선택된 상태로 유지됩니다. | ProjectsSettingsSection (ai-services) | `src/bb-0.51-01.json` |
+| Choose status… | 상태 선택… |  | `src/bb-0.52-templates.json` |
 | Choose the machines to install them onto. Each one gets the skills in \~/.agents/skills and \~/.claude/skills, replacing any copy already there. | 설치할 머신을 선택하세요. 각 머신의 \~/.agents/skills와 \~/.claude/skills에 스킬이 설치되며, 이미 있는 사본은 대체됩니다. | SettingsView (text) | `src/bb-0.51-01.json` |
 | Choose visible answer 1 when bb asks a question. | bb가 질문할 때 표시된 1번째 답변을 선택합니다. |  | `src/bb-0.51-12.json` |
 | Choose visible answer 2 when bb asks a question. | bb가 질문할 때 표시된 2번째 답변을 선택합니다. |  | `src/bb-0.51-12.json` |
@@ -1010,8 +1013,5 @@
 | Could not load phone pairing: | 휴대폰 페어링을 불러오지 못함: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Could not load plugin settings. | 플러그인 설정을 불러올 수 없습니다. | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not load the project's execution defaults. | 프로젝트의 기본 실행 설정을 불러올 수 없습니다. | root-compose (message) | `src/bb-0.51-02.json` |
-| Could not load vaults: | 보관소를 불러올 수 없음: | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not load worktrees. Select Existing worktree to retry. | 워크트리를 불러올 수 없습니다. 다시 시도하려면 기존 워크트리를 선택하세요. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Could not load. | 불러올 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
