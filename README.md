@@ -579,7 +579,10 @@ panel and the thread info ("Open <path>": the row shows only the file's
 base name, the hint the whole path), the tooltip of a timeline row from or
 to another thread (`title="Sent to <thread>"`, "Message from <thread>": one
 string around the thread's name, while the row itself is a
-[sentence](#sentences-split-into-pieces) with the name as its slot). The hint of the focusable wrapper bb puts
+[sentence](#sentences-split-into-pieces) with the name as its slot), and so
+the tooltip of bb's system message about a thread, a tool or a directory
+(`title="<thread> finished"`, "Delivered <tool> result", "Continued in
+<path>", #403). The hint of the focusable wrapper bb puts
 around an automation's switch it turned off with a reason ("Disable
 <name>. Already ran. Edit to reschedule.") is the switch's entry with
 bb's reason as its `{label}` ("Disable {name}. {label}", #208; ja and zh

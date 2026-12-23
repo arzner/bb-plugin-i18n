@@ -492,7 +492,7 @@
   { "en": "{name} needs attention", "ja": "{name} 対応が必要", "place": "queued-notice" },
   { "en": "{name} assigned to you", "ja": "{name} あなたに割り当て", "place": "queued-notice" },
   { "en": "{name} unassigned", "ja": "{name} 割り当て解除", "place": "queued-notice" },
-  { "en": "Delivered {name} result", "ja": "{name} の結果を配信済み", "place": "queued-notice" },
+  { "en": "Delivered {name} result", "ja": "配信済み：{name} の結果", "place": "queued-notice" },
   { "en": "Continued in {name}", "ja": "続行先：{name}", "place": "queued-notice" },
   { "en": "in {name}s", "ja": "{name}秒後", "place": "queued-wait" },
   { "en": "in {name}m", "ja": "{name}分後", "place": "queued-wait" },

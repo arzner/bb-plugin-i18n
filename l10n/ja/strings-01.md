@@ -973,7 +973,7 @@
 | Context window exceeded | コンテキストウィンドウの上限を超えました |  | `src/bb-0.52-04.json` |
 | Continue | 続行 | OnboardingFirstRun, plugin bb-harness, thread-detail (text, primaryLabel) | `src/bb-0.51-01.json` |
 | Continue with Google in your browser. If the browser is on another machine, paste the final URL from its address bar here: | ブラウザーで Google での操作を続けてください。ブラウザーが別のマシンにある場合は、アドレスバーの最終的な URL をここに貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Continued in | 続きのスレッド： | thread-detail (text) | `src/bb-0.51-01.json` |
+| Continued in | 続行先： | thread-detail (text) | `src/bb-0.51-01.json` |
 | Control bb from ChatGPT, Claude and other MCP clients. | ChatGPT、Claude などの MCP クライアントから bb を操作します。 | marketplace, plugin mcp (description, manifest.description) | `src/bb-0.51-07.json` |
 | Control durable knowledge or standing context available to agents. | エージェントが使える永続的な知識や常設のコンテキストを管理します。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Control for next key | 次のキーに Ctrl を付ける | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
