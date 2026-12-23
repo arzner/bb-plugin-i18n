@@ -220,6 +220,14 @@
  *   {name}", and the status icon's lowercased "conflicts with {name}" and
  *   "behind {name}" (the base branch as written); the names read from the
  *   label itself (`TEXT_NAMES`).
+ * - `update-action`: the actions of Settings → Updates around names,
+ *   after bb's state and " · " in an action button's hint (#437, bb 0.52
+ *   SettingsView `Fo`, read piece by piece by update-hints.ts): a
+ *   machine's ("Retry {name} on {name2}", a provider's CLI on it; "Retry
+ *   on {name} now", "Check {name}'s CLIs again", "Retry failed updates on
+ *   {name}") and a plugin's ("Update {name} to {name2}", "Retry {name}
+ *   update to {name2}", its version); the names read from the label
+ *   itself (`TEXT_NAMES`), each action only in its row.
  *
  * - The table of labels around one free value (`LABEL_PLACES`, #375): a
  *   place is a row of data, the element bb writes the label in, the words
@@ -311,6 +319,7 @@ export const NAME_PLACES = [
   "queued-wait",
   "usage-tab",
   "pull-request-label",
+  "update-action",
 ] as const;
 
 /**
@@ -353,6 +362,7 @@ const PLACE_NAMES: Readonly<Record<CodePlace, number>> = {
   "queued-wait": 2,
   "usage-tab": 1,
   "pull-request-label": 1,
+  "update-action": 2,
 };
 
 /**
@@ -373,13 +383,14 @@ export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage
  * (`queued-notice`, `queued-wait`, read by bb's shapes in
  * queued-status.ts), GitHub PR Status's joined labels
  * (`pull-request-label`, read piece by piece by pull-request-labels.ts,
- * #404). Two names there may stand with a mark of bb's
- * between them and no word ("<model> → <model>", "2/5", "held by <plugin>
+ * #404), Settings → Updates' actions after bb's state (`update-action`,
+ * read piece by piece by update-hints.ts, #437). Two names there may
+ * stand with a mark of bb's between them and no word ("<model> → <model>", "2/5", "held by <plugin>
  * · <reason>"): the translator takes an entry only where its words split
  * the message one way (`readingsIn`; a retry's hold where every split
  * reads the same).
  */
-export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row", "queued-notice", "queued-wait", "pull-request-label"]);
+export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row", "queued-notice", "queued-wait", "pull-request-label", "update-action"]);
 
 /**
  * What holds a label of a table place (`LABEL_PLACES`): a text node, one
@@ -1765,6 +1776,11 @@ export function describePlace(place: NamePlace): string {
       return (
         "GitHub PR Status's labels that join a pull request's number, title or branches with bb's words of its state " +
         "(its status icon's and badge's screen-reader labels, its rows' tooltips): the number, the worktree and the base branch as written, read from the label"
+      );
+    case "update-action":
+      return (
+        "Settings → Updates, the screen-reader label of an action's button after bb's state and \" · \": a machine's actions, a provider's update on it, " +
+        "a plugin's update (the machine, the provider, the plugin and its version, read from the label)"
       );
   }
 }

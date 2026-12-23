@@ -6449,6 +6449,12 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Actions for {name}", text: "「{name}」的操作", place: "storage" },
   { en: "{name}, {name2} shared ports", text: "{name}，{name2} 個共用的連接埠", place: "shared-ports" },
   { en: ".{name} files", text: ".{name} 檔案", place: "renderer-choice" },
+  { en: "Retry {name} on {name2}", text: "在 {name2} 上重試更新 {name}", place: "update-action" },
+  { en: "Update {name} to {name2}", text: "將 {name} 更新到 {name2}", place: "update-action" },
+  { en: "Retry on {name} now", text: "立即在 {name} 上重試", place: "update-action" },
+  { en: "Check {name}'s CLIs again", text: "重新檢查 {name} 上的 CLI", place: "update-action" },
+  { en: "Retry failed updates on {name}", text: "重試 {name} 上失敗的更新", place: "update-action" },
+  { en: "Retry {name} update to {name2}", text: "重試將 {name} 更新到 {name2}", place: "update-action" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
