@@ -9,10 +9,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   (#372) are cheaper or say why they need more. A DOM test costs about
   as much as its page holds (jsdom's selector engine takes milliseconds
   for each element, text and hint), so a test over many independent
-  cases now has a case each: the usage panel's hints by reset and its
-  short names by model, a machine named like each template of words and
-  then a name, the rows without "Open" by entry, the catalog's install
-  button by state, a skill's badge by form, the notices by caption, the
+  cases now has a case each: the usage panel's hints by reset and kind
+  of window and its short names by model, a machine named like each
+  template of words and then a name, the rows without "Open" by entry,
+  the catalog's install button by state, a skill's badge by form, the notices by caption, the
   Account Pooler's resets, times and token ages, the CSV notes by
   browser, the context entries by language. A page holds what its check
   needs: the plugin names' 600 texts past the name sit under

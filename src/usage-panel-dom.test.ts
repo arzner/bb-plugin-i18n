@@ -234,33 +234,41 @@ describe.each(REGISTRY)("the sidebar's usage panel in %s (#193)", (locale) => {
     expect(byId("l1-percent").textContent).toBe("42%");
   });
 
-  // A page per reset (#372): one page of all 112 windows took up to 13 s on
-  // a busy host, as each element, text and hint of a page costs jsdom's
-  // selector engine milliseconds (a browser matches natively).
+  // A page per reset and kind of window (#372): one page of all 112 windows
+  // took up to 20 s on a busy host, as each element, text and hint of a
+  // page costs jsdom's selector engine milliseconds (a browser matches
+  // natively); one page of a reset's 16 up to 3.2 s at load 30.
+  const bbWindows = ["Five-hour limit", "Weekly limit", "Daily limit", "Current session", "Monthly usage", "Pay as you go", "2 day limit", "1.5 hour limit"];
+  const modelWindows = [...MODELS.map((model) => `Weekly · ${model}`), "Daily limit · Opus"];
   for (const [index, reset] of RESETS.entries()) {
-    it(`translates a window's hints as a whole, every part bb's, a model's name, a date and a cost as written: ${reset ?? "no reset"}`, () => {
-      const cases: PanelWindow[] = [];
-      const windows = ["Five-hour limit", "Weekly limit", "Daily limit", "Current session", "Monthly usage", "Pay as you go", "2 day limit", "1.5 hour limit"];
-      for (const [at, name] of [...windows, ...MODELS.map((model) => `Weekly · ${model}`), "Daily limit · Opus"].entries()) {
-        const usage = at % 3 === 0 ? "$1.50 / $5" : `${(index * 7 + at) % 120}% used`;
-        cases.push({ id: `h${index}-${at}`, label: name, usage, reset, left: "2h" });
-      }
-      start(usagePanel(account("a", null, cases.map(panelWindow).join(""))));
-      for (const { id, label: name, usage } of cases) {
-        const shown = reset ?? "Reset time not reported";
-        const title = byId(id).getAttribute("title")!;
-        const hint = byId(id).getAttribute("aria-label")!;
-        expect(title, `${id} ${name} · ${shown}`).toBe(framed("title", [part(name), part(shown)]));
-        expect(hint, `${id} ${name}: ${usage}`).toBe(framed("aria-label", [part(name), part(usage), part(shown)]));
-        // No English left but the model's name and the browser's date.
-        const model = name.startsWith("Weekly · ") ? name.slice("Weekly · ".length) : name === "Daily limit · Opus" ? "Opus" : "";
-        const date = shown.startsWith("Resets ") && !shown.startsWith("Resets in ") ? shown.slice("Resets ".length) : "";
-        for (const text of [title, hint]) {
-          expect(text.replace(model, "").replace(date, ""), `${id}: ${text}`).not.toMatch(ENGLISH);
+    for (const [kind, first, windows] of [
+      ["bb's windows", 0, bbWindows],
+      ["a model's windows", bbWindows.length, modelWindows],
+    ] as const) {
+      it(`translates a window's hints as a whole, every part bb's, a model's name, a date and a cost as written: ${reset ?? "no reset"}, ${kind}`, () => {
+        // `at` counts on through both kinds, as on one page.
+        const cases: PanelWindow[] = windows.map((name, offset) => {
+          const at = first + offset;
+          const usage = at % 3 === 0 ? "$1.50 / $5" : `${(index * 7 + at) % 120}% used`;
+          return { id: `h${index}-${at}`, label: name, usage, reset, left: "2h" };
+        });
+        start(usagePanel(account("a", null, cases.map(panelWindow).join(""))));
+        for (const { id, label: name, usage } of cases) {
+          const shown = reset ?? "Reset time not reported";
+          const title = byId(id).getAttribute("title")!;
+          const hint = byId(id).getAttribute("aria-label")!;
+          expect(title, `${id} ${name} · ${shown}`).toBe(framed("title", [part(name), part(shown)]));
+          expect(hint, `${id} ${name}: ${usage}`).toBe(framed("aria-label", [part(name), part(usage), part(shown)]));
+          // No English left but the model's name and the browser's date.
+          const model = name.startsWith("Weekly · ") ? name.slice("Weekly · ".length) : name === "Daily limit · Opus" ? "Opus" : "";
+          const date = shown.startsWith("Resets ") && !shown.startsWith("Resets in ") ? shown.slice("Resets ".length) : "";
+          for (const text of [title, hint]) {
+            expect(text.replace(model, "").replace(date, ""), `${id}: ${text}`).not.toMatch(ENGLISH);
+          }
+          if (model !== "") expect(title).toContain(` · ${model}`);
         }
-        if (model !== "") expect(title).toContain(` · ${model}`);
-      }
-    });
+      });
+    }
   }
 
   it("keeps a hint whole where its window is not bb's, also one that holds a part of bb's", () => {
