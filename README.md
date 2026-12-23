@@ -2466,9 +2466,13 @@ back to back without one. Under host load such a file would end the run with
 `Timeout calling "onTaskUpdate"` though every test passed.
 
 A DOM test costs about as much as its page holds: jsdom's selector engine
-takes milliseconds for each element, text and hint the translator reads
-(it matches bb's long selector lists against every ancestor), so a page of a
-hundred cards takes seconds, and a busy host makes that several times
+takes milliseconds for each element the translator walks, which it matches
+against bb's long selector lists (`USER_CONTENT_SELECTOR` holds 178, 31 of
+them with `:has()`, which jsdom answers by searching the element's subtree),
+and more for each hint the translator writes and each text bb changes in
+place, which match every ancestor against them (a text or a hint the walk
+reaches knows from the walk that none above it is a name, #402). So a page
+of a hundred cards takes seconds, and a busy host makes that several times
 longer. Keep each case under vitest's 5 s with room to spare (#372): a test
 over many independent cases gets a case each (a plain `it` per case, or
 `it.each`), a page holds what its check needs (bb's rows in view, a limit
